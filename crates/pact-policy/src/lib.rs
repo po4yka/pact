@@ -8,3 +8,5 @@
 //!
 //! The crate has no code yet. The freshness rules are an open decision
 //! (`docs/ARCHITECTURE.md` §19, "Freshness" and "Deferred freshness").
+
+#![forbid(unsafe_code)]

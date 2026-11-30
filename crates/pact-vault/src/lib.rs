@@ -9,3 +9,5 @@
 //! The crate has no code yet. The storage engine and the cryptographic
 //! library are not selected (`docs/ARCHITECTURE.md` §19, "State format" and
 //! "Portable backend").
+
+#![forbid(unsafe_code)]

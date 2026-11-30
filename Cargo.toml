@@ -19,36 +19,50 @@ pact-types = { path = "crates/pact-types" }
 uniffi = { version = "=0.33.0" }
 
 [workspace.lints.rust]
-# `unsafe` is limited to the FFI boundary (AGENTS.md, Conventions). No crate has
-# hand-written `unsafe` at this time, so the rule has no exception yet.
-unsafe_code = "forbid"
-missing_docs = "warn"
-unreachable_pub = "warn"
-unused_qualifications = "warn"
-rust_2018_idioms = { level = "warn", priority = -1 }
+# docs/STATIC-ANALYSIS.md §3.2. `unsafe` is limited to the FFI boundary. Each
+# crate except `pact-ffi` also has `#![forbid(unsafe_code)]` in its root.
+unsafe_code = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+unreachable_pub = "deny"
+unused_qualifications = "deny"
+unused_lifetimes = "deny"
+trivial_casts = "deny"
+trivial_numeric_casts = "deny"
+
+[workspace.lints.rustdoc]
+broken_intra_doc_links = "deny"
+private_intra_doc_links = "deny"
 
 [workspace.lints.clippy]
-all = { level = "warn", priority = -1 }
+# docs/STATIC-ANALYSIS.md §3.3 and §8. `-D warnings` makes the pedantic
+# warnings errors.
+all = { level = "deny", priority = -1 }
 pedantic = { level = "warn", priority = -1 }
-# A panic MUST NOT cross the ABI (docs/ARCHITECTURE.md §15.6). These lints
-# remove the usual panic sources from library code.
 unwrap_used = "deny"
 expect_used = "deny"
 panic = "deny"
-unreachable = "deny"
-indexing_slicing = "deny"
 todo = "deny"
 unimplemented = "deny"
-# Library code has no console output: a log line can contain request data.
+indexing_slicing = "deny"
+string_slice = "deny"
+arithmetic_side_effects = "deny"
+as_conversions = "deny"
+undocumented_unsafe_blocks = "deny"
+multiple_unsafe_ops_per_block = "deny"
+unnecessary_safety_comment = "deny"
+mem_forget = "deny"
 dbg_macro = "deny"
 print_stdout = "deny"
 print_stderr = "deny"
+allow_attributes_without_reason = "deny"
+cognitive_complexity = "deny"
 
 [profile.release]
 # The panic boundary of pact-ffi uses `catch_unwind`, which needs unwinding.
 panic = "unwind"
 # An integer overflow that the code did not check panics. The panic boundary
-# of pact-ffi then rejects the operation.
+# of pact-ffi then rejects the operation. Clippy `arithmetic_side_effects`
+# makes such code rare.
 overflow-checks = true
 codegen-units = 1
 lto = "thin"

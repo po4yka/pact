@@ -9,3 +9,5 @@
 //!
 //! The crate has no code yet. The CBOR library, or the decision to write the
 //! decoder in this crate, is not selected (`docs/CRYPTOGRAPHY.md` §5.1).
+
+#![forbid(unsafe_code)]

@@ -16,6 +16,9 @@
 //! The byte lengths and the integer widths in this crate follow the candidate
 //! structures of the specification. They are not a frozen wire format.
 
+#![forbid(unsafe_code)]
+#![deny(missing_docs)]
+
 mod error;
 mod id;
 mod operation;

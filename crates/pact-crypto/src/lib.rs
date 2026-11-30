@@ -11,4 +11,6 @@
 //! built only from the selected libraries and platform providers. No
 //! cryptographic library is selected (`docs/CRYPTOGRAPHY.md` §14).
 
+#![forbid(unsafe_code)]
+
 pub mod provider;

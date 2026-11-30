@@ -8,3 +8,5 @@
 //!
 //! The crate has no code yet. The capsule representations and the local
 //! channel are open decisions (`docs/ARCHITECTURE.md` §19).
+
+#![forbid(unsafe_code)]

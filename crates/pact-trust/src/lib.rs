@@ -9,3 +9,5 @@
 //!
 //! The crate has no code yet. The trust head and the event formats are open
 //! decisions (`docs/ARCHITECTURE.md` §19).
+
+#![forbid(unsafe_code)]

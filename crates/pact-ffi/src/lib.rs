@@ -16,6 +16,8 @@
 //! - The exported surface has typed operations only. It has no call that
 //!   signs arbitrary bytes (`docs/ARCHITECTURE.md` §15.1).
 
+#![deny(missing_docs)]
+
 mod boundary;
 mod error;
 mod info;

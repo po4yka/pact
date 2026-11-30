@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MPL-2.0
 
+edition = "2024"
 style_edition = "2024"
 max_width = 100
 newline_style = "Unix"

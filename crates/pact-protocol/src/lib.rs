@@ -10,3 +10,6 @@
 //!
 //! The crate has no code yet. The protocol is not frozen
 //! (`docs/ARCHITECTURE.md` §18.1).
+
+#![forbid(unsafe_code)]
+#![deny(missing_docs)]

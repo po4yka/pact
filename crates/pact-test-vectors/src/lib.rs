@@ -7,3 +7,5 @@
 //! files are in `protocol/vectors/`.
 //!
 //! The crate has no code yet. No profile is frozen, so no vector exists.
+
+#![forbid(unsafe_code)]

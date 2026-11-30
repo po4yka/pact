@@ -1,8 +1,33 @@
 # SPDX-License-Identifier: MPL-2.0
+#
+# docs/STATIC-ANALYSIS.md §3.3, §3.4, and §8.1.
 
-# Test code can use the panicking forms that the workspace lints deny in
-# library code.
+# Test code can fail on a broken assumption. Production code returns a typed
+# error.
 allow-unwrap-in-tests = true
 allow-expect-in-tests = true
 allow-panic-in-tests = true
 allow-indexing-slicing-in-tests = true
+
+# Size and complexity limits (§8.1).
+too-many-lines-threshold = 50
+too-many-arguments-threshold = 6
+cognitive-complexity-threshold = 15
+excessive-nesting-threshold = 6
+
+# The paths of the `rand` and `getrandom` items are added by the change that
+# adds those crates to the dependencies of a Pact crate (§3.4).
+disallowed-methods = [
+    { path = "std::time::SystemTime::now", reason = "Time comes from the ClockProvider (ARCHITECTURE §15.2)" },
+    { path = "std::time::SystemTime::elapsed", reason = "Time comes from the ClockProvider (ARCHITECTURE §15.2)" },
+    { path = "std::time::Instant::now", reason = "Time comes from the ClockProvider (ARCHITECTURE §15.2)" },
+    { path = "std::time::Instant::elapsed", reason = "Time comes from the ClockProvider (ARCHITECTURE §15.2)" },
+    { path = "std::env::var", reason = "The mobile core has no configuration from the environment" },
+    { path = "std::env::var_os", reason = "The mobile core has no configuration from the environment" },
+    { path = "std::process::exit", reason = "The FFI boundary defines the termination policy (ARCHITECTURE §15.6)" },
+    { path = "std::process::abort", reason = "The FFI boundary defines the termination policy (ARCHITECTURE §15.6)" },
+]
+disallowed-types = [
+    { path = "std::collections::HashMap", reason = "Random iteration order; use BTreeMap for a deterministic order" },
+    { path = "std::collections::HashSet", reason = "Random iteration order; use BTreeSet for a deterministic order" },
+]

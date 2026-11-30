@@ -2,8 +2,7 @@
 
 //! The panic boundary of the FFI (`docs/ARCHITECTURE.md` §15.6).
 
-use std::mem;
-use std::panic::{self, UnwindSafe};
+use std::panic::{self, AssertUnwindSafe, UnwindSafe};
 
 use crate::error::PactError;
 
@@ -14,8 +13,10 @@ use crate::error::PactError;
 /// continue as if the operation succeeded.
 ///
 /// The boundary does not read the panic payload, because the payload can
-/// contain request data. It also does not drop the payload, because a
-/// destructor of a payload can panic again.
+/// contain request data. It drops the payload inside a second unwind guard,
+/// because the destructor of a payload can panic again. A panic of that
+/// destructor goes to the panic guard of the `UniFFI` scaffolding, which
+/// reports an internal error to Swift and Kotlin.
 ///
 /// The boundary does not control the panic hook. The default hook of the
 /// standard library writes the panic message to the standard error stream
@@ -31,40 +32,15 @@ pub(crate) fn guard<T>(
     match panic::catch_unwind(operation) {
         Ok(result) => result,
         Err(payload) => {
-            mem::forget(payload);
+            if let Err(second_payload) =
+                panic::catch_unwind(AssertUnwindSafe(move || drop(payload)))
+            {
+                drop(second_payload);
+            }
             Err(PactError::InternalFailure)
         }
     }
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn a_result_passes_through_the_boundary() {
-        assert_eq!(guard(|| Ok(7)), Ok(7));
-        assert_eq!(
-            guard(|| Err::<(), _>(PactError::Locked)),
-            Err(PactError::Locked)
-        );
-    }
-
-    #[test]
-    fn a_panic_becomes_an_internal_failure() {
-        let result = guard(|| -> Result<(), PactError> { panic!("test panic") });
-        assert_eq!(result, Err(PactError::InternalFailure));
-    }
-
-    #[test]
-    fn a_panic_with_a_payload_that_is_not_a_string_becomes_an_internal_failure() {
-        let result = guard(|| -> Result<(), PactError> { panic::panic_any(42_u32) });
-        assert_eq!(result, Err(PactError::InternalFailure));
-    }
-
-    #[test]
-    fn the_boundary_works_again_after_a_panic() {
-        let _ = guard(|| -> Result<(), PactError> { panic!("test panic") });
-        assert_eq!(guard(|| Ok("next")), Ok("next"));
-    }
-}
+mod tests;
