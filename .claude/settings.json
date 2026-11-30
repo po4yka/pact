@@ -56,6 +56,37 @@
         "path": "./.claude/marketplaces/appllama-skills"
       },
       "autoUpdate": false
+    },
+    "swift-concurrency-agent-skill": {
+      "source": {
+        "source": "github",
+        "repo": "AvdLee/Swift-Concurrency-Agent-Skill",
+        "ref": "2.3.1"
+      },
+      "autoUpdate": false
+    },
+    "swiftui-expert-skill": {
+      "source": {
+        "source": "github",
+        "repo": "AvdLee/SwiftUI-Agent-Skill",
+        "ref": "5.3.0"
+      },
+      "autoUpdate": false
+    },
+    "swift-testing-agent-skill": {
+      "source": {
+        "source": "github",
+        "repo": "AvdLee/Swift-Testing-Agent-Skill",
+        "ref": "1.2.0"
+      },
+      "autoUpdate": false
+    },
+    "chrisbanes-kotlin-compose": {
+      "source": {
+        "source": "directory",
+        "path": "./.claude/marketplaces/chrisbanes-kotlin-compose"
+      },
+      "autoUpdate": false
     }
   },
   "enabledPlugins": {
@@ -74,6 +105,10 @@
     "differential-review@trailofbits": true,
     "rust-review@trailofbits": true,
     "appllama@appllama-skills": true,
-    "android-skills@android-skills": true
+    "android-skills@android-skills": true,
+    "swift-concurrency@swift-concurrency-agent-skill": true,
+    "swiftui-expert@swiftui-expert-skill": true,
+    "swift-testing-expert@swift-testing-agent-skill": true,
+    "chrisbanes-kotlin-compose@chrisbanes-kotlin-compose": true
   }
 }

@@ -50,7 +50,7 @@ Pact never claims absolute security. Text such as "unbreakable", "fraud is impos
 
 ## Agent skills
 
-The repository pins four sources of agent skills. It does not copy their files: each source keeps its own license (BSD-3-Clause, CC-BY-SA-4.0, Apache-2.0, MIT), and the MPL-2.0 scope of this repository does not change. `.claude/settings.json` registers each marketplace at a pinned version with `autoUpdate` off and enables the plugins below.
+The repository pins eight sources of agent skills. It does not copy their files: each source keeps its own license (BSD-3-Clause, CC-BY-SA-4.0, Apache-2.0, MIT), and the MPL-2.0 scope of this repository does not change. `.claude/settings.json` registers each marketplace at a pinned version with `autoUpdate` off and enables the plugins below.
 
 | Marketplace | Source and pin | Enabled plugins |
 | --- | --- | --- |
@@ -58,20 +58,28 @@ The repository pins four sources of agent skills. It does not copy their files: 
 | `trailofbits` | [trailofbits/skills](https://github.com/trailofbits/skills), commit `149d7b21f4067765b82e67029730b42d228ef4b4` (the repository has no tags) | `spec-to-code-compliance`, `constant-time-analysis`, `zeroize-audit`, `sharp-edges`, `property-based-testing`, `differential-review`, `rust-review` |
 | `android-skills` | [android/skills](https://github.com/android/skills), tag `v1.0.24` (commit `7f7b21730a605d112ca9f79b6e40105ce7b670ee`) | `android-skills` (one plugin, 42 skills) |
 | `appllama-skills` | The local catalog [.claude/marketplaces/appllama-skills](.claude/marketplaces/appllama-skills/.claude-plugin/marketplace.json). It pins [Appllama/appllama-skills](https://github.com/Appllama/appllama-skills) to commit `7682d2c38224e35366029dfac57e22d64d17f9f8`, because that repository has no marketplace file and no tags | `appllama` |
+| `swift-concurrency-agent-skill` | [AvdLee/Swift-Concurrency-Agent-Skill](https://github.com/AvdLee/Swift-Concurrency-Agent-Skill), tag `2.3.1` (commit `3b1580d8398e0b5408b3bf0bada0e941a1cfc642`) | `swift-concurrency` |
+| `swiftui-expert-skill` | [AvdLee/SwiftUI-Agent-Skill](https://github.com/AvdLee/SwiftUI-Agent-Skill), tag `5.3.0` (commit `62bd760f005093d1e2e4de5db156e456a5f96400`) | `swiftui-expert` |
+| `swift-testing-agent-skill` | [AvdLee/Swift-Testing-Agent-Skill](https://github.com/AvdLee/Swift-Testing-Agent-Skill), tag `1.2.0` (commit `798e9b1a2bcac164d4f0c781908199e754f0bab6`) | `swift-testing-expert` |
+| `chrisbanes-kotlin-compose` | The local catalog [.claude/marketplaces/chrisbanes-kotlin-compose](.claude/marketplaces/chrisbanes-kotlin-compose/.claude-plugin/marketplace.json). It pins the `skills/` directory of [chrisbanes/skills](https://github.com/chrisbanes/skills), tag `2026.11.28` (commit `47a65a24cd3c7859087cb26041bc43e91cb2cd67`), and enables nine Kotlin and Compose skills. The generic workflow skills of that repository are not enabled | `chrisbanes-kotlin-compose` |
 
 - **Setup in Claude Code:** accept the workspace trust dialog, then install the plugins once. The settings do not install plugins:
 
   ```bash
-  for p in rust-skills-{language,design,build,testing,concurrency,production,ffi}@rust-skills {spec-to-code-compliance,constant-time-analysis,zeroize-audit,sharp-edges,property-based-testing,differential-review,rust-review}@trailofbits android-skills@android-skills appllama@appllama-skills; do claude plugin install "$p" --scope project; done
+  for p in rust-skills-{language,design,build,testing,concurrency,production,ffi}@rust-skills {spec-to-code-compliance,constant-time-analysis,zeroize-audit,sharp-edges,property-based-testing,differential-review,rust-review}@trailofbits android-skills@android-skills appllama@appllama-skills swift-concurrency@swift-concurrency-agent-skill swiftui-expert@swiftui-expert-skill swift-testing-expert@swift-testing-agent-skill chrisbanes-kotlin-compose@chrisbanes-kotlin-compose; do claude plugin install "$p" --scope project; done
   ```
 
-- **Name collision:** Claude Code keeps one marketplace for each name for each user. If your user settings declare `rust-skills`, `trailofbits`, `android-skills`, or `appllama-skills` with a different source or ref, the project entry is refused. Make the user entry equal to the project entry, or remove it.
-- **Setup in Codex:** `codex plugin marketplace add <owner>/<repo> --ref <pin>` for each GitHub source in the table, then `codex plugin add <plugin>@<marketplace>` for each plugin.
-- **Other agents:** read `SKILL.md` of each skill in the upstream repository at the pinned commit.
+- **Name collision:** Claude Code keeps one marketplace for each name for each user. If your user settings declare a marketplace of the table above with a different source or ref, the project entry is refused. Make the user entry equal to the project entry, or remove it.
+- **Setup in Codex:** `codex plugin marketplace add <owner>/<repo> --ref <pin>` for each GitHub source in the table, then `codex plugin add <plugin>@<marketplace>` for each plugin. The local catalogs are for Claude Code only. For a source of a local catalog, read the `SKILL.md` files of the skills that the catalog enables, at the pinned commit; do not add the whole upstream repository.
+- **Other agents:** read `SKILL.md` of each enabled skill in the upstream repository at the pinned commit.
 - **Precedence:** the specification and the rules in this file override the advice of a skill. When a skill recommends a dependency, an `unsafe` block outside the FFI crate, a fallback, a weaker check, a server, or a backup of keys, follow this file. When the conflict is not clear, stop and ask the user.
 - **Known conflicts:**
   - `android-skills:restore-credentials` restores credentials on a new device. Invariant 12 forbids this for Pact keys.
   - `appllama:appllama-app-design-skill` writes Expo and React Native code. Pact uses SwiftUI and Jetpack Compose. Use the Appllama skills for design research only.
+  - `swiftui-expert:swiftui-expert-skill` keeps persistent values in `@AppStorage`, `UserDefaults`, `@SceneStorage`, or SwiftData `@Query`. Pact does not use `UserDefaults`, `@AppStorage`, or SwiftData, because the Rust vault owns the state. No path goes into `@SceneStorage` (PLATFORM-STACK §4.5, §5; STATIC-ANALYSIS §5.4).
+  - `swift-concurrency:swift-concurrency` gives Core Data advice, shows `ObservableObject` and `@Published` models, adds the `swift-async-algorithms` package with a version range, and accepts `@preconcurrency` or `@unchecked Sendable` with a documented invariant. Pact excludes Core Data. New code does not use Combine, and models use `@Observable`. A new package needs the approval of the user and an exact pin. For the generated UniFFI types, use the hand-written `Sendable` wrapper in `PactCoreFFI` (PLATFORM-STACK §1 rule 2, §2, §4.3, §5).
+  - `chrisbanes-kotlin-compose:compose-animations` uses Navigation Compose transitions for destination changes. Navigation Compose is Navigation 2, which Pact excludes. Use the transitions of the Navigation 3 `NavDisplay` (PLATFORM-STACK §3.5, §5).
+  - `chrisbanes-kotlin-compose:compose-state-and-effects` and `swift-concurrency:swift-concurrency` name analytics as a side effect or call it in examples. Pact has no analytics (PLATFORM-STACK §1 rule 4).
 - **Appllama MCP server:** the `appllama` plugin starts the remote MCP server `mcp.appllama.io`. It is a development tool, not a product endpoint, so invariant 13 does not apply. Each call spends a credit of the Appllama account of the contributor. A contributor without an account can disable the server with `/mcp`.
 - **Two `rust-review` skills:** `rust-skills-testing:rust-review` writes a general review report. `rust-review:rust-review` from Trail of Bits does a security review of `unsafe`, FFI, panics, and concurrency. Use the full name.
 - **Update:** a new pin is a dependency change. Ask the user, then change the pin in `.claude/settings.json` (or in the local catalog), in the table above, and in the table below in one change.
@@ -146,9 +154,21 @@ Find the symptom, then load the named skill before you change code. Load a skill
 | An Android permission, a runtime permission request, or a permission audit | android-skills:android-permissions-security |
 | Edge-to-edge layout and insets in Compose | android-skills:edge-to-edge |
 | Navigation 3 in Compose | android-skills:navigation-3 |
-| Android test setup: unit, instrumented, Compose UI tests | android-skills:testing-setup |
+| Android test infrastructure: libraries and harnesses for unit, instrumented, and Compose UI tests | android-skills:testing-setup |
 | R8 or ProGuard rules, shrink results, a missing class after minification | android-skills:r8-analyzer |
 | An ANR, a profile of an Android app, Compose performance | android-skills:anr-audit-and-fix, android-skills:android-profiler, android-skills:jetpack-compose-performance |
+| Kotlin coroutine scope, cancellation, `StateFlow`, `SharedFlow`, `stateIn`, a one-shot event, the dispatcher of the UniFFI `suspend` calls | chrisbanes-kotlin-compose:kotlin-concurrency-and-flow |
+| Kotlin `when`, sealed exhaustiveness, smart casts, the mapping of typed UniFFI errors | chrisbanes-kotlin-compose:kotlin-control-flow |
+| Kotlin function ownership, extension or member functions, value classes, data classes | chrisbanes-kotlin-compose:kotlin-api-design |
+| Compose state ownership, hoisting, `remember`, `LaunchedEffect`, `DisposableEffect`, Flow collection in a composable | chrisbanes-kotlin-compose:compose-state-and-effects |
+| A Compose UI test case: semantics assertions, a Roborazzi screenshot, focus and keyboard input, interaction state | chrisbanes-kotlin-compose:compose-ui-testing-patterns |
+| Compose stability, skippability, an unstable parameter, a frame-rate state read | chrisbanes-kotlin-compose:compose-performance |
+| A reusable composable: the `modifier` parameter, slots, optional content | chrisbanes-kotlin-compose:compose-component-design |
+| A Compose animation API: `AnimatedVisibility`, `animate*AsState`, `updateTransition`, `AnimatedContent` | chrisbanes-kotlin-compose:compose-animations |
+| Compose focus: `FocusRequester`, `focusProperties`, key events, hardware keyboard navigation | chrisbanes-kotlin-compose:compose-focus-navigation |
+| Swift 6 concurrency: `Sendable`, actor isolation, `@MainActor`, a data-race diagnostic, `Task`, `AsyncStream`, the async wrapper over the UniFFI bindings | swift-concurrency:swift-concurrency |
+| SwiftUI: a view, `@Observable` state, the `@State` macro, environment injection, `NavigationStack`, Liquid Glass, a SwiftUI review | swiftui-expert:swiftui-expert-skill |
+| Swift Testing: `@Test`, `#expect`, `#require`, parameterized tests for the vectors, traits, XCTest coexistence | swift-testing-expert:swift-testing-expert |
 | Research of screens, flows, and UI patterns of real mobile apps (Appllama MCP) | appllama:appllama-usage |
 
 ## Agent hooks and subagents
