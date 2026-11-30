@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: MPL-2.0
+
+[workspace]
+resolver = "3"
+members = ["crates/*", "tools/packaging/uniffi-bindgen"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+license = "MPL-2.0"
+repository = "https://github.com/po4yka/pact"
+publish = false
+
+[workspace.dependencies]
+pact-types = { path = "crates/pact-types" }
+# The binding generator and the runtime have one exact version
+# (docs/PLATFORM-STACK.md §2, docs/ARCHITECTURE.md §15.3).
+uniffi = { version = "=0.33.0" }
+
+[workspace.lints.rust]
+# `unsafe` is limited to the FFI boundary (AGENTS.md, Conventions). No crate has
+# hand-written `unsafe` at this time, so the rule has no exception yet.
+unsafe_code = "forbid"
+missing_docs = "warn"
+unreachable_pub = "warn"
+unused_qualifications = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+# A panic MUST NOT cross the ABI (docs/ARCHITECTURE.md §15.6). These lints
+# remove the usual panic sources from library code.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+unreachable = "deny"
+indexing_slicing = "deny"
+todo = "deny"
+unimplemented = "deny"
+# Library code has no console output: a log line can contain request data.
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+
+[profile.release]
+# The panic boundary of pact-ffi uses `catch_unwind`, which needs unwinding.
+panic = "unwind"
+# An integer overflow that the code did not check panics. The panic boundary
+# of pact-ffi then rejects the operation.
+overflow-checks = true
+codegen-units = 1
+lto = "thin"
+
+# The profiles of the libraries that the applications ship. They keep the
+# symbols and the line tables, so a native crash report has Rust file and line
+# data. The application build strips the packaged copy.
+[profile.android-jni]
+inherits = "release"
+strip = "none"
+debug = "line-tables-only"
+
+[profile.ios-release]
+inherits = "release"
+strip = "none"
+debug = "line-tables-only"

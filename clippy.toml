@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MPL-2.0
+
+# Test code can use the panicking forms that the workspace lints deny in
+# library code.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-indexing-slicing-in-tests = true

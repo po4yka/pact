@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: MPL-2.0
+
+//! Narrow application interface and callbacks (`docs/ARCHITECTURE.md` §4.4,
+//! §15).
+//!
+//! `UniFFI` generates the Swift and Kotlin bindings from this crate. The
+//! exported surface has one call at this time, [`core_info`]. The two
+//! applications use it to prove the path from the UI to the Rust core.
+//!
+//! Rules of the boundary (`docs/ARCHITECTURE.md` §15.6):
+//!
+//! - Each exported call returns `Result<_, PactError>`.
+//! - A panic does not cross the ABI. Each exported call runs inside the
+//!   panic boundary of this crate, which converts a panic to
+//!   [`PactError::InternalFailure`].
+//! - The exported surface has typed operations only. It has no call that
+//!   signs arbitrary bytes (`docs/ARCHITECTURE.md` §15.1).
+
+mod boundary;
+mod error;
+mod info;
+
+pub use error::PactError;
+pub use info::{CoreInfo, ProfileDescriptor, ProfilePurpose, ProfileStatus, core_info};
+
+uniffi::setup_scaffolding!();
