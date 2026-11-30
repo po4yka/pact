@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: MPL-2.0
+
+import Testing
+
+@testable import Pact
+
+/// These tests run inside the application on a simulator. They prove the
+/// path from the composition root to the Rust core.
+@Suite struct AppCompositionTests {
+    @Test func theLiveCompositionReachesTheRustCore() async throws {
+        let info = try await AppComposition.live.core.coreInfo()
+
+        #expect(!info.coreVersion.isEmpty)
+        #expect(
+            info.profiles.map(\.id.rawValue) == ["Pact-Sign-1", "Pact-Seal-1", "Pact-Vault-1"]
+        )
+    }
+}

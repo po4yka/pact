@@ -1,0 +1,415 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A1C0DE000000000000000010 /* PactAbout in Frameworks */ = {isa = PBXBuildFile; productRef = A1C0DE000000000000000020 /* PactAbout */; };
+		A1C0DE000000000000000011 /* PactCoreFFI in Frameworks */ = {isa = PBXBuildFile; productRef = A1C0DE000000000000000021 /* PactCoreFFI */; };
+		A1C0DE000000000000000012 /* PactDesign in Frameworks */ = {isa = PBXBuildFile; productRef = A1C0DE000000000000000022 /* PactDesign */; };
+		A1C0DE000000000000000013 /* PactPlatform in Frameworks */ = {isa = PBXBuildFile; productRef = A1C0DE000000000000000023 /* PactPlatform */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A1C0DE000000000000000090 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1C0DE0000000000000000A0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A1C0DE000000000000000080;
+			remoteInfo = Pact;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A1C0DE000000000000000040 /* Pact.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Pact.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1C0DE000000000000000041 /* PactTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PactTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		A1C0DE000000000000000050 /* Pact */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Pact;
+			sourceTree = "<group>";
+		};
+		A1C0DE000000000000000051 /* PactTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PactTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A1C0DE000000000000000060 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1C0DE000000000000000010 /* PactAbout in Frameworks */,
+				A1C0DE000000000000000011 /* PactCoreFFI in Frameworks */,
+				A1C0DE000000000000000012 /* PactDesign in Frameworks */,
+				A1C0DE000000000000000013 /* PactPlatform in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1C0DE000000000000000061 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A1C0DE000000000000000070 = {
+			isa = PBXGroup;
+			children = (
+				A1C0DE000000000000000050 /* Pact */,
+				A1C0DE000000000000000051 /* PactTests */,
+				A1C0DE000000000000000071 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A1C0DE000000000000000071 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A1C0DE000000000000000040 /* Pact.app */,
+				A1C0DE000000000000000041 /* PactTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A1C0DE000000000000000080 /* Pact */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1C0DE0000000000000000E1 /* Build configuration list for PBXNativeTarget "Pact" */;
+			buildPhases = (
+				A1C0DE0000000000000000C0 /* Sources */,
+				A1C0DE000000000000000060 /* Frameworks */,
+				A1C0DE0000000000000000B0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A1C0DE000000000000000050 /* Pact */,
+			);
+			name = Pact;
+			packageProductDependencies = (
+				A1C0DE000000000000000020 /* PactAbout */,
+				A1C0DE000000000000000021 /* PactCoreFFI */,
+				A1C0DE000000000000000022 /* PactDesign */,
+				A1C0DE000000000000000023 /* PactPlatform */,
+			);
+			productName = Pact;
+			productReference = A1C0DE000000000000000040 /* Pact.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A1C0DE000000000000000081 /* PactTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1C0DE0000000000000000E2 /* Build configuration list for PBXNativeTarget "PactTests" */;
+			buildPhases = (
+				A1C0DE0000000000000000C1 /* Sources */,
+				A1C0DE000000000000000061 /* Frameworks */,
+				A1C0DE0000000000000000B1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A1C0DE000000000000000091 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A1C0DE000000000000000051 /* PactTests */,
+			);
+			name = PactTests;
+			productName = PactTests;
+			productReference = A1C0DE000000000000000041 /* PactTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A1C0DE0000000000000000A0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					A1C0DE000000000000000080 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					A1C0DE000000000000000081 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = A1C0DE000000000000000080;
+					};
+				};
+			};
+			buildConfigurationList = A1C0DE0000000000000000E0 /* Build configuration list for PBXProject "Pact" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A1C0DE000000000000000070;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A1C0DE000000000000000030 /* XCLocalSwiftPackageReference "Packages/PactAbout" */,
+				A1C0DE000000000000000031 /* XCLocalSwiftPackageReference "Packages/PactCoreFFI" */,
+				A1C0DE000000000000000032 /* XCLocalSwiftPackageReference "Packages/PactDesign" */,
+				A1C0DE000000000000000033 /* XCLocalSwiftPackageReference "Packages/PactPlatform" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A1C0DE000000000000000071 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A1C0DE000000000000000080 /* Pact */,
+				A1C0DE000000000000000081 /* PactTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A1C0DE0000000000000000B0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1C0DE0000000000000000B1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A1C0DE0000000000000000C0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1C0DE0000000000000000C1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A1C0DE000000000000000091 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A1C0DE000000000000000080 /* Pact */;
+			targetProxy = A1C0DE000000000000000090 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A1C0DE0000000000000000D0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A1C0DE0000000000000000D1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A1C0DE0000000000000000D2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = JDL276HP8G;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Pact;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.po4yka.pact;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		A1C0DE0000000000000000D3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = JDL276HP8G;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Pact;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.po4yka.pact;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		A1C0DE0000000000000000D4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = JDL276HP8G;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.po4yka.pact.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Pact.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Pact";
+			};
+			name = Debug;
+		};
+		A1C0DE0000000000000000D5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = JDL276HP8G;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.po4yka.pact.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Pact.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Pact";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A1C0DE0000000000000000E0 /* Build configuration list for PBXProject "Pact" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1C0DE0000000000000000D0 /* Debug */,
+				A1C0DE0000000000000000D1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1C0DE0000000000000000E1 /* Build configuration list for PBXNativeTarget "Pact" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1C0DE0000000000000000D2 /* Debug */,
+				A1C0DE0000000000000000D3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1C0DE0000000000000000E2 /* Build configuration list for PBXNativeTarget "PactTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1C0DE0000000000000000D4 /* Debug */,
+				A1C0DE0000000000000000D5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A1C0DE000000000000000030 /* XCLocalSwiftPackageReference "Packages/PactAbout" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/PactAbout;
+		};
+		A1C0DE000000000000000031 /* XCLocalSwiftPackageReference "Packages/PactCoreFFI" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/PactCoreFFI;
+		};
+		A1C0DE000000000000000032 /* XCLocalSwiftPackageReference "Packages/PactDesign" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/PactDesign;
+		};
+		A1C0DE000000000000000033 /* XCLocalSwiftPackageReference "Packages/PactPlatform" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/PactPlatform;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A1C0DE000000000000000020 /* PactAbout */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PactAbout;
+		};
+		A1C0DE000000000000000021 /* PactCoreFFI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PactCoreFFI;
+		};
+		A1C0DE000000000000000022 /* PactDesign */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PactDesign;
+		};
+		A1C0DE000000000000000023 /* PactPlatform */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PactPlatform;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A1C0DE0000000000000000A0 /* Project object */;
+}
