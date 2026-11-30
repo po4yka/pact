@@ -200,7 +200,9 @@ Run the checks of each part that a change touches. `docs/STATIC-ANALYSIS.md` §7
 | Check | Command |
 | --- | --- |
 | Format | `cargo fmt --all --check` |
-| Lint | `cargo clippy --workspace --all-targets --locked -- -D warnings` |
+| Lint | `cargo clippy --workspace --all-targets --all-features --locked -- -D warnings` |
+| Lint without the default features | `cargo clippy --workspace --all-targets --no-default-features --locked -- -D warnings` |
+| Documentation | `RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --locked` |
 | Test | `cargo test --workspace --locked` |
 | The committed bindings are current | `tools/packaging/generate-bindings.sh --check` |
 
@@ -213,15 +215,17 @@ Run these commands in `apps/android`. They need JDK 21, the Android SDK with pla
 
 | Check | Command |
 | --- | --- |
-| Debug build, with the Rust libraries and the 16 KB alignment check | `./gradlew :app:assembleDebug` |
-| Release build with R8, with the same alignment check | `./gradlew :app:assembleRelease` |
-| Unit tests | `./gradlew testDebugUnitTest` |
-| Screenshot tests | `./gradlew verifyRoborazziDebug` |
-| Android Lint | `./gradlew lintDebug` |
-| Format | `./gradlew ktfmtCheck` |
-| Tests of the build logic | `./gradlew -p build-logic test` |
+| Debug build, with the Rust libraries and the 16 KB alignment check | `./gradlew --warning-mode=fail :app:assembleDebug` |
+| Release build with R8, with the same alignment check | `./gradlew --warning-mode=fail :app:assembleRelease` |
+| Unit tests | `./gradlew --warning-mode=fail testDebugUnitTest` |
+| Screenshot tests | `./gradlew --warning-mode=fail verifyRoborazziDebug` |
+| Android Lint with the Compose checks, for each module from `:app` | `./gradlew --warning-mode=fail :app:lintRelease` |
+| Module rules | `./gradlew --warning-mode=fail checkModuleRules` |
+| Format | `./gradlew -Ppact.ktfmt=true ktfmtCheck` |
+| Tests of the build logic | `./gradlew -p build-logic --warning-mode=fail test` |
 
-- `./gradlew ktfmtFormat` formats the Kotlin sources. `./gradlew recordRoborazziDebug` records the screenshots again after an intended change of the UI.
+- The Kotlin compiler treats warnings as errors (`docs/STATIC-ANALYSIS.md` §4.2). `lint.xml` lists the disabled Lint checks with their reasons.
+- The ktfmt plugin is applied only with `-Ppact.ktfmt=true`, because it calls a deprecated Gradle API (`docs/STATIC-ANALYSIS.md` §4.4). `./gradlew -Ppact.ktfmt=true ktfmtFormat` formats the Kotlin sources, the Gradle scripts of each project, and `build-logic/convention`. `./gradlew recordRoborazziDebug` records the screenshots again after an intended change of the UI.
 - `:core:ffi:cargoNdkBuild` calls `cargo ndk` for `arm64-v8a` and `x86_64`, and it rejects a cargo-ndk version that is not the pinned one. `:app:verifyDebugPageAlignment` and `:app:verifyReleasePageAlignment` run after each task that packages an APK. They check each `.so` file in the APK, including the files of JNA, and they require `libpact_ffi.so` for each ABI. The report is `app/build/reports/page-alignment/`. An Android App Bundle is not checked yet.
 - The screenshots cover the light theme, the dark theme, a font scale of 2, and an expanded window. Robolectric downloads its Android runtime JAR files when a test runs: Gradle dependency verification does not cover this download.
 - `gradle/verification-metadata.xml` has the SHA-256 checksum of each artifact and the trusted PGP keys; `gradle/verification-keyring.keys` has the keys. The key servers did not give some of the signing keys, so the artifacts of those keys are checked by checksum only. `build-logic/gradle/` has the same files for the build of `build-logic` alone (`./gradlew -p build-logic test`).
@@ -238,13 +242,25 @@ These commands need Xcode 27.2. The simulator name is an example: use an install
 | Check | Command |
 | --- | --- |
 | The XCFramework of the Rust core, with the check of the Clang module name | `tools/packaging/build-xcframework.sh` |
-| Simulator build | `xcodebuild build -project apps/ios/Pact.xcodeproj -scheme Pact -destination 'platform=iOS Simulator,name=iPhone 18 Pro Max'` |
+| Simulator build, warnings as errors | `xcodebuild build -project apps/ios/Pact.xcodeproj -scheme Pact -destination 'platform=iOS Simulator,name=iPhone 18 Pro Max'` |
 | Tests on the simulator: the application target and each Swift package | `apps/ios/test.sh` |
-| Format | `apps/ios/format.sh --check` |
+| Format and the `swift format` lint rules | `apps/ios/format.sh --check` |
+| SwiftLint 0.65.1 | `apps/ios/lint.sh` |
 
 - Run `tools/packaging/build-xcframework.sh` before the first Xcode build and after each change of `crates/`. The XCFramework is a build output and is not in the repository.
 - `apps/ios/format.sh --write` formats the Swift sources.
+- `apps/ios/lint.sh` gets SwiftLint from the package `apps/ios/Tools`. The first run downloads the pinned SwiftLint binary.
+- The generated UniFFI target is the only source of compiler warnings: its memory safety warnings stay warnings (`docs/STATIC-ANALYSIS.md` §5.2).
 - `apps/ios/test.sh` uses the simulator of the environment variable `PACT_IOS_DESTINATION`. The scheme `Pact` tests the application target only. The script runs the tests of each package from the directory of the package.
+
+### Repository
+
+| Check | Command |
+| --- | --- |
+| File length limits (`docs/STATIC-ANALYSIS.md` §8.2) | `python3 tools/check_size.py` |
+| Tests of the repository tools | `python3 -m unittest discover -s tools` |
+
+The CI jobs, lefthook, and the supply-chain and repository tools of `docs/STATIC-ANALYSIS.md` §3.5, §6, and §7 are not added yet.
 
 ### Rules for each change
 

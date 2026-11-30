@@ -2,7 +2,8 @@
 
 Build and verification tools of the repository (`docs/ARCHITECTURE.md` §4.5).
 
-| Directory | Purpose |
+| Path | Purpose |
 | --- | --- |
 | `packaging/` | Generation of the UniFFI bindings and packaging of the Rust core for the two applications |
 | `compatibility/` | Checks of the compatibility between versions and between platforms |
+| `check_size.py` | The file length check of `docs/STATIC-ANALYSIS.md` §8.2 for Rust, Kotlin, and Swift. `test_check_size.py` has its unit tests |
