@@ -1,0 +1,408 @@
+# Pact: Platform Stack
+
+- **Document version:** 0.1
+- **Date:** 30 November 2026
+- **Status:** selected stack of the native applications; no code uses it yet
+- **Platforms:** iOS 27+ and Android 17 / API 37+
+
+This document selects the frameworks, libraries, tools, and versions of the iOS and Android applications. [ARCHITECTURE.md](ARCHITECTURE.md) describes what the applications do. [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md) selects the cryptographic libraries ([CRYPTOGRAPHY.md §14](CRYPTOGRAPHY.md#14-cryptographic-libraries-and-trusted-code-base)). This document does not select a cryptographic library.
+
+The versions were checked against primary sources on the date of this document. The change that adds the build system pins each version in a lock file or a version catalog. A later update of a version is a dependency change ([AGENTS.md](../AGENTS.md#conventions)).
+
+## Contents
+
+1. [Rules for dependencies](#1-rules-for-dependencies)
+2. [Shared toolchain and the FFI boundary](#2-shared-toolchain-and-the-ffi-boundary)
+3. [Android](#3-android)
+4. [iOS](#4-ios)
+5. [Excluded technologies](#5-excluded-technologies)
+6. [Open items](#6-open-items)
+7. [Sources](#7-sources)
+
+## 1. Rules for dependencies
+
+1. **Stable releases only.** A release build MUST NOT use an alpha, beta, release-candidate, or snapshot version. An API that its library marks experimental MUST NOT be used in release code.
+2. **Exact pins.** Each dependency has an exact version. Gradle uses a version catalog and dependency verification. Swift Package Manager uses `exact:` requirements and a committed `Package.resolved`. Cargo uses a committed `Cargo.lock`.
+3. **Platform API first.** When the minimum OS level gives a platform API, Pact uses it and adds no compatibility library. The minimum levels are iOS 27 and API 37, so most compatibility layers are not necessary.
+4. **No backend and no data collection.** A dependency MUST NOT add a server that Pact operates, an account, a push service, analytics, or crash reporting ([ARCHITECTURE.md §1.4](ARCHITECTURE.md#14-autonomy-no-backend-of-its-own), [§16.1](ARCHITECTURE.md#161-no-backend-of-its-own)). One exception has the approval of the user: the ML Kit barcode scanner on Android sends diagnostics and usage data to Google ([§3.9](#39-camera-and-qr-decoding)). Google's data disclosure does not list the decoded content. Scanning without this connection is not verified ([§6](#6-open-items)).
+5. **Rust decides.** No application library takes a protocol or a trust decision. The Rust core owns the state, so the applications have no database library ([ARCHITECTURE.md §4.2](ARCHITECTURE.md#42-what-rust-owns), [§10](ARCHITECTURE.md#10-local-storage)).
+
+## 2. Shared toolchain and the FFI boundary
+
+| Component | Version | Note |
+| --- | --- | --- |
+| Rust | 1.100.1 (stable, 2026-11-25) | Pinned in `rust-toolchain.toml` |
+| UniFFI | 0.33.0 | Generates the Swift and Kotlin bindings ([ARCHITECTURE.md §15.3](ARCHITECTURE.md#153-uniffi)) |
+| cargo-ndk | 4.1.2 | Builds the Android `.so` files for each ABI |
+| `xcodebuild -create-xcframework` | Xcode 27.2 | Builds the iOS XCFramework from the device and simulator slices |
+
+UniFFI facts that affect the applications:
+
+- The Kotlin bindings call native code through JNA. UniFFI 0.33.0 also has an experimental JNI backend. Pact does not use it ([§1](#1-rules-for-dependencies), rule 1).
+- UniFFI has no built-in cancellation of a future. Pact uses the `OperationToken` mechanism ([ARCHITECTURE.md §15.4](ARCHITECTURE.md#154-asynchrony-and-cancellation)).
+- Issue 2448 (Swift 6 and `Sendable` for traits and callbacks) is open. A thin hand-written Swift layer wraps the generated code ([§4.3](#43-language-and-concurrency)).
+- From 0.33.0, the binding module name is the library name by default. Xcode 27 rejects two Clang modules with the same name. The packaging check verifies that the module name is unique.
+
+## 3. Android
+
+### 3.1. Platform levels
+
+| Setting | Value | Reason |
+| --- | --- | --- |
+| `minSdk` | 37 | Hardware ML-DSA in Android Keystore starts with Android 17 ([ARCHITECTURE.md §14.1](ARCHITECTURE.md#141-hardware-ml-dsa)) |
+| `targetSdk` | 37 | |
+| `compileSdk` | 37 | AGP 9.5 supports API 37 |
+
+API 37 has these effects on the UI:
+
+- **Edge-to-edge is mandatory.** The opt-out is disabled from target SDK 36.
+- **Predictive back is on.** The system does not call `onBackPressed` and does not dispatch `KEYCODE_BACK`.
+- **Large screens.** On displays of `sw600dp` or more, the system ignores orientation, resizability, and aspect-ratio restrictions. The opt-out `PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY` is removed. Each screen MUST work in each window size.
+
+### 3.2. Build
+
+| Component | Version |
+| --- | --- |
+| Gradle | 9.9.3 |
+| Android Gradle Plugin | 9.5.3 |
+| JDK that runs Gradle | 21 (the change that adds the build system pins the exact release) |
+| Android NDK | r30 LTS (`30.0.16248370`) |
+
+- Gradle uses the Kotlin DSL, one version catalog (`gradle/libs.versions.toml`), and convention plugins in an included build `build-logic`.
+- AGP 9 has built-in Kotlin support. The build does not apply `org.jetbrains.kotlin.android`.
+- The default NDK of AGP 9.5 is 28.2. The build sets `ndkVersion` explicitly to the LTS release.
+- A Gradle task calls `cargo ndk` and puts the `.so` files into `jniLibs`. The release build verifies the 16 KB alignment of each `.so` file, including the files of JNA ([ARCHITECTURE.md §14.11](ARCHITECTURE.md#1411-delivery-and-compatibility)).
+- R8 runs in full mode. The keep rules cover the UniFFI bindings and JNA.
+
+### 3.3. Language and concurrency
+
+| Library | Coordinates | Version |
+| --- | --- | --- |
+| Kotlin (K2) and the Compose compiler plugin | `org.jetbrains.kotlin.plugin.compose` | 2.4.21 |
+| KSP | `com.google.devtools.ksp` | 2.3.14 |
+| Coroutines | `org.jetbrains.kotlinx:kotlinx-coroutines-android` | 1.11.0 |
+| Serialization | `org.jetbrains.kotlinx:kotlinx-serialization-core` | 1.13.0 |
+| Immutable collections | `org.jetbrains.kotlinx:kotlinx-collections-immutable` | 0.5.2 |
+| JNA | `net.java.dev.jna:jna@aar` | 5.19.1 |
+
+- The UI uses unidirectional data flow. A `ViewModel` calls the Rust API, holds a `StateFlow<UiState>`, and gets user events as method calls. `UiState` contains the immutable models from Rust ([ARCHITECTURE.md §15.5](ARCHITECTURE.md#155-ui-model)).
+- Compose collects state with `collectAsStateWithLifecycle`. Lists in `UiState` use the immutable collections, so Compose can skip stable parameters.
+- The UniFFI `suspend` functions run on a dispatcher that the `:core:ffi` module owns. No code holds a Rust lock while the biometric prompt is open ([ARCHITECTURE.md §15.4](ARCHITECTURE.md#154-asynchrony-and-cancellation)).
+- Kotlin serialization is used only for the navigation keys ([§3.5](#35-navigation)).
+
+### 3.4. UI and design
+
+| Library | Coordinates | Version |
+| --- | --- | --- |
+| Compose BOM | `androidx.compose:compose-bom` | 2026.11.01 (UI 1.13.0) |
+| Material 3 | `androidx.compose.material3:material3` | 1.5.0 (from the BOM) |
+| Material 3 Adaptive | `androidx.compose.material3.adaptive:adaptive`, `adaptive-layout`, `adaptive-navigation3` | 1.3.0 |
+| Activity | `androidx.activity:activity-compose` | 1.13.0 |
+| Lifecycle | `androidx.lifecycle:lifecycle-runtime-compose`, `lifecycle-viewmodel-compose` | 2.11.1 |
+| Core | `androidx.core:core-ktx` | 1.19.1 |
+| Splash screen | `androidx.core:core-splashscreen` | 1.2.0 |
+| Baseline profiles | Plugin `androidx.baselineprofile`; `androidx.profileinstaller:profileinstaller` | 1.5.0; 1.4.1 |
+
+Design rules:
+
+- The UI follows Material 3. Material 3 1.5.0 has the stable Expressive components: split button, button group, toggle buttons, the FAB menu, the flexible app bars, and the Expressive menus. Experimental components, such as the loading indicator and `MaterialShapes`, are not used.
+- The theme uses `MaterialTheme`. Dynamic color sets the base color scheme.
+- The trust status colors are fixed extended color roles. They do not change with the wallpaper. Each status also has a text label and an icon, so color is never the only signal ([ARCHITECTURE.md §16.5](ARCHITECTURE.md#165-clear-results), [§16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)).
+- Icons are Material Symbols, added as vector drawables. The `material-icons-core` and `material-icons-extended` artifacts are not maintained and are not used.
+- Text fields use the `TextFieldState` overloads.
+- Adaptive layouts use the window size classes of Material 3 Adaptive. The navigation suite changes between a navigation bar and a navigation rail. List and detail screens use the list-detail scene ([§3.5](#35-navigation)).
+
+### 3.5. Navigation
+
+| Library | Coordinates | Version |
+| --- | --- | --- |
+| Navigation 3 | `androidx.navigation3:navigation3-runtime`, `navigation3-ui` | 1.2.2 |
+| ViewModel scope of an entry | `androidx.lifecycle:lifecycle-viewmodel-navigation3` | 2.11.1 |
+| List-detail and supporting-pane scenes | `androidx.compose.material3.adaptive:adaptive-navigation3` | 1.3.0 |
+
+- The application owns the back stack as state: `rememberNavBackStack` with `NavKey` types. `NavDisplay` shows it.
+- Each `NavDisplay` uses `rememberSaveableStateHolderNavEntryDecorator()` and `rememberViewModelStoreNavEntryDecorator()`. Each entry gets its own `ViewModel` scope.
+- Each `NavKey` is a `@Serializable` type, because `rememberNavBackStack` saves the back stack.
+- **A navigation key MUST contain only opaque identifiers**, for example a contact ID or an `OperationId`. The saved state can go to disk when the system stops the process. Intent terms, names, amounts, and other request data MUST NOT be in a key. The entry gets this data from Rust.
+- After the process restarts, Rust decides if a restored entry is still valid. If the vault is locked or the operation is not current, the application shows the lock screen or the root screen. It does not show a restored review screen ([ARCHITECTURE.md §15.4](ARCHITECTURE.md#154-asynchrony-and-cancellation)).
+- A deep link or a file open creates a back stack with the inspection entry only. It does not skip the review, the freshness policy, or the key authorization ([ARCHITECTURE.md §16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)).
+
+### 3.6. Dependency injection
+
+| Library | Coordinates | Version |
+| --- | --- | --- |
+| Hilt | `com.google.dagger:hilt-android`, `hilt-compiler` | 2.60.1 |
+| Hilt ViewModel for Compose | `androidx.hilt:hilt-lifecycle-viewmodel-compose` | 1.4.0 |
+
+- The annotation processors run with KSP. The build has no kapt, because KSP cannot see the types that kapt generates.
+- `hiltViewModel()` comes from `hilt-lifecycle-viewmodel-compose`. `hilt-navigation-compose` is for Navigation 2 and is not used.
+- A `ViewModel` that needs its navigation key uses assisted injection: `@HiltViewModel(assistedFactory = …)`, an `@AssistedInject` constructor with an `@Assisted` key, and `hiltViewModel<VM, VM.Factory>(creationCallback = { it.create(key) })` in the entry.
+- Hilt modules in `:core:platform` provide the native providers of [ARCHITECTURE.md §15.2](ARCHITECTURE.md#152-native-interfaces). A provider that cannot work on the device is not replaced by a weaker one. It reports the unsupported capability.
+
+### 3.7. Module structure
+
+The Android project is in `apps/android/` ([ARCHITECTURE.md §4.5](ARCHITECTURE.md#45-native-projects-and-build)).
+
+| Module | Content |
+| --- | --- |
+| `:app` | `Application`, the single `Activity`, the top-level `NavDisplay`, the Hilt entry point |
+| `:core:ffi` | The generated UniFFI bindings, the `.so` files, the dispatcher, the mapping of typed errors |
+| `:core:platform` | Keystore, biometric prompt, Protected Confirmation, lifecycle, clock, Bluetooth LE, and file adapters |
+| `:core:designsystem` | Theme, status colors, typography, shared components |
+| `:feature:<name>` | One module for each feature: the screens, the `ViewModel` types, and the navigation keys |
+
+A feature module depends on `:core:*` modules only. It does not depend on another feature module.
+
+### 3.8. Platform APIs without a library
+
+| Capability | API |
+| --- | --- |
+| Biometric authorization | `android.hardware.biometrics.BiometricPrompt` with `CryptoObject` ([ARCHITECTURE.md §14.3](ARCHITECTURE.md#143-authorization-of-each-operation)) |
+| Keys | `AndroidKeyStore`, `KeyGenParameterSpec` |
+| Trusted display | `ConfirmationPrompt` ([ARCHITECTURE.md §14.4](ARCHITECTURE.md#144-protected-confirmation)) |
+| Bluetooth LE | `android.bluetooth.le` |
+| Screen protection | `FLAG_SECURE`, `setHideOverlayWindows` |
+| Files and sharing | Storage Access Framework, `Intent.ACTION_SEND` |
+| Revocation data download | `HttpsURLConnection` (Android) and `URLSession` (iOS); the native interface that does the download is an open item ([§6](#6-open-items)) |
+
+`androidx.biometric` is not used. With `minSdk` 37, the platform `BiometricPrompt` has all the necessary functions. The last stable `androidx.biometric` release is 1.1.0, and its Compose API is a release candidate only.
+
+### 3.9. Camera and QR decoding
+
+| Library | Coordinates | Version |
+| --- | --- | --- |
+| CameraX | `androidx.camera:camera-core`, `camera-camera2`, `camera-lifecycle`, `camera-compose` | 1.7.0 |
+| CameraX and ML Kit analyzer | `androidx.camera:camera-mlkit-vision` | 1.7.0 |
+| ML Kit barcode scanning, bundled model | `com.google.mlkit:barcode-scanning` | 17.3.0 |
+
+The preview uses `CameraXViewfinder` from `camera-compose`. An `ImageAnalysis` use case with `MlKitAnalyzer` gives the frames to the ML Kit barcode scanner. The scanner accepts only the QR format.
+
+**Decision of the user:** Pact uses the bundled ML Kit model. The other candidates were the Rust crates rxing 0.9.4 and rqrr 0.11.0, ZXing core 3.5.4 (Java), and zxing-cpp 3.2.0 (C++). The unbundled model and Google Code Scanner are not used, because they need Google Play Services on the device.
+
+Facts about the bundled model:
+
+- The model and the native library `libbarhopper_v3.so` are in the APK. The library is closed source. The ML Kit terms forbid reverse engineering.
+- Unless the scanner runs in an isolated process ([§6](#6-open-items)), the library runs in the application process. That process holds the open vault key and decrypted requests ([ARCHITECTURE.md §4.3](ARCHITECTURE.md#43-what-the-native-platform-owns)). The library is therefore part of the trusted code base of the Android application.
+- The last release, 17.3.0, is from 7 August 2024. Its arm64-v8a and x86_64 libraries have 16 KB aligned segments.
+- The artifact adds client libraries of Google Play Services and Firebase datatransport to the APK. The device does not need the Google Play Services application.
+- ML Kit sends device information, application information, and performance metrics to Google for diagnostics and usage analytics. The data disclosure page gives no way to disable this. The merged manifest gets the `INTERNET` and `ACCESS_NETWORK_STATE` permissions and the ML Kit initialization provider.
+- The reference documentation of `Barcode.getRawBytes()` does not state if byte-mode data comes back exactly. Public issues report lost ECI data and changed bytes for other formats.
+
+Release conditions:
+
+1. Device tests decode QR codes that contain each of the 256 byte values, at each QR version that the capsule framing uses, and compare the bytes with the cross-platform vectors. A failure blocks the release of the QR carrier on Android.
+2. The tests include dense codes shown on a phone screen, inverted codes, and an animated sequence, if the framing uses one.
+3. The Play Data safety form and the privacy text of the application state the ML Kit data collection ([ARCHITECTURE.md §16.2](ARCHITECTURE.md#162-metadata)).
+4. The 16 KB alignment check of [§3.2](#32-build) and the MTE device tests ([ARCHITECTURE.md §14.10](ARCHITECTURE.md#1410-parser-and-mte), [§17.4](ARCHITECTURE.md#174-device-tests)) include `libbarhopper_v3.so`.
+5. A crash of the scanner does not change the state of the vault. The scanner gives bytes only; it calls no Rust operation that commits a state.
+
+On Android, ML Kit gives the decoded payload bytes. On iOS, the platform gives the error-corrected codewords, and Rust decodes the segments ([§4.8](#48-camera-and-qr-decoding)). The cross-platform vectors therefore contain both forms. In both cases, the Rust core parses the payload with its limits ([CRYPTOGRAPHY.md §5](CRYPTOGRAPHY.md#5-data-format)). The QR framing of a capsule is an open decision ([ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production), "Capsule representations").
+
+### 3.10. Tests
+
+| Library | Coordinates | Version |
+| --- | --- | --- |
+| JUnit 4 | `junit:junit` | 4.13.2 |
+| AndroidX Test | `androidx.test:runner`, `androidx.test:core`; `androidx.test.ext:junit` | 1.7.0; 1.3.0 |
+| Compose UI test | `androidx.compose.ui:ui-test-junit4` | 1.13.0 (from the BOM) |
+| Robolectric | `org.robolectric:robolectric` | 4.18.1 |
+| Roborazzi | `io.github.takahirom.roborazzi:roborazzi`, `roborazzi-compose`; plugin `io.github.takahirom.roborazzi` | 1.80.0 |
+| Coroutines test | `org.jetbrains.kotlinx:kotlinx-coroutines-test` | 1.11.0 |
+| Turbine | `app.cash.turbine:turbine` | 1.2.1 |
+
+- All tests use JUnit 4. Robolectric and AndroidX Test have no stable JUnit 5 or 6 support.
+- Compose UI tests use the v2 rules in `androidx.compose.ui.test.junit4.v2`. They use `StandardTestDispatcher`.
+- Roborazzi records screenshot tests on the JVM. The screenshots cover the light and dark themes, the font scales, and the window size classes.
+- Tests use fakes of the Rust API and of the platform providers. The project does not use a mocking library.
+- Keystore, biometric, Protected Confirmation, and backup behavior need real devices ([ARCHITECTURE.md §17.4](ARCHITECTURE.md#174-device-tests)). Robolectric does not replace these tests.
+
+### 3.11. Static analysis and supply chain
+
+| Tool | Version |
+| --- | --- |
+| Android Lint | 32.5.3 (from AGP 9.5.3) |
+| ktfmt | 0.64 (Kotlin language style) |
+
+- Android Lint runs with `warningsAsErrors` and `checkDependencies`.
+- detekt is not used yet. The stable release 1.23.8 is from February 2025, and detekt 2.0 is an alpha release.
+- Gradle dependency verification checks the SHA-256 checksum and the PGP signature of each artifact ([ARCHITECTURE.md §17.6](ARCHITECTURE.md#176-supply-chain)).
+
+## 4. iOS
+
+### 4.1. Platform levels and tools
+
+| Setting | Value | Reason |
+| --- | --- | --- |
+| Deployment target | iOS 27.0 | The specification targets iOS 27 ([ARCHITECTURE.md §13](ARCHITECTURE.md#13-ios-27-native-implementation)). The one-time KEM key types start with iOS 27 ([CRYPTOGRAPHY.md §11.5](CRYPTOGRAPHY.md#115-one-time-native-keys)) |
+| Xcode | 27.2 (27B52) | Runs only on Apple silicon with macOS Tahoe 26.6 or later |
+| Swift | 6.4.3 | Swift 6 language mode |
+
+The iOS 27 SDK has these effects on the application:
+
+- The iOS 27 SDK does not launch an application without the scene-based life cycle. Pact MUST use scenes.
+- `canOpenURL:`, `FileDocument`, `ReferenceFileDocument`, and `PreviewProvider` are deprecated. Pact does not use them.
+- `@State` is a macro in Xcode 27. It does not evaluate its initializer again.
+- The Xcode 27 compiler gives a warning when the default value of an `@Entry` key is a class instance or a closure ([§4.6](#46-dependency-injection)).
+
+### 4.2. Project structure
+
+The iOS project is in `apps/ios/` ([ARCHITECTURE.md §4.5](ARCHITECTURE.md#45-native-projects-and-build)). It has one Xcode project with synchronized folders and local Swift packages:
+
+| Package or target | Content |
+| --- | --- |
+| `Pact` (application target) | `App`, the scenes, the composition root, the top-level navigation |
+| `PactCoreFFI` | A `binaryTarget` with the Rust XCFramework, the generated UniFFI Swift file, and the hand-written wrapper |
+| `PactPlatform` | Secure Enclave, Keychain, `LAContext`, lifecycle, clock, Core Bluetooth, and file adapters |
+| `PactDesign` | Colors, typography, status views, shared components |
+| `Pact<Feature>` | One package for each feature: the views and the models |
+
+The project uses no project generator such as Tuist or XcodeGen. Synchronized folders remove most merge conflicts in the project file.
+
+### 4.3. Language and concurrency
+
+- The project uses the Swift 6 language mode with complete strict concurrency checking.
+- `SWIFT_APPROACHABLE_CONCURRENCY` is on for each target.
+- `SWIFT_DEFAULT_ACTOR_ISOLATION` is `MainActor` for the application target, the feature packages, and `PactDesign`. It is `nonisolated` for `PactCoreFFI` and `PactPlatform`, which call Rust and the system frameworks from other executors.
+- The hand-written wrapper in `PactCoreFFI` exposes `Sendable` value types and `async` functions. It hides the generated types that issue 2448 affects. It maps each UniFFI error to a typed Swift error ([ARCHITECTURE.md §15.6](ARCHITECTURE.md#156-errors-and-panic-boundaries)).
+- State uses the Observation framework: `@Observable` models and the `@State` macro. A stream from Rust becomes an `AsyncStream`. `Observations` observes model changes outside a view.
+- New code does not use Combine.
+
+### 4.4. UI and design
+
+- The UI is SwiftUI and follows the Apple Human Interface Guidelines.
+- The design uses Liquid Glass through the standard components: navigation bars, toolbars, tab bars, sheets, and the `.glass` button styles. The content layer does not use custom glass effects.
+- Icons are SF Symbols. Colors are semantic system colors plus fixed status colors in `PactDesign`. Each status also has a text label and a symbol ([ARCHITECTURE.md §16.5](ARCHITECTURE.md#165-clear-results)).
+- Text uses the system text styles, so Dynamic Type works on each screen. Each control has a VoiceOver label ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)).
+- A destructive or irreversible action uses `confirmationDialog(_:item:…)` or an alert with a "Cancel" button, as the HIG specifies.
+- UIKit is used only where SwiftUI has no API: the camera preview layer and the `sceneCaptureState` trait ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)).
+
+### 4.5. Navigation
+
+- Each flow has a `NavigationStack` with a typed path: an array of `Route` values. `Route` is a `Hashable` enum.
+- An `@Observable` router owns the path of each flow. A view changes the path only through the router.
+- On iPad and in large windows, the root is a `NavigationSplitView`.
+- Sheets and dialogs use the item-based modifiers: `sheet(item:)`, `confirmationDialog(_:item:…)`, and `alert(error:…)`.
+- **A route MUST contain only opaque identifiers**, as on Android ([§3.5](#35-navigation)). Pact does not store a path in `@SceneStorage`. After a relaunch, the application starts at the lock screen or at the root screen.
+
+### 4.6. Dependency injection
+
+Pact uses no DI library. The composition root in the application target creates each service once and passes it down:
+
+- An initializer of a model receives its services as parameters.
+- An `@Observable` model goes into the view hierarchy with `.environment(_:)`. A view reads it with `@Environment(ModelType.self)`.
+- A service that has a protocol type goes into the environment through an `@Entry` key. The default value of the key is a value type that fails closed: each call returns the "unsupported capability" error. It is not a class instance, so the Xcode 27 warning does not apply. A missing injection then rejects the operation and does not use a weaker service ([AGENTS.md](../AGENTS.md#invariants), invariant 3).
+- Tests and previews create their own composition root with fakes.
+
+### 4.7. Platform frameworks
+
+| Capability | Framework |
+| --- | --- |
+| Hardware keys | CryptoKit `SecureEnclave` and Security (`SecAccessControl`, Keychain) ([ARCHITECTURE.md §13.2](ARCHITECTURE.md#132-secure-enclave-provider), [§13.3](ARCHITECTURE.md#133-keychain-and-biometrics)) |
+| Biometric authorization | LocalAuthentication `LAContext`. The SwiftUI `LocalAuthenticationView` is macOS only |
+| Bluetooth LE | Core Bluetooth |
+| Files and sharing | `UniformTypeIdentifiers`, `fileImporter`, `ShareLink` |
+| Screen capture state | `UITraitCollection.sceneCaptureState` |
+| Attestation | DeviceCheck `DCAppAttestService` ([ARCHITECTURE.md §13.7](ARCHITECTURE.md#137-app-attest)) |
+| Logging | `os.Logger` with private interpolation; release builds log no request data |
+
+### 4.8. Camera and QR decoding
+
+- The scanner uses AVFoundation: an `AVCaptureSession` with an `AVCaptureMetadataOutput` for the `.qr` type. VisionKit `DataScannerViewController` is not used, because it adds a device support check and gives no more control of the payload.
+- A capsule is binary data, so the scanner does not use `stringValue`. It reads `descriptor` as `CIQRCodeDescriptor`. If `descriptor` is nil, the scan is rejected. The scanner gives `errorCorrectedPayload` and `symbolVersion` to Rust, because the length of a character-count field depends on the symbol version.
+- Rust decodes the QR segments with its limits. The segment decoder is a new parser of untrusted input. It is fuzzed ([ARCHITECTURE.md §17.5](ARCHITECTURE.md#175-fuzzing-and-negative-tests)). Its source (own code or a crate) is an open item ([§6](#6-open-items)).
+- Apple does not document this path for byte-mode capsules. A device test MUST confirm the bytes against the cross-platform vectors before the QR carrier is released on iOS.
+
+### 4.9. Tests
+
+| Tool | Version |
+| --- | --- |
+| Swift Testing | Swift 6.4.3 toolchain |
+| XCTest and XCUITest | Xcode 27.2 |
+| swift-snapshot-testing (Point-Free) | 1.19.7 |
+
+- Unit tests use Swift Testing. The cross-platform vectors use parameterized tests.
+- UI tests use XCUITest. Accessibility tests use `XCUIVoiceOverService`.
+- Snapshot tests use swift-snapshot-testing in the test targets only. The snapshots cover the light and dark appearances, the Dynamic Type sizes, and the iPhone and iPad layouts.
+- Previews use `#Preview`, with `#Preview(arguments:)` for variants.
+- Secure Enclave, Face ID, Data Protection, and backup behavior need real devices ([ARCHITECTURE.md §17.4](ARCHITECTURE.md#174-device-tests)).
+
+### 4.10. Formatting and supply chain
+
+- Formatting uses `swift format` from the toolchain (swift-format 604.0.0). SwiftLint is not used.
+- Each Swift package dependency has an `exact:` version. `Package.resolved` is committed.
+- The application has a privacy manifest `PrivacyInfo.xcprivacy`. It declares the required-reason APIs of the application and of the Rust library.
+
+## 5. Excluded technologies
+
+| Technology | Reason |
+| --- | --- |
+| Firebase services, FCM, Play Integrity, the Google Play Services application as a requirement | Server dependency or push service ([ARCHITECTURE.md §14.6](ARCHITECTURE.md#146-play-integrity), [§16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)). The ML Kit client libraries are the one exception ([§3.9](#39-camera-and-qr-decoding)) |
+| ML Kit unbundled model, Google Code Scanner | They need the Google Play Services application on the device |
+| Analytics and crash reporting SDKs (Crashlytics, Sentry, and others) | Data collection; a crash log can contain request data ([ARCHITECTURE.md §15.6](ARCHITECTURE.md#156-errors-and-panic-boundaries)) |
+| Room, DataStore, SwiftData, Core Data | The Rust vault owns the state ([ARCHITECTURE.md §10](ARCHITECTURE.md#10-local-storage)) |
+| `androidx.security:security-crypto` | Deprecated; the Rust vault and Keystore replace it |
+| Retrofit, OkHttp, Ktor, Alamofire | Pact has no backend |
+| Navigation 2, `hilt-navigation-compose` | Replaced by Navigation 3 and `hilt-lifecycle-viewmodel-compose` |
+| kapt | KSP replaces it |
+| `androidx.biometric` | The platform `BiometricPrompt` is sufficient at API 37 |
+| `material-icons-core`, `material-icons-extended` | Not maintained |
+| The Composable Architecture, Combine for new code | Observation and plain models are sufficient |
+| CloudKit | Third-party record store and no Android path ([ARCHITECTURE.md §16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)) |
+| UIKit application life cycle without scenes | The iOS 27 SDK does not launch it |
+
+## 6. Open items
+
+| Item | What must be decided or checked |
+| --- | --- |
+| ML Kit byte fidelity | The device tests of [§3.9](#39-camera-and-qr-decoding), release condition 1; if they fail, select a different decoder |
+| ML Kit without network | Scanning with no network and with the telemetry blocked; not verified |
+| ML Kit in an isolated process | If the scanner can run in the isolated parser process of [ARCHITECTURE.md §14.10](ARCHITECTURE.md#1410-parser-and-mte); not verified |
+| iOS QR payload | The device test of [§4.8](#48-camera-and-qr-decoding); the Rust segment decoder (own code or a crate) and its fuzzing; not verified |
+| Revocation data download | Which native interface of [ARCHITECTURE.md §15.2](ARCHITECTURE.md#152-native-interfaces) downloads the revocation data of [§14.5](ARCHITECTURE.md#145-verification-of-hardware-attestation) |
+| Stable status of two Compose APIs | That the Compose UI test v2 rules and the Material 3 `TextFieldState` overloads are not experimental in the selected versions ([§1](#1-rules-for-dependencies), rule 1) |
+| QR generation | Generation of the module matrix in Rust or on each platform; tied to "Capsule representations" in [ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production) |
+| Bluetooth LE profile | The platform APIs are selected. The profile is open in [ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production), "Local channel" |
+| JVM bytecode target | 17 or 21; selected and recorded in the change that adds the build system |
+| JNA native libraries | An ELF check of the 16 KB alignment of the `.so` files in JNA 5.19.1 |
+| UniFFI Swift 6 | Remove the wrapper workarounds when issue 2448 is closed |
+| Privacy manifest of the Rust library | The required-reason APIs that the Rust library calls |
+| Material 3 Expressive theme | Use `MaterialExpressiveTheme` when it is stable |
+| detekt | Add detekt 2.x when it has a stable release |
+
+## 7. Sources
+
+### 7.1. Android
+
+- [AGP 9.5.0 release notes](https://developer.android.com/build/releases/agp-9-5-0-release-notes) and [AGP 9.0.0 release notes (built-in Kotlin)](https://developer.android.com/build/releases/agp-9-0-0-release-notes).
+- [Gradle releases](https://gradle.org/releases/) and [Gradle dependency verification](https://docs.gradle.org/current/userguide/dependency_verification.html).
+- [NDK downloads](https://developer.android.com/ndk/downloads) and [16 KB page sizes](https://developer.android.com/guide/practices/page-sizes).
+- [Kotlin releases](https://github.com/JetBrains/kotlin/releases) and [KSP releases](https://github.com/google/ksp/releases).
+- [Compose BOM mapping](https://developer.android.com/develop/ui/compose/bom/bom-mapping), [Material 3 releases](https://developer.android.com/jetpack/androidx/releases/compose-material3), and [Material 3 Adaptive releases](https://developer.android.com/jetpack/androidx/releases/compose-material3-adaptive).
+- [Material icons in Compose](https://developer.android.com/develop/ui/compose/graphics/images/material).
+- [Navigation 3 releases](https://developer.android.com/jetpack/androidx/releases/navigation3), [Lifecycle releases](https://developer.android.com/jetpack/androidx/releases/lifecycle), and [Navigation 3 recipe: passing arguments](https://developer.android.com/guide/navigation/navigation-3/recipes/passingarguments).
+- [Dagger releases](https://github.com/google/dagger/releases), [Dagger KSP guide](https://dagger.dev/dev-guide/ksp), and [AndroidX Hilt releases](https://developer.android.com/jetpack/androidx/releases/hilt).
+- [CameraX releases](https://developer.android.com/jetpack/androidx/releases/camera) and [Biometric releases](https://developer.android.com/jetpack/androidx/releases/biometric).
+- [ML Kit barcode scanning on Android](https://developers.google.com/ml-kit/vision/barcode-scanning/android), [ML Kit release notes](https://developers.google.com/ml-kit/release-notes), [ML Kit data disclosure](https://developers.google.com/ml-kit/android-data-disclosure), [ML Kit terms](https://developers.google.com/ml-kit/terms), and [`Barcode` reference](https://developers.google.com/android/reference/com/google/mlkit/vision/barcode/common/Barcode).
+- [Google Code Scanner](https://developers.google.com/ml-kit/code-scanner).
+- [Compose screenshot testing status](https://developer.android.com/studio/preview/compose-screenshot-testing).
+- [Android 17 behavior changes](https://developer.android.com/about/versions/17/behavior-changes-17) and [Android 16 behavior changes](https://developer.android.com/about/versions/16/behavior-changes-16).
+- [JNA changes](https://github.com/java-native-access/jna/blob/master/CHANGES.md).
+
+### 7.2. Apple
+
+- [Xcode 27.2 release notes](https://developer.apple.com/documentation/Xcode-Release-Notes/xcode-27_2-release-notes) and [Xcode 27 release notes](https://developer.apple.com/documentation/Xcode-Release-Notes/xcode-27-release-notes).
+- [iOS and iPadOS 27 release notes](https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27-release-notes).
+- [Swift 6.4 released](https://swift.org/blog/swift-6.4-released/) and [Swift releases](https://github.com/swiftlang/swift/releases).
+- [Build settings reference](https://developer.apple.com/documentation/xcode/build-settings-reference).
+- [SwiftUI updates](https://developer.apple.com/documentation/updates/swiftui) and [Observations](https://developer.apple.com/documentation/observation/observations).
+- Human Interface Guidelines: [materials](https://developer.apple.com/design/human-interface-guidelines/materials), [navigation and search](https://developer.apple.com/design/human-interface-guidelines/navigation-and-search), [alerts](https://developer.apple.com/design/human-interface-guidelines/alerts), [privacy](https://developer.apple.com/design/human-interface-guidelines/privacy), [accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility).
+- [AVMetadataObject.ObjectType.qr](https://developer.apple.com/documentation/avfoundation/avmetadataobject/objecttype/qr) and [CIQRCodeDescriptor](https://developer.apple.com/documentation/coreimage/ciqrcodedescriptor).
+- [LocalAuthenticationView](https://developer.apple.com/documentation/localauthentication/localauthenticationview) and [sceneCaptureState](https://developer.apple.com/documentation/uikit/uitraitcollection/scenecapturestate).
+- [Privacy manifest files](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files).
+- [swift-snapshot-testing releases](https://github.com/pointfreeco/swift-snapshot-testing/releases) and [swift-format](https://github.com/swiftlang/swift-format).
+
+### 7.3. Rust and the boundary
+
+- [Rust stable channel](https://static.rust-lang.org/dist/channel-rust-stable.toml).
+- [UniFFI changelog at v0.33.0](https://github.com/mozilla/uniffi-rs/blob/v0.33.0/CHANGELOG.md), [UniFFI Swift 6 issue 2448](https://github.com/mozilla/uniffi-rs/issues/2448), and [UniFFI Gradle integration](https://mozilla.github.io/uniffi-rs/latest/kotlin/gradle.html).
+- [cargo-ndk](https://crates.io/crates/cargo-ndk).

@@ -304,6 +304,8 @@ tools/
 
 iOS receives the Rust library and the generated bindings in a verifiable XCFramework / Swift Package. Android receives the native libraries for the necessary ABIs and the Kotlin bindings in an AAR. Simulator builds and hardware builds are separate. Debug keys and test cryptographic profiles are not included in production.
 
+[PLATFORM-STACK.md](PLATFORM-STACK.md) selects the frameworks, libraries, tools, and versions of the two applications: the build systems, the UI frameworks, navigation, dependency injection, tests, and the module structure.
+
 ## 5. Identity and trust model
 
 ### 5.1. Person, device, and key are different entities
@@ -1417,6 +1419,8 @@ During a shutdown with a list of approved services, the carriers that still work
 
 A radio observer near the devices can detect a Bluetooth LE transfer.
 
+On Android, the QR scanner is the bundled Google ML Kit barcode scanner. ML Kit sends device information, application information, and performance metrics to Google for diagnostics and usage analytics. No documented setting disables this. The connection also discloses the network address of the device. The disclosed data does not include the decoded content. The data shows Google that the application uses the scanner. The application states this collection in its privacy text ([PLATFORM-STACK.md §3.9](PLATFORM-STACK.md#39-camera-and-qr-decoding)).
+
 The forwarding of a trust event has its own disclosure. The event carries the bundle hash of the revoking identity to each party that receives it, and the carrier sees that the forwarder sends Pact data to that party. An open trust event is not encrypted: each party that sees it can read the device references and the permissions in it. The request for certificate revocation data ([§14.5](#145-verification-of-hardware-attestation)) goes to an endpoint of the platform vendor and discloses the network address of the device.
 
 Random separate routing identifiers for relationships and padding to selected size classes decrease some of the leaks. They do not give full anonymity. Reuse of public keys in different relationships can also let the parties that see these keys correlate them.
@@ -1674,6 +1678,8 @@ This table does not mean that there is no architecture. It separates the invaria
 | ADR-015 | Capsules independent of the carrier | The same bytes go through a QR image, Bluetooth LE, a file, or a third-party app |
 | ADR-016 | Trust head in each signed message | Honest devices and forwarded events show a contact that a newer trust state exists, without a server |
 | ADR-017 | Two freshness profiles | Without push, a response can take hours; the weaker guarantee is explicit |
+| ADR-018 | SwiftUI with the HIG; Jetpack Compose with Material 3, Navigation 3, and Hilt | Native design on each platform; stable current libraries; minimum OS levels that make most compatibility libraries unnecessary ([PLATFORM-STACK.md](PLATFORM-STACK.md)) |
+| ADR-019 | Bundled ML Kit as the Android QR scanner | Decision of the user over Rust, Java, and C++ decoders; the disclosure of its data collection and the device tests of its byte fidelity are release conditions ([PLATFORM-STACK.md §3.9](PLATFORM-STACK.md#39-camera-and-qr-decoding)) |
 
 ## 21. Glossary
 

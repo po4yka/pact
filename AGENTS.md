@@ -8,6 +8,7 @@ Pact verifies trusted contacts and confirms specific intents with signed, end-to
 
 - `docs/CRYPTOGRAPHY.md` — read before you write code that hashes, signs, encrypts, derives keys, or encodes wire bytes.
 - `docs/ARCHITECTURE.md` — read before you change components, the trust model, protocol flows, the state machine, storage, the FFI boundary, platform code, or the carriers.
+- `docs/PLATFORM-STACK.md` — read before you add a dependency, a build tool, or a framework to the iOS or Android application, or change the module structure.
 
 The constructions in these documents are candidates, not a frozen wire format. When the code and the specification disagree, or the specification is silent, stop and ask the user. A change of behavior updates the specification in the same change.
 
