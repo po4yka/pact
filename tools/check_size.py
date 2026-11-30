@@ -1,198 +1,268 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""Check the length of each Rust, Kotlin, and Swift source file.
+"""File length check of docs/STATIC-ANALYSIS.md §8.2 and §8.3.
 
-docs/STATIC-ANALYSIS.md §8.2 defines the check:
+The script counts the code lines of each Rust, Kotlin, and Swift file and
+fails when a file has more code lines than its limit.
 
-- A file has at most 400 code lines, or 600 in a test file.
-- A code line is a line that is not blank and not only a comment.
-- A marker comment in the first ten lines permits a larger limit:
-  ``// check-size: <limit> -- <reason>``. The marker fails when the file is
-  within the normal limit, so it does not stay after the file becomes short.
-- Generated code and build directories are excluded.
+- Limit: 400 code lines; 600 in a test file (§8.1).
+- Files: the arguments, or each `.rs`, `.kt`, and `.swift` file that git
+  tracks when there are no arguments. Paths are relative to the root of the
+  repository. Other suffixes and generated code are skipped.
+- Counting (§8.2): blank lines and lines that start with `//` are not counted.
+  A block comment is not counted only when `/*` starts a line. Nested block
+  comments are followed to the matching `*/`. A line with code and a comment
+  is a code line; so is a line with a second `/*` after a closed comment,
+  because that `/*` does not start the line. A block comment that is open at
+  the end of a file is an error. A line ends at CRLF, CR, or LF only.
+- Exception (§8.3): a marker comment in the first ten lines,
+  `// check-size: <limit> -- <reason>`. The file must be over its normal limit
+  and within the marker limit. A marker on a later line, a second marker, or a
+  marker without a reason is an error.
 
-The script reads the files that git tracks. It uses the Python standard
-library only.
-
-Usage: ``python3 tools/check_size.py [path ...]``. Without a path, it checks
-each tracked file of the repository.
+Exit status: 0 when each file passes, 1 when a file fails, 2 on a usage or
+git error. Standard library only (Python 3.9 or later).
 """
 
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 import sys
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
-from pathlib import Path, PurePosixPath
+from pathlib import PurePosixPath
 
-SOURCE_SUFFIXES = (".rs", ".kt", ".swift")
-CODE_LIMIT = 400
-TEST_LIMIT = 600
-MARKER_LINES = 10
-MARKER = re.compile(r"^\s*//\s*check-size:\s*(\d+)\s*--\s*(\S.*)$")
+SOURCE_SUFFIXES: tuple[str, ...] = (".rs", ".kt", ".swift")
+LIMIT: int = 400
+TEST_LIMIT: int = 600
+MARKER_LINES: int = 10
 
-# Generated code (§8.2): the UniFFI bindings and the build directories.
-EXCLUDED_PREFIXES = (
+# Build directories. Git normally ignores them; the check skips them also
+# when a file in them is tracked or named on the command line. Only the
+# directories before the first `src` directory are compared, so a source
+# package or module with one of these names is checked.
+BUILD_DIRS: frozenset[str] = frozenset(
+    {"build", "target", ".build", ".gradle", "DerivedData"}
+)
+
+# Generated UniFFI bindings (§8.2): the Kotlin bindings in `:core:ffi` and the
+# generated Swift target of `PactCoreFFI`.
+GENERATED_PREFIXES: tuple[str, ...] = (
     "apps/android/core/ffi/src/main/kotlin/dev/po4yka/pact/core/ffi/generated/",
     "apps/ios/Packages/PactCoreFFI/Sources/PactCoreBindings/",
 )
-# Build output directories. `build` and `target` are build outputs only outside
-# a source directory, so a module named `build` under `src/` is still checked.
-TOOL_DIRECTORIES = frozenset({".build", ".gradle", "DerivedData"})
-OUTPUT_DIRECTORIES = frozenset({"build", "target"})
+
+LINE_BREAK = re.compile(r"\r\n|\r|\n")
+MARKER_START = re.compile(r"^\s*//\s*check-size:")
+MARKER = re.compile(r"^\s*//\s*check-size:\s*(\d+)\s+--\s+(\S.*?)\s*$")
 
 
-class CountError(Exception):
-    """The script cannot count the lines of a file."""
+class CheckError(Exception):
+    """A file that the script cannot check. The check fails closed."""
 
 
 @dataclass(frozen=True)
-class Finding:
-    """One defect of one file."""
+class Marker:
+    limit: int
+    reason: str
 
-    path: str
-    message: str
 
-    def __str__(self) -> str:
-        return f"{self.path}: {self.message}"
+def _skip_block_comment(line: str, start: int, depth: int) -> tuple[int, int]:
+    """Follow a block comment from `start`. Return (depth, index after it).
+
+    The depth is the count of open `/*`. The index is meaningful only when the
+    depth comes back to 0.
+    """
+    i = start
+    while i < len(line):
+        pair = line[i : i + 2]
+        if pair == "/*":
+            depth += 1
+            i += 2
+        elif pair == "*/":
+            depth -= 1
+            i += 2
+            if depth == 0:
+                return 0, i
+        else:
+            i += 1
+    return depth, i
+
+
+def split_lines(text: str) -> list[str]:
+    """Split at CRLF, CR, or LF, like the Swift and Kotlin compilers.
+
+    `str.splitlines` also splits at characters such as U+2028 that can be in a
+    string literal.
+    """
+    lines = LINE_BREAK.split(text)
+    if lines and lines[-1] == "":
+        lines.pop()
+    return lines
 
 
 def count_code_lines(text: str) -> int:
-    """Return the number of code lines in ``text``.
-
-    A line that starts with ``//`` after leading whitespace is a comment. A
-    block comment counts only when ``/*`` starts a line after leading
-    whitespace. Nested block comments are followed to the matching ``*/``. A
-    line that has code and a comment is a code line.
-    """
-    depth = 0
+    """Count the code lines of a source text with the rules of §8.2."""
     count = 0
-    for line in text.splitlines():
-        stripped = line.strip()
-        if depth == 0:
-            if not stripped or stripped.startswith("//"):
+    depth = 0
+    for line in split_lines(text):
+        if depth > 0:
+            depth, end = _skip_block_comment(line, 0, depth)
+            if depth > 0:
+                continue
+            rest = line[end:].strip()
+        else:
+            stripped = line.lstrip()
+            if stripped == "" or stripped.startswith("//"):
                 continue
             if not stripped.startswith("/*"):
                 count += 1
                 continue
-            depth, rest = _scan_block(stripped, 0)
-            if depth == 0 and rest.strip() and not rest.strip().startswith("//"):
-                count += 1
-            continue
-        depth, rest = _scan_block(stripped, depth)
-        if depth == 0 and rest.strip() and not rest.strip().startswith("//"):
+            depth, end = _skip_block_comment(stripped, 0, 0)
+            if depth > 0:
+                continue
+            rest = stripped[end:].strip()
+        if rest != "" and not rest.startswith("//"):
             count += 1
-    if depth != 0:
-        raise CountError("a block comment is not closed at the end of the file")
+    if depth > 0:
+        raise CheckError("block comment is not closed at the end of the file")
     return count
 
 
-def _scan_block(text: str, depth: int) -> tuple[int, str]:
-    """Follow block comment delimiters in ``text``.
-
-    Return the depth at the end of the comment part and the text after the
-    comment that closes at depth zero.
-    """
-    index = 0
-    while index < len(text):
-        pair = text[index : index + 2]
-        if pair == "/*":
-            depth += 1
-            index += 2
-        elif pair == "*/" and depth > 0:
-            depth -= 1
-            index += 2
-            if depth == 0:
-                return 0, text[index:]
-        else:
-            index += 1
-    return depth, ""
+def find_marker(text: str) -> Marker | None:
+    """Return the size marker of §8.3, or None. Raise CheckError on a bad marker."""
+    marker: Marker | None = None
+    for number, line in enumerate(split_lines(text), start=1):
+        if not MARKER_START.match(line):
+            continue
+        if number > MARKER_LINES:
+            raise CheckError(
+                f"line {number}: the check-size marker must be in the first "
+                f"{MARKER_LINES} lines"
+            )
+        if marker is not None:
+            raise CheckError(f"line {number}: second check-size marker")
+        match = MARKER.match(line)
+        if match is None:
+            raise CheckError(
+                f"line {number}: bad check-size marker; "
+                "the form is '// check-size: <limit> -- <reason>'"
+            )
+        marker = Marker(limit=int(match.group(1)), reason=match.group(2))
+    return marker
 
 
 def is_test_file(path: str) -> bool:
-    """Return whether ``path`` has the limit of a test file."""
-    posix = PurePosixPath(path)
-    if posix.name == "tests.rs":
+    """Return True when `path` has the test limit (§8.2). The match has case."""
+    parts = PurePosixPath(path).parts
+    if parts and parts[-1] == "tests.rs":
         return True
-    parts = posix.parts[:-1]
-    for index, part in enumerate(parts):
-        if part in ("tests", "Tests") or part.endswith("Tests"):
+    directories = parts[:-1]
+    for index, name in enumerate(directories):
+        if name == "tests" or name.endswith("Tests"):
             return True
-        if part == "androidTest" and index > 0 and parts[index - 1] == "src":
-            return True
-        if part.startswith("test") and index > 0 and parts[index - 1] == "src":
+        under_src = index > 0 and directories[index - 1] == "src"
+        if under_src and (name.startswith("test") or name == "androidTest"):
             return True
     return False
 
 
 def is_excluded(path: str) -> bool:
-    """Return whether ``path`` is generated code or a build output."""
-    if any(path.startswith(prefix) for prefix in EXCLUDED_PREFIXES):
+    """Return True for generated code and build directories (§8.2)."""
+    directories = PurePosixPath(path).parts[:-1]
+    if "src" in directories:
+        directories = directories[: directories.index("src")]
+    if any(name in BUILD_DIRS for name in directories):
         return True
-    parts = PurePosixPath(path).parts[:-1]
-    for index, part in enumerate(parts):
-        if part in TOOL_DIRECTORIES:
-            return True
-        if part in OUTPUT_DIRECTORIES and "src" not in parts[:index]:
-            return True
-    return False
+    return any(
+        path == prefix or path.startswith(prefix.rstrip("/") + "/")
+        for prefix in GENERATED_PREFIXES
+    )
 
 
-def check_text(path: str, text: str) -> list[Finding]:
-    """Return the defects of one file with the content ``text``."""
+def check_text(path: str, text: str) -> list[str]:
+    """Return the failures of one file. An empty list means the file passes."""
     try:
-        count = count_code_lines(text)
-    except CountError as error:
-        return [Finding(path, str(error))]
-    normal = TEST_LIMIT if is_test_file(path) else CODE_LIMIT
-    limit = normal
-    for line in text.splitlines()[:MARKER_LINES]:
-        match = MARKER.match(line)
-        if match:
-            limit = int(match.group(1))
-            if count <= normal:
-                return [
-                    Finding(
-                        path,
-                        f"has a check-size marker, but its {count} code lines are within "
-                        f"the normal limit of {normal}: remove the marker",
-                    )
-                ]
-            break
-    if count > limit:
-        return [Finding(path, f"has {count} code lines; the limit is {limit}")]
+        marker = find_marker(text)
+        lines = count_code_lines(text)
+    except CheckError as error:
+        return [f"{path}: {error}"]
+    normal = TEST_LIMIT if is_test_file(path) else LIMIT
+    if marker is None:
+        if lines > normal:
+            return [f"{path}: {lines} code lines; the limit is {normal}"]
+        return []
+    if lines <= normal:
+        return [
+            (
+                f"{path}: {lines} code lines are within the normal limit of "
+                f"{normal}; remove the check-size marker"
+            )
+        ]
+    if lines > marker.limit:
+        return [
+            (
+                f"{path}: {lines} code lines; the check-size marker permits "
+                f"{marker.limit}"
+            )
+        ]
     return []
 
 
-def tracked_files(root: Path) -> list[str]:
-    """Return the source files that git tracks under ``root``."""
-    output = subprocess.run(
-        ["git", "ls-files", "-z", "--", *[f"*{suffix}" for suffix in SOURCE_SUFFIXES]],
-        cwd=root,
-        check=True,
-        capture_output=True,
-    ).stdout
-    return sorted(name for name in output.decode("utf-8").split("\0") if name)
+def normalize(path: str) -> str:
+    if os.path.isabs(path):
+        path = os.path.relpath(path)
+    return PurePosixPath(path.replace(os.sep, "/")).as_posix()
 
 
-def main(arguments: list[str]) -> int:
-    """Check the files of ``arguments``, or each tracked file."""
-    root = Path(__file__).resolve().parent.parent
-    paths = arguments or tracked_files(root)
-    findings: list[Finding] = []
-    checked = 0
+def tracked_files() -> list[str]:
+    patterns = [f"*{suffix}" for suffix in SOURCE_SUFFIXES]
+    try:
+        result = subprocess.run(
+            ["git", "ls-files", "-z", "--", *patterns],
+            check=True,
+            capture_output=True,
+        )
+    except (OSError, subprocess.CalledProcessError) as error:
+        raise CheckError(f"git ls-files failed: {error}") from error
+    return [name for name in result.stdout.decode("utf-8").split("\0") if name]
+
+
+def select(paths: Iterable[str]) -> list[str]:
+    selected = []
     for path in paths:
-        if not path.endswith(SOURCE_SUFFIXES) or is_excluded(path):
+        path = normalize(path)
+        if path.endswith(SOURCE_SUFFIXES) and not is_excluded(path):
+            selected.append(path)
+    return selected
+
+
+def main(argv: Sequence[str]) -> int:
+    try:
+        paths = select(argv if argv else tracked_files())
+    except CheckError as error:
+        print(f"check_size: {error}", file=sys.stderr)
+        return 2
+    failures: list[str] = []
+    for path in paths:
+        try:
+            with open(path, encoding="utf-8") as handle:
+                text = handle.read()
+        except (OSError, UnicodeDecodeError) as error:
+            failures.append(f"{path}: cannot read: {error}")
             continue
-        checked += 1
-        text = (root / path).read_text(encoding="utf-8")
-        findings.extend(check_text(path, text))
-    for finding in findings:
-        print(finding, file=sys.stderr)
-    if findings:
+        failures.extend(check_text(path, text))
+    for failure in failures:
+        print(failure, file=sys.stderr)
+    if failures:
+        print(
+            f"check_size: {len(failures)} of {len(paths)} files fail "
+            "(docs/STATIC-ANALYSIS.md §8)",
+            file=sys.stderr,
+        )
         return 1
-    print(f"check_size: {checked} files are within the limits.")
     return 0
 
 

@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
 # Pact: review of the technologies and the premise
 
 - **Date:** 30 November 2026

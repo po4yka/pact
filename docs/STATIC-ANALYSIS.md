@@ -1,8 +1,8 @@
 # Pact: Static Analysis
 
-- **Document version:** 0.1
+- **Document version:** 0.2
 - **Date:** 30 November 2026
-- **Status:** selected checks. The Rust workspace and the two application skeletons use the checks of §3.1 to §3.4, §4.1 to §4.4, §4.6, §5.1 to §5.4, and the limits of §8 that rustc, Clippy, SwiftLint, and `tools/check_size.py` check. These parts are not added yet: the CI jobs and the SARIF upload, the supply-chain and repository tools, `swiftlint analyze`, the sanitizers, Miri, fuzzing, and detekt with the Kotlin limits of §8. The ktfmt plugin runs only on request (§4.4)
+- **Status:** selected checks. The Rust workspace and the two application skeletons use the checks of §3.1 to §3.4, §4.1 to §4.4, §4.6, §5.1 to §5.4, and the limits of §8 that rustc, Clippy, SwiftLint, and `tools/check_size.py` check. The `repo` job of §7.2 runs in CI. These parts are not added yet: the other CI jobs and the SARIF upload, the Rust supply-chain tools, `swiftlint analyze`, the sanitizers, Miri, fuzzing, and detekt with the Kotlin limits of §8. The ktfmt plugin runs only on request (§4.4)
 - **Scope:** the Rust core, the Android application, the iOS application, and the repository
 
 This document selects the formatters, linters, static analyzers, and supply-chain checks, and the CI jobs that run them. [PLATFORM-STACK.md](PLATFORM-STACK.md) selects the frameworks and the build tools of the two applications. [ARCHITECTURE.md §17](ARCHITECTURE.md#17-security-verification-and-release-conditions) defines the verification levels and the release conditions. Tests, fuzzing, and device tests are in those documents. This document refers to them only where a CI job runs them.
@@ -283,19 +283,23 @@ The tools in this section run on GitHub and on the computers of contributors. Th
 
 ### 6.1. Licenses
 
-- `reuse lint` (REUSE tool 6.x, through `fsfe/reuse-action` 6.0.0) checks that each file has license and copyright information.
+- `reuse lint` (REUSE tool 6.3.0) checks that each file has license and copyright information. CI runs the `fsfe/reuse` container image by its digest, because the image of `fsfe/reuse-action` 6.0.0 has only the major version 6 tag. Dependabot does not update this digest, so a REUSE update changes it by hand.
 - The change that adds the check also adds `LICENSES/MPL-2.0.txt` and `REUSE.toml`. `LICENSE` stays for the repository host.
-- `REUSE.toml` gives the information for files that cannot carry a comment: `Cargo.lock`, `Package.resolved`, the JSON test vectors, images, and screenshot references. It also gives the copyright text for all files, so a source file needs only the `SPDX-License-Identifier` line of [AGENTS.md](../AGENTS.md#conventions). The copyright text is an open item ([§10](#10-open-items)).
+- `REUSE.toml` gives the license for files that cannot carry a comment: the JSON files, `Cargo.lock`, `Package.resolved`, the JSON test vectors, images, and screenshot references. It also gives the copyright text for all files, so a source file needs only the `SPDX-License-Identifier` line of [AGENTS.md](../AGENTS.md#conventions). A file that can carry a comment and has no such line fails `reuse lint`. A Markdown file has the line in an HTML comment. The copyright text is `2026 The Pact contributors`.
+- `AGENTS.md`, `README.md`, and this document quote the `SPDX-License-Identifier` line as an example. REUSE cannot parse the quote as a license expression. For these three files, `REUSE.toml` overrides the information in the file text.
 
 ### 6.2. Spelling and links
 
 - `typos` 1.52.2 checks each text file. `_typos.toml` excludes the test vectors and the hexadecimal strings, and it lists the cryptographic terms.
-- lychee 0.24.2 checks the relative links and the section anchors of the Markdown documents ([AGENTS.md](../AGENTS.md#verification)). The blocking job is offline. A scheduled job checks the external links and is not blocking. That `--offline` and `--include-fragments` operate together is not verified ([§10](#10-open-items)).
+- lychee 0.24.2 checks the relative links and the section anchors of the Markdown documents ([AGENTS.md](../AGENTS.md#verification)). The blocking job is offline. A scheduled job checks the external links and is not blocking.
+- lychee 0.24.2 with `--offline` and `--include-fragments` checks the anchors of local Markdown files: a test on 30 November 2026 found a missing anchor, a missing file, and a missing anchor in the same file. No separate check script is necessary. lychee compares an anchor without case.
 
 ### 6.3. Workflows
 
 - `actionlint` 1.7.12 checks the syntax and the expressions of the GitHub Actions workflows.
 - `zizmor` 1.33.1 checks their security: template injection, unpinned actions, excessive permissions, dangerous triggers, and cache poisoning.
+- The `repo` job installs typos, lychee, actionlint, and zizmor from their GitHub release archives. It checks the SHA-256 digest of each archive before it uses the tool.
+- zizmor runs with `--offline`. The audits that need the GitHub API do not run.
 - Each workflow sets `permissions: {}` at the top and gives each job only the permissions that it needs. Signing credentials are not available to these jobs ([ARCHITECTURE.md §17.6](ARCHITECTURE.md#176-supply-chain)).
 
 ### 6.4. Secrets
@@ -315,13 +319,13 @@ An open CodeQL alert of high or critical severity blocks a release.
 
 ### 6.6. Dependency updates
 
-Dependabot opens pull requests for Cargo, Gradle, Swift packages, and GitHub Actions. A Dependabot pull request is a proposal. A merge is a dependency change: it needs the approval of the user, and a cryptographic dependency needs the evaluation of [CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria). Dependabot is part of GitHub, so it adds no third-party service.
+Dependabot opens pull requests for Cargo, Gradle, Swift packages, and GitHub Actions. A Dependabot pull request is a proposal. A merge is a dependency change: it needs the approval of the user, and a cryptographic dependency needs the evaluation of [CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria). Dependabot is part of GitHub, so it adds no third-party service. Dependabot proposes a release only 7 days after its publication (`cooldown`). `.github/dependabot.yml` has the ecosystem of each build file that exists.
 
 ## 7. Local hooks and CI gates
 
 ### 7.1. Local hooks
 
-The user selected lefthook 2.2.4. `lefthook.yml` at the root sets `min_version: 2.2.4`. A contributor installs lefthook 2.2.4 and runs `lefthook install` once.
+The user selected lefthook 2.2.4. `lefthook.yml` at the root sets `min_version: 2.2.4` and `no_auto_install: true`, so only `lefthook install` changes the git hooks. A contributor installs lefthook 2.2.4 and runs `lefthook install` once. A command of the table that needs the Rust, Kotlin, or Swift tools goes into `lefthook.yml` with the first code of that language.
 
 | Hook | Commands | Files |
 | --- | --- | --- |
@@ -341,7 +345,7 @@ The hooks run only fast checks. Android Lint, the iOS build, Miri, and CodeQL ru
 | `android-lint` | Linux | ktfmt check with `-Ppact.ktfmt=true`; `:app:lintRelease`; the build with `allWarningsAsErrors` and `--warning-mode=fail`; the module rules | Yes |
 | `android-detekt` | Linux | detekt with type resolution | No |
 | `ios-lint` | macOS, Xcode 27.2 | `swift format lint --strict`; the build with warnings as errors; `swiftlint lint --strict`; `swiftlint analyze` | Yes, after the check of [§5.4](#54-swiftlint) |
-| `repo` | Linux | `reuse lint`; `typos`; the offline link check; `actionlint`; `zizmor`; `tools/check_size.py` and its unit tests ([§8.2](#82-file-length-check)) | Yes |
+| `repo` | Linux | `reuse lint`; `typos`; the offline link check; `actionlint`; `zizmor`; `tools/check_size.py` and its unit tests ([§8.2](#82-file-length-check)); the unit tests of the agent hooks ([AGENTS.md](../AGENTS.md#agent-hooks-and-subagents)) | Yes |
 | `codeql` | Linux | Rust, Kotlin, and GitHub Actions | Alerts are triaged; high and critical alerts block a release |
 | `fuzz`, `links-external` | Linux, schedule | Long fuzzing; external links | No |
 
@@ -387,7 +391,7 @@ No Clippy lint, rustfmt option, or detekt rule limits the length of a file. Swif
 - `tools/check_size.py` uses the Python standard library only, like the agent hooks. It reads the `.rs`, `.kt`, and `.swift` files that git tracks. Its unit tests are next to it and run with `python3 -m unittest discover -s tools`.
 - **Counting.** The script skips blank lines and lines that start with `//` after leading whitespace. A block comment counts only when `/*` starts a line after leading whitespace. The script follows nested block comments to the matching `*/`. A line that has code and a comment is a code line. With these rules, a `/*` in a string literal does not start a comment. If a block comment is still open at the end of the file, the script fails, so an error in the count cannot hide the rest of a file.
 - **Test files.** A file has the test limit if a directory in its path is `tests` or `Tests`, or has a name that ends with `Tests`, or starts with `test` under `src/` (`src/test/`, `src/testFixtures/`), or is `src/androidTest/`. A file named `tests.rs` is also a test file. The match is exact, with case.
-- **Generated code** is excluded by path: the UniFFI bindings in `:core:ffi` and in the generated Swift target ([§5.2](#52-swift-compiler)), and the build directories.
+- **Generated code** is excluded by path: the UniFFI bindings in `:core:ffi` and in the generated Swift target ([§5.2](#52-swift-compiler)), and the build directories. The change that adds a generated source adds its path to the script.
 
 ### 8.3. Exceptions
 
@@ -433,8 +437,6 @@ A protocol state machine or a generated table can need an exception. Protocol te
 | SwiftLint analyze | That the SwiftLint command plugin runs `swiftlint analyze` with a compiler log of the Xcode project; if not, CI uses the SwiftLint 0.65.1 release binary with a checked SHA-256 |
 | CodeQL for Swift | Add Swift when CodeQL supports Swift 6.4 |
 | Imported `cargo vet` audits | Which audit sets of other organizations Pact imports, if any; an import is a trust decision of the user |
-| REUSE copyright text | The text of `SPDX-FileCopyrightText` in `REUSE.toml` |
-| lychee offline fragments | That `--offline` with `--include-fragments` checks the anchors; if not, keep a small check script in `tools/` |
 | Android security lints | Add `com.android.security.lint:lint` if its maintenance continues |
 | Custom Android Lint checks | A `:lint` module for Pact rules, for example no `android.util.Log` in release code |
 | Rust stack frame limit | The group and the configuration key of `large_unopt_stack_frames` after the rename in Rust 1.100, and its limit. A frame of about 512000 bytes uses almost all of the 512 KiB stack of a secondary thread on iOS. Select the limit from the stack use of the selected ML-DSA and ML-KEM crates on the thread that calls Rust |

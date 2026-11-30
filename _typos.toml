@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: MPL-2.0
+# Configuration of typos 1.52.2 (docs/STATIC-ANALYSIS.md §6.2).
+
+[files]
+# Check .github/ and .claude/ too.
+ignore-hidden = false
+extend-exclude = [
+  ".git/",
+  # Test vectors are data, not text (CRYPTOGRAPHY.md §15).
+  "protocol/vectors/",
+  # License texts are copied without change.
+  "LICENSE",
+  "LICENSES/",
+]
+
+[default]
+extend-ignore-re = [
+  # Hexadecimal strings: digests, keys, seeds, and commit IDs.
+  "\\b(?:0x)?[0-9A-Fa-f]{16,}",
+  # Word stems that a search used, quoted in a research note.
+  "`deprecat`",
+  "\"determin\"",
+]
+
+[default.extend-words]
+# Cryptographic terms and tool names that typos takes for misspellings.
+# CBOR Object Signing and Encryption (RFC 9052).
+COSE = "COSE"
+# The hax toolchain that translates Rust for verification.
+hax = "hax"

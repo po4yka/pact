@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: MPL-2.0
+# REUSE 3.3 information for the repository (docs/STATIC-ANALYSIS.md §6.1).
+# The first annotation gives the copyright text for each file. The license
+# comes from the SPDX-License-Identifier line of each file that can carry a
+# comment (AGENTS.md, Conventions), so `reuse lint` finds a file without it.
+# The second annotation gives the license for files that cannot carry a
+# comment. REUSE uses only the last annotation that matches a file, so each
+# annotation repeats the copyright text. Add Cargo.lock, Package.resolved,
+# the test vectors, and images to the second annotation when they exist.
+version = 1
+
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 The Pact contributors"
+
+[[annotations]]
+path = ["*.json", "**/*.json"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 The Pact contributors"
+SPDX-License-Identifier = "MPL-2.0"
+
+# These documents quote the text "SPDX-License-Identifier: MPL-2.0" as an
+# example, and REUSE cannot parse the quote as a license expression. For these
+# files only, REUSE uses this annotation and ignores the file text.
+[[annotations]]
+path = ["AGENTS.md", "README.md", "docs/STATIC-ANALYSIS.md"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 The Pact contributors"
+SPDX-License-Identifier = "MPL-2.0"

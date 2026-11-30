@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
 # Pact: Platform Stack
 
 - **Document version:** 0.1

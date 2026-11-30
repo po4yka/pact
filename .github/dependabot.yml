@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MPL-2.0
+# Dependabot (docs/STATIC-ANALYSIS.md §6.6). A Dependabot pull request is a
+# proposal: a merge is a dependency change and needs the approval of the user.
+# Cargo, Gradle, and Swift packages are added by the change that adds their
+# build files.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5

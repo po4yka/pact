@@ -191,6 +191,22 @@ Find the symptom, then load the named skill before you change code. Load a skill
 
 An auditor does not replace the independent review of a change. It gives evidence for one area.
 
+### Codex
+
+`.codex/hooks.json` registers the same two scripts for Codex, and `.codex/agents/` has the same five auditors. The statements below are verified against the source of Codex CLI 0.172.0 (tag `rust-v0.172.0`) and its `hooks/list` and `debug prompt-input` output. No live Codex run was made.
+
+- **Protected paths** (PreToolUse, matcher `apply_patch|Bash`): the hook command finds the repository with `git rev-parse --show-toplevel` and runs `protected_paths.py --codex`. The script reads each path in the apply_patch text (`*** Add File:`, `*** Update File:`, `*** Delete File:`, `*** Move to:`) and the Bash command text. Codex sends the working directory of a shell call as `cwd`, so the script also refuses a Bash call that runs in a protected folder. In Codex mode, the project root is the location of the script, and `CLAUDE_PROJECT_DIR` is ignored. When that root is a linked worktree, the protected paths of the main checkout also count.
+- **Deny, not ask:** Codex 0.172.0 does not support the `ask` decision in a PreToolUse hook. It marks the hook as failed and runs the tool call. Thus the hook returns `deny` in Codex. To approve a change of a protected path, make the change yourself, or turn the hook off in `/hooks` for that change and turn it on again after it. Codex has no file-read tool, so an agent reads files through the shell. Thus the hook also refuses a read command that names a protected path. Use `git diff` or `git show` without a path argument.
+- **Hook trust:** Codex runs a project hook only after the user trusts it. Codex asks at startup, or you can use `/hooks`. The trust is stored in your `~/.codex/config.toml` and is a hash of the command, the matcher, and the timeout. A change of the scripts does not need new trust. A change of a command, a matcher, or a timeout in `.codex/hooks.json` does. `codex exec` has no review prompt, so an untrusted hook does not run there. Do not use `--dangerously-bypass-hook-trust` to get around this.
+- **Linked worktrees:** in a linked git worktree, Codex reads the hooks from `.codex/` of the main checkout, not from the worktree. The hook command then runs the scripts of the worktree. Thus the hooks work in a worktree only when the main checkout has `.codex/hooks.json`. If the script of the worktree has no Codex mode (an older branch), the hook command refuses each `apply_patch` and Bash call. Merge `main` into that branch outside Codex, or turn the hook off in `/hooks`.
+- **Limits:** a missing script stops the tool call (exit code 2). A missing `python3`, a hook timeout (10 seconds), or other hook failure lets the tool call continue. Codex does not run the hook for input that the agent types into a running shell (`write_stdin`), so a protected path that the agent types there is not checked. A Bash call that names a protected file by a shorter relative path from a parent folder (for example `rm vectors/a.json` in `protocol/`) is not refused. The hook stops agent mistakes; it is not a security boundary.
+- **Subagent log:** Codex has a SubagentStop event. Its payload gives `agent_type` (the role name) and `last_assistant_message`, so `subagent_stop_log.py` runs without a change. It writes to `.claude/logs/subagent-stop.log` of the checkout that has the script, or of `CLAUDE_PROJECT_DIR` when that variable is set (for example when Codex starts from a Claude Code shell). When Codex sends no `last_assistant_message`, the script cannot read the Codex transcript format, so it can write a WARNING line for an auditor that gave a verdict.
+- **Auditors:** `.claude/hooks/codex_agents.py` generates each `.codex/agents/<name>.toml` from `.claude/agents/<name>.md`. Do not edit a TOML file. Edit the Markdown file, then run `python3 .claude/hooks/codex_agents.py`. The hook tests fail when a TOML file is not current. The differences from Claude Code are as follows:
+  - The description of a Codex role does not say "it has no Edit or Write tool", because that is false in Codex.
+  - Codex 0.172.0 ignores `sandbox_mode` in a role file. The subagent keeps the sandbox of the parent session and has the apply_patch tool. Only the instructions stop it from writing.
+  - A Codex role cannot preload a skill. The first line of the instructions names the skills to load.
+  - Codex has no tool list and no turn limit for a role.
+
 ## Verification
 
 Run the checks of each part that a change touches. `docs/STATIC-ANALYSIS.md` §7 lists the checks that CI runs. Run a command from the repository root, unless its table gives a different directory. Report each command with its exit code.
@@ -255,16 +271,28 @@ These commands need Xcode 27.2. The simulator name is an example: use an install
 
 ### Repository
 
-| Check | Command |
-| --- | --- |
-| File length limits (`docs/STATIC-ANALYSIS.md` §8.2) | `python3 tools/check_size.py` |
-| Tests of the repository tools | `python3 -m unittest discover -s tools` |
+The `repo` job of `.github/workflows/repo.yml` is the gate for the repository checks (`docs/STATIC-ANALYSIS.md` §6, §7.2). Run the same checks from the root of the repository before you commit:
 
-The CI jobs, lefthook, and the supply-chain and repository tools of `docs/STATIC-ANALYSIS.md` §3.5, §6, and §7 are not added yet.
+```bash
+reuse lint
+typos
+git ls-files -z -- '*.md' | xargs -0 lychee --offline --include-fragments --no-progress --
+actionlint
+zizmor --offline .
+python3 tools/check_size.py
+python3 -m unittest discover -s tools
+python3 -m unittest discover -s .claude/hooks
+```
+
+- `tools/check_size.py` checks the file length limits of `docs/STATIC-ANALYSIS.md` §8.2.
+- The versions are REUSE 6.3.0, typos 1.52.2, lychee 0.24.2, actionlint 1.7.12, and zizmor 1.33.1. The workflow pins each one. A different local version can give a different result, so CI decides.
+- Ask the user before you install or download a tool, also with `uvx`. With the approval of the user and without `reuse` on the `PATH`, run `uvx --from 'reuse[charset-normalizer]==6.3.0' reuse lint`. Without zizmor 1.33.1, run `uvx zizmor@1.33.1 --offline .`.
+- `lefthook.yml` runs typos and `tools/check_size.py` before a commit, and `reuse lint` and the link check before a push, after `lefthook install`. Do not run `lefthook install` for the user: it changes the git hooks of each worktree of the repository.
 
 ### Rules for each change
 
-- The agent hooks have tests: `python3 -m unittest discover -s .claude/hooks`. Run them after a change in `.claude/hooks/`.
+- Run the tests of the agent hooks after a change in `.claude/hooks/`, and the tests of `tools/` after a change in `tools/`.
+- A false finding of typos goes into `_typos.toml` with a comment, not into the text. Fix a real typo in the text.
 - Do not add a suppression without a reason in the source. Do not add a baseline file (`docs/STATIC-ANALYSIS.md` §1).
 - A change of protocol, codec, or cryptographic code includes positive and negative test vectors (CRYPTOGRAPHY §15).
 - A change of a document keeps each relative link and section anchor valid. The two specification documents refer to each other by section number.
