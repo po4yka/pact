@@ -45,3 +45,19 @@ fn a_payload_whose_destructor_panics_is_still_an_internal_failure() {
     let result = guard(|| -> Result<(), PactError> { panic::panic_any(PanickingDrop) });
     assert_eq!(result, Err(PactError::InternalFailure));
 }
+
+/// A payload whose destructor panics with a payload whose destructor panics.
+struct PanicsWithPanickingPayload;
+
+impl Drop for PanicsWithPanickingPayload {
+    fn drop(&mut self) {
+        panic::panic_any(PanickingDrop);
+    }
+}
+
+#[test]
+fn two_panicking_payload_destructors_do_not_leave_the_boundary() {
+    let result =
+        guard(|| -> Result<(), PactError> { panic::panic_any(PanicsWithPanickingPayload) });
+    assert_eq!(result, Err(PactError::InternalFailure));
+}

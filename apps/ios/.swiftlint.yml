@@ -26,10 +26,7 @@ analyzer_rules:
 excluded:
   - Packages/PactCoreFFI/Sources/PactCoreBindings
   - build
-  - Packages/PactAbout/.build
-  - Packages/PactCoreFFI/.build
-  - Packages/PactDesign/.build
-  - Packages/PactPlatform/.build
+  - Packages/*/.build
   - Tools
 
 # Size and complexity limits (§8.1). Only the warning value is a limit.
@@ -73,9 +70,11 @@ custom_rules:
     severity: error
   logger_interpolation_privacy:
     name: "Logger interpolation states its privacy"
-    # SwiftLint compiles a custom regular expression with "dot matches line
-    # separators", so the expression excludes the line feed explicitly.
-    regex: '\b[Ll]ogger\b[^\n]*\\\((?:(?!privacy:)[^)\n])*\)'
+    # The rule recognizes a call on a name that ends with `logger` or
+    # `Logger`, for example `logger` or `networkLogger`. SwiftLint compiles a
+    # custom regular expression with "dot matches line separators", so the
+    # expression excludes the line feed explicitly.
+    regex: '[Ll]ogger\b[^\n]*\\\((?:(?!privacy:)[^)\n])*\)'
     excluded_match_kinds: [comment, doccomment]
     message: "Each Logger interpolation has an explicit privacy argument. Review checks a multi-line call."
     severity: error

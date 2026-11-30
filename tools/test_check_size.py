@@ -102,6 +102,14 @@ class ExclusionTest(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertTrue(check_size.is_excluded(path))
 
+    def test_a_source_directory_named_build_or_target_is_not_excluded(self):
+        for path in (
+            "crates/pact-codec/src/build/mod.rs",
+            "apps/android/core/ffi/src/main/kotlin/dev/po4yka/target/A.kt",
+        ):
+            with self.subTest(path=path):
+                self.assertFalse(check_size.is_excluded(path))
+
     def test_hand_written_sources_are_not_excluded(self):
         self.assertFalse(
             check_size.is_excluded(

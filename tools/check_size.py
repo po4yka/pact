@@ -37,7 +37,10 @@ EXCLUDED_PREFIXES = (
     "apps/android/core/ffi/src/main/kotlin/dev/po4yka/pact/core/ffi/generated/",
     "apps/ios/Packages/PactCoreFFI/Sources/PactCoreBindings/",
 )
-EXCLUDED_DIRECTORIES = frozenset({"build", "target", ".build", ".gradle", "DerivedData"})
+# Build output directories. `build` and `target` are build outputs only outside
+# a source directory, so a module named `build` under `src/` is still checked.
+TOOL_DIRECTORIES = frozenset({".build", ".gradle", "DerivedData"})
+OUTPUT_DIRECTORIES = frozenset({"build", "target"})
 
 
 class CountError(Exception):
@@ -127,7 +130,13 @@ def is_excluded(path: str) -> bool:
     """Return whether ``path`` is generated code or a build output."""
     if any(path.startswith(prefix) for prefix in EXCLUDED_PREFIXES):
         return True
-    return any(part in EXCLUDED_DIRECTORIES for part in PurePosixPath(path).parts)
+    parts = PurePosixPath(path).parts[:-1]
+    for index, part in enumerate(parts):
+        if part in TOOL_DIRECTORIES:
+            return True
+        if part in OUTPUT_DIRECTORIES and "src" not in parts[:index]:
+            return True
+    return False
 
 
 def check_text(path: str, text: str) -> list[Finding]:
