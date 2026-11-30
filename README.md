@@ -18,7 +18,7 @@ A successful verification means this:
 
 > "The device whose keys you earlier linked to Boris approved this request. Both signatures are verified. The response refers to your current request and agrees with the available key revocation data."
 
-It does not mean that the person on the phone line is Boris, that Boris acts voluntarily, or that the payment is reasonable. Pact does not claim that fraud is impossible, and it does not claim absolute or "unbreakable" security.
+It does not mean that the person on the phone line is Boris, that Boris acts voluntarily, or that the payment is reasonable. Pact does not claim that fraud is impossible, and it does not claim absolute or "unbreakable" security. Pact also does not replace the simple rule: hang up and call back on a known number.
 
 ## How it works
 
@@ -66,6 +66,7 @@ The first version does not include a relay server, push notifications, messaging
 | --- | --- |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Product scope, threat model, components, trust model, pairing, the intent approval protocol, state and storage, recovery, the iOS and Android implementations, the FFI boundary, release conditions, and the roadmap |
 | [docs/CRYPTOGRAPHY.md](docs/CRYPTOGRAPHY.md) | Cryptographic profiles, keys and their lifecycle, deterministic encoding, signed objects, capsule and vault encryption, forward secrecy limits, library selection, and test vectors |
+| [docs/research/2026-11-30-technology-review.md](docs/research/2026-11-30-technology-review.md) | Review of the standards, platform interfaces, libraries, carriers, and prior art against primary sources, with proposed changes to the specification |
 | [AGENTS.md](AGENTS.md) | Working rules for contributors and coding agents, and the setup of the pinned agent skills |
 | [.claude/settings.json](.claude/settings.json) | Shared Claude Code settings: the pinned skill marketplaces (Rust, Trail of Bits, Android, Appllama) and the enabled plugins |
 

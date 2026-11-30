@@ -1,6 +1,6 @@
 # Pact: Cryptography
 
-- **Document version:** 0.2
+- **Document version:** 0.3
 - **Date:** 30 November 2026
 - **Status:** detailed draft of the technical specification; the basis for implementation and independent analysis
 - **Platforms:** iOS 27+ and Android 17 / API 37+
@@ -55,6 +55,8 @@ Against a sufficiently strong quantum adversary, the classical elliptic curve is
 
 Different components have different security parameters. A profile with ML-KEM-768, ML-DSA-87, P-256, and a 128-bit AEAD tag SHOULD NOT be described with the general slogan "256 bits of post-quantum strength".
 
+Agency guidance has timelines that concern these profiles. NIST IR 8547 deprecates ECDSA after 2030 and disallows it after 2035. Thus the classical half of `Pact-Sign-1` has a limited lifetime, and a profile change is necessary before that date. CNSA 2.0 selects ML-KEM-1024 and ML-DSA-87. X-Wing contains ML-KEM-768, so `Pact-Seal-1` does not meet CNSA 2.0. [NIST IR 8547][s-ir8547], [CNSA 2.0 profile][s-cnsa].
+
 ### 2.3. P = NP
 
 As of the date of this document, the Clay Mathematics Institute still lists P versus NP as an open problem. Architecture decisions MUST NOT depend on unconfirmed claims of its solution. [Clay][s-clay].
@@ -77,6 +79,10 @@ As of the date of this document:
 - PQ algorithms for HPKE are described by `draft-ietf-hpke-pq-05`.
 
 The last two documents are Internet-Drafts. An API in an OS or a number in a registry does not make them final RFCs. Pact MUST pin specific versions, parameters, encodings, and test vectors. [HPKE][s-hpke], [X-Wing][s-xwing], [PQ HPKE][s-pqhpke].
+
+A successor of RFC 9180, `draft-ietf-hpke-hpke-06`, is in the RFC Editor queue. It obsoletes RFC 9180 when it is published. It does not specify the Auth and AuthPSK modes. The Base mode, which Pact uses, stays. [HPKE successor][s-hpke-bis].
+
+The two drafts do not agree fully. For the KEM identifier `0x647a`, the X-Wing draft and `draft-ietf-hpke-pq-05` define a different HPKE `DeriveKeyPair` function, and the PQ HPKE draft names the KEM `MLKEM768-X25519`. Encapsulation, decapsulation, and the sizes agree. Thus the rule "exact conformance to the selected draft" needs one governing document for key derivation and for the test vectors. The libraries and CryptoKit also cite earlier revisions: X-Wing revision 06 and PQ HPKE revision 04. A comparison of the published test vectors shows no change of the X-Wing KEM between revisions 06 and 11. The selection of the governing document is an open decision ([ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production)). The details are in the [technology review](research/2026-11-30-technology-review.md#1-cryptographic-standards-and-drafts).
 
 ### 3.2. Algorithm table
 
@@ -127,6 +133,8 @@ valid = Verify(verification_key, message, signature, context)
 ```
 
 Pact selects pure ML-DSA-87 over the full signed object. For the base profile, the proposal is an empty ML-DSA context, because the domain separation is inside the object. Native providers MUST confirm this behavior with test vectors. A silent switch to HashML-DSA or manual prehashing of the data is prohibited.
+
+Candidate: Pact uses the hedged signing variant of ML-DSA, which FIPS 204 and BSI prefer to the deterministic variant. The platform documentation does not state which variant a native provider uses, so this is an open check for each provider. A deterministic signature also verifies, so verification does not show the variant: a test checks that two signatures of one message are different. The reaction to a provider that signs deterministically is part of the hybrid signature decision ([ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production)). [FIPS 204][s-fips204], [BSI TR-02102-1][s-bsi].
 
 ML-DSA-87 is selected as a conservative candidate for rare small approvals. Its cost and the availability of hardware authorization must be measured. The more compact ML-DSA-65 can be a separate future profile, but not a silent replacement. [FIPS 204][s-fips204].
 
@@ -253,6 +261,7 @@ Pact rules:
 
 - field keys in the wire format are fixed integers from the schema registry;
 - integers have the minimal permitted representation;
+- map keys are in the bytewise lexicographic order of their deterministic encodings;
 - indefinite lengths, duplicate keys, floats, and arbitrary CBOR tags are prohibited;
 - strings are strict UTF-8; binary IDs and keys are byte strings;
 - an unknown message type or an unknown critical field causes a rejection;
@@ -263,6 +272,8 @@ Pact rules:
 In version 1, the preferred behavior is to reject all unknown fields in critical schemas. Extensions are introduced explicitly by a new version, not by ignoring unknown conditions.
 
 `C(x)` in this document and in [ARCHITECTURE.md](ARCHITECTURE.md) is this permitted deterministic serialization of `x`.
+
+No Rust CBOR crate in the review enforces the limits and also validates the deterministic encoding during the decode. `pact-codec` needs a strict decoder of its own, or added checks on a selected crate, with fuzzing ([technology review](research/2026-11-30-technology-review.md#4-rust-core-libraries-and-tooling)).
 
 ### 5.2. Text and money
 
@@ -376,6 +387,10 @@ The two algorithms sign one logical object. ECDSA applies its defined SHA-256. M
 
 **Both signatures are mandatory.** The verifier accepts the object only if the two signatures are valid for the registered composite bundle.
 
+This composition is weaker than a composite signature scheme. In the terms of RFC 9955, it gives weak non-separability. `signature_profile_id` and `signing_bundle_hash` are inside the signed object, so a Pact verifier rejects an object with one signature, and a key of a different bundle does not verify. But one component signature is still a valid signature of its algorithm over the same bytes for a verifier outside Pact. Composite ML-DSA binds the two signatures more strongly, but it has no pairing of ML-DSA-87 with P-256. P-256 is the candidate here because it is the curve of the ECDSA keys in the Apple Secure Enclave. This selection is part of the hybrid signature decision ([ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production)). [RFC 9955][s-rfc9955], [RFC 10073][s-rfc10073].
+
+A component key of a composite signing bundle signs only `ToBeSigned` objects of `Pact-Sign-1`. It MUST NOT sign in a different protocol or format. A Pact verifier MUST NOT accept one component signature alone. The platform flows that need a different signed format use separate keys: the trusted confirmation key ([ARCHITECTURE.md §14.4](ARCHITECTURE.md#144-protected-confirmation)), the attested key for pairing ([§14.5](ARCHITECTURE.md#145-verification-of-hardware-attestation)), and the App Attest key ([§13.7](ARCHITECTURE.md#137-app-attest)).
+
 `sender_trust_head` is the version and the hash of the sender's canonical trust state in the identity scope: the device set and the permissions of the sender ([ARCHITECTURE.md §11.2](ARCHITECTURE.md#112-governing-events)). It is a candidate field. The identity scope exists from the setup of the device, so an object that is signed during pairing also has a head. An endorsement of a trust event carries the state before the event. The head shows a recipient that a newer state exists or that two states conflict. Its limits are in [ARCHITECTURE.md §11.4](ARCHITECTURE.md#114-limit-of-offline-revocation).
 
 Hash of the request reference:
@@ -399,7 +414,7 @@ For the `Pact-Sign-1` candidate:
 - ML-DSA public key and signature: the fixed raw formats of the selected FIPS parameter set;
 - a strict adapter converts native DER/SPKI; arbitrary ASN.1 variants are not accepted as the Pact wire format;
 - on import of a classical public key, the validity of the point is verified;
-- the pure/prehash profile and the context are fixed identically on Rust, iOS, and Android.
+- the pure/prehash profile, the context, and the signing variant are fixed identically on Rust, iOS, and Android.
 
 Low-S decreases the representation ambiguity, but it does not make a signature an action identifier. The identifier is the canonical request and its ID.
 
@@ -418,7 +433,7 @@ A signing provider receives the exact immutable `ToBeSigned` bytes or a handle t
 | `Pact/DeviceKeyBundle/1` | Hash of the device key bundle core | [§6](#6-key-bundle) |
 | `Pact/SigningBundle/1` | Hash of a composite signing bundle | [§6](#6-key-bundle) |
 | `Pact/SignedObject/1` | Common signed object | [§7.1](#71-domain-separation-and-the-common-signed-object) |
-| `Pact/HPKE/1` | HPKE `info` of a capsule | [§8.3](#83-context-and-aead) |
+| `Pact/HPKE/1` | Input of the hash that gives the HPKE `info` of a capsule | [§8.3](#83-context-and-aead) |
 | `Pact/VaultRecord/1` | Key derivation of a vault record | [§9.1](#91-record-format) |
 | `Pact/TrustEvent/1` | Hash of a trust event body | [ARCHITECTURE.md §11.2](ARCHITECTURE.md#112-governing-events) |
 | `Pact/TrustState/1` | Hash of the canonical trust state | [ARCHITECTURE.md §11.2](ARCHITECTURE.md#112-governing-events) |
@@ -469,15 +484,17 @@ The outer header does not contain the contact name, the intent text, or the amou
 Candidate context:
 
 ```text
-info = C([
+info = SHA512(C([
     "Pact/HPKE/1",
     encryption_profile_id,
     recipient_bundle_hash,
     recipient_key_version
-])
+]))
 
 aad = C(header)
 ```
+
+The `info` value is a 64-byte hash. RFC 9180 recommends a limit of 64 bytes for this value, and its successor requires support for 64 bytes only. The structure before the hash is longer, because it contains a 64-byte bundle hash. [RFC 9180][s-hpke], [HPKE successor][s-hpke-bis].
 
 Sequence:
 
@@ -584,7 +601,7 @@ The operation `new_key = Hash(old_key)` does not give PCS against an adversary t
 
 ### 11.5. One-time native keys
 
-CryptoKit has a software `MLKEM768.OneTimePrivateKey` with consuming semantics: the object is not intended for storage or for a second decapsulation. The Secure Enclave does not support this one-time type. This is a useful local restriction, not ready proof of FS for the full protocol. [Quantum workflows][s-apple-quantum].
+CryptoKit has a software `MLKEM768.OneTimePrivateKey` with consuming semantics: the object is not intended for storage or for a second decapsulation. This type starts with iOS 27. iOS 27 also adds `XWingMLKEM768X25519.OneTimePrivateKey`. The Secure Enclave does not support these one-time types. [MLKEM768.OneTimePrivateKey][s-apple-onetime], [X-Wing one-time key][s-apple-xwing-onetime]. This is a useful local restriction, not ready proof of FS for the full protocol. [Quantum workflows][s-apple-quantum].
 
 In the future, these rules are equally important: issue of a prekey, its consumption, crash recovery, and the prohibition to restore used material from a backup.
 
@@ -657,7 +674,7 @@ When the material is exhausted, the operation stops. A change to ordinary PQ enc
 
 ### 13.1. Status
 
-This section describes a direction for networks where no data carrier works and only a voice call or SMS is available. The mode **is not part of the first version**. It needs a separate specification and an independent analysis ([ARCHITECTURE.md §2.2](ARCHITECTURE.md#22-functions-that-need-a-separate-specification)). This document gives it no profile identifier.
+This section describes a direction for networks where no data carrier works and only a voice call or SMS is available. These channels are not always available: in the shutdown in Iran in January 2026, SMS returned only after about eight days. The channel between two devices that are near each other is the only channel that does not depend on a network operator. [Al Jazeera][s-aljazeera-sms]. The mode **is not part of the first version**. It needs a separate specification and an independent analysis ([ARCHITECTURE.md §2.2](ARCHITECTURE.md#22-functions-that-need-a-separate-specification)). This document gives it no profile identifier.
 
 A capsule cannot go through such a channel: its size is several kilobytes ([§3.5](#35-sizes-that-have-an-effect-on-the-product)). The mode replaces the signed capsule with a short code that one person reads to the other. A challenge-response code over transaction data is an established construction, and OCRA is one example. [RFC 6287][s-ocra].
 
@@ -692,7 +709,7 @@ code = Truncate(
 ### 13.3. Why the guarantees are weaker
 
 - **The key is symmetric.** Each of the two parties can calculate each code. The code proves nothing to a third party. A compromise of one device lets the attacker create the codes of the two directions for this relationship.
-- **The code is short.** The forgery probability for one attempt depends on the code length. The mode needs a limit on attempts, a challenge that is used one time, and a short validity period.
+- **The code is short.** The forgery probability for one attempt depends on the code length. The mode needs a limit on attempts, a challenge that is used one time, and a short validity period. NIST SP 800-63B-4 gives reference values for a short secret: at least six decimal digits, a validity of at most 10 minutes, and at most 100 consecutive failed attempts. [NIST SP 800-63B-4][s-sp80063b].
 - **The fields are entered by hand.** Only a small fixed set of fields is possible. The last digits of an account are not the full payment details. A difference in one field gives a failure, not a partial result.
 - **The key is not a hardware signing key.** The storage and the authorization of `K_voice` on the two platforms need a separate analysis.
 - **A social relay stays possible**, as in the signed protocol ([ARCHITECTURE.md §7.9](ARCHITECTURE.md#79-what-the-protocol-does-not-do)).
@@ -715,7 +732,7 @@ A candidate MUST pass an evaluation of the specific version and the specific mod
 4. Constant-time / secret independence properties and their scope.
 5. Operation on real ARM64 targets and in hardening modes.
 6. Management of secret memory.
-7. History of external analysis and fixes.
+7. History of external analysis, fixes, and open advisories.
 8. Volume of `unsafe`, FFI, and transitive dependencies.
 9. The ability to pin versions and reproduce the build.
 10. Support of the selected organization of native key providers.
@@ -727,11 +744,13 @@ This document does not declare a cryptographic library "verified" only because t
 | Option | Strength | What must be verified |
 | --- | --- | --- |
 | Native CryptoKit / AndroidKeyStore | System keys and hardware restrictions | Exact configuration, wire compatibility, authorization |
-| libcrux subcrates | Rust and formally verified components | Status of each component, targets, API, side channels, zeroization |
+| libcrux subcrates | Rust and formally verified components | Status of each component, targets, API, side channels, zeroization, open advisories |
 | Selected RustCrypto crates | Small portable primitives and explicit dependencies | Audit of the specific version and parameters |
 | aws-lc-rs | Rust API to AWS-LC | C/C++ dependency, mobile build, necessary modes, and FFI |
 
 `libcrux` is explicitly marked as pre-release on the date of the check. Its documentation tells apart the areas of formal verification. It does not claim proven resistance of all compiled binaries to side channels or full zeroization. It is a good candidate for evaluation, not a ready guarantee of the full system. [libcrux][s-libcrux].
+
+Facts of 2026 that concern the selection: the libcrux project moved to a new repository owner. RustSec lists four advisories for `libcrux-ml-dsa`, two of them in signature verification, and advisories for `hpke-rs`, one of them a nonce reuse in an HPKE context with a critical rating. The RustCrypto crates `ml-kem`, `ml-dsa`, and `x-wing` had no independent audit. The versions and the sources are in the [technology review](research/2026-11-30-technology-review.md#4-rust-core-libraries-and-tooling). [libcrux repository][s-libcrux-repo], [RustSec: libcrux-ml-dsa][s-rustsec-mldsa], [RustSec: hpke-rs][s-rustsec-hpke].
 
 `aws-lc-rs` calls AWS-LC through FFI and needs a C/C++ toolchain. It is not pure Rust. A FIPS feature or the use of a FIPS algorithm does not mean certification of a full mobile application. [aws-lc-rs][s-aws-lc].
 
@@ -754,8 +773,9 @@ Comparison of secret values and MACs uses suitable constant-time primitives. Rat
 - Signature on iOS → verification in Rust and on Android.
 - Signature on Android → verification on iOS and in Rust.
 - Pure ML-DSA, empty context, negative cases with a different context/prehash.
+- Two ML-DSA signatures of one message from one provider: the two are different, and each one verifies.
 - P-256 DER ↔ raw, low-S, incorrect lengths and ranges.
-- Exact X-Wing/HPKE ciphertexts, public keys, `info`, and AAD.
+- Exact X-Wing/HPKE ciphertexts, public keys, the structure before the `info` hash, the 64-byte `info`, and AAD.
 - A change of one field of the request, the addressee, the epoch, the profile, or the key usage.
 - One missing signature with a correct second signature.
 - The same document with a non-canonical CBOR encoding.
@@ -780,7 +800,7 @@ The constructions in this document are candidates until these decisions are fina
 
 ## 17. Primary sources
 
-The documentation was checked on the date of this document. Dynamic pages of libraries and platforms can change. A release MUST also pin the versions of the SDKs, the sources, and the applied errata. The platform sources (Apple, Android, tooling) are in [ARCHITECTURE.md §22](ARCHITECTURE.md#22-primary-sources-and-context).
+The documentation was checked on the date of this document. Dynamic pages of libraries and platforms can change. A release MUST also pin the versions of the SDKs, the sources, and the applied errata. FIPS 203 and FIPS 204 have lists of potential updates; one FIPS 204 item changes the minimum loop limit of internal signing from 814 to 821. A check of these statements against current sources is in the [technology review](research/2026-11-30-technology-review.md). [FIPS 204 potential updates][s-fips204-errata]. The platform sources (Apple, Android, tooling) are in [ARCHITECTURE.md §22](ARCHITECTURE.md#22-primary-sources-and-context).
 
 ### 17.1. Cryptography and formats
 
@@ -791,13 +811,18 @@ The documentation was checked on the date of this document. Dynamic pages of lib
 - [FIPS 180-4: Secure Hash Standard][s-sha2].
 - [NIST SP 800-227: recommendations for KEMs][s-kem-guidance].
 - [NIST SP 800-38D: GCM][s-gcm].
-- [RFC 9180: HPKE][s-hpke].
+- [RFC 9180: HPKE][s-hpke] and its [successor draft][s-hpke-bis].
 - [X-Wing draft-11][s-xwing].
 - [PQ HPKE draft-05][s-pqhpke].
 - [RFC 5869: HKDF][s-hkdf].
 - [RFC 8949: CBOR][s-cbor].
 - [RFC 9106: Argon2][s-argon2].
 - [RFC 6287: OCRA][s-ocra].
+- [RFC 9955: hybrid signature spectrums][s-rfc9955] and [RFC 10073: composite ML-DSA][s-rfc10073].
+- [NIST IR 8547: transition to post-quantum cryptography][s-ir8547], the [CNSA 2.0 profile][s-cnsa], and [BSI TR-02102-1][s-bsi].
+- [NIST SP 800-63B-4][s-sp80063b].
+- [Apple: MLKEM768.OneTimePrivateKey][s-apple-onetime] and [X-Wing one-time key][s-apple-xwing-onetime].
+- [Al Jazeera: SMS restored in Iran, January 2026][s-aljazeera-sms] — context of the voice code direction.
 - [XChaCha20-Poly1305: documentation of the libsodium implementation][s-xchacha].
 - [Signal: PQXDH][s-signal-pqxdh] and [Double Ratchet / PQ ratchets][s-signal-ratchet].
 - [Apple: quantum-secure workflows][s-apple-quantum].
@@ -806,6 +831,7 @@ The documentation was checked on the date of this document. Dynamic pages of lib
 
 - [libcrux: status and areas of verification][s-libcrux].
 - [aws-lc-rs: FFI and build requirements][s-aws-lc].
+- [libcrux repository][s-libcrux-repo], [RustSec: libcrux-ml-dsa][s-rustsec-mldsa], and [RustSec: hpke-rs][s-rustsec-hpke].
 
 ### 17.3. Theoretical basis
 
@@ -828,6 +854,20 @@ The documentation was checked on the date of this document. Dynamic pages of lib
 [s-cbor]: https://www.rfc-editor.org/rfc/rfc8949.html
 [s-argon2]: https://www.rfc-editor.org/rfc/rfc9106.html
 [s-ocra]: https://www.rfc-editor.org/rfc/rfc6287.html
+[s-hpke-bis]: https://datatracker.ietf.org/doc/draft-ietf-hpke-hpke/
+[s-rfc9955]: https://www.rfc-editor.org/rfc/rfc9955.txt
+[s-rfc10073]: https://www.rfc-editor.org/rfc/rfc10073.txt
+[s-ir8547]: https://csrc.nist.gov/pubs/ir/8547/final
+[s-cnsa]: https://www.ietf.org/archive/id/draft-jenkins-cnsa2-pkix-profile-07.txt
+[s-bsi]: https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf?__blob=publicationFile&v=10
+[s-sp80063b]: https://pages.nist.gov/800-63-4/sp800-63b.html
+[s-fips204-errata]: https://csrc.nist.gov/files/pubs/fips/204/final/docs/fips-204-potential-updates.xlsx
+[s-apple-onetime]: https://developer.apple.com/documentation/cryptokit/mlkem768/onetimeprivatekey.md
+[s-apple-xwing-onetime]: https://developer.apple.com/documentation/cryptokit/xwingmlkem768x25519/onetimeprivatekey.md
+[s-aljazeera-sms]: https://www.aljazeera.com/news/2026/1/17/iran-restores-sms-as-phased-rollback-of-internet-blackout-begins
+[s-libcrux-repo]: https://github.com/celabshq/libcrux
+[s-rustsec-mldsa]: https://rustsec.org/packages/libcrux-ml-dsa.html
+[s-rustsec-hpke]: https://rustsec.org/packages/hpke-rs.html
 [s-xchacha]: https://doc.libsodium.org/secret-key_cryptography/aead/chacha20-poly1305/xchacha20-poly1305_construction
 [s-signal-pqxdh]: https://signal.org/docs/specifications/pqxdh/
 [s-signal-ratchet]: https://signal.org/docs/specifications/doubleratchet/

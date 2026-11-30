@@ -1,6 +1,6 @@
 # Pact: Architecture, Protocols, and Security Model
 
-- **Document version:** 0.2
+- **Document version:** 0.3
 - **Date:** 30 November 2026
 - **Status:** detailed draft of the technical specification; the basis for implementation and independent analysis
 - **Platforms:** iOS 27+ and Android 17 / API 37+
@@ -81,6 +81,8 @@ This answer is more useful than a shared family password. It contains individual
 The original idea of a shared family code is useful as a habit: verify unusual requests one more time. But a shared secret lets each member impersonate the others, and a code does not describe the action that it confirms. A middleman can also relay a real code. Pact develops the idea toward individual keys, addressed requests, and explicit confirmation of terms. The original article is listed in the [context sources](#225-original-discussion-links). It is not the Pact protocol specification.
 
 The first version of Pact does not use a shared TOTP as the basis of identity, recovery, or authorization of important actions.
+
+The FBI recommends a family secret word against voice-clone fraud. A call back to a known number, or a delay until the next day, is the usual advice against impersonation, and it needs no application. Pact does not replace this advice. It adds value in two cases: the known channel to the contact is compromised or not available, and the exact terms of a request must be confirmed and recorded. The discussion of the original article names limits that stay: a lost or dead phone, and relatives who do not use such tools. [FBI IC3][s-fbi-psa], [discussion](https://news.ycombinator.com/item?id=50687538).
 
 ### 1.3. What a successful verification means
 
@@ -166,7 +168,7 @@ If an integration appears later, the recipient of the result MUST verify the aud
 | Network interception | End-to-end encryption and signatures | Some metadata is visible; delivery can be blocked |
 | Hostile or substituted carrier | Verified keys, signed events, no silent replacement, encrypted content | The carrier sees who exchanges Pact data, and it can delay, block, or hide messages and revocations |
 | Network shutdown, or a list of permitted services | No server of its own to block; local channels between devices; each carrier that still works | When no carrier works, only devices that are near each other can exchange data |
-| Removal of the application from a store | No protection in the protocol | The distribution of the application is outside this design |
+| Removal of the application from a store | No protection in the protocol | Distribution is an open decision ([§16.8](#168-distribution-of-the-application)) |
 | Traffic recording for future analysis | A PQ component in the key agreement | The strength of the algorithm and of the implementation stays an assumption |
 | Replay of an old response | Random challenge, local pending record, atomic completion | A full rollback of local state needs additional measures |
 | Theft of a locked phone | System protection, hardware keys, ACLs, closed vault | Dependence on the device, the passcode, and platform vulnerabilities |
@@ -174,7 +176,10 @@ If an integration appears later, the recipient of the result MUST verify the aud
 | Compromise of the OS or hardware | Risk reduction through hardware boundaries and integrity signals | An application has no full protection from its own compromised base |
 | Malicious trusted contact | Individual keys and limited permissions | A trusted person can lie and sign harmful requests |
 | A middleman relays a real request | Binding to specific parties and to the meaning of the action | Cryptography alone cannot exclude a social relay |
-| Coercion | Explicit UX, the option to decline, separate organizational measures | A signature does not prove free will |
+| Coercion | Explicit UX, the option to decline, separate organizational measures | A signature does not prove free will; the first version has no duress signal |
+| Habituation of the approver | Typed intent, full terms on the screen, no approval by a timer, few confirmation steps | A person who approves often reads the terms with less attention |
+| Phishing with a QR code that links a device | The admission screen names the device and the consequences; a scan alone admits no device | A user who confirms the admission gives the attacker a permitted device |
+| Deception of a guardian | A quorum of independent guardians | Each guardian can be deceived in the same way as a different contact |
 | Malicious backup | AEAD, new device identity, a check that the state is current | Encryption alone does not make an old correct state new |
 | Developer or dependency error | Rust, limited `unsafe`, protocol tests, audit, build control | Memory safety is not logic or cryptography correctness |
 
@@ -656,13 +661,13 @@ One capsule has three representations. Each one decodes to the same capsule byte
 - an image with one or more QR codes, which Pact reads from the camera or from the photo library;
 - text in an armored encoding, which the user can paste into a message.
 
-A capsule is larger than the capacity of one QR code, so the image representation uses several codes. The image and the text exist for carriers that filter or damage file attachments. They do not hide the format: a carrier that looks for Pact data can recognize it.
+A capsule is larger than the capacity of one QR code, so the image representation uses several codes. The largest QR symbol (version 40, error correction level L) holds 2,953 bytes. A capsule of 7,000 bytes needs three such symbols, and more symbols at smaller versions. Multipart UR, a format with fountain-coded frames, is prior art for this framing and a candidate to evaluate. [QR code capacity][s-qr-capacity], [Multipart UR][s-multipart-ur]. The image and the text exist for carriers that filter or damage file attachments. They do not hide the format: a carrier that looks for Pact data can recognize it.
 
 A representation adds no meaning. Each import is untrusted input: the bounded parser and the full verification apply before a result is shown.
 
 A trust event envelope has the same three representations. It can go inside a capsule, or as an open signed object without a capsule. An open envelope contains bundle hashes, permissions, and signatures. It is not confidential ([§16.2](#162-metadata)). Pact accepts it only if its endorsements verify against a pinned bundle and against the policy that was in force before the event ([§11.2](#112-governing-events)).
 
-Pact opens a capsule through the file type association and through its own URL scheme. Universal Links and App Links are not required, because they need a domain, and a domain can be blocked. Long base64 payloads in URLs are not recommended: a URL can go into history, analytics, the clipboard, and logs. A link is used for a limited invitation, with a mandatory check of the addressee and the content.
+Pact opens a capsule through the file type association and through its own URL scheme. Universal Links and App Links are not required, because they need a domain, and a domain can be blocked. This has a platform risk: iOS 27 deprecates `canOpenURL:` and recommends universal links in place of custom URL schemes. The scheme itself is not deprecated. [iOS 27 release notes][s-apple-ios27]. Long base64 payloads in URLs are not recommended: a URL can go into history, analytics, the clipboard, and logs. A link is used for a limited invitation, with a mandatory check of the addressee and the content.
 
 ### 8.4. Local channel
 
@@ -671,6 +676,8 @@ The local channel connects two devices that are near each other, also an iOS dev
 1. A QR code starts the exchange. It carries the pairing commitment or the session parameters, and a fresh value that binds the radio session to this QR exchange.
 2. Bluetooth LE carries the larger data: the full key bundle, capsules, and trust events.
 3. The security of the protocol does not depend on the security of the Bluetooth LE link. Each object is verified in the same way as an object from a different carrier.
+
+The roles in the Bluetooth LE link have a platform limit. An iOS application in the background that advertises as a peripheral puts its service identifiers into an overflow area, and only an iOS device that scans for that service finds it. An Android central does not find it. Thus an exchange between iOS and Android needs the two applications in the foreground, or the iOS device as the central and the Android device as the advertiser. An exchange that starts with a QR code has the two applications in the foreground. [Core Bluetooth background processing][s-apple-ble-background].
 
 Channels that are not part of the first version:
 
@@ -862,6 +869,8 @@ Proposed process:
 
 Automatic acceptance of a new phone only on the basis of a sign-in to an Apple ID, a Google Account, or an account of a carrier is prohibited.
 
+A QR code that links a device is a phishing target: attackers have used malicious device-linking QR codes against a messenger. The admission screen names the new device and the consequences, and the scan of a QR code alone does not admit a device. [Google Threat Intelligence Group][s-gtig-linking].
+
 ### 11.2. Governing events
 
 ```text
@@ -917,7 +926,7 @@ No server distributes revocations. These mechanisms move a revocation to the con
 
 - **One event for all contacts.** A device revocation is an identity-scope trust event. Its endorsements are not addressed to one contact, so the same signed event is valid for each contact ([CRYPTOGRAPHY.md §7.3](CRYPTOGRAPHY.md#73-signing-in-the-application-flow)). The user sends it through each carrier that works, inside a capsule or as an open signed object ([§8.3](#83-capsule-representations)).
 - **Forwarding by contacts.** A recipient verifies a trust event against the pinned bundle and the earlier policy. Thus a member of a common circle can forward it without a change. The forwarder gets no authority from this. A policy limits forwarding to members of a common circle, because forwarding to a different party can disclose the relationship.
-- **Local exchange.** Devices of contacts that are near each other exchange the trust events that one of them does not have ([§8.4](#84-local-channel)).
+- **Local exchange.** Devices of contacts that are near each other exchange the trust events that one of them does not have ([§8.4](#84-local-channel)). This exchange has the role limits of the Bluetooth LE link: between iOS and Android, it needs the two applications in the foreground.
 - **Trust head.** Each signed message carries the trust head of its sender: the version and the hash of the sender's trust state in the identity scope ([CRYPTOGRAPHY.md §7.1](CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object)).
 
 The trust head works through honest devices. After a revocation, each message from a different device of the same person shows the contact that a newer state exists. A revoked or stolen device continues to send its old head. Thus the head alone does not reveal the revocation of the device that sends it.
@@ -1002,6 +1011,8 @@ Each guardian verifies the owner in their own way and signs the same proposal. T
 
 Two signatures from two phones that belong to one guardian are not two independent people.
 
+An attacker can deceive a guardian in the same way as a different contact. The quorum decreases this risk, but it does not remove it.
+
 This is a **quorum of ordinary signatures**, not a threshold signature scheme. It authorizes the trust transition, but it does not have to open the encrypted archive.
 
 A split of the recovery key into Shamir shares is a separate option. It gives different properties and a different process: share holders take part in the reconstruction of a secret, and permission holders sign a decision. The UI SHOULD NOT mix these roles.
@@ -1031,7 +1042,7 @@ Rules:
 - A party that gets the event can revoke the device without the consent of the owner. This is a denial of service, not an impersonation.
 - A new bundle needs a new self-revocation event.
 
-The event format is not defined. An ordinary trust event names the hash of the previous state ([§11.2](#112-governing-events)), and an event that is signed in advance cannot know a later state. This is an open decision ([§19](#19-decisions-to-finalize-before-production)).
+The event format is not defined. An ordinary trust event names the hash of the previous state ([§11.2](#112-governing-events)), and an event that is signed in advance cannot know a later state. Prior art: an OpenPGP key revocation signature is calculated on the key that it revokes, not on a chain state. A self-revocation that covers only `device_bundle_hash` follows this model. [RFC 9580][s-rfc9580]. The format is an open decision ([§19](#19-decisions-to-finalize-before-production)).
 
 ## 12. Family circles and joint approval
 
@@ -1120,7 +1131,7 @@ A privacy overlay and a cancel of an operation are different actions. `scenePhas
 
 For a suitable configuration, Pact enables Enhanced Security and verifies the available PAC/MIE mechanisms. Apple states hardware support of memory tagging on A19+/M5+. Soft mode gives diagnostics in place of the required enforcement. It MUST NOT stay by accident in the related release configuration. [Enhanced Security][s-apple-enhanced].
 
-iOS 27 separately describes `arm64e.x1` and additional hardware checks. These capabilities do not automatically apply to each part of the Rust binary. [iOS 27 release notes][s-apple-ios27].
+iOS 27 separately describes `arm64e.x1` and additional hardware checks. These capabilities do not automatically apply to each part of the Rust binary. The `arm64e.x1` slice needs an iPhone with A20 Pro or later, and Xcode warns when a target dependency does not enable it. Rust has no `arm64e.x1` target. Whether the Rust library can be part of an application with this slice needs a build test. [iOS 27 release notes][s-apple-ios27], [Rust platform support][s-rust-platforms].
 
 The Rust target `arm64e-apple-ios` is Tier 3 and does not come with precompiled artifacts. A hardened build needs a check of the toolchain, the C ABI, and the dependencies. An Xcode flag does not rebuild a prebuilt Rust library with new properties. [Rust target][s-rust-arm64e].
 
@@ -1136,7 +1147,7 @@ If the decrypted payload goes to the helper for parsing, the plaintext is also i
 
 App Attest attests a key of the application instance. Apple describes the validation of an attestation as a task of the app server. The validation itself is a local procedure: the certificate chain to the Apple App Attest root, the nonce, the key identifier, and the application identifier. [App Attest][s-apple-attest], [Validation][s-apple-attest-validate].
 
-Pact has no server ([§1.4](#14-autonomy-no-backend-of-its-own)). Candidate: the device of a contact verifies the attestation in the Rust core, as bounded evidence of the key bundle. This is an additional signal about the application instance. The behavior of key attestation when the Apple service is not reachable is an open check ([§19](#19-decisions-to-finalize-before-production)).
+Pact has no server ([§1.4](#14-autonomy-no-backend-of-its-own)). Candidate: the device of a contact verifies the attestation in the Rust core, as bounded evidence of the key bundle. This is an additional signal about the application instance. Key attestation needs the Apple service: without a connection, `attestKey` returns the `serverUnavailable` error. An attested key does not survive a reinstall of the application, a device migration, or a restore. The validation also checks the counter, the `aaguid`, the credential identifier, and the `apple_validation_category_01` field. These facts limit the candidate, and its use is an open decision ([§19](#19-decisions-to-finalize-before-production)). [attestKey][s-apple-attestkey].
 
 The hash of the Pact bundle in the challenge/context binds the application statement to the bundle. It does not make App Attest a direct universal hardware attestation of each ML-KEM/ML-DSA key.
 
@@ -1223,7 +1234,7 @@ Android sets the attestation challenge when the key is generated. A long-term ke
 
 It is not permitted to search for the attestation extension unconditionally only in the leaf certificate: the current recommendations require the first trusted occurrence on the walk from the root. ASN.1 and CBOR parsers have strict limits.
 
-The root version and the chain algorithms are evaluated separately. An ML-DSA application key does not make a classical attestation chain post-quantum.
+The root version and the chain algorithms are evaluated separately. An ML-DSA application key does not make a classical attestation chain post-quantum. Since 2026-02-01 there are two trust anchors: the earlier RSA root and a new ECDSA P-384 root. Devices that launch with Android 16 use Remote Key Provisioning only, with short-lived certificates. Thus the check of stored evidence for an offline contact needs a rule for certificates that are no longer valid. This rule is part of the attestation decision ([§19](#19-decisions-to-finalize-before-production)).
 
 The device of the contact does this verification in the Rust core. It gets the certificate revocation data when a network is available, and it stores the data with its date. This request goes to an endpoint of the platform vendor. It discloses the network address of the device, and the endpoint can be blocked ([§16.2](#162-metadata)).
 
@@ -1251,7 +1262,7 @@ The current Android rules have separate directions:
 - `device-transfer`;
 - `cross-platform-transfer platform="ios"`.
 
-These directions are independent. A missing section can enable data transfer by default. Pact excludes sensitive state from each direction and uses `noBackupFilesDir` for non-portable data. OEM transfers are verified separately. [Auto Backup][s-android-backup].
+These directions are independent. A missing section can enable data transfer by default. Pact excludes sensitive state from each direction and uses `noBackupFilesDir` for non-portable data. OEM transfers are verified separately. The `cross-platform-transfer` element starts with API level 36.1. [Auto Backup][s-android-backup].
 
 The official system transfer between Android and iOS does not give the right to restore an old device as the same valid cryptographic identity. A user import goes through the process in [§11](#11-devices-revocation-and-recovery).
 
@@ -1271,7 +1282,7 @@ On supported hardware, Pact uses MTE. A manifest setting does not mean that the 
 
 Android 17 / API 37 introduces APK Signature Scheme v3.2 with a hybrid classical and PQ signature. The key configuration and the signing lineage are verified as part of the release process. This protects application delivery. It is separate from the signature of Pact requests. [APK v3.2][s-android-apk].
 
-All native `.so` files, with Rust and transitive libraries, are verified for the 16 KB page size and correct alignment. A Kotlin-only smoke test does not confirm this compatibility. [16 KB pages][s-android-pages].
+All native `.so` files, with Rust and transitive libraries, are verified for the 16 KB page size and correct alignment. A Kotlin-only smoke test does not confirm this compatibility. NDK r28 and later align to 16 KB by default. Google Play refuses updates that are not compatible from 2027-02-01. [16 KB pages][s-android-pages].
 
 ## 15. The Rust, Swift, and Kotlin boundary
 
@@ -1322,7 +1333,7 @@ For a signature, the provider also receives the exact immutable `ToBeSigned` byt
 
 UniFFI is a reasonable candidate to generate Swift/Kotlin bindings and to map Rust async to native async/suspend APIs. But it does not give automatic cancellation: the library needs a separate mechanism. [UniFFI futures][s-uniffi].
 
-The current Kotlin integration uses JNA. Take this into account for packaging and dependency analysis. "UniFFI" does not mean a ready own JNI bridge or an automatic AAR pipeline. [UniFFI Gradle][s-uniffi-gradle].
+The default Kotlin integration uses JNA. Take this into account for packaging and dependency analysis. UniFFI 0.33.0 adds an experimental JNI-based Kotlin generator, which is not the default. "UniFFI" does not mean an automatic AAR pipeline. [UniFFI Gradle][s-uniffi-gradle], [UniFFI changelog][s-uniffi-changelog].
 
 The binding generator is fixed together with its version. A small manual C ABI is permitted if it is simpler for the security review. In that case, buffer ownership, lifetimes, errors, and threads are specified manually.
 
@@ -1402,6 +1413,8 @@ A relay that Pact operates is a possible later function with a separate specific
 
 A carrier sees what it carries. A third-party messenger or mail service can see the two accounts, the time, the size, and the fact that the content is Pact data. The operator of the service can store this data and give it to other parties. Pact protects the content and its authenticity. It does not hide the relationship between two people from the carrier.
 
+During a shutdown with a list of approved services, the carriers that still work can be services without end-to-end encryption that are aligned with the state. An audit found no end-to-end encryption in three domestic messengers in Iran. In such a carrier, the content of the capsule stays protected, but the operator can see that the user sends Pact data, and to whom. This can be a risk for the user. The application SHOULD show this risk before the user sends a capsule through a third-party app. [Filterwatch][s-filterwatch-messengers].
+
 A radio observer near the devices can detect a Bluetooth LE transfer.
 
 The forwarding of a trust event has its own disclosure. The event carries the bundle hash of the revoking identity to each party that receives it, and the carrier sees that the forwarder sends Pact data to that party. An open trust event is not encrypted: each party that sees it can read the device references and the permissions in it. The request for certificate revocation data ([§14.5](#145-verification-of-hardware-attestation)) goes to an endpoint of the platform vendor and discloses the network address of the device.
@@ -1413,6 +1426,8 @@ Phone contacts are not uploaded for automatic discovery of acquaintances. The ba
 ### 16.3. Notifications, widgets, and shortcuts
 
 Pact sends no push notifications. A request that arrives through a third-party app produces the notification of that app, and the user opens the attachment or the text in Pact. Pact shows a local notification only for an event that it observes while it runs, for example a Bluetooth LE transfer. A local notification only says that there is a new Pact request. The details open in the protected application after a context check.
+
+CloudKit subscriptions can send a push without a server of the developer, because the Apple CloudKit server sends it when a record changes. Pact does not use this path in the first version: it gives no path for Android, and it puts trigger records into a third-party store. [CKSubscription][s-apple-cksubscription].
 
 A widget or a system shortcut can open a card or start the preparation of a request. It does not approve a critical action on the lock screen. A deep link does not bypass the review, the freshness policy, or the key authorization.
 
@@ -1464,6 +1479,18 @@ The critical screen has large text, screen reader support, a clear currency, and
 Dangerous actions are not approved automatically by a timer. Network loss, expiry, a biometric failure, and insufficient permissions are explained separately.
 
 The training mode uses a separate message purpose. It cannot issue valid approvals of real actions.
+
+Repeated confirmation screens cause habituation. A longitudinal study of security warnings measured it in a five-day week and in a field experiment of three weeks. The design keeps approvals rare and each screen specific, and it adds no confirmation step that carries no decision. [Habituation to security warnings][s-habituation].
+
+### 16.8. Distribution of the application
+
+The protocol does not protect the distribution of the application. The known facts:
+
+- **Store removal.** Apple removed 1,213 apps at the request of the Russian regulator in 2025. [Meduza, from the Apple transparency report][s-meduza-removals].
+- **Android outside Google Play.** An APK can be distributed outside Google Play. Developer verification started on 2026-09-30 for certified devices in four countries and becomes global in 2027. In those regions, an application of a developer who is not verified cannot be installed from participating stores. The alternatives are a limited distribution account for at most 20 devices, or the advanced flow of the user with a waiting period of 24 hours. An installation through ADB does not change. [Developer verification][s-android-devverify].
+- **iOS.** This document names no path outside the App Store.
+
+A distribution plan for each platform is an open decision ([§19](#19-decisions-to-finalize-before-production)).
 
 ## 17. Security verification and release conditions
 
@@ -1521,7 +1548,7 @@ Criterion: no ambiguous situation creates a new valid authorization, and a succe
 | MIE enforcement and FFI ABI | MTE and native 4 KB / 16 KB execution |
 | Capture and app-switcher redaction | FLAG_SECURE, overlays, and accessibility |
 | App Attest verification by the device of a contact; Apple service not reachable | Key attestation verification by the device of a contact; old revocation data |
-| Bluetooth LE transfer to an Android device, also in the background | Bluetooth LE transfer to an iOS device, also in the background |
+| Bluetooth LE transfer with the iOS device as the central. Negative test: an Android central does not find an iOS peripheral in the background | Bluetooth LE transfer with the Android device as the advertiser; the two applications in the foreground |
 | Import of a capsule from a file, a QR image, and text | Import of a capsule from a file, a QR image, and text |
 
 A simulator is useful for UI logic, but it does not confirm hardware guarantees.
@@ -1543,6 +1570,8 @@ A release pins the Rust toolchain, Xcode/SDK, the NDK, the binding generator, th
 Signing credentials are stored separately from ordinary CI jobs. Production builds exclude debug endpoints, test trust roots, a fixed RNG, and weakened runtime policies.
 
 Reproducibility is evaluated on comparable parts of the artifact. Timestamps and the store signature MUST NOT lead to a false claim of byte-for-byte reproducibility of the full installed package.
+
+A release in the App Store also needs the export compliance documentation: Apple does not exempt proprietary encryption from it. [Encryption export regulations][s-apple-export].
 
 ### 17.7. External review
 
@@ -1596,11 +1625,11 @@ The quorum of family actions, guardian recovery, sessions with FS/PCS, remote SA
 
 | Question | What must be fixed |
 | --- | --- |
-| HPKE/X-Wing wire profile | Revisions, identifiers, encodings, vectors, native interoperability |
+| HPKE/X-Wing wire profile | The governing document for KEM `0x647a` (the two drafts differ in `DeriveKeyPair`), revisions, identifiers, encodings, vectors, native interoperability |
 | Portable backend | Specific crates, versions, features, audit, and targets |
 | Hardware X-Wing | Whether provider composition is real, and a correct component lifecycle |
 | Pure ML-DSA | Context, message bytes, and the behavior of each API |
-| Hybrid signature | External analysis of the AND composition and key binding |
+| Hybrid signature | External analysis of the AND composition and key binding, the P-256 selection, and the hedged signing variant of each provider |
 | Management keys | ACL not weaker than approval; exact rules for each action |
 | Two auth-per-use operations | The real UX and the authorization guarantees of the two keys |
 | Pairing | The full transcript, the proof of possession for each key purpose, and two-sided secret key confirmation |
@@ -1613,11 +1642,13 @@ The quorum of family actions, guardian recovery, sessions with FS/PCS, remote SA
 | History | Retention periods and an explanation of signature transferability |
 | Updates | Withdrawal of a vulnerable profile without a silent downgrade |
 | Local channel | The Bluetooth LE profile, the binding of the session to the QR exchange, and the background behavior on iOS and Android |
-| Capsule representations | The QR image framing, the text encoding, the limits, and the registration of the file type and the URL scheme |
+| Capsule representations | The QR image framing (Multipart UR is a candidate), the text encoding, the limits, and the registration of the file type and the URL scheme |
 | Deferred freshness | The maximum period, the clock checks, and the intent types that permit this profile |
 | Trust head | The field format, the reaction rules, the message that asks for missing events, the signed form of an event that is not addressed to one contact, and the forwarding rules |
-| Self-revocation | An event format that stays valid for a later trust state, the paper representation, and the storage of the event |
-| App Attest | Verification by the device of a contact, and the behavior when the Apple service is not reachable |
+| Self-revocation | An event format that stays valid for a later trust state (the OpenPGP key revocation model is a candidate), the paper representation, and the storage of the event |
+| Duress signal | Whether a later version has one, and a design that an attacker cannot detect |
+| App Attest | Verification by the device of a contact; the use of a key that needs the Apple service at creation and does not survive a reinstall or a restore |
+| Distribution | The paths for each platform under store removal and developer verification |
 | Voice code mode | A separate specification and analysis, or no such function |
 
 This table does not mean that there is no architecture. It separates the invariants that are already described from the decisions that need real API tests and independent analysis.
@@ -1676,7 +1707,7 @@ This table does not mean that there is no architecture. It separates the invaria
 
 ## 22. Primary sources and context
 
-The documentation was checked on the date of this document. Dynamic pages of libraries and platforms can change. A release MUST also pin the versions of the SDKs, the sources, and the applied errata.
+The documentation was checked on the date of this document. Dynamic pages of libraries and platforms can change. A release MUST also pin the versions of the SDKs, the sources, and the applied errata. A check of these statements against current sources is in the [technology review of 30 November 2026](research/2026-11-30-technology-review.md).
 
 The cryptographic standards, drafts, and theoretical sources are listed in [CRYPTOGRAPHY.md §17](CRYPTOGRAPHY.md#17-primary-sources).
 
@@ -1694,6 +1725,8 @@ The cryptographic standards, drafts, and theoretical sources are listed in [CRYP
 - [App Attest][s-apple-attest] and [validation of an attestation][s-apple-attest-validate].
 - [Capture state][s-apple-capture] and [screenshot notification][s-apple-screenshot].
 - [Wi-Fi Aware between iOS 26 and Android: developer reports][s-apple-wifiaware].
+- [Core Bluetooth background processing][s-apple-ble-background].
+- [attestKey][s-apple-attestkey], [CKSubscription][s-apple-cksubscription], and [encryption export regulations][s-apple-export].
 
 ### 22.2. Android
 
@@ -1705,6 +1738,7 @@ The cryptographic standards, drafts, and theoretical sources are listed in [CRYP
 - [Key attestation][s-android-attestation].
 - [Play Integrity][s-android-integrity] and its [classic request flow][s-android-integrity-classic].
 - [Quick Share with iPhone][s-android-quickshare].
+- [Developer verification][s-android-devverify].
 - [Direct Boot][s-android-directboot] and [Auto Backup / transfers][s-android-backup].
 - [Secure sensitive activities][s-android-screen].
 - [Isolated service][s-android-service].
@@ -1717,16 +1751,20 @@ The cryptographic standards, drafts, and theoretical sources are listed in [CRYP
 - [UniFFI async / cancellation][s-uniffi] and [Gradle integration][s-uniffi-gradle].
 - [Rust arm64e-apple-ios][s-rust-arm64e].
 - [zeroize and the limits of memory clearing][s-zeroize].
+- [Rust platform support][s-rust-platforms] and the [UniFFI changelog][s-uniffi-changelog].
 
 ### 22.4. Transport context
 
 - [Cloudflare Radar: Post-Quantum Encryption][s-cloudflare] — the adoption status of PQ key exchange in observed HTTPS traffic.
 - [Human Rights Watch: internet shutdowns in Russia][s-hrw-shutdowns] and [Filterwatch: internet shutdown in Iran][s-filterwatch-iran] — shutdowns in which only a list of permitted services stays reachable.
+- [Filterwatch: audit of domestic messengers in Iran][s-filterwatch-messengers] and [Meduza: app removals in 2025][s-meduza-removals].
+- [QR code capacity][s-qr-capacity], [Multipart UR][s-multipart-ur], and [RFC 9580: OpenPGP][s-rfc9580].
+- [FBI IC3 public service announcement][s-fbi-psa], [Google Threat Intelligence Group: device-linking phishing][s-gtig-linking], and [habituation to security warnings][s-habituation].
 
 ### 22.5. Original discussion links
 
 - [Your family should have a shared two-factor authentication code](https://shkspr.mobi/blog/2026/11/your-family-should-have-a-shared-two-factor-authentication-code/) — the product starting point.
-- [Hacker News: discussion](https://news.ycombinator.com/item?id=50693569) — a link from the original context; the comments are not used as proof of cryptographic strength.
+- [Hacker News: discussion of the article](https://news.ycombinator.com/item?id=50687538) and [discussion of the Cloudflare Radar page](https://news.ycombinator.com/item?id=50693569) — links from the original context; the comments are not used as proof of cryptographic strength.
 
 ---
 
@@ -1752,6 +1790,21 @@ The cryptographic standards, drafts, and theoretical sources are listed in [CRYP
 [s-apple-capture]: https://developer.apple.com/documentation/uikit/uitraitcollection/scenecapturestate.md
 [s-apple-screenshot]: https://developer.apple.com/documentation/uikit/uiapplication/userdidtakescreenshotnotification.md
 [s-apple-attest-validate]: https://developer.apple.com/documentation/devicecheck/validating-apps-that-connect-to-your-server.md
+[s-apple-attestkey]: https://developer.apple.com/documentation/devicecheck/dcappattestservice/attestkey(_:clientdatahash:completionhandler:).md
+[s-apple-ble-background]: https://developer.apple.com/library/archive/documentation/NetworkingInternetWeb/Conceptual/CoreBluetooth_concepts/CoreBluetoothBackgroundProcessingForIOSApps/PerformingTasksWhileYourAppIsInTheBackground.html
+[s-apple-cksubscription]: https://developer.apple.com/documentation/cloudkit/cksubscription.md
+[s-apple-export]: https://developer.apple.com/documentation/security/complying-with-encryption-export-regulations.md
+[s-android-devverify]: https://developer.android.com/developer-verification
+[s-rust-platforms]: https://github.com/rust-lang/rust/blob/master/src/doc/rustc/src/platform-support.md
+[s-uniffi-changelog]: https://github.com/mozilla/uniffi-rs/blob/v0.33.0/CHANGELOG.md
+[s-qr-capacity]: https://www.qrcode.com/en/about/versionPage/versionPage31_40.html
+[s-multipart-ur]: https://github.com/BlockchainCommons/Research/blob/master/papers/bcr-2024-001-multipart-ur.md
+[s-rfc9580]: https://www.rfc-editor.org/rfc/rfc9580.txt
+[s-meduza-removals]: https://meduza.io/en/news/2026/05/25/apple-removed-1-213-apps-at-russia-s-internet-regulator-s-request-in-2025
+[s-filterwatch-messengers]: https://filter.watch/english/2024/12/17/investigative-report-december-iranian-messaging-apps/
+[s-fbi-psa]: https://www.ic3.gov/PSA/2024/PSA241203
+[s-gtig-linking]: https://cloud.google.com/blog/topics/threat-intelligence/russia-targeting-signal-messenger
+[s-habituation]: https://aisel.aisnet.org/misq/vol42/iss2/3
 [s-apple-wifiaware]: https://developer.apple.com/forums/thread/790195
 [s-android-integrity-classic]: https://developer.android.com/google/play/integrity/classic
 [s-android-quickshare]: https://www.android.com/intl/en_ie/quick-share/with-iphone/
