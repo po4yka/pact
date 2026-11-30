@@ -66,7 +66,8 @@ The first version does not include a relay server, push notifications, messaging
 | --- | --- |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Product scope, threat model, components, trust model, pairing, the intent approval protocol, state and storage, recovery, the iOS and Android implementations, the FFI boundary, release conditions, and the roadmap |
 | [docs/CRYPTOGRAPHY.md](docs/CRYPTOGRAPHY.md) | Cryptographic profiles, keys and their lifecycle, deterministic encoding, signed objects, capsule and vault encryption, forward secrecy limits, library selection, and test vectors |
-| [AGENTS.md](AGENTS.md) | Working rules for contributors and coding agents |
+| [AGENTS.md](AGENTS.md) | Working rules for contributors and coding agents, and the setup of the pinned Rust agent skills |
+| [.claude/settings.json](.claude/settings.json) | Shared Claude Code settings: the Rust skills marketplace at a pinned release and the enabled bundles |
 
 ## Repository layout
 

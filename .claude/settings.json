@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "extraKnownMarketplaces": {
+    "rust-skills": {
+      "source": {
+        "source": "github",
+        "repo": "po4yka/rust-skills",
+        "ref": "v0.5.0"
+      },
+      "autoUpdate": false
+    }
+  },
+  "enabledPlugins": {
+    "rust-skills-language@rust-skills": true,
+    "rust-skills-design@rust-skills": true,
+    "rust-skills-build@rust-skills": true,
+    "rust-skills-testing@rust-skills": true,
+    "rust-skills-concurrency@rust-skills": true,
+    "rust-skills-production@rust-skills": true,
+    "rust-skills-ffi@rust-skills": true
+  }
+}
