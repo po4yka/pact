@@ -2,7 +2,7 @@
 
 Pact helps people verify trusted contacts and confirm specific intents. The verification does not depend on a phone number, a voice, a video call, or a messenger account.
 
-> **Status: design stage.** This repository contains the specification only. There is no implementation yet. The protocol design has not passed formal analysis, an external audit, or implementation tests.
+> **Status: foundation stage.** This repository contains the specification and a skeleton of the implementation: a Rust workspace and the two native applications, with one call from each UI through the FFI to the Rust core. No part of the protocol is implemented yet. The protocol design has not passed formal analysis, an external audit, or implementation tests.
 
 ## What Pact does
 
@@ -74,17 +74,17 @@ The first version does not include a relay server, push notifications, messaging
 
 ## Repository layout
 
-The layout below is the plan. The directories appear when the related work starts.
-
 ```text
-crates/      Rust core: types, codec, crypto, protocol, policy, trust, vault, transport, ffi
+crates/      Rust core: types, codec, crypto, protocol, policy, trust, vault, transport, ffi, test vectors
 apps/
-  ios/       Native SwiftUI client
-  android/   Native Kotlin and Jetpack Compose client
-protocol/    Schemas, profiles, test vectors, threat model
+  ios/       Native SwiftUI client: one Xcode project and local Swift packages
+  android/   Native Kotlin and Jetpack Compose client: one Gradle build with convention plugins
+protocol/    Schemas, profiles, test vectors, threat model (empty until the protocol is frozen)
 tools/       Packaging and compatibility tools
 docs/        Specification
 ```
+
+Each directory exists. [crates/README.md](crates/README.md) gives the content of each crate and the dependency direction. Most crates have a description only: their content depends on decisions that are not final. The commands to build, test, and lint each part are in [AGENTS.md](AGENTS.md#verification).
 
 ## Roadmap
 
