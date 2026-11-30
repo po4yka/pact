@@ -32,6 +32,9 @@ path = [
   "apps/android/gradle/verification-keyring.keys",
   "apps/android/build-logic/gradle/verification-metadata.xml",
   "apps/android/build-logic/gradle/verification-keyring.keys",
+  # cargo vet writes these files again on each change of the audits.
+  "supply-chain/*.toml",
+  "supply-chain/imports.lock",
   # The generated UniFFI bindings (docs/STATIC-ANALYSIS.md §1, rule 4).
   # tools/packaging/generate-bindings.sh writes them, and its --check mode
   # compares them byte for byte, so they cannot carry a line of their own.

@@ -134,12 +134,21 @@ The exact paths of the `rand` and `getrandom` items depend on the selected crate
 - **Bans.** Duplicate versions of a crate give a warning. These crates are banned: HTTP clients and servers (`reqwest`, `hyper`, `ureq`, `curl`, `isahc`), because Pact has no backend; `openssl` and `openssl-sys`, because the cryptographic libraries are selected in [CRYPTOGRAPHY.md §14](CRYPTOGRAPHY.md#14-cryptographic-libraries-and-trusted-code-base). A cryptographic crate that is not selected in CRYPTOGRAPHY.md is banned by name when it appears.
 - **Sources.** Only crates.io. A Git dependency fails the check.
 
+`deny.toml` at the root of the repository implements these parts:
+
+- `[graph] all-features = true`, so a dependency of one feature or one target is also checked.
+- `unmaintained = "all"`, `unsound = "all"`, and `yanked = "deny"`.
+- The license allow-list has only the licenses that the dependencies use: `Apache-2.0`, `Apache-2.0 WITH LLVM-exception`, `MIT`, `MPL-2.0`, and `Unicode-3.0`. A new license is added with the dependency that needs it. The workspace crates are checked too.
+- `wildcards = "deny"` with `allow-wildcard-paths = true`: the workspace crates refer to each other by path, and they are not published.
+- **Exception.** RUSTSEC-2026-0374: `basic-toml` 0.1.10 is unmaintained and has no safe upgrade. It comes only through UniFFI 0.33.0, `uniffi_bindgen`, and `askama` 0.16.1, which generate the binding templates at build time. The user approved the exception until 28 February 2027 ([§10](#10-open-items)).
+
 Other checks:
 
-- `cargo vet` records an audit for each dependency version. The audit of a cryptographic crate refers to the evaluation of [CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria). Imported audit sets of other organizations are an open item ([§10](#10-open-items)).
+- `cargo vet` records an audit for each dependency version. The audit of a cryptographic crate refers to the evaluation of [CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria). Imported audit sets of other organizations are an open item ([§10](#10-open-items)). `cargo vet init` wrote `supply-chain/` with an exemption (`safe-to-deploy`) for each of the 86 crates of `Cargo.lock` on 30 November 2026. An exemption is not an audit: it records the baseline, and a new or updated crate needs an audit. `supply-chain/` imports no audit set.
 - `cargo shear` fails on a dependency that no crate uses.
 - `cargo geiger` gives the volume of `unsafe` in each dependency. This is an input to criterion 8 of [CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria). It is a report, not a gate.
 - `cargo tree -e features` with the release profile shows that no test feature (test RNG, test profiles) is in a release build ([AGENTS.md](../AGENTS.md#invariants), invariant 10). The build fails if such a feature is present.
+- **Test features.** The user selected this rule: a test feature is a Cargo feature whose name starts with `test-`, for example `test-rng` or `test-profiles`. `tools/check_release_features.py` reads the normal dependency graph of `pact-ffi` for each target from `cargo tree` and fails when an enabled feature has this prefix. `pact-ffi` is the release artifact, and the packaging scripts build it with its default features. Cargo resolves features without regard to the profile. The script fails closed when `cargo tree` fails.
 
 ### 3.6. Dynamic analysis in CI
 
@@ -148,6 +157,8 @@ These checks are not static, but CI runs them with the static checks:
 - **Miri** runs the unit tests of `pact-types`, `pact-codec`, `pact-crypto`, `pact-protocol`, and `pact-policy` on each pull request. Miri cannot run FFI or native code. It does not check `pact-ffi` or the calls through Swift and Kotlin.
 - **Fuzzing** runs on a schedule, not on each pull request. A short run of each target on each pull request checks that the targets build and run.
 - Miri and `cargo-fuzz` need a nightly toolchain. CI pins a dated nightly in these jobs only. The release build uses the stable toolchain of `rust-toolchain.toml`.
+- **The nightly pin.** The user selected `nightly-2026-11-28` (1.102.0-nightly, commit `c82ce1563` of 27 November 2026). It has the `miri` component on Linux x86_64 and macOS arm64. On 30 November 2026, `cargo miri test` passed on the five crates.
+- **Fuzz targets.** No parser exists yet, so there is no `fuzz/` directory. `tools/fuzz.sh <seconds>` runs each target of `cargo fuzz list` for the given time. Without `fuzz/Cargo.toml`, it prints a notice and exits 0 (decision of the user). A `fuzz/` directory without a target fails. The change that adds the first parser adds `fuzz/` and its targets.
 
 ## 4. Android
 
@@ -438,6 +449,8 @@ A protocol state machine or a generated table can need an exception. Protocol te
 | Miri and the cryptographic crates | Whether Miri runs the selected cryptographic crates (SIMD intrinsics, CPU feature detection) in an acceptable time; tests that Miri cannot run use `#[cfg_attr(miri, ignore)]` with a reason |
 | SwiftLint analyze | That the SwiftLint command plugin runs `swiftlint analyze` with a compiler log of the Xcode project; if not, CI uses the SwiftLint 0.65.1 release binary with a checked SHA-256 |
 | CodeQL for Swift | Add Swift when CodeQL supports Swift 6.4 |
+| `cargo vet` exemptions | Replace the exemptions of the initial 86 crates with audits, first for the crates in the dependency graph of `pact-ffi` ([§3.5](#35-supply-chain)) |
+| RUSTSEC-2026-0374 | The exception for `basic-toml` ends on 28 February 2027. Check whether a UniFFI release no longer depends on `basic-toml` ([§3.5](#35-supply-chain)) |
 | Imported `cargo vet` audits | Which audit sets of other organizations Pact imports, if any; an import is a trust decision of the user |
 | Android security lints | Add `com.android.security.lint:lint` if its maintenance continues |
 | Custom Android Lint checks | A `:lint` module for Pact rules, for example no `android.util.Log` in release code |

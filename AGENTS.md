@@ -221,8 +221,18 @@ Run the checks of each part that a change touches. `docs/STATIC-ANALYSIS.md` §7
 | Documentation | `RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --locked` |
 | Test | `cargo test --workspace --locked` |
 | The committed bindings are current | `tools/packaging/generate-bindings.sh --check` |
+| Advisories, licenses, bans, and sources | `cargo deny --locked check` |
+| Audit records | `cargo vet --locked` |
+| Unused dependencies | `cargo shear` |
+| No test feature in the release build | `python3 tools/check_release_features.py` |
+| Miri (pinned nightly) | `cargo +nightly-2026-11-28 miri test --locked -p pact-types -p pact-codec -p pact-crypto -p pact-protocol -p pact-policy` |
+| Fuzz smoke run (pinned nightly) | `tools/fuzz.sh 30` |
 
 - `cargo fmt --all` formats the sources. `tools/packaging/generate-bindings.sh --write` regenerates the Kotlin and Swift bindings after a change of `crates/pact-ffi`. Commit the generated files with the Rust change.
+- The supply-chain tools are cargo-deny 0.22.2, cargo-vet 0.10.3, cargo-shear 1.14.1, and cargo-fuzz 0.13.2. Install each one with `cargo install --locked --version <version>`. Miri and cargo-fuzz use `nightly-2026-11-28` with the `miri` and `rust-src` components (`docs/STATIC-ANALYSIS.md` §3.6). Ask the user before you install a tool.
+- `deny.toml` has the policy of `cargo deny`. An advisory exception names the advisory, the reason, and the end date, and needs the approval of the user. `supply-chain/` has the records of `cargo vet`: a new or updated crate needs an audit (`cargo vet certify`) or an approved exemption.
+- A Cargo feature whose name starts with `test-` is a test feature, and it MUST NOT be enabled in the dependency graph of `pact-ffi`.
+- `tools/fuzz.sh` exits 0 with a notice while `fuzz/` does not exist. The change that adds the first parser adds `fuzz/` and its targets.
 - `rust-toolchain.toml` pins the toolchain, and `Cargo.lock` pins each crate. The scripts in `tools/packaging/` and the Gradle task use their own target directories, so a `CARGO_TARGET_DIR` of the environment does not change their results.
 
 ### Android application
