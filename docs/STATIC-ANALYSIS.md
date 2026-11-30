@@ -285,12 +285,14 @@ The tools in this section run on GitHub and on the computers of contributors. Th
 
 - `reuse lint` (REUSE tool 6.3.0) checks that each file has license and copyright information. CI runs the `fsfe/reuse` container image by its digest, because the image of `fsfe/reuse-action` 6.0.0 has only the major version 6 tag. Dependabot does not update this digest, so a REUSE update changes it by hand.
 - The change that adds the check also adds `LICENSES/MPL-2.0.txt` and `REUSE.toml`. `LICENSE` stays for the repository host.
-- `REUSE.toml` gives the license for files that cannot carry a comment: the JSON files, `Cargo.lock`, `Package.resolved`, the JSON test vectors, images, and screenshot references. It also gives the copyright text for all files, so a source file needs only the `SPDX-License-Identifier` line of [AGENTS.md](../AGENTS.md#conventions). A file that can carry a comment and has no such line fails `reuse lint`. A Markdown file has the line in an HTML comment. The copyright text is `2026 The Pact contributors`.
+- `REUSE.toml` gives the license for files that cannot carry a comment: the JSON files, `Cargo.lock`, `Package.resolved`, the JSON test vectors, images, and screenshot references. It does the same for the files that Xcode and Gradle write (the project file, the scheme, the wrapper properties, and the dependency verification files) and for the generated UniFFI bindings, because `tools/packaging/generate-bindings.sh --check` compares them byte for byte. It also gives the copyright text for all files, so a source file needs only the `SPDX-License-Identifier` line of [AGENTS.md](../AGENTS.md#conventions). A file that can carry a comment and has no such line fails `reuse lint`. A Markdown file has the line in an HTML comment. The copyright text is `2026 The Pact contributors`.
+- The Gradle wrapper (`gradlew`, `gradlew.bat`, `gradle-wrapper.jar`) is a copy from Gradle under Apache-2.0. `REUSE.toml` states this, and `LICENSES/Apache-2.0.txt` has the license text.
+- A source file that contains the license line as test data puts it between `REUSE-IgnoreStart` and `REUSE-IgnoreEnd` comments.
 - `AGENTS.md`, `README.md`, and this document quote the `SPDX-License-Identifier` line as an example. REUSE cannot parse the quote as a license expression. For these three files, `REUSE.toml` overrides the information in the file text.
 
 ### 6.2. Spelling and links
 
-- `typos` 1.52.2 checks each text file. `_typos.toml` excludes the test vectors and the hexadecimal strings, and it lists the cryptographic terms.
+- `typos` 1.52.2 checks each text file. `_typos.toml` excludes the test vectors, the armored PGP keys of Gradle dependency verification, and the hexadecimal strings, and it lists the cryptographic terms.
 - lychee 0.24.2 checks the relative links and the section anchors of the Markdown documents ([AGENTS.md](../AGENTS.md#verification)). The blocking job is offline. A scheduled job checks the external links and is not blocking.
 - lychee 0.24.2 with `--offline` and `--include-fragments` checks the anchors of local Markdown files: a test on 30 November 2026 found a missing anchor, a missing file, and a missing anchor in the same file. No separate check script is necessary. lychee compares an anchor without case.
 

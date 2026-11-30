@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
 # Schemas
 
 This directory will contain the message schemas of Pact with the registry of the integer field keys (`docs/CRYPTOGRAPHY.md` §5.1).

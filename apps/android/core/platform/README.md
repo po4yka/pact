@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
 # `:core:platform`
 
 This module is the home of the native adapters of the Android application: Keystore, the biometric prompt, Protected Confirmation, lifecycle, clock, Bluetooth LE, and files (`docs/PLATFORM-STACK.md` §3.7, §3.8). Its Hilt modules will provide the native providers of `docs/ARCHITECTURE.md` §15.2.

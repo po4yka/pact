@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
 # Profiles
 
 This directory will contain the pinned definition of each cryptographic profile: the algorithms, the parameters, the encodings, and the domain separation labels (`docs/CRYPTOGRAPHY.md` §3).

@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
 # Packaging
 
 These tools give the Rust core to the two applications (`docs/ARCHITECTURE.md` §4.5, `docs/PLATFORM-STACK.md` §2).

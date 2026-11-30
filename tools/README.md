@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
 # Tools
 
 Build and verification tools of the repository (`docs/ARCHITECTURE.md` §4.5).

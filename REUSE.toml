@@ -5,8 +5,8 @@
 # comment (AGENTS.md, Conventions), so `reuse lint` finds a file without it.
 # The second annotation gives the license for files that cannot carry a
 # comment. REUSE uses only the last annotation that matches a file, so each
-# annotation repeats the copyright text. Add Cargo.lock, Package.resolved,
-# the test vectors, and images to the second annotation when they exist.
+# annotation repeats the copyright text. Add the test vectors to the second
+# annotation when they exist.
 version = 1
 
 [[annotations]]
@@ -15,10 +15,45 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 The Pact contributors"
 
 [[annotations]]
-path = ["*.json", "**/*.json"]
+path = [
+  "*.json",
+  "**/*.json",
+  "Cargo.lock",
+  "**/Package.resolved",
+  "**/*.png",
+  # The JSON configuration of swift format, which has no comment syntax.
+  "apps/ios/.swift-format",
+  # Xcode and Gradle write these files and remove a comment that they do not
+  # know.
+  "apps/ios/Pact.xcodeproj/project.pbxproj",
+  "apps/ios/Pact.xcodeproj/xcshareddata/xcschemes/*.xcscheme",
+  "apps/android/gradle/wrapper/gradle-wrapper.properties",
+  "apps/android/gradle/verification-metadata.xml",
+  "apps/android/gradle/verification-keyring.keys",
+  "apps/android/build-logic/gradle/verification-metadata.xml",
+  "apps/android/build-logic/gradle/verification-keyring.keys",
+  # The generated UniFFI bindings (docs/STATIC-ANALYSIS.md §1, rule 4).
+  # tools/packaging/generate-bindings.sh writes them, and its --check mode
+  # compares them byte for byte, so they cannot carry a line of their own.
+  "apps/android/core/ffi/src/main/kotlin/dev/po4yka/pact/core/ffi/generated/*.kt",
+  "apps/ios/Packages/PactCoreFFI/Sources/PactCoreBindings/*.swift",
+  "apps/ios/Packages/PactCoreFFI/Headers/PactCoreRustFFI/*",
+]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 The Pact contributors"
 SPDX-License-Identifier = "MPL-2.0"
+
+# The Gradle wrapper comes from Gradle without change. Its scripts state the
+# Apache-2.0 license; the JAR file cannot carry it.
+[[annotations]]
+path = [
+  "apps/android/gradlew",
+  "apps/android/gradlew.bat",
+  "apps/android/gradle/wrapper/gradle-wrapper.jar",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2015 the original authors of Gradle"
+SPDX-License-Identifier = "Apache-2.0"
 
 # These documents quote the text "SPDX-License-Identifier: MPL-2.0" as an
 # example, and REUSE cannot parse the quote as a license expression. For these

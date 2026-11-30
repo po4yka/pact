@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
 # Protocol
 
 This directory will contain the frozen protocol of Pact as data that does not depend on a programming language (`docs/ARCHITECTURE.md` §4.5).

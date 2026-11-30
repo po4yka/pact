@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
 # Pact for iOS
 
 The native iOS application: SwiftUI and the Rust core through UniFFI. `docs/PLATFORM-STACK.md` §4 selects each framework, tool, and version. The commands to build, test, and format are in `AGENTS.md`, section "Verification".

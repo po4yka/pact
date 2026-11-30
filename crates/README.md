@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
 # Rust core
 
 The crates of this directory are the Rust core of Pact. `docs/ARCHITECTURE.md` §4.4 gives the responsibility of each crate. The workspace root is the repository root.

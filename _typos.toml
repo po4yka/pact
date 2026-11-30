@@ -8,6 +8,8 @@ extend-exclude = [
   ".git/",
   # Test vectors are data, not text (CRYPTOGRAPHY.md §15).
   "protocol/vectors/",
+  # Armored PGP keys of Gradle dependency verification are data, not text.
+  "verification-keyring.keys",
   # License texts are copied without change.
   "LICENSE",
   "LICENSES/",
