@@ -1,0 +1,1779 @@
+# Pact: Architecture, Protocols, and Security Model
+
+- **Document version:** 0.2
+- **Date:** 30 November 2026
+- **Status:** detailed draft of the technical specification; the basis for implementation and independent analysis
+- **Platforms:** iOS 27+ and Android 17 / API 37+
+- **Shared core:** Rust
+- **User interface:** SwiftUI on iOS; Kotlin and Jetpack Compose on Android
+
+> **Purpose of Pact:** to help people verify trusted contacts and confirm specific intents. The verification does not depend on a phone number, a voice, a video call, or a messenger account.
+>
+> The cryptographic primitives follow published standards. The Pact composition in this document is an application protocol design. It has not passed formal analysis, an external audit, or implementation tests. The document explicitly marks the decisions that must be final before the release of a compatible wire format.
+
+This document describes the system: components, trust model, protocols, state, storage, platforms, and release conditions. The companion document [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md) describes the algorithms, keys, encodings, and the objects that Pact signs and encrypts.
+
+## How to read this document
+
+- A **platform or standard fact** has a link to a primary source.
+- A **Pact decision** defines the proposed behavior of the application.
+- A **release condition** is a check. Without it, Pact cannot claim the related property to the user.
+- A **research direction** is not part of the guarantees of the first version.
+
+The words **MUST**, **MUST NOT**, and **SHOULD** state requirements for the future Pact implementation. They do not mean that an implementation exists or that it passed a check.
+
+The pseudocode, profile names, and data structures explain the design. They are not a finished cryptographic library and not the final binary specification. The exact field numbers, the message registry, the test vectors, and the migration format are separate conditions for the protocol freeze.
+
+## Contents
+
+1. [Product summary and decisions](#1-product-summary-and-decisions)
+2. [Scope of the first version](#2-scope-of-the-first-version)
+3. [Threat model](#3-threat-model)
+4. [System architecture](#4-system-architecture)
+5. [Identity and trust model](#5-identity-and-trust-model)
+6. [Device pairing](#6-device-pairing)
+7. [Intent approval protocol](#7-intent-approval-protocol)
+8. [Capsules and transport](#8-capsules-and-transport)
+9. [State, time, redelivery, and failures](#9-state-time-redelivery-and-failures)
+10. [Local storage](#10-local-storage)
+11. [Devices, revocation, and recovery](#11-devices-revocation-and-recovery)
+12. [Family circles and joint approval](#12-family-circles-and-joint-approval)
+13. [iOS 27: native implementation](#13-ios-27-native-implementation)
+14. [Android 17: native implementation](#14-android-17-native-implementation)
+15. [The Rust, Swift, and Kotlin boundary](#15-the-rust-swift-and-kotlin-boundary)
+16. [Carriers, privacy, and user interface](#16-carriers-privacy-and-user-interface)
+17. [Security verification and release conditions](#17-security-verification-and-release-conditions)
+18. [Implementation sequence](#18-implementation-sequence)
+19. [Decisions to finalize before production](#19-decisions-to-finalize-before-production)
+20. [Architecture decision register](#20-architecture-decision-register)
+21. [Glossary](#21-glossary)
+22. [Primary sources and context](#22-primary-sources-and-context)
+
+## 1. Product summary and decisions
+
+Pact creates verifiable trust links between people. After two devices are paired, the application lets a user ask a specific contact a question and receive a signed answer to exactly that question.
+
+Example: a caller claims to be Boris and asks Anna to transfer money. Anna opens Boris's card, which she verified earlier in Pact. She creates a request: "Do you ask me to transfer 500 GEL to this account with this purpose?" Boris sees the full terms and approves or declines them. Anna receives a result that is bound to the original request, to her device, and to a limited validity period.
+
+This answer is more useful than a shared family password. It contains individual key ownership, the exact action, and a fresh request. But it does not prove that the person on the phone line is Boris, that Boris acts voluntarily, or that the payment is reasonable.
+
+### 1.1. Core decisions
+
+| Area | Decision |
+| --- | --- |
+| Name | **Pact** |
+| User task | Verify a contact and confirm a specific intent |
+| Primary trust model | Verified contacts and separate keys for each device |
+| Shared implementation | Rust: protocol state, verification, policies, serialization, cryptographic providers |
+| iOS | Native SwiftUI, CryptoKit, Secure Enclave, Keychain, LocalAuthentication |
+| Android | Native Compose, Android Keystore / KeyMint, BiometricPrompt, available hardware mechanisms |
+| Action signature | Candidate: ECDSA P-256/SHA-256 **and** ML-DSA-87; verification of both is mandatory |
+| Capsule encryption | Candidate: HPKE Base + X-Wing + HKDF-SHA-256 + AES-256-GCM |
+| Local storage | A separate random key, AEAD, system access protection, and explicit session lock |
+| Infrastructure | No backend of its own in the first version; capsules go through channels that Pact does not operate |
+| Offline operation | Verification and transfer of capsules between devices that were paired earlier |
+| Recovery | New device keys; a separate confirmation that links them to the earlier contact |
+| First version | Small requests and responses; no built-in messenger and no custom ratchet |
+| Absolute guarantees | Not claimed; the information-theoretic mode is a separate research topic |
+
+### 1.2. Relation to the original family TOTP idea
+
+The original idea of a shared family code is useful as a habit: verify unusual requests one more time. But a shared secret lets each member impersonate the others, and a code does not describe the action that it confirms. A middleman can also relay a real code. Pact develops the idea toward individual keys, addressed requests, and explicit confirmation of terms. The original article is listed in the [context sources](#225-original-discussion-links). It is not the Pact protocol specification.
+
+The first version of Pact does not use a shared TOTP as the basis of identity, recovery, or authorization of important actions.
+
+### 1.3. What a successful verification means
+
+Correct wording of the result:
+
+> "The device whose keys you earlier linked to Boris approved this request. Both signatures are verified. The response refers to your current request and agrees with the available key revocation data."
+
+Wording that is not acceptable:
+
+- "This is definitely Boris, and he is safe."
+- "Fraud is impossible."
+- "The transfer is safe."
+- "A break-in is impossible."
+- "All components are protected against all future quantum and mathematical attacks."
+
+### 1.4. Autonomy: no backend of its own
+
+The first version of Pact consists only of the applications on iOS and Android. Pact operates no relay, no account service, no push service, and no directory. The reasons:
+
+- **A server can be blocked.** Some networks permit only a list of approved domestic services during a shutdown, for example the shutdowns in Russia and Iran in 2026. A relay outside that list does not work at the moment when a user needs it. [Human Rights Watch][s-hrw-shutdowns], [Filterwatch][s-filterwatch-iran].
+- **A server can be seized or compelled.** It also collects the metadata of all users in one place.
+- **The protocol does not need a server for trust.** The keys are pinned in person, and each capsule is signed and encrypted end to end.
+
+The consequences are explicit. Remote delivery uses channels that Pact does not operate ([§8.2](#82-carriers)). There is no push notification, so a response can take hours ([§9.3](#93-time-and-freshness)). A revocation moves more slowly ([§11.4](#114-limit-of-offline-revocation)). A carrier can see that two people exchange Pact data ([§16.2](#162-metadata)).
+
+## 2. Scope of the first version
+
+### 2.1. Primary scenarios
+
+1. Create a local profile and device keys.
+2. Add a trusted contact in person.
+3. Request a contact check from a known contact.
+4. Confirm a specific claim or intent.
+5. Decline a request, cancel a pending request, and handle expiry.
+6. Transfer an encrypted capsule through the local channel, a file, a QR image, or text in a third-party app.
+7. Add a second device with an explicit change of the trusted set.
+8. Revoke a lost device.
+9. Export user data and restore it on a new device.
+10. Show a clear history of approvals and trust status.
+
+For the first version, it is reasonable to limit the intent types to these: contact check, confirmation of a payment request, approval of a family action that was described in advance, and admission or revocation of a device. Each type has its own schema and action text.
+
+### 2.2. Functions that need a separate specification
+
+- Full messaging with forward secrecy and post-compromise security.
+- Remote initial pairing through a short authentication string (SAS).
+- Group governance with quorum and guardian recovery.
+- Information-theoretic one-time materials.
+- Approval of actions of third-party applications through an SDK.
+- Attachments, voice, video, and large files.
+- Automation of payments or other external actions.
+- A relay server that Pact operates, and push notifications.
+- A voice code mode for networks where only calls and SMS work ([CRYPTOGRAPHY.md §13](CRYPTOGRAPHY.md#13-research-voice-code-mode)).
+
+This document describes the direction of these functions so that the architecture takes them into account. Their presence in the document does not make them a commitment of the first version.
+
+### 2.3. Automation limit
+
+Pact issues a verifiable approval result. It MUST NOT automatically execute a bank transfer, change payment details, or authorize an action of a different application.
+
+If an integration appears later, the recipient of the result MUST verify the audience, the scope, the exact action parameters, the validity period, and single use. An identity confirmation does not become a payment authorization.
+
+## 3. Threat model
+
+### 3.1. Assets
+
+| Asset | Why it is important |
+| --- | --- |
+| Private signing keys | They issue approvals and trust-governance events |
+| Private decryption keys | They open capsules that are addressed to the device |
+| Trust map | It links keys to people, devices, and permissions |
+| Request state | It prevents reuse of an old approval |
+| Revocation and version state | It prevents acceptance of a known outdated key |
+| User intent | It defines what the person agreed to confirm |
+| History and contacts | They contain private data about relations and actions |
+| Backups | They can disclose history or bring back a dangerously old state |
+| Build and updates | They define which code gets access to keys and to the screen |
+
+### 3.2. Adversaries and protection limits
+
+| Adversary / situation | Designed protection | Remaining limit |
+| --- | --- | --- |
+| Network interception | End-to-end encryption and signatures | Some metadata is visible; delivery can be blocked |
+| Hostile or substituted carrier | Verified keys, signed events, no silent replacement, encrypted content | The carrier sees who exchanges Pact data, and it can delay, block, or hide messages and revocations |
+| Network shutdown, or a list of permitted services | No server of its own to block; local channels between devices; each carrier that still works | When no carrier works, only devices that are near each other can exchange data |
+| Removal of the application from a store | No protection in the protocol | The distribution of the application is outside this design |
+| Traffic recording for future analysis | A PQ component in the key agreement | The strength of the algorithm and of the implementation stays an assumption |
+| Replay of an old response | Random challenge, local pending record, atomic completion | A full rollback of local state needs additional measures |
+| Theft of a locked phone | System protection, hardware keys, ACLs, closed vault | Dependence on the device, the passcode, and platform vulnerabilities |
+| Control of the unlocked application | Typed operations, key authorization, parser isolation | A compromised process can see plaintext and try to use permitted keys |
+| Compromise of the OS or hardware | Risk reduction through hardware boundaries and integrity signals | An application has no full protection from its own compromised base |
+| Malicious trusted contact | Individual keys and limited permissions | A trusted person can lie and sign harmful requests |
+| A middleman relays a real request | Binding to specific parties and to the meaning of the action | Cryptography alone cannot exclude a social relay |
+| Coercion | Explicit UX, the option to decline, separate organizational measures | A signature does not prove free will |
+| Malicious backup | AEAD, new device identity, a check that the state is current | Encryption alone does not make an old correct state new |
+| Developer or dependency error | Rust, limited `unsafe`, protocol tests, audit, build control | Memory safety is not logic or cryptography correctness |
+
+### 3.3. Assumptions
+
+For the normal mode, Pact assumes that:
+
+- a correct system CSPRNG generated the secrets;
+- the selected primitives keep their claimed computational properties;
+- the user verified the initial mapping between the person and the keys;
+- the application code and the required hardware boundary enforce the claimed policy;
+- the critical screen shows the correct intent;
+- deletion of secrets and locking decrease the access window, but they do not erase copies that an attacker already made.
+
+The phrase "post-quantum encryption is used" cannot replace any of these items.
+
+## 4. System architecture
+
+### 4.1. Components
+
+```mermaid
+flowchart TD
+    UI["Native UI"]
+    CORE["Rust: protocol and policies"]
+    NATIVE["Native security adapters"]
+    HW["Secure Enclave / Keystore"]
+    VAULT["Encrypted state"]
+    PARSER["Isolated parser"]
+    TRANSPORT["Capsule transport"]
+    CARRIER["Untrusted carriers"]
+    UI --> CORE
+    CORE --> NATIVE
+    NATIVE --> HW
+    CORE --> VAULT
+    TRANSPORT --> PARSER
+    PARSER --> CORE
+    CORE --> TRANSPORT
+    TRANSPORT <--> CARRIER
+```
+
+The diagram shows roles. It does not mean that each component must be a separate process. Platform mechanisms create the real parser isolation. A split of Rust into crates does not create a security boundary by itself.
+
+### 4.2. What Rust owns
+
+Rust is the single source of decisions about protocol transitions:
+
+- message schemas and deterministic serialization;
+- identifiers, key binding, and signature purposes;
+- verification of signatures and of request semantics;
+- management of the pending, completed, revoked, and uncertain states;
+- selection of the permitted cryptographic profile;
+- checks of freshness, idempotency, and policy version;
+- recovery and quorum logic;
+- encryption of portable data;
+- private state models and preparation of safe display models;
+- portable cryptographic operations that do not need a system key.
+
+Swift and Kotlin do not contain parallel, slightly different implementations of the trust policy.
+
+### 4.3. What the native platform owns
+
+| Capability | Reason for a native implementation |
+| --- | --- |
+| Creation of non-exportable keys | Hardware and system API |
+| Signature / decapsulation with a hardware key | The key material MUST NOT be exported for Rust |
+| Biometric prompt and passcode | System user authorization |
+| Protected Confirmation | Trusted UI of supported Android devices |
+| Keychain / Keystore | Access restrictions, device binding |
+| Lock, lifecycle, protected data | Platform semantics of availability |
+| Background execution | System restrictions of iOS and Android |
+| Bluetooth LE, share sheet, file type association | System interfaces of the carriers |
+| Camera, QR, system file picker | Permissions and native interaction |
+| Screen protection and app-switcher preview | Capabilities of the specific OS |
+| App Attest / key attestation | Platform services and verifiable evidence |
+
+**Boundary:** an opaque handle represents a private hardware key. But the KEM result, the key of the open vault, plaintext, and other derived secrets can be in application memory and can cross the FFI. "The key is not exportable" does not mean "no secret leaves the hardware module".
+
+### 4.4. Proposed Rust modules
+
+| Module | Responsibility |
+| --- | --- |
+| `pact-types` | Identifiers, bounded types, validated models |
+| `pact-codec` | Schemas, deterministic CBOR, limits |
+| `pact-crypto` | Provider interfaces and verified compositions |
+| `pact-protocol` | States of pairing, requests, responses, and events |
+| `pact-policy` | Permissions, key requirements, freshness requirements |
+| `pact-trust` | Contacts, device sets, versions, revocations |
+| `pact-vault` | AEAD records, transactions, journal, export |
+| `pact-transport` | Capsules, outbox, inbox, redelivery |
+| `pact-ffi` | Narrow application interface and callbacks |
+| `pact-test-vectors` | Shared positive and negative vectors |
+
+The domain model MUST NOT use arbitrary strings in place of identifiers. `RequestId`, `DeviceId`, `KeyBundleHash`, and `OperationId` are different types.
+
+### 4.5. Native projects and build
+
+Recommended repository structure:
+
+```text
+crates/
+  pact-types/
+  pact-codec/
+  pact-crypto/
+  pact-protocol/
+  pact-policy/
+  pact-trust/
+  pact-vault/
+  pact-transport/
+  pact-ffi/
+apps/
+  ios/
+  android/
+protocol/
+  schemas/
+  profiles/
+  vectors/
+  threat-model/
+tools/
+  packaging/
+  compatibility/
+```
+
+iOS receives the Rust library and the generated bindings in a verifiable XCFramework / Swift Package. Android receives the native libraries for the necessary ABIs and the Kotlin bindings in an AAR. Simulator builds and hardware builds are separate. Debug keys and test cryptographic profiles are not included in production.
+
+## 5. Identity and trust model
+
+### 5.1. Person, device, and key are different entities
+
+**Person** is a local record about a known person. Pact does not give it a legal or state identity.
+
+**Device** is a specific installation on a specific device with its own key set and admission history.
+
+**Key bundle** is an immutable set of public keys, purposes, and parameters that are registered together.
+
+**Relationship** is a verified link between two parties. It contains the trust history and the restrictions.
+
+**Trust policy** is the set of rules that defines which devices and which proofs are sufficient for a specific action.
+
+A phone number, an email address, an avatar, and a name are hints. They do not replace the binding of trusted keys. The user selects the name locally. A remote party cannot silently rename itself to a different known contact.
+
+### 5.2. Minimal entities
+
+| Entity | Primary fields |
+| --- | --- |
+| `PersonRecord` | Local ID, name, source of acquaintance, list of relationships |
+| `DeviceRecord` | Device ID, epoch, bundle hash, admissions, known restrictions |
+| `RelationshipRecord` | Relationship ID, parties, trust state, current policy version |
+| `TrustEvent` | Event type, previous hash, version, new permissions, signatures |
+| `ApprovalRequest` | Author, addressee, challenge, intent, deadline, policy binding |
+| `ApprovalResponse` | Request hash, decision, responding device, proofs |
+| `OperationRecord` | Local state, generation, deadline, commit result |
+| `CapabilityRecord` | Operation, provider, confirmed properties, source of proof |
+
+### 5.3. No shared family private key
+
+Each member and each device has its own keys. A family circle is a list of relationships and policies. It is not one secret that all members know.
+
+This lets Pact revoke one phone and tell the mother's approval from the brother's approval. An ordinary device loss does not make it necessary to change the keys of all members. If a specific relationship or a shared policy is compromised, a wider trust update can be necessary.
+
+### 5.4. Public key bundle
+
+A device publishes its public keys as an immutable **key bundle**. The bundle contains two composite signing bundles (device management and approval), one encryption key, an optional trusted confirmation key, key usage constraints, the supported protocol profiles, and the authorization policy version. The structure and the hash definitions are in [CRYPTOGRAPHY.md §6](CRYPTOGRAPHY.md#6-key-bundle).
+
+Rules that the trust model depends on:
+
+- Device management keys and approval keys SHOULD be separate. A key that is permitted to sign transport data does not get the right to change trusted guardians.
+- The two parts of a composite signing bundle are pinned together. A P-256 key of one device and an ML-DSA key of a different device are not a verified combination.
+- The verifier calculates each bundle hash itself.
+
+### 5.5. Trust states
+
+| State | Meaning |
+| --- | --- |
+| `Unverified` | The contact is received, but its binding to a person is not verified |
+| `Verified` | The selected pairing procedure is complete |
+| `ChangePending` | New keys or permissions are proposed |
+| `Stale` | It is not confirmed that the available state is current |
+| `Suspended` | The local policy temporarily prohibits use |
+| `Revoked` | A valid revocation event is known |
+| `RecoveryPending` | New keys are in verification after loss of access |
+
+An unknown contact and a revoked contact are different cases. A missing network also does not mean that a signature is incorrect. It can mean that fresh data is not available.
+
+## 6. Device pairing
+
+### 6.1. Primary path: verification in person
+
+1. Anna opens "Add contact" and selects pairing in person.
+2. Her device creates a random pairing ID, a nonce, and a commitment to her full current bundle.
+3. The screen shows a QR code with the version, the pairing ID, and the full commitment.
+4. Boris scans the QR code directly from Anna's device.
+5. The full bundle arrives through the local channel or a series of QR codes.
+6. Boris's device verifies the commitment, the schema, and the profile.
+7. The devices do the same verification in the opposite direction.
+8. Each user confirms who they add and with which permissions.
+9. Signed confirmations bind the two bundles, the two nonces, the roles, and the selected policy. They carry the proofs of possession for the signing keys.
+10. The application stores the trusted link before it shows successful completion.
+
+The QR code with the commitment does not need to be secret. Its value is the verified channel: the user gets it directly from the correct person. A photo of a QR code that an unverified person forwarded does not give this guarantee.
+
+### 6.2. Transcript binding
+
+Proposed data of the pairing confirmation:
+
+```text
+PairingConfirmation {
+    pairing_id
+    initiator_nonce
+    responder_nonce
+    initiator_bundle_hash
+    responder_bundle_hash
+    relationship_id
+    agreed_protocol_profiles
+    initial_trust_policy_hash
+    role
+}
+```
+
+Each party signs the correct object with its management bundle. The role context prevents the use of a reflected own message as the response of the other party.
+
+A signature of the management bundle does not prove possession of the approval keys or of the encryption key. Each key purpose has its own proof, and Pact reports possession of a key only after that proof is verified. The approval bundle signs a separate possession statement. The list of proofs is in [CRYPTOGRAPHY.md §4.5](CRYPTOGRAPHY.md#45-proof-of-possession-by-key-purpose).
+
+A check of access to the encryption key needs a separate **key confirmation**. Each party generates a fresh random secret challenge. It sends the challenge only inside an HPKE capsule to the already pinned key of the other party. The challenge is not published earlier in the QR code or in an open routing payload.
+
+The recipient returns a signed and encrypted acknowledgment. The acknowledgment contains the pairing ID, the hash of the full transcript, the two bundle hashes, the role of the recipient, and the received challenge. The other party compares it with the locally pending value. Pact can claim a check of access to the two encryption keys only after two matching confirmations.
+
+Receipt of an HPKE Base ciphertext proves nothing about ownership of the private key of the sender: any party can encrypt to a public key. The final design of the key-confirmation handshake and its transcript are a release condition.
+
+If one party loses the last confirmation, the state "waiting for completion" is permitted. Redelivery is idempotent. The application does not show a two-sided completion that does not exist.
+
+### 6.3. Short codes
+
+A short number or some words can help people find the same operation on two screens. They do not replace the full commitment and the cryptographic verification.
+
+The scheme "compare six digits of the public key hash" is not accepted as a safe pairing by itself. An active adversary can try to search for keys or a transcript that match the short value. A remote SAS needs a separate verified protocol with commitment to contributions, reveal, a limit on attempts, and a channel check.
+
+### 6.4. Remote invitation
+
+A contact that arrives through a link first has the `Unverified` status. A match of the name, number, avatar, email address, or a message from a known messenger does not change it to `Verified`.
+
+Permitted next paths: a later verification in person, an independent channel that was verified in advance, or a separate explicitly approved policy of confirmation by members that are already trusted. The last option is delegated trust. It MUST be visible to the user.
+
+## 7. Intent approval protocol
+
+### 7.1. Roles and semantics
+
+- **Request initiator A** wants to verify a claim or get a specific approval.
+- **Addressee B** approves or declines the exact object.
+- **Result recipient** in the first version is the original device of A.
+
+The intent types are different:
+
+| Type | What it confirms |
+| --- | --- |
+| `contact_check` | A response of a trusted device to a fresh request |
+| `claim_confirmation` | "I did make this request / claim" |
+| `action_approval` | "I approve exactly this action in the given scope" |
+| `device_admission` | Admission of a specific new bundle |
+| `device_revocation` | Revocation of the given device |
+| `recovery_approval` | Approval of a specific recovery proposal |
+
+A `contact_check` signature cannot be presented as an `action_approval`. A confirmation of a payment request is not the fact of a completed payment.
+
+### 7.2. Request
+
+```text
+ApprovalRequest {
+    protocol_version
+    request_id: Bytes32
+    challenge: Bytes32
+    initiator_device_id
+    initiator_device_epoch
+    intended_responder
+    permitted_responder_set_hash
+    relationship_id
+
+    intent_type
+    intent_schema_version
+    structured_intent
+    allowed_decisions
+
+    issued_at_utc
+    expires_at_utc
+    freshness_policy_id
+    request_policy_version
+    request_policy_hash
+    required_signature_profile
+    required_encryption_profile
+}
+```
+
+`intended_responder` is a verified reference to the expected member. The request and the local policy pin the permitted devices. A carrier cannot replace the addressee.
+
+The request policy contains real requirements, not an arbitrary version string: permitted keys, authorization type, requirements for how current the revocation data is, and additional proofs. The receiving party can apply stricter local restrictions.
+
+### 7.3. Intent example
+
+An illustration of domain data, not a JSON wire format:
+
+```json
+{
+  "intent_type": "claim_confirmation",
+  "claim": {
+    "speaker": "trusted-contact-reference",
+    "statement": "I requested this transfer",
+    "payer": "request-initiator-reference",
+    "amount_minor": 50000,
+    "currency": "GEL",
+    "beneficiary": {
+      "kind": "bank_account",
+      "account": "<full account details from the request>",
+      "display_name": "<beneficiary name>"
+    },
+    "purpose": "<exact purpose>"
+  }
+}
+```
+
+The UI generates a clear sentence from this structure. Arbitrary remote HTML, Markdown, or button text does not control the confirmation screen. The rules for amounts, payment details, and text are in [CRYPTOGRAPHY.md §5.2](CRYPTOGRAPHY.md#52-text-and-money).
+
+### 7.4. Response
+
+```text
+ApprovalResponse {
+    protocol_version
+    request_id
+    challenge
+    request_hash_sha512: Bytes64
+    initiator_device_id
+    initiator_device_epoch
+    responder_device_id
+    responder_device_epoch
+    relationship_id
+    decision
+    request_policy_hash
+    responder_policy_version
+    optional_confirmation_proof_hash
+}
+```
+
+The response gets two signatures and is encrypted for the permitted device of A. If the request is addressed to a person with more than one phone, Pact accepts the response only from a device in the pinned permitted set with valid permissions.
+
+### 7.5. Request creation algorithm
+
+```text
+prepare_request(contact, typed_intent):
+    require_unlocked_session()
+    require_allowed_contact_state(contact)
+    validate_intent_schema_and_permissions()
+    freeze_current_trust_and_policy_references()
+    generate_request_id_and_challenge()
+    construct_immutable_request()
+    start_local_deadline_of_freshness_profile()
+    sign_request_under_correct_key_usage()
+    create_encrypted_capsule()
+    atomically_commit_pending_and_outbox()
+    release_capsule_to_transport()
+```
+
+It is not permitted to send a request whose state is not stored yet. An error of the CSPRNG, the key, the policy, or the durable commit stops the operation.
+
+### 7.6. Approval algorithm
+
+```text
+approve_request(received_capsule):
+    parse_with_limits()
+    decrypt_and_authenticate_container()
+    verify_sender_bundle_and_both_signatures()
+    evaluate_sender_trust_head()
+    load_local_operation_by_authenticated_scope_and_request_hash()
+    reject_conflicting_reuse_of_request_id()
+    if operation_is_completed():
+        return_stored_response_capsule_without_new_review()
+    if operation_is_in_progress():
+        continue_existing_operation_without_second_review()
+    verify_addressing_intent_schema_policy_and_freshness()
+    construct_immutable_review_model()
+    display_in_native_ui()
+    obtain_explicit_decision()
+    obtain_trusted_confirmation_proof_if_policy_requires()
+    construct_immutable_response_with_decision()
+    authorize_required_native_key_operations()
+    recheck_operation_generation_key_epoch_and_policy()
+    create_and_locally_verify_both_response_signatures()
+    encrypt_response_for_exact_initiator()
+    durably_commit_decision_and_response_outbox()
+    release_committed_response()
+```
+
+The lookup of the local operation comes before the review. The same request can arrive first through Bluetooth LE and then as a file. The second arrival finds the operation by the authenticated scope from [§9.2](#92-local-invariants) and by the request hash:
+
+- For a completed operation, Pact returns the stored response capsule. It opens no review screen and no authorization prompt.
+- For an operation that is in review, in authorization, or in commit, Pact continues that operation. It does not start a second one.
+- For an `Uncertain` operation, Pact first resolves the stored state. It does not open a new review.
+- A request ID with a different hash stays a conflict.
+
+The user selects the decision after the review of the immutable terms. Rust puts the decision into the immutable response before a key operation starts. When the policy requires a trusted confirmation proof, the device creates it after the decision and before the response, because the response contains the hash of the proof ([§14.4](#144-protected-confirmation)).
+
+One immutable operation ID and one hash bind the data on the screen to the signed object. A change of the amount, the addressee, or the policy version destroys the prepared operation and makes a new review necessary.
+
+System authorization does not replace the semantic screen. A non-extractable key can sign an incorrect text if the application gave it an incorrect text.
+
+### 7.7. Response acceptance algorithm
+
+```text
+verify_response(capsule):
+    enforce_container_limits_and_profile()
+    decrypt_and_verify_aead()
+    parse_signed_response_strictly()
+    verify_registered_composite_bundle_and_both_signatures()
+    evaluate_sender_trust_head()
+    load_local_operation_by_authenticated_scope()
+    require_operation_exists()
+    require_exact_challenge_and_request_hash_match()
+    require_expected_initiator_responder_relationship_and_epochs()
+    require_allowed_decision_and_scope()
+    if operation_is_completed():
+        require_same_accepted_response_object()
+        return_previously_persisted_historical_result()
+    require_operation_is_pending()
+    require_current_key_permissions_and_trust()
+    verify_required_optional_evidence()
+    check_revocation_policy_and_local_deadline()
+    atomically_recheck_and_transition_pending_to_terminal()
+    return_persisted_result_with_explicit_assurance_details()
+```
+
+The final check is a conjunction. A valid cryptographic signature does not override an incorrect addressee, an expired deadline, or the absence of a locally pending request.
+
+The `Completed` branch returns the stored historical result, not a new authorization. A changed decision or a different canonical response object is a conflict, even with a correct signature. The `Cancelled`, `Expired`, and `Uncertain` states do not accept a response as a new approval. After a key revocation, the historical record can stay visible with a new trust status.
+
+### 7.8. Decline and cancel
+
+A decline is a separate signed decision. It cannot be interpreted as an approval. A cancel by the initiator closes the local pending record: an approval that arrives later does not change the record to accepted.
+
+A cancel message to the addressee is useful, but the network can lose it. The addressee can sign a response before it knows about the cancel. The initiator MUST reject that response on the basis of local state.
+
+If the other party already accepted a valid approval, a later "Cancel" button does not erase that fact. A change of the decision needs a new explicitly linked event and rules of the recipient.
+
+### 7.9. What the protocol does not do
+
+Pact does not automatically detect that an attacker forwarded a real request to the real person and persuaded that person to approve. For this reason, the screen needs the specific initiator, recipient, action, and consequences.
+
+After a suspicious call, the user starts the check from the card that was verified earlier in Pact. A link that the caller sent does not become a source of trust.
+
+## 8. Capsules and transport
+
+### 8.1. Capsule
+
+A **capsule** is the encrypted container that carries one signed message to one recipient device. The candidate profile is `Pact-Seal-1`: HPKE Base with X-Wing, one new HPKE context for each capsule. The construction, the context, the AAD, and the nonce rules are in [CRYPTOGRAPHY.md §8](CRYPTOGRAPHY.md#8-pact-seal-1-capsule-encryption).
+
+Rules that the architecture depends on:
+
+- Signatures inside the ciphertext authenticate the author. A successful decryption does not prove the identity of the sender.
+- The outer header does not contain the contact name, the intent text, or the amount.
+- A redelivery sends **the same stored capsule bytes**.
+- Each failure to open a capsule gives one general error. A network response MUST NOT give a detailed oracle about which internal cryptographic check failed.
+
+### 8.2. Carriers
+
+Pact operates no relay and no other server ([§1.4](#14-autonomy-no-backend-of-its-own)). A **carrier** is a channel that moves capsule bytes. Pact trusts no carrier with content or identity.
+
+| Carrier | Purpose | Assumption |
+| --- | --- | --- |
+| QR code from screen to camera | Start of pairing; small capsules between devices that are near each other | Framing, limits, and frame assembly need verification |
+| Bluetooth LE | Primary radio channel between devices that are near each other, also between iOS and Android | By itself, it does not replace cryptographic authentication |
+| Share sheet to a third-party app | Remote delivery through a messenger or a mail service that works for the two users | The operator sees who sends Pact data to whom, and it can delay or block the data |
+| `.pact` file | Transfer through removable media or a file channel | The file is untrusted until the full verification |
+
+Each carrier is replaceable. No protocol step depends on one specific carrier, and the same capsule can go through several carriers ([§9.5](#95-retries-and-reordering)).
+
+SMS is not a capsule carrier. The two signatures and the X-Wing ciphertext alone are 5811 bytes ([CRYPTOGRAPHY.md §3.5](CRYPTOGRAPHY.md#35-sizes-that-have-an-effect-on-the-product)), which is too large for a practical SMS exchange. A separate research direction covers networks where only calls and SMS work ([CRYPTOGRAPHY.md §13](CRYPTOGRAPHY.md#13-research-voice-code-mode)).
+
+### 8.3. Capsule representations
+
+One capsule has three representations. Each one decodes to the same capsule bytes:
+
+- a `.pact` file;
+- an image with one or more QR codes, which Pact reads from the camera or from the photo library;
+- text in an armored encoding, which the user can paste into a message.
+
+A capsule is larger than the capacity of one QR code, so the image representation uses several codes. The image and the text exist for carriers that filter or damage file attachments. They do not hide the format: a carrier that looks for Pact data can recognize it.
+
+A representation adds no meaning. Each import is untrusted input: the bounded parser and the full verification apply before a result is shown.
+
+A trust event envelope has the same three representations. It can go inside a capsule, or as an open signed object without a capsule. An open envelope contains bundle hashes, permissions, and signatures. It is not confidential ([§16.2](#162-metadata)). Pact accepts it only if its endorsements verify against a pinned bundle and against the policy that was in force before the event ([§11.2](#112-governing-events)).
+
+Pact opens a capsule through the file type association and through its own URL scheme. Universal Links and App Links are not required, because they need a domain, and a domain can be blocked. Long base64 payloads in URLs are not recommended: a URL can go into history, analytics, the clipboard, and logs. A link is used for a limited invitation, with a mandatory check of the addressee and the content.
+
+### 8.4. Local channel
+
+The local channel connects two devices that are near each other, also an iOS device and an Android device. Candidate:
+
+1. A QR code starts the exchange. It carries the pairing commitment or the session parameters, and a fresh value that binds the radio session to this QR exchange.
+2. Bluetooth LE carries the larger data: the full key bundle, capsules, and trust events.
+3. The security of the protocol does not depend on the security of the Bluetooth LE link. Each object is verified in the same way as an object from a different carrier.
+
+Channels that are not part of the first version:
+
+- **Wi-Fi Aware.** iOS 26 supports it. One developer forum thread reports that the data path between iOS and Android does not work reliably. This is an observation on the date of this document, and it needs a new check. [Developer reports][s-apple-wifiaware].
+- **Same local network.** A background exchange of trust events between devices on one network is a possible later channel.
+- **AirDrop and Quick Share.** They are available only as targets of the share sheet. Their interoperability covers a limited list of Android models. [Quick Share with iPhone][s-android-quickshare].
+
+The Bluetooth LE profile, its background behavior on the two platforms, and the session binding are open decisions ([§19](#19-decisions-to-finalize-before-production)).
+
+### 8.5. TLS of a carrier
+
+A carrier can protect its own connections with TLS. This protects the connection to the carrier, not the capsule from the carrier. Pact encryption stays a separate end-to-end layer.
+
+Cloudflare Radar shows the share of HTTPS requests with a post-quantum key exchange and, separately, the readiness of origin servers. These numbers do not prove E2EE in an application and do not confirm that all signatures of the TLS chain are post-quantum. Do not apply a number from a public chart to a specific user connection. [Cloudflare Radar][s-cloudflare].
+
+## 9. State, time, redelivery, and failures
+
+### 9.1. Operation state
+
+```mermaid
+stateDiagram-v2
+    [*] --> Draft
+    Draft --> Pending: request stored
+    Pending --> Reviewing: valid request received
+    Reviewing --> Authorizing: decision selected
+    Authorizing --> Committing: signatures received
+    Committing --> Completed: result stored
+    Pending --> Expired: deadline passed
+    Pending --> Cancelled: cancel
+    Reviewing --> Cancelled: cancel
+    Authorizing --> Cancelled: operation invalidated
+    Committing --> Uncertain: write result unclear
+    Uncertain --> Completed: full commit found
+    Uncertain --> Cancelled: result not confirmed
+```
+
+This is a general diagram. The implementation has separate states for the sender, the responder, and the transport. `Delivered` is not the same as `Approved`, and `Signed` is not the same as `Committed`.
+
+### 9.2. Local invariants
+
+1. In one authenticated request ID space, one immutable intent is permitted.
+2. One request ID with a different hash is a conflict, not an update.
+3. A terminal decision cannot change silently.
+4. Network input cannot create a local pending record after the fact and accept a response immediately.
+5. Before the durable commit, the result is not shown to the UI as complete and is not given to the transport.
+6. A redelivery returns the earlier result. It does not cause a new action.
+7. After a change of the epoch, the key, or the policy, an outdated callback does not complete the operation.
+8. Uncertainty after a failure is not a successful approval.
+
+The record space is at minimum `(authenticated_initiator_device_id, initiator_device_epoch, relationship_id, request_id)`. An unverified external `capsule_id` does not go into the final replay set. If it did, an attacker could occupy an ID in advance or push out the real operation. The bounded transport cache is separate from the authenticated protocol state.
+
+### 9.3. Time and freshness
+
+The 32-byte challenge gives a practically unique request when the RNG is correct. It does not define time. A timestamp sets a deadline, but it does not prevent a replay by itself.
+
+Pact has no push notification ([§16.3](#163-notifications-widgets-and-shortcuts)). For this reason, it has two freshness profiles. The request names its profile in `freshness_policy_id`. One profile MUST NOT silently replace the other.
+
+**Interactive profile.** The two users are in contact at the same time, for example on a call, and the carrier delivers at once. The proposed wait period is five minutes, with policy-permitted variants for accessibility. This is a product setting, not a cryptographic constant. The initiator measures the deadline with a monotonic clock that continues during sleep, and it stores a boot identifier with the pending request. A process restart in the same boot does not close the request: the user often leaves Pact to send the capsule through a different app, and the system can stop the process. After a reboot, or when Pact cannot confirm the boot identifier, it closes the request as `Expired`, and the user creates a new request. This is simpler than an attempt to restore proven freshness from a wall clock that can change. A session lock ([§10.3](#103-vault-lock)) does not close a pending request, but Pact accepts a response only in an unlocked session.
+
+**Deferred profile.** The addressee learns about a request only when the carrier app notifies them or when they open Pact. A response can take hours. For this profile:
+
+- the pending request is stored durably and stays valid after a restart;
+- the deadline is a UTC time; the proposed maximum period is 24 hours, which is a product setting;
+- after a restart, the initiator has no monotonic measurement of the elapsed time, so the result states that its freshness depends on the wall clock;
+- the result shows the time between the request and the response;
+- a policy can refuse this profile for an intent type.
+
+The guarantees of the deferred profile are explicitly weaker. The challenge still binds the response to one request, and Pact still accepts a response only for a locally pending request.
+
+On the device of the addressee, a restart or a session lock ends an operation that is in review or in authorization. The stored request capsule stays in the inbox, and the user can start a new review while the deadline is valid.
+
+The addressee also checks the maximum duration and the plausibility of the UTC timestamps. With unreliable clocks, the application does not show high confidence in freshness and does not accept a critical action on the basis of one remote date.
+
+### 9.4. Transactional release of the result
+
+The storage uses a transaction:
+
+```text
+BEGIN
+    compare_expected_operation_state_and_generation()
+    require_current_key_epoch_and_key_usage()
+    require_compatible_current_trust_and_policy()
+    require_current_revocation_policy_satisfied()
+    require_deadline_still_valid()
+    write_terminal_decision()
+    write_immutable_response_bytes()
+    append_minimal_audit_event()
+    update_outbox()
+COMMIT_DURABLY
+release_result()
+```
+
+If the application crashes after the commit, the resend uses the stored bytes. If it crashes before the commit, no completed result is announced.
+
+A successful `write()` is not a durable commit. Verify the real durability of the selected database and its behavior on low disk space, power loss, WAL recovery, and hardware errors.
+
+Local single use does not give a distributed exactly-once guarantee for an external bank action. Such an action needs a separate idempotency contract with its executor.
+
+Lock, revocation, and policy change are serialized with this final compare-and-swap. Checks only before the asynchronous signature leave a TOCTOU window. If the signature is already calculated but the operation is invalidated before the commit, the result is not released to the transport. A completed cryptographic operation cannot be undone after the fact.
+
+### 9.5. Retries and reordering
+
+Each delivery has an independent transport state. A signed response can arrive two times, through two channels, or after a network error notification. This is normal.
+
+The check uses the request ID, the hash, the local state, and the permitted key version. One global increasing counter MUST NOT break all late correct messages.
+
+An additional counter window is permitted for a future session protocol, but it does not replace the identity of a specific action.
+
+### 9.6. Rollback
+
+AEAD detects changes of an encrypted record. A hash chain helps to verify the event sequence. But an old correct database together with an old correct chain can stay cryptographically valid.
+
+Pact measures:
+
+- non-portable device keys and exclusion of sensitive state from ordinary backups;
+- new keys and a new device identity on restore;
+- the last epochs and policy versions that other contacts know;
+- fresh challenges for new actions;
+- the explicit `Stale` / `Uncertain` state;
+- the trust head in each signed message, which shows a contact that a newer state exists or that two states conflict ([§11.4](#114-limit-of-offline-revocation)).
+
+Pact cannot promise a universal hardware monotonic counter for an arbitrary application database on all supported phones. Two offline devices that are rolled back at the same time to a consistent old state stay an important limit of the model.
+
+## 10. Local storage
+
+### 10.1. Separation of storage areas
+
+| Storage area | Content | Background access |
+| --- | --- | --- |
+| Private vault | Contacts, key references, policies, requests, history | Closed while the session is locked |
+| Ciphertext inbox | Unverified encrypted capsules and minimal routing hints | Permitted by system rules |
+| Committed outbox | Ready ciphertext for redelivery | Permitted without a new signature |
+| Key container | Hardware handles and system-protected secrets | Only by purpose and ACL |
+| Diagnostic buffer | Bounded anonymized error codes | No payload, names, or keys |
+
+Background components do not get the permission to approve a request, open the full vault, or bypass user authorization for the sake of delivery.
+
+### 10.2. Vault design
+
+The proposal is a transactional store that encrypts sensitive values before the write to SQLite. SQLite stores opaque IDs and AEAD records. Private search indexes MUST NOT accidentally store plaintext. The record format `Pact-Vault-1` and its key derivation are in [CRYPTOGRAPHY.md §9](CRYPTOGRAPHY.md#9-pact-vault-1-local-storage-encryption).
+
+The record format binds a ciphertext to its location and purpose. It does not make an old correct version fresh; the protocol state solves that separately.
+
+AEAD of separate records also does not prove the completeness and consistency of the full database. The critical state MUST have an authenticated **manifest/root**. The manifest covers the mandatory record IDs, their versions and hashes, the active policy, the roots of the trust history, and the replay state. The manifest uses a separate derived key and its own domain separation.
+
+The manifest is updated in one transaction with the records and is verified before the state is used. A missing revocation, an old version of a single record, or an inconsistent root gives `Uncertain` or a refusal to open the critical state. It is prohibited to substitute safe-looking default values for critical records that disappeared.
+
+A full old manifest together with the matching correct snapshot can still be a rollback. Consistency protection does not prove that the state is current. The exact manifest format and its update algorithm are a release condition.
+
+If the system key container is still there but the database or the manifest is gone, the application does not silently create a new "clean" replay state with the earlier device identity. This situation is a loss of state. It needs a separate recovery or the issue of a new device.
+
+The exact storage engine, transactions, and manifest format are fixed before implementation. The alternative is verified full database encryption. It is not permitted to maintain two diverging models of the critical state at the same time.
+
+### 10.3. Vault lock
+
+```text
+lock_session(reason):
+    increment_session_generation()
+    invalidate_prepared_operations()
+    cancel_or_detach_native_authorization_requests()
+    close_private_database_handles()
+    zeroize_live_vault_keys_and_sensitive_buffers()
+    clear_sensitive_native_view_models()
+    show_locked_or_redacted_ui()
+```
+
+Memory is cleared explicitly, not only through destructors. Pact cannot guarantee the erasure of all earlier copies, register spills, and data that a different process already read. `zeroize` is useful as controlled zeroing of specific buffers, not as proof that all secrets are gone. [zeroize][s-zeroize].
+
+### 10.4. Service files
+
+The WAL, journals, temporary files, migrations, thumbnails, and error reports are part of the storage model. Encryption of the primary database file does not automatically make the other files safe.
+
+Secret fields SHOULD NOT go into file names, SQL parameters of diagnostic logging, analytics events, or system UI restoration.
+
+## 11. Devices, revocation, and recovery
+
+### 11.1. Adding a second device
+
+The new device creates its own keys. The old device does not copy its hardware private keys to it.
+
+Proposed process:
+
+1. The new device generates a bundle and gives the proof of possession for each key purpose ([CRYPTOGRAPHY.md §4.5](CRYPTOGRAPHY.md#45-proof-of-possession-by-key-purpose)).
+2. The user verifies the link between the old device and the new device.
+3. The old permitted device signs a `DeviceAdmission` with the full hash of the new bundle and the restrictions.
+4. The event gets a new trust state version and the hash of the previous state.
+5. Contacts verify the event against the policy that they already accepted.
+6. For important relationships, the admission can need a separate confirmation of the other party.
+
+Automatic acceptance of a new phone only on the basis of a sign-in to an Apple ID, a Google Account, or an account of a carrier is prohibited.
+
+### 11.2. Governing events
+
+```text
+TrustEventBody {
+    event_type
+    relationship_or_identity_scope
+    previous_state_hash
+    next_state_version
+    event_id: Bytes32
+    affected_device_or_bundle_hash
+    new_permissions
+    policy_hash
+}
+
+TrustEventEnvelope {
+    body: TrustEventBody
+    endorsements
+}
+```
+
+Acceptance needs the permissions that were in force **before** the event. A new policy cannot authorize its own installation.
+
+Each endorsement signs a domain-separated object with the same `TrustEventBody` and its own signer binding. The signatures are not part of the body or of the event hash:
+
+```text
+event_hash = SHA512(C(["Pact/TrustEvent/1", TrustEventBody]))
+state_hash = SHA512(C(["Pact/TrustState/1", CanonicalTrustState]))
+```
+
+`C(x)` is the deterministic serialization from [CRYPTOGRAPHY.md §5.1](CRYPTOGRAPHY.md#51-deterministic-serialization). `previous_state_hash` is the hash of the preceding canonical trust state. It is not an arbitrarily selected hash of the previous event. The `CanonicalTrustState` schema pins the device set, the permissions, the policy hash, and the version. It does not contain its own state hash. Its final encoding is a condition of the wire format freeze.
+
+Conflicting events with the same previous version are not merged by the rule "the last date wins". The state changes to conflict, and sensitive actions are suspended until resolution by the defined policy.
+
+### 11.3. Device revocation
+
+A revocation is signed by a different device that was permitted in advance, by a separate recovery authority, or by a quorum under a policy that was accepted in advance. A fourth path is a self-revocation event that the earlier policy permits ([§11.9](#119-self-revocation-for-a-user-with-one-device)).
+
+After receipt of a valid revocation, the contact:
+
+- stops acceptance of new approvals from the given device;
+- does not encrypt new messages to its recipient key;
+- invalidates incomplete requests that depended on it;
+- stores the event for later verification of history;
+- informs the user about the important change.
+
+A signed timestamp is not a trusted time mark. If a key is compromised, the attacker can sign new messages with an old date. Historical trust MUST use locally stored facts of acceptance and the known event sequence, not only the `issued_at` field.
+
+### 11.4. Limit of offline revocation
+
+An offline contact cannot know an event that it has not received. For this reason, Pact shows the available trust history and how current it is.
+
+No server distributes revocations. These mechanisms move a revocation to the contacts:
+
+- **One event for all contacts.** A device revocation is an identity-scope trust event. Its endorsements are not addressed to one contact, so the same signed event is valid for each contact ([CRYPTOGRAPHY.md §7.3](CRYPTOGRAPHY.md#73-signing-in-the-application-flow)). The user sends it through each carrier that works, inside a capsule or as an open signed object ([§8.3](#83-capsule-representations)).
+- **Forwarding by contacts.** A recipient verifies a trust event against the pinned bundle and the earlier policy. Thus a member of a common circle can forward it without a change. The forwarder gets no authority from this. A policy limits forwarding to members of a common circle, because forwarding to a different party can disclose the relationship.
+- **Local exchange.** Devices of contacts that are near each other exchange the trust events that one of them does not have ([§8.4](#84-local-channel)).
+- **Trust head.** Each signed message carries the trust head of its sender: the version and the hash of the sender's trust state in the identity scope ([CRYPTOGRAPHY.md §7.1](CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object)).
+
+The trust head works through honest devices. After a revocation, each message from a different device of the same person shows the contact that a newer state exists. A revoked or stolen device continues to send its old head. Thus the head alone does not reveal the revocation of the device that sends it.
+
+Candidate reaction of the recipient:
+
+| Head in the message | Reaction |
+| --- | --- |
+| The version and the hash that the recipient knows | No change |
+| A newer version | The relationship changes to `Stale`. The recipient asks for the missing events. A policy that needs a fresh trust state refuses until the events arrive |
+| An older version | The recipient evaluates the message against the newer state that it knows. If that state revokes the sending device, the message is rejected |
+| The same version with a different hash | A conflict, as in [§11.2](#112-governing-events). Sensitive actions are suspended |
+| Older than a head that the same device sent earlier | A possible rollback of that device. The relationship changes to `Stale`, and the user sees the reason |
+
+A device that can still sign can claim a newer version and put its contacts into `Stale`. Only a device of that person can do this, and `Stale` stops only the policies that need a fresh trust state. The message that asks for missing events is a message type of its own; its schema is an open decision ([§19](#19-decisions-to-finalize-before-production)).
+
+For critical operations, the policy can require a recent state check or a second approver. In that case, a missing network means "confirmation that the state is current is missing", not "the signature is incorrect".
+
+A carrier can hide a revocation. Several independent carriers and trust heads that contacts can cross-check decrease this risk, but they do not make delivery certain.
+
+### 11.5. Four different kinds of recovery
+
+| Task | Mechanism |
+| --- | --- |
+| Get back names, settings, and history | Decrypt the user archive |
+| Create a working new device | Generate new local keys |
+| Keep the link to the earlier person | Do the recovery process that was defined in advance |
+| Persuade a contact to accept new keys | Verify the recovery event or pair again |
+
+A decrypted archive alone does not give the right to issue approvals from the earlier device.
+
+### 11.6. Data archive
+
+The archive has an exhaustive list of permitted data classes. A record of a different class is not exported:
+
+- user settings;
+- contact records;
+- the permitted history;
+- verifiable public trust events.
+
+The archive MUST NOT contain a private key of the device. This applies to each key purpose, each export mode, and each export option:
+
+- the device management signing keys and the approval signing keys;
+- the recipient decryption key: the X-Wing private key or its seed, also when a software provider stores it;
+- the trusted confirmation key;
+- the vault DEK and the keys that are derived from it.
+
+The decryption key is in this list for a specific reason. The first capsule profile has no forward secrecy ([CRYPTOGRAPHY.md §11.1](CRYPTOGRAPHY.md#111-guarantee-of-the-first-version)). The owner of an archive with this key could open stored capsules that were addressed to the old phone, also after the new device identity exists.
+
+The export also does not contain:
+
+- self-revocation events ([§11.9](#119-self-revocation-for-a-user-with-one-device));
+- live pending operations;
+- one-time materials that could have been used;
+- internal authorization tokens and LAContext/CryptoObject;
+- old session ratchet state, if such a protocol is added;
+- hardware-bound secrets presented as a universal portable seed.
+
+A separate random 256-bit recovery key protects the archive. Before the export, the user explicitly confirms that the owner of this key can read the history. The password-based variant is in [CRYPTOGRAPHY.md §10](CRYPTOGRAPHY.md#10-archive-encryption-and-password-export).
+
+After the import, Pact creates a new device identity. Restored records about how current the state is get a status that needs a refresh. Old completed records can come back as history, but not as new pending records.
+
+### 11.7. Guardian recovery
+
+An extended variant: the user appoints in advance, for example, three independent trusted people. Two of them MUST sign a specific recovery.
+
+```text
+RecoveryProposal {
+    recovery_session_id
+    challenge
+    previous_identity_reference
+    previous_trust_state_hash
+    recovery_policy_hash
+    new_device_bundle_hash
+    proposed_new_state_version
+    scope_of_restored_permissions
+    expiration_policy
+}
+```
+
+Each guardian verifies the owner in their own way and signs the same proposal. The recipient verifies distinct persons, valid guardian keys, the preceding policy, freshness, and single use of the transition.
+
+Two signatures from two phones that belong to one guardian are not two independent people.
+
+This is a **quorum of ordinary signatures**, not a threshold signature scheme. It authorizes the trust transition, but it does not have to open the encrypted archive.
+
+A split of the recovery key into Shamir shares is a separate option. It gives different properties and a different process: share holders take part in the reconstruction of a secret, and permission holders sign a decision. The UI SHOULD NOT mix these roles.
+
+### 11.8. Recovery must not become a bypass
+
+A strong initial setup has no value if SMS can replace the keys later.
+
+A change of guardians, a decrease of the quorum, or a change of the recovery policy needs a permission level that is not lower than the earlier policy. A cooldown, notifications to other devices, and a new verification in person can be additional conditions. Offline enforcement of a delay needs an explicitly defined time model. A date from a network or a carrier is not an unconditional source of truth.
+
+If no path was permitted in advance and all keys are lost, the safe exit is a new device identity and a new verification of contacts. The application MUST NOT simulate preserved continuity of trust.
+
+### 11.9. Self-revocation for a user with one device
+
+A user with one device has no second device that can sign a revocation. Candidate: during setup, the device creates a self-revocation event, signed with its device management bundle. The event is an identity-scope trust event that is not addressed to one contact ([CRYPTOGRAPHY.md §7.3](CRYPTOGRAPHY.md#73-signing-in-the-application-flow)).
+
+Storage and delivery:
+
+- The user stores the event away from the phone, for example on paper or with a guardian. The two signatures do not fit into one QR code, so the paper copy has several codes.
+- The device does not keep the event after it gives the event to the user, and the archive does not contain it ([§11.6](#116-data-archive)).
+- After a loss, a party that has the event sends it to the contacts as an open signed object ([§8.3](#83-capsule-representations)). This needs no key of the lost device and no capsule.
+
+Rules:
+
+- The event authorizes only the revocation of its own bundle. It authorizes no other transition.
+- A contact accepts it only if the trust policy that was accepted in advance lists this path.
+- A party that gets the event can revoke the device without the consent of the owner. This is a denial of service, not an impersonation.
+- A new bundle needs a new self-revocation event.
+
+The event format is not defined. An ordinary trust event names the hash of the previous state ([§11.2](#112-governing-events)), and an event that is signed in advance cannot know a later state. This is an open decision ([§19](#19-decisions-to-finalize-before-production)).
+
+## 12. Family circles and joint approval
+
+### 12.1. Trust circle
+
+A circle stores the member list and the common rules, but it does not replace individual relationships. A person that one member adds does not automatically become verified for all other members.
+
+Each important membership transition has a signed governance policy. The administrator permission "invite" does not necessarily mean "confirm money" or "recover the identity of a different person".
+
+### 12.2. Action quorum
+
+For an action that needs two approvals out of three:
+
+```text
+QuorumPolicy {
+    policy_version
+    authorized_person_references
+    threshold
+    allowed_action_types
+    additional_constraints
+}
+```
+
+All responses are bound to one full intent, request ID, challenge, and quorum policy hash. The verifier counts distinct permitted persons, not the number of signatures.
+
+If the amount or the payment details change after the first response, all earlier responses refer to the old intent. They do not move to the new intent.
+
+### 12.3. Delivery to a group
+
+In a small family, it is simpler to address a separate encrypted capsule to each permitted device than to introduce a shared family decryption key.
+
+The inner identity of the action stays common, and the outer recipient-specific context is different. This needs a separate group request schema: simple reuse of an individual message with an incorrect addressee does not give group semantics.
+
+Large groups need a separate analysis of scaling, membership management, and group keys. Such a system is not part of the first version.
+
+## 13. iOS 27: native implementation
+
+### 13.1. Available PQ APIs
+
+The current CryptoKit documentation contains `SecureEnclave.MLKEM768`, `MLKEM1024`, `MLDSA65`, and `MLDSA87`. The availability of these types starts with iOS 26. Thus, for iOS 27, the architecture can use hardware PQ operations through public APIs. [ML-KEM-768][s-apple-mlkem], [ML-DSA-87][s-apple-mldsa], [Quantum workflows][s-apple-quantum].
+
+For the selected configuration, these checks are mandatory: availability, Secure Enclave availability, the real creation of a key with an ACL, and a successful operation. The OS number does not replace the runtime check. This document does not set an unconfirmed minimum SoC for PQC.
+
+CryptoKit also contains X-Wing/HPKE. This does not confirm that all of X-Wing uses the Secure Enclave. The cryptographic profile MUST match Rust and Android byte for byte.
+
+### 13.2. Secure Enclave provider
+
+The native adapter creates keys with `SecAccessControl`, uses `LAContext` where applicable, and returns the signature or the operation result.
+
+`SecureEnclave.MLKEM768.PrivateKey.decapsulate` returns a `SymmetricKey`. If Rust does the subsequent KDF/AEAD, the derived secret is in application memory. [ML-KEM private key][s-apple-mlkem-private].
+
+`SecureEnclave.MLDSA87.PrivateKey` gives a message signature and a variant with a context. Cross-platform vectors verify that the pure/prehash behavior matches. [ML-DSA private key][s-apple-mldsa-private].
+
+The stored `dataRepresentation` of an enclave key is a protected representation that is bound to the related enclave. It is not a universal export of the raw private key. [Storing CryptoKit keys][s-apple-keychain].
+
+### 13.3. Keychain and biometrics
+
+For critical local material, the recommendation is `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly`. It needs a set passcode and an unlocked device. The items do not migrate to a new phone, and removal of the passcode deletes them. [Keychain accessibility][s-apple-passcode].
+
+Two different modes:
+
+| Policy | Semantics |
+| --- | --- |
+| `biometryCurrentSet` | The current biometric set; a change of the set invalidates the item |
+| `userPresence` | Biometrics **or** the device passcode |
+
+The mode is selected explicitly and has an effect on recovery. Do not call `userPresence` a "Face ID only" mode. [biometryCurrentSet][s-apple-biometry], [userPresence][s-apple-presence].
+
+The application binds access to the cryptographic operation. A separate face check call that returned a boolean does not replace the key ACL.
+
+For two auth-per-use keys, verify the real behavior of the system prompts. Pact cannot promise one biometric prompt for two independent signatures without a test. The reuse of an LAContext and of the authorization window is part of the fixed policy, not an accidental UX optimization.
+
+### 13.4. Data Protection
+
+The private vault and the related files use `FileProtectionType.complete`: the files are not available during lock and boot. The ciphertext inbox is stored separately with the minimum sufficient availability. [FileProtectionType.complete][s-apple-complete].
+
+File protection controls when a file is available on the device. It does not exclude the file from a backup. The system includes the contents of `Application Support` in regular backups, and it does not back up the temporary directory or the caches directory. [File system directories][s-apple-filesystem].
+
+Pact sets `isExcludedFromBackup` on the vault directory and on each file in it: the database, the WAL, the journals, and the migration files. Temporary files with sensitive content stay in the temporary directory or in the vault directory. Apple states that some file operations reset this flag. For this reason, Pact sets the flag again after each migration and each time it creates a file, and a test inspects the content of a real backup after a storage migration. This rule is separate from the user export in [§11.6](#116-data-archive). [isExcludedFromBackup][s-apple-backup-flag].
+
+On the notification that protected data will become unavailable, Pact closes the protected files and clears the open session. [Protected data notification][s-apple-protected-data].
+
+A privacy overlay and a cancel of an operation are different actions. `scenePhase == inactive` can occur because of the application's own system biometric prompt. An unconditional cancel on each `inactive` can break normal authorization. Lifecycle tests verify this.
+
+### 13.5. Process protection
+
+For a suitable configuration, Pact enables Enhanced Security and verifies the available PAC/MIE mechanisms. Apple states hardware support of memory tagging on A19+/M5+. Soft mode gives diagnostics in place of the required enforcement. It MUST NOT stay by accident in the related release configuration. [Enhanced Security][s-apple-enhanced].
+
+iOS 27 separately describes `arm64e.x1` and additional hardware checks. These capabilities do not automatically apply to each part of the Rust binary. [iOS 27 release notes][s-apple-ios27].
+
+The Rust target `arm64e-apple-ios` is Tier 3 and does not come with precompiled artifacts. A hardened build needs a check of the toolchain, the C ABI, and the dependencies. An Xcode flag does not rebuild a prebuilt Rust library with new properties. [Rust target][s-rust-arm64e].
+
+### 13.6. Parser in a separate process
+
+An Enhanced Security helper extension is suitable for parsing of untrusted capsules. It operates in a separate process with additional restrictions and shows no UI. [Helper extensions][s-apple-helper].
+
+Pact decision: the helper does not get keys, the vault, or the ability to sign data. The primary process validates the returned IPC structures again. Cryptographic trust decisions stay in the Rust core.
+
+If the decrypted payload goes to the helper for parsing, the plaintext is also in the helper memory during that time. Isolation decreases the privileges of the parser, but the lifetime of plaintext still needs control.
+
+### 13.7. App Attest
+
+App Attest attests a key of the application instance. Apple describes the validation of an attestation as a task of the app server. The validation itself is a local procedure: the certificate chain to the Apple App Attest root, the nonce, the key identifier, and the application identifier. [App Attest][s-apple-attest], [Validation][s-apple-attest-validate].
+
+Pact has no server ([§1.4](#14-autonomy-no-backend-of-its-own)). Candidate: the device of a contact verifies the attestation in the Rust core, as bounded evidence of the key bundle. This is an additional signal about the application instance. The behavior of key attestation when the Apple service is not reachable is an open check ([§19](#19-decisions-to-finalize-before-production)).
+
+The hash of the Pact bundle in the challenge/context binds the application statement to the bundle. It does not make App Attest a direct universal hardware attestation of each ML-KEM/ML-DSA key.
+
+A failure of the Apple service MUST NOT automatically destroy offline trust that was established earlier. For an operation whose policy needs fresh online evidence, Pact shows that exactly this evidence is missing. Without a server, the source of fresh evidence about the application instance is an open decision ([§19](#19-decisions-to-finalize-before-production)).
+
+### 13.8. Screen and background
+
+`sceneCaptureState` lets the application detect mirroring/recording. The screenshot notification arrives after the screenshot. This document does not claim a universal guaranteed block of all screenshots through a public API. [Capture state][s-apple-capture], [Screenshot notification][s-apple-screenshot].
+
+Pact hides sensitive content in the app switcher. It does not put secrets on the clipboard without an explicit action. It does not publish approval details in notifications, Spotlight, or widgets.
+
+Pact sends no push notifications, because it has no server that can call APNs ([§16.3](#163-notifications-widgets-and-shortcuts)). Background execution on iOS does not give timely delivery. Lifecycle tests verify how a Bluetooth LE transfer behaves when the application is in the background.
+
+## 14. Android 17: native implementation
+
+### 14.1. Hardware ML-DSA
+
+`AndroidKeyStore` supports ML-DSA-65 and ML-DSA-87 on devices with **TEE KeyMint version 5 or higher**. The preliminary indicator is `FEATURE_HARDWARE_KEYSTORE >= 500`. The family name `ML-DSA` selects 65, so the Pact profile MUST explicitly request 87. [KeyGenParameterSpec][s-android-keygen].
+
+After the preliminary check, Pact needs key creation with the exact restrictions, a trial operation, and a check of `KeyInfo.getSecurityLevel()`. A failure of this configuration does not permit a hidden software replacement.
+
+StrongBox does not mean universal PQC support. A configuration with P-256/AES in StrongBox and ML-DSA in the TEE is possible. The level is stated for each key. [Android Keystore][s-android-keystore].
+
+### 14.2. KEM and HPKE
+
+The presence of `android.crypto.hpke` does not guarantee post-quantum HPKE: the current `KemParameterSpec` documentation states the `DHKEM_X25519_HKDF_SHA256` implementation. For this reason, a portable X-Wing provider in Rust is necessary until a suitable native API is confirmed. [KemParameterSpec][s-android-hpke].
+
+The reviewed public APIs do not confirm universal hardware ML-KEM in Android 17. In this design, it is a capability that can be added after verification, not a mandatory property of each phone.
+
+A software KEM stays post-quantum by the selected algorithm, but its private key is in application memory during use. Hardware encryption at rest decreases the risk of file theft. It does not make this key non-exportable inside the process.
+
+### 14.3. Authorization of each operation
+
+The approval key uses suitable restrictions:
+
+- `setUserAuthenticationRequired(true)`;
+- `setUserAuthenticationParameters(0, ...)` for auth-per-use;
+- `BiometricPrompt.CryptoObject` with the specific permitted operation;
+- `setUnlockedDeviceRequired(true)` as an additional condition;
+- an explicitly selected behavior on a biometric change and on lock removal.
+
+The result of the system check is not stored as a general `isAuthenticated = true` that permits signing of arbitrary future data. [Biometric auth][s-android-biometric], [KeyGenParameterSpec.Builder][s-android-keygen-builder].
+
+One `CryptoObject` SHOULD NOT be treated as a permission for two independent keys at the same time. If the two parts of the hybrid signature need auth-per-use, Pact MUST verify the possibility and the number of system confirmations on a real device. If necessary, the interface shows two sequential operations. The application does not weaken the ACL for convenience without a change of the agreed policy.
+
+`setMaxUsageCount()` has hardware enforcement only with the related device capabilities. It is not a universal hardware counter for the full Pact database. [KeyGenParameterSpec.Builder][s-android-keygen-builder].
+
+### 14.4. Protected Confirmation
+
+On a supported device, a separate key with `setUserConfirmationRequired(true)` can sign the **system CBOR `dataThatWasConfirmed`** that is returned after confirmation. It is not intended to sign an arbitrary Pact `ToBeSigned`. `extraData` is not shown to the person. The verifier MUST match the critical fields against the `promptText` that was really shown. [Protected Confirmation][s-android-confirmation].
+
+**Key registration.** The confirmation key belongs to one responder device. The Android procedure enrolls the key and its attestation certificate with the relying party before the first transaction. In Pact, the relying party is the contact that verifies the proof. Candidate: the public confirmation key is an optional field of the key bundle core. Thus `device_bundle_hash` covers the key, and the contact pins it during pairing or device admission ([CRYPTOGRAPHY.md §6](CRYPTOGRAPHY.md#6-key-bundle)). The key attestation is external evidence of the bundle. A change of the confirmation key is a key rotation and creates a new bundle.
+
+Android sets the attestation challenge when the key is generated. The value of this challenge and its binding to the device identity are part of the open decision in [§19](#19-decisions-to-finalize-before-production).
+
+Proposed integration on the responder device:
+
+1. Create a short, unambiguous text from the immutable intent and the selected decision. The text for an approval and the text for a decline are different.
+2. Put the domain separation, the request hash, the challenge, and the decision into `extraData`.
+3. Get the system blob and the signature of the registered confirmation key.
+4. Include the hash of the full `TrustedConfirmationProof` in the ordinary hybrid-signed Pact response. The proof itself goes with the response as bounded evidence.
+
+The verifier of the response does these checks:
+
+1. The hash of the received proof is the hash in the response.
+2. The confirmation key is the key that is registered in the pinned bundle of `responder_device_id` at `responder_device_epoch`.
+3. The key attestation, `TRUSTED_CONFIRMATION_REQUIRED`, the signature, and freshness are valid.
+4. The shown text agrees with the intent and with the decision.
+5. The decision in the proof is the `decision` of the response.
+
+Check 2 is necessary because the hash of the proof in the response shows only that the responder device signed a response with that hash. Without the registration check, a proof from a different supported phone passes the attestation, signature, and text checks. Check 5 is necessary because the request hash and the challenge are the same for an approval and for a decline. A proof that fails a check does not satisfy a policy that requires trusted display.
+
+The proof is created before the response. It binds the original request and the decision, not the response hash to itself. The system blob is verified in its original bytes, without re-encoding as Pact CBOR.
+
+ML-DSA support for the confirmation key cannot be assumed. If the proof uses P-256, it is additional **classical** evidence of trusted display. The hybrid signature of the response does not make the original attestation chain and the UI proof a separate post-quantum hardware guarantee.
+
+If the full critical terms do not fit into the trusted prompt, Pact cannot claim that the user confirmed all of them. The policy selects a different scenario or refuses this confirmation level.
+
+### 14.5. Verification of hardware attestation
+
+The verifier checks the challenge binding, the chain to a permitted root, certificate revocation, the real key parameters, the security level, the boot state, and the application binding. A check on the same possibly compromised device is not independent proof. [Key attestation][s-android-attestation].
+
+Android sets the attestation challenge when the key is generated. A long-term key is generated during setup, before a contact exists, so its attestation is not fresh for a contact. Candidate: during pairing, the device generates a separate attested key with a challenge that is derived from the nonce of the contact. Its attestation shows the state of the device and the application binding at the time of pairing. It does not attest the long-term keys again. This is part of the attestation decision ([§19](#19-decisions-to-finalize-before-production)).
+
+It is not permitted to search for the attestation extension unconditionally only in the leaf certificate: the current recommendations require the first trusted occurrence on the walk from the root. ASN.1 and CBOR parsers have strict limits.
+
+The root version and the chain algorithms are evaluated separately. An ML-DSA application key does not make a classical attestation chain post-quantum.
+
+The device of the contact does this verification in the Rust core. It gets the certificate revocation data when a network is available, and it stores the data with its date. This request goes to an endpoint of the platform vendor. It discloses the network address of the device, and the endpoint can be blocked ([§16.2](#162-metadata)).
+
+For an offline contact, a check of evidence that was stored earlier is possible. How current it is and whether revocation data is available MUST be visible.
+
+### 14.6. Play Integrity
+
+Play Integrity is not used in the first version. In the documented flow, the backend of the application sends the encrypted verdict to a Google Play server, which decrypts and verifies it. Pact has no backend ([§1.4](#14-autonomy-no-backend-of-its-own)). A verdict that a device reports about itself is not independent evidence for a contact. [Play Integrity][s-android-integrity], [Classic request][s-android-integrity-classic].
+
+The Android evidence about a key is hardware key attestation, which the device of the contact verifies ([§14.5](#145-verification-of-hardware-attestation)).
+
+If a later version adds a server component, Play Integrity can be an additional online signal about the state of the application and the device. It does not establish the identity of the owner and does not prove the absence of all compromise. In that case, the policy MUST tell apart a negative result, an unsupported environment, and temporary unavailability of the service.
+
+### 14.7. CE, DE, and lock
+
+Credential-encrypted storage becomes available after the first unlock and stays available until a restart. An ordinary screen relock does not make it equivalent to iOS Complete Protection. For this reason, Pact closes its own vault and clears the DEK on session lock. [Direct Boot][s-android-directboot].
+
+Device-encrypted storage, if it is necessary at all, contains only minimal delivery data. It contains no plaintext requests, private keys, or one-time materials.
+
+### 14.8. Backup and transfer to iOS
+
+The current Android rules have separate directions:
+
+- `cloud-backup`;
+- `device-transfer`;
+- `cross-platform-transfer platform="ios"`.
+
+These directions are independent. A missing section can enable data transfer by default. Pact excludes sensitive state from each direction and uses `noBackupFilesDir` for non-portable data. OEM transfers are verified separately. [Auto Backup][s-android-backup].
+
+The official system transfer between Android and iOS does not give the right to restore an old device as the same valid cryptographic identity. A user import goes through the process in [§11](#11-devices-revocation-and-recovery).
+
+### 14.9. Screen, overlay, and accessibility
+
+Sensitive Activities use `FLAG_SECURE` and, if necessary, `HIDE_OVERLAY_WINDOWS`. These are different mechanisms. They do not protect against an external camera or a fully compromised OS. [Secure activities][s-android-screen].
+
+Accessibility is not disabled fully for a formal "hardening": a user of assistive technologies also must verify the amount and the addressee. The policy and the tests take into account the risk of specific environment capabilities.
+
+### 14.10. Parser and MTE
+
+Untrusted parsing can move to a non-exported service with `isolatedProcess="true"`. The service does not get the vault or cryptographic handles. IPC messages are limited by schema and size. [Service manifest][s-android-service].
+
+On supported hardware, Pact uses MTE. A manifest setting does not mean that the full Rust stack is automatically instrumented: heap/runtime and compiler instrumentation are separate topics. `sync` is useful for exact diagnostics. The production mode is selected from real measurements and the required failure behavior. [Android MTE][s-android-mte].
+
+### 14.11. Delivery and compatibility
+
+Android 17 / API 37 introduces APK Signature Scheme v3.2 with a hybrid classical and PQ signature. The key configuration and the signing lineage are verified as part of the release process. This protects application delivery. It is separate from the signature of Pact requests. [APK v3.2][s-android-apk].
+
+All native `.so` files, with Rust and transitive libraries, are verified for the 16 KB page size and correct alignment. A Kotlin-only smoke test does not confirm this compatibility. [16 KB pages][s-android-pages].
+
+## 15. The Rust, Swift, and Kotlin boundary
+
+### 15.1. High-level API
+
+Proposed application interface:
+
+```text
+initialize_device(configuration) -> InitializationResult
+begin_pairing(mode) -> PairingSession
+accept_pairing_material(session_id, bytes) -> PairingProgress
+prepare_intent(contact_id, typed_intent) -> PreparedIntent
+start_request(prepared_intent_id) -> RequestHandle
+inspect_capsule(bytes) -> IncomingResult
+prepare_approval(request_handle) -> PreparedApproval
+approve(prepared_operation_id, decision) -> CommittedResult
+cancel(operation_id) -> CancellationResult
+lock_session(reason) -> LockResult
+apply_trust_event(bytes) -> TrustTransition
+export_archive(options) -> ExportResult
+begin_recovery(proposal) -> RecoverySession
+```
+
+The order of calls for an incoming request is the same on iOS and Android: `inspect_capsule`, then `prepare_approval`, then the native review screen, then `approve`. `prepare_approval` returns the immutable terms and the permitted decisions before the user selects a decision. `approve` receives the selected decision. Rust checks that the request permits this decision, puts it into the immutable response, and only then starts the key operations.
+
+The UI does not get a public universal method `sign(arbitrary_bytes)`. The internal provider works with bytes when necessary, but it is called only after a permitted state transition and with the assigned key usage.
+
+The optional recovery, quorum, and export functions can connect later. They do not extend the permissions of the base API without a check.
+
+### 15.2. Native interfaces
+
+| Interface | Returns |
+| --- | --- |
+| `PlatformKeyProvider` | Opaque key handles, public keys, operation results |
+| `UserAuthorizationProvider` | Completion of a specific system operation |
+| `PlatformSecureStorage` | Access to the selected system protection of secrets |
+| `LifecycleProvider` | Events of lock and protected data availability |
+| `ClockProvider` | Monotonic time and, separately, UTC |
+| `EntropyProvider` | Random bytes or an explicit error |
+| `TransportProvider` | Delivery of ciphertext without trust in its content |
+| `AttestationProvider` | Bounded evidence with a challenge binding |
+
+A native callback receives the operation ID, the session generation, the required key handle, the purpose, and the exact hash of the object. The native adapter does not select the meaning of the action.
+
+For a signature, the provider also receives the exact immutable `ToBeSigned` bytes or a handle to the related buffer. The hash in the token binds the callback to the operation. It **does not replace** the message to sign.
+
+### 15.3. UniFFI
+
+UniFFI is a reasonable candidate to generate Swift/Kotlin bindings and to map Rust async to native async/suspend APIs. But it does not give automatic cancellation: the library needs a separate mechanism. [UniFFI futures][s-uniffi].
+
+The current Kotlin integration uses JNA. Take this into account for packaging and dependency analysis. "UniFFI" does not mean a ready own JNI bridge or an automatic AAR pipeline. [UniFFI Gradle][s-uniffi-gradle].
+
+The binding generator is fixed together with its version. A small manual C ABI is permitted if it is simpler for the security review. In that case, buffer ownership, lifetimes, errors, and threads are specified manually.
+
+### 15.4. Asynchrony and cancellation
+
+Each operation has:
+
+```text
+OperationToken {
+    operation_id
+    session_generation
+    device_epoch
+    policy_version
+    immutable_payload_hash
+    cancellation_generation
+}
+```
+
+After each asynchronous return, Rust checks the token again. The final commit does the same check atomically with the state change.
+
+A Rust mutex is not held during the wait for Face ID, BiometricPrompt, or the UI. SwiftUI works through the MainActor. Compose works through the correct main dispatcher. An FFI generator does not prove correct actor isolation and `Sendable` by itself.
+
+A cancel means that further acceptance and release of the result are prohibited. It does not erase a signature that is already calculated and does not return used one-time material.
+
+### 15.5. UI model
+
+`PreparedApproval` contains the immutable typed model, the permitted decisions, the required policy, and the token. This token binds the review model to the request hash. After `approve`, the signing callbacks receive a token whose `immutable_payload_hash` is the hash of the response `ToBeSigned`, which contains the decision. The native screen shows this model without a second pass of business parsing.
+
+Example fields of the model:
+
+- who requested the approval;
+- on whose behalf the request is claimed;
+- what exactly is confirmed;
+- the amount, the currency, and the full payment details;
+- the deadline and the key status;
+- the explicit consequences of the button;
+- the available authorization methods;
+- a warning that the data is not fully current, if it is material.
+
+A button press passes only the ID of the prepared operation and the selected permitted decision. It does not rebuild the payload from editable text fields.
+
+### 15.6. Errors and panic boundaries
+
+The FFI has typed errors: unsupported capability, locked, cancelled, invalid evidence, stale state, storage failure, malformed input, and internal failure.
+
+A Rust panic MUST NOT cross the ABI. The build and the wrapper define the policy at the boundary: conversion of permitted errors, safe completion of the operation, or safe termination of the process. In production, it is not possible to "continue as if the signature succeeded" after an internal failure.
+
+A real crash log MUST NOT include private keys, plaintext, or a full dump of the request.
+
+### 15.7. Memory
+
+Secrets are not stored in ordinary `String` values that can be logged or in public `Debug` representations. Dedicated types and bounded byte buffers are preferred.
+
+Pact minimizes cloning, moves through the FFI, serialization of secrets, and uncontrolled growth of `Vec`. At the end of the session, the buffers are cleared explicitly.
+
+These are risk reduction measures. The compiler, the native bindings, and the OS can create additional copies. The project does not claim a proven full absence of secrets in RAM. [Limits of zeroize][s-zeroize].
+
+## 16. Carriers, privacy, and user interface
+
+### 16.1. No backend of its own
+
+The first version has no relay, no account service, no push service, and no directory ([§1.4](#14-autonomy-no-backend-of-its-own)). No server stores capsules, keys, or contact lists. No account exists whose control could change a trusted bundle.
+
+The devices do the tasks that a server would do:
+
+| Task | Mechanism on the devices |
+| --- | --- |
+| Delivery | Carriers ([§8.2](#82-carriers)) |
+| Notification of the addressee | The notification of the carrier app ([§16.3](#163-notifications-widgets-and-shortcuts)) |
+| Distribution of revocations | The trust head, forwarding, and local exchange ([§11.4](#114-limit-of-offline-revocation)) |
+| Evidence about the environment | Attestation that the device of a contact verifies ([§13.7](#137-app-attest), [§14.5](#145-verification-of-hardware-attestation)) |
+| Protection from spam | Outside pairing, Pact drops a capsule that does not verify against a pinned bundle. Each capsule needs a decapsulation before its sender is known, so the inbox has a size limit and a processing rate limit. A quota limits the pending requests of one contact |
+
+A relay that Pact operates is a possible later function with a separate specification ([§2.2](#22-functions-that-need-a-separate-specification)). Such a relay stays untrusted for content and is not an identity authority.
+
+### 16.2. Metadata
+
+A carrier sees what it carries. A third-party messenger or mail service can see the two accounts, the time, the size, and the fact that the content is Pact data. The operator of the service can store this data and give it to other parties. Pact protects the content and its authenticity. It does not hide the relationship between two people from the carrier.
+
+A radio observer near the devices can detect a Bluetooth LE transfer.
+
+The forwarding of a trust event has its own disclosure. The event carries the bundle hash of the revoking identity to each party that receives it, and the carrier sees that the forwarder sends Pact data to that party. An open trust event is not encrypted: each party that sees it can read the device references and the permissions in it. The request for certificate revocation data ([§14.5](#145-verification-of-hardware-attestation)) goes to an endpoint of the platform vendor and discloses the network address of the device.
+
+Random separate routing identifiers for relationships and padding to selected size classes decrease some of the leaks. They do not give full anonymity. Reuse of public keys in different relationships can also let the parties that see these keys correlate them.
+
+Phone contacts are not uploaded for automatic discovery of acquaintances. The base scenario of pairing in person does not need the system permission for the address book.
+
+### 16.3. Notifications, widgets, and shortcuts
+
+Pact sends no push notifications. A request that arrives through a third-party app produces the notification of that app, and the user opens the attachment or the text in Pact. Pact shows a local notification only for an event that it observes while it runs, for example a Bluetooth LE transfer. A local notification only says that there is a new Pact request. The details open in the protected application after a context check.
+
+A widget or a system shortcut can open a card or start the preparation of a request. It does not approve a critical action on the lock screen. A deep link does not bypass the review, the freshness policy, or the key authorization.
+
+### 16.4. History and transferability of proofs
+
+A third party that has the message and the key can verify an ordinary digital signature. Pact with such approvals does not have deniability by default. A participant can store or forward a signed consent.
+
+The product MUST explain this property in advance. The retention period of history is set explicitly. The history is not sent automatically to analytics, a cloud summary, or a third-party AI system.
+
+Cryptographic verifiability is not the legal qualification of an electronic signature or a legally established identity.
+
+### 16.5. Clear results
+
+The interface shows several separate facts:
+
+| Dimension | Example |
+| --- | --- |
+| Link to the contact | "The keys were verified in person" |
+| Ownership of the response | "The response is from Boris's permitted device" |
+| Meaning | "The request with these payment details is confirmed" |
+| Freshness | "The response is to your current request" / "The response arrived 3 hours after your request; its freshness depends on the clock of this device" |
+| Whether the key data is current | "The available revocation history was used" / "A fresh check is necessary" |
+| Authorization | "The key policy requires local confirmation" |
+| Trusted display | "An additional UI proof was verified", only if it really was verified |
+
+The interface SHOULD NOT reduce all of this to one green mark "the person is safe".
+
+### 16.6. Assurance profiles
+
+The cryptographic profile is fixed. The usage policy can set different requirements for the environment:
+
+| Policy | Requirement |
+| --- | --- |
+| Base agreed | Both signatures, a verified contact, a fresh request, the selected vault protection |
+| Hardware keys | The required signing keys are non-exportable; the properties are verified by an available method |
+| Fresh authorization | Each required operation agrees with the fixed auth policy |
+| Trusted screen | Additional proof of display, if supported |
+| Joint approval | A quorum of independent members |
+| Fresh trust state | Sufficiently current revocation data |
+
+If a device has no hardware ML-DSA, an explicitly marked software PQ component is possible when the policy is first selected. It is not a silent fallback on an error of a hardware key. A contact or a specific action can require a stronger policy and refuse.
+
+A signed capability claim and independently verified hardware evidence are shown as different grounds. The field "biometrics done", signed by the application, is not a universal remote proof of biometrics by itself.
+
+### 16.7. Accessibility and error prevention
+
+The critical screen has large text, screen reader support, a clear currency, and the full payment details. Color is not the only carrier of status.
+
+Dangerous actions are not approved automatically by a timer. Network loss, expiry, a biometric failure, and insufficient permissions are explained separately.
+
+The training mode uses a separate message purpose. It cannot issue valid approvals of real actions.
+
+## 17. Security verification and release conditions
+
+### 17.1. Verification levels
+
+| Level | What is verified |
+| --- | --- |
+| Primitives | FIPS/RFC/draft vectors, parameters, incorrect inputs |
+| Encodings | Uniqueness of bytes, schemas, key formats |
+| Protocol | Roles, key binding, freshness, replay, downgrade |
+| State | Races, atomicity, crash, rollback, recovery |
+| Native integration | Real ACLs, prompts, lifecycle, hardware properties |
+| UI | Agreement between the shown terms and the signed terms |
+| Delivery | Dependencies, build, signing, updates |
+| Operation | Network errors, revocation, compromise, offline work |
+
+No level replaces the others. Formal correctness of ML-KEM arithmetic does not prove that the confirm button is correct.
+
+The mandatory cross-platform test vectors are in [CRYPTOGRAPHY.md §15](CRYPTOGRAPHY.md#15-mandatory-cross-platform-vectors).
+
+### 17.2. Protocol attacks
+
+The verification includes MITM during pairing, bundle substitution, message reflection, unknown-key-share, binding of keys of different devices, relay, replay, stale policy, and a mix of the test domain and the production domain.
+
+The secret challenges of key confirmation are verified separately: the ability to encrypt a message MUST NOT be treated as proof of ownership of the decryption key.
+
+The model can be described in Tamarin/ProVerif or a different suitable system, and the state and races in a separate formal model. This document does not mean that these tools were applied.
+
+### 17.3. Fault injection
+
+The process is forcibly interrupted:
+
+1. After challenge generation, but before the write.
+2. After the write of the pending record, but before the send.
+3. Between the two hybrid signatures.
+4. After the signature, but before the response transaction.
+5. During the commit.
+6. After the commit, but before the release to the transport.
+7. During response acceptance.
+8. At the same time as a revocation, a lock, or a policy change.
+9. During backup/import/migration.
+10. After loss of disk space and a file system error.
+
+Criterion: no ambiguous situation creates a new valid authorization, and a successfully stored result can be restored without a repeated action.
+
+### 17.4. Device tests
+
+| iOS | Android |
+| --- | --- |
+| Secure Enclave PQ with exact ACLs | KeyMint 5+, TEE, StrongBox, and unsupported configurations |
+| Face ID change, passcode change, passcode removal | Change of biometrics and lock screen credentials |
+| Lock, reboot, reinstall, restore | CE/DE, relock, reboot, OEM restore |
+| Cancel during the system prompt | CryptoObject and two auth-per-use keys |
+| Protected data and WAL | Cloud, D2D, and cross-platform transfer rules |
+| MIE enforcement and FFI ABI | MTE and native 4 KB / 16 KB execution |
+| Capture and app-switcher redaction | FLAG_SECURE, overlays, and accessibility |
+| App Attest verification by the device of a contact; Apple service not reachable | Key attestation verification by the device of a contact; old revocation data |
+| Bluetooth LE transfer to an Android device, also in the background | Bluetooth LE transfer to an iOS device, also in the background |
+| Import of a capsule from a file, a QR image, and text | Import of a capsule from a file, a QR image, and text |
+
+A simulator is useful for UI logic, but it does not confirm hardware guarantees.
+
+### 17.5. Fuzzing and negative tests
+
+Fuzzing covers CBOR, envelopes, ASN.1 evidence, file import, QR framing, the text representation, Bluetooth LE framing, and IPC. Time and memory limits are verified.
+
+Property-based tests verify uniqueness of encoding, rejection of an altered payload, the mandatory status of both signatures, stability of action identity, and validity of state machine transitions.
+
+These state tests are mandatory. An interactive request stays pending after a process restart in the same boot, and Pact closes it after a reboot. A deferred request stays pending after a reboot. A request that arrives two times through two channels gives one review and one authorization. An export test parses each record of the archive and fails on a record outside the permitted list in [§11.6](#116-data-archive) or on private key material of the device.
+
+Poisoned dedup is especially important: an unverified external ID MUST NOT block a later correct message.
+
+### 17.6. Supply chain
+
+A release pins the Rust toolchain, Xcode/SDK, the NDK, the binding generator, the crypto dependencies, and the feature flags. An SBOM is prepared. Dependency updates go through review and vector compatibility.
+
+Signing credentials are stored separately from ordinary CI jobs. Production builds exclude debug endpoints, test trust roots, a fixed RNG, and weakened runtime policies.
+
+Reproducibility is evaluated on comparable parts of the artifact. Timestamps and the store signature MUST NOT lead to a false claim of byte-for-byte reproducibility of the full installed package.
+
+### 17.7. External review
+
+Before public claims about properties, these are necessary:
+
+- an independent cryptographic analysis of the full Pact profile;
+- an audit of the Rust/native implementation;
+- an analysis of recovery and trust governance;
+- a check of the dependency between the display and the signed object;
+- an evaluation of memory, side channels, and the parser attack surface;
+- a verified process for fixes and for withdrawal of vulnerable versions.
+
+An internal review of this document does not replace this work. No software prototype, SDK build, or listed test was run during the preparation of this design.
+
+## 18. Implementation sequence
+
+### 18.1. Stage A: freeze the protocol
+
+Result of the stage:
+
+- message schemas with a field registry;
+- a full description of `ToBeSigned`, the bundle hashes, and key confirmation;
+- frozen versions of the crypto profiles;
+- positive and negative vectors;
+- the model of trust and transitions;
+- a threat analysis and an initial independent review.
+
+Before this stage is complete, experimental implementations MUST NOT exchange production approvals or promise long-term compatibility.
+
+### 18.2. Stage B: one vertical scenario
+
+On two real devices, implement the path: pairing in person → request → native screen → hardware authorization → both signatures → response verification.
+
+This stage verifies the joints with the most risk: Rust/native bytes, ML-DSA parameters, X-Wing interoperability, the number of system prompts, and the transactional commit. The UI and hardware compatibility are examined before the functionality grows.
+
+### 18.3. Stage C: limited first version
+
+Add the Bluetooth LE channel, the capsule representations (file, QR image, text), encrypted state, clear revocation with the trust head, multiple devices, and data export. Critical recovery transitions stay explicit.
+
+The internal beta MUST NOT contain promises of FS/PCS or information-theoretic protection. The limits are available in the product documentation.
+
+### 18.4. Stage D: readiness for public release
+
+Do an independent audit of the implementation, platform checks, fault injection, and a review of the supply chain and the update process. Blocking problems are closed before a public claim about the related properties.
+
+### 18.5. Further separate projects
+
+The quorum of family actions, guardian recovery, sessions with FS/PCS, remote SAS, and SDK integrations get their own specifications and reviews. They are not added as small extensions to an already verified protocol without an analysis of the changed model.
+
+## 19. Decisions to finalize before production
+
+| Question | What must be fixed |
+| --- | --- |
+| HPKE/X-Wing wire profile | Revisions, identifiers, encodings, vectors, native interoperability |
+| Portable backend | Specific crates, versions, features, audit, and targets |
+| Hardware X-Wing | Whether provider composition is real, and a correct component lifecycle |
+| Pure ML-DSA | Context, message bytes, and the behavior of each API |
+| Hybrid signature | External analysis of the AND composition and key binding |
+| Management keys | ACL not weaker than approval; exact rules for each action |
+| Two auth-per-use operations | The real UX and the authorization guarantees of the two keys |
+| Pairing | The full transcript, the proof of possession for each key purpose, and two-sided secret key confirmation |
+| State format | Storage engine, durability, migrations, and rollback protection |
+| Freshness | Monotonic deadline, the boot identifier on each platform, restart, clock uncertainty, and offline policy |
+| Recovery | Permissions, conflicts, quorum, and the recognized continuity of trust |
+| Attestation | Trust roots, rotation, revocation, offline validation, privacy, and the source of a fresh challenge without a server |
+| Protected Confirmation | Supported keys, registration of the confirmation key in the bundle, the attestation challenge, a proof schema with the decision, and strict prompt verification |
+| Remote SAS | Selection of a verified protocol, or no such function |
+| History | Retention periods and an explanation of signature transferability |
+| Updates | Withdrawal of a vulnerable profile without a silent downgrade |
+| Local channel | The Bluetooth LE profile, the binding of the session to the QR exchange, and the background behavior on iOS and Android |
+| Capsule representations | The QR image framing, the text encoding, the limits, and the registration of the file type and the URL scheme |
+| Deferred freshness | The maximum period, the clock checks, and the intent types that permit this profile |
+| Trust head | The field format, the reaction rules, the message that asks for missing events, the signed form of an event that is not addressed to one contact, and the forwarding rules |
+| Self-revocation | An event format that stays valid for a later trust state, the paper representation, and the storage of the event |
+| App Attest | Verification by the device of a contact, and the behavior when the Apple service is not reachable |
+| Voice code mode | A separate specification and analysis, or no such function |
+
+This table does not mean that there is no architecture. It separates the invariants that are already described from the decisions that need real API tests and independent analysis.
+
+## 20. Architecture decision register
+
+| ID | Decision | Reason |
+| --- | --- | --- |
+| ADR-001 | Rust core + native UI | Common security semantics and access to system mechanisms |
+| ADR-002 | Individual device keys | Localized revocation and no shared family impersonation secret |
+| ADR-003 | Approval of a typed intent | Binding of consent to the terms and the addressee |
+| ADR-004 | Two mandatory signatures | Classical and PQ components in a fixed composition |
+| ADR-005 | HPKE Base + signed payload | Agreement with X-Wing capabilities and explicit author authentication |
+| ADR-006 | One context for each capsule | Less critical persistent state |
+| ADR-007 | Full QR commitment | Verified bundle binding without trust in a carrier |
+| ADR-008 | Commit before release of the response | Predictable behavior on failure and redelivery |
+| ADR-009 | New keys after recovery | An old backup does not automatically revive earlier permissions |
+| ADR-010 | Hardware properties for each component | No false general badge "all in the enclave" |
+| ADR-011 | FS/PCS as a separate protocol | These properties do not come from one PQ KEM |
+| ADR-012 | OTP only as research | The strict assumptions are not compatible with a simple promise of an ordinary app |
+| ADR-013 | Attestation as evidence about the environment | It does not replace verification of the person and of the action meaning |
+| ADR-014 | No backend of its own in the first version | No server to block, seize, or compromise; the protocol does not need one for trust |
+| ADR-015 | Capsules independent of the carrier | The same bytes go through a QR image, Bluetooth LE, a file, or a third-party app |
+| ADR-016 | Trust head in each signed message | Honest devices and forwarded events show a contact that a newer trust state exists, without a server |
+| ADR-017 | Two freshness profiles | Without push, a response can take hours; the weaker guarantee is explicit |
+
+## 21. Glossary
+
+| Term | Meaning in Pact |
+| --- | --- |
+| PQC | Cryptography that is designed to resist known quantum attacks |
+| KEM | A mechanism to establish a shared secret |
+| AEAD | Encryption with an integrity check of the ciphertext and of additional data |
+| AAD | Additional data that is authenticated but not encrypted |
+| HPKE | A composition of KEM, KDF, and AEAD for encryption to a public key |
+| Hybrid | A defined composition of a classical component and a PQ component |
+| Bundle | A set of public keys and purposes that are registered together |
+| Capsule | The encrypted container that carries one signed message to one recipient device |
+| Carrier | A channel that moves capsule bytes; Pact trusts no carrier with content or identity |
+| Trust head | The version and the hash of the identity-scope trust state of a sender, carried in each signed message |
+| Key epoch | A version of the key state; not proof by itself that the state is current |
+| Challenge | A fresh random value that binds the response to the current request |
+| Intent | A structured action or claim with exact terms |
+| Replay | A repeat of an earlier correct message |
+| Rollback | A return to an old correct state |
+| Downgrade | Forcing of a weaker profile or policy |
+| Key confirmation | A check that the other party has access to the result of the secret establishment |
+| Attestation | Verifiable evidence about a key or an environment, with a limited scope |
+| FS | Forward secrecy: a limit on disclosure of the past after a specific compromise |
+| PCS | Post-compromise security: restored protection of future exchange after the compromise ends |
+| DEK | Data encryption key |
+| Opaque handle | A reference to a key without export of its private material |
+| Guardian | A member of the recovery policy who was appointed in advance |
+| Quorum | The required number of independent permitted approvals |
+| TOCTOU | A change of conditions between the check and the use of the result |
+
+## 22. Primary sources and context
+
+The documentation was checked on the date of this document. Dynamic pages of libraries and platforms can change. A release MUST also pin the versions of the SDKs, the sources, and the applied errata.
+
+The cryptographic standards, drafts, and theoretical sources are listed in [CRYPTOGRAPHY.md §17](CRYPTOGRAPHY.md#17-primary-sources).
+
+### 22.1. Apple
+
+- [Secure Enclave ML-KEM-768][s-apple-mlkem] and [private key API][s-apple-mlkem-private].
+- [Secure Enclave ML-DSA-87][s-apple-mldsa] and [private key API][s-apple-mldsa-private].
+- [Quantum-secure workflows][s-apple-quantum].
+- [Storing CryptoKit keys][s-apple-keychain].
+- [WhenPasscodeSetThisDeviceOnly][s-apple-passcode], [biometryCurrentSet][s-apple-biometry], [userPresence][s-apple-presence].
+- [Complete file protection][s-apple-complete] and [protected-data notification][s-apple-protected-data].
+- [File system directories and backups][s-apple-filesystem] and [isExcludedFromBackup][s-apple-backup-flag].
+- [Enhanced Security][s-apple-enhanced] and [helper extensions][s-apple-helper].
+- [iOS 27 release notes][s-apple-ios27].
+- [App Attest][s-apple-attest] and [validation of an attestation][s-apple-attest-validate].
+- [Capture state][s-apple-capture] and [screenshot notification][s-apple-screenshot].
+- [Wi-Fi Aware between iOS 26 and Android: developer reports][s-apple-wifiaware].
+
+### 22.2. Android
+
+- [Android Keystore][s-android-keystore].
+- [KeyGenParameterSpec][s-android-keygen] and [Builder][s-android-keygen-builder].
+- [HPKE KemParameterSpec][s-android-hpke].
+- [Biometric authorization][s-android-biometric].
+- [Protected Confirmation][s-android-confirmation].
+- [Key attestation][s-android-attestation].
+- [Play Integrity][s-android-integrity] and its [classic request flow][s-android-integrity-classic].
+- [Quick Share with iPhone][s-android-quickshare].
+- [Direct Boot][s-android-directboot] and [Auto Backup / transfers][s-android-backup].
+- [Secure sensitive activities][s-android-screen].
+- [Isolated service][s-android-service].
+- [MTE][s-android-mte].
+- [APK Signature Scheme v3.2][s-android-apk].
+- [16 KB page sizes][s-android-pages].
+
+### 22.3. Rust and tooling
+
+- [UniFFI async / cancellation][s-uniffi] and [Gradle integration][s-uniffi-gradle].
+- [Rust arm64e-apple-ios][s-rust-arm64e].
+- [zeroize and the limits of memory clearing][s-zeroize].
+
+### 22.4. Transport context
+
+- [Cloudflare Radar: Post-Quantum Encryption][s-cloudflare] — the adoption status of PQ key exchange in observed HTTPS traffic.
+- [Human Rights Watch: internet shutdowns in Russia][s-hrw-shutdowns] and [Filterwatch: internet shutdown in Iran][s-filterwatch-iran] — shutdowns in which only a list of permitted services stays reachable.
+
+### 22.5. Original discussion links
+
+- [Your family should have a shared two-factor authentication code](https://shkspr.mobi/blog/2026/11/your-family-should-have-a-shared-two-factor-authentication-code/) — the product starting point.
+- [Hacker News: discussion](https://news.ycombinator.com/item?id=50693569) — a link from the original context; the comments are not used as proof of cryptographic strength.
+
+---
+
+**The fixed direction of Pact:** common verifiable logic in Rust, native system mechanisms, individual device keys, and confirmation of an exact intent. Security is evaluated on the full path from the pairing with a contact to the durably stored result.
+
+[s-apple-mlkem]: https://developer.apple.com/documentation/cryptokit/secureenclave/mlkem768.md
+[s-apple-mlkem-private]: https://developer.apple.com/documentation/cryptokit/secureenclave/mlkem768/privatekey.md
+[s-apple-mldsa]: https://developer.apple.com/documentation/cryptokit/secureenclave/mldsa87.md
+[s-apple-mldsa-private]: https://developer.apple.com/documentation/cryptokit/secureenclave/mldsa87/privatekey.md
+[s-apple-quantum]: https://developer.apple.com/documentation/cryptokit/enhancing-your-app-s-privacy-and-security-with-quantum-secure-workflows.md
+[s-apple-keychain]: https://developer.apple.com/documentation/cryptokit/storing-cryptokit-keys-in-the-keychain.md
+[s-apple-passcode]: https://developer.apple.com/documentation/security/ksecattraccessiblewhenpasscodesetthisdeviceonly.md
+[s-apple-biometry]: https://developer.apple.com/documentation/security/secaccesscontrolcreateflags/biometrycurrentset.md
+[s-apple-presence]: https://developer.apple.com/documentation/security/secaccesscontrolcreateflags/userpresence.md
+[s-apple-complete]: https://developer.apple.com/documentation/foundation/fileprotectiontype/complete.md
+[s-apple-protected-data]: https://developer.apple.com/documentation/uikit/uiapplication/protecteddatawillbecomeunavailablenotification.md
+[s-apple-filesystem]: https://developer.apple.com/documentation/foundation/using-the-file-system-effectively.md
+[s-apple-backup-flag]: https://developer.apple.com/documentation/foundation/urlresourcevalues/isexcludedfrombackup.md
+[s-apple-enhanced]: https://developer.apple.com/documentation/xcode/enabling-enhanced-security-for-your-app.md
+[s-apple-helper]: https://developer.apple.com/documentation/xcode/creating-enhanced-security-helper-extensions.md
+[s-apple-ios27]: https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27-release-notes.md
+[s-apple-attest]: https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity.md
+[s-apple-capture]: https://developer.apple.com/documentation/uikit/uitraitcollection/scenecapturestate.md
+[s-apple-screenshot]: https://developer.apple.com/documentation/uikit/uiapplication/userdidtakescreenshotnotification.md
+[s-apple-attest-validate]: https://developer.apple.com/documentation/devicecheck/validating-apps-that-connect-to-your-server.md
+[s-apple-wifiaware]: https://developer.apple.com/forums/thread/790195
+[s-android-integrity-classic]: https://developer.android.com/google/play/integrity/classic
+[s-android-quickshare]: https://www.android.com/intl/en_ie/quick-share/with-iphone/
+[s-hrw-shutdowns]: https://www.hrw.org/news/2026/03/31/russia-internet-shutdowns-escalate
+[s-filterwatch-iran]: https://filter.watch/english/2026/03/10/investigative-report-irans-strategic-internet-shutdown-of-february-28/
+[s-android-keystore]: https://developer.android.com/privacy-and-security/keystore
+[s-android-keygen]: https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec
+[s-android-keygen-builder]: https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder
+[s-android-hpke]: https://developer.android.com/reference/android/crypto/hpke/KemParameterSpec
+[s-android-biometric]: https://developer.android.com/identity/sign-in/biometric-auth
+[s-android-confirmation]: https://developer.android.com/privacy-and-security/security-android-protected-confirmation
+[s-android-attestation]: https://developer.android.com/privacy-and-security/security-key-attestation
+[s-android-integrity]: https://developer.android.com/google/play/integrity/overview
+[s-android-directboot]: https://developer.android.com/privacy-and-security/direct-boot
+[s-android-backup]: https://developer.android.com/identity/data/autobackup
+[s-android-screen]: https://developer.android.com/security/fraud-prevention/activities
+[s-android-service]: https://developer.android.com/guide/topics/manifest/service-element
+[s-android-mte]: https://developer.android.com/ndk/guides/arm-mte
+[s-android-apk]: https://source.android.com/docs/security/features/apksigning/v3-2
+[s-android-pages]: https://developer.android.com/guide/practices/page-sizes
+[s-uniffi]: https://mozilla.github.io/uniffi-rs/latest/futures.html
+[s-uniffi-gradle]: https://mozilla.github.io/uniffi-rs/latest/kotlin/gradle.html
+[s-rust-arm64e]: https://doc.rust-lang.org/nightly/rustc/platform-support/arm64e-apple-ios.html
+[s-zeroize]: https://docs.rs/zeroize/latest/zeroize/
+[s-cloudflare]: https://radar.cloudflare.com/post-quantum
