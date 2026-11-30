@@ -18,9 +18,10 @@ The versions were checked against primary sources on the date of this document. 
 5. [iOS](#5-ios)
 6. [Repository](#6-repository)
 7. [Local hooks and CI gates](#7-local-hooks-and-ci-gates)
-8. [Excluded tools](#8-excluded-tools)
-9. [Open items](#9-open-items)
-10. [Sources](#10-sources)
+8. [Size and complexity limits](#8-size-and-complexity-limits)
+9. [Excluded tools](#9-excluded-tools)
+10. [Open items](#10-open-items)
+11. [Sources](#11-sources)
 
 ## 1. Rules for checks
 
@@ -102,6 +103,7 @@ The user selected strict lints in all crates.
 | `dbg_macro`, `print_stdout`, `print_stderr` | `deny` |
 | `allow_attributes_without_reason` | `deny` |
 
+- The size and complexity lints and their limits are in [§8](#8-size-and-complexity-limits).
 - Integer arithmetic uses `checked_*`, `saturating_*`, or `wrapping_*` methods, which state the overflow behavior. A conversion uses `From`, `TryFrom`, or a named method.
 - `clippy.toml` sets `allow-unwrap-in-tests`, `allow-expect-in-tests`, `allow-panic-in-tests`, and `allow-indexing-slicing-in-tests` to `true`. Test code can fail on a broken assumption. Production code returns a typed error.
 - The two groups have `priority = -1`, so a single lint in the table overrides its group. Without it, `clippy::lint_groups_priority` reports the conflict.
@@ -134,7 +136,7 @@ The exact paths of the `rand` and `getrandom` items depend on the selected crate
 
 Other checks:
 
-- `cargo vet` records an audit for each dependency version. The audit of a cryptographic crate refers to the evaluation of [CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria). Imported audit sets of other organizations are an open item ([§9](#9-open-items)).
+- `cargo vet` records an audit for each dependency version. The audit of a cryptographic crate refers to the evaluation of [CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria). Imported audit sets of other organizations are an open item ([§10](#10-open-items)).
 - `cargo shear` fails on a dependency that no crate uses.
 - `cargo geiger` gives the volume of `unsafe` in each dependency. This is an input to criterion 8 of [CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria). It is a report, not a gate.
 - `cargo tree -e features` with the release profile shows that no test feature (test RNG, test profiles) is in a release build ([AGENTS.md](../AGENTS.md#invariants), invariant 10). The build fails if such a feature is present.
@@ -162,7 +164,7 @@ These checks are not static, but CI runs them with the static checks:
 | CodeQL | `github/codeql-action` 4.39.5 | Kotlin analysis ([§6.5](#65-codeql)) |
 
 - The ktfmt project moved from `facebook/ktfmt` to `Kotlin/ktfmt`. The Maven group changed from `com.facebook` to `org.jetbrains.kotlinx`. The old group stops at 0.64.
-- The Compose lint checks 1.6.1 were built with lint 32.4.1. Their operation with lint 32.5.3 is not verified ([§9](#9-open-items)).
+- The Compose lint checks 1.6.1 were built with lint 32.4.1. Their operation with lint 32.5.3 is not verified ([§10](#10-open-items)).
 
 ### 4.2. Kotlin compiler
 
@@ -171,7 +173,7 @@ A convention plugin in `build-logic` sets these options for each module:
 - `allWarningsAsErrors = true`.
 - `extraWarnings = true`. The Kotlin documentation does not mark this option experimental.
 - `explicitApi()` in the `:core:*` modules. Each declaration states its visibility, so a `:core` module exposes only what a feature module needs.
-- The unused return value checker (`-Xreturn-value-checker`) is experimental in Kotlin 2.4. Pact does not use it ([§9](#9-open-items)).
+- The unused return value checker (`-Xreturn-value-checker`) is experimental in Kotlin 2.4. Pact does not use it ([§10](#10-open-items)).
 
 Gradle runs with `--warning-mode=fail` in CI, so a deprecated Gradle API fails the build.
 
@@ -208,8 +210,9 @@ The user approved detekt 2.0.0-alpha.7 as an advisory check. Its compatibility t
 
 - The convention plugin applies `dev.detekt` only when the Gradle property `pact.detekt=true` is set. Only the detekt CI job sets it. The plugin is then not on the classpath of the release build, and its deprecation warnings cannot fail a build with `--warning-mode=fail`.
 - The plugin uses `buildUponDefaultConfig = true` and `ignoreFailures = true`. The configuration file is `config/detekt/detekt.yml`.
+- `detekt.yml` sets the size and complexity limits of [§8](#8-size-and-complexity-limits). It turns off `MaxLineLength`, because ktfmt owns the line width.
 - The CI job runs detekt with type resolution. The job is not a required check. Its SARIF report goes to GitHub code scanning.
-- An alpha release can change the configuration format and the rule names. When detekt 2.0 has a stable release, the job becomes blocking ([§9](#9-open-items)).
+- An alpha release can change the configuration format and the rule names. When detekt 2.0 has a stable release, the job becomes blocking ([§10](#10-open-items)).
 
 ### 4.6. Module rules
 
@@ -241,7 +244,7 @@ The Xcode targets and the Swift packages use the same settings:
 - The Swift 6 language mode, the strict concurrency checks, and `SWIFT_APPROACHABLE_CONCURRENCY` are in [PLATFORM-STACK.md §4.3](PLATFORM-STACK.md#43-language-and-concurrency).
 - Strict memory safety gives a warning for each unsafe construct that is not marked with `unsafe`. This is the Swift side of invariant 11. Some system APIs take unsafe pointers, for example the Keychain function `SecItemCopyMatching` in `PactPlatform`. Each such call is marked with `unsafe` and has a comment that states why it is safe.
 - **The generated target.** The `PactCoreFFI` package has three targets: the `binaryTarget` with the Rust XCFramework, a source target that contains only the generated UniFFI Swift file, and the target with the hand-written wrapper. A `binaryTarget` has no Swift settings, and the generated file uses unsafe pointers without the `unsafe` marker. In the generated target only, the diagnostic group `StrictMemorySafety` stays a warning: `.treatWarning("StrictMemorySafety", as: .warning)` after `.treatAllWarnings(as: .error)`. The later setting wins, so the order is important. The wrapper target has no exception.
-- Each upcoming feature is checked against the generated UniFFI code before it is turned on. If the generated code does not compile, the feature stays off in the generated target only, and [§9](#9-open-items) records it.
+- Each upcoming feature is checked against the generated UniFFI code before it is turned on. If the generated code does not compile, the feature stays off in the generated target only, and [§10](#10-open-items) records it.
 - The exact names of the Xcode build settings come from the Xcode 27 build settings reference. Their values in Xcode 27.2 are confirmed when the project is created.
 
 ### 5.3. swift format
@@ -262,9 +265,9 @@ The user selected SwiftLint 0.65.1. It adds rules that `swift format` and the co
   - no `privacy: .public` in a `Logger` call, and no `Logger` interpolation without an explicit `privacy:` argument. `os.Logger` shows a scalar value, such as an amount, as public by default, so each interpolation states its privacy ([PLATFORM-STACK.md §4.7](PLATFORM-STACK.md#47-platform-frameworks): release builds log no request data). A regular expression checks one line only, so review checks a multi-line call;
   - no `UserDefaults` and no `@AppStorage`, because the Rust vault owns the state ([ARCHITECTURE.md §10](ARCHITECTURE.md#10-local-storage));
   - no `fatalError(` in non-test code, except in the composition root with a reason.
-- **Built-in rules:** `fatal_error_message`, `discouraged_optional_boolean`, `weak_delegate`, `unowned_variable_capture`.
+- **Built-in rules:** `fatal_error_message`, `discouraged_optional_boolean`, `weak_delegate`, `unowned_variable_capture`, and the size and complexity rules of [§8](#8-size-and-complexity-limits): `type_body_length`, `function_body_length`, `closure_body_length`, `function_parameter_count`, `cyclomatic_complexity`, `nesting`, `large_tuple`. `file_length` and `line_length` are not in the list ([§8.1](#81-limits)).
 - **Analyzer rules:** the `analyzer_rules` key lists `unused_import` and `unused_declaration`. `swiftlint analyze` runs them in CI with the compiler log of the CI build.
-- **Swift 6.4 support is not verified.** SwiftLint 0.65.1 was released on 2026-08-21, before Xcode 27. Its parser is SwiftSyntax. If 0.65.1 does not parse the Swift 6.4 sources correctly, the job is advisory until a SwiftLint release supports Swift 6.4 ([§9](#9-open-items)).
+- **Swift 6.4 support is not verified.** SwiftLint 0.65.1 was released on 2026-08-21, before Xcode 27. Its parser is SwiftSyntax. If 0.65.1 does not parse the Swift 6.4 sources correctly, the job is advisory until a SwiftLint release supports Swift 6.4 ([§10](#10-open-items)).
 
 ### 5.5. Sanitizers
 
@@ -280,12 +283,12 @@ The tools in this section run on GitHub and on the computers of contributors. Th
 
 - `reuse lint` (REUSE tool 6.x, through `fsfe/reuse-action` 6.0.0) checks that each file has license and copyright information.
 - The change that adds the check also adds `LICENSES/MPL-2.0.txt` and `REUSE.toml`. `LICENSE` stays for the repository host.
-- `REUSE.toml` gives the information for files that cannot carry a comment: `Cargo.lock`, `Package.resolved`, the JSON test vectors, images, and screenshot references. It also gives the copyright text for all files, so a source file needs only the `SPDX-License-Identifier` line of [AGENTS.md](../AGENTS.md#conventions). The copyright text is an open item ([§9](#9-open-items)).
+- `REUSE.toml` gives the information for files that cannot carry a comment: `Cargo.lock`, `Package.resolved`, the JSON test vectors, images, and screenshot references. It also gives the copyright text for all files, so a source file needs only the `SPDX-License-Identifier` line of [AGENTS.md](../AGENTS.md#conventions). The copyright text is an open item ([§10](#10-open-items)).
 
 ### 6.2. Spelling and links
 
 - `typos` 1.52.2 checks each text file. `_typos.toml` excludes the test vectors and the hexadecimal strings, and it lists the cryptographic terms.
-- lychee 0.24.2 checks the relative links and the section anchors of the Markdown documents ([AGENTS.md](../AGENTS.md#verification)). The blocking job is offline. A scheduled job checks the external links and is not blocking. That `--offline` and `--include-fragments` operate together is not verified ([§9](#9-open-items)).
+- lychee 0.24.2 checks the relative links and the section anchors of the Markdown documents ([AGENTS.md](../AGENTS.md#verification)). The blocking job is offline. A scheduled job checks the external links and is not blocking. That `--offline` and `--include-fragments` operate together is not verified ([§10](#10-open-items)).
 
 ### 6.3. Workflows
 
@@ -304,7 +307,7 @@ GitHub secret scanning and push protection are on for the repository. The reposi
 - **Rust.** CodeQL supports the Rust editions 2021 and 2024. It does not support nightly features.
 - **Kotlin.** CodeQL supports Kotlin 1.8.0 to 2.4.2x. `build-mode: none` does not analyze Kotlin, so the job builds the application with `build-mode: manual`.
 - **GitHub Actions** workflows.
-- **Swift is not analyzed yet.** CodeQL lists Swift 5.4 to 6.3, and Pact uses Swift 6.4 ([§9](#9-open-items)).
+- **Swift is not analyzed yet.** CodeQL lists Swift 5.4 to 6.3, and Pact uses Swift 6.4 ([§10](#10-open-items)).
 
 An open CodeQL alert of high or critical severity blocks a release.
 
@@ -320,7 +323,7 @@ The user selected lefthook 2.2.4. `lefthook.yml` at the root sets `min_version: 
 
 | Hook | Commands | Files |
 | --- | --- | --- |
-| `pre-commit` | `cargo fmt --check`, the ktfmt check, `swift format lint --strict`, `typos` | The staged files of each language |
+| `pre-commit` | `cargo fmt --check`, the ktfmt check, `swift format lint --strict`, `typos`, `tools/check_size.py` | The staged files of each language |
 | `pre-push` | `cargo clippy` with the CI arguments, `reuse lint`, the offline link check | The workspace |
 
 The hooks run only fast checks. Android Lint, the iOS build, Miri, and CodeQL run only in CI.
@@ -336,13 +339,68 @@ The hooks run only fast checks. Android Lint, the iOS build, Miri, and CodeQL ru
 | `android-lint` | Linux | ktfmt check; `lintRelease`; the build with `allWarningsAsErrors` and `--warning-mode=fail`; the module rules | Yes |
 | `android-detekt` | Linux | detekt with type resolution | No |
 | `ios-lint` | macOS, Xcode 27.2 | `swift format lint --strict`; the build with warnings as errors; `swiftlint lint --strict`; `swiftlint analyze` | Yes, after the check of [§5.4](#54-swiftlint) |
-| `repo` | Linux | `reuse lint`; `typos`; the offline link check; `actionlint`; `zizmor` | Yes |
+| `repo` | Linux | `reuse lint`; `typos`; the offline link check; `actionlint`; `zizmor`; `tools/check_size.py` and its unit tests ([§8.2](#82-file-length-check)) | Yes |
 | `codeql` | Linux | Rust, Kotlin, and GitHub Actions | Alerts are triaged; high and critical alerts block a release |
 | `fuzz`, `links-external` | Linux, schedule | Long fuzzing; external links | No |
 
 The test jobs are defined by the change that adds each test suite. The release conditions of [ARCHITECTURE.md §17](ARCHITECTURE.md#17-security-verification-and-release-conditions) are separate from these gates.
 
-## 8. Excluded tools
+## 8. Size and complexity limits
+
+Small units are easier to review, to test, and to audit. A security review of a 400-line function is harder than a review of eight 50-line functions. The limits below apply to the three languages in the same way where the tools permit it.
+
+### 8.1. Limits
+
+A line count is the count of **code lines**: blank lines and lines that contain only a comment are not counted. Clippy `too_many_lines`, detekt `LongMethod` and `LargeClass`, the SwiftLint body-length rules, and `tools/check_size.py` count this way. Documentation comments therefore do not count against a limit.
+
+Each tool reports a value that is greater than its configured value. The configured value is therefore the largest permitted value.
+
+| Measure | Limit | Rust | Kotlin | Swift |
+| --- | --- | --- | --- | --- |
+| Line width | 100 characters | rustfmt `max_width` (default 100) | ktfmt (width 100) | `swift format` `lineLength` (default 100) |
+| File | 400 code lines; 600 in a test file | `tools/check_size.py` ([§8.2](#82-file-length-check)) | `tools/check_size.py` | `tools/check_size.py` |
+| Type body | 300 code lines | No tool; the file limit applies | detekt `LargeClass`, `allowedLines: 300` | SwiftLint `type_body_length`, warning 300 |
+| Function body | 50 code lines | Clippy `too_many_lines`, `too-many-lines-threshold = 50` | detekt `LongMethod`, `allowedLines: 50` | SwiftLint `function_body_length`, warning 50 |
+| Closure body | 40 code lines | No tool; the function limit applies | No tool; the function limit applies | SwiftLint `closure_body_length` (opt-in), warning 40 |
+| Parameters | 5; 6 in a Kotlin constructor; parameters with a default value are not counted | Clippy `too_many_arguments`, `too-many-arguments-threshold = 6`, because the count includes `self` | detekt `LongParameterList`, `allowedFunctionParameters: 5`, `allowedConstructorParameters: 6`, `ignoreDefaultParameters: true` | SwiftLint `function_parameter_count`, warning 5, `ignores_default_parameters: true` |
+| Complexity | Cognitive 15; cyclomatic 14 in Kotlin and 10 in Swift | Clippy `cognitive_complexity` (restriction), `cognitive-complexity-threshold = 15` | detekt `CognitiveComplexMethod` (turned on), `allowedComplexity: 15`; `CyclomaticComplexMethod`, `allowedComplexity: 14`, `ignoreSimpleWhenEntries: true` | SwiftLint `cyclomatic_complexity`, warning 10, `ignores_case_statements: true` |
+| Block nesting in a function | 4 levels | Clippy `excessive_nesting`, `excessive-nesting-threshold = 6` (see below) | detekt `NestedBlockDepth`, `allowedDepth: 4` | SwiftLint `nesting` (declarations: type level 1, function level 2); no statement rule |
+| Conditions in one expression | 3 | No tool | detekt `ComplexCondition`, `allowedConditions: 3` | No tool |
+| Boolean fields or parameters | 3 | Clippy `struct_excessive_bools`, `fn_params_excessive_bools` (default 3) | No tool | No tool |
+| Tuple members | 2 | No tool | No tool | SwiftLint `large_tuple`, warning 2 |
+
+- **Warnings are errors.** `swiftlint lint --strict` and `-D warnings` make each warning value a limit. SwiftLint uses only the warning value. Clippy `too_many_lines` is in the pedantic group, which CI treats as errors ([§3.3](#33-clippy)).
+- **Rust nesting.** `excessive_nesting` counts each block: a function body, a closure, an `unsafe` or `async` block, and a block in a `match` arm. It also counts each `impl`, `trait`, and inline `mod`. With the threshold 6, the body of a method in a top-level `impl` is at level 2 and permits 4 nested blocks. A free function permits 5. detekt and Rust therefore do not count the same way, and the limit is approximate.
+- **Rust unit tests.** Unit tests MUST be in a separate file (`#[cfg(test)] mod tests;`). An inline `mod tests` adds a level of nesting and makes the source file longer.
+- **Exhaustive `match` and `switch`.** A `match` over each message type or each error case is one decision, not many. Swift ignores `case` statements in the cyclomatic count, and Kotlin ignores simple `when` entries. How Clippy counts a large `match` is not verified. The first protocol code shows whether such a `match` needs an exception ([§10](#10-open-items), "Size limits on real code").
+- **Rust lint levels.** `cognitive_complexity` is in the restriction group, so `[workspace.lints]` sets it to `deny` by name. `excessive_nesting` does nothing while its threshold is 0, so `clippy.toml` sets the threshold. The other Rust lints of the table are in groups that [§3.3](#33-clippy) already turns on.
+- **Line width.** The formatter owns the line width. SwiftLint `line_length` and detekt `MaxLineLength` are off, because they duplicate the formatter and detekt's default (120) conflicts with it. rustfmt does not break long string literals, and it can leave long lines in macro calls and comments.
+- **Kotlin is advisory.** detekt is the only tool that has the Kotlin limits for types, functions, parameters, complexity, and nesting, and detekt is advisory ([§4.5](#45-detekt-advisory)). Until it is blocking, review checks these limits in Kotlin. The file limit is blocking in Kotlin too.
+- **Rust type sizes.** These Clippy lints keep their default limits: `large_enum_variant` (200 bytes), `result_large_err` (128 bytes), `large_types_passed_by_value` (256 bytes), `large_stack_arrays` and `large_futures` (16 KiB), `type_complexity` (250). `large_stack_frames` is renamed `large_unopt_stack_frames` in Rust 1.100. Its group, its configuration key, and its limit are an open item ([§10](#10-open-items)).
+
+### 8.2. File length check
+
+No Clippy lint, rustfmt option, or detekt rule limits the length of a file. SwiftLint `file_length` counts comment lines and has no separate limit for tests. One script does the check for the three languages, so the rule has one home, and SwiftLint `file_length` is off.
+
+- `tools/check_size.py` uses the Python standard library only, like the agent hooks. It reads the `.rs`, `.kt`, and `.swift` files that git tracks. Its unit tests are next to it and run with `python3 -m unittest discover -s tools`.
+- **Counting.** The script skips blank lines and lines that start with `//` after leading whitespace. A block comment counts only when `/*` starts a line after leading whitespace. The script follows nested block comments to the matching `*/`. A line that has code and a comment is a code line. With these rules, a `/*` in a string literal does not start a comment. If a block comment is still open at the end of the file, the script fails, so an error in the count cannot hide the rest of a file.
+- **Test files.** A file has the test limit if a directory in its path is `tests` or `Tests`, or has a name that ends with `Tests`, or starts with `test` under `src/` (`src/test/`, `src/testFixtures/`), or is `src/androidTest/`. A file named `tests.rs` is also a test file. The match is exact, with case.
+- **Generated code** is excluded by path: the UniFFI bindings in `:core:ffi` and in the generated Swift target ([§5.2](#52-swift-compiler)), and the build directories.
+
+### 8.3. Exceptions
+
+An exception follows [§1](#1-rules-for-checks), rule 3: it applies to one item and states its reason in the source. Each lint of [§8.1](#81-limits) uses the form of its tool:
+
+| Tool | Form of an exception |
+| --- | --- |
+| Clippy | `#[expect(clippy::<lint>, reason = "…")]` on the item. `expect` fails when the item no longer breaks the limit, so the exception does not stay after a refactor |
+| detekt | `@Suppress("<RuleName>")` on the item, with a comment that states the reason. The exact form of the rule ID that detekt 2.0 accepts is not verified ([§10](#10-open-items)) |
+| SwiftLint | `// swiftlint:disable:next <rule>` on the line before the line that SwiftLint reports, with a comment that states the reason |
+| `tools/check_size.py` | A marker comment in the first ten lines of the file: `// check-size: <limit> -- <reason>`. The script fails when the file is within the normal limit, so a marker does not stay after the file becomes short |
+
+A protocol state machine or a generated table can need an exception. Protocol test vectors go under `protocol/vectors/` ([CRYPTOGRAPHY.md §15](CRYPTOGRAPHY.md#15-mandatory-cross-platform-vectors)). Other test data goes in a data file of its crate or module, not in a long source file.
+
+## 9. Excluded tools
 
 | Tool | Reason |
 | --- | --- |
@@ -351,7 +409,7 @@ The test jobs are defined by the change that adds each test suite. The release c
 | Periphery 3.8.0 | Xcode 27 support not verified; SwiftLint `unused_declaration` covers the main case |
 | Konsist | 1.0 is a beta release; the module rules of [§4.6](#46-module-rules) need no library |
 | Dependency Analysis Gradle Plugin 3.21.0 | Tested up to Gradle 9.9.2; AGP 9 support not stated |
-| Google Android security lints 1.0.4 | Experimental; last release in November 2025 ([§9](#9-open-items)) |
+| Google Android security lints 1.0.4 | Experimental; last release in November 2025 ([§10](#10-open-items)) |
 | `cargo-audit` | `cargo-deny` covers the RustSec advisories |
 | `cargo-udeps`, `cargo-machete` | `cargo-shear` finds unused dependencies on the stable toolchain |
 | `cargo-careful`, `cargo-dylint` | Nightly toolchain; Miri covers undefined behavior in the core |
@@ -361,7 +419,7 @@ The test jobs are defined by the change that adds each test suite. The release c
 | prek, pre-commit | The user selected lefthook |
 | Clang static analyzer | No C or Objective-C code in the applications |
 
-## 9. Open items
+## 10. Open items
 
 | Item | What must be decided or checked |
 | --- | --- |
@@ -380,36 +438,43 @@ The test jobs are defined by the change that adds each test suite. The release c
 | lychee offline fragments | That `--offline` with `--include-fragments` checks the anchors; if not, keep a small check script in `tools/` |
 | Android security lints | Add `com.android.security.lint:lint` if its maintenance continues |
 | Custom Android Lint checks | A `:lint` module for Pact rules, for example no `android.util.Log` in release code |
+| Rust stack frame limit | The group and the configuration key of `large_unopt_stack_frames` after the rename in Rust 1.100, and its limit. A frame of about 512000 bytes uses almost all of the 512 KiB stack of a secondary thread on iOS. Select the limit from the stack use of the selected ML-DSA and ML-KEM crates on the thread that calls Rust |
+| detekt suppression ID | The form of the rule ID in `@Suppress` that detekt 2.0 accepts |
+| Size limits on real code | Check the limits of [§8](#8-size-and-complexity-limits) on the first crates, features, and screens: a large `match`, the count of `self` by `too_many_arguments`, and Compose and SwiftUI views. A change of a limit is a change of this document |
+| Kotlin size limits without detekt | If detekt 2.0 stays alpha, move the function and class limits to the custom Android Lint checks |
 | Xcode build setting names | Confirm `SWIFT_STRICT_MEMORY_SAFETY` and the upcoming feature settings in Xcode 27.2 |
 
-## 10. Sources
+## 11. Sources
 
-### 10.1. Rust
+### 11.1. Rust
 
 - [Rust stable channel](https://static.rust-lang.org/dist/channel-rust-stable.toml) and [Rust 2024: `unsafe_op_in_unsafe_fn`](https://doc.rust-lang.org/edition-guide/rust-2024/unsafe-op-in-unsafe-fn.html).
 - [rustc lints allowed by default](https://doc.rust-lang.org/rustc/lints/listing/allowed-by-default.html) and [Cargo workspace lints](https://doc.rust-lang.org/cargo/reference/workspaces.html).
 - [Clippy lints](https://github.com/rust-lang/rust-clippy/tree/main/clippy_lints/src) and [Clippy configuration](https://github.com/rust-lang/rust-clippy/blob/main/book/src/lint_configuration.md).
 - [cargo-deny](https://crates.io/crates/cargo-deny), [cargo-vet](https://crates.io/crates/cargo-vet), [cargo-shear](https://crates.io/crates/cargo-shear), [cargo-geiger](https://github.com/geiger-rs/cargo-geiger), and [cargo-fuzz](https://github.com/rust-fuzz/cargo-fuzz/blob/main/README.md).
+- Clippy size lints: [`too_many_lines`](https://github.com/rust-lang/rust/blob/1.100.1/src/tools/clippy/clippy_lints/src/functions/too_many_lines.rs), [`excessive_nesting`](https://github.com/rust-lang/rust/blob/1.100.1/src/tools/clippy/clippy_lints/src/excessive_nesting.rs), and [rustfmt configuration](https://github.com/rust-lang/rustfmt/blob/main/Configurations.md).
 - [Miri README](https://github.com/rust-lang/miri/blob/master/README.md) and [cargo-careful README](https://github.com/RalfJung/cargo-careful/blob/master/README.md).
 
-### 10.2. Android
+### 11.2. Android
 
 - [Android Lint configuration](https://developer.android.com/studio/write/lint) and [Lint DSL reference](https://developer.android.com/reference/tools/gradle-api/9.0/com/android/build/api/dsl/Lint).
 - [Kotlin compiler options](https://kotlinlang.org/docs/gradle-compiler-options.html) and [unused return value checker](https://kotlinlang.org/docs/unused-return-value-checker.html).
 - [ktfmt releases](https://github.com/Kotlin/ktfmt/releases) and [ktfmt-gradle releases](https://github.com/cortinico/ktfmt-gradle/releases).
 - [Compose lint checks](https://repo1.maven.org/maven2/com/slack/lint/compose/compose-lint-checks/) and [Android security lints](https://github.com/google/android-security-lints).
 - [detekt releases](https://github.com/detekt/detekt/releases), [detekt compatibility](https://detekt.dev/docs/introduction/compatibility/), [detekt 2.0 migration](https://detekt.dev/docs/next/introduction/migration), and [detekt issue 8865](https://github.com/detekt/detekt/issues/8865).
+- [detekt 2.0.0-alpha.7 default configuration](https://github.com/detekt/detekt/blob/v2.0.0-alpha.7/detekt-core/src/main/resources/default-detekt-config.yml).
 - [Gradle command-line interface](https://docs.gradle.org/current/userguide/command_line_interface.html) and [gradle/actions releases](https://github.com/gradle/actions/releases).
 
-### 10.3. Apple
+### 11.3. Apple
 
 - [swift-format rule documentation](https://github.com/swiftlang/swift-format/blob/main/Documentation/RuleDocumentation.md) and [swift-format README](https://github.com/swiftlang/swift-format/blob/main/README.md).
 - [SE-0458: strict memory safety](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0458-strict-memory-safety.md) and [SE-0443: warning control flags](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0443-warning-control-flags.md).
 - [Build settings reference](https://developer.apple.com/documentation/xcode/build-settings-reference) and [Xcode 27 release notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-27-release-notes).
 - [SwiftLint](https://github.com/realm/SwiftLint), [SwiftLint rules](https://realm.github.io/SwiftLint/), and [SwiftLintPlugins](https://github.com/SimplyDanny/SwiftLintPlugins).
+- [SwiftLint metrics rules at 0.65.1](https://github.com/realm/SwiftLint/tree/0.65.1/Source/SwiftLintBuiltInRules/Rules/Metrics) and [swift-format default configuration](https://github.com/swiftlang/swift-format/blob/604.0.0/Sources/SwiftFormat/API/Configuration+Default.swift).
 - [Periphery](https://github.com/peripheryapp/periphery).
 
-### 10.4. Repository and CI
+### 11.4. Repository and CI
 
 - [REUSE specification 3.3](https://reuse.software/spec-3.3/), [reuse-tool](https://github.com/fsfe/reuse-tool), and [reuse-action](https://github.com/fsfe/reuse-action).
 - [typos](https://github.com/crate-ci/typos) and [lychee](https://github.com/lycheeverse/lychee).
