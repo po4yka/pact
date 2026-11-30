@@ -17,7 +17,7 @@ import androidx.compose.ui.platform.LocalContext
  * Dynamic color sets the base color scheme. The status colors are fixed.
  */
 @Composable
-fun PactTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+public fun PactTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     val context = LocalContext.current
     val colorScheme =
         if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
@@ -28,7 +28,7 @@ fun PactTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable (
 }
 
 /** Access to the theme values that Material 3 does not have. */
-object PactTheme {
-    val statusColors: StatusColors
+public object PactTheme {
+    public val statusColors: StatusColors
         @Composable @ReadOnlyComposable get() = LocalStatusColors.current
 }

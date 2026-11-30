@@ -3,7 +3,7 @@
 package dev.po4yka.pact.core.ffi
 
 /** The typed error categories of the core (docs/ARCHITECTURE.md §15.6). */
-enum class PactErrorCategory {
+public enum class PactErrorCategory {
     UNSUPPORTED_CAPABILITY,
     LOCKED,
     CANCELLED,
@@ -20,4 +20,4 @@ enum class PactErrorCategory {
  * The exception has a category and no other data, so a log of it cannot contain request data. It is
  * always a rejection: no caller reacts to it with a weaker operation (AGENTS.md, invariant 3).
  */
-class PactCoreException(val category: PactErrorCategory) : Exception(category.name)
+public class PactCoreException(public val category: PactErrorCategory) : Exception(category.name)

@@ -3,10 +3,12 @@
 import com.android.build.api.artifact.SingleArtifact
 import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.api.variant.ApplicationAndroidComponentsExtension
+import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 
 plugins {
     id("com.android.application")
     id("pact.ktfmt")
+    id("pact.module-rules")
 }
 
 extensions.configure<ApplicationExtension> {
@@ -34,7 +36,7 @@ extensions.configure<ApplicationExtension> {
     packaging { jniLibs { useLegacyPackaging = false } }
 }
 
-kotlin { compilerOptions { jvmTarget.set(pactJvmTarget) } }
+configurePactKotlin(extensions.getByType<KotlinAndroidProjectExtension>())
 
 // Each variant checks the 16 KB alignment of each `.so` file in its APK, including the files
 // of JNA (docs/PLATFORM-STACK.md §3.2, docs/ARCHITECTURE.md §14.11).

@@ -54,11 +54,11 @@ abstract class VerifyPageAlignmentTask : DefaultTask() {
                 (lines + defects.map { "DEFECT $it" }).joinToString(
                     separator = "\n",
                     postfix = "\n",
-                )
+                ),
             )
         if (defects.isNotEmpty()) {
             throw GradleException(
-                "Native libraries without 16 KB page support:\n" + defects.joinToString("\n")
+                "Native libraries without 16 KB page support:\n" + defects.joinToString("\n"),
             )
         }
         logger.lifecycle("16 KB page alignment: ${lines.size} native libraries checked.")

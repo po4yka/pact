@@ -70,7 +70,7 @@ internal val sampleCoreInfo =
 /** Replaces the main dispatcher with a test dispatcher for one test. */
 @OptIn(ExperimentalCoroutinesApi::class)
 internal class MainDispatcherRule(
-    private val dispatcher: TestDispatcher = StandardTestDispatcher()
+    private val dispatcher: TestDispatcher = StandardTestDispatcher(),
 ) : TestWatcher() {
     override fun starting(description: Description) {
         Dispatchers.setMain(dispatcher)

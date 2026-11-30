@@ -6,6 +6,9 @@ import com.android.build.api.variant.LibraryAndroidComponentsExtension
 // Adds the Rust core to an Android library module: a task calls `cargo ndk`, and the result is
 // a generated `jniLibs` directory of each variant (docs/PLATFORM-STACK.md §3.2).
 
+// Only :core:ffi contains the native libraries (docs/STATIC-ANALYSIS.md §4.6).
+check(path == ":core:ffi") { "Only :core:ffi can apply pact.android.rust, not $path" }
+
 val workspace: Directory = rootProject.layout.projectDirectory.dir("../..")
 
 val cargoNdkBuild =

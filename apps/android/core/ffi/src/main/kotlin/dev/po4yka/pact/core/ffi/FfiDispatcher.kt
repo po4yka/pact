@@ -8,4 +8,4 @@ import javax.inject.Qualifier
  * The dispatcher that runs the blocking calls into the Rust core. This module owns it
  * (docs/PLATFORM-STACK.md §3.3).
  */
-@Qualifier @Retention(AnnotationRetention.BINARY) annotation class FfiDispatcher
+@Qualifier @Retention(AnnotationRetention.BINARY) public annotation class FfiDispatcher

@@ -95,7 +95,7 @@ abstract class CargoNdkBuildTask : DefaultTask() {
         if (installed != cargoNdkVersion.get()) {
             throw GradleException(
                 "cargo-ndk ${cargoNdkVersion.get()} is necessary, but '$installed' is installed. " +
-                    "Install the pinned version (docs/PLATFORM-STACK.md §2)."
+                    "Install the pinned version (docs/PLATFORM-STACK.md §2).",
             )
         }
     }

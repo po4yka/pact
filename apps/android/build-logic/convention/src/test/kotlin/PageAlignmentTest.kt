@@ -56,7 +56,7 @@ class PageAlignmentTest {
                 listOf(
                     Entry("lib/arm64-v8a/libpact_ffi.so", elf(16_384)),
                     Entry("lib/x86_64/libpact_ffi.so", elf(16_384)),
-                )
+                ),
             )
 
         assertEquals(
@@ -92,14 +92,16 @@ class PageAlignmentTest {
                 listOf(
                     Entry("lib/arm64-v8a/libpact_ffi.so", elf(16_384)),
                     Entry("lib/arm64-v8a/libjnidispatch.so", elf(4_096)),
-                )
+                ),
             )
 
         val defects = PageAlignment.apkDefects(apk, listOf("arm64-v8a"), rustLibrary)
 
         assertEquals(1, defects.size)
         assertTrue(
-            defects.single().contains("libjnidispatch.so: PT_LOAD segment 0 has the alignment 4096")
+            defects
+                .single()
+                .contains("libjnidispatch.so: PT_LOAD segment 0 has the alignment 4096"),
         )
     }
 
@@ -129,7 +131,7 @@ class PageAlignmentTest {
                     Entry("classes.dex", ByteArray(64)),
                     Entry("lib/arm64-v8a/libpact_ffi.so", elf(16_384)),
                     Entry("assets/lib/arm64-v8a/data.so.txt", ByteArray(8)),
-                )
+                ),
             )
 
         assertEquals(
@@ -155,7 +157,7 @@ class PageAlignmentTest {
             ByteBuffer.allocate(headerSize + entrySize * alignments.size)
                 .order(ByteOrder.LITTLE_ENDIAN)
         buffer.put(
-            byteArrayOf(0x7F, 'E'.code.toByte(), 'L'.code.toByte(), 'F'.code.toByte(), 2, 1, 1)
+            byteArrayOf(0x7F, 'E'.code.toByte(), 'L'.code.toByte(), 'F'.code.toByte(), 2, 1, 1),
         )
         buffer.putLong(0x20, headerSize.toLong())
         buffer.putShort(0x36, entrySize.toShort())

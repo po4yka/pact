@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import com.android.build.api.dsl.LibraryExtension
+import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 
 plugins {
     id("com.android.library")
     id("pact.ktfmt")
+    id("pact.module-rules")
 }
 
 extensions.configure<LibraryExtension> {
@@ -12,4 +14,4 @@ extensions.configure<LibraryExtension> {
     defaultConfig { minSdk = pactVersion("android-minSdk").toInt() }
 }
 
-kotlin { compilerOptions { jvmTarget.set(pactJvmTarget) } }
+configurePactKotlin(extensions.getByType<KotlinAndroidProjectExtension>())

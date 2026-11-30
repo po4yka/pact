@@ -10,6 +10,7 @@ import org.gradle.api.artifacts.VersionCatalogsExtension
 import org.gradle.api.provider.Provider
 import org.gradle.kotlin.dsl.getByType
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 
 /** The ABIs that the application ships (crates/README.md, tools/packaging). */
 val pactAbis: List<String> = listOf("arm64-v8a", "x86_64")
@@ -43,11 +44,34 @@ internal fun Project.configurePactAndroid(android: CommonExtension) {
     configurePactLint(android.lint)
 }
 
-/** Android Lint runs with `warningsAsErrors` (docs/PLATFORM-STACK.md §3.11). */
-internal fun configurePactLint(lint: Lint) {
+/**
+ * Android Lint (docs/STATIC-ANALYSIS.md §4.3). There is no baseline file. AGP 9.5 always writes the
+ * SARIF report, so the build does not set `sarifReport`.
+ */
+internal fun Project.configurePactLint(lint: Lint) {
     lint.warningsAsErrors = true
     lint.abortOnError = true
-    // The versions are exact pins. An update is a dependency change that the user approves
-    // (AGENTS.md, Conventions), so the "newer version" checks are not defects.
-    lint.disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion")
+    lint.checkAllWarnings = true
+    lint.checkReleaseBuilds = true
+    // The checks that do not apply to Pact are disabled in lint.xml, each with its reason.
+    lint.lintConfig = rootProject.layout.projectDirectory.file("lint.xml").asFile
+}
+
+/**
+ * The Kotlin compiler options of each module (docs/STATIC-ANALYSIS.md §4.2). The `:core:*` modules
+ * also use the explicit API mode.
+ */
+internal fun Project.configurePactKotlin(kotlin: KotlinAndroidProjectExtension) {
+    kotlin.compilerOptions {
+        jvmTarget.set(pactJvmTarget)
+        allWarningsAsErrors.set(true)
+        extraWarnings.set(true)
+    }
+    when {
+        // The generated UniFFI bindings do not state the visibility of each declaration. In
+        // `:core:ffi`, the explicit API mode reports warnings, and `allWarningsAsErrors` makes them
+        // errors. Only the generated file suppresses these four warnings (generate-bindings.sh).
+        path == ":core:ffi" -> kotlin.explicitApiWarning()
+        path.startsWith(":core:") -> kotlin.explicitApi()
+    }
 }

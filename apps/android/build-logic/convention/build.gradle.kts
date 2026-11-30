@@ -2,6 +2,15 @@
 
 plugins {
     `kotlin-dsl`
+    alias(libs.plugins.ktfmt) apply false
+}
+
+// build-logic formats its own sources with the same rule as the modules: the ktfmt plugin is
+// applied only with `-Ppact.ktfmt=true` (docs/STATIC-ANALYSIS.md §4.4).
+if (providers.gradleProperty("pact.ktfmt").map(String::toBoolean).getOrElse(false)) {
+    apply(plugin = "com.ncorti.ktfmt.gradle")
+    extensions.configure<com.ncorti.ktfmt.gradle.KtfmtExtension> { kotlinLangStyle() }
+    dependencies { "ktfmt"(libs.ktfmt) }
 }
 
 dependencies {
@@ -13,6 +22,7 @@ dependencies {
     compileOnly(libs.ksp.gradle.plugin)
     compileOnly(libs.hilt.gradle.plugin)
     compileOnly(libs.roborazzi.gradle.plugin)
+    implementation(libs.ktfmt.gradle.plugin)
 
     testImplementation(libs.junit)
 }

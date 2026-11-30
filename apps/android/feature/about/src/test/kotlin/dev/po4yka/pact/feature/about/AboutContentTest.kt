@@ -58,7 +58,7 @@ class AboutContentTest {
             val density = LocalDensity.current
             CompositionLocalProvider(
                 LocalDensity provides
-                    Density(density = density.density, fontScale = LARGE_FONT_SCALE)
+                    Density(density = density.density, fontScale = LARGE_FONT_SCALE),
             ) {
                 LoadedContent(darkTheme = false)
             }

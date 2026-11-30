@@ -24,7 +24,7 @@ internal fun ProfileScreen(
     key: ProfileKey,
     viewModel: ProfileViewModel =
         hiltViewModel<ProfileViewModel, ProfileViewModel.Factory>(
-            creationCallback = { factory -> factory.create(key) }
+            creationCallback = { factory -> factory.create(key) },
         ),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -91,9 +91,9 @@ private fun ProfileDetails(
                     Text(
                         stringResource(profile.status.labelRes()) +
                             "\n" +
-                            stringResource(profile.status.descriptionRes())
+                            stringResource(profile.status.descriptionRes()),
                     )
-                }
+                },
             ) {
                 Text(stringResource(R.string.profile_status_label))
             }

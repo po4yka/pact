@@ -7,7 +7,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
 /** The container color and the content color of one status role. */
-@Immutable data class StatusColor(val container: Color, val content: Color)
+@Immutable public data class StatusColor(public val container: Color, public val content: Color)
 
 /**
  * The fixed color roles of a trust status (docs/PLATFORM-STACK.md §3.4).
@@ -19,27 +19,27 @@ import androidx.compose.ui.graphics.Color
  * The three roles are candidates. The specification does not list the status values yet.
  */
 @Immutable
-data class StatusColors(
+public data class StatusColors(
     /** A fact that Pact verified. */
-    val verified: StatusColor,
+    public val verified: StatusColor,
     /** A fact that needs the attention of the user, for example data that is not current. */
-    val attention: StatusColor,
+    public val attention: StatusColor,
     /** A check that failed, or an object that Pact rejected. */
-    val rejected: StatusColor,
+    public val rejected: StatusColor,
 ) {
     /** All roles, for checks that apply to each role. */
-    val all: List<StatusColor>
+    public val all: List<StatusColor>
         get() = listOf(verified, attention, rejected)
 }
 
-val LightStatusColors: StatusColors =
+public val LightStatusColors: StatusColors =
     StatusColors(
         verified = StatusColor(container = Color(0xFFD7F0DB), content = Color(0xFF0B4F1E)),
         attention = StatusColor(container = Color(0xFFFFE9B8), content = Color(0xFF5C3D00)),
         rejected = StatusColor(container = Color(0xFFFFDAD6), content = Color(0xFF7A0C0C)),
     )
 
-val DarkStatusColors: StatusColors =
+public val DarkStatusColors: StatusColors =
     StatusColors(
         verified = StatusColor(container = Color(0xFF0F3D1C), content = Color(0xFFB6E8C0)),
         attention = StatusColor(container = Color(0xFF4A3200), content = Color(0xFFFFDE9C)),
