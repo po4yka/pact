@@ -194,7 +194,24 @@ An auditor does not replace the independent review of a change. It gives evidenc
 ## Verification
 
 - No build, test, or lint commands exist for the product yet. The change that adds the build system also records its commands in this section. `docs/STATIC-ANALYSIS.md` §7 lists the checks that these commands run.
-- The agent hooks have tests: `python3 -m unittest discover -s .claude/hooks`. Run them after a change in `.claude/hooks/`.
+- The `repo` job of `.github/workflows/repo.yml` is the gate for the repository checks (`docs/STATIC-ANALYSIS.md` §6, §7.2). Run the same checks from the root of the repository before you commit:
+
+  ```bash
+  reuse lint
+  typos
+  git ls-files -z -- '*.md' | xargs -0 lychee --offline --include-fragments --no-progress --
+  actionlint
+  zizmor --offline .
+  python3 tools/check_size.py
+  python3 -m unittest discover -s tools
+  python3 -m unittest discover -s .claude/hooks
+  ```
+
+- The versions are REUSE 6.3.0, typos 1.52.2, lychee 0.24.2, actionlint 1.7.12, and zizmor 1.33.1. The workflow pins each one. A different local version can give a different result, so CI decides.
+- Ask the user before you install or download a tool, also with `uvx`. With the approval of the user and without `reuse` on the `PATH`, run `uvx --from 'reuse[charset-normalizer]==6.3.0' reuse lint`. Without zizmor 1.33.1, run `uvx zizmor@1.33.1 --offline .`.
+- `lefthook.yml` runs typos and `tools/check_size.py` before a commit, and `reuse lint` and the link check before a push, after `lefthook install`. Do not run `lefthook install` for the user: it changes the git hooks of each worktree of the repository.
+- Run the tests of the agent hooks after a change in `.claude/hooks/`, and the tests of `tools/` after a change in `tools/`.
+- A false finding of typos goes into `_typos.toml` with a comment, not into the text. Fix a real typo in the text.
 - Do not add a suppression without a reason in the source. Do not add a baseline file (`docs/STATIC-ANALYSIS.md` §1).
 - A change of protocol, codec, or cryptographic code includes positive and negative test vectors (CRYPTOGRAPHY §15).
 - A change of a document keeps each relative link and section anchor valid. The two specification documents refer to each other by section number.

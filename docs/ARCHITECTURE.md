@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
 # Pact: Architecture, Protocols, and Security Model
 
 - **Document version:** 0.3
