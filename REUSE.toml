@@ -5,8 +5,9 @@
 # comment (AGENTS.md, Conventions), so `reuse lint` finds a file without it.
 # The second annotation gives the license for files that cannot carry a
 # comment. REUSE uses only the last annotation that matches a file, so each
-# annotation repeats the copyright text. Add Cargo.lock, Package.resolved,
-# the test vectors, and images to the second annotation when they exist.
+# annotation repeats the copyright text. Add a new lock file, image, or
+# generated file to the second annotation; a generated file gets no header,
+# because the next generation removes it.
 version = 1
 
 [[annotations]]
@@ -14,11 +15,38 @@ path = "**"
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 The Pact contributors"
 
+# Files that cannot carry a comment, and files that a tool generates: lock
+# files, screenshots, the Gradle verification data, the Xcode project files,
+# the UniFFI bindings, and the test vectors and profiles in protocol/.
 [[annotations]]
-path = ["*.json", "**/*.json"]
+path = [
+  "*.json",
+  "**/*.json",
+  "Cargo.lock",
+  "**/Package.resolved",
+  "**/*.png",
+  "apps/android/gradle/verification-*",
+  "apps/android/build-logic/gradle/verification-*",
+  "apps/android/gradle/wrapper/gradle-wrapper.properties",
+  "apps/android/core/ffi/src/main/kotlin/dev/po4yka/pact/core/ffi/generated/**",
+  "apps/ios/.swift-format",
+  "apps/ios/Pact.xcodeproj/**",
+  "apps/ios/Packages/PactCoreFFI/Headers/**",
+  "apps/ios/Packages/PactCoreFFI/Sources/PactCoreBindings/**",
+  "protocol/vectors/**",
+  "protocol/profiles/**",
+]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 The Pact contributors"
 SPDX-License-Identifier = "MPL-2.0"
+
+# The Gradle wrapper JAR is a copy of the Gradle distribution file. Its
+# license and copyright are the ones of gradlew and gradlew.bat.
+[[annotations]]
+path = "apps/android/gradle/wrapper/gradle-wrapper.jar"
+precedence = "override"
+SPDX-FileCopyrightText = "2015 the original author or authors"
+SPDX-License-Identifier = "Apache-2.0"
 
 # These documents quote the text "SPDX-License-Identifier: MPL-2.0" as an
 # example, and REUSE cannot parse the quote as a license expression. For these

@@ -1,0 +1,15 @@
+{
+  "originHash" : "6ecf244797b2d507500dfc3c05df1e3fbb0fd8ed6b18ffc61d1541e90e1b86d8",
+  "pins" : [
+    {
+      "identity" : "swiftlintplugins",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/SimplyDanny/SwiftLintPlugins",
+      "state" : {
+        "revision" : "ef7d692fc6706e8f5628e26bcafaefa445c58a97",
+        "version" : "0.65.1"
+      }
+    }
+  ],
+  "version" : 3
+}

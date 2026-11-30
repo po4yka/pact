@@ -1,0 +1,5 @@
+// SPDX-License-Identifier: MPL-2.0
+
+plugins { id("pact.android.feature") }
+
+android { namespace = "dev.po4yka.pact.feature.about" }

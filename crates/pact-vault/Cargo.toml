@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MPL-2.0
+
+[package]
+name = "pact-vault"
+description = "AEAD records, transactions, journal, and export of Pact"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
