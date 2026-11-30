@@ -1,0 +1,95 @@
+# SPDX-License-Identifier: MPL-2.0
+#
+# Build outputs, local configuration, and secrets stay out of the repository.
+# Cargo.lock and the Gradle wrapper JAR are committed for reproducible builds.
+
+# --- Rust -------------------------------------------------------------------
+/target/
+**/target/
+**/*.rs.bk
+*.pdb
+# Coverage and profiling data
+*.profraw
+*.profdata
+lcov.info
+# cargo-mutants output
+mutants.out/
+mutants.out.old/
+# cargo-fuzz: crashes and generated artifacts (corpora are committed if needed)
+**/fuzz/artifacts/
+**/fuzz/coverage/
+
+# --- Native packaging of the Rust core --------------------------------------
+# The build creates these from crates/ (ARCHITECTURE §4.5). They are not sources.
+*.xcframework/
+**/jniLibs/**/*.so
+*.aar
+
+# --- iOS / Xcode / Swift Package Manager ------------------------------------
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+DerivedData/
+build/
+.build/
+.swiftpm/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM/
+*.dSYM.zip
+*.xcresult/
+# fastlane output
+**/fastlane/report.xml
+**/fastlane/Preview.html
+**/fastlane/screenshots/**/*.png
+**/fastlane/test_output/
+
+# --- Android / Gradle -------------------------------------------------------
+.gradle/
+.kotlin/
+local.properties
+.externalNativeBuild/
+.cxx/
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.hprof
+output-metadata.json
+# Android Studio / IntelliJ
+.idea/
+*.iml
+.navigation/
+
+# --- Signing material and secrets -------------------------------------------
+# Release keys and credentials MUST NOT enter the repository.
+# *.pem and *.cer are not ignored: attestation root certificates and test
+# vectors can use these formats.
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+*.provisionprofile
+keystore.properties
+signing.properties
+.env
+.env.*
+
+# --- Editors and operating systems ------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*~
+.DS_Store
+._*
+Thumbs.db
+
+# --- Local agent state ------------------------------------------------------
+.claude/settings.local.json
+.omc/*
+!.omc/skills/
