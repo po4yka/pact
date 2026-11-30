@@ -91,5 +91,9 @@ Thumbs.db
 
 # --- Local agent state ------------------------------------------------------
 .claude/settings.local.json
+# The SubagentStop hook writes here (.claude/hooks/subagent_stop_log.py).
+.claude/logs/
+# Python caches of the agent hook tests.
+__pycache__/
 .omc/*
 !.omc/skills/
