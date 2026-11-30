@@ -50,6 +50,79 @@ class LogLineTests(unittest.TestCase):
         self.assertEqual(hook.log_lines({"agent_id": "x"}, NOW), [])
 
 
+def write_transcript(directory: Path, records: list[dict]) -> str:
+    path = directory / "agent.jsonl"
+    path.write_text("\n".join(json.dumps(record) for record in records) + "\n", encoding="utf-8")
+    return str(path)
+
+
+def assistant(*blocks: dict) -> dict:
+    return {"type": "assistant", "message": {"role": "assistant", "content": list(blocks)}}
+
+
+class TranscriptTests(unittest.TestCase):
+    """Claude Code 2.1.332 sends agent_transcript_path and no last_assistant_message."""
+
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name)
+
+    def tearDown(self) -> None:
+        self.tmp.cleanup()
+
+    def test_verdict_in_last_text_block(self) -> None:
+        records = [
+            {"type": "user", "message": {"role": "user", "content": "audit"}},
+            assistant({"type": "text", "text": "No findings.\nVerdict: pass"}),
+            {"type": "attachment"},
+        ]
+        payload = {"agent_type": "unsafe-auditor", "agent_transcript_path": write_transcript(self.dir, records)}
+        self.assertEqual(len(hook.log_lines(payload, NOW)), 1)
+
+    def test_verdict_in_tool_call_input(self) -> None:
+        records = [assistant({"type": "tool_use", "name": "Handback", "input": {"report": "Findings: 1\nVerdict: findings"}})]
+        payload = {"agent_type": "layer-auditor", "agent_transcript_path": write_transcript(self.dir, records)}
+        self.assertEqual(len(hook.log_lines(payload, NOW)), 1)
+
+    def test_transcript_without_verdict_warns(self) -> None:
+        records = [assistant({"type": "text", "text": "I read three files."}), "not json"]
+        path = self.dir / "agent.jsonl"
+        path.write_text(json.dumps(records[0]) + "\nnot json\n", encoding="utf-8")
+        payload = {"agent_type": "privacy-reviewer", "agent_transcript_path": str(path)}
+        self.assertEqual(len(hook.log_lines(payload, NOW)), 2)
+
+    def test_user_text_with_verdict_does_not_count(self) -> None:
+        records = [{"type": "user", "message": {"role": "user", "content": "End with Verdict: pass"}}]
+        payload = {"agent_type": "vector-reviewer", "agent_transcript_path": write_transcript(self.dir, records)}
+        self.assertEqual(len(hook.log_lines(payload, NOW)), 2)
+
+    def test_old_verdict_before_continuation_does_not_count(self) -> None:
+        # Review finding: a continued run that stops early must still warn.
+        records = [
+            assistant({"type": "text", "text": "No findings.\nVerdict: pass"}),
+            {"type": "user", "message": {"role": "user", "content": "Continue with the next crate."}},
+            assistant({"type": "tool_use", "name": "Read", "input": {"file_path": "crates/x/src/lib.rs"}}),
+            {"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "content": "..."}]}},
+            assistant({"type": "text", "text": "I am still reading."}),
+        ]
+        payload = {"agent_type": "unsafe-auditor", "agent_transcript_path": write_transcript(self.dir, records)}
+        self.assertEqual(len(hook.log_lines(payload, NOW)), 2)
+
+    def test_verdict_before_tool_result_in_same_turn_counts(self) -> None:
+        records = [
+            {"type": "user", "message": {"role": "user", "content": "audit"}},
+            assistant({"type": "text", "text": "Findings: none.\nVerdict: pass"}),
+            assistant({"type": "tool_use", "name": "Handback", "input": {"report": "see above"}}),
+            {"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "content": "ok"}]}},
+        ]
+        payload = {"agent_type": "unsafe-auditor", "agent_transcript_path": write_transcript(self.dir, records)}
+        self.assertEqual(len(hook.log_lines(payload, NOW)), 1)
+
+    def test_missing_transcript_file_warns(self) -> None:
+        payload = {"agent_type": "unsafe-auditor", "agent_transcript_path": str(self.dir / "absent.jsonl")}
+        self.assertEqual(len(hook.log_lines(payload, NOW)), 2)
+
+
 class ProcessTests(unittest.TestCase):
     def run_hook(self, stdin: str, root: Path, extra_env: dict | None = None) -> subprocess.CompletedProcess:
         env = dict(os.environ, CLAUDE_PROJECT_DIR=str(root), **(extra_env or {}))

@@ -1,6 +1,6 @@
 ---
 name: vector-reviewer
-description: Read-only review of a change to Pact's cross-platform test vectors or pinned profiles (protocol/vectors/, protocol/profiles/, crates/pact-test-vectors/). Checks positive and negative coverage against CRYPTOGRAPHY §15, provenance, reproducibility, and that a profile change comes with a specification change. Use before the user approves a protected-path edit, and when a change adds or regenerates vectors.
+description: Review of a change to Pact's cross-platform test vectors or pinned profiles (protocol/vectors/, protocol/profiles/, crates/pact-test-vectors/); it has no Edit or Write tool and its prompt forbids changes. Checks positive and negative coverage against CRYPTOGRAPHY §15, provenance, reproducibility, and that a profile change comes with a specification change. Use for a proposed vector change (pass the proposed content in the request) or for a vector change in the working tree or a commit.
 tools: Read, Grep, Glob, Bash
 maxTurns: 30
 color: yellow
@@ -25,8 +25,8 @@ Read these first: `AGENTS.md` invariants 2, 3, 4, and 9, and the Verification se
 
 ## Procedure
 
-1. If the protected folders and `crates/pact-test-vectors/` do not exist, report "No vectors yet. Nothing to review." and the verdict `pass`.
-2. Get the change: `git diff --stat` and `git diff` against the base the request names, or `HEAD`. For binary vectors, compare sizes and decode them with the project tool if it exists. Do not write decoded output into the repository.
+1. If the request has no proposed content, and the protected folders and `crates/pact-test-vectors/` do not exist, report "No vectors yet. Nothing to review." and the verdict `pass`.
+2. Get the change. If the request contains proposed content (the edit is not on disk yet), review that content. Otherwise use `git diff --stat` and `git diff` against the base the request names, or `HEAD`. Read files in the protected folders with Read, Grep, and Glob, not with Bash: a Bash command that names a protected path asks the user (and a non-interactive run refuses it). For binary vectors, compare sizes and decode them with the project tool if it exists. Do not write decoded output into the repository.
 3. Map each changed vector to a row of CRYPTOGRAPHY §15.
 4. If the project has a vector test command, run it. Do not regenerate vectors.
 

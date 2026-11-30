@@ -54,6 +54,20 @@ class DecideTests(unittest.TestCase):
     def test_upper_case_path_asks(self) -> None:
         self.assertIsNotNone(self.edit("Protocol/Vectors/a.json"))
 
+    def test_case_changed_absolute_root_asks(self) -> None:
+        # Review finding: only the part after the root was case-folded.
+        self.assertIsNotNone(self.edit(str(self.root).swapcase() + "/protocol/vectors/a.json"))
+
+    def test_worktree_vector_path_asks(self) -> None:
+        self.assertIsNotNone(self.edit(".claude/worktrees/w1/protocol/profiles/p.toml", tool="Write"))
+
+    def test_worktree_other_path_is_silent(self) -> None:
+        self.assertIsNone(self.edit(".claude/worktrees/w1/docs/ARCHITECTURE.md"))
+
+    def test_file_tool_without_path_asks(self) -> None:
+        payload = {"tool_name": "Write", "tool_input": {"content": "x"}}
+        self.assertIsNotNone(hook.decide(payload, self.root))
+
     def test_symlink_into_vectors_asks(self) -> None:
         link = self.root / "docs" / "link"
         link.symlink_to(self.root / "protocol" / "vectors")

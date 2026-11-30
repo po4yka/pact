@@ -13,7 +13,12 @@ Bash. A Bash command that names a protected path in any form gets the "ask"
 decision, because the hook cannot prove that the command only reads.
 
 If the payload cannot be read, the hook also returns "ask". An agent tool
-call that the hook cannot classify is not silently allowed.
+call that the hook cannot classify is not silently allowed. A path in a
+linked worktree (.claude/worktrees/<name>/protocol/...) is protected too.
+
+Limit: if python3 is missing, the hook command fails, and Claude Code
+continues the tool call. The hook protects against agent mistakes; it is
+not a security boundary.
 """
 
 from __future__ import annotations
@@ -28,6 +33,8 @@ PROTECTED_PREFIXES: tuple[str, ...] = (
     "protocol/vectors/",
     "protocol/profiles/",
 )
+
+WORKTREES_PREFIX: str = ".claude/worktrees/"
 
 FILE_TOOLS: frozenset[str] = frozenset({"Edit", "Write", "MultiEdit", "NotebookEdit"})
 PATH_KEYS: tuple[str, ...] = ("file_path", "notebook_path", "path")
@@ -51,18 +58,26 @@ def project_root() -> Path:
 
 
 def repo_relative(raw_path: str, cwd: str | None, root: Path) -> str | None:
-    """Return the path relative to the project root in lower case, or None outside it."""
+    """Return the path relative to the project root in lower case, or None outside it.
+
+    A path in a linked worktree under .claude/worktrees/<name>/ is returned
+    relative to that worktree, so the same rule applies there.
+    """
     candidate = Path(raw_path).expanduser()
     if not candidate.is_absolute():
         candidate = Path(cwd or root) / candidate
     # resolve() follows symbolic links, so a link into a protected folder is caught.
     resolved = candidate.resolve(strict=False)
-    try:
-        relative = resolved.relative_to(root)
-    except ValueError:
+    # The default macOS file system ignores case. Compare the whole path in
+    # lower case, the project root included.
+    folded = resolved.as_posix().casefold()
+    base = root.as_posix().casefold().rstrip("/") + "/"
+    if not folded.startswith(base):
         return None
-    # The default macOS file system ignores case: compare in lower case.
-    return relative.as_posix().casefold()
+    relative = folded[len(base):]
+    if relative.startswith(WORKTREES_PREFIX):
+        _, _, relative = relative[len(WORKTREES_PREFIX):].partition("/")
+    return relative
 
 
 def is_protected(relative: str) -> bool:
@@ -113,6 +128,8 @@ def decide(payload: Any, root: Path) -> str | None:
     cwd = payload.get("cwd") if isinstance(payload.get("cwd"), str) else None
 
     if tool_name in FILE_TOOLS:
+        if not any(isinstance(tool_input.get(key), str) and tool_input.get(key) for key in PATH_KEYS):
+            return REASON_UNREADABLE.format(error=f"{tool_name} has no file path")
         path = protected_file_path(tool_input, cwd, root)
         return REASON_PROTECTED.format(path=path) if path else None
     if tool_name == "Bash":
@@ -127,7 +144,7 @@ def decide(payload: Any, root: Path) -> str | None:
 def main() -> int:
     try:
         payload = json.load(sys.stdin)
-    except (json.JSONDecodeError, OSError, UnicodeDecodeError) as error:
+    except Exception as error:  # noqa: BLE001 - any read failure asks; it never allows silently
         ask(REASON_UNREADABLE.format(error=type(error).__name__))
         return 0
     try:

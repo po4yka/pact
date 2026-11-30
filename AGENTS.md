@@ -151,9 +151,30 @@ Find the symptom, then load the named skill before you change code. Load a skill
 | An ANR, a profile of an Android app, Compose performance | android-skills:anr-audit-and-fix, android-skills:android-profiler, android-skills:jetpack-compose-performance |
 | Research of screens, flows, and UI patterns of real mobile apps (Appllama MCP) | appllama:appllama-usage |
 
+## Agent hooks and subagents
+
+`.claude/settings.json` registers two hooks. Their scripts are in `.claude/hooks/` and use the Python standard library only (Python 3.9 or later).
+
+- **Protected paths** (`protected_paths.py`, PreToolUse on Edit, Write, MultiEdit, NotebookEdit, and Bash): an agent change under `protocol/vectors/` or `protocol/profiles/` asks the user to approve it (CRYPTOGRAPHY §3 and §15, invariant 4). The same rule applies in a linked worktree under `.claude/worktrees/`. The hook compares the full path without case, after it resolves `..` and symbolic links. A Bash command that names a protected path also asks, because the hook cannot prove that the command only reads. A tool call that the hook cannot read also asks. In a non-interactive run (`claude -p`) there is no prompt, so the call is refused.
+- **Limits of the protected-path hook:** it stops agent mistakes; it is not a security boundary. A person who edits these files directly is not affected. If `python3` is missing, the hook fails and Claude Code continues the call. The behavior in the `bypassPermissions` mode is not verified.
+- **Subagent log** (`subagent_stop_log.py`, SubagentStop): it writes one line for each finished subagent to `.claude/logs/subagent-stop.log`, which git ignores. It adds a WARNING line when an auditor below finishes without a `Verdict:` line. It never blocks and never writes the message text. Set `PACT_SUBAGENT_LOG=off` to disable it.
+
+`.claude/agents/` has five auditors. They have no Edit or Write tool. They have Bash for `git diff` and checks, so only their prompts stop them from writing. Each one cites the invariants and sections that it checks, preloads its skills, reports findings worst first with `file:line`, lists the checks that it could not run, and ends with `Verdict: pass`, `Verdict: findings`, or `Verdict: blocked`. When the code it audits does not exist, it says so; `privacy-reviewer` then reviews the documents and configuration in the change.
+
+| Subagent | Use it when a change touches | Checks |
+| --- | --- | --- |
+| `unsafe-auditor` | `unsafe`, raw pointers, `extern "C"`, `unsafe impl Send/Sync` | `unsafe` only in `pact-ffi`, `#![forbid(unsafe_code)]` elsewhere, true SAFETY comments; the Miri job of STATIC-ANALYSIS §3.6 (it does not cover `pact-ffi`) |
+| `ffi-boundary-auditor` | `crates/pact-ffi`, UniFFI exports or callbacks, native provider adapters | Invariants 1, 3, 6, 8, 10, 11; ARCHITECTURE §15 |
+| `layer-auditor` | A crate, a module, a dependency edge, or logic that moves between Rust and Swift/Kotlin | Invariants 1, 8, 13; ARCHITECTURE §4; PLATFORM-STACK §3.7 and §4.2; STATIC-ANALYSIS §4.6. A crate edge that the specification does not decide is a question to the user |
+| `privacy-reviewer` | Storage, backup, logging, networking, permissions, entitlements, manifests, a dependency | Invariants 10, 12, 13; the Claims rules; ARCHITECTURE §13.4, §14.8, §16 |
+| `vector-reviewer` | `protocol/vectors/`, `protocol/profiles/`, `crates/pact-test-vectors/` | CRYPTOGRAPHY §15 coverage, provenance, a profile change with a specification change |
+
+An auditor does not replace the independent review of a change. It gives evidence for one area.
+
 ## Verification
 
-- No build, test, or lint commands exist yet. The change that adds the build system also records its commands in this section. `docs/STATIC-ANALYSIS.md` §7 lists the checks that these commands run.
+- No build, test, or lint commands exist for the product yet. The change that adds the build system also records its commands in this section. `docs/STATIC-ANALYSIS.md` §7 lists the checks that these commands run.
+- The agent hooks have tests: `python3 -m unittest discover -s .claude/hooks`. Run them after a change in `.claude/hooks/`.
 - Do not add a suppression without a reason in the source. Do not add a baseline file (`docs/STATIC-ANALYSIS.md` §1).
 - A change of protocol, codec, or cryptographic code includes positive and negative test vectors (CRYPTOGRAPHY §15).
 - A change of a document keeps each relative link and section anchor valid. The two specification documents refer to each other by section number.
