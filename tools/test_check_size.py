@@ -38,11 +38,28 @@ class CountTest(unittest.TestCase):
         self.assertEqual(cs.count_code_lines("/* c */ let x = 1;\n"), 1)
         self.assertEqual(cs.count_code_lines("/* a\n*/ let x = 1;\n"), 1)
 
-    def test_comment_after_block_comment_on_same_line_is_comment(self) -> None:
-        self.assertEqual(cs.count_code_lines("/* a */ // b\n/* c */ /* d */\n"), 0)
+    def test_line_comment_after_block_comment_on_same_line_is_comment(self) -> None:
+        self.assertEqual(cs.count_code_lines("/* a */ // b\n/* c\n*/ // d\n"), 0)
+
+    def test_second_block_comment_on_a_line_is_not_followed(self) -> None:
+        # The second `/*` does not start the line, so it opens no comment and
+        # the lines after it count.
+        text = "/* a */ /* b\nlet x = 1;\n/* c\n*/ /* d\nlet y = 2;\n"
+        self.assertEqual(cs.count_code_lines(text), 4)
+
+    def test_lines_end_only_at_lf(self) -> None:
+        text = 'let s = "a\u2028// b\u2028/* c";\r\nlet t = "\x0c\x85";\r\n'
+        self.assertEqual(cs.count_code_lines(text), 2)
+        self.assertEqual(cs.split_lines("a\r\nb\n\nc"), ["a", "b", "", "c"])
+
+    def test_cr_only_line_endings(self) -> None:
+        self.assertEqual(cs.split_lines("a\rb\r"), ["a", "b"])
+        self.assertEqual(cs.count_code_lines("// c\rlet x = 1;\rlet y = 2;\r"), 2)
 
     def test_code_with_trailing_comment_is_code(self) -> None:
-        self.assertEqual(cs.count_code_lines("let x = 1; // c\nlet y = 2; /* c */\n"), 2)
+        self.assertEqual(
+            cs.count_code_lines("let x = 1; // c\nlet y = 2; /* c */\n"), 2
+        )
 
     def test_block_comment_after_code_is_not_followed(self) -> None:
         # Only a `/*` at the start of a line opens a comment, so a `/*` in a
@@ -101,12 +118,20 @@ class MarkerTest(unittest.TestCase):
         with self.assertRaises(cs.CheckError):
             cs.find_marker("\n" * 10 + "// check-size: 450 -- reason\n")
 
+    def test_form_feed_does_not_change_the_line_number(self) -> None:
+        marker = cs.find_marker("\x0c\n" * 9 + "// check-size: 450 -- reason\n")
+        self.assertEqual(marker, cs.Marker(450, "reason"))
+
     def test_marker_on_line_ten_is_accepted(self) -> None:
         marker = cs.find_marker("\n" * 9 + "// check-size: 450 -- reason\n")
         self.assertEqual(marker, cs.Marker(450, "reason"))
 
     def test_marker_without_reason_fails(self) -> None:
-        for line in ("// check-size: 450", "// check-size: 450 --", "// check-size: x -- r"):
+        for line in (
+            "// check-size: 450",
+            "// check-size: 450 --",
+            "// check-size: x -- r",
+        ):
             with self.subTest(line=line), self.assertRaises(cs.CheckError):
                 cs.find_marker(line + "\n")
 
@@ -160,14 +185,28 @@ class SelectTest(unittest.TestCase):
             "ios/.build/h.swift",
             "ios/DerivedData/i.swift",
             "crates/build.rs",
+            "android/app/src/main/kotlin/org/pact/build/j.kt",
+            "crates/x/src/target/mod.rs",
         ]
-        self.assertEqual(cs.select(paths), ["a.rs", "b.kt", "c.swift", "crates/build.rs"])
+        self.assertEqual(
+            cs.select(paths),
+            [
+                "a.rs",
+                "b.kt",
+                "c.swift",
+                "crates/build.rs",
+                "android/app/src/main/kotlin/org/pact/build/j.kt",
+                "crates/x/src/target/mod.rs",
+            ],
+        )
 
     def test_generated_prefixes(self) -> None:
         original = cs.GENERATED_PREFIXES
         cs.GENERATED_PREFIXES = ("android/core/ffi/src/main/generated/",)
         try:
-            self.assertTrue(cs.is_excluded("android/core/ffi/src/main/generated/pact.kt"))
+            self.assertTrue(
+                cs.is_excluded("android/core/ffi/src/main/generated/pact.kt")
+            )
             self.assertFalse(cs.is_excluded("android/core/ffi/src/main/kotlin/Pact.kt"))
         finally:
             cs.GENERATED_PREFIXES = original
@@ -199,12 +238,16 @@ class CommandTest(unittest.TestCase):
 
     def test_tracked_files_without_arguments(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            env = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+            env = dict(
+                os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1"
+            )
             subprocess.run(["git", "init", "-q"], cwd=tmp, check=True, env=env)
             Path(tmp, "tracked.swift").write_text(code(401), encoding="utf-8")
             Path(tmp, "untracked.rs").write_text(code(401), encoding="utf-8")
             self.assertEqual(self.run_script(tmp).returncode, 0)
-            subprocess.run(["git", "add", "tracked.swift"], cwd=tmp, check=True, env=env)
+            subprocess.run(
+                ["git", "add", "tracked.swift"], cwd=tmp, check=True, env=env
+            )
             result = self.run_script(tmp)
             self.assertEqual(result.returncode, 1)
             self.assertIn("tracked.swift", result.stderr)

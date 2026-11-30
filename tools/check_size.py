@@ -12,8 +12,9 @@ fails when a file has more code lines than its limit.
 - Counting (§8.2): blank lines and lines that start with `//` are not counted.
   A block comment is not counted only when `/*` starts a line. Nested block
   comments are followed to the matching `*/`. A line with code and a comment
-  is a code line. A block comment that is open at the end of a file is an
-  error.
+  is a code line; so is a line with a second `/*` after a closed comment,
+  because that `/*` does not start the line. A block comment that is open at
+  the end of a file is an error. A line ends at CRLF, CR, or LF only.
 - Exception (§8.3): a marker comment in the first ten lines,
   `// check-size: <limit> -- <reason>`. The file must be over its normal limit
   and within the marker limit. A marker on a later line, a second marker, or a
@@ -39,7 +40,9 @@ TEST_LIMIT: int = 600
 MARKER_LINES: int = 10
 
 # Build directories. Git normally ignores them; the check skips them also
-# when a file in them is tracked or named on the command line.
+# when a file in them is tracked or named on the command line. Only the
+# directories before the first `src` directory are compared, so a source
+# package or module with one of these names is checked.
 BUILD_DIRS: frozenset[str] = frozenset({"build", "target", ".build", "DerivedData"})
 
 # Generated UniFFI bindings (§8.2): the Kotlin bindings in `:core:ffi` and the
@@ -47,6 +50,7 @@ BUILD_DIRS: frozenset[str] = frozenset({"build", "target", ".build", "DerivedDat
 # adds the path prefix of their generated sources to this tuple.
 GENERATED_PREFIXES: tuple[str, ...] = ()
 
+LINE_BREAK = re.compile(r"\r\n|\r|\n")
 MARKER_START = re.compile(r"^\s*//\s*check-size:")
 MARKER = re.compile(r"^\s*//\s*check-size:\s*(\d+)\s+--\s+(\S.*?)\s*$")
 
@@ -83,29 +87,41 @@ def _skip_block_comment(line: str, start: int, depth: int) -> tuple[int, int]:
     return depth, i
 
 
+def split_lines(text: str) -> list[str]:
+    """Split at CRLF, CR, or LF, like the Swift and Kotlin compilers.
+
+    `str.splitlines` also splits at characters such as U+2028 that can be in a
+    string literal.
+    """
+    lines = LINE_BREAK.split(text)
+    if lines and lines[-1] == "":
+        lines.pop()
+    return lines
+
+
 def count_code_lines(text: str) -> int:
     """Count the code lines of a source text with the rules of §8.2."""
     count = 0
     depth = 0
-    for line in text.splitlines():
-        rest = line
+    for line in split_lines(text):
         if depth > 0:
-            depth, end = _skip_block_comment(rest, 0, depth)
+            depth, end = _skip_block_comment(line, 0, depth)
             if depth > 0:
                 continue
-            rest = rest[end:]
-        while True:
-            stripped = rest.lstrip()
+            rest = line[end:].strip()
+        else:
+            stripped = line.lstrip()
             if stripped == "" or stripped.startswith("//"):
-                break
-            if stripped.startswith("/*"):
-                depth, end = _skip_block_comment(stripped, 0, 0)
-                if depth > 0:
-                    break
-                rest = stripped[end:]
                 continue
+            if not stripped.startswith("/*"):
+                count += 1
+                continue
+            depth, end = _skip_block_comment(stripped, 0, 0)
+            if depth > 0:
+                continue
+            rest = stripped[end:].strip()
+        if rest != "" and not rest.startswith("//"):
             count += 1
-            break
     if depth > 0:
         raise CheckError("block comment is not closed at the end of the file")
     return count
@@ -114,7 +130,7 @@ def count_code_lines(text: str) -> int:
 def find_marker(text: str) -> Marker | None:
     """Return the size marker of §8.3, or None. Raise CheckError on a bad marker."""
     marker: Marker | None = None
-    for number, line in enumerate(text.splitlines(), start=1):
+    for number, line in enumerate(split_lines(text), start=1):
         if not MARKER_START.match(line):
             continue
         if number > MARKER_LINES:
@@ -151,8 +167,10 @@ def is_test_file(path: str) -> bool:
 
 def is_excluded(path: str) -> bool:
     """Return True for generated code and build directories (§8.2)."""
-    parts = PurePosixPath(path).parts
-    if any(name in BUILD_DIRS for name in parts[:-1]):
+    directories = PurePosixPath(path).parts[:-1]
+    if "src" in directories:
+        directories = directories[: directories.index("src")]
+    if any(name in BUILD_DIRS for name in directories):
         return True
     return any(
         path == prefix or path.startswith(prefix.rstrip("/") + "/")
