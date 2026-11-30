@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "apply_patch|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "root=\"$(git rev-parse --show-toplevel 2>/dev/null)\" || root=.; f=\"$root/.claude/hooks/protected_paths.py\"; [ -f \"$f\" ] || { echo \"Pact protected-path hook not found: $f\" >&2; exit 2; }; grep -q -e '--codex' \"$f\" || { echo \"Pact protected-path hook in $f has no Codex mode. Ask the user to merge main into this branch, or to turn this hook off in /hooks.\" >&2; exit 2; }; exec python3 \"$f\" --codex",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "root=\"$(git rev-parse --show-toplevel 2>/dev/null)\" || root=.; f=\"$root/.claude/hooks/subagent_stop_log.py\"; [ -f \"$f\" ] || exit 0; exec python3 \"$f\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
