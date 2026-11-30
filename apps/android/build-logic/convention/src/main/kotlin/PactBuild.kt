@@ -1,0 +1,53 @@
+// SPDX-License-Identifier: MPL-2.0
+
+import com.android.build.api.dsl.CommonExtension
+import com.android.build.api.dsl.Lint
+import org.gradle.api.JavaVersion
+import org.gradle.api.Project
+import org.gradle.api.artifacts.MinimalExternalModuleDependency
+import org.gradle.api.artifacts.VersionCatalog
+import org.gradle.api.artifacts.VersionCatalogsExtension
+import org.gradle.api.provider.Provider
+import org.gradle.kotlin.dsl.getByType
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+/** The ABIs that the application ships (crates/README.md, tools/packaging). */
+val pactAbis: List<String> = listOf("arm64-v8a", "x86_64")
+
+internal val Project.libs: VersionCatalog
+    get() = extensions.getByType<VersionCatalogsExtension>().named("libs")
+
+internal fun Project.pactVersion(alias: String): String =
+    libs
+        .findVersion(alias)
+        .orElseThrow { error("No version '$alias' in the catalog") }
+        .requiredVersion
+
+internal fun Project.pactLibrary(alias: String): Provider<MinimalExternalModuleDependency> =
+    libs.findLibrary(alias).orElseThrow { error("No library '$alias' in the catalog") }
+
+internal val Project.pactJavaVersion: JavaVersion
+    get() = JavaVersion.toVersion(pactVersion("jvm-target"))
+
+internal val Project.pactJvmTarget: JvmTarget
+    get() = JvmTarget.fromTarget(pactVersion("jvm-target"))
+
+/** The settings that each Android module of Pact has (docs/PLATFORM-STACK.md §3.1, §3.2). */
+internal fun Project.configurePactAndroid(android: CommonExtension) {
+    android.compileSdk = pactVersion("android-compileSdk").toInt()
+    android.compileSdkMinor = pactVersion("android-compileSdkMinor").toInt()
+    android.ndkVersion = pactVersion("android-ndk")
+    android.compileOptions.sourceCompatibility = pactJavaVersion
+    android.compileOptions.targetCompatibility = pactJavaVersion
+    android.testOptions.unitTests.isIncludeAndroidResources = true
+    configurePactLint(android.lint)
+}
+
+/** Android Lint runs with `warningsAsErrors` (docs/PLATFORM-STACK.md §3.11). */
+internal fun configurePactLint(lint: Lint) {
+    lint.warningsAsErrors = true
+    lint.abortOnError = true
+    // The versions are exact pins. An update is a dependency change that the user approves
+    // (AGENTS.md, Conventions), so the "newer version" checks are not defects.
+    lint.disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion")
+}
