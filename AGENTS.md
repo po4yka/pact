@@ -2,7 +2,7 @@
 
 Pact verifies trusted contacts and confirms specific intents with signed, end-to-end encrypted requests and responses. The design is a Rust core with native iOS (SwiftUI) and Android (Compose) clients.
 
-**Status:** specification stage. The repository contains documents only. No code and no build system exist yet.
+**Status:** foundation stage. The repository contains the specification, the Rust workspace in `crates/`, and the skeletons of the two applications in `apps/`. One call, `core_info`, goes from each UI through UniFFI to the Rust core. No part of the protocol is implemented, no cryptographic library is selected, and the protocol is not frozen.
 
 ## The specification leads
 
@@ -209,7 +209,68 @@ An auditor does not replace the independent review of a change. It gives evidenc
 
 ## Verification
 
-- No build, test, or lint commands exist for the product yet. The change that adds the build system also records its commands in this section. `docs/STATIC-ANALYSIS.md` §7 lists the checks that these commands run.
+Run the checks of each part that a change touches. `docs/STATIC-ANALYSIS.md` §7 lists the checks that CI runs. Run a command from the repository root, unless its table gives a different directory. Report each command with its exit code.
+
+### Rust core
+
+| Check | Command |
+| --- | --- |
+| Format | `cargo fmt --all --check` |
+| Lint | `cargo clippy --workspace --all-targets --all-features --locked -- -D warnings` |
+| Lint without the default features | `cargo clippy --workspace --all-targets --no-default-features --locked -- -D warnings` |
+| Documentation | `RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --locked` |
+| Test | `cargo test --workspace --locked` |
+| The committed bindings are current | `tools/packaging/generate-bindings.sh --check` |
+
+- `cargo fmt --all` formats the sources. `tools/packaging/generate-bindings.sh --write` regenerates the Kotlin and Swift bindings after a change of `crates/pact-ffi`. Commit the generated files with the Rust change.
+- `rust-toolchain.toml` pins the toolchain, and `Cargo.lock` pins each crate. The scripts in `tools/packaging/` and the Gradle task use their own target directories, so a `CARGO_TARGET_DIR` of the environment does not change their results.
+
+### Android application
+
+Run these commands in `apps/android`. They need JDK 21, the Android SDK with platform 37 and NDK `30.0.16248370`, and `cargo-ndk` 4.1.2.
+
+| Check | Command |
+| --- | --- |
+| Debug build, with the Rust libraries and the 16 KB alignment check | `./gradlew --warning-mode=fail :app:assembleDebug` |
+| Release build with R8, with the same alignment check | `./gradlew --warning-mode=fail :app:assembleRelease` |
+| Unit tests | `./gradlew --warning-mode=fail testDebugUnitTest` |
+| Screenshot tests | `./gradlew --warning-mode=fail verifyRoborazziDebug` |
+| Android Lint with the Compose checks, for each module from `:app` | `./gradlew --warning-mode=fail :app:lintRelease` |
+| Module rules | `./gradlew --warning-mode=fail checkModuleRules` |
+| Format | `./gradlew -Ppact.ktfmt=true ktfmtCheck` |
+| Tests of the build logic | `./gradlew -p build-logic --warning-mode=fail test` |
+
+- The Kotlin compiler treats warnings as errors (`docs/STATIC-ANALYSIS.md` §4.2). `lint.xml` lists the disabled Lint checks with their reasons.
+- The ktfmt plugin is applied only with `-Ppact.ktfmt=true`, because it calls a deprecated Gradle API (`docs/STATIC-ANALYSIS.md` §4.4). `./gradlew -Ppact.ktfmt=true ktfmtFormat` formats the Kotlin sources, the Gradle scripts of each project, and `build-logic/convention`. `./gradlew recordRoborazziDebug` records the screenshots again after an intended change of the UI.
+- `:core:ffi:cargoNdkBuild` calls `cargo ndk` for `arm64-v8a` and `x86_64`, and it rejects a cargo-ndk version that is not the pinned one. `:app:verifyDebugPageAlignment` and `:app:verifyReleasePageAlignment` run after each task that packages an APK. They check each `.so` file in the APK, including the files of JNA, and they require `libpact_ffi.so` for each ABI. The report is `app/build/reports/page-alignment/`. An Android App Bundle is not checked yet.
+- The screenshots cover the light theme, the dark theme, a font scale of 2, and an expanded window. Robolectric downloads its Android runtime JAR files when a test runs: Gradle dependency verification does not cover this download.
+- `gradle/verification-metadata.xml` has the SHA-256 checksum of each artifact and the trusted PGP keys; `gradle/verification-keyring.keys` has the keys. The key servers did not give some of the signing keys, so the artifacts of those keys are checked by checksum only. `build-logic/gradle/` has the same files for the build of `build-logic` alone (`./gradlew -p build-logic test`).
+- After an approved dependency change, update the metadata in two steps, because `--write-verification-metadata` in the root build does not record the artifacts that the included build `build-logic` resolves:
+  1. `./gradlew -p build-logic --write-verification-metadata pgp,sha256 --export-keys build`
+  2. `./gradlew --write-verification-metadata pgp,sha256 --export-keys` with the tasks of this table, then copy the new entries of `build-logic/gradle/verification-metadata.xml` into `gradle/verification-metadata.xml`.
+
+  Delete the `verification-keyring.gpg` files (the build reads the armored `.keys` files) and review the diff.
+
+### iOS application
+
+These commands need Xcode 27.2. The simulator name is an example: use an installed iOS 27 simulator.
+
+| Check | Command |
+| --- | --- |
+| The XCFramework of the Rust core, with the check of the Clang module name | `tools/packaging/build-xcframework.sh` |
+| Simulator build, warnings as errors | `xcodebuild build -project apps/ios/Pact.xcodeproj -scheme Pact -destination 'platform=iOS Simulator,name=iPhone 18 Pro Max'` |
+| Tests on the simulator: the application target and each Swift package | `apps/ios/test.sh` |
+| Format and the `swift format` lint rules | `apps/ios/format.sh --check` |
+| SwiftLint 0.65.1 | `apps/ios/lint.sh` |
+
+- Run `tools/packaging/build-xcframework.sh` before the first Xcode build and after each change of `crates/`. The XCFramework is a build output and is not in the repository.
+- `apps/ios/format.sh --write` formats the Swift sources.
+- `apps/ios/lint.sh` gets SwiftLint from the package `apps/ios/Tools`. The first run downloads the pinned SwiftLint binary.
+- The generated UniFFI target is the only source of compiler warnings: its memory safety warnings stay warnings (`docs/STATIC-ANALYSIS.md` §5.2).
+- `apps/ios/test.sh` uses the simulator of the environment variable `PACT_IOS_DESTINATION`. The scheme `Pact` tests the application target only. The script runs the tests of each package from the directory of the package.
+
+### Repository
+
 - The `repo` job of `.github/workflows/repo.yml` is the gate for the repository checks (`docs/STATIC-ANALYSIS.md` §6, §7.2). Run the same checks from the root of the repository before you commit:
 
   ```bash
@@ -228,6 +289,10 @@ An auditor does not replace the independent review of a change. It gives evidenc
 - `lefthook.yml` runs typos and `tools/check_size.py` before a commit, and `reuse lint` and the link check before a push, after `lefthook install`. Do not run `lefthook install` for the user: it changes the git hooks of each worktree of the repository.
 - Run the tests of the agent hooks after a change in `.claude/hooks/`, and the tests of `tools/` after a change in `tools/`.
 - A false finding of typos goes into `_typos.toml` with a comment, not into the text. Fix a real typo in the text.
+- The CI jobs of the Rust core and the two applications, and the supply-chain tools of `docs/STATIC-ANALYSIS.md` §3.5, are not added yet.
+
+### Rules for each change
+
 - Do not add a suppression without a reason in the source. Do not add a baseline file (`docs/STATIC-ANALYSIS.md` §1).
 - A change of protocol, codec, or cryptographic code includes positive and negative test vectors (CRYPTOGRAPHY §15).
 - A change of a document keeps each relative link and section anchor valid. The two specification documents refer to each other by section number.

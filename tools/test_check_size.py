@@ -211,6 +211,14 @@ class SelectTest(unittest.TestCase):
         finally:
             cs.GENERATED_PREFIXES = original
 
+    def test_configured_bindings_are_excluded(self) -> None:
+        kotlin = "apps/android/core/ffi/src/main/kotlin/dev/po4yka/pact/core/ffi"
+        swift = "apps/ios/Packages/PactCoreFFI/Sources"
+        self.assertTrue(cs.is_excluded(f"{kotlin}/generated/pact_ffi.kt"))
+        self.assertTrue(cs.is_excluded(f"{swift}/PactCoreBindings/PactCoreBindings.swift"))
+        self.assertFalse(cs.is_excluded(f"{kotlin}/UniffiPactCore.kt"))
+        self.assertFalse(cs.is_excluded(f"{swift}/PactCoreFFI/PactCore.swift"))
+
 
 class CommandTest(unittest.TestCase):
     def run_script(self, cwd: str, *args: str) -> subprocess.CompletedProcess:

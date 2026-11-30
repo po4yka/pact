@@ -46,9 +46,12 @@ MARKER_LINES: int = 10
 BUILD_DIRS: frozenset[str] = frozenset({"build", "target", ".build", "DerivedData"})
 
 # Generated UniFFI bindings (§8.2): the Kotlin bindings in `:core:ffi` and the
-# generated Swift target of `PactCoreFFI`. The change that adds these modules
-# adds the path prefix of their generated sources to this tuple.
-GENERATED_PREFIXES: tuple[str, ...] = ()
+# generated Swift target of `PactCoreFFI`. `tools/packaging/generate-bindings.sh`
+# writes these files.
+GENERATED_PREFIXES: tuple[str, ...] = (
+    "apps/android/core/ffi/src/main/kotlin/dev/po4yka/pact/core/ffi/generated/",
+    "apps/ios/Packages/PactCoreFFI/Sources/PactCoreBindings/",
+)
 
 LINE_BREAK = re.compile(r"\r\n|\r|\n")
 MARKER_START = re.compile(r"^\s*//\s*check-size:")

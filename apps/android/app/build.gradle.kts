@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: MPL-2.0
+
+plugins {
+    id("pact.android.application")
+    id("pact.android.compose")
+    id("pact.android.hilt")
+}
+
+android {
+    namespace = "dev.po4yka.pact"
+
+    defaultConfig {
+        applicationId = "dev.po4yka.pact"
+        versionCode = 1
+        versionName = "0.1.0"
+    }
+}
+
+dependencies {
+    implementation(project(":core:designsystem"))
+    implementation(project(":core:ffi"))
+    implementation(project(":core:platform"))
+    implementation(project(":feature:about"))
+
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.navigation3)
+    implementation(libs.androidx.navigation3.runtime)
+    implementation(libs.androidx.navigation3.ui)
+    implementation(libs.kotlinx.serialization.core)
+}

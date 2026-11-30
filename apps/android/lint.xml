@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<!--
+    The checks of Android Lint that do not apply to Pact (docs/STATIC-ANALYSIS.md §4.3).
+    Each disabled check has its reason. There is no baseline file.
+-->
+<lint>
+    <!--
+        The versions are exact pins. An update is a dependency change that the user approves
+        (AGENTS.md, Conventions), so a newer version is not a defect of the build.
+    -->
+    <issue id="GradleDependency" severity="ignore" />
+    <issue id="NewerVersionAvailable" severity="ignore" />
+    <issue id="AndroidGradlePluginVersion" severity="ignore" />
+    <!--
+        LocalStatusColors carries the fixed status colors of PactTheme, in the same way as
+        MaterialTheme carries its color scheme (docs/PLATFORM-STACK.md §3.4). It is the only
+        CompositionLocal that the project permits.
+    -->
+    <issue id="ComposeCompositionLocalUsage">
+        <option name="allowed-composition-locals" value="LocalStatusColors" />
+    </issue>
+    <!--
+        JNA refers to java.awt for the desktop. Android never loads these classes, and the
+        consumer rules of :core:ffi tell R8 that they are absent. The exception is for JNA only.
+    -->
+    <issue id="InvalidPackage">
+        <ignore path="**/jna-5.19.1/**" />
+    </issue>
+    <!--
+        The generated UniFFI bindings are not style-linted (docs/STATIC-ANALYSIS.md §1, rule 4).
+        This performance check reports private functions that the generated file calls from its
+        library object. The exception is for the generated file only.
+    -->
+    <issue id="SyntheticAccessor">
+        <ignore path="**/generated/pact_ffi.kt" />
+    </issue>
+</lint>

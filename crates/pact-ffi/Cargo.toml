@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MPL-2.0
+
+[package]
+name = "pact-ffi"
+description = "Narrow application interface of the Pact core for Swift and Kotlin"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+# `lib` serves the Rust tests, `staticlib` the iOS XCFramework, and `cdylib`
+# the Android `.so` files and the binding generator.
+crate-type = ["lib", "staticlib", "cdylib"]
+
+[dependencies]
+pact-types.workspace = true
+uniffi.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: MPL-2.0
+
+[workspace]
+resolver = "3"
+members = ["crates/*", "tools/packaging/uniffi-bindgen"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+license = "MPL-2.0"
+repository = "https://github.com/po4yka/pact"
+publish = false
+
+[workspace.dependencies]
+pact-types = { path = "crates/pact-types" }
+# The binding generator and the runtime have one exact version
+# (docs/PLATFORM-STACK.md §2, docs/ARCHITECTURE.md §15.3).
+uniffi = { version = "=0.33.0" }
+
+[workspace.lints.rust]
+# docs/STATIC-ANALYSIS.md §3.2. `unsafe` is limited to the FFI boundary. Each
+# crate except `pact-ffi` also has `#![forbid(unsafe_code)]` in its root.
+unsafe_code = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+unreachable_pub = "deny"
+unused_qualifications = "deny"
+unused_lifetimes = "deny"
+trivial_casts = "deny"
+trivial_numeric_casts = "deny"
+
+[workspace.lints.rustdoc]
+broken_intra_doc_links = "deny"
+private_intra_doc_links = "deny"
+
+[workspace.lints.clippy]
+# docs/STATIC-ANALYSIS.md §3.3 and §8. `-D warnings` makes the pedantic
+# warnings errors.
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+indexing_slicing = "deny"
+string_slice = "deny"
+arithmetic_side_effects = "deny"
+as_conversions = "deny"
+undocumented_unsafe_blocks = "deny"
+multiple_unsafe_ops_per_block = "deny"
+unnecessary_safety_comment = "deny"
+mem_forget = "deny"
+dbg_macro = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+allow_attributes_without_reason = "deny"
+cognitive_complexity = "deny"
+
+[profile.release]
+# The panic boundary of pact-ffi uses `catch_unwind`, which needs unwinding.
+panic = "unwind"
+# An integer overflow that the code did not check panics. The panic boundary
+# of pact-ffi then rejects the operation. Clippy `arithmetic_side_effects`
+# makes such code rare.
+overflow-checks = true
+codegen-units = 1
+lto = "thin"
+
+# The profiles of the libraries that the applications ship. They keep the
+# symbols and the line tables, so a native crash report has Rust file and line
+# data. The application build strips the packaged copy.
+[profile.android-jni]
+inherits = "release"
+strip = "none"
+debug = "line-tables-only"
+
+[profile.ios-release]
+inherits = "release"
+strip = "none"
+debug = "line-tables-only"

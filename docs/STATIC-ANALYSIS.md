@@ -2,7 +2,7 @@
 
 - **Document version:** 0.2
 - **Date:** 30 November 2026
-- **Status:** selected checks; the `repo` job of §7.2 runs in CI, and no product code exists yet
+- **Status:** selected checks. The `repo` job of §7.2 runs in CI. The Rust workspace and the two application skeletons use the checks of §3.1 to §3.4, §4.1 to §4.4, §4.6, §5.1 to §5.4, and the limits of §8 that rustc, Clippy, SwiftLint, and `tools/check_size.py` check. These parts are not added yet: the CI jobs of the Rust core and the two applications and the SARIF upload, the supply-chain tools of §3.5, `swiftlint analyze`, the sanitizers, Miri, fuzzing, and detekt with the Kotlin limits of §8. The ktfmt plugin runs only on request (§4.4)
 - **Scope:** the Rust core, the Android application, the iOS application, and the repository
 
 This document selects the formatters, linters, static analyzers, and supply-chain checks, and the CI jobs that run them. [PLATFORM-STACK.md](PLATFORM-STACK.md) selects the frameworks and the build tools of the two applications. [ARCHITECTURE.md §17](ARCHITECTURE.md#17-security-verification-and-release-conditions) defines the verification levels and the release conditions. Tests, fuzzing, and device tests are in those documents. This document refers to them only where a CI job runs them.
@@ -27,8 +27,8 @@ The versions were checked against primary sources on the date of this document. 
 
 1. **CI is the gate.** A blocking CI job MUST pass before a change goes into `main`. Local hooks are a convenience ([§7.1](#71-local-hooks)). They do not replace CI.
 2. **Warnings are errors.** Each compiler and each blocking linter runs with warnings as errors. A warning that nobody fixes becomes noise and hides the next warning.
-3. **Suppressions are local and have a reason.** A suppression applies to one item, not to a file or a module, when the tool permits it. It states the reason in the source. Two exceptions are crate-wide or target-wide, and this document names them: `unsafe_code` in `pact-ffi` ([§3.2](#32-compiler-and-rustdoc-lints)) and the generated Swift target ([§5.2](#52-swift-compiler)). Rust uses `#[expect(lint, reason = "…")]` or `#[allow(lint, reason = "…")]`. The project has no baseline files: Android Lint has no `lint-baseline.xml`, and detekt and SwiftLint have no baseline.
-4. **Generated code is not formatted or style-linted.** The UniFFI bindings in Kotlin and Swift are excluded from ktfmt, `swift format`, detekt, and SwiftLint. The compilers still check them. [§5.2](#52-swift-compiler) states the one compiler exception.
+3. **Suppressions are local and have a reason.** A suppression applies to one item, not to a file or a module, when the tool permits it. It states the reason in the source. The exceptions that are wider than one item are for the generated bindings and for one library, and this document names them: the generated Swift target ([§5.2](#52-swift-compiler)); the explicit API warning level of `:core:ffi` and the file-level suppression in the generated Kotlin file ([§4.2](#42-kotlin-compiler)); and the two path-scoped exceptions in `lint.xml` for JNA and the generated Kotlin file ([§4.3](#43-android-lint)). A hand-written `unsafe` block in `pact-ffi` gets an item-level exception ([§3.2](#32-compiler-and-rustdoc-lints)). Rust uses `#[expect(lint, reason = "…")]` or `#[allow(lint, reason = "…")]`. The project has no baseline files: Android Lint has no `lint-baseline.xml`, and detekt and SwiftLint have no baseline.
+4. **Generated code is not formatted or style-linted.** The UniFFI bindings in Kotlin and Swift are excluded from ktfmt, `swift format`, detekt, and SwiftLint. The compilers still check them. [§4.2](#42-kotlin-compiler) and [§5.2](#52-swift-compiler) state the compiler exceptions.
 5. **Tools are pinned.** Each tool has an exact version. A Cargo tool is installed with `cargo install --locked --version`. A Gradle plugin is in the version catalog. A Swift package plugin has an `exact:` requirement. A GitHub Action is pinned by its full commit SHA, with the version in a comment.
 6. **Stable releases only.** The rule of [PLATFORM-STACK.md §1](PLATFORM-STACK.md#1-rules-for-dependencies), rule 1, applies to each tool that builds or checks the release artifact. Two tools are pre-release versions. They never build a release artifact and are not on its build classpath:
    - detekt 2.0.0-alpha.7 runs only in an advisory job. The user approved this exception ([§4.5](#45-detekt-advisory)).
@@ -79,7 +79,7 @@ The workspace defines the lints once in `[workspace.lints]` in the root `Cargo.t
 
 | Lint | Level | Reason |
 | --- | --- | --- |
-| `unsafe_code` | `deny` | `unsafe` is limited to the FFI boundary. Each crate except `pact-ffi` also has `#![forbid(unsafe_code)]` in its root. The UniFFI macros expand to `#[unsafe(no_mangle)]` exports and `unsafe impl` items, so only `pact-ffi` uses them. `pact-ffi` permits `unsafe_code` at the crate root with a reason |
+| `unsafe_code` | `deny` | `unsafe` is limited to the FFI boundary. Each crate except `pact-ffi` also has `#![forbid(unsafe_code)]` in its root. The UniFFI macros expand to `#[unsafe(no_mangle)]` exports and `unsafe impl` items, so only `pact-ffi` uses them. The lint does not report this macro output: with UniFFI 0.33.0, `pact-ffi` passes the `deny` level and has no exception. A hand-written `unsafe` block in `pact-ffi` gets an `#[allow(unsafe_code, reason = "…")]` on its item |
 | `unsafe_op_in_unsafe_fn` | `deny` | Each unsafe operation is in an explicit `unsafe` block with its own `// SAFETY:` comment. The 2024 edition only warns |
 | `unreachable_pub` | `deny` | The public API of each crate is explicit |
 | `unused_qualifications`, `unused_lifetimes`, `trivial_casts`, `trivial_numeric_casts` | `deny` | Code hygiene |
@@ -164,7 +164,7 @@ These checks are not static, but CI runs them with the static checks:
 | CodeQL | `github/codeql-action` 4.39.5 | Kotlin analysis ([§6.5](#65-codeql)) |
 
 - The ktfmt project moved from `facebook/ktfmt` to `Kotlin/ktfmt`. The Maven group changed from `com.facebook` to `org.jetbrains.kotlinx`. The old group stops at 0.64.
-- The Compose lint checks 1.6.1 were built with lint 32.4.1. Their operation with lint 32.5.3 is not verified ([§10](#10-open-items)).
+- The Compose lint checks 1.6.1 were built with lint 32.4.1. They load and report findings in lint 32.5.3.
 
 ### 4.2. Kotlin compiler
 
@@ -173,6 +173,7 @@ A convention plugin in `build-logic` sets these options for each module:
 - `allWarningsAsErrors = true`.
 - `extraWarnings = true`. The Kotlin documentation does not mark this option experimental.
 - `explicitApi()` in the `:core:*` modules. Each declaration states its visibility, so a `:core` module exposes only what a feature module needs.
+- **The generated bindings.** The UniFFI 0.33.0 Kotlin file does not state the visibility and the return type of each declaration. It also has redundant `Unit` return types and a `var` that can be a `val`, which `extraWarnings` reports. The explicit API mode applies to a whole module, so `:core:ffi` uses `explicitApiWarning()`, and `allWarningsAsErrors` makes each of these warnings an error in the hand-written sources. `tools/packaging/generate-bindings.sh` adds these four diagnostics to the `@file:Suppress` line of the generated file only: `NO_EXPLICIT_VISIBILITY_IN_API_MODE_WARNING`, `NO_EXPLICIT_RETURN_TYPE_IN_API_MODE_WARNING`, `REDUNDANT_RETURN_UNIT_TYPE`, and `CAN_BE_VAL`. The `--check` mode of the script includes this line.
 - The unused return value checker (`-Xreturn-value-checker`) is experimental in Kotlin 2.4. Pact does not use it ([§10](#10-open-items)).
 
 Gradle runs with `--warning-mode=fail` in CI, so a deprecated Gradle API fails the build.
@@ -187,21 +188,21 @@ lint {
     abortOnError = true
     checkAllWarnings = true
     checkReleaseBuilds = true
-    sarifReport = true
 }
 ```
 
-- The `:app` module also sets `checkDependencies = true`. Lint then analyzes the library modules from `:app` in one run, and the library modules do not repeat the analysis.
-
-- `checkAllWarnings` turns on the checks that are off by default. A check that does not apply to Pact is disabled in `lint.xml`, with the reason in an XML comment.
+- AGP 9.5 always writes the SARIF report and deprecates the `sarifReport` option, so the build does not set it.
+- The `:app` module also sets `checkDependencies = true`. `./gradlew :app:lintRelease` then analyzes the library modules from `:app` in one run. A `lintRelease` of each module repeats this analysis.
+- `checkAllWarnings` turns on the checks that are off by default. A check that does not apply to Pact is disabled in `lint.xml`, with the reason in an XML comment. Two exceptions in `lint.xml` are scoped by path: `InvalidPackage` for the JNA artifact, which refers to `java.awt` for the desktop, and `SyntheticAccessor` for the generated Kotlin bindings. `ComposeCompositionLocalUsage` permits only `LocalStatusColors`, the status colors of the theme.
 - There is no `lint-baseline.xml` ([§1](#1-rules-for-checks), rule 3).
-- CI runs `lintRelease`, because R8 and the release manifest change what Lint sees.
+- CI runs `:app:lintRelease`, because R8 and the release manifest change what Lint sees.
 - The SARIF report goes to GitHub code scanning.
 
 ### 4.4. ktfmt
 
-- The ktfmt Gradle plugin applies the Kotlin language style to each module and to `build-logic`.
-- CI runs the check task. A contributor runs the format task or the lefthook hook ([§7.1](#71-local-hooks)).
+- The ktfmt Gradle plugin applies the Kotlin language style to each module, to the Gradle scripts in the directory of each project, and to the sources and the build script of `build-logic/convention`. `build-logic/settings.gradle.kts` is not checked. The plugin 0.29.0 uses ktfmt 0.65.1 by default.
+- **The plugin is applied only on request.** The plugin 0.29.0 calls `Configuration.setVisible`, which Gradle 9.9.3 deprecates, so a build that applies it fails with `--warning-mode=fail` ([§4.2](#42-kotlin-compiler)). The convention plugin applies it only when the Gradle property `pact.ktfmt=true` is set, as for detekt ([§4.5](#45-detekt-advisory)). The user selected this solution.
+- CI runs `./gradlew -Ppact.ktfmt=true ktfmtCheck` as a separate step, without `--warning-mode=fail`. A contributor runs `./gradlew -Ppact.ktfmt=true ktfmtFormat` or the lefthook hook ([§7.1](#71-local-hooks)).
 - The generated UniFFI Kotlin file in `:core:ffi` is excluded.
 
 ### 4.5. detekt (advisory)
@@ -224,8 +225,8 @@ A task in `build-logic` checks the module graph of [PLATFORM-STACK.md §3.7](PLA
 
 | Tool | Version | Use |
 | --- | --- | --- |
-| Swift compiler | 6.4.3 (Xcode 27.2) | Compiler diagnostics |
-| `swift format` | 604.0.0 (in the toolchain) | Formatting and lint |
+| Swift compiler | 6.4.2 (Xcode 27.2) | Compiler diagnostics |
+| `swift format` | 6.4.4 (in the Xcode 27.2 toolchain) | Formatting and lint |
 | SwiftLint | 0.65.1, through the `SwiftLintPlugins` package 0.65.1 | Rules that `swift format` does not have ([§5.4](#54-swiftlint)) |
 | Xcode sanitizers | Xcode 27.2 | Address Sanitizer and Thread Sanitizer in a test plan |
 
@@ -243,9 +244,9 @@ The Xcode targets and the Swift packages use the same settings:
 
 - The Swift 6 language mode, the strict concurrency checks, and `SWIFT_APPROACHABLE_CONCURRENCY` are in [PLATFORM-STACK.md §4.3](PLATFORM-STACK.md#43-language-and-concurrency).
 - Strict memory safety gives a warning for each unsafe construct that is not marked with `unsafe`. This is the Swift side of invariant 11. Some system APIs take unsafe pointers, for example the Keychain function `SecItemCopyMatching` in `PactPlatform`. Each such call is marked with `unsafe` and has a comment that states why it is safe.
-- **The generated target.** The `PactCoreFFI` package has three targets: the `binaryTarget` with the Rust XCFramework, a source target that contains only the generated UniFFI Swift file, and the target with the hand-written wrapper. A `binaryTarget` has no Swift settings, and the generated file uses unsafe pointers without the `unsafe` marker. In the generated target only, the diagnostic group `StrictMemorySafety` stays a warning: `.treatWarning("StrictMemorySafety", as: .warning)` after `.treatAllWarnings(as: .error)`. The later setting wins, so the order is important. The wrapper target has no exception.
+- **The generated target.** The `PactCoreFFI` package has three targets: the `binaryTarget` with the Rust XCFramework, a source target that contains only the generated UniFFI Swift file, and the target with the hand-written wrapper. A `binaryTarget` has no Swift settings, and the generated file uses unsafe pointers without the `unsafe` marker. In the generated target only, the diagnostic group `StrictMemorySafety` stays a warning: `.treatWarning("StrictMemorySafety", as: .warning)` after `.treatAllWarnings(as: .error)`. The later setting wins, so the order is important. The generated file also exposes the types of its C module in public API, so it does not compile with `InternalImportsByDefault`: the feature is off in the generated target only. `ExistentialAny` and `MemberImportVisibility` are on there. The wrapper target has no exception.
 - Each upcoming feature is checked against the generated UniFFI code before it is turned on. If the generated code does not compile, the feature stays off in the generated target only, and [§10](#10-open-items) records it.
-- The exact names of the Xcode build settings come from the Xcode 27 build settings reference. Their values in Xcode 27.2 are confirmed when the project is created.
+- The exact names of the Xcode build settings come from the Xcode 27 build settings reference. In Xcode 27.2, the compiler command of the application target has `-warnings-as-errors`, `-strict-memory-safety`, and `-enable-upcoming-feature` with each of the three features.
 
 ### 5.3. swift format
 
@@ -258,16 +259,17 @@ The Xcode targets and the Swift packages use the same settings:
 
 The user selected SwiftLint 0.65.1. It adds rules that `swift format` and the compiler do not have.
 
-- **Installation.** The `SwiftLintPlugins` package at `exact: "0.65.1"` gives a command plugin. CI and the lefthook hook run it. It is not a build-tool plugin, so a SwiftLint failure does not stop a local build.
+- **Installation.** The `SwiftLintPlugins` package at `exact: "0.65.1"` gives a command plugin. The package `apps/ios/Tools` depends on it, and `apps/ios/lint.sh` runs the plugin. CI and the lefthook hook run it. It is not a build-tool plugin, so a SwiftLint failure does not stop a local build.
 - **Rules.** `.swiftlint.yml` uses `only_rules`. A rule that `swift format` also has, or a style rule that can conflict with the formatter, is not in the list. `swift format` `NeverForceUnwrap` also reports force casts, so `force_cast` is not in the list.
 - **Custom rules.** `only_rules` contains `custom_rules`; without it, the custom rules do not run. Each custom rule is a regular expression with the severity `error`:
   - no `print(`, `debugPrint(`, `dump(`, or `NSLog(` in non-test code;
-  - no `privacy: .public` in a `Logger` call, and no `Logger` interpolation without an explicit `privacy:` argument. `os.Logger` shows a scalar value, such as an amount, as public by default, so each interpolation states its privacy ([PLATFORM-STACK.md §4.7](PLATFORM-STACK.md#47-platform-frameworks): release builds log no request data). A regular expression checks one line only, so review checks a multi-line call;
+  - no `privacy: .public` in a `Logger` call, and no `Logger` interpolation without an explicit `privacy:` argument. The rule recognizes a call on a name that ends with `logger` or `Logger`, so a logger has such a name. `os.Logger` shows a scalar value, such as an amount, as public by default, so each interpolation states its privacy ([PLATFORM-STACK.md §4.7](PLATFORM-STACK.md#47-platform-frameworks): release builds log no request data). A regular expression checks one line only, so review checks a multi-line call;
   - no `UserDefaults` and no `@AppStorage`, because the Rust vault owns the state ([ARCHITECTURE.md §10](ARCHITECTURE.md#10-local-storage));
   - no `fatalError(` in non-test code, except in the composition root with a reason.
 - **Built-in rules:** `fatal_error_message`, `discouraged_optional_boolean`, `weak_delegate`, `unowned_variable_capture`, and the size and complexity rules of [§8](#8-size-and-complexity-limits): `type_body_length`, `function_body_length`, `closure_body_length`, `function_parameter_count`, `cyclomatic_complexity`, `nesting`, `large_tuple`. `file_length` and `line_length` are not in the list ([§8.1](#81-limits)).
 - **Analyzer rules:** the `analyzer_rules` key lists `unused_import` and `unused_declaration`. `swiftlint analyze` runs them in CI with the compiler log of the CI build.
-- **Swift 6.4 support is not verified.** SwiftLint 0.65.1 was released on 2026-08-21, before Xcode 27. Its parser is SwiftSyntax. If 0.65.1 does not parse the Swift 6.4 sources correctly, the job is advisory until a SwiftLint release supports Swift 6.4 ([§10](#10-open-items)).
+- **Swift 6.4 support.** SwiftLint 0.65.1 was released on 2026-08-21, before Xcode 27. Its parser is SwiftSyntax. It parses the Swift 6.4 sources of the application skeleton, and each custom rule reports a probe file. If a later Swift 6.4 source does not parse correctly, the job is advisory until a SwiftLint release supports Swift 6.4 ([§10](#10-open-items)).
+- **Custom rules and line feeds.** SwiftLint compiles a custom regular expression with "dot matches line separators". A rule that checks one line excludes the line feed explicitly, for example with `[^\n]*` in place of `.*`.
 
 ### 5.5. Sanitizers
 
@@ -340,7 +342,7 @@ The hooks run only fast checks. Android Lint, the iOS build, Miri, and CodeQL ru
 | `rust-supply-chain` | Linux | `cargo deny check`; `cargo vet --locked`; `cargo shear`; the release feature check ([§3.5](#35-supply-chain)) | Yes |
 | `rust-miri` | Linux, pinned nightly | Miri on the crates of [§3.6](#36-dynamic-analysis-in-ci) | Yes |
 | `rust-fuzz-smoke` | Linux, pinned nightly | A short run of each fuzz target | Yes |
-| `android-lint` | Linux | ktfmt check; `lintRelease`; the build with `allWarningsAsErrors` and `--warning-mode=fail`; the module rules | Yes |
+| `android-lint` | Linux | ktfmt check with `-Ppact.ktfmt=true`; `:app:lintRelease`; the build with `allWarningsAsErrors` and `--warning-mode=fail`; the module rules | Yes |
 | `android-detekt` | Linux | detekt with type resolution | No |
 | `ios-lint` | macOS, Xcode 27.2 | `swift format lint --strict`; the build with warnings as errors; `swiftlint lint --strict`; `swiftlint analyze` | Yes, after the check of [§5.4](#54-swiftlint) |
 | `repo` | Linux | `reuse lint`; `typos`; the offline link check; `actionlint`; `zizmor`; `tools/check_size.py` and its unit tests ([§8.2](#82-file-length-check)); the unit tests of the agent hooks ([AGENTS.md](../AGENTS.md#agent-hooks-and-subagents)) | Yes |
@@ -428,12 +430,9 @@ A protocol state machine or a generated table can need an exception. Protocol te
 | Item | What must be decided or checked |
 | --- | --- |
 | detekt 2.0 stable | Make `android-detekt` blocking when detekt 2.0 has a stable release; until then, check each alpha update for configuration changes |
-| SwiftLint and Swift 6.4 | That SwiftLint 0.65.1 parses the Swift 6.4 sources correctly; if not, the job is advisory until a later release |
-| Compose lint checks and lint 32.5.3 | That `compose-lint-checks` 1.6.1 loads and runs in lint 32.5.3 |
+| SwiftLint and Swift 6.4 | SwiftLint 0.65.1 parses the sources of the skeleton. Check again when the sources use newer Swift 6.4 syntax; if a source does not parse, the job is advisory until a later release |
 | Kotlin return value checker | Turn on `-Xreturn-value-checker=check` when it is stable (announced for Kotlin 2.5) |
-| Swift upcoming features and UniFFI | That the generated UniFFI Swift code compiles with `ExistentialAny`, `MemberImportVisibility`, and `InternalImportsByDefault` |
-| Kotlin compiler options and UniFFI | That the generated UniFFI Kotlin code in `:core:ffi` compiles with `allWarningsAsErrors`, `extraWarnings`, and `explicitApi()`; if not, the exception is limited to the generated source set and recorded here |
-| Rust lints and UniFFI macros | That the output of the UniFFI macros in `pact-ffi` passes `missing_docs`, `unreachable_pub`, and the Clippy restriction lints; if not, each exception is limited and recorded here |
+| ktfmt plugin and Gradle deprecations | Apply the ktfmt plugin in each build when a release no longer calls a deprecated Gradle API ([§4.4](#44-ktfmt)) |
 | Miri and the cryptographic crates | Whether Miri runs the selected cryptographic crates (SIMD intrinsics, CPU feature detection) in an acceptable time; tests that Miri cannot run use `#[cfg_attr(miri, ignore)]` with a reason |
 | SwiftLint analyze | That the SwiftLint command plugin runs `swiftlint analyze` with a compiler log of the Xcode project; if not, CI uses the SwiftLint 0.65.1 release binary with a checked SHA-256 |
 | CodeQL for Swift | Add Swift when CodeQL supports Swift 6.4 |
@@ -444,7 +443,6 @@ A protocol state machine or a generated table can need an exception. Protocol te
 | detekt suppression ID | The form of the rule ID in `@Suppress` that detekt 2.0 accepts |
 | Size limits on real code | Check the limits of [§8](#8-size-and-complexity-limits) on the first crates, features, and screens: a large `match`, the count of `self` by `too_many_arguments`, and Compose and SwiftUI views. A change of a limit is a change of this document |
 | Kotlin size limits without detekt | If detekt 2.0 stays alpha, move the function and class limits to the custom Android Lint checks |
-| Xcode build setting names | Confirm `SWIFT_STRICT_MEMORY_SAFETY` and the upcoming feature settings in Xcode 27.2 |
 
 ## 11. Sources
 

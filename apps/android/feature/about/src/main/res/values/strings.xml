@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">About Pact</string>
+    <string name="about_core_version_label">Version of the Rust core</string>
+    <string name="about_profiles_title">Cryptographic profiles</string>
+    <string name="about_profiles_note">Each profile is a candidate. Its format is not final, and this version of Pact does no cryptographic operation with it.</string>
+    <string name="about_loading">Loading</string>
+    <string name="about_retry">Try again</string>
+
+    <string name="profile_title">Profile</string>
+    <string name="profile_purpose_label">Purpose</string>
+    <string name="profile_status_label">Status</string>
+    <string name="profile_unknown">This version of Pact does not know this profile.</string>
+
+    <string name="profile_purpose_signature">Signatures of signed objects</string>
+    <string name="profile_purpose_capsule_encryption">Encryption of capsules</string>
+    <string name="profile_purpose_local_storage_encryption">Encryption of local storage</string>
+
+    <string name="profile_status_candidate">Candidate</string>
+    <string name="profile_status_candidate_description">The specification describes this profile as a candidate. Its format is not final, and this version of Pact does not implement it.</string>
+
+    <string name="error_unsupported_capability">This device or this version of Pact does not have the necessary capability.</string>
+    <string name="error_locked">Pact is locked.</string>
+    <string name="error_cancelled">The operation was cancelled.</string>
+    <string name="error_invalid_evidence">A proof is not valid. Pact rejected the operation.</string>
+    <string name="error_stale_state">The data is not current. Pact rejected the operation.</string>
+    <string name="error_storage_failure">Pact could not read or write its data.</string>
+    <string name="error_malformed_input">The data has an incorrect format. Pact rejected it.</string>
+    <string name="error_internal_failure">Pact had an internal error. The operation has no result.</string>
+</resources>

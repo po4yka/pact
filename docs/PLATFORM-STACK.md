@@ -4,7 +4,7 @@
 
 - **Document version:** 0.1
 - **Date:** 30 November 2026
-- **Status:** selected stack of the native applications; no code uses it yet
+- **Status:** selected stack of the native applications; the application skeletons in `apps/` use it
 - **Platforms:** iOS 27+ and Android 17 / API 37+
 
 This document selects the frameworks, libraries, tools, and versions of the iOS and Android applications. [ARCHITECTURE.md](ARCHITECTURE.md) describes what the applications do. [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md) selects the cryptographic libraries ([CRYPTOGRAPHY.md §14](CRYPTOGRAPHY.md#14-cryptographic-libraries-and-trusted-code-base)). This document does not select a cryptographic library.
@@ -53,7 +53,7 @@ UniFFI facts that affect the applications:
 | --- | --- | --- |
 | `minSdk` | 37 | Hardware ML-DSA in Android Keystore starts with Android 17 ([ARCHITECTURE.md §14.1](ARCHITECTURE.md#141-hardware-ml-dsa)) |
 | `targetSdk` | 37 | |
-| `compileSdk` | 37 | AGP 9.5 supports API 37 |
+| `compileSdk` | 37, minor API level 1 (platform 37.1) | AGP 9.5 supports API 37. Compose UI 1.13.0 needs the APIs of platform 37.1 or later |
 
 API 37 has these effects on the UI:
 
@@ -67,13 +67,14 @@ API 37 has these effects on the UI:
 | --- | --- |
 | Gradle | 9.9.3 |
 | Android Gradle Plugin | 9.5.3 |
-| JDK that runs Gradle | 21 (the change that adds the build system pins the exact release) |
+| JDK that runs Gradle | 21 (`gradle/gradle-daemon-jvm.properties` pins the level; the build is verified with 21.0.13.1) |
+| JVM bytecode target | 21 |
 | Android NDK | r30 LTS (`30.0.16248370`) |
 
 - Gradle uses the Kotlin DSL, one version catalog (`gradle/libs.versions.toml`), and convention plugins in an included build `build-logic`.
 - AGP 9 has built-in Kotlin support. The build does not apply `org.jetbrains.kotlin.android`.
 - The default NDK of AGP 9.5 is 28.2. The build sets `ndkVersion` explicitly to the LTS release.
-- A Gradle task calls `cargo ndk` and puts the `.so` files into `jniLibs`. The release build verifies the 16 KB alignment of each `.so` file, including the files of JNA ([ARCHITECTURE.md §14.11](ARCHITECTURE.md#1411-delivery-and-compatibility)).
+- A Gradle task calls `cargo ndk` and puts the `.so` files into `jniLibs`. The release build verifies the 16 KB alignment of each `.so` file, including the files of JNA ([ARCHITECTURE.md §14.11](ARCHITECTURE.md#1411-delivery-and-compatibility)). The `libjnidispatch.so` files of JNA 5.19.1 for `arm64-v8a` and `x86_64` pass this check.
 - R8 runs in full mode. The keep rules cover the UniFFI bindings and JNA.
 
 ### 3.3. Language and concurrency
@@ -231,7 +232,7 @@ On Android, ML Kit gives the decoded payload bytes. On iOS, the platform gives t
 | --- | --- | --- |
 | Deployment target | iOS 27.0 | The specification targets iOS 27 ([ARCHITECTURE.md §13](ARCHITECTURE.md#13-ios-27-native-implementation)). The one-time KEM key types start with iOS 27 ([CRYPTOGRAPHY.md §11.5](CRYPTOGRAPHY.md#115-one-time-native-keys)) |
 | Xcode | 27.2 (27B52) | Runs only on Apple silicon with macOS Tahoe 26.6 or later |
-| Swift | 6.4.3 | Swift 6 language mode |
+| Swift | 6.4.2, the version in Xcode 27.2 (27B52) | Swift 6 language mode |
 
 The iOS 27 SDK has these effects on the application:
 
@@ -312,7 +313,7 @@ Pact uses no DI library. The composition root in the application target creates 
 
 | Tool | Version |
 | --- | --- |
-| Swift Testing | Swift 6.4.3 toolchain |
+| Swift Testing | Swift 6.4.2 toolchain |
 | XCTest and XCUITest | Xcode 27.2 |
 | swift-snapshot-testing (Point-Free) | 1.19.7 |
 
@@ -324,7 +325,7 @@ Pact uses no DI library. The composition root in the application target creates 
 
 ### 4.10. Formatting and supply chain
 
-- [STATIC-ANALYSIS.md §5](STATIC-ANALYSIS.md#5-ios) selects the checks: the Swift compiler settings, `swift format` from the toolchain (swift-format 604.0.0), and SwiftLint 0.65.1.
+- [STATIC-ANALYSIS.md §5](STATIC-ANALYSIS.md#5-ios) selects the checks: the Swift compiler settings, `swift format` from the toolchain (swift-format 6.4.4, the version in Xcode 27.2), and SwiftLint 0.65.1.
 - Each Swift package dependency has an `exact:` version. `Package.resolved` is committed.
 - The application has a privacy manifest `PrivacyInfo.xcprivacy`. It declares the required-reason APIs of the application and of the Rust library.
 
@@ -358,8 +359,6 @@ Pact uses no DI library. The composition root in the application target creates 
 | Stable status of two Compose APIs | That the Compose UI test v2 rules and the Material 3 `TextFieldState` overloads are not experimental in the selected versions ([§1](#1-rules-for-dependencies), rule 1) |
 | QR generation | Generation of the module matrix in Rust or on each platform; tied to "Capsule representations" in [ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production) |
 | Bluetooth LE profile | The platform APIs are selected. The profile is open in [ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production), "Local channel" |
-| JVM bytecode target | 17 or 21; selected and recorded in the change that adds the build system |
-| JNA native libraries | An ELF check of the 16 KB alignment of the `.so` files in JNA 5.19.1 |
 | UniFFI Swift 6 | Remove the wrapper workarounds when issue 2448 is closed |
 | Privacy manifest of the Rust library | The required-reason APIs that the Rust library calls |
 | Material 3 Expressive theme | Use `MaterialExpressiveTheme` when it is stable |
