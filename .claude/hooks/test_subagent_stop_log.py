@@ -49,6 +49,26 @@ class LogLineTests(unittest.TestCase):
     def test_missing_agent_type_logs_nothing(self) -> None:
         self.assertEqual(hook.log_lines({"agent_id": "x"}, NOW), [])
 
+    def codex_payload(self, message: str | None) -> dict:
+        # The Codex 0.172.0 SubagentStop input: agent_type is the role name.
+        return {
+            "hook_event_name": "SubagentStop",
+            "agent_id": "019a-thread",
+            "agent_type": "layer-auditor",
+            "agent_transcript_path": None,
+            "last_assistant_message": message,
+            "stop_hook_active": False,
+            "turn_id": "t1",
+        }
+
+    def test_codex_auditor_with_verdict_has_no_warning(self) -> None:
+        self.assertEqual(len(hook.log_lines(self.codex_payload("No findings.\nVerdict: pass"), NOW)), 1)
+
+    def test_codex_auditor_without_message_warns(self) -> None:
+        lines = hook.log_lines(self.codex_payload(None), NOW)
+        self.assertEqual(len(lines), 2)
+        self.assertIn("WARNING layer-auditor", lines[1])
+
 
 def write_transcript(directory: Path, records: list[dict]) -> str:
     path = directory / "agent.jsonl"
