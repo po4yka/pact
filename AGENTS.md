@@ -46,25 +46,38 @@ Pact never claims absolute security. Text such as "unbreakable", "fraud is impos
 - **`unsafe`:** it is limited to the FFI boundary. Each block has a `// SAFETY:` comment. Ask the user before you add `unsafe` in a different crate.
 - **Specification text:** short declarative sentences in Simplified Technical English. `MUST`, `MUST NOT`, and `SHOULD` are requirement keywords.
 
-## Rust skills
+## Agent skills
 
-The Rust agent skills come from [po4yka/rust-skills](https://github.com/po4yka/rust-skills), release `v0.5.0` (commit `0d0b9462c8f51532253af6e20458d934b24c8bf7`). The repository does not copy them. `.claude/settings.json` registers the marketplace at that tag and enables all seven bundle plugins: `language`, `design`, `build`, `testing`, `concurrency`, `production`, and `ffi`.
+The repository pins four sources of agent skills. It does not copy their files: each source keeps its own license (BSD-3-Clause, CC-BY-SA-4.0, Apache-2.0, MIT), and the MPL-2.0 scope of this repository does not change. `.claude/settings.json` registers each marketplace at a pinned version with `autoUpdate` off and enables the plugins below.
 
-- **Setup in Claude Code:** accept the workspace trust dialog, then install each bundle once. The settings do not install plugins:
+| Marketplace | Source and pin | Enabled plugins |
+| --- | --- | --- |
+| `rust-skills` | [po4yka/rust-skills](https://github.com/po4yka/rust-skills), tag `v0.5.0` (commit `0d0b9462c8f51532253af6e20458d934b24c8bf7`) | The seven bundles: `rust-skills-language`, `-design`, `-build`, `-testing`, `-concurrency`, `-production`, `-ffi` |
+| `trailofbits` | [trailofbits/skills](https://github.com/trailofbits/skills), commit `149d7b21f4067765b82e67029730b42d228ef4b4` (the repository has no tags) | `spec-to-code-compliance`, `constant-time-analysis`, `zeroize-audit`, `sharp-edges`, `property-based-testing`, `differential-review`, `rust-review` |
+| `android-skills` | [android/skills](https://github.com/android/skills), tag `v1.0.24` (commit `7f7b21730a605d112ca9f79b6e40105ce7b670ee`) | `android-skills` (one plugin, 42 skills) |
+| `appllama-skills` | The local catalog [.claude/marketplaces/appllama-skills](.claude/marketplaces/appllama-skills/.claude-plugin/marketplace.json). It pins [Appllama/appllama-skills](https://github.com/Appllama/appllama-skills) to commit `7682d2c38224e35366029dfac57e22d64d17f9f8`, because that repository has no marketplace file and no tags | `appllama` |
+
+- **Setup in Claude Code:** accept the workspace trust dialog, then install the plugins once. The settings do not install plugins:
 
   ```bash
-  for b in language design build testing concurrency production ffi; do claude plugin install "rust-skills-$b@rust-skills" --scope project; done
+  for p in rust-skills-{language,design,build,testing,concurrency,production,ffi}@rust-skills {spec-to-code-compliance,constant-time-analysis,zeroize-audit,sharp-edges,property-based-testing,differential-review,rust-review}@trailofbits android-skills@android-skills appllama@appllama-skills; do claude plugin install "$p" --scope project; done
   ```
 
-- **Setup in Codex:** `codex plugin marketplace add po4yka/rust-skills --ref v0.5.0`, then `codex plugin add rust-skills-<bundle>@rust-skills` for each bundle.
-- **Other agents:** read `skills/<name>/SKILL.md` in the upstream repository at the pinned tag.
-- **Precedence:** the specification and the rules in this file override the advice of a skill. When a skill recommends a dependency, an `unsafe` block outside the FFI crate, a fallback, or a weaker check, follow this file. When the conflict is not clear, stop and ask the user.
-- **Update:** a new tag is a dependency change. Ask the user, then change the `ref` in `.claude/settings.json`, the tag and the commit in this section, and the table below in one change.
-- **Context budget:** the full catalog has 51 skills. A client with a 200K-token window can drop skill descriptions from its listing. The table below stays in context, so load the named skill by name. A contributor can disable a bundle in `.claude/settings.local.json`.
+- **Name collision:** Claude Code keeps one marketplace for each name for each user. If your user settings declare `rust-skills`, `trailofbits`, `android-skills`, or `appllama-skills` with a different source or ref, the project entry is refused. Make the user entry equal to the project entry, or remove it.
+- **Setup in Codex:** `codex plugin marketplace add <owner>/<repo> --ref <pin>` for each GitHub source in the table, then `codex plugin add <plugin>@<marketplace>` for each plugin.
+- **Other agents:** read `SKILL.md` of each skill in the upstream repository at the pinned commit.
+- **Precedence:** the specification and the rules in this file override the advice of a skill. When a skill recommends a dependency, an `unsafe` block outside the FFI crate, a fallback, a weaker check, a server, or a backup of keys, follow this file. When the conflict is not clear, stop and ask the user.
+- **Known conflicts:**
+  - `android-skills:restore-credentials` restores credentials on a new device. Invariant 12 forbids this for Pact keys.
+  - `appllama:appllama-app-design-skill` writes Expo and React Native code. Pact uses SwiftUI and Jetpack Compose. Use the Appllama skills for design research only.
+- **Appllama MCP server:** the `appllama` plugin starts the remote MCP server `mcp.appllama.io`. It is a development tool, not a product endpoint, so invariant 13 does not apply. Each call spends a credit of the Appllama account of the contributor. A contributor without an account can disable the server with `/mcp`.
+- **Two `rust-review` skills:** `rust-skills-testing:rust-review` writes a general review report. `rust-review:rust-review` from Trail of Bits does a security review of `unsafe`, FFI, panics, and concurrency. Use the full name.
+- **Update:** a new pin is a dependency change. Ask the user, then change the pin in `.claude/settings.json` (or in the local catalog), in the table above, and in the table below in one change.
+- **Context budget:** the enabled plugins have more than 100 skills. A client can drop skill descriptions from its listing. The table below stays in context, so load the named skill by its full name.
 
 ### Which skill to load
 
-Find the symptom, then load the named skill before you change code. Load a skill only when your skill list names it. Otherwise continue without one. The rows are from `AGENTS.snippet.md` at the pinned tag.
+Find the symptom, then load the named skill before you change code. Load a skill only when your skill list names it. Otherwise continue without one. The rows of the `rust-skills` part are from `AGENTS.snippet.md` at the pinned tag.
 
 | Symptom | Skill |
 | --- | --- |
@@ -119,6 +132,22 @@ Find the symptom, then load the named skill before you change code. Load a skill
 | `Activity` lifecycle, `ViewModel.onCleared`, callback release race | ffi-error-progress-cancel |
 | `cxx::bridge`: `error[cxxbridge]`, an undefined `cxxbridge1` symbol, `std::terminate` after a C++ throw | rust-cxx |
 | A PyO3 extension fails to import (`PyInit_`), link in `cargo test`, or install as a maturin wheel | rust-pyo3 |
+| A requirement of `docs/ARCHITECTURE.md` or `docs/CRYPTOGRAPHY.md` against the code: holds, contradicted, absent, or undocumented behavior | spec-to-code-compliance |
+| A branch, a division, an index, or a comparison that depends on a secret; a constant-time question | constant-time-analysis |
+| A key, a nonce, or another secret that must be zeroized, also after compiler optimization | zeroize-audit |
+| An API or a configuration that is easy to misuse; secure defaults of a crate or an FFI surface | sharp-edges |
+| A property test: codec round trip, canonical encoding, parser invariants (proptest) | property-based-testing |
+| A security review of a diff or a pull request, with blast radius | differential-review |
+| A security review of Rust `unsafe`, FFI, panic paths, or concurrency | rust-review:rust-review |
+| JNI security on Android: exported natives, input from Java, library loading | android-skills:android-jni-security |
+| An exported Activity, an intent, a `PendingIntent`, or a deep link | android-skills:android-intent-security |
+| An Android permission, a runtime permission request, or a permission audit | android-skills:android-permissions-security |
+| Edge-to-edge layout and insets in Compose | android-skills:edge-to-edge |
+| Navigation 3 in Compose | android-skills:navigation-3 |
+| Android test setup: unit, instrumented, Compose UI tests | android-skills:testing-setup |
+| R8 or ProGuard rules, shrink results, a missing class after minification | android-skills:r8-analyzer |
+| An ANR, a profile of an Android app, Compose performance | android-skills:anr-audit-and-fix, android-skills:android-profiler, android-skills:jetpack-compose-performance |
+| Research of screens, flows, and UI patterns of real mobile apps (Appllama MCP) | appllama:appllama-usage |
 
 ## Verification
 
