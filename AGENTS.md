@@ -9,6 +9,7 @@ Pact verifies trusted contacts and confirms specific intents with signed, end-to
 - `docs/CRYPTOGRAPHY.md` — read before you write code that hashes, signs, encrypts, derives keys, or encodes wire bytes.
 - `docs/ARCHITECTURE.md` — read before you change components, the trust model, protocol flows, the state machine, storage, the FFI boundary, platform code, or the carriers.
 - `docs/PLATFORM-STACK.md` — read before you add a dependency, a build tool, or a framework to the iOS or Android application, or change the module structure.
+- `docs/STATIC-ANALYSIS.md` — read before you add or change a formatter, a lint, a static analyzer, a suppression, or a CI job.
 
 The constructions in these documents are candidates, not a frozen wire format. When the code and the specification disagree, or the specification is silent, stop and ask the user. A change of behavior updates the specification in the same change.
 
@@ -152,6 +153,7 @@ Find the symptom, then load the named skill before you change code. Load a skill
 
 ## Verification
 
-- No build, test, or lint commands exist yet. The change that adds the build system also records its commands in this section.
+- No build, test, or lint commands exist yet. The change that adds the build system also records its commands in this section. `docs/STATIC-ANALYSIS.md` §7 lists the checks that these commands run.
+- Do not add a suppression without a reason in the source. Do not add a baseline file (`docs/STATIC-ANALYSIS.md` §1).
 - A change of protocol, codec, or cryptographic code includes positive and negative test vectors (CRYPTOGRAPHY §15).
 - A change of a document keeps each relative link and section anchor valid. The two specification documents refer to each other by section number.

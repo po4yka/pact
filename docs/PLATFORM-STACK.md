@@ -21,7 +21,7 @@ The versions were checked against primary sources on the date of this document. 
 
 ## 1. Rules for dependencies
 
-1. **Stable releases only.** A release build MUST NOT use an alpha, beta, release-candidate, or snapshot version. An API that its library marks experimental MUST NOT be used in release code.
+1. **Stable releases only.** A release build MUST NOT use an alpha, beta, release-candidate, or snapshot version. An API that its library marks experimental MUST NOT be used in release code. The rule also applies to each tool that builds or checks the release artifact. Two pre-release tools never build a release artifact: the advisory detekt job, with the approval of the user, and the pinned Rust nightly toolchain for Miri and fuzzing ([STATIC-ANALYSIS.md §1](STATIC-ANALYSIS.md#1-rules-for-checks), rule 6).
 2. **Exact pins.** Each dependency has an exact version. Gradle uses a version catalog and dependency verification. Swift Package Manager uses `exact:` requirements and a committed `Package.resolved`. Cargo uses a committed `Cargo.lock`.
 3. **Platform API first.** When the minimum OS level gives a platform API, Pact uses it and adds no compatibility library. The minimum levels are iOS 27 and API 37, so most compatibility layers are not necessary.
 4. **No backend and no data collection.** A dependency MUST NOT add a server that Pact operates, an account, a push service, analytics, or crash reporting ([ARCHITECTURE.md §1.4](ARCHITECTURE.md#14-autonomy-no-backend-of-its-own), [§16.1](ARCHITECTURE.md#161-no-backend-of-its-own)). One exception has the approval of the user: the ML Kit barcode scanner on Android sends diagnostics and usage data to Google ([§3.9](#39-camera-and-qr-decoding)). Google's data disclosure does not list the decoded content. Scanning without this connection is not verified ([§6](#6-open-items)).
@@ -218,13 +218,7 @@ On Android, ML Kit gives the decoded payload bytes. On iOS, the platform gives t
 
 ### 3.11. Static analysis and supply chain
 
-| Tool | Version |
-| --- | --- |
-| Android Lint | 32.5.3 (from AGP 9.5.3) |
-| ktfmt | 0.64 (Kotlin language style) |
-
-- Android Lint runs with `warningsAsErrors` and `checkDependencies`.
-- detekt is not used yet. The stable release 1.23.8 is from February 2025, and detekt 2.0 is an alpha release.
+- [STATIC-ANALYSIS.md §4](STATIC-ANALYSIS.md#4-android) selects the checks: the Kotlin compiler options, Android Lint 32.5.3 with the Compose lint checks, ktfmt 0.65.1, and the advisory detekt job.
 - Gradle dependency verification checks the SHA-256 checksum and the PGP signature of each artifact ([ARCHITECTURE.md §17.6](ARCHITECTURE.md#176-supply-chain)).
 
 ## 4. iOS
@@ -251,7 +245,7 @@ The iOS project is in `apps/ios/` ([ARCHITECTURE.md §4.5](ARCHITECTURE.md#45-na
 | Package or target | Content |
 | --- | --- |
 | `Pact` (application target) | `App`, the scenes, the composition root, the top-level navigation |
-| `PactCoreFFI` | A `binaryTarget` with the Rust XCFramework, the generated UniFFI Swift file, and the hand-written wrapper |
+| `PactCoreFFI` | A package with three targets: the `binaryTarget` with the Rust XCFramework, a target with only the generated UniFFI Swift file, and a target with the hand-written wrapper ([STATIC-ANALYSIS.md §5.2](STATIC-ANALYSIS.md#52-swift-compiler)) |
 | `PactPlatform` | Secure Enclave, Keychain, `LAContext`, lifecycle, clock, Core Bluetooth, and file adapters |
 | `PactDesign` | Colors, typography, status views, shared components |
 | `Pact<Feature>` | One package for each feature: the views and the models |
@@ -328,7 +322,7 @@ Pact uses no DI library. The composition root in the application target creates 
 
 ### 4.10. Formatting and supply chain
 
-- Formatting uses `swift format` from the toolchain (swift-format 604.0.0). SwiftLint is not used.
+- [STATIC-ANALYSIS.md §5](STATIC-ANALYSIS.md#5-ios) selects the checks: the Swift compiler settings, `swift format` from the toolchain (swift-format 604.0.0), and SwiftLint 0.65.1.
 - Each Swift package dependency has an `exact:` version. `Package.resolved` is committed.
 - The application has a privacy manifest `PrivacyInfo.xcprivacy`. It declares the required-reason APIs of the application and of the Rust library.
 
@@ -367,7 +361,6 @@ Pact uses no DI library. The composition root in the application target creates 
 | UniFFI Swift 6 | Remove the wrapper workarounds when issue 2448 is closed |
 | Privacy manifest of the Rust library | The required-reason APIs that the Rust library calls |
 | Material 3 Expressive theme | Use `MaterialExpressiveTheme` when it is stable |
-| detekt | Add detekt 2.x when it has a stable release |
 
 ## 7. Sources
 

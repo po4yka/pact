@@ -304,7 +304,7 @@ tools/
 
 iOS receives the Rust library and the generated bindings in a verifiable XCFramework / Swift Package. Android receives the native libraries for the necessary ABIs and the Kotlin bindings in an AAR. Simulator builds and hardware builds are separate. Debug keys and test cryptographic profiles are not included in production.
 
-[PLATFORM-STACK.md](PLATFORM-STACK.md) selects the frameworks, libraries, tools, and versions of the two applications: the build systems, the UI frameworks, navigation, dependency injection, tests, and the module structure.
+[PLATFORM-STACK.md](PLATFORM-STACK.md) selects the frameworks, libraries, tools, and versions of the two applications: the build systems, the UI frameworks, navigation, dependency injection, tests, and the module structure. [STATIC-ANALYSIS.md](STATIC-ANALYSIS.md) selects the formatters, linters, static analyzers, supply-chain checks, and CI gates of the Rust core and the two applications.
 
 ## 5. Identity and trust model
 
@@ -1569,7 +1569,7 @@ Poisoned dedup is especially important: an unverified external ID MUST NOT block
 
 ### 17.6. Supply chain
 
-A release pins the Rust toolchain, Xcode/SDK, the NDK, the binding generator, the crypto dependencies, and the feature flags. An SBOM is prepared. Dependency updates go through review and vector compatibility.
+A release pins the Rust toolchain, Xcode/SDK, the NDK, the binding generator, the crypto dependencies, and the feature flags. An SBOM is prepared. Dependency updates go through review and vector compatibility. [STATIC-ANALYSIS.md §3.5](STATIC-ANALYSIS.md#35-supply-chain) and [§6](STATIC-ANALYSIS.md#6-repository) select the checks of the dependencies, the licenses, and the CI workflows.
 
 Signing credentials are stored separately from ordinary CI jobs. Production builds exclude debug endpoints, test trust roots, a fixed RNG, and weakened runtime policies.
 
@@ -1680,6 +1680,7 @@ This table does not mean that there is no architecture. It separates the invaria
 | ADR-017 | Two freshness profiles | Without push, a response can take hours; the weaker guarantee is explicit |
 | ADR-018 | SwiftUI with the HIG; Jetpack Compose with Material 3, Navigation 3, and Hilt | Native design on each platform; stable current libraries; minimum OS levels that make most compatibility libraries unnecessary ([PLATFORM-STACK.md](PLATFORM-STACK.md)) |
 | ADR-019 | Bundled ML Kit as the Android QR scanner | Decision of the user over Rust, Java, and C++ decoders; the disclosure of its data collection and the device tests of its byte fidelity are release conditions ([PLATFORM-STACK.md §3.9](PLATFORM-STACK.md#39-camera-and-qr-decoding)) |
+| ADR-020 | Strict lints with warnings as errors on each platform | Clippy denies panics, unchecked arithmetic, and undocumented `unsafe` in all crates; the compilers and the blocking linters treat warnings as errors; detekt 2.0 alpha is advisory by decision of the user ([STATIC-ANALYSIS.md](STATIC-ANALYSIS.md)) |
 
 ## 21. Glossary
 
