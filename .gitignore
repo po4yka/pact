@@ -97,3 +97,5 @@ Thumbs.db
 __pycache__/
 .omc/*
 !.omc/skills/
+# Serena MCP server state (the zeroize-audit plugin starts Serena).
+.serena/
