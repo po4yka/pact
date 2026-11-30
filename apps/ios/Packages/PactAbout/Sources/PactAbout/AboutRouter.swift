@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
-import Observation
-import PactCoreFFI
+public import Observation
+public import PactCoreFFI
 
 /// A destination of the About flow.
 ///
@@ -15,10 +15,13 @@ public enum AboutRoute: Hashable, Sendable {
 /// path only through the router.
 @Observable
 public final class AboutRouter {
+    /// The current path of the flow. The first route is above the root screen.
     public var path: [AboutRoute] = []
 
+    /// Creates a router with an empty path.
     public init() {}
 
+    /// Shows the destination of `route` above the current screen.
     public func open(_ route: AboutRoute) {
         path.append(route)
     }

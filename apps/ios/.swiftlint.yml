@@ -1,0 +1,94 @@
+# SPDX-License-Identifier: MPL-2.0
+#
+# SwiftLint 0.65.1 (docs/STATIC-ANALYSIS.md §5.4 and §8.1). The list has only
+# the rules that `swift format` and the compiler do not have. `lint.sh` runs
+# SwiftLint with --strict, so each warning is an error.
+
+only_rules:
+  - custom_rules
+  - fatal_error_message
+  - discouraged_optional_boolean
+  - weak_delegate
+  - unowned_variable_capture
+  - type_body_length
+  - function_body_length
+  - closure_body_length
+  - function_parameter_count
+  - cyclomatic_complexity
+  - nesting
+  - large_tuple
+
+analyzer_rules:
+  - unused_import
+  - unused_declaration
+
+# The generated UniFFI file and the build outputs are not linted (§1, rule 4).
+excluded:
+  - Packages/PactCoreFFI/Sources/PactCoreBindings
+  - build
+  - Packages/PactAbout/.build
+  - Packages/PactCoreFFI/.build
+  - Packages/PactDesign/.build
+  - Packages/PactPlatform/.build
+  - Tools
+
+# Size and complexity limits (§8.1). Only the warning value is a limit.
+type_body_length:
+  warning: 300
+  error: 600
+function_body_length:
+  warning: 50
+  error: 200
+closure_body_length:
+  warning: 40
+  error: 200
+function_parameter_count:
+  warning: 5
+  error: 10
+  ignores_default_parameters: true
+cyclomatic_complexity:
+  warning: 10
+  error: 40
+  ignores_case_statements: true
+nesting:
+  type_level: 1
+  function_level: 2
+large_tuple:
+  warning: 2
+  error: 6
+
+custom_rules:
+  no_console_output:
+    name: "No console output"
+    regex: '\b(print|debugPrint|dump|NSLog)\('
+    excluded: '(/Tests/|/PactTests/)'
+    excluded_match_kinds: [comment, doccomment, string]
+    message: "Console output can contain request data. Use os.Logger with an explicit privacy argument."
+    severity: error
+  no_public_logger_privacy:
+    name: "No public logger privacy"
+    regex: 'privacy:\s*\.public\b'
+    excluded_match_kinds: [comment, doccomment]
+    message: "A log value is not public. Release builds log no request data (PLATFORM-STACK §4.7)."
+    severity: error
+  logger_interpolation_privacy:
+    name: "Logger interpolation states its privacy"
+    # SwiftLint compiles a custom regular expression with "dot matches line
+    # separators", so the expression excludes the line feed explicitly.
+    regex: '\b[Ll]ogger\b[^\n]*\\\((?:(?!privacy:)[^)\n])*\)'
+    excluded_match_kinds: [comment, doccomment]
+    message: "Each Logger interpolation has an explicit privacy argument. Review checks a multi-line call."
+    severity: error
+  no_user_defaults:
+    name: "No UserDefaults"
+    regex: '(\bUserDefaults\b|@AppStorage\b)'
+    excluded_match_kinds: [comment, doccomment, string]
+    message: "The Rust vault owns the state (ARCHITECTURE §10)."
+    severity: error
+  no_fatal_error:
+    name: "No fatalError"
+    regex: '\bfatalError\('
+    excluded: '(/Tests/|/PactTests/)'
+    excluded_match_kinds: [comment, doccomment, string]
+    message: "Production code returns a typed error. Only the composition root can stop the process, with a reason."
+    severity: error

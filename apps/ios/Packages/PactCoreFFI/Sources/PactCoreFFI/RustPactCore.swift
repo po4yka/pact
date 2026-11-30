@@ -10,6 +10,7 @@ internal import PactCoreBindings
 /// over a generated type is exhaustive and has no `default` case, so a changed
 /// binding is a compile error.
 public struct RustPactCore: PactCore {
+    /// Creates the core. The Rust library is part of the application.
     public init() {}
 
     /// The call into Rust blocks its thread, so it runs on the global

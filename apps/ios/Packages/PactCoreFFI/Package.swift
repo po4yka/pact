@@ -14,12 +14,29 @@ import PackageDescription
 // - `PactCoreFFI` is the hand-written wrapper. It is the only product.
 //
 // The default actor isolation of each target is `nonisolated`: they call
-// Rust from other executors. Approachable concurrency is on for each target
-// (docs/PLATFORM-STACK.md §4.3).
-let approachableConcurrency: [SwiftSetting] = [
+// Rust from other executors (docs/PLATFORM-STACK.md §4.3).
+// The compiler settings of docs/STATIC-ANALYSIS.md §5.2 and the concurrency
+// settings of docs/PLATFORM-STACK.md §4.3.
+let baseSettings: [SwiftSetting] = [
+    .treatAllWarnings(as: .error),
+    .strictMemorySafety(),
+    .enableUpcomingFeature("ExistentialAny"),
+    .enableUpcomingFeature("MemberImportVisibility"),
     .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
     .enableUpcomingFeature("InferIsolatedConformances"),
 ]
+let strictSettings: [SwiftSetting] =
+    baseSettings + [.enableUpcomingFeature("InternalImportsByDefault")]
+
+// The generated target has two exceptions (docs/STATIC-ANALYSIS.md §5.2):
+// - The generated file uses unsafe pointers without the `unsafe` marker, so
+//   the diagnostic group `StrictMemorySafety` stays a warning. The later
+//   setting wins, so the order is important.
+// - The generated file exposes the types of its C module in public API, so it
+//   does not compile with `InternalImportsByDefault`. The feature stays off in
+//   this target only.
+let generatedSettings: [SwiftSetting] =
+    baseSettings + [.treatWarning("StrictMemorySafety", as: .warning)]
 
 let package = Package(
     name: "PactCoreFFI",
@@ -35,17 +52,17 @@ let package = Package(
         .target(
             name: "PactCoreBindings",
             dependencies: ["PactCoreRust"],
-            swiftSettings: approachableConcurrency
+            swiftSettings: generatedSettings
         ),
         .target(
             name: "PactCoreFFI",
             dependencies: ["PactCoreBindings"],
-            swiftSettings: approachableConcurrency
+            swiftSettings: strictSettings
         ),
         .testTarget(
             name: "PactCoreFFITests",
             dependencies: ["PactCoreFFI", "PactCoreBindings"],
-            swiftSettings: approachableConcurrency
+            swiftSettings: strictSettings
         ),
     ],
     swiftLanguageModes: [.v6]

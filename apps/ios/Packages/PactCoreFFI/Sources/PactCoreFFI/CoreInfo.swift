@@ -7,6 +7,7 @@ public struct CoreInfo: Sendable, Equatable {
     /// The cryptographic profiles that the core knows, in a fixed order.
     public let profiles: [CryptoProfile]
 
+    /// Creates a description of the core.
     public init(coreVersion: String, profiles: [CryptoProfile]) {
         self.coreVersion = coreVersion
         self.profiles = profiles
@@ -15,10 +16,14 @@ public struct CoreInfo: Sendable, Equatable {
 
 /// The description of one cryptographic profile (docs/CRYPTOGRAPHY.md §3).
 public struct CryptoProfile: Sendable, Equatable, Identifiable {
+    /// The identifier of the profile.
     public let id: ProfileID
+    /// The task of the profile.
     public let purpose: ProfilePurpose
+    /// The status of the profile in this version of the core.
     public let status: ProfileStatus
 
+    /// Creates a description of a profile.
     public init(id: ProfileID, purpose: ProfilePurpose, status: ProfileStatus) {
         self.id = id
         self.purpose = purpose
@@ -32,8 +37,10 @@ public struct CryptoProfile: Sendable, Equatable, Identifiable {
 /// It is the only data of a profile that a navigation route contains
 /// (docs/PLATFORM-STACK.md §4.5). It is not a wire identifier.
 public struct ProfileID: Sendable, Hashable {
+    /// The name of the profile in the specification, for example `Pact-Sign-1`.
     public let rawValue: String
 
+    /// Creates an identifier from the name of a profile.
     public init(rawValue: String) {
         self.rawValue = rawValue
     }

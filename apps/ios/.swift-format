@@ -6,5 +6,12 @@
   },
   "maximumBlankLines": 1,
   "respectsExistingLineBreaks": true,
-  "lineBreakBeforeEachArgument": true
+  "lineBreakBeforeEachArgument": true,
+  "rules": {
+    "AllPublicDeclarationsHaveDocumentation": true,
+    "NeverForceUnwrap": true,
+    "NeverUseForceTry": true,
+    "NeverUseImplicitlyUnwrappedOptionals": true,
+    "ValidateDocumentationComments": true
+  }
 }

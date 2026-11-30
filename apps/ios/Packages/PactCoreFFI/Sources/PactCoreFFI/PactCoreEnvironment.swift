@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
-import SwiftUI
+public import SwiftUI
 
 extension EnvironmentValues {
     /// The Rust core of the view hierarchy.

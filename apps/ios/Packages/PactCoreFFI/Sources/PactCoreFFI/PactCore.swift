@@ -17,8 +17,10 @@ public protocol PactCore: Sendable {
 /// value of the environment key, so a missing injection rejects the operation
 /// and does not use a weaker service (docs/PLATFORM-STACK.md §4.6).
 public struct UnavailablePactCore: PactCore {
+    /// Creates the fail-closed core.
     public init() {}
 
+    /// Throws ``PactCoreError/unsupportedCapability``.
     public func coreInfo() async throws(PactCoreError) -> CoreInfo {
         throw .unsupportedCapability
     }

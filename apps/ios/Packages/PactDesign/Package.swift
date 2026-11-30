@@ -5,9 +5,15 @@ import PackageDescription
 
 // Colors, typography, status views, and shared components
 // (docs/PLATFORM-STACK.md §4.2). The default actor isolation is `MainActor`
-// (docs/PLATFORM-STACK.md §4.3).
+// (docs/PLATFORM-STACK.md §4.3). The compiler settings are those of
+// docs/STATIC-ANALYSIS.md §5.2.
 let settings: [SwiftSetting] = [
     .defaultIsolation(MainActor.self),
+    .treatAllWarnings(as: .error),
+    .strictMemorySafety(),
+    .enableUpcomingFeature("ExistentialAny"),
+    .enableUpcomingFeature("MemberImportVisibility"),
+    .enableUpcomingFeature("InternalImportsByDefault"),
     .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
     .enableUpcomingFeature("InferIsolatedConformances"),
 ]

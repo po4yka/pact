@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: MPL-2.0
 
-import SwiftUI
+public import SwiftUI
 
 /// An opaque sRGB color with 8-bit components.
 public struct RGBColor: Sendable, Equatable {
+    /// The red component.
     public let red: UInt8
+    /// The green component.
     public let green: UInt8
+    /// The blue component.
     public let blue: UInt8
 
     /// Creates a color from a value of the form `0xRRGGBB`.
@@ -46,7 +49,9 @@ public struct RGBColor: Sendable, Equatable {
 /// The container color and the content color of one status role in one
 /// appearance.
 public struct StatusTone: Sendable, Equatable {
+    /// The color of the area behind the status text.
     public let container: RGBColor
+    /// The color of the status text and symbol.
     public let content: RGBColor
 }
 
