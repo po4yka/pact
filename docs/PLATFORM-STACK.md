@@ -298,6 +298,7 @@ Pact uses no DI library. The composition root in the application target creates 
 | Biometric authorization | LocalAuthentication `LAContext`. The SwiftUI `LocalAuthenticationView` is macOS only |
 | Bluetooth LE | Core Bluetooth |
 | Files and sharing | `UniformTypeIdentifiers`, `fileImporter`, `ShareLink` |
+| File protection | `FileProtectionType`. The entitlement `com.apple.developer.default-data-protection` sets the default class to Complete ([ARCHITECTURE.md §13.4](ARCHITECTURE.md#134-data-protection)) |
 | Screen capture state | `UITraitCollection.sceneCaptureState` |
 | Attestation | DeviceCheck `DCAppAttestService` ([ARCHITECTURE.md §13.7](ARCHITECTURE.md#137-app-attest)) |
 | Logging | `os.Logger` with private interpolation; release builds log no request data |
