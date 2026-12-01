@@ -2,18 +2,31 @@
 
 package dev.po4yka.pact.core.ffi
 
+import dev.po4yka.pact.core.ffi.generated.AccessPolicy as GeneratedAccessPolicy
 import dev.po4yka.pact.core.ffi.generated.CoreInfo as GeneratedCoreInfo
 import dev.po4yka.pact.core.ffi.generated.InternalException
 import dev.po4yka.pact.core.ffi.generated.PactException
 import dev.po4yka.pact.core.ffi.generated.ProfileDescriptor
 import dev.po4yka.pact.core.ffi.generated.ProfilePurpose as GeneratedProfilePurpose
 import dev.po4yka.pact.core.ffi.generated.ProfileStatus as GeneratedProfileStatus
+import dev.po4yka.pact.core.ffi.generated.ProtectionLevel as GeneratedProtectionLevel
+import dev.po4yka.pact.core.ffi.generated.SecretItem as GeneratedSecretItem
+import dev.po4yka.pact.core.ffi.generated.SecureStorageProvider
 import dev.po4yka.pact.core.ffi.generated.coreInfo as generatedCoreInfo
+import dev.po4yka.pact.core.ffi.generated.probeSecureStorage as generatedProbeSecureStorage
 import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
+
+/**
+ * Returns the [PactCore] of the Rust core, with its calls on [dispatcher].
+ *
+ * The application gets the core through Hilt. This function is for code outside the Hilt graph, for
+ * example the instrumented tests of `:core:platform`, as `RustPactCore()` is on iOS.
+ */
+public fun rustPactCore(dispatcher: CoroutineDispatcher): PactCore = UniffiPactCore(dispatcher)
 
 /**
  * The [PactCore] that calls the Rust core through the generated UniFFI bindings.
@@ -26,7 +39,98 @@ internal class UniffiPactCore
 constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : PactCore {
     override suspend fun coreInfo(): CoreInfo =
         withContext(dispatcher) { callCore { generatedCoreInfo().toModel() } }
+
+    /** The probe blocks its thread, also during a system prompt, so it runs on [dispatcher]. */
+    override suspend fun probeSecureStorage(
+        storage: SecureStorage,
+        policy: AccessPolicy,
+    ): ProtectionLevel =
+        withContext(dispatcher) {
+            callCore {
+                generatedProbeSecureStorage(SecureStorageBridge(storage), policy.toGenerated())
+                    .toModel()
+            }
+        }
 }
+
+/**
+ * The generated provider interface over a hand-written [SecureStorage].
+ *
+ * The Rust core calls it. It maps each [PactCoreException] to the generated [PactException], so the
+ * core gets the typed category. A different exception reaches UniFFI, which reports it to the core
+ * as an internal failure.
+ */
+internal class SecureStorageBridge(private val storage: SecureStorage) : SecureStorageProvider {
+    override fun protectItem(
+        item: GeneratedSecretItem,
+        policy: GeneratedAccessPolicy,
+        secret: ByteArray,
+    ): GeneratedProtectionLevel = bridged {
+        storage.protect(item.toModel(), policy.toModel(), secret).toGenerated()
+    }
+
+    override fun openItem(item: GeneratedSecretItem, policy: GeneratedAccessPolicy): ByteArray? =
+        bridged {
+            storage.open(item.toModel(), policy.toModel())
+        }
+
+    override fun deleteItem(item: GeneratedSecretItem): Unit = bridged {
+        storage.delete(item.toModel())
+    }
+}
+
+private inline fun <T> bridged(call: () -> T): T =
+    try {
+        call()
+    } catch (exception: PactCoreException) {
+        throw exception.category.toGenerated()
+    }
+
+internal fun PactErrorCategory.toGenerated(): PactException =
+    when (this) {
+        PactErrorCategory.UNSUPPORTED_CAPABILITY -> PactException.UnsupportedCapability()
+        PactErrorCategory.LOCKED -> PactException.Locked()
+        PactErrorCategory.CANCELLED -> PactException.Cancelled()
+        PactErrorCategory.INVALID_EVIDENCE -> PactException.InvalidEvidence()
+        PactErrorCategory.STALE_STATE -> PactException.StaleState()
+        PactErrorCategory.STORAGE_FAILURE -> PactException.StorageFailure()
+        PactErrorCategory.MALFORMED_INPUT -> PactException.MalformedInput()
+        PactErrorCategory.INTERNAL_FAILURE -> PactException.InternalFailure()
+    }
+
+internal fun GeneratedSecretItem.toModel(): SecretItem =
+    when (this) {
+        GeneratedSecretItem.VAULT_DEK -> SecretItem.VAULT_DEK
+        GeneratedSecretItem.STORAGE_PROBE -> SecretItem.STORAGE_PROBE
+    }
+
+internal fun GeneratedAccessPolicy.toModel(): AccessPolicy =
+    when (this) {
+        GeneratedAccessPolicy.USER_PRESENCE -> AccessPolicy.USER_PRESENCE
+        GeneratedAccessPolicy.CURRENT_BIOMETRY -> AccessPolicy.CURRENT_BIOMETRY
+    }
+
+internal fun AccessPolicy.toGenerated(): GeneratedAccessPolicy =
+    when (this) {
+        AccessPolicy.USER_PRESENCE -> GeneratedAccessPolicy.USER_PRESENCE
+        AccessPolicy.CURRENT_BIOMETRY -> GeneratedAccessPolicy.CURRENT_BIOMETRY
+    }
+
+internal fun GeneratedProtectionLevel.toModel(): ProtectionLevel =
+    when (this) {
+        GeneratedProtectionLevel.STRONG_BOX -> ProtectionLevel.STRONG_BOX
+        GeneratedProtectionLevel.TRUSTED_ENVIRONMENT -> ProtectionLevel.TRUSTED_ENVIRONMENT
+        GeneratedProtectionLevel.KEYCHAIN -> ProtectionLevel.KEYCHAIN
+        GeneratedProtectionLevel.SOFTWARE -> ProtectionLevel.SOFTWARE
+    }
+
+internal fun ProtectionLevel.toGenerated(): GeneratedProtectionLevel =
+    when (this) {
+        ProtectionLevel.STRONG_BOX -> GeneratedProtectionLevel.STRONG_BOX
+        ProtectionLevel.TRUSTED_ENVIRONMENT -> GeneratedProtectionLevel.TRUSTED_ENVIRONMENT
+        ProtectionLevel.KEYCHAIN -> GeneratedProtectionLevel.KEYCHAIN
+        ProtectionLevel.SOFTWARE -> GeneratedProtectionLevel.SOFTWARE
+    }
 
 /**
  * Runs one call into the Rust core and maps each exception of the bindings to a
