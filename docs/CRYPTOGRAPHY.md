@@ -303,6 +303,7 @@ These are proposed engineering limits, not limits of the cryptographic primitive
 | Fields of one map | 64 |
 | Usual text field | 4 KiB or less by the specific schema |
 | Simultaneously pending requests of one contact | A small quota, for example 10 |
+| One secret in the platform secure storage, for example the vault DEK | 1 KiB |
 
 The final limits are refined on real attestation chains and devices. An object over the limit is rejected before expensive cryptographic processing. Compressed attachments and automatically loaded URLs are not necessary in the first version.
 
@@ -773,6 +774,25 @@ Production gets randomness from the system CSPRNG through a verified adapter. A 
 All required checks, with KEM input validation and the handling of an incorrect ciphertext, come from the specific specification and implementation. Own "accelerations" of the mathematics and early exits that depend on secrets are prohibited without a separate analysis.
 
 Comparison of secret values and MACs uses suitable constant-time primitives. Rate limits and size limits are necessary even with correct cryptography: an expensive signature does not make DoS impossible.
+
+### 14.5. Evaluated dependencies
+
+This section records the evaluation of [§14.1](#141-selection-criteria) for each dependency that handles secrets and that the owner approved. `supply-chain/config.toml` refers to it.
+
+**`zeroize` 1.9.2** (RustCrypto, `Apache-2.0 OR MIT`), approved by the owner on 1 December 2026. `pact-crypto` uses it for the secret buffer type `SecretBytes` ([ARCHITECTURE.md §15.7](ARCHITECTURE.md#157-memory)). It is not a cryptographic primitive.
+
+| Criterion | Result |
+| --- | --- |
+| 1. Conformance | Not applicable: the crate implements no standard |
+| 2. Parameters and encodings | Not applicable |
+| 3. Vectors | Not applicable. The unit tests of `SecretBytes` cover the use |
+| 4. Constant time | The zeroing writes do not depend on the secret values. The crate does not compare secrets |
+| 5. ARM64 targets | The crate has an `aarch64` module and builds for the iOS and Android targets of the workspace |
+| 6. Secret memory | The writes are volatile, with an optimization barrier. The crate does not prevent copies by moves, by reallocation, in registers, or on the stack, and it does not lock memory. `SecretBytes` never grows, so no reallocation copy exists ([ARCHITECTURE.md §10.3](ARCHITECTURE.md#103-vault-lock)) |
+| 7. Advisories | No RustSec advisory for the crate on 1 December 2026 (`cargo deny check`) |
+| 8. `unsafe` and dependencies | About 20 `unsafe` sites for the volatile writes and the barriers. No dependency with the default features; `serde` and `zeroize_derive` are optional and not enabled |
+| 9. Pins | `=1.9.2` in the workspace and in `Cargo.lock`; a `cargo vet` exemption until an audit exists |
+| 10. Native providers | Not applicable. The FFI copies a secret into native memory that the crate does not clear ([ARCHITECTURE.md §15.2](ARCHITECTURE.md#152-native-interfaces)) |
 
 ## 15. Mandatory cross-platform vectors
 

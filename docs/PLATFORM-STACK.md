@@ -218,6 +218,7 @@ On Android, ML Kit gives the decoded payload bytes. On iOS, the platform gives t
 - Roborazzi records screenshot tests on the JVM. The screenshots cover the light and dark themes, the font scales, and the window size classes.
 - Tests use fakes of the Rust API and of the platform providers. The project does not use a mocking library.
 - Keystore, biometric, Protected Confirmation, and backup behavior need real devices ([ARCHITECTURE.md §17.4](ARCHITECTURE.md#174-device-tests)). Robolectric does not replace these tests.
+- The instrumented tests of `:core:platform` use the real Keystore and the system prompt on a device or an emulator with a secure lock screen. A person or a script answers each prompt, so the CI test jobs do not run them.
 
 ### 3.11. Static analysis and supply chain
 
@@ -322,6 +323,7 @@ Pact uses no DI library. The composition root in the application target creates 
 - Snapshot tests use swift-snapshot-testing in the test targets only. The snapshots cover the light and dark appearances, the Dynamic Type sizes, and the iPhone and iPad layouts.
 - Previews use `#Preview`, with `#Preview(arguments:)` for variants.
 - Secure Enclave, Face ID, Data Protection, and backup behavior need real devices ([ARCHITECTURE.md §17.4](ARCHITECTURE.md#174-device-tests)).
+- The Keychain tests run in `PactTests`, inside the application: a test bundle without a host application gets `errSecMissingEntitlement`. The tests that open an item with `userPresence` run only with `PACT_KEYCHAIN_PROMPT_TESTS=1`. The simulator returns the data without a prompt, so only a device proves the prompt.
 
 ### 4.10. Formatting and supply chain
 
