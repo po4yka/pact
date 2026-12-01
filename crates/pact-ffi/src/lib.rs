@@ -13,6 +13,9 @@
 //! - A panic does not cross the ABI. Each exported call runs inside the
 //!   panic boundary of this crate, which converts a panic to
 //!   [`PactError::InternalFailure`].
+//! - In a release build, the panic boundary installs a panic hook for the
+//!   process at the first exported call. The hook writes only the source file
+//!   and the line of a panic, never the panic message.
 //! - The exported surface has typed operations only. It has no call that
 //!   signs arbitrary bytes (`docs/ARCHITECTURE.md` §15.1).
 

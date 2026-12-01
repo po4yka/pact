@@ -1387,6 +1387,16 @@ A Rust panic MUST NOT cross the ABI. The build and the wrapper define the policy
 
 A real crash log MUST NOT include private keys, plaintext, or a full dump of the request.
 
+Each exported call of `pact-ffi` runs inside the panic boundary. The boundary converts a panic to the typed error "internal failure". It does not read the panic payload, because the payload can contain request data.
+
+The panic hook of the standard library writes the panic message to the standard error stream before the boundary gets the panic. Thus `pact-ffi` controls the panic hook:
+
+- **Release build.** The panic hook writes one line to the standard error stream: `pact: panic at <file>:<line>`. The file and the line are constants of the binary. The hook MUST NOT write the panic message, the payload, or a backtrace. The applications ship only release builds (the profiles `android-jni` and `ios-release`).
+- **Debug build.** The default hook of the standard library stays in place, so a developer sees the panic message and the backtrace. A debug build MUST NOT handle real request data.
+- **Installation.** The panic boundary installs the hook once for each process, at the start of the first exported call and before that call handles request data. When several threads make the first call at the same time, one thread installs the hook and the other threads wait until it is in place.
+- **Scope.** The panic hook is one global value of the process. The installation replaces the hook that the host application or another Rust library in the same process set before, and that hook does not run again. After the installation, a panic in each Rust library of the process writes only the location line. Pact installs its hook only one time: if other code sets a hook later, that hook replaces the hook of Pact. Pact code MUST NOT set a different panic hook.
+- **Limit.** The code that UniFFI generates converts the arguments before the boundary runs. In UniFFI 0.33.0, a failed conversion returns an error and does not panic. UniFFI catches a panic outside the boundary and gives its message to Swift or Kotlin as an unexpected error.
+
 ### 15.7. Memory
 
 Secrets are not stored in ordinary `String` values that can be logged or in public `Debug` representations. Dedicated types and bounded byte buffers are preferred.
