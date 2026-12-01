@@ -40,6 +40,9 @@ public struct KeychainSecureStorage: SecureStorage {
         self.promptReason = promptReason
     }
 
+    /// Adds the Keychain item of `item`. No prompt shows. The call throws
+    /// ``PactCoreError/unsupportedCapability`` if the device cannot evaluate
+    /// device owner authentication, for example without a passcode.
     public func protect(
         _ item: SecretItem,
         policy: AccessPolicy,
@@ -68,6 +71,8 @@ public struct KeychainSecureStorage: SecureStorage {
         return .keychain
     }
 
+    /// Checks the stored policy without a prompt, then reads the data. The
+    /// read shows the system prompt for a biometric or the passcode.
     public func open(_ item: SecretItem, policy: AccessPolicy) throws(PactCoreError) -> Data? {
         _ = try Self.accessFlags(for: policy)
         guard let storedPolicy = try storedPolicyMarker(of: item) else {
@@ -97,6 +102,7 @@ public struct KeychainSecureStorage: SecureStorage {
         }
     }
 
+    /// Deletes the Keychain item of `item`. No prompt shows.
     public func delete(_ item: SecretItem) throws(PactCoreError) {
         let status = SecItemDelete(baseQuery(item) as CFDictionary)
         guard status == errSecSuccess || status == errSecItemNotFound else {

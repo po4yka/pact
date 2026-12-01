@@ -57,7 +57,10 @@ final class SecureStorageBridge: PactCoreBindings.SecureStorageProvider {
     ) throws -> PactCoreBindings.ProtectionLevel {
         do {
             let level = try storage.protect(
-                SecretItem(item), policy: AccessPolicy(policy), secret: secret)
+                SecretItem(item),
+                policy: AccessPolicy(policy),
+                secret: secret
+            )
             return PactCoreBindings.ProtectionLevel(level)
         } catch {
             throw PactCoreBindings.PactError(error)

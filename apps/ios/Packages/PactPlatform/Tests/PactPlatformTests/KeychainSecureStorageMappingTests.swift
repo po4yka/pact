@@ -30,7 +30,10 @@ struct KeychainSecureStorageMappingTests {
         #expect(throws: PactCoreError.unsupportedCapability) {
             try KeychainSecureStorage.accessFlags(for: .currentBiometry)
         }
-        let storage = KeychainSecureStorage(service: "dev.po4yka.pact.tests.mapping", promptReason: "Test")
+        let storage = KeychainSecureStorage(
+            service: "dev.po4yka.pact.tests.mapping",
+            promptReason: "Test"
+        )
         #expect(throws: PactCoreError.unsupportedCapability) {
             try storage.protect(.vaultDek, policy: .currentBiometry, secret: Data([1]))
         }

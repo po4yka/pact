@@ -60,7 +60,10 @@ struct KeychainSecureStorageTests {
         let test = TestStorage()
         defer { test.removeAll() }
         if deviceOwnerAuthenticationIsAvailable() {
-            #expect(try test.storage.protect(.vaultDek, policy: .userPresence, secret: secret) == .keychain)
+            #expect(
+                try test.storage.protect(.vaultDek, policy: .userPresence, secret: secret)
+                    == .keychain
+            )
         } else {
             #expect(throws: PactCoreError.unsupportedCapability) {
                 try test.storage.protect(.vaultDek, policy: .userPresence, secret: secret)
