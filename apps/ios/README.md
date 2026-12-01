@@ -11,9 +11,9 @@ Run `tools/packaging/build-xcframework.sh` before the first build. The package `
 | Package or target | Content |
 | --- | --- |
 | `Pact` (application target) | `PactApp`, the composition root, and the top-level navigation. `Pact/` is a synchronized folder |
-| `PactTests` | Tests that run inside the application |
+| `PactTests` | Tests that run inside the application, also the Keychain tests. `PACT_KEYCHAIN_PROMPT_TESTS=1` (as `TEST_RUNNER_PACT_KEYCHAIN_PROMPT_TESTS=1` for `xcodebuild`) also runs the tests that open an item |
 | `Packages/PactCoreFFI` | The binary target `PactCoreRust` (the XCFramework), the target `PactCoreBindings` (the generated UniFFI Swift file), and the product `PactCoreFFI` (the hand-written `Sendable` wrapper) |
-| `Packages/PactPlatform` | The home of the native adapters. It has no code yet |
+| `Packages/PactPlatform` | The native adapters: `KeychainSecureStorage`. Its Keychain tests are in `PactTests`, because the Keychain needs a host application |
 | `Packages/PactDesign` | The fixed status colors |
 | `Packages/PactAbout` | The views and the models that show the version of the Rust core and its cryptographic profiles |
 

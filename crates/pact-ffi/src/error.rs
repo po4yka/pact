@@ -72,5 +72,16 @@ impl fmt::Display for PactError {
 
 impl Error for PactError {}
 
+/// A native provider failed outside its typed error, for example with an
+/// unexpected exception. The core treats it as an internal failure, never as
+/// a success.
+impl From<uniffi::UnexpectedUniFFICallbackError> for PactError {
+    fn from(_error: uniffi::UnexpectedUniFFICallbackError) -> Self {
+        // The reason of the native error is not kept: it can contain request
+        // data.
+        Self::InternalFailure
+    }
+}
+
 #[cfg(test)]
 mod tests;

@@ -12,6 +12,7 @@ publish.workspace = true
 
 [dependencies]
 pact-types.workspace = true
+zeroize.workspace = true
 
 [lints]
 workspace = true
