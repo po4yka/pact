@@ -93,26 +93,19 @@ fn the_panic_line_without_a_location_is_fixed() {
 /// Serializes the tests that replace the panic hook of the test process.
 static TEST_HOOK_LOCK: Mutex<()> = Mutex::new(());
 
-/// The panic line and the reported location of one captured panic.
-struct CapturedPanic {
-    line: String,
-    file: String,
-    line_number: u32,
-}
-
-/// Runs `raise` with a test hook and returns what the hook captured.
+/// Runs `raise` with a test hook and returns the report of its panic.
 ///
-/// The test hook writes the line of [`write_panic_line`] for the location of
-/// the real [`PanicHookInfo`], as [`report_panic`] does, but into a buffer.
+/// The test hook calls [`write_panic_report`], the body of [`report_panic`],
+/// with the real [`PanicHookInfo`] of the panic, but writes into a buffer.
 /// It ignores the panics of other test threads.
-fn capture_panic(raise: impl FnOnce() + UnwindSafe) -> CapturedPanic {
+fn capture_panic_report(raise: impl FnOnce() + UnwindSafe) -> String {
     let _serial = TEST_HOOK_LOCK
         .lock()
         .unwrap_or_else(PoisonError::into_inner);
     // A first call of `guard` in a parallel test must not replace the test
     // hook in a release test build.
     install_panic_hook();
-    let captured: Arc<Mutex<Option<CapturedPanic>>> = Arc::new(Mutex::new(None));
+    let captured: Arc<Mutex<Option<Vec<u8>>>> = Arc::new(Mutex::new(None));
     let sink = Arc::clone(&captured);
     let test_thread = thread::current().id();
     let previous = panic::take_hook();
@@ -120,56 +113,55 @@ fn capture_panic(raise: impl FnOnce() + UnwindSafe) -> CapturedPanic {
         if thread::current().id() != test_thread {
             return;
         }
-        let mut line = Vec::new();
-        if write_panic_line(&mut line, info.location()).is_err() {
-            return;
+        let mut report = Vec::new();
+        if write_panic_report(&mut report, info).is_ok() {
+            *sink.lock().unwrap_or_else(PoisonError::into_inner) = Some(report);
         }
-        let capture = CapturedPanic {
-            line: String::from_utf8_lossy(&line).into_owned(),
-            file: info
-                .location()
-                .map_or_else(String::new, |l| l.file().to_owned()),
-            line_number: info.location().map_or(0, Location::line),
-        };
-        *sink.lock().unwrap_or_else(PoisonError::into_inner) = Some(capture);
     }));
     let result = panic::catch_unwind(raise);
     panic::set_hook(previous);
     assert!(result.is_err());
-    let capture = captured
+    let report = captured
         .lock()
         .unwrap_or_else(PoisonError::into_inner)
         .take();
-    capture.unwrap()
+    String::from_utf8(report.unwrap()).unwrap()
 }
 
-/// Checks the line of a panic with request data in its payload.
-fn assert_location_without_payload(capture: &CapturedPanic) {
-    assert_eq!(capture.file, file!());
-    assert_eq!(
-        capture.line,
-        format!("pact: panic at {}:{}\n", file!(), capture.line_number)
-    );
-    assert!(!capture.line.contains(REQUEST_TEXT));
-    assert!(!capture.line.contains("4f3c9a"));
+/// Checks that `report` is the line for a panic at `line` of this file, and
+/// that it has no text of the payload.
+fn assert_location_only(report: &str, line: u32) {
+    assert_eq!(report, format!("pact: panic at {}:{line}\n", file!()));
+    assert!(!report.contains(REQUEST_TEXT));
 }
 
 #[test]
-fn the_panic_line_of_a_str_payload_has_no_payload_text() {
-    let capture = capture_panic(|| panic::panic_any(REQUEST_TEXT));
-    assert_location_without_payload(&capture);
+fn the_report_of_a_str_payload_has_the_location_and_no_payload_text() {
+    // The panic is on the line after this line.
+    let line = line!().checked_add(1).unwrap();
+    let report = capture_panic_report(|| panic::panic_any(REQUEST_TEXT));
+    assert_location_only(&report, line);
 }
 
 #[test]
-fn the_panic_line_of_a_string_payload_has_no_payload_text() {
-    let capture = capture_panic(|| panic::panic_any(REQUEST_TEXT.to_owned()));
-    assert_location_without_payload(&capture);
+fn the_report_of_a_string_payload_has_the_location_and_no_payload_text() {
+    // The panic is on the line after this line.
+    let line = line!().checked_add(1).unwrap();
+    let report = capture_panic_report(|| panic::panic_any(REQUEST_TEXT.to_owned()));
+    assert_location_only(&report, line);
 }
 
 #[test]
-fn the_panic_line_of_a_formatted_message_has_no_payload_text() {
-    let capture = capture_panic(|| panic!("failed on {REQUEST_TEXT}"));
-    assert_location_without_payload(&capture);
+fn the_report_of_a_formatted_message_has_the_location_and_no_payload_text() {
+    // The panic is on the line after this line.
+    let line = line!().checked_add(1).unwrap();
+    let report = capture_panic_report(|| panic!("failed on {REQUEST_TEXT}"));
+    assert_location_only(&report, line);
+}
+
+#[test]
+fn only_a_release_build_replaces_the_panic_hook() {
+    assert_eq!(hook_of_this_build().is_some(), !cfg!(debug_assertions));
 }
 
 #[test]
