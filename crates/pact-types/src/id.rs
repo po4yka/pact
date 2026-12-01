@@ -124,6 +124,13 @@ byte_identifier!(
 );
 
 byte_identifier!(
+    /// The public, random routing reference for one relationship, direction,
+    /// recipient device, and recipient key generation. It grants no authority.
+    RoutingReference,
+    32
+);
+
+byte_identifier!(
     /// An opaque reference to a private key that the platform holds
     /// (`docs/ARCHITECTURE.md` §4.3).
     ///

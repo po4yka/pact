@@ -397,13 +397,15 @@ PairingConfirmation {
     initiator_bundle_hash
     responder_bundle_hash
     relationship_id
+    route_to_initiator: Bytes32
+    route_to_responder: Bytes32
     agreed_protocol_profiles
     initial_trust_policy_hash
     role
 }
 ```
 
-Each party signs the correct object with its management bundle. The role context prevents the use of a reflected own message as the response of the other party.
+Each party checks both directional routing references against its pairing exchange and signs the full object with its management bundle. A swapped or substituted reference MUST fail transcript verification. The role context prevents the use of a reflected own message as the response of the other party.
 
 A signature of the management bundle does not prove possession of the approval keys or of the encryption key. Each key purpose has its own proof, and Pact reports possession of a key only after that proof is verified. The approval bundle signs a separate possession statement. The list of proofs is in [CRYPTOGRAPHY.md §4.5](CRYPTOGRAPHY.md#45-proof-of-possession-by-key-purpose).
 
@@ -576,7 +578,7 @@ approve_request(received_capsule):
 
 The lookup of the local operation comes before the review. The same request can arrive first through Bluetooth LE and then as a file. The second arrival finds the operation by the authenticated scope from [§9.2](#92-local-invariants) and by the request hash:
 
-- For a completed operation, Pact returns the stored response capsule. It opens no review screen and no authorization prompt.
+- For a completed operation, Pact returns the stored response capsule if its release is still permitted under [§11.2.1](#1121-profile-changes). It opens no review screen and no authorization prompt.
 - For an operation that is in review, in authorization, or in commit, Pact continues that operation. It does not start a second one.
 - For an `Uncertain` operation, Pact first resolves the stored state. It does not open a new review.
 - A request ID with a different hash stays a conflict.
@@ -775,7 +777,7 @@ COMMIT_DURABLY
 release_result()
 ```
 
-If the application crashes after the commit, the resend uses the stored bytes. If it crashes before the commit, no completed result is announced.
+If the application crashes after the commit, the resend uses the stored bytes if the current policy still permits release. Rust checks release permission at each handoff to a carrier, including background delivery. If the application crashes before the commit, no completed result is announced.
 
 A successful `write()` is not a durable commit. Verify the real durability of the selected database and its behavior on low disk space, power loss, WAL recovery, and hardware errors.
 
@@ -821,6 +823,8 @@ Pact cannot promise a universal hardware monotonic counter for an arbitrary appl
 Background components do not get the permission to approve a request, open the full vault, or bypass user authorization for the sake of delivery.
 
 ### 10.2. Vault design
+
+The [candidate record and manifest format](VAULT-AND-ARCHIVE.md#vault-records) defines the authenticated fields and the checks for a changed row, an old row, and a complete old snapshot.
 
 The vault is a transactional store that encrypts sensitive values before the write to SQLite. The engine is SQLite, which is bundled in the application through the `rusqlite` crate with the bundled-SQLite feature. Version 0.43.0 is the current candidate. Its exact pin needs the approval of the owner when code adds the dependency. The journal mode is WAL with full synchronous writes. SQLite stores opaque IDs and AEAD records (XChaCha20-Poly1305). Private search indexes MUST NOT accidentally store plaintext. The record format `Pact-Vault-1` and its key derivation are in [CRYPTOGRAPHY.md §9](CRYPTOGRAPHY.md#9-pact-vault-1-local-storage-encryption).
 
@@ -911,6 +915,26 @@ state_hash = SHA512(C(["Pact/TrustState/1", CanonicalTrustState]))
 
 Conflicting events with the same previous version are not merged by the rule "the last date wins". The state changes to conflict, and sensitive actions are suspended until resolution by the defined policy.
 
+#### 11.2.1. Profile changes
+
+**Candidate for Stage A.** These rules apply to the signature and capsule profiles of a relationship. Rust permits an operation only when both the local application policy and the committed relationship policy permit each profile for its purpose. Installing support for a successor does not give it authority over an existing contact.
+
+**Planned change.** While the current management signatures are still trusted, the devices use the governing event in §11.2. The endorsements required by the preceding policy MUST bind the relationship, preceding state hash, next version, old and new profiles by purpose, and the affected bundle hashes. Each device verifies the required proofs of possession for replacement keys under [§6.2](#62-transcript-binding). After it verifies the proposal, each device can issue its own confirmation without waiting for the peer's confirmation. It stores its confirmation before release. It commits the successor only after it verifies the peer's confirmation of the same change. Proofs under a proposed profile are valid only for this transition until commit. They cannot authorize an intent.
+
+A lost confirmation leaves the device that lacks it waiting. An exact duplicate resumes the same transition. After restart, a device can resend its stored confirmation under the agreed successor profiles for this transition while local policy still permits them. Ordinary operations use only the locally committed profiles while local policy still permits them. Once the change commits, an unfinished request bound to a retired profile cannot complete. A user who still wants the action starts a new request with a fresh challenge and a new review. A peer that supports only the retired profile must update before the affected operation can continue.
+
+**Emergency withdrawal.** Only a policy shipped in an authenticated application update can withdraw a profile device-wide. The device applies the restriction before it accepts work or releases queued bytes. It does not wait for agreement from a contact. A carrier message, a claimed newer version, or the affected profile's own signature cannot impose or lift this device-wide decision. An offline peer can still use its last known policy. A device MUST NOT claim that a peer has applied the withdrawal without evidence.
+
+| Profile withdrawn locally | Effect on the device |
+| --- | --- |
+| Capsule encryption | Stop sealing, opening incoming capsules, and releasing stored capsules under that profile. A still-trusted management authority can authorize a replacement. The transfer of public bundles follows the disclosure rules in [§16.2](#162-metadata). The key-confirmation challenge stays confidential under the permitted successor as required by §6.2. Rotation cannot protect a copy already held by a carrier or observer. |
+| Signature | Stop signing and accepting new requests, responses, or governing endorsements under that profile. Block delivery of queued objects that depend on it. A peer timestamp cannot establish that an object was trusted before withdrawal. |
+| Both | Apply both restrictions. Keep affected operations suspended until a permitted trust path and both successor profiles are available. |
+
+When the former management authority can no longer authenticate the change, Rust MUST reject a transition endorsed solely by that authority, even if the proposed keys pass their possession checks. Version 1 restores access through a new identity and a new in-person pairing as specified in [§11.5](#115-four-different-kinds-of-recovery). The users must pair again under [§6.1](#61-primary-path-verification-in-person) with permitted profiles. They verify the new bundles and grant permissions again. The old history gives the new binding no permissions.
+
+At local cutover, Rust invalidates affected operation tokens and checks pending operations at commit. It also checks the stored object's signature and capsule profiles at release. The check and the handoff are ordered with the policy change. If the new policy prohibits release, the bytes stay out of the carrier even if the outbox entry was committed earlier. If Rust cannot establish the current policy while locked or after a crash, delivery waits. Data already handed to a carrier cannot be recalled. After vault unlock, the full historical record can show its original policy and current trust status only while [§16.4](#164-history-and-transferability-of-proofs) permits full terms. After that period only the minimal journal fields remain. A new arrival cannot recreate that decision or authorize another action.
+
 ### 11.3. Device revocation
 
 A revocation is signed by a different device that was permitted in advance, by a separate recovery authority, or by a quorum under a policy that was accepted in advance. A fourth path is a self-revocation event that the earlier policy permits ([§11.9](#119-self-revocation-for-a-user-with-one-device)).
@@ -969,6 +993,8 @@ A decrypted archive alone does not give the right to issue approvals from the ea
 
 ### 11.6. Data archive
 
+The [archive format](VAULT-AND-ARCHIVE.md#archive-envelope) specifies key generation and the authenticated envelope. [Atomic import](VAULT-AND-ARCHIVE.md#complete-import-or-no-change) applies to all permitted classes below.
+
 The archive has an exhaustive list of permitted data classes. A record of a different class is not exported:
 
 - user settings;
@@ -989,6 +1015,7 @@ The export also does not contain:
 
 - self-revocation events ([§11.9](#119-self-revocation-for-a-user-with-one-device));
 - live pending operations;
+- routing references, relationship-to-route bindings, lookup indexes, and recipient key cutover state;
 - one-time materials that could have been used;
 - internal authorization tokens and LAContext/CryptoObject;
 - old session ratchet state, if such a protocol is added;
@@ -996,7 +1023,7 @@ The export also does not contain:
 
 A separate random 256-bit recovery key protects the archive. Before the export, the user explicitly confirms that the owner of this key can read the history. The password-based variant is in [CRYPTOGRAPHY.md §10](CRYPTOGRAPHY.md#10-archive-encryption-and-password-export).
 
-After the import, Pact creates a new device identity. Restored records about how current the state is get a status that needs a refresh. Old completed records can come back as history, but not as new pending records.
+Pact creates the new device identity before it imports the permitted historical data. Restored records about how current the state is get a status that needs a refresh. Old completed records can come back as history, but not as new pending records.
 
 ### 11.7. Guardian recovery
 
@@ -1445,7 +1472,7 @@ On Android, the QR scanner is the bundled Google ML Kit barcode scanner. ML Kit 
 
 The forwarding of a trust event has its own disclosure. The event carries the bundle hash of the revoking identity to each party that receives it, and the carrier sees that the forwarder sends Pact data to that party. An open trust event is not encrypted: each party that sees it can read the device references and the permissions in it. The request for certificate revocation data ([§14.5](#145-verification-of-hardware-attestation)) goes to an endpoint of the platform vendor and discloses the network address of the device.
 
-Random separate routing identifiers for relationships and padding to selected size classes decrease some of the leaks. They do not give full anonymity. Reuse of public keys in different relationships can also let the parties that see these keys correlate them.
+The [recipient key lifecycle](RECIPIENT-KEY-LIFECYCLE.md#routing-references) requires separate random routing references per relationship and direction. Each recipient key rotation changes the reference. Padding to selected size classes can also reduce length disclosure. Carriers can still link repeated use of one reference. Reuse of public keys in different relationships can also let the parties that see these keys correlate them.
 
 Phone contacts are not uploaded for automatic discovery of acquaintances. The base scenario of pairing in person does not need the system permission for the address book.
 
@@ -1589,6 +1616,21 @@ These state tests are mandatory. An interactive request stays pending after a pr
 
 Poisoned dedup is especially important: an unverified external ID MUST NOT block a later correct message.
 
+#### 17.5.1. Rust acceptance criteria for profile changes
+
+These are acceptance criteria for the candidate in [§11.2.1](#1121-profile-changes). Exercise the normal Rust entry points with two device states. Observe the committed policy, request state, user authorization prompts, and bytes handed to the carrier.
+
+| Given and when | Required result |
+| --- | --- |
+| Both peers support a successor. The required endorsements, key proofs, and peer confirmations match. One confirmation is lost, then delivered twice after restart. | The waiting peer cannot claim completion before receipt. Each peer commits once. A fresh request under the successor succeeds. An ordinary request under the successor before local commit is rejected. |
+| A planned change names the wrong relationship, substitutes a bundle after endorsement, lacks a required possession proof, or carries only one component signature. | Rust rejects the change. The committed policy and existing permissions stay in force. No successor intent is authorized. |
+| One peer supports only the old profile. The other device has withdrawn it. | The updated device blocks the affected operation and reports that the peer needs an update. It sends no capsule and prompts for no signature under the old profile. |
+| A pending request requires the retired profile. Its first response arrives after cutover with a timestamp before cutover. | No acceptance, no automatic replacement request. A new user request has a distinct ID, a fresh challenge, and a new review. |
+| A native authorization or signature returns after withdrawal. Repeat with withdrawal after durable commit but before the transport handoff, including after restart. | In the first case the stale token cannot commit or queue a result. In the second the committed record remains and the carrier receives no bytes. |
+| A peer replays an old policy after restart or submits a second, validly endorsed event with the same predecessor and a conflicting successor. | The old policy cannot restore a profile. An exact replay has no further effect. A conflicting successor suspends sensitive actions under §11.2. |
+| Withdraw encryption only, then repeat with signature only. Deliver an old capsule or a newly presented old signature, respectively. Unlock the vault and open a retained record. | Rust refuses the affected input. The retained decision is shown as history. The withdrawal does not extend its retention period. An operation that uses only permitted profiles is still eligible under the ordinary policy. |
+| A withdrawn management signature endorses valid new keys. The users then repeat pairing in person with a new identity and permitted profiles. | The old endorsement cannot install the keys. Fresh pairing verifies possession and establishes a new binding with newly granted permissions. |
+
 ### 17.6. Supply chain
 
 A release pins the Rust toolchain, Xcode/SDK, the NDK, the binding generator, the crypto dependencies, and the feature flags. An SBOM is prepared. Dependency updates go through review and vector compatibility. [STATIC-ANALYSIS.md §3.5](STATIC-ANALYSIS.md#35-supply-chain) and [§6](STATIC-ANALYSIS.md#6-repository) select the checks of the dependencies, the licenses, and the CI workflows.
@@ -1673,7 +1715,7 @@ The project owner decided the questions below on 1 December 2026. The section th
 | Protected Confirmation | Optional on the devices that support it; the result shows the extra proof; no policy requires it ([§14.4](#144-protected-confirmation)) | Supported keys, registration of the confirmation key in the bundle, its attestation challenge, the proof schema, and strict prompt verification; device tests |
 | Remote SAS | Not in the first version; a later version gets a remote pairing based on CPace, after CPace is an RFC ([§6.3](#63-short-codes)) | The separate specification and its analysis |
 | History | Full terms for 90 days, then a minimal journal (type, parties, time, decision); the user can delete the history before the 90 days end; the UI explains that signed approvals are transferable ([§16.4](#164-history-and-transferability-of-proofs)) | The text of the explanation in the UI |
-| Updates | A vulnerable profile is withdrawn only by an app update; an updated device rejects each object in the withdrawn profile; no central signing key ([CRYPTOGRAPHY.md §3.6](CRYPTOGRAPHY.md#36-cryptographic-agility)) | How an older device learns that an update is necessary; the trust head carries no application version |
+| Updates | A vulnerable profile is withdrawn only by an app update; an updated device rejects each object in the withdrawn profile; no central signing key ([CRYPTOGRAPHY.md §3.6](CRYPTOGRAPHY.md#36-cryptographic-agility)) | Peer notification without an application version in the trust head; the transition encoding and the recovery of lost confirmations in [§11.2.1](#1121-profile-changes); the checks in [§17.5.1](#1751-rust-acceptance-criteria-for-profile-changes) |
 | Local channel | Bluetooth LE GATT with a large MTU; a QR code starts the session with the two applications in the foreground; the iOS device is the central ([§8.4](#84-local-channel)) | The GATT layout, the MTU values, the background behavior, and the session binding need device tests |
 | Capsule representations | Multipart UR with fountain-coded frames for QR images and animated QR codes; base64url with a short header for text ([§8.3](#83-capsule-representations)) | The header format, the limits, and the registration of the file type and the URL scheme |
 | Deferred freshness | At most 24 hours on the wall clock, with the delay shown; only `contact_check` and `claim_confirmation` permit it ([§9.3](#93-time-and-freshness)) | The clock checks |

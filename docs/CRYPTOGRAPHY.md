@@ -55,6 +55,8 @@ A hybrid combines a classical component and a post-quantum component in a define
 
 Against a sufficiently strong quantum adversary, the classical elliptic curve is not an independent second post-quantum protection. The PQ part of the encryption depends on ML-KEM, and the PQ part of the signature depends on ML-DSA.
 
+Pact retains X-Wing and the two mandatory signatures as candidates after the November 2026 lattice results. The [lattice cryptanalysis review](research/2026-12-01-lattice-cryptanalysis.md) records the evidence for the current parameters, the conditions for review, and the device measurements needed before freeze.
+
 Different components have different security parameters. A profile with ML-KEM-768, ML-DSA-87, P-256, and a 128-bit AEAD tag SHOULD NOT be described with the general slogan "256 bits of post-quantum strength".
 
 Agency guidance has timelines that concern these profiles. NIST IR 8547 deprecates ECDSA after 2030 and disallows it after 2035. Thus the classical half of `Pact-Sign-1` has a limited lifetime, and a profile change is necessary before that date. CNSA 2.0 selects ML-KEM-1024 and ML-DSA-87. X-Wing contains ML-KEM-768, so `Pact-Seal-1` does not meet CNSA 2.0. [NIST IR 8547][s-ir8547], [CNSA 2.0 profile][s-cnsa].
@@ -168,6 +170,8 @@ The algorithms, versions, and purpose are part of the signed data and of the enc
 
 Pact withdraws a vulnerable profile only through an application update. No central signing key exists for this purpose. An updated device rejects each object in the withdrawn profile, also from a contact that runs an older version. A device on an older version learns about the withdrawal only from its own update.
 
+[ARCHITECTURE.md §11.2.1](ARCHITECTURE.md#1121-profile-changes) defines the candidate rules for a planned transition, local emergency withdrawal, and trust in replacement keys. Its [Rust acceptance criteria](ARCHITECTURE.md#1751-rust-acceptance-criteria-for-profile-changes) cover pending operations, stored results, and delivery after withdrawal.
+
 ### 3.7. Why not add all algorithms at once
 
 Additional primitives increase the code volume, the compatibility matrix, and the number of ambiguous fallbacks. The first version uses a minimal fixed set.
@@ -235,6 +239,8 @@ The properties of each operation are recorded separately: `software`, `TEE`, `St
 The platform-specific behavior is in [ARCHITECTURE.md §13](ARCHITECTURE.md#13-ios-27-native-implementation) and [§14](ARCHITECTURE.md#14-android-17-native-implementation).
 
 ### 4.4. Rotation and deletion
+
+The [recipient key lifecycle](RECIPIENT-KEY-LIFECYCLE.md) specifies planned receive-only use, immediate closure after compromise, and deletion after offline delivery. Only a planned key rotation within a permitted profile has a receive-only period.
 
 A rotation creates new keys and a new bundle. It does not change the material under the earlier identifier. The old bundle stays in the verification history, but its current permissions end by the rules of the event.
 
@@ -444,7 +450,7 @@ A signing provider receives the exact immutable `ToBeSigned` bytes or a handle t
 | `Pact/VoiceKey/1` | Research: derivation of the pairwise voice key | [§13.2](#132-model) |
 | `Pact/VoiceCode/1` | Research: voice code | [§13.2](#132-model) |
 
-The vault manifest uses a separate derived key and its own domain separation. Its label is not defined yet; the manifest format is a release condition.
+The candidate manifest uses a separate derived key with the label `Pact/VaultManifest/1`. The [record and manifest format](VAULT-AND-ARCHIVE.md#vault-records) specifies the derivation, authenticated headers, and rollback limits.
 
 ## 8. Pact-Seal-1: capsule encryption
 
@@ -456,6 +462,8 @@ Pact uses **HPKE Base**, because X-Wing does not give AuthEncap/AuthDecap. Signa
 
 ### 8.2. Logical structure
 
+The [candidate capsule format](CAPSULE-FORMAT.md) assigns the CBOR keys and lengths. Its compatibility check reproduces the complete capsule and tests authenticated decryption with a second provider.
+
 ```text
 Capsule {
     header: {
@@ -463,7 +471,6 @@ Capsule {
         encryption_profile_id
         capsule_id: Bytes32
         recipient_key_reference
-        recipient_key_version
     }
     encapsulated_key
     ciphertext_and_tag
@@ -481,7 +488,7 @@ SignedPayload {
 }
 ```
 
-The outer header does not contain the contact name, the intent text, or the amount. `recipient_key_reference` is, if possible, a random opaque routing reference, not a public permanent identifier of a person.
+The recipient issues a random 32-byte routing reference for each relationship, direction, and recipient key generation. The cleartext header carries this reference. The receiver obtains the bundle hash and key version for HPKE from the local routing record. Names, intent terms, the bundle hash, and the recipient key version stay out of the header.
 
 ### 8.3. Context and AEAD
 
@@ -519,13 +526,13 @@ The AAD is authenticated but not encrypted. If a stable ID is added to it, that 
 
 The standard HPKE key schedule and sequence number control the AES-GCM nonce. Pact does not replace this logic with its own random 96-bit nonce.
 
-A redelivery sends **the same stored capsule bytes**. The application does not restore an old HPKE context with a counter that is reset to zero. If a new capsule is necessary, a fully new context is created.
+At each handoff, Rust checks that the current key and profile still permit release. A permitted redelivery sends **the same stored capsule bytes**. The application does not restore an old HPKE context with a counter that is reset to zero. If a new capsule is necessary, a fully new context is created.
 
 A second encryption of an identical signed response does not create a new approval: the application still verifies the same request ID and state. But storage of the original capsule makes idempotency and error investigation simpler.
 
 ## 9. Pact-Vault-1: local storage encryption
 
-The vault design, the manifest, and the lock procedure are in [ARCHITECTURE.md §10](ARCHITECTURE.md#10-local-storage). This section defines the record encryption.
+The vault design, the manifest, and the lock procedure are in [ARCHITECTURE.md §10](ARCHITECTURE.md#10-local-storage). The [vault record specification](VAULT-AND-ARCHIVE.md#vault-records) defines the candidate CBOR fields and the exact HKDF and AEAD inputs for the record and manifest.
 
 ### 9.1. Record format
 
@@ -558,7 +565,7 @@ The content of the archive and the import rules are in [ARCHITECTURE.md §11.6](
 
 ### 10.1. Recovery key
 
-A separate random 256-bit recovery key protects the archive with AEAD. Do not use the device identity key for this purpose.
+The default export generates a fresh random 256-bit recovery key per archive. The [archive envelope](VAULT-AND-ARCHIVE.md#archive-envelope) specifies XChaCha20-Poly1305, the nonce, the authenticated header and the key modes. The [import rules](VAULT-AND-ARCHIVE.md#complete-import-or-no-change) require one durable transaction for the full import. Do not use the device identity key for this purpose.
 
 ### 10.2. Password export
 
@@ -776,6 +783,7 @@ Comparison of secret values and MACs uses suitable constant-time primitives. Rat
 
 ## 15. Mandatory cross-platform vectors
 
+- Pairing rejects swapped or substituted directional routing references in the signed transcript.
 - Signature on iOS → verification in Rust and on Android.
 - Signature on Android → verification on iOS and in Rust.
 - Pure ML-DSA with the selected context ([§3.4](#34-ml-dsa-role-and-use)), negative cases with a different context/prehash.

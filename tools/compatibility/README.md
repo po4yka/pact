@@ -2,6 +2,18 @@
 
 # Compatibility
 
-This directory will contain the tools that check compatibility: the same vectors on iOS, Android, and the host, and the behavior of a new version against the data of an earlier version (`docs/ARCHITECTURE.md` §17).
+The [Pact-Seal-1 capsule check](../../docs/CAPSULE-FORMAT.md#reproduce-the-reference-capsule) checks the candidate format with the Go standard library and Apple CryptoKit. Run the host check with Go 1.27.4 from the repository root:
 
-It has no tool yet. No profile is frozen, so no version has a compatibility promise (`docs/ARCHITECTURE.md` §18.1).
+```sh
+go test -count=1 -v tools/compatibility/capsule_test.go
+```
+
+The format document gives the reference inputs and the commands for the two-provider exchange.
+
+The [storage probe](storage_probe.py) exercises the [vault and archive format](../../docs/VAULT-AND-ARCHIVE.md) on the host. It needs Python 3.11+, cryptography 46.0.7, libsodium 1.0.22 and SQLite with WAL support. With these tools available, run:
+
+```sh
+python3 tools/compatibility/storage_probe.py -v
+```
+
+If the loader cannot locate libsodium, set `PACT_PROBE_SODIUM` to its full library path. All probe inputs are public test data.

@@ -63,6 +63,28 @@ fn the_entropy_provider_does_not_change_the_buffer() {
 }
 
 #[test]
+fn each_routing_reference_uses_a_new_draw_from_the_provider() {
+    use core::sync::atomic::{AtomicU8, Ordering};
+
+    struct Draws(AtomicU8);
+    impl EntropyProvider for Draws {
+        fn fill(&self, destination: &mut [u8]) -> ProviderResult<()> {
+            let byte = self.0.fetch_add(1, Ordering::Relaxed);
+            destination.copy_from_slice(&[byte; RoutingReference::LEN]);
+            Ok(())
+        }
+    }
+
+    let entropy = Draws(AtomicU8::new(1));
+    let first = new_routing_reference(&entropy).unwrap();
+    let second = new_routing_reference(&entropy).unwrap();
+    assert_eq!(first.as_bytes(), &[1; 32]);
+    assert_eq!(second.as_bytes(), &[2; 32]);
+    assert_eq!(format!("{first:?}"), "RoutingReference(..)");
+    assert_eq!(new_routing_reference(&Unsupported), Err(UNSUPPORTED));
+}
+
+#[test]
 fn the_transport_provider_delivers_nothing() {
     let provider: &dyn TransportProvider = &Unsupported;
     assert_eq!(provider.deliver(b"capsule"), Err(UNSUPPORTED));

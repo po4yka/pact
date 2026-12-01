@@ -20,7 +20,8 @@
 //!   returns, before it uses the bytes (`docs/CRYPTOGRAPHY.md` §5.3).
 
 use pact_types::{
-    Challenge, ErrorCategory, KeyHandle, KeyPurpose, MonotonicTime, OperationToken, UtcTime,
+    Challenge, ErrorCategory, KeyHandle, KeyPurpose, MonotonicTime, OperationToken,
+    RoutingReference, UtcTime,
 };
 
 /// The result of a provider call.
@@ -137,6 +138,19 @@ pub trait EntropyProvider: Send + Sync {
     /// then not random, and the operation stops (`docs/CRYPTOGRAPHY.md`
     /// §3.2).
     fn fill(&self, destination: &mut [u8]) -> ProviderResult<()>;
+}
+
+/// Draws a new public routing reference. The route store must reserve it
+/// uniquely before it publishes the reference in an authenticated exchange.
+///
+/// # Errors
+///
+/// Returns the entropy provider's error. No reference is issued after a
+/// partial or failed fill.
+pub fn new_routing_reference(entropy: &dyn EntropyProvider) -> ProviderResult<RoutingReference> {
+    let mut bytes = [0; RoutingReference::LEN];
+    entropy.fill(&mut bytes)?;
+    Ok(RoutingReference::from_bytes(bytes))
 }
 
 /// Delivery of ciphertext without trust in its content.
