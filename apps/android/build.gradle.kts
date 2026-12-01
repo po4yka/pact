@@ -19,6 +19,12 @@ val buildLogic: IncludedBuild = gradle.includedBuild("build-logic")
 
 tasks.named("check") { dependsOn(buildLogic.task(":convention:check")) }
 
+// detekt (docs/STATIC-ANALYSIS.md §4.5) runs only with `-Ppact.detekt=true`. The root project then
+// has the task that merges the SARIF reports of the modules.
+if (providers.gradleProperty("pact.detekt").map(String::toBoolean).getOrElse(false)) {
+    apply(plugin = "pact.detekt")
+}
+
 if (providers.gradleProperty("pact.ktfmt").map(String::toBoolean).getOrElse(false)) {
     tasks.named("ktfmtCheck") { dependsOn(buildLogic.task(":convention:ktfmtCheck")) }
     tasks.named("ktfmtFormat") { dependsOn(buildLogic.task(":convention:ktfmtFormat")) }

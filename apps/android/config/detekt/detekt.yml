@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: MPL-2.0
+# detekt 2.0.0-alpha.7 configuration (docs/STATIC-ANALYSIS.md §4.5). The build
+# sets `buildUponDefaultConfig = true`, so this file changes only the rules
+# below; each other rule keeps its default. The values are the limits of
+# §8.1. Each value is the largest permitted value.
+
+complexity:
+  LargeClass:
+    active: true
+    allowedLines: 300
+  LongMethod:
+    active: true
+    allowedLines: 50
+  LongParameterList:
+    active: true
+    allowedFunctionParameters: 5
+    allowedConstructorParameters: 6
+    ignoreDefaultParameters: true
+  CognitiveComplexMethod:
+    # Off by default; §8.1 turns it on.
+    active: true
+    allowedComplexity: 15
+  CyclomaticComplexMethod:
+    active: true
+    allowedComplexity: 14
+    ignoreSimpleWhenEntries: true
+  NestedBlockDepth:
+    active: true
+    allowedDepth: 4
+  ComplexCondition:
+    active: true
+    allowedConditions: 3
+
+style:
+  # ktfmt owns the line width (§8.1).
+  MaxLineLength:
+    active: false

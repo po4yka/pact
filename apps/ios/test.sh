@@ -9,6 +9,9 @@
 # PACT_IOS_DESTINATION selects the simulator. The default is an iPhone
 # simulator of the iOS 27 SDK.
 #
+# The application target runs the configuration "Default" of Pact.xctestplan;
+# sanitize.sh runs the sanitizer configurations.
+#
 # Run tools/packaging/build-xcframework.sh first: the package PactCoreFFI
 # needs the XCFramework of the Rust core.
 
@@ -20,6 +23,7 @@ derived_data="$ios/build/DerivedData"
 
 echo "== Pact (application target)"
 xcodebuild test -project "$ios/Pact.xcodeproj" -scheme Pact \
+    -testPlan Pact -only-test-configuration Default \
     -destination "$destination" -derivedDataPath "$derived_data" -quiet
 
 for package in PactCoreFFI PactDesign PactAbout; do

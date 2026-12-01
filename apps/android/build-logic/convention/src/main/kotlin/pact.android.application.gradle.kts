@@ -11,6 +11,8 @@ plugins {
     id("pact.module-rules")
 }
 
+applyPactDetektOnRequest()
+
 extensions.configure<ApplicationExtension> {
     configurePactAndroid(this)
     lint.checkDependencies = true

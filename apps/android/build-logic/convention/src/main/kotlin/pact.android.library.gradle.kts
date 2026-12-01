@@ -9,6 +9,8 @@ plugins {
     id("pact.module-rules")
 }
 
+applyPactDetektOnRequest()
+
 extensions.configure<LibraryExtension> {
     configurePactAndroid(this)
     defaultConfig { minSdk = pactVersion("android-minSdk").toInt() }

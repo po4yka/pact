@@ -27,6 +27,7 @@ path = [
   # know.
   "apps/ios/Pact.xcodeproj/project.pbxproj",
   "apps/ios/Pact.xcodeproj/xcshareddata/xcschemes/*.xcscheme",
+  "apps/ios/*.xctestplan",
   "apps/android/gradle/wrapper/gradle-wrapper.properties",
   "apps/android/gradle/verification-metadata.xml",
   "apps/android/gradle/verification-keyring.keys",

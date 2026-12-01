@@ -225,6 +225,10 @@ The user approved detekt 2.0.0-alpha.7 as an advisory check. Its compatibility t
 - `detekt.yml` sets the size and complexity limits of [§8](#8-size-and-complexity-limits). It turns off `MaxLineLength`, because ktfmt owns the line width.
 - The CI job runs detekt with type resolution. The job is not a required check. Its SARIF report goes to GitHub code scanning.
 - An alpha release can change the configuration format and the rule names. When detekt 2.0 has a stable release, the job becomes blocking ([§10](#10-open-items)).
+- **Implementation.** The plugin `pact.detekt` is a class in `build-logic/convention/src/detekt/kotlin`. `build-logic` adds this source directory and the dependency on `dev.detekt:detekt-gradle-plugin` only when `pact.detekt=true`, so a build without the property does not have the detekt plugin on its classpath. It is a class, not a precompiled script, because `kotlin-dsl` finds precompiled scripts only in the source directories that exist when it is applied. ktfmt checks the directory in each build with `-Ppact.ktfmt=true`.
+- The modules run `detektMain` and `detektTest` with type resolution. The root task `detektReportMerge` merges the SARIF reports into `build/reports/detekt/detekt.sarif`, with paths relative to the root of the repository. The generated UniFFI file is excluded.
+- detekt 2.0.0-alpha.7 does not declare the dependency of `detekt<Variant>` on `ksp<Variant>Kotlin`, although the classpath contains the classes that KSP generates. Gradle rejects this implicit dependency, so the plugin adds it.
+- On 1 December 2026, detekt gave 31 advisory findings on the skeleton. 25 are `FunctionNaming` on `@Composable` functions, whose names start with an upper-case letter by the Compose convention ([§10](#10-open-items)).
 
 ### 4.6. Module rules
 
@@ -279,12 +283,14 @@ The user selected SwiftLint 0.65.1. It adds rules that `swift format` and the co
   - no `fatalError(` in non-test code, except in the composition root with a reason.
 - **Built-in rules:** `fatal_error_message`, `discouraged_optional_boolean`, `weak_delegate`, `unowned_variable_capture`, and the size and complexity rules of [§8](#8-size-and-complexity-limits): `type_body_length`, `function_body_length`, `closure_body_length`, `function_parameter_count`, `cyclomatic_complexity`, `nesting`, `large_tuple`. `file_length` and `line_length` are not in the list ([§8.1](#81-limits)).
 - **Analyzer rules:** the `analyzer_rules` key lists `unused_import` and `unused_declaration`. `swiftlint analyze` runs them in CI with the compiler log of the CI build.
+- **`apps/ios/analyze.sh`** does a clean `build-for-testing` of the scheme `Pact` in the test plan configuration `Default` on a simulator, then runs `swiftlint analyze --strict` with that log through the SwiftLint command plugin. A generic simulator destination also builds x86_64, and the XCFramework has only the arm64 simulator slice, so the script uses a concrete simulator. On 1 December 2026, the command plugin ran the analyzer on 18 files, and an unused import in a probe file made it fail. The log does not contain the tests of the Swift packages and the package manifests, so the analyzer does not check them.
 - **Swift 6.4 support.** SwiftLint 0.65.1 was released on 2026-08-21, before Xcode 27. Its parser is SwiftSyntax. It parses the Swift 6.4 sources of the application skeleton, and each custom rule reports a probe file. If a later Swift 6.4 source does not parse correctly, the job is advisory until a SwiftLint release supports Swift 6.4 ([§10](#10-open-items)).
 - **Custom rules and line feeds.** SwiftLint compiles a custom regular expression with "dot matches line separators". A rule that checks one line excludes the line feed explicitly, for example with `[^\n]*` in place of `.*`.
 
 ### 5.5. Sanitizers
 
 - A test plan configuration runs the unit tests with Address Sanitizer. A second configuration runs them with Thread Sanitizer.
+- `apps/ios/Pact.xctestplan` is the test plan of the scheme `Pact`. It has three configurations: `Default`, `Address Sanitizer`, and `Thread Sanitizer`. `apps/ios/test.sh` runs `Default`. `apps/ios/sanitize.sh address|thread` runs one sanitizer configuration for the application target. A Swift package has no test plan, so the script runs the tests of each package with `-enableAddressSanitizer YES` or `-enableThreadSanitizer YES`. On 1 December 2026, both sanitizer runs passed on the simulator.
 - The Rust static library is not instrumented. The sanitizers check the Swift code and the calls into the generated bindings. Miri checks the Rust code without FFI ([§3.6](#36-dynamic-analysis-in-ci)).
 - The Clang static analyzer (`xcodebuild analyze`) is not used. It checks C and Objective-C code, and Pact has no such code in the application.
 
@@ -447,7 +453,7 @@ A protocol state machine or a generated table can need an exception. Protocol te
 | Kotlin return value checker | Turn on `-Xreturn-value-checker=check` when it is stable (announced for Kotlin 2.5) |
 | ktfmt plugin and Gradle deprecations | Apply the ktfmt plugin in each build when a release no longer calls a deprecated Gradle API ([§4.4](#44-ktfmt)) |
 | Miri and the cryptographic crates | Whether Miri runs the selected cryptographic crates (SIMD intrinsics, CPU feature detection) in an acceptable time; tests that Miri cannot run use `#[cfg_attr(miri, ignore)]` with a reason |
-| SwiftLint analyze | That the SwiftLint command plugin runs `swiftlint analyze` with a compiler log of the Xcode project; if not, CI uses the SwiftLint 0.65.1 release binary with a checked SHA-256 |
+| SwiftLint analyze of the package tests | The command plugin runs `swiftlint analyze` with the compiler log of the Xcode project ([§5.4](#54-swiftlint)). The tests of the Swift packages are not in that log. Add them to the analysis with the logs of the package test builds, or accept the gap |
 | CodeQL for Swift | Add Swift when CodeQL supports Swift 6.4 |
 | `cargo vet` exemptions | Replace the exemptions of the initial 86 crates with audits, first for the crates in the dependency graph of `pact-ffi` ([§3.5](#35-supply-chain)) |
 | RUSTSEC-2026-0374 | The exception for `basic-toml` ends on 28 February 2027. Check whether a UniFFI release no longer depends on `basic-toml` ([§3.5](#35-supply-chain)) |
@@ -455,6 +461,7 @@ A protocol state machine or a generated table can need an exception. Protocol te
 | Android security lints | Add `com.android.security.lint:lint` if its maintenance continues |
 | Custom Android Lint checks | A `:lint` module for Pact rules, for example no `android.util.Log` in release code |
 | Rust stack frame limit | The group and the configuration key of `large_unopt_stack_frames` after the rename in Rust 1.100, and its limit. A frame of about 512000 bytes uses almost all of the 512 KiB stack of a secondary thread on iOS. Select the limit from the stack use of the selected ML-DSA and ML-KEM crates on the thread that calls Rust |
+| detekt and Compose names | `FunctionNaming` reports each `@Composable` function. Decide whether `detekt.yml` sets `ignoreAnnotated: ['Composable']` for this rule ([§4.5](#45-detekt-advisory)) |
 | detekt suppression ID | The form of the rule ID in `@Suppress` that detekt 2.0 accepts |
 | Size limits on real code | Check the limits of [§8](#8-size-and-complexity-limits) on the first crates, features, and screens: a large `match`, the count of `self` by `too_many_arguments`, and Compose and SwiftUI views. A change of a limit is a change of this document |
 | Kotlin size limits without detekt | If detekt 2.0 stays alpha, move the function and class limits to the custom Android Lint checks |
