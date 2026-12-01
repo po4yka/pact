@@ -84,13 +84,13 @@ The last two documents are Internet-Drafts. An API in an OS or a number in a reg
 
 A successor of RFC 9180, `draft-ietf-hpke-hpke-06`, is in the RFC Editor queue. It obsoletes RFC 9180 when it is published. It does not specify the Auth and AuthPSK modes. The Base mode, which Pact uses, stays. [HPKE successor][s-hpke-bis].
 
-The two drafts do not agree fully. For the KEM identifier `0x647a`, the X-Wing draft and `draft-ietf-hpke-pq-05` define a different HPKE `DeriveKeyPair` function, and the PQ HPKE draft names the KEM `MLKEM768-X25519`. Encapsulation, decapsulation, and the sizes agree. Thus the rule "exact conformance to the selected draft" needs one governing document for key derivation and for the test vectors. The governing document is `draft-ietf-hpke-pq`, in its latest revision, 05. It governs `DeriveKeyPair` and the test vectors of KEM `0x647a`. The libraries and CryptoKit also cite earlier revisions: X-Wing revision 06 and PQ HPKE revision 04. A comparison of the published test vectors shows no change of the X-Wing KEM between revisions 06 and 11. An interoperability test against CryptoKit is a release condition ([ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production)). The details are in the [technology review](research/2026-11-30-technology-review.md#1-cryptographic-standards-and-drafts).
+The two drafts do not agree fully. For the KEM identifier `0x647a`, the X-Wing draft and `draft-ietf-hpke-pq-05` define a different HPKE `DeriveKeyPair` function, and the PQ HPKE draft names the KEM `MLKEM768-X25519`. Encapsulation, decapsulation, and the sizes agree. Thus the rule "exact conformance to the selected draft" needs one governing document for key derivation and for the test vectors. The governing document is `draft-ietf-hpke-pq`, revision 05. It governs `DeriveKeyPair` and the test vectors of KEM `0x647a`. The libraries and CryptoKit also cite earlier revisions: X-Wing revision 06 and PQ HPKE revision 04. A comparison of the published test vectors shows no change of the X-Wing KEM between revisions 06 and 11. An interoperability test against CryptoKit is a release condition ([ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production)). The details are in the [technology review](research/2026-11-30-technology-review.md#1-cryptographic-standards-and-drafts).
 
 ### 3.2. Algorithm table
 
 | Purpose | Candidate | Rule |
 | --- | --- | --- |
-| Capsule secret exchange | X-Wing: ML-KEM-768 + X25519 | Exact conformance to `draft-ietf-hpke-pq-05` ([§3.1](#31-status-and-versioning)) |
+| Capsule secret exchange | X-Wing: ML-KEM-768 + X25519 | X-Wing per `draft-connolly-cfrg-xwing-kem-11`; `DeriveKeyPair` and the test vectors of `0x647a` per `draft-ietf-hpke-pq-05` ([§3.1](#31-status-and-versioning)) |
 | Internal X-Wing combiner | SHA3-256 | The exact inputs and label from X-Wing |
 | Capsule key derivation | HPKE HKDF-SHA-256 | The standard HPKE key schedule |
 | Capsule content | AES-256-GCM | Full 128-bit tag; HPKE controls the nonce |
@@ -166,7 +166,7 @@ The permitted profile is defined by the compatibility of the application version
 
 The algorithms, versions, and purpose are part of the signed data and of the encryption context. A profile change needs a separate trust transition. Emergency disabling of a vulnerable profile is permitted. A silent weakening is not.
 
-Pact withdraws a vulnerable profile only through an application update. No central signing key exists for this purpose. When a contact runs an older version, the trust head shows the version difference, and the weaker profile is refused ([ARCHITECTURE.md §11.4](ARCHITECTURE.md#114-limit-of-offline-revocation)).
+Pact withdraws a vulnerable profile only through an application update. No central signing key exists for this purpose. An updated device rejects each object in the withdrawn profile, also from a contact that runs an older version. A device on an older version learns about the withdrawal only from its own update.
 
 ### 3.7. Why not add all algorithms at once
 
@@ -240,7 +240,7 @@ A rotation creates new keys and a new bundle. It does not change the material un
 
 Deletion of a local record or an encrypted blob does not prove the destruction of all earlier copies. For this reason, a compromise needs a key revocation in the protocol. Senders MUST stop encryption to a revoked recipient key.
 
-For completed operations, Pact keeps the full terms for 90 days. After that, it keeps a minimal journal with the type, the parties, the time, and the decision. The user can delete the history earlier ([ARCHITECTURE.md §16.4](ARCHITECTURE.md#164-history-and-transferability-of-proofs)). Deletion of the own copy does not delete the copies of the other party.
+For completed operations, Pact keeps the full terms for 90 days. After that, it keeps a minimal journal with the type, the parties, the time, and the decision. The user can delete the history before the 90 days end ([ARCHITECTURE.md §16.4](ARCHITECTURE.md#164-history-and-transferability-of-proofs)). Deletion of the own copy does not delete the copies of the other party.
 
 ### 4.5. Proof of possession by key purpose
 
@@ -277,7 +277,7 @@ In version 1, the preferred behavior is to reject all unknown fields in critical
 
 `C(x)` in this document and in [ARCHITECTURE.md](ARCHITECTURE.md) is this permitted deterministic serialization of `x`.
 
-No Rust CBOR crate in the review enforces the limits and also validates the deterministic encoding during the decode ([technology review](research/2026-11-30-technology-review.md#4-rust-core-libraries-and-tooling)). For this reason, Pact uses no third-party CBOR crate. `pact-codec` has its own strict encoder and decoder for the subset that Pact uses: unsigned and negative integers, byte strings, text strings, arrays, and maps with integer keys. The decoder enforces the limits before it allocates, and it checks the canonical encoding. Fuzz tests and property tests cover the codec.
+No Rust CBOR crate in the review enforces the limits and also validates the deterministic encoding during the decode ([technology review](research/2026-11-30-technology-review.md#4-rust-core-libraries-and-tooling)). For this reason, Pact uses no third-party CBOR crate. `pact-codec` has its own strict encoder and decoder for the subset that Pact uses. The candidate subset is unsigned and negative integers, byte strings, text strings, arrays, and maps with integer keys; the protocol freeze fixes it. The decoder enforces the limits before it allocates, and it checks the canonical encoding. Fuzz tests and property tests cover the codec.
 
 ### 5.2. Text and money
 
@@ -550,7 +550,7 @@ This format binds a ciphertext to its location and purpose. It does not make an 
 
 A 192-bit nonce is convenient for independent random records and decreases the risk of an accidental collision in comparison with a short nonce. The primitive does not permit intentional nonce reuse with one key. It does not correct a bad RNG, and it does not make the database current. [XChaCha20-Poly1305 documentation][s-xchacha].
 
-On Android, a hardware AES key can protect the DEK at rest. On iOS, the DEK can be stored as a system-protected Keychain item with the selected ACL. This is not equivalent to a universal public API for an arbitrary non-exportable AES key in the Secure Enclave.
+On Android, a hardware AES key protects the DEK at rest, and this key needs user authentication for each use. On iOS, the DEK is a system-protected Keychain item with the `userPresence` access control. Each open of the DEK needs the presence of the user ([ARCHITECTURE.md §10.2](ARCHITECTURE.md#102-vault-design)). This is not equivalent to a universal public API for an arbitrary non-exportable AES key in the Secure Enclave.
 
 ## 10. Archive encryption and password export
 
@@ -800,7 +800,7 @@ The other verification levels (protocol attacks, fault injection, device tests, 
 
 ## 16. Open cryptographic decisions
 
-The full list of decisions to finalize before production is in [ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production). The rows that concern this document are: the HPKE/X-Wing wire profile, the portable backend, hardware X-Wing, pure ML-DSA, the hybrid signature, management keys, two auth-per-use operations, pairing key confirmation, history, updates of a vulnerable profile, capsule representations, the trust head, self-revocation, the voice code mode, and the CBOR codec.
+The full list of decisions to finalize before production is in [ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production). The rows that concern this document are: the HPKE/X-Wing wire profile, the portable backend, hardware X-Wing, pure ML-DSA, the hybrid signature, management keys, two auth-per-use operations, pairing key confirmation, history, updates of a vulnerable profile, capsule representations, the trust head, self-revocation, the voice code mode, the CBOR codec, the external review, and zeroization.
 
 The project owner decided these questions on 1 December 2026. The register records each decision and the work that stays open. Some decisions still need a device test, for example the ML-DSA context. A construction that this document calls a candidate stays a candidate until Stage A freezes the profile. Before Stage A is complete ([ARCHITECTURE.md §18.1](ARCHITECTURE.md#181-stage-a-freeze-the-protocol)), experimental implementations MUST NOT exchange production approvals or promise long-term compatibility.
 

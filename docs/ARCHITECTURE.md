@@ -960,8 +960,8 @@ A carrier can hide a revocation. Several independent carriers and trust heads th
 | --- | --- |
 | Get back names, settings, and history | Decrypt the user archive |
 | Create a working new device | Generate new local keys |
-| Keep the link to the earlier person | Do the recovery process that was defined in advance |
-| Persuade a contact to accept new keys | Verify the recovery event or pair again |
+| Keep the link to the earlier person | Do the recovery process that was defined in advance (not in the first version) |
+| Persuade a contact to accept new keys | Pair again; a recovery event comes in a later version |
 
 A decrypted archive alone does not give the right to issue approvals from the earlier device.
 
@@ -1196,7 +1196,8 @@ The approval key uses suitable restrictions:
 - `setUserAuthenticationParameters(0, ...)` for auth-per-use, with a biometric or the device credential;
 - `BiometricPrompt.CryptoObject` with the specific permitted operation;
 - `setUnlockedDeviceRequired(true)` as an additional condition;
-- an explicitly selected behavior on lock removal. A biometric change does not destroy the keys.
+- an explicitly selected behavior on lock removal;
+- `setInvalidatedByBiometricEnrollment(false)`, so that a biometric change does not destroy the keys. A device test confirms this behavior.
 
 The approval keys and the management keys both use these restrictions. Each use needs the presence of the user.
 
@@ -1316,7 +1317,7 @@ cancel(operation_id) -> CancellationResult
 lock_session(reason) -> LockResult
 apply_trust_event(bytes) -> TrustTransition
 export_archive(options) -> ExportResult
-begin_recovery(proposal) -> RecoverySession
+begin_recovery(proposal) -> RecoverySession    # later version (§11.7)
 ```
 
 The order of calls for an incoming request is the same on iOS and Android: `inspect_capsule`, then `prepare_approval`, then the native review screen, then `approve`. `prepare_approval` returns the immutable terms and the permitted decisions before the user selects a decision. `approve` receives the selected decision. Rust checks that the request permits this decision, puts it into the immutable response, and only then starts the key operations.
@@ -1450,7 +1451,7 @@ A widget or a system shortcut can open a card or start the preparation of a requ
 
 A third party that has the message and the key can verify an ordinary digital signature. Pact with such approvals does not have deniability by default. A participant can store or forward a signed consent.
 
-The product MUST explain this property in advance: the UI explains that signed approvals are transferable. The history keeps the full terms of an approval for 90 days. After that, Pact keeps a minimal journal with the type, the parties, the time, and the decision. The user can delete earlier history. The history is not sent automatically to analytics, a cloud summary, or a third-party AI system.
+The product MUST explain this property in advance: the UI explains that signed approvals are transferable. The history keeps the full terms of an approval for 90 days. After that, Pact keeps a minimal journal with the type, the parties, the time, and the decision. The user can delete the history before the 90 days end. The history is not sent automatically to analytics, a cloud summary, or a third-party AI system.
 
 Cryptographic verifiability is not the legal qualification of an electronic signature or a legally established identity.
 
@@ -1603,7 +1604,7 @@ An internal review of this document does not replace this work. No software prot
 
 ## 18. Implementation sequence
 
-The order is as follows. First, a non-production device spike (the work of Stage B, [§18.2](#182-stage-b-one-vertical-scenario)) runs on two devices. It settles the decisions that need real APIs. Then Stage A freezes the protocol. The spike exchanges no production approvals.
+The order is as follows. The comparison of the portable backends ([CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria)) runs first, because the device spike needs a portable backend. Then a non-production device spike (the work of Stage B, [§18.2](#182-stage-b-one-vertical-scenario)) runs on two devices. It settles the decisions that need real APIs. Then Stage A freezes the protocol. The spike exchanges no production approvals.
 
 ### 18.1. Stage A: freeze the protocol
 
@@ -1614,7 +1615,9 @@ Result of the stage:
 - frozen versions of the crypto profiles;
 - positive and negative vectors;
 - the model of trust and transitions;
-- a threat analysis and the independent cryptographic analysis of the frozen profile ([§17.7](#177-external-review)).
+- a threat analysis.
+
+The independent cryptographic analysis of the frozen profile follows this stage ([§17.7](#177-external-review)).
 
 Before this stage is complete, experimental implementations MUST NOT exchange production approvals or promise long-term compatibility.
 
@@ -1640,12 +1643,12 @@ The quorum of family actions, guardian recovery, sessions with FS/PCS, remote SA
 
 ## 19. Decisions to finalize before production
 
-The project owner decided the questions below on 1 December 2026. The section that a row names states the rule. This register records the decision in short form and the work that stays open. A row whose decision needs a device test says so.
+The project owner decided the questions below on 1 December 2026. The section that a row names states the rule, except the rows "Zeroization" and "Panic hook", which only this register records until their implementation updates the specification. This register records the decision in short form and the work that stays open. A row whose decision needs a device test says so.
 
 | Question | Decision (2026-12-01) | What stays open |
 | --- | --- | --- |
 | Stage order | A non-production Stage B spike on two devices runs first and settles the decisions that need real APIs; then Stage A freezes the protocol; the spike exchanges no production approvals ([§18](#18-implementation-sequence)) | The results of the spike |
-| HPKE/X-Wing wire profile | `draft-ietf-hpke-pq` (latest revision 05) governs `DeriveKeyPair` and the test vectors of KEM `0x647a` ([CRYPTOGRAPHY.md §3.1](CRYPTOGRAPHY.md#31-status-and-versioning)) | Identifiers and encodings in the frozen profile; an interop test against CryptoKit, which cites X-Wing revision 06, is a release condition |
+| HPKE/X-Wing wire profile | `draft-ietf-hpke-pq` revision 05 governs `DeriveKeyPair` and the test vectors of KEM `0x647a` ([CRYPTOGRAPHY.md §3.1](CRYPTOGRAPHY.md#31-status-and-versioning)) | Identifiers and encodings in the frozen profile; an interop test against CryptoKit, which cites X-Wing revision 06, is a release condition |
 | Portable backend | A comparison spike of RustCrypto, libcrux, and aws-lc-rs against the criteria of [CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria), on the iOS and Android targets with the official vectors, comes first; no library enters release code before it ([CRYPTOGRAPHY.md §14.2](CRYPTOGRAPHY.md#142-candidates)) | The selection by the owner after the spike; crates, versions, features, and audit |
 | Hardware X-Wing | The X-Wing decryption key is a portable software key; Keychain or Keystore protects its seed at rest; the key is in process memory during use; the UI does not claim a hardware key ([CRYPTOGRAPHY.md §4.3](CRYPTOGRAPHY.md#43-hardware-and-software-parts)) | The lifecycle of the seed and of the key in memory |
 | Pure ML-DSA | The fixed non-empty context `Pact-Sign-1` if CryptoKit, Android Keystore, and the Rust backend all accept a context; otherwise the empty context ([CRYPTOGRAPHY.md §3.4](CRYPTOGRAPHY.md#34-ml-dsa-role-and-use)) | The device spike decides the context; the message bytes and the behavior of each API need vectors |
@@ -1659,8 +1662,8 @@ The project owner decided the questions below on 1 December 2026. The section th
 | Attestation | On Android, a separate attested key during pairing, with a challenge from the nonce of the contact; it shows the device state at pairing and does not attest the long-term keys again ([§14.5](#145-verification-of-hardware-attestation)) | Trust roots, rotation, revocation, the offline rule for certificates that are no longer valid, and privacy |
 | Protected Confirmation | Optional on the devices that support it; the result shows the extra proof; no policy requires it ([§14.4](#144-protected-confirmation)) | Supported keys, registration of the confirmation key in the bundle, its attestation challenge, the proof schema, and strict prompt verification; device tests |
 | Remote SAS | Not in the first version; a later version gets a remote pairing based on CPace, after CPace is an RFC ([§6.3](#63-short-codes)) | The separate specification and its analysis |
-| History | Full terms for 90 days, then a minimal journal (type, parties, time, decision); the user can delete earlier; the UI explains that signed approvals are transferable ([§16.4](#164-history-and-transferability-of-proofs)) | The text of the explanation in the UI |
-| Updates | A vulnerable profile is withdrawn only by an app update; a contact on an old version sees the version difference in the trust head and refuses the weaker profile; no central signing key ([CRYPTOGRAPHY.md §3.6](CRYPTOGRAPHY.md#36-cryptographic-agility)) | The encoding of the version in the trust head (see the row "Trust head") |
+| History | Full terms for 90 days, then a minimal journal (type, parties, time, decision); the user can delete the history before the 90 days end; the UI explains that signed approvals are transferable ([§16.4](#164-history-and-transferability-of-proofs)) | The text of the explanation in the UI |
+| Updates | A vulnerable profile is withdrawn only by an app update; an updated device rejects each object in the withdrawn profile; no central signing key ([CRYPTOGRAPHY.md §3.6](CRYPTOGRAPHY.md#36-cryptographic-agility)) | How an older device learns that an update is necessary; the trust head carries no application version |
 | Local channel | Bluetooth LE GATT with a large MTU; a QR code starts the session with the two applications in the foreground; the iOS device is the central ([§8.4](#84-local-channel)) | The GATT layout, the MTU values, the background behavior, and the session binding need device tests |
 | Capsule representations | Multipart UR with fountain-coded frames for QR images and animated QR codes; base64url with a short header for text ([§8.3](#83-capsule-representations)) | The header format, the limits, and the registration of the file type and the URL scheme |
 | Deferred freshness | At most 24 hours on the wall clock, with the delay shown; only `contact_check` and `claim_confirmation` permit it ([§9.3](#93-time-and-freshness)) | The clock checks |
