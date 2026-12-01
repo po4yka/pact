@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MPL-2.0
+# Configuration of actionlint 1.7.12 (docs/STATIC-ANALYSIS.md §6.3).
+self-hosted-runner:
+  labels:
+    # A GitHub-hosted image with Xcode 27.2 (actions/runner-images,
+    # images/macos/xcode-27-arm64-Readme.md). actionlint 1.7.12 is older than
+    # this label and reports it as unknown. Remove this entry when the pinned
+    # actionlint knows the label.
+    - xcode-27

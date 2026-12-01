@@ -6,9 +6,10 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 plugins {
     id("com.android.library")
     id("pact.ktfmt")
-    id("pact.detekt")
     id("pact.module-rules")
 }
+
+applyPactDetektOnRequest()
 
 extensions.configure<LibraryExtension> {
     configurePactAndroid(this)

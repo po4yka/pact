@@ -1,0 +1,88 @@
+# SPDX-License-Identifier: MPL-2.0
+# The scheduled jobs of docs/STATIC-ANALYSIS.md §7.2: fuzz (long fuzzing,
+# §3.6) and links-external (the external links of the Markdown documents,
+# §6.2). They are not blocking.
+#
+# Rules (STATIC-ANALYSIS §1, §6.3): each action is pinned by its full commit
+# SHA with the version in a comment; each tool has an exact version; the
+# workflow has no permissions by default. A tool update is a dependency
+# change (AGENTS.md, Conventions).
+
+name: scheduled
+
+on:
+  schedule:
+    - cron: "41 3 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # A new push cancels the older run of a pull request only; runs on main,
+  # scheduled runs, and manual runs finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # The nightly toolchain of cargo-fuzz (STATIC-ANALYSIS §3.6).
+  PACT_NIGHTLY: nightly-2026-11-28
+
+jobs:
+  fuzz:
+    name: fuzz
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # No parser exists yet, so fuzz/ does not exist and tools/fuzz.sh exits
+      # 0 with a notice.
+      - name: Install the pinned nightly and cargo-fuzz
+        if: hashFiles('fuzz/Cargo.toml') != ''
+        run: |
+          set -euo pipefail
+          rustup toolchain install "${PACT_NIGHTLY}" --profile minimal
+          cargo "+${PACT_NIGHTLY}" install --locked cargo-fuzz --version 0.13.2
+
+      - name: Long run of each fuzz target
+        env:
+          PACT_FUZZ_TOOLCHAIN: ${{ env.PACT_NIGHTLY }}
+        run: tools/fuzz.sh 600
+
+  links-external:
+    name: links-external
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install lychee 0.24.2
+        run: |
+          set -euo pipefail
+          bin="${RUNNER_TEMP}/bin"
+          work="${RUNNER_TEMP}/download"
+          mkdir -p "${bin}" "${work}"
+          archive="${work}/lychee.tar.gz"
+          curl --fail --silent --show-error --location --proto '=https' --output "${archive}" \
+            https://github.com/lycheeverse/lychee/releases/download/lychee-v0.24.2/lychee-x86_64-unknown-linux-gnu.tar.gz
+          echo "1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a  ${archive}" \
+            | sha256sum --check --strict -
+          tar --extract --gzip --file "${archive}" --directory "${work}" \
+            lychee-x86_64-unknown-linux-gnu/lychee
+          install -m 0755 "${work}/lychee-x86_64-unknown-linux-gnu/lychee" "${bin}/lychee"
+          echo "${bin}" >> "${GITHUB_PATH}"
+
+      - name: External links (lychee)
+        run: git ls-files -z -- '*.md' | xargs -0 lychee --no-progress --

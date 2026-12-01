@@ -9,3 +9,4 @@ Build and verification tools of the repository (`docs/ARCHITECTURE.md` §4.5).
 | `packaging/` | Generation of the UniFFI bindings and packaging of the Rust core for the two applications |
 | `compatibility/` | Checks of the compatibility between versions and between platforms |
 | `check_size.py` | The file length check of `docs/STATIC-ANALYSIS.md` §8.2 for Rust, Kotlin, and Swift. `test_check_size.py` has its unit tests |
+| `check_release_features.py` | The release feature check of `docs/STATIC-ANALYSIS.md` §3.5: no `test-` feature in the dependency graph of `pact-ffi`. `test_check_release_features.py` has its unit tests |

@@ -1,18 +1,14 @@
 # SPDX-License-Identifier: MPL-2.0
-# The Android jobs of docs/STATIC-ANALYSIS.md §7.2:
+# The Android jobs of docs/STATIC-ANALYSIS.md §7.2: android-lint and
+# android-test (blocking), and android-detekt (advisory).
 #
-# - `android-lint` (blocking): ktfmt, Android Lint with the Compose checks, the
-#   Kotlin compiler with warnings as errors, and the module rules (§4.2 to
-#   §4.4, §4.6).
-# - `android-detekt` (advisory): detekt 2.0.0-alpha.7 with the Kotlin size and
-#   complexity limits of §8.1 (§4.5). It is not a required check, and its
-#   findings do not fail the job. Its SARIF report is a job artifact; the
-#   upload to code scanning is not added yet.
-#
-# The commands are those of AGENTS.md, "Android application". Rules (§1,
-# §6.3): each action is pinned by its full commit SHA with the version in a
-# comment; the workflow has no permissions by default. Gradle dependency
-# verification checks each artifact. setup-gradle also validates the wrapper.
+# Rules (STATIC-ANALYSIS §1, §6.3): each action is pinned by its full commit
+# SHA with the version in a comment; the workflow has no permissions by
+# default. Gradle runs with --warning-mode=fail, except the ktfmt step, whose
+# plugin calls a deprecated Gradle API (§4.4), and the detekt job (§4.5).
+# Gradle dependency verification is strict, so a resolved artifact without a
+# checksum fails the build. A tool update is a dependency change (AGENTS.md,
+# Conventions).
 
 name: android
 
@@ -25,91 +21,166 @@ permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # A new push cancels the older run of a pull request only; runs on main,
+  # scheduled runs, and manual runs finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    working-directory: apps/android
 
 jobs:
   android-lint:
     name: android-lint
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     permissions:
       contents: read
-    defaults:
-      run:
-        working-directory: apps/android
+      security-events: write # Upload of the Android Lint SARIF report (§4.3)
     steps:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      # The runner image has JDK 21, the platform android-37.1, and NDK
-      # 30.0.16248370 (docs/PLATFORM-STACK.md §3.2).
-      - name: Select JDK 21
-        run: echo "JAVA_HOME=${JAVA_HOME_21_X64}" >> "${GITHUB_ENV}"
-
-      # Lint of the release variant packages the Rust libraries, so the job
-      # needs the pinned Rust toolchain and cargo-ndk 4.1.2.
-      - name: Install the pinned Rust toolchain and cargo-ndk
-        run: |
-          rustup toolchain install
-          cargo install --locked cargo-ndk --version 4.1.2
+      - name: Install JDK 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
           # The open-source (MIT) cache provider. The default provider uses a
-          # proprietary library (docs/STATIC-ANALYSIS.md §6.4 rejects a tool
-          # with a license that is not open source).
+          # library that is not open source (STATIC-ANALYSIS §6.3).
           cache-provider: basic
+
+      - name: Install the Android platform and the NDK
+        run: >-
+          "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --install
+          "platforms;android-37.1" "ndk;30.0.16248370"
+
+      - name: Install the Rust toolchain and cargo-ndk
+        run: |
+          set -euo pipefail
+          rustup toolchain install
+          cargo install --locked cargo-ndk --version 4.1.2
 
       - name: Format (ktfmt)
         run: ./gradlew -Ppact.ktfmt=true ktfmtCheck
 
-      # Lint of the release variant compiles the release sources. The debug
-      # sources and the unit-test sources are compiled separately, so the
-      # compiler checks each source set with warnings as errors.
-      - name: Android Lint, the Kotlin compiler, and the module rules
-        run: >-
-          ./gradlew --warning-mode=fail
-          :app:lintRelease compileDebugKotlin compileDebugUnitTestKotlin checkModuleRules
+      # assembleDebug compiles each module with allWarningsAsErrors and builds
+      # the Rust libraries; lintRelease analyzes each module from :app (§4.3).
+      - name: Build, Android Lint, and module rules
+        run: ./gradlew --warning-mode=fail assembleDebug :app:lintRelease checkModuleRules
 
-  android-detekt:
-    name: android-detekt
+      # A pull request from a fork has a read-only token, and the upload fails.
+      # The upload does not decide the result of the job.
+      - name: Upload the Android Lint report to code scanning
+        if: ${{ !cancelled() && hashFiles('apps/android/app/build/reports/lint-results-release.sarif') != '' }}
+        continue-on-error: true
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: apps/android/app/build/reports/lint-results-release.sarif
+          category: android-lint
+
+  android-test:
+    name: android-test
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     permissions:
       contents: read
-    defaults:
-      run:
-        working-directory: apps/android
     steps:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - name: Select JDK 21
-        run: echo "JAVA_HOME=${JAVA_HOME_21_X64}" >> "${GITHUB_ENV}"
+      - name: Install JDK 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
           # The open-source (MIT) cache provider. The default provider uses a
-          # proprietary library (docs/STATIC-ANALYSIS.md §6.4 rejects a tool
-          # with a license that is not open source).
+          # library that is not open source (STATIC-ANALYSIS §6.3).
           cache-provider: basic
 
-      # `ignoreFailures` keeps a finding from failing the task (§4.5). A
-      # configuration or build error still fails the job.
-      - name: detekt with type resolution
-        run: ./gradlew -Ppact.detekt=true --warning-mode=fail detektMain detektTest
+      - name: Install the Android platform and the NDK
+        run: >-
+          "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --install
+          "platforms;android-37.1" "ndk;30.0.16248370"
 
-      - name: Keep the SARIF reports
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - name: Install the Rust toolchain and cargo-ndk
+        id: tools
+        run: |
+          set -euo pipefail
+          rustup toolchain install
+          cargo install --locked cargo-ndk --version 4.1.2
+
+      # The unit tests and the Roborazzi screenshot tests run on the JVM with
+      # Robolectric. Each test step runs also when an earlier test step
+      # failed, so one run reports each result.
+      - name: Unit tests
+        run: ./gradlew --warning-mode=fail testDebugUnitTest
+
+      - name: Screenshot tests
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: ./gradlew --warning-mode=fail verifyRoborazziDebug
+
+      # R8 shrinks the release build; the 16 KB page alignment check runs
+      # after the APK is packaged.
+      - name: Release build
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: ./gradlew --warning-mode=fail assembleRelease
+
+      - name: Tests of the build logic
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: ./gradlew -p build-logic --warning-mode=fail test
+
+  android-detekt:
+    name: android-detekt
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    # Advisory: detekt 2.0.0-alpha.7 is a pre-release (§1 rule 6, §4.5). The
+    # job is not a required check, and its findings do not fail it.
+    continue-on-error: true
+    permissions:
+      contents: read
+      security-events: write # Upload of the detekt SARIF report (§4.5)
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          name: detekt-sarif
-          path: apps/android/**/build/reports/detekt/*.sarif
-          if-no-files-found: warn
-          retention-days: 14
+          persist-credentials: false
+
+      - name: Install JDK 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          # The open-source (MIT) cache provider. The default provider uses a
+          # library that is not open source (STATIC-ANALYSIS §6.3).
+          cache-provider: basic
+
+      - name: Install the Android platform
+        run: '"${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.1"'
+
+      - name: detekt with type resolution
+        run: ./gradlew -Ppact.detekt=true detektMain detektTest
+
+      - name: Upload the detekt report to code scanning
+        if: ${{ !cancelled() && hashFiles('apps/android/build/reports/detekt/detekt.sarif') != '' }}
+        continue-on-error: true
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: apps/android/build/reports/detekt/detekt.sarif
+          category: detekt

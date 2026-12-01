@@ -24,6 +24,16 @@ internal fun Project.pactVersion(alias: String): String =
         .orElseThrow { error("No version '$alias' in the catalog") }
         .requiredVersion
 
+/**
+ * Applies the advisory detekt check (docs/STATIC-ANALYSIS.md §4.5) when the Gradle property
+ * `pact.detekt=true` is set. The plugin `pact.detekt` exists only in such a build.
+ */
+internal fun Project.applyPactDetektOnRequest() {
+    if (providers.gradleProperty("pact.detekt").map(String::toBoolean).getOrElse(false)) {
+        pluginManager.apply("pact.detekt")
+    }
+}
+
 internal fun Project.pactLibrary(alias: String): Provider<MinimalExternalModuleDependency> =
     libs.findLibrary(alias).orElseThrow { error("No library '$alias' in the catalog") }
 

@@ -43,11 +43,12 @@ MARKER_LINES: int = 10
 # when a file in them is tracked or named on the command line. Only the
 # directories before the first `src` directory are compared, so a source
 # package or module with one of these names is checked.
-BUILD_DIRS: frozenset[str] = frozenset({"build", "target", ".build", "DerivedData"})
+BUILD_DIRS: frozenset[str] = frozenset(
+    {"build", "target", ".build", ".gradle", "DerivedData"}
+)
 
 # Generated UniFFI bindings (§8.2): the Kotlin bindings in `:core:ffi` and the
-# generated Swift target of `PactCoreFFI`. `tools/packaging/generate-bindings.sh`
-# writes these files.
+# generated Swift target of `PactCoreFFI`.
 GENERATED_PREFIXES: tuple[str, ...] = (
     "apps/android/core/ffi/src/main/kotlin/dev/po4yka/pact/core/ffi/generated/",
     "apps/ios/Packages/PactCoreFFI/Sources/PactCoreBindings/",

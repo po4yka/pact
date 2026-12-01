@@ -22,6 +22,7 @@ pre-commit:
     - name: rustfmt
       glob: "*.rs"
       run: cargo fmt --all --check
+    # The ktfmt plugin is applied only with -Ppact.ktfmt=true (§4.4).
     - name: ktfmt
       root: apps/android/
       glob: "*.{kt,kts}"
@@ -34,6 +35,7 @@ pre-commit:
 pre-push:
   parallel: true
   jobs:
+    # The two Clippy runs of the rust-lint job, one after the other.
     - name: clippy
       glob: "*.{rs,toml,lock}"
       run: >-

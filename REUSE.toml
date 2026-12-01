@@ -5,9 +5,8 @@
 # comment (AGENTS.md, Conventions), so `reuse lint` finds a file without it.
 # The second annotation gives the license for files that cannot carry a
 # comment. REUSE uses only the last annotation that matches a file, so each
-# annotation repeats the copyright text. Add a new lock file, image, or
-# generated file to the second annotation; a generated file gets no header,
-# because the next generation removes it.
+# annotation repeats the copyright text. Add the test vectors to the second
+# annotation when they exist.
 version = 1
 
 [[annotations]]
@@ -15,9 +14,6 @@ path = "**"
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 The Pact contributors"
 
-# Files that cannot carry a comment, and files that a tool generates: lock
-# files, screenshots, the Gradle verification data, the Xcode project files,
-# the UniFFI bindings, and the test vectors and profiles in protocol/.
 [[annotations]]
 path = [
   "*.json",
@@ -25,27 +21,42 @@ path = [
   "Cargo.lock",
   "**/Package.resolved",
   "**/*.png",
-  "apps/android/gradle/verification-*",
-  "apps/android/build-logic/gradle/verification-*",
-  "apps/android/gradle/wrapper/gradle-wrapper.properties",
-  "apps/android/core/ffi/src/main/kotlin/dev/po4yka/pact/core/ffi/generated/**",
+  # The JSON configuration of swift format, which has no comment syntax.
   "apps/ios/.swift-format",
-  "apps/ios/Pact.xcodeproj/**",
-  "apps/ios/Packages/PactCoreFFI/Headers/**",
-  "apps/ios/Packages/PactCoreFFI/Sources/PactCoreBindings/**",
-  "protocol/vectors/**",
-  "protocol/profiles/**",
+  # Xcode and Gradle write these files and remove a comment that they do not
+  # know.
+  "apps/ios/Pact.xcodeproj/project.pbxproj",
+  "apps/ios/Pact.xcodeproj/xcshareddata/xcschemes/*.xcscheme",
+  "apps/ios/*.xctestplan",
+  "apps/android/gradle/wrapper/gradle-wrapper.properties",
+  "apps/android/gradle/verification-metadata.xml",
+  "apps/android/gradle/verification-keyring.keys",
+  "apps/android/build-logic/gradle/verification-metadata.xml",
+  "apps/android/build-logic/gradle/verification-keyring.keys",
+  # cargo vet writes these files again on each change of the audits.
+  "supply-chain/*.toml",
+  "supply-chain/imports.lock",
+  # The generated UniFFI bindings (docs/STATIC-ANALYSIS.md §1, rule 4).
+  # tools/packaging/generate-bindings.sh writes them, and its --check mode
+  # compares them byte for byte, so they cannot carry a line of their own.
+  "apps/android/core/ffi/src/main/kotlin/dev/po4yka/pact/core/ffi/generated/*.kt",
+  "apps/ios/Packages/PactCoreFFI/Sources/PactCoreBindings/*.swift",
+  "apps/ios/Packages/PactCoreFFI/Headers/PactCoreRustFFI/*",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 The Pact contributors"
 SPDX-License-Identifier = "MPL-2.0"
 
-# The Gradle wrapper JAR is a copy of the Gradle distribution file. Its
-# license and copyright are the ones of gradlew and gradlew.bat.
+# The Gradle wrapper comes from Gradle without change. Its scripts state the
+# Apache-2.0 license; the JAR file cannot carry it.
 [[annotations]]
-path = "apps/android/gradle/wrapper/gradle-wrapper.jar"
+path = [
+  "apps/android/gradlew",
+  "apps/android/gradlew.bat",
+  "apps/android/gradle/wrapper/gradle-wrapper.jar",
+]
 precedence = "override"
-SPDX-FileCopyrightText = "2015 the original author or authors"
+SPDX-FileCopyrightText = "2015 the original authors of Gradle"
 SPDX-License-Identifier = "Apache-2.0"
 
 # These documents quote the text "SPDX-License-Identifier: MPL-2.0" as an

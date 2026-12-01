@@ -211,13 +211,24 @@ class SelectTest(unittest.TestCase):
         finally:
             cs.GENERATED_PREFIXES = original
 
-    def test_configured_bindings_are_excluded(self) -> None:
-        kotlin = "apps/android/core/ffi/src/main/kotlin/dev/po4yka/pact/core/ffi"
-        swift = "apps/ios/Packages/PactCoreFFI/Sources"
-        self.assertTrue(cs.is_excluded(f"{kotlin}/generated/pact_ffi.kt"))
-        self.assertTrue(cs.is_excluded(f"{swift}/PactCoreBindings/PactCoreBindings.swift"))
-        self.assertFalse(cs.is_excluded(f"{kotlin}/UniffiPactCore.kt"))
-        self.assertFalse(cs.is_excluded(f"{swift}/PactCoreFFI/PactCore.swift"))
+    def test_uniffi_bindings_are_excluded(self) -> None:
+        self.assertTrue(
+            cs.is_excluded(
+                "apps/android/core/ffi/src/main/kotlin/dev/po4yka/pact/core/ffi/"
+                "generated/pact_ffi.kt"
+            )
+        )
+        self.assertTrue(
+            cs.is_excluded(
+                "apps/ios/Packages/PactCoreFFI/Sources/PactCoreBindings/pact_ffi.swift"
+            )
+        )
+        self.assertFalse(
+            cs.is_excluded(
+                "apps/android/core/ffi/src/main/kotlin/dev/po4yka/pact/core/ffi/Core.kt"
+            )
+        )
+        self.assertTrue(cs.is_excluded("apps/android/.gradle/x/y.kt"))
 
 
 class CommandTest(unittest.TestCase):

@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MPL-2.0
-# The `repo` job of docs/STATIC-ANALYSIS.md §7.2: repository checks that apply
-# while the repository has documents and agent configuration only.
+# The `repo` job of docs/STATIC-ANALYSIS.md §7.2: the repository checks. The
+# jobs of the Rust core and the two applications are in rust.yml, android.yml,
+# ios.yml, and codeql.yml; the scheduled jobs are in scheduled.yml.
 #
 # Rules (STATIC-ANALYSIS §1, §6.3): each action is pinned by its full commit
 # SHA with the version in a comment; each tool has an exact version and a
@@ -18,7 +19,9 @@ permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # A new push cancels the older run of a pull request only; runs on main,
+  # scheduled runs, and manual runs finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   repo:

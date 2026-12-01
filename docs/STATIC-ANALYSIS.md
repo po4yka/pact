@@ -1,8 +1,8 @@
 # Pact: Static Analysis
 
-- **Document version:** 0.2
-- **Date:** 30 November 2026
-- **Status:** selected checks. The `repo` job of §7.2 runs in CI. The Rust workspace and the two application skeletons use the checks of §3.1 to §3.4, §4.1 to §4.4, §4.6, §5.1 to §5.4, and the limits of §8 that rustc, Clippy, SwiftLint, and `tools/check_size.py` check. The jobs `rust-lint`, `android-lint`, `android-detekt`, and the Linux part of `ios-lint` of §7.2 run in CI. detekt has the Kotlin limits of §8. These parts are not added yet: the iOS build in CI and `swiftlint analyze` (the hosted macOS images do not have Xcode 27.2), the SARIF upload to code scanning, CodeQL, the supply-chain tools of §3.5, the sanitizers, Miri, and fuzzing. The ktfmt plugin runs only on request (§4.4)
+- **Document version:** 0.3
+- **Date:** 1 December 2026
+- **Status:** selected checks. The Rust workspace and the two application skeletons use the checks of §3 to §5, §6.1 to §6.3, §6.5, and §6.6, and the limits of §8. The workflows of §7.2 exist, and each local command of a job passed on 1 December 2026; no workflow has run on GitHub yet. Fuzzing has no target, because no parser exists (§3.6). The ktfmt plugin runs only on request (§4.4), and detekt is advisory (§4.5)
 - **Scope:** the Rust core, the Android application, the iOS application, and the repository
 
 This document selects the formatters, linters, static analyzers, and supply-chain checks, and the CI jobs that run them. [PLATFORM-STACK.md](PLATFORM-STACK.md) selects the frameworks and the build tools of the two applications. [ARCHITECTURE.md §17](ARCHITECTURE.md#17-security-verification-and-release-conditions) defines the verification levels and the release conditions. Tests, fuzzing, and device tests are in those documents. This document refers to them only where a CI job runs them.
@@ -30,7 +30,7 @@ The versions were checked against primary sources on the date of this document. 
 3. **Suppressions are local and have a reason.** A suppression applies to one item, not to a file or a module, when the tool permits it. It states the reason in the source. The exceptions that are wider than one item are for the generated bindings and for one library, and this document names them: the generated Swift target ([§5.2](#52-swift-compiler)); the explicit API warning level of `:core:ffi` and the file-level suppression in the generated Kotlin file ([§4.2](#42-kotlin-compiler)); and the two path-scoped exceptions in `lint.xml` for JNA and the generated Kotlin file ([§4.3](#43-android-lint)). A hand-written `unsafe` block in `pact-ffi` gets an item-level exception ([§3.2](#32-compiler-and-rustdoc-lints)). Rust uses `#[expect(lint, reason = "…")]` or `#[allow(lint, reason = "…")]`. The project has no baseline files: Android Lint has no `lint-baseline.xml`, and detekt and SwiftLint have no baseline.
 4. **Generated code is not formatted or style-linted.** The UniFFI bindings in Kotlin and Swift are excluded from ktfmt, `swift format`, detekt, and SwiftLint. The compilers still check them. [§4.2](#42-kotlin-compiler) and [§5.2](#52-swift-compiler) state the compiler exceptions.
 5. **Tools are pinned.** Each tool has an exact version. A Cargo tool is installed with `cargo install --locked --version`. A Gradle plugin is in the version catalog. A Swift package plugin has an `exact:` requirement. A GitHub Action is pinned by its full commit SHA, with the version in a comment.
-6. **Stable releases only.** The rule of [PLATFORM-STACK.md §1](PLATFORM-STACK.md#1-rules-for-dependencies), rule 1, applies to each tool that builds or checks the release artifact. Two tools are pre-release versions. They never build a release artifact, and no release task depends on them:
+6. **Stable releases only.** The rule of [PLATFORM-STACK.md §1](PLATFORM-STACK.md#1-rules-for-dependencies), rule 1, applies to each tool that builds or checks the release artifact. Two tools are pre-release versions. They never build a release artifact and are not on its build classpath:
    - detekt 2.0.0-alpha.7 runs only in an advisory job. The user approved this exception ([§4.5](#45-detekt-advisory)).
    - A pinned Rust nightly toolchain runs only Miri and fuzzing ([§3.6](#36-dynamic-analysis-in-ci)). [ARCHITECTURE.md §17.5](ARCHITECTURE.md#175-fuzzing-and-negative-tests) requires fuzzing, and `cargo-fuzz` and Miri have no stable version.
 7. **No tool decides trust.** A check finds defects. It does not replace the evaluation of a cryptographic dependency ([CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria)), the review of a change, or an external audit ([ARCHITECTURE.md §17.7](ARCHITECTURE.md#177-external-review)).
@@ -134,12 +134,20 @@ The exact paths of the `rand` and `getrandom` items depend on the selected crate
 - **Bans.** Duplicate versions of a crate give a warning. These crates are banned: HTTP clients and servers (`reqwest`, `hyper`, `ureq`, `curl`, `isahc`), because Pact has no backend; `openssl` and `openssl-sys`, because the cryptographic libraries are selected in [CRYPTOGRAPHY.md §14](CRYPTOGRAPHY.md#14-cryptographic-libraries-and-trusted-code-base). A cryptographic crate that is not selected in CRYPTOGRAPHY.md is banned by name when it appears.
 - **Sources.** Only crates.io. A Git dependency fails the check.
 
+`deny.toml` at the root of the repository implements these parts:
+
+- `[graph] all-features = true`, so a dependency of one feature or one target is also checked.
+- `unmaintained = "all"`, `unsound = "all"`, and `yanked = "deny"`.
+- The license allow-list has only the licenses that the dependencies use: `Apache-2.0`, `Apache-2.0 WITH LLVM-exception`, `MIT`, `MPL-2.0`, and `Unicode-3.0`. A new license is added with the dependency that needs it. The workspace crates are checked too.
+- `wildcards = "deny"` with `allow-wildcard-paths = true`: the workspace crates refer to each other by path, and they are not published.
+- **Exception.** RUSTSEC-2026-0374: `basic-toml` 0.1.10 is unmaintained and has no safe upgrade. It comes only through UniFFI 0.33.0, `uniffi_bindgen`, and `askama` 0.16.1, which generate the binding templates at build time. The user approved the exception until 28 February 2027 ([§10](#10-open-items)).
+
 Other checks:
 
-- `cargo vet` records an audit for each dependency version. The audit of a cryptographic crate refers to the evaluation of [CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria). Imported audit sets of other organizations are an open item ([§10](#10-open-items)).
+- `cargo vet` records an audit for each dependency version. The audit of a cryptographic crate refers to the evaluation of [CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria). Imported audit sets of other organizations are an open item ([§10](#10-open-items)). `cargo vet init` wrote `supply-chain/` with an exemption (`safe-to-deploy`) for each of the 86 crates of `Cargo.lock` on 30 November 2026. An exemption is not an audit: it records the baseline, and a new or updated crate needs an audit. `supply-chain/` imports no audit set.
 - `cargo shear` fails on a dependency that no crate uses.
 - `cargo geiger` gives the volume of `unsafe` in each dependency. This is an input to criterion 8 of [CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria). It is a report, not a gate.
-- `cargo tree -e features` with the release profile shows that no test feature (test RNG, test profiles) is in a release build ([AGENTS.md](../AGENTS.md#invariants), invariant 10). The build fails if such a feature is present.
+- **Release feature check.** No test feature (test RNG, test profiles) is in a release build ([AGENTS.md](../AGENTS.md#invariants), invariant 10). The check fails if such a feature is present. The user selected this rule: a test feature is a Cargo feature whose name starts with `test-`, for example `test-rng` or `test-profiles`. `tools/check_release_features.py` reads the normal dependency graph of `pact-ffi` for each target from `cargo tree` and fails when an enabled feature has this prefix. `pact-ffi` is the release artifact, and the packaging scripts build it with its default features. Cargo resolves features without regard to the profile. The script fails closed when `cargo tree` fails.
 
 ### 3.6. Dynamic analysis in CI
 
@@ -148,6 +156,8 @@ These checks are not static, but CI runs them with the static checks:
 - **Miri** runs the unit tests of `pact-types`, `pact-codec`, `pact-crypto`, `pact-protocol`, and `pact-policy` on each pull request. Miri cannot run FFI or native code. It does not check `pact-ffi` or the calls through Swift and Kotlin.
 - **Fuzzing** runs on a schedule, not on each pull request. A short run of each target on each pull request checks that the targets build and run.
 - Miri and `cargo-fuzz` need a nightly toolchain. CI pins a dated nightly in these jobs only. The release build uses the stable toolchain of `rust-toolchain.toml`.
+- **The nightly pin.** The user selected `nightly-2026-11-28` (1.102.0-nightly, commit `c82ce1563` of 27 November 2026). It has the `miri` component on Linux x86_64 and macOS arm64. On 30 November 2026, `cargo miri test` passed on the five crates.
+- **Fuzz targets.** No parser exists yet, so there is no `fuzz/` directory. `tools/fuzz.sh <seconds>` runs each target of `cargo fuzz list` for the given time. Without `fuzz/Cargo.toml`, it prints a notice and exits 0 (decision of the user). A `fuzz/` directory without a target fails. The change that adds the first parser adds `fuzz/` and its targets.
 
 ## 4. Android
 
@@ -196,7 +206,7 @@ lint {
 - `checkAllWarnings` turns on the checks that are off by default. A check that does not apply to Pact is disabled in `lint.xml`, with the reason in an XML comment. Two exceptions in `lint.xml` are scoped by path: `InvalidPackage` for the JNA artifact, which refers to `java.awt` for the desktop, and `SyntheticAccessor` for the generated Kotlin bindings. `ComposeCompositionLocalUsage` permits only `LocalStatusColors`, the status colors of the theme.
 - There is no `lint-baseline.xml` ([§1](#1-rules-for-checks), rule 3).
 - CI runs `:app:lintRelease`, because R8 and the release manifest change what Lint sees.
-- The SARIF report is to go to GitHub code scanning. The upload is not added yet ([§10](#10-open-items)).
+- The SARIF report goes to GitHub code scanning.
 
 ### 4.4. ktfmt
 
@@ -209,14 +219,15 @@ lint {
 
 The user approved detekt 2.0.0-alpha.7 as an advisory check. Its compatibility table lists Kotlin 2.4.21, Gradle 9.9.3, and AGP 9.5.3. detekt 1.23.8 is not an option: it embeds the Kotlin 2.0 compiler and gives false results on newer Kotlin metadata.
 
-- The convention plugin `pact.detekt` applies `dev.detekt` only when the Gradle property `pact.detekt=true` is set. Only the detekt CI job sets it. The plugin classes are on the classpath of `build-logic`, as the classes of the ktfmt plugin are, but a build without the property does not apply the plugin and does not resolve the detekt tools. No release task depends on a detekt task, and detekt does not change the APK.
-- The type resolution of a variant reads the classes that KSP generates for it. The detekt plugin does not declare this input, so the convention plugin makes each detekt task depend on the KSP task of its variant. Without this, Gradle rejects the build.
+- The convention plugin applies `dev.detekt` only when the Gradle property `pact.detekt=true` is set. Only the detekt CI job sets it. The plugin is then not on the classpath of the release build, and its deprecation warnings cannot fail a build with `--warning-mode=fail`.
 - The plugin uses `buildUponDefaultConfig = true` and `ignoreFailures = true`. The configuration file is `config/detekt/detekt.yml`.
 - `detekt.yml` sets the size and complexity limits of [§8](#8-size-and-complexity-limits). It turns off `MaxLineLength`, because ktfmt owns the line width. `FunctionNaming` ignores functions with the `@Composable` annotation, because a composable function has a name in PascalCase.
-- The CI job `android-detekt` runs `detektMain` and `detektTest` with type resolution. The job is not a required check. It keeps the SARIF reports as a job artifact. The upload to code scanning is not added yet.
-- A build with this change gives the same release APK, byte for byte, as a build without it.
-- The first run on the skeleton found no violation of a limit of §8. It found three findings of other default rules in `:core:ffi`; they are advisory.
+- The CI job runs detekt with type resolution. The job is not a required check. Its SARIF report goes to GitHub code scanning.
 - An alpha release can change the configuration format and the rule names. When detekt 2.0 has a stable release, the job becomes blocking ([§10](#10-open-items)).
+- **Implementation.** The plugin `pact.detekt` is a class in `build-logic/convention/src/detekt/kotlin`. `build-logic` adds this source directory and the dependency on `dev.detekt:detekt-gradle-plugin` only when `pact.detekt=true`, so a build without the property does not have the detekt plugin on its classpath. It is a class, not a precompiled script, because `kotlin-dsl` finds precompiled scripts only in the source directories that exist when it is applied. ktfmt checks the directory in each build with `-Ppact.ktfmt=true`.
+- The modules run `detektMain` and `detektTest` with type resolution. The root task `detektReportMerge` merges the SARIF reports into `build/reports/detekt/detekt.sarif`, with paths relative to the root of the repository. The generated UniFFI file is excluded.
+- detekt 2.0.0-alpha.7 does not declare the dependency of `detekt<Variant>` on `ksp<Variant>Kotlin`, although the classpath contains the classes that KSP generates. Gradle rejects this implicit dependency, so the plugin adds it.
+- On 1 December 2026, detekt gave three advisory findings on the skeleton, all in `:core:ffi`: `AbstractClassCanBeInterface`, `InjectDispatcher`, and `SwallowedException`. The merged SARIF report lists each one twice. No finding breaks a limit of [§8](#8-size-and-complexity-limits).
 
 ### 4.6. Module rules
 
@@ -229,7 +240,7 @@ A task in `build-logic` checks the module graph of [PLATFORM-STACK.md §3.7](PLA
 | Tool | Version | Use |
 | --- | --- | --- |
 | Swift compiler | 6.4.2 (Xcode 27.2) | Compiler diagnostics |
-| `swift format` | 6.4.4 (in the Xcode 27.2 toolchain); 6.4.3 in CI ([§7.2](#72-ci-gates)) | Formatting and lint |
+| `swift format` | 6.4.4 (in the Xcode 27.2 toolchain) | Formatting and lint |
 | SwiftLint | 0.65.1, through the `SwiftLintPlugins` package 0.65.1 | Rules that `swift format` does not have ([§5.4](#54-swiftlint)) |
 | Xcode sanitizers | Xcode 27.2 | Address Sanitizer and Thread Sanitizer in a test plan |
 
@@ -254,7 +265,6 @@ The Xcode targets and the Swift packages use the same settings:
 ### 5.3. swift format
 
 - `swift format lint --strict` runs in CI. `--strict` makes each lint finding an error.
-- CI uses the `swift` 6.4.3 image on Linux, because no `swift` 6.4.4 image exists on 2026-11-30. The local toolchain of Xcode 27.2 has swift-format 6.4.4. The two versions gave the same result on the skeleton. If they disagree on a later source, the result of CI decides, and [§10](#10-open-items) records the difference.
 - `.swift-format` turns on these opt-in rules: `NeverForceUnwrap`, `NeverUseForceTry`, `NeverUseImplicitlyUnwrappedOptionals`, `AllPublicDeclarationsHaveDocumentation`, `ValidateDocumentationComments`.
 - `AllPublicDeclarationsHaveDocumentation` applies to the `public` API of the local packages. The application target has no `public` declarations.
 - The generated UniFFI Swift file is excluded.
@@ -263,7 +273,7 @@ The Xcode targets and the Swift packages use the same settings:
 
 The user selected SwiftLint 0.65.1. It adds rules that `swift format` and the compiler do not have.
 
-- **Installation.** The `SwiftLintPlugins` package at `exact: "0.65.1"` gives a command plugin. The package `apps/ios/Tools` depends on it, and `apps/ios/lint.sh` runs the plugin locally. It is not a build-tool plugin, so a SwiftLint failure does not stop a local build. CI runs the SwiftLint 0.65.1 Linux release, with its SHA-256 digest, in the pinned `swift` image ([§7.2](#72-ci-gates)). No lefthook hook runs SwiftLint.
+- **Installation.** The `SwiftLintPlugins` package at `exact: "0.65.1"` gives a command plugin. The package `apps/ios/Tools` depends on it, and `apps/ios/lint.sh` runs the plugin. CI runs it ([§7.2](#72-ci-gates)). No lefthook hook runs SwiftLint. It is not a build-tool plugin, so a SwiftLint failure does not stop a local build.
 - **Rules.** `.swiftlint.yml` uses `only_rules`. A rule that `swift format` also has, or a style rule that can conflict with the formatter, is not in the list. `swift format` `NeverForceUnwrap` also reports force casts, so `force_cast` is not in the list.
 - **Custom rules.** `only_rules` contains `custom_rules`; without it, the custom rules do not run. Each custom rule is a regular expression with the severity `error`:
   - no `print(`, `debugPrint(`, `dump(`, or `NSLog(` in non-test code;
@@ -271,13 +281,15 @@ The user selected SwiftLint 0.65.1. It adds rules that `swift format` and the co
   - no `UserDefaults` and no `@AppStorage`, because the Rust vault owns the state ([ARCHITECTURE.md §10](ARCHITECTURE.md#10-local-storage));
   - no `fatalError(` in non-test code, except in the composition root with a reason.
 - **Built-in rules:** `fatal_error_message`, `discouraged_optional_boolean`, `weak_delegate`, `unowned_variable_capture`, and the size and complexity rules of [§8](#8-size-and-complexity-limits): `type_body_length`, `function_body_length`, `closure_body_length`, `function_parameter_count`, `cyclomatic_complexity`, `nesting`, `large_tuple`. `file_length` and `line_length` are not in the list ([§8.1](#81-limits)).
-- **Analyzer rules:** the `analyzer_rules` key lists `unused_import` and `unused_declaration`. `swiftlint analyze` runs them with the compiler log of an Xcode build. It needs macOS with Xcode 27.2, so it is not in CI yet ([§10](#10-open-items), "iOS build in CI").
+- **Analyzer rules:** the `analyzer_rules` key lists `unused_import` and `unused_declaration`. `swiftlint analyze` runs them in CI with the compiler log of the CI build.
+- **`apps/ios/analyze.sh`** does a clean `build-for-testing` of the scheme `Pact` in the test plan configuration `Default` on a simulator, then runs `swiftlint analyze --strict` with that log through the SwiftLint command plugin. A generic simulator destination also builds x86_64, and the XCFramework has only the arm64 simulator slice, so the script uses a concrete simulator. On 1 December 2026, the command plugin ran the analyzer on 18 files, and an unused import in a probe file made it fail. The log does not contain the tests of the Swift packages and the package manifests, so the analyzer does not check them.
 - **Swift 6.4 support.** SwiftLint 0.65.1 was released on 2026-08-21, before Xcode 27. Its parser is SwiftSyntax. It parses the Swift 6.4 sources of the application skeleton, and each custom rule reports a probe file. If a later Swift 6.4 source does not parse correctly, the job is advisory until a SwiftLint release supports Swift 6.4 ([§10](#10-open-items)).
 - **Custom rules and line feeds.** SwiftLint compiles a custom regular expression with "dot matches line separators". A rule that checks one line excludes the line feed explicitly, for example with `[^\n]*` in place of `.*`.
 
 ### 5.5. Sanitizers
 
 - A test plan configuration runs the unit tests with Address Sanitizer. A second configuration runs them with Thread Sanitizer.
+- `apps/ios/Pact.xctestplan` is the test plan of the scheme `Pact`. It has three configurations: `Default`, `Address Sanitizer`, and `Thread Sanitizer`. `apps/ios/test.sh` runs `Default`. `apps/ios/sanitize.sh address|thread` runs one sanitizer configuration for the application target. A Swift package has no test plan, so the script runs the tests of each package with `-enableAddressSanitizer YES` or `-enableThreadSanitizer YES`. On 1 December 2026, both sanitizer runs passed on the simulator.
 - The Rust static library is not instrumented. The sanitizers check the Swift code and the calls into the generated bindings. Miri checks the Rust code without FFI ([§3.6](#36-dynamic-analysis-in-ci)).
 - The Clang static analyzer (`xcodebuild analyze`) is not used. It checks C and Objective-C code, and Pact has no such code in the application.
 
@@ -289,12 +301,14 @@ The tools in this section run on GitHub and on the computers of contributors. Th
 
 - `reuse lint` (REUSE tool 6.3.0) checks that each file has license and copyright information. CI runs the `fsfe/reuse` container image by its digest, because the image of `fsfe/reuse-action` 6.0.0 has only the major version 6 tag. Dependabot does not update this digest, so a REUSE update changes it by hand.
 - The change that adds the check also adds `LICENSES/MPL-2.0.txt` and `REUSE.toml`. `LICENSE` stays for the repository host.
-- `REUSE.toml` gives the license for files that cannot carry a comment: the JSON files, `Cargo.lock`, `Package.resolved`, the JSON test vectors, images, and screenshot references. It also gives the copyright text for all files, so a source file needs only the `SPDX-License-Identifier` line of [AGENTS.md](../AGENTS.md#conventions). A file that can carry a comment and has no such line fails `reuse lint`. A Markdown file has the line in an HTML comment. The copyright text is `2026 The Pact contributors`.
+- `REUSE.toml` gives the license for files that cannot carry a comment: the JSON files, `Cargo.lock`, `Package.resolved`, the JSON test vectors, images, and screenshot references. It does the same for the files that Xcode and Gradle write (the project file, the scheme, the wrapper properties, and the dependency verification files) and for the generated UniFFI bindings, because `tools/packaging/generate-bindings.sh --check` compares them byte for byte. It also gives the copyright text for all files, so a source file needs only the `SPDX-License-Identifier` line of [AGENTS.md](../AGENTS.md#conventions). A file that can carry a comment and has no such line fails `reuse lint`. A Markdown file has the line in an HTML comment. The copyright text is `2026 The Pact contributors`.
+- The Gradle wrapper (`gradlew`, `gradlew.bat`, `gradle-wrapper.jar`) is a copy from Gradle under Apache-2.0. `REUSE.toml` states this, and `LICENSES/Apache-2.0.txt` has the license text.
+- A source file that contains the license line as test data puts it between `REUSE-IgnoreStart` and `REUSE-IgnoreEnd` comments.
 - `AGENTS.md`, `README.md`, and this document quote the `SPDX-License-Identifier` line as an example. REUSE cannot parse the quote as a license expression. For these three files, `REUSE.toml` overrides the information in the file text.
 
 ### 6.2. Spelling and links
 
-- `typos` 1.52.2 checks each text file. `_typos.toml` excludes the test vectors and the hexadecimal strings, and it lists the cryptographic terms.
+- `typos` 1.52.2 checks each text file. `_typos.toml` excludes the test vectors, the armored PGP keys of Gradle dependency verification, and the hexadecimal strings, and it lists the cryptographic terms.
 - lychee 0.24.2 checks the relative links and the section anchors of the Markdown documents ([AGENTS.md](../AGENTS.md#verification)). The blocking job is offline. A scheduled job checks the external links and is not blocking.
 - lychee 0.24.2 with `--offline` and `--include-fragments` checks the anchors of local Markdown files: a test on 30 November 2026 found a missing anchor, a missing file, and a missing anchor in the same file. No separate check script is necessary. lychee compares an anchor without case.
 
@@ -305,6 +319,9 @@ The tools in this section run on GitHub and on the computers of contributors. Th
 - The `repo` job installs typos, lychee, actionlint, and zizmor from their GitHub release archives. It checks the SHA-256 digest of each archive before it uses the tool.
 - zizmor runs with `--offline`. The audits that need the GitHub API do not run.
 - Each workflow sets `permissions: {}` at the top and gives each job only the permissions that it needs. Signing credentials are not available to these jobs ([ARCHITECTURE.md §17.6](ARCHITECTURE.md#176-supply-chain)).
+- A job that uploads SARIF has `security-events: write`, with an inline comment that states the reason. zizmor with `--persona=pedantic` reports a permission without such a comment.
+- `.github/actionlint.yaml` declares the runner label `xcode-27`. actionlint 1.7.12 is older than this GitHub-hosted label and reports it as unknown.
+- Each `gradle/actions/setup-gradle` step sets `cache-provider: basic`, the MIT-licensed cache provider. The default provider uses a library that is not open source.
 
 ### 6.4. Secrets
 
@@ -321,9 +338,11 @@ GitHub secret scanning and push protection are on for the repository. The reposi
 
 An open CodeQL alert of high or critical severity blocks a release.
 
+`.github/workflows/codeql.yml` runs on each pull request, on `main`, and weekly. It has one matrix entry for each language. Rust and the workflows use `build-mode: none`. For Kotlin, the job compiles `compileDebugKotlin` and `compileDebugUnitTestKotlin` with the Gradle cache off, so CodeQL sees each compilation. These tasks do not need cargo-ndk.
+
 ### 6.6. Dependency updates
 
-Dependabot opens pull requests for Cargo, Gradle, Swift packages, and GitHub Actions. A Dependabot pull request is a proposal. A merge is a dependency change: it needs the approval of the user, and a cryptographic dependency needs the evaluation of [CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria). Dependabot is part of GitHub, so it adds no third-party service. Dependabot proposes a release only 7 days after its publication (`cooldown`). `.github/dependabot.yml` has the ecosystem of each build file that exists.
+Dependabot opens pull requests for Cargo, Gradle, Swift packages, and GitHub Actions. A Dependabot pull request is a proposal. A merge is a dependency change: it needs the approval of the user, and a cryptographic dependency needs the evaluation of [CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria). Dependabot is part of GitHub, so it adds no third-party service. Dependabot proposes a release only 7 days after its publication (`cooldown`). `.github/dependabot.yml` has the ecosystem of each build file that exists: `github-actions`, `cargo` at the root, `gradle` in `apps/android`, and `swift` in `apps/ios/Tools`, which has the only remote Swift package. A Gradle update also needs new dependency verification entries, and a Cargo update needs a `cargo vet` audit, so a Dependabot pull request fails CI until a contributor adds them.
 
 ## 7. Local hooks and CI gates
 
@@ -333,27 +352,46 @@ The user selected lefthook 2.2.4. `lefthook.yml` at the root sets `min_version: 
 
 | Hook | Commands | Files |
 | --- | --- | --- |
-| `pre-commit` | `typos` and `tools/check_size.py` on the staged files; `cargo fmt --all --check`, the ktfmt check, and `apps/ios/format.sh --check` when a staged file is in their language | The staged files; the formatters check the whole project of the language |
-| `pre-push` | The two `cargo clippy` commands of `rust-lint` when a pushed file is a Rust source, a TOML file, or `Cargo.lock`; `reuse lint`; the offline link check | The workspace |
+| `pre-commit` | `typos` and `tools/check_size.py` on the staged files; `cargo fmt --all --check`, the ktfmt check, and `apps/ios/format.sh --check` when a staged file is in their language | The staged files; each formatter checks the whole project of its language |
+| `pre-push` | The two `cargo clippy` runs of `rust-lint` when a pushed file is a Rust source, a TOML file, or `Cargo.lock`; `reuse lint`; the offline link check | The workspace |
 
-The hooks run only fast checks. Android Lint and detekt run only in CI. The iOS build, Miri, and CodeQL are CI checks that are not added yet ([§10](#10-open-items)).
+The hooks run only fast checks. Android Lint, the iOS build, Miri, and CodeQL run only in CI.
+
+`lefthook.yml` has each command of the table. A pre-commit job runs only when a staged file matches its glob: `cargo fmt --all --check` for `*.rs`, `./gradlew --quiet -Ppact.ktfmt=true ktfmtCheck` in `apps/android` for `*.kt` and `*.kts`, and `./format.sh --check` in `apps/ios` for `*.swift`. The formatters check the whole project of their language. The pre-push hook runs the two `cargo clippy` runs of the `rust-lint` job when a pushed file matches `*.{rs,toml,lock}`.
 
 ### 7.2. CI gates
 
 | Job | Runner | Commands | Blocking |
 | --- | --- | --- | --- |
 | `rust-lint` | Linux | `cargo fmt --check`; `cargo clippy` with `-D warnings` ([§3.3](#33-clippy)); `cargo doc` with `RUSTDOCFLAGS="-D warnings"` | Yes |
+| `rust-test` | Linux | `cargo test --workspace --locked`; `tools/packaging/generate-bindings.sh --check` | Yes |
 | `rust-supply-chain` | Linux | `cargo deny check`; `cargo vet --locked`; `cargo shear`; the release feature check ([§3.5](#35-supply-chain)) | Yes |
 | `rust-miri` | Linux, pinned nightly | Miri on the crates of [§3.6](#36-dynamic-analysis-in-ci) | Yes |
 | `rust-fuzz-smoke` | Linux, pinned nightly | A short run of each fuzz target | Yes |
-| `android-lint` | Linux | ktfmt check with `-Ppact.ktfmt=true`; `:app:lintRelease`, which compiles the release sources; the compilation of the debug sources and the unit-test sources, all with `allWarningsAsErrors` and `--warning-mode=fail`; the module rules | Yes |
-| `android-detekt` | Linux | detekt with type resolution; the SARIF reports as a job artifact | No |
-| `ios-lint` | Linux, the `swift` 6.4.3 image by its digest | `swift format lint --strict`; `swiftlint lint --strict` with the SwiftLint 0.65.1 Linux release. The build with warnings as errors and `swiftlint analyze` need macOS with Xcode 27.2 and are not in CI yet ([§10](#10-open-items)) | Yes |
+| `android-lint` | Linux | ktfmt check with `-Ppact.ktfmt=true`; `:app:lintRelease`; the build with `allWarningsAsErrors` and `--warning-mode=fail`; the module rules | Yes |
+| `android-test` | Linux | `testDebugUnitTest`; `verifyRoborazziDebug`; `assembleRelease` with R8 and the 16 KB alignment check; the tests of `build-logic` | Yes |
+| `android-detekt` | Linux | detekt with type resolution | No |
+| `ios-lint` | macOS, Xcode 27.2 | `swift format lint --strict`; the build with warnings as errors; `swiftlint lint --strict`; `swiftlint analyze` | Yes, after the check of [§5.4](#54-swiftlint) |
+| `ios-test` | macOS, Xcode 27.2 | `apps/ios/test.sh`; `apps/ios/sanitize.sh address`; `apps/ios/sanitize.sh thread` ([§5.5](#55-sanitizers)) | Yes |
 | `repo` | Linux | `reuse lint`; `typos`; the offline link check; `actionlint`; `zizmor`; `tools/check_size.py` and its unit tests ([§8.2](#82-file-length-check)); the unit tests of the agent hooks ([AGENTS.md](../AGENTS.md#agent-hooks-and-subagents)) | Yes |
 | `codeql` | Linux | Rust, Kotlin, and GitHub Actions | Alerts are triaged; high and critical alerts block a release |
 | `fuzz`, `links-external` | Linux, schedule | Long fuzzing; external links | No |
 
-The test jobs are defined by the change that adds each test suite. The release conditions of [ARCHITECTURE.md §17](ARCHITECTURE.md#17-security-verification-and-release-conditions) are separate from these gates.
+The workflows are in `.github/workflows/`: `rust.yml` (`rust-lint`, `rust-test`, `rust-supply-chain`, `rust-miri`, `rust-fuzz-smoke`), `android.yml` (`android-lint`, `android-test`, `android-detekt`), `ios.yml` (`ios-lint`, `ios-test`), `repo.yml`, `codeql.yml`, and `scheduled.yml` (`fuzz` daily, `links-external`). Facts of the implementation:
+
+- The stable toolchain comes from `rust-toolchain.toml` (`rustup toolchain install`). The Cargo tools are installed with `cargo install --locked --version`. The Rust jobs have no cache action.
+- A new push cancels the older run of the same pull request. A run on `main`, a scheduled run, and a manual run are not cancelled.
+- A pull request from a fork has a read-only token, so its SARIF upload fails. The upload steps have `continue-on-error: true`, so the upload does not decide the result of `android-lint`.
+- The Kotlin build of the `codeql` job runs with `--no-daemon` and the in-process Kotlin compiler, so the CodeQL tracer sees each compilation.
+- Clippy runs for the Linux host target only. The workspace has no code under `cfg(target_os = …)` on 1 December 2026; the change that adds such code also lints it for its target.
+- `android-lint` runs `./gradlew --warning-mode=fail assembleDebug :app:lintRelease checkModuleRules` after the ktfmt step. It installs JDK 21 with `actions/setup-java` 6.3.0, Gradle caching with `gradle/actions/setup-gradle` 6.4.1, the platform `android-37.1` and the NDK with `sdkmanager`, and cargo-ndk 4.1.2. The user approved the two actions. The Lint and detekt SARIF reports go to code scanning with `github/codeql-action/upload-sarif`.
+- `android-test` installs the same tools as `android-lint`. It runs `testDebugUnitTest`, `verifyRoborazziDebug`, `assembleRelease`, and `./gradlew -p build-logic test` in four steps, each with `--warning-mode=fail`. A step runs also when an earlier test step failed, so one run reports each result. The job compares the committed screenshots on Linux; they were not recorded on Linux.
+- `android-detekt` and the two scheduled jobs have `continue-on-error: true`.
+- `ios-lint` runs on the GitHub-hosted image `xcode-27` (selected by the user), which has Xcode 27.2 and the iOS 27.2 simulator. It builds the XCFramework, runs `apps/ios/format.sh --check` and `apps/ios/lint.sh`, and then `apps/ios/analyze.sh`, whose clean build has warnings as errors.
+- `ios-test` runs on the same image. It builds the XCFramework, then runs `apps/ios/test.sh` and the two sanitizer runs in three steps. A step runs also when an earlier test step failed.
+- The `fuzz` job runs each target for 600 seconds; `rust-fuzz-smoke` for 30 seconds. Both exit 0 with a notice while `fuzz/` does not exist.
+
+The change that adds a test suite adds its command to a test job. The release conditions of [ARCHITECTURE.md §17](ARCHITECTURE.md#17-security-verification-and-release-conditions) are separate from these gates.
 
 ## 8. Size and complexity limits
 
@@ -438,16 +476,17 @@ A protocol state machine or a generated table can need an exception. Protocol te
 | Kotlin return value checker | Turn on `-Xreturn-value-checker=check` when it is stable (announced for Kotlin 2.5) |
 | ktfmt plugin and Gradle deprecations | Apply the ktfmt plugin in each build when a release no longer calls a deprecated Gradle API ([§4.4](#44-ktfmt)) |
 | Miri and the cryptographic crates | Whether Miri runs the selected cryptographic crates (SIMD intrinsics, CPU feature detection) in an acceptable time; tests that Miri cannot run use `#[cfg_attr(miri, ignore)]` with a reason |
-| SwiftLint analyze | That the SwiftLint command plugin runs `swiftlint analyze` with a compiler log of the Xcode project; if not, CI uses the SwiftLint 0.65.1 release binary with a checked SHA-256 |
+| SwiftLint analyze of the package tests | The command plugin runs `swiftlint analyze` with the compiler log of the Xcode project ([§5.4](#54-swiftlint)). The tests of the Swift packages are not in that log. Add them to the analysis with the logs of the package test builds, or accept the gap |
 | CodeQL for Swift | Add Swift when CodeQL supports Swift 6.4 |
+| `cargo vet` exemptions | Replace the exemptions of the initial 86 crates with audits, first for the crates in the dependency graph of `pact-ffi` ([§3.5](#35-supply-chain)) |
+| RUSTSEC-2026-0374 | The exception for `basic-toml` ends on 28 February 2027. Check whether a UniFFI release no longer depends on `basic-toml` ([§3.5](#35-supply-chain)) |
 | Imported `cargo vet` audits | Which audit sets of other organizations Pact imports, if any; an import is a trust decision of the user |
 | Android security lints | Add `com.android.security.lint:lint` if its maintenance continues |
 | Custom Android Lint checks | A `:lint` module for Pact rules, for example no `android.util.Log` in release code |
 | Rust stack frame limit | The group and the configuration key of `large_unopt_stack_frames` after the rename in Rust 1.100, and its limit. A frame of about 512000 bytes uses almost all of the 512 KiB stack of a secondary thread on iOS. Select the limit from the stack use of the selected ML-DSA and ML-KEM crates on the thread that calls Rust |
+| Test jobs | `rust-test`, `android-test`, and `ios-test` ([§7.2](#72-ci-gates)) have not run on GitHub yet. Check the first run. If `verifyRoborazziDebug` fails on Linux only because of rendering differences from macOS, decide where the screenshots are recorded |
 | Size limits on real code | Check the limits of [§8](#8-size-and-complexity-limits) on the first crates, features, and screens: a large `match`, the count of `self` by `too_many_arguments`, and Compose and SwiftUI views. A change of a limit is a change of this document |
 | Kotlin size limits without detekt | If detekt 2.0 stays alpha, move the function and class limits to the custom Android Lint checks |
-| SARIF upload | Upload the SARIF reports of Android Lint and detekt to GitHub code scanning. The upload needs the `security-events: write` permission in the job |
-| iOS build in CI | A runner with Xcode 27.2 for the build with warnings as errors, `swiftlint analyze`, and the tests of `ios-lint`. On 2026-11-30, the GitHub-hosted macOS images have Xcode 26.6 or earlier |
 
 ## 11. Sources
 

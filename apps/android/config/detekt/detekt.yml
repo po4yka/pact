@@ -1,14 +1,8 @@
 # SPDX-License-Identifier: MPL-2.0
-#
-# detekt 2.0.0-alpha.7 (docs/STATIC-ANALYSIS.md §4.5). The build uses this file
-# on top of the default configuration (`buildUponDefaultConfig`), so it lists
-# only the changes. In detekt 2, each `allowed*` value is the largest permitted
-# value.
-#
-# The size and complexity limits are those of §8.1. A line count is a count of
-# code lines: blank lines and comment-only lines are not counted.
-# An exception is `@Suppress("detekt:<RuleName>")` on one item with a comment
-# that states the reason (§8.3).
+# detekt 2.0.0-alpha.7 configuration (docs/STATIC-ANALYSIS.md §4.5). The build
+# sets `buildUponDefaultConfig = true`, so this file changes only the rules
+# below; each other rule keeps its default. The values are the limits of
+# §8.1. Each value is the largest permitted value.
 
 complexity:
   LargeClass:
@@ -23,6 +17,7 @@ complexity:
     allowedConstructorParameters: 6
     ignoreDefaultParameters: true
   CognitiveComplexMethod:
+    # Off by default; §8.1 turns it on.
     active: true
     allowedComplexity: 15
   CyclomaticComplexMethod:
