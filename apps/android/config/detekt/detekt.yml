@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: MPL-2.0
+#
+# detekt 2.0.0-alpha.7 (docs/STATIC-ANALYSIS.md §4.5). The build uses this file
+# on top of the default configuration (`buildUponDefaultConfig`), so it lists
+# only the changes. In detekt 2, each `allowed*` value is the largest permitted
+# value.
+#
+# The size and complexity limits are those of §8.1. A line count is a count of
+# code lines: blank lines and comment-only lines are not counted.
+# An exception is `@Suppress("detekt:<RuleName>")` on one item with a comment
+# that states the reason (§8.3).
+
+complexity:
+  LargeClass:
+    active: true
+    allowedLines: 300
+  LongMethod:
+    active: true
+    allowedLines: 50
+  LongParameterList:
+    active: true
+    allowedFunctionParameters: 5
+    allowedConstructorParameters: 6
+    ignoreDefaultParameters: true
+  CognitiveComplexMethod:
+    active: true
+    allowedComplexity: 15
+  CyclomaticComplexMethod:
+    active: true
+    allowedComplexity: 14
+    ignoreSimpleWhenEntries: true
+  NestedBlockDepth:
+    active: true
+    allowedDepth: 4
+  ComplexCondition:
+    active: true
+    allowedConditions: 3
+
+naming:
+  FunctionNaming:
+    # A composable function has a name in PascalCase.
+    ignoreAnnotated: ['Composable']
+
+style:
+  # ktfmt owns the line width (§8.1).
+  MaxLineLength:
+    active: false

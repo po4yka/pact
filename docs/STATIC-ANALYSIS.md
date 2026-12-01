@@ -2,7 +2,7 @@
 
 - **Document version:** 0.2
 - **Date:** 30 November 2026
-- **Status:** selected checks. The `repo` job of §7.2 runs in CI. The Rust workspace and the two application skeletons use the checks of §3.1 to §3.4, §4.1 to §4.4, §4.6, §5.1 to §5.4, and the limits of §8 that rustc, Clippy, SwiftLint, and `tools/check_size.py` check. These parts are not added yet: the CI jobs of the Rust core and the two applications and the SARIF upload, the supply-chain tools of §3.5, `swiftlint analyze`, the sanitizers, Miri, fuzzing, and detekt with the Kotlin limits of §8. The ktfmt plugin runs only on request (§4.4)
+- **Status:** selected checks. The `repo` job of §7.2 runs in CI. The Rust workspace and the two application skeletons use the checks of §3.1 to §3.4, §4.1 to §4.4, §4.6, §5.1 to §5.4, and the limits of §8 that rustc, Clippy, SwiftLint, and `tools/check_size.py` check. The jobs `rust-lint`, `android-lint`, `android-detekt`, and the Linux part of `ios-lint` of §7.2 run in CI. detekt has the Kotlin limits of §8. These parts are not added yet: the iOS build in CI and `swiftlint analyze` (the hosted macOS images do not have Xcode 27.2), the SARIF upload to code scanning, CodeQL, the supply-chain tools of §3.5, the sanitizers, Miri, and fuzzing. The ktfmt plugin runs only on request (§4.4)
 - **Scope:** the Rust core, the Android application, the iOS application, and the repository
 
 This document selects the formatters, linters, static analyzers, and supply-chain checks, and the CI jobs that run them. [PLATFORM-STACK.md](PLATFORM-STACK.md) selects the frameworks and the build tools of the two applications. [ARCHITECTURE.md §17](ARCHITECTURE.md#17-security-verification-and-release-conditions) defines the verification levels and the release conditions. Tests, fuzzing, and device tests are in those documents. This document refers to them only where a CI job runs them.
@@ -30,7 +30,7 @@ The versions were checked against primary sources on the date of this document. 
 3. **Suppressions are local and have a reason.** A suppression applies to one item, not to a file or a module, when the tool permits it. It states the reason in the source. The exceptions that are wider than one item are for the generated bindings and for one library, and this document names them: the generated Swift target ([§5.2](#52-swift-compiler)); the explicit API warning level of `:core:ffi` and the file-level suppression in the generated Kotlin file ([§4.2](#42-kotlin-compiler)); and the two path-scoped exceptions in `lint.xml` for JNA and the generated Kotlin file ([§4.3](#43-android-lint)). A hand-written `unsafe` block in `pact-ffi` gets an item-level exception ([§3.2](#32-compiler-and-rustdoc-lints)). Rust uses `#[expect(lint, reason = "…")]` or `#[allow(lint, reason = "…")]`. The project has no baseline files: Android Lint has no `lint-baseline.xml`, and detekt and SwiftLint have no baseline.
 4. **Generated code is not formatted or style-linted.** The UniFFI bindings in Kotlin and Swift are excluded from ktfmt, `swift format`, detekt, and SwiftLint. The compilers still check them. [§4.2](#42-kotlin-compiler) and [§5.2](#52-swift-compiler) state the compiler exceptions.
 5. **Tools are pinned.** Each tool has an exact version. A Cargo tool is installed with `cargo install --locked --version`. A Gradle plugin is in the version catalog. A Swift package plugin has an `exact:` requirement. A GitHub Action is pinned by its full commit SHA, with the version in a comment.
-6. **Stable releases only.** The rule of [PLATFORM-STACK.md §1](PLATFORM-STACK.md#1-rules-for-dependencies), rule 1, applies to each tool that builds or checks the release artifact. Two tools are pre-release versions. They never build a release artifact and are not on its build classpath:
+6. **Stable releases only.** The rule of [PLATFORM-STACK.md §1](PLATFORM-STACK.md#1-rules-for-dependencies), rule 1, applies to each tool that builds or checks the release artifact. Two tools are pre-release versions. They never build a release artifact, and no release task depends on them:
    - detekt 2.0.0-alpha.7 runs only in an advisory job. The user approved this exception ([§4.5](#45-detekt-advisory)).
    - A pinned Rust nightly toolchain runs only Miri and fuzzing ([§3.6](#36-dynamic-analysis-in-ci)). [ARCHITECTURE.md §17.5](ARCHITECTURE.md#175-fuzzing-and-negative-tests) requires fuzzing, and `cargo-fuzz` and Miri have no stable version.
 7. **No tool decides trust.** A check finds defects. It does not replace the evaluation of a cryptographic dependency ([CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria)), the review of a change, or an external audit ([ARCHITECTURE.md §17.7](ARCHITECTURE.md#177-external-review)).
@@ -196,7 +196,7 @@ lint {
 - `checkAllWarnings` turns on the checks that are off by default. A check that does not apply to Pact is disabled in `lint.xml`, with the reason in an XML comment. Two exceptions in `lint.xml` are scoped by path: `InvalidPackage` for the JNA artifact, which refers to `java.awt` for the desktop, and `SyntheticAccessor` for the generated Kotlin bindings. `ComposeCompositionLocalUsage` permits only `LocalStatusColors`, the status colors of the theme.
 - There is no `lint-baseline.xml` ([§1](#1-rules-for-checks), rule 3).
 - CI runs `:app:lintRelease`, because R8 and the release manifest change what Lint sees.
-- The SARIF report goes to GitHub code scanning.
+- The SARIF report is to go to GitHub code scanning. The upload is not added yet ([§10](#10-open-items)).
 
 ### 4.4. ktfmt
 
@@ -209,10 +209,13 @@ lint {
 
 The user approved detekt 2.0.0-alpha.7 as an advisory check. Its compatibility table lists Kotlin 2.4.21, Gradle 9.9.3, and AGP 9.5.3. detekt 1.23.8 is not an option: it embeds the Kotlin 2.0 compiler and gives false results on newer Kotlin metadata.
 
-- The convention plugin applies `dev.detekt` only when the Gradle property `pact.detekt=true` is set. Only the detekt CI job sets it. The plugin is then not on the classpath of the release build, and its deprecation warnings cannot fail a build with `--warning-mode=fail`.
+- The convention plugin `pact.detekt` applies `dev.detekt` only when the Gradle property `pact.detekt=true` is set. Only the detekt CI job sets it. The plugin classes are on the classpath of `build-logic`, as the classes of the ktfmt plugin are, but a build without the property does not apply the plugin and does not resolve the detekt tools. No release task depends on a detekt task, and detekt does not change the APK.
+- The type resolution of a variant reads the classes that KSP generates for it. The detekt plugin does not declare this input, so the convention plugin makes each detekt task depend on the KSP task of its variant. Without this, Gradle rejects the build.
 - The plugin uses `buildUponDefaultConfig = true` and `ignoreFailures = true`. The configuration file is `config/detekt/detekt.yml`.
-- `detekt.yml` sets the size and complexity limits of [§8](#8-size-and-complexity-limits). It turns off `MaxLineLength`, because ktfmt owns the line width.
-- The CI job runs detekt with type resolution. The job is not a required check. Its SARIF report goes to GitHub code scanning.
+- `detekt.yml` sets the size and complexity limits of [§8](#8-size-and-complexity-limits). It turns off `MaxLineLength`, because ktfmt owns the line width. `FunctionNaming` ignores functions with the `@Composable` annotation, because a composable function has a name in PascalCase.
+- The CI job `android-detekt` runs `detektMain` and `detektTest` with type resolution. The job is not a required check. It keeps the SARIF reports as a job artifact. The upload to code scanning is not added yet.
+- A build with this change gives the same release APK, byte for byte, as a build without it.
+- The first run on the skeleton found no violation of a limit of §8. It found three findings of other default rules in `:core:ffi`; they are advisory.
 - An alpha release can change the configuration format and the rule names. When detekt 2.0 has a stable release, the job becomes blocking ([§10](#10-open-items)).
 
 ### 4.6. Module rules
@@ -226,7 +229,7 @@ A task in `build-logic` checks the module graph of [PLATFORM-STACK.md §3.7](PLA
 | Tool | Version | Use |
 | --- | --- | --- |
 | Swift compiler | 6.4.2 (Xcode 27.2) | Compiler diagnostics |
-| `swift format` | 6.4.4 (in the Xcode 27.2 toolchain) | Formatting and lint |
+| `swift format` | 6.4.4 (in the Xcode 27.2 toolchain); 6.4.3 in CI ([§7.2](#72-ci-gates)) | Formatting and lint |
 | SwiftLint | 0.65.1, through the `SwiftLintPlugins` package 0.65.1 | Rules that `swift format` does not have ([§5.4](#54-swiftlint)) |
 | Xcode sanitizers | Xcode 27.2 | Address Sanitizer and Thread Sanitizer in a test plan |
 
@@ -251,6 +254,7 @@ The Xcode targets and the Swift packages use the same settings:
 ### 5.3. swift format
 
 - `swift format lint --strict` runs in CI. `--strict` makes each lint finding an error.
+- CI uses the `swift` 6.4.3 image on Linux, because no `swift` 6.4.4 image exists on 2026-11-30. The local toolchain of Xcode 27.2 has swift-format 6.4.4. The two versions gave the same result on the skeleton. If they disagree on a later source, the result of CI decides, and [§10](#10-open-items) records the difference.
 - `.swift-format` turns on these opt-in rules: `NeverForceUnwrap`, `NeverUseForceTry`, `NeverUseImplicitlyUnwrappedOptionals`, `AllPublicDeclarationsHaveDocumentation`, `ValidateDocumentationComments`.
 - `AllPublicDeclarationsHaveDocumentation` applies to the `public` API of the local packages. The application target has no `public` declarations.
 - The generated UniFFI Swift file is excluded.
@@ -259,7 +263,7 @@ The Xcode targets and the Swift packages use the same settings:
 
 The user selected SwiftLint 0.65.1. It adds rules that `swift format` and the compiler do not have.
 
-- **Installation.** The `SwiftLintPlugins` package at `exact: "0.65.1"` gives a command plugin. The package `apps/ios/Tools` depends on it, and `apps/ios/lint.sh` runs the plugin. CI and the lefthook hook run it. It is not a build-tool plugin, so a SwiftLint failure does not stop a local build.
+- **Installation.** The `SwiftLintPlugins` package at `exact: "0.65.1"` gives a command plugin. The package `apps/ios/Tools` depends on it, and `apps/ios/lint.sh` runs the plugin locally. It is not a build-tool plugin, so a SwiftLint failure does not stop a local build. CI runs the SwiftLint 0.65.1 Linux release, with its SHA-256 digest, in the pinned `swift` image ([§7.2](#72-ci-gates)). No lefthook hook runs SwiftLint.
 - **Rules.** `.swiftlint.yml` uses `only_rules`. A rule that `swift format` also has, or a style rule that can conflict with the formatter, is not in the list. `swift format` `NeverForceUnwrap` also reports force casts, so `force_cast` is not in the list.
 - **Custom rules.** `only_rules` contains `custom_rules`; without it, the custom rules do not run. Each custom rule is a regular expression with the severity `error`:
   - no `print(`, `debugPrint(`, `dump(`, or `NSLog(` in non-test code;
@@ -267,7 +271,7 @@ The user selected SwiftLint 0.65.1. It adds rules that `swift format` and the co
   - no `UserDefaults` and no `@AppStorage`, because the Rust vault owns the state ([ARCHITECTURE.md §10](ARCHITECTURE.md#10-local-storage));
   - no `fatalError(` in non-test code, except in the composition root with a reason.
 - **Built-in rules:** `fatal_error_message`, `discouraged_optional_boolean`, `weak_delegate`, `unowned_variable_capture`, and the size and complexity rules of [§8](#8-size-and-complexity-limits): `type_body_length`, `function_body_length`, `closure_body_length`, `function_parameter_count`, `cyclomatic_complexity`, `nesting`, `large_tuple`. `file_length` and `line_length` are not in the list ([§8.1](#81-limits)).
-- **Analyzer rules:** the `analyzer_rules` key lists `unused_import` and `unused_declaration`. `swiftlint analyze` runs them in CI with the compiler log of the CI build.
+- **Analyzer rules:** the `analyzer_rules` key lists `unused_import` and `unused_declaration`. `swiftlint analyze` runs them with the compiler log of an Xcode build. It needs macOS with Xcode 27.2, so it is not in CI yet ([§10](#10-open-items), "iOS build in CI").
 - **Swift 6.4 support.** SwiftLint 0.65.1 was released on 2026-08-21, before Xcode 27. Its parser is SwiftSyntax. It parses the Swift 6.4 sources of the application skeleton, and each custom rule reports a probe file. If a later Swift 6.4 source does not parse correctly, the job is advisory until a SwiftLint release supports Swift 6.4 ([§10](#10-open-items)).
 - **Custom rules and line feeds.** SwiftLint compiles a custom regular expression with "dot matches line separators". A rule that checks one line excludes the line feed explicitly, for example with `[^\n]*` in place of `.*`.
 
@@ -329,10 +333,10 @@ The user selected lefthook 2.2.4. `lefthook.yml` at the root sets `min_version: 
 
 | Hook | Commands | Files |
 | --- | --- | --- |
-| `pre-commit` | `cargo fmt --check`, the ktfmt check, `swift format lint --strict`, `typos`, `tools/check_size.py` | The staged files of each language |
-| `pre-push` | `cargo clippy` with the CI arguments, `reuse lint`, the offline link check | The workspace |
+| `pre-commit` | `typos` and `tools/check_size.py` on the staged files; `cargo fmt --all --check`, the ktfmt check, and `apps/ios/format.sh --check` when a staged file is in their language | The staged files; the formatters check the whole project of the language |
+| `pre-push` | The two `cargo clippy` commands of `rust-lint` when a pushed file is a Rust source, a TOML file, or `Cargo.lock`; `reuse lint`; the offline link check | The workspace |
 
-The hooks run only fast checks. Android Lint, the iOS build, Miri, and CodeQL run only in CI.
+The hooks run only fast checks. Android Lint and detekt run only in CI. The iOS build, Miri, and CodeQL are CI checks that are not added yet ([§10](#10-open-items)).
 
 ### 7.2. CI gates
 
@@ -342,9 +346,9 @@ The hooks run only fast checks. Android Lint, the iOS build, Miri, and CodeQL ru
 | `rust-supply-chain` | Linux | `cargo deny check`; `cargo vet --locked`; `cargo shear`; the release feature check ([§3.5](#35-supply-chain)) | Yes |
 | `rust-miri` | Linux, pinned nightly | Miri on the crates of [§3.6](#36-dynamic-analysis-in-ci) | Yes |
 | `rust-fuzz-smoke` | Linux, pinned nightly | A short run of each fuzz target | Yes |
-| `android-lint` | Linux | ktfmt check with `-Ppact.ktfmt=true`; `:app:lintRelease`; the build with `allWarningsAsErrors` and `--warning-mode=fail`; the module rules | Yes |
-| `android-detekt` | Linux | detekt with type resolution | No |
-| `ios-lint` | macOS, Xcode 27.2 | `swift format lint --strict`; the build with warnings as errors; `swiftlint lint --strict`; `swiftlint analyze` | Yes, after the check of [§5.4](#54-swiftlint) |
+| `android-lint` | Linux | ktfmt check with `-Ppact.ktfmt=true`; `:app:lintRelease`, which compiles the release sources; the compilation of the debug sources and the unit-test sources, all with `allWarningsAsErrors` and `--warning-mode=fail`; the module rules | Yes |
+| `android-detekt` | Linux | detekt with type resolution; the SARIF reports as a job artifact | No |
+| `ios-lint` | Linux, the `swift` 6.4.3 image by its digest | `swift format lint --strict`; `swiftlint lint --strict` with the SwiftLint 0.65.1 Linux release. The build with warnings as errors and `swiftlint analyze` need macOS with Xcode 27.2 and are not in CI yet ([§10](#10-open-items)) | Yes |
 | `repo` | Linux | `reuse lint`; `typos`; the offline link check; `actionlint`; `zizmor`; `tools/check_size.py` and its unit tests ([§8.2](#82-file-length-check)); the unit tests of the agent hooks ([AGENTS.md](../AGENTS.md#agent-hooks-and-subagents)) | Yes |
 | `codeql` | Linux | Rust, Kotlin, and GitHub Actions | Alerts are triaged; high and critical alerts block a release |
 | `fuzz`, `links-external` | Linux, schedule | Long fuzzing; external links | No |
@@ -400,7 +404,7 @@ An exception follows [§1](#1-rules-for-checks), rule 3: it applies to one item 
 | Tool | Form of an exception |
 | --- | --- |
 | Clippy | `#[expect(clippy::<lint>, reason = "…")]` on the item. `expect` fails when the item no longer breaks the limit, so the exception does not stay after a refactor |
-| detekt | `@Suppress("<RuleName>")` on the item, with a comment that states the reason. The exact form of the rule ID that detekt 2.0 accepts is not verified ([§10](#10-open-items)) |
+| detekt | `@Suppress("detekt:<RuleName>")` on the item, with a comment that states the reason. detekt 2.0.0-alpha.7 accepts the rule name with or without the prefix `detekt:`; the prefix shows the tool |
 | SwiftLint | `// swiftlint:disable:next <rule>` on the line before the line that SwiftLint reports, with a comment that states the reason |
 | `tools/check_size.py` | A marker comment in the first ten lines of the file: `// check-size: <limit> -- <reason>`. The script fails when the file is within the normal limit, so a marker does not stay after the file becomes short |
 
@@ -440,9 +444,10 @@ A protocol state machine or a generated table can need an exception. Protocol te
 | Android security lints | Add `com.android.security.lint:lint` if its maintenance continues |
 | Custom Android Lint checks | A `:lint` module for Pact rules, for example no `android.util.Log` in release code |
 | Rust stack frame limit | The group and the configuration key of `large_unopt_stack_frames` after the rename in Rust 1.100, and its limit. A frame of about 512000 bytes uses almost all of the 512 KiB stack of a secondary thread on iOS. Select the limit from the stack use of the selected ML-DSA and ML-KEM crates on the thread that calls Rust |
-| detekt suppression ID | The form of the rule ID in `@Suppress` that detekt 2.0 accepts |
 | Size limits on real code | Check the limits of [§8](#8-size-and-complexity-limits) on the first crates, features, and screens: a large `match`, the count of `self` by `too_many_arguments`, and Compose and SwiftUI views. A change of a limit is a change of this document |
 | Kotlin size limits without detekt | If detekt 2.0 stays alpha, move the function and class limits to the custom Android Lint checks |
+| SARIF upload | Upload the SARIF reports of Android Lint and detekt to GitHub code scanning. The upload needs the `security-events: write` permission in the job |
+| iOS build in CI | A runner with Xcode 27.2 for the build with warnings as errors, `swiftlint analyze`, and the tests of `ios-lint`. On 2026-11-30, the GitHub-hosted macOS images have Xcode 26.6 or earlier |
 
 ## 11. Sources
 

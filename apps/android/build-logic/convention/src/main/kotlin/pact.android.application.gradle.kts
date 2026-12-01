@@ -8,6 +8,7 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 plugins {
     id("com.android.application")
     id("pact.ktfmt")
+    id("pact.detekt")
     id("pact.module-rules")
 }
 
