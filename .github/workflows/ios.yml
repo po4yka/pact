@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: MPL-2.0
+# The `ios-lint` job of docs/STATIC-ANALYSIS.md §7.2, as far as Linux can run
+# it: `swift format lint --strict` (§5.3) and `swiftlint lint --strict` with
+# the size and complexity limits of §8.1 (§5.4). The commands are those of
+# `apps/ios/format.sh --check` and `apps/ios/lint.sh`.
+#
+# The GitHub-hosted macOS images do not have Xcode 27.2, so the build with
+# warnings as errors and `swiftlint analyze` are not in CI yet (§10).
+#
+# Rules (§1, §6.3): the Swift image is pinned by its index digest, each
+# downloaded tool has an exact version and a SHA-256 digest, and the workflow
+# has no permissions by default.
+
+name: ios
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios-lint:
+    name: ios-lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      # Swift 6.4.3, by its index digest. Its swift-format is 6.4.3; Xcode 27.2
+      # has 6.4.4, and no 6.4.4 image exists yet (STATIC-ANALYSIS §5.3). The image also has the SourceKit library that SwiftLint loads.
+      SWIFT_IMAGE: swift@sha256:4ed5e0210b244aab174450e0b79014c17db60c63c6daf0709347fe50c767293a # 6.4.3-noble
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # SwiftLint 0.65.1, the Linux release of the version that
+      # apps/ios/Tools pins. The image has no curl, so the runner downloads it.
+      - name: Install SwiftLint
+        run: |
+          set -euo pipefail
+          work="${RUNNER_TEMP}/swiftlint"
+          mkdir -p "${work}"
+          curl --fail --silent --show-error --location --proto '=https' \
+            --output "${work}/swiftlint.zip" \
+            https://github.com/realm/SwiftLint/releases/download/0.65.1/swiftlint_linux_amd64.zip
+          echo "caeed6f4a679c35539ffaf124f6c4ab4a8416917f7d8796279dc52b74026059d  ${work}/swiftlint.zip" \
+            | sha256sum --check --strict -
+          unzip -q -o "${work}/swiftlint.zip" swiftlint -d "${work}/bin"
+
+      - name: Format (swift format lint)
+        run: >-
+          docker run --rm --volume "${GITHUB_WORKSPACE}:/w:ro" --workdir /w/apps/ios "${SWIFT_IMAGE}"
+          swift format lint --strict --recursive --configuration .swift-format
+          Pact PactTests
+          Packages/PactAbout Packages/PactDesign Packages/PactPlatform
+          Packages/PactCoreFFI/Package.swift
+          Packages/PactCoreFFI/Sources/PactCoreFFI
+          Packages/PactCoreFFI/Tests
+
+      - name: Lint (SwiftLint)
+        run: >-
+          docker run --rm --volume "${GITHUB_WORKSPACE}:/w:ro"
+          --volume "${RUNNER_TEMP}/swiftlint/bin:/opt/swiftlint:ro" --workdir /w/apps/ios "${SWIFT_IMAGE}"
+          /opt/swiftlint/swiftlint lint --strict --no-cache --config .swiftlint.yml
+          Pact PactTests Packages

@@ -29,6 +29,7 @@ A feature module depends on `:core:*` modules only.
 | `pact.android.test` | The libraries of the JVM tests |
 | `pact.android.rust` | The task that calls `cargo ndk` and gives the libraries to each variant as generated `jniLibs` |
 | `pact.ktfmt` | The `ktfmtCheck` and `ktfmtFormat` tasks |
+| `pact.detekt` | detekt with the Kotlin size and complexity limits of `config/detekt/detekt.yml`, only with `-Ppact.detekt=true` (advisory) |
 
 `gradle/libs.versions.toml` is the one version catalog. An entry exists only if a module or the build logic uses it.
 

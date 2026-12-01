@@ -238,9 +238,11 @@ Run these commands in `apps/android`. They need JDK 21, the Android SDK with pla
 | Android Lint with the Compose checks, for each module from `:app` | `./gradlew --warning-mode=fail :app:lintRelease` |
 | Module rules | `./gradlew --warning-mode=fail checkModuleRules` |
 | Format | `./gradlew -Ppact.ktfmt=true ktfmtCheck` |
+| detekt 2.0.0-alpha.7 with the Kotlin size and complexity limits (advisory) | `./gradlew -Ppact.detekt=true --warning-mode=fail detektMain detektTest` |
 | Tests of the build logic | `./gradlew -p build-logic --warning-mode=fail test` |
 
 - The Kotlin compiler treats warnings as errors (`docs/STATIC-ANALYSIS.md` §4.2). `lint.xml` lists the disabled Lint checks with their reasons.
+- detekt is a pre-release version, so it is applied only with `-Ppact.detekt=true` and its findings do not fail the build (`docs/STATIC-ANALYSIS.md` §4.5). `config/detekt/detekt.yml` has the limits of `docs/STATIC-ANALYSIS.md` §8.1. Read its report, and fix a new finding of a size or complexity limit, or add a suppression with a reason (§8.3).
 - The ktfmt plugin is applied only with `-Ppact.ktfmt=true`, because it calls a deprecated Gradle API (`docs/STATIC-ANALYSIS.md` §4.4). `./gradlew -Ppact.ktfmt=true ktfmtFormat` formats the Kotlin sources, the Gradle scripts of each project, and `build-logic/convention`. `./gradlew recordRoborazziDebug` records the screenshots again after an intended change of the UI.
 - `:core:ffi:cargoNdkBuild` calls `cargo ndk` for `arm64-v8a` and `x86_64`, and it rejects a cargo-ndk version that is not the pinned one. `:app:verifyDebugPageAlignment` and `:app:verifyReleasePageAlignment` run after each task that packages an APK. They check each `.so` file in the APK, including the files of JNA, and they require `libpact_ffi.so` for each ABI. The report is `app/build/reports/page-alignment/`. An Android App Bundle is not checked yet.
 - The screenshots cover the light theme, the dark theme, a font scale of 2, and an expanded window. Robolectric downloads its Android runtime JAR files when a test runs: Gradle dependency verification does not cover this download.
@@ -250,6 +252,8 @@ Run these commands in `apps/android`. They need JDK 21, the Android SDK with pla
   2. `./gradlew --write-verification-metadata pgp,sha256 --export-keys` with the tasks of this table, then copy the new entries of `build-logic/gradle/verification-metadata.xml` into `gradle/verification-metadata.xml`.
 
   Delete the `verification-keyring.gpg` files (the build reads the armored `.keys` files) and review the diff.
+
+  CI runs on Linux with an empty Gradle home. A local run does not record two kinds of entries that CI needs: the Linux variant of a platform-specific artifact (for example `aapt2-<version>-linux.jar`, where macOS resolves the `osx` variant), and the metadata of a version that conflict resolution replaces, when the local Gradle home already has it in its cache. Add such an entry with the SHA-256 of the file from its repository, and let CI confirm it.
 
 ### iOS application
 
@@ -286,10 +290,10 @@ These commands need Xcode 27.2. The simulator name is an example: use an install
 
 - The versions are REUSE 6.3.0, typos 1.52.2, lychee 0.24.2, actionlint 1.7.12, and zizmor 1.33.1. The workflow pins each one. A different local version can give a different result, so CI decides.
 - Ask the user before you install or download a tool, also with `uvx`. With the approval of the user and without `reuse` on the `PATH`, run `uvx --from 'reuse[charset-normalizer]==6.3.0' reuse lint`. Without zizmor 1.33.1, run `uvx zizmor@1.33.1 --offline .`.
-- `lefthook.yml` runs typos and `tools/check_size.py` before a commit, and `reuse lint` and the link check before a push, after `lefthook install`. Do not run `lefthook install` for the user: it changes the git hooks of each worktree of the repository.
+- `lefthook.yml` runs typos, `tools/check_size.py`, and the formatter of each language with a staged file before a commit, and Clippy, `reuse lint`, and the link check before a push, after `lefthook install`. Do not run `lefthook install` for the user: it changes the git hooks of each worktree of the repository.
 - Run the tests of the agent hooks after a change in `.claude/hooks/`, and the tests of `tools/` after a change in `tools/`.
 - A false finding of typos goes into `_typos.toml` with a comment, not into the text. Fix a real typo in the text.
-- The CI jobs of the Rust core and the two applications, and the supply-chain tools of `docs/STATIC-ANALYSIS.md` §3.5, are not added yet.
+- `.github/workflows/rust.yml`, `android.yml`, and `ios.yml` run the lint jobs of `docs/STATIC-ANALYSIS.md` §7.2. `ios-lint` runs `swift format` and SwiftLint in the pinned `swift` 6.4.3 image on Linux, because the hosted macOS images do not have Xcode 27.2. Not in CI yet: the iOS build and `swiftlint analyze`, the tests of the three parts, `tools/packaging/generate-bindings.sh --check`, the SARIF upload, CodeQL, Miri, fuzzing, and the supply-chain tools of `docs/STATIC-ANALYSIS.md` §3.5.
 
 ### Rules for each change
 

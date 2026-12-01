@@ -23,6 +23,7 @@ dependencies {
     compileOnly(libs.hilt.gradle.plugin)
     compileOnly(libs.roborazzi.gradle.plugin)
     implementation(libs.ktfmt.gradle.plugin)
+    implementation(libs.detekt.gradle.plugin)
 
     testImplementation(libs.junit)
 }

@@ -1,0 +1,54 @@
+# SPDX-License-Identifier: MPL-2.0
+# The `rust-lint` job of docs/STATIC-ANALYSIS.md §7.2: rustfmt, Clippy with
+# the lints and the size and complexity limits of §3.2, §3.3, and §8, and the
+# documentation lints. The commands are those of AGENTS.md, "Rust core".
+#
+# Rules (STATIC-ANALYSIS §1, §6.3): each action is pinned by its full commit
+# SHA with the version in a comment; the workflow has no permissions by
+# default. `rust-toolchain.toml` pins the toolchain and `Cargo.lock` pins each
+# crate.
+
+name: rust
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rust-lint:
+    name: rust-lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # rustup installs the toolchain, the components, and the targets of
+      # rust-toolchain.toml.
+      - name: Install the pinned Rust toolchain
+        run: rustup toolchain install
+
+      - name: Format (rustfmt)
+        run: cargo fmt --all --check
+
+      - name: Lint (Clippy)
+        run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+
+      - name: Lint without the default features (Clippy)
+        run: cargo clippy --workspace --all-targets --no-default-features --locked -- -D warnings
+
+      - name: Documentation lints (rustdoc)
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --workspace --no-deps --locked

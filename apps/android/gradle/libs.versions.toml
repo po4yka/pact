@@ -48,6 +48,9 @@ turbine = "1.2.1"
 # Static analysis (docs/STATIC-ANALYSIS.md §4.1)
 ktfmt = "0.65.1"
 ktfmt-gradle = "0.29.0"
+# Pre-release by the decision of the user: an advisory check only
+# (docs/STATIC-ANALYSIS.md §1 rule 6, §4.5).
+detekt = "2.0.0-alpha.7"
 compose-lint-checks = "1.6.1"
 
 # Shared toolchain (§2). The Gradle task rejects a different cargo-ndk.
@@ -96,6 +99,7 @@ ksp-gradle-plugin = { module = "com.google.devtools.ksp:symbol-processing-gradle
 hilt-gradle-plugin = { module = "com.google.dagger:hilt-android-gradle-plugin", version.ref = "hilt" }
 roborazzi-gradle-plugin = { module = "io.github.takahirom.roborazzi:roborazzi-gradle-plugin", version.ref = "roborazzi" }
 ktfmt-gradle-plugin = { module = "com.ncorti.ktfmt.gradle:plugin", version.ref = "ktfmt-gradle" }
+detekt-gradle-plugin = { module = "dev.detekt:detekt-gradle-plugin", version.ref = "detekt" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
