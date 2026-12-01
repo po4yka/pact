@@ -23,6 +23,7 @@ fn the_lengths_follow_the_specification() {
     assert_eq!(OperationId::LEN, 32);
     assert_eq!(Challenge::LEN, 32);
     assert_eq!(KeyHandle::LEN, 32);
+    assert_eq!(RoutingReference::LEN, 32);
     assert_eq!(KeyBundleHash::LEN, 64);
     assert_eq!(PayloadHash::LEN, 64);
 }

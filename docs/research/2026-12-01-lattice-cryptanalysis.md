@@ -1,0 +1,23 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+# Pact profile review after the CIRG assessment
+
+**Decision on 1 December 2026.** Retain X-Wing for capsule encryption and ECDSA P-256 with pure ML-DSA-87 for signatures as candidates for the first protocol version. CIRG estimates that the reported quantum algorithm costs more than earlier attacks at the standard parameters. The protocol freeze still requires evidence for the complete profiles on both platforms. [CIRG assessment, 30 November 2026](https://cirg.org/statements/1/) · [Pact algorithm table](../CRYPTOGRAPHY.md#32-algorithm-table)
+
+## What the result covers
+
+Anthropic gives a quantum algorithm for certain module-lattice problems. At fixed module rank, its time bound grows as `2^O((log n)^2)` with the ring degree `n`. ML-KEM and ML-DSA keep `n = 256` across their parameter sets. The Lean theorems give sufficient conditions on scaled families. Key recovery for the ML-KEM-like family assumes `n ≥ 2^29`. Recovery of the secret vector `s₁` for the ML-DSA-like family assumes `n ≥ 2^30`. Both statements also restrict the modulus. These are bounds in a machine model. They give no attack cost at Pact's parameters. This review inspected the statements and the authors' account of their scope. Independent proof replay remains outside its evidence. [Lean statements at the reviewed commit](https://raw.githubusercontent.com/anthropics/formal-math/487d55985d80f85f6b749248c513ec43eae38336/lattices/PaperDefs/P01/Cases.lean) · [Differences between the papers and the formalization](https://raw.githubusercontent.com/anthropics/formal-math/487d55985d80f85f6b749248c513ec43eae38336/lattices/docs/departures.md) · [CIRG, notes 1–3](https://cirg.org/statements/1/)
+
+## Consequences for the two profiles
+
+| Candidate | Reason to retain it | Evidence needed before freeze |
+| --- | --- | --- |
+| `Pact-Seal-1` | X-Wing specifies X25519, ML-KEM-768 and a specific combiner. ML-KEM-1024 would require a separate construction and profile. | Use the selected PQ HPKE revision 05 for key derivation. Verify its vectors across providers, then measure the complete capsule on each target platform. [X-Wing draft 11](https://www.ietf.org/archive/id/draft-connolly-cfrg-xwing-kem-11.html) · [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final) · [Pact draft comparison](../CRYPTOGRAPHY.md#31-status-and-versioning) |
+| `Pact-Sign-1` | ML-DSA-87 is the highest parameter set in FIPS 204. Pact selects P-256 for device-bound signing and requires both signatures on the same object. Rare approvals can justify the 4,627-byte ML-DSA signature. | Verify pure ML-DSA interoperability and authorization for each signing key on real devices. Measure signing and verification time and the size of a signed approval. [FIPS 204, Tables 1 and 2](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.204.pdf) · [Pact signature requirements](../CRYPTOGRAPHY.md#34-ml-dsa-role-and-use) |
+
+The two post-quantum components depend on structured lattices. A result about that structure can warrant review of both profiles. Its effect on capsule confidentiality and its effect on signature authenticity need separate assessments. X25519 and P-256 do not provide a second post-quantum assumption against a sufficiently capable quantum adversary. [CIRG assessment](https://cirg.org/statements/1/) · [Pact hybrid assumptions](../CRYPTOGRAPHY.md#22-what-the-hybrid-gives)
+
+## When to reopen the choice
+
+- Reopen the affected profile if an independent analysis materially lowers the best known cost at the exact ML-KEM-768 or ML-DSA-87 parameters, or if NIST changes its guidance for that use. Record the affected operation, success probability, computational model, resources and comparison with the previous estimate. A better asymptotic bound by itself supplies no comparable cost at `n = 256`. [CIRG assessment](https://cirg.org/statements/1/) · [FIPS 203 and errata](https://csrc.nist.gov/pubs/fips/203/final) · [FIPS 204 and errata](https://csrc.nist.gov/pubs/fips/204/final)
+- At freeze, record the device, OS, provider and version, key protection, authorization behavior, and cross-platform vector results. Measure capsule and approval sizes and operation latency on each supported class of device. Record user prompt time separately. If the hardware or provider cannot meet the profile, or if a higher-strength candidate is viable, compare complete profiles under the same conditions. A replacement needs its own specification, review and approval. Device measurements are pending. [Pact provider and freeze decisions](../ARCHITECTURE.md#19-decisions-to-finalize-before-production) · [Pact cryptographic agility](../CRYPTOGRAPHY.md#36-cryptographic-agility)

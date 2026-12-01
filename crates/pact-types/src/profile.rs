@@ -23,8 +23,8 @@ impl ProfileId {
 
     /// The name of the profile in the specification.
     ///
-    /// The name is not the wire identifier. The wire encoding of a profile
-    /// identifier is not defined yet.
+    /// The name is for display. Each wire format specifies its identifier
+    /// separately (see `docs/CAPSULE-FORMAT.md` for the capsule candidate).
     #[must_use]
     pub const fn name(self) -> &'static str {
         match self {
