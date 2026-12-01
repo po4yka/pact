@@ -1,0 +1,92 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact
+
+import android.Manifest
+import android.app.Activity
+import android.app.Application
+import android.content.pm.PackageManager
+import android.view.Window
+import android.view.WindowManager
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.Shadows.shadowOf
+
+/** The screen protection of docs/ARCHITECTURE.md §14.9. */
+@RunWith(AndroidJUnit4::class)
+class ScreenProtectionTest {
+    private val application: Application = ApplicationProvider.getApplicationContext()
+
+    @Test
+    fun theManifestRequestsThePermissionToHideOverlayWindows() {
+        val info =
+            application.packageManager.getPackageInfo(
+                application.packageName,
+                PackageManager.PackageInfoFlags.of(PackageManager.GET_PERMISSIONS.toLong()),
+            )
+
+        assertTrue(
+            info.requestedPermissions.orEmpty().contains(Manifest.permission.HIDE_OVERLAY_WINDOWS),
+        )
+    }
+
+    @Test
+    fun theWindowOfTheMainActivityIsSecureAndHidesOverlayWindows() {
+        // The system grants the permission at install time. Robolectric does not.
+        shadowOf(application).grantPermissions(Manifest.permission.HIDE_OVERLAY_WINDOWS)
+
+        // `create` does not attach the window, so no screen calls the Rust core.
+        val window = Robolectric.buildActivity(MainActivity::class.java).create().get().window
+
+        assertSecure(window)
+        assertHidesOverlayWindows(window)
+    }
+
+    @Test
+    fun theProtectionSetsBothFlagsOnAWindow() {
+        shadowOf(application).grantPermissions(Manifest.permission.HIDE_OVERLAY_WINDOWS)
+        val window = Robolectric.buildActivity(Activity::class.java).create().get().window
+
+        window.applyScreenProtection()
+
+        assertSecure(window)
+        assertHidesOverlayWindows(window)
+    }
+
+    @Test
+    fun withoutThePermissionTheProtectionFailsAndDoesNotContinueSilently() {
+        shadowOf(application).denyPermissions(Manifest.permission.HIDE_OVERLAY_WINDOWS)
+        val window = Robolectric.buildActivity(Activity::class.java).create().get().window
+
+        assertThrows(SecurityException::class.java) { window.applyScreenProtection() }
+    }
+
+    private fun assertSecure(window: Window) {
+        assertEquals(
+            WindowManager.LayoutParams.FLAG_SECURE,
+            window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE,
+        )
+    }
+
+    /**
+     * Reads the private flag that `setHideOverlayWindows(true)` sets. The SDK does not publish the
+     * field and the flag, so the test reads them by reflection from the Android runtime of
+     * Robolectric.
+     */
+    private fun assertHidesOverlayWindows(window: Window) {
+        val layoutParams = WindowManager.LayoutParams::class.java
+        val hideFlag =
+            layoutParams.getField("SYSTEM_FLAG_HIDE_NON_SYSTEM_OVERLAY_WINDOWS").getInt(null)
+        val privateFlags = layoutParams.getField("privateFlags").getInt(window.attributes)
+
+        assertNotEquals(0, hideFlag)
+        assertEquals(hideFlag, privateFlags and hideFlag)
+    }
+}

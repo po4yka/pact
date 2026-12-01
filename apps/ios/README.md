@@ -14,7 +14,7 @@ Run `tools/packaging/build-xcframework.sh` before the first build. The package `
 | `PactTests` | Tests that run inside the application, also the Keychain tests. `PACT_KEYCHAIN_PROMPT_TESTS=1` (as `TEST_RUNNER_PACT_KEYCHAIN_PROMPT_TESTS=1` for `xcodebuild`) also runs the tests that open an item |
 | `Packages/PactCoreFFI` | The binary target `PactCoreRust` (the XCFramework), the target `PactCoreBindings` (the generated UniFFI Swift file), and the product `PactCoreFFI` (the hand-written `Sendable` wrapper) |
 | `Packages/PactPlatform` | The native adapters: `KeychainSecureStorage`. Its Keychain tests are in `PactTests`, because the Keychain needs a host application |
-| `Packages/PactDesign` | The fixed status colors |
+| `Packages/PactDesign` | The fixed status colors and the privacy cover, which hides the content when the scene is not active or when the screen is captured |
 | `Packages/PactAbout` | The views and the models that show the version of the Rust core and its cryptographic profiles |
 
 The project uses no project generator. `Pact.xcodeproj` is a plain Xcode project.

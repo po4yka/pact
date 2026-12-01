@@ -17,6 +17,9 @@ class MainActivity : ComponentActivity() {
         // sets the system bar styles for the light and the dark theme.
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        // The protection is on the window before the window shows content
+        // (docs/ARCHITECTURE.md §14.9).
+        window.applyScreenProtection()
         setContent { PactTheme { PactNavDisplay() } }
     }
 }

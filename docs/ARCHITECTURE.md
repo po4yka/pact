@@ -1205,7 +1205,15 @@ A failure of the Apple service MUST NOT automatically destroy offline trust that
 
 `sceneCaptureState` lets the application detect mirroring/recording. The screenshot notification arrives after the screenshot. This document does not claim a universal guaranteed block of all screenshots through a public API. [Capture state][s-apple-capture], [Screenshot notification][s-apple-screenshot].
 
-Pact hides sensitive content in the app switcher. It does not put secrets on the clipboard without an explicit action. It does not publish approval details in notifications, Spotlight, or widgets.
+Each screen of Pact shows sensitive data. For this reason the privacy cover is on the root view of each scene, not on separate screens. The cover is an opaque view above the content. It shows when one of these conditions is true:
+
+- The scene phase is not `active`. The app switcher shows an inactive scene, and the system takes the snapshot for the app switcher when the scene goes to the background.
+- `sceneCaptureState` is `active`: the screen is recorded, mirrored, or shared.
+- `sceneCaptureState` is `unspecified` or a value that the application does not know. The decision fails closed.
+
+The cover only hides the content. The content stays in the view hierarchy and keeps its state, and VoiceOver reads only the cover of the root view. The cover is on the root view only: it does not hide a presented view (a sheet, a full-screen cover, an alert, a dialog, a popover, or a menu) or the keyboard. The application has no presented view yet. How the cover hides presented views is an open item of [PLATFORM-STACK.md §6](PLATFORM-STACK.md#6-open-items), and it is decided before the first flow that presents sensitive data. The cover is not a cancel of an operation ([§13.4](#134-data-protection)): it also shows during the system biometric prompt of Pact. The cover does not stop a screenshot, because no public API does that. While the screen is mirrored, the cover also hides the content from a user who mirrors the screen to a larger display as an aid to vision.
+
+Pact does not put secrets on the clipboard without an explicit action. It does not publish approval details in notifications, Spotlight, or widgets.
 
 Pact sends no push notifications, because it has no server that can call APNs ([§16.3](#163-notifications-widgets-and-shortcuts)). Background execution on iOS does not give timely delivery. Lifecycle tests verify how a Bluetooth LE transfer behaves when the application is in the background.
 
@@ -1321,9 +1329,16 @@ The official system transfer between Android and iOS does not give the right to 
 
 ### 14.9. Screen, overlay, and accessibility
 
-Sensitive Activities use `FLAG_SECURE` and, if necessary, `HIDE_OVERLAY_WINDOWS`. These are different mechanisms. They do not protect against an external camera or a fully compromised OS. [Secure activities][s-android-screen].
+The application has one activity, and each of its screens shows sensitive data. For this reason the activity sets the protection on its window before the window shows content, not on separate screens:
 
-Accessibility is not disabled fully for a formal "hardening": a user of assistive technologies also must verify the amount and the addressee. The policy and the tests take into account the risk of specific environment capabilities.
+- `FLAG_SECURE` keeps the window out of screenshots, screen recordings, the thumbnail of the recent apps, and displays that are not secure.
+- `setHideOverlayWindows(true)` hides the application overlay windows of other applications while the window is visible. System windows and the overlays of accessibility services stay visible. The manifest declares the `HIDE_OVERLAY_WINDOWS` permission. Its protection level is "normal", so the system grants it at installation, and it gives no access to data. Without the permission the call throws an exception: the activity stops and does not show content without the protection.
+
+A Compose `Dialog` or `Popup` has its own window. It keeps the default `SecureFlagPolicy.Inherit`, so its window also gets `FLAG_SECURE`. Pact does not use `SecureFlagPolicy.SecureOff`.
+
+These are different mechanisms. They do not protect against an external camera or a fully compromised OS. [Secure activities][s-android-screen].
+
+Accessibility is not disabled fully for a formal "hardening": a user of assistive technologies also must verify the amount and the addressee. The screen protection does not disable accessibility services. A service that reads the accessibility node tree, such as TalkBack, works. A screenshot that an accessibility service takes does not include the secure window, so a service that reads the pixels of the screen does not see Pact. The policy and the tests take into account the risk of specific environment capabilities.
 
 ### 14.10. Parser and MTE
 

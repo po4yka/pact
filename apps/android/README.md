@@ -8,7 +8,7 @@ The native Android application: Kotlin, Jetpack Compose, and the Rust core throu
 
 | Module | Content |
 | --- | --- |
-| `:app` | `PactApplication`, the single activity, and the top-level navigation display |
+| `:app` | `PactApplication`, the single activity and the screen protection of its window, and the top-level navigation display |
 | `:core:ffi` | The generated UniFFI bindings, the `.so` files of the Rust core, the dispatcher of the calls into Rust, and the mapping of the typed errors |
 | `:core:platform` | The native adapters: `KeystoreSecureStorage` (Keystore key, system biometric prompt, files in `noBackupFilesDir`) |
 | `:core:designsystem` | The theme and the fixed status colors |

@@ -4,6 +4,7 @@ plugins {
     id("pact.android.application")
     id("pact.android.compose")
     id("pact.android.hilt")
+    id("pact.android.test")
 }
 
 android {
