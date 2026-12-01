@@ -25,11 +25,20 @@ let package = Package(
     products: [
         .library(name: "PactPlatform", targets: ["PactPlatform"])
     ],
+    dependencies: [
+        .package(path: "../PactCoreFFI")
+    ],
     targets: [
         .target(
             name: "PactPlatform",
+            dependencies: ["PactCoreFFI"],
             swiftSettings: strictSettings
-        )
+        ),
+        .testTarget(
+            name: "PactPlatformTests",
+            dependencies: ["PactPlatform"],
+            swiftSettings: strictSettings
+        ),
     ],
     swiftLanguageModes: [.v6]
 )

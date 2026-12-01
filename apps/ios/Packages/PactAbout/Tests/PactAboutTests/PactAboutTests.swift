@@ -9,6 +9,13 @@ import Testing
 private struct FakePactCore: PactCore {
     let result: Result<CoreInfo, PactCoreError>
 
+    func probeSecureStorage(
+        _ storage: any SecureStorage,
+        policy: AccessPolicy
+    ) async throws(PactCoreError) -> ProtectionLevel {
+        throw .unsupportedCapability
+    }
+
     func coreInfo() async throws(PactCoreError) -> CoreInfo {
         try result.get()
     }
