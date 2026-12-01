@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MPL-2.0
-# The Rust jobs of docs/STATIC-ANALYSIS.md §7.2: rust-lint, rust-supply-chain,
-# rust-miri, and rust-fuzz-smoke. Each one is blocking.
+# The Rust jobs of docs/STATIC-ANALYSIS.md §7.2: rust-lint, rust-test,
+# rust-supply-chain, rust-miri, and rust-fuzz-smoke. Each one is blocking.
 #
 # Rules (STATIC-ANALYSIS §1, §6.3): each action is pinned by its full commit
 # SHA with the version in a comment; a Cargo tool is installed with
@@ -58,6 +58,30 @@ jobs:
         env:
           RUSTDOCFLAGS: -D warnings
         run: cargo doc --workspace --no-deps --locked
+
+  rust-test:
+    name: rust-test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the toolchain of rust-toolchain.toml
+        run: rustup toolchain install
+
+      - name: Tests of the workspace
+        run: cargo test --workspace --locked
+
+      # The script builds the host library of pact-ffi (libpact_ffi.so on
+      # Linux) and compares the generated Kotlin and Swift bindings with the
+      # committed files.
+      - name: The committed UniFFI bindings are current
+        run: tools/packaging/generate-bindings.sh --check
 
   rust-supply-chain:
     name: rust-supply-chain

@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MPL-2.0
-# The iOS job of docs/STATIC-ANALYSIS.md §7.2: ios-lint (blocking).
+# The iOS jobs of docs/STATIC-ANALYSIS.md §7.2: ios-lint and ios-test
+# (blocking).
 #
 # Rules (STATIC-ANALYSIS §1, §6.3): each action is pinned by its full commit
 # SHA with the version in a comment; the workflow has no permissions by
@@ -60,3 +61,46 @@ jobs:
       # (§5.2), then runs the analyzer rules with its compiler log (§5.4).
       - name: Build with warnings as errors, then swiftlint analyze
         run: apps/ios/analyze.sh
+
+  ios-test:
+    name: ios-test
+    runs-on: xcode-27
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    env:
+      PACT_IOS_DESTINATION: platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.2
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Select Xcode 27.2
+        run: |
+          set -euo pipefail
+          sudo xcode-select --switch /Applications/Xcode_27.2.app
+          xcodebuild -version
+
+      - name: Build the XCFramework of the Rust core
+        id: xcframework
+        run: |
+          set -euo pipefail
+          rustup toolchain install
+          tools/packaging/build-xcframework.sh
+
+      # The application target (test plan configuration "Default") and the
+      # tests of each Swift package.
+      - name: Tests (test.sh)
+        run: apps/ios/test.sh
+
+      # sanitize.sh uses one DerivedData folder for each sanitizer. A
+      # sanitizer step runs also when an earlier test step failed, so one run
+      # reports each result.
+      - name: Tests with Address Sanitizer (sanitize.sh address)
+        if: ${{ !cancelled() && steps.xcframework.outcome == 'success' }}
+        run: apps/ios/sanitize.sh address
+
+      - name: Tests with Thread Sanitizer (sanitize.sh thread)
+        if: ${{ !cancelled() && steps.xcframework.outcome == 'success' }}
+        run: apps/ios/sanitize.sh thread

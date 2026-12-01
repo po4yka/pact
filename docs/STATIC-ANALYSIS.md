@@ -363,17 +363,20 @@ The hooks run only fast checks. Android Lint, the iOS build, Miri, and CodeQL ru
 | Job | Runner | Commands | Blocking |
 | --- | --- | --- | --- |
 | `rust-lint` | Linux | `cargo fmt --check`; `cargo clippy` with `-D warnings` ([§3.3](#33-clippy)); `cargo doc` with `RUSTDOCFLAGS="-D warnings"` | Yes |
+| `rust-test` | Linux | `cargo test --workspace --locked`; `tools/packaging/generate-bindings.sh --check` | Yes |
 | `rust-supply-chain` | Linux | `cargo deny check`; `cargo vet --locked`; `cargo shear`; the release feature check ([§3.5](#35-supply-chain)) | Yes |
 | `rust-miri` | Linux, pinned nightly | Miri on the crates of [§3.6](#36-dynamic-analysis-in-ci) | Yes |
 | `rust-fuzz-smoke` | Linux, pinned nightly | A short run of each fuzz target | Yes |
 | `android-lint` | Linux | ktfmt check with `-Ppact.ktfmt=true`; `:app:lintRelease`; the build with `allWarningsAsErrors` and `--warning-mode=fail`; the module rules | Yes |
+| `android-test` | Linux | `testDebugUnitTest`; `verifyRoborazziDebug`; `assembleRelease` with R8 and the 16 KB alignment check; the tests of `build-logic` | Yes |
 | `android-detekt` | Linux | detekt with type resolution | No |
 | `ios-lint` | macOS, Xcode 27.2 | `swift format lint --strict`; the build with warnings as errors; `swiftlint lint --strict`; `swiftlint analyze` | Yes, after the check of [§5.4](#54-swiftlint) |
+| `ios-test` | macOS, Xcode 27.2 | `apps/ios/test.sh`; `apps/ios/sanitize.sh address`; `apps/ios/sanitize.sh thread` ([§5.5](#55-sanitizers)) | Yes |
 | `repo` | Linux | `reuse lint`; `typos`; the offline link check; `actionlint`; `zizmor`; `tools/check_size.py` and its unit tests ([§8.2](#82-file-length-check)); the unit tests of the agent hooks ([AGENTS.md](../AGENTS.md#agent-hooks-and-subagents)) | Yes |
 | `codeql` | Linux | Rust, Kotlin, and GitHub Actions | Alerts are triaged; high and critical alerts block a release |
 | `fuzz`, `links-external` | Linux, schedule | Long fuzzing; external links | No |
 
-The workflows are in `.github/workflows/`: `rust.yml` (`rust-lint`, `rust-supply-chain`, `rust-miri`, `rust-fuzz-smoke`), `android.yml` (`android-lint`, `android-detekt`), `ios.yml` (`ios-lint`), `repo.yml`, `codeql.yml`, and `scheduled.yml` (`fuzz` daily, `links-external`). Facts of the implementation:
+The workflows are in `.github/workflows/`: `rust.yml` (`rust-lint`, `rust-test`, `rust-supply-chain`, `rust-miri`, `rust-fuzz-smoke`), `android.yml` (`android-lint`, `android-test`, `android-detekt`), `ios.yml` (`ios-lint`, `ios-test`), `repo.yml`, `codeql.yml`, and `scheduled.yml` (`fuzz` daily, `links-external`). Facts of the implementation:
 
 - The stable toolchain comes from `rust-toolchain.toml` (`rustup toolchain install`). The Cargo tools are installed with `cargo install --locked --version`. The Rust jobs have no cache action.
 - A new push cancels the older run of the same pull request. A run on `main`, a scheduled run, and a manual run are not cancelled.
@@ -381,11 +384,13 @@ The workflows are in `.github/workflows/`: `rust.yml` (`rust-lint`, `rust-supply
 - The Kotlin build of the `codeql` job runs with `--no-daemon` and the in-process Kotlin compiler, so the CodeQL tracer sees each compilation.
 - Clippy runs for the Linux host target only. The workspace has no code under `cfg(target_os = …)` on 1 December 2026; the change that adds such code also lints it for its target.
 - `android-lint` runs `./gradlew --warning-mode=fail assembleDebug :app:lintRelease checkModuleRules` after the ktfmt step. It installs JDK 21 with `actions/setup-java` 6.3.0, Gradle caching with `gradle/actions/setup-gradle` 6.4.1, the platform `android-37.1` and the NDK with `sdkmanager`, and cargo-ndk 4.1.2. The user approved the two actions. The Lint and detekt SARIF reports go to code scanning with `github/codeql-action/upload-sarif`.
+- `android-test` installs the same tools as `android-lint`. It runs `testDebugUnitTest`, `verifyRoborazziDebug`, `assembleRelease`, and `./gradlew -p build-logic test` in four steps, each with `--warning-mode=fail`. A step runs also when an earlier test step failed, so one run reports each result. The job compares the committed screenshots on Linux; they were not recorded on Linux.
 - `android-detekt` and the two scheduled jobs have `continue-on-error: true`.
 - `ios-lint` runs on the GitHub-hosted image `xcode-27` (selected by the user), which has Xcode 27.2 and the iOS 27.2 simulator. It builds the XCFramework, runs `apps/ios/format.sh --check` and `apps/ios/lint.sh`, and then `apps/ios/analyze.sh`, whose clean build has warnings as errors.
+- `ios-test` runs on the same image. It builds the XCFramework, then runs `apps/ios/test.sh` and the two sanitizer runs in three steps. A step runs also when an earlier test step failed.
 - The `fuzz` job runs each target for 600 seconds; `rust-fuzz-smoke` for 30 seconds. Both exit 0 with a notice while `fuzz/` does not exist.
 
-The test jobs are defined by the change that adds each test suite. The release conditions of [ARCHITECTURE.md §17](ARCHITECTURE.md#17-security-verification-and-release-conditions) are separate from these gates.
+The change that adds a test suite adds its command to a test job. The release conditions of [ARCHITECTURE.md §17](ARCHITECTURE.md#17-security-verification-and-release-conditions) are separate from these gates.
 
 ## 8. Size and complexity limits
 
@@ -478,7 +483,7 @@ A protocol state machine or a generated table can need an exception. Protocol te
 | Android security lints | Add `com.android.security.lint:lint` if its maintenance continues |
 | Custom Android Lint checks | A `:lint` module for Pact rules, for example no `android.util.Log` in release code |
 | Rust stack frame limit | The group and the configuration key of `large_unopt_stack_frames` after the rename in Rust 1.100, and its limit. A frame of about 512000 bytes uses almost all of the 512 KiB stack of a secondary thread on iOS. Select the limit from the stack use of the selected ML-DSA and ML-KEM crates on the thread that calls Rust |
-| Test jobs | `cargo test`, `tools/packaging/generate-bindings.sh --check`, the Android unit and screenshot tests, the tests of `build-logic`, `apps/ios/test.sh`, and `apps/ios/sanitize.sh` have no CI job yet. Add a job for each test suite ([§7.2](#72-ci-gates)) |
+| Test jobs | `rust-test`, `android-test`, and `ios-test` ([§7.2](#72-ci-gates)) have not run on GitHub yet. Check the first run. If `verifyRoborazziDebug` fails on Linux only because of rendering differences from macOS, decide where the screenshots are recorded |
 | detekt and Compose names | `FunctionNaming` reports each `@Composable` function. Decide whether `detekt.yml` sets `ignoreAnnotated: ['Composable']` for this rule ([§4.5](#45-detekt-advisory)) |
 | detekt suppression ID | The form of the rule ID in `@Suppress` that detekt 2.0 accepts |
 | Size limits on real code | Check the limits of [§8](#8-size-and-complexity-limits) on the first crates, features, and screens: a large `match`, the count of `self` by `too_many_arguments`, and Compose and SwiftUI views. A change of a limit is a change of this document |
