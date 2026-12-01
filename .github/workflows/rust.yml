@@ -1,0 +1,141 @@
+# SPDX-License-Identifier: MPL-2.0
+# The Rust jobs of docs/STATIC-ANALYSIS.md §7.2: rust-lint, rust-supply-chain,
+# rust-miri, and rust-fuzz-smoke. Each one is blocking.
+#
+# Rules (STATIC-ANALYSIS §1, §6.3): each action is pinned by its full commit
+# SHA with the version in a comment; a Cargo tool is installed with
+# `cargo install --locked --version`; the workflow has no permissions by
+# default. The stable toolchain comes from rust-toolchain.toml. Miri and
+# cargo-fuzz use the pinned nightly of §3.6 in their jobs only.
+# A tool update is a dependency change (AGENTS.md, Conventions).
+
+name: rust
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  # The nightly toolchain of Miri and cargo-fuzz (STATIC-ANALYSIS §3.6).
+  PACT_NIGHTLY: nightly-2026-11-28
+
+jobs:
+  rust-lint:
+    name: rust-lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the toolchain of rust-toolchain.toml
+        run: rustup toolchain install
+
+      - name: Format (rustfmt)
+        run: cargo fmt --all --check
+
+      - name: Lint with all features (Clippy)
+        run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+
+      - name: Lint without the default features (Clippy)
+        run: cargo clippy --workspace --all-targets --no-default-features --locked -- -D warnings
+
+      - name: Documentation (rustdoc)
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --workspace --no-deps --locked
+
+  rust-supply-chain:
+    name: rust-supply-chain
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the toolchain of rust-toolchain.toml
+        run: rustup toolchain install
+
+      - name: Install the pinned Cargo tools
+        run: |
+          set -euo pipefail
+          cargo install --locked cargo-deny --version 0.22.2
+          cargo install --locked cargo-vet --version 0.10.3
+          cargo install --locked cargo-shear --version 1.14.1
+
+      - name: Advisories, licenses, bans, and sources (cargo deny)
+        run: cargo deny --locked check
+
+      - name: Audit records (cargo vet)
+        run: cargo vet --locked
+
+      - name: Unused dependencies (cargo shear)
+        run: cargo shear
+
+      - name: No test feature in the release build
+        run: python3 tools/check_release_features.py
+
+  rust-miri:
+    name: rust-miri
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the pinned nightly with Miri
+        run: rustup toolchain install "${PACT_NIGHTLY}" --profile minimal --component miri,rust-src
+
+      # The crates without FFI (STATIC-ANALYSIS §3.6). Miri does not run
+      # pact-ffi or the calls through Swift and Kotlin.
+      - name: Miri
+        run: >-
+          cargo "+${PACT_NIGHTLY}" miri test --locked
+          -p pact-types -p pact-codec -p pact-crypto -p pact-protocol -p pact-policy
+
+  rust-fuzz-smoke:
+    name: rust-fuzz-smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # No parser exists yet, so fuzz/ does not exist and tools/fuzz.sh exits
+      # 0 with a notice (STATIC-ANALYSIS §3.6). The tools are installed only
+      # when fuzz/ exists.
+      - name: Install the pinned nightly and cargo-fuzz
+        if: hashFiles('fuzz/Cargo.toml') != ''
+        run: |
+          set -euo pipefail
+          rustup toolchain install "${PACT_NIGHTLY}" --profile minimal
+          cargo "+${PACT_NIGHTLY}" install --locked cargo-fuzz --version 0.13.2
+
+      - name: Short run of each fuzz target
+        env:
+          PACT_FUZZ_TOOLCHAIN: ${{ env.PACT_NIGHTLY }}
+        run: tools/fuzz.sh 30

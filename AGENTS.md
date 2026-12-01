@@ -305,7 +305,8 @@ python3 -m unittest discover -s .claude/hooks
 - `tools/check_size.py` checks the file length limits of `docs/STATIC-ANALYSIS.md` §8.2.
 - The versions are REUSE 6.3.0, typos 1.52.2, lychee 0.24.2, actionlint 1.7.12, and zizmor 1.33.1. The workflow pins each one. A different local version can give a different result, so CI decides.
 - Ask the user before you install or download a tool, also with `uvx`. With the approval of the user and without `reuse` on the `PATH`, run `uvx --from 'reuse[charset-normalizer]==6.3.0' reuse lint`. Without zizmor 1.33.1, run `uvx zizmor@1.33.1 --offline .`.
-- `lefthook.yml` runs typos and `tools/check_size.py` before a commit, and `reuse lint` and the link check before a push, after `lefthook install`. Do not run `lefthook install` for the user: it changes the git hooks of each worktree of the repository.
+- `lefthook.yml` runs `cargo fmt --check`, the ktfmt check, `swift format lint --strict`, typos, and `tools/check_size.py` before a commit, each for the staged files of its language, and `cargo clippy`, `reuse lint`, and the link check before a push, after `lefthook install`. Do not run `lefthook install` for the user: it changes the git hooks of each worktree of the repository.
+- The workflows in `.github/workflows/` run the commands of these tables in CI (`docs/STATIC-ANALYSIS.md` §7.2): `rust.yml`, `android.yml`, `ios.yml`, `repo.yml`, `codeql.yml`, and the scheduled `scheduled.yml`. A new or changed workflow passes `actionlint` and `zizmor --offline .`, also with `--persona=pedantic`. A new action is a dependency: pin it by its full commit SHA with the version in a comment.
 
 ### Rules for each change
 

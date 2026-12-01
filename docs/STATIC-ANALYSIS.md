@@ -2,7 +2,7 @@
 
 - **Document version:** 0.2
 - **Date:** 30 November 2026
-- **Status:** selected checks. The Rust workspace and the two application skeletons use the checks of §3.1 to §3.4, §4.1 to §4.4, §4.6, §5.1 to §5.4, and the limits of §8 that rustc, Clippy, SwiftLint, and `tools/check_size.py` check. The `repo` job of §7.2 runs in CI. These parts are not added yet: the other CI jobs and the SARIF upload, the Rust supply-chain tools, `swiftlint analyze`, the sanitizers, Miri, fuzzing, and detekt with the Kotlin limits of §8. The ktfmt plugin runs only on request (§4.4)
+- **Status:** selected checks. The Rust workspace and the two application skeletons use the checks of §3 to §5, §6.1 to §6.3, §6.5, and §6.6, and the limits of §8. The workflows of §7.2 exist, and each local command of a job passed on 1 December 2026; no workflow has run on GitHub yet. Fuzzing has no target, because no parser exists (§3.6). The ktfmt plugin runs only on request (§4.4), and detekt is advisory (§4.5)
 - **Scope:** the Rust core, the Android application, the iOS application, and the repository
 
 This document selects the formatters, linters, static analyzers, and supply-chain checks, and the CI jobs that run them. [PLATFORM-STACK.md](PLATFORM-STACK.md) selects the frameworks and the build tools of the two applications. [ARCHITECTURE.md §17](ARCHITECTURE.md#17-security-verification-and-release-conditions) defines the verification levels and the release conditions. Tests, fuzzing, and device tests are in those documents. This document refers to them only where a CI job runs them.
@@ -320,6 +320,8 @@ The tools in this section run on GitHub and on the computers of contributors. Th
 - The `repo` job installs typos, lychee, actionlint, and zizmor from their GitHub release archives. It checks the SHA-256 digest of each archive before it uses the tool.
 - zizmor runs with `--offline`. The audits that need the GitHub API do not run.
 - Each workflow sets `permissions: {}` at the top and gives each job only the permissions that it needs. Signing credentials are not available to these jobs ([ARCHITECTURE.md §17.6](ARCHITECTURE.md#176-supply-chain)).
+- A job that uploads SARIF has `security-events: write`, with an inline comment that states the reason. zizmor with `--persona=pedantic` reports a permission without such a comment.
+- `.github/actionlint.yaml` declares the runner label `xcode-27`. actionlint 1.7.12 is older than this GitHub-hosted label and reports it as unknown.
 
 ### 6.4. Secrets
 
@@ -336,9 +338,11 @@ GitHub secret scanning and push protection are on for the repository. The reposi
 
 An open CodeQL alert of high or critical severity blocks a release.
 
+`.github/workflows/codeql.yml` runs on each pull request, on `main`, and weekly. It has one matrix entry for each language. Rust and the workflows use `build-mode: none`. For Kotlin, the job compiles `compileDebugKotlin` and `compileDebugUnitTestKotlin` with the Gradle cache off, so CodeQL sees each compilation. These tasks do not need cargo-ndk.
+
 ### 6.6. Dependency updates
 
-Dependabot opens pull requests for Cargo, Gradle, Swift packages, and GitHub Actions. A Dependabot pull request is a proposal. A merge is a dependency change: it needs the approval of the user, and a cryptographic dependency needs the evaluation of [CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria). Dependabot is part of GitHub, so it adds no third-party service. Dependabot proposes a release only 7 days after its publication (`cooldown`). `.github/dependabot.yml` has the ecosystem of each build file that exists.
+Dependabot opens pull requests for Cargo, Gradle, Swift packages, and GitHub Actions. A Dependabot pull request is a proposal. A merge is a dependency change: it needs the approval of the user, and a cryptographic dependency needs the evaluation of [CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria). Dependabot is part of GitHub, so it adds no third-party service. Dependabot proposes a release only 7 days after its publication (`cooldown`). `.github/dependabot.yml` has the ecosystem of each build file that exists: `github-actions`, `cargo` at the root, `gradle` in `apps/android`, and `swift` in `apps/ios/Tools`, which has the only remote Swift package. A Gradle update also needs new dependency verification entries, and a Cargo update needs a `cargo vet` audit, so a Dependabot pull request fails CI until a contributor adds them.
 
 ## 7. Local hooks and CI gates
 
@@ -352,6 +356,8 @@ The user selected lefthook 2.2.4. `lefthook.yml` at the root sets `min_version: 
 | `pre-push` | `cargo clippy` with the CI arguments, `reuse lint`, the offline link check | The workspace |
 
 The hooks run only fast checks. Android Lint, the iOS build, Miri, and CodeQL run only in CI.
+
+`lefthook.yml` has each command of the table. A pre-commit job runs only when a staged file matches its glob: `cargo fmt --all --check` for `*.rs`, `./gradlew -Ppact.ktfmt=true ktfmtCheck` in `apps/android` for `*.kt` and `*.kts`, and `apps/ios/format.sh --check` for `*.swift`. The pre-push hook runs `cargo clippy` with the arguments of the `rust-lint` job.
 
 ### 7.2. CI gates
 
@@ -367,6 +373,14 @@ The hooks run only fast checks. Android Lint, the iOS build, Miri, and CodeQL ru
 | `repo` | Linux | `reuse lint`; `typos`; the offline link check; `actionlint`; `zizmor`; `tools/check_size.py` and its unit tests ([§8.2](#82-file-length-check)); the unit tests of the agent hooks ([AGENTS.md](../AGENTS.md#agent-hooks-and-subagents)) | Yes |
 | `codeql` | Linux | Rust, Kotlin, and GitHub Actions | Alerts are triaged; high and critical alerts block a release |
 | `fuzz`, `links-external` | Linux, schedule | Long fuzzing; external links | No |
+
+The workflows are in `.github/workflows/`: `rust.yml` (`rust-lint`, `rust-supply-chain`, `rust-miri`, `rust-fuzz-smoke`), `android.yml` (`android-lint`, `android-detekt`), `ios.yml` (`ios-lint`), `repo.yml`, `codeql.yml`, and `scheduled.yml` (`fuzz` daily, `links-external`). Facts of the implementation:
+
+- The stable toolchain comes from `rust-toolchain.toml` (`rustup toolchain install`). The Cargo tools are installed with `cargo install --locked --version`. The jobs have no cache action.
+- `android-lint` runs `./gradlew --warning-mode=fail assembleDebug :app:lintRelease checkModuleRules` after the ktfmt step. It installs JDK 21 with `actions/setup-java` 6.3.0, Gradle caching with `gradle/actions/setup-gradle` 6.4.1, the platform `android-37.1` and the NDK with `sdkmanager`, and cargo-ndk 4.1.2. The user approved the two actions. The Lint and detekt SARIF reports go to code scanning with `github/codeql-action/upload-sarif`.
+- `android-detekt` and the two scheduled jobs have `continue-on-error: true`.
+- `ios-lint` runs on the GitHub-hosted image `xcode-27` (selected by the user), which has Xcode 27.2 and the iOS 27.2 simulator. It builds the XCFramework, runs `apps/ios/format.sh --check` and `apps/ios/lint.sh`, and then `apps/ios/analyze.sh`, whose clean build has warnings as errors.
+- The `fuzz` job runs each target for 600 seconds; `rust-fuzz-smoke` for 30 seconds. Both exit 0 with a notice while `fuzz/` does not exist.
 
 The test jobs are defined by the change that adds each test suite. The release conditions of [ARCHITECTURE.md §17](ARCHITECTURE.md#17-security-verification-and-release-conditions) are separate from these gates.
 

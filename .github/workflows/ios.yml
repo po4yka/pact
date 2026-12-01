@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: MPL-2.0
+# The iOS job of docs/STATIC-ANALYSIS.md §7.2: ios-lint (blocking).
+#
+# Rules (STATIC-ANALYSIS §1, §6.3): each action is pinned by its full commit
+# SHA with the version in a comment; the workflow has no permissions by
+# default. The runner image `xcode-27` has Xcode 27.2 and the iOS 27.2
+# simulator. SwiftLint 0.65.1 comes from the SwiftLintPlugins package of
+# apps/ios/Tools. A tool update is a dependency change (AGENTS.md,
+# Conventions).
+
+name: ios
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios-lint:
+    name: ios-lint
+    runs-on: xcode-27
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    env:
+      PACT_IOS_DESTINATION: platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.2
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Select Xcode 27.2
+        run: |
+          set -euo pipefail
+          sudo xcode-select --switch /Applications/Xcode_27.2.app
+          xcodebuild -version
+
+      - name: Build the XCFramework of the Rust core
+        run: |
+          set -euo pipefail
+          rustup toolchain install
+          tools/packaging/build-xcframework.sh
+
+      - name: Format lint (swift format lint --strict)
+        run: apps/ios/format.sh --check
+
+      - name: SwiftLint (swiftlint lint --strict)
+        run: apps/ios/lint.sh
+
+      # analyze.sh does a clean build for testing with warnings as errors
+      # (§5.2), then runs the analyzer rules with its compiler log (§5.4).
+      - name: Build with warnings as errors, then swiftlint analyze
+        run: apps/ios/analyze.sh
