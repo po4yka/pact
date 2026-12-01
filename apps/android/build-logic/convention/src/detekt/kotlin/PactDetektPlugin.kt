@@ -50,13 +50,19 @@ class PactDetektPlugin : Plugin<Project> {
             val kspTask = "ksp${name.removePrefix("detekt")}Kotlin"
             dependsOn(tasks.matching { it.name == kspTask })
             reports.sarif.required.set(true)
-            finalizedBy(reportMerge)
-            val sarif = reports.sarif.outputLocation
-            reportMerge.configure { input.from(sarif) }
+            // `detektDebug` and `detektRelease` both analyze `src/main`. Only the reports of the
+            // debug variant go into the merged report, so each finding occurs once. No module
+            // has a source set of the release build type.
+            if (!name.contains(RELEASE_VARIANT)) {
+                finalizedBy(reportMerge)
+                val sarif = reports.sarif.outputLocation
+                reportMerge.configure { input.from(sarif) }
+            }
         }
     }
 
     private companion object {
         const val REPORT_MERGE_TASK = "detektReportMerge"
+        const val RELEASE_VARIANT = "Release"
     }
 }
