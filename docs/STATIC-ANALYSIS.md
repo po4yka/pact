@@ -1,7 +1,7 @@
 # Pact: Static Analysis
 
-- **Document version:** 0.2
-- **Date:** 30 November 2026
+- **Document version:** 0.3
+- **Date:** 1 December 2026
 - **Status:** selected checks. The Rust workspace and the two application skeletons use the checks of §3 to §5, §6.1 to §6.3, §6.5, and §6.6, and the limits of §8. The workflows of §7.2 exist, and each local command of a job passed on 1 December 2026; no workflow has run on GitHub yet. Fuzzing has no target, because no parser exists (§3.6). The ktfmt plugin runs only on request (§4.4), and detekt is advisory (§4.5)
 - **Scope:** the Rust core, the Android application, the iOS application, and the repository
 
@@ -147,8 +147,7 @@ Other checks:
 - `cargo vet` records an audit for each dependency version. The audit of a cryptographic crate refers to the evaluation of [CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria). Imported audit sets of other organizations are an open item ([§10](#10-open-items)). `cargo vet init` wrote `supply-chain/` with an exemption (`safe-to-deploy`) for each of the 86 crates of `Cargo.lock` on 30 November 2026. An exemption is not an audit: it records the baseline, and a new or updated crate needs an audit. `supply-chain/` imports no audit set.
 - `cargo shear` fails on a dependency that no crate uses.
 - `cargo geiger` gives the volume of `unsafe` in each dependency. This is an input to criterion 8 of [CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria). It is a report, not a gate.
-- `cargo tree -e features` with the release profile shows that no test feature (test RNG, test profiles) is in a release build ([AGENTS.md](../AGENTS.md#invariants), invariant 10). The build fails if such a feature is present.
-- **Test features.** The user selected this rule: a test feature is a Cargo feature whose name starts with `test-`, for example `test-rng` or `test-profiles`. `tools/check_release_features.py` reads the normal dependency graph of `pact-ffi` for each target from `cargo tree` and fails when an enabled feature has this prefix. `pact-ffi` is the release artifact, and the packaging scripts build it with its default features. Cargo resolves features without regard to the profile. The script fails closed when `cargo tree` fails.
+- **Release feature check.** No test feature (test RNG, test profiles) is in a release build ([AGENTS.md](../AGENTS.md#invariants), invariant 10). The check fails if such a feature is present. The user selected this rule: a test feature is a Cargo feature whose name starts with `test-`, for example `test-rng` or `test-profiles`. `tools/check_release_features.py` reads the normal dependency graph of `pact-ffi` for each target from `cargo tree` and fails when an enabled feature has this prefix. `pact-ffi` is the release artifact, and the packaging scripts build it with its default features. Cargo resolves features without regard to the profile. The script fails closed when `cargo tree` fails.
 
 ### 3.6. Dynamic analysis in CI
 
@@ -357,7 +356,7 @@ The user selected lefthook 2.2.4. `lefthook.yml` at the root sets `min_version: 
 
 The hooks run only fast checks. Android Lint, the iOS build, Miri, and CodeQL run only in CI.
 
-`lefthook.yml` has each command of the table. A pre-commit job runs only when a staged file matches its glob: `cargo fmt --all --check` for `*.rs`, `./gradlew -Ppact.ktfmt=true ktfmtCheck` in `apps/android` for `*.kt` and `*.kts`, and `apps/ios/format.sh --check` for `*.swift`. The pre-push hook runs `cargo clippy` with the arguments of the `rust-lint` job.
+`lefthook.yml` has each command of the table. A pre-commit job runs only when a staged file matches its glob: `cargo fmt --all --check` for `*.rs`, `./gradlew -Ppact.ktfmt=true ktfmtCheck` in `apps/android` for `*.kt` and `*.kts`, and `apps/ios/format.sh --check` for `*.swift`. The pre-push hook runs the two `cargo clippy` runs of the `rust-lint` job.
 
 ### 7.2. CI gates
 
@@ -376,7 +375,11 @@ The hooks run only fast checks. Android Lint, the iOS build, Miri, and CodeQL ru
 
 The workflows are in `.github/workflows/`: `rust.yml` (`rust-lint`, `rust-supply-chain`, `rust-miri`, `rust-fuzz-smoke`), `android.yml` (`android-lint`, `android-detekt`), `ios.yml` (`ios-lint`), `repo.yml`, `codeql.yml`, and `scheduled.yml` (`fuzz` daily, `links-external`). Facts of the implementation:
 
-- The stable toolchain comes from `rust-toolchain.toml` (`rustup toolchain install`). The Cargo tools are installed with `cargo install --locked --version`. The jobs have no cache action.
+- The stable toolchain comes from `rust-toolchain.toml` (`rustup toolchain install`). The Cargo tools are installed with `cargo install --locked --version`. The Rust jobs have no cache action.
+- A new push cancels the older run of the same pull request. A run on `main`, a scheduled run, and a manual run are not cancelled.
+- A pull request from a fork has a read-only token, so its SARIF upload fails. The upload steps have `continue-on-error: true`, so the upload does not decide the result of `android-lint`.
+- The Kotlin build of the `codeql` job runs with `--no-daemon` and the in-process Kotlin compiler, so the CodeQL tracer sees each compilation.
+- Clippy runs for the Linux host target only. The workspace has no code under `cfg(target_os = …)` on 1 December 2026; the change that adds such code also lints it for its target.
 - `android-lint` runs `./gradlew --warning-mode=fail assembleDebug :app:lintRelease checkModuleRules` after the ktfmt step. It installs JDK 21 with `actions/setup-java` 6.3.0, Gradle caching with `gradle/actions/setup-gradle` 6.4.1, the platform `android-37.1` and the NDK with `sdkmanager`, and cargo-ndk 4.1.2. The user approved the two actions. The Lint and detekt SARIF reports go to code scanning with `github/codeql-action/upload-sarif`.
 - `android-detekt` and the two scheduled jobs have `continue-on-error: true`.
 - `ios-lint` runs on the GitHub-hosted image `xcode-27` (selected by the user), which has Xcode 27.2 and the iOS 27.2 simulator. It builds the XCFramework, runs `apps/ios/format.sh --check` and `apps/ios/lint.sh`, and then `apps/ios/analyze.sh`, whose clean build has warnings as errors.
@@ -475,6 +478,7 @@ A protocol state machine or a generated table can need an exception. Protocol te
 | Android security lints | Add `com.android.security.lint:lint` if its maintenance continues |
 | Custom Android Lint checks | A `:lint` module for Pact rules, for example no `android.util.Log` in release code |
 | Rust stack frame limit | The group and the configuration key of `large_unopt_stack_frames` after the rename in Rust 1.100, and its limit. A frame of about 512000 bytes uses almost all of the 512 KiB stack of a secondary thread on iOS. Select the limit from the stack use of the selected ML-DSA and ML-KEM crates on the thread that calls Rust |
+| Test jobs | `cargo test`, `tools/packaging/generate-bindings.sh --check`, the Android unit and screenshot tests, the tests of `build-logic`, `apps/ios/test.sh`, and `apps/ios/sanitize.sh` have no CI job yet. Add a job for each test suite ([§7.2](#72-ci-gates)) |
 | detekt and Compose names | `FunctionNaming` reports each `@Composable` function. Decide whether `detekt.yml` sets `ignoreAnnotated: ['Composable']` for this rule ([§4.5](#45-detekt-advisory)) |
 | detekt suppression ID | The form of the rule ID in `@Suppress` that detekt 2.0 accepts |
 | Size limits on real code | Check the limits of [§8](#8-size-and-complexity-limits) on the first crates, features, and screens: a large `match`, the count of `self` by `too_many_arguments`, and Compose and SwiftUI views. A change of a limit is a change of this document |

@@ -30,8 +30,11 @@ pre-commit:
 pre-push:
   parallel: true
   jobs:
+    # The two Clippy runs of the rust-lint job, one after the other.
     - name: cargo-clippy
-      run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+      run: >-
+        cargo clippy --workspace --all-targets --all-features --locked -- -D warnings &&
+        cargo clippy --workspace --all-targets --no-default-features --locked -- -D warnings
     - name: reuse-lint
       run: reuse lint
     - name: links-offline

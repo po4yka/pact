@@ -20,7 +20,9 @@ permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # A new push cancels the older run of a pull request only; runs on main,
+  # scheduled runs, and manual runs finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   codeql:
@@ -74,12 +76,14 @@ jobs:
           build-mode: ${{ matrix.build-mode }}
 
       # The Kotlin sources of each module, without the Rust libraries: the
-      # compile tasks do not need cargo-ndk.
+      # compile tasks do not need cargo-ndk. Gradle and the Kotlin compiler run
+      # in the traced process, not in a daemon, so CodeQL sees each compilation.
       - name: Compile the Kotlin sources
         if: matrix.language == 'java-kotlin'
         working-directory: apps/android
         run: >-
-          ./gradlew --warning-mode=fail --no-build-cache --no-configuration-cache
+          ./gradlew --warning-mode=fail --no-daemon --no-build-cache --no-configuration-cache
+          -Pkotlin.compiler.execution.strategy=in-process
           compileDebugKotlin compileDebugUnitTestKotlin
 
       - name: Analyze
