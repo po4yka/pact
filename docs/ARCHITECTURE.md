@@ -1155,6 +1155,16 @@ For two auth-per-use keys, Pact accepts two system prompts in a row when the pla
 
 The private vault and the related files use `FileProtectionType.complete`: the files are not available during lock and boot. The ciphertext inbox is stored separately with the minimum sufficient availability. [FileProtectionType.complete][s-apple-complete].
 
+The entitlement `com.apple.developer.default-data-protection` sets the default class of the application to Complete. The entitlements file `apps/ios/Pact/Pact.entitlements` sets it to `NSFileProtectionComplete`, and each configuration of the application target uses this file (`CODE_SIGN_ENTITLEMENTS`). Without the entitlement, the system gives Complete Until First User Authentication to a file that has no class of its own. [Data Protection entitlement][s-apple-default-dp], [Encrypting your app's files][s-apple-encrypting], [Data Protection classes][s-apple-dp-classes].
+
+The default class is defense in depth, not the control of the vault:
+
+- The rule of the first paragraph for the vault and the related files does not depend on the default class. The design of the vault states how each of its files gets the class Complete.
+- A file that needs a weaker class, for example the ciphertext inbox, sets that class explicitly when the file is created. The change that adds such a file states the class and the reason in this section.
+- Apple documents that a file without a specified class gets the default class. Apple does not state that the entitlement applies to a file that the Rust core creates with POSIX calls, or that it changes the class of a file or a directory that exists before an update. These two points are not verified on a device. The device tests of [§17.4](#174-device-tests) read the class of a new file.
+- On the iOS 27 simulator, with the entitlement, a new file in `Application Support` has the class Complete Until First User Authentication. Thus a simulator does not show the default class. A simulator build puts the entitlement into the simulated entitlements of the executable.
+- Two tests keep the setting. `tools/test_ios_entitlements.py` checks the entitlements file and the build setting of each configuration of the application target. On a simulator, `DataProtectionTests` in `apps/ios/PactTests` reads the simulated entitlements of the executable. On a device, the same test creates a new directory, then a file in it with Foundation and a file with a POSIX call, and it requires the class Complete for each. CI has no device, so CI does not check the class on a device.
+
 File protection controls when a file is available on the device. It does not exclude the file from a backup. The system includes the contents of `Application Support` in regular backups, and it does not back up the temporary directory or the caches directory. [File system directories][s-apple-filesystem].
 
 Pact sets `isExcludedFromBackup` on the vault directory and on each file in it: the database, the WAL, the journals, and the migration files. Temporary files with sensitive content stay in the temporary directory or in the vault directory. Apple states that some file operations reset this flag. For this reason, Pact sets the flag again after each migration and each time it creates a file, and a test inspects the content of a real backup after a storage migration. This rule is separate from the user export in [§11.6](#116-data-archive). [isExcludedFromBackup][s-apple-backup-flag].
@@ -1597,7 +1607,7 @@ Criterion: no ambiguous situation creates a new valid authorization, and a succe
 | Face ID change, passcode change, passcode removal | Change of biometrics and lock screen credentials |
 | Lock, reboot, reinstall, restore | CE/DE, relock, reboot, OEM restore |
 | Cancel during the system prompt | CryptoObject and two auth-per-use keys |
-| Protected data and WAL | Cloud, D2D, and cross-platform transfer rules |
+| Protected data and WAL; the class of a file that the Rust core creates without an explicit class ([§13.4](#134-data-protection)) | Cloud, D2D, and cross-platform transfer rules |
 | MIE enforcement and FFI ABI | MTE and native 4 KB / 16 KB execution |
 | Capture and app-switcher redaction | FLAG_SECURE, overlays, and accessibility |
 | App Attest verification by the device of a contact; Apple service not reachable | Key attestation verification by the device of a contact; old revocation data |
@@ -1801,6 +1811,7 @@ The cryptographic standards, drafts, and theoretical sources are listed in [CRYP
 - [Storing CryptoKit keys][s-apple-keychain].
 - [WhenPasscodeSetThisDeviceOnly][s-apple-passcode], [biometryCurrentSet][s-apple-biometry], [userPresence][s-apple-presence].
 - [Complete file protection][s-apple-complete] and [protected-data notification][s-apple-protected-data].
+- [Data Protection entitlement][s-apple-default-dp], [Encrypting your app's files][s-apple-encrypting], and [Data Protection classes][s-apple-dp-classes].
 - [File system directories and backups][s-apple-filesystem] and [isExcludedFromBackup][s-apple-backup-flag].
 - [Enhanced Security][s-apple-enhanced] and [helper extensions][s-apple-helper].
 - [iOS 27 release notes][s-apple-ios27].
@@ -1862,6 +1873,9 @@ The cryptographic standards, drafts, and theoretical sources are listed in [CRYP
 [s-apple-biometry]: https://developer.apple.com/documentation/security/secaccesscontrolcreateflags/biometrycurrentset.md
 [s-apple-presence]: https://developer.apple.com/documentation/security/secaccesscontrolcreateflags/userpresence.md
 [s-apple-complete]: https://developer.apple.com/documentation/foundation/fileprotectiontype/complete.md
+[s-apple-default-dp]: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.developer.default-data-protection.md
+[s-apple-encrypting]: https://developer.apple.com/documentation/uikit/encrypting-your-app-s-files.md
+[s-apple-dp-classes]: https://support.apple.com/guide/security/data-protection-classes-secb010e978a/web
 [s-apple-protected-data]: https://developer.apple.com/documentation/uikit/uiapplication/protecteddatawillbecomeunavailablenotification.md
 [s-apple-filesystem]: https://developer.apple.com/documentation/foundation/using-the-file-system-effectively.md
 [s-apple-backup-flag]: https://developer.apple.com/documentation/foundation/urlresourcevalues/isexcludedfrombackup.md
