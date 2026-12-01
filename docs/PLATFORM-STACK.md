@@ -76,6 +76,7 @@ API 37 has these effects on the UI:
 - The default NDK of AGP 9.5 is 28.2. The build sets `ndkVersion` explicitly to the LTS release.
 - A Gradle task calls `cargo ndk` and puts the `.so` files into `jniLibs`. The release build verifies the 16 KB alignment of each `.so` file, including the files of JNA ([ARCHITECTURE.md §14.11](ARCHITECTURE.md#1411-delivery-and-compatibility)). The `libjnidispatch.so` files of JNA 5.19.1 for `arm64-v8a` and `x86_64` pass this check.
 - R8 runs in full mode. The keep rules cover the UniFFI bindings and JNA.
+- The manifest of `:app` sets `android:memtagMode="sync"` on `<application>` for each build type ([ARCHITECTURE.md §14.10](ARCHITECTURE.md#1410-parser-and-mte)). No source set overrides it. The Rust libraries are not built with `-fsanitize=memtag`.
 
 ### 3.3. Language and concurrency
 
@@ -254,6 +255,8 @@ The iOS project is in `apps/ios/` ([ARCHITECTURE.md §4.5](ARCHITECTURE.md#45-na
 | `Pact<Feature>` | One package for each feature: the views and the models |
 
 The project uses no project generator such as Tuist or XcodeGen. Synchronized folders remove most merge conflicts in the project file.
+
+The application target enables Enhanced Security (`ENABLE_ENHANCED_SECURITY = YES`) and signs with `Pact/Pact.entitlements` in each configuration ([ARCHITECTURE.md §13.5](ARCHITECTURE.md#135-process-protection)). The file has the `com.apple.security.hardened-process` keys with enforced memory tagging and no soft mode. Other sections that need an entitlement add their keys to the same file. `ENABLE_POINTER_AUTHENTICATION = NO`, because the Rust XCFramework has no `arm64e` slice. `apps/ios/check-enhanced-security.sh` checks this configuration ([STATIC-ANALYSIS.md §5.6](STATIC-ANALYSIS.md#56-enhanced-security)).
 
 ### 4.3. Language and concurrency
 

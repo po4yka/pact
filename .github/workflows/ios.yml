@@ -62,6 +62,11 @@ jobs:
       - name: Build with warnings as errors, then swiftlint analyze
         run: apps/ios/analyze.sh
 
+      # Enforced memory tagging without soft mode, and a Release build for a
+      # device that links the XCFramework (STATIC-ANALYSIS.md §5.6).
+      - name: Enhanced Security (check-enhanced-security.sh)
+        run: apps/ios/check-enhanced-security.sh
+
   ios-test:
     name: ios-test
     runs-on: xcode-27

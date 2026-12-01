@@ -235,6 +235,10 @@ The user approved detekt 2.0.0-alpha.7 as an advisory check. Its compatibility t
 
 A task in `build-logic` checks the module graph of [PLATFORM-STACK.md §3.7](PLATFORM-STACK.md#37-module-structure): a `:feature:*` module depends only on `:core:*` modules, and only `:core:ffi` contains the `.so` files and the UniFFI bindings. The task fails the build on a violation. No library is necessary for this check.
 
+### 4.7. MTE mode
+
+A task in `build-logic`, `verify<Variant>MemtagMode`, reads the merged manifest of each variant of `:app`. The `<application>` element MUST have `android:memtagMode="sync"`, and no other element, for example a `<process>`, can set a different mode ([ARCHITECTURE.md §14.10](ARCHITECTURE.md#1410-parser-and-mte)). The task reads the merged manifest, so it also sees the manifest of a library or a source set. `package<Variant>`, `bundle<Variant>`, and `assemble<Variant>` depend on the task, so an APK, an App Bundle, and an installation through `install<Variant>` are covered. The parser refuses a document type. The tests of `build-logic` cover the check. The check does not show that a device enforces MTE.
+
 ## 5. iOS
 
 ### 5.1. Tools
@@ -294,6 +298,17 @@ The user selected SwiftLint 0.65.1. It adds rules that `swift format` and the co
 - `apps/ios/Pact.xctestplan` is the test plan of the scheme `Pact`. It has three configurations: `Default`, `Address Sanitizer`, and `Thread Sanitizer`. `apps/ios/test.sh` runs `Default`. `apps/ios/sanitize.sh address|thread` runs one sanitizer configuration for the application target. A Swift package has no test plan, so the script runs the tests of each package with `-enableAddressSanitizer YES` or `-enableThreadSanitizer YES`. On 1 December 2026, both sanitizer runs passed on the simulator.
 - The Rust static library is not instrumented. The sanitizers check the Swift code and the calls into the generated bindings. Miri checks the Rust code without FFI ([§3.6](#36-dynamic-analysis-in-ci)).
 - The Clang static analyzer (`xcodebuild analyze`) is not used. It checks C and Objective-C code, and Pact has no such code in the application.
+
+### 5.6. Enhanced Security
+
+The application target enables Enhanced Security with enforced memory tagging ([ARCHITECTURE.md §13.5](ARCHITECTURE.md#135-process-protection)). Soft mode MUST NOT stay in the release configuration by accident, so a check refuses it.
+
+- `tools/check_enhanced_security.py` reads `apps/ios/Pact/Pact.entitlements`. Each key of the table in ARCHITECTURE.md §13.5 MUST have its exact value. Each other key that starts with `com.apple.security.hardened-process`, for example the soft-mode key, is refused with each value. Keys of other areas are permitted.
+- The script refuses a conditional value of a checked build setting in `project.pbxproj`, for example `CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]` or `[arch=arm64]`. The project has no `.xcconfig` file.
+- The script reads the configurations of the project from `xcodebuild -list -json`. Debug and Release MUST be present. For each configuration and for the SDKs `iphoneos` and `iphonesimulator`, it reads the build settings of the target `Pact` from `xcodebuild -showBuildSettings -json`. `ENABLE_ENHANCED_SECURITY` MUST be `YES`, `CODE_SIGN_ENTITLEMENTS` MUST be `Pact/Pact.entitlements`, and `CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION` MUST NOT be `YES`.
+- `apps/ios/check-enhanced-security.sh` runs the script, then builds the configuration Release for a generic iOS device without signing. The build shows that the application links with the prebuilt Rust XCFramework. The executable MUST have only the `arm64` slice, because the XCFramework has no `arm64e` slice. A signed device build needs a provisioning profile, so the check does not read the signed entitlements of a device build.
+- The unit tests of the script are in `tools/test_check_enhanced_security.py`. The `repo` job runs them on Linux without Xcode.
+- The check does not show that a device enforces memory tagging. The device tests of [ARCHITECTURE.md §17.4](ARCHITECTURE.md#174-device-tests) do that.
 
 ## 6. Repository
 
@@ -371,11 +386,11 @@ The hooks run only fast checks. Android Lint, the iOS build, Miri, and CodeQL ru
 | `rust-miri` | Linux, pinned nightly | Miri on the crates of [§3.6](#36-dynamic-analysis-in-ci) | Yes |
 | `rust-fuzz-smoke` | Linux, pinned nightly | A short run of each fuzz target | Yes |
 | `android-lint` | Linux | ktfmt check with `-Ppact.ktfmt=true`; `:app:lintRelease`; the build with `allWarningsAsErrors` and `--warning-mode=fail`; the module rules | Yes |
-| `android-test` | Linux | `testDebugUnitTest`; `verifyRoborazziDebug`; `assembleRelease` with R8 and the 16 KB alignment check; the tests of `build-logic` | Yes |
+| `android-test` | Linux | `testDebugUnitTest`; `verifyRoborazziDebug`; `assembleRelease` with R8, the 16 KB alignment check, and the MTE mode check ([§4.7](#47-mte-mode)); the tests of `build-logic` | Yes |
 | `android-detekt` | Linux | detekt with type resolution | No |
-| `ios-lint` | macOS, Xcode 27.2 | `swift format lint --strict`; the build with warnings as errors; `swiftlint lint --strict`; `swiftlint analyze` | Yes, after the check of [§5.4](#54-swiftlint) |
+| `ios-lint` | macOS, Xcode 27.2 | `swift format lint --strict`; the build with warnings as errors; `swiftlint lint --strict`; `swiftlint analyze`; the Enhanced Security check ([§5.6](#56-enhanced-security)) | Yes, after the check of [§5.4](#54-swiftlint) |
 | `ios-test` | macOS, Xcode 27.2 | `apps/ios/test.sh`; `apps/ios/sanitize.sh address`; `apps/ios/sanitize.sh thread` ([§5.5](#55-sanitizers)) | Yes |
-| `repo` | Linux | `reuse lint`; `typos`; the offline link check; `actionlint`; `zizmor`; `tools/check_size.py` and its unit tests ([§8.2](#82-file-length-check)); the unit tests of the agent hooks ([AGENTS.md](../AGENTS.md#agent-hooks-and-subagents)) | Yes |
+| `repo` | Linux | `reuse lint`; `typos`; the offline link check; `actionlint`; `zizmor`; `tools/check_size.py`; the unit tests of `tools/` ([§8.2](#82-file-length-check), [§5.6](#56-enhanced-security)); the unit tests of the agent hooks ([AGENTS.md](../AGENTS.md#agent-hooks-and-subagents)) | Yes |
 | `codeql` | Linux | Rust, Kotlin, and GitHub Actions | Alerts are triaged; high and critical alerts block a release |
 | `fuzz`, `links-external` | Linux, schedule | Long fuzzing; external links | No |
 
@@ -389,7 +404,7 @@ The workflows are in `.github/workflows/`: `rust.yml` (`rust-lint`, `rust-test`,
 - `android-lint` runs `./gradlew --warning-mode=fail assembleDebug :app:lintRelease checkModuleRules` after the ktfmt step. It installs JDK 21 with `actions/setup-java` 6.3.0, Gradle caching with `gradle/actions/setup-gradle` 6.4.1, the platform `android-37.1` and the NDK with `sdkmanager`, and cargo-ndk 4.1.2. The user approved the two actions. The Lint and detekt SARIF reports go to code scanning with `github/codeql-action/upload-sarif`.
 - `android-test` installs the same tools as `android-lint`. It runs `testDebugUnitTest`, `verifyRoborazziDebug`, `assembleRelease`, and `./gradlew -p build-logic test` in four steps, each with `--warning-mode=fail`. A step runs also when an earlier test step failed, so one run reports each result. The committed screenshots were not recorded on Linux. On 1 December 2026, `verifyRoborazziDebug` passed with them on Linux in CI.
 - `android-detekt` and the two scheduled jobs have `continue-on-error: true`.
-- `ios-lint` runs on the GitHub-hosted image `xcode-27` (selected by the user), which has Xcode 27.2 and the iOS 27.2 simulator. It builds the XCFramework, runs `apps/ios/format.sh --check` and `apps/ios/lint.sh`, and then `apps/ios/analyze.sh`, whose clean build has warnings as errors.
+- `ios-lint` runs on the GitHub-hosted image `xcode-27` (selected by the user), which has Xcode 27.2 and the iOS 27.2 simulator. It builds the XCFramework, runs `apps/ios/format.sh --check` and `apps/ios/lint.sh`, then `apps/ios/analyze.sh`, whose clean build has warnings as errors, and then `apps/ios/check-enhanced-security.sh`.
 - On 1 December 2026, `rust-test`, `android-test`, and `ios-test` passed on `main`. `android-test` passed on its second attempt. The first attempt failed because Maven Central answered HTTP 429 (too many requests) for a Robolectric JAR file, and no test ran. If this occurs again, rerun the failed job.
 - `ios-test` runs on the same image. It builds the XCFramework, then runs `apps/ios/test.sh` and the two sanitizer runs in three steps. A step runs also when an earlier test step failed.
 - The `fuzz` job runs each target for 600 seconds; `rust-fuzz-smoke` for 30 seconds. Both exit 0 with a notice while `fuzz/` does not exist.

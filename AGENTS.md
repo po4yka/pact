@@ -254,6 +254,7 @@ Run these commands in `apps/android`. They need JDK 21, the Android SDK with pla
 - The Kotlin compiler treats warnings as errors (`docs/STATIC-ANALYSIS.md` §4.2). `lint.xml` lists the disabled Lint checks with their reasons.
 - The ktfmt plugin is applied only with `-Ppact.ktfmt=true`, because it calls a deprecated Gradle API (`docs/STATIC-ANALYSIS.md` §4.4). `./gradlew -Ppact.ktfmt=true ktfmtFormat` formats the Kotlin sources, the Gradle scripts of each project, and `build-logic/convention`. `./gradlew recordRoborazziDebug` records the screenshots again after an intended change of the UI.
 - `:core:ffi:cargoNdkBuild` calls `cargo ndk` for `arm64-v8a` and `x86_64`, and it rejects a cargo-ndk version that is not the pinned one. `:app:verifyDebugPageAlignment` and `:app:verifyReleasePageAlignment` run after each task that packages an APK. They check each `.so` file in the APK, including the files of JNA, and they require `libpact_ffi.so` for each ABI. The report is `app/build/reports/page-alignment/`. An Android App Bundle is not checked yet.
+- `:app:verifyDebugMemtagMode` and `:app:verifyReleaseMemtagMode` run before `package<Variant>`, `bundle<Variant>`, and `assemble<Variant>`. They require `android:memtagMode="sync"` in the merged manifest (`docs/STATIC-ANALYSIS.md` §4.7). The report is `app/build/reports/memtag-mode/`.
 - detekt is advisory and runs only with `-Ppact.detekt=true` (`docs/STATIC-ANALYSIS.md` §4.5). Without the property, `build-logic` does not compile the plugin `pact.detekt` and the detekt plugin is not on the classpath. `config/detekt/detekt.yml` has the limits of `docs/STATIC-ANALYSIS.md` §8.1. The findings do not fail the build. Read the report, and fix a new finding of a size or complexity limit, or add a suppression with a reason (`docs/STATIC-ANALYSIS.md` §8.3). `build/reports/detekt/detekt.sarif` is the merged SARIF report.
 - The screenshots cover the light theme, the dark theme, a font scale of 2, and an expanded window. Robolectric downloads its Android runtime JAR files when a test runs: Gradle dependency verification does not cover this download.
 - `gradle/verification-metadata.xml` has the SHA-256 checksum of each artifact and the trusted PGP keys; `gradle/verification-keyring.keys` has the keys. The key servers did not give some of the signing keys, so the artifacts of those keys are checked by checksum only. `build-logic/gradle/` has the same files for the build of `build-logic` alone (`./gradlew -p build-logic test`).
@@ -281,12 +282,14 @@ These commands need Xcode 27.2. The simulator name is an example: use an install
 | SwiftLint analyzer rules, with the compiler log of a clean build | `apps/ios/analyze.sh` |
 | Tests with Address Sanitizer | `apps/ios/sanitize.sh address` |
 | Tests with Thread Sanitizer | `apps/ios/sanitize.sh thread` |
+| Enhanced Security: the entitlements, the build settings, and a Release build for a device | `apps/ios/check-enhanced-security.sh` |
 
 - Run `tools/packaging/build-xcframework.sh` before the first Xcode build and after each change of `crates/`. The XCFramework is a build output and is not in the repository.
 - `apps/ios/format.sh --write` formats the Swift sources.
 - `apps/ios/lint.sh` gets SwiftLint from the package `apps/ios/Tools`. The first run downloads the pinned SwiftLint binary.
 - The generated UniFFI target is the only source of compiler warnings: its memory safety warnings stay warnings (`docs/STATIC-ANALYSIS.md` §5.2).
 - `apps/ios/test.sh` uses the simulator of the environment variable `PACT_IOS_DESTINATION`. The scheme `Pact` tests the application target only, with the test plan `apps/ios/Pact.xctestplan`. `test.sh` runs its configuration `Default`. The script runs the tests of each package from the directory of the package.
+- `apps/ios/check-enhanced-security.sh` runs `tools/check_enhanced_security.py` (enforced memory tagging and no soft mode, in each configuration and SDK), then builds Release for a generic iOS device without signing, to show that the application links with the Rust XCFramework.
 - `apps/ios/sanitize.sh` runs the configuration `Address Sanitizer` or `Thread Sanitizer` of the test plan, and the same sanitizer for the tests of each package. `apps/ios/analyze.sh` builds for testing in the configuration `Default`, then runs `swiftlint analyze --strict` with that compiler log. Both use `PACT_IOS_DESTINATION`.
 
 ### Repository

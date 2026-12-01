@@ -58,5 +58,20 @@ extensions.configure<ApplicationAndroidComponentsExtension> {
         // cannot skip it. An Android App Bundle is not checked yet.
         tasks.matching { it.name == "package$variantName" }.configureEach { finalizedBy(verify) }
         tasks.matching { it.name == "assemble$variantName" }.configureEach { dependsOn(verify) }
+
+        // Each variant uses MTE in the `sync` mode (docs/ARCHITECTURE.md §14.10). The check
+        // reads the merged manifest, so it also sees a source set or a library manifest. The
+        // APK, the App Bundle, and `install<Variant>` (through `package<Variant>`) depend on it.
+        val verifyMemtag =
+            tasks.register<VerifyMemtagModeTask>("verify${variantName}MemtagMode") {
+                group = "verification"
+                description = "Checks android:memtagMode in the merged manifest."
+                mergedManifest.set(variant.artifacts.get(SingleArtifact.MERGED_MANIFEST))
+                requiredMode.set("sync")
+                report.set(layout.buildDirectory.file("reports/memtag-mode/${variant.name}.txt"))
+            }
+        val memtagConsumers =
+            setOf("package$variantName", "bundle$variantName", "assemble$variantName")
+        tasks.matching { it.name in memtagConsumers }.configureEach { dependsOn(verifyMemtag) }
     }
 }
