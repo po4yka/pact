@@ -74,6 +74,11 @@ public struct KeychainSecureStorage: SecureStorage {
     /// Checks the stored policy without a prompt, then reads the data. The
     /// read shows the system prompt for a biometric or the passcode.
     public func open(_ item: SecretItem, policy: AccessPolicy) throws(PactCoreError) -> Data? {
+        // The read blocks until the user answers the prompt; on the main thread it would block
+        // the UI that shows the prompt.
+        guard !Thread.isMainThread else {
+            throw .internalFailure
+        }
         _ = try Self.accessFlags(for: policy)
         guard let storedPolicy = try storedPolicyMarker(of: item) else {
             return nil

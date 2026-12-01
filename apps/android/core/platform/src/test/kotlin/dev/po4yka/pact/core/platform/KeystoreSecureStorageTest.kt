@@ -25,8 +25,10 @@ import org.junit.runner.RunWith
 private class FakeKeys(private val level: ProtectionLevel = ProtectionLevel.STRONG_BOX) :
     WrappingKeys {
     val keys = mutableMapOf<String, SecretKey>()
+    var createFailure: PactErrorCategory? = null
 
     override fun create(alias: String): Pair<SecretKey, ProtectionLevel> {
+        createFailure?.let { throw PactCoreException(it) }
         val key = KeyGenerator.getInstance("AES").apply { init(256) }.generateKey()
         keys[alias] = key
         return key to level
@@ -56,8 +58,11 @@ class KeystoreSecureStorageTest {
     private val keys = FakeKeys()
     private val authorizer = FakeAuthorizer()
     private var deviceIsSecure = true
+    private var syncs = 0
     private val storage =
-        KeystoreSecureStorage(SecretFileStore(directory), keys, authorizer) { deviceIsSecure }
+        KeystoreSecureStorage(SecretFileStore(directory) { syncs += 1 }, keys, authorizer) {
+            deviceIsSecure
+        }
     private val secret = ByteArray(32) { it.toByte() }
     private val policy = AccessPolicy.USER_PRESENCE
 
@@ -192,7 +197,7 @@ class KeystoreSecureStorageTest {
     fun theReportedSoftwareLevelPassesToTheCore() {
         val softwareStorage =
             KeystoreSecureStorage(
-                SecretFileStore(directory),
+                SecretFileStore(directory) {},
                 FakeKeys(ProtectionLevel.SOFTWARE),
                 authorizer,
             ) {
@@ -202,5 +207,38 @@ class KeystoreSecureStorageTest {
             ProtectionLevel.SOFTWARE,
             softwareStorage.protect(SecretItem.VAULT_DEK, policy, secret),
         )
+    }
+
+    @Test
+    fun aWriteSyncsTheDirectoryAndLeavesNoTemporaryFile() {
+        storage.protect(SecretItem.VAULT_DEK, policy, secret)
+        assertEquals(1, syncs)
+        assertEquals(listOf("vault-dek.bin"), directory.list()?.toList())
+        storage.delete(SecretItem.VAULT_DEK)
+        assertEquals(2, syncs)
+    }
+
+    @Test
+    fun aFailedDirectorySyncIsAStorageFailureAndLeavesNoKey() {
+        val failing =
+            KeystoreSecureStorage(
+                SecretFileStore(directory) { throw java.io.IOException("sync") },
+                keys,
+                authorizer,
+            ) {
+                true
+            }
+        val failure = rejection { failing.protect(SecretItem.VAULT_DEK, policy, secret) }
+        assertEquals(PactErrorCategory.STORAGE_FAILURE, failure)
+        assertTrue(keys.keys.isEmpty())
+    }
+
+    @Test
+    fun aFailedKeyCreationLeavesNoItem() {
+        keys.createFailure = PactErrorCategory.UNSUPPORTED_CAPABILITY
+        val failure = rejection { storage.protect(SecretItem.VAULT_DEK, policy, secret) }
+        assertEquals(PactErrorCategory.UNSUPPORTED_CAPABILITY, failure)
+        assertTrue(keys.keys.isEmpty())
+        assertNull(storage.open(SecretItem.VAULT_DEK, policy))
     }
 }

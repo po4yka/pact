@@ -78,7 +78,7 @@ pub trait SecureStorageProvider: Send + Sync {
     /// # Errors
     ///
     /// `UnsupportedCapability`, `Cancelled`, `Locked`, or `StorageFailure`.
-    /// No item exists after an error.
+    /// No new item exists after an error. An item that existed before stays.
     fn protect_item(
         &self,
         item: SecretItem,

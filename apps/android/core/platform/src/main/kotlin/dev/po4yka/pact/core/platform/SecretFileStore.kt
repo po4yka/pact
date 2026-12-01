@@ -2,60 +2,90 @@
 
 package dev.po4yka.pact.core.platform
 
-import android.util.AtomicFile
+import android.system.ErrnoException
+import android.system.Os
+import android.system.OsConstants
 import dev.po4yka.pact.core.ffi.PactCoreException
 import dev.po4yka.pact.core.ffi.PactErrorCategory
 import dev.po4yka.pact.core.ffi.SecretItem
 import java.io.File
+import java.io.FileOutputStream
 import java.io.IOException
 
 /**
  * The files of the wrapped secrets: one file for each item in [directory].
  *
  * The application gives a directory under `Context.noBackupFilesDir`, so no file goes into a backup
- * or a transfer (docs/ARCHITECTURE.md §14.8). A write is atomic: a reader sees the old file or the
- * new file, never a part of one.
+ * or a transfer (docs/ARCHITECTURE.md §14.8).
+ *
+ * A write is durable before it returns: the content goes to a temporary file, the file is synced,
+ * it is renamed over the item file, and the directory is synced. Each failure is
+ * [PactErrorCategory.STORAGE_FAILURE]. A reader sees the old file or the new file, never a part of
+ * one. [syncDirectory] is a parameter only so that the JVM tests can run without the Android system
+ * calls.
  */
-internal class SecretFileStore(private val directory: File) {
-    fun exists(item: SecretItem): Boolean = file(item).baseFile.exists()
+internal class SecretFileStore(
+    private val directory: File,
+    private val syncDirectory: (File) -> Unit = ::fsyncDirectory,
+) {
+    fun exists(item: SecretItem): Boolean = file(item).exists()
 
     /** Returns the content of the file of [item], or `null` if it does not exist. */
     fun read(item: SecretItem): ByteArray? {
         val file = file(item)
-        if (!file.baseFile.exists()) return null
-        if (file.baseFile.length() > WrappedSecret.MAX_ENCODED_LENGTH) {
-            throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
-        }
-        return io { file.readFully() }
+        if (!file.exists()) return null
+        if (file.length() > WrappedSecret.MAX_ENCODED_LENGTH) throw storageFailure()
+        return io { file.readBytes() }
     }
 
     fun write(item: SecretItem, bytes: ByteArray) {
         io {
             if (!directory.isDirectory && !directory.mkdirs()) throw IOException("no directory")
-            val file = file(item)
-            val stream = file.startWrite()
+            val target = file(item)
+            val temporary = File(directory, "${item.fileName()}.tmp")
             try {
-                stream.write(bytes)
-                file.finishWrite(stream)
-            } catch (exception: IOException) {
-                file.failWrite(stream)
-                throw exception
+                FileOutputStream(temporary).use { stream ->
+                    stream.write(bytes)
+                    stream.fd.sync()
+                }
+                if (!temporary.renameTo(target)) throw IOException("rename failed")
+                syncDirectory(directory)
+            } finally {
+                temporary.delete()
             }
+            if (target.length() != bytes.size.toLong()) throw IOException("short file")
         }
     }
 
     fun delete(item: SecretItem) {
         val file = file(item)
-        file.delete()
-        if (file.baseFile.exists()) throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
+        if (!file.exists()) return
+        if (!file.delete() || file.exists()) throw storageFailure()
+        io { syncDirectory(directory) }
     }
 
-    private fun file(item: SecretItem) = AtomicFile(File(directory, "${item.fileName()}.bin"))
+    private fun file(item: SecretItem) = File(directory, "${item.fileName()}.bin")
 
     private inline fun <T> io(call: () -> T): T =
         try {
             call()
         } catch (_: IOException) {
-            throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
+            throw storageFailure()
         }
+
+    private fun storageFailure() = PactCoreException(PactErrorCategory.STORAGE_FAILURE)
+}
+
+/** Syncs the entries of [directory], so a rename or a delete in it survives a power loss. */
+internal fun fsyncDirectory(directory: File) {
+    try {
+        val descriptor = Os.open(directory.path, OsConstants.O_RDONLY, 0)
+        try {
+            Os.fsync(descriptor)
+        } finally {
+            Os.close(descriptor)
+        }
+    } catch (exception: ErrnoException) {
+        throw IOException("directory sync failed", exception)
+    }
 }

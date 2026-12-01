@@ -788,7 +788,7 @@ This section records the evaluation of [§14.1](#141-selection-criteria) for eac
 | 3. Vectors | Not applicable. The unit tests of `SecretBytes` cover the use |
 | 4. Constant time | The zeroing writes do not depend on the secret values. The crate does not compare secrets |
 | 5. ARM64 targets | The crate has an `aarch64` module and builds for the iOS and Android targets of the workspace |
-| 6. Secret memory | The writes are volatile, with an optimization barrier. The crate does not prevent copies by moves, by reallocation, in registers, or on the stack, and it does not lock memory. `SecretBytes` never grows, so no reallocation copy exists ([ARCHITECTURE.md §10.3](ARCHITECTURE.md#103-vault-lock)) |
+| 6. Secret memory | The writes are volatile, with an optimization barrier. The crate does not prevent copies by moves, by reallocation, in registers, or on the stack, and it does not lock memory. `SecretBytes` does not reallocate its buffer ([ARCHITECTURE.md §15.7](ARCHITECTURE.md#157-memory)) |
 | 7. Advisories | No RustSec advisory for the crate on 1 December 2026 (`cargo deny check`) |
 | 8. `unsafe` and dependencies | About 20 `unsafe` sites for the volatile writes and the barriers. No dependency with the default features; `serde` and `zeroize_derive` are optional and not enabled |
 | 9. Pins | `=1.9.2` in the workspace and in `Cargo.lock`; a `cargo vet` exemption until an audit exists |

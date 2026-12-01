@@ -118,14 +118,21 @@ internal class BiometricPromptAuthorizer(
 
         fun categoryOf(errorCode: Int): PactErrorCategory =
             when (errorCode) {
+                BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED,
+                BiometricPrompt.BIOMETRIC_ERROR_CANCELED,
+                BiometricPrompt.BIOMETRIC_ERROR_TIMEOUT,
+                // The sensor is busy for a short time; a later call can work.
+                BiometricPrompt.BIOMETRIC_ERROR_HW_UNAVAILABLE -> PactErrorCategory.CANCELLED
                 BiometricPrompt.BIOMETRIC_ERROR_LOCKOUT,
                 BiometricPrompt.BIOMETRIC_ERROR_LOCKOUT_PERMANENT -> PactErrorCategory.LOCKED
                 BiometricPrompt.BIOMETRIC_ERROR_HW_NOT_PRESENT,
-                BiometricPrompt.BIOMETRIC_ERROR_HW_UNAVAILABLE,
+                BiometricPrompt.BIOMETRIC_ERROR_NO_BIOMETRICS,
                 BiometricPrompt.BIOMETRIC_ERROR_NO_DEVICE_CREDENTIAL,
+                BiometricPrompt.BIOMETRIC_ERROR_NOT_ENABLED_FOR_APPS,
                 BiometricPrompt.BIOMETRIC_ERROR_SECURITY_UPDATE_REQUIRED ->
                     PactErrorCategory.UNSUPPORTED_CAPABILITY
-                else -> PactErrorCategory.CANCELLED
+                // A fault of the platform is not reported as a decision of the user.
+                else -> PactErrorCategory.INTERNAL_FAILURE
             }
     }
 }

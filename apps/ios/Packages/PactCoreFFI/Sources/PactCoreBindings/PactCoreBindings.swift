@@ -574,7 +574,7 @@ public protocol SecureStorageProvider: AnyObject, Sendable {
      * # Errors
      *
      * `UnsupportedCapability`, `Cancelled`, `Locked`, or `StorageFailure`.
-     * No item exists after an error.
+     * No new item exists after an error. An item that existed before stays.
      */
     func protectItem(item: SecretItem, policy: AccessPolicy, secret: Data) throws  -> ProtectionLevel
     
@@ -666,7 +666,7 @@ open class SecureStorageProviderImpl: SecureStorageProvider, @unchecked Sendable
      * # Errors
      *
      * `UnsupportedCapability`, `Cancelled`, `Locked`, or `StorageFailure`.
-     * No item exists after an error.
+     * No new item exists after an error. An item that existed before stays.
      */
 open func protectItem(item: SecretItem, policy: AccessPolicy, secret: Data)throws  -> ProtectionLevel  {
     return try  FfiConverterTypeProtectionLevel_lift(try rustCallWithError(FfiConverterTypePactError_lift) {
@@ -1720,7 +1720,7 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_ffi_checksum_func_probe_secure_storage() != 61122) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_ffi_checksum_method_securestorageprovider_protect_item() != 30821) {
+    if (uniffi_pact_ffi_checksum_method_securestorageprovider_protect_item() != 11640) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_ffi_checksum_method_securestorageprovider_open_item() != 36756) {

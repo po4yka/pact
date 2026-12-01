@@ -11,6 +11,7 @@ import dev.po4yka.pact.core.ffi.PactErrorCategory
 import dev.po4yka.pact.core.ffi.ProtectionLevel
 import java.security.GeneralSecurityException
 import java.security.KeyStore
+import java.security.ProviderException
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.SecretKeyFactory
@@ -52,7 +53,14 @@ internal class AndroidKeyStoreWrappingKeys : WrappingKeys {
                 // the reported level shows it.
                 generate(alias, strongBox = false)
             }
-        return key to levelOf(key)
+        val level =
+            try {
+                levelOf(key)
+            } catch (exception: PactCoreException) {
+                delete(alias)
+                throw exception
+            }
+        return key to level
     }
 
     override fun get(alias: String): SecretKey? = keystore { store ->
@@ -89,6 +97,9 @@ internal class AndroidKeyStoreWrappingKeys : WrappingKeys {
         } catch (exception: StrongBoxUnavailableException) {
             throw exception
         } catch (_: GeneralSecurityException) {
+            throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
+        } catch (_: ProviderException) {
+            // The Keystore reports a failed generation with this runtime exception.
             throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
         }
     }

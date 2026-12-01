@@ -942,7 +942,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_ffi_checksum_func_probe_secure_storage() and 0xFFFF) != 61122) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_ffi_checksum_method_securestorageprovider_protect_item() and 0xFFFF) != 30821) {
+    if ((lib.uniffi_pact_ffi_checksum_method_securestorageprovider_protect_item() and 0xFFFF) != 11640) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_ffi_checksum_method_securestorageprovider_open_item() and 0xFFFF) != 36756) {
@@ -1328,7 +1328,7 @@ public interface SecureStorageProvider {
      * # Errors
      *
      * `UnsupportedCapability`, `Cancelled`, `Locked`, or `StorageFailure`.
-     * No item exists after an error.
+     * No new item exists after an error. An item that existed before stays.
      */
     fun `protectItem`(`item`: SecretItem, `policy`: AccessPolicy, `secret`: kotlin.ByteArray): ProtectionLevel
     
@@ -1476,7 +1476,7 @@ open class SecureStorageProviderImpl: Disposable, AutoCloseable, SecureStoragePr
      * # Errors
      *
      * `UnsupportedCapability`, `Cancelled`, `Locked`, or `StorageFailure`.
-     * No item exists after an error.
+     * No new item exists after an error. An item that existed before stays.
      */
     @Throws(PactException::class)override fun `protectItem`(`item`: SecretItem, `policy`: AccessPolicy, `secret`: kotlin.ByteArray): ProtectionLevel {
             return FfiConverterTypeProtectionLevel.lift(

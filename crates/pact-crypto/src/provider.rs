@@ -104,7 +104,7 @@ pub trait PlatformSecureStorage: Send + Sync {
     /// - [`ErrorCategory::StorageFailure`]: the item exists, or the platform
     ///   failed.
     ///
-    /// No item exists after an error.
+    /// No new item exists after an error. An item that existed before stays.
     fn protect(
         &self,
         item: SecretItem,

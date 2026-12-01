@@ -22,7 +22,7 @@ nonisolated private let promptTestsAreEnabled =
 
 /// A storage with its own Keychain service. `deinit` cannot throw, so each test
 /// deletes its items at the end.
-private struct TestStorage {
+nonisolated private struct TestStorage {
     let service = "dev.po4yka.pact.tests.\(UUID().uuidString)"
     var storage: KeychainSecureStorage {
         KeychainSecureStorage(service: service, promptReason: "Pact test")
@@ -42,7 +42,7 @@ private struct TestStorage {
 /// entitlements of an application: a test bundle without a host application
 /// gets `errSecMissingEntitlement`.
 @Suite("Keychain secure storage")
-struct KeychainSecureStorageTests {
+nonisolated struct KeychainSecureStorageTests {
     let secret = Data(repeating: 0x5A, count: 32)
 
     @Test func aMissingItemOpensAsNil() throws {

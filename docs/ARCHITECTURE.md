@@ -1351,6 +1351,8 @@ For a signature, the provider also receives the exact immutable `ToBeSigned` byt
 - `open(item, policy)` returns the secret, or "missing" when no item exists, so a loss of state is visible to Rust ([§10.2](#102-vault-design)). A stored policy that is not the requested policy is a rejection. The adapter checks it before any prompt.
 - `delete(item)` removes the item and, on Android, its key.
 
+A call can wait on the system prompt. On Android, a prompt that gets no answer in 120 seconds is a cancellation, and the adapter serializes the calls for one item. On iOS, the Keychain call waits for the answer of the user. UniFFI has no cancellation of such a call ([§15.3](#153-uniffi)).
+
 The policy of the vault DEK is user presence at each use ([§13.3](#133-keychain-and-biometrics), [§14.3](#143-authorization-of-each-operation)). Rust rejects each other policy as an unsupported capability before it calls the adapter, and the adapters reject them too. Rust rejects software-only protection and applies the limit of [CRYPTOGRAPHY.md §5.3](CRYPTOGRAPHY.md#53-limits-of-the-first-version) to an opened secret. The exported call `probe_secure_storage` checks an adapter with a fixed value that is not secret; no exported call gives a secret to the UI. A secret crosses the FFI as a byte buffer: UniFFI and the native runtime make copies that the core does not clear ([§15.7](#157-memory)).
 
 ### 15.3. UniFFI
@@ -1423,7 +1425,7 @@ Secrets are not stored in ordinary `String` values that can be logged or in publ
 
 Pact minimizes cloning, moves through the FFI, serialization of secrets, and uncontrolled growth of `Vec`. At the end of the session, the buffers are cleared explicitly.
 
-The secret buffer type of the core is `SecretBytes` in `pact-crypto`, over `zeroize` 1.9.2 ([CRYPTOGRAPHY.md §14.5](CRYPTOGRAPHY.md#145-evaluated-dependencies)). It has no `Debug`, `Display`, `Clone`, comparison, or serialization, it never grows, and it is cleared explicitly with `zeroize()` and again on drop.
+The secret buffer type of the core is `SecretBytes` in `pact-crypto`, over `zeroize` 1.9.2 ([CRYPTOGRAPHY.md §14.5](CRYPTOGRAPHY.md#145-evaluated-dependencies)). It has no `Debug`, `Display`, `Clone`, comparison, or serialization, it does not reallocate its buffer, and it is cleared explicitly with `zeroize()` and again on drop.
 
 These are risk reduction measures. The compiler, the native bindings, and the OS can create additional copies. The project does not claim a proven full absence of secrets in RAM. [Limits of zeroize][s-zeroize].
 

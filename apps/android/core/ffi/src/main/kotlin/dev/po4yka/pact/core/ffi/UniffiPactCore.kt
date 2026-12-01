@@ -84,7 +84,7 @@ internal class SecureStorageBridge(private val storage: SecureStorage) : SecureS
     }
 }
 
-private inline fun <T> bridged(call: () -> T): T =
+internal inline fun <T> bridged(call: () -> T): T =
     try {
         call()
     } catch (exception: PactCoreException) {

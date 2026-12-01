@@ -88,5 +88,14 @@ class WrappedSecretTest {
                 BiometricPrompt.BIOMETRIC_ERROR_NO_DEVICE_CREDENTIAL,
             ),
         )
+
+        assertEquals(
+            PactErrorCategory.CANCELLED,
+            BiometricPromptAuthorizer.categoryOf(BiometricPrompt.BIOMETRIC_ERROR_HW_UNAVAILABLE),
+        )
+        assertEquals(
+            PactErrorCategory.INTERNAL_FAILURE,
+            BiometricPromptAuthorizer.categoryOf(BiometricPrompt.BIOMETRIC_ERROR_UNABLE_TO_PROCESS),
+        )
     }
 }
