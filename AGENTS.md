@@ -280,6 +280,7 @@ These commands need Xcode 27.2. The simulator name is an example: use an install
 | Format and the `swift format` lint rules | `apps/ios/format.sh --check` |
 | SwiftLint 0.65.1 | `apps/ios/lint.sh` |
 | SwiftLint analyzer rules, with the compiler log of a clean build | `apps/ios/analyze.sh` |
+| The VoiceOver UI test (CI does not run it) | `apps/ios/voiceover.sh` |
 | Tests with Address Sanitizer | `apps/ios/sanitize.sh address` |
 | Tests with Thread Sanitizer | `apps/ios/sanitize.sh thread` |
 | Enhanced Security: the entitlements, the build settings, and a Release build for a device | `apps/ios/check-enhanced-security.sh` |

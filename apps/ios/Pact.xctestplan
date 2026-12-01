@@ -38,6 +38,9 @@
     },
     {
       "parallelizable" : false,
+      "skippedTests" : [
+        "AboutFlowUITests\/testVoiceOverReadsTheVersionAndEachProfileRow()"
+      ],
       "target" : {
         "containerPath" : "container:Pact.xcodeproj",
         "identifier" : "A1C0DE000000000000000082",
