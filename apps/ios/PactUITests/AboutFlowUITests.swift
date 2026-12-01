@@ -28,9 +28,6 @@ nonisolated final class AboutFlowUITests: XCTestCase {
     /// The largest count of VoiceOver steps from the top of the About screen
     /// to the last profile row. The screen has fewer elements.
     private static let voiceOverStepLimit = 20
-    /// The time that VoiceOver can use after `enable()` to accept the first
-    /// move.
-    private static let voiceOverStartTimeout: TimeInterval = 20
 
     @MainActor
     func testTheAboutScreenOpensAProfileAndReturns() {
@@ -69,7 +66,6 @@ nonisolated final class AboutFlowUITests: XCTestCase {
 
         // The element that has the focus first is read before the first move.
         var utterances = [(try? voiceOver.currentSpeech())?.utterance].compactMap { $0 }
-        utterances.append(try Self.firstMoveForward(voiceOver))
         while utterances.count < Self.voiceOverStepLimit,
             !(utterances.last ?? "").contains("Pact-Vault-1")
         {
@@ -140,25 +136,6 @@ nonisolated final class AboutFlowUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["About Pact"].waitForExistence(timeout: Self.timeout))
         XCTAssertTrue(app.staticTexts[Self.versionLabel].waitForExistence(timeout: Self.timeout))
         return app
-    }
-
-    /// Moves the VoiceOver focus to the next element for the first time and
-    /// returns the speech.
-    ///
-    /// In CI, VoiceOver refused the first move after `enable()` with the
-    /// error "Failed to send moveForward command". This function tries the
-    /// first move again until ``voiceOverStartTimeout`` ends. Each later move
-    /// must succeed on the first attempt.
-    @MainActor
-    private static func firstMoveForward(_ voiceOver: XCUIVoiceOverService) throws -> String {
-        let deadline = Date.now.addingTimeInterval(voiceOverStartTimeout)
-        while true {
-            do {
-                return try voiceOver.moveForward().utterance
-            } catch  where Date.now < deadline {
-                Thread.sleep(forTimeInterval: 1)
-            }
-        }
     }
 
     /// Turns off VoiceOver if it is on.
