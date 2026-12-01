@@ -1199,7 +1199,7 @@ Each screen of Pact shows sensitive data. For this reason the privacy cover is o
 - `sceneCaptureState` is `active`: the screen is recorded, mirrored, or shared.
 - `sceneCaptureState` is `unspecified` or a value that the application does not know. The decision fails closed.
 
-The cover only hides the content. The content stays in the view hierarchy and keeps its state, and VoiceOver reads only the cover. The cover is not a cancel of an operation ([§13.4](#134-data-protection)): it also shows during the system biometric prompt of Pact. The cover does not stop a screenshot, because no public API does that. While the screen is mirrored, the cover also hides the content from a user who mirrors the screen to a larger display as an aid to vision.
+The cover only hides the content. The content stays in the view hierarchy and keeps its state, and VoiceOver reads only the cover of the root view. The cover is on the root view only: it does not hide a presented view (a sheet, a full-screen cover, an alert, a dialog, a popover, or a menu) or the keyboard. The application has no presented view yet. How the cover hides presented views is an open item of [PLATFORM-STACK.md §6](PLATFORM-STACK.md#6-open-items), and it is decided before the first flow that presents sensitive data. The cover is not a cancel of an operation ([§13.4](#134-data-protection)): it also shows during the system biometric prompt of Pact. The cover does not stop a screenshot, because no public API does that. While the screen is mirrored, the cover also hides the content from a user who mirrors the screen to a larger display as an aid to vision.
 
 Pact does not put secrets on the clipboard without an explicit action. It does not publish approval details in notifications, Spotlight, or widgets.
 
@@ -1322,9 +1322,11 @@ The application has one activity, and each of its screens shows sensitive data. 
 - `FLAG_SECURE` keeps the window out of screenshots, screen recordings, the thumbnail of the recent apps, and displays that are not secure.
 - `setHideOverlayWindows(true)` hides the application overlay windows of other applications while the window is visible. System windows and the overlays of accessibility services stay visible. The manifest declares the `HIDE_OVERLAY_WINDOWS` permission. Its protection level is "normal", so the system grants it at installation, and it gives no access to data. Without the permission the call throws an exception: the activity stops and does not show content without the protection.
 
+A Compose `Dialog` or `Popup` has its own window. It keeps the default `SecureFlagPolicy.Inherit`, so its window also gets `FLAG_SECURE`. Pact does not use `SecureFlagPolicy.SecureOff`.
+
 These are different mechanisms. They do not protect against an external camera or a fully compromised OS. [Secure activities][s-android-screen].
 
-Accessibility is not disabled fully for a formal "hardening": a user of assistive technologies also must verify the amount and the addressee. The screen protection does not disable accessibility services. The policy and the tests take into account the risk of specific environment capabilities.
+Accessibility is not disabled fully for a formal "hardening": a user of assistive technologies also must verify the amount and the addressee. The screen protection does not disable accessibility services. A service that reads the accessibility node tree, such as TalkBack, works. A screenshot that an accessibility service takes does not include the secure window, so a service that reads the pixels of the screen does not see Pact. The policy and the tests take into account the risk of specific environment capabilities.
 
 ### 14.10. Parser and MTE
 

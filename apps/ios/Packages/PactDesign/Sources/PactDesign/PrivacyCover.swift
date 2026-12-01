@@ -54,7 +54,10 @@ extension View {
     /// or when the system reports a capture of the scene
     /// (docs/ARCHITECTURE.md §13.8).
     ///
-    /// Apply it once, to the root view of a scene.
+    /// Apply it once, to the root view of a scene. The cover uses the
+    /// background style of the environment, so no ancestor sets a
+    /// translucent `backgroundStyle`. The cover does not hide a presented
+    /// view or the keyboard (docs/PLATFORM-STACK.md §6).
     public func privacyCover() -> some View {
         modifier(PrivacyCoverModifier())
     }

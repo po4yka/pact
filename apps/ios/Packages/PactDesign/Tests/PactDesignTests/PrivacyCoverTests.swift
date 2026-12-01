@@ -48,4 +48,7 @@ import UIKit
 
         #expect(reported == [.unknown])
     }
+
+    // The tests of a view in a window need a window scene. They run inside
+    // the application: PactTests/SceneCaptureObserverTests.swift.
 }

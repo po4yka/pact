@@ -33,7 +33,7 @@ class ScreenProtectionTest {
             )
 
         assertTrue(
-            info.requestedPermissions.orEmpty().contains(Manifest.permission.HIDE_OVERLAY_WINDOWS)
+            info.requestedPermissions.orEmpty().contains(Manifest.permission.HIDE_OVERLAY_WINDOWS),
         )
     }
 

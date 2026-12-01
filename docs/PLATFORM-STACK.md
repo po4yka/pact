@@ -362,6 +362,7 @@ Pact uses no DI library. The composition root in the application target creates 
 | UniFFI Swift 6 | Remove the wrapper workarounds when issue 2448 is closed |
 | Privacy manifest of the Rust library | The required-reason APIs that the Rust library calls |
 | Material 3 Expressive theme | Use `MaterialExpressiveTheme` when it is stable |
+| iOS privacy cover of presented views | The privacy cover is on the root view of the scene and does not hide sheets, alerts, dialogs, popovers, menus, or the keyboard ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)). Before the first flow that presents sensitive data, select one: the cover on the root of each presented view, or a cover window of UIKit in the scene. The second changes the UIKit rule of [§4.4](#44-ui-and-design) |
 
 ## 7. Sources
 
