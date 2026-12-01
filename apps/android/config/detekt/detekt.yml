@@ -31,6 +31,11 @@ complexity:
     active: true
     allowedConditions: 3
 
+naming:
+  FunctionNaming:
+    # A composable function has a name in PascalCase.
+    ignoreAnnotated: ['Composable']
+
 style:
   # ktfmt owns the line width (§8.1).
   MaxLineLength:

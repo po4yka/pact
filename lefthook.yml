@@ -1,7 +1,11 @@
 # SPDX-License-Identifier: MPL-2.0
 # Local hooks (docs/STATIC-ANALYSIS.md §7.1). CI is the gate; these hooks are
 # a convenience. Install lefthook 2.2.4, then run `lefthook install` once.
-# A job runs only when a staged file matches its glob.
+#
+# A job runs only when a staged or pushed file matches its glob. The Kotlin and
+# Swift jobs check the whole application, because ktfmt and `swift format` run
+# on the source directories that `apps/*/` defines. The commands are those of
+# AGENTS.md, section "Verification".
 min_version: 2.2.4
 # `lefthook run` does not install or change the git hooks. Only an explicit
 # `lefthook install` does.
@@ -10,28 +14,30 @@ no_auto_install: true
 pre-commit:
   parallel: true
   jobs:
-    - name: cargo-fmt
+    - name: typos
+      run: typos --force-exclude {staged_files}
+    - name: check-size
+      glob: "*.{rs,kt,swift}"
+      run: python3 tools/check_size.py {staged_files}
+    - name: rustfmt
       glob: "*.rs"
       run: cargo fmt --all --check
     # The ktfmt plugin is applied only with -Ppact.ktfmt=true (§4.4).
     - name: ktfmt
       root: apps/android/
       glob: "*.{kt,kts}"
-      run: ./gradlew -Ppact.ktfmt=true ktfmtCheck
+      run: ./gradlew --quiet -Ppact.ktfmt=true ktfmtCheck
     - name: swift-format
+      root: apps/ios/
       glob: "*.swift"
-      run: apps/ios/format.sh --check
-    - name: typos
-      run: typos --force-exclude {staged_files}
-    - name: check-size
-      glob: "*.{rs,kt,swift}"
-      run: python3 tools/check_size.py {staged_files}
+      run: ./format.sh --check
 
 pre-push:
   parallel: true
   jobs:
     # The two Clippy runs of the rust-lint job, one after the other.
-    - name: cargo-clippy
+    - name: clippy
+      glob: "*.{rs,toml,lock}"
       run: >-
         cargo clippy --workspace --all-targets --all-features --locked -- -D warnings &&
         cargo clippy --workspace --all-targets --no-default-features --locked -- -D warnings

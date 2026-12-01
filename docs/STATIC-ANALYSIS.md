@@ -221,13 +221,13 @@ The user approved detekt 2.0.0-alpha.7 as an advisory check. Its compatibility t
 
 - The convention plugin applies `dev.detekt` only when the Gradle property `pact.detekt=true` is set. Only the detekt CI job sets it. The plugin is then not on the classpath of the release build, and its deprecation warnings cannot fail a build with `--warning-mode=fail`.
 - The plugin uses `buildUponDefaultConfig = true` and `ignoreFailures = true`. The configuration file is `config/detekt/detekt.yml`.
-- `detekt.yml` sets the size and complexity limits of [§8](#8-size-and-complexity-limits). It turns off `MaxLineLength`, because ktfmt owns the line width.
+- `detekt.yml` sets the size and complexity limits of [§8](#8-size-and-complexity-limits). It turns off `MaxLineLength`, because ktfmt owns the line width. `FunctionNaming` ignores functions with the `@Composable` annotation, because a composable function has a name in PascalCase.
 - The CI job runs detekt with type resolution. The job is not a required check. Its SARIF report goes to GitHub code scanning.
 - An alpha release can change the configuration format and the rule names. When detekt 2.0 has a stable release, the job becomes blocking ([§10](#10-open-items)).
 - **Implementation.** The plugin `pact.detekt` is a class in `build-logic/convention/src/detekt/kotlin`. `build-logic` adds this source directory and the dependency on `dev.detekt:detekt-gradle-plugin` only when `pact.detekt=true`, so a build without the property does not have the detekt plugin on its classpath. It is a class, not a precompiled script, because `kotlin-dsl` finds precompiled scripts only in the source directories that exist when it is applied. ktfmt checks the directory in each build with `-Ppact.ktfmt=true`.
 - The modules run `detektMain` and `detektTest` with type resolution. The root task `detektReportMerge` merges the SARIF reports into `build/reports/detekt/detekt.sarif`, with paths relative to the root of the repository. The generated UniFFI file is excluded.
 - detekt 2.0.0-alpha.7 does not declare the dependency of `detekt<Variant>` on `ksp<Variant>Kotlin`, although the classpath contains the classes that KSP generates. Gradle rejects this implicit dependency, so the plugin adds it.
-- On 1 December 2026, detekt gave 31 advisory findings on the skeleton. 25 are `FunctionNaming` on `@Composable` functions, whose names start with an upper-case letter by the Compose convention ([§10](#10-open-items)).
+- On 1 December 2026, detekt gave three advisory findings on the skeleton, all in `:core:ffi`: `AbstractClassCanBeInterface`, `InjectDispatcher`, and `SwallowedException`. The merged SARIF report lists each one twice. No finding breaks a limit of [§8](#8-size-and-complexity-limits).
 
 ### 4.6. Module rules
 
@@ -273,7 +273,7 @@ The Xcode targets and the Swift packages use the same settings:
 
 The user selected SwiftLint 0.65.1. It adds rules that `swift format` and the compiler do not have.
 
-- **Installation.** The `SwiftLintPlugins` package at `exact: "0.65.1"` gives a command plugin. The package `apps/ios/Tools` depends on it, and `apps/ios/lint.sh` runs the plugin. CI and the lefthook hook run it. It is not a build-tool plugin, so a SwiftLint failure does not stop a local build.
+- **Installation.** The `SwiftLintPlugins` package at `exact: "0.65.1"` gives a command plugin. The package `apps/ios/Tools` depends on it, and `apps/ios/lint.sh` runs the plugin. CI runs it ([§7.2](#72-ci-gates)). No lefthook hook runs SwiftLint. It is not a build-tool plugin, so a SwiftLint failure does not stop a local build.
 - **Rules.** `.swiftlint.yml` uses `only_rules`. A rule that `swift format` also has, or a style rule that can conflict with the formatter, is not in the list. `swift format` `NeverForceUnwrap` also reports force casts, so `force_cast` is not in the list.
 - **Custom rules.** `only_rules` contains `custom_rules`; without it, the custom rules do not run. Each custom rule is a regular expression with the severity `error`:
   - no `print(`, `debugPrint(`, `dump(`, or `NSLog(` in non-test code;
@@ -321,6 +321,7 @@ The tools in this section run on GitHub and on the computers of contributors. Th
 - Each workflow sets `permissions: {}` at the top and gives each job only the permissions that it needs. Signing credentials are not available to these jobs ([ARCHITECTURE.md §17.6](ARCHITECTURE.md#176-supply-chain)).
 - A job that uploads SARIF has `security-events: write`, with an inline comment that states the reason. zizmor with `--persona=pedantic` reports a permission without such a comment.
 - `.github/actionlint.yaml` declares the runner label `xcode-27`. actionlint 1.7.12 is older than this GitHub-hosted label and reports it as unknown.
+- Each `gradle/actions/setup-gradle` step sets `cache-provider: basic`, the MIT-licensed cache provider. The default provider uses a library that is not open source.
 
 ### 6.4. Secrets
 
@@ -351,12 +352,12 @@ The user selected lefthook 2.2.4. `lefthook.yml` at the root sets `min_version: 
 
 | Hook | Commands | Files |
 | --- | --- | --- |
-| `pre-commit` | `cargo fmt --check`, the ktfmt check, `swift format lint --strict`, `typos`, `tools/check_size.py` | The staged files of each language |
-| `pre-push` | `cargo clippy` with the CI arguments, `reuse lint`, the offline link check | The workspace |
+| `pre-commit` | `typos` and `tools/check_size.py` on the staged files; `cargo fmt --all --check`, the ktfmt check, and `apps/ios/format.sh --check` when a staged file is in their language | The staged files; each formatter checks the whole project of its language |
+| `pre-push` | The two `cargo clippy` runs of `rust-lint` when a pushed file is a Rust source, a TOML file, or `Cargo.lock`; `reuse lint`; the offline link check | The workspace |
 
 The hooks run only fast checks. Android Lint, the iOS build, Miri, and CodeQL run only in CI.
 
-`lefthook.yml` has each command of the table. A pre-commit job runs only when a staged file matches its glob: `cargo fmt --all --check` for `*.rs`, `./gradlew -Ppact.ktfmt=true ktfmtCheck` in `apps/android` for `*.kt` and `*.kts`, and `apps/ios/format.sh --check` for `*.swift`. The pre-push hook runs the two `cargo clippy` runs of the `rust-lint` job.
+`lefthook.yml` has each command of the table. A pre-commit job runs only when a staged file matches its glob: `cargo fmt --all --check` for `*.rs`, `./gradlew --quiet -Ppact.ktfmt=true ktfmtCheck` in `apps/android` for `*.kt` and `*.kts`, and `./format.sh --check` in `apps/ios` for `*.swift`. The formatters check the whole project of their language. The pre-push hook runs the two `cargo clippy` runs of the `rust-lint` job when a pushed file matches `*.{rs,toml,lock}`.
 
 ### 7.2. CI gates
 
@@ -441,7 +442,7 @@ An exception follows [§1](#1-rules-for-checks), rule 3: it applies to one item 
 | Tool | Form of an exception |
 | --- | --- |
 | Clippy | `#[expect(clippy::<lint>, reason = "…")]` on the item. `expect` fails when the item no longer breaks the limit, so the exception does not stay after a refactor |
-| detekt | `@Suppress("<RuleName>")` on the item, with a comment that states the reason. The exact form of the rule ID that detekt 2.0 accepts is not verified ([§10](#10-open-items)) |
+| detekt | `@Suppress("detekt:<RuleName>")` on the item, with a comment that states the reason. detekt 2.0.0-alpha.7 accepts the rule name with or without the prefix `detekt:`; the prefix shows the tool |
 | SwiftLint | `// swiftlint:disable:next <rule>` on the line before the line that SwiftLint reports, with a comment that states the reason |
 | `tools/check_size.py` | A marker comment in the first ten lines of the file: `// check-size: <limit> -- <reason>`. The script fails when the file is within the normal limit, so a marker does not stay after the file becomes short |
 
@@ -484,8 +485,6 @@ A protocol state machine or a generated table can need an exception. Protocol te
 | Custom Android Lint checks | A `:lint` module for Pact rules, for example no `android.util.Log` in release code |
 | Rust stack frame limit | The group and the configuration key of `large_unopt_stack_frames` after the rename in Rust 1.100, and its limit. A frame of about 512000 bytes uses almost all of the 512 KiB stack of a secondary thread on iOS. Select the limit from the stack use of the selected ML-DSA and ML-KEM crates on the thread that calls Rust |
 | Test jobs | `rust-test`, `android-test`, and `ios-test` ([§7.2](#72-ci-gates)) have not run on GitHub yet. Check the first run. If `verifyRoborazziDebug` fails on Linux only because of rendering differences from macOS, decide where the screenshots are recorded |
-| detekt and Compose names | `FunctionNaming` reports each `@Composable` function. Decide whether `detekt.yml` sets `ignoreAnnotated: ['Composable']` for this rule ([§4.5](#45-detekt-advisory)) |
-| detekt suppression ID | The form of the rule ID in `@Suppress` that detekt 2.0 accepts |
 | Size limits on real code | Check the limits of [§8](#8-size-and-complexity-limits) on the first crates, features, and screens: a large `match`, the count of `self` by `too_many_arguments`, and Compose and SwiftUI views. A change of a limit is a change of this document |
 | Kotlin size limits without detekt | If detekt 2.0 stays alpha, move the function and class limits to the custom Android Lint checks |
 
