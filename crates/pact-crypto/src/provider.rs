@@ -2,8 +2,9 @@
 
 //! The native provider interfaces (`docs/ARCHITECTURE.md` §15.2).
 //!
-//! Swift and Kotlin implement these interfaces with platform APIs. The
-//! interfaces do not cross the FFI yet: `pact-ffi` does not export them.
+//! Swift and Kotlin implement these interfaces with platform APIs. Only
+//! [`PlatformSecureStorage`] crosses the FFI at this time: `pact-ffi` exports
+//! it as the foreign trait `SecureStorageProvider`.
 //!
 //! The methods are candidates. The provider design depends on open decisions
 //! (`docs/ARCHITECTURE.md` §19: "Portable backend", "Hardware X-Wing",

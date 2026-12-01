@@ -1201,7 +1201,7 @@ The approval key uses suitable restrictions:
 - an explicitly selected behavior on lock removal;
 - `setInvalidatedByBiometricEnrollment(false)`, so that a biometric change does not destroy the keys. A device test confirms this behavior.
 
-The approval keys and the management keys both use these restrictions. Each use needs the presence of the user. The AES-256-GCM key that wraps the vault DEK uses them too, in StrongBox when the device has it, otherwise in the TEE. The wrapped DEK is a file in `noBackupFilesDir` ([§14.8](#148-backup-and-transfer-to-ios), [§15.2](#152-native-interfaces)).
+The approval keys and the management keys both use these restrictions. Each use needs the presence of the user. The AES-256-GCM key that wraps the vault DEK uses them too, in StrongBox when the device has it, otherwise in the TEE. The wrapped DEK is a file in `noBackupFilesDir` ([§14.8](#148-backup-and-transfer-to-ios), [§15.2](#152-native-interfaces)). The file format and its AEAD associated data, which binds the item and the policy, are local to the adapter: no other device reads them, so they are not a protocol format.
 
 The result of the system check is not stored as a general `isAuthenticated = true` that permits signing of arbitrary future data. [Biometric auth][s-android-biometric], [KeyGenParameterSpec.Builder][s-android-keygen-builder].
 
@@ -1351,7 +1351,7 @@ For a signature, the provider also receives the exact immutable `ToBeSigned` byt
 - `open(item, policy)` returns the secret, or "missing" when no item exists, so a loss of state is visible to Rust ([§10.2](#102-vault-design)). A stored policy that is not the requested policy is a rejection. The adapter checks it before any prompt.
 - `delete(item)` removes the item and, on Android, its key.
 
-The policy of the vault DEK is user presence at each use ([§13.3](#133-keychain-and-biometrics), [§14.3](#143-authorization-of-each-operation)). The other policies are rejected as an unsupported capability. Rust rejects software-only protection and applies the limit of [CRYPTOGRAPHY.md §5.3](CRYPTOGRAPHY.md#53-limits-of-the-first-version) to an opened secret. The exported call `probe_secure_storage` checks an adapter with a fixed value that is not secret; no exported call gives a secret to the UI. A secret crosses the FFI as a byte buffer: UniFFI and the native runtime make copies that the core does not clear ([§15.7](#157-memory)).
+The policy of the vault DEK is user presence at each use ([§13.3](#133-keychain-and-biometrics), [§14.3](#143-authorization-of-each-operation)). Rust rejects each other policy as an unsupported capability before it calls the adapter, and the adapters reject them too. Rust rejects software-only protection and applies the limit of [CRYPTOGRAPHY.md §5.3](CRYPTOGRAPHY.md#53-limits-of-the-first-version) to an opened secret. The exported call `probe_secure_storage` checks an adapter with a fixed value that is not secret; no exported call gives a secret to the UI. A secret crosses the FFI as a byte buffer: UniFFI and the native runtime make copies that the core does not clear ([§15.7](#157-memory)).
 
 ### 15.3. UniFFI
 

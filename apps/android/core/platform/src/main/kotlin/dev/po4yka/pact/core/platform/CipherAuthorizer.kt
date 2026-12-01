@@ -59,7 +59,7 @@ internal class BiometricPromptAuthorizer(
                     .setTitle(title)
                     .setSubtitle(subtitle)
                     .setAllowedAuthenticators(
-                        Authenticators.BIOMETRIC_STRONG or Authenticators.DEVICE_CREDENTIAL
+                        Authenticators.BIOMETRIC_STRONG or Authenticators.DEVICE_CREDENTIAL,
                     )
                     .build()
                     .authenticate(
@@ -70,7 +70,7 @@ internal class BiometricPromptAuthorizer(
                     )
             } catch (_: SecurityException) {
                 result.completeExceptionally(
-                    PactCoreException(PactErrorCategory.UNSUPPORTED_CAPABILITY)
+                    PactCoreException(PactErrorCategory.UNSUPPORTED_CAPABILITY),
                 )
             } catch (_: RuntimeException) {
                 result.completeExceptionally(PactCoreException(PactErrorCategory.INTERNAL_FAILURE))

@@ -156,6 +156,8 @@ The Android project is in `apps/android/` ([ARCHITECTURE.md §4.5](ARCHITECTURE.
 
 A feature module depends on `:core:*` modules only. It does not depend on another feature module.
 
+`:core:platform` depends on `:core:ffi` for the hand-written provider interfaces, such as `SecureStorage`. It does not use the generated bindings.
+
 ### 3.8. Platform APIs without a library
 
 | Capability | API |
@@ -253,6 +255,8 @@ The iOS project is in `apps/ios/` ([ARCHITECTURE.md §4.5](ARCHITECTURE.md#45-na
 | `PactPlatform` | Secure Enclave, Keychain, `LAContext`, lifecycle, clock, Core Bluetooth, and file adapters |
 | `PactDesign` | Colors, typography, status views, shared components |
 | `Pact<Feature>` | One package for each feature: the views and the models |
+
+`PactPlatform` depends on `PactCoreFFI` for the hand-written provider protocols, such as `SecureStorage`. It does not import `PactCoreBindings`.
 
 The project uses no project generator such as Tuist or XcodeGen. Synchronized folders remove most merge conflicts in the project file.
 

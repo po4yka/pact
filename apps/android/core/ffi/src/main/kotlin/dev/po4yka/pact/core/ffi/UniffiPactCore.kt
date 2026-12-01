@@ -65,9 +65,14 @@ internal class SecureStorageBridge(private val storage: SecureStorage) : SecureS
         item: GeneratedSecretItem,
         policy: GeneratedAccessPolicy,
         secret: ByteArray,
-    ): GeneratedProtectionLevel = bridged {
-        storage.protect(item.toModel(), policy.toModel(), secret).toGenerated()
-    }
+    ): GeneratedProtectionLevel =
+        try {
+            bridged { storage.protect(item.toModel(), policy.toModel(), secret).toGenerated() }
+        } finally {
+            // This array is the copy of the secret that the bindings gave to Kotlin. The bridge
+            // owns it, so it clears it. The copies of UniFFI and JNA are not cleared.
+            secret.fill(0)
+        }
 
     override fun openItem(item: GeneratedSecretItem, policy: GeneratedAccessPolicy): ByteArray? =
         bridged {

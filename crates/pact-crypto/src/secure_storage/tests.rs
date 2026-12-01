@@ -168,3 +168,44 @@ fn the_probe_passes_a_provider_error_through() {
         Err(ErrorCategory::UnsupportedCapability)
     );
 }
+
+#[test]
+fn only_user_presence_is_supported() {
+    assert!(AccessPolicy::UserPresence.is_supported());
+    assert!(!AccessPolicy::CurrentBiometry.is_supported());
+}
+
+#[test]
+fn an_unsupported_policy_is_rejected_before_the_provider() {
+    let storage = FakeStorage::new(ProtectionLevel::StrongBox);
+    let secret = SecretBytes::from_vec(vec![3; 32]).unwrap();
+    let policy = AccessPolicy::CurrentBiometry;
+    assert_eq!(
+        protect(&storage, SecretItem::VaultDek, policy, &secret),
+        Err(ErrorCategory::UnsupportedCapability)
+    );
+    assert!(!storage.contains(SecretItem::VaultDek));
+    // A stored item with that policy would open in the fake; the core does not
+    // ask the provider.
+    storage
+        .protect(SecretItem::VaultDek, policy, &secret)
+        .unwrap();
+    assert_eq!(
+        open(&storage, SecretItem::VaultDek, policy).err(),
+        Some(ErrorCategory::UnsupportedCapability)
+    );
+    assert_eq!(
+        probe(&storage, policy),
+        Err(ErrorCategory::UnsupportedCapability)
+    );
+}
+
+#[test]
+fn open_passes_a_supported_policy_to_the_provider() {
+    let storage = FakeStorage::new(ProtectionLevel::StrongBox);
+    assert!(
+        open(&storage, SecretItem::VaultDek, POLICY)
+            .unwrap()
+            .is_none()
+    );
+}

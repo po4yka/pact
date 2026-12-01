@@ -124,9 +124,9 @@ internal constructor(
         }
 
         /**
-         * Maps the exceptions of a cipher operation. A locked device is
-         * [PactErrorCategory.LOCKED]. An invalidated key (for example after the removal of the lock
-         * screen) and a wrong tag are a storage failure: the secret is lost, and the core sees it.
+         * Maps the exceptions of a cipher operation. A locked device is [PactErrorCategory.LOCKED].
+         * An invalidated key (for example after the removal of the lock screen) and a wrong tag are
+         * a storage failure: the secret is lost, and the core sees it.
          */
         inline fun <T> crypto(call: () -> T): T =
             try {

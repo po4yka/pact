@@ -44,6 +44,19 @@ pub enum AccessPolicy {
     CurrentBiometry,
 }
 
+impl AccessPolicy {
+    /// Returns `true` if the core uses this policy. Only
+    /// [`AccessPolicy::UserPresence`] is in use; the core rejects each other
+    /// policy before it calls a provider, so no platform can accept it alone.
+    #[must_use]
+    pub const fn is_supported(self) -> bool {
+        match self {
+            Self::UserPresence => true,
+            Self::CurrentBiometry => false,
+        }
+    }
+}
+
 /// Where the platform keeps the protection of an item, as the native adapter
 /// reports it (`docs/CRYPTOGRAPHY.md` §4.3).
 ///
@@ -85,22 +98,48 @@ const PROBE_VALUE: [u8; 32] = *b"Pact/SecureStorageProbe/1\0\0\0\0\0\0\0";
 ///
 /// # Errors
 ///
-/// Returns the error of the provider. Returns
-/// [`ErrorCategory::UnsupportedCapability`] if the provider reports a
-/// protection that [`ProtectionLevel::is_accepted`] rejects; the item is then
-/// deleted.
+/// Returns [`ErrorCategory::UnsupportedCapability`] for a policy that
+/// [`AccessPolicy::is_supported`] rejects, without a provider call. Returns
+/// the error of the provider. Returns [`ErrorCategory::UnsupportedCapability`]
+/// if the provider reports a protection that [`ProtectionLevel::is_accepted`]
+/// rejects; the item is then deleted.
 pub fn protect(
     storage: &dyn PlatformSecureStorage,
     item: SecretItem,
     policy: AccessPolicy,
     secret: &SecretBytes,
 ) -> ProviderResult<ProtectionLevel> {
+    require_supported(policy)?;
     let level = storage.protect(item, policy, secret)?;
     if level.is_accepted() {
         Ok(level)
     } else {
         // The rejection does not depend on the result of the delete.
         let _deleted = storage.delete(item);
+        Err(ErrorCategory::UnsupportedCapability)
+    }
+}
+
+/// Opens `item` with `policy`. Returns `None` if the item does not exist.
+///
+/// # Errors
+///
+/// Returns [`ErrorCategory::UnsupportedCapability`] for a policy that
+/// [`AccessPolicy::is_supported`] rejects, without a provider call, and the
+/// error of the provider.
+pub fn open(
+    storage: &dyn PlatformSecureStorage,
+    item: SecretItem,
+    policy: AccessPolicy,
+) -> ProviderResult<Option<SecretBytes>> {
+    require_supported(policy)?;
+    storage.open(item, policy)
+}
+
+fn require_supported(policy: AccessPolicy) -> ProviderResult<()> {
+    if policy.is_supported() {
+        Ok(())
+    } else {
         Err(ErrorCategory::UnsupportedCapability)
     }
 }
@@ -122,10 +161,11 @@ pub fn probe(
     policy: AccessPolicy,
 ) -> ProviderResult<ProtectionLevel> {
     let item = SecretItem::StorageProbe;
+    require_supported(policy)?;
     storage.delete(item)?;
     let probe_value = SecretBytes::from_vec(PROBE_VALUE.to_vec())?;
     let level = protect(storage, item, policy, &probe_value)?;
-    let opened = storage.open(item, policy);
+    let opened = open(storage, item, policy);
     // The probe item is deleted also when the open failed.
     let deleted = storage.delete(item);
     let opened = opened?;
@@ -136,7 +176,7 @@ pub fn probe(
     if !matches {
         return Err(ErrorCategory::StorageFailure);
     }
-    if storage.open(item, policy)?.is_some() {
+    if open(storage, item, policy)?.is_some() {
         return Err(ErrorCategory::StorageFailure);
     }
     Ok(level)
