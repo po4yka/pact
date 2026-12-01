@@ -16,4 +16,19 @@ import Testing
             info.profiles.map(\.id.rawValue) == ["Pact-Sign-1", "Pact-Seal-1", "Pact-Vault-1"]
         )
     }
+
+    @Test func aLaunchWithoutTheTestArgumentUsesTheRustCore() {
+        let composition = AppComposition.forLaunch(arguments: ["Pact"])
+
+        #expect(composition.core is RustPactCore)
+    }
+
+    @Test func theTestArgumentSelectsTheFakeCoreOfTheUITests() async throws {
+        let composition = AppComposition.forLaunch(
+            arguments: ["Pact", UITestFakeCore.launchArgument]
+        )
+
+        #expect(composition.core is UITestFakeCore)
+        #expect(try await composition.core.coreInfo().coreVersion == UITestFakeCore.version)
+    }
 }

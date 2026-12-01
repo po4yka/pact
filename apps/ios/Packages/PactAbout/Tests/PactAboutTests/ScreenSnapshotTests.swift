@@ -1,0 +1,79 @@
+// SPDX-License-Identifier: MPL-2.0
+
+import PactCoreFFI
+import SnapshotTesting
+import SwiftUI
+import Testing
+import UIKit
+
+@testable import PactAbout
+
+/// Snapshot tests of the About and Profile screens (docs/PLATFORM-STACK.md
+/// §4.9). Each screen is recorded in the light and dark appearances and with
+/// an accessibility text size, on the screen of an iPhone.
+///
+/// The recorded images are in `__Snapshots__/ScreenSnapshotTests/`. They are
+/// correct only on the simulator that `apps/ios/test.sh` selects by default:
+/// the iPhone 18 Pro Max with iOS 27.2. A different simulator renders text and
+/// system controls differently. `apps/ios/README.md` tells how to record the
+/// images again after an intended change of the UI.
+@Suite struct ScreenSnapshotTests {
+    @Test(arguments: SnapshotVariant.allCases)
+    func theAboutScreenAgreesWithItsRecordedSnapshot(variant: SnapshotVariant) {
+        let screen = NavigationStack {
+            AboutContent(
+                state: .loaded(sampleCoreInfo),
+                onOpenProfile: { _ in },
+                onRetry: {}
+            )
+            .navigationTitle("About Pact")
+        }
+
+        assertSnapshot(of: screen, as: variant.strategy(), named: variant.rawValue)
+    }
+
+    @Test(arguments: SnapshotVariant.allCases)
+    func theProfileScreenAgreesWithItsRecordedSnapshot(variant: SnapshotVariant) {
+        let profile = sampleCoreInfo.profiles[0]
+        let screen = NavigationStack {
+            ProfileContent(state: .loaded(profile))
+                .navigationTitle(Text(verbatim: profile.id.rawValue))
+        }
+
+        assertSnapshot(of: screen, as: variant.strategy(), named: variant.rawValue)
+    }
+}
+
+/// One appearance and text size of a snapshot.
+enum SnapshotVariant: String, CaseIterable, Sendable {
+    case light
+    case dark
+    /// The accessibility text size AX2 (`accessibilityLarge`). Its body text
+    /// is about two times the default size, near the font scale 2 of the
+    /// Android screenshots.
+    case largeText
+
+    /// The image strategy of the variant on the pinned iPhone screen.
+    func strategy<Screen: View>() -> Snapshotting<Screen, UIImage> {
+        let traits = UITraitCollection { traits in
+            traits.userInterfaceIdiom = .phone
+            traits.displayScale = 3
+            traits.horizontalSizeClass = .compact
+            traits.verticalSizeClass = .regular
+            traits.userInterfaceStyle = self == .dark ? .dark : .light
+            traits.preferredContentSizeCategory =
+                self == .largeText ? .accessibilityLarge : .large
+        }
+        // The size and the safe area of the iPhone 18 Pro Max screen in
+        // portrait orientation, in points.
+        let iPhone = ViewImageConfig(
+            safeArea: UIEdgeInsets(top: 62, left: 0, bottom: 34, right: 0),
+            size: CGSize(width: 440, height: 956),
+            traits: traits
+        )
+        // A small perceptual tolerance accepts the differences of
+        // anti-aliasing between two Mac computers. It does not accept a
+        // different layout or a different text.
+        return .image(perceptualPrecision: 0.98, layout: .device(config: iPhone), traits: traits)
+    }
+}

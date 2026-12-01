@@ -25,7 +25,10 @@ let package = Package(
         .library(name: "PactAbout", targets: ["PactAbout"])
     ],
     dependencies: [
-        .package(path: "../PactCoreFFI")
+        .package(path: "../PactCoreFFI"),
+        // The snapshot tests only (docs/PLATFORM-STACK.md §4.9). No product of
+        // the application links it.
+        .package(url: "https://github.com/pointfreeco/swift-snapshot-testing", exact: "1.19.7"),
     ],
     targets: [
         .target(
@@ -35,7 +38,12 @@ let package = Package(
         ),
         .testTarget(
             name: "PactAboutTests",
-            dependencies: ["PactAbout", "PactCoreFFI"],
+            dependencies: [
+                "PactAbout",
+                "PactCoreFFI",
+                .product(name: "SnapshotTesting", package: "swift-snapshot-testing"),
+            ],
+            exclude: ["__Snapshots__"],
             swiftSettings: settings
         ),
     ],

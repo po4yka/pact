@@ -38,4 +38,4 @@ cd "$ios"
 swift package --package-path "$ios/Tools" --disable-sandbox \
     plugin --allow-writing-to-package-directory swiftlint \
     analyze --strict --config "$ios/.swiftlint.yml" --compiler-log-path "$log" \
-    "$ios/Pact" "$ios/PactTests" "$ios/Packages"
+    "$ios/Pact" "$ios/PactTests" "$ios/PactUITests" "$ios/Packages"
