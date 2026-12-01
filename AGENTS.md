@@ -253,6 +253,8 @@ Run these commands in `apps/android`. They need JDK 21, the Android SDK with pla
 
   Delete the `verification-keyring.gpg` files (the build reads the armored `.keys` files) and review the diff.
 
+  CI runs on Linux with an empty Gradle home. A local run does not record two kinds of entries that CI needs: the Linux variant of a platform-specific artifact (for example `aapt2-<version>-linux.jar`, where macOS resolves the `osx` variant), and the metadata of a version that conflict resolution replaces, when the local Gradle home already has it in its cache. Add such an entry with the SHA-256 of the file from its repository, and let CI confirm it.
+
 ### iOS application
 
 These commands need Xcode 27.2. The simulator name is an example: use an installed iOS 27 simulator.
