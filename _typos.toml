@@ -22,6 +22,9 @@ extend-ignore-re = [
   # Word stems that a search used, quoted in a research note.
   "`deprecat`",
   "\"determin\"",
+  # A misspelling in the comment of the UniFFI 0.33.0 template for a foreign
+  # trait. The generated bindings are written without change.
+  "different implmentations available",
 ]
 
 [default.extend-words]

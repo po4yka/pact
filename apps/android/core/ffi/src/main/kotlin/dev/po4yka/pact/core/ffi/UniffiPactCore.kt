@@ -9,11 +9,20 @@ import dev.po4yka.pact.core.ffi.generated.ProfileDescriptor
 import dev.po4yka.pact.core.ffi.generated.ProfilePurpose as GeneratedProfilePurpose
 import dev.po4yka.pact.core.ffi.generated.ProfileStatus as GeneratedProfileStatus
 import dev.po4yka.pact.core.ffi.generated.coreInfo as generatedCoreInfo
+import dev.po4yka.pact.core.ffi.generated.probeSecureStorage as generatedProbeSecureStorage
 import javax.inject.Inject
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
+
+/**
+ * Returns the [PactCore] of the Rust core, with its calls on [dispatcher].
+ *
+ * The application gets the core through Hilt. This function is for code outside the Hilt graph, for
+ * example the instrumented tests of `:core:platform`, as `RustPactCore()` is on iOS.
+ */
+public fun rustPactCore(dispatcher: CoroutineDispatcher): PactCore = UniffiPactCore(dispatcher)
 
 /**
  * The [PactCore] that calls the Rust core through the generated UniFFI bindings.
@@ -26,6 +35,18 @@ internal class UniffiPactCore
 constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : PactCore {
     override suspend fun coreInfo(): CoreInfo =
         withContext(dispatcher) { callCore { generatedCoreInfo().toModel() } }
+
+    /** The probe blocks its thread, also during a system prompt, so it runs on [dispatcher]. */
+    override suspend fun probeSecureStorage(
+        storage: SecureStorage,
+        policy: AccessPolicy,
+    ): ProtectionLevel =
+        withContext(dispatcher) {
+            callCore {
+                generatedProbeSecureStorage(SecureStorageBridge(storage), policy.toGenerated())
+                    .toModel()
+            }
+        }
 }
 
 /**

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
+internal import Foundation
 internal import PactCoreBindings
 
 /// The ``PactCore`` that calls the Rust core through the generated UniFFI
@@ -18,6 +19,71 @@ public struct RustPactCore: PactCore {
     @concurrent
     public func coreInfo() async throws(PactCoreError) -> CoreInfo {
         try callCore { CoreInfo(try PactCoreBindings.coreInfo()) }
+    }
+
+    /// The probe blocks its thread, also during a system prompt, so it runs
+    /// on the global concurrent executor and not on the actor of the caller.
+    @concurrent
+    public func probeSecureStorage(
+        _ storage: any SecureStorage,
+        policy: AccessPolicy
+    ) async throws(PactCoreError) -> ProtectionLevel {
+        try callCore {
+            ProtectionLevel(
+                try PactCoreBindings.probeSecureStorage(
+                    provider: SecureStorageBridge(storage),
+                    policy: PactCoreBindings.AccessPolicy(policy)
+                )
+            )
+        }
+    }
+}
+
+/// The generated provider interface over a hand-written ``SecureStorage``.
+///
+/// The Rust core calls it. It maps each ``PactCoreError`` to the generated
+/// error, so the core gets the typed category.
+final class SecureStorageBridge: PactCoreBindings.SecureStorageProvider {
+    private let storage: any SecureStorage
+
+    init(_ storage: any SecureStorage) {
+        self.storage = storage
+    }
+
+    func protectItem(
+        item: PactCoreBindings.SecretItem,
+        policy: PactCoreBindings.AccessPolicy,
+        secret: Data
+    ) throws -> PactCoreBindings.ProtectionLevel {
+        do {
+            let level = try storage.protect(
+                SecretItem(item),
+                policy: AccessPolicy(policy),
+                secret: secret
+            )
+            return PactCoreBindings.ProtectionLevel(level)
+        } catch {
+            throw PactCoreBindings.PactError(error)
+        }
+    }
+
+    func openItem(
+        item: PactCoreBindings.SecretItem,
+        policy: PactCoreBindings.AccessPolicy
+    ) throws -> Data? {
+        do {
+            return try storage.open(SecretItem(item), policy: AccessPolicy(policy))
+        } catch {
+            throw PactCoreBindings.PactError(error)
+        }
+    }
+
+    func deleteItem(item: PactCoreBindings.SecretItem) throws {
+        do {
+            try storage.delete(SecretItem(item))
+        } catch {
+            throw PactCoreBindings.PactError(error)
+        }
     }
 }
 
@@ -47,6 +113,70 @@ extension PactCoreError {
         case .StorageFailure: self = .storageFailure
         case .MalformedInput: self = .malformedInput
         case .InternalFailure: self = .internalFailure
+        }
+    }
+}
+
+extension PactCoreBindings.PactError {
+    init(_ error: PactCoreError) {
+        switch error {
+        case .unsupportedCapability: self = .UnsupportedCapability
+        case .locked: self = .Locked
+        case .cancelled: self = .Cancelled
+        case .invalidEvidence: self = .InvalidEvidence
+        case .staleState: self = .StaleState
+        case .storageFailure: self = .StorageFailure
+        case .malformedInput: self = .MalformedInput
+        case .internalFailure: self = .InternalFailure
+        }
+    }
+}
+
+extension SecretItem {
+    init(_ item: PactCoreBindings.SecretItem) {
+        switch item {
+        case .vaultDek: self = .vaultDek
+        case .storageProbe: self = .storageProbe
+        }
+    }
+}
+
+extension AccessPolicy {
+    init(_ policy: PactCoreBindings.AccessPolicy) {
+        switch policy {
+        case .userPresence: self = .userPresence
+        case .currentBiometry: self = .currentBiometry
+        }
+    }
+}
+
+extension PactCoreBindings.AccessPolicy {
+    init(_ policy: AccessPolicy) {
+        switch policy {
+        case .userPresence: self = .userPresence
+        case .currentBiometry: self = .currentBiometry
+        }
+    }
+}
+
+extension ProtectionLevel {
+    init(_ level: PactCoreBindings.ProtectionLevel) {
+        switch level {
+        case .strongBox: self = .strongBox
+        case .trustedEnvironment: self = .trustedEnvironment
+        case .keychain: self = .keychain
+        case .software: self = .software
+        }
+    }
+}
+
+extension PactCoreBindings.ProtectionLevel {
+    init(_ level: ProtectionLevel) {
+        switch level {
+        case .strongBox: self = .strongBox
+        case .trustedEnvironment: self = .trustedEnvironment
+        case .keychain: self = .keychain
+        case .software: self = .software
         }
     }
 }

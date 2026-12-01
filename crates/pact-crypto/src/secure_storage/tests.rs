@@ -1,0 +1,211 @@
+// SPDX-License-Identifier: MPL-2.0
+
+use std::sync::Mutex;
+
+use pact_types::ErrorCategory;
+
+use super::*;
+
+/// A storage in memory with the contract of [`PlatformSecureStorage`] and
+/// injected faults.
+struct FakeStorage {
+    items: Mutex<Vec<(SecretItem, AccessPolicy, Vec<u8>)>>,
+    level: ProtectionLevel,
+    /// Each open returns this value in place of the stored one.
+    open_override: Option<Vec<u8>>,
+    /// The delete does nothing and succeeds.
+    delete_is_ignored: bool,
+}
+
+impl FakeStorage {
+    fn new(level: ProtectionLevel) -> Self {
+        Self {
+            items: Mutex::new(Vec::new()),
+            level,
+            open_override: None,
+            delete_is_ignored: false,
+        }
+    }
+
+    fn contains(&self, item: SecretItem) -> bool {
+        self.items
+            .lock()
+            .unwrap()
+            .iter()
+            .any(|entry| entry.0 == item)
+    }
+}
+
+impl PlatformSecureStorage for FakeStorage {
+    fn protect(
+        &self,
+        item: SecretItem,
+        policy: AccessPolicy,
+        secret: &SecretBytes,
+    ) -> ProviderResult<ProtectionLevel> {
+        let mut items = self.items.lock().unwrap();
+        if items.iter().any(|entry| entry.0 == item) {
+            return Err(ErrorCategory::StorageFailure);
+        }
+        items.push((item, policy, secret.expose_secret().to_vec()));
+        Ok(self.level)
+    }
+
+    fn open(&self, item: SecretItem, policy: AccessPolicy) -> ProviderResult<Option<SecretBytes>> {
+        let items = self.items.lock().unwrap();
+        let Some((_, stored_policy, bytes)) = items.iter().find(|entry| entry.0 == item) else {
+            return Ok(None);
+        };
+        if *stored_policy != policy {
+            return Err(ErrorCategory::StorageFailure);
+        }
+        let bytes = self.open_override.clone().unwrap_or_else(|| bytes.clone());
+        SecretBytes::from_vec(bytes).map(Some)
+    }
+
+    fn delete(&self, item: SecretItem) -> ProviderResult<()> {
+        if !self.delete_is_ignored {
+            self.items.lock().unwrap().retain(|entry| entry.0 != item);
+        }
+        Ok(())
+    }
+}
+
+const POLICY: AccessPolicy = AccessPolicy::UserPresence;
+
+#[test]
+fn only_software_protection_is_rejected() {
+    assert!(ProtectionLevel::StrongBox.is_accepted());
+    assert!(ProtectionLevel::TrustedEnvironment.is_accepted());
+    assert!(ProtectionLevel::Keychain.is_accepted());
+    assert!(!ProtectionLevel::Software.is_accepted());
+}
+
+#[test]
+fn protect_returns_an_accepted_level() {
+    let storage = FakeStorage::new(ProtectionLevel::TrustedEnvironment);
+    let secret = SecretBytes::from_vec(vec![3; 32]).unwrap();
+    assert_eq!(
+        protect(&storage, SecretItem::VaultDek, POLICY, &secret),
+        Ok(ProtectionLevel::TrustedEnvironment)
+    );
+    let opened = storage.open(SecretItem::VaultDek, POLICY).unwrap().unwrap();
+    assert_eq!(opened.expose_secret(), secret.expose_secret());
+}
+
+#[test]
+fn protect_rejects_software_protection_and_deletes_the_item() {
+    let storage = FakeStorage::new(ProtectionLevel::Software);
+    let secret = SecretBytes::from_vec(vec![3; 32]).unwrap();
+    assert_eq!(
+        protect(&storage, SecretItem::VaultDek, POLICY, &secret),
+        Err(ErrorCategory::UnsupportedCapability)
+    );
+    assert!(!storage.contains(SecretItem::VaultDek));
+}
+
+#[test]
+fn the_probe_passes_and_leaves_no_item() {
+    let storage = FakeStorage::new(ProtectionLevel::StrongBox);
+    assert_eq!(probe(&storage, POLICY), Ok(ProtectionLevel::StrongBox));
+    assert!(!storage.contains(SecretItem::StorageProbe));
+}
+
+#[test]
+fn the_probe_removes_a_leftover_probe_item() {
+    let storage = FakeStorage::new(ProtectionLevel::Keychain);
+    let leftover = SecretBytes::from_vec(vec![1]).unwrap();
+    storage
+        .protect(
+            SecretItem::StorageProbe,
+            AccessPolicy::CurrentBiometry,
+            &leftover,
+        )
+        .unwrap();
+    assert_eq!(probe(&storage, POLICY), Ok(ProtectionLevel::Keychain));
+}
+
+#[test]
+fn the_probe_does_not_touch_the_vault_dek() {
+    let storage = FakeStorage::new(ProtectionLevel::Keychain);
+    let dek = SecretBytes::from_vec(vec![4; 32]).unwrap();
+    storage.protect(SecretItem::VaultDek, POLICY, &dek).unwrap();
+    assert_eq!(probe(&storage, POLICY), Ok(ProtectionLevel::Keychain));
+    assert!(storage.contains(SecretItem::VaultDek));
+}
+
+#[test]
+fn the_probe_rejects_a_wrong_value() {
+    let mut storage = FakeStorage::new(ProtectionLevel::Keychain);
+    storage.open_override = Some(vec![0; 32]);
+    assert_eq!(probe(&storage, POLICY), Err(ErrorCategory::StorageFailure));
+    assert!(!storage.contains(SecretItem::StorageProbe));
+}
+
+#[test]
+fn the_probe_rejects_a_delete_that_did_not_delete() {
+    let mut storage = FakeStorage::new(ProtectionLevel::Keychain);
+    storage.delete_is_ignored = true;
+    // The leftover delete is ignored too, so no item may exist at the start.
+    assert_eq!(probe(&storage, POLICY), Err(ErrorCategory::StorageFailure));
+}
+
+#[test]
+fn the_probe_rejects_software_protection() {
+    let storage = FakeStorage::new(ProtectionLevel::Software);
+    assert_eq!(
+        probe(&storage, POLICY),
+        Err(ErrorCategory::UnsupportedCapability)
+    );
+    assert!(!storage.contains(SecretItem::StorageProbe));
+}
+
+#[test]
+fn the_probe_passes_a_provider_error_through() {
+    let storage = crate::provider::Unsupported;
+    assert_eq!(
+        probe(&storage, POLICY),
+        Err(ErrorCategory::UnsupportedCapability)
+    );
+}
+
+#[test]
+fn only_user_presence_is_supported() {
+    assert!(AccessPolicy::UserPresence.is_supported());
+    assert!(!AccessPolicy::CurrentBiometry.is_supported());
+}
+
+#[test]
+fn an_unsupported_policy_is_rejected_before_the_provider() {
+    let storage = FakeStorage::new(ProtectionLevel::StrongBox);
+    let secret = SecretBytes::from_vec(vec![3; 32]).unwrap();
+    let policy = AccessPolicy::CurrentBiometry;
+    assert_eq!(
+        protect(&storage, SecretItem::VaultDek, policy, &secret),
+        Err(ErrorCategory::UnsupportedCapability)
+    );
+    assert!(!storage.contains(SecretItem::VaultDek));
+    // A stored item with that policy would open in the fake; the core does not
+    // ask the provider.
+    storage
+        .protect(SecretItem::VaultDek, policy, &secret)
+        .unwrap();
+    assert_eq!(
+        open(&storage, SecretItem::VaultDek, policy).err(),
+        Some(ErrorCategory::UnsupportedCapability)
+    );
+    assert_eq!(
+        probe(&storage, policy),
+        Err(ErrorCategory::UnsupportedCapability)
+    );
+}
+
+#[test]
+fn open_passes_a_supported_policy_to_the_provider() {
+    let storage = FakeStorage::new(ProtectionLevel::StrongBox);
+    assert!(
+        open(&storage, SecretItem::VaultDek, POLICY)
+            .unwrap()
+            .is_none()
+    );
+}

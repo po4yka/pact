@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.feature.about
 
+import dev.po4yka.pact.core.ffi.AccessPolicy
 import dev.po4yka.pact.core.ffi.CoreInfo
 import dev.po4yka.pact.core.ffi.CryptoProfile
 import dev.po4yka.pact.core.ffi.PactCore
@@ -10,6 +11,8 @@ import dev.po4yka.pact.core.ffi.PactErrorCategory
 import dev.po4yka.pact.core.ffi.ProfileId
 import dev.po4yka.pact.core.ffi.ProfilePurpose
 import dev.po4yka.pact.core.ffi.ProfileStatus
+import dev.po4yka.pact.core.ffi.ProtectionLevel
+import dev.po4yka.pact.core.ffi.SecureStorage
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -33,6 +36,11 @@ internal class FakePactCore(vararg answers: Answer) : PactCore {
 
     var calls: Int = 0
         private set
+
+    override suspend fun probeSecureStorage(
+        storage: SecureStorage,
+        policy: AccessPolicy,
+    ): ProtectionLevel = throw PactCoreException(PactErrorCategory.UNSUPPORTED_CAPABILITY)
 
     override suspend fun coreInfo(): CoreInfo {
         calls += 1

@@ -17,6 +17,21 @@ public interface PactCore {
      * @throws PactCoreException if the core rejects the call.
      */
     public suspend fun coreInfo(): CoreInfo
+
+    /**
+     * Checks that [storage] works with [policy], and returns the protection level that it reports
+     * (docs/CRYPTOGRAPHY.md §4.2).
+     *
+     * The Rust core keeps a fixed value that is not secret under [SecretItem.STORAGE_PROBE], opens
+     * it, compares it, and deletes it. With [AccessPolicy.USER_PRESENCE], the probe can show two
+     * system prompts.
+     *
+     * @throws PactCoreException if the core or the storage rejects the call.
+     */
+    public suspend fun probeSecureStorage(
+        storage: SecureStorage,
+        policy: AccessPolicy,
+    ): ProtectionLevel
 }
 
 /** The description of the Rust core. */

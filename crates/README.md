@@ -6,13 +6,13 @@ The crates of this directory are the Rust core of Pact. `docs/ARCHITECTURE.md` �
 
 ## Status
 
-The crates are a skeleton. No crate implements a part of the protocol, and no crate does a cryptographic operation. A crate that has no code yet has only a crate-level description.
+The crates are a skeleton. No crate implements a part of the protocol, and no crate does a cryptographic operation. The secure storage of secrets crosses the FFI to the Keychain and Keystore adapters. A crate that has no code yet has only a crate-level description.
 
 | Crate | Content at this time |
 | --- | --- |
 | `pact-types` | The identifier types, the counters, `OperationToken`, the time types, the profile list, and the error categories |
-| `pact-crypto` | The native provider interfaces of `docs/ARCHITECTURE.md` §15.2 and the fail-closed provider |
-| `pact-ffi` | The UniFFI boundary with one exported call, `core_info`, the typed error, and the panic boundary |
+| `pact-crypto` | The native provider interfaces of `docs/ARCHITECTURE.md` §15.2, the fail-closed provider, the secret buffer type `SecretBytes`, and the checked operations of the secure storage |
+| `pact-ffi` | The UniFFI boundary with two exported calls, `core_info` and `probe_secure_storage`, the foreign trait `SecureStorageProvider`, the typed error, and the panic boundary |
 | `pact-codec`, `pact-policy`, `pact-protocol`, `pact-trust`, `pact-vault`, `pact-transport`, `pact-test-vectors` | A description only |
 
 ## Dependency direction

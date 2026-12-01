@@ -14,9 +14,13 @@ publish = false
 
 [workspace.dependencies]
 pact-types = { path = "crates/pact-types" }
+pact-crypto = { path = "crates/pact-crypto" }
 # The binding generator and the runtime have one exact version
 # (docs/PLATFORM-STACK.md §2, docs/ARCHITECTURE.md §15.3).
 uniffi = { version = "=0.33.0" }
+# Explicit zeroization of secret buffers (AGENTS.md, invariant 10). The
+# evaluation of docs/CRYPTOGRAPHY.md §14.1 is in §14.5 of that document.
+zeroize = { version = "=1.9.2" }
 
 [workspace.lints.rust]
 # docs/STATIC-ANALYSIS.md §3.2. `unsafe` is limited to the FFI boundary. Each

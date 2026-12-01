@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<!-- The activity that shows the system prompt during the instrumented tests. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name="dev.po4yka.pact.core.platform.PromptTestActivity"
+            android:exported="false" />
+    </application>
+</manifest>

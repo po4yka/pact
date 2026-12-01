@@ -482,7 +482,13 @@ fileprivate final class UniffiHandleMap<T>: @unchecked Sendable {
 
 
 // Public interface members begin here.
-
+// Magic number for the Rust proxy to call using the same mechanism as every other method,
+// to free the callback once it's dropped by Rust.
+private let IDX_CALLBACK_FREE: Int32 = 0
+// Callback return codes
+private let UNIFFI_CALLBACK_SUCCESS: Int32 = 0
+private let UNIFFI_CALLBACK_ERROR: Int32 = 1
+private let UNIFFI_CALLBACK_UNEXPECTED_ERROR: Int32 = 2
 
 #if swift(>=5.8)
 @_documentation(visibility: private)
@@ -529,6 +535,379 @@ fileprivate struct FfiConverterString: FfiConverter {
         writeBytes(&buf, value.utf8)
     }
 }
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterData: FfiConverterRustBuffer {
+    typealias SwiftType = Data
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> Data {
+        let len: Int32 = try readInt(&buf)
+        return Data(try readBytes(&buf, count: Int(len)))
+    }
+
+    public static func write(_ value: Data, into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        writeBytes(&buf, value)
+    }
+}
+
+
+
+
+/**
+ * The native secure storage: Keychain on iOS, Keystore on Android.
+ *
+ * Each method can show a system prompt and block the calling thread until
+ * the user answers. The core calls it from the thread of an exported call and
+ * holds no lock during the call. An error is a rejection: the adapter does
+ * not fall back to weaker protection (`AGENTS.md`, invariant 3).
+ */
+public protocol SecureStorageProvider: AnyObject, Sendable {
+    
+    /**
+     * Keeps `secret` as `item` with `policy`, and returns the protection
+     * level. The adapter does not replace an item that exists.
+     *
+     * # Errors
+     *
+     * `UnsupportedCapability`, `Cancelled`, `Locked`, or `StorageFailure`.
+     * No new item exists after an error. An item that existed before stays.
+     */
+    func protectItem(item: SecretItem, policy: AccessPolicy, secret: Data) throws  -> ProtectionLevel
+    
+    /**
+     * Opens `item` with `policy`. Returns `None` if the item does not exist.
+     *
+     * # Errors
+     *
+     * `UnsupportedCapability`, `Cancelled`, `Locked`, or `StorageFailure`. A
+     * stored policy that is not `policy` is `StorageFailure`.
+     */
+    func openItem(item: SecretItem, policy: AccessPolicy) throws  -> Data?
+    
+    /**
+     * Deletes `item`. The delete of a missing item succeeds.
+     *
+     * # Errors
+     *
+     * `StorageFailure` if the platform failed.
+     */
+    func deleteItem(item: SecretItem) throws 
+    
+}
+/**
+ * The native secure storage: Keychain on iOS, Keystore on Android.
+ *
+ * Each method can show a system prompt and block the calling thread until
+ * the user answers. The core calls it from the thread of an exported call and
+ * holds no lock during the call. An error is a rejection: the adapter does
+ * not fall back to weaker protection (`AGENTS.md`, invariant 3).
+ */
+open class SecureStorageProviderImpl: SecureStorageProvider, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_pact_ffi_fn_clone_securestorageprovider(self.handle, $0) }
+    }
+    // No primary constructor declared for this class.
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        try! rustCall { uniffi_pact_ffi_fn_free_securestorageprovider(handle, $0) }
+    }
+
+    
+
+    
+    /**
+     * Keeps `secret` as `item` with `policy`, and returns the protection
+     * level. The adapter does not replace an item that exists.
+     *
+     * # Errors
+     *
+     * `UnsupportedCapability`, `Cancelled`, `Locked`, or `StorageFailure`.
+     * No new item exists after an error. An item that existed before stays.
+     */
+open func protectItem(item: SecretItem, policy: AccessPolicy, secret: Data)throws  -> ProtectionLevel  {
+    return try  FfiConverterTypeProtectionLevel_lift(try rustCallWithError(FfiConverterTypePactError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_ffi_fn_method_securestorageprovider_protect_item(
+            self.uniffiCloneHandle(),
+        FfiConverterTypeSecretItem_lower(item),
+        FfiConverterTypeAccessPolicy_lower(policy),
+        FfiConverterData.lower(secret),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Opens `item` with `policy`. Returns `None` if the item does not exist.
+     *
+     * # Errors
+     *
+     * `UnsupportedCapability`, `Cancelled`, `Locked`, or `StorageFailure`. A
+     * stored policy that is not `policy` is `StorageFailure`.
+     */
+open func openItem(item: SecretItem, policy: AccessPolicy)throws  -> Data?  {
+    return try  FfiConverterOptionData.lift(try rustCallWithError(FfiConverterTypePactError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_ffi_fn_method_securestorageprovider_open_item(
+            self.uniffiCloneHandle(),
+        FfiConverterTypeSecretItem_lower(item),
+        FfiConverterTypeAccessPolicy_lower(policy),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Deletes `item`. The delete of a missing item succeeds.
+     *
+     * # Errors
+     *
+     * `StorageFailure` if the platform failed.
+     */
+open func deleteItem(item: SecretItem)throws   {try rustCallWithError(FfiConverterTypePactError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_ffi_fn_method_securestorageprovider_delete_item(
+            self.uniffiCloneHandle(),
+        FfiConverterTypeSecretItem_lower(item),uniffiCallStatus
+    )
+}
+}
+    
+
+    
+}
+
+
+
+// Put the implementation in a struct so we don't pollute the top-level namespace
+fileprivate struct UniffiCallbackInterfaceSecureStorageProvider {
+
+    // Create the VTable using a series of closures.
+    // Swift automatically converts these into C callback functions.
+    //
+    // Store the vtable directly.
+    static let vtable: UniffiVTableCallbackInterfaceSecureStorageProvider = UniffiVTableCallbackInterfaceSecureStorageProvider(
+        uniffiFree: { (uniffiHandle: UInt64) -> () in
+            do {
+                try FfiConverterTypeSecureStorageProvider.handleMap.remove(handle: uniffiHandle)
+            } catch {
+                print("Uniffi callback interface SecureStorageProvider: handle missing in uniffiFree")
+            }
+        },
+        uniffiClone: { (uniffiHandle: UInt64) -> UInt64 in
+            do {
+                return try FfiConverterTypeSecureStorageProvider.handleMap.clone(handle: uniffiHandle)
+            } catch {
+                fatalError("Uniffi callback interface SecureStorageProvider: handle missing in uniffiClone")
+            }
+        },
+        protectItem: { (
+            uniffiHandle: UInt64,
+            item: RustBuffer,
+            policy: RustBuffer,
+            secret: RustBuffer,
+            uniffiOutReturn: UnsafeMutablePointer<RustBuffer>,
+            uniffiCallStatus: UnsafeMutablePointer<RustCallStatus>
+        ) in
+            nonisolated(unsafe) let item = item
+            nonisolated(unsafe) let policy = policy
+            nonisolated(unsafe) let secret = secret
+
+            let makeCall: @Sendable () throws -> ProtectionLevel = {
+                () throws -> ProtectionLevel in
+                guard let uniffiObj = try? FfiConverterTypeSecureStorageProvider.handleMap.get(handle: uniffiHandle) else {
+                    throw UniffiInternalError.unexpectedStaleHandle
+                }
+                return try uniffiObj.protectItem(
+                     item: try FfiConverterTypeSecretItem_lift(item),
+                     policy: try FfiConverterTypeAccessPolicy_lift(policy),
+                     secret: try FfiConverterData.lift(secret)
+                )
+            }
+
+            
+            let writeReturn = { uniffiOutReturn.pointee = FfiConverterTypeProtectionLevel_lower($0) }
+            uniffiTraitInterfaceCallWithError(
+                callStatus: uniffiCallStatus,
+                makeCall: makeCall,
+                writeReturn: writeReturn,
+                lowerError: FfiConverterTypePactError_lower
+            )
+        },
+        openItem: { (
+            uniffiHandle: UInt64,
+            item: RustBuffer,
+            policy: RustBuffer,
+            uniffiOutReturn: UnsafeMutablePointer<RustBuffer>,
+            uniffiCallStatus: UnsafeMutablePointer<RustCallStatus>
+        ) in
+            nonisolated(unsafe) let item = item
+            nonisolated(unsafe) let policy = policy
+
+            let makeCall: @Sendable () throws -> Data? = {
+                () throws -> Data? in
+                guard let uniffiObj = try? FfiConverterTypeSecureStorageProvider.handleMap.get(handle: uniffiHandle) else {
+                    throw UniffiInternalError.unexpectedStaleHandle
+                }
+                return try uniffiObj.openItem(
+                     item: try FfiConverterTypeSecretItem_lift(item),
+                     policy: try FfiConverterTypeAccessPolicy_lift(policy)
+                )
+            }
+
+            
+            let writeReturn = { uniffiOutReturn.pointee = FfiConverterOptionData.lower($0) }
+            uniffiTraitInterfaceCallWithError(
+                callStatus: uniffiCallStatus,
+                makeCall: makeCall,
+                writeReturn: writeReturn,
+                lowerError: FfiConverterTypePactError_lower
+            )
+        },
+        deleteItem: { (
+            uniffiHandle: UInt64,
+            item: RustBuffer,
+            uniffiOutReturn: UnsafeMutableRawPointer,
+            uniffiCallStatus: UnsafeMutablePointer<RustCallStatus>
+        ) in
+            nonisolated(unsafe) let item = item
+
+            let makeCall: @Sendable () throws -> () = {
+                () throws -> () in
+                guard let uniffiObj = try? FfiConverterTypeSecureStorageProvider.handleMap.get(handle: uniffiHandle) else {
+                    throw UniffiInternalError.unexpectedStaleHandle
+                }
+                return try uniffiObj.deleteItem(
+                     item: try FfiConverterTypeSecretItem_lift(item)
+                )
+            }
+
+            
+            let writeReturn = { () }
+            uniffiTraitInterfaceCallWithError(
+                callStatus: uniffiCallStatus,
+                makeCall: makeCall,
+                writeReturn: writeReturn,
+                lowerError: FfiConverterTypePactError_lower
+            )
+        }
+    )
+
+    // Rust stores this pointer for future callback invocations, so it must live
+    // for the process lifetime (not just for the init function call).
+    //
+    // `nonisolated(unsafe)` is needed under Swift 6 strict concurrency.
+    // This is safe because the pointee is initialized once during static init
+    // and never mutated by either side of the FFI.  Its fields are C function pointers.
+    nonisolated(unsafe) static let vtablePtr: UnsafePointer<UniffiVTableCallbackInterfaceSecureStorageProvider> = {
+        let ptr = UnsafeMutablePointer<UniffiVTableCallbackInterfaceSecureStorageProvider>.allocate(capacity: 1)
+        ptr.initialize(to: vtable)
+        return UnsafePointer(ptr)
+    }()
+}
+
+private func uniffiCallbackInitSecureStorageProvider() {
+    uniffi_pact_ffi_fn_init_callback_vtable_securestorageprovider(UniffiCallbackInterfaceSecureStorageProvider.vtablePtr)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeSecureStorageProvider: FfiConverter {
+    fileprivate static let handleMap = UniffiHandleMap<SecureStorageProvider>()
+
+    typealias FfiType = UInt64
+    typealias SwiftType = SecureStorageProvider
+
+    public static func lift(_ handle: UInt64) throws -> SecureStorageProvider {
+        if ((handle & 1) == 0) {
+            // Rust-generated handle, construct a new class that uses the handle to implement the
+            // interface
+            return SecureStorageProviderImpl(unsafeFromHandle: handle)
+        } else {
+            // Swift-generated handle, get the object from the handle map
+            return try handleMap.remove(handle: handle)
+        }
+    }
+
+    public static func lower(_ value: SecureStorageProvider) -> UInt64 {
+         if let rustImpl = value as? SecureStorageProviderImpl {
+             // Rust-implemented object.  Clone the handle and return it
+            return rustImpl.uniffiCloneHandle()
+         } else {
+            // Swift object, generate a new vtable handle and return that.
+            return handleMap.insert(obj: value)
+         }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SecureStorageProvider {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: SecureStorageProvider, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeSecureStorageProvider_lift(_ handle: UInt64) throws -> SecureStorageProvider {
+    return try FfiConverterTypeSecureStorageProvider.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeSecureStorageProvider_lower(_ value: SecureStorageProvider) -> UInt64 {
+    return FfiConverterTypeSecureStorageProvider.lower(value)
+}
+
+
 
 
 /**
@@ -681,6 +1060,85 @@ public func FfiConverterTypeProfileDescriptor_lift(_ buf: RustBuffer) throws -> 
 @Sendable public func FfiConverterTypeProfileDescriptor_lower(_ value: ProfileDescriptor) -> RustBuffer {
     return FfiConverterTypeProfileDescriptor.lower(value)
 }
+
+
+/**
+ * The access policy of an item (`docs/ARCHITECTURE.md` §13.3, §14.3).
+ *
+ * Each policy also binds the item to this device, needs a set device
+ * passcode, and needs an unlocked device.
+ */
+
+public enum AccessPolicy: Equatable, Hashable {
+    
+    /**
+     * Each use needs a strong biometric or the device passcode.
+     */
+    case userPresence
+    /**
+     * Each use needs a strong biometric of the current enrolled set. The
+     * adapters reject it as an unsupported capability.
+     */
+    case currentBiometry
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension AccessPolicy: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeAccessPolicy: FfiConverterRustBuffer {
+    typealias SwiftType = AccessPolicy
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> AccessPolicy {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+        
+        case 1: return .userPresence
+        
+        case 2: return .currentBiometry
+        
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: AccessPolicy, into buf: inout [UInt8]) {
+        switch value {
+        
+        
+        case .userPresence:
+            writeInt(&buf, Int32(1))
+        
+        
+        case .currentBiometry:
+            writeInt(&buf, Int32(2))
+        
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeAccessPolicy_lift(_ buf: RustBuffer) throws -> AccessPolicy {
+    return try FfiConverterTypeAccessPolicy.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeAccessPolicy_lower(_ value: AccessPolicy) -> RustBuffer {
+    return FfiConverterTypeAccessPolicy.lower(value)
+}
+
 
 
 /**
@@ -978,6 +1436,203 @@ public func FfiConverterTypeProfileStatus_lift(_ buf: RustBuffer) throws -> Prof
 }
 
 
+
+/**
+ * Where the platform keeps the protection of an item, as the native adapter
+ * reports it. It is not verified hardware attestation.
+ */
+
+public enum ProtectionLevel: Equatable, Hashable {
+    
+    /**
+     * An Android Keystore key in a `StrongBox` secure element.
+     */
+    case strongBox
+    /**
+     * An Android Keystore key in the trusted execution environment.
+     */
+    case trustedEnvironment
+    /**
+     * An item of the iOS data protection Keychain.
+     */
+    case keychain
+    /**
+     * A key that only software protects. The core rejects it.
+     */
+    case software
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension ProtectionLevel: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeProtectionLevel: FfiConverterRustBuffer {
+    typealias SwiftType = ProtectionLevel
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ProtectionLevel {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+        
+        case 1: return .strongBox
+        
+        case 2: return .trustedEnvironment
+        
+        case 3: return .keychain
+        
+        case 4: return .software
+        
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: ProtectionLevel, into buf: inout [UInt8]) {
+        switch value {
+        
+        
+        case .strongBox:
+            writeInt(&buf, Int32(1))
+        
+        
+        case .trustedEnvironment:
+            writeInt(&buf, Int32(2))
+        
+        
+        case .keychain:
+            writeInt(&buf, Int32(3))
+        
+        
+        case .software:
+            writeInt(&buf, Int32(4))
+        
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeProtectionLevel_lift(_ buf: RustBuffer) throws -> ProtectionLevel {
+    return try FfiConverterTypeProtectionLevel.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeProtectionLevel_lower(_ value: ProtectionLevel) -> RustBuffer {
+    return FfiConverterTypeProtectionLevel.lower(value)
+}
+
+
+
+/**
+ * A secret that the platform secure storage keeps. The native adapter maps
+ * each item to a fixed name.
+ */
+
+public enum SecretItem: Equatable, Hashable {
+    
+    /**
+     * The vault DEK.
+     */
+    case vaultDek
+    /**
+     * The item of the storage probe. It holds a fixed value that is not
+     * secret.
+     */
+    case storageProbe
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension SecretItem: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeSecretItem: FfiConverterRustBuffer {
+    typealias SwiftType = SecretItem
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SecretItem {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+        
+        case 1: return .vaultDek
+        
+        case 2: return .storageProbe
+        
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: SecretItem, into buf: inout [UInt8]) {
+        switch value {
+        
+        
+        case .vaultDek:
+            writeInt(&buf, Int32(1))
+        
+        
+        case .storageProbe:
+            writeInt(&buf, Int32(2))
+        
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeSecretItem_lift(_ buf: RustBuffer) throws -> SecretItem {
+    return try FfiConverterTypeSecretItem.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeSecretItem_lower(_ value: SecretItem) -> RustBuffer {
+    return FfiConverterTypeSecretItem.lower(value)
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterOptionData: FfiConverterRustBuffer {
+    typealias SwiftType = Data?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterData.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterData.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
@@ -1018,6 +1673,31 @@ public func coreInfo()throws  -> CoreInfo  {
     )
 })
 }
+/**
+ * Checks that the native secure storage works with `policy`, and returns
+ * the protection level that the platform reports
+ * (`docs/CRYPTOGRAPHY.md` §4.2).
+ *
+ * The probe keeps a fixed value that is not secret under
+ * [`SecretItem::StorageProbe`], opens it, compares it, and deletes it. It
+ * does not touch the other items. With [`AccessPolicy::UserPresence`], the
+ * probe can show two system prompts. Call it from a background thread.
+ *
+ * # Errors
+ *
+ * The error of the provider. `UnsupportedCapability` if the platform
+ * reports software protection. `StorageFailure` if a step gives a wrong
+ * result.
+ */
+public func probeSecureStorage(provider: SecureStorageProvider, policy: AccessPolicy)throws  -> ProtectionLevel  {
+    return try  FfiConverterTypeProtectionLevel_lift(try rustCallWithError(FfiConverterTypePactError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_ffi_fn_func_probe_secure_storage(
+        FfiConverterTypeSecureStorageProvider_lower(provider),
+        FfiConverterTypeAccessPolicy_lower(policy),uniffiCallStatus
+    )
+})
+}
 
 private enum InitializationResult {
     case ok
@@ -1037,7 +1717,20 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_ffi_checksum_func_core_info() != 9692) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_pact_ffi_checksum_func_probe_secure_storage() != 61122) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_ffi_checksum_method_securestorageprovider_protect_item() != 11640) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_ffi_checksum_method_securestorageprovider_open_item() != 36756) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_ffi_checksum_method_securestorageprovider_delete_item() != 4995) {
+        return InitializationResult.apiChecksumMismatch
+    }
 
+    uniffiCallbackInitSecureStorageProvider()
     return InitializationResult.ok
 }()
 

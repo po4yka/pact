@@ -35,4 +35,13 @@
     <issue id="SyntheticAccessor">
         <ignore path="**/generated/pact_ffi.kt" />
     </issue>
+    <!--
+        The UniFFI 0.33.0 template of an object checks SDK_INT before it uses
+        android.system.SystemCleaner (API 34), which is always present at minSdk 37. The generated
+        file is written without change.
+        The exception is for the generated file only.
+    -->
+    <issue id="ObsoleteSdkInt">
+        <ignore path="**/generated/pact_ffi.kt" />
+    </issue>
 </lint>
