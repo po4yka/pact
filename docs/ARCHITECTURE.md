@@ -1199,7 +1199,7 @@ Each screen of Pact shows sensitive data. For this reason the privacy cover is o
 - `sceneCaptureState` is `active`: the screen is recorded, mirrored, or shared.
 - `sceneCaptureState` is `unspecified` or a value that the application does not know. The decision fails closed.
 
-The cover only hides the content. The content stays in the view hierarchy and keeps its state, and VoiceOver reads only the cover. The cover is not a cancel of an operation ([§13.4](#134-data-protection)): it also shows during the system biometric prompt of Pact. The cover does not stop a screenshot, because no public API does that.
+The cover only hides the content. The content stays in the view hierarchy and keeps its state, and VoiceOver reads only the cover. The cover is not a cancel of an operation ([§13.4](#134-data-protection)): it also shows during the system biometric prompt of Pact. The cover does not stop a screenshot, because no public API does that. While the screen is mirrored, the cover also hides the content from a user who mirrors the screen to a larger display as an aid to vision.
 
 Pact does not put secrets on the clipboard without an explicit action. It does not publish approval details in notifications, Spotlight, or widgets.
 
@@ -1320,7 +1320,7 @@ The official system transfer between Android and iOS does not give the right to 
 The application has one activity, and each of its screens shows sensitive data. For this reason the activity sets the protection on its window before the window shows content, not on separate screens:
 
 - `FLAG_SECURE` keeps the window out of screenshots, screen recordings, the thumbnail of the recent apps, and displays that are not secure.
-- `setHideOverlayWindows(true)` hides the overlay windows of other applications while the window is visible. The manifest declares the `HIDE_OVERLAY_WINDOWS` permission. Its protection level is "normal", so the system grants it at installation, and it gives no access to data. Without the permission the call throws an exception: the activity stops and does not show content without the protection.
+- `setHideOverlayWindows(true)` hides the application overlay windows of other applications while the window is visible. System windows and the overlays of accessibility services stay visible. The manifest declares the `HIDE_OVERLAY_WINDOWS` permission. Its protection level is "normal", so the system grants it at installation, and it gives no access to data. Without the permission the call throws an exception: the activity stops and does not show content without the protection.
 
 These are different mechanisms. They do not protect against an external camera or a fully compromised OS. [Secure activities][s-android-screen].
 

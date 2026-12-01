@@ -18,9 +18,11 @@ public nonisolated enum ScreenCapture: Sendable, Equatable {
 public nonisolated enum PrivacyCoverReason: Sendable, Equatable {
     /// The scene is not active, for example in the app switcher.
     case sceneNotActive
-    /// The system reports a capture of the scene, or the capture state is
-    /// unknown.
+    /// The system reports a capture of the scene.
     case capture
+    /// The capture state is unknown, for example before the view is in a
+    /// window. The decision fails closed.
+    case captureStateUnknown
 }
 
 /// The decision about the privacy cover of docs/ARCHITECTURE.md §13.8.
@@ -39,13 +41,11 @@ public enum PrivacyCover {
         scenePhase: ScenePhase,
         capture: ScreenCapture
     ) -> PrivacyCoverReason? {
-        if capture != .notCaptured {
-            return .capture
+        switch capture {
+        case .captured: .capture
+        case .unknown: .captureStateUnknown
+        case .notCaptured: scenePhase == .active ? nil : .sceneNotActive
         }
-        if scenePhase != .active {
-            return .sceneNotActive
-        }
-        return nil
     }
 }
 
@@ -106,7 +106,9 @@ struct PrivacyCoverView: View {
 extension PrivacyCoverReason {
     var message: LocalizedStringKey {
         switch self {
-        case .sceneNotActive:
+        // An unknown state does not mean a capture, so the cover does not
+        // say that the screen is recorded.
+        case .sceneNotActive, .captureStateUnknown:
             "Pact"
         case .capture:
             """

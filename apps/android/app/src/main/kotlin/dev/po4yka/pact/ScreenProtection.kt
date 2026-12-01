@@ -12,8 +12,9 @@ import android.view.WindowManager
  * the protection is on the window, not on each screen.
  * - `FLAG_SECURE` keeps the window out of screenshots, screen recordings, the recent apps
  *   thumbnail, and non-secure displays.
- * - `setHideOverlayWindows(true)` hides the overlay windows of other applications while this window
- *   is visible. It needs the `HIDE_OVERLAY_WINDOWS` permission of the manifest. Without the
+ * - `setHideOverlayWindows(true)` hides the application overlay windows of other applications while
+ *   this window is visible. System windows and the overlays of accessibility services stay
+ *   visible. The call needs the `HIDE_OVERLAY_WINDOWS` permission of the manifest. Without the
  *   permission the call throws a [SecurityException], so a missing permission stops the activity
  *   and does not remove the protection without a sign.
  *

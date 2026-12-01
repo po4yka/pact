@@ -26,8 +26,11 @@ import UIKit
         #expect(PrivacyCover.reason(scenePhase: phase, capture: .captured) == .capture)
     }
 
-    @Test func anUnknownCaptureStateShowsTheCover() {
-        #expect(PrivacyCover.reason(scenePhase: .active, capture: .unknown) == .capture)
+    @Test(arguments: [ScenePhase.active, ScenePhase.inactive, ScenePhase.background])
+    func anUnknownCaptureStateShowsTheCoverInEachPhase(phase: ScenePhase) {
+        #expect(
+            PrivacyCover.reason(scenePhase: phase, capture: .unknown) == .captureStateUnknown
+        )
     }
 
     @Test func theCaptureStatesOfUIKitMapToTheModel() {
