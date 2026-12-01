@@ -2,8 +2,8 @@
 
 # Pact: Cryptography
 
-- **Document version:** 0.3
-- **Date:** 30 November 2026
+- **Document version:** 0.4
+- **Date:** 1 December 2026
 - **Status:** detailed draft of the technical specification; the basis for implementation and independent analysis
 - **Platforms:** iOS 27+ and Android 17 / API 37+
 
@@ -84,13 +84,13 @@ The last two documents are Internet-Drafts. An API in an OS or a number in a reg
 
 A successor of RFC 9180, `draft-ietf-hpke-hpke-06`, is in the RFC Editor queue. It obsoletes RFC 9180 when it is published. It does not specify the Auth and AuthPSK modes. The Base mode, which Pact uses, stays. [HPKE successor][s-hpke-bis].
 
-The two drafts do not agree fully. For the KEM identifier `0x647a`, the X-Wing draft and `draft-ietf-hpke-pq-05` define a different HPKE `DeriveKeyPair` function, and the PQ HPKE draft names the KEM `MLKEM768-X25519`. Encapsulation, decapsulation, and the sizes agree. Thus the rule "exact conformance to the selected draft" needs one governing document for key derivation and for the test vectors. The libraries and CryptoKit also cite earlier revisions: X-Wing revision 06 and PQ HPKE revision 04. A comparison of the published test vectors shows no change of the X-Wing KEM between revisions 06 and 11. The selection of the governing document is an open decision ([ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production)). The details are in the [technology review](research/2026-11-30-technology-review.md#1-cryptographic-standards-and-drafts).
+The two drafts do not agree fully. For the KEM identifier `0x647a`, the X-Wing draft and `draft-ietf-hpke-pq-05` define a different HPKE `DeriveKeyPair` function, and the PQ HPKE draft names the KEM `MLKEM768-X25519`. Encapsulation, decapsulation, and the sizes agree. Thus the rule "exact conformance to the selected draft" needs one governing document for key derivation and for the test vectors. The governing document is `draft-ietf-hpke-pq`, in its latest revision, 05. It governs `DeriveKeyPair` and the test vectors of KEM `0x647a`. The libraries and CryptoKit also cite earlier revisions: X-Wing revision 06 and PQ HPKE revision 04. A comparison of the published test vectors shows no change of the X-Wing KEM between revisions 06 and 11. An interoperability test against CryptoKit is a release condition ([ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production)). The details are in the [technology review](research/2026-11-30-technology-review.md#1-cryptographic-standards-and-drafts).
 
 ### 3.2. Algorithm table
 
 | Purpose | Candidate | Rule |
 | --- | --- | --- |
-| Capsule secret exchange | X-Wing: ML-KEM-768 + X25519 | Exact conformance to the selected draft |
+| Capsule secret exchange | X-Wing: ML-KEM-768 + X25519 | Exact conformance to `draft-ietf-hpke-pq-05` ([§3.1](#31-status-and-versioning)) |
 | Internal X-Wing combiner | SHA3-256 | The exact inputs and label from X-Wing |
 | Capsule key derivation | HPKE HKDF-SHA-256 | The standard HPKE key schedule |
 | Capsule content | AES-256-GCM | Full 128-bit tag; HPKE controls the nonce |
@@ -134,11 +134,11 @@ signature = Sign(signing_key, message, context)
 valid = Verify(verification_key, message, signature, context)
 ```
 
-Pact selects pure ML-DSA-87 over the full signed object. For the base profile, the proposal is an empty ML-DSA context, because the domain separation is inside the object. Native providers MUST confirm this behavior with test vectors. A silent switch to HashML-DSA or manual prehashing of the data is prohibited.
+Pact selects pure ML-DSA-87 over the full signed object. The context is the fixed non-empty string `Pact-Sign-1` if CryptoKit, Android Keystore, and the Rust backend all accept a context. Otherwise the context is empty, and the domain separation inside the object is sufficient. The device spike of Stage B decides between the two ([ARCHITECTURE.md §18.2](ARCHITECTURE.md#182-stage-b-one-vertical-scenario)). Native providers MUST confirm the selected behavior with test vectors. A silent switch to HashML-DSA or manual prehashing of the data is prohibited.
 
 Candidate: Pact uses the hedged signing variant of ML-DSA, which FIPS 204 and BSI prefer to the deterministic variant. The platform documentation does not state which variant a native provider uses, so this is an open check for each provider. A deterministic signature also verifies, so verification does not show the variant: a test checks that two signatures of one message are different. The reaction to a provider that signs deterministically is part of the hybrid signature decision ([ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production)). [FIPS 204][s-fips204], [BSI TR-02102-1][s-bsi].
 
-ML-DSA-87 is selected as a conservative candidate for rare small approvals. Its cost and the availability of hardware authorization must be measured. The more compact ML-DSA-65 can be a separate future profile, but not a silent replacement. [FIPS 204][s-fips204].
+ML-DSA-87 is selected as a conservative choice for rare small approvals. Its cost and the availability of hardware authorization must be measured. The more compact ML-DSA-65 can be a separate future profile, but not a silent replacement. [FIPS 204][s-fips204].
 
 ### 3.5. Sizes that have an effect on the product
 
@@ -165,6 +165,8 @@ A profile has a fixed composition. An incoming message cannot decide which check
 The permitted profile is defined by the compatibility of the application versions, the stored relationship policy, and a signed update of that policy. An unknown profile is rejected. Removal of ML-DSA from a message, an error of a native provider, or a timeout does not permit a change to one classical signature.
 
 The algorithms, versions, and purpose are part of the signed data and of the encryption context. A profile change needs a separate trust transition. Emergency disabling of a vulnerable profile is permitted. A silent weakening is not.
+
+Pact withdraws a vulnerable profile only through an application update. No central signing key exists for this purpose. When a contact runs an older version, the trust head shows the version difference, and the weaker profile is refused ([ARCHITECTURE.md §11.4](ARCHITECTURE.md#114-limit-of-offline-revocation)).
 
 ### 3.7. Why not add all algorithms at once
 
@@ -195,14 +197,14 @@ HKDF does not replace Argon2id for a weak password. AEAD protects the ciphertext
 | --- | --- | --- | --- |
 | Device management signing keys | Change of the trusted set and the policy | Hardware, if the required configuration is available | Issue of new keys |
 | Approval signing keys | Approval of specific intents | Hardware, or an explicitly marked software PQ component | Issue of new keys |
-| Recipient encryption key | Decryption of capsules | The provider of the selected X-Wing profile | Never exported or moved; a new key on a new device |
-| Vault DEK | Encryption of local records | A system-protected container; opened into session memory | A new key on a new device |
+| Recipient encryption key | Decryption of capsules | A portable software key; Keychain or Keystore protects its seed at rest ([§4.3](#43-hardware-and-software-parts)) | Never exported or moved; a new key on a new device |
+| Vault DEK | Encryption of local records | A system-protected container that opens only with the presence of the user; opened into session memory | A new key on a new device |
 | Recovery archive key | Decryption of the user export | A separate high-entropy secret of the user | Only through the defined recovery process |
 | Temporary keys | One operation / a future session | Memory with a limited lifetime | Not recovered |
 
 Do not use one key for signature, encryption, and backup. Do not derive all hardware keys from one portable master seed.
 
-The authorization of management signing keys MUST NOT be weaker than the authorization of approval keys. Admission of a device, a change of recovery/quorum, and an extension of permissions need a confirmation of the specific operation. A background provider is not permitted to do them through a universal handle that was unlocked earlier. The exact ACLs and the reuse policy are fixed separately for each purpose.
+The authorization of management signing keys MUST NOT be weaker than the authorization of approval keys. Admission of a device, a change of recovery/quorum, and an extension of permissions need a confirmation of the specific operation. A background provider is not permitted to do them through a universal handle that was unlocked earlier. The approval keys and the management keys need the presence of the user for each use: the biometrics or the device passcode. A change of the biometric set does not destroy the keys ([ARCHITECTURE.md §13.3](ARCHITECTURE.md#133-keychain-and-biometrics), [§14.3](ARCHITECTURE.md#143-authorization-of-each-operation)). The exact rules for each management action are fixed separately.
 
 ### 4.2. Initial device setup
 
@@ -226,7 +228,7 @@ A self-signature of the bundle shows access to the private keys that made it. It
 
 The availability of Secure Enclave ML-KEM or Android ML-DSA does not mean that the full selected hybrid operates in hardware.
 
-X-Wing in the current draft defines its own key generation and its own format of the private seed. A native API that creates an arbitrary hardware ML-KEM key is not automatically compatible with this lifecycle. The use of an opaque ML-KEM component inside X-Wing needs a separate analysis of the provider and of compatibility. Until that analysis is complete, an honest implementation can use a portable software X-Wing with hardware-protected storage of the secret material.
+X-Wing in the current draft defines its own key generation and its own format of the private seed. A native API that creates an arbitrary hardware ML-KEM key is not automatically compatible with this lifecycle. The use of an opaque ML-KEM component inside X-Wing needs a separate analysis of the provider and of compatibility. For this reason, the X-Wing decryption key is a portable software key. Keychain on iOS and Keystore on Android protect its seed at rest. During use, the key is in process memory. The UI does not claim a hardware key for it.
 
 The properties of each operation are recorded separately: `software`, `TEE`, `StrongBox`, `SecureEnclave`, the authorization restrictions, and the source of verification. Data that a remote application claims is not equivalent to verified hardware attestation.
 
@@ -238,7 +240,7 @@ A rotation creates new keys and a new bundle. It does not change the material un
 
 Deletion of a local record or an encrypted blob does not prove the destruction of all earlier copies. For this reason, a compromise needs a key revocation in the protocol. Senders MUST stop encryption to a revoked recipient key.
 
-For completed operations, the retention policy can delete the plaintext and keep a minimal journal. Deletion of the own copy does not delete the copies of the other party.
+For completed operations, Pact keeps the full terms for 90 days. After that, it keeps a minimal journal with the type, the parties, the time, and the decision. The user can delete the history earlier ([ARCHITECTURE.md §16.4](ARCHITECTURE.md#164-history-and-transferability-of-proofs)). Deletion of the own copy does not delete the copies of the other party.
 
 ### 4.5. Proof of possession by key purpose
 
@@ -257,7 +259,7 @@ For a device admission, the admission challenge replaces the pairing nonces. The
 
 ### 5.1. Deterministic serialization
 
-The candidate format is CBOR with the **Core Deterministic Encoding Requirements from RFC 8949 §4.2.1**. This is a specific variant. It SHOULD NOT be confused with the earlier length-first Canonical CBOR. [RFC 8949][s-cbor].
+The format is CBOR with the **Core Deterministic Encoding Requirements from RFC 8949 §4.2.1**. This is a specific variant. It SHOULD NOT be confused with the earlier length-first Canonical CBOR. [RFC 8949][s-cbor].
 
 Pact rules:
 
@@ -275,7 +277,7 @@ In version 1, the preferred behavior is to reject all unknown fields in critical
 
 `C(x)` in this document and in [ARCHITECTURE.md](ARCHITECTURE.md) is this permitted deterministic serialization of `x`.
 
-No Rust CBOR crate in the review enforces the limits and also validates the deterministic encoding during the decode. `pact-codec` needs a strict decoder of its own, or added checks on a selected crate, with fuzzing ([technology review](research/2026-11-30-technology-review.md#4-rust-core-libraries-and-tooling)).
+No Rust CBOR crate in the review enforces the limits and also validates the deterministic encoding during the decode ([technology review](research/2026-11-30-technology-review.md#4-rust-core-libraries-and-tooling)). For this reason, Pact uses no third-party CBOR crate. `pact-codec` has its own strict encoder and decoder for the subset that Pact uses: unsigned and negative integers, byte strings, text strings, arrays, and maps with integer keys. The decoder enforces the limits before it allocates, and it checks the canonical encoding. Fuzz tests and property tests cover the codec.
 
 ### 5.2. Text and money
 
@@ -389,7 +391,7 @@ The two algorithms sign one logical object. ECDSA applies its defined SHA-256. M
 
 **Both signatures are mandatory.** The verifier accepts the object only if the two signatures are valid for the registered composite bundle.
 
-This composition is weaker than a composite signature scheme. In the terms of RFC 9955, it gives weak non-separability. `signature_profile_id` and `signing_bundle_hash` are inside the signed object, so a Pact verifier rejects an object with one signature, and a key of a different bundle does not verify. But one component signature is still a valid signature of its algorithm over the same bytes for a verifier outside Pact. Composite ML-DSA binds the two signatures more strongly, but it has no pairing of ML-DSA-87 with P-256. P-256 is the candidate here because it is the curve of the ECDSA keys in the Apple Secure Enclave. This selection is part of the hybrid signature decision ([ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production)). [RFC 9955][s-rfc9955], [RFC 10073][s-rfc10073].
+This composition is weaker than a composite signature scheme. In the terms of RFC 9955, it gives weak non-separability. `signature_profile_id` and `signing_bundle_hash` are inside the signed object, so a Pact verifier rejects an object with one signature, and a key of a different bundle does not verify. But one component signature is still a valid signature of its algorithm over the same bytes for a verifier outside Pact. Composite ML-DSA binds the two signatures more strongly, but it has no pairing of ML-DSA-87 with P-256. Pact keeps this AND composition with P-256, because P-256 is the curve of the ECDSA keys in the Apple Secure Enclave. An external analysis of the composition is a release condition ([ARCHITECTURE.md §17.7](ARCHITECTURE.md#177-external-review)). [RFC 9955][s-rfc9955], [RFC 10073][s-rfc10073].
 
 A component key of a composite signing bundle signs only `ToBeSigned` objects of `Pact-Sign-1`. It MUST NOT sign in a different protocol or format. A Pact verifier MUST NOT accept one component signature alone. The platform flows that need a different signed format use separate keys: the trusted confirmation key ([ARCHITECTURE.md §14.4](ARCHITECTURE.md#144-protected-confirmation)), the attested key for pairing ([§14.5](ARCHITECTURE.md#145-verification-of-hardware-attestation)), and the App Attest key ([§13.7](ARCHITECTURE.md#137-app-attest)).
 
@@ -403,7 +405,7 @@ request_hash = SHA512(ToBeSigned_request)
 
 The signatures are not part of this hash. Thus, a second receipt of a different correct signature of the same request does not create a new action.
 
-This is a proposed application composition. A check of its binding of keys, contexts, and roles is a mandatory part of the external protocol analysis.
+This is an application composition. A check of its binding of keys, contexts, and roles is a mandatory part of the external protocol analysis.
 
 ### 7.2. Encodings of keys and signatures
 
@@ -676,7 +678,7 @@ When the material is exhausted, the operation stops. A change to ordinary PQ enc
 
 ### 13.1. Status
 
-This section describes a direction for networks where no data carrier works and only a voice call or SMS is available. These channels are not always available: in the shutdown in Iran in January 2026, SMS returned only after about eight days. The channel between two devices that are near each other is the only channel that does not depend on a network operator. [Al Jazeera][s-aljazeera-sms]. The mode **is not part of the first version**. It needs a separate specification and an independent analysis ([ARCHITECTURE.md §2.2](ARCHITECTURE.md#22-functions-that-need-a-separate-specification)). This document gives it no profile identifier.
+This section describes a direction for networks where no data carrier works and only a voice call or SMS is available. These channels are not always available: in the shutdown in Iran in January 2026, SMS returned only after about eight days. The channel between two devices that are near each other is the only channel that does not depend on a network operator. [Al Jazeera][s-aljazeera-sms]. The mode **is not part of the first version**. It is a feature for version 2, and it needs a separate specification and an independent analysis ([ARCHITECTURE.md §2.2](ARCHITECTURE.md#22-functions-that-need-a-separate-specification)). This document gives it no profile identifier.
 
 A capsule cannot go through such a channel: its size is several kilobytes ([§3.5](#35-sizes-that-have-an-effect-on-the-product)). The mode replaces the signed capsule with a short code that one person reads to the other. A challenge-response code over transaction data is an established construction, and OCRA is one example. [RFC 6287][s-ocra].
 
@@ -720,7 +722,7 @@ The mode has one property that the signed protocol does not have: a code does no
 
 ### 13.4. Product decision
 
-The first version does not contain this mode. If a later version adds it, a voice code is a separate message purpose with its own result wording. It MUST NOT be shown as a signed approval. A change from the signed protocol to the voice code is an explicitly different action with different guarantees, not a silent fallback.
+The first version does not contain this mode. Version 2 can add it after its separate specification and analysis. If it adds the mode, a voice code is a separate message purpose with its own result wording. It MUST NOT be shown as a signed approval. A change from the signed protocol to the voice code is an explicitly different action with different guarantees, not a silent fallback.
 
 ## 14. Cryptographic libraries and trusted code base
 
@@ -740,6 +742,8 @@ A candidate MUST pass an evaluation of the specific version and the specific mod
 10. Support of the selected organization of native key providers.
 
 This document does not declare a cryptographic library "verified" only because the crate is popular.
+
+A comparison spike comes first. It evaluates RustCrypto, libcrux, and aws-lc-rs against these criteria on the iOS and Android targets, with the official test vectors. The owner selects the portable backend after the spike. No library of [§14.2](#142-candidates) enters release code before that selection.
 
 ### 14.2. Candidates
 
@@ -774,7 +778,7 @@ Comparison of secret values and MACs uses suitable constant-time primitives. Rat
 
 - Signature on iOS → verification in Rust and on Android.
 - Signature on Android → verification on iOS and in Rust.
-- Pure ML-DSA, empty context, negative cases with a different context/prehash.
+- Pure ML-DSA with the selected context ([§3.4](#34-ml-dsa-role-and-use)), negative cases with a different context/prehash.
 - Two ML-DSA signatures of one message from one provider: the two are different, and each one verifies.
 - P-256 DER ↔ raw, low-S, incorrect lengths and ranges.
 - Exact X-Wing/HPKE ciphertexts, public keys, the structure before the `info` hash, the 64-byte `info`, and AAD.
@@ -796,9 +800,9 @@ The other verification levels (protocol attacks, fault injection, device tests, 
 
 ## 16. Open cryptographic decisions
 
-The full list of decisions to finalize before production is in [ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production). The rows that concern this document are: the HPKE/X-Wing wire profile, the portable backend, hardware X-Wing, pure ML-DSA, the hybrid signature, management keys, two auth-per-use operations, pairing key confirmation, updates of a vulnerable profile, capsule representations, the trust head, self-revocation, and the voice code mode.
+The full list of decisions to finalize before production is in [ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production). The rows that concern this document are: the HPKE/X-Wing wire profile, the portable backend, hardware X-Wing, pure ML-DSA, the hybrid signature, management keys, two auth-per-use operations, pairing key confirmation, history, updates of a vulnerable profile, capsule representations, the trust head, self-revocation, the voice code mode, and the CBOR codec.
 
-The constructions in this document are candidates until these decisions are final. Before Stage A is complete ([ARCHITECTURE.md §18.1](ARCHITECTURE.md#181-stage-a-freeze-the-protocol)), experimental implementations MUST NOT exchange production approvals or promise long-term compatibility.
+The project owner decided these questions on 1 December 2026. The register records each decision and the work that stays open. Some decisions still need a device test, for example the ML-DSA context. A construction that this document calls a candidate stays a candidate until Stage A freezes the profile. Before Stage A is complete ([ARCHITECTURE.md §18.1](ARCHITECTURE.md#181-stage-a-freeze-the-protocol)), experimental implementations MUST NOT exchange production approvals or promise long-term compatibility.
 
 ## 17. Primary sources
 
