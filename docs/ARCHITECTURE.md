@@ -1159,11 +1159,11 @@ The entitlement `com.apple.developer.default-data-protection` sets the default c
 
 The default class is defense in depth, not the control of the vault:
 
-- The vault and the related files set `complete` explicitly. They do not depend on the default class.
+- The rule of the first paragraph for the vault and the related files does not depend on the default class. The design of the vault states how each of its files gets the class Complete.
 - A file that needs a weaker class, for example the ciphertext inbox, sets that class explicitly when the file is created. The change that adds such a file states the class and the reason in this section.
 - Apple documents that a file without a specified class gets the default class. Apple does not state that the entitlement applies to a file that the Rust core creates with POSIX calls, or that it changes the class of a file or a directory that exists before an update. These two points are not verified on a device. The device tests of [§17.4](#174-device-tests) read the class of a new file.
-- The simulator does not apply the default class. On the iOS 27 simulator, with the entitlement, a new file in `Application Support` has the class Complete Until First User Authentication. A simulator build puts the entitlement into the simulated entitlements of the executable.
-- Two tests keep the setting. `tools/test_ios_entitlements.py` checks the entitlements file and the build setting of each configuration of the application target. On a simulator, `DataProtectionTests` in `apps/ios/PactTests` reads the simulated entitlements of the executable. On a device, the same test creates a file with Foundation and a file with a POSIX call, and it requires the class Complete for each. CI has no device, so CI does not check the class on a device.
+- On the iOS 27 simulator, with the entitlement, a new file in `Application Support` has the class Complete Until First User Authentication. Thus a simulator does not show the default class. A simulator build puts the entitlement into the simulated entitlements of the executable.
+- Two tests keep the setting. `tools/test_ios_entitlements.py` checks the entitlements file and the build setting of each configuration of the application target. On a simulator, `DataProtectionTests` in `apps/ios/PactTests` reads the simulated entitlements of the executable. On a device, the same test creates a new directory, then a file in it with Foundation and a file with a POSIX call, and it requires the class Complete for each. CI has no device, so CI does not check the class on a device.
 
 File protection controls when a file is available on the device. It does not exclude the file from a backup. The system includes the contents of `Application Support` in regular backups, and it does not back up the temporary directory or the caches directory. [File system directories][s-apple-filesystem].
 
@@ -1811,6 +1811,7 @@ The cryptographic standards, drafts, and theoretical sources are listed in [CRYP
 - [Storing CryptoKit keys][s-apple-keychain].
 - [WhenPasscodeSetThisDeviceOnly][s-apple-passcode], [biometryCurrentSet][s-apple-biometry], [userPresence][s-apple-presence].
 - [Complete file protection][s-apple-complete] and [protected-data notification][s-apple-protected-data].
+- [Data Protection entitlement][s-apple-default-dp], [Encrypting your app's files][s-apple-encrypting], and [Data Protection classes][s-apple-dp-classes].
 - [File system directories and backups][s-apple-filesystem] and [isExcludedFromBackup][s-apple-backup-flag].
 - [Enhanced Security][s-apple-enhanced] and [helper extensions][s-apple-helper].
 - [iOS 27 release notes][s-apple-ios27].

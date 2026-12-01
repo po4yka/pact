@@ -6,11 +6,11 @@ import Testing
 /// The default Data Protection class of the application is Complete
 /// (docs/ARCHITECTURE.md §13.4).
 ///
-/// The simulator does not apply the default class: with the entitlement, a
-/// new file there has the class Complete Until First User Authentication.
-/// Thus the test depends on the destination. On a simulator, it reads the
-/// simulated entitlements that Xcode puts into the executable. On a device,
-/// it reads the class of new files.
+/// On the iOS 27 simulator, with the entitlement, a new file has the class
+/// Complete Until First User Authentication: the simulator does not show the
+/// default class. Thus the test depends on the destination. On a simulator,
+/// it reads the simulated entitlements that Xcode puts into the executable.
+/// On a device, it reads the class of new files.
 @Suite struct DataProtectionTests {
     #if targetEnvironment(simulator)
         @Test func theExecutableHasTheEntitlementForTheCompleteDefaultClass() throws {
@@ -25,33 +25,28 @@ import Testing
             )
             #expect(entitlements.defaultDataProtection == "NSFileProtectionComplete")
         }
-
-        /// The decoder ignores the other entitlements.
-        private struct SimulatedEntitlements: Decodable {
-            let defaultDataProtection: String?
-
-            enum CodingKeys: String, CodingKey {
-                case defaultDataProtection = "com.apple.developer.default-data-protection"
-            }
-        }
     #else
         @Test func aNewFileWithoutAnExplicitClassHasTheClassComplete() throws {
             let manager = FileManager.default
-            let directory = try manager.url(
+            let support = try manager.url(
                 for: .applicationSupportDirectory,
                 in: .userDomainMask,
                 appropriateFor: nil,
                 create: true
             )
-            let foundationFile = directory.appending(path: "data-protection-\(UUID().uuidString)")
-            defer { try? manager.removeItem(at: foundationFile) }
+            // A new directory, so that the class of a directory from an
+            // earlier installation has no effect on the result.
+            let directory = support.appending(path: "data-protection-\(UUID().uuidString)")
+            defer { try? manager.removeItem(at: directory) }
+            try manager.createDirectory(at: directory, withIntermediateDirectories: false)
+
+            let foundationFile = directory.appending(path: "foundation")
             try Data([1]).write(to: foundationFile)
             #expect(try Self.protection(of: foundationFile) == .complete)
 
             // The Rust core creates its files with POSIX calls, not with
             // Foundation.
-            let posixFile = directory.appending(path: "data-protection-\(UUID().uuidString)")
-            defer { try? manager.removeItem(at: posixFile) }
+            let posixFile = directory.appending(path: "posix")
             let descriptor = unsafe open(posixFile.path, O_CREAT | O_EXCL | O_WRONLY, 0o600)
             try #require(descriptor >= 0)
             close(descriptor)
@@ -63,6 +58,18 @@ import Testing
         }
     #endif
 }
+
+#if targetEnvironment(simulator)
+    /// The one entitlement that the simulator test reads. The decoder ignores
+    /// the other entitlements.
+    private struct SimulatedEntitlements: Decodable {
+        let defaultDataProtection: String?
+
+        enum CodingKeys: String, CodingKey {
+            case defaultDataProtection = "com.apple.developer.default-data-protection"
+        }
+    }
+#endif
 
 /// Finds a section of a thin 64-bit Mach-O file. It reads the bytes with
 /// bounds checks only, so it needs no unsafe pointer.
@@ -97,7 +104,10 @@ enum MachOSection {
         guard let count = uint32(bytes, offset + 64) else { return nil }
         for index in 0..<Int(count) {
             let header = offset + segmentHeaderSize + index * sectionHeaderSize
-            guard name(bytes, header) == section else { continue }
+            // A header out of bounds ends the search, so a bad count cannot
+            // make a long loop.
+            guard let found = name(bytes, header) else { return nil }
+            guard found == section else { continue }
             // A bad size or offset fails the lookup; it does not trap.
             guard let size = uint64(bytes, header + 40), let length = Int(exactly: size),
                 let start = uint32(bytes, header + 48)

@@ -2,8 +2,8 @@
 """Checks of the entitlements of the iOS application target.
 
 docs/ARCHITECTURE.md §13.4 sets the default Data Protection class of the
-application to Complete. The simulator does not apply the default class, so
-these tests check the source of the setting: the entitlements file and the
+application to Complete. On the iOS 27 simulator, a new file does not get the
+default class, so these tests check the source of the setting: the entitlements file and the
 build setting of the application target that uses it.
 """
 
@@ -59,6 +59,9 @@ class BuildSettingTest(unittest.TestCase):
                     settings,
                     rf"\n\s*CODE_SIGN_ENTITLEMENTS = {re.escape(ENTITLEMENTS_SETTING)};",
                 )
+                # A conditional value, for example for the device SDK only,
+                # would replace the file in some builds.
+                self.assertNotIn("CODE_SIGN_ENTITLEMENTS[", settings)
 
     def test_parser_finds_only_the_app_target(self) -> None:
         project = (
