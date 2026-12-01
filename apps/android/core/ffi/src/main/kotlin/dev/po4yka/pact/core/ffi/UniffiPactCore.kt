@@ -41,7 +41,13 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
  * An [Error] is not caught. If the native library does not load, or its checksums do not agree with
  * the bindings, the process stops. This is the safe termination that docs/ARCHITECTURE.md §15.6
  * permits.
+ *
+ * The [PactCoreException] does not keep the caught exception as its cause. An exception of the
+ * bindings can contain a message from the core, and [PactCoreException] has only a category, so
+ * that a log of it cannot contain request data.
  */
+// The caught exception is not the cause of the new exception, on purpose: see the comment above.
+@Suppress("detekt:SwallowedException")
 internal inline fun <T> callCore(call: () -> T): T =
     try {
         call()

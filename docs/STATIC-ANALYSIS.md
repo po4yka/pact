@@ -105,6 +105,7 @@ The user selected strict lints in all crates.
 
 - The size and complexity lints and their limits are in [§8](#8-size-and-complexity-limits).
 - Integer arithmetic uses `checked_*`, `saturating_*`, or `wrapping_*` methods, which state the overflow behavior. A conversion uses `From`, `TryFrom`, or a named method.
+- The release panic hook of `pact-ffi` writes its one location line through `std::io::Write`, not through a print macro. It is the only output of the core on the standard error stream ([ARCHITECTURE.md §15.6](ARCHITECTURE.md#156-errors-and-panic-boundaries)).
 - `clippy.toml` sets `allow-unwrap-in-tests`, `allow-expect-in-tests`, `allow-panic-in-tests`, and `allow-indexing-slicing-in-tests` to `true`. Test code can fail on a broken assumption. Production code returns a typed error.
 - The two groups have `priority = -1`, so a single lint in the table overrides its group. Without it, `clippy::lint_groups_priority` reports the conflict.
 - CI runs `cargo clippy --workspace --all-targets --all-features -- -D warnings`. `-D warnings` makes each rustc and Clippy warning an error. A second run uses `--no-default-features`, so code that depends on the default features is also checked without them.
@@ -226,8 +227,9 @@ The user approved detekt 2.0.0-alpha.7 as an advisory check. Its compatibility t
 - An alpha release can change the configuration format and the rule names. When detekt 2.0 has a stable release, the job becomes blocking ([§10](#10-open-items)).
 - **Implementation.** The plugin `pact.detekt` is a class in `build-logic/convention/src/detekt/kotlin`. `build-logic` adds this source directory and the dependency on `dev.detekt:detekt-gradle-plugin` only when `pact.detekt=true`, so a build without the property does not have the detekt plugin on its classpath. It is a class, not a precompiled script, because `kotlin-dsl` finds precompiled scripts only in the source directories that exist when it is applied. ktfmt checks the directory in each build with `-Ppact.ktfmt=true`.
 - The modules run `detektMain` and `detektTest` with type resolution. The root task `detektReportMerge` merges the SARIF reports into `build/reports/detekt/detekt.sarif`, with paths relative to the root of the repository. The generated UniFFI file is excluded.
+- `detektMain` runs `detektDebug` and `detektRelease`, and both analyze `src/main`. Only the reports of the tasks whose names do not contain `Release` go into the merged report, so each finding occurs once. No module has a source set of the release build type. A change that adds one MUST also merge its report.
 - detekt 2.0.0-alpha.7 does not declare the dependency of `detekt<Variant>` on `ksp<Variant>Kotlin`, although the classpath contains the classes that KSP generates. Gradle rejects this implicit dependency, so the plugin adds it.
-- On 1 December 2026, detekt gave three advisory findings on the skeleton, all in `:core:ffi`: `AbstractClassCanBeInterface`, `InjectDispatcher`, and `SwallowedException`. The merged SARIF report lists each one twice. No finding breaks a limit of [§8](#8-size-and-complexity-limits).
+- On 1 December 2026, detekt gave three advisory findings on the skeleton, all in `:core:ffi`. `AbstractClassCanBeInterface` is fixed: the Hilt module is an interface, and the dispatcher provider is an `object`. `InjectDispatcher` and `SwallowedException` have item-level suppressions ([§8.3](#83-exceptions)). The dispatcher provider is the injection point that the rule asks for. An exception of the bindings can contain a message from the core. `callCore` does not keep it as a cause. `PactCoreException` has only a category, so a log of it cannot contain request data.
 
 ### 4.6. Module rules
 
