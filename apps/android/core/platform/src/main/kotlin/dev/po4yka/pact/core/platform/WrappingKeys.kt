@@ -94,13 +94,13 @@ internal class AndroidKeyStoreWrappingKeys : WrappingKeys {
             KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, ANDROID_KEY_STORE)
                 .apply { init(spec) }
                 .generateKey()
-        } catch (exception: StrongBoxUnavailableException) {
-            throw exception
         } catch (_: GeneralSecurityException) {
             throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
-        } catch (_: ProviderException) {
-            // The Keystore reports a failed generation with this runtime exception.
-            throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
+        } catch (exception: ProviderException) {
+            // The Keystore reports a failed generation with this runtime exception. A missing
+            // StrongBox passes to the caller, which then uses the TEE.
+            throw exception as? StrongBoxUnavailableException
+                ?: PactCoreException(PactErrorCategory.STORAGE_FAILURE)
         }
     }
 

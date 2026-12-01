@@ -14,7 +14,8 @@ import dev.po4yka.pact.core.ffi.ProtectionLevel
 import dev.po4yka.pact.core.ffi.SecretItem
 import dev.po4yka.pact.core.ffi.rustPactCore
 import java.io.File
-import kotlinx.coroutines.Dispatchers
+import java.util.concurrent.Executors
+import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
@@ -110,9 +111,16 @@ class KeystoreSecureStorageDeviceTest {
 
     @Test
     fun theRustProbePassesThroughTheKeystore() {
-        val level = runBlocking {
-            rustPactCore(Dispatchers.IO).probeSecureStorage(storage, policy)
-        }
+        val executor = Executors.newSingleThreadExecutor()
+        val level =
+            try {
+                runBlocking {
+                    rustPactCore(executor.asCoroutineDispatcher())
+                        .probeSecureStorage(storage, policy)
+                }
+            } finally {
+                executor.shutdown()
+            }
         assertNotEquals(ProtectionLevel.SOFTWARE, level)
     }
 }

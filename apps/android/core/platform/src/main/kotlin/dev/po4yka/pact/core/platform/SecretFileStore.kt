@@ -40,7 +40,7 @@ internal class SecretFileStore(
 
     fun write(item: SecretItem, bytes: ByteArray) {
         io {
-            if (!directory.isDirectory && !directory.mkdirs()) throw IOException("no directory")
+            ioCheck(directory.isDirectory || directory.mkdirs())
             val target = file(item)
             val temporary = File(directory, "${item.fileName()}.tmp")
             try {
@@ -48,12 +48,12 @@ internal class SecretFileStore(
                     stream.write(bytes)
                     stream.fd.sync()
                 }
-                if (!temporary.renameTo(target)) throw IOException("rename failed")
+                ioCheck(temporary.renameTo(target))
                 syncDirectory(directory)
             } finally {
                 temporary.delete()
             }
-            if (target.length() != bytes.size.toLong()) throw IOException("short file")
+            ioCheck(target.length() == bytes.size.toLong())
         }
     }
 
@@ -62,6 +62,11 @@ internal class SecretFileStore(
         if (!file.exists()) return
         if (!file.delete() || file.exists()) throw storageFailure()
         io { syncDirectory(directory) }
+    }
+
+    /** Throws an [IOException], which [io] maps, if a file operation did not succeed. */
+    private fun ioCheck(succeeded: Boolean) {
+        if (!succeeded) throw IOException("file operation failed")
     }
 
     private fun file(item: SecretItem) = File(directory, "${item.fileName()}.bin")

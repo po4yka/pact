@@ -43,52 +43,70 @@ internal class BiometricPromptAuthorizer(
     private val subtitle: CharSequence,
 ) : CipherAuthorizer {
     override fun authorize(cipher: Cipher): Cipher {
+        val activity = promptActivity()
+        val result = CompletableFuture<Cipher>()
+        val signal = CancellationSignal()
+        activity.mainExecutor.execute { showPrompt(activity, cipher, signal, result) }
+        return await(result, signal)
+    }
+
+    /** Returns the activity of the prompt. The call must not run on the main thread. */
+    private fun promptActivity(): Activity {
         // The prompt needs the main thread; a wait there would never end.
         if (Looper.getMainLooper().isCurrentThread) {
             throw PactCoreException(PactErrorCategory.INTERNAL_FAILURE)
         }
-        val activity =
-            host.foregroundActivity() ?: throw PactCoreException(PactErrorCategory.CANCELLED)
-        val result = CompletableFuture<Cipher>()
-        val signal = CancellationSignal()
-        activity.mainExecutor.execute {
-            // An exception on the main thread would stop the process. Each one becomes the result
-            // of this authorization.
-            try {
-                BiometricPrompt.Builder(activity)
-                    .setTitle(title)
-                    .setSubtitle(subtitle)
-                    .setAllowedAuthenticators(
-                        Authenticators.BIOMETRIC_STRONG or Authenticators.DEVICE_CREDENTIAL,
-                    )
-                    .build()
-                    .authenticate(
-                        BiometricPrompt.CryptoObject(cipher),
-                        signal,
-                        activity.mainExecutor,
-                        Callback(result),
-                    )
-            } catch (_: SecurityException) {
-                result.completeExceptionally(
-                    PactCoreException(PactErrorCategory.UNSUPPORTED_CAPABILITY),
+        return host.foregroundActivity() ?: throw PactCoreException(PactErrorCategory.CANCELLED)
+    }
+
+    /** Runs on the main thread. Each exception becomes the result of this authorization. */
+    private fun showPrompt(
+        activity: Activity,
+        cipher: Cipher,
+        signal: CancellationSignal,
+        result: CompletableFuture<Cipher>,
+    ) {
+        // An exception on the main thread would stop the process.
+        try {
+            BiometricPrompt.Builder(activity)
+                .setTitle(title)
+                .setSubtitle(subtitle)
+                .setAllowedAuthenticators(
+                    Authenticators.BIOMETRIC_STRONG or Authenticators.DEVICE_CREDENTIAL,
                 )
-            } catch (_: RuntimeException) {
-                result.completeExceptionally(PactCoreException(PactErrorCategory.INTERNAL_FAILURE))
+                .build()
+                .authenticate(
+                    BiometricPrompt.CryptoObject(cipher),
+                    signal,
+                    activity.mainExecutor,
+                    Callback(result),
+                )
+        } catch (_: SecurityException) {
+            result.completeExceptionally(
+                PactCoreException(PactErrorCategory.UNSUPPORTED_CAPABILITY),
+            )
+        } catch (_: RuntimeException) {
+            result.completeExceptionally(PactCoreException(PactErrorCategory.INTERNAL_FAILURE))
+        }
+    }
+
+    /** Waits for the answer of the user. A timeout or an interrupt cancels the prompt. */
+    private fun await(result: CompletableFuture<Cipher>, signal: CancellationSignal): Cipher {
+        val failure =
+            try {
+                return result.get(TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            } catch (_: TimeoutException) {
+                signal.cancel()
+                PactErrorCategory.CANCELLED
+            } catch (_: InterruptedException) {
+                signal.cancel()
+                Thread.currentThread().interrupt()
+                PactErrorCategory.CANCELLED
+            } catch (exception: ExecutionException) {
+                (exception.cause as? PactCoreException)?.category
+                    ?: PactErrorCategory.INTERNAL_FAILURE
             }
-        }
-        return try {
-            result.get(TIMEOUT_SECONDS, TimeUnit.SECONDS)
-        } catch (_: TimeoutException) {
-            signal.cancel()
-            throw PactCoreException(PactErrorCategory.CANCELLED)
-        } catch (_: InterruptedException) {
-            signal.cancel()
-            Thread.currentThread().interrupt()
-            throw PactCoreException(PactErrorCategory.CANCELLED)
-        } catch (exception: ExecutionException) {
-            throw exception.cause as? PactCoreException
-                ?: PactCoreException(PactErrorCategory.INTERNAL_FAILURE)
-        }
+        throw PactCoreException(failure)
     }
 
     private class Callback(private val result: CompletableFuture<Cipher>) :
