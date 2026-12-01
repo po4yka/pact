@@ -148,7 +148,7 @@ The Android project is in `apps/android/` ([ARCHITECTURE.md §4.5](ARCHITECTURE.
 
 | Module | Content |
 | --- | --- |
-| `:app` | `Application`, the single `Activity`, the top-level `NavDisplay`, the Hilt entry point |
+| `:app` | `Application`, the single `Activity` and the screen protection of its window, the top-level `NavDisplay`, the Hilt entry point |
 | `:core:ffi` | The generated UniFFI bindings, the `.so` files, the dispatcher, the mapping of typed errors |
 | `:core:platform` | Keystore, biometric prompt, Protected Confirmation, lifecycle, clock, Bluetooth LE, and file adapters |
 | `:core:designsystem` | Theme, status colors, typography, shared components |
@@ -164,7 +164,7 @@ A feature module depends on `:core:*` modules only. It does not depend on anothe
 | Keys | `AndroidKeyStore`, `KeyGenParameterSpec` |
 | Trusted display | `ConfirmationPrompt` ([ARCHITECTURE.md §14.4](ARCHITECTURE.md#144-protected-confirmation)) |
 | Bluetooth LE | `android.bluetooth.le` |
-| Screen protection | `FLAG_SECURE`, `setHideOverlayWindows` |
+| Screen protection | `FLAG_SECURE` and `setHideOverlayWindows` on the window of the single activity ([ARCHITECTURE.md §14.9](ARCHITECTURE.md#149-screen-overlay-and-accessibility)) |
 | Files and sharing | Storage Access Framework, `Intent.ACTION_SEND` |
 | Revocation data download | `HttpsURLConnection` (Android) and `URLSession` (iOS); the native interface that does the download is an open item ([§6](#6-open-items)) |
 
@@ -250,7 +250,7 @@ The iOS project is in `apps/ios/` ([ARCHITECTURE.md §4.5](ARCHITECTURE.md#45-na
 | `Pact` (application target) | `App`, the scenes, the composition root, the top-level navigation |
 | `PactCoreFFI` | A package with three targets: the `binaryTarget` with the Rust XCFramework, a target with only the generated UniFFI Swift file, and a target with the hand-written wrapper ([STATIC-ANALYSIS.md §5.2](STATIC-ANALYSIS.md#52-swift-compiler)) |
 | `PactPlatform` | Secure Enclave, Keychain, `LAContext`, lifecycle, clock, Core Bluetooth, and file adapters |
-| `PactDesign` | Colors, typography, status views, shared components |
+| `PactDesign` | Colors, typography, status views, shared components, the privacy cover ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)) |
 | `Pact<Feature>` | One package for each feature: the views and the models |
 
 The project uses no project generator such as Tuist or XcodeGen. Synchronized folders remove most merge conflicts in the project file.
@@ -298,7 +298,7 @@ Pact uses no DI library. The composition root in the application target creates 
 | Biometric authorization | LocalAuthentication `LAContext`. The SwiftUI `LocalAuthenticationView` is macOS only |
 | Bluetooth LE | Core Bluetooth |
 | Files and sharing | `UniformTypeIdentifiers`, `fileImporter`, `ShareLink` |
-| Screen capture state | `UITraitCollection.sceneCaptureState` |
+| Screen capture state | `UITraitCollection.sceneCaptureState`, read by a UIKit view of the privacy cover in `PactDesign` ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)) |
 | Attestation | DeviceCheck `DCAppAttestService` ([ARCHITECTURE.md §13.7](ARCHITECTURE.md#137-app-attest)) |
 | Logging | `os.Logger` with private interpolation; release builds log no request data |
 

@@ -14,7 +14,7 @@ Run `tools/packaging/build-xcframework.sh` before the first build. The package `
 | `PactTests` | Tests that run inside the application |
 | `Packages/PactCoreFFI` | The binary target `PactCoreRust` (the XCFramework), the target `PactCoreBindings` (the generated UniFFI Swift file), and the product `PactCoreFFI` (the hand-written `Sendable` wrapper) |
 | `Packages/PactPlatform` | The home of the native adapters. It has no code yet |
-| `Packages/PactDesign` | The fixed status colors |
+| `Packages/PactDesign` | The fixed status colors and the privacy cover, which hides the content when the scene is not active or when the screen is captured |
 | `Packages/PactAbout` | The views and the models that show the version of the Rust core and its cryptographic profiles |
 
 The project uses no project generator. `Pact.xcodeproj` is a plain Xcode project.
