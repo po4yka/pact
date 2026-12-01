@@ -24,7 +24,7 @@ derived_data="$ios/build/DerivedData"
 echo "== Pact (application target)"
 xcodebuild test -project "$ios/Pact.xcodeproj" -scheme Pact \
     -testPlan Pact -only-test-configuration Default \
-    -destination "$destination" -derivedDataPath "$derived_data"
+    -destination "$destination" -derivedDataPath "$derived_data" -quiet
 
 for package in PactCoreFFI PactDesign PactAbout PactPlatform; do
     echo "== $package (Swift package)"
