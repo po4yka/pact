@@ -105,6 +105,7 @@ The user selected strict lints in all crates.
 
 - The size and complexity lints and their limits are in [§8](#8-size-and-complexity-limits).
 - Integer arithmetic uses `checked_*`, `saturating_*`, or `wrapping_*` methods, which state the overflow behavior. A conversion uses `From`, `TryFrom`, or a named method.
+- The release panic hook of `pact-ffi` writes its one location line through `std::io::Write`, not through a print macro. It is the only output of the core on the standard error stream ([ARCHITECTURE.md §15.6](ARCHITECTURE.md#156-errors-and-panic-boundaries)).
 - `clippy.toml` sets `allow-unwrap-in-tests`, `allow-expect-in-tests`, `allow-panic-in-tests`, and `allow-indexing-slicing-in-tests` to `true`. Test code can fail on a broken assumption. Production code returns a typed error.
 - The two groups have `priority = -1`, so a single lint in the table overrides its group. Without it, `clippy::lint_groups_priority` reports the conflict.
 - CI runs `cargo clippy --workspace --all-targets --all-features -- -D warnings`. `-D warnings` makes each rustc and Clippy warning an error. A second run uses `--no-default-features`, so code that depends on the default features is also checked without them.
