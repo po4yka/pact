@@ -1177,9 +1177,29 @@ A privacy overlay and a cancel of an operation are different actions. `scenePhas
 
 ### 13.5. Process protection
 
-For a suitable configuration, Pact enables Enhanced Security and verifies the available PAC/MIE mechanisms. Apple states hardware support of memory tagging on A19+/M5+. Soft mode gives diagnostics in place of the required enforcement. It MUST NOT stay by accident in the related release configuration. [Enhanced Security][s-apple-enhanced].
+The application target enables Enhanced Security (`ENABLE_ENHANCED_SECURITY = YES`) in the Debug and the Release configuration. `apps/ios/Pact/Pact.entitlements` is the entitlements file of both configurations. It has these keys:
 
-iOS 27 separately describes `arm64e.x1` and additional hardware checks. These capabilities do not automatically apply to each part of the Rust binary. The `arm64e.x1` slice needs an iPhone with A20 Pro or later, and Xcode warns when a target dependency does not enable it. Rust has no `arm64e.x1` target. Whether the Rust library can be part of an application with this slice needs a build test. [iOS 27 release notes][s-apple-ios27], [Rust platform support][s-rust-platforms].
+| Entitlement | Value | Effect |
+| --- | --- | --- |
+| `com.apple.security.hardened-process` | `true` | The process opts in to additional security checks |
+| `com.apple.security.hardened-process.enhanced-security-version-string` | `"2"` | Version 2 of Enhanced Security; a value of 2 or greater turns on guard objects |
+| `com.apple.security.hardened-process.platform-restrictions-string` | `"2"` | Additional checks of the dynamic loader and of Mach messages |
+| `com.apple.security.hardened-process.dyld-ro` | `true` | The internal state of the platform is read-only memory |
+| `com.apple.security.hardened-process.hardened-heap` | `true` | Additional hardening of the type-aware allocator |
+| `com.apple.security.hardened-process.checked-allocations` | `true` | Hardware memory tagging (Memory Integrity Enforcement, MIE) |
+| `com.apple.security.hardened-process.checked-allocations.enable-pure-data` | `true` | Tagging also of allocations that contain only data, such as byte buffers |
+
+[Enhanced Security][s-apple-enhanced], [Entitlements][s-apple-hardened-entitlements].
+
+The default value of the version string is the `*` wildcard. Pact pins it to `"2"`, so a change of the version is a specification change.
+
+Soft mode (`com.apple.security.hardened-process.checked-allocations.soft-mode`) gives a simulated crash report in place of a stop of the process. Xcode adds this key by default when it enables memory tagging. Pact does not use soft mode in any configuration. A `com.apple.security.hardened-process` key that is not in the table, for example soft mode or `no-guard-objects`, MUST NOT be in the file. `tools/check_enhanced_security.py` refuses such a key, checks each key of the table, and checks the build settings of each configuration ([STATIC-ANALYSIS.md §5.6](STATIC-ANALYSIS.md#56-enhanced-security)).
+
+Apple states hardware support of memory tagging on A19 and later and on M5 and later. On an earlier device, the memory tagging entitlements have no effect. The device tests of [§17.4](#174-device-tests) MUST run the application with enforcement on a device with A19 or later. A simulator does not confirm MIE. Memory tagging covers the heap of the system allocator. The Rust core MUST use the system allocator: a `#[global_allocator]` that does not tag memory removes this protection. Bits 56 to 59 of a pointer contain the tag. Code MUST NOT store data in these bits, and pointer arithmetic MUST keep them.
+
+Pointer authentication (PAC) is not enabled: the application target sets `ENABLE_POINTER_AUTHENTICATION = NO`. With Enhanced Security, Xcode 27.2 builds the application for `arm64` and `arm64e`. A build test on 1 December 2026 gave this result: the prebuilt Rust library has only an `arm64` slice, the linker ignores it for the `arm64e` slice, and the link fails with undefined symbols of `pact_ffi`. The local Swift packages also build only for `arm64`, so the `arm64e` slice of the application does not find their modules. Thus the application has one `arm64` slice. PAC needs a Rust library for `arm64e`, and that is an open decision ([§19](#19-decisions-to-finalize-before-production)).
+
+iOS 27 separately describes `arm64e.x1` and additional hardware checks. These capabilities do not automatically apply to each part of the Rust binary. The `arm64e.x1` slice needs an iPhone with A20 Pro or later, and Xcode warns when a target dependency does not enable it. Rust has no `arm64e.x1` target. The entitlement `com.apple.security.hardened-process.checked-allocations.enforce-checked-pointer-arithmetic-overflow` needs this slice, so Pact does not use it. [iOS 27 release notes][s-apple-ios27], [Rust platform support][s-rust-platforms].
 
 The Rust target `arm64e-apple-ios` is Tier 3 and does not come with precompiled artifacts. A hardened build needs a check of the toolchain, the C ABI, and the dependencies. An Xcode flag does not rebuild a prebuilt Rust library with new properties. [Rust target][s-rust-arm64e].
 
@@ -1344,7 +1364,19 @@ Accessibility is not disabled fully for a formal "hardening": a user of assistiv
 
 Untrusted parsing can move to a non-exported service with `isolatedProcess="true"`. The service does not get the vault or cryptographic handles. IPC messages are limited by schema and size. [Service manifest][s-android-service].
 
-On supported hardware, Pact uses MTE. A manifest setting does not mean that the full Rust stack is automatically instrumented: heap/runtime and compiler instrumentation are separate topics. `sync` is useful for exact diagnostics. The production mode is selected from real measurements and the required failure behavior. [Android MTE][s-android-mte].
+Pact uses MTE on a device that runs with MTE enabled (the `Features` line of `/proc/cpuinfo` contains `mte`). The `<application>` element of the manifest sets `android:memtagMode="sync"`, so each process of the application uses MTE on such a device. The setting is the same in the debug build and in the release build. A device without MTE, or a device that has MTE turned off, ignores the attribute. Some devices with MTE hardware turn MTE on only in the developer options. [Android MTE][s-android-mte].
+
+Pact decision: the release build uses `sync`, not `async`. In `sync`, the processor stops the process at the load or the store that has a tag mismatch, with the faulting address. In `async`, the process continues until the next kernel entry, so a write with a bad tag can complete before the stop. Pact parses untrusted input, and its native work for each operation is small, so the higher cost of `sync` is acceptable. If device measurements show an unacceptable cost, a change to `async` is a specification change.
+
+MTE does not cover each memory error of the Rust core:
+
+- MTE tags the native heap of the system allocator. The Rust core and JNA allocate through `malloc`, so their heap allocations are tagged. Memory that a library maps itself, for example with `mmap`, is not tagged. The Rust core MUST use the system allocator: a `#[global_allocator]` that does not tag memory removes this protection.
+- The stack is not tagged. Stack tagging needs a build with `-fsanitize=memtag`, and Android documents such a build for debugging only. The Rust core is not built with this instrumentation.
+- A tag covers a granule of 16 bytes. An access past the end of an allocation, but inside the same granule, is not detected.
+- MTE detects a tag mismatch with a probability: there are 16 tag values, so a corrupt pointer can have the correct tag by chance.
+- MTE does not detect a logic error in safe Rust, or a secret that stays in memory after use ([§15.7](#157-memory)).
+
+The device tests of [§17.4](#174-device-tests) MUST run the application, the Rust core, and JNA in `sync` mode on a device that runs with MTE enabled, and MUST first confirm `mte` in `/proc/cpuinfo`. A simulator, an emulator, or a Robolectric test does not confirm MTE.
 
 ### 14.11. Delivery and compatibility
 
@@ -1460,6 +1492,8 @@ The FFI has typed errors: unsupported capability, locked, cancelled, invalid evi
 A Rust panic MUST NOT cross the ABI. The build and the wrapper define the policy at the boundary: conversion of permitted errors, safe completion of the operation, or safe termination of the process. In production, it is not possible to "continue as if the signature succeeded" after an internal failure.
 
 A real crash log MUST NOT include private keys, plaintext, or a full dump of the request.
+
+This rule covers the logs that Pact writes. When MTE or MIE stops the process ([§13.5](#135-process-protection), [§14.10](#1410-parser-and-mte)), or on another native crash, the OS writes a crash report. Pact does not control its content: it can contain register values and memory near the fault address, and the limits of [§15.7](#157-memory) apply. Pact code MUST NOT read these reports, for example `ApplicationExitInfo` or MetricKit diagnostics, and MUST NOT send them.
 
 Each exported call of `pact-ffi` runs inside the panic boundary. The boundary converts a panic to the typed error "internal failure". It does not read the panic payload, because the payload can contain request data.
 
@@ -1768,6 +1802,7 @@ The project owner decided the questions below on 1 December 2026. The section th
 | External review | The cryptographic analysis of the frozen profile after Stage A; the implementation audit before Stage D ([§17.7](#177-external-review)) | The selection of the reviewers |
 | Zeroization | The `zeroize` crate, exactly version 1.9.2; the core has its own secret buffer type `SecretBytes` ([§15.7](#157-memory)) | The clearing of the session secrets at the vault lock ([§10.3](#103-vault-lock)) |
 | Panic hook | In release builds, one fixed line with the panic location, with no message and no backtrace; debug builds keep the default hook ([§15.6](#156-errors-and-panic-boundaries)) | The implementation of the hook |
+| Process memory protection | Android: `android:memtagMode="sync"` in each build type ([§14.10](#1410-parser-and-mte)). iOS: Enhanced Security with enforced memory tagging and no soft mode in any configuration ([§13.5](#135-process-protection)) | Device tests of MTE and MIE; pointer authentication on iOS needs a Rust library for `arm64e` (a Tier 3 target), so the application has only an `arm64` slice |
 
 A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage-a-freeze-the-protocol)). Until then, the constructions that the specification calls candidates stay candidates. This register separates the invariants that are already described from the work that still needs real API tests, independent analysis, or a later specification.
 
@@ -1842,7 +1877,7 @@ The cryptographic standards, drafts, and theoretical sources are listed in [CRYP
 - [Complete file protection][s-apple-complete] and [protected-data notification][s-apple-protected-data].
 - [Data Protection entitlement][s-apple-default-dp], [Encrypting your app's files][s-apple-encrypting], and [Data Protection classes][s-apple-dp-classes].
 - [File system directories and backups][s-apple-filesystem] and [isExcludedFromBackup][s-apple-backup-flag].
-- [Enhanced Security][s-apple-enhanced] and [helper extensions][s-apple-helper].
+- [Enhanced Security][s-apple-enhanced], [its entitlements][s-apple-hardened-entitlements], and [helper extensions][s-apple-helper].
 - [iOS 27 release notes][s-apple-ios27].
 - [App Attest][s-apple-attest] and [validation of an attestation][s-apple-attest-validate].
 - [Capture state][s-apple-capture] and [screenshot notification][s-apple-screenshot].
@@ -1910,6 +1945,7 @@ The cryptographic standards, drafts, and theoretical sources are listed in [CRYP
 [s-apple-backup-flag]: https://developer.apple.com/documentation/foundation/urlresourcevalues/isexcludedfrombackup.md
 [s-apple-enhanced]: https://developer.apple.com/documentation/xcode/enabling-enhanced-security-for-your-app.md
 [s-apple-helper]: https://developer.apple.com/documentation/xcode/creating-enhanced-security-helper-extensions.md
+[s-apple-hardened-entitlements]: https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.hardened-process.md
 [s-apple-ios27]: https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27-release-notes.md
 [s-apple-attest]: https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity.md
 [s-apple-capture]: https://developer.apple.com/documentation/uikit/uitraitcollection/scenecapturestate.md

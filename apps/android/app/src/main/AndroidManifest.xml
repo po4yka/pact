@@ -14,6 +14,10 @@
         Pact excludes its state from each backup and transfer direction
         (docs/ARCHITECTURE.md §14.8). `allowBackup` is off, and the data
         extraction rules exclude each domain for each direction.
+
+        Each process of the application uses MTE in the `sync` mode on a
+        device that supports it, in each build type (docs/ARCHITECTURE.md
+        §14.10). A tag mismatch stops the process at the faulting access.
     -->
     <application
         android:name=".PactApplication"
@@ -21,6 +25,7 @@
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:memtagMode="sync"
         android:supportsRtl="true"
         android:theme="@style/Theme.Pact">
         <activity
