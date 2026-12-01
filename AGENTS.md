@@ -276,7 +276,7 @@ These commands need Xcode 27.2. The simulator name is an example: use an install
 | --- | --- |
 | The XCFramework of the Rust core, with the check of the Clang module name | `tools/packaging/build-xcframework.sh` |
 | Simulator build, warnings as errors | `xcodebuild build -project apps/ios/Pact.xcodeproj -scheme Pact -destination 'platform=iOS Simulator,name=iPhone 18 Pro Max'` |
-| Tests on the simulator: the unit tests and the UI tests of the application, and the unit tests and the snapshot tests of each Swift package | `apps/ios/test.sh` |
+| Tests on the simulator: the unit tests and the UI tests of the application, and the tests of each Swift package, with the snapshot tests of `PactAbout` | `apps/ios/test.sh` |
 | Format and the `swift format` lint rules | `apps/ios/format.sh --check` |
 | SwiftLint 0.65.1 | `apps/ios/lint.sh` |
 | SwiftLint analyzer rules, with the compiler log of a clean build | `apps/ios/analyze.sh` |

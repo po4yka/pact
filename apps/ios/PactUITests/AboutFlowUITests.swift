@@ -59,12 +59,13 @@ nonisolated final class AboutFlowUITests: XCTestCase {
     func testVoiceOverReadsTheVersionAndEachProfileRow() throws {
         _ = launchWithFakeCore()
         let voiceOver = XCUIDevice.shared.voiceOverService
-        try voiceOver.enable()
         addTeardownBlock { @MainActor in
-            _ = try? XCUIDevice.shared.voiceOverService.disable()
+            Self.turnOffVoiceOver()
         }
+        try voiceOver.enable()
 
-        var utterances: [String] = []
+        // The element that has the focus first is read before the first move.
+        var utterances = [(try? voiceOver.currentSpeech())?.utterance].compactMap { $0 }
         while utterances.count < Self.voiceOverStepLimit,
             !(utterances.last ?? "").contains("Pact-Vault-1")
         {
@@ -93,20 +94,33 @@ nonisolated final class AboutFlowUITests: XCTestCase {
         no cryptographic operation with it.
         """
 
-    /// Tells if the audit issue `issue` is a known false finding. Each other
-    /// issue fails the audit.
+    /// Tells if the audit issue `issue` is accepted. Each other issue fails
+    /// the audit.
     ///
-    /// The audit reports that the footer of the profile list does not support
-    /// Dynamic Type. The footer does change its size: the snapshot
-    /// `largeText` of `PactAbout` shows it, and a change of the text size
-    /// while the application runs makes the footer larger (checked on
-    /// 1 December 2026 with the iOS 27.0 simulator). The probable cause is
-    /// that the footer is the last element of the list and goes below the
-    /// visible area at the largest text sizes. The match uses the full label,
-    /// so a change of the footer makes the audit fail again.
+    /// 1. A contrast issue with the description "Contrast nearly passed". The
+    ///    audit gives it for the section headers and footers of a list. They
+    ///    use the secondary label color of the system on the grouped
+    ///    background of the system, as docs/PLATFORM-STACK.md §4.4 requires,
+    ///    and the application sets no color of its own. A contrast issue that
+    ///    did not nearly pass fails the audit.
+    /// 2. The audit reports that the footer of the profile list does not support
+    ///    Dynamic Type. The footer does change its size: the snapshot
+    ///    `largeText` of `PactAbout` shows it, and a change of the text size
+    ///    while the application runs makes the footer larger (checked on
+    ///    1 December 2026 with the iOS 27.0 simulator). The probable cause is
+    ///    that the footer is the last element of the list and goes below the
+    ///    visible area at the largest text sizes. The match uses the full label,
+    ///    so a change of the footer makes the audit fail again.
     @MainActor
     private static func isAcceptedAuditIssue(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
-        issue.auditType == .dynamicType && issue.element?.label == profileFooterLabel
+        switch issue.auditType {
+        case .contrast:
+            issue.compactDescription == "Contrast nearly passed"
+        case .dynamicType:
+            issue.element?.label == profileFooterLabel
+        default:
+            false
+        }
     }
 
     /// Launches the application with the fake core and waits for the About
@@ -114,12 +128,23 @@ nonisolated final class AboutFlowUITests: XCTestCase {
     @MainActor
     private func launchWithFakeCore() -> XCUIApplication {
         continueAfterFailure = false
+        // An interrupted earlier run can leave VoiceOver on in the simulator.
+        Self.turnOffVoiceOver()
         let app = XCUIApplication()
         app.launchArguments = [Self.fakeCoreArgument]
         app.launch()
         XCTAssertTrue(app.navigationBars["About Pact"].waitForExistence(timeout: Self.timeout))
         XCTAssertTrue(app.staticTexts[Self.versionLabel].waitForExistence(timeout: Self.timeout))
         return app
+    }
+
+    /// Turns off VoiceOver if it is on.
+    @MainActor
+    private static func turnOffVoiceOver() {
+        let voiceOver = XCUIDevice.shared.voiceOverService
+        if voiceOver.isEnabled {
+            _ = try? voiceOver.disable()
+        }
     }
 
     /// The button of the profile `identifier` on the About screen. VoiceOver

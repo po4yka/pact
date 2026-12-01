@@ -13,10 +13,14 @@ import UIKit
 /// an accessibility text size, on the screen of an iPhone.
 ///
 /// The recorded images are in `__Snapshots__/ScreenSnapshotTests/`. They are
-/// correct only on the simulator that `apps/ios/test.sh` selects by default:
-/// the iPhone 18 Pro Max with iOS 27.2. A different simulator renders text and
-/// system controls differently. `apps/ios/README.md` tells how to record the
-/// images again after an intended change of the UI.
+/// correct only on the simulator of CI: `PACT_IOS_DESTINATION` in
+/// `.github/workflows/ios.yml`, an iPhone 18 Pro Max with iOS 27.2. A different
+/// simulator renders text and system controls differently. `apps/ios/README.md`
+/// tells how to run the tests on that simulator and how to record the images
+/// again after an intended change of the UI.
+///
+/// The images have the height of the screen. At the text size AX2, the end of
+/// the About screen is below the image, so the snapshot does not cover it.
 @Suite struct ScreenSnapshotTests {
     @Test(arguments: SnapshotVariant.allCases)
     func theAboutScreenAgreesWithItsRecordedSnapshot(variant: SnapshotVariant) {

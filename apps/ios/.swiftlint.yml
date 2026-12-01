@@ -58,7 +58,7 @@ custom_rules:
   no_console_output:
     name: "No console output"
     regex: '\b(print|debugPrint|dump|NSLog)\('
-    excluded: '(/Tests/|/PactTests/|/PactUITests/)'
+    excluded: '(/Tests/|/PactTests/)'
     excluded_match_kinds: [comment, doccomment, string]
     message: "Console output can contain request data. Use os.Logger with an explicit privacy argument."
     severity: error
@@ -87,7 +87,7 @@ custom_rules:
   no_fatal_error:
     name: "No fatalError"
     regex: '\bfatalError\('
-    excluded: '(/Tests/|/PactTests/|/PactUITests/)'
+    excluded: '(/Tests/|/PactTests/)'
     excluded_match_kinds: [comment, doccomment, string]
     message: "Production code returns a typed error. Only the composition root can stop the process, with a reason."
     severity: error

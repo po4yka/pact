@@ -23,12 +23,15 @@ import Testing
         #expect(composition.core is RustPactCore)
     }
 
-    @Test func theTestArgumentSelectsTheFakeCoreOfTheUITests() async throws {
-        let composition = AppComposition.forLaunch(
-            arguments: ["Pact", UITestFakeCore.launchArgument]
-        )
+    // The fake core exists only in a debug build.
+    #if DEBUG
+        @Test func theTestArgumentSelectsTheFakeCoreOfTheUITests() async throws {
+            let composition = AppComposition.forLaunch(
+                arguments: ["Pact", UITestFakeCore.launchArgument]
+            )
 
-        #expect(composition.core is UITestFakeCore)
-        #expect(try await composition.core.coreInfo().coreVersion == UITestFakeCore.version)
-    }
+            #expect(composition.core is UITestFakeCore)
+            #expect(try await composition.core.coreInfo().coreVersion == UITestFakeCore.version)
+        }
+    #endif
 }
