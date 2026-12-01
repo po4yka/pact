@@ -276,10 +276,11 @@ These commands need Xcode 27.2. The simulator name is an example: use an install
 | --- | --- |
 | The XCFramework of the Rust core, with the check of the Clang module name | `tools/packaging/build-xcframework.sh` |
 | Simulator build, warnings as errors | `xcodebuild build -project apps/ios/Pact.xcodeproj -scheme Pact -destination 'platform=iOS Simulator,name=iPhone 18 Pro Max'` |
-| Tests on the simulator: the application target and each Swift package | `apps/ios/test.sh` |
+| Tests on the simulator: the unit tests and the UI tests of the application, and the tests of each Swift package, with the snapshot tests of `PactAbout` | `apps/ios/test.sh` |
 | Format and the `swift format` lint rules | `apps/ios/format.sh --check` |
 | SwiftLint 0.65.1 | `apps/ios/lint.sh` |
 | SwiftLint analyzer rules, with the compiler log of a clean build | `apps/ios/analyze.sh` |
+| The VoiceOver UI test (CI does not run it) | `apps/ios/voiceover.sh` |
 | Tests with Address Sanitizer | `apps/ios/sanitize.sh address` |
 | Tests with Thread Sanitizer | `apps/ios/sanitize.sh thread` |
 | Enhanced Security: the entitlements, the build settings, and a Release build for a device | `apps/ios/check-enhanced-security.sh` |
@@ -288,7 +289,8 @@ These commands need Xcode 27.2. The simulator name is an example: use an install
 - `apps/ios/format.sh --write` formats the Swift sources.
 - `apps/ios/lint.sh` gets SwiftLint from the package `apps/ios/Tools`. The first run downloads the pinned SwiftLint binary.
 - The generated UniFFI target is the only source of compiler warnings: its memory safety warnings stay warnings (`docs/STATIC-ANALYSIS.md` §5.2).
-- `apps/ios/test.sh` uses the simulator of the environment variable `PACT_IOS_DESTINATION`. The scheme `Pact` tests the application target only, with the test plan `apps/ios/Pact.xctestplan`. `test.sh` runs its configuration `Default`. The script runs the tests of each package from the directory of the package.
+- `apps/ios/test.sh` uses the simulator of the environment variable `PACT_IOS_DESTINATION`. The scheme `Pact` tests the application with the test plan `apps/ios/Pact.xctestplan`: the targets `PactTests` and `PactUITests`. `test.sh` runs its configuration `Default`. The script runs the tests of each package from the directory of the package.
+- The snapshot tests of `PactAbout` agree with their images only on the iPhone 18 Pro Max simulator with the iOS runtime of CI. `apps/ios/README.md`, section "Tests", tells how to record the images again after an intended change of the UI. Review each new image before you commit it.
 - `apps/ios/check-enhanced-security.sh` runs `tools/check_enhanced_security.py` (enforced memory tagging and no soft mode, in each configuration and SDK), then builds Release for a generic iOS device without signing, to show that the application links with the Rust XCFramework.
 - `apps/ios/sanitize.sh` runs the configuration `Address Sanitizer` or `Thread Sanitizer` of the test plan, and the same sanitizer for the tests of each package. `apps/ios/analyze.sh` builds for testing in the configuration `Default`, then runs `swiftlint analyze --strict` with that compiler log. Both use `PACT_IOS_DESTINATION`.
 

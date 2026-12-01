@@ -18,6 +18,7 @@ ios="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 sources=(
     "$ios/Pact"
     "$ios/PactTests"
+    "$ios/PactUITests"
     "$ios/Packages/PactAbout"
     "$ios/Packages/PactDesign"
     "$ios/Packages/PactPlatform"

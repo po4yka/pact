@@ -21,11 +21,19 @@
 			remoteGlobalIDString = A1C0DE000000000000000080;
 			remoteInfo = Pact;
 		};
+		A1C0DE000000000000000092 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1C0DE0000000000000000A0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A1C0DE000000000000000080;
+			remoteInfo = Pact;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		A1C0DE000000000000000040 /* Pact.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Pact.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1C0DE000000000000000041 /* PactTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PactTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1C0DE000000000000000042 /* PactUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PactUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -37,6 +45,11 @@
 		A1C0DE000000000000000051 /* PactTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = PactTests;
+			sourceTree = "<group>";
+		};
+		A1C0DE000000000000000052 /* PactUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PactUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -60,6 +73,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A1C0DE000000000000000062 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -68,6 +88,7 @@
 			children = (
 				A1C0DE000000000000000050 /* Pact */,
 				A1C0DE000000000000000051 /* PactTests */,
+				A1C0DE000000000000000052 /* PactUITests */,
 				A1C0DE000000000000000071 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -77,6 +98,7 @@
 			children = (
 				A1C0DE000000000000000040 /* Pact.app */,
 				A1C0DE000000000000000041 /* PactTests.xctest */,
+				A1C0DE000000000000000042 /* PactUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -131,6 +153,27 @@
 			productReference = A1C0DE000000000000000041 /* PactTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		A1C0DE000000000000000082 /* PactUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1C0DE0000000000000000E3 /* Build configuration list for PBXNativeTarget "PactUITests" */;
+			buildPhases = (
+				A1C0DE0000000000000000C2 /* Sources */,
+				A1C0DE000000000000000062 /* Frameworks */,
+				A1C0DE0000000000000000B2 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A1C0DE000000000000000093 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A1C0DE000000000000000052 /* PactUITests */,
+			);
+			name = PactUITests;
+			productName = PactUITests;
+			productReference = A1C0DE000000000000000042 /* PactUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -145,6 +188,10 @@
 						CreatedOnToolsVersion = 27.2;
 					};
 					A1C0DE000000000000000081 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = A1C0DE000000000000000080;
+					};
+					A1C0DE000000000000000082 = {
 						CreatedOnToolsVersion = 27.2;
 						TestTargetID = A1C0DE000000000000000080;
 					};
@@ -172,6 +219,7 @@
 			targets = (
 				A1C0DE000000000000000080 /* Pact */,
 				A1C0DE000000000000000081 /* PactTests */,
+				A1C0DE000000000000000082 /* PactUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -185,6 +233,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		A1C0DE0000000000000000B1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1C0DE0000000000000000B2 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -208,6 +263,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A1C0DE0000000000000000C2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -215,6 +277,11 @@
 			isa = PBXTargetDependency;
 			target = A1C0DE000000000000000080 /* Pact */;
 			targetProxy = A1C0DE000000000000000090 /* PBXContainerItemProxy */;
+		};
+		A1C0DE000000000000000093 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A1C0DE000000000000000080 /* Pact */;
+			targetProxy = A1C0DE000000000000000092 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -359,6 +426,34 @@
 			};
 			name = Release;
 		};
+		A1C0DE0000000000000000D6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = JDL276HP8G;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.po4yka.pact.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = Pact;
+			};
+			name = Debug;
+		};
+		A1C0DE0000000000000000D7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = JDL276HP8G;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.po4yka.pact.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = Pact;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -385,6 +480,15 @@
 			buildConfigurations = (
 				A1C0DE0000000000000000D4 /* Debug */,
 				A1C0DE0000000000000000D5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1C0DE0000000000000000E3 /* Build configuration list for PBXNativeTarget "PactUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1C0DE0000000000000000D6 /* Debug */,
+				A1C0DE0000000000000000D7 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

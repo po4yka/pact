@@ -327,8 +327,11 @@ Pact uses no DI library. The composition root in the application target creates 
 | swift-snapshot-testing (Point-Free) | 1.19.7 |
 
 - Unit tests use Swift Testing. The cross-platform vectors use parameterized tests.
-- UI tests use XCUITest. Accessibility tests use `XCUIVoiceOverService`.
-- Snapshot tests use swift-snapshot-testing in the test targets only. The snapshots cover the light and dark appearances, the Dynamic Type sizes, and the iPhone and iPad layouts.
+- UI tests use XCUITest. Accessibility tests use `XCUIVoiceOverService` (iOS 27) and the accessibility audit of XCUITest (`performAccessibilityAudit()`).
+- CI runs the audit, but not the VoiceOver test. On the GitHub runner image `xcode-27`, VoiceOver starts in the simulator, but it refuses each navigation command (observed on 1 December 2026). The test plan `Pact.xctestplan` skips the VoiceOver test, and `apps/ios/voiceover.sh` runs it on a Mac with the test plan `PactVoiceOver.xctestplan`.
+- A UI test launches the application with a fake of the Rust API. The launch argument `-PactUITestFakeCore` selects it in the composition root. Only a debug build compiles the fake, so a release build ignores the argument ([AGENTS.md](../AGENTS.md#invariants), invariant 10).
+- Snapshot tests use swift-snapshot-testing in the test targets only, with an `exact:` version. SwiftPM also resolves swift-custom-dump, swift-issue-reporting (a dependency of swift-custom-dump), and swift-syntax, and `apps/ios/Packages/PactAbout/Package.resolved` pins them. The product `SnapshotTesting` has no dependency, so the build does not compile these packages. The snapshots cover the light and dark appearances, the default text size and the accessibility text size AX2, and the iPhone layout. The change that adds iPad support also adds the iPad snapshots ([§4.5](#45-navigation)).
+- A snapshot is correct only on one simulator: the iPhone 18 Pro Max with the iOS runtime of CI. `apps/ios/README.md` tells how to record the snapshots again.
 - Previews use `#Preview`, with `#Preview(arguments:)` for variants.
 - Secure Enclave, Face ID, Data Protection, and backup behavior need real devices ([ARCHITECTURE.md §17.4](ARCHITECTURE.md#174-device-tests)).
 - The Keychain tests run in `PactTests`, inside the application: a test bundle without a host application gets `errSecMissingEntitlement`. The tests that open an item with `userPresence` run only with `PACT_KEYCHAIN_PROMPT_TESTS=1`. The simulator returns the data without a prompt, so only a device proves the prompt.

@@ -8,7 +8,7 @@ import SwiftUI
 /// §4.1): each window is a scene of the `WindowGroup`.
 @main
 struct PactApp: App {
-    private let composition = AppComposition.live
+    private let composition = AppComposition.forLaunch()
 
     var body: some Scene {
         WindowGroup {

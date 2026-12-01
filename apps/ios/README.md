@@ -12,6 +12,7 @@ Run `tools/packaging/build-xcframework.sh` before the first build. The package `
 | --- | --- |
 | `Pact` (application target) | `PactApp`, the composition root, and the top-level navigation. `Pact/` is a synchronized folder |
 | `PactTests` | Tests that run inside the application, also the Keychain tests. `PACT_KEYCHAIN_PROMPT_TESTS=1` (as `TEST_RUNNER_PACT_KEYCHAIN_PROMPT_TESTS=1` for `xcodebuild`) also runs the tests that open an item |
+| `PactUITests` | XCUITest tests of the navigation and of accessibility. They launch the application with the fake core of the UI tests |
 | `Packages/PactCoreFFI` | The binary target `PactCoreRust` (the XCFramework), the target `PactCoreBindings` (the generated UniFFI Swift file), and the product `PactCoreFFI` (the hand-written `Sendable` wrapper) |
 | `Packages/PactPlatform` | The native adapters: `KeychainSecureStorage`. Its Keychain tests are in `PactTests`, because the Keychain needs a host application |
 | `Packages/PactDesign` | The fixed status colors and the privacy cover, which hides the content when the scene is not active or when the screen is captured |
@@ -23,6 +24,22 @@ The project uses no project generator. `Pact.xcodeproj` is a plain Xcode project
 
 - Swift 6 language mode with complete strict concurrency checking, and approachable concurrency in each target.
 - The default actor isolation is `MainActor` in the application target, `PactDesign`, and `PactAbout`. It is `nonisolated` in `PactCoreFFI` and `PactPlatform`.
+
+## Tests
+
+`apps/ios/test.sh` runs each test. `docs/PLATFORM-STACK.md` §4.9 selects the tools.
+
+- **UI tests.** `PactUITests` launches the application with the launch argument `-PactUITestFakeCore`. The composition root (`Pact/AppComposition.swift`) then uses `UITestFakeCore`, which returns one fixed description. Only a debug build compiles the fake core, so a release build ignores the argument (`AGENTS.md`, invariant 10). The tests check the navigation from About to a profile and back, the accessibility audit of Xcode (`performAccessibilityAudit()`), and the text that VoiceOver reads (`XCUIVoiceOverService`). CI does not run the VoiceOver test: on the GitHub runner, VoiceOver refuses each navigation command. `Pact.xctestplan` skips it, and `apps/ios/voiceover.sh` runs it with `PactVoiceOver.xctestplan`. Run the script on a Mac after a change of the UI. The audit accepts two kinds of issues, "Contrast nearly passed" and one Dynamic Type issue of the footer of the profile list. `AboutFlowUITests.isAcceptedAuditIssue` gives the reasons. Each other issue fails the test.
+- **Snapshot tests.** `Packages/PactAbout/Tests/PactAboutTests/ScreenSnapshotTests.swift` compares the About and Profile screens with the images in `__Snapshots__/ScreenSnapshotTests/`: the light and dark appearances and the accessibility text size AX2, on the iPhone 18 Pro Max screen. The images are correct only on the simulator of CI: the iPhone 18 Pro Max with iOS 27.2. `test.sh` names no iOS version, so set the simulator before a local run: `PACT_IOS_DESTINATION='platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.2' apps/ios/test.sh`. The images have the height of the screen, so at the text size AX2 they do not show the end of the About screen. The package `swift-snapshot-testing` is in the test target only.
+- **Record the snapshots again** after an intended change of the UI. Run the tests of the package with the record mode `all`, which writes each image again. The tests that record an image fail; run them again without the record mode, and review each new image before you commit it:
+
+  ```bash
+  cd apps/ios/Packages/PactAbout
+  TEST_RUNNER_SNAPSHOT_TESTING_RECORD=all xcodebuild test -scheme PactAbout \
+      -destination 'platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.2'
+  ```
+
+  `xcodebuild` gives a variable with the prefix `TEST_RUNNER_` to the test process without the prefix.
 
 ## Rules
 
