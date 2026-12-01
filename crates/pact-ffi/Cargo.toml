@@ -16,6 +16,7 @@ publish.workspace = true
 crate-type = ["lib", "staticlib", "cdylib"]
 
 [dependencies]
+pact-crypto.workspace = true
 pact-types.workspace = true
 uniffi.workspace = true
 

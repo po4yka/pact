@@ -42,6 +42,17 @@ fn the_authorization_provider_does_not_authorize() {
 }
 
 #[test]
+fn the_secure_storage_rejects_each_call() {
+    let storage: &dyn PlatformSecureStorage = &Unsupported;
+    let secret = SecretBytes::from_vec(vec![1; 32]).unwrap();
+    let item = SecretItem::VaultDek;
+    let policy = AccessPolicy::UserPresence;
+    assert_eq!(storage.protect(item, policy, &secret), Err(UNSUPPORTED));
+    assert_eq!(storage.open(item, policy).err(), Some(UNSUPPORTED));
+    assert_eq!(storage.delete(item), Err(UNSUPPORTED));
+}
+
+#[test]
 fn the_lifecycle_provider_reports_no_event() {
     let provider: &dyn LifecycleProvider = &Unsupported;
     assert_eq!(provider.next_event(), Err(UNSUPPORTED));

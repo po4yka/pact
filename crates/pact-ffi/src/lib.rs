@@ -4,8 +4,10 @@
 //! §15).
 //!
 //! `UniFFI` generates the Swift and Kotlin bindings from this crate. The
-//! exported surface has one call at this time, [`core_info`]. The two
-//! applications use it to prove the path from the UI to the Rust core.
+//! exported surface has two calls at this time. The two applications use
+//! [`core_info`] to prove the path from the UI to the Rust core.
+//! [`probe_secure_storage`] checks a native [`SecureStorageProvider`], the
+//! first native provider that crosses the FFI.
 //!
 //! Rules of the boundary (`docs/ARCHITECTURE.md` §15.6):
 //!
@@ -24,8 +26,12 @@
 mod boundary;
 mod error;
 mod info;
+mod storage;
 
 pub use error::PactError;
 pub use info::{CoreInfo, ProfileDescriptor, ProfilePurpose, ProfileStatus, core_info};
+pub use storage::{
+    AccessPolicy, ProtectionLevel, SecretItem, SecureStorageProvider, probe_secure_storage,
+};
 
 uniffi::setup_scaffolding!();

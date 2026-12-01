@@ -4,7 +4,9 @@
 //! §4.4).
 //!
 //! This crate has the native provider interfaces of `docs/ARCHITECTURE.md`
-//! §15.2 and the fail-closed provider [`provider::Unsupported`].
+//! §15.2, the fail-closed provider [`provider::Unsupported`], the secret
+//! buffer type [`secret::SecretBytes`], and the checked operations of the
+//! platform secure storage in [`secure_storage`].
 //!
 //! The crate has no cryptographic operation yet. It will own the
 //! compositions of `docs/CRYPTOGRAPHY.md` (`Pact-Sign-1`, `Pact-Seal-1`),
@@ -14,3 +16,5 @@
 #![forbid(unsafe_code)]
 
 pub mod provider;
+pub mod secret;
+pub mod secure_storage;

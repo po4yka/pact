@@ -20,13 +20,15 @@ import PackageDescription
 let baseSettings: [SwiftSetting] = [
     .treatAllWarnings(as: .error),
     .strictMemorySafety(),
-    .enableUpcomingFeature("ExistentialAny"),
     .enableUpcomingFeature("MemberImportVisibility"),
     .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
     .enableUpcomingFeature("InferIsolatedConformances"),
 ]
 let strictSettings: [SwiftSetting] =
-    baseSettings + [.enableUpcomingFeature("InternalImportsByDefault")]
+    baseSettings + [
+        .enableUpcomingFeature("ExistentialAny"),
+        .enableUpcomingFeature("InternalImportsByDefault"),
+    ]
 
 // The generated target has two exceptions (docs/STATIC-ANALYSIS.md §5.2):
 // - The generated file uses unsafe pointers without the `unsafe` marker, so
@@ -35,6 +37,9 @@ let strictSettings: [SwiftSetting] =
 // - The generated file exposes the types of its C module in public API, so it
 //   does not compile with `InternalImportsByDefault`. The feature stays off in
 //   this target only.
+// - The generated file names the protocol of a foreign trait
+//   (`SecureStorageProvider`) without `any`, so it does not compile with
+//   `ExistentialAny`. The feature stays off in this target only.
 let generatedSettings: [SwiftSetting] =
     baseSettings + [.treatWarning("StrictMemorySafety", as: .warning)]
 

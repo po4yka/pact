@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!--
+        The platform BiometricPrompt of the secure storage needs this install-time
+        permission, also when the user answers with the device credential
+        (docs/ARCHITECTURE.md §14.3).
+    -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+</manifest>

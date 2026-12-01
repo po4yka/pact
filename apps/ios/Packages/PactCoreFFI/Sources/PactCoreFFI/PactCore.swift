@@ -9,6 +9,17 @@ public protocol PactCore: Sendable {
     /// Returns the version of the core and the cryptographic profiles that it
     /// knows.
     func coreInfo() async throws(PactCoreError) -> CoreInfo
+
+    /// Checks that `storage` works with `policy`, and returns the protection
+    /// level that it reports (docs/CRYPTOGRAPHY.md §4.2).
+    ///
+    /// The Rust core keeps a fixed value that is not secret under
+    /// ``SecretItem/storageProbe``, opens it, compares it, and deletes it.
+    /// With ``AccessPolicy/userPresence``, the probe can show a system prompt.
+    func probeSecureStorage(
+        _ storage: any SecureStorage,
+        policy: AccessPolicy
+    ) async throws(PactCoreError) -> ProtectionLevel
 }
 
 /// The fail-closed core.
@@ -22,6 +33,14 @@ public struct UnavailablePactCore: PactCore {
 
     /// Throws ``PactCoreError/unsupportedCapability``.
     public func coreInfo() async throws(PactCoreError) -> CoreInfo {
+        throw .unsupportedCapability
+    }
+
+    /// Throws ``PactCoreError/unsupportedCapability``.
+    public func probeSecureStorage(
+        _ storage: any SecureStorage,
+        policy: AccessPolicy
+    ) async throws(PactCoreError) -> ProtectionLevel {
         throw .unsupportedCapability
     }
 }

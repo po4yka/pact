@@ -2,8 +2,9 @@
 
 //! The native provider interfaces (`docs/ARCHITECTURE.md` §15.2).
 //!
-//! Swift and Kotlin implement these interfaces with platform APIs. The
-//! interfaces do not cross the FFI yet: `pact-ffi` does not export them.
+//! Swift and Kotlin implement these interfaces with platform APIs. Only
+//! [`PlatformSecureStorage`] crosses the FFI at this time: `pact-ffi` exports
+//! it as the foreign trait `SecureStorageProvider`.
 //!
 //! The methods are candidates. The provider design depends on open decisions
 //! (`docs/ARCHITECTURE.md` §19: "Portable backend", "Hardware X-Wing",
@@ -23,6 +24,9 @@ use pact_types::{
     Challenge, ErrorCategory, KeyHandle, KeyPurpose, MonotonicTime, OperationToken,
     RoutingReference, UtcTime,
 };
+
+use crate::secret::SecretBytes;
+use crate::secure_storage::{AccessPolicy, ProtectionLevel, SecretItem};
 
 /// The result of a provider call.
 pub type ProviderResult<T> = Result<T, ErrorCategory>;
@@ -78,14 +82,58 @@ pub trait UserAuthorizationProvider: Send + Sync {
     fn authorize(&self, operation: &KeyOperation) -> ProviderResult<()>;
 }
 
-/// Access to the selected system protection of secrets: Keychain or Keystore.
+/// Access to the selected system protection of secrets: Keychain or Keystore
+/// (`docs/ARCHITECTURE.md` §13.3, §14.3).
 ///
-/// The interface has no method yet. Each method moves a secret, and the
-/// secret buffer type of the core does not exist: it needs an approved
-/// zeroization dependency (`AGENTS.md`, invariant 10).
-// TODO(npochaev): add the protect and open operations together with the
-// secret buffer type.
-pub trait PlatformSecureStorage: Send + Sync {}
+/// The core calls this interface only through the checked operations of
+/// [`crate::secure_storage`]. A call can show a system prompt and can block
+/// the calling thread until the user answers, so the core holds no lock
+/// during a call (`docs/ARCHITECTURE.md` §15.4).
+pub trait PlatformSecureStorage: Send + Sync {
+    /// Keeps `secret` as `item`, with the access `policy`.
+    ///
+    /// The provider does not replace an item that exists: the caller deletes
+    /// it first. The provider stores the policy with the item.
+    ///
+    /// # Errors
+    ///
+    /// - [`ErrorCategory::UnsupportedCapability`]: the device does not
+    ///   support `policy`, for example because no device passcode is set.
+    /// - [`ErrorCategory::Cancelled`]: the user did not complete a system
+    ///   prompt.
+    /// - [`ErrorCategory::Locked`]: the device is locked.
+    /// - [`ErrorCategory::StorageFailure`]: the item exists, or the platform
+    ///   failed.
+    ///
+    /// No new item exists after an error. An item that existed before stays.
+    fn protect(
+        &self,
+        item: SecretItem,
+        policy: AccessPolicy,
+        secret: &SecretBytes,
+    ) -> ProviderResult<ProtectionLevel>;
+
+    /// Opens `item` with the access `policy`.
+    ///
+    /// Returns `None` if the item does not exist. The core then sees a loss
+    /// of state and does not create a new item silently
+    /// (`docs/ARCHITECTURE.md` §10.2).
+    ///
+    /// # Errors
+    ///
+    /// The categories of [`Self::protect`]. A stored policy that is not
+    /// `policy`, or an item that the platform invalidated, is
+    /// [`ErrorCategory::StorageFailure`].
+    fn open(&self, item: SecretItem, policy: AccessPolicy) -> ProviderResult<Option<SecretBytes>>;
+
+    /// Deletes `item`. A delete of an item that does not exist succeeds.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`ErrorCategory::StorageFailure`] if the platform failed. The
+    /// item can then still exist.
+    fn delete(&self, item: SecretItem) -> ProviderResult<()>;
+}
 
 /// A change of the availability of protected data.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -200,7 +248,28 @@ impl UserAuthorizationProvider for Unsupported {
     }
 }
 
-impl PlatformSecureStorage for Unsupported {}
+impl PlatformSecureStorage for Unsupported {
+    fn protect(
+        &self,
+        _item: SecretItem,
+        _policy: AccessPolicy,
+        _secret: &SecretBytes,
+    ) -> ProviderResult<ProtectionLevel> {
+        Err(ErrorCategory::UnsupportedCapability)
+    }
+
+    fn open(
+        &self,
+        _item: SecretItem,
+        _policy: AccessPolicy,
+    ) -> ProviderResult<Option<SecretBytes>> {
+        Err(ErrorCategory::UnsupportedCapability)
+    }
+
+    fn delete(&self, _item: SecretItem) -> ProviderResult<()> {
+        Err(ErrorCategory::UnsupportedCapability)
+    }
+}
 
 impl LifecycleProvider for Unsupported {
     fn next_event(&self) -> ProviderResult<Option<LifecycleEvent>> {

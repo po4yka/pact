@@ -1,0 +1,68 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.core.ffi
+
+/** A secret that the platform secure storage keeps. The adapter maps each item to a fixed name. */
+public enum class SecretItem {
+    /** The vault DEK. */
+    VAULT_DEK,
+    /** The item of the storage probe. It holds a fixed value that is not secret. */
+    STORAGE_PROBE,
+}
+
+/**
+ * The access policy of an item (docs/ARCHITECTURE.md §14.3).
+ *
+ * Each policy also binds the item to this device, needs a secure lock screen, and needs an unlocked
+ * device.
+ */
+public enum class AccessPolicy {
+    /** Each use needs a strong biometric or the device credential. */
+    USER_PRESENCE,
+    /**
+     * Each use needs a strong biometric of the current enrolled set. The adapters reject it as an
+     * unsupported capability.
+     */
+    CURRENT_BIOMETRY,
+}
+
+/**
+ * Where the platform keeps the protection of an item, as the adapter reports it. It is not verified
+ * hardware attestation.
+ */
+public enum class ProtectionLevel {
+    /** An Android Keystore key in a StrongBox secure element. */
+    STRONG_BOX,
+    /** An Android Keystore key in the trusted execution environment. */
+    TRUSTED_ENVIRONMENT,
+    /** An item of the iOS data protection Keychain. */
+    KEYCHAIN,
+    /** A key that only software protects. The core rejects it. */
+    SOFTWARE,
+}
+
+/**
+ * The native secure storage that the Rust core calls (docs/ARCHITECTURE.md §15.2,
+ * `PlatformSecureStorage`).
+ *
+ * The core calls each method synchronously from a background thread. A method can show a system
+ * prompt and block that thread until the user answers. Each failure throws [PactCoreException]: an
+ * adapter does not fall back to weaker protection (AGENTS.md, invariant 3). An adapter does not log
+ * the secret.
+ */
+public interface SecureStorage {
+    /**
+     * Keeps [secret] as [item] with [policy], and returns the protection level. An item that exists
+     * is not replaced: the call throws [PactErrorCategory.STORAGE_FAILURE].
+     */
+    public fun protect(item: SecretItem, policy: AccessPolicy, secret: ByteArray): ProtectionLevel
+
+    /**
+     * Opens [item] with [policy]. Returns `null` if the item does not exist. A stored policy that
+     * is not [policy] throws [PactErrorCategory.STORAGE_FAILURE].
+     */
+    public fun open(item: SecretItem, policy: AccessPolicy): ByteArray?
+
+    /** Deletes [item]. The delete of a missing item succeeds. */
+    public fun delete(item: SecretItem)
+}

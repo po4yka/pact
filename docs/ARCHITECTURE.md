@@ -1149,6 +1149,8 @@ The mode is selected explicitly and has an effect on recovery. Pact uses `userPr
 
 The application binds access to the cryptographic operation. A separate face check call that returned a boolean does not replace the key ACL.
 
+The vault DEK is a generic password item of the data protection Keychain with `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly` and `userPresence`, and it is not synchronizable ([§15.2](#152-native-interfaces)).
+
 For two auth-per-use keys, Pact accepts two system prompts in a row when the platform needs them. Each key keeps its own per-use ACL. Pact cannot promise one biometric prompt for two independent signatures. The Stage B spike measures the real number of prompts and the UX ([§18.2](#182-stage-b-one-vertical-scenario)). A reuse of an LAContext or of an authorization window MUST NOT weaken the per-use ACL of a key.
 
 ### 13.4. Data Protection
@@ -1244,7 +1246,7 @@ The approval key uses suitable restrictions:
 - an explicitly selected behavior on lock removal;
 - `setInvalidatedByBiometricEnrollment(false)`, so that a biometric change does not destroy the keys. A device test confirms this behavior.
 
-The approval keys and the management keys both use these restrictions. Each use needs the presence of the user.
+The approval keys and the management keys both use these restrictions. Each use needs the presence of the user. The AES-256-GCM key that wraps the vault DEK uses them too, in StrongBox when the device has it, otherwise in the TEE. The wrapped DEK is a file in `noBackupFilesDir` ([§14.8](#148-backup-and-transfer-to-ios), [§15.2](#152-native-interfaces)). The file format and its AEAD associated data, which binds the item and the policy, are local to the adapter: no other device reads them, so they are not a protocol format.
 
 The result of the system check is not stored as a general `isAuthenticated = true` that permits signing of arbitrary future data. [Biometric auth][s-android-biometric], [KeyGenParameterSpec.Builder][s-android-keygen-builder].
 
@@ -1395,6 +1397,16 @@ A native callback receives the operation ID, the session generation, the require
 
 For a signature, the provider also receives the exact immutable `ToBeSigned` bytes or a handle to the related buffer. The hash in the token binds the callback to the operation. It **does not replace** the message to sign.
 
+`PlatformSecureStorage` has three operations on a closed set of items (the vault DEK and a probe item). It is the first interface that crosses the FFI, as the foreign trait `SecureStorageProvider`:
+
+- `protect(item, policy, secret)` keeps the secret with the access policy and returns the protection level that the platform reports. It does not replace an item that exists.
+- `open(item, policy)` returns the secret, or "missing" when no item exists, so a loss of state is visible to Rust ([§10.2](#102-vault-design)). A stored policy that is not the requested policy is a rejection. The adapter checks it before any prompt.
+- `delete(item)` removes the item and, on Android, its key.
+
+A call can wait on the system prompt. On Android, a prompt that gets no answer in 120 seconds is a cancellation, and the adapter serializes the calls for one item. On iOS, the Keychain call waits for the answer of the user. UniFFI has no cancellation of such a call ([§15.3](#153-uniffi)).
+
+The policy of the vault DEK is user presence at each use ([§13.3](#133-keychain-and-biometrics), [§14.3](#143-authorization-of-each-operation)). Rust rejects each other policy as an unsupported capability before it calls the adapter, and the adapters reject them too. Rust rejects software-only protection and applies the limit of [CRYPTOGRAPHY.md §5.3](CRYPTOGRAPHY.md#53-limits-of-the-first-version) to an opened secret. The exported call `probe_secure_storage` checks an adapter with a fixed value that is not secret; no exported call gives a secret to the UI. A secret crosses the FFI as a byte buffer: UniFFI and the native runtime make copies that the core does not clear ([§15.7](#157-memory)).
+
 ### 15.3. UniFFI
 
 UniFFI is a reasonable candidate to generate Swift/Kotlin bindings and to map Rust async to native async/suspend APIs. But it does not give automatic cancellation: the library needs a separate mechanism. [UniFFI futures][s-uniffi].
@@ -1464,6 +1476,8 @@ The default panic hook of the standard library writes the panic message to the s
 Secrets are not stored in ordinary `String` values that can be logged or in public `Debug` representations. Dedicated types and bounded byte buffers are preferred.
 
 Pact minimizes cloning, moves through the FFI, serialization of secrets, and uncontrolled growth of `Vec`. At the end of the session, the buffers are cleared explicitly.
+
+The secret buffer type of the core is `SecretBytes` in `pact-crypto`, over `zeroize` 1.9.2 ([CRYPTOGRAPHY.md §14.5](CRYPTOGRAPHY.md#145-evaluated-dependencies)). It has no `Debug`, `Display`, `Clone`, comparison, or serialization, it does not reallocate its buffer, and it is cleared explicitly with `zeroize()` and again on drop.
 
 These are risk reduction measures. The compiler, the native bindings, and the OS can create additional copies. The project does not claim a proven full absence of secrets in RAM. [Limits of zeroize][s-zeroize].
 
@@ -1720,7 +1734,7 @@ The quorum of family actions, guardian recovery, sessions with FS/PCS, remote SA
 
 ## 19. Decisions to finalize before production
 
-The project owner decided the questions below on 1 December 2026. The section that a row names states the rule, except the rows "Zeroization" and "Panic hook", which only this register records until their implementation updates the specification. This register records the decision in short form and the work that stays open. A row whose decision needs a device test says so.
+The project owner decided the questions below on 1 December 2026. The section that a row names states the rule, except the row "Panic hook", which only this register records until its implementation updates the specification. This register records the decision in short form and the work that stays open. A row whose decision needs a device test says so.
 
 | Question | Decision (2026-12-01) | What stays open |
 | --- | --- | --- |
@@ -1752,7 +1766,7 @@ The project owner decided the questions below on 1 December 2026. The section th
 | Voice code mode | Not in the first version; a feature for version 2 ([CRYPTOGRAPHY.md §13](CRYPTOGRAPHY.md#13-research-voice-code-mode)) | Its separate specification and analysis |
 | CBOR codec | An own strict encoder and decoder in `pact-codec` for the subset that Pact uses; no third-party CBOR crate ([CRYPTOGRAPHY.md §5.1](CRYPTOGRAPHY.md#51-deterministic-serialization)) | The implementation, its fuzz targets, and its property tests |
 | External review | The cryptographic analysis of the frozen profile after Stage A; the implementation audit before Stage D ([§17.7](#177-external-review)) | The selection of the reviewers |
-| Zeroization | The `zeroize` crate, exactly version 1.9.2; the core has its own secret buffer type | The implementation of the secret buffer type |
+| Zeroization | The `zeroize` crate, exactly version 1.9.2; the core has its own secret buffer type `SecretBytes` ([§15.7](#157-memory)) | The clearing of the session secrets at the vault lock ([§10.3](#103-vault-lock)) |
 | Panic hook | In release builds, one fixed line with the panic location, with no message and no backtrace; debug builds keep the default hook ([§15.6](#156-errors-and-panic-boundaries)) | The implementation of the hook |
 
 A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage-a-freeze-the-protocol)). Until then, the constructions that the specification calls candidates stay candidates. This register separates the invariants that are already described from the work that still needs real API tests, independent analysis, or a later specification.
