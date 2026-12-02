@@ -1,0 +1,94 @@
+// SPDX-License-Identifier: MPL-2.0
+
+public import SwiftUI
+
+/// One row with a symbol, a short label, and an optional detail line, on the
+/// container color of its status role (docs/DESIGN.md §3.1, §9.4).
+///
+/// The view draws an opaque background. Candidate rule (docs/DESIGN.md
+/// §9.1, §9.2, §10.2): put it only in the content layer, never on Liquid
+/// Glass, in a bar, or in a toolbar. The contrast of the status colors is
+/// tested only on their own containers (docs/DESIGN.md §2.1).
+///
+/// VoiceOver reads the label and the detail line as one element. The symbol
+/// is hidden from VoiceOver, because the label states the status.
+public struct StatusView: View {
+    private let content: StatusContent
+
+    @Environment(\.colorScheme) private var colorScheme
+
+    /// The width of the symbol column, so that the text of the rows of a
+    /// list starts at the same position. It grows with Dynamic Type.
+    @ScaledMetric(relativeTo: .body) private var symbolWidth = 28
+
+    /// Creates a status view that shows `content`.
+    public init(_ content: StatusContent) {
+        self.content = content
+    }
+
+    /// The symbol, the label, and the detail line on the container color.
+    public var body: some View {
+        let tone = content.role.tone(for: colorScheme)
+        Label {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(content.label)
+                    .font(.body.weight(.semibold))
+                if let detail = content.detail {
+                    Text(detail)
+                        .font(.subheadline)
+                }
+            }
+        } icon: {
+            // Each layer of the symbol uses the content color, the color
+            // whose contrast is tested (docs/DESIGN.md §2.1, §9.2).
+            Image(systemName: content.symbolName)
+                .symbolRenderingMode(.monochrome)
+                .frame(width: symbolWidth)
+                .accessibilityHidden(true)
+        }
+        .labelStyle(StatusLabelStyle())
+        .foregroundStyle(tone.content.color)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
+        .background(tone.container.color, in: .rect(cornerRadius: 12))
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// The symbol next to the text column. At a large text size, a long label
+/// wraps inside the text column, not below the symbol.
+private struct StatusLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            configuration.icon
+            configuration.title
+        }
+    }
+}
+
+#if DEBUG
+    #Preview("Candidate trust states") {
+        List {
+            ForEach(CandidateTrustState.allCases, id: \.self) { state in
+                StatusView(state.content)
+            }
+        }
+    }
+
+    #Preview("Long label and detail") {
+        List {
+            StatusView(
+                StatusContent(
+                    role: .attention,
+                    symbolName: "clock.arrow.circlepath",
+                    label: "Data may be out of date",
+                    detail: """
+                        The response arrived 3 hours after your request. Its freshness depends on \
+                        the clock of this device.
+                        """
+                )
+            )
+        }
+    }
+#endif

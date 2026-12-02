@@ -2,14 +2,14 @@
 
 # Pact: Interface Design
 
-- **Document version:** 0.1
-- **Date:** 2 December 2026
-- **Status:** draft. The values and the components in this document are candidates. At this time the two applications use only the status colors, and the iOS application uses the privacy cover
+- **Document version:** 0.2
+- **Date:** 3 December 2026
+- **Status:** draft. The values and the components in this document are candidates, except the decisions of the owner in [§10.3](#103-decisions-of-the-owner). At this time the two applications use only the status colors, and the iOS application uses the privacy cover. The Android theme still uses dynamic color ([§10.1](#101-open-items))
 - **Platforms:** iOS 27+ and Android 17 / API 37+
 
 This document defines how the Pact applications look, behave, and speak to the user. [ARCHITECTURE.md](ARCHITECTURE.md) defines what the interface shows ([§15.5](ARCHITECTURE.md#155-ui-model), [§16.5](ARCHITECTURE.md#165-clear-results), [§16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)). [PLATFORM-STACK.md](PLATFORM-STACK.md) selects the frameworks and the design systems ([§3.4](PLATFORM-STACK.md#34-ui-and-design), [§4.4](PLATFORM-STACK.md#44-ui-and-design)). When this document and those two documents disagree, those documents lead, and this document gets a correction.
 
-The words **MUST**, **MUST NOT**, and **SHOULD** state requirements for the applications. A rule that this document adds, and that ARCHITECTURE.md or PLATFORM-STACK.md does not state, is a candidate until the project owner approves it. [§10.2](#102-candidate-rules) lists these rules. The [review of minimalist applications](research/2026-12-02-minimalist-app-design-review.md) gives the research behind the principles.
+The words **MUST**, **MUST NOT**, and **SHOULD** state requirements for the applications. A rule that this document adds, and that ARCHITECTURE.md or PLATFORM-STACK.md does not state, is a candidate until the project owner approves it. [§10.2](#102-candidate-rules) lists these rules. [§10.3](#103-decisions-of-the-owner) lists the rules that the owner approved. The [review of minimalist applications](research/2026-12-02-minimalist-app-design-review.md) gives the research behind the principles.
 
 ## Contents
 
@@ -30,7 +30,7 @@ The words **MUST**, **MUST NOT**, and **SHOULD** state requirements for the appl
 1. **A decision tool, not a feed.** A user opens Pact for one task: to verify a contact, to ask, or to answer. Pact does not try to bring the user back. It has no feed, no score, and no reminder to open the application.
 2. **One screen, one task.** Each screen has one purpose and at most one primary action. The review screen has only the permitted decisions of the request ([ARCHITECTURE.md §15.5](ARCHITECTURE.md#155-ui-model)).
 3. **Facts stay separate.** A result is a list of separate facts: who answered, what was confirmed, how fresh the answer is, and how current the key data is ([ARCHITECTURE.md §16.5](ARCHITECTURE.md#165-clear-results)). The interface SHOULD NOT reduce them to one mark.
-4. **Friction only at a decision.** The system authorization prompt is the friction of an approval. Pact adds no confirmation step that carries no decision ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)).
+4. **Friction only at a decision.** An approval has one confirmation step that repeats the terms, then the system authorization prompt. A decline has only the system authorization prompt. Pact adds no other confirmation step ([§5.2](#52-review), [ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)).
 5. **Calm.** The interface has no urgency, no celebration, and no decoration on a critical screen. Color marks status. It does not decorate.
 6. **Native.** Each application uses the standard components of its platform: the HIG and Liquid Glass on iOS, Material 3 on Android. Pact has no custom design system that hides the platform. A user knows the standard controls, and the system controls get the accessibility functions of the platform.
 7. **Nothing outside the protected window.** Notifications, widgets, shortcuts, and the app switcher show no request details ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background), [§16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)).
@@ -41,12 +41,12 @@ The words **MUST**, **MUST NOT**, and **SHOULD** state requirements for the appl
 
 | Use | iOS | Android |
 | --- | --- | --- |
-| Background, surfaces, text | Semantic system colors | The dynamic color scheme of `MaterialTheme` ([PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design)) |
-| Interactive controls | The system accent color | The primary color role of the scheme |
+| Background, surfaces, text | Semantic system colors | A fixed neutral color scheme of `MaterialTheme`, without dynamic color ([PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design)) |
+| Interactive controls | The system accent color | The neutral primary color role of the scheme |
 | Trust status | Fixed status colors in `PactDesign` | Fixed status colors in `:core:designsystem` |
 
 - Status colors MUST appear only in a status view ([§3](#3-status-presentation)). A button, an illustration, or a heading MUST NOT use a status color.
-- A screen SHOULD NOT use green for an element that is not a verified fact. Green is the strongest promise in the interface. On Android, dynamic color can give the base scheme a green tone ([§10.1](#101-open-items)).
+- A screen SHOULD NOT use green for an element that is not a verified fact. Green is the strongest promise in the interface. For this reason the Android scheme is fixed and neutral: wallpaper colors cannot give it a green or a red tone. Pact has no accent color of its own (decision of the owner, 3 December 2026).
 - Each screen works in the light and the dark appearance. The snapshot and screenshot tests cover both.
 
 The current status colors (sRGB) are candidates:
@@ -155,11 +155,18 @@ The review screen shows a `PreparedApproval` ([ARCHITECTURE.md §15.5](ARCHITECT
 Rules of the decision bar:
 
 - Each button states the consequence of its decision for the intent type ([ARCHITECTURE.md §7.1](ARCHITECTURE.md#71-roles-and-semantics)). For a `claim_confirmation`, a label such as "Confirm that I asked for 500.00 GEL" is correct. "Approve transfer" is not, because a confirmation of a payment request is not a payment. "OK" and "Yes" are not permitted labels.
-- A press passes only the operation ID and the selected permitted decision ([ARCHITECTURE.md §15.5](ARCHITECTURE.md#155-ui-model)). The system authorization prompt follows.
+- The final press passes only the operation ID and the selected permitted decision ([ARCHITECTURE.md §15.5](ARCHITECTURE.md#155-ui-model)). For an approval, the final press is the approve action of the confirmation step. The confirmation step shows the same immutable `PreparedApproval` model as the review screen, and it does not parse the request a second time.
 - A timer never selects a decision ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)).
-- Candidate: the buttons have the same size and the same visual weight. No button has the initial focus, and the Return key does not select a decision. When decline is a permitted decision, its button is always enabled.
+- The approve button has the prominent style. The other decisions have the standard style and the same size. The owner decided this on 3 December 2026.
+- Candidate: no button has the initial focus, and the Return key does not select a decision. When decline is a permitted decision, its button is always enabled.
 
-[PLATFORM-STACK.md §4.4](PLATFORM-STACK.md#44-ui-and-design) requires a confirmation dialog for an irreversible action. [ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention) permits no confirmation step that carries no decision. If the system authorization prompt is the confirmation of a review decision, the review screen needs no dialog of its own. This is an open item ([§10.1](#101-open-items)).
+Confirmation of a decision (decision of the owner, 3 December 2026):
+
+1. **Approve.** A press of the approve button opens one confirmation step. The step repeats the decision, the intent type, and the critical terms, for example the amount, the currency, and the payee. It has two actions: the approve action, with the same label as the button, and "Cancel". After the approve action, the system authorization prompt follows.
+2. **Decline and the other decisions.** The system authorization prompt follows the press directly. Pact shows no confirmation step, so that a decline stays fast when a caller puts pressure on the user.
+3. **No other step.** Pact adds no further confirmation step to a decision ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)).
+
+The confirmation step is a sheet on iOS and an `AlertDialog` on Android ([§9.2](#92-ios-27-and-liquid-glass), [§9.3](#93-android-and-material-3)). It shows the terms, so it MUST have the same screen protection as the review screen.
 
 ### 5.3. Result
 
@@ -171,7 +178,13 @@ The pairing screen shows the QR code, or the animated series of QR codes, and on
 
 ### 5.5. Sending a capsule
 
-Before the user sends a capsule through a third-party application, the application SHOULD state that the carrier can see that the user sends Pact data, and to whom ([ARCHITECTURE.md §16.2](ARCHITECTURE.md#162-metadata)). Then the share sheet opens. A text that shows before each send can cause habituation ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)), so how often it shows is an open item ([§10.1](#101-open-items)).
+The carrier can see that the user sends Pact data, and to whom ([ARCHITECTURE.md §16.2](ARCHITECTURE.md#162-metadata)). Pact states this as follows (decision of the owner, 3 December 2026):
+
+- Before the first use of the share sheet to send a capsule, the application shows the full explanation. Then the share sheet opens. Pact does not try to detect the carrier before the send.
+- At each later send, the send screen shows one short line with the same fact.
+- Pact does not record which third-party applications the user selected. The share sheet tells the application only after the send, and such a list is metadata about the contacts of the user.
+
+A full explanation before each send can cause habituation ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)). The short line keeps the fact visible without a new step.
 
 ### 5.6. Errors
 
@@ -215,9 +228,9 @@ This section maps the design to iOS 27 with Liquid Glass and to Android with Mat
 ### 9.1. Rules for both platforms
 
 - Candidate: the two applications have the same screens, the same order of content, the same states, and the same text. The components, the bars, and the motion follow each platform.
-- The status colors are a static color set on each platform. Material 3 permits static custom colors next to a dynamic scheme. Each such color has four roles: the color, the color on it, the container, and the content on the container. Pact uses the container and content pair of each status role ([§2.1](#21-color)). Pact does not harmonize the status colors with the dynamic scheme, because they do not change with the wallpaper ([PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design)).
+- The status colors are a static color set on each platform. Material 3 permits static custom colors next to the scheme. Each such color has four roles: the color, the color on it, the container, and the content on the container. Pact uses the container and content pair of each status role ([§2.1](#21-color)). The status colors change only with the light or the dark appearance. They do not change with the wallpaper or the accent color ([PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design)).
 - Candidate: a status view, the terms block, and the fact list are always in the content layer. They are never on Liquid Glass and never in an app bar.
-- Candidate: request terms, contact names, device names, and payment details show only on a pushed destination. The text of a sheet, a dialog, or an alert does not show them. On iOS, the privacy cover does not hide presented views yet ([PLATFORM-STACK.md §6](PLATFORM-STACK.md#6-open-items)). This rule stays until that item is decided.
+- Request terms, contact names, device names, and payment details show only on a pushed destination, or on iOS in a sheet or a full-screen cover that has the privacy cover on its root, or on Android in a sheet or a dialog whose window inherits `FLAG_SECURE` ([ARCHITECTURE.md §14.9](ARCHITECTURE.md#149-screen-overlay-and-accessibility)). The text of an alert, a confirmation dialog, or a menu on iOS does not show them, because the privacy cover does not hide these views ([PLATFORM-STACK.md §6](PLATFORM-STACK.md#6-open-items)).
 - Candidate: a back gesture on the review screen ends the review without a decision. The request stays in the inbox, and the user can review it again while the deadline is valid ([ARCHITECTURE.md §9.3](ARCHITECTURE.md#93-time-and-freshness)).
 
 ### 9.2. iOS 27 and Liquid Glass
@@ -235,10 +248,12 @@ Pact rules:
 - Liquid Glass comes only from the standard components: the navigation bar, the toolbar, the tab bar, sheets, and the `.glass` and `.glassProminent` button styles in a bar ([PLATFORM-STACK.md §4.4](PLATFORM-STACK.md#44-ui-and-design)).
 - The content layer uses `List` and `Form` with the grouped system backgrounds, and no glass effect ([PLATFORM-STACK.md §4.4](PLATFORM-STACK.md#44-ui-and-design)). Only a custom control in a bar can use `glassEffect(_:in:)`, with the regular variant. Pact has no visually rich background for the clear variant.
 - Candidate: a status color MUST NOT tint glass. The rendered color of glass depends on the content behind it and on the tint slider of the user. Thus the 7:1 contrast of [§2.1](#21-color) is not proven on glass.
-- Candidate: the decision buttons are in the content, after the facts, so that the user reaches them after the terms. They use `.buttonStyle(.bordered)` with `.controlSize(.large)` and the same width.
-- Candidate: no decision button has the primary role, a prominent style, or `keyboardShortcut(.defaultAction)`. This deviates from the general HIG advice, because Pact has no "most likely" decision. Decline has no role: it does not cancel the screen and it does not destroy data.
+- Candidate: the decision buttons are in the content, after the facts, so that the user reaches them after the terms. They use `.controlSize(.large)` and the same width.
+- The approve button uses `.buttonStyle(.borderedProminent)`. The other decision buttons use `.buttonStyle(.bordered)` ([§5.2](#52-review)).
+- Candidate: no decision button has `keyboardShortcut(.defaultAction)`. Decline has no role: it does not cancel the screen and it does not destroy data.
+- The confirmation step of an approval ([§5.2](#52-review)) is a sheet, not `confirmationDialog`: the privacy cover covers the root of a sheet, but not a system dialog. The sheet has the privacy cover on its root, the terms, the approve action, and "Cancel". This is an exception to the dialog rule of [PLATFORM-STACK.md §4.4](PLATFORM-STACK.md#44-ui-and-design).
 - The review screen does not minimize its bars on scroll, so that its title and its close action stay visible.
-- An irreversible management action, for example the revocation of a device or the deletion of the history, uses `confirmationDialog(_:item:…)` with a destructive button ([PLATFORM-STACK.md §4.4](PLATFORM-STACK.md#44-ui-and-design)).
+- An irreversible management action, for example the revocation of a device or the deletion of the history, uses `confirmationDialog(_:item:…)` with a destructive button ([PLATFORM-STACK.md §4.4](PLATFORM-STACK.md#44-ui-and-design)). Its text does not name the device, the contact, or other sensitive data ([§9.1](#91-rules-for-both-platforms)).
 - The root uses a `TabView` with at most three tabs, and no tab shows a badge. On iPad and in large windows, the root is a `NavigationSplitView` ([PLATFORM-STACK.md §4.5](PLATFORM-STACK.md#45-navigation)). Each screen works at each width, because iPhone applications are resizable in iOS 27.
 - Candidate: an empty state or an error state uses `ContentUnavailableView`. A wait uses `ProgressView`.
 - Candidate: toolbar symbols use the monochrome rendering of the system. A status symbol uses the content color of its role.
@@ -254,10 +269,12 @@ Platform facts:
 
 Pact rules:
 
-- The theme is `MaterialTheme` with dynamic color. `PactTheme.statusColors` gives the status colors ([PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design)). `MaterialExpressiveTheme` waits for a stable release ([PLATFORM-STACK.md §6](PLATFORM-STACK.md#6-open-items)).
+- The theme is `MaterialTheme` with a fixed neutral light scheme and a fixed neutral dark scheme. It does not use dynamic color. The exact values are candidates in `:core:designsystem`. `PactTheme.statusColors` gives the status colors ([PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design)). `MaterialExpressiveTheme` waits for a stable release ([PLATFORM-STACK.md §6](PLATFORM-STACK.md#6-open-items)).
 - Content uses the `surface` and `surfaceContainer` roles. A status view is a `Surface` with the container color of its role and the content color of its role.
 - Candidate type roles: `headlineMedium` for a screen title, `titleMedium` for a section title, `bodyLarge` for body text, `bodyMedium` for supporting text, and the default `labelLarge` of the buttons. An amount uses `headlineSmall` with the font feature `tnum`.
-- Candidate: the decision buttons are in the content, after the facts. Each permitted decision has one `OutlinedButton`, and the buttons have equal width in a `Row`. At a large font scale or in a narrow window, they stack vertically with the same width. A filled button is not used for a decision, because its emphasis prefers one decision.
+- Candidate: the decision buttons are in the content, after the facts. They have equal width in a `Row`. At a large font scale or in a narrow window, they stack vertically with the same width.
+- The approve button is a filled `Button`. The other decision buttons are `OutlinedButton` components ([§5.2](#52-review)).
+- The confirmation step of an approval ([§5.2](#52-review)) is an `AlertDialog` with the terms, the approve action, and "Cancel". Its window inherits `FLAG_SECURE`.
 - Candidate: the review screen uses a `TopAppBar` that does not collapse. The flexible app bars are permitted on list screens only.
 - An irreversible management action uses an `AlertDialog`. The confirm button names the action, and the dismiss button is "Cancel". The dialog window inherits `FLAG_SECURE` ([ARCHITECTURE.md §14.9](ARCHITECTURE.md#149-screen-overlay-and-accessibility)).
 - The root uses the navigation suite of Material 3 Adaptive: a navigation bar or a navigation rail. No destination shows a badge. List and detail screens use the list-detail scene ([PLATFORM-STACK.md §3.5](PLATFORM-STACK.md#35-navigation)).
@@ -275,7 +292,8 @@ The mapping is a candidate. It names the standard component that each shared com
 | Fact list | A `Section` of a `List` | `ListItem` rows in a `LazyColumn` |
 | Terms block | `LabeledContent` rows in a `Section` | `ListItem` rows with the value in the headline |
 | Contact header | A `Section` header with the name, the device, and a status view | A `ListItem` with a leading icon and a status view |
-| Decision bar | `Button` with `.bordered` and `.controlSize(.large)` | `OutlinedButton` with equal weight |
+| Decision bar | Approve: `.borderedProminent`; others: `.bordered`; all `.controlSize(.large)` | Approve: filled `Button`; others: `OutlinedButton`; equal width |
+| Confirmation of an approval | A sheet with the privacy cover on its root | `AlertDialog` |
 | Irreversible management action | `confirmationDialog(_:item:…)` with a destructive button | `AlertDialog` |
 | Empty state, error state | `ContentUnavailableView` | A `Column` with an `Icon`, a `Text`, and a `Button` |
 | Wait | `ProgressView` | `CircularProgressIndicator` |
@@ -288,11 +306,9 @@ The mapping is a candidate. It names the standard component that each shared com
 
 | Item | What must be decided or checked |
 | --- | --- |
-| Confirmation of a review decision | [PLATFORM-STACK.md §4.4](PLATFORM-STACK.md#44-ui-and-design) requires a confirmation dialog for an irreversible action. [ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention) permits no step without a decision. Decide if the system authorization prompt is the confirmation of a review decision; then change PLATFORM-STACK.md §4.4 or [§5.2](#52-review) |
-| Dynamic color on Android | Dynamic color can give the base scheme a green or a red tone that looks like a status. Keep it, or select a fixed neutral scheme. A change updates [PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design) |
-| Accent color | The application has no accent color of its own. Keep the system accent, or select one |
 | Pause before approval | A short pause before the approve button becomes active can decrease approvals without attention when a caller puts pressure on the user. It also adds a wait to each approval and can add habituation ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)). A study with users decides |
-| Carrier warning | How often the metadata warning of [§5.5](#55-sending-a-capsule) shows: before each send, before the first send through each carrier, or by a setting |
+| Android theme in the code | `PactTheme.kt` still uses dynamic color. The change to the fixed neutral scheme of [§9.3](#93-android-and-material-3) updates the theme and records the screenshots again |
+| Neutral scheme values | The exact colors of the fixed neutral Material 3 scheme in `:core:designsystem`, and their contrast in the light and the dark scheme |
 | Trust state labels and symbols | The table of [§3.2](#32-trust-states); the text needs a review with users and translators |
 | Neutral status role | `Unverified` and `Suspended` use `attention`. A fourth neutral role is possible |
 | Transferability explanation | The text of item 5 of [§5.2](#52-review); [ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production), row "History" |
@@ -315,22 +331,34 @@ This document adds the rules below. ARCHITECTURE.md and PLATFORM-STACK.md do not
 | The currency shows as its ISO 4217 code | [§4](#4-components), terms block |
 | The local name of a contact wins over a name inside a request | [§4](#4-components), contact header |
 | The lock screen has one action and shows no count of pending requests | [§5.1](#51-lock-and-start) |
-| Equal buttons, no initial focus, no decision on the Return key, and an enabled decline button on the review screen | [§5.2](#52-review) |
+| No initial focus, no decision on the Return key, and an enabled decline button on the review screen | [§5.2](#52-review) |
 | No illustration in an empty state | [§4](#4-components), empty state |
 | No badge with a count of pending requests on the application icon | [§8](#8-excluded-patterns) |
 | The same screens, order, states, and text on the two platforms | [§9.1](#91-rules-for-both-platforms) |
 | Status views, terms, and facts only in the content layer, never on glass or in an app bar | [§9.1](#91-rules-for-both-platforms) |
-| No sensitive data in the text of a sheet, a dialog, or an alert | [§9.1](#91-rules-for-both-platforms) |
 | A back gesture ends the review without a decision; the request stays in the inbox | [§9.1](#91-rules-for-both-platforms) |
+| On iOS, an alert, a confirmation dialog, a popover, or a menu shows no sensitive data, because the privacy cover cannot hide it | [§9.1](#91-rules-for-both-platforms); [ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background) |
 | A status color does not tint glass | [§9.2](#92-ios-27-and-liquid-glass) |
 | `ContentUnavailableView` for an empty or an error state; monochrome toolbar symbols | [§9.2](#92-ios-27-and-liquid-glass) |
 | Flexible app bars on list screens only | [§9.3](#93-android-and-material-3) |
-| Decision buttons in the content: `.bordered` on iOS, `OutlinedButton` on Android; no primary role, no prominent or filled style | [§9.2](#92-ios-27-and-liquid-glass), [§9.3](#93-android-and-material-3) |
+| Decision buttons in the content, after the facts, with the same width; no `keyboardShortcut(.defaultAction)` | [§9.2](#92-ios-27-and-liquid-glass), [§9.3](#93-android-and-material-3) |
 | The bars of the review screen do not minimize or collapse | [§9.2](#92-ios-27-and-liquid-glass), [§9.3](#93-android-and-material-3) |
 | At most three root tabs, and no badge on a tab or a destination | [§9.2](#92-ios-27-and-liquid-glass), [§9.3](#93-android-and-material-3) |
 | No FAB on a review screen or a result screen | [§9.3](#93-android-and-material-3) |
 | The type roles of the Android screens | [§9.3](#93-android-and-material-3) |
 | The component mapping | [§9.4](#94-component-mapping) |
+
+### 10.3. Decisions of the owner
+
+The project owner decided the questions below on 3 December 2026. The named sections state the rules.
+
+| Question | Decision | Sections |
+| --- | --- | --- |
+| Confirmation of a review decision | An approval has one confirmation step that repeats the terms, then the system authorization prompt. Decline and the other decisions have only the system authorization prompt | [§5.2](#52-review); [ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention); [PLATFORM-STACK.md §4.4](PLATFORM-STACK.md#44-ui-and-design) |
+| Presentation of the confirmation step on iOS | A sheet with the privacy cover on its root, not a system dialog | [§9.2](#92-ios-27-and-liquid-glass); [PLATFORM-STACK.md §6](PLATFORM-STACK.md#6-open-items) |
+| Decision buttons | The approve button has the prominent style; the other decisions have the standard style | [§5.2](#52-review), [§9.2](#92-ios-27-and-liquid-glass), [§9.3](#93-android-and-material-3) |
+| Color scheme and accent | A fixed neutral scheme on Android, without dynamic color; the system accent on iOS; no accent color of Pact | [§2.1](#21-color), [§9.3](#93-android-and-material-3); [PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design) |
+| Carrier warning | The full explanation before the first use of the share sheet to send a capsule, then one short line on the send screen; no list of the selected applications | [§5.5](#55-sending-a-capsule) |
 
 ## 11. Sources
 
