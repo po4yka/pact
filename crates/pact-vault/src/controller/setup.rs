@@ -20,7 +20,7 @@ impl Operation<'_> {
                 return Err(INVALID);
             }
         } else {
-            let seed = self.fresh()?;
+            let seed = Self::fresh()?;
             snapshot.replace_seed_commitment(&seed)?;
             let t = tx(db)?;
             self.files()?;
@@ -32,8 +32,8 @@ impl Operation<'_> {
     }
 
     fn initialize_setup(&self, db: &Connection) -> Result<()> {
-        let dek = self.fresh()?;
-        let seed = self.fresh()?;
+        let dek = Self::fresh()?;
+        let seed = Self::fresh()?;
         let mut snapshot = Snapshot::initial(&seed)?;
         let t = tx(db)?;
         self.files()?;

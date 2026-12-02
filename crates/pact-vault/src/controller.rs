@@ -264,7 +264,7 @@ impl Operation<'_> {
     fn delete(&self, item: SecretItem) -> Result<()> {
         self.callback(|| self.vault.storage.delete(item))
     }
-    fn fresh(&self) -> Result<SecretBytes> {
+    fn fresh() -> Result<SecretBytes> {
         let mut key = SecretBytes::zeroed(32)?;
         SystemEntropy.fill(key.expose_secret_mut())?;
         Ok(key)
@@ -324,7 +324,7 @@ impl Operation<'_> {
         let successor = if rotate {
             let generation = snapshot.boot.generation.checked_add(1).ok_or(STORAGE)?;
             self.delete(other(current))?;
-            let fresh = self.fresh()?;
+            let fresh = Self::fresh()?;
             self.protect(other(current), &fresh)?;
             // Encrypt with the generated key and verify with the key opened from the slot.
             let opened = self.required(other(current))?;

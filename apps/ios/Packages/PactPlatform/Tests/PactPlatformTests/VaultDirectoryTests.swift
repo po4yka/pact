@@ -41,14 +41,14 @@ private final class TestSlots: SecureStorage {
 }
 
 @Suite struct VaultDirectoryTests {
-    @Test func theDatabaseAndOpenSidecarsHaveTheRequiredAttributes() async throws {
-        let manager = FileManager.default
-        let directory = manager.temporaryDirectory.appending(path: UUID().uuidString)
-        defer { try? manager.removeItem(at: directory) }
-        #if targetEnvironment(simulator)
-            // Some runtimes accept the attribute write but cannot report Complete protection.
-            // The production adapter must reject that runtime before SQLite creates any files.
-            let probe = manager.temporaryDirectory.appending(path: UUID().uuidString)
+    private func temporaryDirectory() -> URL {
+        FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+    }
+
+    #if targetEnvironment(simulator)
+        private func simulatorSupportsCompleteDirectories() throws -> Bool {
+            let probe = temporaryDirectory()
+            let manager = FileManager.default
             try manager.createDirectory(
                 at: probe,
                 withIntermediateDirectories: true,
@@ -59,18 +59,26 @@ private final class TestSlots: SecureStorage {
                 [.protectionKey: FileProtectionType.complete],
                 ofItemAtPath: probe.path
             )
-            if try probe.resourceValues(forKeys: [.fileProtectionKey]).fileProtection != .complete {
+            let actual = try probe.resourceValues(forKeys: [.fileProtectionKey])
+            return actual.fileProtection == .complete
+        }
+    #endif
+
+    @Test func theDatabaseAndOpenSidecarsHaveTheRequiredAttributes() async throws {
+        let directory = temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        #if targetEnvironment(simulator)
+            // A runtime can accept the attribute write without retaining Complete protection.
+            if try !simulatorSupportsCompleteDirectories() {
                 #expect(throws: PactCoreError.storageFailure) {
                     try VaultDirectory.prepare(in: directory)
                 }
-                #expect(try manager.contentsOfDirectory(atPath: directory.path).isEmpty)
+                #expect(try FileManager.default.contentsOfDirectory(atPath: directory.path).isEmpty)
                 return
             }
         #endif
         let files = try VaultDirectory.prepare(in: directory)
-        let slots = TestSlots()
-        let seen = Mutex<Set<String>>([])
-        let check = { @Sendable () throws(PactCoreError) -> Void in
+        try await exerciseRustVault(in: directory) { () throws(PactCoreError) in
             try files.protectFiles()
             do {
                 let children = try FileManager.default.contentsOfDirectory(
@@ -83,8 +91,33 @@ private final class TestSlots: SecureStorage {
                     ])
                     #expect(actual.fileProtection == .complete)
                     #expect(actual.isExcludedFromBackup == true)
-                    _ = seen.withLock { $0.insert(child.lastPathComponent) }
                 }
+            } catch {
+                throw .storageFailure
+            }
+        }
+    }
+
+    @Test func theRustVaultReopensTheRecordAndSeedAcrossRotation() async throws {
+        let directory = temporaryDirectory()
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        // File protection and key slots are test providers. The controller and its database
+        // use the same linked Rust core as the application on both device and simulator.
+        try await exerciseRustVault(in: directory, protect: {})
+    }
+
+    private func exerciseRustVault(
+        in directory: URL,
+        protect: @escaping @Sendable () throws(PactCoreError) -> Void
+    ) async throws {
+        let slots = TestSlots()
+        let seen = Mutex<Set<String>>([])
+        let check = { @Sendable () throws(PactCoreError) -> Void in
+            try protect()
+            do {
+                let names = try FileManager.default.contentsOfDirectory(atPath: directory.path)
+                seen.withLock { $0.formUnion(names) }
             } catch {
                 throw .storageFailure
             }
@@ -106,6 +139,7 @@ private final class TestSlots: SecureStorage {
         let reopened = try controller()
         let status = try await reopened.perform(.unlock)
         #expect(status == VaultStatus(keyGeneration: 2, label: "Example label"))
+        #expect(try await reopened.perform(.verifyRecipientSeed) == status)
         try reopened.lock()
         let names = seen.withLock { $0 }
         #expect(
