@@ -142,6 +142,29 @@ jobs:
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: ./gradlew -p build-logic --warning-mode=fail test
 
+      - name: Record the six public reference images for review
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          ./gradlew --warning-mode=fail :feature:about:recordRoborazziDebug :feature:vault:recordRoborazziDebug
+          python3 - <<'PYTHON'
+          import base64
+          import hashlib
+          from pathlib import Path
+          for feature, names in {
+              "about": ["about_loaded_light", "about_loaded_dark", "about_loaded_large_text", "about_loaded_expanded"],
+              "vault": ["vault_locked_light", "vault_locked_dark"],
+          }.items():
+              for name in names:
+                  data = Path(f"feature/{feature}/src/test/screenshots/{name}.png").read_bytes()
+                  assert data.startswith(b"\x89PNG\r\n\x1a\n")
+                  encoded = base64.b64encode(data).decode("ascii")
+                  print("PACT_IMAGE_START", name, len(data), hashlib.sha256(data).hexdigest())
+                  for offset in range(0, len(encoded), 2048):
+                      print("PACT_IMAGE_DATA", encoded[offset:offset + 2048])
+                  print("PACT_IMAGE_END", name)
+          PYTHON
+
   android-detekt:
     name: android-detekt
     runs-on: ubuntu-24.04
