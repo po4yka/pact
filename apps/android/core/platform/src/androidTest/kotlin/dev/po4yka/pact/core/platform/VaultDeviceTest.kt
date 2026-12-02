@@ -12,8 +12,9 @@ import dev.po4yka.pact.core.ffi.VaultSession
 import dev.po4yka.pact.core.ffi.rustVaultSession
 import java.io.File
 import java.nio.file.Files
+import java.util.concurrent.Executors
 import javax.crypto.SecretKey
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -32,6 +33,7 @@ class VaultDeviceTest {
             object : ContextWrapper(host) {
                 override fun getNoBackupFilesDir(): File = root
             }
+        val dispatcher = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
         val keys = TestKeys(root.name)
         val files = VaultDirectory(isolated)
         try {
@@ -48,10 +50,11 @@ class VaultDeviceTest {
                                 "Pact vault test",
                                 "Authorize the test operation",
                             ),
-                            { host.getSystemService(KeyguardManager::class.java).isDeviceSecure },
-                        )
+                        ) {
+                            host.getSystemService(KeyguardManager::class.java).isDeviceSecure
+                        }
                     return rustVaultSession(
-                        Dispatchers.IO,
+                        dispatcher,
                         { files.prepare().absolutePath },
                         storage,
                         files::protectFiles,
@@ -81,6 +84,7 @@ class VaultDeviceTest {
                 }
             }
         } finally {
+            dispatcher.close()
             keys.removeTestKeys()
             assertTrue(root.deleteRecursively())
         }

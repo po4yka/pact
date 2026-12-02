@@ -18,6 +18,7 @@ import dev.po4yka.pact.core.ffi.FfiDispatcher
 import dev.po4yka.pact.core.ffi.rustVaultSession
 import dev.po4yka.pact.core.platform.KeystoreSecureStorage
 import dev.po4yka.pact.core.platform.VaultDirectory
+import dev.po4yka.pact.feature.vault.VaultScreen
 import dev.po4yka.pact.feature.vault.VaultViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
@@ -43,7 +44,7 @@ class MainActivity : ComponentActivity() {
         // The protection is on the window before the window shows content
         // (docs/ARCHITECTURE.md §14.9).
         window.applyScreenProtection()
-        setContent { PactTheme { PactNavDisplay(vault) } }
+        setContent { PactTheme { PactNavDisplay { onAbout -> VaultScreen(vault, onAbout) } } }
     }
 
     override fun onStart() {
@@ -84,7 +85,7 @@ class MainActivity : ComponentActivity() {
         super.onStop()
     }
 
-    private fun lockForBackground() {
+    internal fun lockForBackground() {
         foreground = false
         vault.leaveForeground()
     }

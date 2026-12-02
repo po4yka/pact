@@ -7,6 +7,7 @@ import dev.po4yka.pact.core.ffi.generated.VaultFilesProvider
 import dev.po4yka.pact.core.ffi.generated.VaultStatus as GeneratedVaultStatus
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.suspendCancellableCoroutine
 
@@ -55,25 +56,26 @@ private class RustVaultSession(
     private var retired = false
 
     private fun controller(): VaultController {
-        synchronized(monitor) {
-            if (retired) throw PactCoreException(PactErrorCategory.LOCKED)
-            controller?.let {
-                return it
+        val existing =
+            synchronized(monitor) {
+                if (retired) throw PactCoreException(PactErrorCategory.LOCKED)
+                controller
             }
-        }
+        if (existing != null) return existing
         val files =
             object : VaultFilesProvider {
                 override fun protectFiles(): Unit = bridged { this@RustVaultSession.protectFiles() }
             }
         val path = directory()
         val fresh = callCore { VaultController(path, SecureStorageBridge(storage), files) }
-        synchronized(monitor) {
+        return synchronized(monitor) {
             if (!retired && controller == null) {
                 controller = fresh
-                return fresh
+                fresh
+            } else {
+                fresh.close()
+                controller ?: throw PactCoreException(PactErrorCategory.LOCKED)
             }
-            fresh.close()
-            return controller ?: throw PactCoreException(PactErrorCategory.LOCKED)
         }
     }
 
@@ -104,11 +106,12 @@ private class RustVaultSession(
             dispatcher.dispatch(result.context) {
                 if (result.isActive) {
                     try {
-                        val live = controller()
-                        val status = callCore { action(live) }
+                        val status = callCore { action(controller()) }
                         result.resume(VaultStatus(status.keyGeneration, status.label))
-                    } catch (failure: Exception) {
+                    } catch (failure: PactCoreException) {
                         result.resumeWithException(failure)
+                    } catch (failure: CancellationException) {
+                        result.cancel(failure)
                     }
                 }
             }

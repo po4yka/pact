@@ -75,9 +75,9 @@ class KeystoreSecureStorageTest {
     private val keys = FakeKeys()
     private val authorizer = FakeAuthorizer()
     private var deviceIsSecure = true
-    private var syncs = 0
+    private val synced = mutableListOf<File>()
     private val storage =
-        KeystoreSecureStorage(SecretFileStore(directory) { syncs += 1 }, keys, authorizer) {
+        KeystoreSecureStorage(SecretFileStore(directory) { synced += it }, keys, authorizer) {
             deviceIsSecure
         }
     private val secret = ByteArray(32) { it.toByte() }
@@ -247,7 +247,7 @@ class KeystoreSecureStorageTest {
             assertEquals(emptyList<String>(), directory.list()?.toList())
         }
         assertEquals(0, authorizer.calls)
-        assertEquals(0, syncs)
+        assertTrue(synced.isEmpty())
     }
 
     @Test
@@ -281,10 +281,10 @@ class KeystoreSecureStorageTest {
     @Test
     fun aWriteSyncsTheDirectoryAndLeavesNoTemporaryFile() {
         storage.protect(SecretItem.VAULT_DEK_A, policy, secret)
-        assertEquals(1, syncs)
+        assertEquals(listOf(directory.parentFile, directory), synced)
         assertEquals(listOf("vault-dek.bin"), directory.list()?.toList())
         storage.delete(SecretItem.VAULT_DEK_A)
-        assertEquals(2, syncs)
+        assertEquals(listOf(directory.parentFile, directory, directory), synced)
     }
 
     @Test

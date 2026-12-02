@@ -62,7 +62,7 @@ internal class BiometricPromptAuthorizer(
         if (!active.compareAndSet(null, signal))
             throw PactCoreException(PactErrorCategory.STALE_STATE)
         try {
-            if (retired.get()) throw PactCoreException(PactErrorCategory.LOCKED)
+            requireActive()
             activity.mainExecutor.execute {
                 if (retired.get() || host.foregroundActivity() !== activity) {
                     result.completeExceptionally(PactCoreException(PactErrorCategory.CANCELLED))
@@ -71,11 +71,15 @@ internal class BiometricPromptAuthorizer(
                 }
             }
             val authorized = await(result, signal)
-            if (retired.get()) throw PactCoreException(PactErrorCategory.LOCKED)
+            requireActive()
             return authorized
         } finally {
             active.compareAndSet(signal, null)
         }
+    }
+
+    private fun requireActive() {
+        if (retired.get()) throw PactCoreException(PactErrorCategory.LOCKED)
     }
 
     /** Returns the activity of the prompt. The call must not run on the main thread. */

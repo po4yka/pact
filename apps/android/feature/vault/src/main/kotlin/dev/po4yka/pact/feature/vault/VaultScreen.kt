@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.rememberScrollState
@@ -37,21 +38,16 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation3.runtime.NavKey
 import dev.po4yka.pact.core.ffi.PactErrorCategory
 import dev.po4yka.pact.core.ffi.VaultStatus
-import kotlinx.serialization.Serializable
-
-/** The navigation key carries no private data. */
-@Serializable data object VaultKey : NavKey
 
 @Composable
-fun VaultScreen(model: VaultViewModel, onAbout: () -> Unit) {
+fun VaultScreen(model: VaultViewModel, onAbout: () -> Unit, modifier: Modifier = Modifier) {
     // Keep the collector active while stopped so a locked screen drops its private label.
     val state by model.uiState.collectAsStateWithLifecycle(minActiveState = Lifecycle.State.CREATED)
     // Vault screen state stays out of the saved Activity and navigation state.
     CompositionLocalProvider(LocalSaveableStateRegistry provides null) {
-        Scaffold(contentWindowInsets = WindowInsets.safeDrawing) { insets ->
+        Scaffold(modifier = modifier, contentWindowInsets = WindowInsets.safeDrawing) { insets ->
             Column(
                 modifier =
                     Modifier.fillMaxSize()
@@ -67,21 +63,11 @@ fun VaultScreen(model: VaultViewModel, onAbout: () -> Unit) {
                 )
                 val status = state.status
                 if (status == null) {
-                    Button(onClick = model::unlock, enabled = !state.busy) {
-                        Text(stringResource(R.string.vault_unlock))
-                    }
-                    TextButton(onClick = model::create, enabled = !state.busy) {
-                        Text(stringResource(R.string.vault_create))
-                    }
+                    LockedVaultActions(state.busy, model::unlock, model::create)
                 } else {
                     VaultSettings(status, state.busy, model::save, model::rotate, model::verifySeed)
                 }
-                if (state.busy) CircularProgressIndicator()
-                if (state.seedVerified) Text(stringResource(R.string.vault_seed_checked))
-                state.error?.let { Text(stringResource(it.message())) }
-                if (status != null || state.busy) {
-                    TextButton(onClick = model::lock) { Text(stringResource(R.string.vault_lock)) }
-                }
+                VaultMessages(state, onLock = model::lock)
                 TextButton(
                     onClick = {
                         model.lock()
@@ -96,48 +82,76 @@ fun VaultScreen(model: VaultViewModel, onAbout: () -> Unit) {
 }
 
 @Composable
+private fun LockedVaultActions(busy: Boolean, onUnlock: () -> Unit, onCreate: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Button(onClick = onUnlock, enabled = !busy) { Text(stringResource(R.string.vault_unlock)) }
+        TextButton(onClick = onCreate, enabled = !busy) {
+            Text(stringResource(R.string.vault_create))
+        }
+    }
+}
+
+@Composable
+private fun VaultMessages(state: VaultUiState, onLock: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (state.busy) CircularProgressIndicator()
+        if (state.seedVerified) Text(stringResource(R.string.vault_seed_checked))
+        state.error?.let { Text(stringResource(it.message())) }
+        if (state.status != null || state.busy) {
+            TextButton(onClick = onLock) { Text(stringResource(R.string.vault_lock)) }
+        }
+    }
+}
+
+@Composable
 internal fun VaultSettings(
     status: VaultStatus,
     busy: Boolean,
     save: (String) -> Unit,
     rotate: () -> Unit,
     verify: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    var draft by remember(status) { mutableStateOf(status.label) }
-    Text(stringResource(R.string.vault_generation, status.keyGeneration.toString()))
-    Text(stringResource(R.string.vault_label))
-    val names =
-        listOf(
-            "Personal" to R.string.vault_personal,
-            "Work" to R.string.vault_work,
-            "Family" to R.string.vault_family,
-        )
-    if (status.label.isNotEmpty() && names.none { it.first == status.label }) Text(status.label)
-    Column(Modifier.selectableGroup()) {
-        names.forEach { (name, resource) ->
-            val selected = draft == name
-            Row(
-                Modifier.fillMaxWidth()
-                    .selectable(
-                        selected = selected,
-                        enabled = !busy,
-                        role = Role.RadioButton,
-                        onClick = { draft = name },
-                    )
-                    .padding(vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                RadioButton(selected = selected, onClick = null, enabled = !busy)
-                Text(stringResource(resource), Modifier.padding(start = 12.dp))
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        var draft by remember(status) { mutableStateOf(status.label) }
+        Text(stringResource(R.string.vault_generation, status.keyGeneration.toString()))
+        Text(stringResource(R.string.vault_label))
+        val names =
+            listOf(
+                "Personal" to R.string.vault_personal,
+                "Work" to R.string.vault_work,
+                "Family" to R.string.vault_family,
+            )
+        if (status.label.isNotEmpty() && names.none { it.first == status.label }) Text(status.label)
+        Column(Modifier.selectableGroup()) {
+            names.forEach { (name, resource) ->
+                val selected = draft == name
+                Row(
+                    Modifier.fillMaxWidth()
+                        .selectable(
+                            selected = selected,
+                            enabled = !busy,
+                            role = Role.RadioButton,
+                            onClick = { draft = name },
+                        )
+                        .heightIn(min = 48.dp)
+                        .padding(vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RadioButton(selected = selected, onClick = null, enabled = !busy)
+                    Text(stringResource(resource), Modifier.padding(start = 12.dp))
+                }
             }
         }
-    }
-    Button(onClick = { save(draft) }, enabled = !busy && draft != status.label) {
-        Text(stringResource(R.string.vault_save))
-    }
-    TextButton(onClick = rotate, enabled = !busy) { Text(stringResource(R.string.vault_rotate)) }
-    TextButton(onClick = verify, enabled = !busy) {
-        Text(stringResource(R.string.vault_verify_seed))
+        Button(onClick = { save(draft) }, enabled = !busy && draft != status.label) {
+            Text(stringResource(R.string.vault_save))
+        }
+        TextButton(onClick = rotate, enabled = !busy) {
+            Text(stringResource(R.string.vault_rotate))
+        }
+        TextButton(onClick = verify, enabled = !busy) {
+            Text(stringResource(R.string.vault_verify_seed))
+        }
     }
 }
 
