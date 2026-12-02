@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<!--
+    The sample text of the previews. Only debug builds have these strings. The trust state
+    labels are the candidates of docs/DESIGN.md §3.2; they are not a mapping of the Rust core.
+-->
+<resources>
+    <string name="preview_trust_verified">Verified in person</string>
+    <string name="preview_trust_unverified">Not verified</string>
+    <string name="preview_trust_change_pending">Change of keys proposed</string>
+    <string name="preview_trust_stale">Data may be out of date</string>
+    <string name="preview_trust_suspended">Paused on this device</string>
+    <string name="preview_trust_revoked">Revoked</string>
+    <string name="preview_trust_recovery_pending">New keys in verification</string>
+
+    <string name="preview_fact_keys">The keys were verified in person</string>
+    <string name="preview_fact_device">The response is from the permitted device of Boris</string>
+    <string name="preview_fact_request">The request with these payment details is confirmed</string>
+    <string name="preview_fact_fresh">The response is to your current request</string>
+    <string name="preview_fact_check">A fresh check is necessary</string>
+    <string name="preview_fact_check_detail">Pact could not get the current key data of this contact.</string>
+
+    <string name="preview_section_terms">Terms</string>
+    <string name="preview_section_result">Result</string>
+    <string name="preview_term_amount">Amount</string>
+    <string name="preview_term_payee">Payee</string>
+    <string name="preview_term_account">Account</string>
+    <string name="preview_term_purpose">Purpose</string>
+    <string name="preview_term_answer_by">Answer by</string>
+    <string name="preview_value_amount">500.00 GEL</string>
+    <string name="preview_value_payee">Boris Ivanov</string>
+    <string name="preview_value_account">GE29 NB00 0000 0101 9049 17</string>
+    <string name="preview_value_purpose">Rent for December, the flat on the second floor</string>
+    <string name="preview_value_answer_by">2 December 2026, 14:05</string>
+
+    <string name="preview_contact_name">Boris</string>
+    <string name="preview_contact_device">Pixel of Boris</string>
+</resources>

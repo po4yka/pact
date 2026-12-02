@@ -11,7 +11,7 @@ The native Android application: Kotlin, Jetpack Compose, and the Rust core throu
 | `:app` | `PactApplication`, the single activity and the screen protection of its window, and the top-level navigation display |
 | `:core:ffi` | The generated UniFFI bindings, the `.so` files of the Rust core, the dispatcher of the calls into Rust, and the mapping of the typed errors |
 | `:core:platform` | The native adapters: `KeystoreSecureStorage` (Keystore key, system biometric prompt, files in `noBackupFilesDir`) |
-| `:core:designsystem` | The theme and the fixed status colors |
+| `:core:designsystem` | The theme, the fixed status colors, the Material Symbols that it uses, and the shared components of `docs/DESIGN.md` §4: status view, fact list, terms row, contact header |
 | `:feature:about` | The screens that show the version of the Rust core and its cryptographic profiles |
 
 A feature module depends on `:core:*` modules only.
@@ -23,10 +23,11 @@ A feature module depends on `:core:*` modules only.
 | Plugin | Purpose |
 | --- | --- |
 | `pact.android.application`, `pact.android.library` | The SDK levels, the JVM target, Android Lint with `warningsAsErrors`, and, for the application, R8 and the 16 KB alignment check |
-| `pact.android.compose` | The Compose compiler plugin and the Compose BOM |
+| `pact.android.compose` | The Compose compiler plugin, the Compose BOM, the `@Preview` annotation, and, in debug builds only, the preview renderer `ui-tooling` |
 | `pact.android.hilt` | Hilt with KSP |
 | `pact.android.feature` | The plugins and the dependencies of a feature module |
 | `pact.android.test` | The libraries of the JVM tests |
+| `pact.android.screenshot` | The Compose UI test libraries and the Roborazzi screenshot tests, which `check` verifies |
 | `pact.android.rust` | The task that calls `cargo ndk` and gives the libraries to each variant as generated `jniLibs` |
 | `pact.ktfmt` | The `ktfmtCheck` and `ktfmtFormat` tasks |
 | `pact.detekt` | Advisory detekt with type resolution and the merged SARIF report. Only with `-Ppact.detekt=true`; its source is `build-logic/convention/src/detekt/kotlin` |

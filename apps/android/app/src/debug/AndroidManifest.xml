@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<!--
+    The debug build gets ui-tooling for the Compose previews. That library declares an exported
+    PreviewActivity. The application has one activity with the screen protection of its window
+    (README.md, Modules), so the debug build removes this second activity. The previews of
+    Android Studio do not need it.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application>
+        <activity
+            android:name="androidx.compose.ui.tooling.PreviewActivity"
+            tools:node="remove" />
+    </application>
+</manifest>

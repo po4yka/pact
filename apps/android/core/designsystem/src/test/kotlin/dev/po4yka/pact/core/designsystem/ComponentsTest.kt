@@ -1,0 +1,204 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.core.designsystem
+
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.captureRoboImage
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class ComponentsTest {
+    @get:Rule val composeRule = createComposeRule()
+
+    @Test
+    fun aStatusViewIsOneNodeWithItsLabelAndItsDetail() {
+        val fact = sampleResultFacts.last()
+        composeRule.setContent { Themed { StatusView(fact) } }
+
+        composeRule
+            .onNode(hasText(fact.label) and hasText(checkNotNull(fact.detail)))
+            .assertIsDisplayed()
+        composeRule.onAllNodesWithText(fact.label).assertCountEquals(1)
+    }
+
+    @Test
+    fun theFactListKeepsTheOrderOfTheFacts() {
+        composeRule.setContent {
+            Themed { LazyColumn { factList(sampleResultFacts, title = "Result") } }
+        }
+
+        val tops = sampleResultFacts.map { fact -> composeRule.onNodeWithText(fact.label).top() }
+        assertEquals(tops.sorted(), tops)
+        assertTrue(composeRule.onNodeWithText("Result").top() < tops.first())
+        composeRule.onNode(hasText("Result") and isHeading()).assertIsDisplayed()
+    }
+
+    @Test
+    fun aLongTermsValueWrapsAndIsNotTruncated() {
+        val value = sampleTerms.single { it.title == "Purpose" }.value
+        composeRule.setContent {
+            Themed { TermsRow(title = "Purpose", value = value, modifier = Modifier.width(NARROW)) }
+        }
+
+        val layout = composeRule.onNodeWithText(value, useUnmergedTree = true).textLayout()
+        assertFalse(layout.hasVisualOverflow)
+        assertTrue(layout.lineCount > 1)
+    }
+
+    @Test
+    fun eachValueStyleUsesItsTypeRoleAndTabularFiguresOnlyForFigures() {
+        var headlineSmall: TextStyle? = null
+        composeRule.setContent {
+            Themed {
+                headlineSmall = MaterialTheme.typography.headlineSmall
+                LazyColumn {
+                    item { TermsRow("Amount", "500.00 GEL", style = TermsValueStyle.Amount) }
+                    item {
+                        TermsRow(
+                            "Answer by",
+                            "2 December 2026, 14:05",
+                            style = TermsValueStyle.TabularFigures,
+                        )
+                    }
+                    item { TermsRow("Payee", "Boris Ivanov") }
+                }
+            }
+        }
+
+        val amount = composeRule.onNodeWithText("500.00 GEL", useUnmergedTree = true).textLayout()
+        val date =
+            composeRule
+                .onNodeWithText("2 December 2026, 14:05", useUnmergedTree = true)
+                .textLayout()
+        val payee = composeRule.onNodeWithText("Boris Ivanov", useUnmergedTree = true).textLayout()
+        assertEquals("tnum", amount.layoutInput.style.fontFeatureSettings)
+        assertEquals(checkNotNull(headlineSmall).fontSize, amount.layoutInput.style.fontSize)
+        assertEquals("tnum", date.layoutInput.style.fontFeatureSettings)
+        assertEquals(payee.layoutInput.style.fontSize, date.layoutInput.style.fontSize)
+        assertNull(payee.layoutInput.style.fontFeatureSettings)
+    }
+
+    @Test
+    fun aTermsRowIsOneNodeWithItsTitleAndItsValue() {
+        composeRule.setContent { Themed { TermsRow("Amount", "500.00 GEL") } }
+
+        composeRule.onNode(hasText("Amount") and hasText("500.00 GEL")).assertIsDisplayed()
+    }
+
+    @Test
+    fun theContactHeaderShowsTheNameAsAHeadingTheDeviceAndTheStatus() {
+        composeRule.setContent {
+            Themed {
+                ContactHeader(
+                    localName = "Boris",
+                    deviceName = "Pixel of Boris",
+                    status = CandidateTrustState.Verified.content,
+                )
+            }
+        }
+
+        composeRule
+            .onNode(hasText("Boris") and isHeading(), useUnmergedTree = true)
+            .assertIsDisplayed()
+        composeRule.onNodeWithText("Pixel of Boris").assertIsDisplayed()
+        composeRule.onNodeWithText("Verified in person").assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = GALLERY)
+    fun theLightGalleryAgreesWithItsRecordedScreenshot() {
+        composeRule.setContent { ComponentGallery(darkTheme = false) }
+
+        composeRule.onRoot().captureRoboImage("src/test/screenshots/components_light.png")
+    }
+
+    @Test
+    @Config(qualifiers = GALLERY)
+    fun theDarkGalleryAgreesWithItsRecordedScreenshot() {
+        composeRule.setContent { ComponentGallery(darkTheme = true) }
+
+        composeRule.onRoot().captureRoboImage("src/test/screenshots/components_dark.png")
+    }
+
+    @Test
+    @Config(qualifiers = LARGE_TEXT_GALLERY)
+    fun theGalleryWithLargeTextAgreesWithItsRecordedScreenshot() {
+        composeRule.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides
+                    Density(density = density.density, fontScale = LARGE_FONT_SCALE),
+            ) {
+                ComponentGallery(darkTheme = false)
+            }
+        }
+
+        composeRule.onRoot().captureRoboImage("src/test/screenshots/components_large_text.png")
+    }
+
+    @Test
+    @Config(qualifiers = EXPANDED_GALLERY)
+    fun theGalleryInAnExpandedWindowAgreesWithItsRecordedScreenshot() {
+        composeRule.setContent { ComponentGallery(darkTheme = false) }
+
+        composeRule.onRoot().captureRoboImage("src/test/screenshots/components_expanded.png")
+    }
+
+    @Composable
+    private fun Themed(content: @Composable () -> Unit) {
+        PactTheme(darkTheme = false, content = content)
+    }
+
+    private fun SemanticsNodeInteraction.top(): Float = fetchSemanticsNode().boundsInRoot.top
+
+    private fun SemanticsNodeInteraction.textLayout(): TextLayoutResult {
+        val results = mutableListOf<TextLayoutResult>()
+        val action = fetchSemanticsNode().config.getOrNull(SemanticsActions.GetTextLayoutResult)
+        checkNotNull(action?.action).invoke(results)
+        return results.single()
+    }
+
+    private companion object {
+        /** The largest font scale of the system settings. */
+        const val LARGE_FONT_SCALE = 2f
+
+        /** A narrow row, so that a long value needs more than one line. */
+        val NARROW = 200.dp
+
+        /** A window that is tall enough to show the whole gallery. */
+        const val GALLERY = "w411dp-h2000dp"
+        const val LARGE_TEXT_GALLERY = "w411dp-h3400dp"
+        const val EXPANDED_GALLERY = "w840dp-h2000dp"
+    }
+}

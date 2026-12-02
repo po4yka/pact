@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.core.designsystem
+
+/** How a [TermsRow] shows its value. */
+public enum class TermsValueStyle {
+    /** Text, for example a payee or a purpose. */
+    Text,
+
+    /** Tabular figures, for an account number, a code, or a date (docs/DESIGN.md §2.2). */
+    TabularFigures,
+
+    /**
+     * An amount with its currency: the `headlineSmall` type role with tabular figures
+     * (docs/DESIGN.md §2.2, §9.3).
+     */
+    Amount,
+}
