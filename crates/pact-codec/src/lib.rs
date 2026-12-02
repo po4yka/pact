@@ -93,8 +93,8 @@ impl<'a> Reader<'a> {
         let header = match value {
             0..=23 => 1,
             24..=255 => 2,
-            256..=65535 => 3,
-            65536..=4294967295 => 5,
+            256..=65_535 => 3,
+            65_536..=4_294_967_295 => 5,
             _ => 9,
         };
         if self
@@ -203,6 +203,21 @@ impl<'a> Reader<'a> {
             Err(ErrorCategory::MalformedInput)
         }
     }
+}
+
+/// Reads the generation-1 seed commitment in local vault schema 1.
+///
+/// # Errors
+///
+/// Rejects a wrong generation or slot, noncanonical encoding, incorrect digest length or trailing bytes.
+pub fn initial_seed_commitment(bytes: &[u8]) -> Result<[u8; 64], ErrorCategory> {
+    let mut reader = Reader::new(bytes);
+    reader.array(3)?;
+    reader.require(1)?;
+    reader.require(1)?;
+    let digest = reader.fixed()?;
+    reader.finish()?;
+    Ok(digest)
 }
 
 #[cfg(test)]

@@ -26,8 +26,8 @@ root="$(git rev-parse --show-toplevel)"
 cd "$root"
 
 if [[ ! -f fuzz/Cargo.toml ]]; then
-    echo "notice: fuzz/Cargo.toml does not exist; no fuzz target to run yet."
-    exit 0
+    echo "error: the vault CBOR fuzz project is missing." >&2
+    exit 1
 fi
 
 targets=()

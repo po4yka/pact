@@ -19,7 +19,9 @@ public class VaultDirectory(private val context: Context) {
             throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
         }
         verifyDirectory(directory)
-        fsyncDirectory(directory.parentFile ?: throw PactCoreException(PactErrorCategory.STORAGE_FAILURE))
+        fsyncDirectory(
+            directory.parentFile ?: throw PactCoreException(PactErrorCategory.STORAGE_FAILURE),
+        )
         directory
     }
 

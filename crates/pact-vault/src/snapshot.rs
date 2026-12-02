@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use pact_codec::{Reader, Writer};
-use pact_crypto::provider::EntropyProvider;
 use pact_crypto::secret::SecretBytes;
-use pact_crypto::vault::{digest, open, seal};
+use pact_crypto::vault::{SystemEntropy, digest, open, seal};
 use pact_types::ErrorCategory;
 use rusqlite::{Connection, params};
 use zeroize::Zeroizing;
@@ -15,12 +14,6 @@ const STORAGE: ErrorCategory = ErrorCategory::StorageFailure;
 const BOOT: &str = "CREATE TABLE bootstrap (singleton INTEGER PRIMARY KEY CHECK(singleton=1), id BLOB NOT NULL, salt BLOB NOT NULL, generation BLOB NOT NULL, version BLOB NOT NULL, nonce BLOB NOT NULL, sealed BLOB NOT NULL) STRICT";
 const ROWS: &str =
     "CREATE TABLE records (id BLOB PRIMARY KEY, sealed BLOB NOT NULL) STRICT, WITHOUT ROWID";
-
-pub(super) fn random<const N: usize>(rng: &dyn EntropyProvider) -> Result<[u8; N]> {
-    let mut bytes = [0; N];
-    rng.fill(&mut bytes)?;
-    Ok(bytes)
-}
 
 pub(super) fn create_schema(db: &Connection) -> Result<()> {
     for ddl in [BOOT, ROWS] {
@@ -107,6 +100,22 @@ impl Bootstrap {
         Ok(boot)
     }
 
+    fn store(&self, db: &Connection) -> Result<()> {
+        db.execute(
+            "INSERT OR REPLACE INTO bootstrap VALUES(1,?1,?2,?3,?4,?5,?6)",
+            params![
+                self.vault,
+                self.salt,
+                self.generation.to_be_bytes(),
+                self.version.to_be_bytes(),
+                self.nonce,
+                self.manifest
+            ],
+        )
+        .map_err(|_| STORAGE)?;
+        Ok(())
+    }
+
     fn header(&self) -> Result<Vec<u8>> {
         let mut w = Writer::default();
         w.map(5)?;
@@ -141,7 +150,7 @@ pub(super) struct Snapshot {
 }
 
 impl Snapshot {
-    pub(super) fn initial(rng: &dyn EntropyProvider, seed: &SecretBytes) -> Result<Self> {
+    pub(super) fn initial(seed: &SecretBytes) -> Result<Self> {
         let mut records = Vec::new();
         for kind in 1..=5 {
             let mut w = Writer::default();
@@ -156,7 +165,7 @@ impl Snapshot {
                 _ => w.array(0)?,
             }
             records.push(Record {
-                id: random(rng)?,
+                id: SystemEntropy::public_bytes()?,
                 kind,
                 version: 1,
                 value: Zeroizing::new(w.finish()),
@@ -171,11 +180,11 @@ impl Snapshot {
         }
         Ok(Self {
             boot: Bootstrap {
-                vault: random(rng)?,
-                salt: random(rng)?,
+                vault: SystemEntropy::public_bytes()?,
+                salt: SystemEntropy::public_bytes()?,
                 generation: 1,
                 version: 1,
-                nonce: [0; 24],
+                nonce: SystemEntropy::public_bytes()?,
                 manifest: Vec::new(),
             },
             records,
@@ -276,22 +285,11 @@ impl Snapshot {
         Ok(())
     }
     pub(super) fn seed_commitment(&self) -> Result<[u8; 64]> {
-        let mut r = Reader::new(&self.record(5)?.value);
-        r.array(3)?;
-        r.require(1)?;
-        r.require(1)?;
-        let commitment = r.fixed()?;
-        r.finish()?;
-        Ok(commitment)
+        pact_codec::initial_seed_commitment(&self.record(5)?.value)
     }
 
     /// The caller holds a SQLite write transaction until every row and the manifest are ready.
-    pub(super) fn write(
-        &mut self,
-        db: &Connection,
-        dek: &SecretBytes,
-        rng: &dyn EntropyProvider,
-    ) -> Result<()> {
+    pub(super) fn write(&mut self, db: &Connection, dek: &SecretBytes) -> Result<()> {
         let mut m = Writer::default();
         m.map(3)?;
         m.uint(0)?;
@@ -304,7 +302,7 @@ impl Snapshot {
         m.uint(2)?;
         m.array(5)?;
         for rec in &self.records {
-            let nonce = random(rng)?;
+            let nonce = SystemEntropy::public_bytes()?;
             let mut h = Writer::default();
             rec.header(&self.boot, &nonce, &mut h)?;
             let sealed = seal(
@@ -320,11 +318,13 @@ impl Snapshot {
                 params![rec.id, sealed],
             )
             .map_err(|_| STORAGE)?;
+            #[cfg(test)]
+            tests::interrupt_after_row_write();
             m.array(2)?;
             rec.header(&self.boot, &nonce, &mut m)?;
             m.bytes(&digest(&sealed))?;
         }
-        self.boot.nonce = random(rng)?;
+        self.boot.nonce = SystemEntropy::public_bytes()?;
         let manifest = Zeroizing::new(m.finish());
         self.boot.manifest = seal(
             dek,
@@ -334,19 +334,7 @@ impl Snapshot {
             &self.boot.header()?,
             &manifest,
         )?;
-        db.execute(
-            "INSERT OR REPLACE INTO bootstrap VALUES(1,?1,?2,?3,?4,?5,?6)",
-            params![
-                self.boot.vault,
-                self.boot.salt,
-                self.boot.generation.to_be_bytes(),
-                self.boot.version.to_be_bytes(),
-                self.boot.nonce,
-                self.boot.manifest
-            ],
-        )
-        .map_err(|_| STORAGE)?;
-        Ok(())
+        self.boot.store(db)
     }
 }
 

@@ -20,7 +20,7 @@ struct AppComposition {
 
     init(core: any PactCore) {
         self.core = core
-        vault = VaultModel {
+        vault = VaultModel { () throws(PactCoreError) -> any PactVault in
             guard UIApplication.shared.applicationState == .active,
                 UIApplication.shared.isProtectedDataAvailable
             else { throw .locked }

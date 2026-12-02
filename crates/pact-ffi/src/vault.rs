@@ -73,7 +73,7 @@ impl VaultController {
     ///
     /// Refuses to replace an existing vault or reuse unverified keys.
     pub fn create_vault(&self) -> Result<VaultStatus, PactError> {
-        self.call(|v| v.create())
+        self.call(pact_vault::Vault::create)
     }
     /// Opens and authenticates the complete current snapshot.
     ///
@@ -81,7 +81,7 @@ impl VaultController {
     ///
     /// Returns the typed authorization, cancellation or integrity failure.
     pub fn unlock_vault(&self) -> Result<VaultStatus, PactError> {
-        self.call(|v| v.unlock())
+        self.call(pact_vault::Vault::unlock)
     }
     /// Rotates the DEK of an unlocked vault.
     ///
@@ -89,7 +89,7 @@ impl VaultController {
     ///
     /// Rejects a locked session, an incomplete write or an unverified successor.
     pub fn rotate_dek(&self) -> Result<VaultStatus, PactError> {
-        self.call(|v| v.rotate())
+        self.call(pact_vault::Vault::rotate)
     }
     /// Confirms possession of the protected seed without exporting it.
     ///
@@ -97,15 +97,15 @@ impl VaultController {
     ///
     /// Refuses an inactive session, denied prompt, missing slot or incorrect seed.
     pub fn verify_recipient_seed(&self) -> Result<VaultStatus, PactError> {
-        self.call(|v| v.verify_seed())
+        self.call(pact_vault::Vault::verify_seed)
     }
     /// Commits the local name to the encrypted settings record.
     ///
     /// # Errors
     ///
     /// Rejects an oversize name, an inactive session or a failed commit.
-    pub fn set_vault_label(&self, label: String) -> Result<VaultStatus, PactError> {
-        self.call(|v| v.set_label(&label))
+    pub fn set_vault_label(&self, label: &str) -> Result<VaultStatus, PactError> {
+        self.call(|v| v.set_label(label))
     }
     /// Permanently invalidates this foreground handle.
     ///

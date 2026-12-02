@@ -407,7 +407,7 @@ The workflows are in `.github/workflows/`: `rust.yml` (`rust-lint`, `rust-test`,
 - `ios-lint` runs on the GitHub-hosted image `xcode-27` (selected by the user), which has Xcode 27.2 and the iOS 27.2 simulator. It builds the XCFramework, runs `apps/ios/format.sh --check` and `apps/ios/lint.sh`, then `apps/ios/analyze.sh`, whose clean build has warnings as errors, and then `apps/ios/check-enhanced-security.sh`.
 - On 1 December 2026, `rust-test`, `android-test`, and `ios-test` passed on `main`. `android-test` passed on its second attempt. The first attempt failed because Maven Central answered HTTP 429 (too many requests) for a Robolectric JAR file, and no test ran. If this occurs again, rerun the failed job.
 - `ios-test` runs on the same image. It builds the XCFramework, then runs `apps/ios/test.sh` and the two sanitizer runs in three steps. A step runs also when an earlier test step failed.
-- The `fuzz` job runs each target for 600 seconds; `rust-fuzz-smoke` for 30 seconds. Both exit 0 with a notice while `fuzz/` does not exist.
+- The `fuzz` job runs each target for 600 seconds; `rust-fuzz-smoke` for 30 seconds. They require the local vault CBOR fuzz target.
 
 The change that adds a test suite adds its command to a test job. The release conditions of [ARCHITECTURE.md §17](ARCHITECTURE.md#17-security-verification-and-release-conditions) are separate from these gates.
 

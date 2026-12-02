@@ -8,8 +8,8 @@ use crate::snapshot::create_schema;
 
 impl Operation<'_> {
     fn resume_setup(&self, db: &Connection, previous_seed: bool) -> Result<()> {
-        let dek = self.required(SecretItem::VaultDekA)?;
         self.files()?;
+        let dek = self.required(SecretItem::VaultDekA)?;
         let mut snapshot = self.read(db, &dek)?;
         if snapshot.boot.generation != 1 {
             return Err(INVALID);
@@ -24,7 +24,7 @@ impl Operation<'_> {
             snapshot.replace_seed_commitment(&seed)?;
             let t = tx(db)?;
             self.files()?;
-            snapshot.write(&t, &dek, self.vault.rng.as_ref())?;
+            snapshot.write(&t, &dek)?;
             self.commit(t)?;
             self.protect(SecretItem::RecipientSeedA, &seed)?;
         }
@@ -34,11 +34,11 @@ impl Operation<'_> {
     fn initialize_setup(&self, db: &Connection) -> Result<()> {
         let dek = self.fresh()?;
         let seed = self.fresh()?;
-        let mut snapshot = Snapshot::initial(self.vault.rng.as_ref(), &seed)?;
+        let mut snapshot = Snapshot::initial(&seed)?;
         let t = tx(db)?;
         self.files()?;
         create_schema(&t)?;
-        snapshot.write(&t, &dek, self.vault.rng.as_ref())?;
+        snapshot.write(&t, &dek)?;
         self.commit(t)?;
         self.protect(SecretItem::VaultDekA, &dek)?;
         self.protect(SecretItem::RecipientSeedA, &seed)?;

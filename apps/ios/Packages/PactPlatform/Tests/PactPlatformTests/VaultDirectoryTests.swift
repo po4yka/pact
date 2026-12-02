@@ -45,13 +45,35 @@ private final class TestSlots: SecureStorage {
         let manager = FileManager.default
         let directory = manager.temporaryDirectory.appending(path: UUID().uuidString)
         defer { try? manager.removeItem(at: directory) }
+        #if targetEnvironment(simulator)
+            // Some runtimes accept the attribute write but cannot report Complete protection.
+            // The production adapter must reject that runtime before SQLite creates any files.
+            let probe = manager.temporaryDirectory.appending(path: UUID().uuidString)
+            try manager.createDirectory(
+                at: probe,
+                withIntermediateDirectories: true,
+                attributes: [.protectionKey: FileProtectionType.complete]
+            )
+            defer { try? manager.removeItem(at: probe) }
+            try manager.setAttributes(
+                [.protectionKey: FileProtectionType.complete],
+                ofItemAtPath: probe.path
+            )
+            if try probe.resourceValues(forKeys: [.fileProtectionKey]).fileProtection != .complete {
+                #expect(throws: PactCoreError.storageFailure) {
+                    try VaultDirectory.prepare(in: directory)
+                }
+                #expect(try manager.contentsOfDirectory(atPath: directory.path).isEmpty)
+                return
+            }
+        #endif
         let files = try VaultDirectory.prepare(in: directory)
         let slots = TestSlots()
         let seen = Mutex<Set<String>>([])
-        let check: @Sendable () throws(PactCoreError) -> Void = {
+        let check = { @Sendable () throws(PactCoreError) -> Void in
             try files.protectFiles()
             do {
-                let children = try manager.contentsOfDirectory(
+                let children = try FileManager.default.contentsOfDirectory(
                     at: directory,
                     includingPropertiesForKeys: nil
                 )

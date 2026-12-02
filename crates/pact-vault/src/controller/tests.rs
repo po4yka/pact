@@ -130,10 +130,7 @@ fn opens_and_rotates_real_ciphertexts_without_storing_the_seed_or_name() -> Test
     assert_eq!(core.rotate()?.key_generation, 2);
     assert!(!dir.0.join("test-key-a").try_exists()?);
     assert_ne!(fs::read(dir.0.join("test-key-b"))?, old);
-    let db = fs::read(dir.0.join("vault.sqlite3"))?;
-    for secret in [seed.as_slice(), old.as_slice(), label.as_bytes()] {
-        assert!(!db.windows(secret.len()).any(|w| w == secret));
-    }
+    assert_database_omits(&dir.0, &[&seed, &old, label.as_bytes()])?;
     core.lock()?;
     assert!(matches!(core.verify_seed(), Err(ErrorCategory::Locked)));
     assert!(matches!(core.unlock(), Err(ErrorCategory::Locked)));
@@ -142,6 +139,22 @@ fn opens_and_rotates_real_ciphertexts_without_storing_the_seed_or_name() -> Test
     assert_eq!(reopened.verify_seed()?.key_generation, 2);
     assert_eq!(reopened.rotate()?.key_generation, 3);
     assert!(!dir.0.join("test-key-b").try_exists()?);
+    Ok(())
+}
+
+fn assert_database_omits(dir: &Path, secrets: &[&[u8]]) -> TestResult {
+    let db = fs::read(dir.join("vault.sqlite3"))?;
+    for &secret in secrets {
+        assert!(!db.windows(secret.len()).any(|w| w == secret));
+    }
+    Ok(())
+}
+
+#[test]
+fn replaced_seed_does_not_match_its_vault_binding() -> TestResult {
+    let dir = Directory::new()?;
+    let reopened = vault(&dir.0, "");
+    reopened.create()?;
     fs::write(dir.0.join("test-seed-a"), [23; 32])?;
     assert!(matches!(
         reopened.verify_seed(),
@@ -197,10 +210,7 @@ fn child_process() -> TestResult {
         return Ok(());
     };
     let fault = std::env::var("PACT_TEST_VAULT_FAULT")?;
-    let mut core = vault(Path::new(&dir), &fault);
-    if fault == "mid-transaction" {
-        core.rng = Box::new(StopAtSecondNonce::default());
-    }
+    let core = vault(Path::new(&dir), &fault);
     if fault == "setup" {
         core.create()?;
     } else {
@@ -236,18 +246,6 @@ fn corrupt_data_never_authorizes_cleanup_or_a_new_identity() -> TestResult {
 )]
 fn stop_child(code: i32) -> ! {
     std::process::exit(code)
-}
-
-#[derive(Default)]
-struct StopAtSecondNonce(std::sync::atomic::AtomicUsize);
-impl EntropyProvider for StopAtSecondNonce {
-    fn fill(&self, destination: &mut [u8]) -> ProviderResult<()> {
-        if destination.len() == 24 && self.0.fetch_add(1, std::sync::atomic::Ordering::Relaxed) == 1
-        {
-            stop_child(74);
-        }
-        SystemEntropy.fill(destination)
-    }
 }
 
 #[test]

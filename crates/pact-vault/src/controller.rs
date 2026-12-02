@@ -15,7 +15,7 @@ use pact_types::{
 use rusqlite::{Connection, Transaction, TransactionBehavior};
 
 use crate::database::VaultLease;
-use crate::snapshot::{Bootstrap, Snapshot, random};
+use crate::snapshot::{Bootstrap, Snapshot};
 
 type Result<T> = std::result::Result<T, ErrorCategory>;
 const STORAGE: ErrorCategory = ErrorCategory::StorageFailure;
@@ -42,7 +42,6 @@ pub struct Vault {
     directory: PathBuf,
     storage: Arc<dyn PlatformSecureStorage>,
     protect_files: Box<dyn Fn() -> Result<()> + Send + Sync>,
-    rng: Box<dyn EntropyProvider>,
     closed: AtomicBool,
     session: Mutex<Session>,
 }
@@ -86,7 +85,6 @@ impl Vault {
             directory,
             storage,
             protect_files,
-            rng: Box::new(SystemEntropy),
             closed: AtomicBool::new(false),
             session: Mutex::default(),
         }
@@ -165,7 +163,7 @@ impl Vault {
         }
         let epoch = self.state()?.epoch;
         let lease = VaultLease::acquire(&self.directory)?;
-        let operation_id = OperationId::from_bytes(random(self.rng.as_ref())?);
+        let operation_id = OperationId::from_bytes(SystemEntropy::public_bytes()?);
         let token = OperationToken {
             operation_id,
             session_generation: SessionGeneration::new(epoch),
@@ -268,7 +266,7 @@ impl Operation<'_> {
     }
     fn fresh(&self) -> Result<SecretBytes> {
         let mut key = SecretBytes::zeroed(32)?;
-        self.vault.rng.fill(key.expose_secret_mut())?;
+        SystemEntropy.fill(key.expose_secret_mut())?;
         Ok(key)
     }
     fn commit(&self, t: Transaction<'_>) -> Result<()> {
@@ -277,6 +275,7 @@ impl Operation<'_> {
     }
     fn read(&self, db: &Connection, key: &SecretBytes) -> Result<Snapshot> {
         let read = db.unchecked_transaction().map_err(|_| STORAGE)?;
+        self.files()?;
         let snapshot = Snapshot::read(&read, Bootstrap::read(&read)?, key)?;
         read.commit().map_err(|_| STORAGE)?;
         Ok(snapshot)
@@ -329,7 +328,7 @@ impl Operation<'_> {
             self.protect(other(current), &fresh)?;
             // Encrypt with the generated key and verify with the key opened from the slot.
             let opened = self.required(other(current))?;
-            Some((generation, random(self.vault.rng.as_ref())?, fresh, opened))
+            Some((generation, SystemEntropy::public_bytes()?, fresh, opened))
         } else {
             None
         };
@@ -351,7 +350,7 @@ impl Operation<'_> {
             }
             (key, key)
         };
-        snapshot.write(&t, encrypt, self.vault.rng.as_ref())?;
+        snapshot.write(&t, encrypt)?;
         Snapshot::read(&t, Bootstrap::read(&t)?, verify)?;
         self.commit(t)?;
         drop(db);

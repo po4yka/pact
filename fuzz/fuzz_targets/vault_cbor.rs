@@ -3,11 +3,19 @@
 #![no_main]
 
 use libfuzzer_sys::fuzz_target;
-use pact_codec::{Reader, Writer};
+use pact_codec::{Reader, Writer, initial_seed_commitment};
 
 fuzz_target!(|data: &[u8]| {
     if data.len() > 512 {
         return;
+    }
+    if let Ok(digest) = initial_seed_commitment(data) {
+        let mut writer = Writer::default();
+        writer.array(3).unwrap();
+        writer.uint(1).unwrap();
+        writer.uint(1).unwrap();
+        writer.bytes(&digest).unwrap();
+        assert_eq!(writer.finish(), data);
     }
     let mut r = Reader::new(data);
     let mut w = Writer::default();

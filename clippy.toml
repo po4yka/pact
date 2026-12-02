@@ -19,6 +19,7 @@ excessive-nesting-threshold = 6
 # Only SystemEntropy can call the OS entropy API (§3.4).
 disallowed-methods = [
     { path = "getrandom::fill", reason = "Randomness comes from EntropyProvider" },
+    { path = "getrandom::fill_uninit", reason = "Randomness comes from EntropyProvider" },
     { path = "std::time::SystemTime::now", reason = "Time comes from the ClockProvider (ARCHITECTURE §15.2)" },
     { path = "std::time::SystemTime::elapsed", reason = "Time comes from the ClockProvider (ARCHITECTURE §15.2)" },
     { path = "std::time::Instant::now", reason = "Time comes from the ClockProvider (ARCHITECTURE §15.2)" },

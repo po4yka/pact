@@ -2,6 +2,7 @@
 
 import PactCoreFFI
 import PactDesign
+import PactVault
 import SwiftUI
 import UIKit
 

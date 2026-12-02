@@ -15,6 +15,24 @@ use crate::secret::SecretBytes;
 /// The operating system entropy source for the local vault.
 pub struct SystemEntropy;
 
+impl SystemEntropy {
+    /// Returns public random bytes for a salt, nonce or identifier.
+    ///
+    /// # Errors
+    ///
+    /// An OS entropy failure aborts the operation before any bytes can be used.
+    #[expect(
+        clippy::disallowed_methods,
+        reason = "This is the production OS entropy provider."
+    )]
+    pub fn public_bytes<const N: usize>() -> ProviderResult<[u8; N]> {
+        let mut buffer = [std::mem::MaybeUninit::uninit(); N];
+        let bytes =
+            getrandom::fill_uninit(&mut buffer).map_err(|_| ErrorCategory::InternalFailure)?;
+        bytes.try_into().map_err(|_| ErrorCategory::InternalFailure)
+    }
+}
+
 impl EntropyProvider for SystemEntropy {
     #[expect(
         clippy::disallowed_methods,

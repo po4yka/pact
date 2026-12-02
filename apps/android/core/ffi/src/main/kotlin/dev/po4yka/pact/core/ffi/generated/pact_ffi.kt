@@ -1038,7 +1038,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_rotate_dek() and 0xFFFF) != 34095) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_set_vault_label() and 0xFFFF) != 27863) {
+    if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_set_vault_label() and 0xFFFF) != 25421) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_unlock_vault() and 0xFFFF) != 57717) {

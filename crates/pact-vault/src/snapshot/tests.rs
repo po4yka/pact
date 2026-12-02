@@ -2,7 +2,7 @@
 
 use super::*;
 
-/// Public fixture from tools/compatibility/storage_probe.py destination_record
+/// Public fixture from `tools/compatibility/storage_probe.py` (`destination_record`)
 /// and libsodium 1.0.22: generation 1, type 2, value C([]).
 #[test]
 fn rust_seals_the_same_record_as_the_independent_host_probe() -> Result<()> {
@@ -42,4 +42,14 @@ fn rust_seals_the_same_record_as_the_independent_host_probe() -> Result<()> {
         ]
     );
     Ok(())
+}
+
+#[expect(
+    clippy::disallowed_methods,
+    reason = "The recovery test child must exit after a row write and before SQLite commit."
+)]
+pub(super) fn interrupt_after_row_write() {
+    if std::env::var("PACT_TEST_VAULT_FAULT").as_deref() == Ok("mid-transaction") {
+        std::process::exit(74);
+    }
 }

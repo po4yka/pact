@@ -2440,7 +2440,7 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_ffi_checksum_method_vaultcontroller_rotate_dek() != 34095) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_ffi_checksum_method_vaultcontroller_set_vault_label() != 27863) {
+    if (uniffi_pact_ffi_checksum_method_vaultcontroller_set_vault_label() != 25421) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_ffi_checksum_method_vaultcontroller_unlock_vault() != 57717) {
