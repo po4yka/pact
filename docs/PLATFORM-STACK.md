@@ -110,7 +110,7 @@ API 37 has these effects on the UI:
 Design rules ([DESIGN.md](DESIGN.md) gives the principles, the components, and the screen patterns):
 
 - The UI follows Material 3. Material 3 1.5.0 has the stable Expressive components: split button, button group, toggle buttons, the FAB menu, the flexible app bars, and the Expressive menus. Experimental components, such as the loading indicator and `MaterialShapes`, are not used.
-- The theme uses `MaterialTheme`. Dynamic color sets the base color scheme.
+- The theme uses `MaterialTheme` with a fixed neutral light scheme and a fixed neutral dark scheme. Pact does not use dynamic color, because wallpaper colors can give the scheme a green or a red tone that looks like a trust status (decision of the project owner, 3 December 2026; [DESIGN.md §2.1](DESIGN.md#21-color)). `PactTheme.kt` still uses dynamic color until the change of [DESIGN.md §10.1](DESIGN.md#101-open-items), row "Android theme in the code".
 - The trust status colors are fixed extended color roles. They do not change with the wallpaper. Each status also has a text label and an icon, so color is never the only signal ([ARCHITECTURE.md §16.5](ARCHITECTURE.md#165-clear-results), [§16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)).
 - Icons are Material Symbols, added as vector drawables. The `material-icons-core` and `material-icons-extended` artifacts are not maintained and are not used.
 - Text fields use the `TextFieldState` overloads.
@@ -278,7 +278,7 @@ The application target enables Enhanced Security (`ENABLE_ENHANCED_SECURITY = YE
 - The design uses Liquid Glass through the standard components: navigation bars, toolbars, tab bars, sheets, and the `.glass` button styles. The content layer does not use custom glass effects.
 - Icons are SF Symbols. Colors are semantic system colors plus fixed status colors in `PactDesign`. Each status also has a text label and a symbol ([ARCHITECTURE.md §16.5](ARCHITECTURE.md#165-clear-results)).
 - Text uses the system text styles, so Dynamic Type works on each screen. Each control has a VoiceOver label ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)).
-- A destructive or irreversible action uses `confirmationDialog(_:item:…)` or an alert with a "Cancel" button, as the HIG specifies.
+- A destructive or irreversible action uses `confirmationDialog(_:item:…)` or an alert with a "Cancel" button, as the HIG specifies. The decisions of the review screen are the exception ([DESIGN.md §5.2](DESIGN.md#52-review)). The confirmation step of an approval is a sheet with the privacy cover on its root, because it shows the terms and the privacy cover does not hide a system dialog. A decline has only the system authorization prompt.
 - UIKit is used only where SwiftUI has no API: the camera preview layer and the `sceneCaptureState` trait ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)).
 
 ### 4.5. Navigation
@@ -375,7 +375,7 @@ Pact uses no DI library. The composition root in the application target creates 
 | UniFFI Swift 6 | Remove the wrapper workarounds when issue 2448 is closed |
 | Privacy manifest of the Rust library | The required-reason APIs that the Rust library calls |
 | Material 3 Expressive theme | Use `MaterialExpressiveTheme` when it is stable |
-| iOS privacy cover of presented views | The privacy cover is on the root view of the scene and does not hide sheets, alerts, dialogs, popovers, menus, or the keyboard ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)). Before the first flow that presents sensitive data, select one: the cover on the root of each presented view, or a cover window of UIKit in the scene. The second changes the UIKit rule of [§4.4](#44-ui-and-design) |
+| iOS privacy cover of presented views | Decided for sheets (3 December 2026): a sheet with sensitive data has the privacy cover on its root. The cover does not hide alerts, confirmation dialogs, popovers, menus, or the keyboard ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)), so these show no sensitive data ([DESIGN.md §9.1](DESIGN.md#91-rules-for-both-platforms)). Open: a sensitive text field and its keyboard; a cover window of UIKit in the scene would change the UIKit rule of [§4.4](#44-ui-and-design) |
 
 ## 7. Sources
 
