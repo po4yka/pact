@@ -13,6 +13,7 @@ struct FakeStorage {
     level: ProtectionLevel,
     /// Each open returns this value in place of the stored one.
     open_override: Option<Vec<u8>>,
+    delete_error: Option<ErrorCategory>,
     /// The delete does nothing and succeeds.
     delete_is_ignored: bool,
 }
@@ -23,6 +24,7 @@ impl FakeStorage {
             items: Mutex::new(Vec::new()),
             level,
             open_override: None,
+            delete_error: None,
             delete_is_ignored: false,
         }
     }
@@ -64,6 +66,9 @@ impl PlatformSecureStorage for FakeStorage {
     }
 
     fn delete(&self, item: SecretItem) -> ProviderResult<()> {
+        if let Some(error) = self.delete_error {
+            return Err(error);
+        }
         if !self.delete_is_ignored {
             self.items.lock().unwrap().retain(|entry| entry.0 != item);
         }
@@ -102,6 +107,18 @@ fn protect_rejects_software_protection_and_deletes_the_item() {
         Err(ErrorCategory::UnsupportedCapability)
     );
     assert!(!storage.contains(SecretItem::VaultDek));
+}
+
+#[test]
+fn protect_reports_a_failed_cleanup_of_a_rejected_item() {
+    let mut storage = FakeStorage::new(ProtectionLevel::Software);
+    storage.delete_error = Some(ErrorCategory::StorageFailure);
+    let secret = SecretBytes::from_vec(vec![3; 32]).unwrap();
+    assert_eq!(
+        protect(&storage, SecretItem::VaultDek, POLICY, &secret),
+        Err(ErrorCategory::StorageFailure)
+    );
+    assert!(storage.contains(SecretItem::VaultDek));
 }
 
 #[test]

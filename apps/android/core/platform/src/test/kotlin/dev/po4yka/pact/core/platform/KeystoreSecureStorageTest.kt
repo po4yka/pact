@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.core.platform
 
+import android.security.keystore.KeyProperties
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.po4yka.pact.core.ffi.AccessPolicy
 import dev.po4yka.pact.core.ffi.PactCoreException
@@ -21,17 +22,31 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** Software AES keys in memory with a fixed reported level. */
-private class FakeKeys(private val level: ProtectionLevel = ProtectionLevel.STRONG_BOX) :
-    WrappingKeys {
+/** In-memory wrapping keys with injectable KeyInfo properties. */
+private class FakeKeys : WrappingKeys {
     val keys = mutableMapOf<String, SecretKey>()
     var createFailure: PactErrorCategory? = null
+    var protection =
+        WrappingKeyProtection(
+            securityLevel = KeyProperties.SECURITY_LEVEL_STRONGBOX,
+            authenticationRequired = true,
+            hardwareEnforced = true,
+            validitySeconds = -1,
+            authenticators =
+                KeyProperties.AUTH_BIOMETRIC_STRONG or KeyProperties.AUTH_DEVICE_CREDENTIAL,
+            unlockedDeviceRequired = true,
+        )
 
-    override fun create(alias: String): Pair<SecretKey, ProtectionLevel> {
+    override fun create(alias: String): SecretKey {
         createFailure?.let { throw PactCoreException(it) }
         val key = KeyGenerator.getInstance("AES").apply { init(256) }.generateKey()
         keys[alias] = key
-        return key to level
+        return key
+    }
+
+    override fun protectionOf(key: SecretKey): WrappingKeyProtection {
+        check(key in keys.values)
+        return protection
     }
 
     override fun get(alias: String): SecretKey? = keys[alias]
@@ -193,20 +208,59 @@ class KeystoreSecureStorageTest {
         assertEquals(PactErrorCategory.STORAGE_FAILURE, failure)
     }
 
+    private fun rejectedProtections(): List<WrappingKeyProtection> =
+        with(keys.protection) {
+            listOf(
+                copy(securityLevel = KeyProperties.SECURITY_LEVEL_SOFTWARE),
+                copy(securityLevel = KeyProperties.SECURITY_LEVEL_UNKNOWN),
+                copy(authenticationRequired = false),
+                copy(hardwareEnforced = false),
+                copy(validitySeconds = 1),
+                copy(validitySeconds = -2),
+                copy(authenticators = KeyProperties.AUTH_DEVICE_CREDENTIAL),
+                copy(unlockedDeviceRequired = false),
+            )
+        }
+
     @Test
-    fun theReportedSoftwareLevelPassesToTheCore() {
-        val softwareStorage =
-            KeystoreSecureStorage(
-                SecretFileStore(directory) {},
-                FakeKeys(ProtectionLevel.SOFTWARE),
-                authorizer,
-            ) {
-                true
-            }
+    fun aRejectedWrappingKeyNeverPromptsOrWritesAFile() {
+        for (protection in rejectedProtections()) {
+            keys.protection = protection
+            val failure = rejection { storage.protect(SecretItem.VAULT_DEK, policy, secret) }
+            assertEquals(protection.toString(), PactErrorCategory.UNSUPPORTED_CAPABILITY, failure)
+            assertTrue(keys.keys.isEmpty())
+            assertEquals(emptyList<String>(), directory.list()?.toList())
+        }
+        assertEquals(0, authorizer.calls)
+        assertEquals(0, syncs)
+    }
+
+    @Test
+    fun openChecksTheKeyAgainBeforeAuthorizationAndPreservesTheItem() {
+        val original = keys.protection
+        storage.protect(SecretItem.VAULT_DEK, policy, secret)
+        for (protection in rejectedProtections()) {
+            keys.protection = protection
+            val failure = rejection { storage.open(SecretItem.VAULT_DEK, policy) }
+            assertEquals(protection.toString(), PactErrorCategory.UNSUPPORTED_CAPABILITY, failure)
+        }
+        assertEquals(1, authorizer.calls)
+        keys.protection = original
+        assertArrayEquals(secret, storage.open(SecretItem.VAULT_DEK, policy))
+    }
+
+    @Test
+    fun aTeeKeyWithZeroTimeoutProtectsAndOpens() {
+        keys.protection =
+            keys.protection.copy(
+                securityLevel = KeyProperties.SECURITY_LEVEL_TRUSTED_ENVIRONMENT,
+                validitySeconds = 0,
+            )
         assertEquals(
-            ProtectionLevel.SOFTWARE,
-            softwareStorage.protect(SecretItem.VAULT_DEK, policy, secret),
+            ProtectionLevel.TRUSTED_ENVIRONMENT,
+            storage.protect(SecretItem.VAULT_DEK, policy, secret),
         )
+        assertArrayEquals(secret, storage.open(SecretItem.VAULT_DEK, policy))
     }
 
     @Test

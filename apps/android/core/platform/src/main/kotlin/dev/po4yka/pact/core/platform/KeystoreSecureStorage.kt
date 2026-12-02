@@ -73,7 +73,8 @@ internal constructor(
             keys.delete(alias)
             var stored = false
             try {
-                val (key, level) = keys.create(alias)
+                val key = keys.create(alias)
+                val level = keys.protectionOf(key).requireUserPresence()
                 val cipher = crypto { newCipher().apply { init(Cipher.ENCRYPT_MODE, key) } }
                 val authorized = authorizer.authorize(cipher)
                 val ciphertext = crypto {
@@ -99,6 +100,7 @@ internal constructor(
         if (wrapped.policy != policy) throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
         val key =
             keys.get(alias(item)) ?: throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
+        keys.protectionOf(key).requireUserPresence()
         val cipher = crypto {
             newCipher().apply {
                 init(
