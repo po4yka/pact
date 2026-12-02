@@ -2,6 +2,7 @@
 
 internal import Foundation
 internal import PactCoreBindings
+internal import Synchronization
 
 /// The ``PactCore`` that calls the Rust core through the generated UniFFI
 /// bindings.
@@ -48,6 +49,14 @@ final class SecureStorageBridge: PactCoreBindings.SecureStorageProvider {
 
     init(_ storage: any SecureStorage) {
         self.storage = storage
+    }
+
+    func containsItem(item: PactCoreBindings.SecretItem) throws -> Bool {
+        do {
+            return try storage.contains(SecretItem(item))
+        } catch {
+            throw PactCoreBindings.PactError(error)
+        }
     }
 
     func protectItem(
@@ -135,7 +144,10 @@ extension PactCoreBindings.PactError {
 extension SecretItem {
     init(_ item: PactCoreBindings.SecretItem) {
         switch item {
-        case .vaultDek: self = .vaultDek
+        case .vaultDekA: self = .vaultDekA
+        case .vaultDekB: self = .vaultDekB
+        case .recipientSeedA: self = .recipientSeedA
+        case .recipientSeedB: self = .recipientSeedB
         case .storageProbe: self = .storageProbe
         }
     }
@@ -211,6 +223,88 @@ extension ProfileStatus {
     init(_ status: PactCoreBindings.ProfileStatus) {
         switch status {
         case .candidate: self = .candidate
+        case .implementedCandidate: self = .implementedCandidate
+        }
+    }
+}
+
+/// The hand-written boundary around an opaque Rust vault controller.
+public final class RustPactVault: PactVault {
+    private let controller: PactCoreBindings.VaultController
+    private let cancelAuthorization: @Sendable () -> Void
+
+    /// Creates the handle with a private directory and the platform providers.
+    public init(
+        directory: String,
+        storage: any SecureStorage,
+        protectFiles: @escaping @Sendable () throws(PactCoreError) -> Void,
+        cancelAuthorization: @escaping @Sendable () -> Void
+    ) throws(PactCoreError) {
+        self.cancelAuthorization = cancelAuthorization
+        controller = try callCore {
+            try PactCoreBindings.VaultController(
+                directory: directory,
+                storage: SecureStorageBridge(storage),
+                files: VaultFilesBridge(protectFiles)
+            )
+        }
+    }
+
+    /// Runs one action outside the main actor.
+    @concurrent
+    public func perform(_ action: VaultAction) async throws(PactCoreError) -> VaultStatus {
+        let cancellationFailure = Mutex<PactCoreError?>(nil)
+        let response = await withTaskCancellationHandler {
+            Result { () throws(PactCoreError) -> VaultStatus in
+                if Task.isCancelled { throw .cancelled }
+                return try run(action)
+            }
+        } onCancel: {
+            do throws(PactCoreError) {
+                try self.lock()
+            } catch let failure {
+                cancellationFailure.withLock { $0 = failure }
+            }
+        }
+        if Task.isCancelled {
+            throw cancellationFailure.withLock { $0 } ?? .cancelled
+        }
+        return try response.get()
+    }
+
+    private func run(_ action: VaultAction) throws(PactCoreError) -> VaultStatus {
+        try callCore {
+            let result: PactCoreBindings.VaultStatus
+            switch action {
+            case .create: result = try controller.createVault()
+            case .unlock: result = try controller.unlockVault()
+            case .rotateDataKey: result = try controller.rotateDek()
+            case .verifyRecipientSeed: result = try controller.verifyRecipientSeed()
+            case .setLabel(let label): result = try controller.setVaultLabel(label: label)
+            }
+            return VaultStatus(keyGeneration: result.keyGeneration, label: result.label)
+        }
+    }
+
+    /// Stops this session. Rust does not wait for an outstanding platform prompt.
+    public func lock() throws(PactCoreError) {
+        defer { cancelAuthorization() }
+        try callCore { try controller.lockVault() }
+    }
+}
+
+private final class VaultFilesBridge: PactCoreBindings.VaultFilesProvider {
+    private let applyProtection: @Sendable () throws(PactCoreError) -> Void
+
+    init(_ applyProtection: @escaping @Sendable () throws(PactCoreError) -> Void) {
+        self.applyProtection = applyProtection
+    }
+
+    func protectFiles() throws {
+        do {
+            try applyProtection()
+        } catch {
+            throw PactCoreBindings.PactError(error)
         }
     }
 }

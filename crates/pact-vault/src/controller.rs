@@ -1,0 +1,374 @@
+// SPDX-License-Identifier: MPL-2.0
+
+use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex, MutexGuard};
+
+use pact_crypto::provider::{EntropyProvider, PlatformSecureStorage};
+use pact_crypto::secret::SecretBytes;
+use pact_crypto::secure_storage::{self, AccessPolicy, SecretItem};
+use pact_crypto::vault::{SystemEntropy, digest};
+use pact_types::{
+    CancellationGeneration, DeviceEpoch, ErrorCategory, OperationId, OperationToken, PayloadHash,
+    PolicyVersion, SessionGeneration,
+};
+use rusqlite::{Connection, Transaction, TransactionBehavior};
+
+use crate::database::VaultLease;
+use crate::snapshot::{Bootstrap, Snapshot, random};
+
+type Result<T> = std::result::Result<T, ErrorCategory>;
+const STORAGE: ErrorCategory = ErrorCategory::StorageFailure;
+const INVALID: ErrorCategory = ErrorCategory::InvalidEvidence;
+const POLICY: AccessPolicy = AccessPolicy::UserPresence;
+
+/// The authenticated values that the unlocked application can display.
+pub struct VaultStatus {
+    /// The DEK generation of the committed snapshot.
+    pub key_generation: u64,
+    /// The local name of the vault.
+    pub label: String,
+}
+
+#[derive(Default)]
+struct Session {
+    epoch: u64,
+    active: Option<[u8; 32]>,
+    operation: Option<OperationToken>,
+}
+
+/// Coordinates protected storage, SQLite and foreground session invalidation.
+pub struct Vault {
+    directory: PathBuf,
+    storage: Arc<dyn PlatformSecureStorage>,
+    protect_files: Box<dyn Fn() -> Result<()> + Send + Sync>,
+    rng: Box<dyn EntropyProvider>,
+    closed: AtomicBool,
+    session: Mutex<Session>,
+}
+
+#[derive(Clone, Copy)]
+enum Action<'a> {
+    Create,
+    Unlock,
+    Rotate,
+    VerifySeed,
+    Label(&'a str),
+}
+
+impl Action<'_> {
+    fn payload_hash(self) -> Result<PayloadHash> {
+        let mut encoded = pact_codec::Writer::default();
+        let (name, argument) = match self {
+            Self::Create => ("create", ""),
+            Self::Unlock => ("unlock", ""),
+            Self::Rotate => ("rotate", ""),
+            Self::VerifySeed => ("verify-seed", ""),
+            Self::Label(label) => ("set-label", label),
+        };
+        encoded.array(2)?;
+        encoded.text(name)?;
+        encoded.text(argument)?;
+        Ok(PayloadHash::from_bytes(digest(&zeroize::Zeroizing::new(
+            encoded.finish(),
+        ))))
+    }
+}
+
+impl Vault {
+    /// Creates a locked controller. The platform supplies a private, non-backup directory.
+    pub fn new(
+        directory: PathBuf,
+        storage: Arc<dyn PlatformSecureStorage>,
+        protect_files: Box<dyn Fn() -> Result<()> + Send + Sync>,
+    ) -> Self {
+        Self {
+            directory,
+            storage,
+            protect_files,
+            rng: Box::new(SystemEntropy),
+            closed: AtomicBool::new(false),
+            session: Mutex::default(),
+        }
+    }
+    fn state(&self) -> Result<MutexGuard<'_, Session>> {
+        self.session
+            .lock()
+            .map_err(|_| ErrorCategory::InternalFailure)
+    }
+
+    /// Cancels all operations and invalidates the unlocked session.
+    ///
+    /// # Errors
+    ///
+    /// Returns an internal error if the session state is unavailable.
+    pub fn lock(&self) -> Result<()> {
+        self.closed.store(true, Ordering::Release);
+        let mut s = self.state()?;
+        s.active = None;
+        s.operation = None;
+        s.epoch = s
+            .epoch
+            .checked_add(1)
+            .ok_or(ErrorCategory::InternalFailure)?;
+        Ok(())
+    }
+    /// Creates a new vault or resumes an interrupted first setup.
+    ///
+    /// # Errors
+    ///
+    /// Refuses existing state, unavailable protection and incomplete storage writes.
+    pub fn create(&self) -> Result<VaultStatus> {
+        self.run(Action::Create)
+    }
+    /// Opens the committed generation with user presence.
+    ///
+    /// # Errors
+    ///
+    /// Refuses a denied prompt, stale handle or inconsistent snapshot.
+    pub fn unlock(&self) -> Result<VaultStatus> {
+        self.run(Action::Unlock)
+    }
+    /// Changes the DEK and authenticates the committed successor before cleanup.
+    ///
+    /// # Errors
+    ///
+    /// Refuses an inactive session, an unsuccessful prompt or a failed transaction.
+    pub fn rotate(&self) -> Result<VaultStatus> {
+        self.run(Action::Rotate)
+    }
+    /// Checks that the device-bound seed still matches the authenticated record.
+    ///
+    /// # Errors
+    ///
+    /// Refuses an inactive session, a denied prompt or a seed that fails verification.
+    pub fn verify_seed(&self) -> Result<VaultStatus> {
+        self.run(Action::VerifySeed)
+    }
+    /// Writes the local vault name in an authenticated transaction.
+    ///
+    /// # Errors
+    ///
+    /// Refuses an oversize name, an inactive session or a failed transaction.
+    pub fn set_label(&self, label: &str) -> Result<VaultStatus> {
+        if label.len() > 128 {
+            return Err(ErrorCategory::MalformedInput);
+        }
+        self.run(Action::Label(label))
+    }
+
+    fn run(&self, action: Action<'_>) -> Result<VaultStatus> {
+        // Snapshot the epoch before performing I/O. A background transition while waiting for
+        // a file or generating an ID must also cancel setup and unlock.
+        if self.closed.load(Ordering::Acquire) {
+            return Err(ErrorCategory::Locked);
+        }
+        let epoch = self.state()?.epoch;
+        let lease = VaultLease::acquire(&self.directory)?;
+        let operation_id = OperationId::from_bytes(random(self.rng.as_ref())?);
+        let token = OperationToken {
+            operation_id,
+            session_generation: SessionGeneration::new(epoch),
+            device_epoch: DeviceEpoch::new(0),
+            policy_version: PolicyVersion::new(1),
+            immutable_payload_hash: action.payload_hash()?,
+            cancellation_generation: CancellationGeneration::new(epoch),
+        };
+        {
+            let mut s = self.state()?;
+            if self.closed.load(Ordering::Acquire) || s.epoch != epoch {
+                return Err(ErrorCategory::Cancelled);
+            }
+            if !matches!(action, Action::Create | Action::Unlock) && s.active.is_none() {
+                return Err(ErrorCategory::Locked);
+            }
+            s.operation = Some(token);
+        }
+        let op = Operation { vault: self, token };
+        let result = if matches!(action, Action::Create) {
+            op.setup(&lease)
+        } else {
+            op.use_vault(&lease, action)
+        };
+        let mut s = self.state()?;
+        if self.closed.load(Ordering::Acquire) || s.operation != Some(token) {
+            return Err(ErrorCategory::Cancelled);
+        }
+        s.operation = None;
+        match result {
+            Ok(snapshot) => {
+                let status = VaultStatus {
+                    key_generation: snapshot.boot.generation,
+                    label: snapshot.label()?.to_owned(),
+                };
+                s.active = Some(snapshot.boot.vault);
+                Ok(status)
+            }
+            Err(e) => {
+                s.active = None;
+                Err(e)
+            }
+        }
+    }
+}
+
+struct Operation<'a> {
+    vault: &'a Vault,
+    token: OperationToken,
+}
+
+fn slot(generation: u64) -> SecretItem {
+    if generation.is_multiple_of(2) {
+        SecretItem::VaultDekB
+    } else {
+        SecretItem::VaultDekA
+    }
+}
+fn other(item: SecretItem) -> SecretItem {
+    if item == SecretItem::VaultDekA {
+        SecretItem::VaultDekB
+    } else {
+        SecretItem::VaultDekA
+    }
+}
+fn tx(db: &Connection) -> Result<Transaction<'_>> {
+    Transaction::new_unchecked(db, TransactionBehavior::Immediate).map_err(|_| STORAGE)
+}
+
+impl Operation<'_> {
+    fn guard(&self) -> Result<MutexGuard<'_, Session>> {
+        let state = self.vault.state()?;
+        if self.vault.closed.load(Ordering::Acquire) || state.operation != Some(self.token) {
+            return Err(ErrorCategory::Cancelled);
+        }
+        Ok(state)
+    }
+    fn callback<T>(&self, call: impl FnOnce() -> Result<T>) -> Result<T> {
+        drop(self.guard()?);
+        let result = call();
+        drop(self.guard()?);
+        result
+    }
+    fn files(&self) -> Result<()> {
+        self.callback(|| (self.vault.protect_files)())
+    }
+    fn key(&self, item: SecretItem) -> Result<Option<SecretBytes>> {
+        self.callback(|| secure_storage::open(self.vault.storage.as_ref(), item, POLICY))
+    }
+    fn required(&self, item: SecretItem) -> Result<SecretBytes> {
+        self.key(item)?.ok_or(STORAGE)
+    }
+    fn protect(&self, item: SecretItem, key: &SecretBytes) -> Result<()> {
+        self.callback(|| {
+            secure_storage::protect(self.vault.storage.as_ref(), item, POLICY, key).map(|_| ())
+        })
+    }
+    fn delete(&self, item: SecretItem) -> Result<()> {
+        self.callback(|| self.vault.storage.delete(item))
+    }
+    fn fresh(&self) -> Result<SecretBytes> {
+        let mut key = SecretBytes::zeroed(32)?;
+        self.vault.rng.fill(key.expose_secret_mut())?;
+        Ok(key)
+    }
+    fn commit(&self, t: Transaction<'_>) -> Result<()> {
+        let _session = self.guard()?;
+        t.commit().map_err(|_| STORAGE)
+    }
+    fn read(&self, db: &Connection, key: &SecretBytes) -> Result<Snapshot> {
+        let read = db.unchecked_transaction().map_err(|_| STORAGE)?;
+        let snapshot = Snapshot::read(&read, Bootstrap::read(&read)?, key)?;
+        read.commit().map_err(|_| STORAGE)?;
+        Ok(snapshot)
+    }
+
+    fn use_vault(&self, lease: &VaultLease, action: Action<'_>) -> Result<Snapshot> {
+        let db = lease.connect(false)?;
+        self.files()?;
+        let bootstrap = Bootstrap::read(&db)?;
+        let current = slot(bootstrap.generation);
+        let key = self.required(current)?;
+        let snapshot = self.read(&db, &key)?;
+        if current != slot(snapshot.boot.generation) {
+            return Err(INVALID);
+        }
+        if !matches!(action, Action::Unlock) && self.guard()?.active != Some(snapshot.boot.vault) {
+            return Err(ErrorCategory::StaleState);
+        }
+        match action {
+            Action::Unlock => {
+                self.delete(other(current))?;
+                Ok(snapshot)
+            }
+            Action::VerifySeed => {
+                let seed = self.required(SecretItem::RecipientSeedA)?;
+                if digest(seed.expose_secret()) != snapshot.seed_commitment()? {
+                    return Err(INVALID);
+                }
+                Ok(snapshot)
+            }
+            Action::Rotate | Action::Label(_) => self.update(lease, db, snapshot, &key, action),
+            Action::Create => Err(ErrorCategory::InternalFailure),
+        }
+    }
+    fn update(
+        &self,
+        lease: &VaultLease,
+        db: crate::database::VaultConnection<'_>,
+        mut snapshot: Snapshot,
+        key: &SecretBytes,
+        action: Action<'_>,
+    ) -> Result<Snapshot> {
+        let current = slot(snapshot.boot.generation);
+        let successor_version = snapshot.boot.version.checked_add(1).ok_or(STORAGE)?;
+        let rotate = matches!(action, Action::Rotate);
+        let successor = if rotate {
+            let generation = snapshot.boot.generation.checked_add(1).ok_or(STORAGE)?;
+            self.delete(other(current))?;
+            let fresh = self.fresh()?;
+            self.protect(other(current), &fresh)?;
+            // Encrypt with the generated key and verify with the key opened from the slot.
+            let opened = self.required(other(current))?;
+            Some((generation, random(self.vault.rng.as_ref())?, fresh, opened))
+        } else {
+            None
+        };
+        let t = tx(&db)?;
+        self.files()?;
+        let found = Bootstrap::read(&t)?;
+        if !snapshot.boot.matches(&found) {
+            return Err(ErrorCategory::StaleState);
+        }
+        snapshot = Snapshot::read(&t, found, key)?;
+        snapshot.boot.version = successor_version;
+        let (encrypt, verify) = if let Some((generation, salt, ref fresh, ref opened)) = successor {
+            snapshot.boot.generation = generation;
+            snapshot.boot.salt = salt;
+            (fresh, opened)
+        } else {
+            if let Action::Label(label) = action {
+                snapshot.set_label(label)?;
+            }
+            (key, key)
+        };
+        snapshot.write(&t, encrypt, self.vault.rng.as_ref())?;
+        Snapshot::read(&t, Bootstrap::read(&t)?, verify)?;
+        self.commit(t)?;
+        drop(db);
+        let committed = lease.connect(false)?;
+        self.files()?;
+        let confirmed = self.read(&committed, verify)?;
+        if !confirmed.boot.matches(&snapshot.boot) {
+            return Err(INVALID);
+        }
+        if rotate {
+            self.delete(current)?;
+        }
+        Ok(confirmed)
+    }
+}
+
+mod setup;
+
+#[cfg(test)]
+mod tests;

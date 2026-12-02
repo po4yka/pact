@@ -24,6 +24,8 @@ import org.junit.runner.RunWith
 
 /** In-memory wrapping keys with injectable KeyInfo properties. */
 private class FakeKeys : WrappingKeys {
+    override fun contains(alias: String): Boolean = alias in keys
+
     val keys = mutableMapOf<String, SecretKey>()
     var createFailure: PactErrorCategory? = null
     var protection =
@@ -90,51 +92,64 @@ class KeystoreSecureStorageTest {
         }
 
     @Test
+    fun presenceReadsOnlyMetadataAndRejectsAnIncompleteSlot() {
+        val item = SecretItem.RECIPIENT_SEED_A
+        assertFalse(storage.contains(item))
+        storage.protect(item, policy, secret)
+        val calls = authorizer.calls
+        assertTrue(storage.contains(item))
+        assertEquals(calls, authorizer.calls)
+        keys.keys.clear()
+        assertEquals(PactErrorCategory.STORAGE_FAILURE, rejection { storage.contains(item) })
+        assertEquals(calls, authorizer.calls)
+    }
+
+    @Test
     fun aProtectedSecretOpensAfterTheAuthorization() {
         assertEquals(
             ProtectionLevel.STRONG_BOX,
-            storage.protect(SecretItem.VAULT_DEK, policy, secret),
+            storage.protect(SecretItem.VAULT_DEK_A, policy, secret),
         )
-        assertArrayEquals(secret, storage.open(SecretItem.VAULT_DEK, policy))
+        assertArrayEquals(secret, storage.open(SecretItem.VAULT_DEK_A, policy))
         assertEquals(2, authorizer.calls)
     }
 
     @Test
     fun theFileDoesNotContainTheSecret() {
-        storage.protect(SecretItem.VAULT_DEK, policy, secret)
+        storage.protect(SecretItem.VAULT_DEK_A, policy, secret)
         val content = File(directory, "vault-dek.bin").readBytes()
         assertFalse(content.toList().windowed(secret.size).any { it == secret.toList() })
     }
 
     @Test
     fun aMissingItemOpensAsNullWithoutAPrompt() {
-        assertNull(storage.open(SecretItem.VAULT_DEK, policy))
+        assertNull(storage.open(SecretItem.VAULT_DEK_A, policy))
         assertEquals(0, authorizer.calls)
     }
 
     @Test
     fun protectDoesNotReplaceAnItem() {
-        storage.protect(SecretItem.VAULT_DEK, policy, secret)
-        val failure = rejection { storage.protect(SecretItem.VAULT_DEK, policy, ByteArray(32)) }
+        storage.protect(SecretItem.VAULT_DEK_A, policy, secret)
+        val failure = rejection { storage.protect(SecretItem.VAULT_DEK_A, policy, ByteArray(32)) }
         assertEquals(PactErrorCategory.STORAGE_FAILURE, failure)
-        assertArrayEquals(secret, storage.open(SecretItem.VAULT_DEK, policy))
+        assertArrayEquals(secret, storage.open(SecretItem.VAULT_DEK_A, policy))
     }
 
     @Test
     fun theDeleteRemovesTheFileAndTheKey() {
-        storage.protect(SecretItem.VAULT_DEK, policy, secret)
-        storage.delete(SecretItem.VAULT_DEK)
-        assertNull(storage.open(SecretItem.VAULT_DEK, policy))
+        storage.protect(SecretItem.VAULT_DEK_A, policy, secret)
+        storage.delete(SecretItem.VAULT_DEK_A)
+        assertNull(storage.open(SecretItem.VAULT_DEK_A, policy))
         assertTrue(keys.keys.isEmpty())
-        storage.delete(SecretItem.VAULT_DEK)
+        storage.delete(SecretItem.VAULT_DEK_A)
     }
 
     @Test
     fun currentBiometryFailsClosed() {
         val protect = rejection {
-            storage.protect(SecretItem.VAULT_DEK, AccessPolicy.CURRENT_BIOMETRY, secret)
+            storage.protect(SecretItem.VAULT_DEK_A, AccessPolicy.CURRENT_BIOMETRY, secret)
         }
-        val open = rejection { storage.open(SecretItem.VAULT_DEK, AccessPolicy.CURRENT_BIOMETRY) }
+        val open = rejection { storage.open(SecretItem.VAULT_DEK_A, AccessPolicy.CURRENT_BIOMETRY) }
         assertEquals(PactErrorCategory.UNSUPPORTED_CAPABILITY, protect)
         assertEquals(PactErrorCategory.UNSUPPORTED_CAPABILITY, open)
         assertEquals(0, authorizer.calls)
@@ -143,7 +158,7 @@ class KeystoreSecureStorageTest {
     @Test
     fun protectNeedsASecureLockScreen() {
         deviceIsSecure = false
-        val failure = rejection { storage.protect(SecretItem.VAULT_DEK, policy, secret) }
+        val failure = rejection { storage.protect(SecretItem.VAULT_DEK_A, policy, secret) }
         assertEquals(PactErrorCategory.UNSUPPORTED_CAPABILITY, failure)
         assertTrue(keys.keys.isEmpty())
     }
@@ -151,60 +166,60 @@ class KeystoreSecureStorageTest {
     @Test
     fun aDeclinedPromptLeavesNoItem() {
         authorizer.rejection = PactErrorCategory.CANCELLED
-        val failure = rejection { storage.protect(SecretItem.VAULT_DEK, policy, secret) }
+        val failure = rejection { storage.protect(SecretItem.VAULT_DEK_A, policy, secret) }
         assertEquals(PactErrorCategory.CANCELLED, failure)
         assertTrue(keys.keys.isEmpty())
         authorizer.rejection = null
-        assertNull(storage.open(SecretItem.VAULT_DEK, policy))
+        assertNull(storage.open(SecretItem.VAULT_DEK_A, policy))
     }
 
     @Test
     fun aDeclinedPromptOnOpenIsARejection() {
-        storage.protect(SecretItem.VAULT_DEK, policy, secret)
+        storage.protect(SecretItem.VAULT_DEK_A, policy, secret)
         authorizer.rejection = PactErrorCategory.CANCELLED
-        val failure = rejection { storage.open(SecretItem.VAULT_DEK, policy) }
+        val failure = rejection { storage.open(SecretItem.VAULT_DEK_A, policy) }
         assertEquals(PactErrorCategory.CANCELLED, failure)
     }
 
     @Test
     fun aStoredPolicyThatDiffersIsRejectedWithoutAPrompt() {
-        storage.protect(SecretItem.VAULT_DEK, policy, secret)
+        storage.protect(SecretItem.VAULT_DEK_A, policy, secret)
         val file = File(directory, "vault-dek.bin")
         val bytes = file.readBytes()
         bytes[1] = AccessPolicy.CURRENT_BIOMETRY.code()
         file.writeBytes(bytes)
         val callsBefore = authorizer.calls
-        val failure = rejection { storage.open(SecretItem.VAULT_DEK, policy) }
+        val failure = rejection { storage.open(SecretItem.VAULT_DEK_A, policy) }
         assertEquals(PactErrorCategory.STORAGE_FAILURE, failure)
         assertEquals(callsBefore, authorizer.calls)
     }
 
     @Test
     fun aFileOfADifferentItemDoesNotDecrypt() {
-        storage.protect(SecretItem.VAULT_DEK, policy, secret)
+        storage.protect(SecretItem.VAULT_DEK_A, policy, secret)
         storage.protect(SecretItem.STORAGE_PROBE, policy, ByteArray(32))
         // The probe file under the name of the DEK, with the key of the DEK.
         File(directory, "storage-probe.bin").copyTo(File(directory, "vault-dek.bin"), true)
-        val failure = rejection { storage.open(SecretItem.VAULT_DEK, policy) }
+        val failure = rejection { storage.open(SecretItem.VAULT_DEK_A, policy) }
         assertEquals(PactErrorCategory.STORAGE_FAILURE, failure)
     }
 
     @Test
     fun aChangedCiphertextIsRejected() {
-        storage.protect(SecretItem.VAULT_DEK, policy, secret)
+        storage.protect(SecretItem.VAULT_DEK_A, policy, secret)
         val file = File(directory, "vault-dek.bin")
         val bytes = file.readBytes()
         bytes[bytes.size - 1] = (bytes[bytes.size - 1].toInt() xor 1).toByte()
         file.writeBytes(bytes)
-        val failure = rejection { storage.open(SecretItem.VAULT_DEK, policy) }
+        val failure = rejection { storage.open(SecretItem.VAULT_DEK_A, policy) }
         assertEquals(PactErrorCategory.STORAGE_FAILURE, failure)
     }
 
     @Test
     fun aMissingKeyIsAStorageFailure() {
-        storage.protect(SecretItem.VAULT_DEK, policy, secret)
+        storage.protect(SecretItem.VAULT_DEK_A, policy, secret)
         keys.keys.clear()
-        val failure = rejection { storage.open(SecretItem.VAULT_DEK, policy) }
+        val failure = rejection { storage.open(SecretItem.VAULT_DEK_A, policy) }
         assertEquals(PactErrorCategory.STORAGE_FAILURE, failure)
     }
 
@@ -226,7 +241,7 @@ class KeystoreSecureStorageTest {
     fun aRejectedWrappingKeyNeverPromptsOrWritesAFile() {
         for (protection in rejectedProtections()) {
             keys.protection = protection
-            val failure = rejection { storage.protect(SecretItem.VAULT_DEK, policy, secret) }
+            val failure = rejection { storage.protect(SecretItem.VAULT_DEK_A, policy, secret) }
             assertEquals(protection.toString(), PactErrorCategory.UNSUPPORTED_CAPABILITY, failure)
             assertTrue(keys.keys.isEmpty())
             assertEquals(emptyList<String>(), directory.list()?.toList())
@@ -238,15 +253,15 @@ class KeystoreSecureStorageTest {
     @Test
     fun openChecksTheKeyAgainBeforeAuthorizationAndPreservesTheItem() {
         val original = keys.protection
-        storage.protect(SecretItem.VAULT_DEK, policy, secret)
+        storage.protect(SecretItem.VAULT_DEK_A, policy, secret)
         for (protection in rejectedProtections()) {
             keys.protection = protection
-            val failure = rejection { storage.open(SecretItem.VAULT_DEK, policy) }
+            val failure = rejection { storage.open(SecretItem.VAULT_DEK_A, policy) }
             assertEquals(protection.toString(), PactErrorCategory.UNSUPPORTED_CAPABILITY, failure)
         }
         assertEquals(1, authorizer.calls)
         keys.protection = original
-        assertArrayEquals(secret, storage.open(SecretItem.VAULT_DEK, policy))
+        assertArrayEquals(secret, storage.open(SecretItem.VAULT_DEK_A, policy))
     }
 
     @Test
@@ -258,17 +273,17 @@ class KeystoreSecureStorageTest {
             )
         assertEquals(
             ProtectionLevel.TRUSTED_ENVIRONMENT,
-            storage.protect(SecretItem.VAULT_DEK, policy, secret),
+            storage.protect(SecretItem.VAULT_DEK_A, policy, secret),
         )
-        assertArrayEquals(secret, storage.open(SecretItem.VAULT_DEK, policy))
+        assertArrayEquals(secret, storage.open(SecretItem.VAULT_DEK_A, policy))
     }
 
     @Test
     fun aWriteSyncsTheDirectoryAndLeavesNoTemporaryFile() {
-        storage.protect(SecretItem.VAULT_DEK, policy, secret)
+        storage.protect(SecretItem.VAULT_DEK_A, policy, secret)
         assertEquals(1, syncs)
         assertEquals(listOf("vault-dek.bin"), directory.list()?.toList())
-        storage.delete(SecretItem.VAULT_DEK)
+        storage.delete(SecretItem.VAULT_DEK_A)
         assertEquals(2, syncs)
     }
 
@@ -282,7 +297,7 @@ class KeystoreSecureStorageTest {
             ) {
                 true
             }
-        val failure = rejection { failing.protect(SecretItem.VAULT_DEK, policy, secret) }
+        val failure = rejection { failing.protect(SecretItem.VAULT_DEK_A, policy, secret) }
         assertEquals(PactErrorCategory.STORAGE_FAILURE, failure)
         assertTrue(keys.keys.isEmpty())
     }
@@ -290,9 +305,9 @@ class KeystoreSecureStorageTest {
     @Test
     fun aFailedKeyCreationLeavesNoItem() {
         keys.createFailure = PactErrorCategory.UNSUPPORTED_CAPABILITY
-        val failure = rejection { storage.protect(SecretItem.VAULT_DEK, policy, secret) }
+        val failure = rejection { storage.protect(SecretItem.VAULT_DEK_A, policy, secret) }
         assertEquals(PactErrorCategory.UNSUPPORTED_CAPABILITY, failure)
         assertTrue(keys.keys.isEmpty())
-        assertNull(storage.open(SecretItem.VAULT_DEK, policy))
+        assertNull(storage.open(SecretItem.VAULT_DEK_A, policy))
     }
 }

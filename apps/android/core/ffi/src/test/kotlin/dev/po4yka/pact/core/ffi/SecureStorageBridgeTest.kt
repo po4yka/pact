@@ -6,6 +6,10 @@ import dev.po4yka.pact.core.ffi.generated.AccessPolicy as GeneratedAccessPolicy
 import dev.po4yka.pact.core.ffi.generated.PactException
 import dev.po4yka.pact.core.ffi.generated.ProtectionLevel as GeneratedProtectionLevel
 import dev.po4yka.pact.core.ffi.generated.SecretItem as GeneratedSecretItem
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -16,13 +20,18 @@ import org.junit.Test
 private class MemoryStorage(var rejection: PactErrorCategory? = null) : SecureStorage {
     val items = mutableMapOf<SecretItem, Pair<AccessPolicy, ByteArray>>()
 
+    override fun contains(item: SecretItem): Boolean {
+        rejection?.let { throw PactCoreException(it) }
+        return item in items
+    }
+
     override fun protect(
         item: SecretItem,
         policy: AccessPolicy,
         secret: ByteArray,
     ): ProtectionLevel {
         rejection?.let { throw PactCoreException(it) }
-        items[item] = policy to secret
+        items[item] = policy to secret.copyOf()
         return ProtectionLevel.TRUSTED_ENVIRONMENT
     }
 
@@ -39,6 +48,32 @@ private class MemoryStorage(var rejection: PactErrorCategory? = null) : SecureSt
 
 class SecureStorageBridgeTest {
     @Test
+    fun cancellingAQueuedVaultCallRetiresTheHandleAndItsPrompt() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        var promptRetired = false
+        val vault =
+            rustVaultSession(
+                dispatcher,
+                { throw AssertionError("cancelled work opened files") },
+                MemoryStorage(),
+                { throw AssertionError("cancelled work touched files") },
+                { promptRetired = true },
+            )
+        val operation = launch(start = CoroutineStart.UNDISPATCHED) { vault.unlockVault() }
+        operation.cancel()
+        operation.join()
+        assertEquals(true, promptRetired)
+        val error =
+            try {
+                vault.unlockVault()
+                throw AssertionError("retired handle opened a session")
+            } catch (failure: PactCoreException) {
+                failure.category
+            }
+        assertEquals(PactErrorCategory.LOCKED, error)
+    }
+
+    @Test
     fun theBridgeMovesTheValuesOfEachCall() {
         val storage = MemoryStorage()
         val bridge = SecureStorageBridge(storage)
@@ -47,19 +82,25 @@ class SecureStorageBridgeTest {
         assertEquals(
             GeneratedProtectionLevel.TRUSTED_ENVIRONMENT,
             bridge.protectItem(
-                GeneratedSecretItem.VAULT_DEK,
+                GeneratedSecretItem.VAULT_DEK_A,
                 GeneratedAccessPolicy.USER_PRESENCE,
                 secret,
             ),
         )
-        assertEquals(AccessPolicy.USER_PRESENCE, storage.items.getValue(SecretItem.VAULT_DEK).first)
-        assertArrayEquals(
-            secret,
-            bridge.openItem(GeneratedSecretItem.VAULT_DEK, GeneratedAccessPolicy.USER_PRESENCE),
+        assertEquals(
+            AccessPolicy.USER_PRESENCE,
+            storage.items.getValue(SecretItem.VAULT_DEK_A).first,
         )
-        bridge.deleteItem(GeneratedSecretItem.VAULT_DEK)
+        assertArrayEquals(ByteArray(3), secret)
+        assertEquals(true, bridge.containsItem(GeneratedSecretItem.VAULT_DEK_A))
+        assertArrayEquals(
+            byteArrayOf(1, 2, 3),
+            bridge.openItem(GeneratedSecretItem.VAULT_DEK_A, GeneratedAccessPolicy.USER_PRESENCE),
+        )
+        bridge.deleteItem(GeneratedSecretItem.VAULT_DEK_A)
+        assertEquals(false, bridge.containsItem(GeneratedSecretItem.VAULT_DEK_A))
         assertNull(
-            bridge.openItem(GeneratedSecretItem.VAULT_DEK, GeneratedAccessPolicy.USER_PRESENCE),
+            bridge.openItem(GeneratedSecretItem.VAULT_DEK_A, GeneratedAccessPolicy.USER_PRESENCE),
         )
     }
 
@@ -70,7 +111,7 @@ class SecureStorageBridgeTest {
             val thrown =
                 assertThrows(PactException::class.java) {
                     bridge.openItem(
-                        GeneratedSecretItem.VAULT_DEK,
+                        GeneratedSecretItem.VAULT_DEK_A,
                         GeneratedAccessPolicy.USER_PRESENCE,
                     )
                 }

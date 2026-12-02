@@ -20,6 +20,7 @@ extension ProfileStatus {
     var label: LocalizedStringKey {
         switch self {
         case .candidate: "Candidate"
+        case .implementedCandidate: "Implemented candidate"
         }
     }
 
@@ -30,6 +31,8 @@ extension ProfileStatus {
             The specification describes this profile as a candidate. Its format is not final, \
             and this version of Pact does not implement it.
             """
+        case .implementedCandidate:
+            "Pact implements this candidate profile. Its format can change."
         }
     }
 }

@@ -8,13 +8,12 @@
 //! buffer type [`secret::SecretBytes`], and the checked operations of the
 //! platform secure storage in [`secure_storage`].
 //!
-//! The crate has no cryptographic operation yet. It will own the
-//! compositions of `docs/CRYPTOGRAPHY.md` (`Pact-Sign-1`, `Pact-Seal-1`),
-//! built only from the selected libraries and platform providers. No
-//! cryptographic library is selected (`docs/CRYPTOGRAPHY.md` §14).
+//! The selected local vault composition is in [`vault`]. Signature and capsule
+//! processing require their own provider decisions (`docs/CRYPTOGRAPHY.md` §14).
 
 #![forbid(unsafe_code)]
 
 pub mod provider;
 pub mod secret;
 pub mod secure_storage;
+pub mod vault;

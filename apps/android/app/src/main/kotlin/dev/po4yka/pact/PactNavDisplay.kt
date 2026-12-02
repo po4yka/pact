@@ -14,8 +14,12 @@ import androidx.savedstate.serialization.SavedStateConfiguration
 import dev.po4yka.pact.feature.about.AboutKey
 import dev.po4yka.pact.feature.about.aboutEntries
 import dev.po4yka.pact.feature.about.aboutNavKeys
+import dev.po4yka.pact.feature.vault.VaultKey
+import dev.po4yka.pact.feature.vault.VaultScreen
+import dev.po4yka.pact.feature.vault.VaultViewModel
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
+import kotlinx.serialization.modules.subclass
 
 /**
  * The serializers of each navigation key of the application.
@@ -25,13 +29,18 @@ import kotlinx.serialization.modules.polymorphic
  * reflection, which R8 can break.
  */
 private val navigationStateConfiguration = SavedStateConfiguration {
-    serializersModule = SerializersModule { polymorphic(NavKey::class) { aboutNavKeys() } }
+    serializersModule = SerializersModule {
+        polymorphic(NavKey::class) {
+            aboutNavKeys()
+            subclass(VaultKey::class)
+        }
+    }
 }
 
 /** The top-level navigation display. The application owns the back stack as state. */
 @Composable
-fun PactNavDisplay(modifier: Modifier = Modifier) {
-    val backStack = rememberNavBackStack(navigationStateConfiguration, AboutKey)
+fun PactNavDisplay(vault: VaultViewModel, modifier: Modifier = Modifier) {
+    val backStack = rememberNavBackStack(navigationStateConfiguration, VaultKey)
     NavDisplay(
         backStack = backStack,
         modifier = modifier,
@@ -43,6 +52,9 @@ fun PactNavDisplay(modifier: Modifier = Modifier) {
                 rememberViewModelStoreNavEntryDecorator(),
             ),
         entryProvider =
-            entryProvider { aboutEntries(onOpenProfile = { key -> backStack.add(key) }) },
+            entryProvider {
+                entry<VaultKey> { VaultScreen(vault, onAbout = { backStack.add(AboutKey) }) }
+                aboutEntries(onOpenProfile = { key -> backStack.add(key) })
+            },
     )
 }

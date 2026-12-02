@@ -19,6 +19,7 @@ path = [
   "*.json",
   "**/*.json",
   "Cargo.lock",
+  "fuzz/Cargo.lock",
   "**/Package.resolved",
   "**/*.png",
   # The JSON configuration of swift format, which has no comment syntax.

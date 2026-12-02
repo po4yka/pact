@@ -1,0 +1,111 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.core.platform
+
+import android.app.Activity
+import android.app.KeyguardManager
+import android.content.ContextWrapper
+import androidx.test.core.app.ActivityScenario
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import dev.po4yka.pact.core.ffi.VaultSession
+import dev.po4yka.pact.core.ffi.rustVaultSession
+import java.io.File
+import java.nio.file.Files
+import javax.crypto.SecretKey
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/** Requires a secure lock screen and a person to answer the system prompts. */
+@RunWith(AndroidJUnit4::class)
+class VaultDeviceTest {
+    @Test
+    fun theProtectedSeedAndSavedRecordSurviveKeyRotationAndANewSession() {
+        val host = InstrumentationRegistry.getInstrumentation().targetContext
+        assertTrue(host.getSystemService(KeyguardManager::class.java).isDeviceSecure)
+        val root = Files.createTempDirectory(host.noBackupFilesDir.toPath(), "vault-test-").toFile()
+        val isolated =
+            object : ContextWrapper(host) {
+                override fun getNoBackupFilesDir(): File = root
+            }
+        val keys = TestKeys(root.name)
+        val files = VaultDirectory(isolated)
+        try {
+            ActivityScenario.launch(PromptTestActivity::class.java).use { scenario ->
+                var activity: Activity? = null
+                scenario.onActivity { activity = it }
+                fun newSession(): VaultSession {
+                    val storage =
+                        KeystoreSecureStorage(
+                            SecretFileStore(File(root, "secure-storage")),
+                            keys,
+                            BiometricPromptAuthorizer(
+                                { activity },
+                                "Pact vault test",
+                                "Authorize the test operation",
+                            ),
+                            { host.getSystemService(KeyguardManager::class.java).isDeviceSecure },
+                        )
+                    return rustVaultSession(
+                        Dispatchers.IO,
+                        { files.prepare().absolutePath },
+                        storage,
+                        files::protectFiles,
+                        storage::retire,
+                    )
+                }
+                val first = newSession()
+                try {
+                    runBlocking {
+                        assertEquals(1uL, first.createVault().keyGeneration)
+                        assertEquals("Device test", first.setVaultLabel("Device test").label)
+                        assertEquals(2uL, first.rotateDek().keyGeneration)
+                    }
+                } finally {
+                    first.lockVault()
+                }
+                val next = newSession()
+                try {
+                    runBlocking {
+                        val status = next.unlockVault()
+                        assertEquals(2uL, status.keyGeneration)
+                        assertEquals("Device test", status.label)
+                        assertEquals(status.keyGeneration, next.verifyRecipientSeed().keyGeneration)
+                    }
+                } finally {
+                    next.lockVault()
+                }
+            }
+        } finally {
+            keys.removeTestKeys()
+            assertTrue(root.deleteRecursively())
+        }
+    }
+
+    /** Each key lives under a new test-only alias within the instrumentation UID. */
+    private class TestKeys(private val namespace: String) : WrappingKeys {
+        private val hardware = AndroidKeyStoreWrappingKeys()
+        private val created = mutableSetOf<String>()
+
+        override fun create(alias: String): SecretKey {
+            val scoped = "$namespace.$alias"
+            created += scoped
+            return hardware.create(scoped)
+        }
+
+        override fun protectionOf(key: SecretKey): WrappingKeyProtection =
+            hardware.protectionOf(key)
+
+        override fun contains(alias: String): Boolean = hardware.contains("$namespace.$alias")
+
+        override fun get(alias: String): SecretKey? = hardware.get("$namespace.$alias")
+
+        override fun delete(alias: String) = hardware.delete("$namespace.$alias")
+
+        fun removeTestKeys() = created.forEach(hardware::delete)
+    }
+}

@@ -1,0 +1,128 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.core.ffi
+
+import dev.po4yka.pact.core.ffi.generated.VaultController
+import dev.po4yka.pact.core.ffi.generated.VaultFilesProvider
+import dev.po4yka.pact.core.ffi.generated.VaultStatus as GeneratedVaultStatus
+import kotlin.coroutines.resume
+import kotlin.coroutines.resumeWithException
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.suspendCancellableCoroutine
+
+/** The verified status for one unlocked vault. The label is private. */
+public class VaultStatus(public val keyGeneration: ULong, public val label: String)
+
+/** A foreground-only connection. Lock discards this connection permanently. */
+public interface VaultSession {
+    public suspend fun createVault(): VaultStatus
+
+    public suspend fun unlockVault(): VaultStatus
+
+    public suspend fun setVaultLabel(label: String): VaultStatus
+
+    public suspend fun rotateDek(): VaultStatus
+
+    public suspend fun verifyRecipientSeed(): VaultStatus
+
+    /**
+     * Invalidates pending operations before this call returns, including during a system prompt.
+     */
+    public fun lockVault()
+}
+
+/**
+ * Creates a session with trusted platform providers. The private directory is resolved off the UI
+ * thread.
+ */
+public fun rustVaultSession(
+    dispatcher: CoroutineDispatcher,
+    directory: () -> String,
+    storage: SecureStorage,
+    protectFiles: () -> Unit,
+    cancelPrompt: () -> Unit,
+): VaultSession = RustVaultSession(dispatcher, directory, storage, protectFiles, cancelPrompt)
+
+private class RustVaultSession(
+    private val dispatcher: CoroutineDispatcher,
+    private val directory: () -> String,
+    private val storage: SecureStorage,
+    private val protectFiles: () -> Unit,
+    private val cancelPrompt: () -> Unit,
+) : VaultSession {
+    private val monitor = Any()
+    private var controller: VaultController? = null
+    private var retired = false
+
+    private fun controller(): VaultController {
+        synchronized(monitor) {
+            if (retired) throw PactCoreException(PactErrorCategory.LOCKED)
+            controller?.let {
+                return it
+            }
+        }
+        val files =
+            object : VaultFilesProvider {
+                override fun protectFiles(): Unit = bridged { this@RustVaultSession.protectFiles() }
+            }
+        val path = directory()
+        val fresh = callCore { VaultController(path, SecureStorageBridge(storage), files) }
+        synchronized(monitor) {
+            if (!retired && controller == null) {
+                controller = fresh
+                return fresh
+            }
+            fresh.close()
+            return controller ?: throw PactCoreException(PactErrorCategory.LOCKED)
+        }
+    }
+
+    override fun lockVault() {
+        val current =
+            synchronized(monitor) {
+                retired = true
+                controller.also { controller = null }
+            }
+        try {
+            if (current != null) callCore { current.lockVault() }
+        } finally {
+            cancelPrompt()
+            current?.close()
+        }
+    }
+
+    private suspend fun execute(action: (VaultController) -> GeneratedVaultStatus): VaultStatus =
+        suspendCancellableCoroutine { result ->
+            result.invokeOnCancellation {
+                try {
+                    lockVault()
+                } catch (_: PactCoreException) {
+                    // The handle has been retired and closed. The caller already observes
+                    // cancellation.
+                }
+            }
+            dispatcher.dispatch(result.context) {
+                if (result.isActive) {
+                    try {
+                        val live = controller()
+                        val status = callCore { action(live) }
+                        result.resume(VaultStatus(status.keyGeneration, status.label))
+                    } catch (failure: Exception) {
+                        result.resumeWithException(failure)
+                    }
+                }
+            }
+        }
+
+    override suspend fun createVault(): VaultStatus = execute { it.createVault() }
+
+    override suspend fun unlockVault(): VaultStatus = execute { it.unlockVault() }
+
+    override suspend fun rotateDek(): VaultStatus = execute { it.rotateDek() }
+
+    override suspend fun verifyRecipientSeed(): VaultStatus = execute { it.verifyRecipientSeed() }
+
+    override suspend fun setVaultLabel(label: String): VaultStatus = execute {
+        it.setVaultLabel(label)
+    }
+}

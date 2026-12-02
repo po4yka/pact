@@ -21,12 +21,15 @@ internal fun ProfilePurpose.labelRes(): Int =
 @StringRes
 internal fun ProfileStatus.labelRes(): Int =
     when (this) {
+        ProfileStatus.IMPLEMENTED_CANDIDATE -> R.string.profile_status_implemented_candidate
         ProfileStatus.CANDIDATE -> R.string.profile_status_candidate
     }
 
 @StringRes
 internal fun ProfileStatus.descriptionRes(): Int =
     when (this) {
+        ProfileStatus.IMPLEMENTED_CANDIDATE ->
+            R.string.profile_status_implemented_candidate_description
         ProfileStatus.CANDIDATE -> R.string.profile_status_candidate_description
     }
 

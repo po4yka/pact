@@ -10,9 +10,7 @@
 # The script needs the pinned nightly toolchain and cargo-fuzz 0.13.2. Set
 # PACT_FUZZ_TOOLCHAIN to select a different installed toolchain name.
 #
-# No parser exists yet, so there is no fuzz/ directory and no target. Until the
-# change that adds the first parser adds fuzz/Cargo.toml and its targets, the
-# script prints a notice and exits 0. A fuzz/ directory without a target fails.
+# The local vault CBOR parser is the first target.
 
 set -euo pipefail
 

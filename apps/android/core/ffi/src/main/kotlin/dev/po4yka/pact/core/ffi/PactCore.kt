@@ -68,4 +68,6 @@ public enum class ProfileStatus {
      * the core does not implement it.
      */
     CANDIDATE,
+    /** The core uses this profile. Its format is under review. */
+    IMPLEMENTED_CANDIDATE,
 }

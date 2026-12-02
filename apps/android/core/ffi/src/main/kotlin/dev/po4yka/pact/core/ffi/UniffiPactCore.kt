@@ -112,5 +112,6 @@ internal fun GeneratedProfilePurpose.toModel(): ProfilePurpose =
 
 internal fun GeneratedProfileStatus.toModel(): ProfileStatus =
     when (this) {
+        GeneratedProfileStatus.IMPLEMENTED_CANDIDATE -> ProfileStatus.IMPLEMENTED_CANDIDATE
         GeneratedProfileStatus.CANDIDATE -> ProfileStatus.CANDIDATE
     }

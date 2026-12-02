@@ -15,6 +15,8 @@ publish = false
 [workspace.dependencies]
 pact-types = { path = "crates/pact-types" }
 pact-crypto = { path = "crates/pact-crypto" }
+pact-codec = { path = "crates/pact-codec" }
+pact-vault = { path = "crates/pact-vault" }
 # The binding generator and the runtime have one exact version
 # (docs/PLATFORM-STACK.md §2, docs/ARCHITECTURE.md §15.3).
 uniffi = { version = "=0.33.0" }

@@ -245,21 +245,35 @@ typedef void (*UniffiForeignFutureCompleteVoid)(uint64_t, UniffiForeignFutureRes
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_SECURE_STORAGE_PROVIDER_METHOD0
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_SECURE_STORAGE_PROVIDER_METHOD0
-typedef void (*UniffiCallbackInterfaceSecureStorageProviderMethod0)(uint64_t, RustBuffer, RustBuffer, RustBuffer, RustBuffer* _Nonnull, 
+typedef void (*UniffiCallbackInterfaceSecureStorageProviderMethod0)(uint64_t, RustBuffer, int8_t* _Nonnull, 
         RustCallStatus *_Nonnull uniffiCallStatus
     );
 
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_SECURE_STORAGE_PROVIDER_METHOD1
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_SECURE_STORAGE_PROVIDER_METHOD1
-typedef void (*UniffiCallbackInterfaceSecureStorageProviderMethod1)(uint64_t, RustBuffer, RustBuffer, RustBuffer* _Nonnull, 
+typedef void (*UniffiCallbackInterfaceSecureStorageProviderMethod1)(uint64_t, RustBuffer, RustBuffer, RustBuffer, RustBuffer* _Nonnull, 
         RustCallStatus *_Nonnull uniffiCallStatus
     );
 
 #endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_SECURE_STORAGE_PROVIDER_METHOD2
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_SECURE_STORAGE_PROVIDER_METHOD2
-typedef void (*UniffiCallbackInterfaceSecureStorageProviderMethod2)(uint64_t, RustBuffer, void* _Nonnull, 
+typedef void (*UniffiCallbackInterfaceSecureStorageProviderMethod2)(uint64_t, RustBuffer, RustBuffer, RustBuffer* _Nonnull, 
+        RustCallStatus *_Nonnull uniffiCallStatus
+    );
+
+#endif
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_SECURE_STORAGE_PROVIDER_METHOD3
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_SECURE_STORAGE_PROVIDER_METHOD3
+typedef void (*UniffiCallbackInterfaceSecureStorageProviderMethod3)(uint64_t, RustBuffer, void* _Nonnull, 
+        RustCallStatus *_Nonnull uniffiCallStatus
+    );
+
+#endif
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_VAULT_FILES_PROVIDER_METHOD0
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_VAULT_FILES_PROVIDER_METHOD0
+typedef void (*UniffiCallbackInterfaceVaultFilesProviderMethod0)(uint64_t, void* _Nonnull, 
         RustCallStatus *_Nonnull uniffiCallStatus
     );
 
@@ -269,10 +283,20 @@ typedef void (*UniffiCallbackInterfaceSecureStorageProviderMethod2)(uint64_t, Ru
 typedef struct UniffiVTableCallbackInterfaceSecureStorageProvider {
     UniffiCallbackInterfaceFree _Nonnull uniffiFree;
     UniffiCallbackInterfaceClone _Nonnull uniffiClone;
-    UniffiCallbackInterfaceSecureStorageProviderMethod0 _Nonnull protectItem;
-    UniffiCallbackInterfaceSecureStorageProviderMethod1 _Nonnull openItem;
-    UniffiCallbackInterfaceSecureStorageProviderMethod2 _Nonnull deleteItem;
+    UniffiCallbackInterfaceSecureStorageProviderMethod0 _Nonnull containsItem;
+    UniffiCallbackInterfaceSecureStorageProviderMethod1 _Nonnull protectItem;
+    UniffiCallbackInterfaceSecureStorageProviderMethod2 _Nonnull openItem;
+    UniffiCallbackInterfaceSecureStorageProviderMethod3 _Nonnull deleteItem;
 } UniffiVTableCallbackInterfaceSecureStorageProvider;
+
+#endif
+#ifndef UNIFFI_FFIDEF_V_TABLE_CALLBACK_INTERFACE_VAULT_FILES_PROVIDER
+#define UNIFFI_FFIDEF_V_TABLE_CALLBACK_INTERFACE_VAULT_FILES_PROVIDER
+typedef struct UniffiVTableCallbackInterfaceVaultFilesProvider {
+    UniffiCallbackInterfaceFree _Nonnull uniffiFree;
+    UniffiCallbackInterfaceClone _Nonnull uniffiClone;
+    UniffiCallbackInterfaceVaultFilesProviderMethod0 _Nonnull protectFiles;
+} UniffiVTableCallbackInterfaceVaultFilesProvider;
 
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_CLONE_SECURESTORAGEPROVIDER
@@ -290,6 +314,11 @@ void uniffi_pact_ffi_fn_free_securestorageprovider(uint64_t handle, RustCallStat
 void uniffi_pact_ffi_fn_init_callback_vtable_securestorageprovider(const UniffiVTableCallbackInterfaceSecureStorageProvider* _Nonnull vtable
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_SECURESTORAGEPROVIDER_CONTAINS_ITEM
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_SECURESTORAGEPROVIDER_CONTAINS_ITEM
+int8_t uniffi_pact_ffi_fn_method_securestorageprovider_contains_item(uint64_t ptr, RustBuffer item, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_SECURESTORAGEPROVIDER_PROTECT_ITEM
 #define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_SECURESTORAGEPROVIDER_PROTECT_ITEM
 RustBuffer uniffi_pact_ffi_fn_method_securestorageprovider_protect_item(uint64_t ptr, RustBuffer item, RustBuffer policy, RustBuffer secret, RustCallStatus *_Nonnull out_status
@@ -303,6 +332,71 @@ RustBuffer uniffi_pact_ffi_fn_method_securestorageprovider_open_item(uint64_t pt
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_SECURESTORAGEPROVIDER_DELETE_ITEM
 #define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_SECURESTORAGEPROVIDER_DELETE_ITEM
 void uniffi_pact_ffi_fn_method_securestorageprovider_delete_item(uint64_t ptr, RustBuffer item, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_CLONE_VAULTCONTROLLER
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_CLONE_VAULTCONTROLLER
+uint64_t uniffi_pact_ffi_fn_clone_vaultcontroller(uint64_t handle, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_FREE_VAULTCONTROLLER
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_FREE_VAULTCONTROLLER
+void uniffi_pact_ffi_fn_free_vaultcontroller(uint64_t handle, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_CONSTRUCTOR_VAULTCONTROLLER_NEW
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_CONSTRUCTOR_VAULTCONTROLLER_NEW
+uint64_t uniffi_pact_ffi_fn_constructor_vaultcontroller_new(RustBuffer directory, uint64_t storage, uint64_t files, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_CREATE_VAULT
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_CREATE_VAULT
+RustBuffer uniffi_pact_ffi_fn_method_vaultcontroller_create_vault(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_LOCK_VAULT
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_LOCK_VAULT
+void uniffi_pact_ffi_fn_method_vaultcontroller_lock_vault(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_ROTATE_DEK
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_ROTATE_DEK
+RustBuffer uniffi_pact_ffi_fn_method_vaultcontroller_rotate_dek(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_SET_VAULT_LABEL
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_SET_VAULT_LABEL
+RustBuffer uniffi_pact_ffi_fn_method_vaultcontroller_set_vault_label(uint64_t ptr, RustBuffer label, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_UNLOCK_VAULT
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_UNLOCK_VAULT
+RustBuffer uniffi_pact_ffi_fn_method_vaultcontroller_unlock_vault(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_VERIFY_RECIPIENT_SEED
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_VERIFY_RECIPIENT_SEED
+RustBuffer uniffi_pact_ffi_fn_method_vaultcontroller_verify_recipient_seed(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_CLONE_VAULTFILESPROVIDER
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_CLONE_VAULTFILESPROVIDER
+uint64_t uniffi_pact_ffi_fn_clone_vaultfilesprovider(uint64_t handle, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_FREE_VAULTFILESPROVIDER
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_FREE_VAULTFILESPROVIDER
+void uniffi_pact_ffi_fn_free_vaultfilesprovider(uint64_t handle, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_INIT_CALLBACK_VTABLE_VAULTFILESPROVIDER
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_INIT_CALLBACK_VTABLE_VAULTFILESPROVIDER
+void uniffi_pact_ffi_fn_init_callback_vtable_vaultfilesprovider(const UniffiVTableCallbackInterfaceVaultFilesProvider* _Nonnull vtable
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTFILESPROVIDER_PROTECT_FILES
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTFILESPROVIDER_PROTECT_FILES
+void uniffi_pact_ffi_fn_method_vaultfilesprovider_protect_files(uint64_t ptr, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_FUNC_CORE_INFO
@@ -588,6 +682,12 @@ uint16_t uniffi_pact_ffi_checksum_func_probe_secure_storage(void
     
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_SECURESTORAGEPROVIDER_CONTAINS_ITEM
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_SECURESTORAGEPROVIDER_CONTAINS_ITEM
+uint16_t uniffi_pact_ffi_checksum_method_securestorageprovider_contains_item(void
+    
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_SECURESTORAGEPROVIDER_PROTECT_ITEM
 #define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_SECURESTORAGEPROVIDER_PROTECT_ITEM
 uint16_t uniffi_pact_ffi_checksum_method_securestorageprovider_protect_item(void
@@ -603,6 +703,54 @@ uint16_t uniffi_pact_ffi_checksum_method_securestorageprovider_open_item(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_SECURESTORAGEPROVIDER_DELETE_ITEM
 #define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_SECURESTORAGEPROVIDER_DELETE_ITEM
 uint16_t uniffi_pact_ffi_checksum_method_securestorageprovider_delete_item(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCONTROLLER_CREATE_VAULT
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCONTROLLER_CREATE_VAULT
+uint16_t uniffi_pact_ffi_checksum_method_vaultcontroller_create_vault(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCONTROLLER_LOCK_VAULT
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCONTROLLER_LOCK_VAULT
+uint16_t uniffi_pact_ffi_checksum_method_vaultcontroller_lock_vault(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCONTROLLER_ROTATE_DEK
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCONTROLLER_ROTATE_DEK
+uint16_t uniffi_pact_ffi_checksum_method_vaultcontroller_rotate_dek(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCONTROLLER_SET_VAULT_LABEL
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCONTROLLER_SET_VAULT_LABEL
+uint16_t uniffi_pact_ffi_checksum_method_vaultcontroller_set_vault_label(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCONTROLLER_UNLOCK_VAULT
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCONTROLLER_UNLOCK_VAULT
+uint16_t uniffi_pact_ffi_checksum_method_vaultcontroller_unlock_vault(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCONTROLLER_VERIFY_RECIPIENT_SEED
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCONTROLLER_VERIFY_RECIPIENT_SEED
+uint16_t uniffi_pact_ffi_checksum_method_vaultcontroller_verify_recipient_seed(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTFILESPROVIDER_PROTECT_FILES
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTFILESPROVIDER_PROTECT_FILES
+uint16_t uniffi_pact_ffi_checksum_method_vaultfilesprovider_protect_files(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_CONSTRUCTOR_VAULTCONTROLLER_NEW
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_CONSTRUCTOR_VAULTCONTROLLER_NEW
+uint16_t uniffi_pact_ffi_checksum_constructor_vaultcontroller_new(void
     
 );
 #endif

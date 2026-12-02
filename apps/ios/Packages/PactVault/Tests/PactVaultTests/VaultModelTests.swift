@@ -1,0 +1,73 @@
+// SPDX-License-Identifier: MPL-2.0
+
+import PactCoreFFI
+import Testing
+
+@testable import PactVault
+
+/// Lets a test deliver a native result after the application locks.
+private actor DelayedVault: PactVault {
+    private var response: CheckedContinuation<VaultStatus, Never>?
+    private var started: CheckedContinuation<Void, Never>?
+
+    func perform(_ action: VaultAction) async throws(PactCoreError) -> VaultStatus {
+        await withCheckedContinuation { continuation in
+            response = continuation
+            started?.resume()
+            started = nil
+        }
+    }
+
+    func waitForRequest() async {
+        if response == nil {
+            await withCheckedContinuation { started = $0 }
+        }
+    }
+
+    func finish() {
+        response?.resume(returning: VaultStatus(keyGeneration: 7, label: "Private label"))
+        response = nil
+    }
+
+    nonisolated func lock() {}
+}
+
+@Suite struct VaultModelTests {
+    @Test func lockErasesTheLabelAndRejectsALateSuccess() async throws {
+        let handle = DelayedVault()
+        let model = VaultModel { handle }
+        let request = try #require(model.start(.unlock))
+        await handle.waitForRequest()
+        model.lock()
+        await handle.finish()
+        await request.value
+        #expect(model.status == nil)
+        #expect(!model.isBusy)
+    }
+
+    @Test func cancellationRejectsALateNativeResult() async throws {
+        let handle = DelayedVault()
+        let model = VaultModel { handle }
+        let request = try #require(model.start(.unlock))
+        await handle.waitForRequest()
+        request.cancel()
+        await handle.finish()
+        await request.value
+        #expect(model.error == .cancelled)
+        #expect(model.status == nil)
+        #expect(!model.isBusy)
+    }
+
+    @Test func aCompletedCallExposesOnlyTheReturnedValuesUntilLock() async throws {
+        let handle = DelayedVault()
+        let model = VaultModel { handle }
+        let request = try #require(model.start(.unlock))
+        await handle.waitForRequest()
+        #expect(model.start(.rotateDataKey) == nil)
+        await handle.finish()
+        await request.value
+        #expect(model.status == VaultStatus(keyGeneration: 7, label: "Private label"))
+        model.lock()
+        #expect(model.status == nil)
+    }
+}

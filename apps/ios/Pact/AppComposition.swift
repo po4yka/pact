@@ -2,6 +2,9 @@
 
 import Foundation
 import PactCoreFFI
+import PactPlatform
+import PactVault
+import UIKit
 
 /// The composition root (docs/PLATFORM-STACK.md §4.6).
 ///
@@ -11,6 +14,28 @@ import PactCoreFFI
 struct AppComposition {
     /// The Rust core.
     let core: any PactCore
+
+    /// The shared view model. Keychain prompts start only after an explicit vault action.
+    let vault: VaultModel
+
+    init(core: any PactCore) {
+        self.core = core
+        vault = VaultModel {
+            guard UIApplication.shared.applicationState == .active,
+                UIApplication.shared.isProtectedDataAvailable
+            else { throw .locked }
+            let directory = try VaultDirectory.prepare()
+            let storage = KeychainSecureStorage(
+                promptReason: String(localized: "Unlock protected Pact data on this device.")
+            )
+            return try RustPactVault(
+                directory: directory.location.path,
+                storage: storage,
+                protectFiles: directory.protectFiles,
+                cancelAuthorization: storage.cancelAuthorization
+            )
+        }
+    }
 
     /// The composition of the real application.
     static let live = AppComposition(core: RustPactCore())

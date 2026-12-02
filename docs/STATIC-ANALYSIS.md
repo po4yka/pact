@@ -158,7 +158,7 @@ These checks are not static, but CI runs them with the static checks:
 - **Fuzzing** runs on a schedule, not on each pull request. A short run of each target on each pull request checks that the targets build and run.
 - Miri and `cargo-fuzz` need a nightly toolchain. CI pins a dated nightly in these jobs only. The release build uses the stable toolchain of `rust-toolchain.toml`.
 - **The nightly pin.** The user selected `nightly-2026-11-28` (1.102.0-nightly, commit `c82ce1563` of 27 November 2026). It has the `miri` component on Linux x86_64 and macOS arm64. On 30 November 2026, `cargo miri test` passed on the five crates.
-- **Fuzz targets.** No parser exists yet, so there is no `fuzz/` directory. `tools/fuzz.sh <seconds>` runs each target of `cargo fuzz list` for the given time. Without `fuzz/Cargo.toml`, it prints a notice and exits 0 (decision of the user). A `fuzz/` directory without a target fails. The change that adds the first parser adds `fuzz/` and its targets.
+- **Fuzz targets.** The `vault_cbor` target checks deterministic local CBOR decoding against the canonical writer. `tools/fuzz.sh <seconds>` runs each target with its own time budget.
 
 ## 4. Android
 

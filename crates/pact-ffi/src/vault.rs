@@ -1,0 +1,129 @@
+// SPDX-License-Identifier: MPL-2.0
+
+//! Typed foreground operations for the encrypted local vault.
+
+use std::panic::AssertUnwindSafe;
+use std::path::PathBuf;
+use std::sync::Arc;
+
+use crate::boundary::guard;
+use crate::storage::ForeignSecureStorage;
+use crate::{PactError, SecureStorageProvider};
+
+/// Protects the private database and the sidecars created by SQLite.
+#[uniffi::export(with_foreign)]
+pub trait VaultFilesProvider: Send + Sync {
+    /// Applies and checks native protection on the fixed vault directory and its open files.
+    ///
+    /// # Errors
+    ///
+    /// Fails closed if a file is accessible with a weaker policy.
+    fn protect_files(&self) -> Result<(), PactError>;
+}
+
+/// The authenticated projection of the open vault.
+#[derive(uniffi::Record)]
+pub struct VaultStatus {
+    /// The data encryption key generation.
+    pub key_generation: u64,
+    /// The local vault name.
+    pub label: String,
+}
+impl From<pact_vault::VaultStatus> for VaultStatus {
+    fn from(status: pact_vault::VaultStatus) -> Self {
+        Self {
+            key_generation: status.key_generation,
+            label: status.label,
+        }
+    }
+}
+
+/// A controller for one foreground application session.
+#[derive(uniffi::Object)]
+pub struct VaultController(pact_vault::Vault);
+
+#[uniffi::export]
+impl VaultController {
+    /// Creates a locked controller from the trusted platform adapters and their private path.
+    ///
+    /// # Errors
+    ///
+    /// Rejects an invalid path.
+    #[uniffi::constructor]
+    pub fn new(
+        directory: String,
+        storage: Arc<dyn SecureStorageProvider>,
+        files: Arc<dyn VaultFilesProvider>,
+    ) -> Result<Arc<Self>, PactError> {
+        guard(AssertUnwindSafe(move || {
+            let path = PathBuf::from(directory);
+            if !path.is_absolute() {
+                return Err(PactError::MalformedInput);
+            }
+            Ok(Arc::new(Self(pact_vault::Vault::new(
+                path,
+                Arc::new(ForeignSecureStorage::new(storage)),
+                Box::new(move || files.protect_files().map_err(PactError::category)),
+            ))))
+        }))
+    }
+    /// Creates the first vault or completes authenticated initial setup after interruption.
+    ///
+    /// # Errors
+    ///
+    /// Refuses to replace an existing vault or reuse unverified keys.
+    pub fn create_vault(&self) -> Result<VaultStatus, PactError> {
+        self.call(|v| v.create())
+    }
+    /// Opens and authenticates the complete current snapshot.
+    ///
+    /// # Errors
+    ///
+    /// Returns the typed authorization, cancellation or integrity failure.
+    pub fn unlock_vault(&self) -> Result<VaultStatus, PactError> {
+        self.call(|v| v.unlock())
+    }
+    /// Rotates the DEK of an unlocked vault.
+    ///
+    /// # Errors
+    ///
+    /// Rejects a locked session, an incomplete write or an unverified successor.
+    pub fn rotate_dek(&self) -> Result<VaultStatus, PactError> {
+        self.call(|v| v.rotate())
+    }
+    /// Confirms possession of the protected seed without exporting it.
+    ///
+    /// # Errors
+    ///
+    /// Refuses an inactive session, denied prompt, missing slot or incorrect seed.
+    pub fn verify_recipient_seed(&self) -> Result<VaultStatus, PactError> {
+        self.call(|v| v.verify_seed())
+    }
+    /// Commits the local name to the encrypted settings record.
+    ///
+    /// # Errors
+    ///
+    /// Rejects an oversize name, an inactive session or a failed commit.
+    pub fn set_vault_label(&self, label: String) -> Result<VaultStatus, PactError> {
+        self.call(|v| v.set_label(&label))
+    }
+    /// Permanently invalidates this foreground handle.
+    ///
+    /// # Errors
+    ///
+    /// Returns a typed error on an internal failure.
+    pub fn lock_vault(&self) -> Result<(), PactError> {
+        guard(AssertUnwindSafe(|| self.0.lock().map_err(Into::into)))
+    }
+}
+
+impl VaultController {
+    fn call(
+        &self,
+        f: impl FnOnce(&pact_vault::Vault) -> Result<pact_vault::VaultStatus, pact_types::ErrorCategory>,
+    ) -> Result<VaultStatus, PactError> {
+        guard(AssertUnwindSafe(|| {
+            f(&self.0).map(Into::into).map_err(Into::into)
+        }))
+    }
+}

@@ -4,7 +4,7 @@
     <string name="about_title">About Pact</string>
     <string name="about_core_version_label">Version of the Rust core</string>
     <string name="about_profiles_title">Cryptographic profiles</string>
-    <string name="about_profiles_note">Each profile is a candidate. Its format is not final, and this version of Pact does no cryptographic operation with it.</string>
+    <string name="about_profiles_note">These profile formats are under review.</string>
     <string name="about_loading">Loading</string>
     <string name="about_retry">Try again</string>
 
@@ -17,6 +17,8 @@
     <string name="profile_purpose_capsule_encryption">Encryption of capsules</string>
     <string name="profile_purpose_local_storage_encryption">Encryption of local storage</string>
 
+    <string name="profile_status_implemented_candidate">Implemented candidate</string>
+    <string name="profile_status_implemented_candidate_description">Pact uses this candidate to encrypt local vault data. Its format is under review.</string>
     <string name="profile_status_candidate">Candidate</string>
     <string name="profile_status_candidate_description">The specification describes this profile as a candidate. Its format is not final, and this version of Pact does not implement it.</string>
 

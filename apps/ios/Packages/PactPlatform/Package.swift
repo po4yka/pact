@@ -36,7 +36,7 @@ let package = Package(
         ),
         .testTarget(
             name: "PactPlatformTests",
-            dependencies: ["PactPlatform"],
+            dependencies: ["PactPlatform", "PactCoreFFI"],
             swiftSettings: strictSettings
         ),
     ],
