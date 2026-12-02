@@ -10,6 +10,7 @@ Pact verifies trusted contacts and confirms specific intents with signed, end-to
 - `docs/ARCHITECTURE.md` — read before you change components, the trust model, protocol flows, the state machine, storage, the FFI boundary, platform code, or the carriers.
 - `docs/PLATFORM-STACK.md` — read before you add a dependency, a build tool, or a framework to the iOS or Android application, or change the module structure.
 - `docs/STATIC-ANALYSIS.md` — read before you add or change a formatter, a lint, a static analyzer, a suppression, or a CI job.
+- `docs/DESIGN.md` — read before you add or change a screen, a shared UI component, a color, a status label, or user-facing text.
 
 The constructions in these documents are candidates, not a frozen wire format. When the code and the specification disagree, or the specification is silent, stop and ask the user. A change of behavior updates the specification in the same change.
 

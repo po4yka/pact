@@ -307,7 +307,7 @@ tools/
 
 iOS receives the Rust library and the generated bindings in a verifiable XCFramework / Swift Package. Android receives the native libraries for the necessary ABIs and the Kotlin bindings in an AAR. Simulator builds and hardware builds are separate. Debug keys and test cryptographic profiles are not included in production.
 
-[PLATFORM-STACK.md](PLATFORM-STACK.md) selects the frameworks, libraries, tools, and versions of the two applications: the build systems, the UI frameworks, navigation, dependency injection, tests, and the module structure. [STATIC-ANALYSIS.md](STATIC-ANALYSIS.md) selects the formatters, linters, static analyzers, supply-chain checks, and CI gates of the Rust core and the two applications.
+[PLATFORM-STACK.md](PLATFORM-STACK.md) selects the frameworks, libraries, tools, and versions of the two applications: the build systems, the UI frameworks, navigation, dependency injection, tests, and the module structure. [STATIC-ANALYSIS.md](STATIC-ANALYSIS.md) selects the formatters, linters, static analyzers, supply-chain checks, and CI gates of the Rust core and the two applications. [DESIGN.md](DESIGN.md) defines the interface design of the two applications: the principles, the status presentation, the components, the screen patterns, and the writing rules.
 
 ## 5. Identity and trust model
 
