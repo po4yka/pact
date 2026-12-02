@@ -20,6 +20,7 @@ path = [
   "**/*.json",
   "Cargo.lock",
   "fuzz/Cargo.lock",
+  "fuzz/corpus/vault_cbor/seed-*.cbor",
   "**/Package.resolved",
   "**/*.png",
   # The JSON configuration of swift format, which has no comment syntax.
