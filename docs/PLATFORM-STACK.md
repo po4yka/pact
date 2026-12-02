@@ -107,7 +107,7 @@ API 37 has these effects on the UI:
 | Splash screen | `androidx.core:core-splashscreen` | 1.2.0 |
 | Baseline profiles | Plugin `androidx.baselineprofile`; `androidx.profileinstaller:profileinstaller` | 1.5.0; 1.4.1 |
 
-Design rules:
+Design rules ([DESIGN.md](DESIGN.md) gives the principles, the components, and the screen patterns):
 
 - The UI follows Material 3. Material 3 1.5.0 has the stable Expressive components: split button, button group, toggle buttons, the FAB menu, the flexible app bars, and the Expressive menus. Experimental components, such as the loading indicator and `MaterialShapes`, are not used.
 - The theme uses `MaterialTheme`. Dynamic color sets the base color scheme.
@@ -274,7 +274,7 @@ The application target enables Enhanced Security (`ENABLE_ENHANCED_SECURITY = YE
 
 ### 4.4. UI and design
 
-- The UI is SwiftUI and follows the Apple Human Interface Guidelines.
+- The UI is SwiftUI and follows the Apple Human Interface Guidelines. [DESIGN.md](DESIGN.md) gives the principles, the components, and the screen patterns.
 - The design uses Liquid Glass through the standard components: navigation bars, toolbars, tab bars, sheets, and the `.glass` button styles. The content layer does not use custom glass effects.
 - Icons are SF Symbols. Colors are semantic system colors plus fixed status colors in `PactDesign`. Each status also has a text label and a symbol ([ARCHITECTURE.md §16.5](ARCHITECTURE.md#165-clear-results)).
 - Text uses the system text styles, so Dynamic Type works on each screen. Each control has a VoiceOver label ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)).
