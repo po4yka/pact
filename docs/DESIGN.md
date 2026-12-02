@@ -4,7 +4,7 @@
 
 - **Document version:** 0.2
 - **Date:** 3 December 2026
-- **Status:** draft. The values and the components in this document are candidates, except the decisions of the owner in [§10.3](#103-decisions-of-the-owner). At this time the two applications use only the status colors, and the iOS application uses the privacy cover. The Android theme still uses dynamic color ([§10.1](#101-open-items))
+- **Status:** draft. The values and the components in this document are candidates, except the decisions of the owner in [§10.3](#103-decisions-of-the-owner). At this time the two applications use the status colors, and the iOS application uses the privacy cover. The Android theme uses the fixed neutral scheme of [§9.3](#93-android-and-material-3).
 - **Platforms:** iOS 27+ and Android 17 / API 37+
 
 This document defines how the Pact applications look, behave, and speak to the user. [ARCHITECTURE.md](ARCHITECTURE.md) defines what the interface shows ([§15.5](ARCHITECTURE.md#155-ui-model), [§16.5](ARCHITECTURE.md#165-clear-results), [§16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)). [PLATFORM-STACK.md](PLATFORM-STACK.md) selects the frameworks and the design systems ([§3.4](PLATFORM-STACK.md#34-ui-and-design), [§4.4](PLATFORM-STACK.md#44-ui-and-design)). When this document and those two documents disagree, those documents lead, and this document gets a correction.
@@ -269,7 +269,8 @@ Platform facts:
 
 Pact rules:
 
-- The theme is `MaterialTheme` with a fixed neutral light scheme and a fixed neutral dark scheme. It does not use dynamic color. The exact values are candidates in `:core:designsystem`. `PactTheme.statusColors` gives the status colors ([PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design)). `MaterialExpressiveTheme` waits for a stable release ([PLATFORM-STACK.md §6](PLATFORM-STACK.md#6-open-items)).
+- The theme is `MaterialTheme` with a fixed neutral light scheme and a fixed neutral dark scheme. It does not use dynamic color. The values are in `PactColorScheme.kt` of `:core:designsystem`. The owner approved them ([§10.3](#103-decisions-of-the-owner)). `PactTheme.statusColors` gives the status colors ([PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design)). `MaterialExpressiveTheme` waits for a stable release ([PLATFORM-STACK.md §6](PLATFORM-STACK.md#6-open-items)).
+- Each role of the scheme, except the four error roles, is a gray without chroma. Each role uses the Material 3 tone of that role. The primary, secondary, and tertiary roles are the same gray, so Pact has no accent color. The error roles are the Material 3 baseline red of the Compose library. They are not status colors, and a status view does not use them. The unit tests check the error roles against the baseline. They also check that each text role has a contrast ratio of at least 4.5:1 with each background that the tests list for it (WCAG 2.2 level AA).
 - Content uses the `surface` and `surfaceContainer` roles. A status view is a `Surface` with the container color of its role and the content color of its role.
 - Candidate type roles: `headlineMedium` for a screen title, `titleMedium` for a section title, `bodyLarge` for body text, `bodyMedium` for supporting text, and the default `labelLarge` of the buttons. An amount uses `headlineSmall` with the font feature `tnum`.
 - Candidate: the decision buttons are in the content, after the facts. They have equal width in a `Row`. At a large font scale or in a narrow window, they stack vertically with the same width.
@@ -307,8 +308,6 @@ The mapping is a candidate. It names the standard component that each shared com
 | Item | What must be decided or checked |
 | --- | --- |
 | Pause before approval | A short pause before the approve button becomes active can decrease approvals without attention when a caller puts pressure on the user. It also adds a wait to each approval and can add habituation ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)). A study with users decides |
-| Android theme in the code | `PactTheme.kt` still uses dynamic color. The change to the fixed neutral scheme of [§9.3](#93-android-and-material-3) updates the theme and records the screenshots again |
-| Neutral scheme values | The exact colors of the fixed neutral Material 3 scheme in `:core:designsystem`, and their contrast in the light and the dark scheme |
 | Trust state labels and symbols | The table of [§3.2](#32-trust-states); the text needs a review with users and translators |
 | Neutral status role | `Unverified` and `Suspended` use `attention`. A fourth neutral role is possible |
 | Transferability explanation | The text of item 5 of [§5.2](#52-review); [ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production), row "History" |
@@ -358,6 +357,7 @@ The project owner decided the questions below on 3 December 2026. The named sect
 | Presentation of the confirmation step on iOS | A sheet with the privacy cover on its root, not a system dialog | [§9.2](#92-ios-27-and-liquid-glass); [PLATFORM-STACK.md §6](PLATFORM-STACK.md#6-open-items) |
 | Decision buttons | The approve button has the prominent style; the other decisions have the standard style | [§5.2](#52-review), [§9.2](#92-ios-27-and-liquid-glass), [§9.3](#93-android-and-material-3) |
 | Color scheme and accent | A fixed neutral scheme on Android, without dynamic color; the system accent on iOS; no accent color of Pact | [§2.1](#21-color), [§9.3](#93-android-and-material-3); [PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design) |
+| Neutral scheme values | The gray values of `PactColorScheme.kt`; the error roles are the Material 3 baseline red of the Compose library | [§9.3](#93-android-and-material-3) |
 | Carrier warning | The full explanation before the first use of the share sheet to send a capsule, then one short line on the send screen; no list of the selected applications | [§5.5](#55-sending-a-capsule) |
 
 ## 11. Sources
