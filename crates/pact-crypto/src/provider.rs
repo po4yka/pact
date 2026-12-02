@@ -93,7 +93,8 @@ pub trait PlatformSecureStorage: Send + Sync {
     /// Keeps `secret` as `item`, with the access `policy`.
     ///
     /// The provider does not replace an item that exists: the caller deletes
-    /// it first. The provider stores the policy with the item.
+    /// it first. The provider stores the policy with the item. Before it uses
+    /// the secret, it must verify that the key enforces the required protection.
     ///
     /// # Errors
     ///

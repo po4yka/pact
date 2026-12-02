@@ -102,7 +102,7 @@ const PROBE_VALUE: [u8; 32] = *b"Pact/SecureStorageProbe/1\0\0\0\0\0\0\0";
 /// [`AccessPolicy::is_supported`] rejects, without a provider call. Returns
 /// the error of the provider. Returns [`ErrorCategory::UnsupportedCapability`]
 /// if the provider reports a protection that [`ProtectionLevel::is_accepted`]
-/// rejects; the item is then deleted.
+/// rejects. If removal of that item fails, returns the cleanup error.
 pub fn protect(
     storage: &dyn PlatformSecureStorage,
     item: SecretItem,
@@ -114,8 +114,8 @@ pub fn protect(
     if level.is_accepted() {
         Ok(level)
     } else {
-        // The rejection does not depend on the result of the delete.
-        let _deleted = storage.delete(item);
+        // A provider that reports success with a rejected level broke its contract.
+        storage.delete(item)?;
         Err(ErrorCategory::UnsupportedCapability)
     }
 }

@@ -18,10 +18,11 @@ import javax.crypto.SecretKeyFactory
 
 /** The Keystore keys that wrap the secrets: one AES-256-GCM key for each item. */
 internal interface WrappingKeys {
-    /**
-     * Creates the key [alias], and returns it with the protection level that the Keystore reports.
-     */
-    fun create(alias: String): Pair<SecretKey, ProtectionLevel>
+    /** Creates a wrapping key. The caller checks its protection before use. */
+    fun create(alias: String): SecretKey
+
+    /** Reads the protection of this exact key from the provider. */
+    fun protectionOf(key: SecretKey): WrappingKeyProtection
 
     /** Returns the key [alias], or `null` if it does not exist. */
     fun get(alias: String): SecretKey?
@@ -41,27 +42,15 @@ internal interface WrappingKeys {
  * - works only while the device is unlocked;
  * - is in StrongBox when the device has StrongBox, otherwise in the trusted execution environment.
  *   It is never created as a software key on purpose; if the Keystore reports software protection,
- *   the core rejects it.
+ *   the adapter rejects it before use.
  */
 internal class AndroidKeyStoreWrappingKeys : WrappingKeys {
-    override fun create(alias: String): Pair<SecretKey, ProtectionLevel> {
-        val key =
-            try {
-                generate(alias, strongBox = true)
-            } catch (_: StrongBoxUnavailableException) {
-                // The device has no StrongBox. The TEE is the strongest Keystore of the device, and
-                // the reported level shows it.
-                generate(alias, strongBox = false)
-            }
-        val level =
-            try {
-                levelOf(key)
-            } catch (exception: PactCoreException) {
-                delete(alias)
-                throw exception
-            }
-        return key to level
-    }
+    override fun create(alias: String): SecretKey =
+        try {
+            generate(alias, strongBox = true)
+        } catch (_: StrongBoxUnavailableException) {
+            generate(alias, strongBox = false)
+        }
 
     override fun get(alias: String): SecretKey? = keystore { store ->
         store.getKey(alias, null) as? SecretKey
@@ -84,7 +73,7 @@ internal class AndroidKeyStoreWrappingKeys : WrappingKeys {
                 .setUserAuthenticationRequired(true)
                 .setUserAuthenticationParameters(
                     0,
-                    KeyProperties.AUTH_BIOMETRIC_STRONG or KeyProperties.AUTH_DEVICE_CREDENTIAL,
+                    WrappingKeyProtection.AUTHENTICATORS,
                 )
                 .setInvalidatedByBiometricEnrollment(false)
                 .setUnlockedDeviceRequired(true)
@@ -104,21 +93,24 @@ internal class AndroidKeyStoreWrappingKeys : WrappingKeys {
         }
     }
 
-    private fun levelOf(key: SecretKey): ProtectionLevel {
+    override fun protectionOf(key: SecretKey): WrappingKeyProtection {
         val info =
             try {
                 SecretKeyFactory.getInstance(key.algorithm, ANDROID_KEY_STORE)
                     .getKeySpec(key, KeyInfo::class.java) as KeyInfo
             } catch (_: GeneralSecurityException) {
                 throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
+            } catch (_: ProviderException) {
+                throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
             }
-        return when (info.securityLevel) {
-            KeyProperties.SECURITY_LEVEL_STRONGBOX -> ProtectionLevel.STRONG_BOX
-            KeyProperties.SECURITY_LEVEL_TRUSTED_ENVIRONMENT -> ProtectionLevel.TRUSTED_ENVIRONMENT
-            KeyProperties.SECURITY_LEVEL_SOFTWARE -> ProtectionLevel.SOFTWARE
-            // An unknown level is not claimed as hardware.
-            else -> throw PactCoreException(PactErrorCategory.UNSUPPORTED_CAPABILITY)
-        }
+        return WrappingKeyProtection(
+            securityLevel = info.securityLevel,
+            authenticationRequired = info.isUserAuthenticationRequired,
+            hardwareEnforced = info.isUserAuthenticationRequirementEnforcedBySecureHardware,
+            validitySeconds = info.userAuthenticationValidityDurationSeconds,
+            authenticators = info.userAuthenticationType,
+            unlockedDeviceRequired = info.isUnlockedDeviceRequired,
+        )
     }
 
     private inline fun <T> keystore(call: (KeyStore) -> T): T =
@@ -133,5 +125,38 @@ internal class AndroidKeyStoreWrappingKeys : WrappingKeys {
     private companion object {
         const val ANDROID_KEY_STORE = "AndroidKeyStore"
         const val KEY_BITS = 256
+    }
+}
+
+/** The access restrictions that KeyInfo reports for one wrapping key. */
+internal data class WrappingKeyProtection(
+    val securityLevel: Int,
+    val authenticationRequired: Boolean,
+    val hardwareEnforced: Boolean,
+    val validitySeconds: Int,
+    val authenticators: Int,
+    val unlockedDeviceRequired: Boolean,
+) {
+    fun requireUserPresence(): ProtectionLevel {
+        // KeyInfo documents -1 for each use. Keystore2 reports 0 when AUTH_TIMEOUT is absent.
+        if (
+            !authenticationRequired ||
+                !hardwareEnforced ||
+                validitySeconds !in -1..0 ||
+                authenticators != AUTHENTICATORS ||
+                !unlockedDeviceRequired
+        ) {
+            throw PactCoreException(PactErrorCategory.UNSUPPORTED_CAPABILITY)
+        }
+        return when (securityLevel) {
+            KeyProperties.SECURITY_LEVEL_STRONGBOX -> ProtectionLevel.STRONG_BOX
+            KeyProperties.SECURITY_LEVEL_TRUSTED_ENVIRONMENT -> ProtectionLevel.TRUSTED_ENVIRONMENT
+            else -> throw PactCoreException(PactErrorCategory.UNSUPPORTED_CAPABILITY)
+        }
+    }
+
+    companion object {
+        const val AUTHENTICATORS =
+            KeyProperties.AUTH_BIOMETRIC_STRONG or KeyProperties.AUTH_DEVICE_CREDENTIAL
     }
 }
