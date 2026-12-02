@@ -139,13 +139,9 @@ internal data class WrappingKeyProtection(
 ) {
     fun requireUserPresence(): ProtectionLevel {
         // KeyInfo documents -1 for each use. Keystore2 reports 0 when AUTH_TIMEOUT is absent.
-        if (
-            !authenticationRequired ||
-                !hardwareEnforced ||
-                validitySeconds !in -1..0 ||
-                authenticators != AUTHENTICATORS ||
-                !unlockedDeviceRequired
-        ) {
+        val hardwareAuthPerUse =
+            authenticationRequired && hardwareEnforced && validitySeconds in -1..0
+        if (!hardwareAuthPerUse || authenticators != AUTHENTICATORS || !unlockedDeviceRequired) {
             throw PactCoreException(PactErrorCategory.UNSUPPORTED_CAPABILITY)
         }
         return when (securityLevel) {
