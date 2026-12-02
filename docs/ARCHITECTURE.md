@@ -1231,7 +1231,7 @@ Each screen of Pact shows sensitive data. For this reason the privacy cover is o
 - `sceneCaptureState` is `active`: the screen is recorded, mirrored, or shared.
 - `sceneCaptureState` is `unspecified` or a value that the application does not know. The decision fails closed.
 
-The cover only hides the content. The content stays in the view hierarchy and keeps its state, and VoiceOver reads only the cover of the root view. The cover is on the root view only: it does not hide a presented view (a sheet, a full-screen cover, an alert, a dialog, a popover, or a menu) or the keyboard. The application has no presented view yet. How the cover hides presented views is an open item of [PLATFORM-STACK.md §6](PLATFORM-STACK.md#6-open-items), and it is decided before the first flow that presents sensitive data. The cover is not a cancel of an operation ([§13.4](#134-data-protection)): it also shows during the system biometric prompt of Pact. The cover does not stop a screenshot, because no public API does that. While the screen is mirrored, the cover also hides the content from a user who mirrors the screen to a larger display as an aid to vision.
+The cover only hides the content. The content stays in the view hierarchy and keeps its state, and VoiceOver reads only the cover of the root view. The cover is on the root view only: it does not hide a presented view (a sheet, a full-screen cover, an alert, a dialog, a popover, or a menu) or the keyboard. A sheet or a full-screen cover that shows sensitive data has the privacy cover on its own root, for example the confirmation step of an approval ([DESIGN.md §5.2](DESIGN.md#52-review)). An alert, a confirmation dialog, a popover, or a menu shows no sensitive data, because the cover cannot hide it. The keyboard of a sensitive text field stays an open item of [PLATFORM-STACK.md §6](PLATFORM-STACK.md#6-open-items). The cover is not a cancel of an operation ([§13.4](#134-data-protection)): it also shows during the system biometric prompt of Pact. The cover does not stop a screenshot, because no public API does that. While the screen is mirrored, the cover also hides the content from a user who mirrors the screen to a larger display as an aid to vision.
 
 Pact does not put secrets on the clipboard without an explicit action. It does not publish approval details in notifications, Spotlight, or widgets.
 
@@ -1606,7 +1606,7 @@ Dangerous actions are not approved automatically by a timer. Network loss, expir
 
 The training mode uses a separate message purpose. It cannot issue valid approvals of real actions.
 
-Repeated confirmation screens cause habituation. A longitudinal study of security warnings measured it in a five-day week and in a field experiment of three weeks. The design keeps approvals rare and each screen specific, and it adds no confirmation step that carries no decision. [Habituation to security warnings][s-habituation].
+Repeated confirmation screens cause habituation. A longitudinal study of security warnings measured it in a five-day week and in a field experiment of three weeks. The design keeps approvals rare and each screen specific. An approval has one confirmation step, which repeats the critical terms, before the system authorization prompt. A decline has only the system authorization prompt. The design adds no other confirmation step ([DESIGN.md §5.2](DESIGN.md#52-review)). [Habituation to security warnings][s-habituation].
 
 ### 16.8. Distribution of the application
 
