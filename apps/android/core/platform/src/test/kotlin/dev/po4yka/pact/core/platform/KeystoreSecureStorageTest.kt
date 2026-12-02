@@ -32,7 +32,8 @@ private class FakeKeys : WrappingKeys {
             authenticationRequired = true,
             hardwareEnforced = true,
             validitySeconds = -1,
-            authenticators = KeyProperties.AUTH_BIOMETRIC_STRONG or KeyProperties.AUTH_DEVICE_CREDENTIAL,
+            authenticators =
+                KeyProperties.AUTH_BIOMETRIC_STRONG or KeyProperties.AUTH_DEVICE_CREDENTIAL,
             unlockedDeviceRequired = true,
         )
 
