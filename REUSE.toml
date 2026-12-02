@@ -59,6 +59,17 @@ precedence = "override"
 SPDX-FileCopyrightText = "2015 the original authors of Gradle"
 SPDX-License-Identifier = "Apache-2.0"
 
+# Material Symbols Outlined, as the vector drawables that the Android Asset
+# Studio writes (docs/PLATFORM-STACK.md §3.4). Google publishes Material
+# Symbols under the Apache-2.0 license. Pact removed the android:tint
+# attribute, because the project has no AppCompat theme attribute; a comment
+# in each file states this change.
+[[annotations]]
+path = ["apps/android/core/designsystem/src/main/res/drawable/symbol_*.xml"]
+precedence = "override"
+SPDX-FileCopyrightText = "Google LLC"
+SPDX-License-Identifier = "Apache-2.0"
+
 # These documents quote the text "SPDX-License-Identifier: MPL-2.0" as an
 # example, and REUSE cannot parse the quote as a license expression. For these
 # files only, REUSE uses this annotation and ignores the file text.

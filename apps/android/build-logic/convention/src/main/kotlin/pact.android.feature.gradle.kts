@@ -7,12 +7,9 @@ plugins {
     id("pact.android.compose")
     id("pact.android.hilt")
     id("pact.android.test")
+    id("pact.android.screenshot")
     id("org.jetbrains.kotlin.plugin.serialization")
-    id("io.github.takahirom.roborazzi")
 }
-
-// `check` compares the screens with the recorded screenshots.
-tasks.named("check") { dependsOn(tasks.matching { it.name == "verifyRoborazziDebug" }) }
 
 dependencies {
     "implementation"(project(":core:ffi"))
@@ -25,11 +22,4 @@ dependencies {
     "implementation"(pactLibrary("androidx-lifecycle-viewmodel-compose"))
     "implementation"(pactLibrary("androidx-hilt-lifecycle-viewmodel-compose"))
     "implementation"(pactLibrary("androidx-navigation3-runtime"))
-
-    "testImplementation"(platform(pactLibrary("compose-bom")))
-    "testImplementation"(pactLibrary("compose-ui-test-junit4"))
-    "debugImplementation"(platform(pactLibrary("compose-bom")))
-    "debugImplementation"(pactLibrary("compose-ui-test-manifest"))
-    "testImplementation"(pactLibrary("roborazzi"))
-    "testImplementation"(pactLibrary("roborazzi-compose"))
 }
