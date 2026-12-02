@@ -24,11 +24,20 @@ let package = Package(
     products: [
         .library(name: "PactDesign", targets: ["PactDesign"])
     ],
+    dependencies: [
+        // The snapshot tests only (docs/PLATFORM-STACK.md §4.9). No product of
+        // the application links it.
+        .package(url: "https://github.com/pointfreeco/swift-snapshot-testing", exact: "1.19.7")
+    ],
     targets: [
         .target(name: "PactDesign", swiftSettings: settings),
         .testTarget(
             name: "PactDesignTests",
-            dependencies: ["PactDesign"],
+            dependencies: [
+                "PactDesign",
+                .product(name: "SnapshotTesting", package: "swift-snapshot-testing"),
+            ],
+            exclude: ["__Snapshots__"],
             swiftSettings: settings
         ),
     ],

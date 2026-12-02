@@ -63,7 +63,7 @@ public struct StatusTone: Sendable, Equatable {
 ///
 /// The three roles are candidates. The specification does not list the status
 /// values yet.
-public enum StatusRole: Sendable, CaseIterable {
+public nonisolated enum StatusRole: Sendable, CaseIterable {
     /// A fact that Pact verified.
     case verified
     /// A fact that needs the attention of the user, for example data that is
