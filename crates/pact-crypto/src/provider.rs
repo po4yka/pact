@@ -86,8 +86,9 @@ pub trait UserAuthorizationProvider: Send + Sync {
 /// (`docs/ARCHITECTURE.md` §13.3, §14.3).
 ///
 /// The core calls this interface only through the checked operations of
-/// [`crate::secure_storage`]. A call can show a system prompt and can block
-/// the calling thread until the user answers, so the core holds no lock
+/// [`crate::secure_storage::CheckedStorage`] and
+/// [`crate::secure_storage::probe`]. A call can show a system prompt and can
+/// block the calling thread until the user answers, so the core holds no lock
 /// during a call (`docs/ARCHITECTURE.md` §15.4).
 pub trait PlatformSecureStorage: Send + Sync {
     /// Checks slot metadata without reading its secret or requesting user presence.
