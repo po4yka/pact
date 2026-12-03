@@ -282,6 +282,7 @@ The application target enables Enhanced Security (`ENABLE_ENHANCED_SECURITY = YE
 - Text uses the system text styles, so Dynamic Type works on each screen. Each control has a VoiceOver label ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)).
 - A destructive or irreversible action uses `confirmationDialog(_:item:…)` or an alert with a "Cancel" button, as the HIG specifies. The decisions of the review screen are the exception ([DESIGN.md §5.2](DESIGN.md#52-review)). The confirmation step of an approval is a sheet with the privacy cover on its root, because it shows the terms and the privacy cover does not hide a system dialog. A decline has only the system authorization prompt.
 - UIKit is used only where SwiftUI has no API: the camera preview layer and the `sceneCaptureState` trait ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)).
+- The privacy cover of [ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background) is an opaque SwiftUI view on the root of each scene and of each sheet or full-screen cover with sensitive data. It does not hide an alert, a confirmation dialog, a popover, a menu, or the keyboard. Pact uses no cover window of UIKit. Each text field uses the `sensitiveTextEntry()` modifier of `PactDesign`: under the conditions of the cover, the field removes its focus and the system dismisses the keyboard.
 
 ### 4.5. Navigation
 
@@ -377,7 +378,7 @@ Pact uses no DI library. The composition root in the application target creates 
 | UniFFI Swift 6 | Remove the wrapper workarounds when issue 2448 is closed |
 | Privacy manifest of the Rust library | The required-reason APIs that the Rust library calls |
 | Material 3 Expressive theme | Use `MaterialExpressiveTheme` when it is stable |
-| iOS privacy cover of presented views | Decided for sheets (3 December 2026): a sheet with sensitive data has the privacy cover on its root. The cover does not hide alerts, confirmation dialogs, popovers, menus, or the keyboard ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)), so these show no sensitive data ([DESIGN.md §9.1](DESIGN.md#91-rules-for-both-platforms)). Open: a sensitive text field and its keyboard; a cover window of UIKit in the scene would change the UIKit rule of [§4.4](#44-ui-and-design) |
+| Third-party keyboards on iOS | Whether the application rejects all third-party keyboards with `application(_:shouldAllowExtensionPointIdentifier:)`. A rejection keeps the keys from a third-party keyboard. It also removes a keyboard that a user needs for a language or for accessibility ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)) |
 
 ## 7. Sources
 
@@ -408,6 +409,7 @@ Pact uses no DI library. The composition root in the application target creates 
 - Human Interface Guidelines: [materials](https://developer.apple.com/design/human-interface-guidelines/materials), [navigation and search](https://developer.apple.com/design/human-interface-guidelines/navigation-and-search), [alerts](https://developer.apple.com/design/human-interface-guidelines/alerts), [privacy](https://developer.apple.com/design/human-interface-guidelines/privacy), [accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility).
 - [AVMetadataObject.ObjectType.qr](https://developer.apple.com/documentation/avfoundation/avmetadataobject/objecttype/qr) and [CIQRCodeDescriptor](https://developer.apple.com/documentation/coreimage/ciqrcodedescriptor).
 - [LocalAuthenticationView](https://developer.apple.com/documentation/localauthentication/localauthenticationview) and [sceneCaptureState](https://developer.apple.com/documentation/uikit/uitraitcollection/scenecapturestate).
+- The keyboard and text input, checked on 3 December 2026: [WWDC23: Keep up with the keyboard](https://developer.apple.com/videos/play/wwdc2023/10281/), [FocusState](https://developer.apple.com/documentation/swiftui/focusstate), [UITextInputTraits](https://developer.apple.com/documentation/uikit/uitextinputtraits), [writingToolsBehavior](https://developer.apple.com/documentation/swiftui/view/writingtoolsbehavior(_:)), [SecureField](https://developer.apple.com/documentation/swiftui/securefield), and [custom keyboards](https://developer.apple.com/library/archive/documentation/General/Conceptual/ExtensibilityPG/CustomKeyboard.html).
 - [Privacy manifest files](https://developer.apple.com/documentation/bundleresources/privacy-manifest-files).
 - [swift-snapshot-testing releases](https://github.com/pointfreeco/swift-snapshot-testing/releases) and [swift-format](https://github.com/swiftlang/swift-format).
 
