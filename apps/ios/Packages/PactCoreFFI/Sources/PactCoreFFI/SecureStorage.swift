@@ -16,6 +16,11 @@ public enum SecretItem: Sendable, Equatable, CaseIterable {
     /// The item of the storage probe. It holds a fixed value that is not
     /// secret.
     case storageProbe
+    /// The vault rollback anchor of an odd manifest version. It is not
+    /// secret.
+    case vaultAnchorA
+    /// The vault rollback anchor of an even manifest version.
+    case vaultAnchorB
 }
 
 /// The access policy of an item (docs/ARCHITECTURE.md §13.3).
@@ -29,6 +34,9 @@ public enum AccessPolicy: Sendable, Equatable, CaseIterable {
     /// Each use needs a biometric of the current enrolled set. The adapters
     /// reject it as an unsupported capability.
     case currentBiometry
+    /// Each use needs only an unlocked device; no prompt shows. The vault
+    /// rollback anchor uses it.
+    case unlockedDevice
 }
 
 /// Where the platform keeps the protection of an item, as the adapter reports

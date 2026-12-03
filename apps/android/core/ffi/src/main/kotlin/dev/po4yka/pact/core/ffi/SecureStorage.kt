@@ -14,6 +14,10 @@ public enum class SecretItem {
     RECIPIENT_SEED_A,
     /** The second X-Wing recipient seed slot. */
     RECIPIENT_SEED_B,
+    /** The vault rollback anchor of an odd manifest version. It is not secret. */
+    VAULT_ANCHOR_A,
+    /** The vault rollback anchor of an even manifest version. */
+    VAULT_ANCHOR_B,
 }
 
 /**
@@ -30,6 +34,8 @@ public enum class AccessPolicy {
      * unsupported capability.
      */
     CURRENT_BIOMETRY,
+    /** Each use needs only an unlocked device; no prompt shows. The vault rollback anchor uses it. */
+    UNLOCKED_DEVICE,
 }
 
 /**

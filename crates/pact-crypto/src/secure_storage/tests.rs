@@ -222,9 +222,43 @@ fn the_probe_passes_a_provider_error_through() {
 }
 
 #[test]
-fn only_user_presence_is_supported() {
+fn current_biometry_is_not_supported() {
     assert!(AccessPolicy::UserPresence.is_supported());
+    assert!(AccessPolicy::UnlockedDevice.is_supported());
     assert!(!AccessPolicy::CurrentBiometry.is_supported());
+}
+
+#[test]
+fn the_policy_of_each_item_is_fixed() {
+    let storage = FakeStorage::new(ProtectionLevel::StrongBox);
+    let key = SecretBytes::from_vec(vec![3; 32]).unwrap();
+    let anchor = SecretBytes::from_vec(vec![4; ANCHOR_BYTES]).unwrap();
+    for item in [SecretItem::VaultDekA, SecretItem::RecipientSeedB] {
+        assert_eq!(
+            protect(&storage, item, AccessPolicy::UnlockedDevice, &key),
+            Err(ErrorCategory::UnsupportedCapability)
+        );
+    }
+    for item in [SecretItem::VaultAnchorA, SecretItem::VaultAnchorB] {
+        assert_eq!(
+            protect(&storage, item, AccessPolicy::UserPresence, &anchor),
+            Err(ErrorCategory::UnsupportedCapability)
+        );
+        assert_eq!(
+            protect(&storage, item, AccessPolicy::UnlockedDevice, &key),
+            Err(ErrorCategory::MalformedInput)
+        );
+        assert_eq!(
+            protect(&storage, item, AccessPolicy::UnlockedDevice, &anchor),
+            Ok(ProtectionLevel::StrongBox)
+        );
+        let opened = open(&storage, item, AccessPolicy::UnlockedDevice)
+            .unwrap()
+            .unwrap();
+        assert_eq!(opened.expose_secret(), &[4; ANCHOR_BYTES]);
+    }
+    assert!(!storage.contains(SecretItem::VaultDekA));
+    assert!(!storage.contains(SecretItem::RecipientSeedB));
 }
 
 #[test]

@@ -69,6 +69,7 @@ internal fun AccessPolicy.code(): Byte =
     when (this) {
         AccessPolicy.USER_PRESENCE -> 1
         AccessPolicy.CURRENT_BIOMETRY -> 2
+        AccessPolicy.UNLOCKED_DEVICE -> 3
     }
 
 /** The fixed name of the file and the Keystore alias of an item. */
@@ -79,4 +80,6 @@ internal fun SecretItem.fileName(): String =
         SecretItem.RECIPIENT_SEED_A -> "recipient-seed-a"
         SecretItem.RECIPIENT_SEED_B -> "recipient-seed-b"
         SecretItem.STORAGE_PROBE -> "storage-probe"
+        SecretItem.VAULT_ANCHOR_A -> "vault-anchor-a"
+        SecretItem.VAULT_ANCHOR_B -> "vault-anchor-b"
     }

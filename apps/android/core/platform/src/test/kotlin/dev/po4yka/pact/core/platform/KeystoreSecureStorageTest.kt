@@ -30,6 +30,7 @@ private class FakeKeys : WrappingKeys {
     override fun contains(alias: String): Boolean = alias in keys
 
     val keys = mutableMapOf<String, SecretKey>()
+    private val policies = mutableMapOf<SecretKey, AccessPolicy>()
     var createFailure: PactErrorCategory? = null
     var protection =
         WrappingKeyProtection(
@@ -42,16 +43,26 @@ private class FakeKeys : WrappingKeys {
             unlockedDeviceRequired = true,
         )
 
-    override fun create(alias: String): SecretKey {
+    override fun create(alias: String, policy: AccessPolicy): SecretKey {
         createFailure?.let { throw PactCoreException(it) }
         val key = KeyGenerator.getInstance("AES").apply { init(256) }.generateKey()
         keys[alias] = key
+        policies[key] = policy
         return key
     }
 
     override fun protectionOf(key: SecretKey): WrappingKeyProtection {
         check(key in keys.values)
-        return protection
+        return if (policies[key] == AccessPolicy.UNLOCKED_DEVICE) {
+            protection.copy(
+                authenticationRequired = false,
+                hardwareEnforced = false,
+                validitySeconds = 0,
+                authenticators = 0,
+            )
+        } else {
+            protection
+        }
     }
 
     override fun get(alias: String): SecretKey? = keys[alias]
@@ -145,6 +156,47 @@ class KeystoreSecureStorageTest {
         assertNull(storage.open(SecretItem.VAULT_DEK_A, policy))
         assertTrue(keys.keys.isEmpty())
         storage.delete(SecretItem.VAULT_DEK_A)
+    }
+
+    @Test
+    fun anUnlockedDeviceItemShowsNoPromptAndARestoredOlderFileFails() {
+        val item = SecretItem.VAULT_ANCHOR_A
+        val unlocked = AccessPolicy.UNLOCKED_DEVICE
+        val older = ByteArray(72) { 1 }
+        assertEquals(ProtectionLevel.STRONG_BOX, storage.protect(item, unlocked, older))
+        assertArrayEquals(older, storage.open(item, unlocked))
+        val file = File(directory, "vault-anchor-a.bin")
+        val saved = file.readBytes()
+        storage.delete(item)
+        storage.protect(item, unlocked, ByteArray(72) { 2 })
+        file.writeBytes(saved)
+        assertEquals(PactErrorCategory.STORAGE_FAILURE, rejection { storage.open(item, unlocked) })
+        assertEquals(0, authorizer.calls)
+        deviceIsSecure = false
+        assertEquals(
+            PactErrorCategory.UNSUPPORTED_CAPABILITY,
+            rejection { storage.open(item, unlocked) },
+        )
+    }
+
+    @Test
+    fun eachPolicyNeedsItsExactKeyRestrictions() {
+        val presence = keys.protection
+        val unlocked = presence.copy(authenticationRequired = false, authenticators = 0)
+        assertEquals(ProtectionLevel.STRONG_BOX, presence.require(AccessPolicy.USER_PRESENCE))
+        assertEquals(ProtectionLevel.STRONG_BOX, unlocked.require(AccessPolicy.UNLOCKED_DEVICE))
+        for ((protection, policy) in
+            listOf(
+                presence to AccessPolicy.UNLOCKED_DEVICE,
+                unlocked to AccessPolicy.USER_PRESENCE,
+                unlocked.copy(unlockedDeviceRequired = false) to AccessPolicy.UNLOCKED_DEVICE,
+                presence to AccessPolicy.CURRENT_BIOMETRY,
+            )) {
+            assertEquals(
+                PactErrorCategory.UNSUPPORTED_CAPABILITY,
+                rejection { protection.require(policy) },
+            )
+        }
     }
 
     @Test
@@ -386,8 +438,8 @@ class KeystoreSecureStorageTest {
     fun aProviderFailureAfterKeyCreationRemovesTheNewKey() {
         val broken =
             object : WrappingKeys by keys {
-                override fun create(alias: String): SecretKey {
-                    keys.create(alias)
+                override fun create(alias: String, policy: AccessPolicy): SecretKey {
+                    keys.create(alias, policy)
                     throw ProviderException("provider detail")
                 }
             }

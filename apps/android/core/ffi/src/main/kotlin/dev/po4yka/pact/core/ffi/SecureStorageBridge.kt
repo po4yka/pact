@@ -82,18 +82,22 @@ internal fun GeneratedSecretItem.toModel(): SecretItem =
         GeneratedSecretItem.RECIPIENT_SEED_A -> SecretItem.RECIPIENT_SEED_A
         GeneratedSecretItem.RECIPIENT_SEED_B -> SecretItem.RECIPIENT_SEED_B
         GeneratedSecretItem.STORAGE_PROBE -> SecretItem.STORAGE_PROBE
+        GeneratedSecretItem.VAULT_ANCHOR_A -> SecretItem.VAULT_ANCHOR_A
+        GeneratedSecretItem.VAULT_ANCHOR_B -> SecretItem.VAULT_ANCHOR_B
     }
 
 internal fun GeneratedAccessPolicy.toModel(): AccessPolicy =
     when (this) {
         GeneratedAccessPolicy.USER_PRESENCE -> AccessPolicy.USER_PRESENCE
         GeneratedAccessPolicy.CURRENT_BIOMETRY -> AccessPolicy.CURRENT_BIOMETRY
+        GeneratedAccessPolicy.UNLOCKED_DEVICE -> AccessPolicy.UNLOCKED_DEVICE
     }
 
 internal fun AccessPolicy.toGenerated(): GeneratedAccessPolicy =
     when (this) {
         AccessPolicy.USER_PRESENCE -> GeneratedAccessPolicy.USER_PRESENCE
         AccessPolicy.CURRENT_BIOMETRY -> GeneratedAccessPolicy.CURRENT_BIOMETRY
+        AccessPolicy.UNLOCKED_DEVICE -> GeneratedAccessPolicy.UNLOCKED_DEVICE
     }
 
 internal fun GeneratedProtectionLevel.toModel(): ProtectionLevel =

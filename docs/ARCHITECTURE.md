@@ -173,7 +173,7 @@ If an integration appears later, the recipient of the result MUST verify the aud
 | Network shutdown, or a list of permitted services | No server of its own to block; local channels between devices; each carrier that still works | When no carrier works, only devices that are near each other can exchange data |
 | Removal of the application from a store | No protection in the protocol | The first version uses only the App Store and Google Play ([§16.8](#168-distribution-of-the-application)) |
 | Traffic recording for future analysis | A PQ component in the key agreement | The strength of the algorithm and of the implementation stays an assumption |
-| Replay of an old response | Random challenge, local pending record, atomic completion | A full rollback of local state needs additional measures |
+| Replay of an old response | Random challenge, local pending record, atomic completion, the vault rollback anchor | A rollback of local state together with the platform key store needs additional measures |
 | Theft of a locked phone | System protection, hardware keys, ACLs, closed vault | Dependence on the device, the passcode, and platform vulnerabilities |
 | Control of the unlocked application | Typed operations, key authorization, parser isolation | A compromised process can see plaintext and try to use permitted keys |
 | Compromise of the OS or hardware | Risk reduction through hardware boundaries and integrity signals | An application has no full protection from its own compromised base |
@@ -838,7 +838,7 @@ AEAD of separate records also does not prove the completeness and consistency of
 
 The manifest is updated in one transaction with the records and is verified before the state is used. A missing revocation, an old version of a single record, or an inconsistent root gives `Uncertain` or a refusal to open the critical state. It is prohibited to substitute safe-looking default values for critical records that disappeared.
 
-A full old manifest together with the matching correct snapshot can still be a rollback. Consistency protection does not prove that the state is current. The exact manifest format and its update algorithm are a release condition.
+A full old manifest together with the matching correct snapshot can still be a rollback. Consistency protection does not prove that the state is current. The [rollback anchor](VAULT-AND-ARCHIVE.md#rollback-anchor) in the platform secure storage records the newest committed manifest version, and an open rejects an older snapshot. It does not detect a rollback of the database together with the platform key store. The exact manifest format and its update algorithm are a release condition.
 
 If the system key container is still there but the database or the manifest is gone, the application does not silently create a new "clean" replay state with the earlier device identity. This situation is a loss of state. It needs a separate recovery or the issue of a new device.
 
@@ -1154,7 +1154,7 @@ The mode is selected explicitly and has an effect on recovery. Pact uses `userPr
 
 The application binds access to the cryptographic operation. A separate face check call that returned a boolean does not replace the key ACL.
 
-The vault DEK is a generic password item of the data protection Keychain with `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly` and `userPresence`, and it is not synchronizable ([§15.2](#152-native-interfaces)).
+The vault DEK is a generic password item of the data protection Keychain with `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly` and `userPresence`, and it is not synchronizable ([§15.2](#152-native-interfaces)). The two slots of the vault [rollback anchor](VAULT-AND-ARCHIVE.md#rollback-anchor) are generic password items with `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly` and no access control flag. They hold no secret, need no prompt, and are not synchronizable.
 
 For two auth-per-use keys, Pact accepts two system prompts in a row when the platform needs them. Each key keeps its own per-use ACL. Pact cannot promise one biometric prompt for two independent signatures. The Stage B spike measures the real number of prompts and the UX ([§18.2](#182-stage-b-one-vertical-scenario)). A reuse of an LAContext or of an authorization window MUST NOT weaken the per-use ACL of a key.
 
@@ -1274,6 +1274,8 @@ The approval key uses suitable restrictions:
 The approval keys and the management keys both use these restrictions. Each use needs the presence of the user. The AES-256-GCM key that wraps the vault DEK uses them too, in StrongBox when the device has it, otherwise in the TEE. The wrapped DEK is a file in `noBackupFilesDir` ([§14.8](#148-backup-and-transfer-to-ios), [§15.2](#152-native-interfaces)). The file format and its AEAD associated data, which binds the item and the policy, are local to the adapter: no other device reads them, so they are not a protocol format.
 
 Before each wrap or unwrap, the Android adapter MUST check the exact key with `KeyInfo`. The key MUST be in StrongBox or the TEE, require an unlocked device, and require hardware-enforced authentication for each use with the configured authenticators. A failed check stops the operation before cipher initialization, a prompt, or a file write. A rejected open preserves the stored item. If an adapter reports success with software protection, Rust rejects it and reports any error from cleanup.
+
+The two slots of the vault [rollback anchor](VAULT-AND-ARCHIVE.md#rollback-anchor) use an AES-256-GCM key with `setUnlockedDeviceRequired(true)` and without user authentication, in StrongBox or the TEE. The adapter checks this exact key with `KeyInfo` and shows no prompt. Each protect creates a new key, and each delete destroys it, so a restored older file of a slot fails authentication.
 
 Protect MUST start with an empty slot. If a write fails after rename, remove the new file and sync its directory before deleting the new wrapping key. If removal or sync fails, keep the key and report the cleanup error. A retry of deletion MUST sync the directory even if the file is already absent. A slot with only a file or only a key fails the inventory check. Protect MUST NOT overwrite it.
 

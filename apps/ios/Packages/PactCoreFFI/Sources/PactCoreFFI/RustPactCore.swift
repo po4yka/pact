@@ -149,6 +149,8 @@ extension SecretItem {
         case .recipientSeedA: self = .recipientSeedA
         case .recipientSeedB: self = .recipientSeedB
         case .storageProbe: self = .storageProbe
+        case .vaultAnchorA: self = .vaultAnchorA
+        case .vaultAnchorB: self = .vaultAnchorB
         }
     }
 }
@@ -158,6 +160,7 @@ extension AccessPolicy {
         switch policy {
         case .userPresence: self = .userPresence
         case .currentBiometry: self = .currentBiometry
+        case .unlockedDevice: self = .unlockedDevice
         }
     }
 }
@@ -167,6 +170,7 @@ extension PactCoreBindings.AccessPolicy {
         switch policy {
         case .userPresence: self = .userPresence
         case .currentBiometry: self = .currentBiometry
+        case .unlockedDevice: self = .unlockedDevice
         }
     }
 }

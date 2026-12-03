@@ -26,6 +26,10 @@ struct KeychainSecureStorageMappingTests {
         #expect(try KeychainSecureStorage.accessFlags(for: .userPresence) == .userPresence)
     }
 
+    @Test func unlockedDeviceUsesNoFlag() throws {
+        #expect(try KeychainSecureStorage.accessFlags(for: .unlockedDevice).isEmpty)
+    }
+
     @Test func currentBiometryFailsClosed() {
         #expect(throws: PactCoreError.unsupportedCapability) {
             try KeychainSecureStorage.accessFlags(for: .currentBiometry)

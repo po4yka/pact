@@ -446,6 +446,7 @@ A signing provider receives the exact immutable `ToBeSigned` bytes or a handle t
 | `Pact/SignedObject/1` | Common signed object | [§7.1](#71-domain-separation-and-the-common-signed-object) |
 | `Pact/HPKE/1` | Input of the hash that gives the HPKE `info` of a capsule | [§8.3](#83-context-and-aead) |
 | `Pact/VaultRecord/1` | Key derivation of a vault record | [§9.1](#91-record-format) |
+| `Pact/VaultAnchor/1` | Hash of the vault bootstrap in the rollback anchor | [VAULT-AND-ARCHIVE.md](VAULT-AND-ARCHIVE.md#rollback-anchor) |
 | `Pact/TrustEvent/1` | Hash of a trust event body | [ARCHITECTURE.md §11.2](ARCHITECTURE.md#112-governing-events) |
 | `Pact/TrustState/1` | Hash of the canonical trust state | [ARCHITECTURE.md §11.2](ARCHITECTURE.md#112-governing-events) |
 | `Pact/VoiceKey/1` | Research: derivation of the pairwise voice key | [§13.2](#132-model) |

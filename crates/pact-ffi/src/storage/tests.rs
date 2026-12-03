@@ -196,7 +196,11 @@ fn the_conversions_are_inverse() {
             level
         );
     }
-    for policy in [AccessPolicy::UserPresence, AccessPolicy::CurrentBiometry] {
+    for policy in [
+        AccessPolicy::UserPresence,
+        AccessPolicy::CurrentBiometry,
+        AccessPolicy::UnlockedDevice,
+    ] {
         assert_eq!(
             AccessPolicy::from(secure_storage::AccessPolicy::from(policy)),
             policy

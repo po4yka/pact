@@ -41,6 +41,11 @@ pub enum SecretItem {
     RecipientSeedA,
     /// The second X-Wing recipient seed slot.
     RecipientSeedB,
+    /// The vault rollback anchor of an odd manifest version. It is not
+    /// secret.
+    VaultAnchorA,
+    /// The vault rollback anchor of an even manifest version.
+    VaultAnchorB,
 }
 
 /// The access policy of an item (`docs/ARCHITECTURE.md` §13.3, §14.3).
@@ -54,6 +59,9 @@ pub enum AccessPolicy {
     /// Each use needs a strong biometric of the current enrolled set. The
     /// adapters reject it as an unsupported capability.
     CurrentBiometry,
+    /// Each use needs only an unlocked device; no prompt shows. The vault
+    /// rollback anchor uses it.
+    UnlockedDevice,
 }
 
 /// Where the platform keeps the protection of an item, as the native adapter
@@ -208,6 +216,8 @@ impl From<secure_storage::SecretItem> for SecretItem {
             secure_storage::SecretItem::RecipientSeedA => Self::RecipientSeedA,
             secure_storage::SecretItem::RecipientSeedB => Self::RecipientSeedB,
             secure_storage::SecretItem::StorageProbe => Self::StorageProbe,
+            secure_storage::SecretItem::VaultAnchorA => Self::VaultAnchorA,
+            secure_storage::SecretItem::VaultAnchorB => Self::VaultAnchorB,
         }
     }
 }
@@ -217,6 +227,7 @@ impl From<secure_storage::AccessPolicy> for AccessPolicy {
         match policy {
             secure_storage::AccessPolicy::UserPresence => Self::UserPresence,
             secure_storage::AccessPolicy::CurrentBiometry => Self::CurrentBiometry,
+            secure_storage::AccessPolicy::UnlockedDevice => Self::UnlockedDevice,
         }
     }
 }
@@ -226,6 +237,7 @@ impl From<AccessPolicy> for secure_storage::AccessPolicy {
         match policy {
             AccessPolicy::UserPresence => Self::UserPresence,
             AccessPolicy::CurrentBiometry => Self::CurrentBiometry,
+            AccessPolicy::UnlockedDevice => Self::UnlockedDevice,
         }
     }
 }

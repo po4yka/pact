@@ -131,6 +131,22 @@ impl Bootstrap {
         w.bytes(&self.nonce)?;
         Ok(w.finish())
     }
+    /// The rollback anchor: the manifest version and a digest of each bootstrap field
+    /// (`docs/VAULT-AND-ARCHIVE.md`, Rollback anchor).
+    pub(super) fn anchor(&self) -> Result<Vec<u8>> {
+        let mut w = Writer::default();
+        w.array(7)?;
+        w.text("Pact/VaultAnchor/1")?;
+        w.bytes(&self.vault)?;
+        w.bytes(&self.salt)?;
+        w.uint(self.generation)?;
+        w.uint(self.version)?;
+        w.bytes(&self.nonce)?;
+        w.bytes(&self.manifest)?;
+        let mut anchor = self.version.to_be_bytes().to_vec();
+        anchor.extend_from_slice(&digest(&w.finish()));
+        Ok(anchor)
+    }
     fn context(&self) -> Result<Vec<u8>> {
         let mut w = Writer::default();
         w.array(3)?;

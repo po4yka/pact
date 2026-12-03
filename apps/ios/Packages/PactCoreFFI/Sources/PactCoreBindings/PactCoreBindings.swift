@@ -1739,6 +1739,11 @@ public enum AccessPolicy: Equatable, Hashable {
      * adapters reject it as an unsupported capability.
      */
     case currentBiometry
+    /**
+     * Each use needs only an unlocked device; no prompt shows. The vault
+     * rollback anchor uses it.
+     */
+    case unlockedDevice
 
 
 
@@ -1764,6 +1769,8 @@ public struct FfiConverterTypeAccessPolicy: FfiConverterRustBuffer {
         
         case 2: return .currentBiometry
         
+        case 3: return .unlockedDevice
+        
         default: throw UniffiInternalError.unexpectedEnumCase
         }
     }
@@ -1778,6 +1785,10 @@ public struct FfiConverterTypeAccessPolicy: FfiConverterRustBuffer {
         
         case .currentBiometry:
             writeInt(&buf, Int32(2))
+        
+        
+        case .unlockedDevice:
+            writeInt(&buf, Int32(3))
         
         }
     }
@@ -2230,6 +2241,15 @@ public enum SecretItem: Equatable, Hashable {
      * The second X-Wing recipient seed slot.
      */
     case recipientSeedB
+    /**
+     * The vault rollback anchor of an odd manifest version. It is not
+     * secret.
+     */
+    case vaultAnchorA
+    /**
+     * The vault rollback anchor of an even manifest version.
+     */
+    case vaultAnchorB
 
 
 
@@ -2261,6 +2281,10 @@ public struct FfiConverterTypeSecretItem: FfiConverterRustBuffer {
         
         case 5: return .recipientSeedB
         
+        case 6: return .vaultAnchorA
+        
+        case 7: return .vaultAnchorB
+        
         default: throw UniffiInternalError.unexpectedEnumCase
         }
     }
@@ -2287,6 +2311,14 @@ public struct FfiConverterTypeSecretItem: FfiConverterRustBuffer {
         
         case .recipientSeedB:
             writeInt(&buf, Int32(5))
+        
+        
+        case .vaultAnchorA:
+            writeInt(&buf, Int32(6))
+        
+        
+        case .vaultAnchorB:
+            writeInt(&buf, Int32(7))
         
         }
     }

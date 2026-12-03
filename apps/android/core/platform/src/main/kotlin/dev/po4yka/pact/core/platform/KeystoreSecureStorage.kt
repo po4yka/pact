@@ -28,9 +28,13 @@ import kotlin.concurrent.withLock
  * AES-256-GCM key, and the ciphertext is in a file under `noBackupFilesDir` (docs/ARCHITECTURE.md
  * §14.3, §14.8; docs/CRYPTOGRAPHY.md §9.2).
  *
- * Only [AccessPolicy.USER_PRESENCE] is implemented: each protect and each open shows the system
- * prompt for a strong biometric or the device credential. The other policies fail closed. The
- * adapter needs a secure lock screen. The adapter itself writes no log.
+ * With [AccessPolicy.USER_PRESENCE], each protect and each open shows the system prompt for a strong
+ * biometric or the device credential. With [AccessPolicy.UNLOCKED_DEVICE], no prompt shows; the key
+ * works only while the device is unlocked. [AccessPolicy.CURRENT_BIOMETRY] fails closed. The adapter
+ * needs a secure lock screen. The adapter itself writes no log.
+ *
+ * Each protect creates a new Keystore key and each delete destroys it, so a restored older file of
+ * an item fails authentication (the vault rollback anchor, docs/VAULT-AND-ARCHIVE.md).
  *
  * The calls for one item are serialized in the process, also across instances, so a second call
  * cannot delete the key of a call that waits on the prompt. The lock is a Kotlin lock; the Rust
@@ -86,10 +90,10 @@ internal constructor(
             }
             var stored = false
             try {
-                val key = keys.create(alias)
-                val level = keys.protectionOf(key).requireUserPresence()
+                val key = keys.create(alias, policy)
+                val level = keys.protectionOf(key).require(policy)
                 val cipher = newCipher().apply { init(Cipher.ENCRYPT_MODE, key) }
-                val authorized = authorizer.authorize(cipher)
+                val authorized = authorize(cipher, policy)
                 authorized.updateAAD(WrappedSecret.associatedData(item, policy))
                 val ciphertext = authorized.doFinal(secret)
                 files.write(item, WrappedSecret(policy, authorized.iv, ciphertext).encode())
@@ -113,9 +117,13 @@ internal constructor(
         val wrapped = files.read(item)?.let(WrappedSecret::decode) ?: return null
         // The policy check comes before the prompt, so a mismatch shows no prompt.
         if (wrapped.policy != policy) throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
+        // A key without user authentication survives the removal of the lock screen.
+        if (policy == AccessPolicy.UNLOCKED_DEVICE && !deviceIsSecure()) {
+            throw PactCoreException(PactErrorCategory.UNSUPPORTED_CAPABILITY)
+        }
         val key =
             keys.get(alias(item)) ?: throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
-        keys.protectionOf(key).requireUserPresence()
+        keys.protectionOf(key).require(policy)
         val cipher =
             newCipher().apply {
                 init(
@@ -124,10 +132,14 @@ internal constructor(
                     GCMParameterSpec(WrappedSecret.GCM_TAG_BITS, wrapped.iv),
                 )
             }
-        val authorized = authorizer.authorize(cipher)
+        val authorized = authorize(cipher, policy)
         authorized.updateAAD(WrappedSecret.associatedData(item, policy))
         return authorized.doFinal(wrapped.ciphertext)
     }
+
+    /** Only a key with user authentication needs the prompt and its `CryptoObject`. */
+    private fun authorize(cipher: Cipher, policy: AccessPolicy): Cipher =
+        if (policy == AccessPolicy.USER_PRESENCE) authorizer.authorize(cipher) else cipher
 
     override fun delete(item: SecretItem): Unit =
         withItem(item) {
@@ -149,7 +161,8 @@ internal constructor(
 
         fun requireSupported(policy: AccessPolicy) {
             when (policy) {
-                AccessPolicy.USER_PRESENCE -> Unit
+                AccessPolicy.USER_PRESENCE,
+                AccessPolicy.UNLOCKED_DEVICE -> Unit
                 AccessPolicy.CURRENT_BIOMETRY ->
                     throw PactCoreException(PactErrorCategory.UNSUPPORTED_CAPABILITY)
             }
