@@ -61,12 +61,29 @@ fn cipher(dek: &SecretBytes, salt: &[u8; 32], context: &[u8]) -> ProviderResult<
     XChaCha20Poly1305::new_from_slice(key.as_slice()).map_err(|_| ErrorCategory::InternalFailure)
 }
 
-/// Encrypts a record or manifest under its separate derived key.
+/// Encrypts a record or manifest under its separate derived key with a fresh random nonce.
+///
+/// The nonce comes from [`SystemEntropy`], so a caller cannot choose or repeat a nonce on purpose.
+/// `aad` receives the new nonce and returns the authenticated header, because the header
+/// contains the nonce. The function returns the nonce and the ciphertext with its tag.
 ///
 /// # Errors
 ///
-/// Returns an error when derivation or authenticated encryption fails.
+/// Returns an error when the entropy source, `aad`, derivation or authenticated encryption fails.
 pub fn seal(
+    dek: &SecretBytes,
+    salt: &[u8; 32],
+    context: &[u8],
+    aad: impl FnOnce(&[u8; 24]) -> ProviderResult<Vec<u8>>,
+    value: &[u8],
+) -> ProviderResult<([u8; 24], Vec<u8>)> {
+    let nonce = SystemEntropy::public_bytes()?;
+    let sealed = seal_with_nonce(dek, salt, context, &nonce, &aad(&nonce)?, value)?;
+    Ok((nonce, sealed))
+}
+
+// Private: an explicit nonce is reachable only through `seal` and the tests of this module.
+fn seal_with_nonce(
     dek: &SecretBytes,
     salt: &[u8; 32],
     context: &[u8],
@@ -97,3 +114,6 @@ pub fn open(
         .map(Zeroizing::new)
         .map_err(|_| ErrorCategory::InvalidEvidence)
 }
+
+#[cfg(test)]
+mod tests;
