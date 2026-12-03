@@ -10,6 +10,12 @@ public enum class StatusRole {
     /** A fact that Pact verified. */
     Verified,
 
+    /**
+     * A state that is not a verified fact and is not a warning, for example a contact that is not
+     * verified or that the user paused.
+     */
+    Neutral,
+
     /** A fact that needs the attention of the user, for example data that is not current. */
     Attention,
 
@@ -21,6 +27,7 @@ public enum class StatusRole {
 public fun StatusColors.colorOf(role: StatusRole): StatusColor =
     when (role) {
         StatusRole.Verified -> verified
+        StatusRole.Neutral -> neutral
         StatusRole.Attention -> attention
         StatusRole.Rejected -> rejected
     }

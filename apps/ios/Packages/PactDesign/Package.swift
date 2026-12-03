@@ -20,6 +20,9 @@ let settings: [SwiftSetting] = [
 
 let package = Package(
     name: "PactDesign",
+    // The development language. The first version has English only
+    // (docs/DESIGN.md §6.1).
+    defaultLocalization: "en",
     platforms: [.iOS("27.0")],
     products: [
         .library(name: "PactDesign", targets: ["PactDesign"])
@@ -30,7 +33,11 @@ let package = Package(
         .package(url: "https://github.com/pointfreeco/swift-snapshot-testing", exact: "1.19.7")
     ],
     targets: [
-        .target(name: "PactDesign", swiftSettings: settings),
+        .target(
+            name: "PactDesign",
+            resources: [.process("Localizable.xcstrings")],
+            swiftSettings: settings
+        ),
         .testTarget(
             name: "PactDesignTests",
             dependencies: [
