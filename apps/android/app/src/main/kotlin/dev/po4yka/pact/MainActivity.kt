@@ -17,6 +17,7 @@ import dev.po4yka.pact.core.designsystem.PactTheme
 import dev.po4yka.pact.core.ffi.FfiDispatcher
 import dev.po4yka.pact.core.ffi.rustVaultSession
 import dev.po4yka.pact.core.platform.KeystoreSecureStorage
+import dev.po4yka.pact.core.platform.PromptHost
 import dev.po4yka.pact.core.platform.VaultDirectory
 import dev.po4yka.pact.feature.vault.VaultScreen
 import dev.po4yka.pact.feature.vault.VaultViewModel
@@ -29,6 +30,9 @@ class MainActivity : ComponentActivity() {
     @Inject @FfiDispatcher lateinit var dispatcher: CoroutineDispatcher
     private val vault by lazy { ViewModelProvider(this)[VaultViewModel::class.java] }
     @Volatile private var foreground = false
+
+    /** The activity is the host of the system prompt only while it is resumed. */
+    internal val promptHost = PromptHost { takeIf { foreground } }
     private val screenOff =
         object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
@@ -65,7 +69,7 @@ class MainActivity : ComponentActivity() {
             val storage =
                 KeystoreSecureStorage(
                     context,
-                    { this.takeIf { foreground } },
+                    promptHost,
                     getString(R.string.vault_prompt_title),
                     getString(R.string.vault_prompt_subtitle),
                 )
@@ -77,6 +81,14 @@ class MainActivity : ComponentActivity() {
                 storage::retire,
             )
         }
+    }
+
+    override fun onPause() {
+        // A paused activity can be partly covered by a window of a different application, so it
+        // starts no prompt. The system prompt is a SystemUI window and does not pause this activity
+        // (docs/ARCHITECTURE.md §14.3).
+        foreground = false
+        super.onPause()
     }
 
     override fun onStop() {
