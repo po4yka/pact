@@ -1273,7 +1273,11 @@ The approval key uses suitable restrictions:
 
 The approval keys and the management keys both use these restrictions. Each use needs the presence of the user. The AES-256-GCM key that wraps the vault DEK uses them too, in StrongBox when the device has it, otherwise in the TEE. The wrapped DEK is a file in `noBackupFilesDir` ([§14.8](#148-backup-and-transfer-to-ios), [§15.2](#152-native-interfaces)). The file format and its AEAD associated data, which binds the item and the policy, are local to the adapter: no other device reads them, so they are not a protocol format.
 
-Before each wrap or unwrap, the Android adapter MUST check the exact key with `KeyInfo`. The key MUST be in StrongBox or the TEE, require an unlocked device, and require hardware-enforced authentication for each use with the configured authenticators. A failed check stops the operation before cipher initialization, a prompt, or a file write. After a failed protect, delete the new key and report any cleanup failure. A rejected open preserves the stored item. If an adapter reports success with software protection, Rust rejects it and reports any error from cleanup.
+Before each wrap or unwrap, the Android adapter MUST check the exact key with `KeyInfo`. The key MUST be in StrongBox or the TEE, require an unlocked device, and require hardware-enforced authentication for each use with the configured authenticators. A failed check stops the operation before cipher initialization, a prompt, or a file write. A rejected open preserves the stored item. If an adapter reports success with software protection, Rust rejects it and reports any error from cleanup.
+
+Protect MUST start with an empty slot. If a write fails after rename, remove the new file and sync its directory before deleting the new wrapping key. If removal or sync fails, keep the key and report the cleanup error. A retry of deletion MUST sync the directory even if the file is already absent. A slot with only a file or only a key fails the inventory check. Protect MUST NOT overwrite it.
+
+Map a Keystore or cipher failure that requires user authentication to `Locked`. Other provider failures return `StorageFailure`. Only a typed error may cross the native callback boundary. Do not forward a native exception message or cause.
 
 The result of the system check is not stored as a general `isAuthenticated = true` that permits signing of arbitrary future data. [Biometric auth][s-android-biometric], [KeyGenParameterSpec.Builder][s-android-keygen-builder].
 

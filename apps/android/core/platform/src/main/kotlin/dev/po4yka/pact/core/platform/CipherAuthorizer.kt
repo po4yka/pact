@@ -9,6 +9,8 @@ import android.os.CancellationSignal
 import android.os.Looper
 import dev.po4yka.pact.core.ffi.PactCoreException
 import dev.po4yka.pact.core.ffi.PactErrorCategory
+import java.security.ProviderException
+import java.util.concurrent.CancellationException
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.TimeUnit
@@ -117,6 +119,10 @@ internal class BiometricPromptAuthorizer(
             result.completeExceptionally(
                 PactCoreException(PactErrorCategory.UNSUPPORTED_CAPABILITY),
             )
+        } catch (exception: ProviderException) {
+            result.completeExceptionally(providerFailure(exception))
+        } catch (_: CancellationException) {
+            result.completeExceptionally(PactCoreException(PactErrorCategory.CANCELLED))
         } catch (_: RuntimeException) {
             result.completeExceptionally(PactCoreException(PactErrorCategory.INTERNAL_FAILURE))
         }
