@@ -1236,7 +1236,27 @@ Each screen of Pact shows sensitive data. For this reason the privacy cover is o
 - `sceneCaptureState` is `active`: the screen is recorded, mirrored, or shared.
 - `sceneCaptureState` is `unspecified` or a value that the application does not know. The decision fails closed.
 
-The cover only hides the content. The content stays in the view hierarchy and keeps its state, and VoiceOver reads only the cover of the root view. The cover is on the root view only: it does not hide a presented view (a sheet, a full-screen cover, an alert, a dialog, a popover, or a menu) or the keyboard. A sheet or a full-screen cover that shows sensitive data has the privacy cover on its own root, for example the confirmation step of an approval ([DESIGN.md §5.2](DESIGN.md#52-review)). An alert, a confirmation dialog, a popover, or a menu shows no sensitive data, because the cover cannot hide it. The keyboard of a sensitive text field stays an open item of [PLATFORM-STACK.md §6](PLATFORM-STACK.md#6-open-items). The cover is not a cancel of an operation ([§13.4](#134-data-protection)): it also shows during the system biometric prompt of Pact. The cover does not stop a screenshot, because no public API does that. While the screen is mirrored, the cover also hides the content from a user who mirrors the screen to a larger display as an aid to vision.
+The cover only hides the content. The content stays in the view hierarchy and keeps its state, and VoiceOver reads only the cover of the root view. The cover is on the root view only: it does not hide a presented view (a sheet, a full-screen cover, an alert, a dialog, a popover, or a menu) or the keyboard. A sheet or a full-screen cover that shows sensitive data has the privacy cover on its own root, for example the confirmation step of an approval ([DESIGN.md §5.2](DESIGN.md#52-review)). An alert, a confirmation dialog, a popover, or a menu shows no sensitive data, because the cover cannot hide it. The cover is not a cancel of an operation ([§13.4](#134-data-protection)): it also shows during the system biometric prompt of Pact. The cover does not stop a screenshot, because no public API does that. While the screen is mirrored, the cover also hides the content from a user who mirrors the screen to a larger display as an aid to vision.
+
+The keyboard is not a view of Pact. Since iOS 17, the keyboard of the iPhone runs in its own process of the system ([Keep up with the keyboard][s-apple-keyboard-process]). Thus the privacy cover cannot hide it, not even on the root of a sheet. Apple documents no window level of the keyboard ([UIWindow.Level][s-apple-window-level]), so a cover window above the keyboard depends on behavior that Apple does not document. Pact does not use such a window. Each text field of Pact takes sensitive data, so each text field uses the `sensitiveTextEntry()` modifier of `PactDesign`:
+
+- Under each condition of the privacy cover, the field removes its focus, and the system dismisses the keyboard ([FocusState][s-apple-focusstate]). This includes the time when Control Center or Notification Center is open, because the scene is then inactive. While a condition is true, the field is disabled. The modifier does not give the focus back after the condition ends.
+- Autocorrection is off. Thus the default spell checking is also off ([spellCheckingType][s-apple-spellchecking]).
+- Writing Tools are off ([writingToolsBehavior][s-apple-writing-tools]).
+
+Pact uses no `searchable` field and no text field in an alert, because the system makes these fields and the modifier cannot apply to them. A change of this rule is a specification change.
+
+These rules do not cover all paths:
+
+- A screen recording or a mirroring shows the keyboard, with each key that the user presses, until the keyboard closes. The system reports a capture after the capture starts, and it dismisses the keyboard with an animation. Thus the keyboard can show for a short time after a capture starts.
+- Apple does not document whether the snapshot for the app switcher shows the keyboard. A device test MUST confirm that the snapshot for the app switcher shows no keyboard ([§17.4](#174-device-tests)).
+- Inline predictions stay at the system default. SwiftUI has no modifier for them, and the UIKit trait `inlinePredictionType` needs a UIKit text field, which the UIKit rule of [PLATFORM-STACK.md §4.4](PLATFORM-STACK.md#44-ui-and-design) does not permit. Apple states that the keyboard makes them on the device from the context of the focused text field only ([Keep up with the keyboard][s-apple-keyboard-process]).
+- The system edit menu of a field stays. The user can copy the text to the pasteboard, and other items of the menu, for example Share or Translate, can send the selected text out of Pact. Each of these is an explicit action of the user. The removal of these items is open ([PLATFORM-STACK.md §6](PLATFORM-STACK.md#6-open-items)).
+- The words that the system keyboard learns, and dictation, are services of the system. Apple does not document which words the keyboard learns from a field without autocorrection. Pact does not control where the system keeps or sends this data, and Pact does not claim that the keyboard keeps no word of a field.
+- A third-party keyboard gets each key that the user types. It cannot type into a secure text field ([custom keyboards][s-apple-custom-keyboard]). An application can reject all third-party keyboards with `application(_:shouldAllowExtensionPointIdentifier:)` ([extension point][s-apple-extension-point]). This decision is open ([PLATFORM-STACK.md §6](PLATFORM-STACK.md#6-open-items)).
+- A screenshot, a hardware keyboard, and a camera outside the device are not covered.
+
+A request term, an amount, or a payment detail is data that the user must read and check ([§16.7](#167-accessibility-and-error-prevention)). Thus its field is a `TextField`, not a `SecureField`. A `SecureField` hides its text, its text cannot be cut or copied, and iOS hides its dots in a screenshot ([SecureField][s-apple-securefield]). Pact has no secret that the user types at this time.
 
 Pact does not put secrets on the clipboard without an explicit action. It does not publish approval details in notifications, Spotlight, or widgets.
 
@@ -1685,7 +1705,7 @@ Criterion: no ambiguous situation creates a new valid authorization, and a succe
 | Cancel during the system prompt | CryptoObject and two auth-per-use keys |
 | Protected data and WAL; the class of a file that the Rust core creates without an explicit class ([§13.4](#134-data-protection)) | Cloud, D2D, and cross-platform transfer rules |
 | MIE enforcement and FFI ABI | MTE and native 4 KB / 16 KB execution |
-| Capture and app-switcher redaction | FLAG_SECURE, overlays, and accessibility |
+| Capture and app-switcher redaction; no keyboard of a sensitive text field in the snapshot for the app switcher, and the keyboard closes after a capture starts ([§13.8](#138-screen-and-background)) | FLAG_SECURE, overlays, and accessibility |
 | App Attest verification by the device of a contact; Apple service not reachable | Key attestation verification by the device of a contact; old revocation data |
 | Bluetooth LE transfer with the iOS device as the central. Negative test: an Android central does not find an iOS peripheral in the background | Bluetooth LE transfer with the Android device as the advertiser; the two applications in the foreground |
 | Import of a capsule from a file, a QR image, and text | Import of a capsule from a file, a QR image, and text |
@@ -1894,6 +1914,7 @@ The cryptographic standards, drafts, and theoretical sources are listed in [CRYP
 - [iOS 27 release notes][s-apple-ios27].
 - [App Attest][s-apple-attest] and [validation of an attestation][s-apple-attest-validate].
 - [Capture state][s-apple-capture] and [screenshot notification][s-apple-screenshot].
+- [WWDC23: Keep up with the keyboard][s-apple-keyboard-process], [UIWindow.Level][s-apple-window-level], [FocusState][s-apple-focusstate], [spellCheckingType][s-apple-spellchecking], [writingToolsBehavior][s-apple-writing-tools], [SecureField][s-apple-securefield], [custom keyboards][s-apple-custom-keyboard], and [the keyboard extension point][s-apple-extension-point]; checked on 3 December 2026.
 - [Wi-Fi Aware between iOS 26 and Android: developer reports][s-apple-wifiaware].
 - [Core Bluetooth background processing][s-apple-ble-background].
 - [attestKey][s-apple-attestkey], [CKSubscription][s-apple-cksubscription], and [encryption export regulations][s-apple-export].
@@ -1963,6 +1984,14 @@ The cryptographic standards, drafts, and theoretical sources are listed in [CRYP
 [s-apple-attest]: https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity.md
 [s-apple-capture]: https://developer.apple.com/documentation/uikit/uitraitcollection/scenecapturestate.md
 [s-apple-screenshot]: https://developer.apple.com/documentation/uikit/uiapplication/userdidtakescreenshotnotification.md
+[s-apple-keyboard-process]: https://developer.apple.com/videos/play/wwdc2023/10281/
+[s-apple-window-level]: https://developer.apple.com/documentation/uikit/uiwindow/level.md
+[s-apple-focusstate]: https://developer.apple.com/documentation/swiftui/focusstate.md
+[s-apple-spellchecking]: https://developer.apple.com/documentation/uikit/uitextinputtraits/spellcheckingtype.md
+[s-apple-writing-tools]: https://developer.apple.com/documentation/swiftui/view/writingtoolsbehavior(_:).md
+[s-apple-securefield]: https://developer.apple.com/documentation/swiftui/securefield.md
+[s-apple-custom-keyboard]: https://developer.apple.com/library/archive/documentation/General/Conceptual/ExtensibilityPG/CustomKeyboard.html
+[s-apple-extension-point]: https://developer.apple.com/documentation/uikit/uiapplication/extensionpointidentifier/keyboard.md
 [s-apple-attest-validate]: https://developer.apple.com/documentation/devicecheck/validating-apps-that-connect-to-your-server.md
 [s-apple-attestkey]: https://developer.apple.com/documentation/devicecheck/dcappattestservice/attestkey(_:clientdatahash:completionhandler:).md
 [s-apple-ble-background]: https://developer.apple.com/library/archive/documentation/NetworkingInternetWeb/Conceptual/CoreBluetooth_concepts/CoreBluetoothBackgroundProcessingForIOSApps/PerformingTasksWhileYourAppIsInTheBackground.html
