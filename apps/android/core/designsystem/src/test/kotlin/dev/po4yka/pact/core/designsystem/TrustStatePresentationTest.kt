@@ -13,10 +13,35 @@ import org.junit.runner.RunWith
 class TrustStatePresentationTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
 
-    /** The rows of the table in docs/DESIGN.md §3.2. */
+    /** docs/DESIGN.md §3.2: each state has the role, the symbol, and the label of its row. */
     @Test
     fun eachStateHasTheRowOfTheTable() {
-        val table =
+        assertEquals(TrustStatePresentation.entries.toList(), TABLE.map { it.state })
+        for (row in TABLE) {
+            assertEquals("${row.state}", row.role, row.state.role)
+            assertEquals("${row.state}", row.symbol, row.state.symbol)
+            assertEquals("${row.state}", row.label, context.getString(row.state.label))
+        }
+    }
+
+    /** docs/DESIGN.md §2.1: only a verified fact uses the verified role. */
+    @Test
+    fun onlyTheVerifiedStateUsesTheVerifiedRole() {
+        assertEquals(
+            listOf(TrustStatePresentation.Verified),
+            TrustStatePresentation.entries.filter { it.role == StatusRole.Verified },
+        )
+    }
+
+    @Test
+    fun eachStateHasItsOwnLabel() {
+        val labels = TrustStatePresentation.entries.map { context.getString(it.label) }
+        assertEquals(labels.size, labels.toSet().size)
+    }
+
+    private companion object {
+        /** The rows of the table in docs/DESIGN.md §3.2. */
+        val TABLE =
             listOf(
                 Row(
                     TrustStatePresentation.Verified,
@@ -61,28 +86,6 @@ class TrustStatePresentationTest {
                     "New keys waiting for verification",
                 ),
             )
-
-        assertEquals(TrustStatePresentation.entries.toList(), table.map { it.state })
-        for (row in table) {
-            assertEquals("${row.state}", row.role, row.state.role)
-            assertEquals("${row.state}", row.symbol, row.state.symbol)
-            assertEquals("${row.state}", row.label, context.getString(row.state.label))
-        }
-    }
-
-    /** docs/DESIGN.md §2.1: only a verified fact uses the verified role. */
-    @Test
-    fun onlyTheVerifiedStateUsesTheVerifiedRole() {
-        assertEquals(
-            listOf(TrustStatePresentation.Verified),
-            TrustStatePresentation.entries.filter { it.role == StatusRole.Verified },
-        )
-    }
-
-    @Test
-    fun eachStateHasItsOwnLabel() {
-        val labels = TrustStatePresentation.entries.map { context.getString(it.label) }
-        assertEquals(labels.size, labels.toSet().size)
     }
 
     private data class Row(
