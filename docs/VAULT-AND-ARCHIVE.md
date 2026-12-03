@@ -35,6 +35,8 @@ Write record changes and the new manifest together in one durable transaction. C
 
 The local codec uses minicbor 2.3.1. Accept only definite lengths, shortest integers and lengths, exact keys, fixed byte lengths and complete input. Reject an unknown SQLite schema before opening a key. Schema 1 has no predecessor. A future migration needs a reviewed transaction.
 
+Treat the database file as untrusted input to the SQLite parser. Before the first statement that reads the schema, each connection enables `SQLITE_DBCONFIG_DEFENSIVE`, sets `SQLITE_LIMIT_LENGTH` to 8192 bytes, and sets `trusted_schema=OFF`, `cell_size_check=ON`, `mmap_size=0` and `secure_delete=ON`. Setup enables WAL on the empty staged file before its first write. Thus each database with pages is already in WAL mode. Open a database with pages only if it is in WAL mode, and never change its journal mode. A failure of a setting rejects the open.
+
 SQLite has two strict tables. `records(id, sealed)` has no rowid. Each row holds a random 32-byte ID and the record ciphertext with its tag. Keep the record nonce, type, version, root assignments and digest inside the encrypted manifest. Never write clear copies to SQLite, including temporary tables and indexes.
 
 The single `bootstrap` row has exactly these columns.
@@ -51,7 +53,7 @@ The single `bootstrap` row has exactly these columns.
 
 All bootstrap fields except `sealed` are public. The validated schema supplies the constant 1 in manifest header field 0. Reconstruct the canonical manifest AAD from this constant, `id`, `generation`, `version` and `nonce`. The salt affects the derived key. Treat the bootstrap as untrusted until authentication succeeds. A failed open MUST NOT authorize any record release or slot deletion.
 
-An observer of the database or its WAL can see row counts, opaque IDs, ciphertext lengths and the public bootstrap. Versions and successive snapshots can reveal updates. Lengths can suggest record types. The WAL can retain earlier ciphertext and bootstrap values.
+An observer of the database or its WAL can see row counts, opaque IDs, ciphertext lengths and the public bootstrap. Versions and successive snapshots can reveal updates. Lengths can suggest record types. The WAL can retain earlier ciphertext and bootstrap values. `secure_delete` overwrites deleted content in the database file with zeros, but it does not clear frames in the WAL.
 
 The manifest is `{0: 1, 1: [policy_id, trust_id, replay_id], 2: entries}`. Each entry is `[header, SHA512(sealed)]`. Sort entries by record ID as unsigned bytes. Require unique roots and an exact match with the records of the corresponding type. Types 1, 2 and 3 are the policy, trust and replay roots. The initial policy grants no approvals. The initial trust history and replay set are empty. Their initial value is an empty CBOR array. Type 4 holds the local vault name as CBOR text of at most 128 UTF-8 bytes. Type 5 records the initial recipient seed binding as `[generation, slot, SHA512(seed)]`. Slot 1 is A and slot 2 is B. This binding verifies storage integrity. A capsule operation also requires its public key and route checks. Schema 1 accepts these five types once each. Unknown values and additional records require a schema update. Generation and manifest version are positive 64-bit unsigned integers. Read and authenticate a snapshot in one transaction before exposing its name or changing a slot.
 

@@ -123,7 +123,7 @@ class ComponentsTest {
                 ContactHeader(
                     localName = "Boris",
                     deviceName = "Pixel of Boris",
-                    status = CandidateTrustState.Verified.content,
+                    status = TrustStatePresentation.Verified.content(),
                 )
             }
         }
