@@ -61,11 +61,15 @@ public struct StatusTone: Sendable, Equatable {
 /// accent color or the wallpaper. Color is never the only signal: a status
 /// view also shows a text label and a symbol (docs/ARCHITECTURE.md §16.7).
 ///
-/// The three roles are candidates. The specification does not list the status
-/// values yet.
+/// The four roles are those of docs/DESIGN.md §2.1. The color values are
+/// candidates.
 public nonisolated enum StatusRole: Sendable, CaseIterable {
     /// A fact that Pact verified.
     case verified
+    /// A state that is not a verified fact and is not a warning, for example
+    /// a contact that is not verified or that the user paused. The colors are
+    /// gray, without a green or a red tone.
+    case neutral
     /// A fact that needs the attention of the user, for example data that is
     /// not current.
     case attention
@@ -77,12 +81,16 @@ public nonisolated enum StatusRole: Sendable, CaseIterable {
         switch (self, colorScheme) {
         case (.verified, .dark):
             StatusTone(container: RGBColor(0x0F3D1C), content: RGBColor(0xB6E8C0))
+        case (.neutral, .dark):
+            StatusTone(container: RGBColor(0x404040), content: RGBColor(0xD6D6D6))
         case (.attention, .dark):
             StatusTone(container: RGBColor(0x4A3200), content: RGBColor(0xFFDE9C))
         case (.rejected, .dark):
             StatusTone(container: RGBColor(0x5F1410), content: RGBColor(0xFFB4AB))
         case (.verified, _):
             StatusTone(container: RGBColor(0xD7F0DB), content: RGBColor(0x0B4F1E))
+        case (.neutral, _):
+            StatusTone(container: RGBColor(0xD0D0D0), content: RGBColor(0x242424))
         case (.attention, _):
             StatusTone(container: RGBColor(0xFFE9B8), content: RGBColor(0x5C3D00))
         case (.rejected, _):

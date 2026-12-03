@@ -2,9 +2,9 @@
 
 # Pact: Interface Design
 
-- **Document version:** 0.2
+- **Document version:** 0.3
 - **Date:** 3 December 2026
-- **Status:** draft. The values and the components in this document are candidates, except the decisions of the owner in [§10.3](#103-decisions-of-the-owner). At this time the two applications use the status colors, and the iOS application uses the privacy cover. The Android theme uses the fixed neutral scheme of [§9.3](#93-android-and-material-3).
+- **Status:** draft. The values and the components in this document are candidates, except the decisions in [§10.3](#103-decisions-of-the-owner): the decisions of the owner and the decisions that were made on the delegation of the owner, from research. At this time the two applications use the status colors, and the iOS application uses the privacy cover. The Android theme uses the fixed neutral scheme of [§9.3](#93-android-and-material-3).
 - **Platforms:** iOS 27+ and Android 17 / API 37+
 
 This document defines how the Pact applications look, behave, and speak to the user. [ARCHITECTURE.md](ARCHITECTURE.md) defines what the interface shows ([§15.5](ARCHITECTURE.md#155-ui-model), [§16.5](ARCHITECTURE.md#165-clear-results), [§16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)). [PLATFORM-STACK.md](PLATFORM-STACK.md) selects the frameworks and the design systems ([§3.4](PLATFORM-STACK.md#34-ui-and-design), [§4.4](PLATFORM-STACK.md#44-ui-and-design)). When this document and those two documents disagree, those documents lead, and this document gets a correction.
@@ -49,22 +49,23 @@ The words **MUST**, **MUST NOT**, and **SHOULD** state requirements for the appl
 - A screen SHOULD NOT use green for an element that is not a verified fact. Green is the strongest promise in the interface. For this reason the Android scheme is fixed and neutral: wallpaper colors cannot give it a green or a red tone. Pact has no accent color of its own (decision of the owner, 3 December 2026).
 - Each screen works in the light and the dark appearance. The snapshot and screenshot tests cover both.
 
-The current status colors (sRGB) are candidates:
+Pact has four status roles. The current status colors (sRGB) are candidates:
 
-| Role | Light: container / content | Dark: container / content |
-| --- | --- | --- |
-| `verified` | `#D7F0DB` / `#0B4F1E` | `#0F3D1C` / `#B6E8C0` |
-| `attention` | `#FFE9B8` / `#5C3D00` | `#4A3200` / `#FFDE9C` |
-| `rejected` | `#FFDAD6` / `#7A0C0C` | `#5F1410` / `#FFB4AB` |
+| Role | Use | Light: container / content | Dark: container / content |
+| --- | --- | --- | --- |
+| `verified` | A fact that Pact verified | `#D7F0DB` / `#0B4F1E` | `#0F3D1C` / `#B6E8C0` |
+| `neutral` | A state that is not a verified fact and needs no action now | `#D0D0D0` / `#242424` | `#404040` / `#D6D6D6` |
+| `attention` | A fact that needs the attention of the user before a decision | `#FFE9B8` / `#5C3D00` | `#4A3200` / `#FFDE9C` |
+| `rejected` | A check that failed, or an object that Pact rejected | `#FFDAD6` / `#7A0C0C` | `#5F1410` / `#FFB4AB` |
 
-The content color of each role has a contrast ratio of at least 7:1 with its container (WCAG 2.2 level AAA). The unit tests of the two design modules check this ratio.
+The content color of each role has a contrast ratio of at least 7:1 with its container (WCAG 2.2 level AAA). The `neutral` colors are gray: they have no green or red tone, so they cannot look like `verified` or `rejected`. On Android, the lightness (CIE L\*) of the `neutral` container differs by at least 3 from each gray of the color scheme, so that a status view stays visible on each surface. The unit tests of the two design modules check the ratio and the gray values, and the Android tests check the lightness distance.
 
 ### 2.2. Typography
 
 - Text uses the system text styles: the Dynamic Type styles on iOS, the `MaterialTheme.typography` roles on Android. Pact adds no custom font.
 - An amount, an account number, a code, or a date uses tabular figures: `monospacedDigit()` in SwiftUI, the font feature `tnum` in Compose.
-- An amount uses the formatting rules whose version the intent carries, for example `500.00 GEL` ([CRYPTOGRAPHY.md §5.2](CRYPTOGRAPHY.md#52-text-and-money)).
-- Each type of payment details has its own presentation rule, because the types are not mixed ([CRYPTOGRAPHY.md §5.2](CRYPTOGRAPHY.md#52-text-and-money)). Candidate: a bank account number or an IBAN shows in groups of four characters. The grouping is presentation only.
+- An amount uses the formatting rules whose version the intent carries, for example `500.00 GEL` ([CRYPTOGRAPHY.md §5.2](CRYPTOGRAPHY.md#52-text-and-money)). [§6.1](#61-languages-and-formats) gives the rules of version 1.
+- Each type of payment details has its own presentation rule, because the types are not mixed ([CRYPTOGRAPHY.md §5.2](CRYPTOGRAPHY.md#52-text-and-money)). Candidate: a bank account number or an IBAN shows in groups of four characters. The grouping is presentation only: it is not part of the signed bytes. The Rust core gives the grouped text with the other critical values ([§6.1](#61-languages-and-formats)).
 - A control character or an ambiguous bidi character in a critical field is shown as the rules of the schema require, or the screen refuses the field ([CRYPTOGRAPHY.md §5.2](CRYPTOGRAPHY.md#52-text-and-money)).
 - Critical text MUST NOT be truncated. A long payment detail wraps to the next line. An ellipsis is permitted only in a list row that opens the full value.
 
@@ -93,17 +94,25 @@ A status view has three parts in one row: a symbol, a short label, and an option
 
 ### 3.2. Trust states
 
-The table maps the trust states of [ARCHITECTURE.md §5.5](ARCHITECTURE.md#55-trust-states) to the status roles. The labels and the symbols are candidates.
+The table maps the trust states of [ARCHITECTURE.md §5.5](ARCHITECTURE.md#55-trust-states) to the status roles, the English labels, and the symbols ([§10.3](#103-decisions-of-the-owner)). The Rust core decides the state. `TrustStatePresentation` in `PactDesign` and in `:core:designsystem` maps a state to this row and takes no decision ([AGENTS.md](../AGENTS.md#invariants), invariant 1). The labels are string resources ([§6.1](#61-languages-and-formats)).
 
 | Trust state | Role | Label | SF Symbol | Material Symbol |
 | --- | --- | --- | --- | --- |
 | `Verified` | `verified` | Verified in person | `checkmark.seal.fill` | `verified` |
-| `Unverified` | `attention` | Not verified | `questionmark.circle` | `help` |
-| `ChangePending` | `attention` | Change of keys proposed | `arrow.triangle.2.circlepath` | `sync` |
-| `Stale` | `attention` | Data may be out of date | `clock.arrow.circlepath` | `history` |
-| `Suspended` | `attention` | Paused on this device | `pause.circle` | `pause_circle` |
+| `Unverified` | `neutral` | Not verified | `questionmark.circle` | `help` |
+| `ChangePending` | `attention` | Change proposed | `arrow.triangle.2.circlepath` | `sync` |
+| `Stale` | `attention` | Key data may be out of date | `clock.arrow.circlepath` | `history` |
+| `Suspended` | `neutral` | Paused on this device | `pause.circle` | `pause_circle` |
 | `Revoked` | `rejected` | Revoked | `xmark.octagon.fill` | `block` |
-| `RecoveryPending` | `attention` | New keys in verification | `arrow.triangle.2.circlepath` | `sync` |
+| `RecoveryPending` | `attention` | New keys waiting for verification | `arrow.triangle.2.circlepath` | `sync` |
+
+Rules of the table:
+
+- Only `Verified` uses the `verified` role.
+- `Unverified` and `Suspended` use `neutral`. A contact that is not verified is the normal state before pairing, and a pause is a choice of the user or of the local policy. A warning color for each such contact makes the warning color common, and the user learns to ignore it ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)). The label states the fact. A review screen still shows the facts that the user needs before a decision ([§5.2](#52-review)).
+- `ChangePending`, `Stale`, and `RecoveryPending` use `attention`, because each needs a check before the user trusts an answer.
+- `ChangePending` and `RecoveryPending` have the same symbol, because each shows new keys that wait for a check. The label tells the two states apart.
+- A label is at most seven words, so that it fits one line at the default text size on a phone. A detail line can give more, for example which change the contact proposed.
 
 An unknown contact and a revoked contact are different cases. A missing network is not a failed check: the interface says that fresh data is not available ([ARCHITECTURE.md §5.5](ARCHITECTURE.md#55-trust-states)).
 
@@ -149,7 +158,7 @@ The review screen shows a `PreparedApproval` ([ARCHITECTURE.md §15.5](ARCHITECT
 2. One sentence that states the question in plain words.
 3. The terms block.
 4. The facts that the user needs before the decision: the freshness profile, the deadline, and a warning if the key data is not current.
-5. Before the first approval of the user, a short explanation that a signed approval is transferable ([ARCHITECTURE.md §16.4](ARCHITECTURE.md#164-history-and-transferability-of-proofs)).
+5. The explanation that a signed approval is transferable ([ARCHITECTURE.md §16.4](ARCHITECTURE.md#164-history-and-transferability-of-proofs)): the full text before the first approval of the user, then one short line ([§5.2.1](#521-transferability-explanation)).
 6. The decision bar: one button for each permitted decision of `PreparedApproval`.
 
 Rules of the decision bar:
@@ -159,6 +168,7 @@ Rules of the decision bar:
 - A timer never selects a decision ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)).
 - The approve button has the prominent style. The other decisions have the standard style and the same size. The owner decided this on 3 December 2026.
 - Candidate: no button has the initial focus, and the Return key does not select a decision. When decline is a permitted decision, its button is always enabled.
+- Pact adds no deliberate waiting time before an approval. The approve action of the confirmation step has a short input protection only ([§5.2.2](#522-input-protection-of-the-approve-action)).
 
 Confirmation of a decision (decision of the owner, 3 December 2026):
 
@@ -167,6 +177,49 @@ Confirmation of a decision (decision of the owner, 3 December 2026):
 3. **No other step.** Pact adds no further confirmation step to a decision ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)).
 
 The confirmation step is a sheet on iOS and an `AlertDialog` on Android ([§9.2](#92-ios-27-and-liquid-glass), [§9.3](#93-android-and-material-3)). It shows the terms, so it MUST have the same screen protection as the review screen.
+
+#### 5.2.1. Transferability explanation
+
+The text below states the property of [ARCHITECTURE.md §16.4](ARCHITECTURE.md#164-history-and-transferability-of-proofs). It was decided on the delegation of the owner, from research ([§10.3](#103-decisions-of-the-owner)).
+
+Full text, at item 5 of the review screen, until the user commits the first approval:
+
+> **The person who asked can show your approval to others**
+>
+> When you approve, this device signs your answer. The person who asked keeps the signed answer. They can show it to other people, and those people can check that this device signed it. Pact cannot take back a signed answer. Pact does not decide whether a signed answer has a legal effect.
+
+Short line, at item 5 of each later review that has an approve decision:
+
+> The person who asked can show your signed approval to others.
+
+Rules:
+
+- The text is part of the review screen. It is not a separate step and has no button of its own ([§5.2](#52-review), rule 3 of the confirmation).
+- The Rust core reports in `PreparedApproval` whether the user committed an approval before ([ARCHITECTURE.md §15.5](ARCHITECTURE.md#155-ui-model)). The vault keeps this fact; its record is open ([§10.1](#101-open-items)). The UI keeps no flag of its own, and Pact stores no state in `UserDefaults` or `SharedPreferences` ([PLATFORM-STACK.md §5](PLATFORM-STACK.md#5-excluded-technologies)).
+- The same pattern as the carrier warning applies: the full text once, then a short line, so that the fact stays visible without habituation to a long text ([§5.5](#55-sending-a-capsule)).
+
+#### 5.2.2. Input protection of the approve action
+
+Decided on the delegation of the owner, from research ([§10.3](#103-decisions-of-the-owner)):
+
+- When the confirmation step appears, its approve action ignores input for 1 second. The protection starts again each time the step becomes visible again, for example after the user returns to the application.
+- During the protection, the approve action shows the disabled appearance of the platform. Pact shows no countdown and no progress indicator ([§6](#6-writing), item 4).
+- "Cancel" and the decisions on the review screen have no protection. A decline stays fast ([§5.2](#52-review), item 2 of the confirmation).
+- The protection is not a timer that selects a decision. When it ends, nothing happens until the user presses the approve action ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)).
+
+In the first second after the step appears, the protection stops a second press of a double tap and a tap that an overlay window directs to the step. It does not stop a user whom a caller coaches: such a caller tells the user to wait. A longer pause adds a wait to each approval and can add habituation. The confirmation step, which repeats the terms, is the deliberate step of an approval.
+
+#### 5.2.3. System authorization prompts
+
+A decision can need two system prompts in a row, for example one for each key of the hybrid signature ([ARCHITECTURE.md §13.3](ARCHITECTURE.md#133-keychain-and-biometrics), [§14.3](ARCHITECTURE.md#143-authorization-of-each-operation)). The rules below apply to each decision. They were decided on the delegation of the owner, from research ([§10.3](#103-decisions-of-the-owner)). The device spike measures the number of prompts on each platform and the time that they take ([§10.1](#101-open-items)).
+
+1. **Count from Rust.** The authorization methods of `PreparedApproval` give the number of prompts ([ARCHITECTURE.md §15.5](ARCHITECTURE.md#155-ui-model)). The UI does not guess it.
+2. **Before the first prompt.** When a decision needs two prompts, the review screen states this in one line above the decision bar, for example "Your device asks you to confirm 2 times". The confirmation step of an approval repeats the line.
+3. **Text of a prompt.** The reason text of each prompt names the decision and the step, for example "Approve the request, step 1 of 2". It names no amount, payee, contact, or device, because the screen protection does not cover a system prompt ([§9.1](#91-rules-for-both-platforms)). On Android the text is the title and the subtitle of `BiometricPrompt`. On iOS the system shows the reason only for Touch ID and the device passcode, not during a Face ID scan.
+4. **Between the prompts.** The Pact screen under the prompts shows a system progress indicator and the step that comes next, for example "Step 2 of 2". Pact shows no other screen between the prompts.
+5. **Failure of a prompt.** When the user cancels a prompt, or a prompt fails, times out, or is locked out, Pact sends no answer. The Rust core discards each signature that it already has, because an answer needs both signatures ([AGENTS.md](../AGENTS.md#invariants), invariant 2), and it ends the operation. The screen states which kind of failure happened, each with its own text ([§5.6](#56-errors)), and that Pact sent no answer. The request stays in the inbox, and the user can review it again while the deadline is valid ([ARCHITECTURE.md §9.3](ARCHITECTURE.md#93-time-and-freshness)). Pact does not repeat only the second prompt.
+6. **Deadline.** When the deadline passes during the prompts, Rust rejects the late result. The screen states that the deadline passed and that Pact sent no answer. The addressee has no action to create a new request: the action of `Expired` in [§3.3](#33-operation-states) is for the initiator.
+7. **Per-use ACL.** A reuse of an authorization context or window MUST NOT weaken the per-use ACL of a key ([ARCHITECTURE.md §13.3](ARCHITECTURE.md#133-keychain-and-biometrics)). The device spike decides how many prompts that leaves on each platform.
 
 ### 5.3. Result
 
@@ -199,6 +252,37 @@ Each typed error of [ARCHITECTURE.md §15.6](ARCHITECTURE.md#156-errors-and-pani
 5. **No blame.** An error text describes the condition, not the user: "The request expired", not "You were too late".
 6. **Short sentences.** One fact in each sentence. Use the words of the glossary of [ARCHITECTURE.md §21](ARCHITECTURE.md#21-glossary) consistently, and do not show a technical term where a plain word is sufficient.
 7. **Candidate text is marked.** A text that describes a candidate property says so.
+
+### 6.1. Languages and formats
+
+These rules were decided on the delegation of the owner, from research ([§10.3](#103-decisions-of-the-owner)).
+
+Languages:
+
+- The first version has English only. English is the development language of the two applications.
+- A new language comes only as a complete translation of each text, reviewed against [§6](#6-writing) and the Claims rules of [AGENTS.md](../AGENTS.md#claims). A partial translation is not permitted, because the text that Pact supplies on one screen MUST NOT mix two languages. A system component, for example a system authorization prompt or the share sheet, shows its own text in the language of the system. For this reason the Android application keeps only the English resources of its libraries (`localeFilters` in `apps/android/app/build.gradle.kts`), and the iOS project has only the English localization.
+- Text that the user sees is a string resource: a String Catalog entry on iOS, a `strings.xml` entry on Android. The trust state labels of [§3.2](#32-trust-states) are the first such entries. The screens move their text to resources before a second language comes.
+- A layout SHOULD use the leading and trailing edges, not left and right, so that a right-to-left language needs no layout change.
+
+Amounts ([CRYPTOGRAPHY.md §5.2](CRYPTOGRAPHY.md#52-text-and-money)):
+
+- The Rust core gives the text of each critical value of an intent: the amount, the currency, and the payment details. It formats the value with the formatting rules whose version the intent carries. The UI shows this text without a change and does not format a signed value with the locale of the device ([ARCHITECTURE.md §15.5](ARCHITECTURE.md#155-ui-model)). The two devices thus show the same text, a decimal separator of a locale cannot change the meaning (in German, `1.000` is one thousand), and an update of the locale data in the operating system cannot change the text.
+- Formatting rules, version 1 (candidate until Stage A freezes the identifier of the rules, [ARCHITECTURE.md §18.1](ARCHITECTURE.md#181-stage-a-freeze-the-protocol)):
+  1. The digits are ASCII digits.
+  2. The number of digits after the decimal sign is the minor unit of the currency in ISO 4217. The rules version pins the table. A currency whose minor unit is not applicable, for example `XAU`, is not permitted in version 1, and Rust rejects the intent ([CRYPTOGRAPHY.md §5.2](CRYPTOGRAPHY.md#52-text-and-money)).
+  3. The decimal sign is a full stop. A currency with the minor unit 0 has no decimal sign.
+  4. When the integer part has five or more digits, a narrow no-break space (U+202F) separates groups of three digits. A comma or a full stop never separates groups.
+  5. A no-break space (U+00A0) and the ISO 4217 code follow the number. A currency symbol is not used.
+
+  Examples: `500.00 GEL`, `1000.00 GEL`, `25 000.00 GEL`, `1500 JPY`, `12.500 KWD`. In the examples, the space between the groups of digits is U+202F, and the space before the code is U+00A0. A test vector uses the escapes, for example `25\u{202F}000.00\u{00A0}GEL`.
+- The screen reader reads an amount with its currency ([§7](#7-accessibility)).
+
+Dates and times:
+
+- A date uses the formatter of the platform with the language of the application (English in the first version) and the region, the time zone, and the hour setting of the device. Thus an English screen does not show a month name of another language. The month is a word, never a number only: the medium or the long date style of CLDR. A numeric date such as `03/12/26` has a different order of the day and the month in different locales.
+- A time uses the 12-hour or the 24-hour setting of the device.
+- The deadline of the deferred profile shows the date when the deadline is not today, for example "Answer by 4 Dec 2026, 14:05" ([§3.3](#33-operation-states)).
+- The remaining time of the interactive profile is in whole minutes, for example "The request ends in 4 minutes". It changes once in each minute. Under one minute, the text is "The request ends in less than 1 minute". Pact shows no countdown in seconds ([§6](#6-writing), item 4).
 
 ## 7. Accessibility
 
@@ -308,12 +392,10 @@ The mapping is a candidate. It names the standard component that each shared com
 
 | Item | What must be decided or checked |
 | --- | --- |
-| Pause before approval | A short pause before the approve button becomes active can decrease approvals without attention when a caller puts pressure on the user. It also adds a wait to each approval and can add habituation ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)). A study with users decides |
-| Trust state labels and symbols | The table of [§3.2](#32-trust-states); the text needs a review with users and translators |
-| Neutral status role | `Unverified` and `Suspended` use `attention`. A fourth neutral role is possible |
-| Transferability explanation | The text of item 5 of [§5.2](#52-review); [ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production), row "History" |
-| Localization | The languages of the first version, and the formatting rules of amounts and dates in each language ([CRYPTOGRAPHY.md §5.2](CRYPTOGRAPHY.md#52-text-and-money)) |
-| Two system prompts | The device spike measures the UX of two authorization prompts in a row ([ARCHITECTURE.md §14.3](ARCHITECTURE.md#143-authorization-of-each-operation)) |
+| Two system prompts: measurement | The device spike measures the number of authorization prompts of each decision on each platform, the time that they take, and whether users understand the step text of [§5.2.3](#523-system-authorization-prompts) ([ARCHITECTURE.md §13.3](ARCHITECTURE.md#133-keychain-and-biometrics), [§14.3](ARCHITECTURE.md#143-authorization-of-each-operation)) |
+| Formatting rules in the protocol | The identifier of the formatting rules of version 1 ([§6.1](#61-languages-and-formats)), the pinned ISO 4217 table, the formatter in the Rust core, and its test vectors. Stage A freezes them |
+| Record of the first approval | The vault record of the fact that the user committed an approval, which selects the full or the short transferability text ([§5.2.1](#521-transferability-explanation)), and its place in the local schema |
+| A test with users | The decisions of [§10.3](#103-decisions-of-the-owner) that were made from research had no test with users. A test with users can change the labels of [§3.2](#32-trust-states), the text of [§5.2.1](#521-transferability-explanation), and the time of [§5.2.2](#522-input-protection-of-the-approve-action) |
 
 ### 10.2. Candidate rules
 
@@ -350,16 +432,27 @@ This document adds the rules below. ARCHITECTURE.md and PLATFORM-STACK.md do not
 
 ### 10.3. Decisions of the owner
 
-The project owner decided the questions below on 3 December 2026. The named sections state the rules.
+The questions below were decided on 3 December 2026. The column "Basis" gives who decided:
 
-| Question | Decision | Sections |
-| --- | --- | --- |
-| Confirmation of a review decision | An approval has one confirmation step that repeats the terms, then the system authorization prompt. Decline and the other decisions have only the system authorization prompt | [§5.2](#52-review); [ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention); [PLATFORM-STACK.md §4.4](PLATFORM-STACK.md#44-ui-and-design) |
-| Presentation of the confirmation step on iOS | A sheet with the privacy cover on its root, not a system dialog | [§9.2](#92-ios-27-and-liquid-glass); [PLATFORM-STACK.md §6](PLATFORM-STACK.md#6-open-items) |
-| Decision buttons | The approve button has the prominent style; the other decisions have the standard style | [§5.2](#52-review), [§9.2](#92-ios-27-and-liquid-glass), [§9.3](#93-android-and-material-3) |
-| Color scheme and accent | A fixed neutral scheme on Android, without dynamic color; the system accent on iOS; no accent color of Pact | [§2.1](#21-color), [§9.3](#93-android-and-material-3); [PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design) |
-| Neutral scheme values | The gray values of `PactColorScheme.kt`; the error roles are the Material 3 baseline red of the Compose library | [§9.3](#93-android-and-material-3) |
-| Carrier warning | The full explanation before the first use of the share sheet to send a capsule, then one short line on the send screen; no list of the selected applications | [§5.5](#55-sending-a-capsule) |
+- **Owner:** a decision of the project owner.
+- **Delegated:** decided on the delegation of the owner, from research, without a test with users. The [research note of 3 December 2026](research/2026-12-03-design-open-items.md) gives the sources and the rejected options.
+
+The named sections state the rules.
+
+| Question | Decision | Basis | Sections |
+| --- | --- | --- | --- |
+| Confirmation of a review decision | An approval has one confirmation step that repeats the terms, then the system authorization prompt. Decline and the other decisions have only the system authorization prompt | Owner | [§5.2](#52-review); [ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention); [PLATFORM-STACK.md §4.4](PLATFORM-STACK.md#44-ui-and-design) |
+| Presentation of the confirmation step on iOS | A sheet with the privacy cover on its root, not a system dialog | Owner | [§9.2](#92-ios-27-and-liquid-glass); [PLATFORM-STACK.md §6](PLATFORM-STACK.md#6-open-items) |
+| Decision buttons | The approve button has the prominent style; the other decisions have the standard style | Owner | [§5.2](#52-review), [§9.2](#92-ios-27-and-liquid-glass), [§9.3](#93-android-and-material-3) |
+| Color scheme and accent | A fixed neutral scheme on Android, without dynamic color; the system accent on iOS; no accent color of Pact | Owner | [§2.1](#21-color), [§9.3](#93-android-and-material-3); [PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design) |
+| Neutral scheme values | The gray values of `PactColorScheme.kt`; the error roles are the Material 3 baseline red of the Compose library | Owner | [§9.3](#93-android-and-material-3) |
+| Carrier warning | The full explanation before the first use of the share sheet to send a capsule, then one short line on the send screen; no list of the selected applications | Owner | [§5.5](#55-sending-a-capsule) |
+| Pause before approval | No deliberate pause. The approve action of the confirmation step ignores input for 1 second after the step appears | Delegated | [§5.2.2](#522-input-protection-of-the-approve-action) |
+| Trust state labels and symbols | The labels and the symbols of the table; the labels are string resources | Delegated | [§3.2](#32-trust-states) |
+| Neutral status role | A fourth role `neutral` in gray; `Unverified` and `Suspended` use it | Delegated | [§2.1](#21-color), [§3.2](#32-trust-states) |
+| Transferability explanation | The full text before the first approval, then one short line | Delegated | [§5.2.1](#521-transferability-explanation); [ARCHITECTURE.md §16.4](ARCHITECTURE.md#164-history-and-transferability-of-proofs) |
+| Localization | English only in the first version, no partial translation; the Rust core formats the critical values by the rules version of the intent; dates with the month as a word | Delegated | [§6.1](#61-languages-and-formats); [CRYPTOGRAPHY.md §5.2](CRYPTOGRAPHY.md#52-text-and-money) |
+| Two system prompts | The count from Rust, a step text before and between the prompts, no terms in a prompt, and a failure that sends nothing | Delegated | [§5.2.3](#523-system-authorization-prompts) |
 
 ## 11. Sources
 
@@ -369,6 +462,7 @@ The project owner decided the questions below on 3 December 2026. The named sect
 - [Material Symbols](https://fonts.google.com/icons)
 - [WCAG 2.2, success criterion 1.4.6: contrast (enhanced)](https://www.w3.org/TR/WCAG22/#contrast-enhanced)
 - [Review of minimalist applications, 2 December 2026](research/2026-12-02-minimalist-app-design-review.md)
+- [Research of the open design items, 3 December 2026](research/2026-12-03-design-open-items.md)
 - [HIG: Materials][s-hig-materials], [HIG: Color][s-hig-color], [HIG: Buttons][s-hig-buttons], [HIG: Accessibility][s-hig-accessibility] (read on 2 December 2026)
 - [WWDC26: What's new in SwiftUI][s-wwdc26-swiftui]
 - [Compose Material 3 releases][s-m3-releases], [Material 3: Structure][s-m3-structure], [Material 3: Define new colors][s-m3-custom-colors] (read on 2 December 2026)

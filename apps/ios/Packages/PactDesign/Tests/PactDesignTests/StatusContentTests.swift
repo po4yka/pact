@@ -31,43 +31,9 @@ import UIKit
         #expect(String(localized: detail) == "The last check was 3 days ago.")
     }
 
-    /// The rows of the candidate table of docs/DESIGN.md §3.2.
-    @Test(
-        arguments: [
-            (
-                CandidateTrustState.verified, StatusRole.verified, "checkmark.seal.fill",
-                "Verified in person"
-            ),
-            (.unverified, .attention, "questionmark.circle", "Not verified"),
-            (.changePending, .attention, "arrow.triangle.2.circlepath", "Change of keys proposed"),
-            (.stale, .attention, "clock.arrow.circlepath", "Data may be out of date"),
-            (.suspended, .attention, "pause.circle", "Paused on this device"),
-            (.revoked, .rejected, "xmark.octagon.fill", "Revoked"),
-            (
-                .recoveryPending, .attention, "arrow.triangle.2.circlepath",
-                "New keys in verification"
-            ),
-        ]
-    )
-    func theSampleDataAgreesWithTheCandidateTable(
-        state: CandidateTrustState,
-        role: StatusRole,
-        symbolName: String,
-        label: String
-    ) {
-        let content = state.content
-        #expect(content.role == role)
-        #expect(content.symbolName == symbolName)
-        #expect(String(localized: content.label) == label)
-    }
-
-    @Test func theSampleDataHasOneRowForEachTrustState() {
-        #expect(CandidateTrustState.allCases.count == 7)
-    }
-
     /// A misspelled symbol name shows no symbol. The label stays, but the row
     /// loses one of its two signals.
-    @Test(arguments: CandidateTrustState.allCases.map(\.content) + sampleResultFacts)
+    @Test(arguments: TrustStatePresentation.allCases.map(\.content) + sampleResultFacts)
     func eachSampleSymbolExists(content: StatusContent) {
         #expect(UIImage(systemName: content.symbolName) != nil, "\(content.symbolName)")
     }

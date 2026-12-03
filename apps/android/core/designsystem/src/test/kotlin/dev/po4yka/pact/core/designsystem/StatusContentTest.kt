@@ -10,8 +10,18 @@ class StatusContentTest {
     fun eachRoleHasTheColorsOfItsOwnRole() {
         for (colors in listOf(LightStatusColors, DarkStatusColors)) {
             assertEquals(colors.verified, colors.colorOf(StatusRole.Verified))
+            assertEquals(colors.neutral, colors.colorOf(StatusRole.Neutral))
             assertEquals(colors.attention, colors.colorOf(StatusRole.Attention))
             assertEquals(colors.rejected, colors.colorOf(StatusRole.Rejected))
+        }
+    }
+
+    @Test
+    fun eachRoleHasItsOwnColors() {
+        for (colors in listOf(LightStatusColors, DarkStatusColors)) {
+            val roleColors = StatusRole.entries.map { colors.colorOf(it) }
+            assertEquals(colors.all.toSet(), roleColors.toSet())
+            assertEquals(StatusRole.entries.size, roleColors.toSet().size)
         }
     }
 

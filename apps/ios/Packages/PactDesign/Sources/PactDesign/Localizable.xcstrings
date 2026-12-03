@@ -1,0 +1,90 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Change proposed" : {
+      "comment" : "Trust state label: the contact proposed new keys or permissions.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change proposed"
+          }
+        }
+      }
+    },
+    "Key data may be out of date" : {
+      "comment" : "Trust state label: Pact cannot confirm that the key data is current.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Key data may be out of date"
+          }
+        }
+      }
+    },
+    "New keys waiting for verification" : {
+      "comment" : "Trust state label: the contact lost access and has new keys.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New keys waiting for verification"
+          }
+        }
+      }
+    },
+    "Not verified" : {
+      "comment" : "Trust state label: the contact is not linked to a person yet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not verified"
+          }
+        }
+      }
+    },
+    "Paused on this device" : {
+      "comment" : "Trust state label: the user or the local policy paused the contact.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paused on this device"
+          }
+        }
+      }
+    },
+    "Revoked" : {
+      "comment" : "Trust state label: a valid revocation of the keys is known.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revoked"
+          }
+        }
+      }
+    },
+    "Verified in person" : {
+      "comment" : "Trust state label: the pairing in person is complete.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verified in person"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
