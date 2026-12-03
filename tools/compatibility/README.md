@@ -12,7 +12,7 @@ The format document gives the reference inputs and the commands for the two-prov
 
 [TestSecondDevice](introduction_test.go) exercises the [proposed private introduction](../../docs/RECIPIENT-KEY-LIFECYCLE.md#second-device-introduction) with three independent key sets. It starts with two established links and a signed admission. It carries the offer through the existing device, then uses the new routes for direct key confirmation and traffic. The fixture uses test-only bundles, message types and in-memory state. Native providers, vault transactions and the final pairing transcript require separate tests.
 
-The [storage probe](storage_probe.py) exercises the [vault and archive format](../../docs/VAULT-AND-ARCHIVE.md) on the host. It needs Python 3.11+, cryptography 46.0.7, libsodium 1.0.22 and SQLite with WAL support. With these tools available, run:
+The [storage probe](storage_probe.py) exercises the [vault and archive format](../../docs/VAULT-AND-ARCHIVE.md) on the host. It needs Python 3.11+, cryptography 46.0.7, libsodium 1.0.22 and SQLite with strict tables and WAL support. With these tools available, run:
 
 ```sh
 python3 tools/compatibility/storage_probe.py -v

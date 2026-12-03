@@ -528,22 +528,18 @@ The vault design, the manifest, and the lock procedure are in [ARCHITECTURE.md Â
 
 ### 9.1. Record format
 
+SQLite MUST store only the opaque record ID and the AEAD ciphertext with its tag in each record row. The encrypted manifest holds the complete record header and the SHA-512 digest of the sealed value.
+
 ```text
-VaultRecord {
-    format_version
-    vault_id
-    record_id
-    record_type
-    record_version
-    key_generation
-    nonce: Bytes24
-    ciphertext_and_tag
-}
+records(id, sealed)
+manifest_entry = [header, SHA512(sealed)]
+header = {0: 1, 1: vault_id, 2: record_id, 3: record_type,
+          4: record_version, 5: key_generation, 6: record_nonce}
 ```
 
-The record key is derived from a separate random vault DEK through HKDF-SHA-512 with the label `Pact/VaultRecord/1`, the vault ID, the record type, and the record ID. Each write generates a new 192-bit nonce. The context of the format, the IDs, and the key generation is part of the AAD.
+Derive the record key from the generation salt and the vault DEK through HKDF-SHA-512 with the label `Pact/VaultRecord/1`, the vault ID, the record type and the record ID. Generate a fresh 24-byte record nonce for each encryption. Use the entire canonical `C(header)` as AAD. The sealed value MUST NOT include a clear header or nonce prefix.
 
-This format binds a ciphertext to its location and purpose. It does not make an old correct version fresh. The protocol state solves that separately.
+One [bootstrap row](VAULT-AND-ARCHIVE.md#local-schema-version-1) supplies the vault ID, salt, key generation, manifest version and manifest nonce needed to open the encrypted manifest. Authenticate the manifest before using its entries. Verify exact row membership, digests and record authentication before releasing any value. A complete older snapshot can still authenticate. The [rollback rules](VAULT-AND-ARCHIVE.md#vault-records) apply.
 
 ### 9.2. Why XChaCha20-Poly1305
 
