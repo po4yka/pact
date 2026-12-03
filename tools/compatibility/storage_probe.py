@@ -127,13 +127,50 @@ def read_cbor(data):
     return result
 
 
-def destination_record(ident, nonce):
-    """The probe destination has a public test DEK and a fixed generation."""
-    vault_id, salt, dek = (bytes([i]) * 32 for i in (8, 9, 10))
-    info = cbor(["Pact/VaultRecord/1", vault_id, 2, ident])
-    key = HKDF(hashes.SHA512(), 32, salt, info).derive(dek)
-    header = {0: 1, 1: vault_id, 2: ident, 3: 2, 4: 1, 5: 1, 6: nonce}
-    return key, cbor(header)
+VAULT_ID, SALT, DEK = (bytes([i]) * 32 for i in (8, 9, 10))
+GENERATION = (1).to_bytes(8, "big")
+CONTACT = 7  # Probe-only type. Schema 1 reserves type 2 for the trust root.
+
+
+def destination_record(ident, nonce, kind):
+    info = cbor(["Pact/VaultRecord/1", VAULT_ID, kind, ident])
+    key = HKDF(hashes.SHA512(), 32, SALT, info).derive(DEK)
+    return key, {0: 1, 1: VAULT_ID, 2: ident, 3: kind, 4: 1, 5: 1, 6: nonce}
+
+
+def manifest_inputs(version, nonce):
+    info = cbor(["Pact/VaultManifest/1", VAULT_ID, 1])
+    key = HKDF(hashes.SHA512(), 32, SALT, info).derive(DEK)
+    return key, cbor({0: 1, 1: VAULT_ID, 2: 1, 3: version, 4: nonce})
+
+
+def read_destination(db, aead):
+    """Authenticate the probe's sorted entries and restore its public contacts."""
+    vault, salt, generation, counter, nonce, sealed = db.execute(
+        "SELECT id, salt, generation, version, nonce, sealed FROM bootstrap WHERE singleton=1"
+    ).fetchone()
+    version = int.from_bytes(counter, "big")
+    if (vault, salt, generation) != (VAULT_ID, SALT, GENERATION) or len(counter) != 8 or version == 0:
+        raise ValueError("invalid bootstrap")
+    key, aad = manifest_inputs(version, nonce)
+    entries = read_cbor(aead.open(key, nonce, sealed, aad))
+    rows = db.execute("SELECT id, sealed FROM records ORDER BY id")
+    contacts = []
+    for (header, digest), (ident, sealed) in zip(entries, rows, strict=True):
+        key, expected = destination_record(ident, header[6], CONTACT)
+        if header != expected or hashlib.sha512(sealed).digest() != digest:
+            raise ValueError("invalid record")
+        contacts.append(read_cbor(aead.open(key, header[6], sealed, cbor(header))))
+    return version, entries, contacts
+
+
+def write_manifest(db, aead, version, entries):
+    nonce = os.urandom(24)
+    key, aad = manifest_inputs(version, nonce)
+    entries.sort(key=lambda entry: entry[0][2])
+    sealed = aead.seal(key, nonce, cbor(entries), aad)
+    db.execute("INSERT OR REPLACE INTO bootstrap VALUES(1,?,?,?,?,?,?)",
+               (VAULT_ID, SALT, GENERATION, version.to_bytes(8, "big"), nonce, sealed))
 
 
 def probe_import(db, aead, file, credential, derive_password):
@@ -159,16 +196,24 @@ def probe_import(db, aead, file, credential, derive_password):
     if type(items) is not list:
         raise ValueError("invalid items")
     with db:
+        db.execute("BEGIN IMMEDIATE")
+        version, entries, contacts = read_destination(db, aead)
+        imported = {item[1] for item in contacts}
         for item in items:
             if (type(item) is not dict or set(item) != {0, 1, 2} or item[0] != 2
                     or type(item[1]) is not bytes or len(item[1]) != 32
                     or type(item[2]) is not dict or set(item[2]) != {0}
                     or type(item[2][0]) is not str or len(cbor(item)) > 256 * 1024):
                 raise ValueError("invalid contact fields")
-            nonce = os.urandom(24)
-            record_key, aad = destination_record(item[1], nonce)
-            sealed_row = aead.seal(record_key, nonce, cbor(item[2]), aad)
-            db.execute("INSERT INTO records VALUES (?, ?, ?)", (item[1], nonce, sealed_row))
+            if item[1] in imported:
+                raise ValueError("duplicate contact")
+            imported.add(item[1])
+            ident, nonce = os.urandom(32), os.urandom(24)
+            record_key, header = destination_record(ident, nonce, CONTACT)
+            sealed_row = aead.seal(record_key, nonce, cbor(item), cbor(header))
+            db.execute("INSERT INTO records VALUES (?, ?)", (ident, sealed_row))
+            entries.append([header, hashlib.sha512(sealed_row).digest()])
+        write_manifest(db, aead, version + 1, entries)
 
 
 class StorageProbe(unittest.TestCase):
@@ -177,6 +222,10 @@ class StorageProbe(unittest.TestCase):
         cls.aead = XChaCha()
 
     def test_vault_slot_version_and_snapshot(self):
+        # Same public record as pact-vault/src/snapshot/tests.rs.
+        key, root = destination_record(bytes([11]) * 32, bytes(range(24)), 2)
+        self.assertEqual(self.aead.seal(key, root[6], cbor([]), cbor(root)).hex(),
+                         "b97724edbc6ca33896054f50582fe04daa")
         vault, ident, salt, dek = (bytes([i]) * 32 for i in range(1, 5))
         info = cbor(["Pact/VaultRecord/1", vault, 7, ident])
         key = HKDF(hashes.SHA512(), 32, salt, info).derive(dek)
@@ -239,31 +288,42 @@ class StorageProbe(unittest.TestCase):
             try:
                 self.assertEqual(db.execute("PRAGMA journal_mode=WAL").fetchone(), ("wal",))
                 db.execute("PRAGMA synchronous=FULL")
-                db.execute("CREATE TABLE records (id BLOB PRIMARY KEY, nonce BLOB, sealed BLOB)")
+                db.execute("CREATE TABLE records (id BLOB PRIMARY KEY, sealed BLOB NOT NULL) STRICT, WITHOUT ROWID")
+                db.execute("CREATE TABLE bootstrap (singleton INTEGER PRIMARY KEY CHECK(singleton=1), "
+                           "id BLOB NOT NULL, salt BLOB NOT NULL, generation BLOB NOT NULL, "
+                           "version BLOB NOT NULL, nonce BLOB NOT NULL, sealed BLOB NOT NULL) STRICT")
+                with db:
+                    write_manifest(db, self.aead, 1, [])
                 probe_import(db, self.aead, good, key, no_kdf)
-                query = "SELECT id, nonce, sealed FROM records ORDER BY id"
-                expected = db.execute(query).fetchall()
-                restored = []
-                for ident, nonce, sealed in expected:
-                    record_key, aad = destination_record(ident, nonce)
-                    value = read_cbor(self.aead.open(record_key, nonce, sealed, aad))
-                    restored.append({0: 2, 1: ident, 2: value})
-                self.assertEqual(restored, [contact(1), contact(2)])
+                expected = read_destination(db, self.aead)
+                version, entries, restored = expected
+                self.assertEqual(version, 2)
+                self.assertCountEqual(restored, [contact(1), contact(2)])
+                for file in (path, path.with_suffix(".db-wal")):
+                    raw = file.read_bytes()
+                    self.assertTrue(raw)
+                    for item in restored:
+                        self.assertNotIn(item[1], raw)
+                        self.assertNotIn(item[2][0].encode("utf-8"), raw)
+                    for header, digest in entries:
+                        self.assertNotIn(header[6], raw)
+                        self.assertNotIn(digest, raw)
                 for file, secret, error in [(good, bytes(32), "authentication failed"),
                                             (good[:-1], key, "truncated field"),
                                             (good + b"A", key, "trailing bytes"),
                                             (bad_cost, key, "unsupported KDF"),
+                                            (good, key, "duplicate contact"),
                                             (bad_last, key, "invalid contact fields")]:
                     with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
                         probe_import(db, self.aead, file, secret, no_kdf)
-                    self.assertEqual(db.execute(query).fetchall(), expected)
+                    self.assertEqual(read_destination(db, self.aead), expected)
                 no_kdf.assert_not_called()
                 db.execute("DELETE FROM records")
             finally:
                 db.close()  # Closing the connection also discards the uncommitted deletion.
             reopened = sqlite3.connect(path)
             try:
-                self.assertEqual(reopened.execute(query).fetchall(), expected)
+                self.assertEqual(read_destination(reopened, self.aead), expected)
             finally:
                 reopened.close()
 

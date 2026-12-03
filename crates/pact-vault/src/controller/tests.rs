@@ -151,6 +151,61 @@ fn assert_database_omits(dir: &Path, secrets: &[&[u8]]) -> TestResult {
 }
 
 #[test]
+fn record_metadata_stays_in_the_encrypted_manifest() -> TestResult {
+    let dir = Directory::new()?;
+    let core = vault(&dir.0, "");
+    core.create()?;
+    let path = dir.0.join("vault.sqlite3");
+    // Keep a reader open across the write to inspect a live WAL.
+    let db = Connection::open(&path)?;
+    assert_eq!(
+        db.prepare("SELECT * FROM records")?
+            .column_names()
+            .collect::<Vec<_>>(),
+        ["id", "sealed"]
+    );
+    assert_eq!(
+        db.prepare("SELECT * FROM bootstrap")?
+            .column_names()
+            .collect::<Vec<_>>(),
+        [
+            "singleton",
+            "id",
+            "salt",
+            "generation",
+            "version",
+            "nonce",
+            "sealed"
+        ]
+    );
+    let label = "metadata test label";
+    core.set_label(label)?;
+    core.lock()?;
+
+    let mut stmt = db.prepare("SELECT sealed FROM records ORDER BY length(sealed)")?;
+    let sealed = stmt
+        .query_map([], |row| row.get::<_, Vec<u8>>(0))?
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    // Schema 1 has three empty arrays, a short CBOR string and a seed binding.
+    // The only extra bytes in each row are the 16-byte authentication tag.
+    let lengths: Vec<_> = sealed.iter().map(Vec::len).collect();
+    assert_eq!(lengths, [17, 17, 17, 1 + label.len() + 16, 69 + 16]);
+    let wal = fs::read(dir.0.join("vault.sqlite3-wal"))?;
+    let updated = sealed.get(3).ok_or("missing encrypted label")?;
+    assert!(wal.windows(updated.len()).any(|w| w == updated));
+    let main = fs::read(&path)?;
+    for data in [&main, &wal] {
+        assert!(!data.windows(label.len()).any(|w| w == label.as_bytes()));
+        for row in &sealed {
+            let hash = pact_crypto::vault::digest(row);
+            assert!(!data.windows(hash.len()).any(|w| w == hash));
+        }
+    }
+    assert_eq!(vault(&dir.0, "").unlock()?.label, label);
+    Ok(())
+}
+
+#[test]
 fn replaced_seed_does_not_match_its_vault_binding() -> TestResult {
     let dir = Directory::new()?;
     let reopened = vault(&dir.0, "");
@@ -222,21 +277,28 @@ fn child_process() -> TestResult {
 
 #[test]
 fn corrupt_data_never_authorizes_cleanup_or_a_new_identity() -> TestResult {
-    let dir = Directory::new()?;
-    vault(&dir.0, "").create()?;
-    fs::write(dir.0.join("test-key-b"), [17; 32])?;
-    let path = dir.0.join("vault.sqlite3");
-    let db = Connection::open(&path)?;
-    db.execute(
+    for update in [
         "UPDATE records SET sealed=zeroblob(length(sealed)) WHERE id=(SELECT min(id) FROM records)",
-        [],
-    )?;
-    drop(db);
-    assert!(vault(&dir.0, "").unlock().is_err());
-    assert!(dir.0.join("test-key-a").try_exists()? && dir.0.join("test-key-b").try_exists()?);
-    fs::remove_file(path)?;
-    assert!(vault(&dir.0, "").create().is_err());
-    assert!(dir.0.join("test-seed-a").try_exists()?);
+        "UPDATE bootstrap SET id=randomblob(32)",
+        "UPDATE bootstrap SET salt=randomblob(32)",
+        // Generation 3 selects the same slot as generation 1.
+        "UPDATE bootstrap SET generation=x'0000000000000003'",
+        "UPDATE bootstrap SET version=x'0000000000000002'",
+        "UPDATE bootstrap SET nonce=randomblob(24)",
+    ] {
+        let dir = Directory::new()?;
+        vault(&dir.0, "").create()?;
+        fs::write(dir.0.join("test-key-b"), [17; 32])?;
+        let path = dir.0.join("vault.sqlite3");
+        let db = Connection::open(&path)?;
+        assert_eq!(db.execute(update, [])?, 1);
+        drop(db);
+        assert!(vault(&dir.0, "").unlock().is_err(), "{update}");
+        assert!(dir.0.join("test-key-a").try_exists()? && dir.0.join("test-key-b").try_exists()?);
+        fs::remove_file(path)?;
+        assert!(vault(&dir.0, "").create().is_err());
+        assert!(dir.0.join("test-seed-a").try_exists()?);
+    }
     Ok(())
 }
 
