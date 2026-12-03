@@ -26,7 +26,7 @@ xcodebuild test -project "$ios/Pact.xcodeproj" -scheme Pact \
     -testPlan Pact -only-test-configuration Default \
     -destination "$destination" -derivedDataPath "$derived_data" -quiet
 
-for package in PactCoreFFI PactDesign PactAbout PactPlatform; do
+for package in PactCoreFFI PactDesign PactAbout PactPlatform PactVault; do
     echo "== $package (Swift package)"
     (
         cd "$ios/Packages/$package"

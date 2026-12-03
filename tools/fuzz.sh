@@ -10,9 +10,7 @@
 # The script needs the pinned nightly toolchain and cargo-fuzz 0.13.2. Set
 # PACT_FUZZ_TOOLCHAIN to select a different installed toolchain name.
 #
-# No parser exists yet, so there is no fuzz/ directory and no target. Until the
-# change that adds the first parser adds fuzz/Cargo.toml and its targets, the
-# script prints a notice and exits 0. A fuzz/ directory without a target fails.
+# The local vault CBOR parser is the first target.
 
 set -euo pipefail
 
@@ -28,8 +26,8 @@ root="$(git rev-parse --show-toplevel)"
 cd "$root"
 
 if [[ ! -f fuzz/Cargo.toml ]]; then
-    echo "notice: fuzz/Cargo.toml does not exist; no fuzz target to run yet."
-    exit 0
+    echo "error: the vault CBOR fuzz project is missing." >&2
+    exit 1
 fi
 
 targets=()

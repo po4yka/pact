@@ -14,5 +14,10 @@ publish.workspace = true
 pact-types.workspace = true
 zeroize.workspace = true
 
+chacha20poly1305 = { version = "=0.11.0", default-features = false, features = ["alloc", "zeroize"] }
+hkdf = { version = "=0.13.0", default-features = false }
+sha2 = { version = "=0.11.3", default-features = false, features = ["zeroize"] }
+getrandom = { version = "=0.4.3", default-features = false }
+
 [lints]
 workspace = true

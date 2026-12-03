@@ -36,6 +36,10 @@ impl FakeProvider {
 }
 
 impl SecureStorageProvider for FakeProvider {
+    fn contains_item(&self, item: SecretItem) -> Result<bool, PactError> {
+        self.check()?;
+        Ok(self.items.lock().unwrap().iter().any(|e| e.0 == item))
+    }
     fn protect_item(
         &self,
         item: SecretItem,
@@ -129,7 +133,7 @@ fn the_adapter_moves_the_secret_and_the_policy() {
         ProtectionLevel::TrustedEnvironment,
     )));
     let secret = SecretBytes::from_vec(vec![9; 32]).unwrap();
-    let item = secure_storage::SecretItem::VaultDek;
+    let item = secure_storage::SecretItem::VaultDekA;
     let policy = secure_storage::AccessPolicy::UserPresence;
     assert_eq!(
         storage.protect(item, policy, &secret),
@@ -155,7 +159,7 @@ fn the_adapter_rejects_a_result_over_the_limit() {
     assert_eq!(
         storage
             .open(
-                secure_storage::SecretItem::VaultDek,
+                secure_storage::SecretItem::VaultDekA,
                 secure_storage::AccessPolicy::UserPresence
             )
             .err(),
@@ -171,7 +175,7 @@ fn the_adapter_rejects_an_empty_result() {
     assert_eq!(
         storage
             .open(
-                secure_storage::SecretItem::VaultDek,
+                secure_storage::SecretItem::VaultDekA,
                 secure_storage::AccessPolicy::UserPresence
             )
             .err(),

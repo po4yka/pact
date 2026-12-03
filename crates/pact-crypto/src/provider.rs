@@ -90,6 +90,12 @@ pub trait UserAuthorizationProvider: Send + Sync {
 /// the calling thread until the user answers, so the core holds no lock
 /// during a call (`docs/ARCHITECTURE.md` §15.4).
 pub trait PlatformSecureStorage: Send + Sync {
+    /// Checks slot metadata without reading its secret or requesting user presence.
+    ///
+    /// # Errors
+    ///
+    /// Returns a storage error if the device cannot establish occupancy.
+    fn contains(&self, item: SecretItem) -> ProviderResult<bool>;
     /// Keeps `secret` as `item`, with the access `policy`.
     ///
     /// The provider does not replace an item that exists: the caller deletes
@@ -250,6 +256,9 @@ impl UserAuthorizationProvider for Unsupported {
 }
 
 impl PlatformSecureStorage for Unsupported {
+    fn contains(&self, _item: SecretItem) -> ProviderResult<bool> {
+        Err(ErrorCategory::UnsupportedCapability)
+    }
     fn protect(
         &self,
         _item: SecretItem,

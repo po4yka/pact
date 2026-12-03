@@ -115,7 +115,7 @@ class UniffiPactCoreTest {
                         ProfileDescriptor(
                             name = "Pact-Vault-1",
                             purpose = GeneratedProfilePurpose.LOCAL_STORAGE_ENCRYPTION,
-                            status = GeneratedProfileStatus.CANDIDATE,
+                            status = GeneratedProfileStatus.IMPLEMENTED_CANDIDATE,
                         ),
                     ),
             )
@@ -138,7 +138,7 @@ class UniffiPactCoreTest {
                         CryptoProfile(
                             id = ProfileId("Pact-Vault-1"),
                             purpose = ProfilePurpose.LOCAL_STORAGE_ENCRYPTION,
-                            status = ProfileStatus.CANDIDATE,
+                            status = ProfileStatus.IMPLEMENTED_CANDIDATE,
                         ),
                     ),
             ),

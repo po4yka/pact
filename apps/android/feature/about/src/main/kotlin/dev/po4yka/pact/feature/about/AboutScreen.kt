@@ -32,7 +32,6 @@ import dev.po4yka.pact.core.ffi.CoreInfo
 import dev.po4yka.pact.core.ffi.CryptoProfile
 import dev.po4yka.pact.core.ffi.PactErrorCategory
 import dev.po4yka.pact.core.ffi.ProfileId
-import dev.po4yka.pact.core.ffi.ProfileStatus
 
 @Composable
 internal fun AboutScreen(
@@ -103,14 +102,11 @@ private fun CoreInfoContent(
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.semantics { heading() },
                 )
-                // The note is true only if the core reports each profile as a candidate.
-                if (info.profiles.all { it.status == ProfileStatus.CANDIDATE }) {
-                    Text(
-                        text = stringResource(R.string.about_profiles_note),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+                Text(
+                    text = stringResource(R.string.about_profiles_note),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
         items(items = info.profiles, key = { it.id.value }) { profile ->

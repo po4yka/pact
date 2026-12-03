@@ -4,10 +4,9 @@
 //! §15).
 //!
 //! `UniFFI` generates the Swift and Kotlin bindings from this crate. The
-//! exported surface has two calls at this time. The two applications use
-//! [`core_info`] to prove the path from the UI to the Rust core.
-//! [`probe_secure_storage`] checks a native [`SecureStorageProvider`], the
-//! first native provider that crosses the FFI.
+//! applications use [`core_info`] for capability information,
+//! [`probe_secure_storage`] for the public provider probe, and [`VaultController`]
+//! for foreground operations on the encrypted local vault.
 //!
 //! Rules of the boundary (`docs/ARCHITECTURE.md` §15.6):
 //!
@@ -27,6 +26,8 @@ mod boundary;
 mod error;
 mod info;
 mod storage;
+mod vault;
+pub use vault::{VaultController, VaultFilesProvider, VaultStatus};
 
 pub use error::PactError;
 pub use info::{CoreInfo, ProfileDescriptor, ProfilePurpose, ProfileStatus, core_info};

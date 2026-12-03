@@ -2,7 +2,7 @@
 
 Pact helps people verify trusted contacts and confirm specific intents. The verification does not depend on a phone number, a voice, a video call, or a messenger account.
 
-> **Status: foundation stage.** This repository contains the specification and a skeleton of the implementation: a Rust workspace and the two native applications, with one call from each UI through the FFI to the Rust core. No part of the protocol is implemented yet. The protocol design has not passed formal analysis, an external audit, or implementation tests.
+> **Status: foundation stage.** Both native applications use the Rust core for an encrypted SQLite vault. The local vault supports device-bound key storage and DEK rotation. The contact and intent protocols are still candidates.
 
 ## What Pact does
 

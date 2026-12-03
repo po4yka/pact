@@ -47,6 +47,8 @@ pub enum ProfileStatus {
     /// format is not frozen, and this version of the core does not implement
     /// it.
     Candidate,
+    /// The core implements this candidate for local use. Its format is under review.
+    ImplementedCandidate,
 }
 
 impl From<pact_types::ProfilePurpose> for ProfilePurpose {
@@ -63,6 +65,7 @@ impl From<pact_types::ProfileStatus> for ProfileStatus {
     fn from(status: pact_types::ProfileStatus) -> Self {
         match status {
             pact_types::ProfileStatus::Candidate => Self::Candidate,
+            pact_types::ProfileStatus::ImplementedCandidate => Self::ImplementedCandidate,
         }
     }
 }

@@ -201,7 +201,7 @@ HKDF does not replace Argon2id for a weak password. AEAD protects the ciphertext
 | --- | --- | --- | --- |
 | Device management signing keys | Change of the trusted set and the policy | Hardware, if the required configuration is available | Issue of new keys |
 | Approval signing keys | Approval of specific intents | Hardware, or an explicitly marked software PQ component | Issue of new keys |
-| Recipient encryption key | Decryption of capsules | A portable software key; Keychain or Keystore protects its seed at rest ([§4.3](#43-hardware-and-software-parts)) | Never exported or moved; a new key on a new device |
+| Recipient encryption key | Decryption of capsules | A portable software key; Keychain or Keystore protects its seed at rest under the [seed access policy](RECIPIENT-KEY-LIFECYCLE.md#seed-storage-and-session-access) | Never exported or moved; a new key on a new device |
 | Vault DEK | Encryption of local records | A system-protected container that opens only with the presence of the user; opened into session memory | A new key on a new device |
 | Recovery archive key | Decryption of the user export | A separate high-entropy secret of the user | Only through the defined recovery process |
 | Temporary keys | One operation / a future session | Memory with a limited lifetime | Not recovered |
@@ -283,7 +283,7 @@ In version 1, the preferred behavior is to reject all unknown fields in critical
 
 `C(x)` in this document and in [ARCHITECTURE.md](ARCHITECTURE.md) is this permitted deterministic serialization of `x`.
 
-No Rust CBOR crate in the review enforces the limits and also validates the deterministic encoding during the decode ([technology review](research/2026-11-30-technology-review.md#4-rust-core-libraries-and-tooling)). For this reason, Pact uses no third-party CBOR crate. `pact-codec` has its own strict encoder and decoder for the subset that Pact uses. The candidate subset is unsigned and negative integers, byte strings, text strings, arrays, and maps with integer keys; the protocol freeze fixes it. The decoder enforces the limits before it allocates, and it checks the canonical encoding. Fuzz tests and property tests cover the codec.
+No Rust CBOR crate in the review enforces the limits and also validates the deterministic encoding during the decode ([technology review](research/2026-11-30-technology-review.md#4-rust-core-libraries-and-tooling)). The protocol wire codec requires its own strict encoder and decoder. For the local vault, the owner selected minicbor 2.3.1 with the alloc feature. The `pact-codec` wrapper checks widths, definite lengths, bounded fields, exact keys and trailing bytes. The candidate subset is unsigned and negative integers, byte strings, text strings, arrays, and maps with integer keys; the protocol freeze fixes it. The decoder enforces the limits before it allocates, and it checks the canonical encoding. Fuzz tests and property tests cover the codec.
 
 ### 5.2. Text and money
 
@@ -785,6 +785,12 @@ Comparison of secret values and MACs uses suitable constant-time primitives. Rat
 ### 14.5. Evaluated dependencies
 
 This section records the evaluation of [§14.1](#141-selection-criteria) for each dependency that handles secrets and that the owner approved. `supply-chain/config.toml` refers to it.
+
+**Local vault provider.** On 2 December 2026 the owner selected RustCrypto for the local vault. The exact pins are `chacha20poly1305` 0.11.0 (alloc and zeroize), `hkdf` 0.13.0, `sha2` 0.11.3 (zeroize), and `getrandom` 0.4.3. These crates have their default features disabled. Cargo.lock records the transitives. Native Keychain and Keystore still enforce per-open user presence. The signature, X-Wing and archive providers require their own decisions.
+
+The optimized ARM64 comparison used the public XChaCha20-Poly1305 appendix A.1 vector on a physical iPhone and Pixel. RustCrypto and libcrux-chacha20poly1305 0.0.11 produced the expected ciphertext and tag. Each opened the other's output and refused a changed ciphertext. RustCrypto HKDF-SHA-512 produced the expected 32-byte output for Wycheproof case 74 on each phone. The aws-lc-rs 1.19.0 AEAD interface offers the 12-byte ChaCha nonce and lacks the required XChaCha construction. [XChaCha vector](https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-xchacha-03#appendix-A.1) · [Wycheproof HKDF-SHA-512](https://github.com/C2SP/wycheproof/blob/main/testvectors_v1/hkdf_sha512_test.json)
+
+The RustCrypto AEAD enables explicit cipher key erasure. Pact clears the extract output, derived record keys and its owned plaintext buffers. Platform and library temporaries can survive a return. The upstream constant-time claim for the portable Poly1305 path requires constant-time multiplication. The crates include architecture-specific code and intrinsics. Bundled SQLite also adds native code to both clients. The historical NCC review covered earlier code. These device tests establish interoperability for the tested paths. They do not establish binary-level constant time, memory erasure by the compiler, or a security audit of the pinned releases. [RustCrypto security notes](https://docs.rs/chacha20poly1305/0.11.0/chacha20poly1305/#security-notes)
 
 **`zeroize` 1.9.2** (RustCrypto, `Apache-2.0 OR MIT`), approved by the owner on 1 December 2026. `pact-crypto` uses it for the secret buffer type `SecretBytes` ([ARCHITECTURE.md §15.7](ARCHITECTURE.md#157-memory)). It is not a cryptographic primitive.
 

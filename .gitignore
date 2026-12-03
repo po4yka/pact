@@ -15,7 +15,9 @@ lcov.info
 # cargo-mutants output
 mutants.out/
 mutants.out.old/
-# cargo-fuzz: crashes and generated artifacts (corpora are committed if needed)
+# cargo-fuzz: keep the named initial inputs and ignore generated mutations
+**/fuzz/corpus/*/*
+!**/fuzz/corpus/*/seed-*
 **/fuzz/artifacts/
 **/fuzz/coverage/
 

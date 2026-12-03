@@ -74,6 +74,9 @@ internal fun AccessPolicy.code(): Byte =
 /** The fixed name of the file and the Keystore alias of an item. */
 internal fun SecretItem.fileName(): String =
     when (this) {
-        SecretItem.VAULT_DEK -> "vault-dek"
+        SecretItem.VAULT_DEK_A -> "vault-dek"
+        SecretItem.VAULT_DEK_B -> "vault-dek-b"
+        SecretItem.RECIPIENT_SEED_A -> "recipient-seed-a"
+        SecretItem.RECIPIENT_SEED_B -> "recipient-seed-b"
         SecretItem.STORAGE_PROBE -> "storage-probe"
     }

@@ -13,6 +13,8 @@ import java.util.concurrent.CompletableFuture
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.TimeoutException
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
 import javax.crypto.Cipher
 
 /** The user authorization of one operation of a Keystore key that needs it. */
@@ -22,6 +24,9 @@ internal fun interface CipherAuthorizer {
      * cipher. Throws [PactCoreException] if the user does not authorize it.
      */
     fun authorize(cipher: Cipher): Cipher
+
+    /** Disables the authorizer and cancels an active prompt. */
+    fun retire() {}
 }
 
 /** Gives the activity that shows the system prompt. */
@@ -42,12 +47,39 @@ internal class BiometricPromptAuthorizer(
     private val title: CharSequence,
     private val subtitle: CharSequence,
 ) : CipherAuthorizer {
+    private val retired = AtomicBoolean()
+    private val active = AtomicReference<CancellationSignal?>()
+
+    override fun retire() {
+        retired.set(true)
+        active.get()?.cancel()
+    }
+
     override fun authorize(cipher: Cipher): Cipher {
         val activity = promptActivity()
         val result = CompletableFuture<Cipher>()
         val signal = CancellationSignal()
-        activity.mainExecutor.execute { showPrompt(activity, cipher, signal, result) }
-        return await(result, signal)
+        if (!active.compareAndSet(null, signal))
+            throw PactCoreException(PactErrorCategory.STALE_STATE)
+        try {
+            requireActive()
+            activity.mainExecutor.execute {
+                if (retired.get() || host.foregroundActivity() !== activity) {
+                    result.completeExceptionally(PactCoreException(PactErrorCategory.CANCELLED))
+                } else {
+                    showPrompt(activity, cipher, signal, result)
+                }
+            }
+            val authorized = await(result, signal)
+            requireActive()
+            return authorized
+        } finally {
+            active.compareAndSet(signal, null)
+        }
+    }
+
+    private fun requireActive() {
+        if (retired.get()) throw PactCoreException(PactErrorCategory.LOCKED)
     }
 
     /** Returns the activity of the prompt. The call must not run on the main thread. */

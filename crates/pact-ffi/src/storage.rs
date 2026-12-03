@@ -31,10 +31,16 @@ use crate::error::PactError;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, uniffi::Enum)]
 pub enum SecretItem {
     /// The vault DEK.
-    VaultDek,
+    VaultDekA,
     /// The item of the storage probe. It holds a fixed value that is not
     /// secret.
     StorageProbe,
+    /// The second vault DEK slot.
+    VaultDekB,
+    /// The first X-Wing recipient seed slot.
+    RecipientSeedA,
+    /// The second X-Wing recipient seed slot.
+    RecipientSeedB,
 }
 
 /// The access policy of an item (`docs/ARCHITECTURE.md` §13.3, §14.3).
@@ -72,6 +78,12 @@ pub enum ProtectionLevel {
 /// not fall back to weaker protection (`AGENTS.md`, invariant 3).
 #[uniffi::export(with_foreign)]
 pub trait SecureStorageProvider: Send + Sync {
+    /// Reports slot occupancy from metadata. Never opens a secret or shows a prompt.
+    ///
+    /// # Errors
+    ///
+    /// Returns a storage error when the result is uncertain.
+    fn contains_item(&self, item: SecretItem) -> Result<bool, PactError>;
     /// Keeps `secret` as `item` with `policy`, and returns the protection
     /// level. The adapter does not replace an item that exists.
     ///
@@ -118,6 +130,11 @@ impl ForeignSecureStorage {
 }
 
 impl PlatformSecureStorage for ForeignSecureStorage {
+    fn contains(&self, item: secure_storage::SecretItem) -> ProviderResult<bool> {
+        self.provider
+            .contains_item(item.into())
+            .map_err(PactError::category)
+    }
     fn protect(
         &self,
         item: secure_storage::SecretItem,
@@ -186,7 +203,10 @@ pub fn probe_secure_storage(
 impl From<secure_storage::SecretItem> for SecretItem {
     fn from(item: secure_storage::SecretItem) -> Self {
         match item {
-            secure_storage::SecretItem::VaultDek => Self::VaultDek,
+            secure_storage::SecretItem::VaultDekA => Self::VaultDekA,
+            secure_storage::SecretItem::VaultDekB => Self::VaultDekB,
+            secure_storage::SecretItem::RecipientSeedA => Self::RecipientSeedA,
+            secure_storage::SecretItem::RecipientSeedB => Self::RecipientSeedB,
             secure_storage::SecretItem::StorageProbe => Self::StorageProbe,
         }
     }

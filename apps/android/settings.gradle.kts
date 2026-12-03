@@ -49,3 +49,5 @@ include(":core:platform")
 include(":core:designsystem")
 
 include(":feature:about")
+
+include(":feature:vault")

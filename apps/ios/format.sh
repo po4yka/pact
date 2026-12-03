@@ -20,6 +20,7 @@ sources=(
     "$ios/PactTests"
     "$ios/PactUITests"
     "$ios/Packages/PactAbout"
+    "$ios/Packages/PactVault"
     "$ios/Packages/PactDesign"
     "$ios/Packages/PactPlatform"
     "$ios/Packages/PactCoreFFI/Package.swift"

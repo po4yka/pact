@@ -37,7 +37,7 @@ allow = [
   "Unicode-3.0",
 ]
 confidence-threshold = 0.93
-exceptions = []
+exceptions = [{ crate = "minicbor@2.3.1", allow = ["BlueOak-1.0.0"] }]
 
 [licenses.private]
 # The workspace crates have `publish = false`. Check their license too.

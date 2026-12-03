@@ -5,9 +5,15 @@ package dev.po4yka.pact.core.ffi
 /** A secret that the platform secure storage keeps. The adapter maps each item to a fixed name. */
 public enum class SecretItem {
     /** The vault DEK. */
-    VAULT_DEK,
+    VAULT_DEK_A,
     /** The item of the storage probe. It holds a fixed value that is not secret. */
     STORAGE_PROBE,
+    /** The second vault DEK slot. */
+    VAULT_DEK_B,
+    /** The first X-Wing recipient seed slot. */
+    RECIPIENT_SEED_A,
+    /** The second X-Wing recipient seed slot. */
+    RECIPIENT_SEED_B,
 }
 
 /**
@@ -51,6 +57,9 @@ public enum class ProtectionLevel {
  * the secret.
  */
 public interface SecureStorage {
+    /** Checks slot metadata without authenticating or reading the secret. */
+    public fun contains(item: SecretItem): Boolean
+
     /**
      * Keeps [secret] as [item] with [policy], and returns the protection level. An item that exists
      * is not replaced: the call throws [PactErrorCategory.STORAGE_FAILURE].

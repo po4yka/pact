@@ -14,7 +14,7 @@ struct KeychainSecureStorageMappingTests {
     @Test func eachItemHasItsOwnAccount() {
         let accounts = SecretItem.allCases.map(KeychainSecureStorage.account(of:))
         #expect(Set(accounts).count == SecretItem.allCases.count)
-        #expect(KeychainSecureStorage.account(of: .vaultDek) == "vault-dek")
+        #expect(KeychainSecureStorage.account(of: .vaultDekA) == "vault-dek")
     }
 
     @Test func eachPolicyHasItsOwnMarker() {
@@ -35,10 +35,10 @@ struct KeychainSecureStorageMappingTests {
             promptReason: "Test"
         )
         #expect(throws: PactCoreError.unsupportedCapability) {
-            try storage.protect(.vaultDek, policy: .currentBiometry, secret: Data([1]))
+            try storage.protect(.vaultDekA, policy: .currentBiometry, secret: Data([1]))
         }
         #expect(throws: PactCoreError.unsupportedCapability) {
-            try storage.open(.vaultDek, policy: .currentBiometry)
+            try storage.open(.vaultDekA, policy: .currentBiometry)
         }
     }
 

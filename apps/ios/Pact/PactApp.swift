@@ -2,21 +2,47 @@
 
 import PactCoreFFI
 import PactDesign
+import PactVault
 import SwiftUI
+import UIKit
 
-/// The application. Its life cycle is scene-based (docs/PLATFORM-STACK.md
-/// §4.1): each window is a scene of the `WindowGroup`.
+/// The application shares one vault controller across its scenes.
 @main
 struct PactApp: App {
-    private let composition = AppComposition.forLaunch()
+    @UIApplicationDelegateAdaptor(PactAppDelegate.self) private var delegate
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .environment(\.pactCore, composition.core)
-                // Each screen of Pact shows sensitive data, so the cover is on
-                // the root of the scene (docs/ARCHITECTURE.md §13.8).
+            RootView(vault: delegate.composition.vault)
+                .environment(\.pactCore, delegate.composition.core)
                 .privacyCover()
         }
+    }
+}
+
+/// UIKit delivers these transitions on the main thread. Invalidate before returning from the
+/// notification, including while a worker waits for the Keychain prompt.
+final class PactAppDelegate: NSObject, UIApplicationDelegate {
+    let composition = AppComposition.forLaunch()
+
+    func application(
+        _ application: UIApplication,
+        didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
+    ) -> Bool {
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(sceneDidEnterBackground),
+            name: UIScene.didEnterBackgroundNotification,
+            object: nil
+        )
+        return true
+    }
+
+    @objc private func sceneDidEnterBackground(_ notification: Notification) {
+        composition.vault.lock()
+    }
+
+    func applicationProtectedDataWillBecomeUnavailable(_ application: UIApplication) {
+        composition.vault.lock()
     }
 }

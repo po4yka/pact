@@ -22,6 +22,8 @@ dependencies {
     implementation(project(":core:ffi"))
     implementation(project(":core:platform"))
     implementation(project(":feature:about"))
+    implementation(project(":feature:vault"))
+    implementation(libs.kotlinx.coroutines.android)
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.viewmodel.navigation3)

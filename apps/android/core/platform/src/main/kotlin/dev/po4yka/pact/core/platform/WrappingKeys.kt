@@ -18,6 +18,9 @@ import javax.crypto.SecretKeyFactory
 
 /** The Keystore keys that wrap the secrets: one AES-256-GCM key for each item. */
 internal interface WrappingKeys {
+    /** Checks the alias without loading its key. */
+    fun contains(alias: String): Boolean
+
     /** Creates a wrapping key. The caller checks its protection before use. */
     fun create(alias: String): SecretKey
 
@@ -45,6 +48,8 @@ internal interface WrappingKeys {
  *   the adapter rejects it before use.
  */
 internal class AndroidKeyStoreWrappingKeys : WrappingKeys {
+    override fun contains(alias: String): Boolean = keystore { it.containsAlias(alias) }
+
     override fun create(alias: String): SecretKey =
         try {
             generate(alias, strongBox = true)

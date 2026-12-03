@@ -6,7 +6,7 @@ import PactCoreFFI
 import Security
 import Testing
 
-import PactPlatform
+@testable import PactPlatform
 
 /// Returns `true` if the device can evaluate `.deviceOwnerAuthentication`:
 /// a passcode is set, or a simulator has enrolled biometrics.
@@ -48,12 +48,12 @@ nonisolated struct KeychainSecureStorageTests {
     @Test func aMissingItemOpensAsNil() throws {
         let test = TestStorage()
         defer { test.removeAll() }
-        #expect(try test.storage.open(.vaultDek, policy: .userPresence) == nil)
+        #expect(try test.storage.open(.vaultDekA, policy: .userPresence) == nil)
     }
 
     @Test func theDeleteOfAMissingItemSucceeds() throws {
         let test = TestStorage()
-        try test.storage.delete(.vaultDek)
+        try test.storage.delete(.vaultDekA)
     }
 
     @Test func protectNeedsDeviceOwnerAuthentication() throws {
@@ -61,14 +61,14 @@ nonisolated struct KeychainSecureStorageTests {
         defer { test.removeAll() }
         if deviceOwnerAuthenticationIsAvailable() {
             #expect(
-                try test.storage.protect(.vaultDek, policy: .userPresence, secret: secret)
+                try test.storage.protect(.vaultDekA, policy: .userPresence, secret: secret)
                     == .keychain
             )
         } else {
             #expect(throws: PactCoreError.unsupportedCapability) {
-                try test.storage.protect(.vaultDek, policy: .userPresence, secret: secret)
+                try test.storage.protect(.vaultDekA, policy: .userPresence, secret: secret)
             }
-            #expect(try test.storage.open(.vaultDek, policy: .userPresence) == nil)
+            #expect(try test.storage.open(.vaultDekA, policy: .userPresence) == nil)
         }
     }
 
@@ -76,9 +76,11 @@ nonisolated struct KeychainSecureStorageTests {
     func protectDoesNotReplaceAnItem() throws {
         let test = TestStorage()
         defer { test.removeAll() }
-        _ = try test.storage.protect(.vaultDek, policy: .userPresence, secret: secret)
+        _ = try test.storage.protect(.vaultDekA, policy: .userPresence, secret: secret)
+        #expect(try test.storage.contains(.vaultDekA))
+        #expect(try !test.storage.contains(.recipientSeedB))
         #expect(throws: PactCoreError.storageFailure) {
-            try test.storage.protect(.vaultDek, policy: .userPresence, secret: secret)
+            try test.storage.protect(.vaultDekA, policy: .userPresence, secret: secret)
         }
     }
 
@@ -86,9 +88,9 @@ nonisolated struct KeychainSecureStorageTests {
     func theDeleteRemovesTheItemWithoutAPrompt() throws {
         let test = TestStorage()
         defer { test.removeAll() }
-        _ = try test.storage.protect(.vaultDek, policy: .userPresence, secret: secret)
-        try test.storage.delete(.vaultDek)
-        #expect(try test.storage.open(.vaultDek, policy: .userPresence) == nil)
+        _ = try test.storage.protect(.vaultDekA, policy: .userPresence, secret: secret)
+        try test.storage.delete(.vaultDekA)
+        #expect(try test.storage.open(.vaultDekA, policy: .userPresence) == nil)
     }
 
     @Test func anItemWithADifferentPolicyIsRejected() throws {
@@ -107,7 +109,7 @@ nonisolated struct KeychainSecureStorageTests {
         ]
         try #require(SecItemAdd(attributes as CFDictionary, nil) == errSecSuccess)
         #expect(throws: PactCoreError.storageFailure) {
-            try test.storage.open(.vaultDek, policy: .userPresence)
+            try test.storage.open(.vaultDekA, policy: .userPresence)
         }
     }
 
@@ -115,8 +117,8 @@ nonisolated struct KeychainSecureStorageTests {
     func openReturnsTheSecretAfterThePrompt() throws {
         let test = TestStorage()
         defer { test.removeAll() }
-        _ = try test.storage.protect(.vaultDek, policy: .userPresence, secret: secret)
-        #expect(try test.storage.open(.vaultDek, policy: .userPresence) == secret)
+        _ = try test.storage.protect(.vaultDekA, policy: .userPresence, secret: secret)
+        #expect(try test.storage.open(.vaultDekA, policy: .userPresence) == secret)
     }
 
     @Test(.enabled(if: promptTestsAreEnabled && deviceOwnerAuthenticationIsAvailable()))
@@ -126,4 +128,37 @@ nonisolated struct KeychainSecureStorageTests {
         let level = try await RustPactCore().probeSecureStorage(test.storage, policy: .userPresence)
         #expect(level == .keychain)
     }
+
+    @Test(.enabled(if: promptTestsAreEnabled && deviceOwnerAuthenticationIsAvailable()))
+    func theRealKeychainReopensTheRotatedVaultAndRecipientSeed() async throws {
+        let test = TestStorage()
+        let manager = FileManager.default
+        let location = manager.temporaryDirectory.appending(path: UUID().uuidString)
+        defer {
+            test.removeAll()
+            try? manager.removeItem(at: location)
+        }
+        let files = try VaultDirectory.prepare(in: location)
+        func controller() throws -> RustPactVault {
+            let storage = test.storage
+            return try RustPactVault(
+                directory: location.path,
+                storage: storage,
+                protectFiles: files.protectFiles,
+                cancelAuthorization: storage.cancelAuthorization
+            )
+        }
+        let initial = try controller()
+        #expect(try await initial.perform(.create).keyGeneration == 1)
+        _ = try await initial.perform(.setLabel("Example vault"))
+        #expect(try await initial.perform(.rotateDataKey).keyGeneration == 2)
+        try initial.lock()
+
+        let reopened = try controller()
+        let status = try await reopened.perform(.unlock)
+        #expect(status == VaultStatus(keyGeneration: 2, label: "Example vault"))
+        #expect(try await reopened.perform(.verifyRecipientSeed) == status)
+        try reopened.lock()
+    }
+
 }

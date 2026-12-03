@@ -6,7 +6,13 @@ public import Foundation
 /// item to a fixed name.
 public enum SecretItem: Sendable, Equatable, CaseIterable {
     /// The vault DEK.
-    case vaultDek
+    case vaultDekA
+    /// The second vault DEK slot.
+    case vaultDekB
+    /// The first X-Wing recipient seed slot.
+    case recipientSeedA
+    /// The second X-Wing recipient seed slot.
+    case recipientSeedB
     /// The item of the storage probe. It holds a fixed value that is not
     /// secret.
     case storageProbe
@@ -46,6 +52,9 @@ public enum ProtectionLevel: Sendable, Equatable, CaseIterable {
 /// answers. An error is a rejection: an adapter does not fall back to weaker
 /// protection (AGENTS.md, invariant 3). An adapter does not log the secret.
 public protocol SecureStorage: Sendable {
+    /// Checks the slot metadata without opening the secret or showing a prompt.
+    func contains(_ item: SecretItem) throws(PactCoreError) -> Bool
+
     /// Keeps `secret` as `item` with `policy`. An item that exists is not
     /// replaced: the call throws ``PactCoreError/storageFailure``.
     func protect(

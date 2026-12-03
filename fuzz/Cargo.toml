@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: MPL-2.0
+
+[package]
+name = "pact-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+license = "MPL-2.0"
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "=0.4.13"
+pact-codec = { path = "../crates/pact-codec" }
+
+[[bin]]
+name = "vault_cbor"
+path = "fuzz_targets/vault_cbor.rs"
+test = false
+doc = false
+bench = false

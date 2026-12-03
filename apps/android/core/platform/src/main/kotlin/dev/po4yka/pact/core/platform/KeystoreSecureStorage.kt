@@ -51,11 +51,22 @@ internal constructor(
         promptTitle: CharSequence,
         promptSubtitle: CharSequence,
     ) : this(
-        files = SecretFileStore(File(context.noBackupFilesDir, DIRECTORY)),
+        files = SecretFileStore(File(credentialProtectedNoBackupDirectory(context), DIRECTORY)),
         keys = AndroidKeyStoreWrappingKeys(),
         authorizer = BiometricPromptAuthorizer(promptHost, promptTitle, promptSubtitle),
         deviceIsSecure = { context.getSystemService(KeyguardManager::class.java).isDeviceSecure },
     )
+
+    /** Cancels a pending authorization without acquiring its item lock. */
+    public fun retire(): Unit = authorizer.retire()
+
+    override fun contains(item: SecretItem): Boolean =
+        lockOf(item).withLock {
+            val wrapped = files.exists(item)
+            val aliasPresent = keys.contains(alias(item))
+            if (wrapped != aliasPresent) throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
+            wrapped
+        }
 
     override fun protect(
         item: SecretItem,
