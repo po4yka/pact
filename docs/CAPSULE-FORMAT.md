@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 
-# Pact-Seal-1 capsule format
+# Pact-Seal-2 capsule format
 
 **Candidate for protocol freeze.** This format covers one HPKE message for one device. The signature and intent registries have their own release checks. A successful open returns bytes for signature and policy checks. It grants no authority.
 
@@ -16,49 +16,68 @@ capsule = {
 }
 header = {
   0: 1,                     ; capsule format version
-  1: 1,                     ; Pact-Seal-1 capsule profile ID
+  1: 2,                     ; Pact-Seal-2 capsule profile ID
   2: bstr .size 32,         ; random capsule ID
   3: bstr .size 32          ; opaque recipient routing reference
 }
-signed-payload = {
-  0: bstr,                  ; exact ToBeSigned CBOR bytes
-  1: bstr .size 64,         ; low-S P-256 signature, r || s
-  2: bstr .size 4627,       ; pure ML-DSA-87 signature
-  ? 3: bstr                 ; deterministic CBOR evidence for this message type
+; One complete canonical CBOR item is the HPKE plaintext.
+content = [0, signed-payload] / [1, trust-event-envelope]
+signed-payload = { signature-fields, ? 3: bstr }
+endorsement = { signature-fields }
+signature-fields = (
+  0: bstr,                  ; exact ToBeSigned bytes
+  1: bstr .size 64,         ; low-S P-256, r || s
+  2: bstr .size 4627        ; pure ML-DSA-87
+)
+trust-event-envelope = {
+  0: bstr,                  ; exact canonical TrustEventBody bytes
+  1: [1*55 endorsement],
+  ? 2: bstr                 ; exact canonical evidence bytes
 }
+trust-event-body = [event-core, evidence-binding]
+event-core = any            ; canonical governing-event core of ARCHITECTURE §11.2
+evidence-binding = null / bstr .size 64
 ```
 
-The header is a map inside the capsule. Use its exact canonical bytes as the associated data. The integer 1 in header field 1 identifies the candidate capsule profile. Rust enum discriminants and platform algorithm names have no wire role. The route lookup supplies the permitted recipient bundle hash and encryption key version. Neither value appears in the outer header. An unknown route rejects the capsule before decapsulation. For an addressed message, the receiver MUST check the signed recipient and relationship against the authenticated routing entry. An identity-scope trust event follows its own scope and endorsement checks, including when a contact forwards it.
+**Signed content.** For tag 0, the last element (`payload`) of the §7.1 `ToBeSigned` array is `[0, message_body, evidence_binding]`. The message type selects the schema of `message_body`. For tag 1, each endorsement uses the governing-event message type, management key usage and signed payload `[1, event_hash]`. The event hash is `SHA512(C(["Pact/TrustEvent/1", TrustEventBody]))`. Here `TrustEventBody` is the decoded canonical item from envelope field 0. Its first array element is the typed governing-event core, with all fields from `event_type` through `policy_hash`. The second element is the mandatory `evidence_binding` ([ARCHITECTURE §11.2](ARCHITECTURE.md#112-governing-events)). Thus every endorsement covers the same scope, transition and evidence. Dispatch MUST reject a mismatch between the outer tag, signed tag, message type or key usage. A single signed governing endorsement cannot enter the ordinary message path.
 
-Use HPKE Base with KEM `0x647a`, HKDF-SHA-256 `0x0001`, and AES-256-GCM `0x0002`. Use the X-Wing KEM of revision 11 and the HPKE `DeriveKeyPair` of PQ HPKE revision 05. For one context, encrypt exactly one signed payload at sequence zero. The HPKE implementation constructs the nonce. The capsule carries no separate nonce. [X-Wing revision 11](https://www.ietf.org/archive/id/draft-connolly-cfrg-xwing-kem-11.html) · [PQ HPKE revision 05 §4](https://www.ietf.org/archive/id/draft-ietf-hpke-pq-05.html#section-4) · [RFC 9180 §5.2](https://www.rfc-editor.org/rfc/rfc9180.html#section-5.2)
+**Evidence.** Absent evidence requires a signed CBOR `null` binding and an absent evidence field. Present evidence requires exactly one canonical, schema-valid CBOR item inside the evidence byte string. Its binding is the full SHA-512 digest of the byte string contents, excluding the enclosing byte string header. Check presence and digest before using any evidence. Reject a missing, added, substituted, noncanonical or oversized item. Apply the registered evidence limit, depth limit and total size limit before expensive verification.
+
+**Quorum.** Tag 1 carries governing events that name a preceding state under [ARCHITECTURE §11.2](ARCHITECTURE.md#112-governing-events). A pre-generated self-revocation has a separate proof and acceptance rule under [§11.9](ARCHITECTURE.md#119-self-revocation-for-a-user-with-one-device). Its separate wire encoding is still open. Use the locally pinned preceding state for the signed scope. Check its hash, the next version and the event policy before counting votes. For every endorsement, verify both signatures on its exact bytes with the same authorized management bundle. Resolve the signer to a device in that preceding state. Reject unpermitted signers, repeated device identities (including different keys of one device), a different body hash or invalid component signatures. Require the threshold of distinct authorized devices from that state. Reject excess endorsements before signature checks: the complete object must fit its byte budget, the count cannot exceed the eligible devices, and 56 signature pairs alone exceed 256 KiB. Additional event-specific proofs and permissions still apply. A complete envelope MUST meet the threshold by itself. Identify a repeated transition by its event hash and preceding state. Reordering endorsements or receiving the same event through a different carrier MUST NOT apply it twice.
+
+**Forwarding.** The exact canonical `trust-event-envelope` item has the same meaning in an open representation and inside tag 1. A contact MUST forward only an accepted identity-scope event. It MUST refuse to forward a relationship-scope event to another contact, even in the same circle. The forwarding device checks common-circle membership locally before sending and preserves all envelope bytes. A new recipient gets a new HPKE context. The receiver authenticates the original endorsements. It requires no proof of the last hop's identity or circle membership. A route and a carrier contribute zero votes.
+
+The header is a map inside the capsule. Use its exact canonical bytes as the associated data. The integer 2 in header field 1 identifies the candidate capsule profile. Profile 1 and untagged content MUST be rejected. Rust enum discriminants and platform algorithm names have no wire role. The route lookup supplies the permitted recipient bundle hash and encryption key version. Neither value appears in the outer header. An unknown route rejects the capsule before decapsulation. For an addressed message, the receiver MUST check the signed recipient and relationship against the authenticated routing entry. An identity-scope trust event follows its own scope and endorsement checks, including when a contact forwards it.
+
+Use HPKE Base with KEM `0x647a`, HKDF-SHA-256 `0x0001`, and AES-256-GCM `0x0002`. Use the X-Wing KEM of revision 11 and the HPKE `DeriveKeyPair` of PQ HPKE revision 05. For one context, encrypt exactly one tagged content item at sequence zero. The HPKE implementation constructs the nonce. The capsule carries no separate nonce. [X-Wing revision 11](https://www.ietf.org/archive/id/draft-connolly-cfrg-xwing-kem-11.html) · [PQ HPKE revision 05 §4](https://www.ietf.org/archive/id/draft-ietf-hpke-pq-05.html#section-4) · [RFC 9180 §5.2](https://www.rfc-editor.org/rfc/rfc9180.html#section-5.2)
 
 The 64-byte HPKE `info` equals SHA-512 of the deterministic CBOR array below. The label is a CBOR text string in ASCII. The bundle hash is a 64-byte byte string. The key version is an unsigned 64-bit integer in its shortest representation.
 
 ```text
-["Pact/HPKE/1", 1, recipient_bundle_hash, recipient_key_version]
+["Pact/HPKE/1", 2, recipient_bundle_hash, recipient_key_version]
 ```
 
 ## Reproduce the reference capsule
 
 The [host check](../tools/compatibility/capsule_test.go) uses Go 1.27.4 and only its standard library. It checks the derived recipient seed and the digest of the full 1,216-byte public key against the published values from [PQ HPKE revision 05, Appendix A.5.1](https://www.ietf.org/archive/id/draft-ietf-hpke-pq-05.html#appendix-A.5.1). That appendix uses a different AEAD. Only its recipient key material is used here.
 
-The generator uses the public test random source `testing/cryptotest.SetGlobalRandom(t, 1)`. It signs a CBOR text item in a test domain with P-256 and ML-DSA-87 and verifies both signatures. The item cannot authorize a Pact intent. The reference isolates transport interoperability from the application message registry. The generator writes the full capsule, plaintext and public test inputs with `-emit-capsule`. For each of four mutations (header, context, full-length encapsulation, or tag), recipient setup must succeed and the AEAD open must fail with no plaintext. A separate truncated encapsulation must fail at recipient setup. CryptoKit must report an authentication failure for altered associated data.
+The generator uses the public test random source `testing/cryptotest.SetGlobalRandom(t, 1)`. Two independent devices sign the same event hash with P-256 and ML-DSA-87. The test uses its own signed-object domain, one preceding policy, and small message and evidence schemas. It cannot authorize a Pact intent. Go opens the capsule, checks both votes, checks the forwarder's local circle, and seals the unchanged event to a second recipient with independent key material. The receiving verifier takes the preceding policy and decrypted bytes as inputs.
 
-The probes parse one fixed reference layout. Rejection of malformed or non-canonical CBOR, unknown or cross-relationship routes, and missing, invalid or unauthorized signatures must also be tested through the product entry points. The reference exchange does not exercise those paths.
+The [content checks](../tools/compatibility/quorum_test.go) cover both tags, present and absent evidence, one missing vote, duplicate device votes, different bundles for one device, unauthorized signers, changed evidence, mixed event bodies and invalid component signatures. The capsule checks also reject an altered header, context, encapsulation or AEAD tag. Product message registries, state persistence and product providers have separate release checks.
 
 | Reference value | Bytes or value |
 | --- | --- |
 | Capsule ID, route, bundle hash, key version | 32 bytes of `11` hex, 32 bytes of `22` hex, 64 bytes of `33` hex, integer 7 |
-| AAD (hex, `*` repeats one byte) | `a400010101025820` + `11*32` + `035820` + `22*32` |
-| Input to SHA-512 (hex) | `846b506163742f48504b452f31015840` + `33*64` + `07` |
-| HPKE info (hex) | `5170539001744d6be50bb41994dc060d2decdddf5484a2e35dcfa8ef1b2e4694fc4d6ce65f816f4f6594e95c5134896549612c2bbb083706f516b1718997147d` |
-| Full capsule | 5,942 bytes |
-| SHA-256 of the full capsule | `6bbefb01920e8db92e5c5faec8e735eab61d3a45aa73f8275a18b7e09f98d3da` |
+| AAD (hex, `*` repeats one byte) | `a400010102025820` + `11*32` + `035820` + `22*32` |
+| Input to SHA-512 (hex) | `846b506163742f48504b452f31025840` + `33*64` + `07` |
+| HPKE info (hex) | `76283a233001a0d9a85c9ec8c01fb906ac0798db050e39929e6cc73b7c2ed9704610cec45a4680c086d83dabada4e15472e4becebdfafce32418a3e27fe7c1b8` |
+| Full capsule | 11,083 bytes |
+| SHA-256 of the full capsule | `22d98c37571454a929be3bb703f02280ef8bec3fa3bbcdb656e5321d701e8a97` |
 
 From the repository root, run:
 
 ```sh
-go test -count=1 -v tools/compatibility/capsule_test.go
+go test -count=1 -v tools/compatibility/capsule_test.go tools/compatibility/quorum_test.go
 ```
 
 For the independent Apple check, run these commands on a Mac with an iOS 27 arm64 simulator booted. The [CryptoKit check](../tools/compatibility/capsule-apple.swift) imports the published test seed, verifies the public key, parses the reference framing, opens the Go capsule, and rejects altered associated data. It seals the same plaintext in a new context. Go opens that result. The random return capsule has a different fingerprint.
@@ -68,13 +87,13 @@ For the independent Apple check, run these commands on a Mac with an iOS 27 arm6
   set -eu
   work=$(mktemp -d)
   trap 'rm -rf "$work"' EXIT
-  go test -count=1 -v tools/compatibility/capsule_test.go -args -emit-capsule > "$work/result"
+  go test -count=1 -v tools/compatibility/capsule_test.go tools/compatibility/quorum_test.go -args -emit-capsule > "$work/result"
   sed -n '/^{/p' "$work/result" > "$work/input.json"
   xcrun --sdk iphonesimulator swiftc -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" \
     -target arm64-apple-ios27.0-simulator tools/compatibility/capsule-apple.swift -o "$work/apple"
   xcrun simctl spawn booted "$work/apple" < "$work/input.json" > "$work/return.cbor"
-  go test -count=1 -v tools/compatibility/capsule_test.go -args -returned-capsule "$work/return.cbor"
+  go test -count=1 -v tools/compatibility/capsule_test.go tools/compatibility/quorum_test.go -args -returned-capsule "$work/return.cbor"
 )
 ```
 
-On 1 December 2026, the host and iOS 27.0 Simulator completed this exchange. A separate host probe with Rust hpke 0.14.1 and x-wing 0.1.1 matched the draft recipient key, opened the reference capsule, and sealed a response that Go opened. The Go reference also produced the same 5,942 bytes on an Android API 37 arm64 emulator. It exercises the software providers. Release requires the same exchange on physical iOS and Android devices with the selected product providers, and proof that Keychain or Keystore protects the portable recipient seed at rest. The public test seed checks derivation and interoperability only.
+Release requires an exchange on physical iOS and Android devices with the selected product providers. The two-provider exchange above passed with Go 1.27.4 and Apple CryptoKit on an arm64 iOS 27.0 simulator.

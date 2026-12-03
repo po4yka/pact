@@ -13,7 +13,7 @@ import Testing
 
         #expect(!info.coreVersion.isEmpty)
         #expect(
-            info.profiles.map(\.id.rawValue) == ["Pact-Sign-1", "Pact-Seal-1", "Pact-Vault-1"]
+            info.profiles.map(\.id.rawValue) == ["Pact-Sign-1", "Pact-Seal-2", "Pact-Vault-1"]
         )
     }
 

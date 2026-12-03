@@ -108,7 +108,7 @@ class UniffiPactCoreTest {
                             status = GeneratedProfileStatus.CANDIDATE,
                         ),
                         ProfileDescriptor(
-                            name = "Pact-Seal-1",
+                            name = "Pact-Seal-2",
                             purpose = GeneratedProfilePurpose.CAPSULE_ENCRYPTION,
                             status = GeneratedProfileStatus.CANDIDATE,
                         ),
@@ -131,7 +131,7 @@ class UniffiPactCoreTest {
                             status = ProfileStatus.CANDIDATE,
                         ),
                         CryptoProfile(
-                            id = ProfileId("Pact-Seal-1"),
+                            id = ProfileId("Pact-Seal-2"),
                             purpose = ProfilePurpose.CAPSULE_ENCRYPTION,
                             status = ProfileStatus.CANDIDATE,
                         ),

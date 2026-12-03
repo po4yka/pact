@@ -34,7 +34,7 @@ import Testing
 @Suite struct ProfileModelTests {
     @Test func theModelShowsTheProfileOfTheRoute() async {
         let model = ProfileModel(
-            profileID: ProfileID(rawValue: "Pact-Seal-1"),
+            profileID: ProfileID(rawValue: "Pact-Seal-2"),
             core: FakePactCore(result: .success(sampleCoreInfo))
         )
         await model.load()

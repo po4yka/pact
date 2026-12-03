@@ -21,9 +21,9 @@ func exchange(_ input: Fixture) throws -> Data {
     let key = try XWingMLKEM768X25519.PrivateKey(seedRepresentation: input.seed, publicKey: nil)
     guard key.publicKey.rawRepresentation == input.pk else { throw CheckFailure.publicKey }
 
-    let aad = Data([0xa4, 0, 1, 1, 1, 2, 0x58, 32]) + Data(repeating: 0x11, count: 32)
+    let aad = Data([0xa4, 0, 1, 1, 2, 2, 0x58, 32]) + Data(repeating: 0x11, count: 32)
         + Data([3, 0x58, 32]) + Data(repeating: 0x22, count: 32)
-    let preimage = Data([0x84, 0x6b]) + Data("Pact/HPKE/1".utf8) + Data([1, 0x58, 64])
+    let preimage = Data([0x84, 0x6b]) + Data("Pact/HPKE/1".utf8) + Data([2, 0x58, 64])
         + Data(repeating: 0x33, count: 64) + Data([7])
     guard aad == input.aad, preimage == input.infoInput else { throw CheckFailure.fields }
     let info = Data(SHA512.hash(data: preimage))

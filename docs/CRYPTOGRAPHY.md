@@ -20,7 +20,7 @@ This document describes the algorithms, keys, encodings, and the objects that Pa
 5. [Data format](#5-data-format)
 6. [Key bundle](#6-key-bundle)
 7. [Pact-Sign-1: signed objects](#7-pact-sign-1-signed-objects)
-8. [Pact-Seal-1: capsule encryption](#8-pact-seal-1-capsule-encryption)
+8. [Pact-Seal-2: capsule encryption](#8-pact-seal-2-capsule-encryption)
 9. [Pact-Vault-1: local storage encryption](#9-pact-vault-1-local-storage-encryption)
 10. [Archive encryption and password export](#10-archive-encryption-and-password-export)
 11. [Forward secrecy and post-compromise security](#11-forward-secrecy-and-post-compromise-security)
@@ -37,7 +37,7 @@ This document describes the algorithms, keys, encodings, and the objects that Pa
 
 The pseudocode, profile names, and data structures explain the design. They are not a finished cryptographic library and not the final binary specification. The exact field numbers, the message registry, the test vectors, and the migration format are separate conditions for the protocol freeze.
 
-The proposed identifiers `Pact-Sign-1`, `Pact-Seal-1`, and `Pact-Vault-1` are local profile names of this project. They are not registered standard names.
+The proposed identifiers `Pact-Sign-1`, `Pact-Seal-2`, and `Pact-Vault-1` are local profile names of this project. They are not registered standard names.
 
 Pact does not claim absolute guarantees. See [ARCHITECTURE.md §1.3](ARCHITECTURE.md#13-what-a-successful-verification-means) for the wording that a result can and cannot use.
 
@@ -59,7 +59,7 @@ Pact retains X-Wing and the two mandatory signatures as candidates after the Nov
 
 Different components have different security parameters. A profile with ML-KEM-768, ML-DSA-87, P-256, and a 128-bit AEAD tag SHOULD NOT be described with the general slogan "256 bits of post-quantum strength".
 
-Agency guidance has timelines that concern these profiles. NIST IR 8547 deprecates ECDSA after 2030 and disallows it after 2035. Thus the classical half of `Pact-Sign-1` has a limited lifetime, and a profile change is necessary before that date. CNSA 2.0 selects ML-KEM-1024 and ML-DSA-87. X-Wing contains ML-KEM-768, so `Pact-Seal-1` does not meet CNSA 2.0. [NIST IR 8547][s-ir8547], [CNSA 2.0 profile][s-cnsa].
+Agency guidance has timelines that concern these profiles. NIST IR 8547 deprecates ECDSA after 2030 and disallows it after 2035. Thus the classical half of `Pact-Sign-1` has a limited lifetime, and a profile change is necessary before that date. CNSA 2.0 selects ML-KEM-1024 and ML-DSA-87. X-Wing contains ML-KEM-768, so `Pact-Seal-2` does not meet CNSA 2.0. [NIST IR 8547][s-ir8547], [CNSA 2.0 profile][s-cnsa].
 
 ### 2.3. P = NP
 
@@ -453,7 +453,7 @@ A signing provider receives the exact immutable `ToBeSigned` bytes or a handle t
 
 The candidate manifest uses a separate derived key with the label `Pact/VaultManifest/1`. The [record and manifest format](VAULT-AND-ARCHIVE.md#vault-records) specifies the derivation, authenticated headers, and rollback limits.
 
-## 8. Pact-Seal-1: capsule encryption
+## 8. Pact-Seal-2: capsule encryption
 
 ### 8.1. Candidate
 
@@ -478,16 +478,7 @@ Capsule {
 }
 ```
 
-Inner message:
-
-```text
-SignedPayload {
-    to_be_signed
-    signature_classic
-    signature_pq
-    optional_bounded_evidence
-}
-```
+Each HPKE plaintext is one tagged content item. Tag 0 carries one signed payload. Tag 1 carries one complete governing-event envelope. Each endorsement signs the same event hash with the signer's own binding. The signed message or event body binds the presence and SHA-512 digest of any attached evidence. The receiver applies the preceding policy to the original endorsements. See [the encoding and acceptance rules](CAPSULE-FORMAT.md#encoding).
 
 The recipient issues a random 32-byte routing reference for each relationship, direction, and recipient key generation. The cleartext header carries this reference. The receiver obtains the bundle hash and key version for HPKE from the local routing record. Names, intent terms, the bundle hash, and the recipient key version stay out of the header.
 
@@ -511,10 +502,10 @@ The `info` value is a 64-byte hash. RFC 9180 recommends a limit of 64 bytes for 
 Sequence:
 
 ```text
-seal(signed_payload, recipient):
+seal(content, recipient):
     verify_recipient_key_and_profile_policy()
     (enc, context) = HPKE.SetupBaseS(recipient_public_key, info)
-    ciphertext = context.Seal(aad, C(signed_payload))
+    ciphertext = context.Seal(aad, C(content))
     erase_context()
     return Capsule(header, enc, ciphertext)
 ```

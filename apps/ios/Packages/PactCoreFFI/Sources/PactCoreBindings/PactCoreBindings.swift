@@ -1575,8 +1575,8 @@ public func FfiConverterTypeCoreInfo_lift(_ buf: RustBuffer) throws -> CoreInfo 
 public struct ProfileDescriptor: Equatable, Hashable {
     /**
      * The name of the profile in the specification, for example
-     * `Pact-Sign-1`. The name is unique in the list of profiles. It is not
-     * the wire identifier of the profile, which is not defined yet.
+     * `Pact-Sign-1`. The name is unique in the list of profiles. Each wire
+     * format defines its own profile identifier.
      */
     public let name: String
     /**
@@ -1593,8 +1593,8 @@ public struct ProfileDescriptor: Equatable, Hashable {
     public init(
         /**
          * The name of the profile in the specification, for example
-         * `Pact-Sign-1`. The name is unique in the list of profiles. It is not
-         * the wire identifier of the profile, which is not defined yet.
+         * `Pact-Sign-1`. The name is unique in the list of profiles. Each wire
+         * format defines its own profile identifier.
          */name: String, 
         /**
          * The task of the profile.

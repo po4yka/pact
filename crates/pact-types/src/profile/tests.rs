@@ -7,14 +7,14 @@ use super::*;
 #[test]
 fn the_names_are_the_names_of_the_specification() {
     let names = ProfileId::ALL.map(ProfileId::name);
-    assert_eq!(names, ["Pact-Sign-1", "Pact-Seal-1", "Pact-Vault-1"]);
+    assert_eq!(names, ["Pact-Sign-1", "Pact-Seal-2", "Pact-Vault-1"]);
 }
 
 #[test]
 fn each_profile_has_its_own_purpose() {
     assert_eq!(ProfileId::PactSign1.purpose(), ProfilePurpose::Signature);
     assert_eq!(
-        ProfileId::PactSeal1.purpose(),
+        ProfileId::PactSeal2.purpose(),
         ProfilePurpose::CapsuleEncryption
     );
     assert_eq!(

@@ -36,7 +36,7 @@
                         status: .candidate
                     ),
                     CryptoProfile(
-                        id: ProfileID(rawValue: "Pact-Seal-1"),
+                        id: ProfileID(rawValue: "Pact-Seal-2"),
                         purpose: .capsuleEncryption,
                         status: .candidate
                     ),

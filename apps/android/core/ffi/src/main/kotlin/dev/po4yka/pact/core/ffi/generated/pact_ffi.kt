@@ -2718,8 +2718,8 @@ public object FfiConverterTypeCoreInfo: FfiConverterRustBuffer<CoreInfo> {
 data class ProfileDescriptor (
     /**
      * The name of the profile in the specification, for example
-     * `Pact-Sign-1`. The name is unique in the list of profiles. It is not
-     * the wire identifier of the profile, which is not defined yet.
+     * `Pact-Sign-1`. The name is unique in the list of profiles. Each wire
+     * format defines its own profile identifier.
      */
     val `name`: kotlin.String
     , 

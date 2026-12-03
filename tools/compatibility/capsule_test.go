@@ -6,11 +6,7 @@ package compatibility
 
 import (
 	"bytes"
-	"crypto/ecdsa"
-	"crypto/elliptic"
 	"crypto/hpke"
-	"crypto/mldsa"
-	"crypto/rand"
 	"crypto/sha256"
 	"crypto/sha512"
 	"encoding/binary"
@@ -18,7 +14,6 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
-	"math/big"
 	"os"
 	"testing"
 	"testing/cryptotest"
@@ -54,41 +49,6 @@ func mustHex(t *testing.T, value string) []byte {
 	return b
 }
 
-func testPayload(t *testing.T) []byte {
-	t.Helper()
-	// This text is a CBOR data item in a test domain. It cannot authorize an intent.
-	object := append([]byte{0x73}, []byte("Pact/SealFixture/1!")...)
-	classic, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
-	if err != nil {
-		t.Fatal(err)
-	}
-	digest := sha256.Sum256(object)
-	r, s, err := ecdsa.Sign(rand.Reader, classic, digest[:])
-	if err != nil {
-		t.Fatal(err)
-	}
-	order := classic.Curve.Params().N
-	if s.Cmp(new(big.Int).Rsh(new(big.Int).Set(order), 1)) > 0 {
-		s.Sub(order, s)
-	}
-	if !ecdsa.Verify(&classic.PublicKey, digest[:], r, s) {
-		t.Fatal("P-256 signature did not verify")
-	}
-	raw := append(r.FillBytes(make([]byte, 32)), s.FillBytes(make([]byte, 32))...)
-	pq, err := mldsa.GenerateKey(mldsa.MLDSA87())
-	if err != nil {
-		t.Fatal(err)
-	}
-	sig, err := pq.Sign(rand.Reader, object, nil)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if err := mldsa.Verify(pq.Public().(*mldsa.PublicKey), object, sig, nil); err != nil {
-		t.Fatal(err)
-	}
-	return join([]byte{0xa3, 0}, bstr(object), []byte{1}, bstr(raw), []byte{2}, bstr(sig))
-}
-
 func TestCapsule(t *testing.T) {
 	cryptotest.SetGlobalRandom(t, 1)
 	// Published recipient material from draft-ietf-hpke-pq-05 Appendix A.5.1.
@@ -110,10 +70,15 @@ func TestCapsule(t *testing.T) {
 	id := bytes.Repeat([]byte{0x11}, 32)
 	route := bytes.Repeat([]byte{0x22}, 32)
 	bundleHash := bytes.Repeat([]byte{0x33}, 64)
-	aad := join([]byte{0xa4, 0, 1, 1, 1, 2}, bstr(id), []byte{3}, bstr(route))
-	infoInput := join([]byte{0x84, 0x6b}, []byte("Pact/HPKE/1"), []byte{1}, bstr(bundleHash), []byte{7})
+	aad := join([]byte{0xa4, 0, 1, 1, 2, 2}, bstr(id), []byte{3}, bstr(route))
+	infoInput := join([]byte{0x84, 0x6b}, []byte("Pact/HPKE/1"), []byte{2}, bstr(bundleHash), []byte{7})
 	info := sha512.Sum512(infoInput)
-	plaintext := testPayload(t)
+	alice, bob := newSigner(t, 1), newSigner(t, 2)
+	previous := policy(t, alice, bob)
+	evidence := []byte{3}
+	body := eventBody(previous.core, evidence)
+	payload := endorsementPayload(body)
+	plaintext := join([]byte{0x82, 1}, envelope(body, evidence, alice.sign(t, payload), bob.sign(t, payload)))
 	enc, sender, err := hpke.NewSender(key.PublicKey(), hpke.HKDFSHA256(), hpke.AES256GCM(), info[:])
 	if err != nil {
 		t.Fatal(err)
@@ -130,24 +95,59 @@ func TestCapsule(t *testing.T) {
 		return recipient.Open(aad, ct)
 	}
 	out, err := open(enc, ct, aad, info[:])
-	if err != nil || !bytes.Equal(out, plaintext) {
+	if err != nil || !bytes.Equal(out, plaintext) || !previous.accept(out) {
 		t.Fatalf("open: %v, plaintext match: %v", err, bytes.Equal(out, plaintext))
+	}
+	// A forwarder can seal the intact event without either management secret.
+	// The next recipient has a different route, bundle and HPKE private key.
+	nextKey, err := hpke.MLKEM768X25519().GenerateKey()
+	if err != nil {
+		t.Fatal(err)
+	}
+	nextRoute := bytes.Repeat([]byte{0x44}, 32)
+	nextBundle := bytes.Repeat([]byte{0x55}, 64)
+	nextAAD := join([]byte{0xa4, 0, 1, 1, 2, 2}, bstr(bytes.Repeat([]byte{0x66}, 32)), []byte{3}, bstr(nextRoute))
+	nextInfo := sha512.Sum512(join([]byte{0x84, 0x6b}, []byte("Pact/HPKE/1"), []byte{2}, bstr(nextBundle), []byte{3}))
+	forwardEnc, forward, err := hpke.NewSender(nextKey.PublicKey(), hpke.HKDFSHA256(), hpke.AES256GCM(), nextInfo[:])
+	if err != nil {
+		t.Fatal(err)
+	}
+	toSend, allowed := previous.forForwarding(out, []circle{{1: true, 8: true, 9: true}}, 8, 9)
+	if !allowed {
+		t.Fatal("forwarding denied for the common circle")
+	}
+	forwarded, err := forward.Seal(nextAAD, toSend)
+	if err != nil {
+		t.Fatal(err)
+	}
+	next, err := hpke.NewRecipient(forwardEnc, nextKey, hpke.HKDFSHA256(), hpke.AES256GCM(), nextInfo[:])
+	if err != nil {
+		t.Fatal(err)
+	}
+	recovered, err := next.Open(nextAAD, forwarded)
+	if err != nil || !bytes.Equal(recovered, plaintext) || !previous.accept(recovered) {
+		t.Fatal("forwarded quorum verification failed")
 	}
 	flip := func(b []byte) []byte {
 		result := bytes.Clone(b)
 		result[len(result)-1] ^= 1
 		return result
 	}
+	oldHeader := bytes.Clone(aad)
+	oldHeader[4] = 1
+	oldInfo := sha512.Sum512(join([]byte{0x84, 0x6b}, []byte("Pact/HPKE/1"), []byte{1}, bstr(bundleHash), []byte{7}))
 	for _, test := range []struct {
 		name               string
 		enc, ct, aad, info []byte
 	}{
+		{"profile 1 header", enc, ct, oldHeader, info[:]},
+		{"profile 1 context", enc, ct, aad, oldInfo[:]},
 		{"changed header", enc, ct, flip(aad), info[:]},
 		{"changed bundle context", enc, ct, aad, flip(info[:])},
 		{"changed encapsulation", flip(enc), ct, aad, info[:]},
 		{"changed tag", enc, flip(ct), aad, info[:]},
 	} {
-		// All four encapsulations have the correct size and a usable X25519 point.
+		// All encapsulations have the correct size and a usable X25519 point.
 		// These inputs must reach AEAD authentication, including the changed key.
 		recipient, err := hpke.NewRecipient(test.enc, key, hpke.HKDFSHA256(), hpke.AES256GCM(), test.info)
 		if err != nil {
@@ -168,7 +168,7 @@ func TestCapsule(t *testing.T) {
 	prefix := join([]byte{0xa3, 0}, aad, []byte{1, 0x59, 0x04, 0x60})
 	middle := binary.BigEndian.AppendUint16([]byte{2, 0x59}, uint16(len(ct)))
 	capsule := join(prefix, enc, middle, ct)
-	const expected = "6bbefb01920e8db92e5c5faec8e735eab61d3a45aa73f8275a18b7e09f98d3da"
+	const expected = "22d98c37571454a929be3bb703f02280ef8bec3fa3bbcdb656e5321d701e8a97"
 	fingerprint := fmt.Sprintf("%x", sha256.Sum256(capsule))
 	if fingerprint != expected {
 		t.Fatalf("reference capsule SHA-256: got %s, want %s (generator: Go 1.27.4)", fingerprint, expected)
@@ -192,7 +192,7 @@ func TestCapsule(t *testing.T) {
 			t.Fatal("wrong returned capsule framing")
 		}
 		out, err := open(b[len(prefix):afterEnc], b[afterEnc+len(middle):], aad, info[:])
-		if err != nil || !bytes.Equal(out, plaintext) {
+		if err != nil || !bytes.Equal(out, plaintext) || !previous.accept(out) {
 			t.Fatalf("returned capsule: %v, plaintext match: %v", err, bytes.Equal(out, plaintext))
 		}
 	}

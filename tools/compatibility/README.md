@@ -2,10 +2,10 @@
 
 # Compatibility
 
-The [Pact-Seal-1 capsule check](../../docs/CAPSULE-FORMAT.md#reproduce-the-reference-capsule) checks the candidate format with the Go standard library and Apple CryptoKit. Run the host check with Go 1.27.4 from the repository root:
+The [Pact-Seal-2 capsule check](../../docs/CAPSULE-FORMAT.md#reproduce-the-reference-capsule) checks the candidate format with the Go standard library and Apple CryptoKit. Run the host check with Go 1.27.4 from the repository root:
 
 ```sh
-go test -count=1 -v tools/compatibility/capsule_test.go
+go test -count=1 -v tools/compatibility/capsule_test.go tools/compatibility/quorum_test.go
 ```
 
 The format document gives the reference inputs and the commands for the two-provider exchange.

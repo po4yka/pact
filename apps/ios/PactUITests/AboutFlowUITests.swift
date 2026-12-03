@@ -22,7 +22,7 @@ nonisolated final class AboutFlowUITests: XCTestCase {
     /// The profiles of the fake core and the label of each purpose.
     private static let profiles = [
         ("Pact-Sign-1", "Signatures of signed objects"),
-        ("Pact-Seal-1", "Encryption of capsules"),
+        ("Pact-Seal-2", "Encryption of capsules"),
         ("Pact-Vault-1", "Encryption of local storage"),
     ]
     /// The largest count of VoiceOver steps from the top of the About screen
@@ -46,13 +46,13 @@ nonisolated final class AboutFlowUITests: XCTestCase {
     func testTheAboutScreenOpensAProfileAndReturns() {
         let app = launchWithFakeCore()
 
-        profileRow("Pact-Seal-1", in: app).tap()
+        profileRow("Pact-Seal-2", in: app).tap()
 
-        XCTAssertTrue(app.navigationBars["Pact-Seal-1"].waitForExistence(timeout: Self.timeout))
+        XCTAssertTrue(app.navigationBars["Pact-Seal-2"].waitForExistence(timeout: Self.timeout))
         XCTAssertTrue(app.staticTexts["Purpose, Encryption of capsules"].exists)
         XCTAssertTrue(app.staticTexts["Status, Candidate"].exists)
 
-        app.navigationBars["Pact-Seal-1"].buttons.firstMatch.tap()
+        app.navigationBars["Pact-Seal-2"].buttons.firstMatch.tap()
 
         XCTAssertTrue(app.navigationBars["About Pact"].waitForExistence(timeout: Self.timeout))
         XCTAssertTrue(app.staticTexts[Self.versionLabel].exists)
