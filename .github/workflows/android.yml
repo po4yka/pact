@@ -109,6 +109,8 @@ jobs:
           # The open-source (MIT) cache provider. The default provider uses a
           # library that is not open source (STATIC-ANALYSIS §6.3).
           cache-provider: basic
+          # Verify the release dependencies without restoring cached resolution results.
+          cache-disabled: true
 
       - name: Install the Android platform and the NDK
         run: >-

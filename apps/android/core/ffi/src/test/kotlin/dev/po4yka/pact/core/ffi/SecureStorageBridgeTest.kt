@@ -83,7 +83,7 @@ class SecureStorageBridgeTest {
                     policy: AccessPolicy,
                     secret: ByteArray,
                 ): ProtectionLevel {
-                    throw IllegalStateException("private provider detail")
+                    error("private provider detail")
                 }
             }
         val secret = byteArrayOf(1, 2, 3)
