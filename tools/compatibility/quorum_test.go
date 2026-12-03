@@ -85,9 +85,13 @@ func eventBody(core, evidence []byte) []byte {
 	return join([]byte{0x82}, core, binding(evidence))
 }
 
-func endorsementPayload(body []byte) []byte {
+func eventHash(body []byte) [64]byte {
 	const label = "Pact/TrustEvent/1"
-	hash := sha512.Sum512(join([]byte{0x82, 0x60 + byte(len(label))}, []byte(label), body))
+	return sha512.Sum512(join([]byte{0x82, 0x60 + byte(len(label))}, []byte(label), body))
+}
+
+func endorsementPayload(body []byte) []byte {
+	hash := eventHash(body)
 	return join([]byte{0x82, 1}, bstr(hash[:]))
 }
 
@@ -97,11 +101,14 @@ func ordinaryPayload(evidence []byte) []byte {
 
 const fixtureDomain = "Pact/SealFixture/2"
 
+func signingPrefix(device byte, hash [64]byte) []byte {
+	return join([]byte{0x84, 0x60 + byte(len(fixtureDomain))}, []byte(fixtureDomain),
+		[]byte{device}, bstr(hash[:]))
+}
+
 func (s signer) sign(t *testing.T, payload []byte) []byte {
 	t.Helper()
-	hash := s.bundle(t)
-	object := join([]byte{0x84, 0x60 + byte(len(fixtureDomain))}, []byte(fixtureDomain),
-		[]byte{s.device}, bstr(hash[:]), payload)
+	object := join(signingPrefix(s.device, s.bundle(t)), payload)
 	digest := sha256.Sum256(object)
 	r, lowS, err := ecdsa.Sign(rand.Reader, s.classic, digest[:])
 	if err != nil {

@@ -801,6 +801,7 @@ The RustCrypto AEAD enables explicit cipher key erasure. Pact clears the extract
 ## 15. Mandatory cross-platform vectors
 
 - Pairing rejects swapped or substituted directional routing references in the signed transcript.
+- A contact verifies a second device's admission under the preceding policy. The contact and the device use fresh directional references and prove access to their own X-Wing keys (§4.5). A broker's signature alone MUST NOT activate either route.
 - Signature on iOS → verification in Rust and on Android.
 - Signature on Android → verification on iOS and in Rust.
 - Pure ML-DSA with the selected context ([§3.4](#34-ml-dsa-role-and-use)), negative cases with a different context/prehash.
