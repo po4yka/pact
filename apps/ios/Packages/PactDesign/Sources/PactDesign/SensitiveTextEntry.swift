@@ -11,15 +11,16 @@ extension View {
     /// focus, and the system dismisses the keyboard, under the conditions of
     /// the privacy cover: the scene is not active, or the capture state is
     /// captured or unknown. Under these conditions the field is also
-    /// disabled, so it cannot get the focus again. The field gets the focus
-    /// again only when the user selects it.
+    /// disabled, so it cannot get the focus again. The modifier does not give
+    /// the focus back after the conditions end.
     ///
     /// The field also turns off autocorrection (and with it the default spell
     /// checking) and Writing Tools.
     ///
     /// Apply it to each `TextField`, `TextEditor`, and `SecureField` of Pact.
     /// The modifier adds its own focus binding. A focus binding of the caller
-    /// on the same field stays valid.
+    /// on the same field stays valid: it reports the focus, and it can set
+    /// the focus while no condition is true.
     public func sensitiveTextEntry() -> some View {
         modifier(SensitiveTextEntryModifier())
     }

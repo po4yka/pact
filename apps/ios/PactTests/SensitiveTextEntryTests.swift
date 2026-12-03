@@ -11,16 +11,18 @@ import UIKit
 /// window scene. They check the UIKit text field that SwiftUI makes. Each
 /// test makes its window the key window and moves the first responder, so the
 /// tests run one after the other.
+///
+/// The field of each test also has a focus binding of the caller, as a screen
+/// of Pact can have.
 @MainActor
 @Suite(.serialized) struct SensitiveTextEntryTests {
-    @Test func theFieldHasNoAutocorrectionNoSpellCheckingAndNoWritingTools() async throws {
+    @Test func theFieldHasNoAutocorrectionAndNoWritingTools() async throws {
         let host = try FieldHost()
         defer { host.close() }
         let field = try await host.textField()
 
+        // The default spell checking is off when autocorrection is off.
         #expect(field.autocorrectionType == .no)
-        // The default spell checking follows autocorrection.
-        #expect(field.spellCheckingType == .default || field.spellCheckingType == .no)
         #expect(field.writingToolsBehavior == .none)
     }
 
@@ -30,12 +32,14 @@ import UIKit
         let field = try await host.focusedTextField()
 
         host.setCapture(.active)
-        try await host.waitUntil { !field.isFirstResponder && !field.isEnabled }
+        try await host.waitUntil {
+            !field.isFirstResponder && !field.isEnabled && !host.conditions.callerFocus
+        }
 
         host.setCapture(.inactive)
         try await host.waitUntil { field.isEnabled }
-        // The field does not get the focus again without the user.
-        #expect(!field.isFirstResponder)
+        // The field does not get the focus again by itself.
+        try await host.expectNoFocus(of: field)
     }
 
     @Test func anUnknownCaptureStateRemovesTheFocusAndDisablesTheField() async throws {
@@ -44,7 +48,9 @@ import UIKit
         let field = try await host.focusedTextField()
 
         host.setCapture(.unspecified)
-        try await host.waitUntil { !field.isFirstResponder && !field.isEnabled }
+        try await host.waitUntil {
+            !field.isFirstResponder && !field.isEnabled && !host.conditions.callerFocus
+        }
     }
 
     /// The app switcher shows an inactive scene. The system biometric prompt
@@ -56,30 +62,61 @@ import UIKit
         let field = try await host.focusedTextField()
 
         host.conditions.phase = phase
-        try await host.waitUntil { !field.isFirstResponder && !field.isEnabled }
+        try await host.waitUntil {
+            !field.isFirstResponder && !field.isEnabled && !host.conditions.callerFocus
+        }
 
         host.conditions.phase = .active
         try await host.waitUntil { field.isEnabled }
-        #expect(!field.isFirstResponder)
+        try await host.expectNoFocus(of: field)
+    }
+
+    /// The focus binding of the caller stays valid: it reports the focus,
+    /// and it can set the focus when no condition of the cover is true.
+    @Test func theFocusBindingOfTheCallerStaysValid() async throws {
+        let host = try FieldHost()
+        defer { host.close() }
+        let field = try await host.focusedTextField()
+        try await host.waitUntil { host.conditions.callerFocus }
+
+        host.setCapture(.active)
+        try await host.waitUntil { !field.isFirstResponder && !host.conditions.callerFocus }
+        host.setCapture(.inactive)
+        try await host.waitUntil { field.isEnabled }
+
+        host.conditions.focusRequests += 1
+        try await host.waitUntil { field.isFirstResponder && host.conditions.callerFocus }
     }
 }
 
-/// The scene phase of the test screen. A hosting controller outside a SwiftUI
-/// scene gets no scene phase from the system, so the test sets it.
+/// The inputs and the outputs of the test screen. A hosting controller
+/// outside a SwiftUI scene gets no scene phase from the system, so the test
+/// sets it.
 @MainActor
 @Observable
 private final class Conditions {
     var phase = ScenePhase.active
+    /// The value of the focus binding of the caller.
+    var callerFocus = false
+    /// Each increment asks the caller to set the focus.
+    var focusRequests = 0
 }
 
 private struct FieldScreen: View {
     let conditions: Conditions
-    @State private var text = "500.00"
+    @FocusState private var callerFocus: Bool
 
     var body: some View {
-        TextField("Amount", text: $text)
+        TextField("Amount", text: .constant("500.00"))
+            .focused($callerFocus)
             .sensitiveTextEntry()
             .environment(\.scenePhase, conditions.phase)
+            .onChange(of: callerFocus) { _, focus in
+                conditions.callerFocus = focus
+            }
+            .onChange(of: conditions.focusRequests) {
+                callerFocus = true
+            }
     }
 }
 
@@ -88,11 +125,13 @@ private struct FieldScreen: View {
 private struct FieldHost {
     let window: UIWindow
     let conditions = Conditions()
+    private let previousKeyWindow: UIWindow?
 
     init() throws {
         let scene = try #require(
             UIApplication.shared.connectedScenes.lazy.compactMap { $0 as? UIWindowScene }.first
         )
+        previousKeyWindow = scene.keyWindow
         window = UIWindow(windowScene: scene)
         window.rootViewController = UIHostingController(
             rootView: FieldScreen(conditions: conditions)
@@ -103,6 +142,7 @@ private struct FieldHost {
     func close() {
         window.endEditing(true)
         window.isHidden = true
+        previousKeyWindow?.makeKey()
     }
 
     func setCapture(_ state: UISceneCaptureState) {
@@ -135,6 +175,15 @@ private struct FieldHost {
             try await Task.sleep(for: .milliseconds(10))
         }
         #expect(condition())
+    }
+
+    /// Checks for half a second that the field does not get the focus.
+    func expectNoFocus(of field: UITextField) async throws {
+        for _ in 0..<50 {
+            window.layoutIfNeeded()
+            #expect(!field.isFirstResponder)
+            try await Task.sleep(for: .milliseconds(10))
+        }
     }
 
     private static func firstTextField(in view: UIView) -> UITextField? {

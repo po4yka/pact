@@ -282,7 +282,7 @@ The application target enables Enhanced Security (`ENABLE_ENHANCED_SECURITY = YE
 - Text uses the system text styles, so Dynamic Type works on each screen. Each control has a VoiceOver label ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)).
 - A destructive or irreversible action uses `confirmationDialog(_:item:…)` or an alert with a "Cancel" button, as the HIG specifies. The decisions of the review screen are the exception ([DESIGN.md §5.2](DESIGN.md#52-review)). The confirmation step of an approval is a sheet with the privacy cover on its root, because it shows the terms and the privacy cover does not hide a system dialog. A decline has only the system authorization prompt.
 - UIKit is used only where SwiftUI has no API: the camera preview layer and the `sceneCaptureState` trait ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)).
-- The privacy cover of [ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background) is an opaque SwiftUI view on the root of each scene and of each sheet or full-screen cover with sensitive data. It does not hide an alert, a confirmation dialog, a popover, a menu, or the keyboard. Pact uses no cover window of UIKit. Each text field uses the `sensitiveTextEntry()` modifier of `PactDesign`: under the conditions of the cover, the field removes its focus and the system dismisses the keyboard.
+- The privacy cover of [ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background) is an opaque SwiftUI view on the root of each scene and of each sheet or full-screen cover with sensitive data. It does not hide an alert, a confirmation dialog, a popover, a menu, or the keyboard. Pact uses no cover window of UIKit. Each text field uses the `sensitiveTextEntry()` modifier of `PactDesign`: under the conditions of the cover, the field removes its focus and the system dismisses the keyboard. Pact uses no `searchable` field and no text field in an alert.
 
 ### 4.5. Navigation
 
@@ -310,7 +310,7 @@ Pact uses no DI library. The composition root in the application target creates 
 | Bluetooth LE | Core Bluetooth |
 | Files and sharing | `UniformTypeIdentifiers`, `fileImporter`, `ShareLink` |
 | File protection | `FileProtectionType`. The entitlement `com.apple.developer.default-data-protection` sets the default class to Complete ([ARCHITECTURE.md §13.4](ARCHITECTURE.md#134-data-protection)) |
-| Screen capture state | `UITraitCollection.sceneCaptureState`, read by a UIKit view of the privacy cover in `PactDesign` ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)) |
+| Screen capture state | `UITraitCollection.sceneCaptureState`, read by a UIKit view of the privacy cover and of the sensitive text field in `PactDesign` ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)) |
 | Attestation | DeviceCheck `DCAppAttestService` ([ARCHITECTURE.md §13.7](ARCHITECTURE.md#137-app-attest)) |
 | Logging | `os.Logger` with private interpolation; release builds log no request data |
 
@@ -378,7 +378,8 @@ Pact uses no DI library. The composition root in the application target creates 
 | UniFFI Swift 6 | Remove the wrapper workarounds when issue 2448 is closed |
 | Privacy manifest of the Rust library | The required-reason APIs that the Rust library calls |
 | Material 3 Expressive theme | Use `MaterialExpressiveTheme` when it is stable |
-| Third-party keyboards on iOS | Whether the application rejects all third-party keyboards with `application(_:shouldAllowExtensionPointIdentifier:)`. A rejection keeps the keys from a third-party keyboard. It also removes a keyboard that a user needs for a language or for accessibility ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)) |
+| Third-party keyboards on iOS | Whether the application rejects all third-party keyboards with `application(_:shouldAllowExtensionPointIdentifier:)`. A rejection stops a third-party keyboard from getting the keys that the user types. It also removes a keyboard that a user needs for a language or for accessibility ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)) |
+| Edit menu and inline predictions on iOS | Whether a sensitive text field removes items of the system edit menu, for example Share and Translate, and turns off inline predictions. SwiftUI has no modifier for this, so it needs a UIKit text field and a change of the UIKit rule of [§4.4](#44-ui-and-design) ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)) |
 
 ## 7. Sources
 
