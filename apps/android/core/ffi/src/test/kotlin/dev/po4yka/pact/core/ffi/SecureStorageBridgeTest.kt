@@ -6,6 +6,7 @@ import dev.po4yka.pact.core.ffi.generated.AccessPolicy as GeneratedAccessPolicy
 import dev.po4yka.pact.core.ffi.generated.PactException
 import dev.po4yka.pact.core.ffi.generated.ProtectionLevel as GeneratedProtectionLevel
 import dev.po4yka.pact.core.ffi.generated.SecretItem as GeneratedSecretItem
+import java.util.concurrent.CancellationException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -74,6 +75,33 @@ class SecureStorageBridgeTest {
     }
 
     @Test
+    fun anUnexpectedExceptionExposesNoNativeDetailsAndClearsTheInput() {
+        val storage =
+            object : SecureStorage by MemoryStorage() {
+                override fun protect(
+                    item: SecretItem,
+                    policy: AccessPolicy,
+                    secret: ByteArray,
+                ): ProtectionLevel {
+                    error("private provider detail")
+                }
+            }
+        val secret = byteArrayOf(1, 2, 3)
+        val failure =
+            assertThrows(PactException.InternalFailure::class.java) {
+                SecureStorageBridge(storage)
+                    .protectItem(
+                        GeneratedSecretItem.VAULT_DEK_A,
+                        GeneratedAccessPolicy.USER_PRESENCE,
+                        secret,
+                    )
+            }
+        assertNull(failure.cause)
+        assertEquals(PactException.InternalFailure().message, failure.message)
+        assertArrayEquals(ByteArray(3), secret)
+    }
+
+    @Test
     fun theBridgeMovesTheValuesOfEachCall() {
         val storage = MemoryStorage()
         val bridge = SecureStorageBridge(storage)
@@ -124,5 +152,12 @@ class SecureStorageBridgeTest {
         for (level in ProtectionLevel.entries) assertEquals(level, level.toGenerated().toModel())
         for (policy in AccessPolicy.entries) assertEquals(policy, policy.toGenerated().toModel())
         assertEquals(SecretItem.entries, GeneratedSecretItem.entries.map { it.toModel() })
+    }
+
+    @Test
+    fun nativeCancellationKeepsItsCategory() {
+        assertThrows(PactException.Cancelled::class.java) {
+            bridged<Unit> { throw CancellationException() }
+        }
     }
 }

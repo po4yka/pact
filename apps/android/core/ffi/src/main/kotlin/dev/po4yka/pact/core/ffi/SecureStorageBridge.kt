@@ -7,13 +7,13 @@ import dev.po4yka.pact.core.ffi.generated.PactException
 import dev.po4yka.pact.core.ffi.generated.ProtectionLevel as GeneratedProtectionLevel
 import dev.po4yka.pact.core.ffi.generated.SecretItem as GeneratedSecretItem
 import dev.po4yka.pact.core.ffi.generated.SecureStorageProvider
+import java.util.concurrent.CancellationException
 
 /**
  * The generated provider interface over a hand-written [SecureStorage].
  *
  * The Rust core calls it. It maps each [PactCoreException] to the generated [PactException], so the
- * core gets the typed category. A different exception reaches UniFFI, which reports it to the core
- * as an internal failure.
+ * core gets the typed category. Unexpected exceptions carry no native details across UniFFI.
  */
 internal class SecureStorageBridge(private val storage: SecureStorage) : SecureStorageProvider {
     override fun containsItem(item: GeneratedSecretItem): Boolean = bridged {
@@ -57,6 +57,10 @@ internal inline fun <T> bridged(call: () -> T): T =
         call()
     } catch (exception: PactCoreException) {
         throw exception.category.toGenerated()
+    } catch (_: CancellationException) {
+        throw PactException.Cancelled()
+    } catch (_: Exception) {
+        throw PactException.InternalFailure()
     }
 
 internal fun PactErrorCategory.toGenerated(): PactException =

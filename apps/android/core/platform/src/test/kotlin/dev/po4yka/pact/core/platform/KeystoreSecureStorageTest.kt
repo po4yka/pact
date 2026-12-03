@@ -10,7 +10,10 @@ import dev.po4yka.pact.core.ffi.PactErrorCategory
 import dev.po4yka.pact.core.ffi.ProtectionLevel
 import dev.po4yka.pact.core.ffi.SecretItem
 import java.io.File
+import java.io.IOException
 import java.nio.file.Files
+import java.security.ProviderException
+import java.util.concurrent.CancellationException
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
@@ -309,5 +312,141 @@ class KeystoreSecureStorageTest {
         assertEquals(PactErrorCategory.UNSUPPORTED_CAPABILITY, failure)
         assertTrue(keys.keys.isEmpty())
         assertNull(storage.open(SecretItem.VAULT_DEK_A, policy))
+    }
+
+    @Test
+    fun failureAfterRenameRollsBackBeforeKeyDeletionAndAllowsRetry() {
+        val item = SecretItem.VAULT_DEK_A
+        val other = SecretItem.RECIPIENT_SEED_A
+        storage.protect(other, policy, secret)
+        val target = File(directory, "vault-dek.bin")
+        var rolledBack = false
+        val files =
+            SecretFileStore(directory) { dir ->
+                if (dir == directory) {
+                    assertEquals(2, keys.keys.size)
+                    if (target.exists()) throw IOException("sync after rename")
+                    rolledBack = true
+                }
+            }
+        val failing = KeystoreSecureStorage(files, keys, authorizer) { true }
+        assertEquals(
+            PactErrorCategory.STORAGE_FAILURE,
+            rejection { failing.protect(item, policy, secret) },
+        )
+        assertTrue(rolledBack)
+        assertFalse(storage.contains(item))
+        assertFalse(File(directory, "vault-dek.tmp").exists())
+        storage.protect(item, policy, secret)
+        assertArrayEquals(secret, storage.open(item, policy))
+        assertArrayEquals(secret, storage.open(other, policy))
+    }
+
+    @Test
+    fun uncertainFileRemovalPreservesTheKey() {
+        val item = SecretItem.VAULT_DEK_A
+        val files =
+            SecretFileStore(directory) { dir ->
+                if (dir == directory) throw IOException("sync")
+            }
+        val failing = KeystoreSecureStorage(files, keys, authorizer) { true }
+        assertEquals(
+            PactErrorCategory.STORAGE_FAILURE,
+            rejection { failing.protect(item, policy, secret) },
+        )
+        assertEquals(1, keys.keys.size)
+        assertEquals(PactErrorCategory.STORAGE_FAILURE, rejection { storage.contains(item) })
+        assertEquals(
+            PactErrorCategory.STORAGE_FAILURE,
+            rejection { storage.protect(item, policy, secret) },
+        )
+        assertEquals(PactErrorCategory.STORAGE_FAILURE, rejection { failing.delete(item) })
+        assertEquals(1, keys.keys.size)
+        storage.delete(item)
+        assertFalse(storage.contains(item))
+    }
+
+    @Test
+    fun invalidLengthAfterRenameRollsBackTheSlot() {
+        val item = SecretItem.VAULT_DEK_A
+        val target = File(directory, "vault-dek.bin")
+        val files =
+            SecretFileStore(directory) { dir ->
+                if (dir == directory && target.isFile) target.writeBytes(byteArrayOf())
+            }
+        val failing = KeystoreSecureStorage(files, keys, authorizer) { true }
+        assertEquals(
+            PactErrorCategory.STORAGE_FAILURE,
+            rejection { failing.protect(item, policy, secret) },
+        )
+        assertFalse(storage.contains(item))
+    }
+
+    @Test
+    fun aProviderFailureAfterKeyCreationRemovesTheNewKey() {
+        val broken =
+            object : WrappingKeys by keys {
+                override fun create(alias: String): SecretKey {
+                    keys.create(alias)
+                    throw ProviderException("provider detail")
+                }
+            }
+        val failing =
+            KeystoreSecureStorage(SecretFileStore(directory) {}, broken, authorizer) { true }
+        val item = SecretItem.VAULT_DEK_A
+        assertEquals(
+            PactErrorCategory.STORAGE_FAILURE,
+            rejection { failing.protect(item, policy, secret) },
+        )
+        assertFalse(storage.contains(item))
+        assertEquals(0, authorizer.calls)
+    }
+
+    @Test
+    fun authenticationFailureDuringOpenIsLockedAndPreservesTheSlot() {
+        val locked = CipherAuthorizer {
+            throw ProviderException(
+                java.security.InvalidKeyException(
+                    android.security.keystore.UserNotAuthenticatedException(),
+                ),
+            )
+        }
+        val failing = KeystoreSecureStorage(SecretFileStore(directory) {}, keys, locked) { true }
+        val item = SecretItem.VAULT_DEK_A
+        storage.protect(item, policy, secret)
+        assertEquals(PactErrorCategory.LOCKED, rejection { failing.open(item, policy) })
+        assertArrayEquals(secret, storage.open(item, policy))
+    }
+
+    @Test
+    fun cancelledAuthorizationLeavesNoSlot() {
+        val cancelled = CipherAuthorizer { throw CancellationException() }
+        val failing = KeystoreSecureStorage(SecretFileStore(directory) {}, keys, cancelled) { true }
+        val item = SecretItem.VAULT_DEK_A
+        assertEquals(
+            PactErrorCategory.CANCELLED,
+            rejection { failing.protect(item, policy, secret) },
+        )
+        assertFalse(storage.contains(item))
+    }
+
+    @Test
+    fun failedInventoryCannotOverwriteAKeyOrClaimAbsence() {
+        val item = SecretItem.VAULT_DEK_A
+        val broken =
+            object : WrappingKeys by keys {
+                override fun contains(alias: String): Boolean = throw ProviderException()
+
+                override fun delete(alias: String): Unit = throw ProviderException()
+            }
+        val failing =
+            KeystoreSecureStorage(SecretFileStore(directory) {}, broken, authorizer) { true }
+        assertEquals(PactErrorCategory.STORAGE_FAILURE, rejection { failing.contains(item) })
+        assertEquals(
+            PactErrorCategory.STORAGE_FAILURE,
+            rejection { failing.protect(item, policy, secret) },
+        )
+        assertEquals(PactErrorCategory.STORAGE_FAILURE, rejection { failing.delete(item) })
+        assertEquals(0, authorizer.calls)
     }
 }

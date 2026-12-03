@@ -78,8 +78,12 @@ internal class SecretFileStore(
 
     fun delete(item: SecretItem) {
         val file = file(item)
-        if (!exists(item)) return
-        if (!file.delete() || file.exists()) throw storageFailure()
+        if (exists(item)) {
+            if (!file.delete() || exists(item)) throw storageFailure()
+        } else if (Files.notExists(directory.toPath(), LinkOption.NOFOLLOW_LINKS)) {
+            return
+        }
+        // A previous unlink may have succeeded while its directory sync failed.
         io { syncDirectory(directory) }
     }
 

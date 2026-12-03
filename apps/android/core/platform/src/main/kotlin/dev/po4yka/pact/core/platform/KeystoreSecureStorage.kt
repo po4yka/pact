@@ -15,6 +15,8 @@ import dev.po4yka.pact.core.ffi.SecretItem
 import dev.po4yka.pact.core.ffi.SecureStorage
 import java.io.File
 import java.security.GeneralSecurityException
+import java.security.ProviderException
+import java.util.concurrent.CancellationException
 import java.util.concurrent.locks.ReentrantLock
 import javax.crypto.AEADBadTagException
 import javax.crypto.Cipher
@@ -61,7 +63,7 @@ internal constructor(
     public fun retire(): Unit = authorizer.retire()
 
     override fun contains(item: SecretItem): Boolean =
-        lockOf(item).withLock {
+        withItem(item) {
             val wrapped = files.exists(item)
             val aliasPresent = keys.contains(alias(item))
             if (wrapped != aliasPresent) throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
@@ -73,36 +75,38 @@ internal constructor(
         policy: AccessPolicy,
         secret: ByteArray,
     ): ProtectionLevel =
-        lockOf(item).withLock {
+        withItem(item) {
             requireSupported(policy)
             if (!deviceIsSecure()) {
                 throw PactCoreException(PactErrorCategory.UNSUPPORTED_CAPABILITY)
             }
-            if (files.exists(item)) throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
             val alias = alias(item)
-            // A key without a file is a leftover of a failed protect. No item exists, so it goes.
-            keys.delete(alias)
+            if (files.exists(item) || keys.contains(alias)) {
+                throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
+            }
             var stored = false
             try {
                 val key = keys.create(alias)
                 val level = keys.protectionOf(key).requireUserPresence()
-                val cipher = crypto { newCipher().apply { init(Cipher.ENCRYPT_MODE, key) } }
+                val cipher = newCipher().apply { init(Cipher.ENCRYPT_MODE, key) }
                 val authorized = authorizer.authorize(cipher)
-                val ciphertext = crypto {
-                    authorized.updateAAD(WrappedSecret.associatedData(item, policy))
-                    authorized.doFinal(secret)
-                }
+                authorized.updateAAD(WrappedSecret.associatedData(item, policy))
+                val ciphertext = authorized.doFinal(secret)
                 files.write(item, WrappedSecret(policy, authorized.iv, ciphertext).encode())
                 stored = true
                 level
             } finally {
-                // No new item exists after a failure, so its key goes too.
-                if (!stored) keys.delete(alias)
+                // A failed write can already have published the file. Keep its key
+                // if we cannot confirm durable removal of the new ciphertext.
+                if (!stored) {
+                    if (files.exists(item)) files.delete(item)
+                    keys.delete(alias)
+                }
             }
         }
 
     override fun open(item: SecretItem, policy: AccessPolicy): ByteArray? =
-        lockOf(item).withLock { openLocked(item, policy) }
+        withItem(item) { openLocked(item, policy) }
 
     private fun openLocked(item: SecretItem, policy: AccessPolicy): ByteArray? {
         requireSupported(policy)
@@ -112,7 +116,7 @@ internal constructor(
         val key =
             keys.get(alias(item)) ?: throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
         keys.protectionOf(key).requireUserPresence()
-        val cipher = crypto {
+        val cipher =
             newCipher().apply {
                 init(
                     Cipher.DECRYPT_MODE,
@@ -120,16 +124,13 @@ internal constructor(
                     GCMParameterSpec(WrappedSecret.GCM_TAG_BITS, wrapped.iv),
                 )
             }
-        }
         val authorized = authorizer.authorize(cipher)
-        return crypto {
-            authorized.updateAAD(WrappedSecret.associatedData(item, policy))
-            authorized.doFinal(wrapped.ciphertext)
-        }
+        authorized.updateAAD(WrappedSecret.associatedData(item, policy))
+        return authorized.doFinal(wrapped.ciphertext)
     }
 
     override fun delete(item: SecretItem): Unit =
-        lockOf(item).withLock {
+        withItem(item) {
             files.delete(item)
             keys.delete(alias(item))
         }
@@ -138,25 +139,9 @@ internal constructor(
         const val DIRECTORY = "secure-storage"
         const val TRANSFORMATION = "AES/GCM/NoPadding"
 
-        /**
-         * The category of a Keystore failure. While the device is locked, a key with
-         * `setUnlockedDeviceRequired(true)` fails with an `InvalidKeyException` whose cause is a
-         * `KeyStoreException` that requires user authentication (seen on the API 37 emulator).
-         */
-        fun categoryOf(exception: GeneralSecurityException): PactErrorCategory {
-            val cause = exception.cause
-            return if (cause is KeyStoreException && cause.requiresUserAuthentication()) {
-                PactErrorCategory.LOCKED
-            } else {
-                PactErrorCategory.STORAGE_FAILURE
-            }
-        }
-
         /** One lock for each item, shared by each instance in the process. */
         val itemLocks: Map<SecretItem, ReentrantLock> =
             SecretItem.entries.associateWith { ReentrantLock() }
-
-        fun lockOf(item: SecretItem): ReentrantLock = itemLocks.getValue(item)
 
         fun alias(item: SecretItem): String = "dev.po4yka.pact.secure-storage.${item.fileName()}"
 
@@ -171,13 +156,13 @@ internal constructor(
         }
 
         /**
-         * Maps the exceptions of a cipher operation. A locked device is [PactErrorCategory.LOCKED].
-         * An invalidated key (for example after the removal of the lock screen) and a wrong tag are
-         * a storage failure: the secret is lost, and the core sees it.
+         * Maps failures of the entire slot operation, including cleanup. A locked device is
+         * [PactErrorCategory.LOCKED]. An invalidated key (for example after the removal of the lock
+         * screen) and a wrong tag are a storage failure: the secret is lost, and the core sees it.
          */
-        inline fun <T> crypto(call: () -> T): T =
+        inline fun <T> withItem(item: SecretItem, call: () -> T): T =
             try {
-                call()
+                itemLocks.getValue(item).withLock(call)
             } catch (_: KeyPermanentlyInvalidatedException) {
                 throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
             } catch (_: UserNotAuthenticatedException) {
@@ -186,9 +171,30 @@ internal constructor(
             } catch (_: AEADBadTagException) {
                 throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
             } catch (exception: GeneralSecurityException) {
-                throw PactCoreException(categoryOf(exception))
+                throw providerFailure(exception)
+            } catch (exception: ProviderException) {
+                throw providerFailure(exception)
+            } catch (_: CancellationException) {
+                throw PactCoreException(PactErrorCategory.CANCELLED)
             } catch (_: IllegalStateException) {
                 throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
             }
     }
 }
+
+/** Android can wrap a locked-device error in a checked or unchecked provider exception. */
+internal fun providerFailure(exception: Exception): PactCoreException {
+    // Bound the walk even if a provider supplies a cyclic cause chain.
+    val locked =
+        generateSequence<Throwable>(exception) { it.cause }
+            .take(MAX_PROVIDER_CAUSES)
+            .any {
+                it is UserNotAuthenticatedException ||
+                    (it is KeyStoreException && it.requiresUserAuthentication())
+            }
+    return PactCoreException(
+        if (locked) PactErrorCategory.LOCKED else PactErrorCategory.STORAGE_FAILURE,
+    )
+}
+
+private const val MAX_PROVIDER_CAUSES = 8

@@ -9,16 +9,14 @@ import android.security.keystore.StrongBoxUnavailableException
 import dev.po4yka.pact.core.ffi.PactCoreException
 import dev.po4yka.pact.core.ffi.PactErrorCategory
 import dev.po4yka.pact.core.ffi.ProtectionLevel
-import java.security.GeneralSecurityException
 import java.security.KeyStore
-import java.security.ProviderException
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.SecretKeyFactory
 
 /** The Keystore keys that wrap the secrets: one AES-256-GCM key for each item. */
 internal interface WrappingKeys {
-    /** Checks the alias without loading its key. */
+    /** Checks for a wrapping key handle without using the key or opening the secret. */
     fun contains(alias: String): Boolean
 
     /** Creates a wrapping key. The caller checks its protection before use. */
@@ -48,7 +46,8 @@ internal interface WrappingKeys {
  *   the adapter rejects it before use.
  */
 internal class AndroidKeyStoreWrappingKeys : WrappingKeys {
-    override fun contains(alias: String): Boolean = keystore { it.containsAlias(alias) }
+    // containsAlias can hide a provider error as a missing entry.
+    override fun contains(alias: String): Boolean = keystore { it.getKey(alias, null) != null }
 
     override fun create(alias: String): SecretKey =
         try {
@@ -62,7 +61,7 @@ internal class AndroidKeyStoreWrappingKeys : WrappingKeys {
     }
 
     override fun delete(alias: String) {
-        keystore { store -> if (store.containsAlias(alias)) store.deleteEntry(alias) }
+        keystore { it.deleteEntry(alias) }
     }
 
     private fun generate(alias: String, strongBox: Boolean): SecretKey {
@@ -84,30 +83,15 @@ internal class AndroidKeyStoreWrappingKeys : WrappingKeys {
                 .setUnlockedDeviceRequired(true)
                 .setIsStrongBoxBacked(strongBox)
                 .build()
-        return try {
-            KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, ANDROID_KEY_STORE)
-                .apply { init(spec) }
-                .generateKey()
-        } catch (_: GeneralSecurityException) {
-            throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
-        } catch (exception: ProviderException) {
-            // The Keystore reports a failed generation with this runtime exception. A missing
-            // StrongBox passes to the caller, which then uses the TEE.
-            throw exception as? StrongBoxUnavailableException
-                ?: PactCoreException(PactErrorCategory.STORAGE_FAILURE)
-        }
+        return KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, ANDROID_KEY_STORE)
+            .apply { init(spec) }
+            .generateKey()
     }
 
     override fun protectionOf(key: SecretKey): WrappingKeyProtection {
         val info =
-            try {
-                SecretKeyFactory.getInstance(key.algorithm, ANDROID_KEY_STORE)
-                    .getKeySpec(key, KeyInfo::class.java) as KeyInfo
-            } catch (_: GeneralSecurityException) {
-                throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
-            } catch (_: ProviderException) {
-                throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
-            }
+            SecretKeyFactory.getInstance(key.algorithm, ANDROID_KEY_STORE)
+                .getKeySpec(key, KeyInfo::class.java) as KeyInfo
         return WrappingKeyProtection(
             securityLevel = info.securityLevel,
             authenticationRequired = info.isUserAuthenticationRequired,
@@ -121,8 +105,6 @@ internal class AndroidKeyStoreWrappingKeys : WrappingKeys {
     private inline fun <T> keystore(call: (KeyStore) -> T): T =
         try {
             call(KeyStore.getInstance(ANDROID_KEY_STORE).apply { load(null) })
-        } catch (_: GeneralSecurityException) {
-            throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
         } catch (_: java.io.IOException) {
             throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
         }

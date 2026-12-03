@@ -122,10 +122,15 @@ jobs:
           rustup toolchain install
           cargo install --locked cargo-ndk --version 4.1.2
 
+      # Refresh plugin metadata before the other steps reuse the Gradle cache.
+      - name: Tests of the build logic
+        run: ./gradlew -p build-logic --refresh-dependencies --warning-mode=fail test
+
       # The unit tests and the Roborazzi screenshot tests run on the JVM with
       # Robolectric. Each test step runs also when an earlier test step
       # failed, so one run reports each result.
       - name: Unit tests
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: ./gradlew --warning-mode=fail testDebugUnitTest
 
       - name: Screenshot tests
@@ -137,10 +142,6 @@ jobs:
       - name: Release build
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: ./gradlew --warning-mode=fail assembleRelease
-
-      - name: Tests of the build logic
-        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
-        run: ./gradlew -p build-logic --warning-mode=fail test
 
   android-detekt:
     name: android-detekt
