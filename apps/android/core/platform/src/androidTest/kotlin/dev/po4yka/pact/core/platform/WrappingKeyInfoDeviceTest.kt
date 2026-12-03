@@ -44,23 +44,37 @@ class WrappingKeyInfoDeviceTest {
         keys.delete(ALIAS)
     }
 
+    private fun createdKeyInfo(): KeyInfo {
+        val key = keys.create(ALIAS)
+        return SecretKeyFactory.getInstance(key.algorithm, "AndroidKeyStore")
+            .getKeySpec(key, KeyInfo::class.java) as KeyInfo
+    }
+
     @Test
     fun theWrappingKeyHasThePromisedRestrictions() {
-        val key = keys.create(ALIAS)
-        val info =
-            SecretKeyFactory.getInstance(key.algorithm, "AndroidKeyStore")
-                .getKeySpec(key, KeyInfo::class.java) as KeyInfo
+        val info = createdKeyInfo()
 
         // A new biometric enrollment must not destroy the key and with it the vault.
         assertFalse(info.isInvalidatedByBiometricEnrollment)
         assertTrue(info.isUserAuthenticationRequired)
-        assertTrue(info.isUserAuthenticationRequirementEnforcedBySecureHardware)
         assertTrue(info.userAuthenticationValidityDurationSeconds in -1..0)
         assertEquals(
             KeyProperties.AUTH_BIOMETRIC_STRONG or KeyProperties.AUTH_DEVICE_CREDENTIAL,
             info.userAuthenticationType,
         )
         assertTrue(info.isUnlockedDeviceRequired)
+    }
+
+    @Test
+    fun secureHardwareEnforcesTheAuthentication() {
+        val info = createdKeyInfo()
+        // An emulator has only a software KeyMint, so it cannot show this.
+        assumeTrue(
+            "The key is not in the TEE or StrongBox",
+            info.securityLevel == KeyProperties.SECURITY_LEVEL_TRUSTED_ENVIRONMENT ||
+                info.securityLevel == KeyProperties.SECURITY_LEVEL_STRONGBOX,
+        )
+        assertTrue(info.isUserAuthenticationRequirementEnforcedBySecureHardware)
     }
 
     private companion object {
