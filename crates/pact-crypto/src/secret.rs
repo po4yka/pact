@@ -26,8 +26,7 @@ pub struct SecretBytes {
 }
 
 impl SecretBytes {
-    /// The maximum length of a secret in bytes (`docs/CRYPTOGRAPHY.md`
-    /// §5.3). The limit applies before the core uses the bytes.
+    /// General buffer limit. Platform storage requires exactly 32 bytes.
     pub const MAX_LEN: usize = 1024;
 
     /// Takes ownership of `bytes` without a copy.
