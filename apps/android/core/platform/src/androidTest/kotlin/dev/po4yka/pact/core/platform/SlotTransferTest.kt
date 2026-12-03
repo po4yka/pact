@@ -8,7 +8,8 @@ import dev.po4yka.pact.core.ffi.ProtectionLevel
 import dev.po4yka.pact.core.ffi.SecretItem
 import dev.po4yka.pact.core.ffi.SecureStorage
 import dev.po4yka.pact.core.ffi.rustPactCore
-import kotlinx.coroutines.Dispatchers
+import java.util.concurrent.Executors
+import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
@@ -21,9 +22,12 @@ class SlotTransferTest {
     @Test
     fun theNativeRoundTripClearsBothJvmBuffers() {
         val storage = Probe()
-        val level = runBlocking {
-            rustPactCore(Dispatchers.IO).probeSecureStorage(storage, AccessPolicy.USER_PRESENCE)
-        }
+        val level =
+            Executors.newSingleThreadExecutor().asCoroutineDispatcher().use { dispatcher ->
+                runBlocking {
+                    rustPactCore(dispatcher).probeSecureStorage(storage, AccessPolicy.USER_PRESENCE)
+                }
+            }
         assertEquals(ProtectionLevel.TRUSTED_ENVIRONMENT, level)
         assertArrayEquals(ByteArray(SecureStorage.ITEM_BYTES), storage.input)
         assertArrayEquals(ByteArray(SecureStorage.ITEM_BYTES), storage.output)
