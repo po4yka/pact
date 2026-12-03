@@ -4,23 +4,19 @@ package dev.po4yka.pact.core.designsystem
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
-import androidx.compose.ui.platform.LocalContext
 
 /**
- * The theme of Pact (docs/PLATFORM-STACK.md §3.4).
+ * The theme of Pact (docs/PLATFORM-STACK.md §3.4, docs/DESIGN.md §9.3).
  *
- * Dynamic color sets the base color scheme. The status colors are fixed.
+ * A fixed neutral color scheme sets the base colors. Pact does not use dynamic color, so the
+ * wallpaper does not change the scheme. The status colors are fixed too.
  */
 @Composable
 public fun PactTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    val context = LocalContext.current
-    val colorScheme =
-        if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+    val colorScheme = if (darkTheme) PactDarkColorScheme else PactLightColorScheme
     val statusColors = if (darkTheme) DarkStatusColors else LightStatusColors
     CompositionLocalProvider(LocalStatusColors provides statusColors) {
         MaterialTheme(colorScheme = colorScheme, content = content)

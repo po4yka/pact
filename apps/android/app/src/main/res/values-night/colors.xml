@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <!-- The fixed neutral window colors. They are equal to the background (Neutral6) and the
+         primary (Neutral80) of the dark scheme in PactColorScheme.kt. -->
+    <color name="window_background">#FF131313</color>
+    <color name="window_accent">#FFC6C6C6</color>
+</resources>

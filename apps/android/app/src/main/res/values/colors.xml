@@ -2,4 +2,9 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources>
     <color name="launcher_background">#FF12372A</color>
+    <!-- The fixed neutral window colors. They are equal to the background (Neutral98) and the
+         primary (Neutral40) of the light scheme in PactColorScheme.kt. values-night has the dark
+         values. -->
+    <color name="window_background">#FFF9F9F9</color>
+    <color name="window_accent">#FF5E5E5E</color>
 </resources>
