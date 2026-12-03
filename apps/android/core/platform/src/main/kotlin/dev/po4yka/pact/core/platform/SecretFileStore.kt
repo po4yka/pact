@@ -11,6 +11,10 @@ import dev.po4yka.pact.core.ffi.SecretItem
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
+import java.nio.file.Files
+import java.nio.file.LinkOption
+import java.nio.file.NoSuchFileException
+import java.nio.file.attribute.BasicFileAttributes
 
 /**
  * The files of the wrapped secrets: one file for each item in [directory].
@@ -28,12 +32,25 @@ internal class SecretFileStore(
     private val directory: File,
     private val syncDirectory: (File) -> Unit = ::fsyncDirectory,
 ) {
-    fun exists(item: SecretItem): Boolean = file(item).exists()
+    fun exists(item: SecretItem): Boolean = io {
+        try {
+            val attributes =
+                Files.readAttributes(
+                    file(item).toPath(),
+                    BasicFileAttributes::class.java,
+                    LinkOption.NOFOLLOW_LINKS,
+                )
+            if (!attributes.isRegularFile) throw storageFailure()
+            true
+        } catch (_: NoSuchFileException) {
+            false
+        }
+    }
 
     /** Returns the content of the file of [item], or `null` if it does not exist. */
     fun read(item: SecretItem): ByteArray? {
         val file = file(item)
-        if (!file.exists()) return null
+        if (!exists(item)) return null
         if (file.length() > WrappedSecret.MAX_ENCODED_LENGTH) throw storageFailure()
         return io { file.readBytes() }
     }
@@ -41,6 +58,8 @@ internal class SecretFileStore(
     fun write(item: SecretItem, bytes: ByteArray) {
         io {
             ioCheck(directory.isDirectory || directory.mkdirs())
+            // Persist the directory entry before reporting its first wrapped key as durable.
+            syncDirectory(directory.parentFile ?: throw storageFailure())
             val target = file(item)
             val temporary = File(directory, "${item.fileName()}.tmp")
             try {
@@ -59,7 +78,7 @@ internal class SecretFileStore(
 
     fun delete(item: SecretItem) {
         val file = file(item)
-        if (!file.exists()) return
+        if (!exists(item)) return
         if (!file.delete() || file.exists()) throw storageFailure()
         io { syncDirectory(directory) }
     }

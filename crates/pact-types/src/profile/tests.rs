@@ -24,8 +24,13 @@ fn each_profile_has_its_own_purpose() {
 }
 
 #[test]
-fn no_profile_is_reported_as_more_than_a_candidate() {
-    for profile in ProfileId::ALL {
-        assert_eq!(profile.status(), ProfileStatus::Candidate);
-    }
+fn only_the_vault_profile_has_a_local_implementation() {
+    assert_eq!(
+        ProfileId::ALL.map(ProfileId::status),
+        [
+            ProfileStatus::Candidate,
+            ProfileStatus::Candidate,
+            ProfileStatus::ImplementedCandidate
+        ]
+    );
 }

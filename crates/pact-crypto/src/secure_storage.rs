@@ -19,9 +19,15 @@ use crate::secret::SecretBytes;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum SecretItem {
     /// The vault DEK (`docs/CRYPTOGRAPHY.md` §4.1, §9).
-    VaultDek,
+    VaultDekA,
     /// The item of [`probe`]. It holds a fixed value that is not secret.
     StorageProbe,
+    /// The second vault DEK slot.
+    VaultDekB,
+    /// The first X-Wing recipient seed slot.
+    RecipientSeedA,
+    /// The second X-Wing recipient seed slot.
+    RecipientSeedB,
 }
 
 /// The access policy of an item (`docs/ARCHITECTURE.md` §13.3, §14.3).
@@ -90,8 +96,11 @@ impl ProtectionLevel {
     }
 }
 
+/// The DEK, X-Wing seed and public probe each have 32 bytes.
+const ITEM_BYTES: usize = 32;
+
 /// The fixed value of [`SecretItem::StorageProbe`]. It is not a secret.
-const PROBE_VALUE: [u8; 32] = *b"Pact/SecureStorageProbe/1\0\0\0\0\0\0\0";
+const PROBE_VALUE: [u8; ITEM_BYTES] = *b"Pact/SecureStorageProbe/1\0\0\0\0\0\0\0";
 
 /// Protects `secret` as `item` with `policy`, and checks the reported
 /// protection.
@@ -110,6 +119,9 @@ pub fn protect(
     secret: &SecretBytes,
 ) -> ProviderResult<ProtectionLevel> {
     require_supported(policy)?;
+    if secret.len() != ITEM_BYTES {
+        return Err(ErrorCategory::MalformedInput);
+    }
     let level = storage.protect(item, policy, secret)?;
     if level.is_accepted() {
         Ok(level)
@@ -133,7 +145,14 @@ pub fn open(
     policy: AccessPolicy,
 ) -> ProviderResult<Option<SecretBytes>> {
     require_supported(policy)?;
-    storage.open(item, policy)
+    let opened = storage.open(item, policy)?;
+    if opened
+        .as_ref()
+        .is_some_and(|secret| secret.len() != ITEM_BYTES)
+    {
+        return Err(ErrorCategory::StorageFailure);
+    }
+    Ok(opened)
 }
 
 fn require_supported(policy: AccessPolicy) -> ProviderResult<()> {

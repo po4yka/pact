@@ -70,7 +70,7 @@ internal val sampleCoreInfo =
                 CryptoProfile(
                     id = ProfileId("Pact-Vault-1"),
                     purpose = ProfilePurpose.LOCAL_STORAGE_ENCRYPTION,
-                    status = ProfileStatus.CANDIDATE,
+                    status = ProfileStatus.IMPLEMENTED_CANDIDATE,
                 ),
             ),
     )

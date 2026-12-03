@@ -54,12 +54,12 @@ class KeystoreSecureStorageDeviceTest {
         scenario.onActivity { activity = it }
         storage =
             KeystoreSecureStorage(context, { activity }, "Pact test", "Confirm the test operation")
-        SecretItem.entries.forEach(storage::delete)
+        storage.delete(SecretItem.STORAGE_PROBE)
     }
 
     @After
     fun tearDown() {
-        if (::storage.isInitialized) SecretItem.entries.forEach(storage::delete)
+        if (::storage.isInitialized) storage.delete(SecretItem.STORAGE_PROBE)
         if (::scenario.isInitialized) scenario.close()
     }
 
@@ -73,39 +73,39 @@ class KeystoreSecureStorageDeviceTest {
 
     @Test
     fun protectOpenAndDeleteWithThePrompt() {
-        val level = storage.protect(SecretItem.VAULT_DEK, policy, secret)
+        val level = storage.protect(SecretItem.STORAGE_PROBE, policy, secret)
         assertNotEquals(ProtectionLevel.KEYCHAIN, level)
-        assertArrayEquals(secret, storage.open(SecretItem.VAULT_DEK, policy))
-        storage.delete(SecretItem.VAULT_DEK)
-        assertNull(storage.open(SecretItem.VAULT_DEK, policy))
+        assertArrayEquals(secret, storage.open(SecretItem.STORAGE_PROBE, policy))
+        storage.delete(SecretItem.STORAGE_PROBE)
+        assertNull(storage.open(SecretItem.STORAGE_PROBE, policy))
     }
 
     @Test
     fun theFileIsInTheNoBackupDirectory() {
-        storage.protect(SecretItem.VAULT_DEK, policy, secret)
-        val file = File(context.noBackupFilesDir, "secure-storage/vault-dek.bin")
+        storage.protect(SecretItem.STORAGE_PROBE, policy, secret)
+        val file = File(context.noBackupFilesDir, "secure-storage/storage-probe.bin")
         assertEquals(true, file.isFile)
     }
 
     @Test
     fun aMissingItemAndAnUnsupportedPolicyNeedNoPrompt() {
-        assertNull(storage.open(SecretItem.VAULT_DEK, policy))
+        assertNull(storage.open(SecretItem.STORAGE_PROBE, policy))
         assertEquals(
             PactErrorCategory.UNSUPPORTED_CAPABILITY,
-            rejection { storage.open(SecretItem.VAULT_DEK, AccessPolicy.CURRENT_BIOMETRY) },
+            rejection { storage.open(SecretItem.STORAGE_PROBE, AccessPolicy.CURRENT_BIOMETRY) },
         )
     }
 
     @Test
     fun aStoredPolicyThatDiffersIsRejected() {
-        storage.protect(SecretItem.VAULT_DEK, policy, secret)
-        val file = File(context.noBackupFilesDir, "secure-storage/vault-dek.bin")
+        storage.protect(SecretItem.STORAGE_PROBE, policy, secret)
+        val file = File(context.noBackupFilesDir, "secure-storage/storage-probe.bin")
         val bytes = file.readBytes()
         bytes[1] = AccessPolicy.CURRENT_BIOMETRY.code()
         file.writeBytes(bytes)
         assertEquals(
             PactErrorCategory.STORAGE_FAILURE,
-            rejection { storage.open(SecretItem.VAULT_DEK, policy) },
+            rejection { storage.open(SecretItem.STORAGE_PROBE, policy) },
         )
     }
 

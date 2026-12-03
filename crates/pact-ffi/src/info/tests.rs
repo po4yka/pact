@@ -29,7 +29,7 @@ fn the_core_reports_the_three_profiles_of_the_specification() {
             ProfileDescriptor {
                 name: "Pact-Vault-1".to_owned(),
                 purpose: ProfilePurpose::LocalStorageEncryption,
-                status: ProfileStatus::Candidate,
+                status: ProfileStatus::ImplementedCandidate,
             },
         ]
     );

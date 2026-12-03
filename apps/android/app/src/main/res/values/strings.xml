@@ -2,4 +2,6 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources>
     <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">Authorize vault access</string>
+    <string name="vault_prompt_subtitle">Use your biometric or device credential for this key operation.</string>
 </resources>

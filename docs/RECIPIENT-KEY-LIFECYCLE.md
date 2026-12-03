@@ -26,6 +26,14 @@ The cutover is the device's first durable activation of the replacement for its 
 
 Rust orders cutover, closure and handoff with the transaction rules in [ARCHITECTURE §9.4](ARCHITECTURE.md#94-transactional-release-of-the-result). Persist the closure before another open or release. A locked or stopped device can perform physical cleanup on its next authorized run. Delete the wrapped seed, its platform reference where applicable, and live secret buffers. Record incomplete cleanup and retry after restart without reopening the key. The removal of local copies does not establish that an attacker erased a copy.
 
+## Seed storage and session access
+
+Store each 32-byte X-Wing private seed in a dedicated device-bound slot, separate from both DEK slots. Use the two seed slots for the current and retiring generations. The authenticated vault state binds each usable generation and slot to its recipient public key. The database, WAL, archive, outbox, and routing index MUST NOT contain the seed. An incoming capsule can wait in the ciphertext inbox while the vault is locked.
+
+Opening a seed requires a live unlocked vault session and user presence at the native open. On iOS use a nonsynchronizable Keychain item with `WhenPasscodeSetThisDeviceOnly` and `userPresence`. On Android use a separate verified hardware wrapping key for each slot with the restrictions of [ARCHITECTURE §14.3](ARCHITECTURE.md#143-authorization-of-each-operation). Recheck the session, generation, route and receive-only cutoff after a prompt and before use. Discard the result on cancellation, lock or a changed binding. Keep seed material only for its authorized operation and clear it on completion or lock.
+
+A planned rotation stages the successor in a free slot before durable activation. If both slots are occupied, durably close the earlier overlap and its routes before deleting or reusing its slot. A seed removal that fails leaves a closed generation and blocks slot reuse until cleanup succeeds. Cleanup MUST recheck the committed slot binding and serialize with reuse. Never delete a current or receive-only seed during DEK cleanup.
+
 ## Acceptance cases
 
 - Issue distinct references for two relationships to the same device key, for both directions, and for a rotated key. Parsing the clear headers reveals no shared recipient key identifier or generation. Check rejection on failed entropy, a collision, and an unknown reference.

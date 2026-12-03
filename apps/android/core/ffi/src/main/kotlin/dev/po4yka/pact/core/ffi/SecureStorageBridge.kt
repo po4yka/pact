@@ -16,6 +16,10 @@ import dev.po4yka.pact.core.ffi.generated.SecureStorageProvider
  * as an internal failure.
  */
 internal class SecureStorageBridge(private val storage: SecureStorage) : SecureStorageProvider {
+    override fun containsItem(item: GeneratedSecretItem): Boolean = bridged {
+        storage.contains(item.toModel())
+    }
+
     override fun protectItem(
         item: GeneratedSecretItem,
         policy: GeneratedAccessPolicy,
@@ -69,7 +73,10 @@ internal fun PactErrorCategory.toGenerated(): PactException =
 
 internal fun GeneratedSecretItem.toModel(): SecretItem =
     when (this) {
-        GeneratedSecretItem.VAULT_DEK -> SecretItem.VAULT_DEK
+        GeneratedSecretItem.VAULT_DEK_A -> SecretItem.VAULT_DEK_A
+        GeneratedSecretItem.VAULT_DEK_B -> SecretItem.VAULT_DEK_B
+        GeneratedSecretItem.RECIPIENT_SEED_A -> SecretItem.RECIPIENT_SEED_A
+        GeneratedSecretItem.RECIPIENT_SEED_B -> SecretItem.RECIPIENT_SEED_B
         GeneratedSecretItem.STORAGE_PROBE -> SecretItem.STORAGE_PROBE
     }
 

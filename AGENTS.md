@@ -2,7 +2,7 @@
 
 Pact verifies trusted contacts and confirms specific intents with signed, end-to-end encrypted requests and responses. The design is a Rust core with native iOS (SwiftUI) and Android (Compose) clients.
 
-**Status:** foundation stage. The repository contains the specification, the Rust workspace in `crates/`, and the skeletons of the two applications in `apps/`. One call, `core_info`, goes from each UI through UniFFI to the Rust core. No part of the protocol is implemented, no cryptographic library is selected, and the protocol is not frozen.
+**Status:** foundation stage. The native applications use the Rust vault for local encrypted storage. The local vault provider is selected. Signature and capsule processing and the protocol freeze remain open.
 
 ## The specification leads
 
@@ -233,7 +233,7 @@ Run the checks of each part that a change touches. `docs/STATIC-ANALYSIS.md` §7
 - The supply-chain tools are cargo-deny 0.22.2, cargo-vet 0.10.3, cargo-shear 1.14.1, and cargo-fuzz 0.13.2. Install each one with `cargo install --locked --version <version>`. Miri and cargo-fuzz use `nightly-2026-11-28` with the `miri` and `rust-src` components (`docs/STATIC-ANALYSIS.md` §3.6). A change of this pin changes `.github/workflows/rust.yml`, `.github/workflows/scheduled.yml`, `tools/fuzz.sh`, this file, and `docs/STATIC-ANALYSIS.md` §3.6 together. Ask the user before you install a tool.
 - `deny.toml` has the policy of `cargo deny`. An advisory exception names the advisory, the reason, and the end date, and needs the approval of the user. `supply-chain/` has the records of `cargo vet`: a new or updated crate needs an audit (`cargo vet certify`) or an approved exemption.
 - A Cargo feature whose name starts with `test-` is a test feature, and it MUST NOT be enabled in the dependency graph of `pact-ffi`.
-- `tools/fuzz.sh` exits 0 with a notice while `fuzz/` does not exist. The change that adds the first parser adds `fuzz/` and its targets.
+- `tools/fuzz.sh` runs the local vault CBOR target. A missing fuzz project or target fails the check.
 - `rust-toolchain.toml` pins the toolchain, and `Cargo.lock` pins each crate. The scripts in `tools/packaging/` and the Gradle task use their own target directories, so a `CARGO_TARGET_DIR` of the environment does not change their results.
 
 ### Android application

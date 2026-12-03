@@ -12,6 +12,7 @@ The native Android application: Kotlin, Jetpack Compose, and the Rust core throu
 | `:core:ffi` | The generated UniFFI bindings, the `.so` files of the Rust core, the dispatcher of the calls into Rust, and the mapping of the typed errors |
 | `:core:platform` | The native adapters: `KeystoreSecureStorage` (Keystore key, system biometric prompt, files in `noBackupFilesDir`) |
 | `:core:designsystem` | The theme, the fixed status colors, the Material Symbols that it uses, and the shared components of `docs/DESIGN.md` §4: status view, fact list, terms row, contact header |
+| `:feature:vault` | The local vault screen and its foreground session |
 | `:feature:about` | The screens that show the version of the Rust core and its cryptographic profiles |
 
 A feature module depends on `:core:*` modules only.
@@ -37,6 +38,6 @@ A feature module depends on `:core:*` modules only.
 ## Rules
 
 - A screen shows the immutable models of `:core:ffi`. It takes no protocol or trust decision (`AGENTS.md`, invariant 1).
-- `UniffiPactCore.kt` and `SecureStorageBridge.kt` are the only production sources that use the generated package `dev.po4yka.pact.core.ffi.generated`. Their tests also use the package. An adapter in `:core:platform` implements the hand-written interface `SecureStorage`, not a generated one.
+- `UniffiPactCore.kt`, `VaultSession.kt`, and `SecureStorageBridge.kt` are the production sources that use the generated package `dev.po4yka.pact.core.ffi.generated`. Their tests also use the package. An adapter in `:core:platform` implements the hand-written interface `SecureStorage`, not a generated one.
 - A navigation key contains only opaque identifiers (`docs/PLATFORM-STACK.md` §3.5).
 - The application excludes its state from each backup and transfer direction (`docs/ARCHITECTURE.md` §14.8).

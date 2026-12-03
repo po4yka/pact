@@ -245,6 +245,8 @@ The iOS 27 SDK has these effects on the application:
 - `@State` is a macro in Xcode 27. It does not evaluate its initializer again.
 - The Xcode 27 compiler gives a warning when the default value of an `@Entry` key is a class instance or a closure ([§4.6](#46-dependency-injection)).
 
+The local vault bundles SQLite through rusqlite 0.43.0. On the iOS ARM64 build the linked binary imports `statfs` and `fstatfs`. SQLite uses filesystem metadata to select VFS behavior. Apple lists these functions in the Disk Space required-reason API category. App Store submission needs review of a valid declared purpose for this use or a change that removes it. [Apple required-reason API categories](https://developer.apple.com/documentation/bundleresources/app-privacy-configuration/nsprivacyaccessedapitypes/nsprivacyaccessedapitype)
+
 ### 4.2. Project structure
 
 The iOS project is in `apps/ios/` ([ARCHITECTURE.md §4.5](ARCHITECTURE.md#45-native-projects-and-build)). It has one Xcode project with synchronized folders and local Swift packages:

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="vault_title">Local vault</string>
+    <string name="vault_unlock">Unlock vault</string>
+    <string name="vault_create">Create vault</string>
+    <string name="vault_lock">Lock vault</string>
+    <string name="vault_about">About Pact</string>
+    <string name="vault_generation">Encryption key generation %1$s</string>
+    <string name="vault_label">Vault name</string>
+    <string name="vault_personal">Personal</string>
+    <string name="vault_work">Work</string>
+    <string name="vault_family">Family</string>
+    <string name="vault_save">Save name</string>
+    <string name="vault_rotate">Rotate encryption key</string>
+    <string name="vault_verify_seed">Check recipient key storage</string>
+    <string name="vault_seed_checked">The stored recipient seed matches this vault.</string>
+    <string name="vault_unsupported">This device cannot protect the vault with the required settings.</string>
+    <string name="vault_locked">The vault is locked.</string>
+    <string name="vault_cancelled">Authorization was cancelled.</string>
+    <string name="vault_invalid">Pact could not verify the vault data.</string>
+    <string name="vault_stale">The vault changed. Unlock it again.</string>
+    <string name="vault_storage">Pact could not open or update the vault.</string>
+    <string name="vault_malformed">The vault data has an invalid format.</string>
+    <string name="vault_internal">Pact could not complete this operation.</string>
+</resources>

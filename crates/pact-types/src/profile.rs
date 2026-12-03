@@ -48,7 +48,8 @@ impl ProfileId {
     #[must_use]
     pub const fn status(self) -> ProfileStatus {
         match self {
-            Self::PactSign1 | Self::PactSeal2 | Self::PactVault1 => ProfileStatus::Candidate,
+            Self::PactSign1 | Self::PactSeal2 => ProfileStatus::Candidate,
+            Self::PactVault1 => ProfileStatus::ImplementedCandidate,
         }
     }
 }
@@ -71,6 +72,8 @@ pub enum ProfileStatus {
     /// format is not frozen, and this version of the core does not implement
     /// it. The core does no cryptographic operation with a candidate profile.
     Candidate,
+    /// The core implements this candidate for local use. Its format is under review.
+    ImplementedCandidate,
 }
 
 #[cfg(test)]

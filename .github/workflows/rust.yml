@@ -151,11 +151,7 @@ jobs:
         with:
           persist-credentials: false
 
-      # No parser exists yet, so fuzz/ does not exist and tools/fuzz.sh exits
-      # 0 with a notice (STATIC-ANALYSIS §3.6). The tools are installed only
-      # when fuzz/ exists.
       - name: Install the pinned nightly and cargo-fuzz
-        if: hashFiles('fuzz/Cargo.toml') != ''
         run: |
           set -euo pipefail
           rustup toolchain install "${PACT_NIGHTLY}" --profile minimal

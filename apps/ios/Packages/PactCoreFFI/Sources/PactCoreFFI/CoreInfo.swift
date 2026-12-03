@@ -58,4 +58,6 @@ public enum ProfileStatus: Sendable, Equatable {
     /// The specification describes the profile as a candidate. Its wire
     /// format is not frozen, and the core does not implement it.
     case candidate
+    /// The core implements the candidate profile. Its format can change.
+    case implementedCandidate
 }

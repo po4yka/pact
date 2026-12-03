@@ -10,5 +10,12 @@ license.workspace = true
 repository.workspace = true
 publish.workspace = true
 
+[dependencies]
+pact-types.workspace = true
+pact-codec.workspace = true
+pact-crypto.workspace = true
+zeroize.workspace = true
+rusqlite = { version = "=0.43.0", default-features = false, features = ["bundled", "limits"] }
+
 [lints]
 workspace = true

@@ -28,6 +28,7 @@ public struct KeychainSecureStorage: SecureStorage {
 
     private let service: String
     private let promptReason: String
+    private let prompts = KeychainPrompts()
 
     /// Creates the adapter.
     ///
@@ -40,6 +41,17 @@ public struct KeychainSecureStorage: SecureStorage {
         self.promptReason = promptReason
     }
 
+    /// Stops this adapter from opening another key and invalidates any outstanding prompt.
+    public func cancelAuthorization() {
+        prompts.cancel()
+    }
+
+    /// Checks the attributes without returning key data or allowing a prompt.
+    public func contains(_ item: SecretItem) throws(PactCoreError) -> Bool {
+        try prompts.requireActive()
+        return try storedPolicyMarker(of: item) != nil
+    }
+
     /// Adds the Keychain item of `item`. No prompt shows. The call throws
     /// ``PactCoreError/unsupportedCapability`` if the device cannot evaluate
     /// device owner authentication, for example without a passcode.
@@ -48,6 +60,7 @@ public struct KeychainSecureStorage: SecureStorage {
         policy: AccessPolicy,
         secret: Data
     ) throws(PactCoreError) -> ProtectionLevel {
+        try prompts.requireActive()
         let flags = try Self.accessFlags(for: policy)
         try Self.requireDeviceOwnerAuthentication()
         guard
@@ -76,6 +89,7 @@ public struct KeychainSecureStorage: SecureStorage {
     public func open(_ item: SecretItem, policy: AccessPolicy) throws(PactCoreError) -> Data? {
         // The read blocks until the user answers the prompt; on the main thread it would block
         // the UI that shows the prompt.
+        try prompts.requireActive()
         guard !Thread.isMainThread else {
             throw .internalFailure
         }
@@ -87,6 +101,9 @@ public struct KeychainSecureStorage: SecureStorage {
             throw .storageFailure
         }
         let context = LAContext()
+        let pending = KeychainPrompt(context: context)
+        try prompts.register(pending)
+        defer { prompts.remove(pending) }
         context.localizedReason = promptReason
         var query = baseQuery(item)
         query[kSecReturnData] = true
@@ -109,6 +126,7 @@ public struct KeychainSecureStorage: SecureStorage {
 
     /// Deletes the Keychain item of `item`. No prompt shows.
     public func delete(_ item: SecretItem) throws(PactCoreError) {
+        try prompts.requireActive()
         let status = SecItemDelete(baseQuery(item) as CFDictionary)
         guard status == errSecSuccess || status == errSecItemNotFound else {
             throw .storageFailure
@@ -153,7 +171,10 @@ public struct KeychainSecureStorage: SecureStorage {
 
     static func account(of item: SecretItem) -> String {
         switch item {
-        case .vaultDek: "vault-dek"
+        case .vaultDekA: "vault-dek"
+        case .vaultDekB: "vault-dek-b"
+        case .recipientSeedA: "recipient-seed-a"
+        case .recipientSeedB: "recipient-seed-b"
         case .storageProbe: "storage-probe"
         }
     }
