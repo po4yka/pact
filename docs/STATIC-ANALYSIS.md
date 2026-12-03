@@ -235,9 +235,11 @@ The user approved detekt 2.0.0-alpha.7 as an advisory check. Its compatibility t
 
 A task in `build-logic` checks the module graph of [PLATFORM-STACK.md §3.7](PLATFORM-STACK.md#37-module-structure): a `:feature:*` module depends only on `:core:*` modules, and only `:core:ffi` contains the `.so` files and the UniFFI bindings. The task fails the build on a violation. No library is necessary for this check.
 
-### 4.7. MTE mode
+### 4.7. MTE mode and exported activities
 
 A task in `build-logic`, `verify<Variant>MemtagMode`, reads the merged manifest of each variant of `:app`. The `<application>` element MUST have `android:memtagMode="sync"`, and no other element, for example a `<process>`, can set a different mode ([ARCHITECTURE.md §14.10](ARCHITECTURE.md#1410-parser-and-mte)). The task reads the merged manifest, so it also sees the manifest of a library or a source set. `package<Variant>`, `bundle<Variant>`, and `assemble<Variant>` depend on the task, so an APK, an App Bundle, and an installation through `install<Variant>` are covered. The parser refuses a document type. The tests of `build-logic` cover the check. The check does not show that a device enforces MTE.
+
+A second task, `verify<Variant>ExportedActivities`, reads the same merged manifest. Exactly one `<activity>` or `<activity-alias>` MUST have `android:exported="true"`, because the application has one activity with the screen protection of its window ([ARCHITECTURE.md §14.9](ARCHITECTURE.md#149-screen-overlay-and-accessibility)). A library manifest that adds a second exported activity, for example `androidx.activity.ComponentActivity` of `compose-ui-test-manifest` or the `PreviewActivity` of `ui-tooling` in the debug build, fails the build. The debug manifest of `:app` removes these two activities. The same tasks depend on it, and the tests of `build-logic` cover it.
 
 ## 5. iOS
 
@@ -388,7 +390,7 @@ The `repo` job also runs the [capsule and quorum reference tests](CAPSULE-FORMAT
 | `rust-miri` | Linux, pinned nightly | Miri on the crates of [§3.6](#36-dynamic-analysis-in-ci) | Yes |
 | `rust-fuzz-smoke` | Linux, pinned nightly | A short run of each fuzz target | Yes |
 | `android-lint` | Linux | ktfmt check with `-Ppact.ktfmt=true`; `:app:lintRelease`; the build with `allWarningsAsErrors` and `--warning-mode=fail`; the module rules | Yes |
-| `android-test` | Linux | `testDebugUnitTest`; `verifyRoborazziDebug`; `assembleRelease` with R8, the 16 KB alignment check, and the MTE mode check ([§4.7](#47-mte-mode)); the tests of `build-logic` | Yes |
+| `android-test` | Linux | `testDebugUnitTest`; `verifyRoborazziDebug`; `assembleRelease` with R8, the 16 KB alignment check, and the MTE mode and exported activity checks ([§4.7](#47-mte-mode-and-exported-activities)); the tests of `build-logic` | Yes |
 | `android-detekt` | Linux | detekt with type resolution | No |
 | `ios-lint` | macOS, Xcode 27.2 | `swift format lint --strict`; the build with warnings as errors; `swiftlint lint --strict`; `swiftlint analyze`; the Enhanced Security check ([§5.6](#56-enhanced-security)) | Yes, after the check of [§5.4](#54-swiftlint) |
 | `ios-test` | macOS, Xcode 27.2 | `apps/ios/test.sh`; `apps/ios/sanitize.sh address`; `apps/ios/sanitize.sh thread` ([§5.5](#55-sanitizers)) | Yes |
