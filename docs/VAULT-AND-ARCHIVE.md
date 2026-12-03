@@ -33,6 +33,8 @@ Write record changes and the new manifest together in one durable transaction. C
 
 ### Local schema version 1
 
+The platform gives the Rust core the path of the private vault directory. The core MUST reject a path that is not absolute or that has a `..` component. This check is lexical. It does not read the file system and does not resolve symbolic links. The platform code that selects the directory stays responsible for its location.
+
 The local codec uses minicbor 2.3.1. Accept only definite lengths, shortest integers and lengths, exact keys, fixed byte lengths and complete input. Reject an unknown SQLite schema before opening a key. Schema 1 has no predecessor. A future migration needs a reviewed transaction.
 
 SQLite has two strict tables. `records(id, sealed)` has no rowid. Each row holds a random 32-byte ID and the record ciphertext with its tag. Keep the record nonce, type, version, root assignments and digest inside the encrypted manifest. Never write clear copies to SQLite, including temporary tables and indexes.
