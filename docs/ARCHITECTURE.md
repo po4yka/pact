@@ -1524,6 +1524,8 @@ Pact minimizes cloning, moves through the FFI, serialization of secrets, and unc
 
 The secret buffer type of the core is `SecretBytes` in `pact-crypto`, over `zeroize` 1.9.2 ([CRYPTOGRAPHY.md §14.5](CRYPTOGRAPHY.md#145-evaluated-dependencies)). It has no `Debug`, `Display`, `Clone`, comparison, or serialization, it does not reallocate its buffer, and it is cleared explicitly with `zeroize()` and again on drop.
 
+The vault key derivation clears the PRK and the HKDF output block on drop ([CRYPTOGRAPHY.md §3.8](CRYPTOGRAPHY.md#38-hash-hkdf-and-aead-do-different-tasks)). `hmac` 0.13.0 does not clear two stack temporaries: the padded key block of each HMAC key (the PRK XOR ipad or opad, from which the PRK can be computed) and the inner hash of each HMAC. Pact accepts these copies, because Rust cannot clear the stack frames of a dependency.
+
 These are risk reduction measures. The compiler, the native bindings, and the OS can create additional copies. The project does not claim a proven full absence of secrets in RAM. [Limits of zeroize][s-zeroize].
 
 ## 16. Carriers, privacy, and user interface
