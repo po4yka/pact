@@ -378,6 +378,8 @@ The hooks run only fast checks. Android Lint, the iOS build, Miri, and CodeQL ru
 
 ### 7.2. CI gates
 
+The `repo` job also runs the [capsule and quorum reference tests](CAPSULE-FORMAT.md#reproduce-the-reference-capsule) with Go 1.27.4.
+
 | Job | Runner | Commands | Blocking |
 | --- | --- | --- | --- |
 | `rust-lint` | Linux | `cargo fmt --check`; `cargo clippy` with `-D warnings` ([§3.3](#33-clippy)); `cargo doc` with `RUSTDOCFLAGS="-D warnings"` | Yes |

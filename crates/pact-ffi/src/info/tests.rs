@@ -22,7 +22,7 @@ fn the_core_reports_the_three_profiles_of_the_specification() {
                 status: ProfileStatus::Candidate,
             },
             ProfileDescriptor {
-                name: "Pact-Seal-1".to_owned(),
+                name: "Pact-Seal-2".to_owned(),
                 purpose: ProfilePurpose::CapsuleEncryption,
                 status: ProfileStatus::Candidate,
             },

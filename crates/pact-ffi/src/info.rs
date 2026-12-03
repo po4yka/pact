@@ -20,8 +20,8 @@ pub struct CoreInfo {
 #[derive(Clone, Debug, PartialEq, Eq, uniffi::Record)]
 pub struct ProfileDescriptor {
     /// The name of the profile in the specification, for example
-    /// `Pact-Sign-1`. The name is unique in the list of profiles. It is not
-    /// the wire identifier of the profile, which is not defined yet.
+    /// `Pact-Sign-1`. The name is unique in the list of profiles. Each wire
+    /// format defines its own profile identifier.
     pub name: String,
     /// The task of the profile.
     pub purpose: ProfilePurpose,

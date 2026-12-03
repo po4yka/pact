@@ -636,7 +636,7 @@ After a suspicious call, the user starts the check from the card that was verifi
 
 ### 8.1. Capsule
 
-A **capsule** is the encrypted container that carries one signed message to one recipient device. The profile is `Pact-Seal-1` (a candidate until the freeze): HPKE Base with X-Wing, one new HPKE context for each capsule. The construction, the context, the AAD, and the nonce rules are in [CRYPTOGRAPHY.md §8](CRYPTOGRAPHY.md#8-pact-seal-1-capsule-encryption).
+A **capsule** is the encrypted container that carries one signed payload or one trust event envelope to one recipient device. The profile is `Pact-Seal-2` (a candidate until the freeze): HPKE Base with X-Wing, one new HPKE context for each capsule. The construction, the context, the AAD, and the nonce rules are in [CRYPTOGRAPHY.md §8](CRYPTOGRAPHY.md#8-pact-seal-2-capsule-encryption).
 
 Rules that the architecture depends on:
 
@@ -894,17 +894,19 @@ TrustEventBody {
     affected_device_or_bundle_hash
     new_permissions
     policy_hash
+    evidence_binding: null or SHA512(exact canonical evidence bytes)
 }
 
 TrustEventEnvelope {
     body: TrustEventBody
     endorsements
+    optional_bounded_evidence
 }
 ```
 
 Acceptance needs the permissions that were in force **before** the event. A new policy cannot authorize its own installation.
 
-Each endorsement signs a domain-separated object with the same `TrustEventBody` and its own signer binding. The signatures are not part of the body or of the event hash:
+Each endorsement signs the same event hash and its own signer binding. Both component signatures MUST verify for an authorized device. The receiver counts distinct devices against the preceding policy and rejects duplicate device votes. The [capsule format](CAPSULE-FORMAT.md#encoding) defines the signed evidence binding and the envelope used for open and encrypted delivery. The signatures are not part of the body or of the event hash:
 
 ```text
 event_hash = SHA512(C(["Pact/TrustEvent/1", TrustEventBody]))
@@ -956,7 +958,7 @@ An offline contact cannot know an event that it has not received. For this reaso
 No server distributes revocations. These mechanisms move a revocation to the contacts:
 
 - **One event for all contacts.** A device revocation is an identity-scope trust event. Its endorsements are not addressed to one contact, so the same signed event is valid for each contact ([CRYPTOGRAPHY.md §7.3](CRYPTOGRAPHY.md#73-signing-in-the-application-flow)). The user sends it through each carrier that works, inside a capsule or as an open signed object ([§8.3](#83-capsule-representations)).
-- **Forwarding by contacts.** A recipient verifies a trust event against the pinned bundle and the earlier policy. Thus a member of a common circle can forward it without a change. The forwarder gets no authority from this. Only members of a common circle forward a trust event, and they forward the event unchanged. Forwarding to a different party can disclose the relationship.
+- **Forwarding by contacts.** Before forwarding an accepted identity-scope event, the sending device MUST use its local trust state to check that the affected identity, the forwarder and the selected contact share a circle. If membership is unknown or the check fails, the device MUST refuse the transfer. It forwards the exact signed envelope bytes. It can seal those bytes in a new capsule for the selected device. This outbound privacy rule limits disclosure of the relationship. On receipt, the verifier checks the signed scope, preceding state and original endorsements. The carrier and the incoming route give no evidence of the forwarder’s identity or circle membership. The forwarder contributes no approval.
 - **Local exchange.** Devices of contacts that are near each other exchange the trust events that one of them does not have ([§8.4](#84-local-channel)). This exchange has the role limits of the Bluetooth LE link: between iOS and Android, it needs the two applications in the foreground.
 - **Trust head.** Each signed message carries the trust head of its sender: the version and the hash of the sender's trust state in the identity scope ([CRYPTOGRAPHY.md §7.1](CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object)).
 
@@ -1643,6 +1645,8 @@ The mandatory cross-platform test vectors are in [CRYPTOGRAPHY.md §15](CRYPTOGR
 
 The verification includes MITM during pairing, bundle substitution, message reflection, unknown-key-share, binding of keys of different devices, relay, replay, stale policy, and a mix of the test domain and the production domain.
 
+Test forwarding as two independent operations. A sending device with no known common circle MUST refuse to export the event to that contact. A receiver with the correct pinned identity and preceding state MUST be able to verify an unchanged identity-scope envelope received through an unknown relay. A second delivery through a different route MUST NOT count as another approval or apply the event twice.
+
 The secret challenges of key confirmation are verified separately: the ability to encrypt a message MUST NOT be treated as proof of ownership of the decryption key.
 
 The Tamarin model of the pairing transcript and the key confirmation is a condition of the protocol freeze ([§6.2](#62-transcript-binding)). The state and races can be described in a separate formal model. This document does not mean that these tools were applied.
@@ -1794,7 +1798,7 @@ The project owner decided the questions below on 1 December 2026. The section th
 | Local channel | Bluetooth LE GATT with a large MTU; a QR code starts the session with the two applications in the foreground; the iOS device is the central ([§8.4](#84-local-channel)) | The GATT layout, the MTU values, the background behavior, and the session binding need device tests |
 | Capsule representations | Multipart UR with fountain-coded frames for QR images and animated QR codes; base64url with a short header for text ([§8.3](#83-capsule-representations)) | The header format, the limits, and the registration of the file type and the URL scheme |
 | Deferred freshness | At most 24 hours on the wall clock, with the delay shown; only `contact_check` and `claim_confirmation` permit it ([§9.3](#93-time-and-freshness)) | The clock checks |
-| Trust head | Only members of a common circle forward a trust event, and they forward it unchanged ([§11.4](#114-limit-of-offline-revocation)) | The field format, the reaction rules, the message that asks for missing events, and the signed form of an event that is not addressed to one contact |
+| Trust head | The forwarding device checks common-circle membership locally and forwards the exact signed envelope ([§11.4](#114-limit-of-offline-revocation)) | The field format, the reaction rules, the message that asks for missing events, and the signed form of an event that is not addressed to one contact |
 | Self-revocation | The OpenPGP key revocation model: the event covers only `device_bundle_hash`, stays valid for later states, and is printed as several QR codes; a holder can revoke, not impersonate ([§11.9](#119-self-revocation-for-a-user-with-one-device)) | The field layout, the paper layout, and the storage of the event |
 | Duress signal | Not in the first version ([§2.2](#22-functions-that-need-a-separate-specification)) | A research section and a threat analysis for version 2 |
 | App Attest | Optional evidence: an attested key when the network is available, attached to the bundle and verified locally by the contact; no policy requires it ([§13.7](#137-app-attest)) | The validation rules in the Rust core; device tests |

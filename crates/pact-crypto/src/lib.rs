@@ -9,7 +9,7 @@
 //! platform secure storage in [`secure_storage`].
 //!
 //! The crate has no cryptographic operation yet. It will own the
-//! compositions of `docs/CRYPTOGRAPHY.md` (`Pact-Sign-1`, `Pact-Seal-1`),
+//! compositions of `docs/CRYPTOGRAPHY.md` (`Pact-Sign-1`, `Pact-Seal-2`),
 //! built only from the selected libraries and platform providers. No
 //! cryptographic library is selected (`docs/CRYPTOGRAPHY.md` §14).
 

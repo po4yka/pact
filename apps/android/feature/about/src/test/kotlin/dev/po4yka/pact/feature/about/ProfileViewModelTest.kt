@@ -15,7 +15,7 @@ class ProfileViewModelTest {
     @Test
     fun theModelShowsTheProfileOfTheKey() = runTest {
         val viewModel =
-            ProfileViewModel(ProfileKey("Pact-Seal-1"), FakePactCore(Answer.Info(sampleCoreInfo)))
+            ProfileViewModel(ProfileKey("Pact-Seal-2"), FakePactCore(Answer.Info(sampleCoreInfo)))
 
         viewModel.uiState.test {
             assertEquals(ProfileUiState.Loading, awaitItem())

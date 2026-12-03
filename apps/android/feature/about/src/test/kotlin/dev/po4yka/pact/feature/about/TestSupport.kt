@@ -63,7 +63,7 @@ internal val sampleCoreInfo =
                     status = ProfileStatus.CANDIDATE,
                 ),
                 CryptoProfile(
-                    id = ProfileId("Pact-Seal-1"),
+                    id = ProfileId("Pact-Seal-2"),
                     purpose = ProfilePurpose.CAPSULE_ENCRYPTION,
                     status = ProfileStatus.CANDIDATE,
                 ),
