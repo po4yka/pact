@@ -2,8 +2,18 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources>
     <!-- The window theme before Compose draws. The Compose theme is PactTheme. -->
+    <!-- On Android 12 and later, the DeviceDefault colors come from the wallpaper palette
+         (system_neutral1_*, system_accent1_*, system_surface_container_*). Each color below
+         replaces such a color with a fixed neutral gray (DESIGN.md §9.3). -->
     <style name="Theme.Pact" parent="android:Theme.DeviceDefault.DayNight">
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowActionBar">false</item>
+        <item name="android:colorBackground">@color/window_background</item>
+        <item name="android:windowBackground">@color/window_background</item>
+        <!-- DeviceDefault sets the primary colors to the background tone. -->
+        <item name="android:colorPrimary">@color/window_background</item>
+        <item name="android:colorPrimaryDark">@color/window_background</item>
+        <item name="android:colorAccent">@color/window_accent</item>
+        <item name="android:windowSplashScreenBackground">@color/window_background</item>
     </style>
 </resources>
