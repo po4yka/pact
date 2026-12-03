@@ -57,7 +57,8 @@ extension View {
     /// Apply it once, to the root view of a scene. The cover uses the
     /// background style of the environment, so no ancestor sets a
     /// translucent `backgroundStyle`. The cover does not hide a presented
-    /// view or the keyboard (docs/PLATFORM-STACK.md §6).
+    /// view or the keyboard: a sheet with sensitive data has its own cover,
+    /// and each text field uses `sensitiveTextEntry()`.
     public func privacyCover() -> some View {
         modifier(PrivacyCoverModifier())
     }

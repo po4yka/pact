@@ -289,7 +289,7 @@ No Rust CBOR crate in the review enforces the limits and also validates the dete
 
 ### 5.2. Text and money
 
-An amount is stored as an integer of minor units together with the currency and the version of the formatting rules. In the example, `amount_minor = 50000`, `currency = "GEL"` is shown as 500.00 GEL. Calculations check for overflow.
+An amount is stored as an integer of minor units together with the currency and the version of the formatting rules. In the example, `amount_minor = 50000`, `currency = "GEL"` is shown as 500.00 GEL. Calculations check for overflow. The candidate rules of version 1 are in [DESIGN.md §6.1](DESIGN.md#61-languages-and-formats): the Rust core formats each critical value, and an intent whose currency has no minor unit in ISO 4217 is rejected. Stage A freezes the identifier of the rules.
 
 Payment details have their own type: a bank account, a wallet address, a phone identifier, and other variants are not mixed. Normalization depends on the type and MUST NOT change the meaning. For example, it is not permitted to convert all addresses to lowercase unconditionally.
 
