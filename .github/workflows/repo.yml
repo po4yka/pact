@@ -102,7 +102,7 @@ jobs:
       - name: Unit tests of tools/
         run: python3 -m unittest discover -s tools
 
-      - name: Verify the reference capsule and forwarding rules
+      - name: Verify capsule, forwarding and second-device exchanges
         run: |
           set -euo pipefail
           work="$(mktemp -d)"
@@ -110,7 +110,7 @@ jobs:
             --output "$work/go.tar.gz" https://go.dev/dl/go1.27.4.linux-amd64.tar.gz
           echo "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840  $work/go.tar.gz" | sha256sum --check --strict -
           tar -xzf "$work/go.tar.gz" -C "$work"
-          GOTOOLCHAIN=local "$work/go/bin/go" test -count=1 tools/compatibility/capsule_test.go tools/compatibility/quorum_test.go
+          GOTOOLCHAIN=local "$work/go/bin/go" test -count=1 tools/compatibility/*_test.go
 
       - name: Unit tests of the agent hooks
         run: python3 -m unittest discover -s .claude/hooks

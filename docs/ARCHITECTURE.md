@@ -875,10 +875,11 @@ Proposed process:
 
 1. The new device generates a bundle and gives the proof of possession for each key purpose ([CRYPTOGRAPHY.md §4.5](CRYPTOGRAPHY.md#45-proof-of-possession-by-key-purpose)).
 2. The user verifies the link between the old device and the new device.
-3. The old permitted device signs a `DeviceAdmission` with the full hash of the new bundle and the restrictions.
+3. The permitted devices endorse a `DeviceAdmission` with the full hash of the new bundle and the restrictions. The preceding policy sets the quorum (§11.2).
 4. The event gets a new trust state version and the hash of the previous state.
 5. Contacts verify the event against the policy that they already accepted.
-6. For important relationships, the admission can need a separate confirmation of the other party.
+6. Each contact enforces the restrictions and any separate confirmation required by the relationship policy. Admission alone creates no route to the new device.
+7. For a selected contact, an authorized existing device sends an addressed [RouteIntroduction](RECIPIENT-KEY-LIFECYCLE.md#second-device-introduction) on its confirmed route. The new device and the contact use their own provisional routes for direct key confirmation (§6.2). Each stores the result before it enables ordinary traffic.
 
 Automatic acceptance of a new phone only on the basis of a sign-in to an Apple ID, a Google Account, or an account of a carrier is prohibited.
 

@@ -5,10 +5,12 @@
 The [Pact-Seal-2 capsule check](../../docs/CAPSULE-FORMAT.md#reproduce-the-reference-capsule) checks the candidate format with the Go standard library and Apple CryptoKit. Run the host check with Go 1.27.4 from the repository root:
 
 ```sh
-go test -count=1 -v tools/compatibility/capsule_test.go tools/compatibility/quorum_test.go
+go test -count=1 -v tools/compatibility/*_test.go
 ```
 
 The format document gives the reference inputs and the commands for the two-provider exchange.
+
+[TestSecondDevice](introduction_test.go) exercises the [proposed private introduction](../../docs/RECIPIENT-KEY-LIFECYCLE.md#second-device-introduction) with three independent key sets. It starts with two established links and a signed admission. It carries the offer through the existing device, then uses the new routes for direct key confirmation and traffic. The fixture uses test-only bundles, message types and in-memory state. Native providers, vault transactions and the final pairing transcript require separate tests.
 
 The [storage probe](storage_probe.py) exercises the [vault and archive format](../../docs/VAULT-AND-ARCHIVE.md) on the host. It needs Python 3.11+, cryptography 46.0.7, libsodium 1.0.22 and SQLite with WAL support. With these tools available, run:
 
