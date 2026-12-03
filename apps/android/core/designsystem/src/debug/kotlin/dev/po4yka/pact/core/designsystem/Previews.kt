@@ -17,48 +17,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
-// The previews of the shared components. Only debug builds compile this file. The sample data is
-// not a mapping of the Rust core: the trust state rows are the candidates of docs/DESIGN.md §3.2.
+// The previews of the shared components. Only debug builds compile this file. The sample facts and
+// terms are not data of the Rust core.
 
+/** The presentation of each trust state (docs/DESIGN.md §3.2). */
 @Composable
-private fun candidateTrustStates(): List<StatusContent> =
-    listOf(
-        StatusContent(
-            StatusRole.Verified,
-            StatusSymbol.Verified,
-            stringResource(R.string.preview_trust_verified),
-        ),
-        StatusContent(
-            StatusRole.Attention,
-            StatusSymbol.Help,
-            stringResource(R.string.preview_trust_unverified),
-        ),
-        StatusContent(
-            StatusRole.Attention,
-            StatusSymbol.Sync,
-            stringResource(R.string.preview_trust_change_pending),
-        ),
-        StatusContent(
-            StatusRole.Attention,
-            StatusSymbol.History,
-            stringResource(R.string.preview_trust_stale),
-        ),
-        StatusContent(
-            StatusRole.Attention,
-            StatusSymbol.PauseCircle,
-            stringResource(R.string.preview_trust_suspended),
-        ),
-        StatusContent(
-            StatusRole.Rejected,
-            StatusSymbol.Block,
-            stringResource(R.string.preview_trust_revoked),
-        ),
-        StatusContent(
-            StatusRole.Attention,
-            StatusSymbol.Sync,
-            stringResource(R.string.preview_trust_recovery_pending),
-        ),
-    )
+private fun trustStates(): List<StatusContent> = TrustStatePresentation.entries.map { it.content() }
 
 /** Sample facts in the order of docs/ARCHITECTURE.md §16.5. The last fact is not verified. */
 @Composable
@@ -102,7 +66,7 @@ private fun StatusViewPreview() {
                 modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                for (status in candidateTrustStates()) StatusView(status)
+                for (status in trustStates()) StatusView(status)
                 StatusView(sampleFacts().last())
             }
         }
@@ -163,7 +127,7 @@ private fun ContactHeaderPreview() {
             ContactHeader(
                 localName = stringResource(R.string.preview_contact_name),
                 deviceName = stringResource(R.string.preview_contact_device),
-                status = candidateTrustStates().first(),
+                status = trustStates().first(),
             )
         }
     }

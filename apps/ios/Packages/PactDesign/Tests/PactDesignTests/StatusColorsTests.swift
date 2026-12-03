@@ -23,6 +23,16 @@ import Testing
         }
     }
 
+    /// docs/DESIGN.md §2.1: the neutral role has no green or red tone, so it
+    /// cannot look like a verified or a rejected status.
+    @Test(arguments: [ColorScheme.light, ColorScheme.dark])
+    func theNeutralRoleIsGray(scheme: ColorScheme) {
+        let tone = StatusRole.neutral.tone(for: scheme)
+        for color in [tone.container, tone.content] {
+            #expect(color.red == color.green && color.green == color.blue)
+        }
+    }
+
     @Test func theHexValueGivesTheThreeComponents() {
         let color = RGBColor(0x0B4F1E)
         #expect(color.red == 0x0B)
