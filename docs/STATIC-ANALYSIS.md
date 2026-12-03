@@ -378,7 +378,7 @@ The hooks run only fast checks. Android Lint, the iOS build, Miri, and CodeQL ru
 
 ### 7.2. CI gates
 
-The `repo` job also runs the [capsule and quorum reference tests](CAPSULE-FORMAT.md#reproduce-the-reference-capsule) with Go 1.27.4.
+The `repo` job also runs the [capsule and quorum reference tests](CAPSULE-FORMAT.md#reproduce-the-reference-capsule) and the [second-device exchange](RECIPIENT-KEY-LIFECYCLE.md#second-device-introduction) with Go 1.27.4.
 
 | Job | Runner | Commands | Blocking |
 | --- | --- | --- | --- |

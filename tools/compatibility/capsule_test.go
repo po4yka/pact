@@ -40,6 +40,15 @@ func bstr(value []byte) []byte {
 
 func join(parts ...[]byte) []byte { return bytes.Join(parts, nil) }
 
+func capsuleHeader(id, route []byte) []byte {
+	return join([]byte{0xa4, 0, 1, 1, 2, 2}, bstr(id), []byte{3}, bstr(route))
+}
+
+// The reference cases use key versions below 24.
+func capsuleInfoInput(bundle []byte, version byte) []byte {
+	return join([]byte{0x84, 0x6b}, []byte("Pact/HPKE/1"), []byte{2}, bstr(bundle), []byte{version})
+}
+
 func mustHex(t *testing.T, value string) []byte {
 	t.Helper()
 	b, err := hex.DecodeString(value)
@@ -70,8 +79,8 @@ func TestCapsule(t *testing.T) {
 	id := bytes.Repeat([]byte{0x11}, 32)
 	route := bytes.Repeat([]byte{0x22}, 32)
 	bundleHash := bytes.Repeat([]byte{0x33}, 64)
-	aad := join([]byte{0xa4, 0, 1, 1, 2, 2}, bstr(id), []byte{3}, bstr(route))
-	infoInput := join([]byte{0x84, 0x6b}, []byte("Pact/HPKE/1"), []byte{2}, bstr(bundleHash), []byte{7})
+	aad := capsuleHeader(id, route)
+	infoInput := capsuleInfoInput(bundleHash, 7)
 	info := sha512.Sum512(infoInput)
 	alice, bob := newSigner(t, 1), newSigner(t, 2)
 	previous := policy(t, alice, bob)
@@ -106,8 +115,8 @@ func TestCapsule(t *testing.T) {
 	}
 	nextRoute := bytes.Repeat([]byte{0x44}, 32)
 	nextBundle := bytes.Repeat([]byte{0x55}, 64)
-	nextAAD := join([]byte{0xa4, 0, 1, 1, 2, 2}, bstr(bytes.Repeat([]byte{0x66}, 32)), []byte{3}, bstr(nextRoute))
-	nextInfo := sha512.Sum512(join([]byte{0x84, 0x6b}, []byte("Pact/HPKE/1"), []byte{2}, bstr(nextBundle), []byte{3}))
+	nextAAD := capsuleHeader(bytes.Repeat([]byte{0x66}, 32), nextRoute)
+	nextInfo := sha512.Sum512(capsuleInfoInput(nextBundle, 3))
 	forwardEnc, forward, err := hpke.NewSender(nextKey.PublicKey(), hpke.HKDFSHA256(), hpke.AES256GCM(), nextInfo[:])
 	if err != nil {
 		t.Fatal(err)
