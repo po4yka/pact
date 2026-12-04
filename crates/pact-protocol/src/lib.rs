@@ -20,11 +20,13 @@
 
 mod money;
 mod payment;
+mod request;
 mod review;
 mod text;
 
 pub use money::{Amount, Currency, FormattingRules};
 pub use payment::{BankAccount, PaymentDetails};
+pub use request::{ApprovalRequest, ClaimIntent, Intent};
 pub use review::{
     AuthorizationPrompts, Decision, FreshnessProfile, KeyDataStatus, PaymentClaim,
     PermittedDecisions, PreparedApproval, Review, ReviewTerms,

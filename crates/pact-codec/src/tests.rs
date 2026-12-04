@@ -44,3 +44,38 @@ fn compound_values_require_exact_definite_lengths_and_full_input() {
     assert!(Reader::new(&[0x58, 1, 0]).fixed::<1>().is_err());
     assert!(Reader::new(&[0]).finish().is_err());
 }
+
+#[test]
+fn bounded_arrays_require_a_definite_length_in_range() {
+    for (input, max, expected) in [
+        (&[0x81_u8, 0x01][..], 2, Ok(1)),
+        (&[0x82, 0x01, 0x02][..], 2, Ok(2)),
+        (&[0x80][..], 2, Err(ErrorCategory::MalformedInput)),
+        (
+            &[0x83, 0x01, 0x02, 0x03][..],
+            2,
+            Err(ErrorCategory::MalformedInput),
+        ),
+        (
+            &[0x9F, 0x01, 0xFF][..],
+            2,
+            Err(ErrorCategory::MalformedInput),
+        ),
+        (
+            &[0x98, 0x01, 0x01][..],
+            2,
+            Err(ErrorCategory::MalformedInput),
+        ),
+        (
+            &[0xA1, 0x01, 0x01][..],
+            2,
+            Err(ErrorCategory::MalformedInput),
+        ),
+    ] {
+        assert_eq!(
+            Reader::new(input).array_up_to(max),
+            expected,
+            "{input:02X?}"
+        );
+    }
+}

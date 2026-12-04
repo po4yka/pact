@@ -131,6 +131,35 @@ byte_identifier!(
 );
 
 byte_identifier!(
+    /// A reference to a member: a person in a relationship, not a device
+    /// (`docs/ARCHITECTURE.md` §5.1, §7.2 `intended_responder`).
+    MemberReference,
+    32
+);
+
+byte_identifier!(
+    /// The identifier of a relationship between two members
+    /// (`docs/ARCHITECTURE.md` §7.2, `relationship_id`).
+    RelationshipId,
+    32
+);
+
+byte_identifier!(
+    /// The SHA-512 hash of the set of the devices that can respond to a
+    /// request (`docs/ARCHITECTURE.md` §7.2,
+    /// `permitted_responder_set_hash`).
+    ResponderSetHash,
+    64
+);
+
+byte_identifier!(
+    /// The SHA-512 hash of a request policy (`docs/ARCHITECTURE.md` §7.2,
+    /// `request_policy_hash`).
+    PolicyHash,
+    64
+);
+
+byte_identifier!(
     /// An opaque reference to a private key that the platform holds
     /// (`docs/ARCHITECTURE.md` §4.3).
     ///

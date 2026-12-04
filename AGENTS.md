@@ -234,7 +234,7 @@ Run the checks of each part that a change touches. `docs/STATIC-ANALYSIS.md` §7
 - The supply-chain tools are cargo-deny 0.22.2, cargo-vet 0.10.3, cargo-shear 1.14.1, and cargo-fuzz 0.13.2. Install each one with `cargo install --locked --version <version>`. Miri and cargo-fuzz use `nightly-2026-11-28` with the `miri` and `rust-src` components (`docs/STATIC-ANALYSIS.md` §3.6). A change of this pin changes `.github/workflows/rust.yml`, `.github/workflows/scheduled.yml`, `tools/fuzz.sh`, this file, and `docs/STATIC-ANALYSIS.md` §3.6 together. Ask the user before you install a tool.
 - `deny.toml` has the policy of `cargo deny`. An advisory exception names the advisory, the reason, and the end date, and needs the approval of the user. `supply-chain/` has the records of `cargo vet`: a new or updated crate needs an audit (`cargo vet certify`) or an approved exemption.
 - A Cargo feature whose name starts with `test-` is a test feature, and it MUST NOT be enabled in the dependency graph of `pact-ffi`.
-- `tools/fuzz.sh` runs the local vault CBOR target. A missing fuzz project or target fails the check.
+- `tools/fuzz.sh` runs each target of `fuzz/`: the local vault CBOR target and the decoder of the candidate request payload. A missing fuzz project or target fails the check.
 - `rust-toolchain.toml` pins the toolchain, and `Cargo.lock` pins each crate. The scripts in `tools/packaging/` and the Gradle task use their own target directories, so a `CARGO_TARGET_DIR` of the environment does not change their results.
 
 ### Android application

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
-//! Bounded deterministic CBOR for the encrypted local vault.
+//! Bounded deterministic CBOR for the encrypted local vault and the candidate
+//! request payload (`protocol/schemas/approval-request.md`).
 
 #![forbid(unsafe_code)]
 
@@ -133,6 +134,25 @@ impl<'a> Reader<'a> {
             return Err(ErrorCategory::MalformedInput);
         }
         self.width(start, length, 0)
+    }
+    /// Reads the length of an array of 1 to `max` elements.
+    ///
+    /// # Errors
+    ///
+    /// Returns a malformed-input error for an indefinite length, a length of
+    /// zero or over `max`, or a nonminimal length.
+    pub fn array_up_to(&mut self, max: u64) -> Result<u64, ErrorCategory> {
+        let start = self.0.position();
+        let length = self
+            .0
+            .array()
+            .map_err(|_| ErrorCategory::MalformedInput)?
+            .ok_or(ErrorCategory::MalformedInput)?;
+        if length == 0 || length > max {
+            return Err(ErrorCategory::MalformedInput);
+        }
+        self.width(start, length, 0)?;
+        Ok(length)
     }
     /// Reads a shortest-form unsigned integer.
     ///

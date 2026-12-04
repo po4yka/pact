@@ -11,6 +11,7 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
+pact-codec.workspace = true
 pact-types.workspace = true
 
 [lints]

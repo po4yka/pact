@@ -55,7 +55,7 @@ fn core(
 fn converts_a_claim_confirmation_with_formatted_terms() {
     let rules = FormattingRules::V1;
     let claim = CoreClaim {
-        amount: Amount::new(2_500_000, Currency::from_code("GEL", rules).unwrap()),
+        amount: Amount::new(2_500_000, Currency::from_code("GEL", rules).unwrap()).unwrap(),
         rules,
         payee_name: text("Nino Beridze"),
         payment_details: CoreDetails::BankAccount(

@@ -4,4 +4,8 @@
 
 This directory will contain the message schemas of Pact with the registry of the integer field keys (`docs/CRYPTOGRAPHY.md` §5.1).
 
-It has no schema yet. The constructions in `docs/ARCHITECTURE.md` and `docs/CRYPTOGRAPHY.md` are candidates, not a frozen wire format. `crates/pact-codec` will implement the schemas of this directory.
+The constructions in `docs/ARCHITECTURE.md` and `docs/CRYPTOGRAPHY.md` are candidates, not a frozen wire format. Each schema of this directory is a candidate until Stage A (`docs/ARCHITECTURE.md` §18.1).
+
+| Schema | Implementation |
+| --- | --- |
+| [ApprovalRequest](approval-request.md) | `crates/pact-protocol/src/request.rs`, with the bounded reader of `crates/pact-codec` |

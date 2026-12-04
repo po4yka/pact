@@ -8,7 +8,9 @@ use super::{Amount, Currency, FormattingRules};
 const V1: FormattingRules = FormattingRules::V1;
 
 fn amount(minor: u64, code: &str) -> String {
-    Amount::new(minor, Currency::from_code(code, V1).unwrap()).format(V1)
+    Amount::new(minor, Currency::from_code(code, V1).unwrap())
+        .unwrap()
+        .format(V1)
 }
 
 #[test]
@@ -23,7 +25,6 @@ fn formats_the_examples_of_the_design() {
 
 #[test]
 fn formats_the_edges() {
-    assert_eq!(amount(0, "GEL"), "0.00\u{00A0}GEL");
     assert_eq!(amount(5, "GEL"), "0.05\u{00A0}GEL");
     assert_eq!(amount(999_999, "GEL"), "9999.99\u{00A0}GEL");
     assert_eq!(amount(1_000_000, "GEL"), "10\u{202F}000.00\u{00A0}GEL");
@@ -99,6 +100,16 @@ fn the_table_has_the_reference_minor_units() {
 
 #[test]
 fn debug_output_has_no_amount() {
-    let amount = Amount::new(50_000, Currency::from_code("GEL", V1).unwrap());
+    let amount = Amount::new(50_000, Currency::from_code("GEL", V1).unwrap()).unwrap();
     assert_eq!(format!("{amount:?}"), "Amount(..)");
+}
+
+#[test]
+fn rejects_an_amount_of_zero() {
+    let currency = Currency::from_code("GEL", V1).unwrap();
+    assert_eq!(Amount::new(0, currency), Err(ErrorCategory::MalformedInput));
+    assert_eq!(
+        Amount::new(1, currency).map(|a| a.format(V1)),
+        Ok("0.01\u{00A0}GEL".to_owned())
+    );
 }
