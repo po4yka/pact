@@ -28,7 +28,8 @@ mod time;
 pub use error::{ErrorCategory, LengthError};
 pub use id::{
     CancellationGeneration, Challenge, DeviceEpoch, DeviceId, KeyBundleHash, KeyHandle,
-    OperationId, PayloadHash, PolicyVersion, RequestId, RoutingReference, SessionGeneration,
+    MemberReference, OperationId, PayloadHash, PolicyHash, PolicyVersion, RelationshipId,
+    RequestId, ResponderSetHash, RoutingReference, SessionGeneration,
 };
 pub use operation::{KeyPurpose, OperationToken};
 pub use profile::{ProfileId, ProfilePurpose, ProfileStatus};

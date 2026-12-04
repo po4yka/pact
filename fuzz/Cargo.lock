@@ -89,6 +89,15 @@ version = "0.0.0"
 dependencies = [
  "libfuzzer-sys",
  "pact-codec",
+ "pact-protocol",
+]
+
+[[package]]
+name = "pact-protocol"
+version = "0.1.0"
+dependencies = [
+ "pact-codec",
+ "pact-types",
 ]
 
 [[package]]

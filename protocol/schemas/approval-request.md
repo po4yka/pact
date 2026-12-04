@@ -1,0 +1,90 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+# ApprovalRequest: candidate field registry
+
+This is a candidate. Stage A freezes the field registry ([ARCHITECTURE.md §18.1](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol)). Until then, these keys and values MUST NOT be used to exchange production approvals. The fields are the fields of [ARCHITECTURE.md §7.2](../../docs/ARCHITECTURE.md#72-request) and [§7.3](../../docs/ARCHITECTURE.md#73-intent-example). The keys are numbered from 1 in that order. `crates/pact-protocol/src/request.rs` implements this schema.
+
+This schema is the payload of the signed request. It is the plaintext after capsule decryption and after the verification of both signatures ([CRYPTOGRAPHY.md §7.1](../../docs/CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object)). The parser does not decrypt and does not verify signatures.
+
+## Encoding rules
+
+- The encoding is the deterministic CBOR of [CRYPTOGRAPHY.md §5.1](../../docs/CRYPTOGRAPHY.md#51-deterministic-serialization).
+- Each map has exactly the keys of its table, in ascending order. Each field is required. A missing key, an unknown key, or a key out of order is a rejection.
+- An integer has the shortest form. A byte string has exactly the given length.
+- After the decode, the parser encodes the value again. The two byte sequences MUST be equal.
+- The total size of the request is at most 64 KiB, and the encoded structured intent is at most 16 KiB ([CRYPTOGRAPHY.md §5.3](../../docs/CRYPTOGRAPHY.md#53-limits-of-the-first-version)). The parser checks the total size before it decodes. The schema bounds each text field, so a valid structured intent is at most about 8.3 KiB.
+- `payee_name` and `purpose` are critical text: at most 4 KiB, with a visible character, and without a control, separator, or invisible character. `currency` and `account` have their own rules in the tables below ([ARCHITECTURE.md §15.5](../../docs/ARCHITECTURE.md#155-ui-model)).
+
+## ApprovalRequest
+
+| Key | Field | Type | Rule |
+| ---: | --- | --- | --- |
+| 1 | `protocol_version` | unsigned integer | Exactly 1 |
+| 2 | `request_id` | 32 bytes | `RequestId` |
+| 3 | `challenge` | 32 bytes | `Challenge` |
+| 4 | `initiator_device_id` | 32 bytes | `DeviceId` |
+| 5 | `initiator_device_epoch` | unsigned integer | `DeviceEpoch` |
+| 6 | `intended_responder` | 32 bytes | `MemberReference` of the addressee |
+| 7 | `permitted_responder_set_hash` | 64 bytes | SHA-512 hash |
+| 8 | `relationship_id` | 32 bytes | `RelationshipId` |
+| 9 | `intent_type` | unsigned integer | A value of the intent type table |
+| 10 | `intent_schema_version` | unsigned integer | Exactly 1 |
+| 11 | `structured_intent` | map | The map of the intent type |
+| 12 | `allowed_decisions` | array of unsigned integers | 1 or 2 values of the decision table, in strictly ascending order |
+| 13 | `issued_at_utc` | unsigned integer | Seconds since the Unix epoch |
+| 14 | `expires_at_utc` | unsigned integer | Seconds since the Unix epoch, later than `issued_at_utc` |
+| 15 | `freshness_policy_id` | unsigned integer | A value of the freshness table |
+| 16 | `request_policy_version` | unsigned integer | `PolicyVersion` |
+| 17 | `request_policy_hash` | 64 bytes | SHA-512 hash |
+| 18 | `required_signature_profile` | unsigned integer | Exactly 1, `Pact-Sign-1` |
+| 19 | `required_encryption_profile` | unsigned integer | Exactly 2, `Pact-Seal-2` |
+
+The parser checks the deadline only against `issued_at_utc`. The check of freshness against the clock and the policy is a later step of [ARCHITECTURE.md §7.6](../../docs/ARCHITECTURE.md#76-approval-algorithm).
+
+## Value tables
+
+Intent type, in the order of [ARCHITECTURE.md §7.1](../../docs/ARCHITECTURE.md#71-roles-and-semantics):
+
+| Value | Intent type | Parser |
+| ---: | --- | --- |
+| 1 | `contact_check` | Supported |
+| 2 | `claim_confirmation` | Supported |
+| 3 | `action_approval` | Rejected: not implemented |
+| 4 | `device_admission` | Rejected: not implemented |
+| 5 | `device_revocation` | Rejected: not implemented |
+| 6 | `recovery_approval` | Rejected: not implemented |
+
+Decision: 1 is `approve`, 2 is `decline`.
+
+Freshness policy ([ARCHITECTURE.md §9.3](../../docs/ARCHITECTURE.md#93-time-and-freshness)): 1 is interactive, 2 is deferred.
+
+Profile: 1 is `Pact-Sign-1`, 2 is `Pact-Seal-2`, 3 is `Pact-Vault-1`, in the order of `ProfileId::ALL`. A request can require only the profiles of the table above.
+
+An integer that is not in a table is malformed input. An intent type that is in the table but not implemented is an unsupported capability.
+
+## Structured intent
+
+`contact_check` has an empty map.
+
+`claim_confirmation`:
+
+| Key | Field | Type | Rule |
+| ---: | --- | --- | --- |
+| 1 | `speaker` | 32 bytes | `MemberReference`. It MUST be equal to `intended_responder` |
+| 2 | `statement` | unsigned integer | Exactly 1: "I requested this transfer". The UI makes the sentence; the request carries no statement text |
+| 3 | `payer` | 32 bytes | `MemberReference` of the request initiator |
+| 4 | `amount_minor` | unsigned integer | The amount in minor units |
+| 5 | `currency` | text | An alphabetic ISO 4217 code of the formatting rules, with a minor unit |
+| 6 | `beneficiary` | map | The beneficiary map |
+| 7 | `purpose` | text | Critical text |
+| 8 | `formatting_rules` | unsigned integer | Exactly 1, the rules of version 1 ([DESIGN.md §6.1](../../docs/DESIGN.md#61-languages-and-formats)) |
+
+`formatting_rules` is not in the example of [ARCHITECTURE.md §7.3](../../docs/ARCHITECTURE.md#73-intent-example), so it has the last key. [CRYPTOGRAPHY.md §5.2](../../docs/CRYPTOGRAPHY.md#52-text-and-money) requires the version of the rules with each amount.
+
+Beneficiary:
+
+| Key | Field | Type | Rule |
+| ---: | --- | --- | --- |
+| 1 | `kind` | unsigned integer | Exactly 1, a bank account |
+| 2 | `account` | text | 1 to 34 ASCII letters and digits |
+| 3 | `display_name` | text | Critical text |

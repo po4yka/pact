@@ -15,10 +15,18 @@ cargo-fuzz = true
 [dependencies]
 libfuzzer-sys = "=0.4.13"
 pact-codec = { path = "../crates/pact-codec" }
+pact-protocol = { path = "../crates/pact-protocol" }
 
 [[bin]]
 name = "vault_cbor"
 path = "fuzz_targets/vault_cbor.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "approval_request"
+path = "fuzz_targets/approval_request.rs"
 test = false
 doc = false
 bench = false

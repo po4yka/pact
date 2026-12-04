@@ -480,6 +480,8 @@ ApprovalRequest {
 
 `intended_responder` is a verified reference to the expected member. The request and the local policy pin the permitted devices. A carrier cannot replace the addressee.
 
+The candidate field registry of this payload is in [protocol/schemas/approval-request.md](../protocol/schemas/approval-request.md). The crate `pact-protocol` decodes and encodes it. The decoder rejects each field that is missing, unknown, out of order, or outside its table, and each encoding that is not the single permitted one. It supports the intents `contact_check` and `claim_confirmation`. The decoder does not decrypt and does not verify signatures, so no exported call uses it until the verification of both signatures exists.
+
 The request policy contains real requirements, not an arbitrary version string: permitted keys, authorization type, requirements for how current the revocation data is, and additional proofs. The receiving party can apply stricter local restrictions.
 
 ### 7.3. Intent example
