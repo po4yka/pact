@@ -1158,6 +1158,10 @@ The application binds access to the cryptographic operation. A separate face che
 
 The vault DEK is a generic password item of the data protection Keychain with `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly` and `userPresence`, and it is not synchronizable ([§15.2](#152-native-interfaces)). The two slots of the vault [rollback anchor](VAULT-AND-ARCHIVE.md#rollback-anchor) are generic password items with `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly` and no access control flag. They hold no secret, need no prompt, and are not synchronizable.
 
+On iOS, all adapters in the process MUST serialize inventory, creation, reading and deletion for each Keychain slot. Prompt cancellation MUST remain possible while a read holds the slot. Before a prompt, check the policy marker, the actual access control, the accessibility class and the synchronization attribute. The marker alone does not authorize a read. Compare the stored access control to a new one for the requested policy. Require `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly` and synchronization off.
+
+Bind the read to the persistent reference from the attribute check. Check the same reference and attributes with the returned data before copying any bytes to Pact. Reject missing attributes, a mismatch or an item that disappears during the read. Use a fresh `LAContext` with zero Touch ID reuse time. Invalidate the context when the read ends. A rollback anchor MUST NOT show a prompt.
+
 For two auth-per-use keys, Pact accepts two system prompts in a row when the platform needs them. Each key keeps its own per-use ACL. Pact cannot promise one biometric prompt for two independent signatures. The Stage B spike measures the real number of prompts and the UX ([§18.2](#182-stage-b-one-vertical-scenario)). A reuse of an LAContext or of an authorization window MUST NOT weaken the per-use ACL of a key.
 
 ### 13.4. Data Protection

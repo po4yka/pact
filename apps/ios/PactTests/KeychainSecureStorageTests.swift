@@ -113,18 +113,38 @@ nonisolated struct KeychainSecureStorageTests {
         #expect(try test.storage.open(.vaultDekA, policy: .userPresence) == nil)
     }
 
-    @Test func anItemWithADifferentPolicyIsRejected() throws {
+    @Test(arguments: ["other-policy", "user-presence"])
+    func anItemWithWeakerAccessibilityIsRejected(marker: String) throws {
         let test = TestStorage()
         defer { test.removeAll() }
-        // An item that a different policy wrote. It has no access control, so
-        // the test needs no passcode.
+        // This item needs no passcode, even when its marker claims user presence.
         let attributes: [CFString: Any] = [
             kSecClass: kSecClassGenericPassword,
             kSecAttrService: test.service,
             kSecAttrAccount: "vault-dek",
             kSecAttrAccessible: kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
-            kSecAttrGeneric: Data("other-policy".utf8),
+            kSecAttrGeneric: Data(marker.utf8),
             kSecUseDataProtectionKeychain: true,
+            kSecValueData: secret,
+        ]
+        try #require(SecItemAdd(attributes as CFDictionary, nil) == errSecSuccess)
+        #expect(throws: PactCoreError.storageFailure) {
+            try test.storage.open(.vaultDekA, policy: .userPresence)
+        }
+    }
+
+    @Test(.enabled(if: deviceOwnerAuthenticationIsAvailable()))
+    func aPresenceMarkerWithAnEmptyACLIsRejected() throws {
+        let test = TestStorage()
+        defer { test.removeAll() }
+        let attributes: [CFString: Any] = [
+            kSecClass: kSecClassGenericPassword,
+            kSecAttrService: test.service,
+            kSecAttrAccount: "vault-dek",
+            kSecAttrSynchronizable: false,
+            kSecUseDataProtectionKeychain: true,
+            kSecAttrAccessControl: try KeychainSecureStorage.accessControl(for: .unlockedDevice),
+            kSecAttrGeneric: KeychainSecureStorage.marker(of: .userPresence),
             kSecValueData: secret,
         ]
         try #require(SecItemAdd(attributes as CFDictionary, nil) == errSecSuccess)
