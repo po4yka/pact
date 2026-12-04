@@ -389,7 +389,12 @@ fn create_with_lost(
         deleted: Mutex::default(),
     });
     let storage: Arc<dyn PlatformSecureStorage> = slots.clone();
-    let created = Vault::new(dir.to_owned(), storage, Box::new(|| Ok(()))).create();
+    let created = Vault::new(
+        dir.to_owned(),
+        CheckedStorage::new(storage),
+        Box::new(|| Ok(())),
+    )
+    .create();
     let deleted = slots.deleted.lock().map_err(|_| "poisoned")?.clone();
     Ok((created.map(|status| status.key_generation), deleted))
 }
