@@ -28,6 +28,7 @@ class UniffiPactCoreTest {
                 PactException.StorageFailure() to PactErrorCategory.STORAGE_FAILURE,
                 PactException.MalformedInput() to PactErrorCategory.MALFORMED_INPUT,
                 PactException.InternalFailure() to PactErrorCategory.INTERNAL_FAILURE,
+                PactException.OutcomeUnknown() to PactErrorCategory.OUTCOME_UNKNOWN,
             )
 
         assertEquals(PactErrorCategory.entries.toSet(), expected.values.toSet())

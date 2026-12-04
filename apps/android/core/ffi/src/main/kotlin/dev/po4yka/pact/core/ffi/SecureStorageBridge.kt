@@ -7,7 +7,17 @@ import dev.po4yka.pact.core.ffi.generated.PactException
 import dev.po4yka.pact.core.ffi.generated.ProtectionLevel as GeneratedProtectionLevel
 import dev.po4yka.pact.core.ffi.generated.SecretItem as GeneratedSecretItem
 import dev.po4yka.pact.core.ffi.generated.SecureStorageProvider
+import dev.po4yka.pact.core.ffi.generated.secretItemLengths
 import java.util.concurrent.CancellationException
+
+/**
+ * The exact length of the value of each item, as the Rust core gives it. [SecretItem.byteCount]
+ * keeps a copy, because the JVM unit tests cannot load the Rust library. A device test compares the
+ * two. The call blocks its thread.
+ */
+public fun rustSecretItemLengths(): Map<SecretItem, Int> = callCore {
+    secretItemLengths().associate { it.item.toModel() to it.byteCount.toInt() }
+}
 
 /**
  * The generated provider interface over a hand-written [SecureStorage].
@@ -97,6 +107,7 @@ internal fun PactErrorCategory.toGenerated(): PactException =
         PactErrorCategory.STORAGE_FAILURE -> PactException.StorageFailure()
         PactErrorCategory.MALFORMED_INPUT -> PactException.MalformedInput()
         PactErrorCategory.INTERNAL_FAILURE -> PactException.InternalFailure()
+        PactErrorCategory.OUTCOME_UNKNOWN -> PactException.OutcomeUnknown()
     }
 
 internal fun GeneratedSecretItem.toModel(): SecretItem =

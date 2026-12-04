@@ -30,11 +30,14 @@ pub enum ErrorCategory {
     MalformedInput,
     /// The core failed internally. The operation has no result.
     InternalFailure,
+    /// The durable commit succeeded, but a later step failed. The call
+    /// releases no result. The next open shows if the change is in effect.
+    OutcomeUnknown,
 }
 
 impl ErrorCategory {
     /// All categories, in the order of `docs/ARCHITECTURE.md` §15.6.
-    pub const ALL: [Self; 8] = [
+    pub const ALL: [Self; 9] = [
         Self::UnsupportedCapability,
         Self::Locked,
         Self::Cancelled,
@@ -43,6 +46,7 @@ impl ErrorCategory {
         Self::StorageFailure,
         Self::MalformedInput,
         Self::InternalFailure,
+        Self::OutcomeUnknown,
     ];
 
     /// The fixed English name of the category in the specification.
@@ -57,6 +61,7 @@ impl ErrorCategory {
             Self::StorageFailure => "storage failure",
             Self::MalformedInput => "malformed input",
             Self::InternalFailure => "internal failure",
+            Self::OutcomeUnknown => "outcome unknown",
         }
     }
 }

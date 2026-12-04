@@ -23,4 +23,5 @@
     <string name="vault_storage">Pact could not open or update the vault.</string>
     <string name="vault_malformed">The vault data has an invalid format.</string>
     <string name="vault_internal">Pact could not complete this operation.</string>
+    <string name="vault_outcome_unknown">The change may be saved. Unlock the vault again to see the current state.</string>
 </resources>

@@ -81,7 +81,8 @@ public struct KeychainSecureStorage: SecureStorage {
     ) throws(PactCoreError) -> ProtectionLevel {
         try withSlot(item) { () throws(PactCoreError) in
             let access = try Self.accessControl(for: policy)
-            guard secret.count == item.byteCount else { throw .malformedInput }
+            guard let count = item.byteCount else { throw .internalFailure }
+            guard secret.count == count else { throw .malformedInput }
             try Self.requireDeviceOwnerAuthentication()
             var attributes = baseQuery(item)
             attributes[kSecAttrAccessControl] = access
@@ -143,12 +144,13 @@ public struct KeychainSecureStorage: SecureStorage {
         access: SecAccessControl,
         reference: Data
     ) throws(PactCoreError) -> Data {
+        guard let count = item.byteCount else { throw .internalFailure }
         guard attributes[kSecAttrService] as? String == service,
             attributes[kSecAttrAccount] as? String == Self.account(of: item),
             try Self.validate(attributes, policy: policy, access: access) == reference,
-            let data = attributes[kSecValueData] as? NSData, data.length == item.byteCount
+            let data = attributes[kSecValueData] as? NSData, data.length == count
         else { throw .storageFailure }
-        return unsafe Data(bytes: data.bytes, count: item.byteCount)
+        return unsafe Data(bytes: data.bytes, count: count)
     }
 
     /// Deletes the Keychain item of `item`. No prompt shows.

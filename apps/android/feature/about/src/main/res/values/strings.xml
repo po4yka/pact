@@ -30,4 +30,5 @@
     <string name="error_storage_failure">Pact could not read or write its data.</string>
     <string name="error_malformed_input">The data has an incorrect format. Pact rejected it.</string>
     <string name="error_internal_failure">Pact had an internal error. The operation has no result.</string>
+    <string name="error_outcome_unknown">Pact could not confirm the result. Open the data again to see the current state.</string>
 </resources>

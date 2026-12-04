@@ -92,6 +92,7 @@ internal fun PactException.toCategory(): PactErrorCategory =
         is PactException.StorageFailure -> PactErrorCategory.STORAGE_FAILURE
         is PactException.MalformedInput -> PactErrorCategory.MALFORMED_INPUT
         is PactException.InternalFailure -> PactErrorCategory.INTERNAL_FAILURE
+        is PactException.OutcomeUnknown -> PactErrorCategory.OUTCOME_UNKNOWN
     }
 
 internal fun GeneratedCoreInfo.toModel(): CoreInfo =

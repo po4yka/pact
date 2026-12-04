@@ -7,11 +7,13 @@
 use std::fs;
 use std::path::Path;
 use std::process::Command;
-use std::sync::PoisonError;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Barrier, PoisonError};
 
+use pact_crypto::secure_storage::{CheckedStorage, SecretItem};
 use pact_types::ErrorCategory;
 
-use super::{Directory, SPAWN, TestResult, vault};
+use super::{Directory, SPAWN, TestResult, TestSlots, Vault, vault};
 
 /// Copies the live database and its WAL, as an attacker with write access to the sandbox can.
 fn copy_database(from: &Path, to: &Path) -> TestResult {
@@ -209,5 +211,122 @@ fn interrupted_setup_and_both_sides_of_commit_recover() -> TestResult {
         assert_eq!(dir.0.join("test-key-b").try_exists()?, generation == 2);
         assert_eq!(dir.0.join("test-key-a").try_exists()?, generation == 1);
     }
+    Ok(())
+}
+
+/// A vault whose storage runs `on_protect` before each protect.
+fn hooked(
+    dir: &Path,
+    on_protect: impl Fn(SecretItem) -> Result<(), ErrorCategory> + Send + Sync + 'static,
+) -> Result<Vault, ErrorCategory> {
+    let slots = TestSlots {
+        root: dir.to_owned(),
+        fault: String::new(),
+        on_open: None,
+        on_protect: Some(Box::new(on_protect)),
+    };
+    Vault::new(
+        dir.to_owned(),
+        CheckedStorage::new(Arc::new(slots)),
+        Box::new(|| Ok(())),
+    )
+}
+
+fn is_anchor(item: SecretItem) -> bool {
+    matches!(item, SecretItem::VaultAnchorA | SecretItem::VaultAnchorB)
+}
+
+#[test]
+fn an_anchor_failure_after_a_commit_is_an_unknown_outcome() -> TestResult {
+    for rotate in [false, true] {
+        let dir = Directory::new()?;
+        vault(&dir.0, "")?.create()?;
+        // A device that locks after the commit fails each anchor write.
+        let failing = hooked(&dir.0, |item| {
+            if is_anchor(item) {
+                Err(ErrorCategory::Locked)
+            } else {
+                Ok(())
+            }
+        })?;
+        assert_eq!(failing.unlock()?.label, "");
+        let result = if rotate {
+            failing.rotate()
+        } else {
+            failing.set_label("committed")
+        };
+        assert_eq!(
+            result.err(),
+            Some(ErrorCategory::OutcomeUnknown),
+            "{rotate}"
+        );
+        // The commit stays, and the next open anchors it and deletes the retired key.
+        assert!(dir.0.join("test-key-a").try_exists()?);
+        drop(failing);
+        let reopened = vault(&dir.0, "")?.unlock()?;
+        assert_eq!(reopened.key_generation, if rotate { 2 } else { 1 });
+        assert_eq!(reopened.label, if rotate { "" } else { "committed" });
+        assert_eq!(dir.0.join("test-key-a").try_exists()?, !rotate);
+    }
+    Ok(())
+}
+
+#[test]
+fn a_transient_anchor_failure_is_retried_before_the_release() -> TestResult {
+    let dir = Directory::new()?;
+    vault(&dir.0, "")?.create()?;
+    let failed = Arc::new(AtomicBool::new(false));
+    let core = hooked(&dir.0, {
+        let failed = Arc::clone(&failed);
+        move |item| {
+            let first = is_anchor(item) && !failed.swap(true, Ordering::AcqRel);
+            if first {
+                Err(ErrorCategory::StorageFailure)
+            } else {
+                Ok(())
+            }
+        }
+    })?;
+    core.unlock()?;
+    assert_eq!(core.set_label("retried")?.label, "retried");
+    assert!(failed.load(Ordering::Acquire));
+    core.lock()?;
+    assert_eq!(vault(&dir.0, "")?.unlock()?.label, "retried");
+    Ok(())
+}
+
+#[test]
+fn a_lock_after_a_commit_is_an_unknown_outcome_not_a_cancellation() -> TestResult {
+    let dir = Directory::new()?;
+    vault(&dir.0, "")?.create()?;
+    let armed = Arc::new(AtomicBool::new(false));
+    let started = Arc::new(Barrier::new(2));
+    let resume = Arc::new(Barrier::new(2));
+    let core = Arc::new(hooked(&dir.0, {
+        let (armed, started, resume) = (
+            Arc::clone(&armed),
+            Arc::clone(&started),
+            Arc::clone(&resume),
+        );
+        move |item| {
+            if is_anchor(item) && armed.swap(false, Ordering::AcqRel) {
+                started.wait();
+                resume.wait();
+            }
+            Ok(())
+        }
+    })?);
+    core.unlock()?;
+    armed.store(true, Ordering::Release);
+    let task = {
+        let core = Arc::clone(&core);
+        std::thread::spawn(move || core.set_label("committed"))
+    };
+    started.wait();
+    core.lock()?;
+    resume.wait();
+    let result = task.join().map_err(|_| "the task panicked")?;
+    assert_eq!(result.err(), Some(ErrorCategory::OutcomeUnknown));
+    assert_eq!(vault(&dir.0, "")?.unlock()?.label, "committed");
     Ok(())
 }

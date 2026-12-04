@@ -39,7 +39,8 @@ pub use review::{
     PreparedOperationId, ReviewTerms,
 };
 pub use storage::{
-    AccessPolicy, ProtectionLevel, SecretItem, SecureStorageProvider, probe_secure_storage,
+    AccessPolicy, ProtectionLevel, SecretItem, SecretItemLength, SecureStorageProvider,
+    probe_secure_storage, secret_item_lengths,
 };
 
 uniffi::setup_scaffolding!();

@@ -61,7 +61,7 @@ impl VaultController {
             Ok(Arc::new(Self(pact_vault::Vault::new(
                 PathBuf::from(directory),
                 CheckedStorage::new(Arc::new(ForeignSecureStorage::new(storage))),
-                Box::new(move || files.protect_files().map_err(PactError::category)),
+                Box::new(move || files.protect_files().map_err(PactError::provider_category)),
             )?)))
         }))
     }

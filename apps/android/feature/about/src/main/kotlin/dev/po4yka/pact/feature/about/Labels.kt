@@ -44,4 +44,5 @@ internal fun PactErrorCategory.messageRes(): Int =
         PactErrorCategory.STORAGE_FAILURE -> R.string.error_storage_failure
         PactErrorCategory.MALFORMED_INPUT -> R.string.error_malformed_input
         PactErrorCategory.INTERNAL_FAILURE -> R.string.error_internal_failure
+        PactErrorCategory.OUTCOME_UNKNOWN -> R.string.error_outcome_unknown
     }
