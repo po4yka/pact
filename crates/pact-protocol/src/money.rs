@@ -77,9 +77,16 @@ pub struct Amount {
 
 impl Amount {
     /// Wraps an amount of minor units, for example `50000` for 500.00 GEL.
-    #[must_use]
-    pub const fn new(minor: u64, currency: Currency) -> Self {
-        Self { minor, currency }
+    ///
+    /// # Errors
+    ///
+    /// Returns [`ErrorCategory::MalformedInput`] for an amount of zero: a
+    /// payment request has a positive amount.
+    pub const fn new(minor: u64, currency: Currency) -> Result<Self, ErrorCategory> {
+        if minor == 0 {
+            return Err(ErrorCategory::MalformedInput);
+        }
+        Ok(Self { minor, currency })
     }
 
     /// Returns the amount in minor units.

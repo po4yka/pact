@@ -67,7 +67,8 @@ fn claim_intent() -> ClaimIntent {
             amount: Amount::new(
                 50_000,
                 Currency::from_code("GEL", FormattingRules::V1).unwrap(),
-            ),
+            )
+            .unwrap(),
             rules: FormattingRules::V1,
             payee_name: CriticalText::new("Nino Beridze".to_owned()).unwrap(),
             payment_details: PaymentDetails::BankAccount(
@@ -229,7 +230,7 @@ fn the_largest_claim_stays_within_the_limits() {
     let long = "a".repeat(CriticalText::MAX_LEN);
     intent.claim.payee_name = CriticalText::new(long.clone()).unwrap();
     intent.claim.purpose = CriticalText::new(long).unwrap();
-    intent.claim.amount = Amount::new(u64::MAX, intent.claim.amount.currency());
+    intent.claim.amount = Amount::new(u64::MAX, intent.claim.amount.currency()).unwrap();
     let bytes = request(Intent::ClaimConfirmation(intent.clone()))
         .encode()
         .unwrap();
@@ -368,6 +369,7 @@ fn rejects_malformed_requests_part_2() {
             claim_request(|c| c[0].1 = Value::Bytes(vec![0x88; 32])),
         ),
         ("statement 2", claim_request(|c| c[1].1 = Value::Uint(2))),
+        ("amount 0", claim_request(|c| c[3].1 = Value::Uint(0))),
         (
             "lowercase currency",
             claim_request(|c| c[4].1 = Value::Text("gel")),

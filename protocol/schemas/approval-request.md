@@ -73,7 +73,7 @@ An integer that is not in a table is malformed input. An intent type that is in 
 | 1 | `speaker` | 32 bytes | `MemberReference`. It MUST be equal to `intended_responder` |
 | 2 | `statement` | unsigned integer | Exactly 1: "I requested this transfer". The UI makes the sentence; the request carries no statement text |
 | 3 | `payer` | 32 bytes | `MemberReference` of the request initiator |
-| 4 | `amount_minor` | unsigned integer | The amount in minor units |
+| 4 | `amount_minor` | unsigned integer | The amount in minor units. It is not 0 |
 | 5 | `currency` | text | An alphabetic ISO 4217 code of the formatting rules, with a minor unit |
 | 6 | `beneficiary` | map | The beneficiary map |
 | 7 | `purpose` | text | Critical text |

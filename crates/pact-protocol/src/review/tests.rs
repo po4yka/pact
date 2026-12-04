@@ -29,7 +29,7 @@ fn token() -> OperationToken {
 fn claim() -> PaymentClaim {
     let rules = FormattingRules::V1;
     PaymentClaim {
-        amount: Amount::new(50_000, Currency::from_code("GEL", rules).unwrap()),
+        amount: Amount::new(50_000, Currency::from_code("GEL", rules).unwrap()).unwrap(),
         rules,
         payee_name: CriticalText::new("Nino Beridze".to_owned()).unwrap(),
         payment_details: PaymentDetails::BankAccount(

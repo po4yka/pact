@@ -267,7 +267,7 @@ fn read_claim(
     Ok(ClaimIntent {
         payer,
         claim: PaymentClaim {
-            amount: Amount::new(amount_minor, currency),
+            amount: Amount::new(amount_minor, currency)?,
             rules,
             payee_name,
             payment_details: PaymentDetails::BankAccount(account),
