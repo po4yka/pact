@@ -23,6 +23,8 @@ path = [
   "fuzz/corpus/vault_cbor/seed-*.cbor",
   "**/Package.resolved",
   "**/*.png",
+  # The String Catalogs are JSON, which has no comment syntax.
+  "**/*.xcstrings",
   # The JSON configuration of swift format, which has no comment syntax.
   "apps/ios/.swift-format",
   # Xcode and Gradle write these files and remove a comment that they do not

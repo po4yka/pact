@@ -72,9 +72,18 @@ impl Operation<'_> {
         if contains(SecretItem::VaultDekB)? || contains(SecretItem::RecipientSeedB)? {
             return Err(STORAGE);
         }
-        let previous_seed = contains(SecretItem::RecipientSeedA)?;
-        let db = if contains(SecretItem::VaultDekA)? {
-            if !lease.exists(true)? {
+        // Setup creates the staged database before it protects a slot, and only after all four
+        // slots report absence. Thus while it exists, each A slot belongs to this unpublished
+        // setup. A slot that fails its presence check is treated as an interrupted write, for
+        // example a wrapping key without its file. A transient failure restarts only this setup.
+        let staged = lease.exists(true)?;
+        let present = |item| match contains(item) {
+            Err(ErrorCategory::StorageFailure) if staged => self.delete(item).map(|()| false),
+            result => result,
+        };
+        let previous_seed = present(SecretItem::RecipientSeedA)?;
+        let db = if present(SecretItem::VaultDekA)? {
+            if !staged {
                 return Err(STORAGE);
             }
             let db = lease.connect(true)?;
@@ -82,7 +91,12 @@ impl Operation<'_> {
             db
         } else {
             if previous_seed {
-                return Err(STORAGE);
+                // Without a staged database, a seed is the state of a lost vault.
+                if !staged {
+                    return Err(STORAGE);
+                }
+                // No DEK opens the staged database, so its seed binding cannot be confirmed.
+                self.delete(SecretItem::RecipientSeedA)?;
             }
             lease.discard_unprotected_setup()?;
             let db = lease.create()?;
