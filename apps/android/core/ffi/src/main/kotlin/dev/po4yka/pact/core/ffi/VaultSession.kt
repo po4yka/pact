@@ -7,6 +7,7 @@ import dev.po4yka.pact.core.ffi.generated.VaultFilesProvider
 import dev.po4yka.pact.core.ffi.generated.VaultStatus as GeneratedVaultStatus
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
+import kotlinx.coroutines.CancellableContinuation
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -103,19 +104,47 @@ private class RustVaultSession(
                     // cancellation.
                 }
             }
-            dispatcher.dispatch(result.context) {
-                if (result.isActive) {
-                    try {
-                        val status = callCore { action(controller()) }
-                        result.resume(VaultStatus(status.keyGeneration, status.label))
-                    } catch (failure: PactCoreException) {
-                        result.resumeWithException(failure)
-                    } catch (failure: CancellationException) {
-                        result.cancel(failure)
-                    }
-                }
-            }
+            dispatcher.dispatch(result.context) { if (result.isActive) complete(result, action) }
         }
+
+    /** Runs [action] on the dispatcher thread and resumes [result] for each outcome. */
+    // The last catch is generic on purpose: failClosed ends the call for each throwable that
+    // callCore does not map, so that no caller waits.
+    @Suppress("detekt:TooGenericExceptionCaught")
+    private fun complete(
+        result: CancellableContinuation<VaultStatus>,
+        action: (VaultController) -> GeneratedVaultStatus,
+    ) {
+        try {
+            val status = callCore { action(controller()) }
+            result.resume(VaultStatus(status.keyGeneration, status.label))
+        } catch (failure: PactCoreException) {
+            result.resumeWithException(failure)
+        } catch (failure: CancellationException) {
+            result.cancel(failure)
+        } catch (failure: Throwable) {
+            failClosed(result, failure)
+        }
+    }
+
+    /**
+     * Ends the call for a throwable that [callCore] does not map: a checked exception, for example
+     * from JNA, or an [Error]. The session is locked first, so no later call reaches the
+     * controller. The caller never waits. An [Error] is rethrown after the resume, so that the
+     * process still stops (docs/ARCHITECTURE.md §15.6).
+     */
+    private fun failClosed(result: CancellableContinuation<VaultStatus>, failure: Throwable) {
+        try {
+            lockVault()
+        } catch (_: PactCoreException) {
+            // The handle has been retired and closed.
+        } finally {
+            result.resumeWithException(
+                failure as? Error ?: PactCoreException(PactErrorCategory.INTERNAL_FAILURE),
+            )
+        }
+        if (failure is Error) throw failure
+    }
 
     override suspend fun createVault(): VaultStatus = execute { it.createVault() }
 
