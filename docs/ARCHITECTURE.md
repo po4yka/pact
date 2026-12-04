@@ -173,7 +173,7 @@ If an integration appears later, the recipient of the result MUST verify the aud
 | Network shutdown, or a list of permitted services | No server of its own to block; local channels between devices; each carrier that still works | When no carrier works, only devices that are near each other can exchange data |
 | Removal of the application from a store | No protection in the protocol | The first version uses only the App Store and Google Play ([§16.8](#168-distribution-of-the-application)) |
 | Traffic recording for future analysis | A PQ component in the key agreement | The strength of the algorithm and of the implementation stays an assumption |
-| Replay of an old response | Random challenge, local pending record, atomic completion | A full rollback of local state needs additional measures |
+| Replay of an old response | Random challenge, local pending record, atomic completion, the vault rollback anchor | A rollback of local state together with the platform key store needs additional measures |
 | Theft of a locked phone | System protection, hardware keys, ACLs, closed vault | Dependence on the device, the passcode, and platform vulnerabilities |
 | Control of the unlocked application | Typed operations, key authorization, parser isolation | A compromised process can see plaintext and try to use permitted keys |
 | Compromise of the OS or hardware | Risk reduction through hardware boundaries and integrity signals | An application has no full protection from its own compromised base |
@@ -838,7 +838,7 @@ AEAD of separate records also does not prove the completeness and consistency of
 
 The manifest is updated in one transaction with the records and is verified before the state is used. A missing revocation, an old version of a single record, or an inconsistent root gives `Uncertain` or a refusal to open the critical state. It is prohibited to substitute safe-looking default values for critical records that disappeared.
 
-A full old manifest together with the matching correct snapshot can still be a rollback. Consistency protection does not prove that the state is current. The exact manifest format and its update algorithm are a release condition.
+A full old manifest together with the matching correct snapshot can still be a rollback. Consistency protection does not prove that the state is current. The [rollback anchor](VAULT-AND-ARCHIVE.md#rollback-anchor) in the platform secure storage records the newest committed manifest version, and an open rejects an older snapshot. It does not detect a rollback of the database together with the platform key store. The exact manifest format and its update algorithm are a release condition.
 
 If the system key container is still there but the database or the manifest is gone, the application does not silently create a new "clean" replay state with the earlier device identity. This situation is a loss of state. It needs a separate recovery or the issue of a new device.
 
@@ -1154,7 +1154,7 @@ The mode is selected explicitly and has an effect on recovery. Pact uses `userPr
 
 The application binds access to the cryptographic operation. A separate face check call that returned a boolean does not replace the key ACL.
 
-The vault DEK is a generic password item of the data protection Keychain with `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly` and `userPresence`, and it is not synchronizable ([§15.2](#152-native-interfaces)).
+The vault DEK is a generic password item of the data protection Keychain with `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly` and `userPresence`, and it is not synchronizable ([§15.2](#152-native-interfaces)). The two slots of the vault [rollback anchor](VAULT-AND-ARCHIVE.md#rollback-anchor) are generic password items with `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly` and no access control flag. They hold no secret, need no prompt, and are not synchronizable.
 
 For two auth-per-use keys, Pact accepts two system prompts in a row when the platform needs them. Each key keeps its own per-use ACL. Pact cannot promise one biometric prompt for two independent signatures. The Stage B spike measures the real number of prompts and the UX ([§18.2](#182-stage-b-one-vertical-scenario)). A reuse of an LAContext or of an authorization window MUST NOT weaken the per-use ACL of a key.
 
@@ -1289,17 +1289,21 @@ The approval key uses suitable restrictions:
 - `BiometricPrompt.CryptoObject` with the specific permitted operation;
 - `setUnlockedDeviceRequired(true)` as an additional condition;
 - an explicitly selected behavior on lock removal;
-- `setInvalidatedByBiometricEnrollment(false)`, so that a biometric change does not destroy the keys. A device test confirms this behavior.
+- `setInvalidatedByBiometricEnrollment(false)`, so that a biometric change does not destroy the keys. The instrumented test `WrappingKeyInfoDeviceTest` creates a vault wrapping key with the production key spec and reads its `KeyInfo`. It confirms that this flag is false, that each use needs authentication with a strong biometric or the device credential, and that the key needs an unlocked device. When the key is in the TEE or StrongBox, the test also confirms that the secure hardware enforces the authentication. An emulator has no secure hardware, so it skips that part. The test does not enroll a biometric. The behavior after a real enrollment is a device test of [§17.4](#174-device-tests) that is not done yet.
 
 The approval keys and the management keys both use these restrictions. Each use needs the presence of the user. The AES-256-GCM key that wraps the vault DEK uses them too, in StrongBox when the device has it, otherwise in the TEE. The wrapped DEK is a file in `noBackupFilesDir` ([§14.8](#148-backup-and-transfer-to-ios), [§15.2](#152-native-interfaces)). The file format and its AEAD associated data, which binds the item and the policy, are local to the adapter: no other device reads them, so they are not a protocol format.
 
 Before each wrap or unwrap, the Android adapter MUST check the exact key with `KeyInfo`. The key MUST be in StrongBox or the TEE, require an unlocked device, and require hardware-enforced authentication for each use with the configured authenticators. A failed check stops the operation before cipher initialization, a prompt, or a file write. A rejected open preserves the stored item. If an adapter reports success with software protection, Rust rejects it and reports any error from cleanup.
+
+The two slots of the vault [rollback anchor](VAULT-AND-ARCHIVE.md#rollback-anchor) use an AES-256-GCM key with `setUnlockedDeviceRequired(true)` and without user authentication, in StrongBox or the TEE. The adapter checks this exact key with `KeyInfo` and shows no prompt. Each protect creates a new key, and each delete destroys it, so a restored older file of a slot fails authentication.
 
 Protect MUST start with an empty slot. If a write fails after rename, remove the new file and sync its directory before deleting the new wrapping key. If removal or sync fails, keep the key and report the cleanup error. A retry of deletion MUST sync the directory even if the file is already absent. A slot with only a file or only a key fails the inventory check. Protect MUST NOT overwrite it.
 
 Map a Keystore or cipher failure that requires user authentication to `Locked`. Other provider failures return `StorageFailure`. Only a typed error may cross the native callback boundary. Do not forward a native exception message or cause.
 
 The result of the system check is not stored as a general `isAuthenticated = true` that permits signing of arbitrary future data. [Biometric auth][s-android-biometric], [KeyGenParameterSpec.Builder][s-android-keygen-builder].
+
+The system prompt MUST start only on a resumed activity. The activity is the prompt host from `onResume` to `onPause`. A paused activity can be partly covered by a window of a different application, so it starts no prompt. The adapter reads the host before it starts a prompt, and again on the main thread immediately before the start. It does not read the host while the prompt shows. At API level 37 the system prompt is a SystemUI window, also for the device credential, so the prompt of Pact does not pause the activity of Pact. A unit test checks the host at each lifecycle step.
 
 One `CryptoObject` SHOULD NOT be treated as a permission for two independent keys at the same time. If the two parts of the hybrid signature need auth-per-use, Pact MUST verify the possibility and the number of system confirmations on a real device. Pact accepts two system prompts in a row when the platform needs them. Each key keeps its own per-use ACL. The application does not weaken the ACL for convenience without a change of the agreed policy. The Stage B spike measures the UX ([§18.2](#182-stage-b-one-vertical-scenario)).
 
@@ -1480,14 +1484,19 @@ The default Kotlin integration uses JNA. Take this into account for packaging an
 
 The binding generator is fixed together with its version. A small manual C ABI is permitted if it is simpler for the security review. In that case, buffer ownership, lifetimes, errors, and threads are specified manually.
 
+`SecureStorageProvider` and `VaultFilesProvider` MUST be callback interfaces. Rust calls the native providers. UniFFI MUST NOT export Rust methods or object clone and free functions for either provider. The vault controller owns the file callback and calls it to protect the database and its sidecar files.
+
 #### Secure storage transfer
 
-Each slot holds exactly 32 bytes. UniFFI MUST NOT serialize a slot secret or a pointer. Rust gives a synchronous protect or open callback a unique nonzero transfer number. It is valid only on the calling thread during that callback. A thread can have only one active transfer. The counter MUST NOT wrap. No lock or mutable borrow remains held across a prompt.
+Each slot holds exactly the length of its item: 32 bytes for a DEK, a recipient seed and the probe, and 72 bytes for a [rollback anchor](VAULT-AND-ARCHIVE.md#rollback-anchor). Rust sets the length of each transfer from the typed item. The native side never chooses it. UniFFI MUST NOT serialize a slot secret or a pointer. Rust gives a synchronous protect or open callback a unique nonzero transfer number. It is valid only on the calling thread during that callback. A thread can have only one active transfer. The counter MUST NOT wrap. No lock or mutable borrow remains held across a prompt.
 
 - Protect calls `pact_slot_read_v1` once to copy the secret into a native buffer before protection.
 - Open calls `pact_slot_write_v1` once to supply the authenticated secret. A missing item returns false without a transfer.
-- Each C call receives the number, a pointer and a byte count. Check the number, direction, non-null pointer and exact length before copying. Reject a repeated transfer or a result inconsistent with the copy. The caller MUST provide a live, separate 32-byte allocation with exclusive write access for read, or stable read access for write. Rust never retains the native pointer. Status 0 means success, 1 means storage failure and 2 means internal failure.
+- Each C call receives the number, a pointer and a byte count. Check the number, direction, non-null pointer and the exact length of the item of the transfer before copying. Reject a repeated transfer or a result inconsistent with the copy. The caller MUST provide a live, separate allocation of that length with exclusive write access for read, or stable read access for write. Rust never retains the native pointer. Status 0 means success, 1 means storage failure and 2 means internal failure.
 - Rust uses `SecretBytes` for transfer storage. Revoke the number and drop unclaimed bytes when the callback returns, fails or unwinds. The vault checks the session again before accepting the result. Native adapters clear the temporary buffers they control on every exit. A platform may allocate or copy a value internally before the adapter can check its length. The limits of [§15.7](#157-memory) apply.
+- A Swift adapter MUST NOT keep the `Data` of `protect` after the call, and `open` MUST return a new `Data` that nothing else references. `Data` is copy-on-write: with a second reference, `resetBytes` clears a new copy and the shared bytes stay.
+- Pact does not clear these copies: the `NSData` and `CFData` copies of the Keychain (the value of `SecItemAdd` and the result of `SecItemCopyMatching`), the intermediate buffers of the Android Keystore cipher, and the wrapped bytes of the secret file and their read buffers.
+- The Kotlin adapter finds the two C functions by name when it runs. A missing library or symbol is `InternalFailure`. The build of each Android library and of each iOS slice fails if the library does not export `pact_slot_read_v1` and `pact_slot_write_v1`.
 
 ### 15.4. Asynchrony and cancellation
 

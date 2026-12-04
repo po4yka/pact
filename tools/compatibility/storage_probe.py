@@ -224,8 +224,22 @@ class StorageProbe(unittest.TestCase):
     def test_vault_slot_version_and_snapshot(self):
         # Same public record as pact-vault/src/snapshot/tests.rs.
         key, root = destination_record(bytes([11]) * 32, bytes(range(24)), 2)
-        self.assertEqual(self.aead.seal(key, root[6], cbor([]), cbor(root)).hex(),
-                         "b97724edbc6ca33896054f50582fe04daa")
+        sealed = self.aead.seal(key, root[6], cbor([]), cbor(root))
+        self.assertEqual(sealed.hex(), "b97724edbc6ca33896054f50582fe04daa")
+        changed = sealed[:-1] + bytes([sealed[-1] ^ 1])
+        with self.assertRaises(ValueError):
+            self.aead.open(key, root[6], changed, cbor(root))
+        # Same public manifest as pact-vault/src/snapshot/tests.rs.
+        key, aad = manifest_inputs(1, bytes(range(24)))
+        sealed = self.aead.seal(key, bytes(range(24)), cbor([]), aad)
+        self.assertEqual(sealed.hex(), "63d4e56176adde5a6214b7e41376c992f0")
+        changed = sealed[:-1] + bytes([sealed[-1] ^ 1])
+        _, newer = manifest_inputs(2, bytes(range(24)))
+        for case, nonce, data, header in (("tag", bytes(range(24)), changed, aad),
+                                          ("version", bytes(range(24)), sealed, newer),
+                                          ("nonce", bytes(24), sealed, aad)):
+            with self.subTest(case=case), self.assertRaises(ValueError):
+                self.aead.open(key, nonce, data, header)
         vault, ident, salt, dek = (bytes([i]) * 32 for i in range(1, 5))
         info = cbor(["Pact/VaultRecord/1", vault, 7, ident])
         key = HKDF(hashes.SHA512(), 32, salt, info).derive(dek)

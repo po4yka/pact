@@ -18,7 +18,7 @@ class WrappedSecretTest {
 
     private fun decodeFailure(bytes: ByteArray): PactErrorCategory =
         try {
-            WrappedSecret.decode(bytes)
+            WrappedSecret.decode(bytes, SecretItem.VAULT_DEK_A)
             throw AssertionError("the decode did not fail")
         } catch (exception: PactCoreException) {
             exception.category
@@ -27,7 +27,10 @@ class WrappedSecretTest {
     @Test
     fun anEncodedSecretDecodesToTheSameFields() {
         val decoded =
-            WrappedSecret.decode(WrappedSecret(AccessPolicy.USER_PRESENCE, iv, ciphertext).encode())
+            WrappedSecret.decode(
+                WrappedSecret(AccessPolicy.USER_PRESENCE, iv, ciphertext).encode(),
+                SecretItem.VAULT_DEK_A,
+            )
         assertEquals(AccessPolicy.USER_PRESENCE, decoded.policy)
         assertArrayEquals(iv, decoded.iv)
         assertArrayEquals(ciphertext, decoded.ciphertext)
@@ -48,6 +51,24 @@ class WrappedSecretTest {
             )
         for (bytes in cases) {
             assertEquals(PactErrorCategory.STORAGE_FAILURE, decodeFailure(bytes))
+        }
+    }
+
+    @Test
+    fun eachItemDecodesOnlyItsOwnLength() {
+        val anchor = WrappedSecret(AccessPolicy.UNLOCKED_DEVICE, iv, ByteArray(72 + 16)).encode()
+        val dek = WrappedSecret(AccessPolicy.USER_PRESENCE, iv, ciphertext).encode()
+        assertEquals(88, WrappedSecret.decode(anchor, SecretItem.VAULT_ANCHOR_A).ciphertext.size)
+        for ((bytes, item) in
+            listOf(anchor to SecretItem.VAULT_DEK_A, dek to SecretItem.VAULT_ANCHOR_B)) {
+            val failure =
+                try {
+                    WrappedSecret.decode(bytes, item)
+                    null
+                } catch (exception: PactCoreException) {
+                    exception.category
+                }
+            assertEquals(PactErrorCategory.STORAGE_FAILURE, failure)
         }
     }
 

@@ -24,7 +24,7 @@ Read these first: `AGENTS.md` (Conventions: `unsafe`; invariants 10 and 11), `do
 1. If `crates/` does not exist, report \"No Rust workspace yet. Nothing to audit.\" and the verdict `pass`.
 2. Inventory: `rg -n --type rust '\\bunsafe\\b|no_mangle|extern \"C\"' crates/`. Also list each crate `lib.rs` that lacks `#![forbid(unsafe_code)]`.
 3. Get the change under review: `git diff` against the base the request names, or `git diff HEAD`. Audit the changed unsafe code first, then the code it calls.
-4. Miri: use the crate list, the pinned nightly toolchain, and the flags of the `rust-miri` CI job (`docs/STATIC-ANALYSIS.md` §3.6: `pact-types`, `pact-codec`, `pact-crypto`, `pact-protocol`, `pact-policy`). Read the toolchain and flags from the CI workflow; do not use an unpinned `+nightly`. Miri cannot run FFI or native code, so it does not check `pact-ffi`, where the `unsafe` code is. Put `pact-ffi` under \"Checks not run\" and audit it by reading.
+4. Miri: use the crate list, the pinned nightly toolchain, and the flags of the `rust-miri` CI job (`docs/STATIC-ANALYSIS.md` §3.6): the run of `pact-types`, `pact-codec`, `pact-crypto`, `pact-protocol`, and `pact-policy`, and the run of `pact-ffi --lib storage::transfer`. Read the toolchain and flags from the CI workflow; do not use an unpinned `+nightly`. Miri cannot run FFI or native code. In `pact-ffi` it checks only the slot copies that the Rust tests of `storage::transfer` call; audit the other `unsafe` code of `pact-ffi` by reading, and put it under \"Checks not run\".
 5. Do not install toolchains or dependencies. If a command is missing, list it under \"Checks not run\".
 
 ## Report

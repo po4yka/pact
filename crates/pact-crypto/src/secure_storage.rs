@@ -30,6 +30,42 @@ pub enum SecretItem {
     RecipientSeedA,
     /// The second X-Wing recipient seed slot.
     RecipientSeedB,
+    /// The vault rollback anchor of an odd manifest version
+    /// (`docs/VAULT-AND-ARCHIVE.md`, Rollback anchor). It is not secret.
+    VaultAnchorA,
+    /// The vault rollback anchor of an even manifest version.
+    VaultAnchorB,
+}
+
+impl SecretItem {
+    /// The exact length of the value of the item.
+    #[must_use]
+    pub const fn value_len(self) -> usize {
+        match self {
+            Self::VaultAnchorA | Self::VaultAnchorB => ANCHOR_BYTES,
+            Self::VaultDekA
+            | Self::VaultDekB
+            | Self::RecipientSeedA
+            | Self::RecipientSeedB
+            | Self::StorageProbe => ITEM_BYTES,
+        }
+    }
+
+    /// Returns `true` if the core keeps the item with `policy`. The policy of
+    /// each item is fixed, so an error of the core cannot store a DEK without
+    /// user presence. The probe accepts each supported policy.
+    #[must_use]
+    pub const fn accepts(self, policy: AccessPolicy) -> bool {
+        match self {
+            Self::VaultAnchorA | Self::VaultAnchorB => {
+                matches!(policy, AccessPolicy::UnlockedDevice)
+            }
+            Self::VaultDekA | Self::VaultDekB | Self::RecipientSeedA | Self::RecipientSeedB => {
+                matches!(policy, AccessPolicy::UserPresence)
+            }
+            Self::StorageProbe => policy.is_supported(),
+        }
+    }
 }
 
 /// The access policy of an item (`docs/ARCHITECTURE.md` §13.3, §14.3).
@@ -50,16 +86,22 @@ pub enum AccessPolicy {
     /// implement this policy yet: it is rejected as an unsupported
     /// capability.
     CurrentBiometry,
+    /// Each use needs only an unlocked device; no prompt shows. iOS:
+    /// `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly` without an access
+    /// control flag. Android: a Keystore key with `setUnlockedDeviceRequired`
+    /// and without user authentication. This is the policy of the vault
+    /// rollback anchor, which is not secret.
+    UnlockedDevice,
 }
 
 impl AccessPolicy {
-    /// Returns `true` if the core uses this policy. Only
-    /// [`AccessPolicy::UserPresence`] is in use; the core rejects each other
-    /// policy before it calls a provider, so no platform can accept it alone.
+    /// Returns `true` if the core uses this policy. The core rejects each
+    /// other policy before it calls a provider, so no platform can accept it
+    /// alone.
     #[must_use]
     pub const fn is_supported(self) -> bool {
         match self {
-            Self::UserPresence => true,
+            Self::UserPresence | Self::UnlockedDevice => true,
             Self::CurrentBiometry => false,
         }
     }
@@ -101,6 +143,9 @@ impl ProtectionLevel {
 /// The DEK, X-Wing seed and public probe each have 32 bytes.
 pub const ITEM_BYTES: usize = 32;
 
+/// The rollback anchor: an 8-byte manifest version and a SHA-512 digest.
+pub const ANCHOR_BYTES: usize = 72;
+
 /// The fixed value of [`SecretItem::StorageProbe`]. It is not a secret.
 const PROBE_VALUE: [u8; ITEM_BYTES] = *b"Pact/SecureStorageProbe/1\0\0\0\0\0\0\0";
 
@@ -135,9 +180,9 @@ impl CheckedStorage {
     /// # Errors
     ///
     /// Returns [`ErrorCategory::UnsupportedCapability`] for a policy that
-    /// [`AccessPolicy::is_supported`] rejects, and
-    /// [`ErrorCategory::MalformedInput`] for a secret that does not have 32
-    /// bytes, each without a provider call. Returns the error of the provider.
+    /// [`SecretItem::accepts`] rejects, and [`ErrorCategory::MalformedInput`]
+    /// for a secret whose length is not [`SecretItem::value_len`], each without
+    /// a provider call. Returns the error of the provider.
     /// Returns [`ErrorCategory::UnsupportedCapability`] if the provider
     /// reports a protection that [`ProtectionLevel::is_accepted`] rejects. If
     /// removal of that item fails, returns the cleanup error.
@@ -155,9 +200,9 @@ impl CheckedStorage {
     /// # Errors
     ///
     /// Returns [`ErrorCategory::UnsupportedCapability`] for a policy that
-    /// [`AccessPolicy::is_supported`] rejects, without a provider call, and
-    /// the error of the provider. Returns [`ErrorCategory::StorageFailure`]
-    /// for an opened secret that does not have 32 bytes.
+    /// [`SecretItem::accepts`] rejects, without a provider call, and the error
+    /// of the provider. Returns [`ErrorCategory::StorageFailure`] for an opened
+    /// value whose length is not [`SecretItem::value_len`].
     pub fn open(
         &self,
         item: SecretItem,
@@ -182,8 +227,8 @@ fn protect(
     policy: AccessPolicy,
     secret: &SecretBytes,
 ) -> ProviderResult<ProtectionLevel> {
-    require_supported(policy)?;
-    if secret.len() != ITEM_BYTES {
+    require_supported(item, policy)?;
+    if secret.len() != item.value_len() {
         return Err(ErrorCategory::MalformedInput);
     }
     let level = storage.protect(item, policy, secret)?;
@@ -201,19 +246,19 @@ fn open(
     item: SecretItem,
     policy: AccessPolicy,
 ) -> ProviderResult<Option<SecretBytes>> {
-    require_supported(policy)?;
+    require_supported(item, policy)?;
     let opened = storage.open(item, policy)?;
     if opened
         .as_ref()
-        .is_some_and(|secret| secret.len() != ITEM_BYTES)
+        .is_some_and(|secret| secret.len() != item.value_len())
     {
         return Err(ErrorCategory::StorageFailure);
     }
     Ok(opened)
 }
 
-fn require_supported(policy: AccessPolicy) -> ProviderResult<()> {
-    if policy.is_supported() {
+fn require_supported(item: SecretItem, policy: AccessPolicy) -> ProviderResult<()> {
+    if item.accepts(policy) {
         Ok(())
     } else {
         Err(ErrorCategory::UnsupportedCapability)
@@ -238,7 +283,7 @@ pub fn probe(
     policy: AccessPolicy,
 ) -> ProviderResult<ProtectionLevel> {
     let item = SecretItem::StorageProbe;
-    require_supported(policy)?;
+    require_supported(item, policy)?;
     storage.delete(item)?;
     let probe_value = SecretBytes::from_vec(PROBE_VALUE.to_vec())?;
     let level = protect(storage, item, policy, &probe_value)?;

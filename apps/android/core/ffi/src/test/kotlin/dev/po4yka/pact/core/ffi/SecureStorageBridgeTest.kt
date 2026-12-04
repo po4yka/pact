@@ -6,6 +6,7 @@ import dev.po4yka.pact.core.ffi.generated.AccessPolicy as GeneratedAccessPolicy
 import dev.po4yka.pact.core.ffi.generated.PactException
 import dev.po4yka.pact.core.ffi.generated.ProtectionLevel as GeneratedProtectionLevel
 import dev.po4yka.pact.core.ffi.generated.SecretItem as GeneratedSecretItem
+import java.io.IOException
 import java.util.concurrent.CancellationException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch
@@ -47,20 +48,22 @@ private class MemoryStorage(var rejection: PactErrorCategory? = null) : SecureSt
     }
 }
 
+/** The value that the transfer moves for an item of [size] bytes. */
+private fun pattern(size: Int) = ByteArray(size) { it.toByte() }
+
 private class TestTransfer : SlotTransfer {
-    val expected = ByteArray(SecureStorage.ITEM_BYTES) { it.toByte() }
     var taken: ByteArray? = null
     var supplied: ByteArray? = null
 
     override fun read(id: ULong, destination: ByteArray) {
         assertEquals(1uL, id)
-        expected.copyInto(destination)
+        pattern(destination.size).copyInto(destination)
         taken = destination
     }
 
     override fun write(id: ULong, source: ByteArray) {
         assertEquals(2uL, id)
-        assertArrayEquals(expected, source)
+        assertArrayEquals(pattern(source.size), source)
         supplied = source
     }
 }
@@ -90,6 +93,35 @@ class SecureStorageBridgeTest {
                 failure.category
             }
         assertEquals(PactErrorCategory.LOCKED, error)
+    }
+
+    @Test
+    fun aCheckedExceptionEndsTheVaultCallWithInternalFailureAndLocksTheSession() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        var promptRetired = false
+        // The platform lambda throws a checked exception that callCore does not map, as JNA can.
+        val vault =
+            rustVaultSession(
+                dispatcher,
+                { throw IOException("native detail") },
+                MemoryStorage(),
+                { throw AssertionError("files were touched without a controller") },
+                { promptRetired = true },
+            )
+        val categories =
+            List(2) {
+                try {
+                    vault.unlockVault()
+                    throw AssertionError("the vault call succeeded")
+                } catch (failure: PactCoreException) {
+                    failure.category
+                }
+            }
+        assertEquals(
+            listOf(PactErrorCategory.INTERNAL_FAILURE, PactErrorCategory.LOCKED),
+            categories,
+        )
+        assertEquals(true, promptRetired)
     }
 
     @Test
@@ -161,8 +193,51 @@ class SecureStorageBridgeTest {
     }
 
     @Test
+    fun aMissingNativeSymbolIsATypedInternalFailure() {
+        val opened = ByteArray(SecureStorage.ITEM_BYTES) { 7 }
+        val storage =
+            object : SecureStorage by MemoryStorage() {
+                override fun open(item: SecretItem, policy: AccessPolicy): ByteArray = opened
+            }
+        val unlinked =
+            object : SlotTransfer {
+                override fun read(id: ULong, destination: ByteArray) {
+                    throw UnsatisfiedLinkError("pact_slot_read_v1")
+                }
+
+                override fun write(id: ULong, source: ByteArray) {
+                    throw UnsatisfiedLinkError("pact_slot_write_v1")
+                }
+            }
+        val bridge = SecureStorageBridge(storage, unlinked)
+
+        val read =
+            assertThrows(PactException.InternalFailure::class.java) {
+                bridge.protectItem(
+                    GeneratedSecretItem.VAULT_DEK_A,
+                    GeneratedAccessPolicy.USER_PRESENCE,
+                    1uL,
+                )
+            }
+        val write =
+            assertThrows(PactException.InternalFailure::class.java) {
+                bridge.openItem(
+                    GeneratedSecretItem.VAULT_DEK_A,
+                    GeneratedAccessPolicy.USER_PRESENCE,
+                    2uL,
+                )
+            }
+        assertNull(read.cause)
+        assertNull(write.cause)
+        assertArrayEquals(ByteArray(SecureStorage.ITEM_BYTES), opened)
+    }
+
+    @Test
     fun invalidOpenLengthsAreClearedBeforeNativeAllocation() {
-        for (size in listOf(0, 31, 33, 1025)) {
+        val cases =
+            listOf(0, 31, 33, 72, 1025).map { it to GeneratedSecretItem.VAULT_DEK_A } +
+                listOf(0, 32, 71, 73).map { it to GeneratedSecretItem.VAULT_ANCHOR_A }
+        for ((size, item) in cases) {
             val bytes = ByteArray(size) { 7 }
             val storage =
                 object : SecureStorage by MemoryStorage() {
@@ -171,15 +246,37 @@ class SecureStorageBridgeTest {
             val slots = TestTransfer()
             assertThrows(PactException.StorageFailure::class.java) {
                 SecureStorageBridge(storage, slots)
-                    .openItem(
-                        GeneratedSecretItem.VAULT_DEK_A,
-                        GeneratedAccessPolicy.USER_PRESENCE,
-                        2uL,
-                    )
+                    .openItem(item, GeneratedAccessPolicy.USER_PRESENCE, 2uL)
             }
             assertNull(slots.supplied)
             assertArrayEquals(ByteArray(size), bytes)
         }
+    }
+
+    @Test
+    fun anAnchorMovesItsOwnLengthInBothDirections() {
+        val storage = MemoryStorage()
+        val slots = TestTransfer()
+        val bridge = SecureStorageBridge(storage, slots)
+        bridge.protectItem(
+            GeneratedSecretItem.VAULT_ANCHOR_B,
+            GeneratedAccessPolicy.UNLOCKED_DEVICE,
+            1uL,
+        )
+        assertArrayEquals(
+            pattern(SecureStorage.ANCHOR_BYTES),
+            storage.items.getValue(SecretItem.VAULT_ANCHOR_B).second,
+        )
+        assertArrayEquals(ByteArray(SecureStorage.ANCHOR_BYTES), slots.taken)
+        assertEquals(
+            true,
+            bridge.openItem(
+                GeneratedSecretItem.VAULT_ANCHOR_B,
+                GeneratedAccessPolicy.UNLOCKED_DEVICE,
+                2uL,
+            ),
+        )
+        assertArrayEquals(ByteArray(SecureStorage.ANCHOR_BYTES), slots.supplied)
     }
 
     @Test

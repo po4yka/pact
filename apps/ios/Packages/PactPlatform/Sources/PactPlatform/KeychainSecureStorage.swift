@@ -15,9 +15,11 @@ internal import Security
 ///   passcode and an unlocked device. It does not go into a backup or to a
 ///   new device, and a removal of the passcode deletes it (AGENTS.md,
 ///   invariant 12).
-/// - The `SecAccessControl` flag `.userPresence`: each read of the data
-///   needs a biometric or the device passcode. A change of the enrolled
-///   biometrics does not delete the item.
+/// - With ``AccessPolicy/userPresence``, the `SecAccessControl` flag
+///   `.userPresence`: each read of the data needs a biometric or the device
+///   passcode. A change of the enrolled biometrics does not delete the item.
+///   With ``AccessPolicy/unlockedDevice``, no flag: a read needs only an
+///   unlocked device and shows no prompt. The vault rollback anchor uses it.
 /// - Not synchronizable, so it does not go into iCloud Keychain.
 ///
 /// The policy is stored in `kSecAttrGeneric`. An open with a different policy
@@ -62,7 +64,7 @@ public struct KeychainSecureStorage: SecureStorage {
     ) throws(PactCoreError) -> ProtectionLevel {
         try prompts.requireActive()
         let flags = try Self.accessFlags(for: policy)
-        guard secret.count == SecretItem.byteCount else { throw .malformedInput }
+        guard secret.count == item.byteCount else { throw .malformedInput }
         try Self.requireDeviceOwnerAuthentication()
         guard
             let access = SecAccessControlCreateWithFlags(
@@ -85,8 +87,10 @@ public struct KeychainSecureStorage: SecureStorage {
         return .keychain
     }
 
-    /// Checks the stored policy without a prompt, then reads the data. The
-    /// read shows the system prompt for a biometric or the passcode.
+    /// Checks the stored policy without a prompt, then reads the data. With
+    /// ``AccessPolicy/userPresence`` the read shows the system prompt for a
+    /// biometric or the passcode; with ``AccessPolicy/unlockedDevice`` it
+    /// shows no prompt.
     public func open(_ item: SecretItem, policy: AccessPolicy) throws(PactCoreError) -> Data? {
         // The read blocks until the user answers the prompt; on the main thread it would block
         // the UI that shows the prompt.
@@ -114,11 +118,11 @@ public struct KeychainSecureStorage: SecureStorage {
         let status = unsafe SecItemCopyMatching(query as CFDictionary, &result)
         switch status {
         case errSecSuccess:
-            guard let data = result as? NSData, data.length == SecretItem.byteCount else {
+            guard let data = result as? NSData, data.length == item.byteCount else {
                 throw .storageFailure
             }
             // Give the bridge an owned buffer that it can clear after the transfer.
-            return unsafe Data(bytes: data.bytes, count: SecretItem.byteCount)
+            return unsafe Data(bytes: data.bytes, count: item.byteCount)
         case errSecItemNotFound:
             return nil
         default:
@@ -178,6 +182,8 @@ public struct KeychainSecureStorage: SecureStorage {
         case .recipientSeedA: "recipient-seed-a"
         case .recipientSeedB: "recipient-seed-b"
         case .storageProbe: "storage-probe"
+        case .vaultAnchorA: "vault-anchor-a"
+        case .vaultAnchorB: "vault-anchor-b"
         }
     }
 
@@ -185,16 +191,18 @@ public struct KeychainSecureStorage: SecureStorage {
         switch policy {
         case .userPresence: Data("user-presence".utf8)
         case .currentBiometry: Data("current-biometry".utf8)
+        case .unlockedDevice: Data("unlocked-device".utf8)
         }
     }
 
-    /// The `SecAccessControl` flags of `policy`. Only ``AccessPolicy/userPresence``
-    /// is implemented; the other policies fail closed.
+    /// The `SecAccessControl` flags of `policy`. ``AccessPolicy/currentBiometry``
+    /// is not implemented and fails closed.
     static func accessFlags(
         for policy: AccessPolicy
     ) throws(PactCoreError) -> SecAccessControlCreateFlags {
         switch policy {
         case .userPresence: .userPresence
+        case .unlockedDevice: []
         case .currentBiometry: throw .unsupportedCapability
         }
     }

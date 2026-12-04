@@ -311,7 +311,7 @@ These are proposed engineering limits, not limits of the cryptographic primitive
 | Fields of one map | 64 |
 | Usual text field | 4 KiB or less by the specific schema |
 | Simultaneously pending requests of one contact | A small quota, for example 10 |
-| One secret in the platform secure storage, for example the vault DEK | Exactly 32 bytes for every current slot |
+| One value in the platform secure storage | Exactly 32 bytes for a DEK, a recipient seed and the probe; exactly 72 bytes for a vault rollback anchor |
 
 The final limits are refined on real attestation chains and devices. An object over the limit is rejected before expensive cryptographic processing. Compressed attachments and automatically loaded URLs are not necessary in the first version.
 
@@ -448,6 +448,7 @@ A signing provider receives the exact immutable `ToBeSigned` bytes or a handle t
 | `Pact/SignedObject/1` | Common signed object | [§7.1](#71-domain-separation-and-the-common-signed-object) |
 | `Pact/HPKE/1` | Input of the hash that gives the HPKE `info` of a capsule | [§8.3](#83-context-and-aead) |
 | `Pact/VaultRecord/1` | Key derivation of a vault record | [§9.1](#91-record-format) |
+| `Pact/VaultAnchor/1` | Hash of the vault bootstrap in the rollback anchor | [VAULT-AND-ARCHIVE.md](VAULT-AND-ARCHIVE.md#rollback-anchor) |
 | `Pact/TrustEvent/1` | Hash of a trust event body | [ARCHITECTURE.md §11.2](ARCHITECTURE.md#112-governing-events) |
 | `Pact/TrustState/1` | Hash of the canonical trust state | [ARCHITECTURE.md §11.2](ARCHITECTURE.md#112-governing-events) |
 | `Pact/VoiceKey/1` | Research: derivation of the pairwise voice key | [§13.2](#132-model) |
@@ -794,7 +795,7 @@ The RustCrypto AEAD enables explicit cipher key erasure. Pact clears the extract
 | 7. Advisories | No RustSec advisory for the crate on 1 December 2026 (`cargo deny check`) |
 | 8. `unsafe` and dependencies | About 20 `unsafe` sites for the volatile writes and the barriers. No dependency with the default features; `serde` and `zeroize_derive` are optional and not enabled |
 | 9. Pins | `=1.9.2` in the workspace and in `Cargo.lock`; a `cargo vet` exemption until an audit exists |
-| 10. Native providers | The native adapter owns and clears its temporary transfer buffers ([ARCHITECTURE.md §15.2](ARCHITECTURE.md#152-native-interfaces)) |
+| 10. Native providers | The native adapter clears the temporary transfer buffers that it controls. It does not clear the Keychain `NSData` and `CFData` copies, the intermediate buffers of the Keystore cipher, or the wrapped bytes of the secret file ([ARCHITECTURE.md §15.2](ARCHITECTURE.md#152-native-interfaces), [§15.3](ARCHITECTURE.md#153-uniffi)) |
 
 ## 15. Mandatory cross-platform vectors
 

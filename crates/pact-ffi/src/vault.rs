@@ -13,7 +13,7 @@ use crate::storage::ForeignSecureStorage;
 use crate::{PactError, SecureStorageProvider};
 
 /// Protects the private database and the sidecars created by SQLite.
-#[uniffi::export(with_foreign)]
+#[uniffi::export(callback_interface)]
 pub trait VaultFilesProvider: Send + Sync {
     /// Applies and checks native protection on the fixed vault directory and its open files.
     ///
@@ -55,18 +55,14 @@ impl VaultController {
     pub fn new(
         directory: String,
         storage: Box<dyn SecureStorageProvider>,
-        files: Arc<dyn VaultFilesProvider>,
+        files: Box<dyn VaultFilesProvider>,
     ) -> Result<Arc<Self>, PactError> {
         guard(AssertUnwindSafe(move || {
-            let path = PathBuf::from(directory);
-            if !path.is_absolute() {
-                return Err(PactError::MalformedInput);
-            }
             Ok(Arc::new(Self(pact_vault::Vault::new(
-                path,
+                PathBuf::from(directory),
                 CheckedStorage::new(Arc::new(ForeignSecureStorage::new(storage))),
                 Box::new(move || files.protect_files().map_err(PactError::category)),
-            ))))
+            )?)))
         }))
     }
     /// Creates the first vault or completes authenticated initial setup after interruption.

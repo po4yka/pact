@@ -2,6 +2,9 @@
 
 use super::*;
 
+const DEK: SecretItem = SecretItem::VaultDekA;
+const ANCHOR: SecretItem = SecretItem::VaultAnchorA;
+
 #[expect(
     unsafe_code,
     reason = "Exercise the C ABI with a borrowed destination."
@@ -31,16 +34,16 @@ pub(in crate::storage) fn supply(id: u64, bytes: &[u8]) -> Result<(), PactError>
 
 #[test]
 fn rejects_missing_duplicate_and_contradictory_results() {
-    assert!(open(|_| Ok(true)).is_err());
+    assert!(open(DEK, |_| Ok(true)).is_err());
     assert!(
-        open(|id| {
+        open(DEK, |id| {
             supply(id, &[1; 32])?;
             Ok(false)
         })
         .is_err()
     );
     assert!(
-        open(|id| {
+        open(DEK, |id| {
             supply(id, &[1; 32])?;
             assert!(supply(id, &[2; 32]).is_err());
             Ok(true)
@@ -48,7 +51,7 @@ fn rejects_missing_duplicate_and_contradictory_results() {
         .is_err()
     );
     assert!(
-        protect(&SecretBytes::zeroed(32).unwrap(), |_| Ok(
+        protect(DEK, &SecretBytes::zeroed(32).unwrap(), |_| Ok(
             ProtectionLevel::Keychain
         ))
         .is_err()
@@ -65,7 +68,7 @@ fn checks_null_size_and_direction_before_copy() {
     for size in [0, 31, 33, 1025] {
         let mut dest = vec![17; size];
         assert!(
-            protect(&secret, |id| {
+            protect(DEK, &secret, |id| {
                 take(id, &mut dest)?;
                 Ok(ProtectionLevel::Keychain)
             })
@@ -73,7 +76,7 @@ fn checks_null_size_and_direction_before_copy() {
         );
         assert!(dest.iter().all(|&b| b == 17));
         assert!(
-            open(|id| {
+            open(DEK, |id| {
                 supply(id, &dest)?;
                 Ok(true)
             })
@@ -81,7 +84,7 @@ fn checks_null_size_and_direction_before_copy() {
         );
     }
     assert!(
-        open(|id| {
+        open(DEK, |id| {
             // SAFETY: The ABI explicitly permits null for rejection.
             assert_eq!(unsafe { pact_slot_write_v1(id, std::ptr::null(), 32) }, 1);
             Ok(false)
@@ -89,7 +92,7 @@ fn checks_null_size_and_direction_before_copy() {
         .is_err()
     );
     assert!(
-        protect(&secret, |id| {
+        protect(DEK, &secret, |id| {
             // SAFETY: The ABI explicitly permits null for rejection.
             let result = unsafe { pact_slot_read_v1(id, std::ptr::null_mut(), 32) };
             assert_eq!(result, 1);
@@ -98,7 +101,7 @@ fn checks_null_size_and_direction_before_copy() {
         .is_err()
     );
     assert!(
-        open(|id| {
+        open(DEK, |id| {
             let mut dest = [17; 32];
             assert!(take(id, &mut dest).is_err());
             assert_eq!(dest, [17; 32]);
@@ -112,7 +115,7 @@ fn checks_null_size_and_direction_before_copy() {
 fn expired_numbers_reentry_and_another_thread_cannot_take_a_secret() {
     let mut expired = 0;
     assert!(
-        open(|id| {
+        open(DEK, |id| {
             expired = id;
             Ok(false)
         })
@@ -120,8 +123,8 @@ fn expired_numbers_reentry_and_another_thread_cannot_take_a_secret() {
         .is_none()
     );
     let secret = SecretBytes::from_vec(vec![7; 32]).unwrap();
-    protect(&secret, |id| {
-        assert!(open(|_| Ok(false)).is_err());
+    protect(DEK, &secret, |id| {
+        assert!(open(DEK, |_| Ok(false)).is_err());
         assert!(take(expired, &mut [0; 32]).is_err());
         std::thread::spawn(move || assert!(take(id, &mut [0; 32]).is_err()))
             .join()
@@ -137,7 +140,7 @@ fn expired_numbers_reentry_and_another_thread_cannot_take_a_secret() {
 #[test]
 fn cancellation_and_unwind_revoke_the_transfer() {
     assert!(matches!(
-        open(|id| {
+        open(DEK, |id| {
             supply(id, &[7; 32])?;
             Err(PactError::Cancelled)
         }),
@@ -145,12 +148,59 @@ fn cancellation_and_unwind_revoke_the_transfer() {
     ));
     assert!(
         std::panic::catch_unwind(|| {
-            open(|id| {
+            open(DEK, |id| {
                 supply(id, &[7; 32])?;
                 panic!("test callback")
             })
         })
         .is_err()
     );
-    assert!(open(|_| Ok(false)).unwrap().is_none());
+    assert!(open(DEK, |_| Ok(false)).unwrap().is_none());
+}
+
+#[test]
+fn each_item_moves_exactly_its_own_length() {
+    for (item, len, other) in [(DEK, 32, 72), (ANCHOR, 72, 32)] {
+        let secret = SecretBytes::from_vec(vec![9; len]).unwrap();
+        protect(item, &secret, |id| {
+            let mut dest = vec![0; len];
+            take(id, &mut dest)?;
+            assert!(dest.iter().all(|&b| b == 9));
+            Ok(ProtectionLevel::Keychain)
+        })
+        .unwrap();
+        let opened = open(item, |id| {
+            supply(id, &vec![5; len])?;
+            Ok(true)
+        })
+        .unwrap()
+        .unwrap();
+        assert_eq!(opened.expose_secret(), vec![5; len].as_slice());
+
+        // A secret of the length of the other item fails before the callback.
+        let wrong = SecretBytes::from_vec(vec![9; other]).unwrap();
+        assert!(matches!(
+            protect(item, &wrong, |_| panic!("the callback must not run")),
+            Err(PactError::MalformedInput)
+        ));
+        // The native side cannot choose a different length in either direction.
+        for size in [len - 1, len + 1, other] {
+            let mut dest = vec![17; size];
+            assert!(
+                protect(item, &secret, |id| {
+                    take(id, &mut dest)?;
+                    Ok(ProtectionLevel::Keychain)
+                })
+                .is_err()
+            );
+            assert!(dest.iter().all(|&b| b == 17));
+            assert!(
+                open(item, |id| {
+                    supply(id, &vec![5; size])?;
+                    Ok(true)
+                })
+                .is_err()
+            );
+        }
+    }
 }

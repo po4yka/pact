@@ -66,7 +66,7 @@ A tool can check a part of some invariants of [AGENTS.md](../AGENTS.md#invariant
 | `cargo-vet` | 0.10.3 | Records of the audit of each dependency version |
 | `cargo-shear` | 1.14.1 | Unused dependencies |
 | `cargo-geiger` | 0.14.0 | Report of `unsafe` in the dependencies; not a gate |
-| Miri | Pinned nightly toolchain | Undefined behavior in the Rust code without FFI |
+| Miri | Pinned nightly toolchain | Undefined behavior in the Rust code without FFI, and in the Rust tests of the slot ABI of `pact-ffi` (`storage::transfer`) |
 | `cargo-fuzz` | 0.13.2 | Fuzzing ([ARCHITECTURE.md §17.5](ARCHITECTURE.md#175-fuzzing-and-negative-tests)) |
 
 - The edition is Rust 2024. No later edition is stable.
@@ -235,9 +235,11 @@ The user approved detekt 2.0.0-alpha.7 as an advisory check. Its compatibility t
 
 A task in `build-logic` checks the module graph of [PLATFORM-STACK.md §3.7](PLATFORM-STACK.md#37-module-structure): a `:feature:*` module depends only on `:core:*` modules, and only `:core:ffi` contains the `.so` files and the UniFFI bindings. The task fails the build on a violation. No library is necessary for this check.
 
-### 4.7. MTE mode
+### 4.7. MTE mode and exported activities
 
 A task in `build-logic`, `verify<Variant>MemtagMode`, reads the merged manifest of each variant of `:app`. The `<application>` element MUST have `android:memtagMode="sync"`, and no other element, for example a `<process>`, can set a different mode ([ARCHITECTURE.md §14.10](ARCHITECTURE.md#1410-parser-and-mte)). The task reads the merged manifest, so it also sees the manifest of a library or a source set. `package<Variant>`, `bundle<Variant>`, and `assemble<Variant>` depend on the task, so an APK, an App Bundle, and an installation through `install<Variant>` are covered. The parser refuses a document type. The tests of `build-logic` cover the check. The check does not show that a device enforces MTE.
+
+A second task, `verify<Variant>ExportedActivities`, reads the same merged manifest. Exactly one `<activity>` or `<activity-alias>` MUST have `android:exported="true"`, because the application has one activity with the screen protection of its window ([ARCHITECTURE.md §14.9](ARCHITECTURE.md#149-screen-overlay-and-accessibility)). A library manifest that adds a second exported activity, for example `androidx.activity.ComponentActivity` of `compose-ui-test-manifest` or the `PreviewActivity` of `ui-tooling` in the debug build, fails the build. The debug manifest of `:app` removes these two activities. The same tasks depend on it, and the tests of `build-logic` cover it.
 
 ## 5. iOS
 
@@ -296,7 +298,7 @@ The user selected SwiftLint 0.65.1. It adds rules that `swift format` and the co
 
 - A test plan configuration runs the unit tests with Address Sanitizer. A second configuration runs them with Thread Sanitizer.
 - `apps/ios/Pact.xctestplan` is the test plan of the scheme `Pact`. It has three configurations: `Default`, `Address Sanitizer`, and `Thread Sanitizer`. `apps/ios/test.sh` runs `Default`. `apps/ios/sanitize.sh address|thread` runs one sanitizer configuration for the application target. A Swift package has no test plan, so the script runs the tests of each package with `-enableAddressSanitizer YES` or `-enableThreadSanitizer YES`. On 1 December 2026, both sanitizer runs passed on the simulator.
-- The Rust static library is not instrumented. The sanitizers check the Swift code and the calls into the generated bindings. Miri checks the Rust code without FFI ([§3.6](#36-dynamic-analysis-in-ci)).
+- The Rust static library is not instrumented. The sanitizers check the Swift code and the calls into the generated bindings. Miri checks the Rust code without FFI and the Rust tests of the slot ABI ([§3.6](#36-dynamic-analysis-in-ci)).
 - The Clang static analyzer (`xcodebuild analyze`) is not used. It checks C and Objective-C code, and Pact has no such code in the application.
 
 ### 5.6. Enhanced Security
@@ -383,12 +385,12 @@ The `repo` job also runs the [capsule and quorum reference tests](CAPSULE-FORMAT
 | Job | Runner | Commands | Blocking |
 | --- | --- | --- | --- |
 | `rust-lint` | Linux | `cargo fmt --check`; `cargo clippy` with `-D warnings` ([§3.3](#33-clippy)); `cargo doc` with `RUSTDOCFLAGS="-D warnings"` | Yes |
-| `rust-test` | Linux | `cargo test --workspace --locked`; `tools/packaging/generate-bindings.sh --check` | Yes |
+| `rust-test` | Linux | `cargo test --workspace --locked`, `tools/packaging/generate-bindings.sh --check`, and a check of the vault provider exports in the host library | Yes |
 | `rust-supply-chain` | Linux | `cargo deny check`; `cargo vet --locked`; `cargo shear`; the release feature check ([§3.5](#35-supply-chain)) | Yes |
 | `rust-miri` | Linux, pinned nightly | Miri on the crates of [§3.6](#36-dynamic-analysis-in-ci) | Yes |
 | `rust-fuzz-smoke` | Linux, pinned nightly | A short run of each fuzz target | Yes |
 | `android-lint` | Linux | ktfmt check with `-Ppact.ktfmt=true`; `:app:lintRelease`; the build with `allWarningsAsErrors` and `--warning-mode=fail`; the module rules | Yes |
-| `android-test` | Linux | `testDebugUnitTest`; `verifyRoborazziDebug`; `assembleRelease` with R8, the 16 KB alignment check, and the MTE mode check ([§4.7](#47-mte-mode)); the tests of `build-logic` | Yes |
+| `android-test` | Linux | `testDebugUnitTest`; `verifyRoborazziDebug`; `assembleRelease` with R8, the 16 KB alignment check, and the MTE mode and exported activity checks ([§4.7](#47-mte-mode-and-exported-activities)); the tests of `build-logic` | Yes |
 | `android-detekt` | Linux | detekt with type resolution | No |
 | `ios-lint` | macOS, Xcode 27.2 | `swift format lint --strict`; the build with warnings as errors; `swiftlint lint --strict`; `swiftlint analyze`; the Enhanced Security check ([§5.6](#56-enhanced-security)) | Yes, after the check of [§5.4](#54-swiftlint) |
 | `ios-test` | macOS, Xcode 27.2 | `apps/ios/test.sh`; `apps/ios/sanitize.sh address`; `apps/ios/sanitize.sh thread` ([§5.5](#55-sanitizers)) | Yes |

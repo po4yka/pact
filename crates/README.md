@@ -43,7 +43,7 @@ Rules:
 ## Rules for code
 
 - The workspace lints are in the root `Cargo.toml`. Each crate inherits them with `[lints] workspace = true`.
-- Only `pact-ffi` permits hand-written unsafe operations. Each native slot copy has a local lint exception and a safety comment.
+- Only `pact-ffi` permits hand-written unsafe operations. Each native slot copy has a local lint exception and a safety comment. Miri runs the Rust tests of the slot copies (`docs/STATIC-ANALYSIS.md` §3.6).
 - Library code has no `unwrap`, `expect`, `panic!`, or indexing that can panic. Test code can use them.
 - A new dependency needs the approval of the user and an exact version (`AGENTS.md`, Conventions).
 
