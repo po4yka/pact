@@ -13,7 +13,7 @@ use std::sync::{Arc, Mutex};
 use super::Vault;
 use pact_crypto::provider::{EntropyProvider, PlatformSecureStorage, ProviderResult};
 use pact_crypto::secret::SecretBytes;
-use pact_crypto::secure_storage::{AccessPolicy, ProtectionLevel, SecretItem};
+use pact_crypto::secure_storage::{AccessPolicy, CheckedStorage, ProtectionLevel, SecretItem};
 use pact_crypto::vault::SystemEntropy;
 use pact_types::ErrorCategory;
 use rusqlite::Connection;
@@ -109,11 +109,11 @@ impl PlatformSecureStorage for TestSlots {
 fn vault(dir: &Path, fault: &str) -> Result<Vault, ErrorCategory> {
     Vault::new(
         dir.to_owned(),
-        Arc::new(TestSlots {
+        CheckedStorage::new(Arc::new(TestSlots {
             root: dir.to_owned(),
             fault: fault.to_owned(),
             on_open: None,
-        }),
+        })),
         Box::new(|| Ok(())),
     )
 }
@@ -411,7 +411,12 @@ fn create_with_lost(
         deleted: Mutex::default(),
     });
     let storage: Arc<dyn PlatformSecureStorage> = slots.clone();
-    let created = Vault::new(dir.to_owned(), storage, Box::new(|| Ok(())))?.create();
+    let created = Vault::new(
+        dir.to_owned(),
+        CheckedStorage::new(storage),
+        Box::new(|| Ok(())),
+    )?
+    .create();
     let deleted = slots.deleted.lock().map_err(|_| "poisoned")?.clone();
     Ok((created.map(|status| status.key_generation), deleted))
 }
@@ -540,7 +545,7 @@ fn a_lock_during_a_seed_prompt_rejects_its_result() -> TestResult {
     };
     let core = Arc::new(Vault::new(
         dir.0.clone(),
-        Arc::new(slots),
+        CheckedStorage::new(Arc::new(slots)),
         Box::new(|| Ok(())),
     )?);
     core.unlock()?;

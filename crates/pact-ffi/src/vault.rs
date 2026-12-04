@@ -6,6 +6,8 @@ use std::panic::AssertUnwindSafe;
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use pact_crypto::secure_storage::CheckedStorage;
+
 use crate::boundary::guard;
 use crate::storage::ForeignSecureStorage;
 use crate::{PactError, SecureStorageProvider};
@@ -58,7 +60,7 @@ impl VaultController {
         guard(AssertUnwindSafe(move || {
             Ok(Arc::new(Self(pact_vault::Vault::new(
                 PathBuf::from(directory),
-                Arc::new(ForeignSecureStorage::new(storage)),
+                CheckedStorage::new(Arc::new(ForeignSecureStorage::new(storage))),
                 Box::new(move || files.protect_files().map_err(PactError::category)),
             )?)))
         }))
