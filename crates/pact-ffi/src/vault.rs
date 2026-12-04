@@ -6,6 +6,8 @@ use std::panic::AssertUnwindSafe;
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use pact_crypto::secure_storage::CheckedStorage;
+
 use crate::boundary::guard;
 use crate::storage::ForeignSecureStorage;
 use crate::{PactError, SecureStorageProvider};
@@ -52,19 +54,15 @@ impl VaultController {
     #[uniffi::constructor]
     pub fn new(
         directory: String,
-        storage: Arc<dyn SecureStorageProvider>,
+        storage: Box<dyn SecureStorageProvider>,
         files: Arc<dyn VaultFilesProvider>,
     ) -> Result<Arc<Self>, PactError> {
         guard(AssertUnwindSafe(move || {
-            let path = PathBuf::from(directory);
-            if !path.is_absolute() {
-                return Err(PactError::MalformedInput);
-            }
             Ok(Arc::new(Self(pact_vault::Vault::new(
-                path,
-                Arc::new(ForeignSecureStorage::new(storage)),
+                PathBuf::from(directory),
+                CheckedStorage::new(Arc::new(ForeignSecureStorage::new(storage))),
                 Box::new(move || files.protect_files().map_err(PactError::category)),
-            ))))
+            )?)))
         }))
     }
     /// Creates the first vault or completes authenticated initial setup after interruption.

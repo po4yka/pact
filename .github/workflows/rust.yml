@@ -132,12 +132,14 @@ jobs:
       - name: Install the pinned nightly with Miri
         run: rustup toolchain install "${PACT_NIGHTLY}" --profile minimal --component miri,rust-src
 
-      # The crates without FFI (STATIC-ANALYSIS §3.6). Miri does not run
-      # pact-ffi or the calls through Swift and Kotlin.
+      # The crates without FFI (STATIC-ANALYSIS §3.6).
       - name: Miri
         run: >-
           cargo "+${PACT_NIGHTLY}" miri test --locked
           -p pact-types -p pact-codec -p pact-crypto -p pact-protocol -p pact-policy
+
+      - name: Miri on the Rust slot ABI
+        run: cargo "+${PACT_NIGHTLY}" miri test --locked -p pact-ffi --lib storage::transfer
 
   rust-fuzz-smoke:
     name: rust-fuzz-smoke

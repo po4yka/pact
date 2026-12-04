@@ -57,18 +57,25 @@ public enum class ProtectionLevel {
  * the secret.
  */
 public interface SecureStorage {
+    public companion object {
+        /** Exact slot size in the native storage ABI. */
+        public const val ITEM_BYTES: Int = 32
+    }
+
     /** Checks slot metadata without authenticating or reading the secret. */
     public fun contains(item: SecretItem): Boolean
 
     /**
-     * Keeps [secret] as [item] with [policy], and returns the protection level. An item that exists
-     * is not replaced: the call throws [PactErrorCategory.STORAGE_FAILURE].
+     * Borrows [secret] for this call and keeps it as [item] with [policy], and returns the
+     * protection level. An item that exists is not replaced: the call throws
+     * [PactErrorCategory.STORAGE_FAILURE].
      */
     public fun protect(item: SecretItem, policy: AccessPolicy, secret: ByteArray): ProtectionLevel
 
     /**
-     * Opens [item] with [policy]. Returns `null` if the item does not exist. A stored policy that
-     * is not [policy] throws [PactErrorCategory.STORAGE_FAILURE].
+     * Opens [item] with [policy]. The caller owns and clears the returned array. Returns `null` if
+     * the item does not exist. A stored policy that is not [policy] throws
+     * [PactErrorCategory.STORAGE_FAILURE].
      */
     public fun open(item: SecretItem, policy: AccessPolicy): ByteArray?
 

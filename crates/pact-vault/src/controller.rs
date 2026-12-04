@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MPL-2.0
 
-use std::path::PathBuf;
+use std::path::{Component, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::{Mutex, MutexGuard};
 
-use pact_crypto::provider::{EntropyProvider, PlatformSecureStorage};
+use pact_crypto::provider::EntropyProvider;
 use pact_crypto::secret::SecretBytes;
-use pact_crypto::secure_storage::{self, AccessPolicy, SecretItem};
+use pact_crypto::secure_storage::{AccessPolicy, CheckedStorage, SecretItem};
 use pact_crypto::vault::{SystemEntropy, digest};
 use pact_types::{
     CancellationGeneration, DeviceEpoch, ErrorCategory, OperationId, OperationToken, PayloadHash,
@@ -40,7 +40,7 @@ struct Session {
 /// Coordinates protected storage, SQLite and foreground session invalidation.
 pub struct Vault {
     directory: PathBuf,
-    storage: Arc<dyn PlatformSecureStorage>,
+    storage: CheckedStorage,
     protect_files: Box<dyn Fn() -> Result<()> + Send + Sync>,
     closed: AtomicBool,
     session: Mutex<Session>,
@@ -76,18 +76,28 @@ impl Action<'_> {
 
 impl Vault {
     /// Creates a locked controller. The platform supplies a private, non-backup directory.
+    ///
+    /// # Errors
+    ///
+    /// Rejects a directory that is not absolute or that has a `..` component. The check is lexical and does not read the file system.
     pub fn new(
         directory: PathBuf,
-        storage: Arc<dyn PlatformSecureStorage>,
+        storage: CheckedStorage,
         protect_files: Box<dyn Fn() -> Result<()> + Send + Sync>,
-    ) -> Self {
-        Self {
+    ) -> Result<Self> {
+        let clean = directory
+            .components()
+            .all(|c| matches!(c, Component::RootDir | Component::Normal(_)));
+        if !directory.is_absolute() || !clean {
+            return Err(ErrorCategory::MalformedInput);
+        }
+        Ok(Self {
             directory,
             storage,
             protect_files,
             closed: AtomicBool::new(false),
             session: Mutex::default(),
-        }
+        })
     }
     fn state(&self) -> Result<MutexGuard<'_, Session>> {
         self.session
@@ -251,15 +261,13 @@ impl Operation<'_> {
         self.callback(|| (self.vault.protect_files)())
     }
     fn key(&self, item: SecretItem) -> Result<Option<SecretBytes>> {
-        self.callback(|| secure_storage::open(self.vault.storage.as_ref(), item, POLICY))
+        self.callback(|| self.vault.storage.open(item, POLICY))
     }
     fn required(&self, item: SecretItem) -> Result<SecretBytes> {
         self.key(item)?.ok_or(STORAGE)
     }
     fn protect(&self, item: SecretItem, key: &SecretBytes) -> Result<()> {
-        self.callback(|| {
-            secure_storage::protect(self.vault.storage.as_ref(), item, POLICY, key).map(|_| ())
-        })
+        self.callback(|| self.vault.storage.protect(item, POLICY, key).map(|_| ()))
     }
     fn delete(&self, item: SecretItem) -> Result<()> {
         self.callback(|| self.vault.storage.delete(item))

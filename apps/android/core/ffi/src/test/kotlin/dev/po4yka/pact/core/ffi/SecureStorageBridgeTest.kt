@@ -39,12 +39,30 @@ private class MemoryStorage(var rejection: PactErrorCategory? = null) : SecureSt
 
     override fun open(item: SecretItem, policy: AccessPolicy): ByteArray? {
         rejection?.let { throw PactCoreException(it) }
-        return items[item]?.second
+        return items[item]?.second?.copyOf()
     }
 
     override fun delete(item: SecretItem) {
         rejection?.let { throw PactCoreException(it) }
         items.remove(item)
+    }
+}
+
+private class TestTransfer : SlotTransfer {
+    val expected = ByteArray(SecureStorage.ITEM_BYTES) { it.toByte() }
+    var taken: ByteArray? = null
+    var supplied: ByteArray? = null
+
+    override fun read(id: ULong, destination: ByteArray) {
+        assertEquals(1uL, id)
+        expected.copyInto(destination)
+        taken = destination
+    }
+
+    override fun write(id: ULong, source: ByteArray) {
+        assertEquals(2uL, id)
+        assertArrayEquals(expected, source)
+        supplied = source
     }
 }
 
@@ -116,50 +134,108 @@ class SecureStorageBridgeTest {
                     error("private provider detail")
                 }
             }
-        val secret = byteArrayOf(1, 2, 3)
+        val slots = TestTransfer()
         val failure =
             assertThrows(PactException.InternalFailure::class.java) {
-                SecureStorageBridge(storage)
+                SecureStorageBridge(storage, slots)
                     .protectItem(
                         GeneratedSecretItem.VAULT_DEK_A,
                         GeneratedAccessPolicy.USER_PRESENCE,
-                        secret,
+                        1uL,
                     )
             }
         assertNull(failure.cause)
         assertEquals(PactException.InternalFailure().message, failure.message)
-        assertArrayEquals(ByteArray(3), secret)
+        assertArrayEquals(ByteArray(SecureStorage.ITEM_BYTES), slots.taken)
     }
 
     @Test
     fun theBridgeMovesTheValuesOfEachCall() {
         val storage = MemoryStorage()
-        val bridge = SecureStorageBridge(storage)
-        val secret = byteArrayOf(1, 2, 3)
+        val slots = TestTransfer()
+        val bridge = SecureStorageBridge(storage, slots)
 
         assertEquals(
             GeneratedProtectionLevel.TRUSTED_ENVIRONMENT,
             bridge.protectItem(
                 GeneratedSecretItem.VAULT_DEK_A,
                 GeneratedAccessPolicy.USER_PRESENCE,
-                secret,
+                1uL,
             ),
         )
         assertEquals(
             AccessPolicy.USER_PRESENCE,
             storage.items.getValue(SecretItem.VAULT_DEK_A).first,
         )
-        assertArrayEquals(ByteArray(3), secret)
+        assertArrayEquals(ByteArray(SecureStorage.ITEM_BYTES), slots.taken)
         assertEquals(true, bridge.containsItem(GeneratedSecretItem.VAULT_DEK_A))
-        assertArrayEquals(
-            byteArrayOf(1, 2, 3),
-            bridge.openItem(GeneratedSecretItem.VAULT_DEK_A, GeneratedAccessPolicy.USER_PRESENCE),
+        assertEquals(
+            true,
+            bridge.openItem(
+                GeneratedSecretItem.VAULT_DEK_A,
+                GeneratedAccessPolicy.USER_PRESENCE,
+                2uL,
+            ),
         )
+        assertArrayEquals(ByteArray(SecureStorage.ITEM_BYTES), slots.supplied)
         bridge.deleteItem(GeneratedSecretItem.VAULT_DEK_A)
         assertEquals(false, bridge.containsItem(GeneratedSecretItem.VAULT_DEK_A))
-        assertNull(
-            bridge.openItem(GeneratedSecretItem.VAULT_DEK_A, GeneratedAccessPolicy.USER_PRESENCE),
+        assertEquals(
+            false,
+            bridge.openItem(
+                GeneratedSecretItem.VAULT_DEK_A,
+                GeneratedAccessPolicy.USER_PRESENCE,
+                3uL,
+            ),
         )
+    }
+
+    @Test
+    fun invalidOpenLengthsAreClearedBeforeNativeAllocation() {
+        for (size in listOf(0, 31, 33, 1025)) {
+            val bytes = ByteArray(size) { 7 }
+            val storage =
+                object : SecureStorage by MemoryStorage() {
+                    override fun open(item: SecretItem, policy: AccessPolicy): ByteArray = bytes
+                }
+            val slots = TestTransfer()
+            assertThrows(PactException.StorageFailure::class.java) {
+                SecureStorageBridge(storage, slots)
+                    .openItem(
+                        GeneratedSecretItem.VAULT_DEK_A,
+                        GeneratedAccessPolicy.USER_PRESENCE,
+                        2uL,
+                    )
+            }
+            assertNull(slots.supplied)
+            assertArrayEquals(ByteArray(size), bytes)
+        }
+    }
+
+    @Test
+    fun failedTransferClearsTheOpenedSecret() {
+        val slots = TestTransfer()
+        val failing =
+            object : SlotTransfer by slots {
+                override fun write(id: ULong, source: ByteArray) {
+                    slots.write(id, source)
+                    throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
+                }
+            }
+        val bridge = SecureStorageBridge(MemoryStorage(), failing)
+        bridge.protectItem(
+            GeneratedSecretItem.VAULT_DEK_A,
+            GeneratedAccessPolicy.USER_PRESENCE,
+            1uL,
+        )
+        assertThrows(PactException.StorageFailure::class.java) {
+            bridge.openItem(
+                GeneratedSecretItem.VAULT_DEK_A,
+                GeneratedAccessPolicy.USER_PRESENCE,
+                2uL,
+            )
+        }
+        assertArrayEquals(ByteArray(SecureStorage.ITEM_BYTES), slots.supplied)
     }
 
     @Test
@@ -171,6 +247,7 @@ class SecureStorageBridgeTest {
                     bridge.openItem(
                         GeneratedSecretItem.VAULT_DEK_A,
                         GeneratedAccessPolicy.USER_PRESENCE,
+                        2uL,
                     )
                 }
             assertEquals(category, thrown.toCategory())

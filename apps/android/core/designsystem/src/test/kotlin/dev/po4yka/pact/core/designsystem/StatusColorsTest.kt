@@ -30,6 +30,20 @@ class StatusColorsTest {
         }
     }
 
+    /**
+     * docs/DESIGN.md §2.1: the neutral role has no green or red tone, so it cannot look like a
+     * verified or a rejected status.
+     */
+    @Test
+    fun theNeutralRoleIsGray() {
+        for (colors in listOf(LightStatusColors, DarkStatusColors)) {
+            for (color in listOf(colors.neutral.container, colors.neutral.content)) {
+                assertEquals("$color", color.red, color.green)
+                assertEquals("$color", color.green, color.blue)
+            }
+        }
+    }
+
     @Test
     fun theRolesOfOneSchemeHaveDifferentContainers() {
         for (colors in listOf(LightStatusColors, DarkStatusColors)) {

@@ -79,7 +79,7 @@ The workspace defines the lints once in `[workspace.lints]` in the root `Cargo.t
 
 | Lint | Level | Reason |
 | --- | --- | --- |
-| `unsafe_code` | `deny` | `unsafe` is limited to the FFI boundary. Each crate except `pact-ffi` also has `#![forbid(unsafe_code)]` in its root. The UniFFI macros expand to `#[unsafe(no_mangle)]` exports and `unsafe impl` items, so only `pact-ffi` uses them. The lint does not report this macro output: with UniFFI 0.33.0, `pact-ffi` passes the `deny` level and has no exception. A hand-written `unsafe` block in `pact-ffi` gets an `#[allow(unsafe_code, reason = "…")]` on its item |
+| `unsafe_code` | `deny` | `unsafe` is limited to the FFI boundary. Each crate except `pact-ffi` also has `#![forbid(unsafe_code)]` in its root. The UniFFI macros expand to `#[unsafe(no_mangle)]` exports and `unsafe impl` items, so only `pact-ffi` uses them. The lint does not report the macro output. Each hand-written native slot copy and its ABI test calls have a local `#[expect(unsafe_code, reason = "…")]` and a safety comment. |
 | `unsafe_op_in_unsafe_fn` | `deny` | Each unsafe operation is in an explicit `unsafe` block with its own `// SAFETY:` comment. The 2024 edition only warns |
 | `unreachable_pub` | `deny` | The public API of each crate is explicit |
 | `unused_qualifications`, `unused_lifetimes`, `trivial_casts`, `trivial_numeric_casts` | `deny` | Code hygiene |
@@ -154,7 +154,7 @@ Other checks:
 
 These checks are not static, but CI runs them with the static checks:
 
-- **Miri** runs the unit tests of `pact-types`, `pact-codec`, `pact-crypto`, `pact-protocol`, and `pact-policy` on each pull request. Miri cannot run FFI or native code. It does not check `pact-ffi` or the calls through Swift and Kotlin.
+- **Miri** runs the unit tests of `pact-types`, `pact-codec`, `pact-crypto`, `pact-protocol`, and `pact-policy` on each pull request. A separate run in `pact-ffi` checks the Rust tests in `storage::transfer`. These tests call the slot ABI from Rust. Miri does not run Swift, Kotlin or SQLite.
 - **Fuzzing** runs on a schedule, not on each pull request. A short run of each target on each pull request checks that the targets build and run.
 - Miri and `cargo-fuzz` need a nightly toolchain. CI pins a dated nightly in these jobs only. The release build uses the stable toolchain of `rust-toolchain.toml`.
 - **The nightly pin.** The user selected `nightly-2026-11-28` (1.102.0-nightly, commit `c82ce1563` of 27 November 2026). It has the `miri` component on Linux x86_64 and macOS arm64. On 30 November 2026, `cargo miri test` passed on the five crates.

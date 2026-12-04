@@ -11,29 +11,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 /**
- * The candidate table of the trust states in docs/DESIGN.md §3.2, for the tests only.
- *
- * This is not a mapping of the trust states of the Rust core: no Rust model of the trust states
- * exists yet. The labels and the symbols are candidates (docs/DESIGN.md §10.1, row "Trust state
- * labels and symbols").
- */
-internal enum class CandidateTrustState(val content: StatusContent) {
-    Verified(StatusContent(StatusRole.Verified, StatusSymbol.Verified, "Verified in person")),
-    Unverified(StatusContent(StatusRole.Attention, StatusSymbol.Help, "Not verified")),
-    ChangePending(
-        StatusContent(StatusRole.Attention, StatusSymbol.Sync, "Change of keys proposed"),
-    ),
-    Stale(StatusContent(StatusRole.Attention, StatusSymbol.History, "Data may be out of date")),
-    Suspended(
-        StatusContent(StatusRole.Attention, StatusSymbol.PauseCircle, "Paused on this device"),
-    ),
-    Revoked(StatusContent(StatusRole.Rejected, StatusSymbol.Block, "Revoked")),
-    RecoveryPending(
-        StatusContent(StatusRole.Attention, StatusSymbol.Sync, "New keys in verification"),
-    ),
-}
-
-/**
  * Sample facts of a result in the order of docs/ARCHITECTURE.md §16.5, for the tests only. The last
  * fact is not verified, so it uses [StatusRole.Attention] (docs/DESIGN.md §4).
  */
@@ -88,13 +65,14 @@ internal val sampleTerms: List<SampleTerm> =
 @Composable
 internal fun ComponentGallery(darkTheme: Boolean) {
     PactTheme(darkTheme = darkTheme) {
+        val trustStates = TrustStatePresentation.entries.map { it.content() }
         Surface(color = MaterialTheme.colorScheme.surface) {
             LazyColumn(modifier = Modifier.fillMaxSize()) {
                 item {
                     ContactHeader(
                         localName = "Boris",
                         deviceName = "Pixel of Boris",
-                        status = CandidateTrustState.Verified.content,
+                        status = TrustStatePresentation.Verified.content(),
                     )
                 }
                 item { SectionTitle("Terms") }
@@ -102,7 +80,7 @@ internal fun ComponentGallery(darkTheme: Boolean) {
                     TermsRow(title = term.title, value = term.value, style = term.style)
                 }
                 factList(sampleResultFacts, title = "Result")
-                factList(CandidateTrustState.entries.map { it.content }, title = "Trust states")
+                factList(trustStates, title = "Trust states")
             }
         }
     }

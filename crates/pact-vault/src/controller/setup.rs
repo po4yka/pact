@@ -1,14 +1,16 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use super::{
-    Connection, ErrorCategory, INVALID, Operation, Result, STORAGE, SecretBytes, SecretItem,
-    Snapshot, VaultLease, digest, tx,
+    Bootstrap, Connection, ErrorCategory, INVALID, Operation, Result, STORAGE, SecretBytes,
+    SecretItem, Snapshot, VaultLease, digest, tx,
 };
 use crate::snapshot::create_schema;
 
 impl Operation<'_> {
     fn resume_setup(&self, db: &Connection, previous_seed: bool) -> Result<()> {
         self.files()?;
+        // Reject an unknown schema before the key prompt opens DEK A.
+        Bootstrap::read(db)?;
         let dek = self.required(SecretItem::VaultDekA)?;
         let mut snapshot = self.read(db, &dek)?;
         if snapshot.boot.generation != 1 {
@@ -46,6 +48,7 @@ impl Operation<'_> {
     }
 
     fn confirm_setup(&self, db: &Connection) -> Result<SecretBytes> {
+        Bootstrap::read(db)?;
         let dek = self.required(SecretItem::VaultDekA)?;
         let snapshot = self.read(db, &dek)?;
         let seed = self.required(SecretItem::RecipientSeedA)?;
@@ -65,9 +68,18 @@ impl Operation<'_> {
         if contains(SecretItem::VaultDekB)? || contains(SecretItem::RecipientSeedB)? {
             return Err(STORAGE);
         }
-        let previous_seed = contains(SecretItem::RecipientSeedA)?;
-        let db = if contains(SecretItem::VaultDekA)? {
-            if !lease.exists(true)? {
+        // Setup creates the staged database before it protects a slot, and only after all four
+        // slots report absence. Thus while it exists, each A slot belongs to this unpublished
+        // setup. A slot that fails its presence check is treated as an interrupted write, for
+        // example a wrapping key without its file. A transient failure restarts only this setup.
+        let staged = lease.exists(true)?;
+        let present = |item| match contains(item) {
+            Err(ErrorCategory::StorageFailure) if staged => self.delete(item).map(|()| false),
+            result => result,
+        };
+        let previous_seed = present(SecretItem::RecipientSeedA)?;
+        let db = if present(SecretItem::VaultDekA)? {
+            if !staged {
                 return Err(STORAGE);
             }
             let db = lease.connect(true)?;
@@ -75,7 +87,12 @@ impl Operation<'_> {
             db
         } else {
             if previous_seed {
-                return Err(STORAGE);
+                // Without a staged database, a seed is the state of a lost vault.
+                if !staged {
+                    return Err(STORAGE);
+                }
+                // No DEK opens the staged database, so its seed binding cannot be confirmed.
+                self.delete(SecretItem::RecipientSeedA)?;
             }
             lease.discard_unprotected_setup()?;
             let db = lease.create()?;
