@@ -51,8 +51,15 @@ internal class SecretFileStore(
     fun read(item: SecretItem): ByteArray? {
         val file = file(item)
         if (!exists(item)) return null
-        if (file.length() > WrappedSecret.MAX_ENCODED_LENGTH) throw storageFailure()
-        return io { file.readBytes() }
+        return io {
+            file.inputStream().use { stream ->
+                val bytes = stream.readNBytes(WrappedSecret.ENCODED_LENGTH)
+                if (bytes.size != WrappedSecret.ENCODED_LENGTH || stream.read() != -1) {
+                    throw storageFailure()
+                }
+                bytes
+            }
+        }
     }
 
     fun write(item: SecretItem, bytes: ByteArray) {

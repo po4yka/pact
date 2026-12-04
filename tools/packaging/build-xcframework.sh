@@ -89,8 +89,10 @@ done
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/headers/$ffi_module"
-cp "$headers_dir/$ffi_module/$ffi_module.h" "$headers_dir/$ffi_module/module.modulemap" \
+cp "$headers_dir/$ffi_module/PactSlot.h" "$headers_dir/$ffi_module/$ffi_module.h" "$headers_dir/$ffi_module/module.modulemap" \
     "$work/headers/$ffi_module/"
+# Expose the hand-written slot ABI alongside the generated interface in each slice.
+echo '#include "PactSlot.h"' >> "$work/headers/$ffi_module/$ffi_module.h"
 
 xcodebuild -create-xcframework \
     -library "$target_dir/$device_target/$profile/libpact_ffi.a" -headers "$work/headers" \
@@ -99,7 +101,7 @@ xcodebuild -create-xcframework \
 
 # 5. Each slice of the result MUST contain the library and the module.
 for slice in ios-arm64 ios-arm64-simulator; do
-    for file in libpact_ffi.a "Headers/$ffi_module/$ffi_module.h" "Headers/$ffi_module/module.modulemap"; do
+    for file in libpact_ffi.a "Headers/$ffi_module/PactSlot.h" "Headers/$ffi_module/$ffi_module.h" "Headers/$ffi_module/module.modulemap"; do
         if [[ ! -f "$work/PactCoreRust.xcframework/$slice/$file" ]]; then
             echo "error: the slice $slice has no $file" >&2
             exit 1

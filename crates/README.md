@@ -6,13 +6,13 @@ The crates of this directory are the Rust core of Pact. `docs/ARCHITECTURE.md` ย
 
 ## Status
 
-The crates are a skeleton. No crate implements a part of the protocol, and no crate does a cryptographic operation. The secure storage of secrets crosses the FFI to the Keychain and Keystore adapters. A crate that has no code yet has only a crate-level description.
+The core implements the encrypted local vault. The secure storage of secrets crosses the FFI to the Keychain and Keystore adapters. The request protocol is still a candidate.
 
 | Crate | Content at this time |
 | --- | --- |
 | `pact-types` | The identifier types, the counters, `OperationToken`, the time types, the profile list, and the error categories |
 | `pact-crypto` | The native provider interfaces of `docs/ARCHITECTURE.md` ยง15.2, the fail-closed provider, the secret buffer type `SecretBytes`, and the checked operations of the secure storage |
-| `pact-ffi` | The UniFFI boundary with two exported calls, `core_info` and `probe_secure_storage`, the foreign trait `SecureStorageProvider`, the typed error, and the panic boundary |
+| `pact-ffi` | Typed vault operations, the storage callback, the fixed-size C transfer and the panic boundary |
 | `pact-codec`, `pact-policy`, `pact-protocol`, `pact-trust`, `pact-vault`, `pact-transport`, `pact-test-vectors` | A description only |
 
 ## Dependency direction
@@ -42,7 +42,7 @@ Rules:
 ## Rules for code
 
 - The workspace lints are in the root `Cargo.toml`. Each crate inherits them with `[lints] workspace = true`.
-- `unsafe_code` is `forbid` in each crate. No crate has hand-written `unsafe`. If `pact-ffi` needs `unsafe` later, the exception is for that crate only, and each block has a `// SAFETY:` comment (`AGENTS.md`, Conventions).
+- Only `pact-ffi` permits hand-written unsafe operations. Each native slot copy has a local lint exception and a safety comment.
 - Library code has no `unwrap`, `expect`, `panic!`, or indexing that can panic. Test code can use them.
 - A new dependency needs the approval of the user and an exact version (`AGENTS.md`, Conventions).
 
