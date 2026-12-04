@@ -184,7 +184,7 @@ Find the symptom, then load the named skill before you change code. Load a skill
 
 | Subagent | Use it when a change touches | Checks |
 | --- | --- | --- |
-| `unsafe-auditor` | `unsafe`, raw pointers, `extern "C"`, `unsafe impl Send/Sync` | `unsafe` only in `pact-ffi`, `#![forbid(unsafe_code)]` elsewhere, true SAFETY comments; the Miri job of STATIC-ANALYSIS §3.6 (it does not cover `pact-ffi`) |
+| `unsafe-auditor` | `unsafe`, raw pointers, `extern "C"`, `unsafe impl Send/Sync` | `unsafe` only in `pact-ffi`, `#![forbid(unsafe_code)]` elsewhere, true SAFETY comments; the Miri job of STATIC-ANALYSIS §3.6 (in `pact-ffi`, it covers only the Rust tests of `storage::transfer`) |
 | `ffi-boundary-auditor` | `crates/pact-ffi`, UniFFI exports or callbacks, native provider adapters | Invariants 1, 3, 6, 8, 10, 11; ARCHITECTURE §15 |
 | `layer-auditor` | A crate, a module, a dependency edge, or logic that moves between Rust and Swift/Kotlin | Invariants 1, 8, 13; ARCHITECTURE §4; PLATFORM-STACK §3.7 and §4.2; STATIC-ANALYSIS §4.6. A crate edge that the specification does not decide is a question to the user |
 | `privacy-reviewer` | Storage, backup, logging, networking, permissions, entitlements, manifests, a dependency | Invariants 10, 12, 13; the Claims rules; ARCHITECTURE §13.4, §14.8, §16 |
@@ -227,6 +227,7 @@ Run the checks of each part that a change touches. `docs/STATIC-ANALYSIS.md` §7
 | Unused dependencies | `cargo shear` |
 | No test feature in the release build | `python3 tools/check_release_features.py` |
 | Miri (pinned nightly) | `cargo +nightly-2026-11-28 miri test --locked -p pact-types -p pact-codec -p pact-crypto -p pact-protocol -p pact-policy` |
+| Miri on the slot ABI of `pact-ffi` (pinned nightly) | `cargo +nightly-2026-11-28 miri test --locked -p pact-ffi --lib storage::transfer` |
 | Fuzz smoke run (pinned nightly) | `tools/fuzz.sh 30` |
 
 - `cargo fmt --all` formats the sources. `tools/packaging/generate-bindings.sh --write` regenerates the Kotlin and Swift bindings after a change of `crates/pact-ffi`. Commit the generated files with the Rust change.
@@ -255,7 +256,7 @@ Run these commands in `apps/android`. They need JDK 21, the Android SDK with pla
 - The Kotlin compiler treats warnings as errors (`docs/STATIC-ANALYSIS.md` §4.2). `lint.xml` lists the disabled Lint checks with their reasons.
 - The ktfmt plugin is applied only with `-Ppact.ktfmt=true`, because it calls a deprecated Gradle API (`docs/STATIC-ANALYSIS.md` §4.4). `./gradlew -Ppact.ktfmt=true ktfmtFormat` formats the Kotlin sources, the Gradle scripts of each project, and `build-logic/convention`. `./gradlew recordRoborazziDebug` records the screenshots again after an intended change of the UI.
 - `:core:ffi:cargoNdkBuild` calls `cargo ndk` for `arm64-v8a` and `x86_64`, and it rejects a cargo-ndk version that is not the pinned one. `:app:verifyDebugPageAlignment` and `:app:verifyReleasePageAlignment` run after each task that packages an APK. They check each `.so` file in the APK, including the files of JNA, and they require `libpact_ffi.so` for each ABI. The report is `app/build/reports/page-alignment/`. An Android App Bundle is not checked yet.
-- `:app:verifyDebugMemtagMode` and `:app:verifyReleaseMemtagMode` run before `package<Variant>`, `bundle<Variant>`, and `assemble<Variant>`. They require `android:memtagMode="sync"` in the merged manifest (`docs/STATIC-ANALYSIS.md` §4.7). The report is `app/build/reports/memtag-mode/`.
+- `:app:verifyDebugMemtagMode`, `:app:verifyReleaseMemtagMode`, `:app:verifyDebugExportedActivities`, and `:app:verifyReleaseExportedActivities` run before `package<Variant>`, `bundle<Variant>`, and `assemble<Variant>`. They require `android:memtagMode="sync"` and exactly one exported activity in the merged manifest (`docs/STATIC-ANALYSIS.md` §4.7). The reports are `app/build/reports/memtag-mode/` and `app/build/reports/exported-activities/`.
 - detekt is advisory and runs only with `-Ppact.detekt=true` (`docs/STATIC-ANALYSIS.md` §4.5). Without the property, `build-logic` does not compile the plugin `pact.detekt` and the detekt plugin is not on the classpath. `config/detekt/detekt.yml` has the limits of `docs/STATIC-ANALYSIS.md` §8.1. The findings do not fail the build. Read the report, and fix a new finding of a size or complexity limit, or add a suppression with a reason (`docs/STATIC-ANALYSIS.md` §8.3). `build/reports/detekt/detekt.sarif` is the merged SARIF report.
 - The screenshots cover the light theme, the dark theme, a font scale of 2, and an expanded window. Robolectric downloads its Android runtime JAR files when a test runs: Gradle dependency verification does not cover this download.
 - `gradle/verification-metadata.xml` has the SHA-256 checksum of each artifact and the trusted PGP keys; `gradle/verification-keyring.keys` has the keys. The key servers did not give some of the signing keys, so the artifacts of those keys are checked by checksum only. `build-logic/gradle/` has the same files for the build of `build-logic` alone (`./gradlew -p build-logic test`).

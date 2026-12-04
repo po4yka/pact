@@ -795,7 +795,7 @@ The RustCrypto AEAD enables explicit cipher key erasure. Pact clears the extract
 | 7. Advisories | No RustSec advisory for the crate on 1 December 2026 (`cargo deny check`) |
 | 8. `unsafe` and dependencies | About 20 `unsafe` sites for the volatile writes and the barriers. No dependency with the default features; `serde` and `zeroize_derive` are optional and not enabled |
 | 9. Pins | `=1.9.2` in the workspace and in `Cargo.lock`; a `cargo vet` exemption until an audit exists |
-| 10. Native providers | The native adapter owns and clears its temporary transfer buffers ([ARCHITECTURE.md §15.2](ARCHITECTURE.md#152-native-interfaces)) |
+| 10. Native providers | The native adapter clears the temporary transfer buffers that it controls. It does not clear the Keychain `NSData` and `CFData` copies, the intermediate buffers of the Keystore cipher, or the wrapped bytes of the secret file ([ARCHITECTURE.md §15.2](ARCHITECTURE.md#152-native-interfaces), [§15.3](ARCHITECTURE.md#153-uniffi)) |
 
 ## 15. Mandatory cross-platform vectors
 

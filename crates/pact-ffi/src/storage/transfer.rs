@@ -112,10 +112,14 @@ fn status(result: Result<(), PactError>) -> i32 {
 /// Copies one outgoing slot to the adapter.
 ///
 /// # Safety
+///
+/// If `dest` is not null and `size` is the expected length of the transfer,
+/// `dest` MUST point to `size` writable bytes that do not overlap the slot
+/// buffer of the transfer and that no other code reads or writes until this
+/// call returns. Rust checks `id`, the direction of the transfer, the null
+/// pointer and `size`. It cannot check that the range is valid.
+///
 /// This crate alone defines this versioned C symbol.
-/// For a valid transfer and length, a non-null destination must point to
-/// `size` exclusively writable bytes outside Rust storage until this call
-/// returns. `size` must be the length of the item of the transfer.
 #[expect(unsafe_code, reason = "Bounded native destination in the storage ABI.")]
 #[unsafe(no_mangle)]
 unsafe extern "C" fn pact_slot_read_v1(id: u64, dest: *mut u8, size: u32) -> i32 {
@@ -128,11 +132,17 @@ unsafe extern "C" fn pact_slot_read_v1(id: u64, dest: *mut u8, size: u32) -> i32
             if dest.is_null() || usize::try_from(size) != Ok(len) {
                 return Err(PactError::StorageFailure);
             }
-            // SAFETY: The check above proves that `dest` is not null and that
-            // `size` equals `len`, the length of the initialized `Sending`
-            // bytes. For a non-null `dest`, the contract of this function makes
-            // `size` bytes at `dest` writable and disjoint from these Rust-owned
-            // bytes. Both byte pointers require alignment 1.
+            // SAFETY: the conditions of `copy_nonoverlapping`:
+            // - Source: `protect` made `bytes` with exactly the length of the
+            //   item, `len`, of initialized bytes, and this closure owns it.
+            // - Destination: `dest` is not null and `size` equals `len`, as
+            //   checked above. That it points to `size` writable bytes is the
+            //   C contract in `# Safety`.
+            // - No overlap: `bytes` is the slot buffer of this transfer, which
+            //   the C contract in `# Safety` excludes.
+            // - Alignment: `u8` needs alignment 1, which each pointer has.
+            // On success the closure stores `Sent`, so a second call with
+            // this `id` fails at the `Sending` match and does not copy again.
             unsafe {
                 std::ptr::copy_nonoverlapping(bytes.expose_secret().as_ptr(), dest, len);
             }
@@ -144,10 +154,13 @@ unsafe extern "C" fn pact_slot_read_v1(id: u64, dest: *mut u8, size: u32) -> i32
 /// Takes one incoming slot from the adapter.
 ///
 /// # Safety
+///
+/// If `source` is not null and `size` is the expected length of the
+/// transfer, `source` MUST point to `size` initialized, readable bytes that
+/// no other code writes until this call returns. Rust checks `id`, the direction of the transfer, the null pointer
+/// and `size`. It cannot check that the range is valid.
+///
 /// This crate alone defines this versioned C symbol.
-/// For a valid transfer and length, a non-null source must point to `size`
-/// initialized, readable bytes that stay unchanged until this call returns.
-/// `size` must be the length of the item of the transfer.
 #[expect(unsafe_code, reason = "Bounded native source in the storage ABI.")]
 #[unsafe(no_mangle)]
 unsafe extern "C" fn pact_slot_write_v1(id: u64, source: *const u8, size: u32) -> i32 {
@@ -160,12 +173,18 @@ unsafe extern "C" fn pact_slot_write_v1(id: u64, source: *const u8, size: u32) -
                 return Err(PactError::StorageFailure);
             }
             let mut bytes = SecretBytes::zeroed(len)?;
-            // SAFETY: The check above proves that `source` is not null and that
-            // `size` equals `len`, the length that Rust set for the item. For a
-            // non-null `source`, the contract of this function makes `size`
-            // initialized bytes at `source` readable. The new allocation is
-            // exactly `len` writable bytes and cannot overlap a native buffer.
-            // Both byte pointers require alignment 1.
+            // SAFETY: the conditions of `copy_nonoverlapping`:
+            // - Source: `source` is not null and `size` equals `len`, the
+            //   length that Rust set for the item, as checked above. That it
+            //   points to `size` initialized bytes is the C contract in
+            //   `# Safety`.
+            // - Destination: `bytes` is a new Rust allocation of exactly
+            //   `len` writable bytes.
+            // - No overlap: `bytes` is new, so the native range does not
+            //   contain it.
+            // - Alignment: `u8` needs alignment 1, which each pointer has.
+            // On success the closure stores `Received`, so a second call with
+            // this `id` fails at the `Waiting` check and does not copy again.
             unsafe {
                 std::ptr::copy_nonoverlapping(source, bytes.expose_secret_mut().as_mut_ptr(), len);
             }

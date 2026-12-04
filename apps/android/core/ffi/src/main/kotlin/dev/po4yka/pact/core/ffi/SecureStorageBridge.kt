@@ -67,6 +67,10 @@ internal class SecureStorageBridge(
  *
  * The generated exception does not keep the caught exception as its cause: only the category
  * crosses the FFI, so no message of a native exception reaches the core.
+ *
+ * Each [LinkageError] is also an `InternalFailure`, for example the `UnsatisfiedLinkError` of a
+ * missing library or symbol: [NativeSlots] finds the transfer functions of the Rust library when it
+ * runs. Other errors, for example `OutOfMemoryError`, are not caught.
  */
 // The caught exception is not the cause of the new exception, on purpose: see the comment above.
 @Suppress("detekt:SwallowedException")
@@ -78,6 +82,8 @@ internal inline fun <T> bridged(call: () -> T): T =
     } catch (_: CancellationException) {
         throw PactException.Cancelled()
     } catch (_: Exception) {
+        throw PactException.InternalFailure()
+    } catch (_: LinkageError) {
         throw PactException.InternalFailure()
     }
 
