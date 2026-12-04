@@ -70,8 +70,21 @@ extensions.configure<ApplicationAndroidComponentsExtension> {
                 requiredMode.set("sync")
                 report.set(layout.buildDirectory.file("reports/memtag-mode/${variant.name}.txt"))
             }
-        val memtagConsumers =
+        // The application has one exported activity, the one with the screen protection of its
+        // window (docs/ARCHITECTURE.md §14.9). A library manifest MUST NOT add a second one.
+        val verifyExported =
+            tasks.register<VerifyExportedActivitiesTask>("verify${variantName}ExportedActivities") {
+                group = "verification"
+                description = "Checks that the merged manifest has exactly one exported activity."
+                mergedManifest.set(variant.artifacts.get(SingleArtifact.MERGED_MANIFEST))
+                report.set(
+                    layout.buildDirectory.file("reports/exported-activities/${variant.name}.txt"),
+                )
+            }
+        val manifestConsumers =
             setOf("package$variantName", "bundle$variantName", "assemble$variantName")
-        tasks.matching { it.name in memtagConsumers }.configureEach { dependsOn(verifyMemtag) }
+        tasks
+            .matching { it.name in manifestConsumers }
+            .configureEach { dependsOn(verifyMemtag, verifyExported) }
     }
 }
