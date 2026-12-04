@@ -695,7 +695,7 @@ public convenience init(directory: String, storage: SecureStorageProvider, files
     uniffi_pact_ffi_fn_constructor_vaultcontroller_new(
         FfiConverterString.lower(directory),
         FfiConverterCallbackInterfaceSecureStorageProvider_lower(storage),
-        FfiConverterTypeVaultFilesProvider_lower(files),uniffiCallStatus
+        FfiConverterCallbackInterfaceVaultFilesProvider_lower(files),uniffiCallStatus
     )
 }
     self.init(unsafeFromHandle: handle)
@@ -852,223 +852,6 @@ public func FfiConverterTypeVaultController_lift(_ handle: UInt64) throws -> Vau
 #endif
 @Sendable public func FfiConverterTypeVaultController_lower(_ value: VaultController) -> UInt64 {
     return FfiConverterTypeVaultController.lower(value)
-}
-
-
-
-
-
-
-/**
- * Protects the private database and the sidecars created by SQLite.
- */
-public protocol VaultFilesProvider: AnyObject, Sendable {
-
-    /**
-     * Applies and checks native protection on the fixed vault directory and its open files.
-     *
-     * # Errors
-     *
-     * Fails closed if a file is accessible with a weaker policy.
-     */
-    func protectFiles() throws
-
-}
-/**
- * Protects the private database and the sidecars created by SQLite.
- */
-open class VaultFilesProviderImpl: VaultFilesProvider, @unchecked Sendable {
-    fileprivate let handle: UInt64
-
-    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
-#if swift(>=5.8)
-    @_documentation(visibility: private)
-#endif
-    public struct NoHandle {
-        public init() {}
-    }
-
-    // TODO: We'd like this to be `private` but for Swifty reasons,
-    // we can't implement `FfiConverter` without making this `required` and we can't
-    // make it `required` without making it `public`.
-#if swift(>=5.8)
-    @_documentation(visibility: private)
-#endif
-    required public init(unsafeFromHandle handle: UInt64) {
-        self.handle = handle
-    }
-
-    // This constructor can be used to instantiate a fake object.
-    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
-    //
-    // - Warning:
-    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
-#if swift(>=5.8)
-    @_documentation(visibility: private)
-#endif
-    public init(noHandle: NoHandle) {
-        self.handle = 0
-    }
-
-#if swift(>=5.8)
-    @_documentation(visibility: private)
-#endif
-    public func uniffiCloneHandle() -> UInt64 {
-        return try! rustCall { uniffi_pact_ffi_fn_clone_vaultfilesprovider(self.handle, $0) }
-    }
-    // No primary constructor declared for this class.
-
-    deinit {
-        if handle == 0 {
-            // Mock objects have handle=0 don't try to free them
-            return
-        }
-
-        try! rustCall { uniffi_pact_ffi_fn_free_vaultfilesprovider(handle, $0) }
-    }
-
-
-
-
-    /**
-     * Applies and checks native protection on the fixed vault directory and its open files.
-     *
-     * # Errors
-     *
-     * Fails closed if a file is accessible with a weaker policy.
-     */
-open func protectFiles()throws   {try rustCallWithError(FfiConverterTypePactError_lift) {
-        uniffiCallStatus in
-    uniffi_pact_ffi_fn_method_vaultfilesprovider_protect_files(
-            self.uniffiCloneHandle(),uniffiCallStatus
-    )
-}
-}
-
-
-
-}
-
-
-
-// Put the implementation in a struct so we don't pollute the top-level namespace
-fileprivate struct UniffiCallbackInterfaceVaultFilesProvider {
-
-    // Create the VTable using a series of closures.
-    // Swift automatically converts these into C callback functions.
-    //
-    // Store the vtable directly.
-    static let vtable: UniffiVTableCallbackInterfaceVaultFilesProvider = UniffiVTableCallbackInterfaceVaultFilesProvider(
-        uniffiFree: { (uniffiHandle: UInt64) -> () in
-            do {
-                try FfiConverterTypeVaultFilesProvider.handleMap.remove(handle: uniffiHandle)
-            } catch {
-                print("Uniffi callback interface VaultFilesProvider: handle missing in uniffiFree")
-            }
-        },
-        uniffiClone: { (uniffiHandle: UInt64) -> UInt64 in
-            do {
-                return try FfiConverterTypeVaultFilesProvider.handleMap.clone(handle: uniffiHandle)
-            } catch {
-                fatalError("Uniffi callback interface VaultFilesProvider: handle missing in uniffiClone")
-            }
-        },
-        protectFiles: { (
-            uniffiHandle: UInt64,
-            uniffiOutReturn: UnsafeMutableRawPointer,
-            uniffiCallStatus: UnsafeMutablePointer<RustCallStatus>
-        ) in
-
-            let makeCall: @Sendable () throws -> () = {
-                () throws -> () in
-                guard let uniffiObj = try? FfiConverterTypeVaultFilesProvider.handleMap.get(handle: uniffiHandle) else {
-                    throw UniffiInternalError.unexpectedStaleHandle
-                }
-                return try uniffiObj.protectFiles(
-                )
-            }
-
-
-            let writeReturn = { () }
-            uniffiTraitInterfaceCallWithError(
-                callStatus: uniffiCallStatus,
-                makeCall: makeCall,
-                writeReturn: writeReturn,
-                lowerError: FfiConverterTypePactError_lower
-            )
-        }
-    )
-
-    // Rust stores this pointer for future callback invocations, so it must live
-    // for the process lifetime (not just for the init function call).
-    //
-    // `nonisolated(unsafe)` is needed under Swift 6 strict concurrency.
-    // This is safe because the pointee is initialized once during static init
-    // and never mutated by either side of the FFI.  Its fields are C function pointers.
-    nonisolated(unsafe) static let vtablePtr: UnsafePointer<UniffiVTableCallbackInterfaceVaultFilesProvider> = {
-        let ptr = UnsafeMutablePointer<UniffiVTableCallbackInterfaceVaultFilesProvider>.allocate(capacity: 1)
-        ptr.initialize(to: vtable)
-        return UnsafePointer(ptr)
-    }()
-}
-
-private func uniffiCallbackInitVaultFilesProvider() {
-    uniffi_pact_ffi_fn_init_callback_vtable_vaultfilesprovider(UniffiCallbackInterfaceVaultFilesProvider.vtablePtr)
-}
-
-#if swift(>=5.8)
-@_documentation(visibility: private)
-#endif
-public struct FfiConverterTypeVaultFilesProvider: FfiConverter {
-    fileprivate static let handleMap = UniffiHandleMap<VaultFilesProvider>()
-
-    typealias FfiType = UInt64
-    typealias SwiftType = VaultFilesProvider
-
-    public static func lift(_ handle: UInt64) throws -> VaultFilesProvider {
-        if ((handle & 1) == 0) {
-            // Rust-generated handle, construct a new class that uses the handle to implement the
-            // interface
-            return VaultFilesProviderImpl(unsafeFromHandle: handle)
-        } else {
-            // Swift-generated handle, get the object from the handle map
-            return try handleMap.remove(handle: handle)
-        }
-    }
-
-    public static func lower(_ value: VaultFilesProvider) -> UInt64 {
-         if let rustImpl = value as? VaultFilesProviderImpl {
-             // Rust-implemented object.  Clone the handle and return it
-            return rustImpl.uniffiCloneHandle()
-         } else {
-            // Swift object, generate a new vtable handle and return that.
-            return handleMap.insert(obj: value)
-         }
-    }
-
-    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> VaultFilesProvider {
-        let handle: UInt64 = try readInt(&buf)
-        return try lift(handle)
-    }
-
-    public static func write(_ value: VaultFilesProvider, into buf: inout [UInt8]) {
-        writeInt(&buf, lower(value))
-    }
-}
-
-
-#if swift(>=5.8)
-@_documentation(visibility: private)
-#endif
-public func FfiConverterTypeVaultFilesProvider_lift(_ handle: UInt64) throws -> VaultFilesProvider {
-    return try FfiConverterTypeVaultFilesProvider.lift(handle)
-}
-
-#if swift(>=5.8)
-@_documentation(visibility: private)
-#endif
-@Sendable public func FfiConverterTypeVaultFilesProvider_lower(_ value: VaultFilesProvider) -> UInt64 {
-    return FfiConverterTypeVaultFilesProvider.lower(value)
 }
 
 
@@ -2156,6 +1939,151 @@ public func FfiConverterCallbackInterfaceSecureStorageProvider_lift(_ handle: UI
     return FfiConverterCallbackInterfaceSecureStorageProvider.lower(v)
 }
 
+
+
+
+/**
+ * Protects the private database and the sidecars created by SQLite.
+ */
+public protocol VaultFilesProvider: AnyObject, Sendable {
+
+    /**
+     * Applies and checks native protection on the fixed vault directory and its open files.
+     *
+     * # Errors
+     *
+     * Fails closed if a file is accessible with a weaker policy.
+     */
+    func protectFiles() throws
+
+}
+
+
+// Put the implementation in a struct so we don't pollute the top-level namespace
+fileprivate struct UniffiCallbackInterfaceVaultFilesProvider {
+
+    // Create the VTable using a series of closures.
+    // Swift automatically converts these into C callback functions.
+    //
+    // Store the vtable directly.
+    static let vtable: UniffiVTableCallbackInterfaceVaultFilesProvider = UniffiVTableCallbackInterfaceVaultFilesProvider(
+        uniffiFree: { (uniffiHandle: UInt64) -> () in
+            do {
+                try FfiConverterCallbackInterfaceVaultFilesProvider.handleMap.remove(handle: uniffiHandle)
+            } catch {
+                print("Uniffi callback interface VaultFilesProvider: handle missing in uniffiFree")
+            }
+        },
+        uniffiClone: { (uniffiHandle: UInt64) -> UInt64 in
+            do {
+                return try FfiConverterCallbackInterfaceVaultFilesProvider.handleMap.clone(handle: uniffiHandle)
+            } catch {
+                fatalError("Uniffi callback interface VaultFilesProvider: handle missing in uniffiClone")
+            }
+        },
+        protectFiles: { (
+            uniffiHandle: UInt64,
+            uniffiOutReturn: UnsafeMutableRawPointer,
+            uniffiCallStatus: UnsafeMutablePointer<RustCallStatus>
+        ) in
+
+            let makeCall: @Sendable () throws -> () = {
+                () throws -> () in
+                guard let uniffiObj = try? FfiConverterCallbackInterfaceVaultFilesProvider.handleMap.get(handle: uniffiHandle) else {
+                    throw UniffiInternalError.unexpectedStaleHandle
+                }
+                return try uniffiObj.protectFiles(
+                )
+            }
+
+
+            let writeReturn = { () }
+            uniffiTraitInterfaceCallWithError(
+                callStatus: uniffiCallStatus,
+                makeCall: makeCall,
+                writeReturn: writeReturn,
+                lowerError: FfiConverterTypePactError_lower
+            )
+        }
+    )
+
+    // Rust stores this pointer for future callback invocations, so it must live
+    // for the process lifetime (not just for the init function call).
+    //
+    // `nonisolated(unsafe)` is needed under Swift 6 strict concurrency.
+    // This is safe because the pointee is initialized once during static init
+    // and never mutated by either side of the FFI.  Its fields are C function pointers.
+    nonisolated(unsafe) static let vtablePtr: UnsafePointer<UniffiVTableCallbackInterfaceVaultFilesProvider> = {
+        let ptr = UnsafeMutablePointer<UniffiVTableCallbackInterfaceVaultFilesProvider>.allocate(capacity: 1)
+        ptr.initialize(to: vtable)
+        return UnsafePointer(ptr)
+    }()
+}
+
+private func uniffiCallbackInitVaultFilesProvider() {
+    uniffi_pact_ffi_fn_init_callback_vtable_vaultfilesprovider(UniffiCallbackInterfaceVaultFilesProvider.vtablePtr)
+}
+
+// FfiConverter protocol for callback interfaces
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterCallbackInterfaceVaultFilesProvider {
+    fileprivate static let handleMap = UniffiHandleMap<VaultFilesProvider>()
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+extension FfiConverterCallbackInterfaceVaultFilesProvider : FfiConverter {
+    typealias SwiftType = VaultFilesProvider
+    typealias FfiType = UInt64
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public static func lift(_ handle: UInt64) throws -> SwiftType {
+        try handleMap.get(handle: handle)
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public static func lower(_ v: SwiftType) -> UInt64 {
+        return handleMap.insert(obj: v)
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public static func write(_ v: SwiftType, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(v))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterCallbackInterfaceVaultFilesProvider_lift(_ handle: UInt64) throws -> VaultFilesProvider {
+    return try FfiConverterCallbackInterfaceVaultFilesProvider.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterCallbackInterfaceVaultFilesProvider_lower(_ v: VaultFilesProvider) -> UInt64 {
+    return FfiConverterCallbackInterfaceVaultFilesProvider.lower(v)
+}
+
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
@@ -2261,10 +2189,7 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_ffi_checksum_method_vaultcontroller_verify_recipient_seed() != 10750) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_ffi_checksum_method_vaultfilesprovider_protect_files() != 31911) {
-        return InitializationResult.apiChecksumMismatch
-    }
-    if (uniffi_pact_ffi_checksum_constructor_vaultcontroller_new() != 64868) {
+    if (uniffi_pact_ffi_checksum_constructor_vaultcontroller_new() != 25959) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_ffi_checksum_method_securestorageprovider_contains_item() != 27495) {
@@ -2279,9 +2204,12 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_ffi_checksum_method_securestorageprovider_delete_item() != 59596) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_pact_ffi_checksum_method_vaultfilesprovider_protect_files() != 31911) {
+        return InitializationResult.apiChecksumMismatch
+    }
 
-    uniffiCallbackInitVaultFilesProvider()
     uniffiCallbackInitSecureStorageProvider()
+    uniffiCallbackInitVaultFilesProvider()
     return InitializationResult.ok
 }()
 
