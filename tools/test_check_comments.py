@@ -14,6 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import check_comments as cc
 
+SPDX_TAG = "SPDX-" "License-Identifier: MPL-2.0"
+
 
 def lines(path: str, src: str) -> list[int]:
     return [c.line for c in cc.counted(path, src)]
@@ -21,7 +23,7 @@ def lines(path: str, src: str) -> list[int]:
 
 class RustTest(unittest.TestCase):
     def test_plain_comments_count_and_docs_do_not(self) -> None:
-        src = "// SPDX-License-Identifier: MPL-2.0\n/// doc\n//! inner\n// plain\nfn f() {} // trailing\n/** k */\n"
+        src = "// " + SPDX_TAG + "\n/// doc\n//! inner\n// plain\nfn f() {} // trailing\n/** k */\n"
         self.assertEqual(lines("a.rs", src), [4, 5])
 
     def test_block_comment_counts_each_line_and_nests(self) -> None:
@@ -67,7 +69,7 @@ class OtherLanguageTest(unittest.TestCase):
         self.assertEqual(lines("w.yml", src), [1, 3])
 
     def test_xml_comment_lines(self) -> None:
-        src = "<?xml version=\"1.0\"?>\n<!-- SPDX-License-Identifier: MPL-2.0 -->\n<!--\n a\n-->\n<a/> <!-- b -->\n"
+        src = f"<?xml version=\"1.0\"?>\n<!-- {SPDX_TAG} -->\n<!--\n a\n-->\n<a/> <!-- b -->\n"
         self.assertEqual(lines("a.xml", src), [3, 4, 5, 6])
 
     def test_advisory_exception_reason_is_exempt(self) -> None:
