@@ -81,6 +81,8 @@ internal constructor(
     ): ProtectionLevel =
         withItem(item) {
             requireSupported(policy)
+            if (secret.size != SecureStorage.ITEM_BYTES)
+                throw PactCoreException(PactErrorCategory.MALFORMED_INPUT)
             if (!deviceIsSecure()) {
                 throw PactCoreException(PactErrorCategory.UNSUPPORTED_CAPABILITY)
             }

@@ -15,7 +15,10 @@ import java.util.concurrent.CancellationException
  * The Rust core calls it. It maps each [PactCoreException] to the generated [PactException], so the
  * core gets the typed category. Unexpected exceptions carry no native details across UniFFI.
  */
-internal class SecureStorageBridge(private val storage: SecureStorage) : SecureStorageProvider {
+internal class SecureStorageBridge(
+    private val storage: SecureStorage,
+    private val slots: SlotTransfer = NativeSlots,
+) : SecureStorageProvider {
     override fun containsItem(item: GeneratedSecretItem): Boolean = bridged {
         storage.contains(item.toModel())
     }
@@ -23,20 +26,33 @@ internal class SecureStorageBridge(private val storage: SecureStorage) : SecureS
     override fun protectItem(
         item: GeneratedSecretItem,
         policy: GeneratedAccessPolicy,
-        secret: ByteArray,
-    ): GeneratedProtectionLevel =
+        transfer: ULong,
+    ): GeneratedProtectionLevel = bridged {
+        val secret = ByteArray(SecureStorage.ITEM_BYTES)
         try {
-            bridged { storage.protect(item.toModel(), policy.toModel(), secret).toGenerated() }
+            slots.read(transfer, secret)
+            storage.protect(item.toModel(), policy.toModel(), secret).toGenerated()
         } finally {
-            // This array is the copy of the secret that the bindings gave to Kotlin. The bridge
-            // owns it, so it clears it. The copies of UniFFI and JNA are not cleared.
             secret.fill(0)
         }
+    }
 
-    override fun openItem(item: GeneratedSecretItem, policy: GeneratedAccessPolicy): ByteArray? =
-        bridged {
-            storage.open(item.toModel(), policy.toModel())
+    override fun openItem(
+        item: GeneratedSecretItem,
+        policy: GeneratedAccessPolicy,
+        transfer: ULong,
+    ): Boolean = bridged {
+        val secret = storage.open(item.toModel(), policy.toModel()) ?: return@bridged false
+        try {
+            if (secret.size != SecureStorage.ITEM_BYTES) {
+                throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
+            }
+            slots.write(transfer, secret)
+            true
+        } finally {
+            secret.fill(0)
         }
+    }
 
     override fun deleteItem(item: GeneratedSecretItem): Unit = bridged {
         storage.delete(item.toModel())

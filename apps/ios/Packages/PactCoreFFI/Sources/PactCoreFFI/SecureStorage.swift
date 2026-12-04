@@ -5,6 +5,9 @@ public import Foundation
 /// A secret that the platform secure storage keeps. The adapter maps each
 /// item to a fixed name.
 public enum SecretItem: Sendable, Equatable, CaseIterable {
+    /// Exact size of each slot transferred across the native storage ABI.
+    public static let byteCount = 32
+
     /// The vault DEK.
     case vaultDekA
     /// The second vault DEK slot.
@@ -63,6 +66,7 @@ public protocol SecureStorage: Sendable {
     /// Checks the slot metadata without opening the secret or showing a prompt.
     func contains(_ item: SecretItem) throws(PactCoreError) -> Bool
 
+    /// Borrow the input only for this call. Do not retain plaintext copies.
     /// Keeps `secret` as `item` with `policy`. An item that exists is not
     /// replaced: the call throws ``PactCoreError/storageFailure``.
     func protect(
@@ -71,6 +75,7 @@ public protocol SecureStorage: Sendable {
         secret: Data
     ) throws(PactCoreError) -> ProtectionLevel
 
+    /// Return a separate owned buffer that the bridge can clear.
     /// Opens `item` with `policy`. Returns `nil` if the item does not exist.
     /// A stored policy that is not `policy` throws
     /// ``PactCoreError/storageFailure``.

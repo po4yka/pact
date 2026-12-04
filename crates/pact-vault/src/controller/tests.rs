@@ -15,7 +15,7 @@ use std::sync::{Arc, Mutex, PoisonError, RwLock, RwLockReadGuard};
 use super::Vault;
 use pact_crypto::provider::{EntropyProvider, PlatformSecureStorage, ProviderResult};
 use pact_crypto::secret::SecretBytes;
-use pact_crypto::secure_storage::{AccessPolicy, ProtectionLevel, SecretItem};
+use pact_crypto::secure_storage::{AccessPolicy, CheckedStorage, ProtectionLevel, SecretItem};
 use pact_crypto::vault::SystemEntropy;
 use pact_types::ErrorCategory;
 use rusqlite::Connection;
@@ -142,22 +142,44 @@ impl PlatformSecureStorage for TestSlots {
     }
 }
 
-fn vault(dir: &Path, fault: &str) -> Vault {
+fn vault(dir: &Path, fault: &str) -> Result<Vault, ErrorCategory> {
     Vault::new(
         dir.to_owned(),
-        Arc::new(TestSlots {
+        CheckedStorage::new(Arc::new(TestSlots {
             root: dir.to_owned(),
             fault: fault.to_owned(),
             on_open: None,
-        }),
+        })),
         Box::new(|| Ok(())),
     )
 }
 
 #[test]
+fn only_a_clean_absolute_directory_is_accepted() -> TestResult {
+    let dir = Directory::new()?;
+    vault(&dir.0, "")?;
+    for bad in [
+        dir.0.join("..").join(dir.0.file_name().ok_or("no name")?),
+        dir.0.join("../.."),
+        PathBuf::from("/data/../etc"),
+        PathBuf::from("vault"),
+        PathBuf::from("./vault"),
+        PathBuf::from("../vault"),
+        PathBuf::new(),
+    ] {
+        assert!(
+            matches!(vault(&bad, ""), Err(ErrorCategory::MalformedInput)),
+            "{}",
+            bad.display()
+        );
+    }
+    Ok(())
+}
+
+#[test]
 fn opens_and_rotates_real_ciphertexts_without_storing_the_seed_or_name() -> TestResult {
     let dir = Directory::new()?;
-    let core = vault(&dir.0, "");
+    let core = vault(&dir.0, "")?;
     assert_eq!(core.create()?.key_generation, 1);
     let label = "private name for rotation";
     assert_eq!(core.set_label(label)?.label, label);
@@ -170,7 +192,7 @@ fn opens_and_rotates_real_ciphertexts_without_storing_the_seed_or_name() -> Test
     core.lock()?;
     assert!(matches!(core.verify_seed(), Err(ErrorCategory::Locked)));
     assert!(matches!(core.unlock(), Err(ErrorCategory::Locked)));
-    let reopened = vault(&dir.0, "");
+    let reopened = vault(&dir.0, "")?;
     assert_eq!(reopened.unlock()?.label, label);
     assert_eq!(reopened.verify_seed()?.key_generation, 2);
     assert_eq!(reopened.rotate()?.key_generation, 3);
@@ -189,7 +211,7 @@ fn assert_database_omits(dir: &Path, secrets: &[&[u8]]) -> TestResult {
 #[test]
 fn record_metadata_stays_in_the_encrypted_manifest() -> TestResult {
     let dir = Directory::new()?;
-    let core = vault(&dir.0, "");
+    let core = vault(&dir.0, "")?;
     core.create()?;
     let path = dir.0.join("vault.sqlite3");
     // Keep a reader open across the write to inspect a live WAL.
@@ -237,14 +259,14 @@ fn record_metadata_stays_in_the_encrypted_manifest() -> TestResult {
             assert!(!data.windows(hash.len()).any(|w| w == hash));
         }
     }
-    assert_eq!(vault(&dir.0, "").unlock()?.label, label);
+    assert_eq!(vault(&dir.0, "")?.unlock()?.label, label);
     Ok(())
 }
 
 #[test]
 fn replaced_seed_does_not_match_its_vault_binding() -> TestResult {
     let dir = Directory::new()?;
-    let reopened = vault(&dir.0, "");
+    let reopened = vault(&dir.0, "")?;
     reopened.create()?;
     fs::write(dir.0.join("test-seed-a"), [23; 32])?;
     assert!(matches!(
@@ -267,7 +289,7 @@ fn interrupted_setup_and_both_sides_of_commit_recover() -> TestResult {
     ] {
         let dir = Directory::unshared()?;
         if fault != "setup" {
-            let core = vault(&dir.0, "");
+            let core = vault(&dir.0, "")?;
             core.create()?;
             core.set_label("survives process death")?;
         }
@@ -277,7 +299,7 @@ fn interrupted_setup_and_both_sides_of_commit_recover() -> TestResult {
             .env("PACT_TEST_VAULT_FAULT", fault)
             .status()?;
         assert_eq!(status.code(), Some(code));
-        let restarted = vault(&dir.0, "");
+        let restarted = vault(&dir.0, "")?;
         let status = if fault == "setup" {
             restarted.create()?
         } else {
@@ -304,7 +326,7 @@ fn child_process() -> TestResult {
         return Ok(());
     };
     let fault = std::env::var("PACT_TEST_VAULT_FAULT")?;
-    let core = vault(Path::new(&dir), &fault);
+    let core = vault(Path::new(&dir), &fault)?;
     if fault == "setup" {
         core.create()?;
     } else {
@@ -326,18 +348,76 @@ fn corrupt_data_never_authorizes_cleanup_or_a_new_identity() -> TestResult {
         "UPDATE bootstrap SET nonce=randomblob(24)",
     ] {
         let dir = Directory::new()?;
-        vault(&dir.0, "").create()?;
+        vault(&dir.0, "")?.create()?;
         fs::write(dir.0.join("test-key-b"), [17; 32])?;
         let path = dir.0.join("vault.sqlite3");
         let db = Connection::open(&path)?;
         assert_eq!(db.execute(update, [])?, 1);
         drop(db);
-        assert!(vault(&dir.0, "").unlock().is_err(), "{update}");
+        assert!(vault(&dir.0, "")?.unlock().is_err(), "{update}");
         assert!(dir.0.join("test-key-a").try_exists()? && dir.0.join("test-key-b").try_exists()?);
         fs::remove_file(path)?;
-        assert!(vault(&dir.0, "").create().is_err());
+        assert!(vault(&dir.0, "")?.create().is_err());
         assert!(dir.0.join("test-seed-a").try_exists()?);
     }
+    Ok(())
+}
+
+fn rows(db: &Connection) -> rusqlite::Result<Vec<(Vec<u8>, Vec<u8>)>> {
+    db.prepare("SELECT id, sealed FROM records ORDER BY id")?
+        .query_map([], |row| Ok((row.get(0)?, row.get(1)?)))?
+        .collect()
+}
+
+// The three tamper cases of docs/VAULT-AND-ARCHIVE.md, "Vault records". The
+// third case, a full rollback to an older consistent snapshot, is not detected
+// by local authentication; the specification states this limit.
+#[test]
+fn two_exchanged_rows_release_no_record() -> TestResult {
+    let dir = Directory::new()?;
+    vault(&dir.0, "")?.create()?;
+    let db = Connection::open(dir.0.join("vault.sqlite3"))?;
+    let rows = rows(&db)?;
+    let [(first, a), (second, b), ..] = rows.as_slice() else {
+        return Err("missing rows".into());
+    };
+    let swap = "UPDATE records SET sealed=?2 WHERE id=?1";
+    assert_eq!(db.execute(swap, (first, b))?, 1);
+    assert_eq!(db.execute(swap, (second, a))?, 1);
+    drop(db);
+    assert!(matches!(
+        vault(&dir.0, "")?.unlock(),
+        Err(ErrorCategory::InvalidEvidence)
+    ));
+    Ok(())
+}
+
+#[test]
+fn an_older_row_under_the_current_manifest_is_unavailable() -> TestResult {
+    let dir = Directory::new()?;
+    let core = vault(&dir.0, "")?;
+    core.create()?;
+    let db = Connection::open(dir.0.join("vault.sqlite3"))?;
+    let old = rows(&db)?;
+    let label = "newer label";
+    core.set_label(label)?;
+    core.lock()?;
+    // The label record is the only row that grows; it is now at version 2.
+    let (id, stale) = old
+        .into_iter()
+        .zip(rows(&db)?)
+        .find(|((_, before), (_, after))| after.len() == 1 + label.len() + 16 && before.len() == 17)
+        .map(|(before, _)| before)
+        .ok_or("missing label row")?;
+    assert_eq!(
+        db.execute("UPDATE records SET sealed=?2 WHERE id=?1", (&id, &stale))?,
+        1
+    );
+    drop(db);
+    assert!(matches!(
+        vault(&dir.0, "")?.unlock(),
+        Err(ErrorCategory::InvalidEvidence)
+    ));
     Ok(())
 }
 
@@ -355,7 +435,7 @@ fn setup_inventory_does_not_open_an_orphan_seed() -> TestResult {
     let seed_path = dir.0.join("test-seed-a");
     fs::write(&seed_path, [7; 32])?;
     assert!(matches!(
-        vault(&dir.0, "must-not-open").create(),
+        vault(&dir.0, "must-not-open")?.create(),
         Err(ErrorCategory::StorageFailure)
     ));
     assert!(seed_path.try_exists()?);
@@ -431,7 +511,12 @@ fn create_with_lost(
         deleted: Mutex::default(),
     });
     let storage: Arc<dyn PlatformSecureStorage> = slots.clone();
-    let created = Vault::new(dir.to_owned(), storage, Box::new(|| Ok(()))).create();
+    let created = Vault::new(
+        dir.to_owned(),
+        CheckedStorage::new(storage),
+        Box::new(|| Ok(())),
+    )?
+    .create();
     let deleted = slots.deleted.lock().map_err(|_| "poisoned")?.clone();
     Ok((created.map(|status| status.key_generation), deleted))
 }
@@ -450,7 +535,7 @@ fn interrupt_setup(dir: &Path) -> TestResult {
 
 /// Unlocks a new controller of `dir` and checks the protected seed against its binding.
 fn assert_vault_opens(dir: &Path) -> TestResult {
-    let core = vault(dir, "");
+    let core = vault(dir, "")?;
     core.unlock()?;
     core.verify_seed()?;
     Ok(())
@@ -529,7 +614,7 @@ fn a_slot_without_a_staged_database_is_a_loss_of_state() -> TestResult {
     }
     // Healthy A slots of a vault whose live database is gone stay for a separate recovery.
     let dir = Directory::new()?;
-    vault(&dir.0, "").create()?;
+    vault(&dir.0, "")?.create()?;
     fs::remove_file(dir.0.join("vault.sqlite3"))?;
     let (created, deleted) = create_with_lost(&dir.0, &[])?;
     assert_eq!(created, Err(ErrorCategory::StorageFailure));
@@ -543,7 +628,7 @@ fn a_slot_without_a_staged_database_is_a_loss_of_state() -> TestResult {
 fn a_lock_during_a_seed_prompt_rejects_its_result() -> TestResult {
     use std::sync::Barrier;
     let dir = Directory::new()?;
-    vault(&dir.0, "").create()?;
+    vault(&dir.0, "")?.create()?;
     let started = Arc::new(Barrier::new(2));
     let resume = Arc::new(Barrier::new(2));
     let on_open = {
@@ -563,9 +648,9 @@ fn a_lock_during_a_seed_prompt_rejects_its_result() -> TestResult {
     };
     let core = Arc::new(Vault::new(
         dir.0.clone(),
-        Arc::new(slots),
+        CheckedStorage::new(Arc::new(slots)),
         Box::new(|| Ok(())),
-    ));
+    )?);
     core.unlock()?;
     let task = {
         let core = Arc::clone(&core);
@@ -603,12 +688,12 @@ fn an_older_live_database_as_the_setup_database_is_rejected() -> TestResult {
     for (later, delete_anchors) in [(1, false), (2, false), (1, true)] {
         let dir = Directory::new()?;
         let saved = Directory::new()?;
-        let core = vault(&dir.0, "");
+        let core = vault(&dir.0, "")?;
         core.create()?;
         core.set_label("old")?;
         core.lock()?;
         copy_database(&dir.0, &saved.0)?;
-        let core = vault(&dir.0, "");
+        let core = vault(&dir.0, "")?;
         core.unlock()?;
         for _ in 0..later {
             core.set_label("new")?;
@@ -634,7 +719,7 @@ fn an_older_live_database_as_the_setup_database_is_rejected() -> TestResult {
             ErrorCategory::InvalidEvidence
         };
         assert_eq!(
-            vault(&dir.0, "").create().err(),
+            vault(&dir.0, "")?.create().err(),
             Some(expected),
             "{later} {delete_anchors}"
         );
@@ -651,7 +736,7 @@ fn an_older_live_database_as_the_setup_database_is_rejected() -> TestResult {
 #[test]
 fn an_anchor_with_the_same_version_and_another_digest_is_rejected() -> TestResult {
     let dir = Directory::new()?;
-    let core = vault(&dir.0, "");
+    let core = vault(&dir.0, "")?;
     core.create()?;
     core.set_label("two")?;
     core.lock()?;
@@ -664,7 +749,7 @@ fn an_anchor_with_the_same_version_and_another_digest_is_rejected() -> TestResul
     fs::write(&path, anchor)?;
     fs::write(dir.0.join("test-key-b"), [17; 32])?;
     assert!(matches!(
-        vault(&dir.0, "").unlock(),
+        vault(&dir.0, "")?.unlock(),
         Err(ErrorCategory::InvalidEvidence)
     ));
     assert!(dir.0.join("test-key-b").try_exists()?);
@@ -677,12 +762,12 @@ fn an_older_complete_database_is_rejected_without_slot_cleanup() -> TestResult {
     for later in 1..=2 {
         let dir = Directory::new()?;
         let saved = Directory::new()?;
-        let core = vault(&dir.0, "");
+        let core = vault(&dir.0, "")?;
         core.create()?;
         core.set_label("old")?;
         core.lock()?;
         copy_database(&dir.0, &saved.0)?;
-        let core = vault(&dir.0, "");
+        let core = vault(&dir.0, "")?;
         core.unlock()?;
         for _ in 0..later {
             core.set_label("new")?;
@@ -696,7 +781,7 @@ fn an_older_complete_database_is_rejected_without_slot_cleanup() -> TestResult {
         copy_database(&saved.0, &dir.0)?;
         assert!(
             matches!(
-                vault(&dir.0, "").unlock(),
+                vault(&dir.0, "")?.unlock(),
                 Err(ErrorCategory::InvalidEvidence)
             ),
             "{later}"
@@ -714,13 +799,13 @@ fn an_older_complete_database_is_rejected_without_slot_cleanup() -> TestResult {
 #[test]
 fn a_vault_without_its_anchor_does_not_open() -> TestResult {
     let dir = Directory::new()?;
-    vault(&dir.0, "").create()?;
+    vault(&dir.0, "")?.create()?;
     for name in ["test-anchor-a", "test-anchor-b"] {
         let _absent = fs::remove_file(dir.0.join(name));
     }
     fs::write(dir.0.join("test-key-b"), [17; 32])?;
     assert!(matches!(
-        vault(&dir.0, "").unlock(),
+        vault(&dir.0, "")?.unlock(),
         Err(ErrorCategory::StorageFailure)
     ));
     assert!(dir.0.join("test-key-b").try_exists()?);
@@ -732,10 +817,36 @@ fn an_anchor_of_an_earlier_vault_is_replaced_at_setup() -> TestResult {
     let dir = Directory::new()?;
     fs::write(dir.0.join("test-anchor-a"), [5; 72])?;
     fs::write(dir.0.join("test-anchor-b"), [6; 72])?;
-    let core = vault(&dir.0, "");
+    let core = vault(&dir.0, "")?;
     core.create()?;
     core.set_label("fresh")?;
     core.lock()?;
-    assert_eq!(vault(&dir.0, "").unlock()?.label, "fresh");
+    assert_eq!(vault(&dir.0, "")?.unlock()?.label, "fresh");
+    Ok(())
+}
+
+#[test]
+fn setup_rejects_an_unknown_staged_schema_before_it_opens_a_key() -> TestResult {
+    use std::sync::Mutex;
+    let dir = Directory::new()?;
+    Connection::open(dir.0.join("setup.sqlite3"))?
+        .execute_batch("PRAGMA journal_mode=WAL; CREATE TABLE unknown (x BLOB) STRICT")?;
+    fs::write(dir.0.join("test-key-a"), [9; 32])?;
+    let opened = Arc::new(Mutex::new(Vec::new()));
+    let slots = TestSlots {
+        root: dir.0.clone(),
+        fault: String::new(),
+        on_open: Some(Box::new({
+            let opened = Arc::clone(&opened);
+            move |item| opened.lock().unwrap().push(item)
+        })),
+    };
+    let core = Vault::new(
+        dir.0.clone(),
+        CheckedStorage::new(Arc::new(slots)),
+        Box::new(|| Ok(())),
+    )?;
+    assert!(matches!(core.create(), Err(ErrorCategory::InvalidEvidence)));
+    assert!(!opened.lock().unwrap().contains(&SecretItem::VaultDekA));
     Ok(())
 }

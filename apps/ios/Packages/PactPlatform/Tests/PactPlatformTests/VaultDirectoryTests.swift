@@ -106,6 +106,31 @@ private final class TestSlots: SecureStorage {
         }
     }
 
+    @Test func fileProtectionFailureStopsSetupBeforeWritingKeys() async throws {
+        let directory = temporaryDirectory()
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let slots = TestSlots()
+        let called = Mutex(false)
+        let vault = try RustPactVault(
+            directory: directory.path,
+            storage: slots,
+            protectFiles: { () throws(PactCoreError) in
+                called.withLock { $0 = true }
+                throw .storageFailure
+            },
+            cancelAuthorization: {}
+        )
+        await #expect(throws: PactCoreError.storageFailure) {
+            try await vault.perform(.create)
+        }
+        let didCall = called.withLock { $0 }
+        #expect(didCall)
+        for item in SecretItem.allCases {
+            #expect(!slots.contains(item))
+        }
+    }
+
     @Test func theRustVaultReopensTheRecordAndSeedAcrossRotation() async throws {
         let directory = temporaryDirectory()
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)

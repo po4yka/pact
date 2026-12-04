@@ -75,9 +75,9 @@ fi
 sed -i.bak "s|^@file:Suppress(\"NAME_SHADOWING\")\$|$kotlin_suppress_new|" "$staged/kotlin/pact_ffi.kt"
 rm "$staged/kotlin/pact_ffi.kt.bak"
 
-# Each generated text file ends with exactly one newline.
+# Remove trailing blanks and end each generated file with one newline.
 for file in "$staged"/*/*; do
-    printf '%s\n' "$(cat "$file")" > "$file.normalized"
+    printf '%s\n' "$(sed 's/[[:blank:]]*$//' "$file")" > "$file.normalized"
     mv "$file.normalized" "$file"
 done
 

@@ -14,7 +14,15 @@ use rusqlite::{Connection, OpenFlags};
 /// The kernel releases it when the process exits, including after a crash.
 pub(super) struct VaultLease {
     database_path: PathBuf,
-    _lease: File,
+    lease: File,
+}
+
+impl Drop for VaultLease {
+    /// A child process can hold a copy of the descriptor until its exec, so
+    /// closing the file alone does not release the lock in time.
+    fn drop(&mut self) {
+        let _unlocked = self.lease.unlock();
+    }
 }
 
 /// The database connection cannot outlive the lock that guards its key slots.
@@ -52,7 +60,7 @@ impl VaultLease {
         })?;
         Ok(Self {
             database_path: directory.join("vault.sqlite3"),
-            _lease: lease,
+            lease,
         })
     }
 
@@ -186,6 +194,27 @@ mod tests {
             std::env::temp_dir().join(format!("pact-vault-lease-{}", std::process::id()));
         fs::create_dir(&directory)?;
         let result = check_lease(&directory);
+        fs::remove_dir_all(directory)?;
+        result
+    }
+
+    #[test]
+    fn dropping_the_lease_unlocks_it_while_another_descriptor_is_open() -> Result<(), Box<dyn Error>>
+    {
+        let directory =
+            std::env::temp_dir().join(format!("pact-vault-lease-copy-{}", std::process::id()));
+        fs::create_dir(&directory)?;
+        // A child process holds a copy like this one between its fork and exec.
+        let result = VaultLease::acquire(&directory)
+            .map_err(Box::<dyn Error>::from)
+            .and_then(|lease| {
+                let copy = lease.lease.try_clone()?;
+                drop(lease);
+                let again = VaultLease::acquire(&directory);
+                drop(copy);
+                assert!(again.is_ok());
+                Ok(())
+            });
         fs::remove_dir_all(directory)?;
         result
     }

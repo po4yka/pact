@@ -1289,7 +1289,7 @@ The approval key uses suitable restrictions:
 - `BiometricPrompt.CryptoObject` with the specific permitted operation;
 - `setUnlockedDeviceRequired(true)` as an additional condition;
 - an explicitly selected behavior on lock removal;
-- `setInvalidatedByBiometricEnrollment(false)`, so that a biometric change does not destroy the keys. A device test confirms this behavior.
+- `setInvalidatedByBiometricEnrollment(false)`, so that a biometric change does not destroy the keys. The instrumented test `WrappingKeyInfoDeviceTest` creates a vault wrapping key with the production key spec and reads its `KeyInfo`. It confirms that this flag is false, that each use needs authentication with a strong biometric or the device credential, and that the key needs an unlocked device. When the key is in the TEE or StrongBox, the test also confirms that the secure hardware enforces the authentication. An emulator has no secure hardware, so it skips that part. The test does not enroll a biometric. The behavior after a real enrollment is a device test of [§17.4](#174-device-tests) that is not done yet.
 
 The approval keys and the management keys both use these restrictions. Each use needs the presence of the user. The AES-256-GCM key that wraps the vault DEK uses them too, in StrongBox when the device has it, otherwise in the TEE. The wrapped DEK is a file in `noBackupFilesDir` ([§14.8](#148-backup-and-transfer-to-ios), [§15.2](#152-native-interfaces)). The file format and its AEAD associated data, which binds the item and the policy, are local to the adapter: no other device reads them, so they are not a protocol format.
 
@@ -1302,6 +1302,8 @@ Protect MUST start with an empty slot. If a write fails after rename, remove the
 Map a Keystore or cipher failure that requires user authentication to `Locked`. Other provider failures return `StorageFailure`. Only a typed error may cross the native callback boundary. Do not forward a native exception message or cause.
 
 The result of the system check is not stored as a general `isAuthenticated = true` that permits signing of arbitrary future data. [Biometric auth][s-android-biometric], [KeyGenParameterSpec.Builder][s-android-keygen-builder].
+
+The system prompt MUST start only on a resumed activity. The activity is the prompt host from `onResume` to `onPause`. A paused activity can be partly covered by a window of a different application, so it starts no prompt. The adapter reads the host before it starts a prompt, and again on the main thread immediately before the start. It does not read the host while the prompt shows. At API level 37 the system prompt is a SystemUI window, also for the device credential, so the prompt of Pact does not pause the activity of Pact. A unit test checks the host at each lifecycle step.
 
 One `CryptoObject` SHOULD NOT be treated as a permission for two independent keys at the same time. If the two parts of the hybrid signature need auth-per-use, Pact MUST verify the possibility and the number of system confirmations on a real device. Pact accepts two system prompts in a row when the platform needs them. Each key keeps its own per-use ACL. The application does not weaken the ACL for convenience without a change of the agreed policy. The Stage B spike measures the UX ([§18.2](#182-stage-b-one-vertical-scenario)).
 
@@ -1462,7 +1464,9 @@ A native callback receives the operation ID, the session generation, the require
 
 For a signature, the provider also receives the exact immutable `ToBeSigned` bytes or a handle to the related buffer. The hash in the token binds the callback to the operation. It **does not replace** the message to sign.
 
-`PlatformSecureStorage` has three operations on a closed set of items (two vault DEK slots, two X-Wing recipient seed slots, and a separate probe item). It is the first interface that crosses the FFI, as the foreign trait `SecureStorageProvider`:
+`PlatformSecureStorage` has four operations on a closed set of items (two vault DEK slots, two X-Wing recipient seed slots, and a separate probe item). It is the first interface that crosses the FFI, as the callback interface `SecureStorageProvider`:
+
+- `contains(item)` reports occupancy without opening a secret.
 
 - `protect(item, policy, secret)` keeps the secret with the access policy and returns the protection level that the platform reports. It does not replace an item that exists.
 - `open(item, policy)` returns the secret, or "missing" when no item exists, so a loss of state is visible to Rust ([§10.2](#102-vault-design)). A stored policy that is not the requested policy is a rejection. The adapter checks it before any prompt.
@@ -1470,7 +1474,7 @@ For a signature, the provider also receives the exact immutable `ToBeSigned` byt
 
 A call can wait on the system prompt. On Android, a prompt that gets no answer in 120 seconds is a cancellation, and the adapter serializes the calls for one item. On iOS, the Keychain call waits for the answer of the user. UniFFI has no cancellation of such a call ([§15.3](#153-uniffi)).
 
-The policy of the vault DEK is user presence at each use ([§13.3](#133-keychain-and-biometrics), [§14.3](#143-authorization-of-each-operation)). Rust rejects each other policy as an unsupported capability before it calls the adapter, and the adapters reject them too. Rust rejects software-only protection and applies the limit of [CRYPTOGRAPHY.md §5.3](CRYPTOGRAPHY.md#53-limits-of-the-first-version) to an opened secret. The exported call `probe_secure_storage` checks an adapter with a fixed value that is not secret; no exported call gives a secret to the UI. A secret crosses the FFI as a byte buffer: UniFFI and the native runtime make copies that the core does not clear ([§15.7](#157-memory)).
+The policy of the vault DEK is user presence at each use ([§13.3](#133-keychain-and-biometrics), [§14.3](#143-authorization-of-each-operation)). Rust rejects each other policy as an unsupported capability before it calls the adapter, and the adapters reject them too. Rust rejects software-only protection and applies the limit of [CRYPTOGRAPHY.md §5.3](CRYPTOGRAPHY.md#53-limits-of-the-first-version) to an opened secret. `CheckedStorage` and `probe` in `pact-crypto` apply these checks. The vault receives and keeps only `CheckedStorage`, so the vault code has no reference to the adapter that skips the checks. The exported call `probe_secure_storage` checks the adapter with a fixed public value. No exported call gives a secret to the UI. The storage callback uses the bounded transfer in [§15.3](#153-uniffi).
 
 ### 15.3. UniFFI
 
@@ -1479,6 +1483,17 @@ UniFFI is a reasonable candidate to generate Swift/Kotlin bindings and to map Ru
 The default Kotlin integration uses JNA. Take this into account for packaging and dependency analysis. UniFFI 0.33.0 adds an experimental JNI-based Kotlin generator, which is not the default. "UniFFI" does not mean an automatic AAR pipeline. [UniFFI Gradle][s-uniffi-gradle], [UniFFI changelog][s-uniffi-changelog].
 
 The binding generator is fixed together with its version. A small manual C ABI is permitted if it is simpler for the security review. In that case, buffer ownership, lifetimes, errors, and threads are specified manually.
+
+`SecureStorageProvider` and `VaultFilesProvider` MUST be callback interfaces. Rust calls the native providers. UniFFI MUST NOT export Rust methods or object clone and free functions for either provider. The vault controller owns the file callback and calls it to protect the database and its sidecar files.
+
+#### Secure storage transfer
+
+Each slot holds exactly 32 bytes. UniFFI MUST NOT serialize a slot secret or a pointer. Rust gives a synchronous protect or open callback a unique nonzero transfer number. It is valid only on the calling thread during that callback. A thread can have only one active transfer. The counter MUST NOT wrap. No lock or mutable borrow remains held across a prompt.
+
+- Protect calls `pact_slot_read_v1` once to copy the secret into a native buffer before protection.
+- Open calls `pact_slot_write_v1` once to supply the authenticated secret. A missing item returns false without a transfer.
+- Each C call receives the number, a pointer and a byte count. Check the number, direction, non-null pointer and exact length before copying. Reject a repeated transfer or a result inconsistent with the copy. The caller MUST provide a live, separate 32-byte allocation with exclusive write access for read, or stable read access for write. Rust never retains the native pointer. Status 0 means success, 1 means storage failure and 2 means internal failure.
+- Rust uses `SecretBytes` for transfer storage. Revoke the number and drop unclaimed bytes when the callback returns, fails or unwinds. The vault checks the session again before accepting the result. Native adapters clear the temporary buffers they control on every exit. A platform may allocate or copy a value internally before the adapter can check its length. The limits of [§15.7](#157-memory) apply.
 
 ### 15.4. Asynchrony and cancellation
 

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex};
 
 use pact_types::ErrorCategory;
 
@@ -293,5 +293,58 @@ fn open_passes_a_supported_policy_to_the_provider() {
         open(&storage, SecretItem::VaultDekA, POLICY)
             .unwrap()
             .is_none()
+    );
+}
+
+fn checked(level: ProtectionLevel) -> (Arc<FakeStorage>, CheckedStorage) {
+    let fake = Arc::new(FakeStorage::new(level));
+    let storage = CheckedStorage::new(fake.clone());
+    (fake, storage)
+}
+
+#[test]
+fn the_checked_storage_rejects_software_protection() {
+    let (fake, storage) = checked(ProtectionLevel::Software);
+    let secret = SecretBytes::from_vec(vec![3; 32]).unwrap();
+    assert_eq!(
+        storage.protect(SecretItem::VaultDekA, POLICY, &secret),
+        Err(ErrorCategory::UnsupportedCapability)
+    );
+    assert!(!fake.contains(SecretItem::VaultDekA));
+}
+
+#[test]
+fn the_checked_storage_rejects_a_secret_with_the_wrong_length() {
+    let (fake, storage) = checked(ProtectionLevel::Keychain);
+    let item = SecretItem::VaultDekB;
+    let short = SecretBytes::from_vec(vec![3; 31]).unwrap();
+    assert_eq!(
+        storage.protect(item, POLICY, &short),
+        Err(ErrorCategory::MalformedInput)
+    );
+    assert!(!fake.contains(item));
+    // The wrapper rejects a short secret that the provider returns.
+    PlatformSecureStorage::protect(fake.as_ref(), item, POLICY, &short).unwrap();
+    assert_eq!(
+        storage.open(item, POLICY).err(),
+        Some(ErrorCategory::StorageFailure)
+    );
+}
+
+#[test]
+fn the_checked_storage_rejects_an_unsupported_policy() {
+    let (fake, storage) = checked(ProtectionLevel::StrongBox);
+    let item = SecretItem::RecipientSeedA;
+    let policy = AccessPolicy::CurrentBiometry;
+    let secret = SecretBytes::from_vec(vec![3; 32]).unwrap();
+    assert_eq!(
+        storage.protect(item, policy, &secret),
+        Err(ErrorCategory::UnsupportedCapability)
+    );
+    assert!(!fake.contains(item));
+    PlatformSecureStorage::protect(fake.as_ref(), item, policy, &secret).unwrap();
+    assert_eq!(
+        storage.open(item, policy).err(),
+        Some(ErrorCategory::UnsupportedCapability)
     );
 }

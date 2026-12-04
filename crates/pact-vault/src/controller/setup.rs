@@ -1,14 +1,16 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use super::{
-    Connection, ErrorCategory, INVALID, Operation, Result, STORAGE, SecretBytes, SecretItem,
-    Snapshot, VaultLease, digest, tx,
+    Bootstrap, Connection, ErrorCategory, INVALID, Operation, Result, STORAGE, SecretBytes,
+    SecretItem, Snapshot, VaultLease, digest, tx,
 };
 use crate::snapshot::create_schema;
 
 impl Operation<'_> {
     fn resume_setup(&self, db: &Connection, previous_seed: bool) -> Result<()> {
         self.files()?;
+        // Reject an unknown schema before the key prompt opens DEK A.
+        Bootstrap::read(db)?;
         let dek = self.required(SecretItem::VaultDekA)?;
         let mut snapshot = self.read(db, &dek)?;
         if snapshot.boot.generation != 1 {
@@ -52,6 +54,7 @@ impl Operation<'_> {
     }
 
     fn confirm_setup(&self, db: &Connection) -> Result<SecretBytes> {
+        Bootstrap::read(db)?;
         let dek = self.required(SecretItem::VaultDekA)?;
         let snapshot = self.read(db, &dek)?;
         let seed = self.required(SecretItem::RecipientSeedA)?;

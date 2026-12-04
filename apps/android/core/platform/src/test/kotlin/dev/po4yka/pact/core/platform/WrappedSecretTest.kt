@@ -43,7 +43,8 @@ class WrappedSecretTest {
                 valid.copyOf().also { it[0] = 2 },
                 valid.copyOf().also { it[1] = 9 },
                 valid.copyOf().also { it[2] = 16 },
-                ByteArray(WrappedSecret.MAX_ENCODED_LENGTH + 1),
+                valid.copyOf(valid.size + 1),
+                valid.copyOf(valid.size - 1),
             )
         for (bytes in cases) {
             assertEquals(PactErrorCategory.STORAGE_FAILURE, decodeFailure(bytes))

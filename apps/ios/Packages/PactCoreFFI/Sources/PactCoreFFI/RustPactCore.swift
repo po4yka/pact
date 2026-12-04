@@ -2,6 +2,7 @@
 
 internal import Foundation
 internal import PactCoreBindings
+internal import PactCoreRustFFI
 internal import Synchronization
 
 /// The ``PactCore`` that calls the Rust core through the generated UniFFI
@@ -62,28 +63,58 @@ final class SecureStorageBridge: PactCoreBindings.SecureStorageProvider {
     func protectItem(
         item: PactCoreBindings.SecretItem,
         policy: PactCoreBindings.AccessPolicy,
-        secret: Data
+        transfer: UInt64
     ) throws -> PactCoreBindings.ProtectionLevel {
-        do {
-            let level = try storage.protect(
-                SecretItem(item),
-                policy: AccessPolicy(policy),
-                secret: secret
-            )
-            return PactCoreBindings.ProtectionLevel(level)
-        } catch {
-            throw PactCoreBindings.PactError(error)
+        var secret = Data(count: SecretItem.byteCount)
+        defer { secret.resetBytes(in: secret.indices) }
+        let result = unsafe secret.withUnsafeMutableBytes {
+            (bytes: UnsafeMutableRawBufferPointer) in
+            unsafe pact_slot_read_v1(transfer, bytes.baseAddress, UInt32(bytes.count))
+        }
+        try checkTransfer(result)
+        return try autoreleasepool {
+            do throws(PactCoreError) {
+                let level = try storage.protect(
+                    SecretItem(item),
+                    policy: AccessPolicy(policy),
+                    secret: secret
+                )
+                return PactCoreBindings.ProtectionLevel(level)
+            } catch {
+                throw PactCoreBindings.PactError(error)
+            }
         }
     }
 
     func openItem(
         item: PactCoreBindings.SecretItem,
-        policy: PactCoreBindings.AccessPolicy
-    ) throws -> Data? {
-        do {
-            return try storage.open(SecretItem(item), policy: AccessPolicy(policy))
-        } catch {
-            throw PactCoreBindings.PactError(error)
+        policy: PactCoreBindings.AccessPolicy,
+        transfer: UInt64
+    ) throws -> Bool {
+        let opened = try autoreleasepool {
+            do throws(PactCoreError) {
+                return try storage.open(SecretItem(item), policy: AccessPolicy(policy))
+            } catch {
+                throw PactCoreBindings.PactError(error)
+            }
+        }
+        guard var secret = consume opened else { return false }
+        defer { secret.resetBytes(in: secret.indices) }
+        guard secret.count == SecretItem.byteCount else {
+            throw PactCoreBindings.PactError.StorageFailure
+        }
+        let result = unsafe secret.withUnsafeBytes { (bytes: UnsafeRawBufferPointer) in
+            unsafe pact_slot_write_v1(transfer, bytes.baseAddress, UInt32(bytes.count))
+        }
+        try checkTransfer(result)
+        return true
+    }
+
+    private func checkTransfer(_ status: Int32) throws {
+        switch status {
+        case 0: return
+        case 1: throw PactCoreBindings.PactError.StorageFailure
+        default: throw PactCoreBindings.PactError.InternalFailure
         }
     }
 

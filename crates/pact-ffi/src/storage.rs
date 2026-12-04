@@ -10,14 +10,11 @@
 //! The method names have the suffix `_item`, because `open` is a keyword in
 //! Swift and the generated Swift code escapes it.
 //!
-//! A secret crosses the FFI as a byte buffer in two places: the argument of
-//! `protect_item` and the result of `open_item`. `UniFFI` copies such a buffer into a
-//! `RustBuffer` and into a native `Data` or `ByteArray` value, and it does not
-//! clear these copies. The core clears its own [`SecretBytes`] only
-//! (`docs/ARCHITECTURE.md` §15.7).
+//! Only a one-use transfer number crosses the generated callback boundary.
+
+mod transfer;
 
 use std::panic::AssertUnwindSafe;
-use std::sync::Arc;
 
 use pact_crypto::provider::{PlatformSecureStorage, ProviderResult};
 use pact_crypto::secret::SecretBytes;
@@ -84,7 +81,7 @@ pub enum ProtectionLevel {
 /// the user answers. The core calls it from the thread of an exported call and
 /// holds no lock during the call. An error is a rejection: the adapter does
 /// not fall back to weaker protection (`AGENTS.md`, invariant 3).
-#[uniffi::export(with_foreign)]
+#[uniffi::export(callback_interface)]
 pub trait SecureStorageProvider: Send + Sync {
     /// Reports slot occupancy from metadata. Never opens a secret or shows a prompt.
     ///
@@ -92,7 +89,7 @@ pub trait SecureStorageProvider: Send + Sync {
     ///
     /// Returns a storage error when the result is uncertain.
     fn contains_item(&self, item: SecretItem) -> Result<bool, PactError>;
-    /// Keeps `secret` as `item` with `policy`, and returns the protection
+    /// Reads `transfer` once and keeps its secret as `item` with `policy`, and returns the protection
     /// level. The adapter does not replace an item that exists.
     ///
     /// # Errors
@@ -103,10 +100,10 @@ pub trait SecureStorageProvider: Send + Sync {
         &self,
         item: SecretItem,
         policy: AccessPolicy,
-        secret: Vec<u8>,
+        transfer: u64,
     ) -> Result<ProtectionLevel, PactError>;
 
-    /// Opens `item` with `policy`. Returns `None` if the item does not exist.
+    /// Supplies `transfer` once on success. Returns false only for a missing item.
     ///
     /// # Errors
     ///
@@ -116,7 +113,8 @@ pub trait SecureStorageProvider: Send + Sync {
         &self,
         item: SecretItem,
         policy: AccessPolicy,
-    ) -> Result<Option<Vec<u8>>, PactError>;
+        transfer: u64,
+    ) -> Result<bool, PactError>;
 
     /// Deletes `item`. The delete of a missing item succeeds.
     ///
@@ -128,11 +126,11 @@ pub trait SecureStorageProvider: Send + Sync {
 
 /// The core side of a native [`SecureStorageProvider`].
 pub(crate) struct ForeignSecureStorage {
-    provider: Arc<dyn SecureStorageProvider>,
+    provider: Box<dyn SecureStorageProvider>,
 }
 
 impl ForeignSecureStorage {
-    pub(crate) fn new(provider: Arc<dyn SecureStorageProvider>) -> Self {
+    pub(crate) fn new(provider: Box<dyn SecureStorageProvider>) -> Self {
         Self { provider }
     }
 }
@@ -149,13 +147,11 @@ impl PlatformSecureStorage for ForeignSecureStorage {
         policy: secure_storage::AccessPolicy,
         secret: &SecretBytes,
     ) -> ProviderResult<secure_storage::ProtectionLevel> {
-        // UniFFI takes the buffer by value; this copy is the one that crosses
-        // the FFI.
-        let level = self
-            .provider
-            .protect_item(item.into(), policy.into(), secret.expose_secret().to_vec())
-            .map_err(PactError::category)?;
-        Ok(level.into())
+        transfer::protect(secret, |id| {
+            self.provider.protect_item(item.into(), policy.into(), id)
+        })
+        .map(Into::into)
+        .map_err(PactError::category)
     }
 
     fn open(
@@ -163,13 +159,8 @@ impl PlatformSecureStorage for ForeignSecureStorage {
         item: secure_storage::SecretItem,
         policy: secure_storage::AccessPolicy,
     ) -> ProviderResult<Option<SecretBytes>> {
-        let opened = self
-            .provider
-            .open_item(item.into(), policy.into())
-            .map_err(PactError::category)?;
-        // The size limit applies before the core uses the bytes
-        // (`docs/CRYPTOGRAPHY.md` §5.3).
-        opened.map(SecretBytes::from_vec).transpose()
+        transfer::open(|id| self.provider.open_item(item.into(), policy.into(), id))
+            .map_err(PactError::category)
     }
 
     fn delete(&self, item: secure_storage::SecretItem) -> ProviderResult<()> {
@@ -195,7 +186,7 @@ impl PlatformSecureStorage for ForeignSecureStorage {
 /// result.
 #[uniffi::export]
 pub fn probe_secure_storage(
-    provider: Arc<dyn SecureStorageProvider>,
+    provider: Box<dyn SecureStorageProvider>,
     policy: AccessPolicy,
 ) -> Result<ProtectionLevel, PactError> {
     // After a panic, the core does not use `provider` again: the call

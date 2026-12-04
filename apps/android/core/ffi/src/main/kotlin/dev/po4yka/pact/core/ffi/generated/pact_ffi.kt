@@ -404,7 +404,7 @@ internal inline fun<T, reified E: Throwable> uniffiTraitInterfaceCallWithError(
         }
     }
 }
-// Initial value and increment amount for handles. 
+// Initial value and increment amount for handles.
 // These ensure that Kotlin-generated handles always have the lowest bit set
 private const val UNIFFI_HANDLEMAP_INITIAL = 1.toLong()
 private const val UNIFFI_HANDLEMAP_DELTA = 2.toLong()
@@ -414,7 +414,7 @@ private const val UNIFFI_HANDLEMAP_DELTA = 2.toLong()
 // This is used pass an opaque 64-bit handle representing a foreign object to the Rust code.
 internal class UniffiHandleMap<T: Any> {
     private val map = ConcurrentHashMap<Long, T>()
-    // Start 
+    // Start
     private val counter = java.util.concurrent.atomic.AtomicLong(UNIFFI_HANDLEMAP_INITIAL)
 
     val size: Int
@@ -714,10 +714,10 @@ internal interface UniffiCallbackInterfaceSecureStorageProviderMethod0 : com.sun
     fun callback(`uniffiHandle`: Long,`item`: RustBuffer.ByValue,`uniffiOutReturn`: ByteByReference,uniffiCallStatus: UniffiRustCallStatus,)
 }
 internal interface UniffiCallbackInterfaceSecureStorageProviderMethod1 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`item`: RustBuffer.ByValue,`policy`: RustBuffer.ByValue,`secret`: RustBuffer.ByValue,`uniffiOutReturn`: RustBuffer,uniffiCallStatus: UniffiRustCallStatus,)
+    fun callback(`uniffiHandle`: Long,`item`: RustBuffer.ByValue,`policy`: RustBuffer.ByValue,`transfer`: Long,`uniffiOutReturn`: RustBuffer,uniffiCallStatus: UniffiRustCallStatus,)
 }
 internal interface UniffiCallbackInterfaceSecureStorageProviderMethod2 : com.sun.jna.Callback {
-    fun callback(`uniffiHandle`: Long,`item`: RustBuffer.ByValue,`policy`: RustBuffer.ByValue,`uniffiOutReturn`: RustBuffer,uniffiCallStatus: UniffiRustCallStatus,)
+    fun callback(`uniffiHandle`: Long,`item`: RustBuffer.ByValue,`policy`: RustBuffer.ByValue,`transfer`: Long,`uniffiOutReturn`: ByteByReference,uniffiCallStatus: UniffiRustCallStatus,)
 }
 internal interface UniffiCallbackInterfaceSecureStorageProviderMethod3 : com.sun.jna.Callback {
     fun callback(`uniffiHandle`: Long,`item`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
@@ -801,14 +801,6 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_ffi_checksum_func_probe_secure_storage(
     ): Int
-    external fun uniffi_pact_ffi_checksum_method_securestorageprovider_contains_item(
-    ): Int
-    external fun uniffi_pact_ffi_checksum_method_securestorageprovider_protect_item(
-    ): Int
-    external fun uniffi_pact_ffi_checksum_method_securestorageprovider_open_item(
-    ): Int
-    external fun uniffi_pact_ffi_checksum_method_securestorageprovider_delete_item(
-    ): Int
     external fun uniffi_pact_ffi_checksum_method_vaultcontroller_create_vault(
     ): Int
     external fun uniffi_pact_ffi_checksum_method_vaultcontroller_lock_vault(
@@ -821,84 +813,74 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_ffi_checksum_method_vaultcontroller_verify_recipient_seed(
     ): Int
-    external fun uniffi_pact_ffi_checksum_method_vaultfilesprovider_protect_files(
-    ): Int
     external fun uniffi_pact_ffi_checksum_constructor_vaultcontroller_new(
+    ): Int
+    external fun uniffi_pact_ffi_checksum_method_securestorageprovider_contains_item(
+    ): Int
+    external fun uniffi_pact_ffi_checksum_method_securestorageprovider_protect_item(
+    ): Int
+    external fun uniffi_pact_ffi_checksum_method_securestorageprovider_open_item(
+    ): Int
+    external fun uniffi_pact_ffi_checksum_method_securestorageprovider_delete_item(
+    ): Int
+    external fun uniffi_pact_ffi_checksum_method_vaultfilesprovider_protect_files(
     ): Int
     external fun ffi_pact_ffi_uniffi_contract_version(
     ): Int
 
-        
+
 }
 
 internal object UniffiLib {
-    
+
     // The Cleaner for the whole library
     internal val CLEANER: UniffiCleaner by lazy {
         UniffiCleaner.create()
     }
-    
+
 
     init {
         Native.register(UniffiLib::class.java, findLibraryName(componentName = "pact_ffi"))
         uniffiEnsureInitialized()
         uniffiCallbackInterfaceSecureStorageProvider.register(this)
         uniffiCallbackInterfaceVaultFilesProvider.register(this)
-        
+
     }
 
     internal fun ensureInitialized() = Unit
-    external fun uniffi_pact_ffi_fn_clone_securestorageprovider(`handle`: Long,uniffi_out_err: Pointer, 
+    external fun uniffi_pact_ffi_fn_clone_vaultcontroller(`handle`: Long,uniffi_out_err: Pointer,
     ): Long
-    external fun uniffi_pact_ffi_fn_free_securestorageprovider(`handle`: Long,uniffi_out_err: Pointer, 
+    external fun uniffi_pact_ffi_fn_free_vaultcontroller(`handle`: Long,uniffi_out_err: Pointer,
     ): Unit
+    external fun uniffi_pact_ffi_fn_constructor_vaultcontroller_new(`directory`: RustBuffer.ByValue,`storage`: Long,`files`: Long,uniffi_out_err: Pointer,
+    ): Long
+    external fun uniffi_pact_ffi_fn_method_vaultcontroller_create_vault(`ptr`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_ffi_fn_method_vaultcontroller_lock_vault(`ptr`: Long,uniffi_out_err: Pointer,
+    ): Unit
+    external fun uniffi_pact_ffi_fn_method_vaultcontroller_rotate_dek(`ptr`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_ffi_fn_method_vaultcontroller_set_vault_label(`ptr`: Long,`label`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_ffi_fn_method_vaultcontroller_unlock_vault(`ptr`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_ffi_fn_method_vaultcontroller_verify_recipient_seed(`ptr`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
     external fun uniffi_pact_ffi_fn_init_callback_vtable_securestorageprovider(`vtable`: UniffiVTableCallbackInterfaceSecureStorageProvider,
-    ): Unit
-    external fun uniffi_pact_ffi_fn_method_securestorageprovider_contains_item(`ptr`: Long,`item`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
-    ): Byte
-    external fun uniffi_pact_ffi_fn_method_securestorageprovider_protect_item(`ptr`: Long,`item`: RustBuffer.ByValue,`policy`: RustBuffer.ByValue,`secret`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
-    ): RustBuffer.ByValue
-    external fun uniffi_pact_ffi_fn_method_securestorageprovider_open_item(`ptr`: Long,`item`: RustBuffer.ByValue,`policy`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
-    ): RustBuffer.ByValue
-    external fun uniffi_pact_ffi_fn_method_securestorageprovider_delete_item(`ptr`: Long,`item`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
-    ): Unit
-    external fun uniffi_pact_ffi_fn_clone_vaultcontroller(`handle`: Long,uniffi_out_err: Pointer, 
-    ): Long
-    external fun uniffi_pact_ffi_fn_free_vaultcontroller(`handle`: Long,uniffi_out_err: Pointer, 
-    ): Unit
-    external fun uniffi_pact_ffi_fn_constructor_vaultcontroller_new(`directory`: RustBuffer.ByValue,`storage`: Long,`files`: Long,uniffi_out_err: Pointer, 
-    ): Long
-    external fun uniffi_pact_ffi_fn_method_vaultcontroller_create_vault(`ptr`: Long,uniffi_out_err: Pointer, 
-    ): RustBuffer.ByValue
-    external fun uniffi_pact_ffi_fn_method_vaultcontroller_lock_vault(`ptr`: Long,uniffi_out_err: Pointer, 
-    ): Unit
-    external fun uniffi_pact_ffi_fn_method_vaultcontroller_rotate_dek(`ptr`: Long,uniffi_out_err: Pointer, 
-    ): RustBuffer.ByValue
-    external fun uniffi_pact_ffi_fn_method_vaultcontroller_set_vault_label(`ptr`: Long,`label`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
-    ): RustBuffer.ByValue
-    external fun uniffi_pact_ffi_fn_method_vaultcontroller_unlock_vault(`ptr`: Long,uniffi_out_err: Pointer, 
-    ): RustBuffer.ByValue
-    external fun uniffi_pact_ffi_fn_method_vaultcontroller_verify_recipient_seed(`ptr`: Long,uniffi_out_err: Pointer, 
-    ): RustBuffer.ByValue
-    external fun uniffi_pact_ffi_fn_clone_vaultfilesprovider(`handle`: Long,uniffi_out_err: Pointer, 
-    ): Long
-    external fun uniffi_pact_ffi_fn_free_vaultfilesprovider(`handle`: Long,uniffi_out_err: Pointer, 
     ): Unit
     external fun uniffi_pact_ffi_fn_init_callback_vtable_vaultfilesprovider(`vtable`: UniffiVTableCallbackInterfaceVaultFilesProvider,
     ): Unit
-    external fun uniffi_pact_ffi_fn_method_vaultfilesprovider_protect_files(`ptr`: Long,uniffi_out_err: Pointer, 
+    external fun uniffi_pact_ffi_fn_func_core_info(uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_ffi_fn_func_probe_secure_storage(`provider`: Long,`policy`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun ffi_pact_ffi_rustbuffer_alloc(`size`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun ffi_pact_ffi_rustbuffer_from_bytes(`bytes`: ForeignBytes.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun ffi_pact_ffi_rustbuffer_free(`buf`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): Unit
-    external fun uniffi_pact_ffi_fn_func_core_info(uniffi_out_err: Pointer, 
-    ): RustBuffer.ByValue
-    external fun uniffi_pact_ffi_fn_func_probe_secure_storage(`provider`: Long,`policy`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
-    ): RustBuffer.ByValue
-    external fun ffi_pact_ffi_rustbuffer_alloc(`size`: Long,uniffi_out_err: Pointer, 
-    ): RustBuffer.ByValue
-    external fun ffi_pact_ffi_rustbuffer_from_bytes(`bytes`: ForeignBytes.ByValue,uniffi_out_err: Pointer, 
-    ): RustBuffer.ByValue
-    external fun ffi_pact_ffi_rustbuffer_free(`buf`: RustBuffer.ByValue,uniffi_out_err: Pointer, 
-    ): Unit
-    external fun ffi_pact_ffi_rustbuffer_reserve(`buf`: RustBuffer.ByValue,`additional`: Long,uniffi_out_err: Pointer, 
+    external fun ffi_pact_ffi_rustbuffer_reserve(`buf`: RustBuffer.ByValue,`additional`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun ffi_pact_ffi_rust_future_poll_u8(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
     ): Unit
@@ -906,7 +888,7 @@ internal object UniffiLib {
     ): Unit
     external fun ffi_pact_ffi_rust_future_free_u8(`handle`: Long,
     ): Unit
-    external fun ffi_pact_ffi_rust_future_complete_u8(`handle`: Long,uniffi_out_err: Pointer, 
+    external fun ffi_pact_ffi_rust_future_complete_u8(`handle`: Long,uniffi_out_err: Pointer,
     ): Int
     external fun ffi_pact_ffi_rust_future_poll_i8(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
     ): Unit
@@ -914,7 +896,7 @@ internal object UniffiLib {
     ): Unit
     external fun ffi_pact_ffi_rust_future_free_i8(`handle`: Long,
     ): Unit
-    external fun ffi_pact_ffi_rust_future_complete_i8(`handle`: Long,uniffi_out_err: Pointer, 
+    external fun ffi_pact_ffi_rust_future_complete_i8(`handle`: Long,uniffi_out_err: Pointer,
     ): Byte
     external fun ffi_pact_ffi_rust_future_poll_u16(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
     ): Unit
@@ -922,7 +904,7 @@ internal object UniffiLib {
     ): Unit
     external fun ffi_pact_ffi_rust_future_free_u16(`handle`: Long,
     ): Unit
-    external fun ffi_pact_ffi_rust_future_complete_u16(`handle`: Long,uniffi_out_err: Pointer, 
+    external fun ffi_pact_ffi_rust_future_complete_u16(`handle`: Long,uniffi_out_err: Pointer,
     ): Int
     external fun ffi_pact_ffi_rust_future_poll_i16(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
     ): Unit
@@ -930,7 +912,7 @@ internal object UniffiLib {
     ): Unit
     external fun ffi_pact_ffi_rust_future_free_i16(`handle`: Long,
     ): Unit
-    external fun ffi_pact_ffi_rust_future_complete_i16(`handle`: Long,uniffi_out_err: Pointer, 
+    external fun ffi_pact_ffi_rust_future_complete_i16(`handle`: Long,uniffi_out_err: Pointer,
     ): Short
     external fun ffi_pact_ffi_rust_future_poll_u32(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
     ): Unit
@@ -938,7 +920,7 @@ internal object UniffiLib {
     ): Unit
     external fun ffi_pact_ffi_rust_future_free_u32(`handle`: Long,
     ): Unit
-    external fun ffi_pact_ffi_rust_future_complete_u32(`handle`: Long,uniffi_out_err: Pointer, 
+    external fun ffi_pact_ffi_rust_future_complete_u32(`handle`: Long,uniffi_out_err: Pointer,
     ): Int
     external fun ffi_pact_ffi_rust_future_poll_i32(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
     ): Unit
@@ -946,7 +928,7 @@ internal object UniffiLib {
     ): Unit
     external fun ffi_pact_ffi_rust_future_free_i32(`handle`: Long,
     ): Unit
-    external fun ffi_pact_ffi_rust_future_complete_i32(`handle`: Long,uniffi_out_err: Pointer, 
+    external fun ffi_pact_ffi_rust_future_complete_i32(`handle`: Long,uniffi_out_err: Pointer,
     ): Int
     external fun ffi_pact_ffi_rust_future_poll_u64(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
     ): Unit
@@ -954,7 +936,7 @@ internal object UniffiLib {
     ): Unit
     external fun ffi_pact_ffi_rust_future_free_u64(`handle`: Long,
     ): Unit
-    external fun ffi_pact_ffi_rust_future_complete_u64(`handle`: Long,uniffi_out_err: Pointer, 
+    external fun ffi_pact_ffi_rust_future_complete_u64(`handle`: Long,uniffi_out_err: Pointer,
     ): Long
     external fun ffi_pact_ffi_rust_future_poll_i64(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
     ): Unit
@@ -962,7 +944,7 @@ internal object UniffiLib {
     ): Unit
     external fun ffi_pact_ffi_rust_future_free_i64(`handle`: Long,
     ): Unit
-    external fun ffi_pact_ffi_rust_future_complete_i64(`handle`: Long,uniffi_out_err: Pointer, 
+    external fun ffi_pact_ffi_rust_future_complete_i64(`handle`: Long,uniffi_out_err: Pointer,
     ): Long
     external fun ffi_pact_ffi_rust_future_poll_f32(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
     ): Unit
@@ -970,7 +952,7 @@ internal object UniffiLib {
     ): Unit
     external fun ffi_pact_ffi_rust_future_free_f32(`handle`: Long,
     ): Unit
-    external fun ffi_pact_ffi_rust_future_complete_f32(`handle`: Long,uniffi_out_err: Pointer, 
+    external fun ffi_pact_ffi_rust_future_complete_f32(`handle`: Long,uniffi_out_err: Pointer,
     ): Float
     external fun ffi_pact_ffi_rust_future_poll_f64(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
     ): Unit
@@ -978,7 +960,7 @@ internal object UniffiLib {
     ): Unit
     external fun ffi_pact_ffi_rust_future_free_f64(`handle`: Long,
     ): Unit
-    external fun ffi_pact_ffi_rust_future_complete_f64(`handle`: Long,uniffi_out_err: Pointer, 
+    external fun ffi_pact_ffi_rust_future_complete_f64(`handle`: Long,uniffi_out_err: Pointer,
     ): Double
     external fun ffi_pact_ffi_rust_future_poll_rust_buffer(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
     ): Unit
@@ -986,7 +968,7 @@ internal object UniffiLib {
     ): Unit
     external fun ffi_pact_ffi_rust_future_free_rust_buffer(`handle`: Long,
     ): Unit
-    external fun ffi_pact_ffi_rust_future_complete_rust_buffer(`handle`: Long,uniffi_out_err: Pointer, 
+    external fun ffi_pact_ffi_rust_future_complete_rust_buffer(`handle`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun ffi_pact_ffi_rust_future_poll_void(`handle`: Long,`callback`: UniffiRustFutureContinuationCallback,`callbackData`: Long,
     ): Unit
@@ -994,10 +976,10 @@ internal object UniffiLib {
     ): Unit
     external fun ffi_pact_ffi_rust_future_free_void(`handle`: Long,
     ): Unit
-    external fun ffi_pact_ffi_rust_future_complete_void(`handle`: Long,uniffi_out_err: Pointer, 
+    external fun ffi_pact_ffi_rust_future_complete_void(`handle`: Long,uniffi_out_err: Pointer,
     ): Unit
 
-        
+
 }
 
 private fun uniffiCheckContractApiVersion(lib: IntegrityCheckingUniffiLib) {
@@ -1014,19 +996,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_ffi_checksum_func_core_info() and 0xFFFF) != 9692) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_ffi_checksum_func_probe_secure_storage() and 0xFFFF) != 61122) {
-        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
-    }
-    if ((lib.uniffi_pact_ffi_checksum_method_securestorageprovider_contains_item() and 0xFFFF) != 27495) {
-        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
-    }
-    if ((lib.uniffi_pact_ffi_checksum_method_securestorageprovider_protect_item() and 0xFFFF) != 20154) {
-        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
-    }
-    if ((lib.uniffi_pact_ffi_checksum_method_securestorageprovider_open_item() and 0xFFFF) != 53636) {
-        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
-    }
-    if ((lib.uniffi_pact_ffi_checksum_method_securestorageprovider_delete_item() and 0xFFFF) != 59596) {
+    if ((lib.uniffi_pact_ffi_checksum_func_probe_secure_storage() and 0xFFFF) != 10373) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_create_vault() and 0xFFFF) != 31635) {
@@ -1047,10 +1017,22 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_verify_recipient_seed() and 0xFFFF) != 10750) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_ffi_checksum_method_vaultfilesprovider_protect_files() and 0xFFFF) != 31911) {
+    if ((lib.uniffi_pact_ffi_checksum_constructor_vaultcontroller_new() and 0xFFFF) != 25959) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_ffi_checksum_constructor_vaultcontroller_new() and 0xFFFF) != 23126) {
+    if ((lib.uniffi_pact_ffi_checksum_method_securestorageprovider_contains_item() and 0xFFFF) != 27495) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_ffi_checksum_method_securestorageprovider_protect_item() and 0xFFFF) != 7354) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_ffi_checksum_method_securestorageprovider_open_item() and 0xFFFF) != 31141) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_ffi_checksum_method_securestorageprovider_delete_item() and 0xFFFF) != 59596) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_ffi_checksum_method_vaultfilesprovider_protect_files() and 0xFFFF) != 31911) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
 }
@@ -1128,7 +1110,7 @@ inline fun <T : Disposable?, R> T.use(block: (T) -> R) =
         }
     }
 
-/** 
+/**
  * Placeholder object used to signal that we're constructing an interface with a FFI handle.
  *
  * This is the first argument for interface constructors that input a raw handle. It exists is that
@@ -1139,7 +1121,7 @@ inline fun <T : Disposable?, R> T.use(block: (T) -> R) =
  * */
 object UniffiWithHandle
 
-/** 
+/**
  * Used to instantiate an interface without an actual pointer, for fakes in tests, mostly.
  *
  * @suppress
@@ -1344,536 +1326,6 @@ public object FfiConverterString: FfiConverter<String, RustBuffer.ByValue> {
     }
 }
 
-/**
- * @suppress
- */
-public object FfiConverterByteArray: FfiConverterRustBuffer<ByteArray> {
-    override fun read(buf: ByteBuffer): ByteArray {
-        val len = buf.getInt()
-        val byteArr = ByteArray(len)
-        buf.get(byteArr)
-        return byteArr
-    }
-    override fun allocationSize(value: ByteArray): ULong {
-        return 4UL + value.size.toULong()
-    }
-    override fun write(value: ByteArray, buf: ByteBuffer) {
-        buf.putInt(value.size)
-        buf.put(value)
-    }
-}
-
-
-// This template implements a class for working with a Rust struct via a handle
-// to the live Rust struct on the other side of the FFI.
-//
-// There's some subtlety here, because we have to be careful not to operate on a Rust
-// struct after it has been dropped, and because we must expose a public API for freeing
-// theq Kotlin wrapper object in lieu of reliable finalizers. The core requirements are:
-//
-//   * Each instance holds an opaque handle to the underlying Rust struct.
-//     Method calls need to read this handle from the object's state and pass it in to
-//     the Rust FFI.
-//
-//   * When an instance is no longer needed, its handle should be passed to a
-//     special destructor function provided by the Rust FFI, which will drop the
-//     underlying Rust struct.
-//
-//   * Given an instance, calling code is expected to call the special
-//     `destroy` method in order to free it after use, either by calling it explicitly
-//     or by using a higher-level helper like the `use` method. Failing to do so risks
-//     leaking the underlying Rust struct.
-//
-//   * We can't assume that calling code will do the right thing, and must be prepared
-//     to handle Kotlin method calls executing concurrently with or even after a call to
-//     `destroy`, and to handle multiple (possibly concurrent!) calls to `destroy`.
-//
-//   * We must never allow Rust code to operate on the underlying Rust struct after
-//     the destructor has been called, and must never call the destructor more than once.
-//     Doing so may trigger memory unsafety.
-//
-//   * To mitigate many of the risks of leaking memory and use-after-free unsafety, a `Cleaner`
-//     is implemented to call the destructor when the Kotlin object becomes unreachable.
-//     This is done in a background thread. This is not a panacea, and client code should be aware that
-//      1. the thread may starve if some there are objects that have poorly performing
-//     `drop` methods or do significant work in their `drop` methods.
-//      2. the thread is shared across the whole library. This can be tuned by using `android_cleaner = true`,
-//         or `android = true` in the [`kotlin` section of the `uniffi.toml` file](https://mozilla.github.io/uniffi-rs/kotlin/configuration.html).
-//
-// If we try to implement this with mutual exclusion on access to the handle, there is the
-// possibility of a race between a method call and a concurrent call to `destroy`:
-//
-//    * Thread A starts a method call, reads the value of the handle, but is interrupted
-//      before it can pass the handle over the FFI to Rust.
-//    * Thread B calls `destroy` and frees the underlying Rust struct.
-//    * Thread A resumes, passing the already-read handle value to Rust and triggering
-//      a use-after-free.
-//
-// One possible solution would be to use a `ReadWriteLock`, with each method call taking
-// a read lock (and thus allowed to run concurrently) and the special `destroy` method
-// taking a write lock (and thus blocking on live method calls). However, we aim not to
-// generate methods with any hidden blocking semantics, and a `destroy` method that might
-// block if called incorrectly seems to meet that bar.
-//
-// So, we achieve our goals by giving each instance an associated `AtomicLong` counter to track
-// the number of in-flight method calls, and an `AtomicBoolean` flag to indicate whether `destroy`
-// has been called. These are updated according to the following rules:
-//
-//    * The initial value of the counter is 1, indicating a live object with no in-flight calls.
-//      The initial value for the flag is false.
-//
-//    * At the start of each method call, we atomically check the counter.
-//      If it is 0 then the underlying Rust struct has already been destroyed and the call is aborted.
-//      If it is nonzero them we atomically increment it by 1 and proceed with the method call.
-//
-//    * At the end of each method call, we atomically decrement and check the counter.
-//      If it has reached zero then we destroy the underlying Rust struct.
-//
-//    * When `destroy` is called, we atomically flip the flag from false to true.
-//      If the flag was already true we silently fail.
-//      Otherwise we atomically decrement and check the counter.
-//      If it has reached zero then we destroy the underlying Rust struct.
-//
-// Astute readers may observe that this all sounds very similar to the way that Rust's `Arc<T>` works,
-// and indeed it is, with the addition of a flag to guard against multiple calls to `destroy`.
-//
-// The overall effect is that the underlying Rust struct is destroyed only when `destroy` has been
-// called *and* all in-flight method calls have completed, avoiding violating any of the expectations
-// of the underlying Rust code.
-//
-// This makes a cleaner a better alternative to _not_ calling `destroy()` as
-// and when the object is finished with, but the abstraction is not perfect: if the Rust object's `drop`
-// method is slow, and/or there are many objects to cleanup, and it's on a low end Android device, then the cleaner
-// thread may be starved, and the app will leak memory.
-//
-// In this case, `destroy`ing manually may be a better solution.
-//
-// The cleaner can live side by side with the manual calling of `destroy`. In the order of responsiveness, uniffi objects
-// with Rust peers are reclaimed:
-//
-// 1. By calling the `destroy` method of the object, which calls `rustObject.free()`. If that doesn't happen:
-// 2. When the object becomes unreachable, AND the Cleaner thread gets to call `rustObject.free()`. If the thread is starved then:
-// 3. The memory is reclaimed when the process terminates.
-//
-// [1] https://stackoverflow.com/questions/24376768/can-java-finalize-an-object-when-it-is-still-in-scope/24380219
-//
-
-
-/**
- * The native secure storage: Keychain on iOS, Keystore on Android.
- *
- * Each method can show a system prompt and block the calling thread until
- * the user answers. The core calls it from the thread of an exported call and
- * holds no lock during the call. An error is a rejection: the adapter does
- * not fall back to weaker protection (`AGENTS.md`, invariant 3).
- */
-public interface SecureStorageProvider {
-    
-    /**
-     * Reports slot occupancy from metadata. Never opens a secret or shows a prompt.
-     *
-     * # Errors
-     *
-     * Returns a storage error when the result is uncertain.
-     */
-    fun `containsItem`(`item`: SecretItem): kotlin.Boolean
-    
-    /**
-     * Keeps `secret` as `item` with `policy`, and returns the protection
-     * level. The adapter does not replace an item that exists.
-     *
-     * # Errors
-     *
-     * `UnsupportedCapability`, `Cancelled`, `Locked`, or `StorageFailure`.
-     * No new item exists after an error. An item that existed before stays.
-     */
-    fun `protectItem`(`item`: SecretItem, `policy`: AccessPolicy, `secret`: kotlin.ByteArray): ProtectionLevel
-    
-    /**
-     * Opens `item` with `policy`. Returns `None` if the item does not exist.
-     *
-     * # Errors
-     *
-     * `UnsupportedCapability`, `Cancelled`, `Locked`, or `StorageFailure`. A
-     * stored policy that is not `policy` is `StorageFailure`.
-     */
-    fun `openItem`(`item`: SecretItem, `policy`: AccessPolicy): kotlin.ByteArray?
-    
-    /**
-     * Deletes `item`. The delete of a missing item succeeds.
-     *
-     * # Errors
-     *
-     * `StorageFailure` if the platform failed.
-     */
-    fun `deleteItem`(`item`: SecretItem)
-    
-    companion object
-}
-
-/**
- * The native secure storage: Keychain on iOS, Keystore on Android.
- *
- * Each method can show a system prompt and block the calling thread until
- * the user answers. The core calls it from the thread of an exported call and
- * holds no lock during the call. An error is a rejection: the adapter does
- * not fall back to weaker protection (`AGENTS.md`, invariant 3).
- */
-open class SecureStorageProviderImpl: Disposable, AutoCloseable, SecureStorageProvider
-{
-
-    @Suppress("UNUSED_PARAMETER")
-    /**
-     * @suppress
-     */
-    constructor(withHandle: UniffiWithHandle, handle: Long) {
-        this.handle = handle
-        this.cleanable = UniffiLib.CLEANER.register(this, UniffiCleanAction(handle))
-    }
-
-    /**
-     * @suppress
-     *
-     * This constructor can be used to instantiate a fake object. Only used for tests. Any
-     * attempt to actually use an object constructed this way will fail as there is no
-     * connected Rust object.
-     */
-    @Suppress("UNUSED_PARAMETER")
-    constructor(noHandle: NoHandle) {
-        this.handle = 0
-        this.cleanable = null
-    }
-
-    protected val handle: Long
-    protected val cleanable: UniffiCleaner.Cleanable?
-
-    private val wasDestroyed = AtomicBoolean(false)
-    private val callCounter = AtomicLong(1)
-
-    /**
-     * Whether the current object has been destroyed and its reference is gone in the Rust side.
-     */
-    val uniffiIsDestroyed: Boolean get() = wasDestroyed.get()
-
-    override fun destroy() {
-        // Only allow a single call to this method.
-        // TODO: maybe we should log a warning if called more than once?
-        if (this.wasDestroyed.compareAndSet(false, true)) {
-            // This decrement always matches the initial count of 1 given at creation time.
-            if (this.callCounter.decrementAndGet() == 0L) {
-                cleanable?.clean()
-            }
-        }
-    }
-
-    @Synchronized
-    override fun close() {
-        this.destroy()
-    }
-
-    internal inline fun <R> callWithHandle(block: (handle: Long) -> R): R {
-        // Check and increment the call counter, to keep the object alive.
-        // This needs a compare-and-set retry loop in case of concurrent updates.
-        do {
-            val c = this.callCounter.get()
-            if (c == 0L) {
-                throw IllegalStateException("${this.javaClass.simpleName} object has already been destroyed")
-            }
-            if (c == Long.MAX_VALUE) {
-                throw IllegalStateException("${this.javaClass.simpleName} call counter would overflow")
-            }
-        } while (! this.callCounter.compareAndSet(c, c + 1L))
-        // Now we can safely do the method call without the handle being freed concurrently.
-        try {
-            return block(this.uniffiCloneHandle())
-        } finally {
-            // This decrement always matches the increment we performed above.
-            if (this.callCounter.decrementAndGet() == 0L) {
-                cleanable?.clean()
-            }
-        }
-    }
-
-    // Use a static inner class instead of a closure so as not to accidentally
-    // capture `this` as part of the cleanable's action.
-    private class UniffiCleanAction(private val handle: Long) : Runnable {
-        override fun run() {
-            if (handle == 0.toLong()) {
-                // Fake object created with `NoHandle`, don't try to free.
-                return;
-            }
-            uniffiRustCall { status ->
-                UniffiLib.uniffi_pact_ffi_fn_free_securestorageprovider(handle, status)
-            }
-        }
-    }
-
-    /**
-     * @suppress
-     */
-    fun uniffiCloneHandle(): Long {
-        if (handle == 0.toLong()) {
-            throw InternalException("uniffiCloneHandle() called on NoHandle object");
-        }
-        return uniffiRustCall() { status ->
-            UniffiLib.uniffi_pact_ffi_fn_clone_securestorageprovider(handle, status).also {
-                // Use a reachability fence to ensure this object isn't finalized while `handle` is
-                // "in-flight" to the Rust side of things.  Otherwise, it's possible that the GC could
-                // finalize this object and free the handle before Rust can clone it.
-                java.lang.ref.Reference.reachabilityFence(this)
-            }
-        }
-    }
-
-    
-    /**
-     * Reports slot occupancy from metadata. Never opens a secret or shows a prompt.
-     *
-     * # Errors
-     *
-     * Returns a storage error when the result is uncertain.
-     */
-    @Throws(PactException::class)override fun `containsItem`(`item`: SecretItem): kotlin.Boolean {
-            return FfiConverterBoolean.lift(
-    callWithHandle {
-    uniffiRustCallWithError(PactException) { _status ->
-    UniffiLib.uniffi_pact_ffi_fn_method_securestorageprovider_contains_item(
-        it,
-        
-        FfiConverterTypeSecretItem.lower(`item`),_status)
-}
-    }
-    )
-    }
-    
-
-    
-    /**
-     * Keeps `secret` as `item` with `policy`, and returns the protection
-     * level. The adapter does not replace an item that exists.
-     *
-     * # Errors
-     *
-     * `UnsupportedCapability`, `Cancelled`, `Locked`, or `StorageFailure`.
-     * No new item exists after an error. An item that existed before stays.
-     */
-    @Throws(PactException::class)override fun `protectItem`(`item`: SecretItem, `policy`: AccessPolicy, `secret`: kotlin.ByteArray): ProtectionLevel {
-            return FfiConverterTypeProtectionLevel.lift(
-    callWithHandle {
-    uniffiRustCallWithError(PactException) { _status ->
-    UniffiLib.uniffi_pact_ffi_fn_method_securestorageprovider_protect_item(
-        it,
-        
-        FfiConverterTypeSecretItem.lower(`item`),
-        FfiConverterTypeAccessPolicy.lower(`policy`),
-        FfiConverterByteArray.lower(`secret`),_status)
-}
-    }
-    )
-    }
-    
-
-    
-    /**
-     * Opens `item` with `policy`. Returns `None` if the item does not exist.
-     *
-     * # Errors
-     *
-     * `UnsupportedCapability`, `Cancelled`, `Locked`, or `StorageFailure`. A
-     * stored policy that is not `policy` is `StorageFailure`.
-     */
-    @Throws(PactException::class)override fun `openItem`(`item`: SecretItem, `policy`: AccessPolicy): kotlin.ByteArray? {
-            return FfiConverterOptionalByteArray.lift(
-    callWithHandle {
-    uniffiRustCallWithError(PactException) { _status ->
-    UniffiLib.uniffi_pact_ffi_fn_method_securestorageprovider_open_item(
-        it,
-        
-        FfiConverterTypeSecretItem.lower(`item`),
-        FfiConverterTypeAccessPolicy.lower(`policy`),_status)
-}
-    }
-    )
-    }
-    
-
-    
-    /**
-     * Deletes `item`. The delete of a missing item succeeds.
-     *
-     * # Errors
-     *
-     * `StorageFailure` if the platform failed.
-     */
-    @Throws(PactException::class)override fun `deleteItem`(`item`: SecretItem)
-        = 
-    callWithHandle {
-    uniffiRustCallWithError(PactException) { _status ->
-    UniffiLib.uniffi_pact_ffi_fn_method_securestorageprovider_delete_item(
-        it,
-        
-        FfiConverterTypeSecretItem.lower(`item`),_status)
-}
-    }
-    
-    
-
-    
-
-    
-
-
-    
-    
-    /**
-     * @suppress
-     */
-    companion object
-    
-}
-
-
-
-// Put the implementation in an object so we don't pollute the top-level namespace
-internal object uniffiCallbackInterfaceSecureStorageProvider {
-    internal object `containsItem`: UniffiCallbackInterfaceSecureStorageProviderMethod0 {
-        override fun callback(`uniffiHandle`: Long,`item`: RustBuffer.ByValue,`uniffiOutReturn`: ByteByReference,uniffiCallStatus: UniffiRustCallStatus,) {
-            val uniffiObj = FfiConverterTypeSecureStorageProvider.handleMap.get(uniffiHandle)
-            val makeCall = { ->
-                uniffiObj.`containsItem`(
-                    FfiConverterTypeSecretItem.lift(`item`),
-                )
-            }
-            val writeReturn = { value: kotlin.Boolean -> uniffiOutReturn.setValue(FfiConverterBoolean.lower(value)) }
-            uniffiTraitInterfaceCallWithError(
-                uniffiCallStatus,
-                makeCall,
-                writeReturn,
-                { e: PactException -> FfiConverterTypePactError.lower(e) }
-            )
-        }
-    }
-    internal object `protectItem`: UniffiCallbackInterfaceSecureStorageProviderMethod1 {
-        override fun callback(`uniffiHandle`: Long,`item`: RustBuffer.ByValue,`policy`: RustBuffer.ByValue,`secret`: RustBuffer.ByValue,`uniffiOutReturn`: RustBuffer,uniffiCallStatus: UniffiRustCallStatus,) {
-            val uniffiObj = FfiConverterTypeSecureStorageProvider.handleMap.get(uniffiHandle)
-            val makeCall = { ->
-                uniffiObj.`protectItem`(
-                    FfiConverterTypeSecretItem.lift(`item`),
-                    FfiConverterTypeAccessPolicy.lift(`policy`),
-                    FfiConverterByteArray.lift(`secret`),
-                )
-            }
-            val writeReturn = { value: ProtectionLevel -> uniffiOutReturn.setValue(FfiConverterTypeProtectionLevel.lower(value)) }
-            uniffiTraitInterfaceCallWithError(
-                uniffiCallStatus,
-                makeCall,
-                writeReturn,
-                { e: PactException -> FfiConverterTypePactError.lower(e) }
-            )
-        }
-    }
-    internal object `openItem`: UniffiCallbackInterfaceSecureStorageProviderMethod2 {
-        override fun callback(`uniffiHandle`: Long,`item`: RustBuffer.ByValue,`policy`: RustBuffer.ByValue,`uniffiOutReturn`: RustBuffer,uniffiCallStatus: UniffiRustCallStatus,) {
-            val uniffiObj = FfiConverterTypeSecureStorageProvider.handleMap.get(uniffiHandle)
-            val makeCall = { ->
-                uniffiObj.`openItem`(
-                    FfiConverterTypeSecretItem.lift(`item`),
-                    FfiConverterTypeAccessPolicy.lift(`policy`),
-                )
-            }
-            val writeReturn = { value: kotlin.ByteArray? -> uniffiOutReturn.setValue(FfiConverterOptionalByteArray.lower(value)) }
-            uniffiTraitInterfaceCallWithError(
-                uniffiCallStatus,
-                makeCall,
-                writeReturn,
-                { e: PactException -> FfiConverterTypePactError.lower(e) }
-            )
-        }
-    }
-    internal object `deleteItem`: UniffiCallbackInterfaceSecureStorageProviderMethod3 {
-        override fun callback(`uniffiHandle`: Long,`item`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
-            val uniffiObj = FfiConverterTypeSecureStorageProvider.handleMap.get(uniffiHandle)
-            val makeCall = { ->
-                uniffiObj.`deleteItem`(
-                    FfiConverterTypeSecretItem.lift(`item`),
-                )
-            }
-            val writeReturn = { _: Unit -> Unit }
-            uniffiTraitInterfaceCallWithError(
-                uniffiCallStatus,
-                makeCall,
-                writeReturn,
-                { e: PactException -> FfiConverterTypePactError.lower(e) }
-            )
-        }
-    }
-
-    internal object uniffiFree: UniffiCallbackInterfaceFree {
-        override fun callback(handle: Long) {
-            FfiConverterTypeSecureStorageProvider.handleMap.remove(handle)
-        }
-    }
-
-    internal object uniffiClone: UniffiCallbackInterfaceClone {
-        override fun callback(handle: Long): Long {
-            return FfiConverterTypeSecureStorageProvider.handleMap.clone(handle)
-        }
-    }
-
-    internal var vtable = UniffiVTableCallbackInterfaceSecureStorageProvider.UniffiByValue(
-        uniffiFree,
-        uniffiClone,
-        `containsItem`,
-        `protectItem`,
-        `openItem`,
-        `deleteItem`,
-    )
-
-    // Registers the foreign callback with the Rust side.
-    // This method is generated for each callback interface.
-    internal fun register(lib: UniffiLib) {
-        lib.uniffi_pact_ffi_fn_init_callback_vtable_securestorageprovider(vtable)
-    }
-}
-
-/**
- * @suppress
- */
-public object FfiConverterTypeSecureStorageProvider: FfiConverter<SecureStorageProvider, Long> {
-    internal val handleMap = UniffiHandleMap<SecureStorageProvider>()
-
-    override fun lower(value: SecureStorageProvider): Long {
-        if (value is SecureStorageProviderImpl) {
-             // Rust-implemented object.  Clone the handle and return it
-            return value.uniffiCloneHandle()
-         } else {
-            // Kotlin object, generate a new vtable handle and return that.
-            return handleMap.insert(value)
-         }
-    }
-
-    override fun lift(value: Long): SecureStorageProvider {
-        if ((value and 1.toLong()) == 0.toLong()) {
-            // Rust-generated handle, construct a new class that uses the handle to implement the
-            // interface
-            return SecureStorageProviderImpl(UniffiWithHandle, value)
-        } else {
-            // Kotlin-generated handle, get the object from the handle map
-            return handleMap.remove(value)
-        }
-    }
-
-    override fun read(buf: ByteBuffer): SecureStorageProvider {
-        return lift(buf.getLong())
-    }
-
-    override fun allocationSize(value: SecureStorageProvider) = 8UL
-
-    override fun write(value: SecureStorageProvider, buf: ByteBuffer) {
-        buf.putLong(lower(value))
-    }
-}
-
 
 // This template implements a class for working with a Rust struct via a handle
 // to the live Rust struct on the other side of the FFI.
@@ -1974,7 +1426,7 @@ public object FfiConverterTypeSecureStorageProvider: FfiConverter<SecureStorageP
  * A controller for one foreground application session.
  */
 public interface VaultControllerInterface {
-    
+
     /**
      * Creates the first vault or completes authenticated initial setup after interruption.
      *
@@ -1983,7 +1435,7 @@ public interface VaultControllerInterface {
      * Refuses to replace an existing vault or reuse unverified keys.
      */
     fun `createVault`(): VaultStatus
-    
+
     /**
      * Permanently invalidates this foreground handle.
      *
@@ -1992,7 +1444,7 @@ public interface VaultControllerInterface {
      * Returns a typed error on an internal failure.
      */
     fun `lockVault`()
-    
+
     /**
      * Rotates the DEK of an unlocked vault.
      *
@@ -2001,7 +1453,7 @@ public interface VaultControllerInterface {
      * Rejects a locked session, an incomplete write or an unverified successor.
      */
     fun `rotateDek`(): VaultStatus
-    
+
     /**
      * Commits the local name to the encrypted settings record.
      *
@@ -2010,7 +1462,7 @@ public interface VaultControllerInterface {
      * Rejects an oversize name, an inactive session or a failed commit.
      */
     fun `setVaultLabel`(`label`: kotlin.String): VaultStatus
-    
+
     /**
      * Opens and authenticates the complete current snapshot.
      *
@@ -2019,7 +1471,7 @@ public interface VaultControllerInterface {
      * Returns the typed authorization, cancellation or integrity failure.
      */
     fun `unlockVault`(): VaultStatus
-    
+
     /**
      * Confirms possession of the protected seed without exporting it.
      *
@@ -2028,7 +1480,7 @@ public interface VaultControllerInterface {
      * Refuses an inactive session, denied prompt, missing slot or incorrect seed.
      */
     fun `verifyRecipientSeed`(): VaultStatus
-    
+
     companion object
 }
 
@@ -2067,11 +1519,11 @@ open class VaultController: Disposable, AutoCloseable, VaultControllerInterface
      * Rejects an invalid path.
      */
     constructor(`directory`: kotlin.String, `storage`: SecureStorageProvider, `files`: VaultFilesProvider) :
-        this(UniffiWithHandle, 
+        this(UniffiWithHandle,
     uniffiRustCallWithError(PactException) { _status ->
     UniffiLib.uniffi_pact_ffi_fn_constructor_vaultcontroller_new(
-    
-        
+
+
         FfiConverterString.lower(`directory`),
         FfiConverterTypeSecureStorageProvider.lower(`storage`),
         FfiConverterTypeVaultFilesProvider.lower(`files`),_status)
@@ -2159,7 +1611,7 @@ open class VaultController: Disposable, AutoCloseable, VaultControllerInterface
         }
     }
 
-    
+
     /**
      * Creates the first vault or completes authenticated initial setup after interruption.
      *
@@ -2178,9 +1630,9 @@ open class VaultController: Disposable, AutoCloseable, VaultControllerInterface
     }
     )
     }
-    
 
-    
+
+
     /**
      * Permanently invalidates this foreground handle.
      *
@@ -2189,7 +1641,7 @@ open class VaultController: Disposable, AutoCloseable, VaultControllerInterface
      * Returns a typed error on an internal failure.
      */
     @Throws(PactException::class)override fun `lockVault`()
-        = 
+        =
     callWithHandle {
     uniffiRustCallWithError(PactException) { _status ->
     UniffiLib.uniffi_pact_ffi_fn_method_vaultcontroller_lock_vault(
@@ -2197,10 +1649,10 @@ open class VaultController: Disposable, AutoCloseable, VaultControllerInterface
         _status)
 }
     }
-    
-    
 
-    
+
+
+
     /**
      * Rotates the DEK of an unlocked vault.
      *
@@ -2219,9 +1671,9 @@ open class VaultController: Disposable, AutoCloseable, VaultControllerInterface
     }
     )
     }
-    
 
-    
+
+
     /**
      * Commits the local name to the encrypted settings record.
      *
@@ -2235,15 +1687,15 @@ open class VaultController: Disposable, AutoCloseable, VaultControllerInterface
     uniffiRustCallWithError(PactException) { _status ->
     UniffiLib.uniffi_pact_ffi_fn_method_vaultcontroller_set_vault_label(
         it,
-        
+
         FfiConverterString.lower(`label`),_status)
 }
     }
     )
     }
-    
 
-    
+
+
     /**
      * Opens and authenticates the complete current snapshot.
      *
@@ -2262,9 +1714,9 @@ open class VaultController: Disposable, AutoCloseable, VaultControllerInterface
     }
     )
     }
-    
 
-    
+
+
     /**
      * Confirms possession of the protected seed without exporting it.
      *
@@ -2283,20 +1735,20 @@ open class VaultController: Disposable, AutoCloseable, VaultControllerInterface
     }
     )
     }
-    
-
-    
-
-    
 
 
-    
-    
+
+
+
+
+
+
+
     /**
      * @suppress
      */
     companion object
-    
+
 }
 
 
@@ -2324,346 +1776,6 @@ public object FfiConverterTypeVaultController: FfiConverter<VaultController, Lon
 }
 
 
-// This template implements a class for working with a Rust struct via a handle
-// to the live Rust struct on the other side of the FFI.
-//
-// There's some subtlety here, because we have to be careful not to operate on a Rust
-// struct after it has been dropped, and because we must expose a public API for freeing
-// theq Kotlin wrapper object in lieu of reliable finalizers. The core requirements are:
-//
-//   * Each instance holds an opaque handle to the underlying Rust struct.
-//     Method calls need to read this handle from the object's state and pass it in to
-//     the Rust FFI.
-//
-//   * When an instance is no longer needed, its handle should be passed to a
-//     special destructor function provided by the Rust FFI, which will drop the
-//     underlying Rust struct.
-//
-//   * Given an instance, calling code is expected to call the special
-//     `destroy` method in order to free it after use, either by calling it explicitly
-//     or by using a higher-level helper like the `use` method. Failing to do so risks
-//     leaking the underlying Rust struct.
-//
-//   * We can't assume that calling code will do the right thing, and must be prepared
-//     to handle Kotlin method calls executing concurrently with or even after a call to
-//     `destroy`, and to handle multiple (possibly concurrent!) calls to `destroy`.
-//
-//   * We must never allow Rust code to operate on the underlying Rust struct after
-//     the destructor has been called, and must never call the destructor more than once.
-//     Doing so may trigger memory unsafety.
-//
-//   * To mitigate many of the risks of leaking memory and use-after-free unsafety, a `Cleaner`
-//     is implemented to call the destructor when the Kotlin object becomes unreachable.
-//     This is done in a background thread. This is not a panacea, and client code should be aware that
-//      1. the thread may starve if some there are objects that have poorly performing
-//     `drop` methods or do significant work in their `drop` methods.
-//      2. the thread is shared across the whole library. This can be tuned by using `android_cleaner = true`,
-//         or `android = true` in the [`kotlin` section of the `uniffi.toml` file](https://mozilla.github.io/uniffi-rs/kotlin/configuration.html).
-//
-// If we try to implement this with mutual exclusion on access to the handle, there is the
-// possibility of a race between a method call and a concurrent call to `destroy`:
-//
-//    * Thread A starts a method call, reads the value of the handle, but is interrupted
-//      before it can pass the handle over the FFI to Rust.
-//    * Thread B calls `destroy` and frees the underlying Rust struct.
-//    * Thread A resumes, passing the already-read handle value to Rust and triggering
-//      a use-after-free.
-//
-// One possible solution would be to use a `ReadWriteLock`, with each method call taking
-// a read lock (and thus allowed to run concurrently) and the special `destroy` method
-// taking a write lock (and thus blocking on live method calls). However, we aim not to
-// generate methods with any hidden blocking semantics, and a `destroy` method that might
-// block if called incorrectly seems to meet that bar.
-//
-// So, we achieve our goals by giving each instance an associated `AtomicLong` counter to track
-// the number of in-flight method calls, and an `AtomicBoolean` flag to indicate whether `destroy`
-// has been called. These are updated according to the following rules:
-//
-//    * The initial value of the counter is 1, indicating a live object with no in-flight calls.
-//      The initial value for the flag is false.
-//
-//    * At the start of each method call, we atomically check the counter.
-//      If it is 0 then the underlying Rust struct has already been destroyed and the call is aborted.
-//      If it is nonzero them we atomically increment it by 1 and proceed with the method call.
-//
-//    * At the end of each method call, we atomically decrement and check the counter.
-//      If it has reached zero then we destroy the underlying Rust struct.
-//
-//    * When `destroy` is called, we atomically flip the flag from false to true.
-//      If the flag was already true we silently fail.
-//      Otherwise we atomically decrement and check the counter.
-//      If it has reached zero then we destroy the underlying Rust struct.
-//
-// Astute readers may observe that this all sounds very similar to the way that Rust's `Arc<T>` works,
-// and indeed it is, with the addition of a flag to guard against multiple calls to `destroy`.
-//
-// The overall effect is that the underlying Rust struct is destroyed only when `destroy` has been
-// called *and* all in-flight method calls have completed, avoiding violating any of the expectations
-// of the underlying Rust code.
-//
-// This makes a cleaner a better alternative to _not_ calling `destroy()` as
-// and when the object is finished with, but the abstraction is not perfect: if the Rust object's `drop`
-// method is slow, and/or there are many objects to cleanup, and it's on a low end Android device, then the cleaner
-// thread may be starved, and the app will leak memory.
-//
-// In this case, `destroy`ing manually may be a better solution.
-//
-// The cleaner can live side by side with the manual calling of `destroy`. In the order of responsiveness, uniffi objects
-// with Rust peers are reclaimed:
-//
-// 1. By calling the `destroy` method of the object, which calls `rustObject.free()`. If that doesn't happen:
-// 2. When the object becomes unreachable, AND the Cleaner thread gets to call `rustObject.free()`. If the thread is starved then:
-// 3. The memory is reclaimed when the process terminates.
-//
-// [1] https://stackoverflow.com/questions/24376768/can-java-finalize-an-object-when-it-is-still-in-scope/24380219
-//
-
-
-/**
- * Protects the private database and the sidecars created by SQLite.
- */
-public interface VaultFilesProvider {
-    
-    /**
-     * Applies and checks native protection on the fixed vault directory and its open files.
-     *
-     * # Errors
-     *
-     * Fails closed if a file is accessible with a weaker policy.
-     */
-    fun `protectFiles`()
-    
-    companion object
-}
-
-/**
- * Protects the private database and the sidecars created by SQLite.
- */
-open class VaultFilesProviderImpl: Disposable, AutoCloseable, VaultFilesProvider
-{
-
-    @Suppress("UNUSED_PARAMETER")
-    /**
-     * @suppress
-     */
-    constructor(withHandle: UniffiWithHandle, handle: Long) {
-        this.handle = handle
-        this.cleanable = UniffiLib.CLEANER.register(this, UniffiCleanAction(handle))
-    }
-
-    /**
-     * @suppress
-     *
-     * This constructor can be used to instantiate a fake object. Only used for tests. Any
-     * attempt to actually use an object constructed this way will fail as there is no
-     * connected Rust object.
-     */
-    @Suppress("UNUSED_PARAMETER")
-    constructor(noHandle: NoHandle) {
-        this.handle = 0
-        this.cleanable = null
-    }
-
-    protected val handle: Long
-    protected val cleanable: UniffiCleaner.Cleanable?
-
-    private val wasDestroyed = AtomicBoolean(false)
-    private val callCounter = AtomicLong(1)
-
-    /**
-     * Whether the current object has been destroyed and its reference is gone in the Rust side.
-     */
-    val uniffiIsDestroyed: Boolean get() = wasDestroyed.get()
-
-    override fun destroy() {
-        // Only allow a single call to this method.
-        // TODO: maybe we should log a warning if called more than once?
-        if (this.wasDestroyed.compareAndSet(false, true)) {
-            // This decrement always matches the initial count of 1 given at creation time.
-            if (this.callCounter.decrementAndGet() == 0L) {
-                cleanable?.clean()
-            }
-        }
-    }
-
-    @Synchronized
-    override fun close() {
-        this.destroy()
-    }
-
-    internal inline fun <R> callWithHandle(block: (handle: Long) -> R): R {
-        // Check and increment the call counter, to keep the object alive.
-        // This needs a compare-and-set retry loop in case of concurrent updates.
-        do {
-            val c = this.callCounter.get()
-            if (c == 0L) {
-                throw IllegalStateException("${this.javaClass.simpleName} object has already been destroyed")
-            }
-            if (c == Long.MAX_VALUE) {
-                throw IllegalStateException("${this.javaClass.simpleName} call counter would overflow")
-            }
-        } while (! this.callCounter.compareAndSet(c, c + 1L))
-        // Now we can safely do the method call without the handle being freed concurrently.
-        try {
-            return block(this.uniffiCloneHandle())
-        } finally {
-            // This decrement always matches the increment we performed above.
-            if (this.callCounter.decrementAndGet() == 0L) {
-                cleanable?.clean()
-            }
-        }
-    }
-
-    // Use a static inner class instead of a closure so as not to accidentally
-    // capture `this` as part of the cleanable's action.
-    private class UniffiCleanAction(private val handle: Long) : Runnable {
-        override fun run() {
-            if (handle == 0.toLong()) {
-                // Fake object created with `NoHandle`, don't try to free.
-                return;
-            }
-            uniffiRustCall { status ->
-                UniffiLib.uniffi_pact_ffi_fn_free_vaultfilesprovider(handle, status)
-            }
-        }
-    }
-
-    /**
-     * @suppress
-     */
-    fun uniffiCloneHandle(): Long {
-        if (handle == 0.toLong()) {
-            throw InternalException("uniffiCloneHandle() called on NoHandle object");
-        }
-        return uniffiRustCall() { status ->
-            UniffiLib.uniffi_pact_ffi_fn_clone_vaultfilesprovider(handle, status).also {
-                // Use a reachability fence to ensure this object isn't finalized while `handle` is
-                // "in-flight" to the Rust side of things.  Otherwise, it's possible that the GC could
-                // finalize this object and free the handle before Rust can clone it.
-                java.lang.ref.Reference.reachabilityFence(this)
-            }
-        }
-    }
-
-    
-    /**
-     * Applies and checks native protection on the fixed vault directory and its open files.
-     *
-     * # Errors
-     *
-     * Fails closed if a file is accessible with a weaker policy.
-     */
-    @Throws(PactException::class)override fun `protectFiles`()
-        = 
-    callWithHandle {
-    uniffiRustCallWithError(PactException) { _status ->
-    UniffiLib.uniffi_pact_ffi_fn_method_vaultfilesprovider_protect_files(
-        it,
-        _status)
-}
-    }
-    
-    
-
-    
-
-    
-
-
-    
-    
-    /**
-     * @suppress
-     */
-    companion object
-    
-}
-
-
-
-// Put the implementation in an object so we don't pollute the top-level namespace
-internal object uniffiCallbackInterfaceVaultFilesProvider {
-    internal object `protectFiles`: UniffiCallbackInterfaceVaultFilesProviderMethod0 {
-        override fun callback(`uniffiHandle`: Long,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
-            val uniffiObj = FfiConverterTypeVaultFilesProvider.handleMap.get(uniffiHandle)
-            val makeCall = { ->
-                uniffiObj.`protectFiles`(
-                )
-            }
-            val writeReturn = { _: Unit -> Unit }
-            uniffiTraitInterfaceCallWithError(
-                uniffiCallStatus,
-                makeCall,
-                writeReturn,
-                { e: PactException -> FfiConverterTypePactError.lower(e) }
-            )
-        }
-    }
-
-    internal object uniffiFree: UniffiCallbackInterfaceFree {
-        override fun callback(handle: Long) {
-            FfiConverterTypeVaultFilesProvider.handleMap.remove(handle)
-        }
-    }
-
-    internal object uniffiClone: UniffiCallbackInterfaceClone {
-        override fun callback(handle: Long): Long {
-            return FfiConverterTypeVaultFilesProvider.handleMap.clone(handle)
-        }
-    }
-
-    internal var vtable = UniffiVTableCallbackInterfaceVaultFilesProvider.UniffiByValue(
-        uniffiFree,
-        uniffiClone,
-        `protectFiles`,
-    )
-
-    // Registers the foreign callback with the Rust side.
-    // This method is generated for each callback interface.
-    internal fun register(lib: UniffiLib) {
-        lib.uniffi_pact_ffi_fn_init_callback_vtable_vaultfilesprovider(vtable)
-    }
-}
-
-/**
- * @suppress
- */
-public object FfiConverterTypeVaultFilesProvider: FfiConverter<VaultFilesProvider, Long> {
-    internal val handleMap = UniffiHandleMap<VaultFilesProvider>()
-
-    override fun lower(value: VaultFilesProvider): Long {
-        if (value is VaultFilesProviderImpl) {
-             // Rust-implemented object.  Clone the handle and return it
-            return value.uniffiCloneHandle()
-         } else {
-            // Kotlin object, generate a new vtable handle and return that.
-            return handleMap.insert(value)
-         }
-    }
-
-    override fun lift(value: Long): VaultFilesProvider {
-        if ((value and 1.toLong()) == 0.toLong()) {
-            // Rust-generated handle, construct a new class that uses the handle to implement the
-            // interface
-            return VaultFilesProviderImpl(UniffiWithHandle, value)
-        } else {
-            // Kotlin-generated handle, get the object from the handle map
-            return handleMap.remove(value)
-        }
-    }
-
-    override fun read(buf: ByteBuffer): VaultFilesProvider {
-        return lift(buf.getLong())
-    }
-
-    override fun allocationSize(value: VaultFilesProvider) = 8UL
-
-    override fun write(value: VaultFilesProvider, buf: ByteBuffer) {
-        buf.putLong(lower(value))
-    }
-}
-
-
 
 /**
  * The description of the core.
@@ -2673,18 +1785,18 @@ data class CoreInfo (
      * The version of the Rust core.
      */
     val `coreVersion`: kotlin.String
-    , 
+    ,
     /**
      * The cryptographic profiles that the core knows, in a fixed order.
      */
     val `profiles`: List<ProfileDescriptor>
-    
+
 ){
-    
 
-    
 
-    
+
+
+
     companion object
 }
 
@@ -2722,23 +1834,23 @@ data class ProfileDescriptor (
      * format defines its own profile identifier.
      */
     val `name`: kotlin.String
-    , 
+    ,
     /**
      * The task of the profile.
      */
     val `purpose`: ProfilePurpose
-    , 
+    ,
     /**
      * The status of the profile in this version of the core.
      */
     val `status`: ProfileStatus
-    
+
 ){
-    
 
-    
 
-    
+
+
+
     companion object
 }
 
@@ -2777,18 +1889,18 @@ data class VaultStatus (
      * The data encryption key generation.
      */
     val `keyGeneration`: kotlin.ULong
-    , 
+    ,
     /**
      * The local vault name.
      */
     val `label`: kotlin.String
-    
+
 ){
-    
 
-    
 
-    
+
+
+
     companion object
 }
 
@@ -2824,7 +1936,7 @@ public object FfiConverterTypeVaultStatus: FfiConverterRustBuffer<VaultStatus> {
  */
 
 enum class AccessPolicy {
-    
+
     /**
      * Each use needs a strong biometric or the device passcode.
      */
@@ -2840,7 +1952,7 @@ enum class AccessPolicy {
      */
     UNLOCKED_DEVICE;
 
-    
+
 
 
     companion object
@@ -2877,7 +1989,7 @@ public object FfiConverterTypeAccessPolicy: FfiConverterRustBuffer<AccessPolicy>
  * fields, so it cannot carry request data to a log of the application.
  */
 sealed class PactException: kotlin.Exception() {
-    
+
     /**
      * The device, the platform provider, or the core does not have the
      * required capability.
@@ -2887,7 +1999,7 @@ sealed class PactException: kotlin.Exception() {
         override val message
             get() = ""
     }
-    
+
     /**
      * The vault or the session is locked.
      */
@@ -2896,7 +2008,7 @@ sealed class PactException: kotlin.Exception() {
         override val message
             get() = ""
     }
-    
+
     /**
      * The operation was cancelled. No result is accepted or released.
      */
@@ -2905,7 +2017,7 @@ sealed class PactException: kotlin.Exception() {
         override val message
             get() = ""
     }
-    
+
     /**
      * A signature, an attestation, or a different proof is not valid.
      */
@@ -2914,7 +2026,7 @@ sealed class PactException: kotlin.Exception() {
         override val message
             get() = ""
     }
-    
+
     /**
      * The operation refers to a state that is not current.
      */
@@ -2923,7 +2035,7 @@ sealed class PactException: kotlin.Exception() {
         override val message
             get() = ""
     }
-    
+
     /**
      * The durable state could not be read or committed.
      */
@@ -2932,7 +2044,7 @@ sealed class PactException: kotlin.Exception() {
         override val message
             get() = ""
     }
-    
+
     /**
      * The input is not a permitted encoding or is over a limit.
      */
@@ -2941,7 +2053,7 @@ sealed class PactException: kotlin.Exception() {
         override val message
             get() = ""
     }
-    
+
     /**
      * The core failed internally. The operation has no result.
      */
@@ -2950,16 +2062,16 @@ sealed class PactException: kotlin.Exception() {
         override val message
             get() = ""
     }
-    
 
-    
+
+
 
 
     companion object ErrorHandler : UniffiRustCallStatusErrorHandler<PactException> {
         override fun lift(error_buf: RustBuffer.ByValue): PactException = FfiConverterTypePactError.lift(error_buf)
     }
 
-    
+
 }
 
 /**
@@ -2967,7 +2079,7 @@ sealed class PactException: kotlin.Exception() {
  */
 public object FfiConverterTypePactError : FfiConverterRustBuffer<PactException> {
     override fun read(buf: ByteBuffer): PactException {
-        
+
 
         return when(buf.getInt()) {
             1 -> PactException.UnsupportedCapability()
@@ -3065,7 +2177,7 @@ public object FfiConverterTypePactError : FfiConverterRustBuffer<PactException> 
  */
 
 enum class ProfilePurpose {
-    
+
     /**
      * The two signatures of a signed object.
      */
@@ -3079,7 +2191,7 @@ enum class ProfilePurpose {
      */
     LOCAL_STORAGE_ENCRYPTION;
 
-    
+
 
 
     companion object
@@ -3112,7 +2224,7 @@ public object FfiConverterTypeProfilePurpose: FfiConverterRustBuffer<ProfilePurp
  */
 
 enum class ProfileStatus {
-    
+
     /**
      * The specification describes the profile as a candidate. Its wire
      * format is not frozen, and this version of the core does not implement
@@ -3124,7 +2236,7 @@ enum class ProfileStatus {
      */
     IMPLEMENTED_CANDIDATE;
 
-    
+
 
 
     companion object
@@ -3158,7 +2270,7 @@ public object FfiConverterTypeProfileStatus: FfiConverterRustBuffer<ProfileStatu
  */
 
 enum class ProtectionLevel {
-    
+
     /**
      * An Android Keystore key in a `StrongBox` secure element.
      */
@@ -3176,7 +2288,7 @@ enum class ProtectionLevel {
      */
     SOFTWARE;
 
-    
+
 
 
     companion object
@@ -3210,7 +2322,7 @@ public object FfiConverterTypeProtectionLevel: FfiConverterRustBuffer<Protection
  */
 
 enum class SecretItem {
-    
+
     /**
      * The vault DEK.
      */
@@ -3242,7 +2354,7 @@ enum class SecretItem {
      */
     VAULT_ANCHOR_B;
 
-    
+
 
 
     companion object
@@ -3271,34 +2383,244 @@ public object FfiConverterTypeSecretItem: FfiConverterRustBuffer<SecretItem> {
 
 
 
+
 /**
- * @suppress
+ * The native secure storage: Keychain on iOS, Keystore on Android.
+ *
+ * Each method can show a system prompt and block the calling thread until
+ * the user answers. The core calls it from the thread of an exported call and
+ * holds no lock during the call. An error is a rejection: the adapter does
+ * not fall back to weaker protection (`AGENTS.md`, invariant 3).
  */
-public object FfiConverterOptionalByteArray: FfiConverterRustBuffer<kotlin.ByteArray?> {
-    override fun read(buf: ByteBuffer): kotlin.ByteArray? {
-        if (buf.get().toInt() == 0) {
-            return null
+public interface SecureStorageProvider {
+
+    /**
+     * Reports slot occupancy from metadata. Never opens a secret or shows a prompt.
+     *
+     * # Errors
+     *
+     * Returns a storage error when the result is uncertain.
+     */
+    fun `containsItem`(`item`: SecretItem): kotlin.Boolean
+
+    /**
+     * Reads `transfer` once and keeps its secret as `item` with `policy`, and returns the protection
+     * level. The adapter does not replace an item that exists.
+     *
+     * # Errors
+     *
+     * `UnsupportedCapability`, `Cancelled`, `Locked`, or `StorageFailure`.
+     * No new item exists after an error. An item that existed before stays.
+     */
+    fun `protectItem`(`item`: SecretItem, `policy`: AccessPolicy, `transfer`: kotlin.ULong): ProtectionLevel
+
+    /**
+     * Supplies `transfer` once on success. Returns false only for a missing item.
+     *
+     * # Errors
+     *
+     * `UnsupportedCapability`, `Cancelled`, `Locked`, or `StorageFailure`. A
+     * stored policy that is not `policy` is `StorageFailure`.
+     */
+    fun `openItem`(`item`: SecretItem, `policy`: AccessPolicy, `transfer`: kotlin.ULong): kotlin.Boolean
+
+    /**
+     * Deletes `item`. The delete of a missing item succeeds.
+     *
+     * # Errors
+     *
+     * `StorageFailure` if the platform failed.
+     */
+    fun `deleteItem`(`item`: SecretItem)
+
+    companion object
+}
+
+
+
+// Put the implementation in an object so we don't pollute the top-level namespace
+internal object uniffiCallbackInterfaceSecureStorageProvider {
+    internal object `containsItem`: UniffiCallbackInterfaceSecureStorageProviderMethod0 {
+        override fun callback(`uniffiHandle`: Long,`item`: RustBuffer.ByValue,`uniffiOutReturn`: ByteByReference,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeSecureStorageProvider.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`containsItem`(
+                    FfiConverterTypeSecretItem.lift(`item`),
+                )
+            }
+            val writeReturn = { value: kotlin.Boolean -> uniffiOutReturn.setValue(FfiConverterBoolean.lower(value)) }
+            uniffiTraitInterfaceCallWithError(
+                uniffiCallStatus,
+                makeCall,
+                writeReturn,
+                { e: PactException -> FfiConverterTypePactError.lower(e) }
+            )
         }
-        return FfiConverterByteArray.read(buf)
+    }
+    internal object `protectItem`: UniffiCallbackInterfaceSecureStorageProviderMethod1 {
+        override fun callback(`uniffiHandle`: Long,`item`: RustBuffer.ByValue,`policy`: RustBuffer.ByValue,`transfer`: Long,`uniffiOutReturn`: RustBuffer,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeSecureStorageProvider.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`protectItem`(
+                    FfiConverterTypeSecretItem.lift(`item`),
+                    FfiConverterTypeAccessPolicy.lift(`policy`),
+                    FfiConverterULong.lift(`transfer`),
+                )
+            }
+            val writeReturn = { value: ProtectionLevel -> uniffiOutReturn.setValue(FfiConverterTypeProtectionLevel.lower(value)) }
+            uniffiTraitInterfaceCallWithError(
+                uniffiCallStatus,
+                makeCall,
+                writeReturn,
+                { e: PactException -> FfiConverterTypePactError.lower(e) }
+            )
+        }
+    }
+    internal object `openItem`: UniffiCallbackInterfaceSecureStorageProviderMethod2 {
+        override fun callback(`uniffiHandle`: Long,`item`: RustBuffer.ByValue,`policy`: RustBuffer.ByValue,`transfer`: Long,`uniffiOutReturn`: ByteByReference,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeSecureStorageProvider.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`openItem`(
+                    FfiConverterTypeSecretItem.lift(`item`),
+                    FfiConverterTypeAccessPolicy.lift(`policy`),
+                    FfiConverterULong.lift(`transfer`),
+                )
+            }
+            val writeReturn = { value: kotlin.Boolean -> uniffiOutReturn.setValue(FfiConverterBoolean.lower(value)) }
+            uniffiTraitInterfaceCallWithError(
+                uniffiCallStatus,
+                makeCall,
+                writeReturn,
+                { e: PactException -> FfiConverterTypePactError.lower(e) }
+            )
+        }
+    }
+    internal object `deleteItem`: UniffiCallbackInterfaceSecureStorageProviderMethod3 {
+        override fun callback(`uniffiHandle`: Long,`item`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeSecureStorageProvider.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`deleteItem`(
+                    FfiConverterTypeSecretItem.lift(`item`),
+                )
+            }
+            val writeReturn = { _: Unit -> Unit }
+            uniffiTraitInterfaceCallWithError(
+                uniffiCallStatus,
+                makeCall,
+                writeReturn,
+                { e: PactException -> FfiConverterTypePactError.lower(e) }
+            )
+        }
     }
 
-    override fun allocationSize(value: kotlin.ByteArray?): ULong {
-        if (value == null) {
-            return 1UL
-        } else {
-            return 1UL + FfiConverterByteArray.allocationSize(value)
+    internal object uniffiFree: UniffiCallbackInterfaceFree {
+        override fun callback(handle: Long) {
+            FfiConverterTypeSecureStorageProvider.handleMap.remove(handle)
         }
     }
 
-    override fun write(value: kotlin.ByteArray?, buf: ByteBuffer) {
-        if (value == null) {
-            buf.put(0)
-        } else {
-            buf.put(1)
-            FfiConverterByteArray.write(value, buf)
+    internal object uniffiClone: UniffiCallbackInterfaceClone {
+        override fun callback(handle: Long): Long {
+            return FfiConverterTypeSecureStorageProvider.handleMap.clone(handle)
         }
+    }
+
+    internal var vtable = UniffiVTableCallbackInterfaceSecureStorageProvider.UniffiByValue(
+        uniffiFree,
+        uniffiClone,
+        `containsItem`,
+        `protectItem`,
+        `openItem`,
+        `deleteItem`,
+    )
+
+    // Registers the foreign callback with the Rust side.
+    // This method is generated for each callback interface.
+    internal fun register(lib: UniffiLib) {
+        lib.uniffi_pact_ffi_fn_init_callback_vtable_securestorageprovider(vtable)
     }
 }
+
+/**
+ * The ffiConverter which transforms the Callbacks in to handles to pass to Rust.
+ *
+ * @suppress
+ */
+public object FfiConverterTypeSecureStorageProvider: FfiConverterCallbackInterface<SecureStorageProvider>()
+
+
+
+
+
+/**
+ * Protects the private database and the sidecars created by SQLite.
+ */
+public interface VaultFilesProvider {
+
+    /**
+     * Applies and checks native protection on the fixed vault directory and its open files.
+     *
+     * # Errors
+     *
+     * Fails closed if a file is accessible with a weaker policy.
+     */
+    fun `protectFiles`()
+
+    companion object
+}
+
+
+
+// Put the implementation in an object so we don't pollute the top-level namespace
+internal object uniffiCallbackInterfaceVaultFilesProvider {
+    internal object `protectFiles`: UniffiCallbackInterfaceVaultFilesProviderMethod0 {
+        override fun callback(`uniffiHandle`: Long,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeVaultFilesProvider.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`protectFiles`(
+                )
+            }
+            val writeReturn = { _: Unit -> Unit }
+            uniffiTraitInterfaceCallWithError(
+                uniffiCallStatus,
+                makeCall,
+                writeReturn,
+                { e: PactException -> FfiConverterTypePactError.lower(e) }
+            )
+        }
+    }
+
+    internal object uniffiFree: UniffiCallbackInterfaceFree {
+        override fun callback(handle: Long) {
+            FfiConverterTypeVaultFilesProvider.handleMap.remove(handle)
+        }
+    }
+
+    internal object uniffiClone: UniffiCallbackInterfaceClone {
+        override fun callback(handle: Long): Long {
+            return FfiConverterTypeVaultFilesProvider.handleMap.clone(handle)
+        }
+    }
+
+    internal var vtable = UniffiVTableCallbackInterfaceVaultFilesProvider.UniffiByValue(
+        uniffiFree,
+        uniffiClone,
+        `protectFiles`,
+    )
+
+    // Registers the foreign callback with the Rust side.
+    // This method is generated for each callback interface.
+    internal fun register(lib: UniffiLib) {
+        lib.uniffi_pact_ffi_fn_init_callback_vtable_vaultfilesprovider(vtable)
+    }
+}
+
+/**
+ * The ffiConverter which transforms the Callbacks in to handles to pass to Rust.
+ *
+ * @suppress
+ */
+public object FfiConverterTypeVaultFilesProvider: FfiConverterCallbackInterface<VaultFilesProvider>()
 
 
 
@@ -3340,12 +2662,12 @@ public object FfiConverterSequenceTypeProfileDescriptor: FfiConverterRustBuffer<
             return FfiConverterTypeCoreInfo.lift(
     uniffiRustCallWithError(PactException) { _status ->
     UniffiLib.uniffi_pact_ffi_fn_func_core_info(
-    
+
         _status)
 }
     )
     }
-    
+
 
         /**
          * Checks that the native secure storage works with `policy`, and returns
@@ -3367,11 +2689,10 @@ public object FfiConverterSequenceTypeProfileDescriptor: FfiConverterRustBuffer<
             return FfiConverterTypeProtectionLevel.lift(
     uniffiRustCallWithError(PactException) { _status ->
     UniffiLib.uniffi_pact_ffi_fn_func_probe_secure_storage(
-    
-        
+
+
         FfiConverterTypeSecureStorageProvider.lower(`provider`),
         FfiConverterTypeAccessPolicy.lower(`policy`),_status)
 }
     )
     }
-    

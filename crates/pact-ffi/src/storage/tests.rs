@@ -2,15 +2,17 @@
 
 //! Unit tests of the parent module.
 
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex};
 
 use pact_crypto::secret::SecretBytes;
 
 use super::*;
 
+type Stored = (SecretItem, AccessPolicy, Vec<u8>);
+
 /// A native provider in memory.
 struct FakeProvider {
-    items: Mutex<Vec<(SecretItem, AccessPolicy, Vec<u8>)>>,
+    items: Arc<Mutex<Vec<Stored>>>,
     level: ProtectionLevel,
     error: Option<PactError>,
     /// Each open returns these bytes in place of the stored item.
@@ -21,7 +23,7 @@ struct FakeProvider {
 impl FakeProvider {
     fn new(level: ProtectionLevel) -> Self {
         Self {
-            items: Mutex::new(Vec::new()),
+            items: Arc::default(),
             level,
             error: None,
             open_override: None,
@@ -44,14 +46,16 @@ impl SecureStorageProvider for FakeProvider {
         &self,
         item: SecretItem,
         policy: AccessPolicy,
-        secret: Vec<u8>,
+        transfer: u64,
     ) -> Result<ProtectionLevel, PactError> {
         self.check()?;
         let mut items = self.items.lock().unwrap();
         if items.iter().any(|entry| entry.0 == item) {
             return Err(PactError::StorageFailure);
         }
-        items.push((item, policy, secret));
+        let mut bytes = vec![0; 32];
+        transfer::tests::take(transfer, &mut bytes)?;
+        items.push((item, policy, bytes));
         Ok(self.level)
     }
 
@@ -59,16 +63,17 @@ impl SecureStorageProvider for FakeProvider {
         &self,
         item: SecretItem,
         policy: AccessPolicy,
-    ) -> Result<Option<Vec<u8>>, PactError> {
+        transfer: u64,
+    ) -> Result<bool, PactError> {
         self.check()?;
         if let Some(bytes) = &self.open_override {
-            return Ok(Some(bytes.clone()));
+            return transfer::tests::supply(transfer, bytes).map(|()| true);
         }
         let items = self.items.lock().unwrap();
         match items.iter().find(|entry| entry.0 == item) {
-            None => Ok(None),
+            None => Ok(false),
             Some((_, stored, _)) if *stored != policy => Err(PactError::StorageFailure),
-            Some((_, _, bytes)) => Ok(Some(bytes.clone())),
+            Some((_, _, bytes)) => transfer::tests::supply(transfer, bytes).map(|()| true),
         }
     }
 
@@ -83,22 +88,24 @@ const POLICY: AccessPolicy = AccessPolicy::UserPresence;
 
 #[test]
 fn the_probe_reports_the_level_of_a_working_provider() {
-    let provider = Arc::new(FakeProvider::new(ProtectionLevel::StrongBox));
+    let provider = Box::new(FakeProvider::new(ProtectionLevel::StrongBox));
+    let items = provider.items.clone();
     assert_eq!(
-        probe_secure_storage(provider.clone(), POLICY),
+        probe_secure_storage(provider, POLICY),
         Ok(ProtectionLevel::StrongBox)
     );
-    assert!(provider.items.lock().unwrap().is_empty());
+    assert!(items.lock().unwrap().is_empty());
 }
 
 #[test]
 fn the_probe_rejects_software_protection() {
-    let provider = Arc::new(FakeProvider::new(ProtectionLevel::Software));
+    let provider = Box::new(FakeProvider::new(ProtectionLevel::Software));
+    let items = provider.items.clone();
     assert_eq!(
-        probe_secure_storage(provider.clone(), POLICY),
+        probe_secure_storage(provider, POLICY),
         Err(PactError::UnsupportedCapability)
     );
-    assert!(provider.items.lock().unwrap().is_empty());
+    assert!(items.lock().unwrap().is_empty());
 }
 
 #[test]
@@ -106,7 +113,7 @@ fn the_probe_passes_a_typed_native_error_through() {
     let mut provider = FakeProvider::new(ProtectionLevel::Keychain);
     provider.error = Some(PactError::Cancelled);
     assert_eq!(
-        probe_secure_storage(Arc::new(provider), POLICY),
+        probe_secure_storage(Box::new(provider), POLICY),
         Err(PactError::Cancelled)
     );
 }
@@ -116,7 +123,7 @@ fn a_panic_in_a_provider_is_an_internal_failure() {
     let mut provider = FakeProvider::new(ProtectionLevel::Keychain);
     provider.panics = true;
     assert_eq!(
-        probe_secure_storage(Arc::new(provider), POLICY),
+        probe_secure_storage(Box::new(provider), POLICY),
         Err(PactError::InternalFailure)
     );
 }
@@ -129,7 +136,7 @@ fn an_unexpected_native_error_is_an_internal_failure() {
 
 #[test]
 fn the_adapter_moves_the_secret_and_the_policy() {
-    let storage = ForeignSecureStorage::new(Arc::new(FakeProvider::new(
+    let storage = ForeignSecureStorage::new(Box::new(FakeProvider::new(
         ProtectionLevel::TrustedEnvironment,
     )));
     let secret = SecretBytes::from_vec(vec![9; 32]).unwrap();
@@ -155,7 +162,7 @@ fn the_adapter_moves_the_secret_and_the_policy() {
 fn the_adapter_rejects_a_result_over_the_limit() {
     let mut provider = FakeProvider::new(ProtectionLevel::Keychain);
     provider.open_override = Some(vec![0; SecretBytes::MAX_LEN + 1]);
-    let storage = ForeignSecureStorage::new(Arc::new(provider));
+    let storage = ForeignSecureStorage::new(Box::new(provider));
     assert_eq!(
         storage
             .open(
@@ -163,7 +170,7 @@ fn the_adapter_rejects_a_result_over_the_limit() {
                 secure_storage::AccessPolicy::UserPresence
             )
             .err(),
-        Some(pact_types::ErrorCategory::MalformedInput)
+        Some(pact_types::ErrorCategory::StorageFailure)
     );
 }
 
@@ -171,7 +178,7 @@ fn the_adapter_rejects_a_result_over_the_limit() {
 fn the_adapter_rejects_an_empty_result() {
     let mut provider = FakeProvider::new(ProtectionLevel::Keychain);
     provider.open_override = Some(Vec::new());
-    let storage = ForeignSecureStorage::new(Arc::new(provider));
+    let storage = ForeignSecureStorage::new(Box::new(provider));
     assert_eq!(
         storage
             .open(
@@ -179,7 +186,7 @@ fn the_adapter_rejects_an_empty_result() {
                 secure_storage::AccessPolicy::UserPresence
             )
             .err(),
-        Some(pact_types::ErrorCategory::MalformedInput)
+        Some(pact_types::ErrorCategory::StorageFailure)
     );
 }
 

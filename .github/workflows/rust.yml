@@ -83,6 +83,16 @@ jobs:
       - name: The committed UniFFI bindings are current
         run: tools/packaging/generate-bindings.sh --check
 
+      - name: Check the vault provider exports
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Provider functions can only register callbacks. Checksums are separate.
+          nm -D --defined-only --format=just-symbols target/debug/libpact_ffi.so |
+            grep -E '^uniffi_pact_ffi_fn_.*_(securestorageprovider|vaultfilesprovider)(_|$)' |
+            LC_ALL=C sort |
+            diff -u <(printf 'uniffi_pact_ffi_fn_init_callback_vtable_%s\n' securestorageprovider vaultfilesprovider) -
+
   rust-supply-chain:
     name: rust-supply-chain
     runs-on: ubuntu-24.04
@@ -132,12 +142,14 @@ jobs:
       - name: Install the pinned nightly with Miri
         run: rustup toolchain install "${PACT_NIGHTLY}" --profile minimal --component miri,rust-src
 
-      # The crates without FFI (STATIC-ANALYSIS §3.6). Miri does not run
-      # pact-ffi or the calls through Swift and Kotlin.
+      # The crates without FFI (STATIC-ANALYSIS §3.6).
       - name: Miri
         run: >-
           cargo "+${PACT_NIGHTLY}" miri test --locked
           -p pact-types -p pact-codec -p pact-crypto -p pact-protocol -p pact-policy
+
+      - name: Miri on the Rust slot ABI
+        run: cargo "+${PACT_NIGHTLY}" miri test --locked -p pact-ffi --lib storage::transfer
 
   rust-fuzz-smoke:
     name: rust-fuzz-smoke
