@@ -55,6 +55,7 @@ import Testing
             (.StorageFailure, .storageFailure),
             (.MalformedInput, .malformedInput),
             (.InternalFailure, .internalFailure),
+            (.OutcomeUnknown, .outcomeUnknown),
         ]
 
         #expect(expected.map(\.1) == PactCoreError.allCases)

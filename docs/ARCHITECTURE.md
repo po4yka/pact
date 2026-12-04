@@ -1488,7 +1488,7 @@ The binding generator is fixed together with its version. A small manual C ABI i
 
 #### Secure storage transfer
 
-Each slot holds exactly the length of its item: 32 bytes for a DEK, a recipient seed and the probe, and 72 bytes for a [rollback anchor](VAULT-AND-ARCHIVE.md#rollback-anchor). Rust sets the length of each transfer from the typed item. The native side never chooses it. UniFFI MUST NOT serialize a slot secret or a pointer. Rust gives a synchronous protect or open callback a unique nonzero transfer number. It is valid only on the calling thread during that callback. A thread can have only one active transfer. The counter MUST NOT wrap. No lock or mutable borrow remains held across a prompt.
+Each slot holds exactly the length of its item: 32 bytes for a DEK, a recipient seed and the probe, and 72 bytes for a [rollback anchor](VAULT-AND-ARCHIVE.md#rollback-anchor). Rust sets the length of each transfer from the typed item. The native side never chooses it. The export `secret_item_lengths` gives the length of each item. The Swift adapter reads it there. If that read fails, the item has no length, and each use of the item fails as an internal failure. The Kotlin adapter keeps a copy, because its JVM unit tests cannot load the Rust library, and a device test compares the copy with the export. UniFFI MUST NOT serialize a slot secret or a pointer. Rust gives a synchronous protect or open callback a unique nonzero transfer number. It is valid only on the calling thread during that callback. A thread can have only one active transfer. The counter MUST NOT wrap. No lock or mutable borrow remains held across a prompt.
 
 - Protect calls `pact_slot_read_v1` once to copy the secret into a native buffer before protection.
 - Open calls `pact_slot_write_v1` once to supply the authenticated secret. A missing item returns false without a transfer.
@@ -1539,7 +1539,9 @@ A button press passes only the ID of the prepared operation and the selected per
 
 ### 15.6. Errors and panic boundaries
 
-The FFI has typed errors: unsupported capability, locked, cancelled, invalid evidence, stale state, storage failure, malformed input, and internal failure.
+The FFI has typed errors: unsupported capability, locked, cancelled, invalid evidence, stale state, storage failure, malformed input, internal failure, and outcome unknown.
+
+"Outcome unknown" means that the durable commit succeeded and a later step of the call failed, also a lock of the session. The call releases no result, and the next open shows the current state ([VAULT-AND-ARCHIVE.md, Rollback anchor](VAULT-AND-ARCHIVE.md#rollback-anchor)). Only the core returns it. A native provider that returns it fails as an internal failure.
 
 A Rust panic MUST NOT cross the ABI. The build and the wrapper define the policy at the boundary: conversion of permitted errors, safe completion of the operation, or safe termination of the process. In production, it is not possible to "continue as if the signature succeeded" after an internal failure.
 

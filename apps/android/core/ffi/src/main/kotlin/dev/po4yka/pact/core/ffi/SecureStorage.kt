@@ -19,7 +19,10 @@ public enum class SecretItem {
     /** The vault rollback anchor of an even manifest version. */
     VAULT_ANCHOR_B;
 
-    /** The exact length of the value of this item. The Rust core sets the same length. */
+    /**
+     * The exact length of the value of this item. The Rust core sets the same length, and a device
+     * test compares the two ([rustSecretItemLengths]).
+     */
     public val byteCount: Int
         get() =
             when (this) {

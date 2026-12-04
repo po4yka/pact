@@ -194,6 +194,7 @@ impl Vault {
             s.operation = Some(token);
         }
         let op = Operation { vault: self, token };
+        let commits = matches!(action, Action::Rotate | Action::Label(_));
         let result = if matches!(action, Action::Create) {
             op.setup(&lease)
         } else {
@@ -201,7 +202,7 @@ impl Vault {
         };
         let mut s = self.state()?;
         if self.closed.load(Ordering::Acquire) || s.operation != Some(token) {
-            return Err(ErrorCategory::Cancelled);
+            return Err(interrupted(commits, &result));
         }
         s.operation = None;
         match result {
@@ -218,6 +219,15 @@ impl Vault {
                 Err(e)
             }
         }
+    }
+}
+
+/// The error of an operation that a lock interrupted. A lock does not undo a commit, so the
+/// outcome of a committed change stays unknown, not cancelled.
+fn interrupted<T>(commits: bool, result: &Result<T>) -> ErrorCategory {
+    match result {
+        Ok(_) | Err(ErrorCategory::OutcomeUnknown) if commits => ErrorCategory::OutcomeUnknown,
+        _ => ErrorCategory::Cancelled,
     }
 }
 
@@ -406,15 +416,30 @@ impl Operation<'_> {
         Snapshot::read(&t, Bootstrap::read(&t)?, verify)?;
         self.commit(t)?;
         drop(db);
+        // The change is durable now, so an error cannot say that it failed.
+        self.release(lease, &snapshot.boot, verify, rotate.then_some(current))
+            .map_err(|_| ErrorCategory::OutcomeUnknown)
+    }
+    /// Confirms and anchors a committed snapshot, then deletes the retired DEK slot.
+    fn release(
+        &self,
+        lease: &VaultLease,
+        expected: &Bootstrap,
+        key: &SecretBytes,
+        retired: Option<SecretItem>,
+    ) -> Result<Snapshot> {
         let committed = lease.connect(false)?;
         self.files()?;
-        let confirmed = self.read(&committed, verify)?;
-        if !confirmed.boot.matches(&snapshot.boot) {
+        let confirmed = self.read(&committed, key)?;
+        if !confirmed.boot.matches(expected) {
             return Err(INVALID);
         }
-        self.write_anchor(&confirmed.boot)?;
-        if rotate {
-            self.delete(current)?;
+        // One retry covers a transient platform error. A locked device or a closed session
+        // fails again, and the next open writes the anchor.
+        self.write_anchor(&confirmed.boot)
+            .or_else(|_| self.write_anchor(&confirmed.boot))?;
+        if let Some(item) = retired {
+            self.delete(item)?;
         }
         Ok(confirmed)
     }

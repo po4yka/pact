@@ -28,6 +28,7 @@ fn the_names_are_the_terms_of_the_specification() {
             "storage failure",
             "malformed input",
             "internal failure",
+            "outcome unknown",
         ]
     );
 }

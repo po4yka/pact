@@ -493,6 +493,22 @@ private let UNIFFI_CALLBACK_UNEXPECTED_ERROR: Int32 = 2
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterUInt32: FfiConverterPrimitive {
+    typealias FfiType = UInt32
+    typealias SwiftType = UInt32
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> UInt32 {
+        return try lift(readInt(&buf))
+    }
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterUInt64: FfiConverterPrimitive {
     typealias FfiType = UInt64
     typealias SwiftType = UInt64
@@ -1010,6 +1026,75 @@ public func FfiConverterTypeProfileDescriptor_lift(_ buf: RustBuffer) throws -> 
 
 
 /**
+ * The exact length of the value of one item, in bytes.
+ */
+public struct SecretItemLength: Equatable, Hashable {
+    /**
+     * The item.
+     */
+    public let item: SecretItem
+    /**
+     * The length that each slot transfer of the item requires.
+     */
+    public let byteCount: UInt32
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * The item.
+         */item: SecretItem,
+        /**
+         * The length that each slot transfer of the item requires.
+         */byteCount: UInt32) {
+        self.item = item
+        self.byteCount = byteCount
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension SecretItemLength: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeSecretItemLength: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SecretItemLength {
+        return
+            try SecretItemLength(
+                item: FfiConverterTypeSecretItem.read(from: &buf),
+                byteCount: FfiConverterUInt32.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: SecretItemLength, into buf: inout [UInt8]) {
+        FfiConverterTypeSecretItem.write(value.item, into: &buf)
+        FfiConverterUInt32.write(value.byteCount, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeSecretItemLength_lift(_ buf: RustBuffer) throws -> SecretItemLength {
+    return try FfiConverterTypeSecretItemLength.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeSecretItemLength_lower(_ value: SecretItemLength) -> RustBuffer {
+    return FfiConverterTypeSecretItemLength.lower(value)
+}
+
+
+/**
  * The authenticated projection of the open vault.
  */
 public struct VaultStatus: Equatable, Hashable {
@@ -1212,6 +1297,11 @@ enum PactError: Swift.Error, Equatable, Hashable, Foundation.LocalizedError {
      * The core failed internally. The operation has no result.
      */
     case InternalFailure
+    /**
+     * The durable commit succeeded, but a later step failed. The call
+     * releases no result. The next open shows if the change is in effect.
+     */
+    case OutcomeUnknown
 
 
 
@@ -1249,6 +1339,7 @@ public struct FfiConverterTypePactError: FfiConverterRustBuffer {
         case 6: return .StorageFailure
         case 7: return .MalformedInput
         case 8: return .InternalFailure
+        case 9: return .OutcomeUnknown
 
          default: throw UniffiInternalError.unexpectedEnumCase
         }
@@ -1291,6 +1382,10 @@ public struct FfiConverterTypePactError: FfiConverterRustBuffer {
 
         case .InternalFailure:
             writeInt(&buf, Int32(8))
+
+
+        case .OutcomeUnknown:
+            writeInt(&buf, Int32(9))
 
         }
     }
@@ -2140,6 +2235,31 @@ fileprivate struct FfiConverterSequenceTypeProfileDescriptor: FfiConverterRustBu
         return seq
     }
 }
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeSecretItemLength: FfiConverterRustBuffer {
+    typealias SwiftType = [SecretItemLength]
+
+    public static func write(_ value: [SecretItemLength], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeSecretItemLength.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [SecretItemLength] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [SecretItemLength]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeSecretItemLength.read(from: &buf))
+        }
+        return seq
+    }
+}
 /**
  * Returns the version of the core and the profiles that it knows.
  *
@@ -2181,6 +2301,21 @@ public func probeSecureStorage(provider: SecureStorageProvider, policy: AccessPo
     )
 })
 }
+/**
+ * Returns the exact length of the value of each item. The native adapters
+ * read the lengths here, so they do not keep a copy of them.
+ *
+ * # Errors
+ *
+ * Returns [`PactError::InternalFailure`] if the core fails internally.
+ */
+public func secretItemLengths()throws  -> [SecretItemLength]  {
+    return try  FfiConverterSequenceTypeSecretItemLength.lift(try rustCallWithError(FfiConverterTypePactError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_ffi_fn_func_secret_item_lengths(uniffiCallStatus
+    )
+})
+}
 
 private enum InitializationResult {
     case ok
@@ -2201,6 +2336,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_ffi_checksum_func_probe_secure_storage() != 10373) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_ffi_checksum_func_secret_item_lengths() != 210) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_ffi_checksum_method_vaultcontroller_create_vault() != 31635) {

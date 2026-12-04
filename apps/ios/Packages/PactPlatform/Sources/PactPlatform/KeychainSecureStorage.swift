@@ -64,7 +64,8 @@ public struct KeychainSecureStorage: SecureStorage {
     ) throws(PactCoreError) -> ProtectionLevel {
         try prompts.requireActive()
         let flags = try Self.accessFlags(for: policy)
-        guard secret.count == item.byteCount else { throw .malformedInput }
+        guard let count = item.byteCount else { throw .internalFailure }
+        guard secret.count == count else { throw .malformedInput }
         try Self.requireDeviceOwnerAuthentication()
         guard
             let access = SecAccessControlCreateWithFlags(
@@ -118,11 +119,12 @@ public struct KeychainSecureStorage: SecureStorage {
         let status = unsafe SecItemCopyMatching(query as CFDictionary, &result)
         switch status {
         case errSecSuccess:
-            guard let data = result as? NSData, data.length == item.byteCount else {
+            guard let count = item.byteCount else { throw .internalFailure }
+            guard let data = result as? NSData, data.length == count else {
                 throw .storageFailure
             }
             // Give the bridge an owned buffer that it can clear after the transfer.
-            return unsafe Data(bytes: data.bytes, count: item.byteCount)
+            return unsafe Data(bytes: data.bytes, count: count)
         case errSecItemNotFound:
             return nil
         default:

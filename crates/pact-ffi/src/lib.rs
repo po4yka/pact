@@ -32,7 +32,8 @@ pub use vault::{VaultController, VaultFilesProvider, VaultStatus};
 pub use error::PactError;
 pub use info::{CoreInfo, ProfileDescriptor, ProfilePurpose, ProfileStatus, core_info};
 pub use storage::{
-    AccessPolicy, ProtectionLevel, SecretItem, SecureStorageProvider, probe_secure_storage,
+    AccessPolicy, ProtectionLevel, SecretItem, SecretItemLength, SecureStorageProvider,
+    probe_secure_storage, secret_item_lengths,
 };
 
 uniffi::setup_scaffolding!();

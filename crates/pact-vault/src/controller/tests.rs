@@ -71,6 +71,8 @@ struct TestSlots {
     root: PathBuf,
     fault: String,
     on_open: Option<Box<dyn Fn(SecretItem) + Send + Sync>>,
+    /// Runs before each protect; an error fails the protect.
+    on_protect: Option<Box<dyn Fn(SecretItem) -> ProviderResult<()> + Send + Sync>>,
 }
 impl TestSlots {
     fn path(&self, item: SecretItem) -> PathBuf {
@@ -98,6 +100,9 @@ impl PlatformSecureStorage for TestSlots {
         secret: &SecretBytes,
     ) -> ProviderResult<ProtectionLevel> {
         assert!(item.accepts(policy) && item != SecretItem::StorageProbe);
+        if let Some(callback) = &self.on_protect {
+            callback(item)?;
+        }
         if self.fault == "before-anchor" && matches!(item, SecretItem::VaultAnchorA) {
             stop_child(75);
         }
@@ -151,6 +156,7 @@ fn vault(dir: &Path, fault: &str) -> Result<Vault, ErrorCategory> {
             root: dir.to_owned(),
             fault: fault.to_owned(),
             on_open: None,
+            on_protect: None,
         })),
         Box::new(|| Ok(())),
     )
@@ -468,6 +474,7 @@ fn create_with_lost(
             root: dir.to_owned(),
             fault: String::new(),
             on_open: None,
+            on_protect: None,
         },
         lost: Mutex::new(lost.to_vec()),
         deleted: Mutex::default(),
@@ -607,6 +614,7 @@ fn a_lock_during_a_seed_prompt_rejects_its_result() -> TestResult {
         root: dir.0.clone(),
         fault: String::new(),
         on_open: Some(Box::new(on_open)),
+        on_protect: None,
     };
     let core = Arc::new(Vault::new(
         dir.0.clone(),
@@ -643,6 +651,7 @@ fn setup_rejects_an_unknown_staged_schema_before_it_opens_a_key() -> TestResult 
             let opened = Arc::clone(&opened);
             move |item| opened.lock().unwrap().push(item)
         })),
+        on_protect: None,
     };
     let core = Vault::new(
         dir.0.clone(),
