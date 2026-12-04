@@ -48,9 +48,11 @@ const CLAIM_CONFIRMATION: &str = concat!(
     "7777777712011302",
 );
 
-/// A text one byte over the limit of critical text.
-fn long_text() -> &'static str {
-    Box::leak("a".repeat(CriticalText::MAX_LEN + 1).into_boxed_str())
+/// The encoded text one byte over the limit of critical text.
+fn long_text() -> Value {
+    let mut w = Writer::default();
+    w.text(&"a".repeat(CriticalText::MAX_LEN + 1)).unwrap();
+    Value::Raw(w.finish())
 }
 
 fn hex(text: &str) -> Vec<u8> {
@@ -472,14 +474,11 @@ fn rejects_malformed_requests_part_5() {
             "long payee name",
             claim_request(|c| {
                 let mut b = beneficiary();
-                b[2].1 = Value::Text(long_text());
+                b[2].1 = long_text();
                 c[5].1 = Value::Raw(map(&b));
             }),
         ),
-        (
-            "long purpose",
-            claim_request(|c| c[6].1 = Value::Text(long_text())),
-        ),
+        ("long purpose", claim_request(|c| c[6].1 = long_text())),
         ("empty purpose", claim_request(|c| c[6].1 = Value::Text(""))),
         (
             "white space purpose",
