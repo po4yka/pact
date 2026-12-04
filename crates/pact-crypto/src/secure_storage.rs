@@ -4,8 +4,10 @@
 //! storage (`docs/ARCHITECTURE.md` §10.1, §13.3, §14.3).
 //!
 //! [`PlatformSecureStorage`] is the raw native interface. The core calls it
-//! only through the functions of this module, which apply the decisions of
+//! only through [`CheckedStorage`] and [`probe`], which apply the decisions of
 //! the core to the results of the provider.
+
+use std::sync::Arc;
 
 use pact_types::ErrorCategory;
 
@@ -102,17 +104,79 @@ pub const ITEM_BYTES: usize = 32;
 /// The fixed value of [`SecretItem::StorageProbe`]. It is not a secret.
 const PROBE_VALUE: [u8; ITEM_BYTES] = *b"Pact/SecureStorageProbe/1\0\0\0\0\0\0\0";
 
-/// Protects `secret` as `item` with `policy`, and checks the reported
-/// protection.
+/// The platform secure storage behind the checks of the core.
 ///
-/// # Errors
-///
-/// Returns [`ErrorCategory::UnsupportedCapability`] for a policy that
-/// [`AccessPolicy::is_supported`] rejects, without a provider call. Returns
-/// the error of the provider. Returns [`ErrorCategory::UnsupportedCapability`]
-/// if the provider reports a protection that [`ProtectionLevel::is_accepted`]
-/// rejects. If removal of that item fails, returns the cleanup error.
-pub fn protect(
+/// The vault receives and keeps this type, not the raw
+/// [`PlatformSecureStorage`]. It has no
+/// operation that skips the policy check, the item length check, or the check
+/// of the reported protection level.
+pub struct CheckedStorage(Arc<dyn PlatformSecureStorage>);
+
+impl CheckedStorage {
+    /// Wraps the provider of the platform.
+    #[must_use]
+    pub fn new(storage: Arc<dyn PlatformSecureStorage>) -> Self {
+        Self(storage)
+    }
+
+    /// Returns `true` if `item` exists. It reads no secret and requests no
+    /// user presence.
+    ///
+    /// # Errors
+    ///
+    /// Returns the error of the provider.
+    pub fn contains(&self, item: SecretItem) -> ProviderResult<bool> {
+        self.0.contains(item)
+    }
+
+    /// Protects `secret` as `item` with `policy`, and checks the reported
+    /// protection.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`ErrorCategory::UnsupportedCapability`] for a policy that
+    /// [`AccessPolicy::is_supported`] rejects, and
+    /// [`ErrorCategory::MalformedInput`] for a secret that does not have 32
+    /// bytes, each without a provider call. Returns the error of the provider.
+    /// Returns [`ErrorCategory::UnsupportedCapability`] if the provider
+    /// reports a protection that [`ProtectionLevel::is_accepted`] rejects. If
+    /// removal of that item fails, returns the cleanup error.
+    pub fn protect(
+        &self,
+        item: SecretItem,
+        policy: AccessPolicy,
+        secret: &SecretBytes,
+    ) -> ProviderResult<ProtectionLevel> {
+        protect(self.0.as_ref(), item, policy, secret)
+    }
+
+    /// Opens `item` with `policy`. Returns `None` if the item does not exist.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`ErrorCategory::UnsupportedCapability`] for a policy that
+    /// [`AccessPolicy::is_supported`] rejects, without a provider call, and
+    /// the error of the provider. Returns [`ErrorCategory::StorageFailure`]
+    /// for an opened secret that does not have 32 bytes.
+    pub fn open(
+        &self,
+        item: SecretItem,
+        policy: AccessPolicy,
+    ) -> ProviderResult<Option<SecretBytes>> {
+        open(self.0.as_ref(), item, policy)
+    }
+
+    /// Deletes `item`. A delete of an item that does not exist succeeds.
+    ///
+    /// # Errors
+    ///
+    /// Returns the error of the provider. The item can then still exist.
+    pub fn delete(&self, item: SecretItem) -> ProviderResult<()> {
+        self.0.delete(item)
+    }
+}
+
+fn protect(
     storage: &dyn PlatformSecureStorage,
     item: SecretItem,
     policy: AccessPolicy,
@@ -132,14 +196,7 @@ pub fn protect(
     }
 }
 
-/// Opens `item` with `policy`. Returns `None` if the item does not exist.
-///
-/// # Errors
-///
-/// Returns [`ErrorCategory::UnsupportedCapability`] for a policy that
-/// [`AccessPolicy::is_supported`] rejects, without a provider call, and the
-/// error of the provider.
-pub fn open(
+fn open(
     storage: &dyn PlatformSecureStorage,
     item: SecretItem,
     policy: AccessPolicy,
@@ -173,7 +230,8 @@ fn require_supported(policy: AccessPolicy) -> ProviderResult<()> {
 ///
 /// # Errors
 ///
-/// Returns the error of the provider, the error of [`protect`], or
+/// Returns the error of the provider, the error of
+/// [`CheckedStorage::protect`], or
 /// [`ErrorCategory::StorageFailure`] if a step gives a wrong result.
 pub fn probe(
     storage: &dyn PlatformSecureStorage,
