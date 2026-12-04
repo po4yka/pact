@@ -365,6 +365,12 @@ RustBuffer uniffi_pact_ffi_fn_func_core_info(RustCallStatus *_Nonnull out_status
 RustBuffer uniffi_pact_ffi_fn_func_probe_secure_storage(uint64_t provider, RustBuffer policy, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_FUNC_SECRET_ITEM_LENGTHS
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_FUNC_SECRET_ITEM_LENGTHS
+RustBuffer uniffi_pact_ffi_fn_func_secret_item_lengths(RustCallStatus *_Nonnull out_status
+
+);
+#endif
 #ifndef UNIFFI_FFIDEF_FFI_PACT_FFI_RUSTBUFFER_ALLOC
 #define UNIFFI_FFIDEF_FFI_PACT_FFI_RUSTBUFFER_ALLOC
 RustBuffer ffi_pact_ffi_rustbuffer_alloc(uint64_t size, RustCallStatus *_Nonnull out_status
@@ -634,6 +640,12 @@ uint16_t uniffi_pact_ffi_checksum_func_core_info(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_FUNC_PROBE_SECURE_STORAGE
 #define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_FUNC_PROBE_SECURE_STORAGE
 uint16_t uniffi_pact_ffi_checksum_func_probe_secure_storage(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_FUNC_SECRET_ITEM_LENGTHS
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_FUNC_SECRET_ITEM_LENGTHS
+uint16_t uniffi_pact_ffi_checksum_func_secret_item_lengths(void
 
 );
 #endif

@@ -15,4 +15,7 @@ public enum PactCoreError: Error, Sendable, Equatable, CaseIterable {
     case storageFailure
     case malformedInput
     case internalFailure
+    /// The commit succeeded, but a later step failed. The next open shows
+    /// the current state.
+    case outcomeUnknown
 }

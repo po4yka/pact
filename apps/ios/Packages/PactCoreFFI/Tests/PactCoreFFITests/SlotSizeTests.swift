@@ -35,3 +35,10 @@ func rejectsAnInvalidNativeSlotSize(_ count: Int) async {
         )
     }
 }
+
+@Test func eachItemHasTheLengthThatTheRustCoreGives() {
+    for item in SecretItem.allCases {
+        let anchor = item == .vaultAnchorA || item == .vaultAnchorB
+        #expect(item.byteCount == (anchor ? 72 : 32), "\(item)")
+    }
+}

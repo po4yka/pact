@@ -72,6 +72,8 @@ extension PactCoreError {
         case .storageFailure: "Pact could not read or write the vault."
         case .malformedInput: "The vault data or label has an incorrect format."
         case .internalFailure: "Pact could not complete the operation."
+        case .outcomeUnknown:
+            "The change may be saved. Unlock the vault again to see the current state."
         }
     }
 }

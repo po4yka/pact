@@ -65,7 +65,10 @@ final class SecureStorageBridge: PactCoreBindings.SecureStorageProvider {
         policy: PactCoreBindings.AccessPolicy,
         transfer: UInt64
     ) throws -> PactCoreBindings.ProtectionLevel {
-        var secret = Data(count: SecretItem(item).byteCount)
+        guard let count = SecretItem(item).byteCount else {
+            throw PactCoreBindings.PactError.InternalFailure
+        }
+        var secret = Data(count: count)
         defer { secret.resetBytes(in: secret.indices) }
         let result = unsafe secret.withUnsafeMutableBytes {
             (bytes: UnsafeMutableRawBufferPointer) in
@@ -100,7 +103,10 @@ final class SecureStorageBridge: PactCoreBindings.SecureStorageProvider {
         }
         guard var secret = consume opened else { return false }
         defer { secret.resetBytes(in: secret.indices) }
-        guard secret.count == SecretItem(item).byteCount else {
+        guard let count = SecretItem(item).byteCount else {
+            throw PactCoreBindings.PactError.InternalFailure
+        }
+        guard secret.count == count else {
             throw PactCoreBindings.PactError.StorageFailure
         }
         let result = unsafe secret.withUnsafeBytes { (bytes: UnsafeRawBufferPointer) in
@@ -153,6 +159,7 @@ extension PactCoreError {
         case .StorageFailure: self = .storageFailure
         case .MalformedInput: self = .malformedInput
         case .InternalFailure: self = .internalFailure
+        case .OutcomeUnknown: self = .outcomeUnknown
         }
     }
 }
@@ -168,11 +175,28 @@ extension PactCoreBindings.PactError {
         case .storageFailure: self = .StorageFailure
         case .malformedInput: self = .MalformedInput
         case .internalFailure: self = .InternalFailure
+        case .outcomeUnknown: self = .OutcomeUnknown
         }
     }
 }
 
 extension SecretItem {
+    /// The exact length of the value of this item, in bytes. The Rust core
+    /// sets it for each transfer, and this table reads it from the core once.
+    /// It is `nil` if the core cannot give it, and each caller then rejects
+    /// the item.
+    public var byteCount: Int? { Self.byteCounts[self] }
+
+    private static let byteCounts: [SecretItem: Int] = {
+        guard let lengths = try? PactCoreBindings.secretItemLengths() else { return [:] }
+        let table = Dictionary(
+            lengths.map { (SecretItem($0.item), Int($0.byteCount)) },
+            uniquingKeysWith: { first, _ in first }
+        )
+        // An item that the core names twice has no single length.
+        return table.count == lengths.count ? table : [:]
+    }()
+
     init(_ item: PactCoreBindings.SecretItem) {
         switch item {
         case .vaultDekA: self = .vaultDekA

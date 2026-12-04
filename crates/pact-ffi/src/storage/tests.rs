@@ -214,3 +214,22 @@ fn the_conversions_are_inverse() {
         );
     }
 }
+
+#[test]
+fn each_item_has_one_length_from_the_core() -> Result<(), PactError> {
+    let lengths = secret_item_lengths()?;
+    assert_eq!(lengths.len(), 7);
+    for (index, length) in lengths.iter().enumerate() {
+        assert!(
+            lengths[index + 1..]
+                .iter()
+                .all(|other| other.item != length.item)
+        );
+        let expected = match length.item {
+            SecretItem::VaultAnchorA | SecretItem::VaultAnchorB => 72,
+            _ => 32,
+        };
+        assert_eq!(length.byte_count, expected, "{:?}", length.item);
+    }
+    Ok(())
+}

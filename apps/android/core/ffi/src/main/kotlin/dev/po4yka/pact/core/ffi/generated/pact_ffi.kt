@@ -801,6 +801,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_ffi_checksum_func_probe_secure_storage(
     ): Int
+    external fun uniffi_pact_ffi_checksum_func_secret_item_lengths(
+    ): Int
     external fun uniffi_pact_ffi_checksum_method_vaultcontroller_create_vault(
     ): Int
     external fun uniffi_pact_ffi_checksum_method_vaultcontroller_lock_vault(
@@ -873,6 +875,8 @@ internal object UniffiLib {
     external fun uniffi_pact_ffi_fn_func_core_info(uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_ffi_fn_func_probe_secure_storage(`provider`: Long,`policy`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_ffi_fn_func_secret_item_lengths(uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun ffi_pact_ffi_rustbuffer_alloc(`size`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
@@ -997,6 +1001,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_ffi_checksum_func_probe_secure_storage() and 0xFFFF) != 10373) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_ffi_checksum_func_secret_item_lengths() and 0xFFFF) != 210) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_create_vault() and 0xFFFF) != 31635) {
@@ -1247,6 +1254,29 @@ public object FfiConverterUByte: FfiConverter<UByte, Byte> {
 
     override fun write(value: UByte, buf: ByteBuffer) {
         buf.put(value.toByte())
+    }
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterUInt: FfiConverter<UInt, Int> {
+    override fun lift(value: Int): UInt {
+        return value.toUInt()
+    }
+
+    override fun read(buf: ByteBuffer): UInt {
+        return lift(buf.getInt())
+    }
+
+    override fun lower(value: UInt): Int {
+        return value.toInt()
+    }
+
+    override fun allocationSize(value: UInt) = 4UL
+
+    override fun write(value: UInt, buf: ByteBuffer) {
+        buf.putInt(value.toInt())
     }
 }
 
@@ -2187,6 +2217,53 @@ public object FfiConverterTypeProfileDescriptor: FfiConverterRustBuffer<ProfileD
 
 
 /**
+ * The exact length of the value of one item, in bytes.
+ */
+data class SecretItemLength (
+    /**
+     * The item.
+     */
+    val `item`: SecretItem
+    ,
+    /**
+     * The length that each slot transfer of the item requires.
+     */
+    val `byteCount`: kotlin.UInt
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeSecretItemLength: FfiConverterRustBuffer<SecretItemLength> {
+    override fun read(buf: ByteBuffer): SecretItemLength {
+        return SecretItemLength(
+            FfiConverterTypeSecretItem.read(buf),
+            FfiConverterUInt.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: SecretItemLength) = (
+            FfiConverterTypeSecretItem.allocationSize(value.`item`) +
+            FfiConverterUInt.allocationSize(value.`byteCount`)
+    )
+
+    override fun write(value: SecretItemLength, buf: ByteBuffer) {
+            FfiConverterTypeSecretItem.write(value.`item`, buf)
+            FfiConverterUInt.write(value.`byteCount`, buf)
+    }
+}
+
+
+
+/**
  * The authenticated projection of the open vault.
  */
 data class VaultStatus (
@@ -2497,6 +2574,16 @@ sealed class PactException: kotlin.Exception() {
             get() = ""
     }
 
+    /**
+     * The durable commit succeeded, but a later step failed. The call
+     * releases no result. The next open shows if the change is in effect.
+     */
+    class OutcomeUnknown(
+        ) : PactException() {
+        override val message
+            get() = ""
+    }
+
 
 
 
@@ -2524,6 +2611,7 @@ public object FfiConverterTypePactError : FfiConverterRustBuffer<PactException> 
             6 -> PactException.StorageFailure()
             7 -> PactException.MalformedInput()
             8 -> PactException.InternalFailure()
+            9 -> PactException.OutcomeUnknown()
             else -> throw RuntimeException("invalid error enum value, something is very wrong!!")
         }
     }
@@ -2562,6 +2650,10 @@ public object FfiConverterTypePactError : FfiConverterRustBuffer<PactException> 
                 // Add the size for the Int that specifies the variant plus the size needed for all fields
                 4UL
             )
+            is PactException.OutcomeUnknown -> (
+                // Add the size for the Int that specifies the variant plus the size needed for all fields
+                4UL
+            )
         }
     }
 
@@ -2597,6 +2689,10 @@ public object FfiConverterTypePactError : FfiConverterRustBuffer<PactException> 
             }
             is PactException.InternalFailure -> {
                 buf.putInt(8)
+                Unit
+            }
+            is PactException.OutcomeUnknown -> {
+                buf.putInt(9)
                 Unit
             }
         }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
@@ -3245,6 +3341,34 @@ public object FfiConverterSequenceTypeProfileDescriptor: FfiConverterRustBuffer<
 /**
  * @suppress
  */
+public object FfiConverterSequenceTypeSecretItemLength: FfiConverterRustBuffer<List<SecretItemLength>> {
+    override fun read(buf: ByteBuffer): List<SecretItemLength> {
+        val len = buf.getInt()
+        return List<SecretItemLength>(len) {
+            FfiConverterTypeSecretItemLength.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<SecretItemLength>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeSecretItemLength.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<SecretItemLength>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeSecretItemLength.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterSequenceTypeDecision: FfiConverterRustBuffer<List<Decision>> {
     override fun read(buf: ByteBuffer): List<Decision> {
         val len = buf.getInt()
@@ -3310,6 +3434,25 @@ public object FfiConverterSequenceTypeDecision: FfiConverterRustBuffer<List<Deci
 
         FfiConverterTypeSecureStorageProvider.lower(`provider`),
         FfiConverterTypeAccessPolicy.lower(`policy`),_status)
+}
+    )
+    }
+
+
+        /**
+         * Returns the exact length of the value of each item. The native adapters
+         * read the lengths here, so they do not keep a copy of them.
+         *
+         * # Errors
+         *
+         * Returns [`PactError::InternalFailure`] if the core fails internally.
+         */
+    @Throws(PactException::class) fun `secretItemLengths`(): List<SecretItemLength> {
+            return FfiConverterSequenceTypeSecretItemLength.lift(
+    uniffiRustCallWithError(PactException) { _status ->
+    UniffiLib.uniffi_pact_ffi_fn_func_secret_item_lengths(
+
+        _status)
 }
     )
     }

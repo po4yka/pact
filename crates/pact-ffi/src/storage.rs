@@ -139,7 +139,7 @@ impl PlatformSecureStorage for ForeignSecureStorage {
     fn contains(&self, item: secure_storage::SecretItem) -> ProviderResult<bool> {
         self.provider
             .contains_item(item.into())
-            .map_err(PactError::category)
+            .map_err(PactError::provider_category)
     }
     fn protect(
         &self,
@@ -151,7 +151,7 @@ impl PlatformSecureStorage for ForeignSecureStorage {
             self.provider.protect_item(item.into(), policy.into(), id)
         })
         .map(Into::into)
-        .map_err(PactError::category)
+        .map_err(PactError::provider_category)
     }
 
     fn open(
@@ -162,13 +162,13 @@ impl PlatformSecureStorage for ForeignSecureStorage {
         transfer::open(item, |id| {
             self.provider.open_item(item.into(), policy.into(), id)
         })
-        .map_err(PactError::category)
+        .map_err(PactError::provider_category)
     }
 
     fn delete(&self, item: secure_storage::SecretItem) -> ProviderResult<()> {
         self.provider
             .delete_item(item.into())
-            .map_err(PactError::category)
+            .map_err(PactError::provider_category)
     }
 }
 
@@ -197,6 +197,46 @@ pub fn probe_secure_storage(
             .map(ProtectionLevel::from)
             .map_err(PactError::from)
     }))
+}
+
+/// The exact length of the value of one item, in bytes.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, uniffi::Record)]
+pub struct SecretItemLength {
+    /// The item.
+    pub item: SecretItem,
+    /// The length that each slot transfer of the item requires.
+    pub byte_count: u32,
+}
+
+/// Returns the exact length of the value of each item. The native adapters
+/// read the lengths here, so they do not keep a copy of them.
+///
+/// # Errors
+///
+/// Returns [`PactError::InternalFailure`] if the core fails internally.
+#[uniffi::export]
+pub fn secret_item_lengths() -> Result<Vec<SecretItemLength>, PactError> {
+    use secure_storage::SecretItem as Item;
+    guard(|| {
+        [
+            Item::VaultDekA,
+            Item::StorageProbe,
+            Item::VaultDekB,
+            Item::RecipientSeedA,
+            Item::RecipientSeedB,
+            Item::VaultAnchorA,
+            Item::VaultAnchorB,
+        ]
+        .into_iter()
+        .map(|item| {
+            Ok(SecretItemLength {
+                item: item.into(),
+                byte_count: u32::try_from(item.value_len())
+                    .map_err(|_| PactError::InternalFailure)?,
+            })
+        })
+        .collect()
+    })
 }
 
 impl From<secure_storage::SecretItem> for SecretItem {

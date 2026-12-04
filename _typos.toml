@@ -21,6 +21,9 @@ extend-exclude = [
 extend-ignore-re = [
   # Hexadecimal strings: digests, keys, seeds, and commit IDs.
   "\\b(?:0x)?[0-9A-Fa-f]{16,}",
+  # Rust character escapes: the hexadecimal digits of a code point are not
+  # words.
+  "\\\\u\\{[0-9A-Fa-f]{1,6}\\}",
   # Word stems that a search used, quoted in a research note.
   "`deprecat`",
   "\"determin\"",

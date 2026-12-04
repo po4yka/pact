@@ -30,6 +30,9 @@ pub enum PactError {
     MalformedInput,
     /// The core failed internally. The operation has no result.
     InternalFailure,
+    /// The durable commit succeeded, but a later step failed. The call
+    /// releases no result. The next open shows if the change is in effect.
+    OutcomeUnknown,
 }
 
 impl PactError {
@@ -45,6 +48,18 @@ impl PactError {
             Self::StorageFailure => ErrorCategory::StorageFailure,
             Self::MalformedInput => ErrorCategory::MalformedInput,
             Self::InternalFailure => ErrorCategory::InternalFailure,
+            Self::OutcomeUnknown => ErrorCategory::OutcomeUnknown,
+        }
+    }
+
+    /// The category of an error that a native provider returned. Only the
+    /// core knows that a commit succeeded, so a provider that reports an
+    /// unknown outcome failed internally.
+    #[must_use]
+    pub(crate) const fn provider_category(self) -> ErrorCategory {
+        match self {
+            Self::OutcomeUnknown => ErrorCategory::InternalFailure,
+            other => other.category(),
         }
     }
 }
@@ -60,6 +75,7 @@ impl From<ErrorCategory> for PactError {
             ErrorCategory::StorageFailure => Self::StorageFailure,
             ErrorCategory::MalformedInput => Self::MalformedInput,
             ErrorCategory::InternalFailure => Self::InternalFailure,
+            ErrorCategory::OutcomeUnknown => Self::OutcomeUnknown,
         }
     }
 }

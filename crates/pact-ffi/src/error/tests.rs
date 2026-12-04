@@ -44,4 +44,21 @@ fn the_mapping_keeps_the_meaning_of_each_category() {
         PactError::from(ErrorCategory::InternalFailure),
         PactError::InternalFailure
     );
+    assert_eq!(
+        PactError::from(ErrorCategory::OutcomeUnknown),
+        PactError::OutcomeUnknown
+    );
+}
+
+#[test]
+fn a_provider_cannot_report_an_unknown_outcome() {
+    assert_eq!(
+        PactError::OutcomeUnknown.provider_category(),
+        ErrorCategory::InternalFailure
+    );
+    for category in ErrorCategory::ALL {
+        if category != ErrorCategory::OutcomeUnknown {
+            assert_eq!(PactError::from(category).provider_category(), category);
+        }
+    }
 }

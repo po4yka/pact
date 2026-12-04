@@ -163,4 +163,5 @@ private fun PactErrorCategory.message(): Int =
         PactErrorCategory.STORAGE_FAILURE -> R.string.vault_storage
         PactErrorCategory.MALFORMED_INPUT -> R.string.vault_malformed
         PactErrorCategory.INTERNAL_FAILURE -> R.string.vault_internal
+        PactErrorCategory.OUTCOME_UNKNOWN -> R.string.vault_outcome_unknown
     }

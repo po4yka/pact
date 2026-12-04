@@ -77,26 +77,53 @@ fn rejects_malformed_text() {
 }
 
 #[test]
+fn rejects_code_points_without_a_character() {
+    let cases = [
+        "a\u{E000}b".to_owned(),
+        "a\u{F8FF}b".to_owned(),
+        "\u{E000}\u{E001}".to_owned(),
+        "a\u{F0000}b".to_owned(),
+        "a\u{10FFFD}b".to_owned(),
+        "a\u{FDD0}b".to_owned(),
+        "a\u{FDEF}b".to_owned(),
+        "a\u{FFFE}b".to_owned(),
+        "a\u{FFFF}b".to_owned(),
+        "a\u{1FFFE}b".to_owned(),
+        "a\u{10FFFF}b".to_owned(),
+        "a\u{0378}b".to_owned(),
+        "a\u{0530}b".to_owned(),
+        "a\u{D7FF}b".to_owned(),
+        "a\u{E01F0}b".to_owned(),
+        "a\u{EFFFF}b".to_owned(),
+    ];
+    for text in cases {
+        assert_eq!(CriticalText::new(text), Err(ErrorCategory::MalformedInput));
+    }
+}
+
+#[test]
 fn debug_output_has_no_text() {
     let text = CriticalText::new("secret purpose".to_owned()).unwrap();
     assert_eq!(format!("{text:?}"), "CriticalText(..)");
 }
 
 #[test]
-fn table_is_sorted_and_keeps_the_joiners() {
-    let ranges = super::invisible::RANGES;
-    for (first, last) in ranges {
-        assert!(first <= last);
-    }
-    for pair in ranges.windows(2) {
-        assert!(pair[0].1 < pair[1].0);
-    }
-    for joiner in ['\u{200C}', '\u{200D}'] {
-        assert!(
-            !ranges
-                .iter()
-                .any(|&(first, last)| (first..=last).contains(&joiner))
-        );
+fn tables_are_sorted_and_keep_the_joiners() {
+    let tables: [&[(char, char)]; 2] = [&super::invisible::RANGES, &super::unassigned::RANGES];
+    for ranges in tables {
+        for &(first, last) in ranges {
+            assert!(first <= last);
+        }
+        for pair in ranges.windows(2) {
+            assert!(pair[0].1 < pair[1].0);
+        }
+        for joiner in ['\u{200C}', '\u{200D}'] {
+            assert!(
+                !ranges
+                    .iter()
+                    .any(|&(first, last)| (first..=last).contains(&joiner))
+            );
+        }
     }
 }
 
@@ -109,6 +136,14 @@ fn accepts_the_neighbors_of_the_table() {
         '\u{2070}',
         '\u{FE10}',
         '\u{1D17B}',
+        '\u{0377}',
+        '\u{037A}',
+        '\u{D7FB}',
+        '\u{F900}',
+        '\u{FDCF}',
+        '\u{FDF0}',
+        '\u{FFFD}',
+        '\u{088F}',
     ] {
         assert!(CriticalText::new(format!("a{c}b")).is_ok(), "{c:?}");
     }

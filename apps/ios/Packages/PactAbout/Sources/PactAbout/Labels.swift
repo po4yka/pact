@@ -46,6 +46,8 @@ extension PactCoreError {
         case .storageFailure: "Pact could not read or write its data."
         case .malformedInput: "The data has an incorrect format. Pact rejected it."
         case .internalFailure: "Pact had an internal error. The operation has no result."
+        case .outcomeUnknown:
+            "Pact could not confirm the result. Open the data again to see the current state."
         }
     }
 }

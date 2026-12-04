@@ -12,6 +12,8 @@ public enum class PactErrorCategory {
     STORAGE_FAILURE,
     MALFORMED_INPUT,
     INTERNAL_FAILURE,
+    /** The commit succeeded, but a later step failed. The next open shows the current state. */
+    OUTCOME_UNKNOWN,
 }
 
 /**

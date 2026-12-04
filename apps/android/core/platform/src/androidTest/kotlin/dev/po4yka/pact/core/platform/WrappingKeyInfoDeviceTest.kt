@@ -7,6 +7,7 @@ import android.security.keystore.KeyInfo
 import android.security.keystore.KeyProperties
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import dev.po4yka.pact.core.ffi.AccessPolicy
 import javax.crypto.SecretKeyFactory
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -45,7 +46,7 @@ class WrappingKeyInfoDeviceTest {
     }
 
     private fun createdKeyInfo(): KeyInfo {
-        val key = keys.create(ALIAS)
+        val key = keys.create(ALIAS, AccessPolicy.USER_PRESENCE)
         return SecretKeyFactory.getInstance(key.algorithm, "AndroidKeyStore")
             .getKeySpec(key, KeyInfo::class.java) as KeyInfo
     }

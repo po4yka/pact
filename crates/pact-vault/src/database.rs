@@ -242,6 +242,7 @@ mod tests {
         assert!(lease.create().is_err());
         drop(connection);
         lease.publish()?;
+        // A child that another test spawns can copy this descriptor, but the drop unlocks each copy (the next test), so this acquire cannot see StaleState.
         drop(lease);
         let lease = VaultLease::acquire(directory)?;
         let connection = lease.connect(false)?;

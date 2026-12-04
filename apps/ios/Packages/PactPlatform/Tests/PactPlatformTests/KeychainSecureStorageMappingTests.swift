@@ -70,7 +70,7 @@ struct KeychainSecureStorageMappingTests {
         let storage = KeychainSecureStorage(promptReason: "Test")
         let expected = try KeychainSecureStorage.accessControl(for: .userPresence)
         let reference = Data([1])
-        let value = Data(repeating: 42, count: SecretItem.vaultDekA.byteCount)
+        let value = Data(repeating: 42, count: try #require(SecretItem.vaultDekA.byteCount))
         var result: [CFString: Any] = [
             kSecAttrService: KeychainSecureStorage.defaultService,
             kSecAttrAccount: KeychainSecureStorage.account(of: .vaultDekA),
