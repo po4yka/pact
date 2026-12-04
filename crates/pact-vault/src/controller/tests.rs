@@ -324,6 +324,64 @@ fn corrupt_data_never_authorizes_cleanup_or_a_new_identity() -> TestResult {
     Ok(())
 }
 
+fn rows(db: &Connection) -> rusqlite::Result<Vec<(Vec<u8>, Vec<u8>)>> {
+    db.prepare("SELECT id, sealed FROM records ORDER BY id")?
+        .query_map([], |row| Ok((row.get(0)?, row.get(1)?)))?
+        .collect()
+}
+
+// The three tamper cases of docs/VAULT-AND-ARCHIVE.md, "Vault records". The
+// third case, a full rollback to an older consistent snapshot, is not detected
+// by local authentication; the specification states this limit.
+#[test]
+fn two_exchanged_rows_release_no_record() -> TestResult {
+    let dir = Directory::new()?;
+    vault(&dir.0, "").create()?;
+    let db = Connection::open(dir.0.join("vault.sqlite3"))?;
+    let rows = rows(&db)?;
+    let [(first, a), (second, b), ..] = rows.as_slice() else {
+        return Err("missing rows".into());
+    };
+    let swap = "UPDATE records SET sealed=?2 WHERE id=?1";
+    assert_eq!(db.execute(swap, (first, b))?, 1);
+    assert_eq!(db.execute(swap, (second, a))?, 1);
+    drop(db);
+    assert!(matches!(
+        vault(&dir.0, "").unlock(),
+        Err(ErrorCategory::InvalidEvidence)
+    ));
+    Ok(())
+}
+
+#[test]
+fn an_older_row_under_the_current_manifest_is_unavailable() -> TestResult {
+    let dir = Directory::new()?;
+    let core = vault(&dir.0, "");
+    core.create()?;
+    let db = Connection::open(dir.0.join("vault.sqlite3"))?;
+    let old = rows(&db)?;
+    let label = "newer label";
+    core.set_label(label)?;
+    core.lock()?;
+    // The label record is the only row that grows; it is now at version 2.
+    let (id, stale) = old
+        .into_iter()
+        .zip(rows(&db)?)
+        .find(|((_, before), (_, after))| after.len() == 1 + label.len() + 16 && before.len() == 17)
+        .map(|(before, _)| before)
+        .ok_or("missing label row")?;
+    assert_eq!(
+        db.execute("UPDATE records SET sealed=?2 WHERE id=?1", (&id, &stale))?,
+        1
+    );
+    drop(db);
+    assert!(matches!(
+        vault(&dir.0, "").unlock(),
+        Err(ErrorCategory::InvalidEvidence)
+    ));
+    Ok(())
+}
+
 #[expect(
     clippy::disallowed_methods,
     reason = "The recovery test must stop the child without running destructors."
