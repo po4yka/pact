@@ -26,6 +26,7 @@
 - The data protection tests use a new directory. The class of a directory from an earlier installation then has no effect on the result.
 - The data protection tests inspect files that the Rust core creates with POSIX calls, not with Foundation.
 - The file lookup in a data protection test ends at a header that is out of bounds, so a bad count cannot make a long loop. A bad size or offset fails the lookup. It does not trap.
+- `SecretItem.byteCount` uses the length table of the core only when each item occurs once. An item that the core names twice has no single length, so the whole table is ignored and no length is reported.
 
 ## Consequences
 
@@ -42,3 +43,4 @@
 - `apps/ios/PactTests/KeychainSecureStorageTests.swift`: item length and the passcode-free item.
 - `apps/ios/Packages/PactPlatform/Tests/PactPlatformTests/VaultDirectoryTests.swift`: the protection write and the test providers.
 - `apps/ios/PactTests/DataProtectionTests.swift`: the new directory, POSIX files, and the bounded lookup.
+- `apps/ios/Packages/PactCoreFFI/Sources/PactCoreFFI/RustPactCore.swift`: `SecretItem.byteCounts`

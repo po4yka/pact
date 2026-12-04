@@ -45,7 +45,6 @@ C_STYLE = {".rs", ".swift", ".kt", ".kts", ".go", ".h"}
 HASH_STYLE = {".sh", ".toml", ".yml", ".yaml", ".pro", ".properties"}
 SUFFIXES = C_STYLE | HASH_STYLE | {".py", ".xml"}
 
-# Files that tools write or that cannot change (REUSE.toml lists them too).
 SKIP_PREFIXES: tuple[str, ...] = (
     "apps/android/core/ffi/src/main/kotlin/dev/po4yka/pact/core/ffi/generated/",
     "apps/ios/Packages/PactCoreFFI/Sources/PactCoreBindings/",

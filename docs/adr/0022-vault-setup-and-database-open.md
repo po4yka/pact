@@ -24,6 +24,9 @@ First setup creates a staged database, protects slots, and writes an anchor. A c
 - Setup enables WAL on an empty file before its first write, so each vault with pages is already in WAL mode. The code never writes a different file before its schema is checked.
 - The connection enters WAL mode as a reader before the platform applies per-file attributes. It keeps its opened sidecars until it closes.
 - A child process holds a copy of the open file between its fork and exec.
+- After the commit of a change, the change is durable. A failure of the confirmation, the anchor write, or the deletion of the retired slot is then reported as `OutcomeUnknown`, never as a failure of the change.
+- The anchor write after a commit is retried once, to cover a transient platform error. A locked device or a closed session fails again; the next open then writes the anchor ([VAULT-AND-ARCHIVE.md](../VAULT-AND-ARCHIVE.md), the anchor table).
+- The lease test needs no guard against spawned processes. A child that another test spawns can copy the lock descriptor, but the drop of the lease unlocks each copy, so the next acquire cannot see `StaleState`.
 
 ## Consequences
 
@@ -35,3 +38,5 @@ A change of the setup steps MUST keep the order: epoch snapshot, anchor, absence
 - `crates/pact-vault/src/controller/setup.rs`: the anchor write, the slot absence check, the lost-vault seed cases
 - `crates/pact-vault/src/controller/tests.rs`: the interrupted-setup and healthy-slot tests
 - `crates/pact-vault/src/database.rs`: file creation, WAL entry, and the fork note
+- `crates/pact-vault/src/controller.rs`: the error mapping after `commit` and the anchor retry in `release`
+- `crates/pact-vault/src/database.rs`: the lease test after `publish`

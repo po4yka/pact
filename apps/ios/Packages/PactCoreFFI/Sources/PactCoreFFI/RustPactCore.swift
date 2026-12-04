@@ -193,7 +193,6 @@ extension SecretItem {
             lengths.map { (SecretItem($0.item), Int($0.byteCount)) },
             uniquingKeysWith: { first, _ in first }
         )
-        // An item that the core names twice has no single length.
         return table.count == lengths.count ? table : [:]
     }()
 

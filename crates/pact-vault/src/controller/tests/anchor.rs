@@ -239,7 +239,6 @@ fn an_anchor_failure_after_a_commit_is_an_unknown_outcome() -> TestResult {
     for rotate in [false, true] {
         let dir = Directory::new()?;
         vault(&dir.0, "")?.create()?;
-        // A device that locks after the commit fails each anchor write.
         let failing = hooked(&dir.0, |item| {
             if is_anchor(item) {
                 Err(ErrorCategory::Locked)
@@ -258,7 +257,6 @@ fn an_anchor_failure_after_a_commit_is_an_unknown_outcome() -> TestResult {
             Some(ErrorCategory::OutcomeUnknown),
             "{rotate}"
         );
-        // The commit stays, and the next open anchors it and deletes the retired key.
         assert!(dir.0.join("test-key-a").try_exists()?);
         drop(failing);
         let reopened = vault(&dir.0, "")?.unlock()?;

@@ -412,7 +412,6 @@ impl Operation<'_> {
         Snapshot::read(&t, Bootstrap::read(&t)?, verify)?;
         self.commit(t)?;
         drop(db);
-        // The change is durable now, so an error cannot say that it failed.
         self.release(lease, &snapshot.boot, verify, rotate.then_some(current))
             .map_err(|_| ErrorCategory::OutcomeUnknown)
     }
@@ -430,8 +429,6 @@ impl Operation<'_> {
         if !confirmed.boot.matches(expected) {
             return Err(INVALID);
         }
-        // One retry covers a transient platform error. A locked device or a closed session
-        // fails again, and the next open writes the anchor.
         self.write_anchor(&confirmed.boot)
             .or_else(|_| self.write_anchor(&confirmed.boot))?;
         if let Some(item) = retired {
