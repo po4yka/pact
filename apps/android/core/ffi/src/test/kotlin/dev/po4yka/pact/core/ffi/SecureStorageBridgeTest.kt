@@ -6,6 +6,7 @@ import dev.po4yka.pact.core.ffi.generated.AccessPolicy as GeneratedAccessPolicy
 import dev.po4yka.pact.core.ffi.generated.PactException
 import dev.po4yka.pact.core.ffi.generated.ProtectionLevel as GeneratedProtectionLevel
 import dev.po4yka.pact.core.ffi.generated.SecretItem as GeneratedSecretItem
+import java.io.IOException
 import java.util.concurrent.CancellationException
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch
@@ -72,6 +73,35 @@ class SecureStorageBridgeTest {
                 failure.category
             }
         assertEquals(PactErrorCategory.LOCKED, error)
+    }
+
+    @Test
+    fun aCheckedExceptionEndsTheVaultCallWithInternalFailureAndLocksTheSession() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        var promptRetired = false
+        // The platform lambda throws a checked exception that callCore does not map, as JNA can.
+        val vault =
+            rustVaultSession(
+                dispatcher,
+                { throw IOException("native detail") },
+                MemoryStorage(),
+                { throw AssertionError("files were touched without a controller") },
+                { promptRetired = true },
+            )
+        val categories =
+            List(2) {
+                try {
+                    vault.unlockVault()
+                    throw AssertionError("the vault call succeeded")
+                } catch (failure: PactCoreException) {
+                    failure.category
+                }
+            }
+        assertEquals(
+            listOf(PactErrorCategory.INTERNAL_FAILURE, PactErrorCategory.LOCKED),
+            categories,
+        )
+        assertEquals(true, promptRetired)
     }
 
     @Test
