@@ -104,21 +104,28 @@ private class RustVaultSession(
                     // cancellation.
                 }
             }
-            dispatcher.dispatch(result.context) {
-                if (result.isActive) {
-                    try {
-                        val status = callCore { action(controller()) }
-                        result.resume(VaultStatus(status.keyGeneration, status.label))
-                    } catch (failure: PactCoreException) {
-                        result.resumeWithException(failure)
-                    } catch (failure: CancellationException) {
-                        result.cancel(failure)
-                    } catch (failure: Throwable) {
-                        failClosed(result, failure)
-                    }
-                }
-            }
+            dispatcher.dispatch(result.context) { if (result.isActive) complete(result, action) }
         }
+
+    /** Runs [action] on the dispatcher thread and resumes [result] for each outcome. */
+    // The last catch is generic on purpose: failClosed ends the call for each throwable that
+    // callCore does not map, so that no caller waits.
+    @Suppress("detekt:TooGenericExceptionCaught")
+    private fun complete(
+        result: CancellableContinuation<VaultStatus>,
+        action: (VaultController) -> GeneratedVaultStatus,
+    ) {
+        try {
+            val status = callCore { action(controller()) }
+            result.resume(VaultStatus(status.keyGeneration, status.label))
+        } catch (failure: PactCoreException) {
+            result.resumeWithException(failure)
+        } catch (failure: CancellationException) {
+            result.cancel(failure)
+        } catch (failure: Throwable) {
+            failClosed(result, failure)
+        }
+    }
 
     /**
      * Ends the call for a throwable that [callCore] does not map: a checked exception, for example
