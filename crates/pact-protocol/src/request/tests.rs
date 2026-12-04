@@ -527,7 +527,8 @@ fn encode_rejects_an_invalid_time() {
 #[test]
 fn debug_output_has_no_terms() {
     let text = format!("{:?}", request(Intent::ClaimConfirmation(claim_intent())));
-    for secret in ["Nino", "Rent", "GE29", "50000", "GEL"] {
-        assert!(!text.contains(secret), "{secret}");
+    // The terms are public test data. The message does not print them.
+    for term in ["Nino", "Rent", "GE29", "50000", "GEL"] {
+        assert!(!text.contains(term), "the Debug output contains a term");
     }
 }
