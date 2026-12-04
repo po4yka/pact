@@ -411,7 +411,7 @@ fn create_with_lost(
         deleted: Mutex::default(),
     });
     let storage: Arc<dyn PlatformSecureStorage> = slots.clone();
-    let created = Vault::new(dir.to_owned(), storage, Box::new(|| Ok(()))).create();
+    let created = Vault::new(dir.to_owned(), storage, Box::new(|| Ok(())))?.create();
     let deleted = slots.deleted.lock().map_err(|_| "poisoned")?.clone();
     Ok((created.map(|status| status.key_generation), deleted))
 }
@@ -430,7 +430,7 @@ fn interrupt_setup(dir: &Path) -> TestResult {
 
 /// Unlocks a new controller of `dir` and checks the protected seed against its binding.
 fn assert_vault_opens(dir: &Path) -> TestResult {
-    let core = vault(dir, "");
+    let core = vault(dir, "")?;
     core.unlock()?;
     core.verify_seed()?;
     Ok(())
@@ -506,7 +506,7 @@ fn a_slot_without_a_staged_database_is_a_loss_of_state() -> TestResult {
     }
     // Healthy A slots of a vault whose live database is gone stay for a separate recovery.
     let dir = Directory::new()?;
-    vault(&dir.0, "").create()?;
+    vault(&dir.0, "")?.create()?;
     fs::remove_file(dir.0.join("vault.sqlite3"))?;
     let (created, deleted) = create_with_lost(&dir.0, &[])?;
     assert_eq!(created, Err(ErrorCategory::StorageFailure));
