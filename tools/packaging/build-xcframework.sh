@@ -109,6 +109,23 @@ for slice in ios-arm64 ios-arm64-simulator; do
     done
 done
 
+# 5b. Each slice MUST export the C functions of the slot transfer
+#     (crates/pact-ffi/src/storage/transfer.rs). They are private Rust
+#     functions with `no_mangle`, so a change of the name or of the linkage
+#     must fail here, not at the first transfer. Mach-O adds a leading `_`.
+#     `--no-llvm-bc` reads the Mach-O symbol table: the nm of Xcode cannot
+#     read the LLVM bitcode that rustc also puts in each object.
+for slice in ios-arm64 ios-arm64-simulator; do
+    symbols="$(xcrun nm --no-llvm-bc -g --defined-only -j "$work/PactCoreRust.xcframework/$slice/libpact_ffi.a")"
+    for symbol in _pact_slot_read_v1 _pact_slot_write_v1; do
+        if ! grep -q -x -F "$symbol" <<<"$symbols"; then
+            echo "error: the slice $slice does not export $symbol" >&2
+            exit 1
+        fi
+    done
+done
+echo "Each slice exports the slot transfer functions."
+
 # 6. Replace the earlier build output of this script.
 mkdir -p "$(dirname "$output")"
 rm -rf "$output"

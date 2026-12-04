@@ -184,7 +184,7 @@ Find the symptom, then load the named skill before you change code. Load a skill
 
 | Subagent | Use it when a change touches | Checks |
 | --- | --- | --- |
-| `unsafe-auditor` | `unsafe`, raw pointers, `extern "C"`, `unsafe impl Send/Sync` | `unsafe` only in `pact-ffi`, `#![forbid(unsafe_code)]` elsewhere, true SAFETY comments; the Miri job of STATIC-ANALYSIS §3.6 (it does not cover `pact-ffi`) |
+| `unsafe-auditor` | `unsafe`, raw pointers, `extern "C"`, `unsafe impl Send/Sync` | `unsafe` only in `pact-ffi`, `#![forbid(unsafe_code)]` elsewhere, true SAFETY comments; the Miri job of STATIC-ANALYSIS §3.6 (in `pact-ffi`, it covers only the Rust tests of `storage::transfer`) |
 | `ffi-boundary-auditor` | `crates/pact-ffi`, UniFFI exports or callbacks, native provider adapters | Invariants 1, 3, 6, 8, 10, 11; ARCHITECTURE §15 |
 | `layer-auditor` | A crate, a module, a dependency edge, or logic that moves between Rust and Swift/Kotlin | Invariants 1, 8, 13; ARCHITECTURE §4; PLATFORM-STACK §3.7 and §4.2; STATIC-ANALYSIS §4.6. A crate edge that the specification does not decide is a question to the user |
 | `privacy-reviewer` | Storage, backup, logging, networking, permissions, entitlements, manifests, a dependency | Invariants 10, 12, 13; the Claims rules; ARCHITECTURE §13.4, §14.8, §16 |
@@ -227,6 +227,7 @@ Run the checks of each part that a change touches. `docs/STATIC-ANALYSIS.md` §7
 | Unused dependencies | `cargo shear` |
 | No test feature in the release build | `python3 tools/check_release_features.py` |
 | Miri (pinned nightly) | `cargo +nightly-2026-11-28 miri test --locked -p pact-types -p pact-codec -p pact-crypto -p pact-protocol -p pact-policy` |
+| Miri on the slot ABI of `pact-ffi` (pinned nightly) | `cargo +nightly-2026-11-28 miri test --locked -p pact-ffi --lib storage::transfer` |
 | Fuzz smoke run (pinned nightly) | `tools/fuzz.sh 30` |
 
 - `cargo fmt --all` formats the sources. `tools/packaging/generate-bindings.sh --write` regenerates the Kotlin and Swift bindings after a change of `crates/pact-ffi`. Commit the generated files with the Rust change.

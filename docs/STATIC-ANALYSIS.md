@@ -66,7 +66,7 @@ A tool can check a part of some invariants of [AGENTS.md](../AGENTS.md#invariant
 | `cargo-vet` | 0.10.3 | Records of the audit of each dependency version |
 | `cargo-shear` | 1.14.1 | Unused dependencies |
 | `cargo-geiger` | 0.14.0 | Report of `unsafe` in the dependencies; not a gate |
-| Miri | Pinned nightly toolchain | Undefined behavior in the Rust code without FFI |
+| Miri | Pinned nightly toolchain | Undefined behavior in the Rust code without FFI, and in the Rust tests of the slot ABI of `pact-ffi` (`storage::transfer`) |
 | `cargo-fuzz` | 0.13.2 | Fuzzing ([ARCHITECTURE.md §17.5](ARCHITECTURE.md#175-fuzzing-and-negative-tests)) |
 
 - The edition is Rust 2024. No later edition is stable.
@@ -298,7 +298,7 @@ The user selected SwiftLint 0.65.1. It adds rules that `swift format` and the co
 
 - A test plan configuration runs the unit tests with Address Sanitizer. A second configuration runs them with Thread Sanitizer.
 - `apps/ios/Pact.xctestplan` is the test plan of the scheme `Pact`. It has three configurations: `Default`, `Address Sanitizer`, and `Thread Sanitizer`. `apps/ios/test.sh` runs `Default`. `apps/ios/sanitize.sh address|thread` runs one sanitizer configuration for the application target. A Swift package has no test plan, so the script runs the tests of each package with `-enableAddressSanitizer YES` or `-enableThreadSanitizer YES`. On 1 December 2026, both sanitizer runs passed on the simulator.
-- The Rust static library is not instrumented. The sanitizers check the Swift code and the calls into the generated bindings. Miri checks the Rust code without FFI ([§3.6](#36-dynamic-analysis-in-ci)).
+- The Rust static library is not instrumented. The sanitizers check the Swift code and the calls into the generated bindings. Miri checks the Rust code without FFI and the Rust tests of the slot ABI ([§3.6](#36-dynamic-analysis-in-ci)).
 - The Clang static analyzer (`xcodebuild analyze`) is not used. It checks C and Objective-C code, and Pact has no such code in the application.
 
 ### 5.6. Enhanced Security

@@ -1492,6 +1492,9 @@ Each slot holds exactly 32 bytes. UniFFI MUST NOT serialize a slot secret or a p
 - Open calls `pact_slot_write_v1` once to supply the authenticated secret. A missing item returns false without a transfer.
 - Each C call receives the number, a pointer and a byte count. Check the number, direction, non-null pointer and exact length before copying. Reject a repeated transfer or a result inconsistent with the copy. The caller MUST provide a live, separate 32-byte allocation with exclusive write access for read, or stable read access for write. Rust never retains the native pointer. Status 0 means success, 1 means storage failure and 2 means internal failure.
 - Rust uses `SecretBytes` for transfer storage. Revoke the number and drop unclaimed bytes when the callback returns, fails or unwinds. The vault checks the session again before accepting the result. Native adapters clear the temporary buffers they control on every exit. A platform may allocate or copy a value internally before the adapter can check its length. The limits of [§15.7](#157-memory) apply.
+- A Swift adapter MUST NOT keep the `Data` of `protect` after the call, and `open` MUST return a new `Data` that nothing else references. `Data` is copy-on-write: with a second reference, `resetBytes` clears a new copy and the shared bytes stay.
+- Pact does not clear these copies: the `NSData` and `CFData` copies of the Keychain (the value of `SecItemAdd` and the result of `SecItemCopyMatching`), the intermediate buffers of the Android Keystore cipher, and the wrapped bytes of the secret file and their read buffers.
+- The Kotlin adapter finds the two C functions by name when it runs. A missing library or symbol is `InternalFailure`. The build of each Android library and of each iOS slice fails if the library does not export `pact_slot_read_v1` and `pact_slot_write_v1`.
 
 ### 15.4. Asynchrony and cancellation
 

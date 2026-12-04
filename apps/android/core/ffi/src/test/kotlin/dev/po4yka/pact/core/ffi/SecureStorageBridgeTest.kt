@@ -191,6 +191,46 @@ class SecureStorageBridgeTest {
     }
 
     @Test
+    fun aMissingNativeSymbolIsATypedInternalFailure() {
+        val opened = ByteArray(SecureStorage.ITEM_BYTES) { 7 }
+        val storage =
+            object : SecureStorage by MemoryStorage() {
+                override fun open(item: SecretItem, policy: AccessPolicy): ByteArray = opened
+            }
+        val unlinked =
+            object : SlotTransfer {
+                override fun read(id: ULong, destination: ByteArray) {
+                    throw UnsatisfiedLinkError("pact_slot_read_v1")
+                }
+
+                override fun write(id: ULong, source: ByteArray) {
+                    throw UnsatisfiedLinkError("pact_slot_write_v1")
+                }
+            }
+        val bridge = SecureStorageBridge(storage, unlinked)
+
+        val read =
+            assertThrows(PactException.InternalFailure::class.java) {
+                bridge.protectItem(
+                    GeneratedSecretItem.VAULT_DEK_A,
+                    GeneratedAccessPolicy.USER_PRESENCE,
+                    1uL,
+                )
+            }
+        val write =
+            assertThrows(PactException.InternalFailure::class.java) {
+                bridge.openItem(
+                    GeneratedSecretItem.VAULT_DEK_A,
+                    GeneratedAccessPolicy.USER_PRESENCE,
+                    2uL,
+                )
+            }
+        assertNull(read.cause)
+        assertNull(write.cause)
+        assertArrayEquals(ByteArray(SecureStorage.ITEM_BYTES), opened)
+    }
+
+    @Test
     fun invalidOpenLengthsAreClearedBeforeNativeAllocation() {
         for (size in listOf(0, 31, 33, 1025)) {
             val bytes = ByteArray(size) { 7 }

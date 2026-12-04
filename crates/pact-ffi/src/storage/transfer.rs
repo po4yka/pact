@@ -107,9 +107,14 @@ fn status(result: Result<(), PactError>) -> i32 {
 /// Copies one outgoing slot to the adapter.
 ///
 /// # Safety
+///
+/// If `dest` is not null and `size` is the expected length of the transfer,
+/// `dest` MUST point to `size` writable bytes that do not overlap the slot
+/// buffer of the transfer and that no other code reads or writes until this
+/// call returns. Rust checks `id`, the direction of the transfer, the null
+/// pointer and `size`. It cannot check that the range is valid.
+///
 /// This crate alone defines this versioned C symbol.
-/// For a valid transfer and length, a non-null destination must point to
-/// 32 exclusively writable bytes outside Rust storage until this call returns.
 #[expect(unsafe_code, reason = "Bounded native destination in the storage ABI.")]
 #[unsafe(no_mangle)]
 unsafe extern "C" fn pact_slot_read_v1(id: u64, dest: *mut u8, size: u32) -> i32 {
@@ -121,8 +126,17 @@ unsafe extern "C" fn pact_slot_read_v1(id: u64, dest: *mut u8, size: u32) -> i32
             if dest.is_null() || usize::try_from(size) != Ok(ITEM_BYTES) {
                 return Err(PactError::StorageFailure);
             }
-            // SAFETY: Sending holds exactly ITEM_BYTES initialized bytes. The
-            // caller guarantees a disjoint writable range. Both alignments are 1.
+            // SAFETY: the conditions of `copy_nonoverlapping`:
+            // - Source: `protect` made `bytes` with exactly the expected
+            //   length of initialized bytes, and this closure owns it.
+            // - Destination: `dest` is not null and `size` is the expected
+            //   length, as checked above. That it points to `size` writable
+            //   bytes is the C contract in `# Safety`.
+            // - No overlap: `bytes` is the slot buffer of this transfer, which
+            //   the C contract in `# Safety` excludes.
+            // - Alignment: `u8` needs alignment 1, which each pointer has.
+            // On success the closure stores `Sent`, so a second call with
+            // this `id` fails at the `Sending` match and does not copy again.
             unsafe {
                 std::ptr::copy_nonoverlapping(bytes.expose_secret().as_ptr(), dest, ITEM_BYTES);
             }
@@ -134,9 +148,13 @@ unsafe extern "C" fn pact_slot_read_v1(id: u64, dest: *mut u8, size: u32) -> i32
 /// Takes one incoming slot from the adapter.
 ///
 /// # Safety
+///
+/// If `source` is not null and `size` is the expected length of the
+/// transfer, `source` MUST point to `size` initialized, readable bytes that
+/// no other code writes until this call returns. Rust checks `id`, the direction of the transfer, the null pointer
+/// and `size`. It cannot check that the range is valid.
+///
 /// This crate alone defines this versioned C symbol.
-/// For a valid transfer and length, a non-null source must point to
-/// 32 initialized, readable bytes that stay unchanged until this call returns.
 #[expect(unsafe_code, reason = "Bounded native source in the storage ABI.")]
 #[unsafe(no_mangle)]
 unsafe extern "C" fn pact_slot_write_v1(id: u64, source: *const u8, size: u32) -> i32 {
@@ -149,9 +167,17 @@ unsafe extern "C" fn pact_slot_write_v1(id: u64, source: *const u8, size: u32) -
                 return Err(PactError::StorageFailure);
             }
             let mut bytes = SecretBytes::zeroed(ITEM_BYTES)?;
-            // SAFETY: The caller guarantees the checked readable byte range.
-            // The new allocation is disjoint, writable and exactly ITEM_BYTES long.
-            // Both byte pointers require alignment 1.
+            // SAFETY: the conditions of `copy_nonoverlapping`:
+            // - Source: `source` is not null and `size` is the expected
+            //   length, as checked above. That it points to `size`
+            //   initialized bytes is the C contract in `# Safety`.
+            // - Destination: `bytes` is a new Rust allocation of exactly
+            //   `size` writable bytes.
+            // - No overlap: `bytes` is new, so the native range does not
+            //   contain it.
+            // - Alignment: `u8` needs alignment 1, which each pointer has.
+            // On success the closure stores `Received`, so a second call with
+            // this `id` fails at the `Waiting` check and does not copy again.
             unsafe {
                 std::ptr::copy_nonoverlapping(
                     source,
