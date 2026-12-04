@@ -63,12 +63,16 @@ internal class WrappedSecret(
     }
 }
 
+private const val USER_PRESENCE_CODE: Byte = 1
+private const val CURRENT_BIOMETRY_CODE: Byte = 2
+private const val UNLOCKED_DEVICE_CODE: Byte = 3
+
 /** The fixed code of a policy in [WrappedSecret]. */
 internal fun AccessPolicy.code(): Byte =
     when (this) {
-        AccessPolicy.USER_PRESENCE -> 1
-        AccessPolicy.CURRENT_BIOMETRY -> 2
-        AccessPolicy.UNLOCKED_DEVICE -> 3
+        AccessPolicy.USER_PRESENCE -> USER_PRESENCE_CODE
+        AccessPolicy.CURRENT_BIOMETRY -> CURRENT_BIOMETRY_CODE
+        AccessPolicy.UNLOCKED_DEVICE -> UNLOCKED_DEVICE_CODE
     }
 
 /** The fixed name of the file and the Keystore alias of an item. */
