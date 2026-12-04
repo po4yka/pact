@@ -6,6 +6,7 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
+import kotlin.math.abs
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -90,6 +91,26 @@ class PactColorSchemeTest {
         for ((name, scheme) in schemes) {
             for ((label, color) in scheme.neutralRoles() + scheme.errorRoles()) {
                 assertFalse("$name: $label is a status color", color in statusColors)
+            }
+        }
+    }
+
+    /**
+     * docs/DESIGN.md §2.1: the neutral status container is gray like the scheme, so it needs a
+     * visible lightness distance from each role, or a status view disappears on a surface.
+     */
+    @Test
+    fun theNeutralStatusContainerIsVisiblyDifferentFromEachRole() {
+        for ((name, scheme) in schemes) {
+            for (status in listOf(LightStatusColors, DarkStatusColors)) {
+                val container = lightness(status.neutral.container)
+                for ((label, color) in scheme.neutralRoles()) {
+                    val distance = abs(container - lightness(color))
+                    assertTrue(
+                        "$name: $label has the lightness distance $distance",
+                        distance >= MINIMUM_LIGHTNESS_DISTANCE,
+                    )
+                }
             }
         }
     }
