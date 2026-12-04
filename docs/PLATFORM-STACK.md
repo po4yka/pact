@@ -271,6 +271,7 @@ The application target enables Enhanced Security (`ENABLE_ENHANCED_SECURITY = YE
 - `SWIFT_APPROACHABLE_CONCURRENCY` is on for each target.
 - `SWIFT_DEFAULT_ACTOR_ISOLATION` is `MainActor` for the application target, the feature packages, and `PactDesign`. It is `nonisolated` for `PactCoreFFI` and `PactPlatform`, which call Rust and the system frameworks from other executors.
 - The hand-written wrapper in `PactCoreFFI` exposes `Sendable` value types and `async` functions. It hides the generated types that issue 2448 affects. It maps each UniFFI error to a typed Swift error ([ARCHITECTURE.md §15.6](ARCHITECTURE.md#156-errors-and-panic-boundaries)).
+- `PactCoreFFI` runs blocking UniFFI calls on dedicated dispatch queues. A checked continuation suspends the Swift caller. Session invalidation runs synchronously outside these queues ([ARCHITECTURE.md §15.4](ARCHITECTURE.md#154-asynchrony-and-cancellation)).
 - State uses the Observation framework: `@Observable` models and the `@State` macro. A stream from Rust becomes an `AsyncStream`. `Observations` observes model changes outside a view.
 - New code does not use Combine.
 

@@ -1478,7 +1478,7 @@ For a signature, the provider also receives the exact immutable `ToBeSigned` byt
 - `open(item, policy)` returns the secret, or "missing" when no item exists, so a loss of state is visible to Rust ([§10.2](#102-vault-design)). A stored policy that is not the requested policy is a rejection. The adapter checks it before any prompt.
 - `delete(item)` removes the item and, on Android, its key.
 
-A call can wait on the system prompt. On Android, a prompt that gets no answer in 120 seconds is a cancellation, and the adapter serializes the calls for one item. On iOS, the Keychain call waits for the answer of the user. UniFFI has no cancellation of such a call ([§15.3](#153-uniffi)).
+A call can wait on the system prompt. On Android, a prompt that gets no answer in 120 seconds is a cancellation, and the adapter serializes the calls for one item. On iOS, the adapter interrupts the Keychain prompt by invalidating its authentication context. UniFFI cannot stop a synchronous call. The wrapper and Rust enforce cancellation ([§15.4](#154-asynchrony-and-cancellation)).
 
 The policy of the vault DEK is user presence at each use ([§13.3](#133-keychain-and-biometrics), [§14.3](#143-authorization-of-each-operation)). Rust rejects each other policy as an unsupported capability before it calls the adapter, and the adapters reject them too. Rust rejects software-only protection and applies the limit of [CRYPTOGRAPHY.md §5.3](CRYPTOGRAPHY.md#53-limits-of-the-first-version) to an opened secret. `CheckedStorage` and `probe` in `pact-crypto` apply these checks. The vault receives and keeps only `CheckedStorage`, so the vault code has no reference to the adapter that skips the checks. The exported call `probe_secure_storage` checks the adapter with a fixed public value. No exported call gives a secret to the UI. The storage callback uses the bounded transfer in [§15.3](#153-uniffi).
 
@@ -1522,6 +1522,10 @@ OperationToken {
 After each asynchronous return, Rust checks the token again. The final commit does the same check atomically with the state change.
 
 A Rust mutex is not held during the wait for Face ID, BiometricPrompt, or the UI. SwiftUI works through the MainActor. Compose works through the correct main dispatcher. An FFI generator does not prove correct actor isolation and `Sendable` by itself.
+
+On iOS, the Swift caller MUST suspend while a dedicated serial dispatch queue runs each vault action or storage probe. The complete synchronous callback stays on the same worker. Core information uses a separate queue. A cancelled task MUST NOT start queued work or accept a late result.
+
+Each probe has a separate storage session. Task cancellation interrupts its active authorization. Manual lock, background entry and loss of protected data cancel outstanding probes and lock the vault. Neither cancellation nor vault lock waits for the authorization queue. After cancellation, the Keychain adapter still permits deletion of the public probe item so that Rust can finish cleanup. It refuses further reads.
 
 A cancel means that further acceptance and release of the result are prohibited. It does not erase a signature that is already calculated and does not return used one-time material.
 

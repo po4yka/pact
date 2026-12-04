@@ -9,6 +9,8 @@
     /// fixed description, so a UI test does not depend on the version of the
     /// Rust core.
     struct UITestFakeCore: PactCore {
+        func cancelStorageProbes() {}
+
         /// The process argument that selects this core. `PactUITests` uses the
         /// same text.
         static let launchArgument = "-PactUITestFakeCore"

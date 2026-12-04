@@ -15,11 +15,16 @@ public final class VaultModel {
     /// Indicates that the core verified the recipient seed in this session.
     public private(set) var verifiedSeed = false
 
+    private let cancelProbes: () -> Void
     private let makeVault: () throws(PactCoreError) -> any PactVault
     private var vault: (any PactVault)?
 
     /// The factory supplies a fresh Rust controller after each lock.
-    public init(makeVault: @escaping () throws(PactCoreError) -> any PactVault) {
+    public init(
+        cancelProbes: @escaping () -> Void,
+        makeVault: @escaping () throws(PactCoreError) -> any PactVault
+    ) {
+        self.cancelProbes = cancelProbes
         self.makeVault = makeVault
     }
 
@@ -63,6 +68,7 @@ public final class VaultModel {
 
     /// Drops all private view data and permanently invalidates the old handle.
     public func lock() {
+        cancelProbes()
         let previous = vault
         vault = nil
         status = nil

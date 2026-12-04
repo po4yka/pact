@@ -3,7 +3,6 @@
 internal import Foundation
 internal import PactCoreBindings
 internal import PactCoreRustFFI
-internal import Synchronization
 
 /// The ``PactCore`` that calls the Rust core through the generated UniFFI
 /// bindings.
@@ -12,31 +11,39 @@ internal import Synchronization
 /// generated module. Each `switch`
 /// over a generated type is exhaustive and has no `default` case, so a changed
 /// binding is a compile error.
-public struct RustPactCore: PactCore {
+public final class RustPactCore: PactCore {
+    private let probes = Authorizations<ProtectionLevel>()
+
     /// Creates the core. The Rust library is part of the application.
     public init() {}
 
-    /// The call into Rust blocks its thread, so it runs on the global
-    /// concurrent executor and not on the actor of the caller.
-    @concurrent
+    /// Reads core information independently of authorization prompts.
     public func coreInfo() async throws(PactCoreError) -> CoreInfo {
-        try callCore { CoreInfo(try PactCoreBindings.coreInfo()) }
+        try await BlockingCall<CoreInfo>().run(on: CoreQueues.information) {
+            () throws(PactCoreError) in
+            try callCore { CoreInfo(try PactCoreBindings.coreInfo()) }
+        }
     }
 
-    /// The probe blocks its thread, also during a system prompt, so it runs
-    /// on the global concurrent executor and not on the actor of the caller.
-    @concurrent
+    /// Interrupts pending probes and rejects their results.
+    public func cancelStorageProbes() {
+        probes.cancelAll(closing: false)
+    }
+
+    /// Runs a cancellable probe on the authorization queue.
     public func probeSecureStorage(
         _ storage: any SecureStorage,
         policy: AccessPolicy
     ) async throws(PactCoreError) -> ProtectionLevel {
-        try callCore {
-            ProtectionLevel(
-                try PactCoreBindings.probeSecureStorage(
-                    provider: SecureStorageBridge(storage),
-                    policy: PactCoreBindings.AccessPolicy(policy)
+        try await probes.run(interrupt: storage.cancelAuthorization) { () throws(PactCoreError) in
+            try callCore {
+                ProtectionLevel(
+                    try PactCoreBindings.probeSecureStorage(
+                        provider: SecureStorageBridge(storage),
+                        policy: PactCoreBindings.AccessPolicy(policy)
+                    )
                 )
-            )
+            }
         }
     }
 }
@@ -289,6 +296,7 @@ extension ProfileStatus {
 
 /// The hand-written boundary around an opaque Rust vault controller.
 public final class RustPactVault: PactVault {
+    private let actions = Authorizations<VaultStatus>()
     private let controller: PactCoreBindings.VaultController
     private let cancelAuthorization: @Sendable () -> Void
 
@@ -296,10 +304,9 @@ public final class RustPactVault: PactVault {
     public init(
         directory: String,
         storage: any SecureStorage,
-        protectFiles: @escaping @Sendable () throws(PactCoreError) -> Void,
-        cancelAuthorization: @escaping @Sendable () -> Void
+        protectFiles: @escaping @Sendable () throws(PactCoreError) -> Void
     ) throws(PactCoreError) {
-        self.cancelAuthorization = cancelAuthorization
+        cancelAuthorization = storage.cancelAuthorization
         controller = try callCore {
             try PactCoreBindings.VaultController(
                 directory: directory,
@@ -310,25 +317,10 @@ public final class RustPactVault: PactVault {
     }
 
     /// Runs one action outside the main actor.
-    @concurrent
     public func perform(_ action: VaultAction) async throws(PactCoreError) -> VaultStatus {
-        let cancellationFailure = Mutex<PactCoreError?>(nil)
-        let response = await withTaskCancellationHandler {
-            Result { () throws(PactCoreError) -> VaultStatus in
-                if Task.isCancelled { throw .cancelled }
-                return try run(action)
-            }
-        } onCancel: {
-            do throws(PactCoreError) {
-                try self.lock()
-            } catch let failure {
-                cancellationFailure.withLock { $0 = failure }
-            }
+        try await actions.run(retire: lock) {
+            () throws(PactCoreError) in try self.run(action)
         }
-        if Task.isCancelled {
-            throw cancellationFailure.withLock { $0 } ?? .cancelled
-        }
-        return try response.get()
     }
 
     private func run(_ action: VaultAction) throws(PactCoreError) -> VaultStatus {
@@ -347,6 +339,7 @@ public final class RustPactVault: PactVault {
 
     /// Stops this session. Rust does not wait for an outstanding platform prompt.
     public func lock() throws(PactCoreError) {
+        actions.cancelAll(closing: true)
         defer { cancelAuthorization() }
         try callCore { try controller.lockVault() }
     }

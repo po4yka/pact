@@ -9,6 +9,8 @@ import Testing
 
 /// A memory-only platform key provider for the database integration test.
 private final class TestSlots: SecureStorage {
+    func cancelAuthorization() {}
+
     private let items = Mutex<[SecretItem: Data]>([:])
 
     /// The policy that the Rust core requires for each item.
@@ -118,8 +120,7 @@ private final class TestSlots: SecureStorage {
             protectFiles: { () throws(PactCoreError) in
                 called.withLock { $0 = true }
                 throw .storageFailure
-            },
-            cancelAuthorization: {}
+            }
         )
         await #expect(throws: PactCoreError.storageFailure) {
             try await vault.perform(.create)
@@ -159,8 +160,7 @@ private final class TestSlots: SecureStorage {
             try RustPactVault(
                 directory: directory.path,
                 storage: slots,
-                protectFiles: check,
-                cancelAuthorization: {}
+                protectFiles: check
             )
         }
         let vault = try controller()

@@ -20,7 +20,8 @@ struct AppComposition {
 
     init(core: any PactCore) {
         self.core = core
-        vault = VaultModel { () throws(PactCoreError) -> any PactVault in
+        vault = VaultModel(cancelProbes: core.cancelStorageProbes) {
+            () throws(PactCoreError) -> any PactVault in
             guard UIApplication.shared.applicationState == .active,
                 UIApplication.shared.isProtectedDataAvailable
             else { throw .locked }
@@ -31,8 +32,7 @@ struct AppComposition {
             return try RustPactVault(
                 directory: directory.location.path,
                 storage: storage,
-                protectFiles: directory.protectFiles,
-                cancelAuthorization: storage.cancelAuthorization
+                protectFiles: directory.protectFiles
             )
         }
     }

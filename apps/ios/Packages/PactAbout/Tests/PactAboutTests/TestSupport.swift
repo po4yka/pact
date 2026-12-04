@@ -4,6 +4,8 @@ import PactCoreFFI
 
 /// A ``PactCore`` for tests. It returns one fixed result.
 struct FakePactCore: PactCore {
+    func cancelStorageProbes() {}
+
     let result: Result<CoreInfo, PactCoreError>
 
     func probeSecureStorage(
