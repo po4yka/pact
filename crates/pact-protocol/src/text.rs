@@ -6,11 +6,19 @@ use core::fmt;
 
 use pact_types::ErrorCategory;
 
+mod invisible;
+
 /// The text of a critical field, for example a name or a payment purpose.
 ///
-/// The text has a character that is not white space, has at most [`CriticalText::MAX_LEN`] bytes, and has
-/// no control character and no bidi formatting character
-/// (`docs/CRYPTOGRAPHY.md` §5.2, §5.3). The type keeps the exact text: it
+/// The text has a visible character, has at most [`CriticalText::MAX_LEN`]
+/// bytes, and has no control character, no line or paragraph separator, and
+/// no invisible character (`docs/CRYPTOGRAPHY.md` §5.2, §5.3). The invisible
+/// characters are the format characters, which include the bidi formatting
+/// characters, and the default ignorable characters, such as U+200B ZERO
+/// WIDTH SPACE, U+FEFF, U+3164 HANGUL FILLER, the variation selectors, and the
+/// tag characters. Two texts that look the same can differ only in such
+/// characters. U+200C ZERO WIDTH NON-JOINER and U+200D ZERO WIDTH JOINER are
+/// permitted, because the correct spelling of some scripts needs them. The type keeps the exact text: it
 /// does not normalize or correct it, because the receiving side MUST NOT show
 /// a different text than the signed one. The normalization rule of the
 /// sending side is not selected yet.
@@ -30,10 +38,11 @@ impl CriticalText {
     /// # Errors
     ///
     /// Returns [`ErrorCategory::MalformedInput`] for an empty text, a text of
-    /// white space only, a text over the limit, or a text with a prohibited character.
+    /// white space and joiners only, a text over the limit, or a text with a
+    /// prohibited character.
     pub fn new(text: String) -> Result<Self, ErrorCategory> {
         if text.len() > Self::MAX_LEN
-            || text.chars().all(char::is_whitespace)
+            || text.chars().all(|c| c.is_whitespace() || is_joiner(c))
             || text.chars().any(is_prohibited)
         {
             return Err(ErrorCategory::MalformedInput);
@@ -55,20 +64,28 @@ impl fmt::Debug for CriticalText {
 }
 
 /// Returns true for a control character (Unicode category Cc), a line or
-/// paragraph separator, and each bidi formatting character: the marks, the
-/// embeddings, the overrides, and the isolates.
-const fn is_prohibited(c: char) -> bool {
+/// paragraph separator, and each character of the table of invisible
+/// characters.
+fn is_prohibited(c: char) -> bool {
     c.is_control()
-        || matches!(
-            c,
-            '\u{061C}'
-                | '\u{200E}'
-                | '\u{200F}'
-                | '\u{2028}'
-                | '\u{2029}'
-                | '\u{202A}'..='\u{202E}'
-                | '\u{2066}'..='\u{2069}'
-        )
+        || matches!(c, '\u{2028}' | '\u{2029}')
+        || invisible::RANGES
+            .binary_search_by(|&(first, last)| {
+                if last < c {
+                    core::cmp::Ordering::Less
+                } else if first > c {
+                    core::cmp::Ordering::Greater
+                } else {
+                    core::cmp::Ordering::Equal
+                }
+            })
+            .is_ok()
+}
+
+/// Returns true for U+200C ZERO WIDTH NON-JOINER and U+200D ZERO WIDTH
+/// JOINER: permitted, but not visible.
+const fn is_joiner(c: char) -> bool {
+    matches!(c, '\u{200C}' | '\u{200D}')
 }
 
 #[cfg(test)]
