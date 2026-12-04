@@ -3,12 +3,14 @@
 //! These tests use real SQLite and the shipping AEAD. A file-backed test
 //! provider stands in for hardware, so a child process can exit between stores.
 
+use std::cell::RefCell;
 use std::error::Error;
 use std::fs::{self, OpenOptions};
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::Command;
-use std::sync::{Arc, Mutex};
+use std::rc::{Rc, Weak};
+use std::sync::{Arc, Mutex, PoisonError, RwLock, RwLockReadGuard};
 
 use super::Vault;
 use pact_crypto::provider::{EntropyProvider, PlatformSecureStorage, ProviderResult};
@@ -20,15 +22,43 @@ use rusqlite::Connection;
 
 type TestResult = Result<(), Box<dyn Error>>;
 
-struct Directory(PathBuf);
+mod anchor;
+
+/// A spawned child briefly shares every open file of this process, the lock file of another
+/// test's lease included. Thus a test that spawns children runs while no other test has a
+/// directory, else that test can find its own vault busy.
+static SPAWN: RwLock<()> = RwLock::new(());
+
+thread_local! {
+    /// The read guard that the directories of this thread share. A second read lock on one
+    /// thread can deadlock behind a waiting writer.
+    static SHARED: RefCell<Weak<RwLockReadGuard<'static, ()>>> = const { RefCell::new(Weak::new()) };
+}
+
+struct Directory(PathBuf, Option<Rc<RwLockReadGuard<'static, ()>>>);
 impl Directory {
     fn new() -> Result<Self, Box<dyn Error>> {
+        let shared = SHARED.with(|held| {
+            let existing = held.borrow().upgrade();
+            existing.unwrap_or_else(|| {
+                let guard = Rc::new(SPAWN.read().unwrap_or_else(PoisonError::into_inner));
+                *held.borrow_mut() = Rc::downgrade(&guard);
+                guard
+            })
+        });
+        let mut directory = Self::unshared()?;
+        directory.1 = Some(shared);
+        Ok(directory)
+    }
+
+    /// Only for a test that holds `SPAWN` exclusively.
+    fn unshared() -> Result<Self, Box<dyn Error>> {
         let mut id = [0; 8];
         SystemEntropy.fill(&mut id)?;
         let path =
             std::env::temp_dir().join(format!("pact-vault-recovery-{:x}", u64::from_be_bytes(id)));
         fs::create_dir(&path)?;
-        Ok(Self(path))
+        Ok(Self(path, None))
     }
 }
 impl Drop for Directory {
@@ -50,6 +80,8 @@ impl TestSlots {
             SecretItem::RecipientSeedA => "test-seed-a",
             SecretItem::RecipientSeedB => "test-seed-b",
             SecretItem::StorageProbe => "test-probe",
+            SecretItem::VaultAnchorA => "test-anchor-a",
+            SecretItem::VaultAnchorB => "test-anchor-b",
         })
     }
 }
@@ -65,7 +97,10 @@ impl PlatformSecureStorage for TestSlots {
         policy: AccessPolicy,
         secret: &SecretBytes,
     ) -> ProviderResult<ProtectionLevel> {
-        assert_eq!(policy, AccessPolicy::UserPresence);
+        assert!(item.accepts(policy) && item != SecretItem::StorageProbe);
+        if self.fault == "before-anchor" && matches!(item, SecretItem::VaultAnchorA) {
+            stop_child(75);
+        }
         let mut f = OpenOptions::new()
             .write(true)
             .create_new(true)
@@ -83,7 +118,7 @@ impl PlatformSecureStorage for TestSlots {
         Ok(ProtectionLevel::TrustedEnvironment)
     }
     fn open(&self, item: SecretItem, policy: AccessPolicy) -> ProviderResult<Option<SecretBytes>> {
-        assert_eq!(policy, AccessPolicy::UserPresence);
+        assert!(item.accepts(policy) && item != SecretItem::StorageProbe);
         assert_ne!(self.fault, "must-not-open");
         if let Some(callback) = &self.on_open {
             callback(item);
@@ -97,6 +132,9 @@ impl PlatformSecureStorage for TestSlots {
     fn delete(&self, item: SecretItem) -> ProviderResult<()> {
         if self.fault == "after-commit" && item == SecretItem::VaultDekA {
             stop_child(72);
+        }
+        if self.fault == "after-anchor" && item == SecretItem::VaultAnchorB {
+            stop_child(76);
         }
         match fs::remove_file(self.path(item)) {
             Ok(()) => Ok(()),
@@ -237,43 +275,6 @@ fn replaced_seed_does_not_match_its_vault_binding() -> TestResult {
         reopened.verify_seed(),
         Err(ErrorCategory::InvalidEvidence)
     ));
-    Ok(())
-}
-
-#[test]
-fn interrupted_setup_and_both_sides_of_commit_recover() -> TestResult {
-    for (fault, code, generation) in [
-        ("setup", 73, 1),
-        ("before-commit", 71, 1),
-        ("mid-transaction", 74, 1),
-        ("after-commit", 72, 2),
-    ] {
-        let dir = Directory::new()?;
-        if fault != "setup" {
-            let core = vault(&dir.0, "")?;
-            core.create()?;
-            core.set_label("survives process death")?;
-        }
-        let status = Command::new(std::env::current_exe()?)
-            .args(["--exact", "controller::tests::child_process"])
-            .env("PACT_TEST_VAULT_DIR", &dir.0)
-            .env("PACT_TEST_VAULT_FAULT", fault)
-            .status()?;
-        assert_eq!(status.code(), Some(code));
-        let restarted = vault(&dir.0, "")?;
-        let status = if fault == "setup" {
-            restarted.create()?
-        } else {
-            restarted.unlock()?
-        };
-        assert_eq!(status.key_generation, generation);
-        if fault != "setup" {
-            assert_eq!(status.label, "survives process death");
-        }
-        restarted.verify_seed()?;
-        assert_eq!(dir.0.join("test-key-b").try_exists()?, generation == 2);
-        assert_eq!(dir.0.join("test-key-a").try_exists()?, generation == 1);
-    }
     Ok(())
 }
 
@@ -446,7 +447,10 @@ impl PlatformSecureStorage for InterruptedSlots {
             .lock()
             .map_err(failure)?
             .retain(|&lost| lost != item);
-        self.deleted.lock().map_err(failure)?.push(item);
+        // Each anchor write and check deletes anchor slots. The tests count the protected slots.
+        if !matches!(item, SecretItem::VaultAnchorA | SecretItem::VaultAnchorB) {
+            self.deleted.lock().map_err(failure)?.push(item);
+        }
         self.slots.delete(item)
     }
 }
@@ -502,8 +506,9 @@ fn assert_vault_opens(dir: &Path) -> TestResult {
 #[test]
 fn setup_clears_an_interrupted_slot_write_of_its_staged_database() -> TestResult {
     use SecretItem::{RecipientSeedA, VaultDekA};
+    let _exclusive = SPAWN.write().unwrap_or_else(PoisonError::into_inner);
     // The process stopped during the store of the seed: setup keeps DEK A and resumes.
-    let dir = Directory::new()?;
+    let dir = Directory::unshared()?;
     interrupt_setup(&dir.0)?;
     let dek = fs::read(dir.0.join("test-key-a"))?;
     let (created, deleted) = create_with_lost(&dir.0, &[RecipientSeedA])?;
@@ -520,7 +525,7 @@ fn setup_clears_an_interrupted_slot_write_of_its_staged_database() -> TestResult
         (&[], true, &[RecipientSeedA]),
     ];
     for (lost, seed, expected) in cases {
-        let dir = Directory::new()?;
+        let dir = Directory::unshared()?;
         interrupt_setup(&dir.0)?;
         fs::remove_file(dir.0.join("test-key-a"))?;
         if seed {
@@ -536,7 +541,8 @@ fn setup_clears_an_interrupted_slot_write_of_its_staged_database() -> TestResult
 
 #[test]
 fn setup_resumes_a_staged_database_without_a_deletion() -> TestResult {
-    let dir = Directory::new()?;
+    let _exclusive = SPAWN.write().unwrap_or_else(PoisonError::into_inner);
+    let dir = Directory::unshared()?;
     interrupt_setup(&dir.0)?;
     let dek = fs::read(dir.0.join("test-key-a"))?;
     let (created, deleted) = create_with_lost(&dir.0, &[])?;
@@ -548,7 +554,8 @@ fn setup_resumes_a_staged_database_without_a_deletion() -> TestResult {
 
 #[test]
 fn a_b_slot_during_setup_refuses_before_a_deletion() -> TestResult {
-    let dir = Directory::new()?;
+    let _exclusive = SPAWN.write().unwrap_or_else(PoisonError::into_inner);
+    let dir = Directory::unshared()?;
     interrupt_setup(&dir.0)?;
     fs::write(dir.0.join("test-key-b"), [17; 32])?;
     let (created, deleted) = create_with_lost(&dir.0, &[SecretItem::RecipientSeedA])?;

@@ -6,7 +6,6 @@ import dev.po4yka.pact.core.ffi.AccessPolicy
 import dev.po4yka.pact.core.ffi.PactCoreException
 import dev.po4yka.pact.core.ffi.PactErrorCategory
 import dev.po4yka.pact.core.ffi.SecretItem
-import dev.po4yka.pact.core.ffi.SecureStorage
 
 /**
  * One secret, encrypted by its Keystore key, as the file of the item stores it.
@@ -31,16 +30,16 @@ internal class WrappedSecret(
         private const val HEADER_LENGTH = 3
         private const val TAG_LENGTH = GCM_TAG_BITS / 8
 
-        /** Exact size of a wrapped slot, including the header, IV and tag. */
-        const val ENCODED_LENGTH: Int =
-            HEADER_LENGTH + GCM_IV_LENGTH + TAG_LENGTH + SecureStorage.ITEM_BYTES
+        /** The exact size of the wrapped [item], including the header, IV and tag. */
+        fun encodedLength(item: SecretItem): Int =
+            HEADER_LENGTH + GCM_IV_LENGTH + TAG_LENGTH + item.byteCount
 
         /**
-         * Decodes [bytes], or throws [PactErrorCategory.STORAGE_FAILURE] for each encoding that is
-         * not exactly the one that [encode] writes.
+         * Decodes [bytes] of [item], or throws [PactErrorCategory.STORAGE_FAILURE] for each
+         * encoding that is not exactly the one that [encode] writes for that item.
          */
-        fun decode(bytes: ByteArray): WrappedSecret {
-            if (bytes.size != ENCODED_LENGTH) throw storageFailure()
+        fun decode(bytes: ByteArray, item: SecretItem): WrappedSecret {
+            if (bytes.size != encodedLength(item)) throw storageFailure()
             val policy =
                 policyOf(bytes[1])?.takeIf {
                     bytes[0] == FORMAT_VERSION && bytes[2].toInt() == GCM_IV_LENGTH
@@ -64,11 +63,16 @@ internal class WrappedSecret(
     }
 }
 
+private const val USER_PRESENCE_CODE: Byte = 1
+private const val CURRENT_BIOMETRY_CODE: Byte = 2
+private const val UNLOCKED_DEVICE_CODE: Byte = 3
+
 /** The fixed code of a policy in [WrappedSecret]. */
 internal fun AccessPolicy.code(): Byte =
     when (this) {
-        AccessPolicy.USER_PRESENCE -> 1
-        AccessPolicy.CURRENT_BIOMETRY -> 2
+        AccessPolicy.USER_PRESENCE -> USER_PRESENCE_CODE
+        AccessPolicy.CURRENT_BIOMETRY -> CURRENT_BIOMETRY_CODE
+        AccessPolicy.UNLOCKED_DEVICE -> UNLOCKED_DEVICE_CODE
     }
 
 /** The fixed name of the file and the Keystore alias of an item. */
@@ -79,4 +83,6 @@ internal fun SecretItem.fileName(): String =
         SecretItem.RECIPIENT_SEED_A -> "recipient-seed-a"
         SecretItem.RECIPIENT_SEED_B -> "recipient-seed-b"
         SecretItem.STORAGE_PROBE -> "storage-probe"
+        SecretItem.VAULT_ANCHOR_A -> "vault-anchor-a"
+        SecretItem.VAULT_ANCHOR_B -> "vault-anchor-b"
     }

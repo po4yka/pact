@@ -1945,7 +1945,12 @@ enum class AccessPolicy {
      * Each use needs a strong biometric of the current enrolled set. The
      * adapters reject it as an unsupported capability.
      */
-    CURRENT_BIOMETRY;
+    CURRENT_BIOMETRY,
+    /**
+     * Each use needs only an unlocked device; no prompt shows. The vault
+     * rollback anchor uses it.
+     */
+    UNLOCKED_DEVICE;
 
 
 
@@ -2338,7 +2343,16 @@ enum class SecretItem {
     /**
      * The second X-Wing recipient seed slot.
      */
-    RECIPIENT_SEED_B;
+    RECIPIENT_SEED_B,
+    /**
+     * The vault rollback anchor of an odd manifest version. It is not
+     * secret.
+     */
+    VAULT_ANCHOR_A,
+    /**
+     * The vault rollback anchor of an even manifest version.
+     */
+    VAULT_ANCHOR_B;
 
 
 

@@ -6,6 +6,7 @@ import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyInfo
 import android.security.keystore.KeyProperties
 import android.security.keystore.StrongBoxUnavailableException
+import dev.po4yka.pact.core.ffi.AccessPolicy
 import dev.po4yka.pact.core.ffi.PactCoreException
 import dev.po4yka.pact.core.ffi.PactErrorCategory
 import dev.po4yka.pact.core.ffi.ProtectionLevel
@@ -19,8 +20,8 @@ internal interface WrappingKeys {
     /** Checks for a wrapping key handle without using the key or opening the secret. */
     fun contains(alias: String): Boolean
 
-    /** Creates a wrapping key. The caller checks its protection before use. */
-    fun create(alias: String): SecretKey
+    /** Creates a wrapping key for [policy]. The caller checks its protection before use. */
+    fun create(alias: String, policy: AccessPolicy): SecretKey
 
     /** Reads the protection of this exact key from the provider. */
     fun protectionOf(key: SecretKey): WrappingKeyProtection
@@ -36,10 +37,12 @@ internal interface WrappingKeys {
  * The keys of the Android Keystore (docs/ARCHITECTURE.md §14.3).
  *
  * Each key:
- * - needs user authentication for each use, with a strong biometric or the device credential, and
- *   works only with the `CryptoObject` of that authentication;
- * - stays valid after a change of the enrolled biometrics. The removal of the secure lock screen
- *   invalidates it;
+ * - with [AccessPolicy.USER_PRESENCE], needs user authentication for each use, with a strong
+ *   biometric or the device credential, and works only with the `CryptoObject` of that
+ *   authentication. With [AccessPolicy.UNLOCKED_DEVICE], it needs no user authentication;
+ * - with [AccessPolicy.USER_PRESENCE], stays valid after a change of the enrolled biometrics, and
+ *   the removal of the secure lock screen invalidates it. For [AccessPolicy.UNLOCKED_DEVICE] the
+ *   adapter checks the secure lock screen at each protect and open;
  * - works only while the device is unlocked;
  * - is in StrongBox when the device has StrongBox, otherwise in the trusted execution environment.
  *   It is never created as a software key on purpose; if the Keystore reports software protection,
@@ -49,11 +52,11 @@ internal class AndroidKeyStoreWrappingKeys : WrappingKeys {
     // containsAlias can hide a provider error as a missing entry.
     override fun contains(alias: String): Boolean = keystore { it.getKey(alias, null) != null }
 
-    override fun create(alias: String): SecretKey =
+    override fun create(alias: String, policy: AccessPolicy): SecretKey =
         try {
-            generate(alias, strongBox = true)
+            generate(alias, policy, strongBox = true)
         } catch (_: StrongBoxUnavailableException) {
-            generate(alias, strongBox = false)
+            generate(alias, policy, strongBox = false)
         }
 
     override fun get(alias: String): SecretKey? = keystore { store ->
@@ -64,7 +67,7 @@ internal class AndroidKeyStoreWrappingKeys : WrappingKeys {
         keystore { it.deleteEntry(alias) }
     }
 
-    private fun generate(alias: String, strongBox: Boolean): SecretKey {
+    private fun generate(alias: String, policy: AccessPolicy, strongBox: Boolean): SecretKey {
         val spec =
             KeyGenParameterSpec.Builder(
                     alias,
@@ -74,14 +77,15 @@ internal class AndroidKeyStoreWrappingKeys : WrappingKeys {
                 .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
                 .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
                 .setRandomizedEncryptionRequired(true)
-                .setUserAuthenticationRequired(true)
-                .setUserAuthenticationParameters(
-                    0,
-                    WrappingKeyProtection.AUTHENTICATORS,
-                )
-                .setInvalidatedByBiometricEnrollment(false)
                 .setUnlockedDeviceRequired(true)
                 .setIsStrongBoxBacked(strongBox)
+                .apply {
+                    if (policy == AccessPolicy.USER_PRESENCE) {
+                        setUserAuthenticationRequired(true)
+                        setUserAuthenticationParameters(0, WrappingKeyProtection.AUTHENTICATORS)
+                        setInvalidatedByBiometricEnrollment(false)
+                    }
+                }
                 .build()
         return KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, ANDROID_KEY_STORE)
             .apply { init(spec) }
@@ -124,11 +128,18 @@ internal data class WrappingKeyProtection(
     val authenticators: Int,
     val unlockedDeviceRequired: Boolean,
 ) {
-    fun requireUserPresence(): ProtectionLevel {
+    /** Checks that the key has exactly the restrictions of [policy]. */
+    fun require(policy: AccessPolicy): ProtectionLevel {
         // KeyInfo documents -1 for each use. Keystore2 reports 0 when AUTH_TIMEOUT is absent.
         val hardwareAuthPerUse =
             authenticationRequired && hardwareEnforced && validitySeconds in -1..0
-        if (!hardwareAuthPerUse || authenticators != AUTHENTICATORS || !unlockedDeviceRequired) {
+        val matches =
+            when (policy) {
+                AccessPolicy.USER_PRESENCE -> hardwareAuthPerUse && authenticators == AUTHENTICATORS
+                AccessPolicy.UNLOCKED_DEVICE -> !authenticationRequired
+                AccessPolicy.CURRENT_BIOMETRY -> false
+            }
+        if (!matches || !unlockedDeviceRequired) {
             throw PactCoreException(PactErrorCategory.UNSUPPORTED_CAPABILITY)
         }
         return when (securityLevel) {

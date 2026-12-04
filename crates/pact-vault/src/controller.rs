@@ -21,6 +21,7 @@ type Result<T> = std::result::Result<T, ErrorCategory>;
 const STORAGE: ErrorCategory = ErrorCategory::StorageFailure;
 const INVALID: ErrorCategory = ErrorCategory::InvalidEvidence;
 const POLICY: AccessPolicy = AccessPolicy::UserPresence;
+const ANCHOR: AccessPolicy = AccessPolicy::UnlockedDevice;
 
 /// The authenticated values that the unlocked application can display.
 pub struct VaultStatus {
@@ -239,6 +240,14 @@ fn other(item: SecretItem) -> SecretItem {
         SecretItem::VaultDekA
     }
 }
+/// The anchor slot of `version` and the other anchor slot.
+fn anchor_slots(version: u64) -> (SecretItem, SecretItem) {
+    if version.is_multiple_of(2) {
+        (SecretItem::VaultAnchorB, SecretItem::VaultAnchorA)
+    } else {
+        (SecretItem::VaultAnchorA, SecretItem::VaultAnchorB)
+    }
+}
 fn tx(db: &Connection) -> Result<Transaction<'_>> {
     Transaction::new_unchecked(db, TransactionBehavior::Immediate).map_err(|_| STORAGE)
 }
@@ -272,6 +281,40 @@ impl Operation<'_> {
     fn delete(&self, item: SecretItem) -> Result<()> {
         self.callback(|| self.vault.storage.delete(item))
     }
+    fn open_anchor(&self, item: SecretItem) -> Result<Option<SecretBytes>> {
+        self.callback(|| self.vault.storage.open(item, ANCHOR))
+    }
+    /// Records `boot` as the newest committed snapshot. The caller releases the commit only
+    /// after this returns, so a crash leaves at most one unreleased commit without an anchor.
+    fn write_anchor(&self, boot: &Bootstrap) -> Result<()> {
+        let (current, other) = anchor_slots(boot.version);
+        let anchor = SecretBytes::from_vec(boot.anchor()?)?;
+        self.delete(current)?;
+        self.callback(|| {
+            self.vault
+                .storage
+                .protect(current, ANCHOR, &anchor)
+                .map(|_| ())
+        })?;
+        self.delete(other)
+    }
+    /// Rejects an authenticated snapshot that is older than the anchor, before any slot change.
+    fn check_anchor(&self, boot: &Bootstrap) -> Result<()> {
+        let (current, other) = anchor_slots(boot.version);
+        if let Some(found) = self.open_anchor(current)? {
+            if found.expose_secret() != boot.anchor()?.as_slice() {
+                return Err(INVALID);
+            }
+            return self.delete(other);
+        }
+        // Only a crash between a commit and its anchor leaves the previous version alone.
+        let previous = boot.version.checked_sub(1).ok_or(STORAGE)?.to_be_bytes();
+        let found = self.open_anchor(other)?.ok_or(STORAGE)?;
+        if found.expose_secret().get(..previous.len()) != Some(previous.as_slice()) {
+            return Err(INVALID);
+        }
+        self.write_anchor(boot)
+    }
     fn fresh() -> Result<SecretBytes> {
         let mut key = SecretBytes::zeroed(32)?;
         SystemEntropy.fill(key.expose_secret_mut())?;
@@ -299,6 +342,7 @@ impl Operation<'_> {
         if current != slot(snapshot.boot.generation) {
             return Err(INVALID);
         }
+        self.check_anchor(&snapshot.boot)?;
         if !matches!(action, Action::Unlock) && self.guard()?.active != Some(snapshot.boot.vault) {
             return Err(ErrorCategory::StaleState);
         }
@@ -368,6 +412,7 @@ impl Operation<'_> {
         if !confirmed.boot.matches(&snapshot.boot) {
             return Err(INVALID);
         }
+        self.write_anchor(&confirmed.boot)?;
         if rotate {
             self.delete(current)?;
         }

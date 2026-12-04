@@ -85,6 +85,26 @@ nonisolated struct KeychainSecureStorageTests {
     }
 
     @Test(.enabled(if: deviceOwnerAuthenticationIsAvailable()))
+    func anUnlockedDeviceItemOpensWithoutAPrompt() throws {
+        let test = TestStorage()
+        defer { test.removeAll() }
+        let anchor = Data(repeating: 0x3C, count: 72)
+        let storage = test.storage
+        _ = try storage.protect(.vaultAnchorA, policy: .unlockedDevice, secret: anchor)
+        #expect(try storage.open(.vaultAnchorA, policy: .unlockedDevice) == anchor)
+        #expect(throws: PactCoreError.storageFailure) {
+            try storage.open(.vaultAnchorA, policy: .userPresence)
+        }
+        // Each item takes exactly its own length.
+        #expect(throws: PactCoreError.malformedInput) {
+            try storage.protect(.vaultAnchorB, policy: .unlockedDevice, secret: Data(count: 32))
+        }
+        #expect(throws: PactCoreError.malformedInput) {
+            try storage.protect(.vaultDekB, policy: .userPresence, secret: Data(count: 72))
+        }
+    }
+
+    @Test(.enabled(if: deviceOwnerAuthenticationIsAvailable()))
     func theDeleteRemovesTheItemWithoutAPrompt() throws {
         let test = TestStorage()
         defer { test.removeAll() }

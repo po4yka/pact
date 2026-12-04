@@ -5,7 +5,10 @@ package dev.po4yka.pact.core.ffi
 import com.sun.jna.Memory
 import com.sun.jna.NativeLibrary
 
-/** One synchronous copy on the thread that entered the callback. */
+/**
+ * One synchronous copy on the thread that entered the callback. The array has the length of the
+ * item; Rust rejects any other length.
+ */
 internal interface SlotTransfer {
     fun read(id: ULong, destination: ByteArray)
 
@@ -34,7 +37,7 @@ internal object NativeSlots : SlotTransfer {
         val result =
             library
                 .getFunction(symbol)
-                .invokeInt(arrayOf(id.toLong(), buffer, SecureStorage.ITEM_BYTES))
+                .invokeInt(arrayOf(id.toLong(), buffer, buffer.size().toInt()))
         when (result) {
             0 -> Unit
             1 -> throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
@@ -43,8 +46,8 @@ internal object NativeSlots : SlotTransfer {
     }
 
     private inline fun withBuffer(bytes: ByteArray, copy: (Memory) -> Unit) {
-        require(bytes.size == SecureStorage.ITEM_BYTES)
-        Memory(SecureStorage.ITEM_BYTES.toLong()).use { buffer ->
+        require(bytes.isNotEmpty())
+        Memory(bytes.size.toLong()).use { buffer ->
             try {
                 copy(buffer)
             } finally {

@@ -7,15 +7,18 @@ use std::cell::Cell;
 use std::sync::atomic::{AtomicU64, Ordering};
 
 use pact_crypto::secret::SecretBytes;
-use pact_crypto::secure_storage::ITEM_BYTES;
+use pact_crypto::secure_storage::SecretItem;
 
 use super::{PactError, ProtectionLevel};
 use crate::boundary::guard;
 
+/// Rust sets the length of each transfer from the typed item
+/// ([`SecretItem::value_len`]). The native side never chooses it.
 enum State {
     Sending(SecretBytes),
     Sent,
-    Waiting,
+    /// Waits for exactly this many bytes.
+    Waiting(usize),
     Received(SecretBytes),
     Failed,
 }
@@ -55,13 +58,14 @@ fn during<T>(
 }
 
 pub(super) fn protect(
+    item: SecretItem,
     secret: &SecretBytes,
     callback: impl FnOnce(u64) -> Result<ProtectionLevel, PactError>,
 ) -> Result<ProtectionLevel, PactError> {
-    if secret.len() != ITEM_BYTES {
+    if secret.len() != item.value_len() {
         return Err(PactError::MalformedInput);
     }
-    let mut copy = SecretBytes::zeroed(ITEM_BYTES)?;
+    let mut copy = SecretBytes::zeroed(item.value_len())?;
     copy.expose_secret_mut()
         .copy_from_slice(secret.expose_secret());
     match during(State::Sending(copy), callback)? {
@@ -71,10 +75,11 @@ pub(super) fn protect(
 }
 
 pub(super) fn open(
+    item: SecretItem,
     callback: impl FnOnce(u64) -> Result<bool, PactError>,
 ) -> Result<Option<SecretBytes>, PactError> {
-    match during(State::Waiting, callback)? {
-        (false, State::Waiting) => Ok(None),
+    match during(State::Waiting(item.value_len()), callback)? {
+        (false, State::Waiting(_)) => Ok(None),
         (true, State::Received(bytes)) => Ok(Some(bytes)),
         _ => Err(PactError::StorageFailure),
     }
@@ -123,22 +128,23 @@ unsafe extern "C" fn pact_slot_read_v1(id: u64, dest: *mut u8, size: u32) -> i32
             let State::Sending(bytes) = state else {
                 return Err(PactError::StorageFailure);
             };
-            if dest.is_null() || usize::try_from(size) != Ok(ITEM_BYTES) {
+            let len = bytes.len();
+            if dest.is_null() || usize::try_from(size) != Ok(len) {
                 return Err(PactError::StorageFailure);
             }
             // SAFETY: the conditions of `copy_nonoverlapping`:
-            // - Source: `protect` made `bytes` with exactly the expected
-            //   length of initialized bytes, and this closure owns it.
-            // - Destination: `dest` is not null and `size` is the expected
-            //   length, as checked above. That it points to `size` writable
-            //   bytes is the C contract in `# Safety`.
+            // - Source: `protect` made `bytes` with exactly the length of the
+            //   item, `len`, of initialized bytes, and this closure owns it.
+            // - Destination: `dest` is not null and `size` equals `len`, as
+            //   checked above. That it points to `size` writable bytes is the
+            //   C contract in `# Safety`.
             // - No overlap: `bytes` is the slot buffer of this transfer, which
             //   the C contract in `# Safety` excludes.
             // - Alignment: `u8` needs alignment 1, which each pointer has.
             // On success the closure stores `Sent`, so a second call with
             // this `id` fails at the `Sending` match and does not copy again.
             unsafe {
-                std::ptr::copy_nonoverlapping(bytes.expose_secret().as_ptr(), dest, ITEM_BYTES);
+                std::ptr::copy_nonoverlapping(bytes.expose_secret().as_ptr(), dest, len);
             }
             Ok(State::Sent)
         })
@@ -160,30 +166,27 @@ unsafe extern "C" fn pact_slot_read_v1(id: u64, dest: *mut u8, size: u32) -> i32
 unsafe extern "C" fn pact_slot_write_v1(id: u64, source: *const u8, size: u32) -> i32 {
     status(guard(|| {
         exchange(id, |state| {
-            if !matches!(state, State::Waiting)
-                || source.is_null()
-                || usize::try_from(size) != Ok(ITEM_BYTES)
-            {
+            let State::Waiting(len) = state else {
+                return Err(PactError::StorageFailure);
+            };
+            if source.is_null() || usize::try_from(size) != Ok(len) {
                 return Err(PactError::StorageFailure);
             }
-            let mut bytes = SecretBytes::zeroed(ITEM_BYTES)?;
+            let mut bytes = SecretBytes::zeroed(len)?;
             // SAFETY: the conditions of `copy_nonoverlapping`:
-            // - Source: `source` is not null and `size` is the expected
-            //   length, as checked above. That it points to `size`
-            //   initialized bytes is the C contract in `# Safety`.
+            // - Source: `source` is not null and `size` equals `len`, the
+            //   length that Rust set for the item, as checked above. That it
+            //   points to `size` initialized bytes is the C contract in
+            //   `# Safety`.
             // - Destination: `bytes` is a new Rust allocation of exactly
-            //   `size` writable bytes.
+            //   `len` writable bytes.
             // - No overlap: `bytes` is new, so the native range does not
             //   contain it.
             // - Alignment: `u8` needs alignment 1, which each pointer has.
             // On success the closure stores `Received`, so a second call with
             // this `id` fails at the `Waiting` check and does not copy again.
             unsafe {
-                std::ptr::copy_nonoverlapping(
-                    source,
-                    bytes.expose_secret_mut().as_mut_ptr(),
-                    ITEM_BYTES,
-                );
+                std::ptr::copy_nonoverlapping(source, bytes.expose_secret_mut().as_mut_ptr(), len);
             }
             Ok(State::Received(bytes))
         })

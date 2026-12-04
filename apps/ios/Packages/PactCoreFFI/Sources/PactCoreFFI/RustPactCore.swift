@@ -65,7 +65,7 @@ final class SecureStorageBridge: PactCoreBindings.SecureStorageProvider {
         policy: PactCoreBindings.AccessPolicy,
         transfer: UInt64
     ) throws -> PactCoreBindings.ProtectionLevel {
-        var secret = Data(count: SecretItem.byteCount)
+        var secret = Data(count: SecretItem(item).byteCount)
         defer { secret.resetBytes(in: secret.indices) }
         let result = unsafe secret.withUnsafeMutableBytes {
             (bytes: UnsafeMutableRawBufferPointer) in
@@ -100,7 +100,7 @@ final class SecureStorageBridge: PactCoreBindings.SecureStorageProvider {
         }
         guard var secret = consume opened else { return false }
         defer { secret.resetBytes(in: secret.indices) }
-        guard secret.count == SecretItem.byteCount else {
+        guard secret.count == SecretItem(item).byteCount else {
             throw PactCoreBindings.PactError.StorageFailure
         }
         let result = unsafe secret.withUnsafeBytes { (bytes: UnsafeRawBufferPointer) in
@@ -180,6 +180,8 @@ extension SecretItem {
         case .recipientSeedA: self = .recipientSeedA
         case .recipientSeedB: self = .recipientSeedB
         case .storageProbe: self = .storageProbe
+        case .vaultAnchorA: self = .vaultAnchorA
+        case .vaultAnchorB: self = .vaultAnchorB
         }
     }
 }
@@ -189,6 +191,7 @@ extension AccessPolicy {
         switch policy {
         case .userPresence: self = .userPresence
         case .currentBiometry: self = .currentBiometry
+        case .unlockedDevice: self = .unlockedDevice
         }
     }
 }
@@ -198,6 +201,7 @@ extension PactCoreBindings.AccessPolicy {
         switch policy {
         case .userPresence: self = .userPresence
         case .currentBiometry: self = .currentBiometry
+        case .unlockedDevice: self = .unlockedDevice
         }
     }
 }

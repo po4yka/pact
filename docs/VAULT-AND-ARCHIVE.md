@@ -29,7 +29,7 @@ Write record changes and the new manifest together in one durable transaction. C
 | --- | --- |
 | Two rows exchanged | Digest or authenticated lookup fails. No record is released under the wrong ID. |
 | An older row with the current manifest | Version or digest mismatch. The affected critical state is unavailable. No approval or outbox release uses that state. |
-| An older manifest with its complete matching database | Local authentication can succeed. A newer independently known trust head or policy restriction still applies. Conflicting evidence suspends affected operations until resolved. In the absence of independent evidence, Pact cannot detect every full rollback. An operation that requires fresh trust data waits for that evidence. |
+| An older manifest with its complete matching database | Local authentication can succeed. The [rollback anchor](#rollback-anchor) rejects the snapshot when it is older than the newest released commit. A newer independently known trust head or policy restriction still applies. Conflicting evidence suspends affected operations until resolved. The anchor cannot detect a rollback of the database together with the platform key store. An operation that requires fresh trust data waits for that evidence. |
 
 ### Local schema version 1
 
@@ -59,7 +59,7 @@ An observer of the database or its WAL can see row counts, opaque IDs, ciphertex
 
 The manifest is `{0: 1, 1: [policy_id, trust_id, replay_id], 2: entries}`. Each entry is `[header, SHA512(sealed)]`. Sort entries by record ID as unsigned bytes. Require unique roots and an exact match with the records of the corresponding type. Types 1, 2 and 3 are the policy, trust and replay roots. The initial policy grants no approvals. The initial trust history and replay set are empty. Their initial value is an empty CBOR array. Type 4 holds the local vault name as CBOR text of at most 128 UTF-8 bytes. Type 5 records the initial recipient seed binding as `[generation, slot, SHA512(seed)]`. Slot 1 is A and slot 2 is B. This binding verifies storage integrity. A capsule operation also requires its public key and route checks. Schema 1 accepts these five types once each. Unknown values and additional records require a schema update. Generation and manifest version are positive 64-bit unsigned integers. Read and authenticate a snapshot in one transaction before exposing its name or changing a slot.
 
-On explicit first setup, write a complete generation-1 snapshot to a separate database in the same protected directory. Then protect both initial secrets. Reopen each and authenticate the snapshot and seed. Create the staged database only after all four protected slots report absence. Thus while the staged database exists and the live database does not, each A slot belongs to that unpublished setup, and no B slot is in use. In this state, treat an A slot that reports a storage failure for its presence check as a store that a process stop interrupted, for example a wrapping key without its wrapped secret. Delete that slot and treat it as absent. A transient failure of the check thus restarts the unpublished setup, but it cannot remove a key of a published vault. If DEK A is absent, no key opens the staged database: delete seed A, then discard the unpublished database. If the staged DEK exists, require it to authenticate the unpublished generation before resuming. If its seed has not yet been protected, commit a fresh seed binding to that staged database before storing the seed. Checkpoint and close the verified database before renaming it to the live name and syncing the parent. A missing live database with any key and no staged setup database is a loss of state, and setup refuses it without a deletion. A B slot during setup is also a refusal. Opening never runs setup.
+On explicit first setup, write a complete generation-1 snapshot to a separate database in the same protected directory. Then protect both initial secrets. Reopen each and authenticate the snapshot and seed. Create the staged database only after all four protected slots report absence. The two anchor slots are not protected slots in this rule. After the first commit of the setup database, write its rollback anchor before protecting the DEK. Thus while the staged database exists and the live database does not, each A slot belongs to that unpublished setup, and no B slot is in use. In this state, treat an A slot that reports a storage failure for its presence check as a store that a process stop interrupted, for example a wrapping key without its wrapped secret. Delete that slot and treat it as absent. A transient failure of the check thus restarts the unpublished setup, but it cannot remove a key of a published vault. If DEK A is absent, no key opens the staged database: delete seed A, then discard the unpublished database. If the staged DEK exists, require it to authenticate the unpublished generation and require the anchor check below before resuming. If its seed has not yet been protected, commit a fresh seed binding to that staged database and write its anchor before storing the seed. Checkpoint and close the verified database before renaming it to the live name and syncing the parent. A missing live database with any key and no staged setup database is a loss of state, and setup refuses it without a deletion. A B slot during setup is also a refusal. Opening never runs setup.
 
 ### DEK rotation and restart
 
@@ -70,7 +70,36 @@ The two device-bound DEK slots are independent of the two recipient seed slots. 
 3. In one SQLite write transaction, recheck the expected generation, manifest version, and session. Authenticate every old record, encrypt it under the new generation with a fresh nonce, and replace the bootstrap and manifest together with those rows. Keep the old slot through durable commit.
 4. Reopen and verify the committed snapshot before deleting the inactive slot. If commit was interrupted or its outcome is unknown, keep both keys until recovery establishes which generation is authoritative. A missing key, failed authentication, inconsistent snapshot, or unavailable prompt permits no deletion. A failed cleanup is retried under the same checks. Never retry a deletion based only on an old slot name after another rotation.
 
-At restart the committed bootstrap and authenticated snapshot determine which DEK survives. Before commit the old snapshot is authoritative. After commit the successor snapshot is authoritative. No rollback to a different generation or automatic creation of an empty vault follows an open failure. Full snapshot rollback has the limits stated above.
+At restart the committed bootstrap and authenticated snapshot determine which DEK survives. Before commit the old snapshot is authoritative. After commit the successor snapshot is authoritative. Check the rollback anchor before deleting an inactive DEK slot. No rollback to a different generation or automatic creation of an empty vault follows an open failure.
+
+### Rollback anchor
+
+The rollback anchor records the newest committed snapshot outside the database. It is a value in one of two anchor slots of the platform secure storage. Each slot is device-bound and needs a set device passcode and an unlocked device. A slot needs no user presence, so a commit shows no additional prompt. The anchor is not secret. The slot protects its integrity and its freshness.
+
+```text
+digest = SHA-512(C(["Pact/VaultAnchor/1", vault_id, salt, key_generation,
+                    manifest_version, nonce, sealed]))
+anchor = u64_be(manifest_version) || digest
+```
+
+The fields are the bootstrap columns of the snapshot. `anchor` has exactly 72 bytes. An odd manifest version uses anchor slot A. An even manifest version uses anchor slot B. A platform must make an older value of a slot unreadable after the slot is written again or deleted. On iOS the Keychain is outside the application container. On Android each write of a slot creates a new Keystore key, and the delete destroys the key, so a restored older file fails authentication.
+
+To write the anchor of manifest version `v`, delete slot(`v`), protect the new anchor in slot(`v`), then delete the other slot. A commit is released only after this sequence completes. Thus, after a crash or a cancelled operation, the released state is at most one commit older than the database. An error after the commit leaves the outcome of the operation unknown until the next open, which recovers or rejects it.
+
+Check the anchor after the snapshot authenticates and before the vault releases its state or deletes a slot. Let `v` be the authenticated manifest version.
+
+| Slot(`v`) | Other slot | Result |
+| --- | --- | --- |
+| Exactly `v` and the digest of the snapshot | Any value | Accept. Delete the other slot. |
+| Absent | An anchor of version `v - 1` | A crash, a cancellation or an error between the commit and the anchor write. Accept, then write the anchor of `v`. |
+| Absent | Absent | Reject as a storage failure. A live vault without its anchor is a loss of state. |
+| Any other value | Any other value | Reject with invalid evidence. |
+
+A rejection releases no state and deletes no slot. A platform error at a slot rejects the open. Within the limits below, an older snapshot does not pass these checks: its slot holds a newer version, or its slot is absent and the other slot holds a version other than `v - 1`. A rollback of the single commit that a crash or a cancellation left unanchored is not detected, but that commit was never released. While the anchor of a version exists, a snapshot with that version and a different digest is rejected.
+
+Fresh setup writes the anchor of its first snapshot before it protects the DEK. This also removes an anchor of an earlier vault. A resumed setup applies the same check as an open, so an older live database placed as the setup database is rejected. A rotation is a commit and writes the anchor before it deletes the old DEK slot. A vault without an anchor, for example one created before this rule, cannot open. An interrupted setup from before this rule cannot resume. The recovery of each is a new identity.
+
+The anchor does not detect a rollback of the database together with the platform key store, for example a restore of a full device image. Code that runs as the application can delete the anchor. The vault then fails closed.
 
 ## Archive envelope
 

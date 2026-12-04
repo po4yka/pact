@@ -5,9 +5,6 @@ public import Foundation
 /// A secret that the platform secure storage keeps. The adapter maps each
 /// item to a fixed name.
 public enum SecretItem: Sendable, Equatable, CaseIterable {
-    /// Exact size of each slot transferred across the native storage ABI.
-    public static let byteCount = 32
-
     /// The vault DEK.
     case vaultDekA
     /// The second vault DEK slot.
@@ -19,6 +16,20 @@ public enum SecretItem: Sendable, Equatable, CaseIterable {
     /// The item of the storage probe. It holds a fixed value that is not
     /// secret.
     case storageProbe
+    /// The vault rollback anchor of an odd manifest version. It is not
+    /// secret.
+    case vaultAnchorA
+    /// The vault rollback anchor of an even manifest version.
+    case vaultAnchorB
+
+    /// The exact length of the value of this item. The Rust core sets the
+    /// same length for each transfer.
+    public var byteCount: Int {
+        switch self {
+        case .vaultDekA, .vaultDekB, .recipientSeedA, .recipientSeedB, .storageProbe: 32
+        case .vaultAnchorA, .vaultAnchorB: 72
+        }
+    }
 }
 
 /// The access policy of an item (docs/ARCHITECTURE.md §13.3).
@@ -32,6 +43,9 @@ public enum AccessPolicy: Sendable, Equatable, CaseIterable {
     /// Each use needs a biometric of the current enrolled set. The adapters
     /// reject it as an unsupported capability.
     case currentBiometry
+    /// Each use needs only an unlocked device; no prompt shows. The vault
+    /// rollback anchor uses it.
+    case unlockedDevice
 }
 
 /// Where the platform keeps the protection of an item, as the adapter reports

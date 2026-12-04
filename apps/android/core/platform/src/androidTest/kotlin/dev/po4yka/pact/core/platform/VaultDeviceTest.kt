@@ -8,6 +8,7 @@ import android.content.ContextWrapper
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import dev.po4yka.pact.core.ffi.AccessPolicy
 import dev.po4yka.pact.core.ffi.VaultSession
 import dev.po4yka.pact.core.ffi.rustVaultSession
 import java.io.File
@@ -95,10 +96,10 @@ class VaultDeviceTest {
         private val hardware = AndroidKeyStoreWrappingKeys()
         private val created = mutableSetOf<String>()
 
-        override fun create(alias: String): SecretKey {
+        override fun create(alias: String, policy: AccessPolicy): SecretKey {
             val scoped = "$namespace.$alias"
             created += scoped
-            return hardware.create(scoped)
+            return hardware.create(scoped, policy)
         }
 
         override fun protectionOf(key: SecretKey): WrappingKeyProtection =
