@@ -1301,6 +1301,8 @@ Map a Keystore or cipher failure that requires user authentication to `Locked`. 
 
 The result of the system check is not stored as a general `isAuthenticated = true` that permits signing of arbitrary future data. [Biometric auth][s-android-biometric], [KeyGenParameterSpec.Builder][s-android-keygen-builder].
 
+The system prompt MUST start only on a resumed activity. The activity is the prompt host from `onResume` to `onPause`. A paused activity can be partly covered by a window of a different application, so it starts no prompt. The adapter reads the host before it starts a prompt, and again on the main thread immediately before the start. It does not read the host while the prompt shows. At API level 37 the system prompt is a SystemUI window, also for the device credential, so the prompt of Pact does not pause the activity of Pact. A unit test checks the host at each lifecycle step.
+
 One `CryptoObject` SHOULD NOT be treated as a permission for two independent keys at the same time. If the two parts of the hybrid signature need auth-per-use, Pact MUST verify the possibility and the number of system confirmations on a real device. Pact accepts two system prompts in a row when the platform needs them. Each key keeps its own per-use ACL. The application does not weaken the ACL for convenience without a change of the agreed policy. The Stage B spike measures the UX ([§18.2](#182-stage-b-one-vertical-scenario)).
 
 `setMaxUsageCount()` has hardware enforcement only with the related device capabilities. It is not a universal hardware counter for the full Pact database. [KeyGenParameterSpec.Builder][s-android-keygen-builder].
