@@ -167,7 +167,7 @@ A feature module depends on `:core:*` modules only. It does not depend on anothe
 | Keys | `AndroidKeyStore`, `KeyGenParameterSpec` |
 | Trusted display | `ConfirmationPrompt` ([ARCHITECTURE.md §14.4](ARCHITECTURE.md#144-protected-confirmation)) |
 | Bluetooth LE | `android.bluetooth.le` |
-| Screen protection | `FLAG_SECURE` and `setHideOverlayWindows` on the window of the single activity ([ARCHITECTURE.md §14.9](ARCHITECTURE.md#149-screen-overlay-and-accessibility)) |
+| Screen protection | `FLAG_SECURE` and `setHideOverlayWindows` on the window of the single activity, and `ACCESSIBILITY_DATA_SENSITIVE_YES` on its decor view; the semantics property `isSensitiveData` on each node that shows the data of a request or of a contact ([ARCHITECTURE.md §14.9](ARCHITECTURE.md#149-screen-overlay-and-accessibility)) |
 | Files and sharing | Storage Access Framework, `Intent.ACTION_SEND` |
 | Revocation data download | `HttpsURLConnection` (Android) and `URLSession` (iOS); the native interface that does the download is an open item ([§6](#6-open-items)) |
 

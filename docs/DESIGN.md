@@ -291,7 +291,7 @@ Dates and times:
 
 - Each screen works at each Dynamic Type size on iOS and at each font scale on Android. The tests cover the accessibility text size AX2 on iOS and a font scale of 2 on Android ([PLATFORM-STACK.md §3.10](PLATFORM-STACK.md#310-tests), [§4.9](PLATFORM-STACK.md#49-tests)).
 - VoiceOver and TalkBack read the terms block in the same order as the screen, and read an amount with its currency.
-- The screen protection does not disable accessibility services ([ARCHITECTURE.md §14.9](ARCHITECTURE.md#149-screen-overlay-and-accessibility)).
+- The screen protection does not disable accessibility tools, such as VoiceOver and TalkBack. On Android, the application restricts an accessibility service that is not an accessibility tool. The restriction has limits ([ARCHITECTURE.md §14.9](ARCHITECTURE.md#149-screen-overlay-and-accessibility)).
 - A user who uses assistive technologies can verify the amount and the addressee before a decision.
 
 ## 8. Excluded patterns
