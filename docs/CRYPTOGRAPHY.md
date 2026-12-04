@@ -539,7 +539,7 @@ header = {0: 1, 1: vault_id, 2: record_id, 3: record_type,
           4: record_version, 5: key_generation, 6: record_nonce}
 ```
 
-Derive the record key from the generation salt and the vault DEK through HKDF-SHA-512 with the label `Pact/VaultRecord/1`, the vault ID, the record type and the record ID. Generate a fresh 24-byte record nonce for each encryption. Use the entire canonical `C(header)` as AAD. The sealed value MUST NOT include a clear header or nonce prefix.
+Derive the record key from the generation salt and the vault DEK through HKDF-SHA-512 with the label `Pact/VaultRecord/1`, the vault ID, the record type and the record ID. Generate a fresh 24-byte record nonce for each encryption. For the record nonce and the manifest nonce, the vault seal operation MUST get the nonce from the system CSPRNG and MUST return it with the ciphertext. The public API of the vault seal operation MUST NOT accept a nonce from the caller. Use the entire canonical `C(header)` as AAD. The sealed value MUST NOT include a clear header or nonce prefix.
 
 One [bootstrap row](VAULT-AND-ARCHIVE.md#local-schema-version-1) supplies the vault ID, salt, key generation, manifest version and manifest nonce needed to open the encrypted manifest. Authenticate the manifest before using its entries. Verify exact row membership, digests and record authentication before releasing any value. A complete older snapshot can still authenticate. The [rollback rules](VAULT-AND-ARCHIVE.md#vault-records) apply.
 
