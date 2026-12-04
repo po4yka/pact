@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MPL-2.0
+#
+# The comparison spike of the signature backends (docs/CRYPTOGRAPHY.md §14.1).
+# It is not part of the release workspace and no release crate depends on it.
+
+[package]
+name = "pact-signature-spike"
+version = "0.0.0"
+publish = false
+edition = "2024"
+license = "MPL-2.0"
+
+[workspace]
+
+[dependencies]
+# RustCrypto
+ml-dsa = "=0.1.2"
+p256 = "=0.14.0"
+# libcrux
+libcrux-ml-dsa = "=0.0.12"
+libcrux-ecdsa = "=0.0.10"
+# AWS-LC
+aws-lc-rs = "=1.19.0"

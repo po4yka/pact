@@ -1,0 +1,90 @@
+// SPDX-License-Identifier: MPL-2.0
+
+//! The converted Wycheproof vectors. `vectors/convert.sh` gives the format.
+
+/// One test group: a public key and its cases.
+pub struct Group<C> {
+    pub key: Vec<u8>,
+    pub cases: Vec<C>,
+}
+
+pub struct MlDsaCase {
+    pub id: u32,
+    pub valid: bool,
+    pub ctx: Vec<u8>,
+    pub msg: Vec<u8>,
+    pub sig: Vec<u8>,
+}
+
+pub struct P256Case {
+    pub id: u32,
+    pub valid: bool,
+    pub msg: Vec<u8>,
+    pub sig: Vec<u8>,
+}
+
+const MLDSA87: &str = include_str!("../vectors/mldsa87.txt");
+const P256: &str = include_str!("../vectors/p256.txt");
+
+pub fn mldsa87() -> Vec<Group<MlDsaCase>> {
+    parse(MLDSA87, |f| MlDsaCase {
+        id: id(f[0]),
+        valid: valid(f[1]),
+        ctx: hex(f[2]),
+        msg: hex(f[3]),
+        sig: hex(f[4]),
+    })
+}
+
+pub fn p256() -> Vec<Group<P256Case>> {
+    parse(P256, |f| P256Case {
+        id: id(f[0]),
+        valid: valid(f[1]),
+        msg: hex(f[2]),
+        sig: hex(f[3]),
+    })
+}
+
+fn parse<C>(text: &str, case: impl Fn(&[&str]) -> C) -> Vec<Group<C>> {
+    let mut groups: Vec<Group<C>> = Vec::new();
+    for line in text.lines() {
+        let fields: Vec<&str> = line.split(' ').collect();
+        if fields[0] == "key" {
+            groups.push(Group {
+                key: hex(fields[1]),
+                cases: Vec::new(),
+            });
+        } else {
+            groups
+                .last_mut()
+                .expect("a test line before the first key line")
+                .cases
+                .push(case(&fields));
+        }
+    }
+    groups
+}
+
+fn id(field: &str) -> u32 {
+    field.parse().expect("a decimal test ID")
+}
+
+fn valid(field: &str) -> bool {
+    match field {
+        "valid" => true,
+        "invalid" => false,
+        other => panic!("unknown result {other}"),
+    }
+}
+
+/// Decodes lowercase or uppercase hex; "-" is the empty string.
+pub fn hex(field: &str) -> Vec<u8> {
+    if field == "-" {
+        return Vec::new();
+    }
+    assert!(field.len().is_multiple_of(2), "odd hex length");
+    (0..field.len())
+        .step_by(2)
+        .map(|i| u8::from_str_radix(&field[i..i + 2], 16).expect("a hex digit"))
+        .collect()
+}
