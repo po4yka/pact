@@ -58,19 +58,27 @@ public protocol SecureStorage: Sendable {
     /// Checks the slot metadata without opening the secret or showing a prompt.
     func contains(_ item: SecretItem) throws(PactCoreError) -> Bool
 
-    /// Borrow the input only for this call. Do not retain plaintext copies.
     /// Keeps `secret` as `item` with `policy`. An item that exists is not
     /// replaced: the call throws ``PactCoreError/storageFailure``.
+    ///
+    /// Do not keep `secret`, or a `Data` that shares its storage, after the
+    /// call returns. `Data` is copy-on-write: the bridge clears `secret` with
+    /// `resetBytes` after this call, and a kept reference makes that clear
+    /// change a new copy and leave the shared bytes.
     func protect(
         _ item: SecretItem,
         policy: AccessPolicy,
         secret: Data
     ) throws(PactCoreError) -> ProtectionLevel
 
-    /// Return a separate owned buffer that the bridge can clear.
     /// Opens `item` with `policy`. Returns `nil` if the item does not exist.
     /// A stored policy that is not `policy` throws
     /// ``PactCoreError/storageFailure``.
+    ///
+    /// Return a new `Data` that nothing else references, for example a copy
+    /// of the Keychain result. The bridge clears it with `resetBytes`. For a
+    /// shared buffer or a bridged immutable `NSData`, that clear changes only
+    /// a new copy.
     func open(_ item: SecretItem, policy: AccessPolicy) throws(PactCoreError) -> Data?
 
     /// Deletes `item`. The delete of a missing item succeeds.

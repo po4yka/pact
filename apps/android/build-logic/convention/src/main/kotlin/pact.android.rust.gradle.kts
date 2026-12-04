@@ -31,6 +31,7 @@ val cargoNdkBuild =
         )
         cargoTargetDirectory.set(layout.buildDirectory.dir("cargo-target"))
         jniLibsDirectory.set(layout.buildDirectory.dir("generated/jniLibs"))
+        requiredExports.set(REQUIRED_EXPORTS)
     }
 
 extensions.configure<LibraryAndroidComponentsExtension> {

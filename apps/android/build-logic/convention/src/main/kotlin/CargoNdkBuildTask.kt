@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import java.io.ByteArrayOutputStream
+import java.io.File
 import javax.inject.Inject
 import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
@@ -56,6 +57,9 @@ abstract class CargoNdkBuildTask : DefaultTask() {
 
     @get:OutputDirectory abstract val jniLibsDirectory: DirectoryProperty
 
+    /** The C symbols that each library MUST export ([REQUIRED_EXPORTS]). */
+    @get:Input abstract val requiredExports: ListProperty<String>
+
     @TaskAction
     fun build() {
         requirePinnedCargoNdk()
@@ -81,6 +85,35 @@ abstract class CargoNdkBuildTask : DefaultTask() {
         for (abi in abis.get()) {
             val library = output.resolve("$abi/lib${cargoPackage.get().replace('-', '_')}.so")
             check(library.isFile) { "cargo ndk did not write $library" }
+            requireExports(library)
+        }
+    }
+
+    /** Lists the dynamic symbols of [library] with the `llvm-nm` of the NDK. */
+    private fun requireExports(library: File) {
+        val prebuilt = ndkDirectory.get().asFile.resolve("toolchains/llvm/prebuilt")
+        val nm =
+            prebuilt
+                .listFiles()
+                .orEmpty()
+                .map { it.resolve("bin/llvm-nm") }
+                .singleOrNull(File::canExecute)
+                ?: throw GradleException("The NDK in $prebuilt has no single llvm-nm")
+        val stdout = ByteArrayOutputStream()
+        execOperations.exec {
+            commandLine(
+                nm.absolutePath,
+                "--dynamic",
+                "--defined-only",
+                "--format=just-symbols",
+                library.absolutePath,
+            )
+            standardOutput = stdout
+        }
+        val missing =
+            ExportedSymbols.missing(stdout.toString(Charsets.UTF_8), requiredExports.get())
+        if (missing.isNotEmpty()) {
+            throw GradleException("$library does not export $missing (SlotTransfer.kt)")
         }
     }
 
