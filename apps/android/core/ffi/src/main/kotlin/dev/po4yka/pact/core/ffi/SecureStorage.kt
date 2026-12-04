@@ -34,7 +34,9 @@ public enum class AccessPolicy {
      * unsupported capability.
      */
     CURRENT_BIOMETRY,
-    /** Each use needs only an unlocked device; no prompt shows. The vault rollback anchor uses it. */
+    /**
+     * Each use needs only an unlocked device; no prompt shows. The vault rollback anchor uses it.
+     */
     UNLOCKED_DEVICE,
 }
 

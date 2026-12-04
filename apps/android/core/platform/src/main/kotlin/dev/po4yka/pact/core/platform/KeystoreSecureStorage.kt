@@ -28,10 +28,10 @@ import kotlin.concurrent.withLock
  * AES-256-GCM key, and the ciphertext is in a file under `noBackupFilesDir` (docs/ARCHITECTURE.md
  * §14.3, §14.8; docs/CRYPTOGRAPHY.md §9.2).
  *
- * With [AccessPolicy.USER_PRESENCE], each protect and each open shows the system prompt for a strong
- * biometric or the device credential. With [AccessPolicy.UNLOCKED_DEVICE], no prompt shows; the key
- * works only while the device is unlocked. [AccessPolicy.CURRENT_BIOMETRY] fails closed. The adapter
- * needs a secure lock screen. The adapter itself writes no log.
+ * With [AccessPolicy.USER_PRESENCE], each protect and each open shows the system prompt for a
+ * strong biometric or the device credential. With [AccessPolicy.UNLOCKED_DEVICE], no prompt shows;
+ * the key works only while the device is unlocked. [AccessPolicy.CURRENT_BIOMETRY] fails closed.
+ * The adapter needs a secure lock screen. The adapter itself writes no log.
  *
  * Each protect creates a new Keystore key and each delete destroys it, so a restored older file of
  * an item fails authentication (the vault rollback anchor, docs/VAULT-AND-ARCHIVE.md).

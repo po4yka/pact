@@ -8,7 +8,7 @@ use std::fs::{self, OpenOptions};
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::Command;
-use std::sync::Arc;
+use std::sync::{Arc, PoisonError, RwLock, RwLockReadGuard};
 
 use super::Vault;
 use pact_crypto::provider::{EntropyProvider, PlatformSecureStorage, ProviderResult};
@@ -20,15 +20,28 @@ use rusqlite::Connection;
 
 type TestResult = Result<(), Box<dyn Error>>;
 
-struct Directory(PathBuf);
+/// A spawned child briefly shares every open file of this process, the lock file of another
+/// test's lease included. Thus the test that spawns children runs while no other test has a
+/// directory, else that test can find its own vault busy.
+static SPAWN: RwLock<()> = RwLock::new(());
+
+struct Directory(PathBuf, Option<RwLockReadGuard<'static, ()>>);
 impl Directory {
     fn new() -> Result<Self, Box<dyn Error>> {
+        let shared = SPAWN.read().unwrap_or_else(PoisonError::into_inner);
+        let mut directory = Self::unshared()?;
+        directory.1 = Some(shared);
+        Ok(directory)
+    }
+
+    /// Only for a test that holds `SPAWN` exclusively.
+    fn unshared() -> Result<Self, Box<dyn Error>> {
         let mut id = [0; 8];
         SystemEntropy.fill(&mut id)?;
         let path =
             std::env::temp_dir().join(format!("pact-vault-recovery-{:x}", u64::from_be_bytes(id)));
         fs::create_dir(&path)?;
-        Ok(Self(path))
+        Ok(Self(path, None))
     }
 }
 impl Drop for Directory {
@@ -228,6 +241,7 @@ fn replaced_seed_does_not_match_its_vault_binding() -> TestResult {
 
 #[test]
 fn interrupted_setup_and_both_sides_of_commit_recover() -> TestResult {
+    let _exclusive = SPAWN.write().unwrap_or_else(PoisonError::into_inner);
     for (fault, code, generation) in [
         ("setup", 73, 1),
         ("before-commit", 71, 1),
@@ -236,7 +250,7 @@ fn interrupted_setup_and_both_sides_of_commit_recover() -> TestResult {
         ("before-anchor", 75, 2),
         ("after-anchor", 76, 2),
     ] {
-        let dir = Directory::new()?;
+        let dir = Directory::unshared()?;
         if fault != "setup" {
             let core = vault(&dir.0, "");
             core.create()?;
@@ -393,7 +407,8 @@ fn copy_database_as(from: &Path, to: &Path, target: &str) -> TestResult {
 
 #[test]
 fn an_older_live_database_as_the_setup_database_is_rejected() -> TestResult {
-    for delete_anchors in [false, true] {
+    // One and two later commits put the newer anchor in the other slot and in the same slot.
+    for (later, delete_anchors) in [(1, false), (2, false), (1, true)] {
         let dir = Directory::new()?;
         let saved = Directory::new()?;
         let core = vault(&dir.0, "");
@@ -403,7 +418,9 @@ fn an_older_live_database_as_the_setup_database_is_rejected() -> TestResult {
         copy_database(&dir.0, &saved.0)?;
         let core = vault(&dir.0, "");
         core.unlock()?;
-        core.set_label("new")?;
+        for _ in 0..later {
+            core.set_label("new")?;
+        }
         core.lock()?;
         for suffix in ["", "-wal", "-shm"] {
             let _absent = fs::remove_file(dir.0.join(format!("vault.sqlite3{suffix}")));
@@ -414,8 +431,27 @@ fn an_older_live_database_as_the_setup_database_is_rejected() -> TestResult {
             }
         }
         copy_database_as(&saved.0, &dir.0, "setup.sqlite3")?;
-        assert!(vault(&dir.0, "").create().is_err(), "{delete_anchors}");
+        assert!(dir.0.join("setup.sqlite3").try_exists()?);
+        let anchors = [
+            fs::read(dir.0.join("test-anchor-a")),
+            fs::read(dir.0.join("test-anchor-b")),
+        ];
+        let expected = if delete_anchors {
+            ErrorCategory::StorageFailure
+        } else {
+            ErrorCategory::InvalidEvidence
+        };
+        assert_eq!(
+            vault(&dir.0, "").create().err(),
+            Some(expected),
+            "{later} {delete_anchors}"
+        );
         assert!(!dir.0.join("vault.sqlite3").try_exists()?);
+        let after = [
+            fs::read(dir.0.join("test-anchor-a")),
+            fs::read(dir.0.join("test-anchor-b")),
+        ];
+        assert_eq!(format!("{anchors:?}"), format!("{after:?}"));
     }
     Ok(())
 }

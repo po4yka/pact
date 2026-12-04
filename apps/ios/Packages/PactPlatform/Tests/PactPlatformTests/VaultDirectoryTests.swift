@@ -11,6 +11,14 @@ import Testing
 private final class TestSlots: SecureStorage {
     private let items = Mutex<[SecretItem: Data]>([:])
 
+    /// The policy that the Rust core requires for each item.
+    private static func policy(of item: SecretItem) -> AccessPolicy {
+        switch item {
+        case .vaultAnchorA, .vaultAnchorB: .unlockedDevice
+        default: .userPresence
+        }
+    }
+
     func contains(_ item: SecretItem) -> Bool {
         items.withLock { $0[item] != nil }
     }
@@ -20,7 +28,7 @@ private final class TestSlots: SecureStorage {
         policy: AccessPolicy,
         secret: Data
     ) throws(PactCoreError) -> ProtectionLevel {
-        guard policy == .userPresence else { throw .unsupportedCapability }
+        guard policy == Self.policy(of: item) else { throw .unsupportedCapability }
         let inserted = items.withLock {
             if $0[item] != nil { return false }
             $0[item] = secret
@@ -31,7 +39,7 @@ private final class TestSlots: SecureStorage {
     }
 
     func open(_ item: SecretItem, policy: AccessPolicy) throws(PactCoreError) -> Data? {
-        guard policy == .userPresence else { throw .unsupportedCapability }
+        guard policy == Self.policy(of: item) else { throw .unsupportedCapability }
         return items.withLock { $0[item] }
     }
 
