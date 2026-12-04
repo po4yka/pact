@@ -1236,7 +1236,27 @@ Each screen of Pact shows sensitive data. For this reason the privacy cover is o
 - `sceneCaptureState` is `active`: the screen is recorded, mirrored, or shared.
 - `sceneCaptureState` is `unspecified` or a value that the application does not know. The decision fails closed.
 
-The cover only hides the content. The content stays in the view hierarchy and keeps its state, and VoiceOver reads only the cover of the root view. The cover is on the root view only: it does not hide a presented view (a sheet, a full-screen cover, an alert, a dialog, a popover, or a menu) or the keyboard. A sheet or a full-screen cover that shows sensitive data has the privacy cover on its own root, for example the confirmation step of an approval ([DESIGN.md §5.2](DESIGN.md#52-review)). An alert, a confirmation dialog, a popover, or a menu shows no sensitive data, because the cover cannot hide it. The keyboard of a sensitive text field stays an open item of [PLATFORM-STACK.md §6](PLATFORM-STACK.md#6-open-items). The cover is not a cancel of an operation ([§13.4](#134-data-protection)): it also shows during the system biometric prompt of Pact. The cover does not stop a screenshot, because no public API does that. While the screen is mirrored, the cover also hides the content from a user who mirrors the screen to a larger display as an aid to vision.
+The cover only hides the content. The content stays in the view hierarchy and keeps its state, and VoiceOver reads only the cover of the root view. The cover is on the root view only: it does not hide a presented view (a sheet, a full-screen cover, an alert, a dialog, a popover, or a menu) or the keyboard. A sheet or a full-screen cover that shows sensitive data has the privacy cover on its own root, for example the confirmation step of an approval ([DESIGN.md §5.2](DESIGN.md#52-review)). An alert, a confirmation dialog, a popover, or a menu shows no sensitive data, because the cover cannot hide it. The cover is not a cancel of an operation ([§13.4](#134-data-protection)): it also shows during the system biometric prompt of Pact. The cover does not stop a screenshot, because no public API does that. While the screen is mirrored, the cover also hides the content from a user who mirrors the screen to a larger display as an aid to vision.
+
+The keyboard is not a view of Pact. Since iOS 17, the keyboard of the iPhone runs in its own process of the system ([Keep up with the keyboard][s-apple-keyboard-process]). Thus the privacy cover cannot hide it, not even on the root of a sheet. Apple documents no window level of the keyboard ([UIWindow.Level][s-apple-window-level]), so a cover window above the keyboard depends on behavior that Apple does not document. Pact does not use such a window. Each text field of Pact takes sensitive data, so each text field uses the `sensitiveTextEntry()` modifier of `PactDesign`:
+
+- Under each condition of the privacy cover, the field removes its focus, and the system dismisses the keyboard ([FocusState][s-apple-focusstate]). This includes the time when Control Center or Notification Center is open, because the scene is then inactive. While a condition is true, the field is disabled. The modifier does not give the focus back after the condition ends.
+- Autocorrection is off. Thus the default spell checking is also off ([spellCheckingType][s-apple-spellchecking]).
+- Writing Tools are off ([writingToolsBehavior][s-apple-writing-tools]).
+
+Pact uses no `searchable` field and no text field in an alert, because the system makes these fields and the modifier cannot apply to them. A change of this rule is a specification change.
+
+These rules do not cover all paths:
+
+- A screen recording or a mirroring shows the keyboard, with each key that the user presses, until the keyboard closes. The system reports a capture after the capture starts, and it dismisses the keyboard with an animation. Thus the keyboard can show for a short time after a capture starts.
+- Apple does not document whether the snapshot for the app switcher shows the keyboard. A device test MUST confirm that the snapshot for the app switcher shows no keyboard ([§17.4](#174-device-tests)).
+- Inline predictions stay at the system default. SwiftUI has no modifier for them, and the UIKit trait `inlinePredictionType` needs a UIKit text field, which the UIKit rule of [PLATFORM-STACK.md §4.4](PLATFORM-STACK.md#44-ui-and-design) does not permit. Apple states that the keyboard makes them on the device from the context of the focused text field only ([Keep up with the keyboard][s-apple-keyboard-process]).
+- The system edit menu of a field stays. The user can copy the text to the pasteboard, and other items of the menu, for example Share or Translate, can send the selected text out of Pact. Each of these is an explicit action of the user. The removal of these items is open ([PLATFORM-STACK.md §6](PLATFORM-STACK.md#6-open-items)).
+- The words that the system keyboard learns, and dictation, are services of the system. Apple does not document which words the keyboard learns from a field without autocorrection. Pact does not control where the system keeps or sends this data, and Pact does not claim that the keyboard keeps no word of a field.
+- A third-party keyboard gets each key that the user types. It cannot type into a secure text field ([custom keyboards][s-apple-custom-keyboard]). An application can reject all third-party keyboards with `application(_:shouldAllowExtensionPointIdentifier:)` ([extension point][s-apple-extension-point]). This decision is open ([PLATFORM-STACK.md §6](PLATFORM-STACK.md#6-open-items)).
+- A screenshot, a hardware keyboard, and a camera outside the device are not covered.
+
+A request term, an amount, or a payment detail is data that the user must read and check ([§16.7](#167-accessibility-and-error-prevention)). Thus its field is a `TextField`, not a `SecureField`. A `SecureField` hides its text, its text cannot be cut or copied, and iOS hides its dots in a screenshot ([SecureField][s-apple-securefield]). Pact has no secret that the user types at this time.
 
 Pact does not put secrets on the clipboard without an explicit action. It does not publish approval details in notifications, Spotlight, or widgets.
 
@@ -1448,7 +1468,7 @@ For a signature, the provider also receives the exact immutable `ToBeSigned` byt
 
 A call can wait on the system prompt. On Android, a prompt that gets no answer in 120 seconds is a cancellation, and the adapter serializes the calls for one item. On iOS, the Keychain call waits for the answer of the user. UniFFI has no cancellation of such a call ([§15.3](#153-uniffi)).
 
-The policy of the vault DEK is user presence at each use ([§13.3](#133-keychain-and-biometrics), [§14.3](#143-authorization-of-each-operation)). Rust rejects each other policy as an unsupported capability before it calls the adapter, and the adapters reject them too. Rust rejects software-only protection and applies the limit of [CRYPTOGRAPHY.md §5.3](CRYPTOGRAPHY.md#53-limits-of-the-first-version) to an opened secret. The exported call `probe_secure_storage` checks an adapter with a fixed value that is not secret; no exported call gives a secret to the UI. A secret crosses the FFI as a byte buffer: UniFFI and the native runtime make copies that the core does not clear ([§15.7](#157-memory)).
+The policy of the vault DEK is user presence at each use ([§13.3](#133-keychain-and-biometrics), [§14.3](#143-authorization-of-each-operation)). Rust rejects each other policy as an unsupported capability before it calls the adapter, and the adapters reject them too. Rust rejects software-only protection and applies the limit of [CRYPTOGRAPHY.md §5.3](CRYPTOGRAPHY.md#53-limits-of-the-first-version) to an opened secret. `CheckedStorage` and `probe` in `pact-crypto` apply these checks. The vault receives and keeps only `CheckedStorage`, so the vault code has no reference to the adapter that skips the checks. The exported call `probe_secure_storage` checks an adapter with a fixed value that is not secret; no exported call gives a secret to the UI. A secret crosses the FFI as a byte buffer: UniFFI and the native runtime make copies that the core does not clear ([§15.7](#157-memory)).
 
 ### 15.3. UniFFI
 
@@ -1492,7 +1512,8 @@ Example fields of the model:
 - the deadline and the key status;
 - the explicit consequences of the button;
 - the available authorization methods;
-- a warning that the data is not fully current, if it is material.
+- a warning that the data is not fully current, if it is material;
+- whether the user committed an approval before, which selects the full or the short transferability explanation ([DESIGN.md §5.2.1](DESIGN.md#521-transferability-explanation)).
 
 A button press passes only the ID of the prepared operation and the selected permitted decision. It does not rebuild the payload from editable text fields.
 
@@ -1511,10 +1532,10 @@ Each exported call of `pact-ffi` runs inside the panic boundary. The boundary co
 The default panic hook of the standard library writes the panic message to the standard error stream before the boundary gets the panic. Thus `pact-ffi` controls the panic hook:
 
 - **Release build.** The panic hook writes one line to the standard error stream: `pact: panic at <file>:<line>`. The file and the line are constants of the binary. The hook MUST NOT write the panic message, the payload, or a backtrace.
-- **Debug build.** The current hook of the process stays in place: the default hook of the standard library, unless the host set a different hook. A developer then sees the panic message and the backtrace. Debug assertions are on only in the host tests and in development builds. Each build variant of the two applications uses the profiles `android-jni` and `ios-release`, which inherit from the release profile. A debug build MUST NOT handle real request data.
+- **Debug build.** The current hook stays in place: the default hook of the standard library, unless Rust code in the library set a different hook (see "Scope"). A developer then sees the panic message and the backtrace. Debug assertions are on only in the host tests and in development builds. Each build variant of the two applications uses the profiles `android-jni` and `ios-release`, which inherit from the release profile. A debug build MUST NOT handle real request data.
 - **Installation.** The panic boundary installs the hook once for each process, at the start of the first exported call and before the body of that call runs. When several threads make the first call at the same time, one thread installs the hook and the other threads wait until it is in place.
-- **Scope.** The panic hook is one global value of the process. The installation replaces the hook that the host application or another Rust library in the same process set before, and that hook does not run again. After the installation, a panic in each Rust library of the process writes only the location line. Pact installs its hook only one time: if other code sets a hook later, that hook replaces the hook of Pact. Pact code MUST NOT set a different panic hook.
-- **Limit.** The code that UniFFI generates converts the arguments before the boundary runs, and the return value after it. These conversions are outside the boundary. In UniFFI 0.33.0, a failed conversion of an argument returns an error and does not panic. A panic in a conversion uses the hook that is in place at that time: before the first exported call, this is the earlier hook of the process. UniFFI catches such a panic and gives its message to Swift or Kotlin as an unexpected error. Thus a type conversion that `pact-ffi` implements, for example for a custom type, MUST NOT panic, and the text of its error MUST NOT contain input data. The conversion code that UniFFI generates is outside the control of Pact.
+- **Scope.** The panic hook is one global value of the copy of the standard library that is linked into the `pact-ffi` library. Swift, Kotlin, and other native code of the host cannot set it: the library exports only the `UniFFI` functions and no symbol of the standard library. A different Rust library in the same process has its own copy of the standard library and its own hook, so it cannot replace the hook of Pact, and the hook of Pact does not apply to its panics. Thus only Rust code that is compiled into the `pact-ffi` library can set this hook: the Pact crates and their dependencies. Pact installs its hook only one time: if such code sets a hook later, that hook replaces the hook of Pact. Pact code and its dependencies MUST NOT set a panic hook, except the boundary of `pact-ffi` and test code.
+- **Limit.** The code that UniFFI generates converts the arguments before the boundary runs, and the return value after it. These conversions are outside the boundary. In UniFFI 0.33.0, a failed conversion of an argument returns an error and does not panic. A panic in a conversion uses the hook that is in place at that time: before the first exported call, this is the default hook of the standard library. UniFFI catches such a panic and gives its message to Swift or Kotlin as an unexpected error. Thus a type conversion that `pact-ffi` implements, for example for a custom type, MUST NOT panic, and the text of its error MUST NOT contain input data. The conversion code that UniFFI generates is outside the control of Pact.
 
 ### 15.7. Memory
 
@@ -1523,6 +1544,8 @@ Secrets are not stored in ordinary `String` values that can be logged or in publ
 Pact minimizes cloning, moves through the FFI, serialization of secrets, and uncontrolled growth of `Vec`. At the end of the session, the buffers are cleared explicitly.
 
 The secret buffer type of the core is `SecretBytes` in `pact-crypto`, over `zeroize` 1.9.2 ([CRYPTOGRAPHY.md §14.5](CRYPTOGRAPHY.md#145-evaluated-dependencies)). It has no `Debug`, `Display`, `Clone`, comparison, or serialization, it does not reallocate its buffer, and it is cleared explicitly with `zeroize()` and again on drop.
+
+The vault key derivation clears the PRK and the HKDF output block on drop ([CRYPTOGRAPHY.md §3.8](CRYPTOGRAPHY.md#38-hash-hkdf-and-aead-do-different-tasks)). `hmac` 0.13.0 does not clear two stack temporaries: the padded key block of each HMAC key (the PRK XOR ipad or opad, from which the PRK can be computed) and the inner hash of each HMAC. Pact accepts these copies, because Rust cannot clear the stack frames of a dependency.
 
 These are risk reduction measures. The compiler, the native bindings, and the OS can create additional copies. The project does not claim a proven full absence of secrets in RAM. [Limits of zeroize][s-zeroize].
 
@@ -1685,7 +1708,7 @@ Criterion: no ambiguous situation creates a new valid authorization, and a succe
 | Cancel during the system prompt | CryptoObject and two auth-per-use keys |
 | Protected data and WAL; the class of a file that the Rust core creates without an explicit class ([§13.4](#134-data-protection)) | Cloud, D2D, and cross-platform transfer rules |
 | MIE enforcement and FFI ABI | MTE and native 4 KB / 16 KB execution |
-| Capture and app-switcher redaction | FLAG_SECURE, overlays, and accessibility |
+| Capture and app-switcher redaction; no keyboard of a sensitive text field in the snapshot for the app switcher, and the keyboard closes after a capture starts ([§13.8](#138-screen-and-background)) | FLAG_SECURE, overlays, and accessibility |
 | App Attest verification by the device of a contact; Apple service not reachable | Key attestation verification by the device of a contact; old revocation data |
 | Bluetooth LE transfer with the iOS device as the central. Negative test: an Android central does not find an iOS peripheral in the background | Bluetooth LE transfer with the Android device as the advertiser; the two applications in the foreground |
 | Import of a capsule from a file, a QR image, and text | Import of a capsule from a file, a QR image, and text |
@@ -1792,7 +1815,7 @@ The project owner decided the questions below on 1 December 2026. The section th
 | Pure ML-DSA | The fixed non-empty context `Pact-Sign-1` if CryptoKit, Android Keystore, and the Rust backend all accept a context; otherwise the empty context ([CRYPTOGRAPHY.md §3.4](CRYPTOGRAPHY.md#34-ml-dsa-role-and-use)) | The device spike decides the context; the message bytes and the behavior of each API need vectors |
 | Hybrid signature | ECDSA P-256 **and** ML-DSA-87 (AND composition, hardware P-256); the weak non-separability statement stays ([CRYPTOGRAPHY.md §7.1](CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object)) | External analysis of the composition and key binding before release; the hedged signing variant of each provider |
 | Management keys | User presence for each use, the same as the approval keys: biometrics or the device passcode; a biometric change does not destroy the keys ([§13.3](#133-keychain-and-biometrics), [§14.3](#143-authorization-of-each-operation)) | The exact rules for each management action |
-| Two auth-per-use operations | Two system prompts in a row are accepted when the platform needs them; each key keeps its per-use ACL ([§13.3](#133-keychain-and-biometrics), [§14.3](#143-authorization-of-each-operation)) | The device spike measures the UX |
+| Two auth-per-use operations | Two system prompts in a row are accepted when the platform needs them; each key keeps its per-use ACL ([§13.3](#133-keychain-and-biometrics), [§14.3](#143-authorization-of-each-operation)) | The device spike measures the number of prompts and the UX; [DESIGN.md §5.2.3](DESIGN.md#523-system-authorization-prompts) states the text and the failure rules |
 | Pairing | The pairing transcript and the key confirmation are modeled in Tamarin before the protocol freeze ([§6.2](#62-transcript-binding)) | The full transcript, the proof of possession for each key purpose, the key-confirmation design, and the model |
 | State format | SQLite (`rusqlite` with bundled SQLite) with XChaCha20-Poly1305 records, the manifest, and WAL with full synchronous writes; the vault DEK opens only with user presence at each open ([§10.2](#102-vault-design)) | The owner selected `rusqlite` 0.43.0 and [local schema 1](VAULT-AND-ARCHIVE.md#local-schema-version-1). Future migrations and independent rollback evidence need review |
 | Freshness | Interactive profile: 5 minutes on a monotonic clock, closed after a reboot ([§9.3](#93-time-and-freshness)) | The boot identifier on each platform needs a device test |
@@ -1800,7 +1823,7 @@ The project owner decided the questions below on 1 December 2026. The section th
 | Attestation | On Android, a separate attested key during pairing, with a challenge from the nonce of the contact; it shows the device state at pairing and does not attest the long-term keys again ([§14.5](#145-verification-of-hardware-attestation)) | Trust roots, rotation, revocation, the offline rule for certificates that are no longer valid, and privacy |
 | Protected Confirmation | Optional on the devices that support it; the result shows the extra proof; no policy requires it ([§14.4](#144-protected-confirmation)) | Supported keys, registration of the confirmation key in the bundle, its attestation challenge, the proof schema, and strict prompt verification; device tests |
 | Remote SAS | Not in the first version; a later version gets a remote pairing based on CPace, after CPace is an RFC ([§6.3](#63-short-codes)) | The separate specification and its analysis |
-| History | Full terms for 90 days, then a minimal journal (type, parties, time, decision); the user can delete the history before the 90 days end; the UI explains that signed approvals are transferable ([§16.4](#164-history-and-transferability-of-proofs)) | The text of the explanation in the UI |
+| History | Full terms for 90 days, then a minimal journal (type, parties, time, decision); the user can delete the history before the 90 days end; the UI explains that signed approvals are transferable ([§16.4](#164-history-and-transferability-of-proofs)) | None for the text: [DESIGN.md §5.2.1](DESIGN.md#521-transferability-explanation) states it, decided on the delegation of the owner on 3 December 2026 |
 | Updates | A vulnerable profile is withdrawn only by an app update; an updated device rejects each object in the withdrawn profile; no central signing key ([CRYPTOGRAPHY.md §3.6](CRYPTOGRAPHY.md#36-cryptographic-agility)) | Peer notification without an application version in the trust head; the transition encoding and the recovery of lost confirmations in [§11.2.1](#1121-profile-changes); the checks in [§17.5.1](#1751-rust-acceptance-criteria-for-profile-changes) |
 | Local channel | Bluetooth LE GATT with a large MTU; a QR code starts the session with the two applications in the foreground; the iOS device is the central ([§8.4](#84-local-channel)) | The GATT layout, the MTU values, the background behavior, and the session binding need device tests |
 | Capsule representations | Multipart UR with fountain-coded frames for QR images and animated QR codes; base64url with a short header for text ([§8.3](#83-capsule-representations)) | The header format, the limits, and the registration of the file type and the URL scheme |
@@ -1894,6 +1917,7 @@ The cryptographic standards, drafts, and theoretical sources are listed in [CRYP
 - [iOS 27 release notes][s-apple-ios27].
 - [App Attest][s-apple-attest] and [validation of an attestation][s-apple-attest-validate].
 - [Capture state][s-apple-capture] and [screenshot notification][s-apple-screenshot].
+- [WWDC23: Keep up with the keyboard][s-apple-keyboard-process], [UIWindow.Level][s-apple-window-level], [FocusState][s-apple-focusstate], [spellCheckingType][s-apple-spellchecking], [writingToolsBehavior][s-apple-writing-tools], [SecureField][s-apple-securefield], [custom keyboards][s-apple-custom-keyboard], and [the keyboard extension point][s-apple-extension-point]; checked on 3 December 2026.
 - [Wi-Fi Aware between iOS 26 and Android: developer reports][s-apple-wifiaware].
 - [Core Bluetooth background processing][s-apple-ble-background].
 - [attestKey][s-apple-attestkey], [CKSubscription][s-apple-cksubscription], and [encryption export regulations][s-apple-export].
@@ -1963,6 +1987,14 @@ The cryptographic standards, drafts, and theoretical sources are listed in [CRYP
 [s-apple-attest]: https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity.md
 [s-apple-capture]: https://developer.apple.com/documentation/uikit/uitraitcollection/scenecapturestate.md
 [s-apple-screenshot]: https://developer.apple.com/documentation/uikit/uiapplication/userdidtakescreenshotnotification.md
+[s-apple-keyboard-process]: https://developer.apple.com/videos/play/wwdc2023/10281/
+[s-apple-window-level]: https://developer.apple.com/documentation/uikit/uiwindow/level.md
+[s-apple-focusstate]: https://developer.apple.com/documentation/swiftui/focusstate.md
+[s-apple-spellchecking]: https://developer.apple.com/documentation/uikit/uitextinputtraits/spellcheckingtype.md
+[s-apple-writing-tools]: https://developer.apple.com/documentation/swiftui/view/writingtoolsbehavior(_:).md
+[s-apple-securefield]: https://developer.apple.com/documentation/swiftui/securefield.md
+[s-apple-custom-keyboard]: https://developer.apple.com/library/archive/documentation/General/Conceptual/ExtensibilityPG/CustomKeyboard.html
+[s-apple-extension-point]: https://developer.apple.com/documentation/uikit/uiapplication/extensionpointidentifier/keyboard.md
 [s-apple-attest-validate]: https://developer.apple.com/documentation/devicecheck/validating-apps-that-connect-to-your-server.md
 [s-apple-attestkey]: https://developer.apple.com/documentation/devicecheck/dcappattestservice/attestkey(_:clientdatahash:completionhandler:).md
 [s-apple-ble-background]: https://developer.apple.com/library/archive/documentation/NetworkingInternetWeb/Conceptual/CoreBluetooth_concepts/CoreBluetoothBackgroundProcessingForIOSApps/PerformingTasksWhileYourAppIsInTheBackground.html

@@ -8,12 +8,12 @@ use std::fs::{self, OpenOptions};
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::Command;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
 use super::Vault;
 use pact_crypto::provider::{EntropyProvider, PlatformSecureStorage, ProviderResult};
 use pact_crypto::secret::SecretBytes;
-use pact_crypto::secure_storage::{AccessPolicy, ProtectionLevel, SecretItem};
+use pact_crypto::secure_storage::{AccessPolicy, CheckedStorage, ProtectionLevel, SecretItem};
 use pact_crypto::vault::SystemEntropy;
 use pact_types::ErrorCategory;
 use rusqlite::Connection;
@@ -109,11 +109,11 @@ impl PlatformSecureStorage for TestSlots {
 fn vault(dir: &Path, fault: &str) -> Vault {
     Vault::new(
         dir.to_owned(),
-        Arc::new(TestSlots {
+        CheckedStorage::new(Arc::new(TestSlots {
             root: dir.to_owned(),
             fault: fault.to_owned(),
             on_open: None,
-        }),
+        })),
         Box::new(|| Ok(())),
     )
 }
@@ -323,6 +323,182 @@ fn setup_inventory_does_not_open_an_orphan_seed() -> TestResult {
     Ok(())
 }
 
+/// Reports a slot as the Android adapter reports a Keystore key without its wrapped file:
+/// presence checks and stores fail until the slot is deleted.
+struct InterruptedSlots {
+    slots: TestSlots,
+    lost: Mutex<Vec<SecretItem>>,
+    deleted: Mutex<Vec<SecretItem>>,
+}
+impl InterruptedSlots {
+    fn is_lost(&self, item: SecretItem) -> ProviderResult<bool> {
+        let lost = self
+            .lost
+            .lock()
+            .map_err(|_| ErrorCategory::InternalFailure)?;
+        Ok(lost.contains(&item))
+    }
+}
+impl PlatformSecureStorage for InterruptedSlots {
+    fn contains(&self, item: SecretItem) -> ProviderResult<bool> {
+        if self.is_lost(item)? {
+            return Err(ErrorCategory::StorageFailure);
+        }
+        self.slots.contains(item)
+    }
+    fn protect(
+        &self,
+        item: SecretItem,
+        policy: AccessPolicy,
+        secret: &SecretBytes,
+    ) -> ProviderResult<ProtectionLevel> {
+        if self.is_lost(item)? {
+            return Err(ErrorCategory::StorageFailure);
+        }
+        self.slots.protect(item, policy, secret)
+    }
+    fn open(&self, item: SecretItem, policy: AccessPolicy) -> ProviderResult<Option<SecretBytes>> {
+        self.slots.open(item, policy)
+    }
+    fn delete(&self, item: SecretItem) -> ProviderResult<()> {
+        let failure = |_| ErrorCategory::InternalFailure;
+        self.lost
+            .lock()
+            .map_err(failure)?
+            .retain(|&lost| lost != item);
+        self.deleted.lock().map_err(failure)?.push(item);
+        self.slots.delete(item)
+    }
+}
+
+/// The key generation of a created vault, or the refusal of setup.
+type Created = Result<u64, ErrorCategory>;
+
+/// Creates the vault with `lost` slots and returns the result and the deleted slots.
+fn create_with_lost(
+    dir: &Path,
+    lost: &[SecretItem],
+) -> Result<(Created, Vec<SecretItem>), Box<dyn Error>> {
+    let slots = Arc::new(InterruptedSlots {
+        slots: TestSlots {
+            root: dir.to_owned(),
+            fault: String::new(),
+            on_open: None,
+        },
+        lost: Mutex::new(lost.to_vec()),
+        deleted: Mutex::default(),
+    });
+    let storage: Arc<dyn PlatformSecureStorage> = slots.clone();
+    let created = Vault::new(
+        dir.to_owned(),
+        CheckedStorage::new(storage),
+        Box::new(|| Ok(())),
+    )
+    .create();
+    let deleted = slots.deleted.lock().map_err(|_| "poisoned")?.clone();
+    Ok((created.map(|status| status.key_generation), deleted))
+}
+
+/// Stops a child process after it protects DEK A, so the staged database stays unpublished.
+fn interrupt_setup(dir: &Path) -> TestResult {
+    let status = Command::new(std::env::current_exe()?)
+        .args(["--exact", "controller::tests::child_process"])
+        .env("PACT_TEST_VAULT_DIR", dir)
+        .env("PACT_TEST_VAULT_FAULT", "setup")
+        .status()?;
+    assert_eq!(status.code(), Some(73));
+    assert!(dir.join("setup.sqlite3").try_exists()?);
+    Ok(())
+}
+
+/// Unlocks a new controller of `dir` and checks the protected seed against its binding.
+fn assert_vault_opens(dir: &Path) -> TestResult {
+    let core = vault(dir, "");
+    core.unlock()?;
+    core.verify_seed()?;
+    Ok(())
+}
+
+#[test]
+fn setup_clears_an_interrupted_slot_write_of_its_staged_database() -> TestResult {
+    use SecretItem::{RecipientSeedA, VaultDekA};
+    // The process stopped during the store of the seed: setup keeps DEK A and resumes.
+    let dir = Directory::new()?;
+    interrupt_setup(&dir.0)?;
+    let dek = fs::read(dir.0.join("test-key-a"))?;
+    let (created, deleted) = create_with_lost(&dir.0, &[RecipientSeedA])?;
+    assert_eq!(created, Ok(1));
+    assert_eq!(deleted, [RecipientSeedA]);
+    assert_eq!(fs::read(dir.0.join("test-key-a"))?, dek);
+    assert_vault_opens(&dir.0)?;
+
+    // The process stopped during the store of the DEK, or after setup deleted a lost DEK:
+    // no DEK opens the staged database. A seed in slot A can only be one of this setup.
+    let cases: [(&[SecretItem], bool, &[SecretItem]); 3] = [
+        (&[VaultDekA], false, &[VaultDekA]),
+        (&[VaultDekA], true, &[VaultDekA, RecipientSeedA]),
+        (&[], true, &[RecipientSeedA]),
+    ];
+    for (lost, seed, expected) in cases {
+        let dir = Directory::new()?;
+        interrupt_setup(&dir.0)?;
+        fs::remove_file(dir.0.join("test-key-a"))?;
+        if seed {
+            fs::write(dir.0.join("test-seed-a"), [7; 32])?;
+        }
+        let (created, deleted) = create_with_lost(&dir.0, lost)?;
+        assert_eq!(created, Ok(1));
+        assert_eq!(deleted, expected);
+        assert_vault_opens(&dir.0)?;
+    }
+    Ok(())
+}
+
+#[test]
+fn setup_resumes_a_staged_database_without_a_deletion() -> TestResult {
+    let dir = Directory::new()?;
+    interrupt_setup(&dir.0)?;
+    let dek = fs::read(dir.0.join("test-key-a"))?;
+    let (created, deleted) = create_with_lost(&dir.0, &[])?;
+    assert_eq!(created, Ok(1));
+    assert_eq!(deleted, []);
+    assert_eq!(fs::read(dir.0.join("test-key-a"))?, dek);
+    Ok(())
+}
+
+#[test]
+fn a_b_slot_during_setup_refuses_before_a_deletion() -> TestResult {
+    let dir = Directory::new()?;
+    interrupt_setup(&dir.0)?;
+    fs::write(dir.0.join("test-key-b"), [17; 32])?;
+    let (created, deleted) = create_with_lost(&dir.0, &[SecretItem::RecipientSeedA])?;
+    assert_eq!(created, Err(ErrorCategory::StorageFailure));
+    assert_eq!(deleted, []);
+    assert!(dir.0.join("test-key-a").try_exists()? && dir.0.join("setup.sqlite3").try_exists()?);
+    Ok(())
+}
+
+#[test]
+fn a_slot_without_a_staged_database_is_a_loss_of_state() -> TestResult {
+    for item in [SecretItem::VaultDekA, SecretItem::RecipientSeedA] {
+        let dir = Directory::new()?;
+        let (created, deleted) = create_with_lost(&dir.0, &[item])?;
+        assert_eq!(created, Err(ErrorCategory::StorageFailure));
+        assert_eq!(deleted, []);
+        assert!(!dir.0.join("setup.sqlite3").try_exists()?);
+    }
+    // Healthy A slots of a vault whose live database is gone stay for a separate recovery.
+    let dir = Directory::new()?;
+    vault(&dir.0, "").create()?;
+    fs::remove_file(dir.0.join("vault.sqlite3"))?;
+    let (created, deleted) = create_with_lost(&dir.0, &[])?;
+    assert_eq!(created, Err(ErrorCategory::StorageFailure));
+    assert_eq!(deleted, []);
+    assert!(dir.0.join("test-key-a").try_exists()? && dir.0.join("test-seed-a").try_exists()?);
+    assert!(!dir.0.join("setup.sqlite3").try_exists()?);
+    Ok(())
+}
+
 #[test]
 fn a_lock_during_a_seed_prompt_rejects_its_result() -> TestResult {
     use std::sync::Barrier;
@@ -347,7 +523,7 @@ fn a_lock_during_a_seed_prompt_rejects_its_result() -> TestResult {
     };
     let core = Arc::new(Vault::new(
         dir.0.clone(),
-        Arc::new(slots),
+        CheckedStorage::new(Arc::new(slots)),
         Box::new(|| Ok(())),
     ));
     core.unlock()?;

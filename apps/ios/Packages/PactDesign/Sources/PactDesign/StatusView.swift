@@ -68,9 +68,9 @@ private struct StatusLabelStyle: LabelStyle {
 }
 
 #if DEBUG
-    #Preview("Candidate trust states") {
+    #Preview("Trust states") {
         List {
-            ForEach(CandidateTrustState.allCases, id: \.self) { state in
+            ForEach(TrustStatePresentation.allCases, id: \.self) { state in
                 StatusView(state.content)
             }
         }
