@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
-use std::path::PathBuf;
+use std::path::{Component, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, MutexGuard};
 
@@ -76,19 +76,28 @@ impl Action<'_> {
 
 impl Vault {
     /// Creates a locked controller. The platform supplies a private, non-backup directory.
-    #[must_use]
+    ///
+    /// # Errors
+    ///
+    /// Rejects a directory that is not absolute or that has a `..` component. The check is lexical and does not read the file system.
     pub fn new(
         directory: PathBuf,
         storage: CheckedStorage,
         protect_files: Box<dyn Fn() -> Result<()> + Send + Sync>,
-    ) -> Self {
-        Self {
+    ) -> Result<Self> {
+        let clean = directory
+            .components()
+            .all(|c| matches!(c, Component::RootDir | Component::Normal(_)));
+        if !directory.is_absolute() || !clean {
+            return Err(ErrorCategory::MalformedInput);
+        }
+        Ok(Self {
             directory,
             storage,
             protect_files,
             closed: AtomicBool::new(false),
             session: Mutex::default(),
-        }
+        })
     }
     fn state(&self) -> Result<MutexGuard<'_, Session>> {
         self.session

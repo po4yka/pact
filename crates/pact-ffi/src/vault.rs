@@ -58,15 +58,11 @@ impl VaultController {
         files: Arc<dyn VaultFilesProvider>,
     ) -> Result<Arc<Self>, PactError> {
         guard(AssertUnwindSafe(move || {
-            let path = PathBuf::from(directory);
-            if !path.is_absolute() {
-                return Err(PactError::MalformedInput);
-            }
             Ok(Arc::new(Self(pact_vault::Vault::new(
-                path,
+                PathBuf::from(directory),
                 CheckedStorage::new(Arc::new(ForeignSecureStorage::new(storage))),
                 Box::new(move || files.protect_files().map_err(PactError::category)),
-            ))))
+            )?)))
         }))
     }
     /// Creates the first vault or completes authenticated initial setup after interruption.
