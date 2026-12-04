@@ -54,7 +54,7 @@ impl VaultController {
     #[uniffi::constructor]
     pub fn new(
         directory: String,
-        storage: Arc<dyn SecureStorageProvider>,
+        storage: Box<dyn SecureStorageProvider>,
         files: Arc<dyn VaultFilesProvider>,
     ) -> Result<Arc<Self>, PactError> {
         guard(AssertUnwindSafe(move || {

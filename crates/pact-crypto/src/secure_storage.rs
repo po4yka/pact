@@ -99,7 +99,7 @@ impl ProtectionLevel {
 }
 
 /// The DEK, X-Wing seed and public probe each have 32 bytes.
-const ITEM_BYTES: usize = 32;
+pub const ITEM_BYTES: usize = 32;
 
 /// The fixed value of [`SecretItem::StorageProbe`]. It is not a secret.
 const PROBE_VALUE: [u8; ITEM_BYTES] = *b"Pact/SecureStorageProbe/1\0\0\0\0\0\0\0";
