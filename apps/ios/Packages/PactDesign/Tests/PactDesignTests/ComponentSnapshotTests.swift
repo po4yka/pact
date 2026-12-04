@@ -17,16 +17,16 @@ import UIKit
 /// `apps/ios/README.md` tells how to record the images again after an
 /// intended change of the UI.
 ///
-/// The screens use the candidate sample data of `PreviewSamples.swift`. The
-/// images have the height of the screen. At the text size AX2, the last fact
-/// of the fact list is below the image, so a separate snapshot covers a
-/// status view with a detail line.
+/// The screens use the trust states of `TrustStatePresentation` and the
+/// sample data of `PreviewSamples.swift`. The images have the height of the
+/// screen. At the text size AX2, the last fact of the fact list is below the
+/// image, so a separate snapshot covers a status view with a detail line.
 @Suite struct ComponentSnapshotTests {
     @Test(arguments: SnapshotVariant.allCases)
     func theStatusViewsAgreeWithTheirRecordedSnapshot(variant: SnapshotVariant) {
         let screen = NavigationStack {
             List {
-                ForEach(CandidateTrustState.allCases, id: \.self) { state in
+                ForEach(TrustStatePresentation.allCases, id: \.self) { state in
                     StatusView(state.content)
                 }
             }
@@ -52,7 +52,7 @@ import UIKit
                     ContactHeader(
                         localName: "Boris",
                         deviceName: "iPhone of Boris",
-                        status: CandidateTrustState.verified.content
+                        status: TrustStatePresentation.verified.content
                     )
                 }
             }
