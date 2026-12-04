@@ -13,7 +13,7 @@ This schema is the payload of the signed request. It is the plaintext after caps
 - An integer has the shortest form. A byte string has exactly the given length.
 - After the decode, the parser encodes the value again. The two byte sequences MUST be equal.
 - The total size of the request is at most 64 KiB, and the encoded structured intent is at most 16 KiB ([CRYPTOGRAPHY.md §5.3](../../docs/CRYPTOGRAPHY.md#53-limits-of-the-first-version)). The parser checks the total size before it decodes. The schema bounds each text field, so a valid structured intent is at most about 8.3 KiB.
-- `payee_name` and `purpose` are critical text: at most 4 KiB, with a visible character, and without a control, separator, or invisible character. `currency` and `account` have their own rules in the tables below ([ARCHITECTURE.md §15.5](../../docs/ARCHITECTURE.md#155-ui-model)).
+- `payee_name` and `purpose` are critical text: at most 4 KiB, with a visible character, and without a control character, a separator, an invisible character, or a code point without an assigned character. `currency` and `account` have their own rules in the tables below ([ARCHITECTURE.md §15.5](../../docs/ARCHITECTURE.md#155-ui-model)).
 
 ## ApprovalRequest
 
