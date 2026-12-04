@@ -3,9 +3,6 @@
 import PactCoreFFI
 import SwiftUI
 
-// Each `switch` is exhaustive and has no `default` case. A new value in the
-// Rust core is then a compile error here, not a wrong label.
-
 extension ProfilePurpose {
     var label: LocalizedStringKey {
         switch self {

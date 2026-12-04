@@ -1,12 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-# REUSE 3.3 information for the repository (docs/STATIC-ANALYSIS.md §6.1).
-# The first annotation gives the copyright text for each file. The license
 # comes from the SPDX-License-Identifier line of each file that can carry a
-# comment (AGENTS.md, Conventions), so `reuse lint` finds a file without it.
-# The second annotation gives the license for files that cannot carry a
-# comment. REUSE uses only the last annotation that matches a file, so each
-# annotation repeats the copyright text. Add the test vectors to the second
-# annotation when they exist.
 version = 1
 
 [[annotations]]
@@ -24,12 +17,8 @@ path = [
   "fuzz/corpus/approval_request/seed-*.cbor",
   "**/Package.resolved",
   "**/*.png",
-  # The String Catalogs are JSON, which has no comment syntax.
   "**/*.xcstrings",
-  # The JSON configuration of swift format, which has no comment syntax.
   "apps/ios/.swift-format",
-  # Xcode and Gradle write these files and remove a comment that they do not
-  # know.
   "apps/ios/Pact.xcodeproj/project.pbxproj",
   "apps/ios/Pact.xcodeproj/xcshareddata/xcschemes/*.xcscheme",
   "apps/ios/*.xctestplan",
@@ -38,12 +27,8 @@ path = [
   "apps/android/gradle/verification-keyring.keys",
   "apps/android/build-logic/gradle/verification-metadata.xml",
   "apps/android/build-logic/gradle/verification-keyring.keys",
-  # cargo vet writes these files again on each change of the audits.
   "supply-chain/*.toml",
   "supply-chain/imports.lock",
-  # The generated UniFFI bindings (docs/STATIC-ANALYSIS.md §1, rule 4).
-  # tools/packaging/generate-bindings.sh writes them, and its --check mode
-  # compares them byte for byte, so they cannot carry a line of their own.
   "apps/android/core/ffi/src/main/kotlin/dev/po4yka/pact/core/ffi/generated/*.kt",
   "apps/ios/Packages/PactCoreFFI/Sources/PactCoreBindings/*.swift",
   "apps/ios/Packages/PactCoreFFI/Headers/PactCoreRustFFI/*",
@@ -52,8 +37,6 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 The Pact contributors"
 SPDX-License-Identifier = "MPL-2.0"
 
-# The Gradle wrapper comes from Gradle without change. Its scripts state the
-# Apache-2.0 license; the JAR file cannot carry it.
 [[annotations]]
 path = [
   "apps/android/gradlew",
@@ -64,11 +47,6 @@ precedence = "override"
 SPDX-FileCopyrightText = "2015 the original authors of Gradle"
 SPDX-License-Identifier = "Apache-2.0"
 
-# Material Symbols Outlined, as the vector drawables that the Android Asset
-# Studio writes (docs/PLATFORM-STACK.md §3.4). Google publishes Material
-# Symbols under the Apache-2.0 license. Pact removed the android:tint
-# attribute, because the project has no AppCompat theme attribute; a comment
-# in each file states this change.
 [[annotations]]
 path = ["apps/android/core/designsystem/src/main/res/drawable/symbol_*.xml"]
 precedence = "override"
@@ -76,8 +54,6 @@ SPDX-FileCopyrightText = "Google LLC"
 SPDX-License-Identifier = "Apache-2.0"
 
 # These documents quote the text "SPDX-License-Identifier: MPL-2.0" as an
-# example, and REUSE cannot parse the quote as a license expression. For these
-# files only, REUSE uses this annotation and ignores the file text.
 [[annotations]]
 path = ["AGENTS.md", "README.md", "docs/STATIC-ANALYSIS.md"]
 precedence = "override"

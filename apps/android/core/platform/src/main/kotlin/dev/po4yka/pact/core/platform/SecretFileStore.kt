@@ -66,7 +66,6 @@ internal class SecretFileStore(
     fun write(item: SecretItem, bytes: ByteArray) {
         io {
             ioCheck(directory.isDirectory || directory.mkdirs())
-            // Persist the directory entry before reporting its first wrapped key as durable.
             syncDirectory(directory.parentFile ?: throw storageFailure())
             val target = file(item)
             val temporary = File(directory, "${item.fileName()}.tmp")
@@ -91,7 +90,6 @@ internal class SecretFileStore(
         } else if (Files.notExists(directory.toPath(), LinkOption.NOFOLLOW_LINKS)) {
             return
         }
-        // A previous unlink may have succeeded while its directory sync failed.
         io { syncDirectory(directory) }
     }
 

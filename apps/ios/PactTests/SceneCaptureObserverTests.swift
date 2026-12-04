@@ -27,7 +27,6 @@ import UIKit
         view.onChange = { reported.append($0) }
 
         window.addSubview(view)
-        // The first value comes from the window scene. It is known.
         #expect(reported.first.map { $0 != .unknown } == true)
 
         window.traitOverrides.sceneCaptureState = state

@@ -19,8 +19,6 @@ IOS = ROOT / "apps" / "ios"
 ENTITLEMENTS_SETTING = "Pact/Pact.entitlements"
 APP_BUNDLE_ID = "dev.po4yka.pact"
 
-# One XCBuildConfiguration object of project.pbxproj: its name comment and
-# the text of its buildSettings dictionary.
 CONFIGURATION = re.compile(
     r"/\* (?P<name>\w+) \*/ = \{\s*isa = XCBuildConfiguration;\s*"
     r"buildSettings = \{(?P<settings>.*?)\n\t\t\t\};",
@@ -59,8 +57,6 @@ class BuildSettingTest(unittest.TestCase):
                     settings,
                     rf"\n\s*CODE_SIGN_ENTITLEMENTS = {re.escape(ENTITLEMENTS_SETTING)};",
                 )
-                # A conditional value, for example for the device SDK only,
-                # would replace the file in some builds.
                 self.assertNotIn("CODE_SIGN_ENTITLEMENTS[", settings)
 
     def test_parser_finds_only_the_app_target(self) -> None:

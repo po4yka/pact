@@ -37,22 +37,14 @@ class PactDetektPlugin : Plugin<Project> {
             buildUponDefaultConfig.set(true)
             ignoreFailures.set(true)
             config.setFrom(rootProject.file("config/detekt/detekt.yml"))
-            // The SARIF paths are relative to the root of the repository, as GitHub code
-            // scanning expects.
             basePath.set(rootProject.layout.projectDirectory.dir("../.."))
         }
         val reportMerge = rootProject.tasks.named<ReportMergeTask>(REPORT_MERGE_TASK)
         tasks.withType<Detekt>().configureEach {
             exclude("dev/po4yka/pact/core/ffi/generated/**")
-            // The classpath of `detekt<Variant>` contains the classes that KSP generates, but
-            // detekt 2.0.0-alpha.7 does not declare the dependency on `ksp<Variant>Kotlin`.
-            // Gradle rejects such an implicit dependency.
             val kspTask = "ksp${name.removePrefix("detekt")}Kotlin"
             dependsOn(tasks.matching { it.name == kspTask })
             reports.sarif.required.set(true)
-            // `detektDebug` and `detektRelease` both analyze `src/main`. Only the reports of the
-            // debug variant go into the merged report, so each finding occurs once. No module
-            // has a source set of the release build type.
             if (!name.contains(RELEASE_VARIANT)) {
                 finalizedBy(reportMerge)
                 val sarif = reports.sarif.outputLocation

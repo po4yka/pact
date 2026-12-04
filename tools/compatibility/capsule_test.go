@@ -1,7 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
 
-// This host-only reference uses Go 1.27.4 standard library implementations.
-// The deterministic random source is available only in Go tests.
 package compatibility
 
 import (
@@ -22,7 +20,6 @@ import (
 var emit = flag.Bool("emit-capsule", false, "print the public compatibility input as JSON")
 var returned = flag.String("returned-capsule", "", "open a raw capsule from a second provider")
 
-// Only lengths used by this small, fixed reference object are supported.
 func bstr(value []byte) []byte {
 	var head []byte
 	switch n := len(value); {
@@ -44,7 +41,6 @@ func capsuleHeader(id, route []byte) []byte {
 	return join([]byte{0xa4, 0, 1, 1, 2, 2}, bstr(id), []byte{3}, bstr(route))
 }
 
-// The reference cases use key versions below 24.
 func capsuleInfoInput(bundle []byte, version byte) []byte {
 	return join([]byte{0x84, 0x6b}, []byte("Pact/HPKE/1"), []byte{2}, bstr(bundle), []byte{version})
 }
@@ -60,7 +56,6 @@ func mustHex(t *testing.T, value string) []byte {
 
 func TestCapsule(t *testing.T) {
 	cryptotest.SetGlobalRandom(t, 1)
-	// Published recipient material from draft-ietf-hpke-pq-05 Appendix A.5.1.
 	ikm := mustHex(t, "c8575d137deab99ac98fb0873048c83c3a1f47ef5b409f609c0ca652f58c83e0")
 	key, err := hpke.MLKEM768X25519().DeriveKeyPair(ikm)
 	if err != nil {
@@ -75,7 +70,6 @@ func TestCapsule(t *testing.T) {
 		t.Fatal("key derivation differs from the draft-05 recipient key")
 	}
 
-	// Fixed public inputs stand for an authenticated local route and bundle hash.
 	id := bytes.Repeat([]byte{0x11}, 32)
 	route := bytes.Repeat([]byte{0x22}, 32)
 	bundleHash := bytes.Repeat([]byte{0x33}, 64)
@@ -107,8 +101,6 @@ func TestCapsule(t *testing.T) {
 	if err != nil || !bytes.Equal(out, plaintext) || !previous.accept(out) {
 		t.Fatalf("open: %v, plaintext match: %v", err, bytes.Equal(out, plaintext))
 	}
-	// A forwarder can seal the intact event without either management secret.
-	// The next recipient has a different route, bundle and HPKE private key.
 	nextKey, err := hpke.MLKEM768X25519().GenerateKey()
 	if err != nil {
 		t.Fatal(err)
@@ -156,8 +148,6 @@ func TestCapsule(t *testing.T) {
 		{"changed encapsulation", flip(enc), ct, aad, info[:]},
 		{"changed tag", enc, flip(ct), aad, info[:]},
 	} {
-		// All encapsulations have the correct size and a usable X25519 point.
-		// These inputs must reach AEAD authentication, including the changed key.
 		recipient, err := hpke.NewRecipient(test.enc, key, hpke.HKDFSHA256(), hpke.AES256GCM(), test.info)
 		if err != nil {
 			t.Fatalf("%s failed during setup: %v", test.name, err)
@@ -167,7 +157,6 @@ func TestCapsule(t *testing.T) {
 			t.Fatalf("%s: expected Open to fail with no plaintext", test.name)
 		}
 	}
-	// A truncated encapsulation is a format error during recipient setup.
 	if _, err := hpke.NewRecipient(enc[:len(enc)-1], key, hpke.HKDFSHA256(), hpke.AES256GCM(), info[:]); err == nil {
 		t.Fatal("recipient setup accepted a truncated encapsulation")
 	}

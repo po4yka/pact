@@ -1,13 +1,4 @@
 # SPDX-License-Identifier: MPL-2.0
-# The Rust jobs of docs/STATIC-ANALYSIS.md §7.2: rust-lint, rust-test,
-# rust-supply-chain, rust-miri, and rust-fuzz-smoke. Each one is blocking.
-#
-# Rules (STATIC-ANALYSIS §1, §6.3): each action is pinned by its full commit
-# SHA with the version in a comment; a Cargo tool is installed with
-# `cargo install --locked --version`; the workflow has no permissions by
-# default. The stable toolchain comes from rust-toolchain.toml. Miri and
-# cargo-fuzz use the pinned nightly of §3.6 in their jobs only.
-# A tool update is a dependency change (AGENTS.md, Conventions).
 
 name: rust
 
@@ -20,13 +11,10 @@ permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  # A new push cancels the older run of a pull request only; runs on main,
-  # scheduled runs, and manual runs finish.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   CARGO_TERM_COLOR: always
-  # The nightly toolchain of Miri and cargo-fuzz (STATIC-ANALYSIS §3.6).
   PACT_NIGHTLY: nightly-2026-11-28
 
 jobs:
@@ -77,9 +65,6 @@ jobs:
       - name: Tests of the workspace
         run: cargo test --workspace --locked
 
-      # The script builds the host library of pact-ffi (libpact_ffi.so on
-      # Linux) and compares the generated Kotlin and Swift bindings with the
-      # committed files.
       - name: The committed UniFFI bindings are current
         run: tools/packaging/generate-bindings.sh --check
 
@@ -87,7 +72,6 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # Provider functions can only register callbacks. Checksums are separate.
           nm -D --defined-only --format=just-symbols target/debug/libpact_ffi.so |
             grep -E '^uniffi_pact_ffi_fn_.*_(securestorageprovider|vaultfilesprovider)(_|$)' |
             LC_ALL=C sort |
@@ -142,7 +126,6 @@ jobs:
       - name: Install the pinned nightly with Miri
         run: rustup toolchain install "${PACT_NIGHTLY}" --profile minimal --component miri,rust-src
 
-      # The crates without FFI (STATIC-ANALYSIS §3.6).
       - name: Miri
         run: >-
           cargo "+${PACT_NIGHTLY}" miri test --locked

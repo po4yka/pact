@@ -216,7 +216,6 @@ fn record_metadata_stays_in_the_encrypted_manifest() -> TestResult {
     let core = vault(&dir.0, "")?;
     core.create()?;
     let path = dir.0.join("vault.sqlite3");
-    // Keep a reader open across the write to inspect a live WAL.
     let db = Connection::open(&path)?;
     assert_eq!(
         db.prepare("SELECT * FROM records")?
@@ -246,8 +245,6 @@ fn record_metadata_stays_in_the_encrypted_manifest() -> TestResult {
     let sealed = stmt
         .query_map([], |row| row.get::<_, Vec<u8>>(0))?
         .collect::<rusqlite::Result<Vec<_>>>()?;
-    // Schema 1 has three empty arrays, a short CBOR string and a seed binding.
-    // The only extra bytes in each row are the 16-byte authentication tag.
     let lengths: Vec<_> = sealed.iter().map(Vec::len).collect();
     assert_eq!(lengths, [17, 17, 17, 1 + label.len() + 16, 69 + 16]);
     let wal = fs::read(dir.0.join("vault.sqlite3-wal"))?;
@@ -304,7 +301,6 @@ fn corrupt_data_never_authorizes_cleanup_or_a_new_identity() -> TestResult {
         "UPDATE records SET sealed=zeroblob(length(sealed)) WHERE id=(SELECT min(id) FROM records)",
         "UPDATE bootstrap SET id=randomblob(32)",
         "UPDATE bootstrap SET salt=randomblob(32)",
-        // Generation 3 selects the same slot as generation 1.
         "UPDATE bootstrap SET generation=x'0000000000000003'",
         "UPDATE bootstrap SET version=x'0000000000000002'",
         "UPDATE bootstrap SET nonce=randomblob(24)",
@@ -331,9 +327,6 @@ fn rows(db: &Connection) -> rusqlite::Result<Vec<(Vec<u8>, Vec<u8>)>> {
         .collect()
 }
 
-// The three tamper cases of docs/VAULT-AND-ARCHIVE.md, "Vault records". The
-// third case, a full rollback to an older consistent snapshot, is not detected
-// by local authentication; the specification states this limit.
 #[test]
 fn two_exchanged_rows_release_no_record() -> TestResult {
     let dir = Directory::new()?;
@@ -364,7 +357,6 @@ fn an_older_row_under_the_current_manifest_is_unavailable() -> TestResult {
     let label = "newer label";
     core.set_label(label)?;
     core.lock()?;
-    // The label record is the only row that grows; it is now at version 2.
     let (id, stale) = old
         .into_iter()
         .zip(rows(&db)?)
@@ -447,7 +439,6 @@ impl PlatformSecureStorage for InterruptedSlots {
             .lock()
             .map_err(failure)?
             .retain(|&lost| lost != item);
-        // Each anchor write and check deletes anchor slots. The tests count the protected slots.
         if !matches!(item, SecretItem::VaultAnchorA | SecretItem::VaultAnchorB) {
             self.deleted.lock().map_err(failure)?.push(item);
         }
@@ -507,7 +498,6 @@ fn assert_vault_opens(dir: &Path) -> TestResult {
 fn setup_clears_an_interrupted_slot_write_of_its_staged_database() -> TestResult {
     use SecretItem::{RecipientSeedA, VaultDekA};
     let _exclusive = SPAWN.write().unwrap_or_else(PoisonError::into_inner);
-    // The process stopped during the store of the seed: setup keeps DEK A and resumes.
     let dir = Directory::unshared()?;
     interrupt_setup(&dir.0)?;
     let dek = fs::read(dir.0.join("test-key-a"))?;
@@ -517,8 +507,6 @@ fn setup_clears_an_interrupted_slot_write_of_its_staged_database() -> TestResult
     assert_eq!(fs::read(dir.0.join("test-key-a"))?, dek);
     assert_vault_opens(&dir.0)?;
 
-    // The process stopped during the store of the DEK, or after setup deleted a lost DEK:
-    // no DEK opens the staged database. A seed in slot A can only be one of this setup.
     let cases: [(&[SecretItem], bool, &[SecretItem]); 3] = [
         (&[VaultDekA], false, &[VaultDekA]),
         (&[VaultDekA], true, &[VaultDekA, RecipientSeedA]),
@@ -574,7 +562,6 @@ fn a_slot_without_a_staged_database_is_a_loss_of_state() -> TestResult {
         assert_eq!(deleted, []);
         assert!(!dir.0.join("setup.sqlite3").try_exists()?);
     }
-    // Healthy A slots of a vault whose live database is gone stay for a separate recovery.
     let dir = Directory::new()?;
     vault(&dir.0, "")?.create()?;
     fs::remove_file(dir.0.join("vault.sqlite3"))?;

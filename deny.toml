@@ -1,34 +1,21 @@
 # SPDX-License-Identifier: MPL-2.0
-# Configuration of cargo-deny 0.22.2 (docs/STATIC-ANALYSIS.md §3.5).
-# `cargo deny check` runs the four parts: advisories, licenses, bans, and
-# sources. The rust-supply-chain CI job runs it.
 
 [graph]
-# Check the dependencies of each feature and each target, so a dependency
-# that only one platform or one feature uses is also checked.
 all-features = true
 
 [output]
 feature-depth = 1
 
 [advisories]
-# Each RustSec advisory fails the check. Unmaintained and unsound notices
-# also fail, for direct and transitive dependencies.
 unmaintained = "all"
 unsound = "all"
 yanked = "deny"
-# An exception names the advisory ID, the reason, and the end date of the
-# exception, for example:
-# { id = "RUSTSEC-0000-0000", reason = "… Remove by 2027-01-31." }
 ignore = [
   # The user approved this exception on 2026-11-30.
   { id = "RUSTSEC-2026-0374", reason = "basic-toml is unmaintained and has no safe upgrade. It comes only through the pinned uniffi 0.33.0 -> uniffi_bindgen -> askama 0.16.1, which generate the binding templates at build time. Check a UniFFI update again; remove by 2027-02-28." },
 ]
 
 [licenses]
-# Licenses that are compatible with MPL-2.0. A crate with an unknown or a
-# missing license fails the check. Add a license only when a dependency needs
-# it; a new dependency needs the approval of the user (AGENTS.md, Conventions).
 allow = [
   "Apache-2.0",
   "Apache-2.0 WITH LLVM-exception",
@@ -40,32 +27,24 @@ confidence-threshold = 0.93
 exceptions = [{ crate = "minicbor@2.3.1", allow = ["BlueOak-1.0.0"] }]
 
 [licenses.private]
-# The workspace crates have `publish = false`. Check their license too.
 ignore = false
 
 [bans]
 multiple-versions = "warn"
 wildcards = "deny"
-# The workspace crates refer to each other by path, without a version. They
-# are not published (`publish = false`).
 allow-wildcard-paths = true
 highlight = "all"
 deny = [
-  # Pact has no backend (AGENTS.md, invariant 13): no HTTP client or server.
   { crate = "reqwest", reason = "Pact has no backend (invariant 13)" },
   { crate = "hyper", reason = "Pact has no backend (invariant 13)" },
   { crate = "ureq", reason = "Pact has no backend (invariant 13)" },
   { crate = "curl", reason = "Pact has no backend (invariant 13)" },
   { crate = "isahc", reason = "Pact has no backend (invariant 13)" },
-  # The cryptographic libraries are selected in CRYPTOGRAPHY.md §14. A
-  # cryptographic crate that is not selected there is added here by name when
-  # it appears.
   { crate = "openssl", reason = "Not a selected cryptographic library (CRYPTOGRAPHY.md §14)" },
   { crate = "openssl-sys", reason = "Not a selected cryptographic library (CRYPTOGRAPHY.md §14)" },
 ]
 
 [sources]
-# Only crates.io. A Git dependency or another registry fails the check.
 unknown-registry = "deny"
 unknown-git = "deny"
 allow-registry = ["https://github.com/rust-lang/crates.io-index"]

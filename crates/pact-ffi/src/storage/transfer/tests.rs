@@ -177,13 +177,11 @@ fn each_item_moves_exactly_its_own_length() {
         .unwrap();
         assert_eq!(opened.expose_secret(), vec![5; len].as_slice());
 
-        // A secret of the length of the other item fails before the callback.
         let wrong = SecretBytes::from_vec(vec![9; other]).unwrap();
         assert!(matches!(
             protect(item, &wrong, |_| panic!("the callback must not run")),
             Err(PactError::MalformedInput)
         ));
-        // The native side cannot choose a different length in either direction.
         for size in [len - 1, len + 1, other] {
             let mut dest = vec![17; size];
             assert!(

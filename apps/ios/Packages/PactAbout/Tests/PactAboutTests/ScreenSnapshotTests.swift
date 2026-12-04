@@ -68,16 +68,11 @@ enum SnapshotVariant: String, CaseIterable, Sendable {
             traits.preferredContentSizeCategory =
                 self == .largeText ? .accessibilityLarge : .large
         }
-        // The size and the safe area of the iPhone 18 Pro Max screen in
-        // portrait orientation, in points.
         let iPhone = ViewImageConfig(
             safeArea: UIEdgeInsets(top: 62, left: 0, bottom: 34, right: 0),
             size: CGSize(width: 440, height: 956),
             traits: traits
         )
-        // A small perceptual tolerance accepts the differences of
-        // anti-aliasing between two Mac computers. It does not accept a
-        // different layout or a different text.
         return .image(perceptualPrecision: 0.98, layout: .device(config: iPhone), traits: traits)
     }
 }

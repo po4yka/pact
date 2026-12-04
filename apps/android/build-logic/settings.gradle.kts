@@ -10,9 +10,6 @@ pluginManagement {
             }
         }
         mavenCentral()
-        // The Gradle Plugin Portal gives only the plugin markers and the plugins that are not in
-        // Maven Central. Each other module comes from Maven Central or Google. In CI, POM files
-        // that came from the portal failed dependency verification at random.
         gradlePluginPortal {
             content {
                 includeModuleByRegex(".*", ".*\\.gradle\\.plugin")
@@ -34,9 +31,6 @@ dependencyResolutionManagement {
             }
         }
         mavenCentral()
-        // The Gradle Plugin Portal gives only the plugin markers and the plugins that are not in
-        // Maven Central. Each other module comes from Maven Central or Google. In CI, POM files
-        // that came from the portal failed dependency verification at random.
         gradlePluginPortal {
             content {
                 includeModuleByRegex(".*", ".*\\.gradle\\.plugin")

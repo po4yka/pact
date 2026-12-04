@@ -34,7 +34,6 @@ public fun ContactHeader(
     ListItem(
         modifier = modifier,
         leadingContent = {
-            // The name follows the icon, so the icon has no description of its own.
             Icon(painter = painterResource(R.drawable.symbol_person), contentDescription = null)
         },
         supportingContent = {

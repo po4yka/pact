@@ -1,13 +1,4 @@
 # SPDX-License-Identifier: MPL-2.0
-# The iOS jobs of docs/STATIC-ANALYSIS.md §7.2: ios-lint and ios-test
-# (blocking).
-#
-# Rules (STATIC-ANALYSIS §1, §6.3): each action is pinned by its full commit
-# SHA with the version in a comment; the workflow has no permissions by
-# default. The runner image `xcode-27` has Xcode 27.2 and the iOS 27.2
-# simulator. SwiftLint 0.65.1 comes from the SwiftLintPlugins package of
-# apps/ios/Tools. A tool update is a dependency change (AGENTS.md,
-# Conventions).
 
 name: ios
 
@@ -20,8 +11,6 @@ permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  # A new push cancels the older run of a pull request only; runs on main,
-  # scheduled runs, and manual runs finish.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -57,13 +46,9 @@ jobs:
       - name: SwiftLint (swiftlint lint --strict)
         run: apps/ios/lint.sh
 
-      # analyze.sh does a clean build for testing with warnings as errors
-      # (§5.2), then runs the analyzer rules with its compiler log (§5.4).
       - name: Build with warnings as errors, then swiftlint analyze
         run: apps/ios/analyze.sh
 
-      # Enforced memory tagging without soft mode, and a Release build for a
-      # device that links the XCFramework (STATIC-ANALYSIS.md §5.6).
       - name: Enhanced Security (check-enhanced-security.sh)
         run: apps/ios/check-enhanced-security.sh
 
@@ -94,14 +79,9 @@ jobs:
           rustup toolchain install
           tools/packaging/build-xcframework.sh
 
-      # The application target (test plan configuration "Default") and the
-      # tests of each Swift package.
       - name: Tests (test.sh)
         run: apps/ios/test.sh
 
-      # sanitize.sh uses one DerivedData folder for each sanitizer. A
-      # sanitizer step runs also when an earlier test step failed, so one run
-      # reports each result.
       - name: Tests with Address Sanitizer (sanitize.sh address)
         if: ${{ !cancelled() && steps.xcframework.outcome == 'success' }}
         run: apps/ios/sanitize.sh address

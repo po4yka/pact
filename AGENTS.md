@@ -307,11 +307,13 @@ git ls-files -z -- '*.md' | xargs -0 lychee --offline --include-fragments --no-p
 actionlint
 zizmor --offline .
 python3 tools/check_size.py
+python3 tools/check_comments.py
 python3 -m unittest discover -s tools
 python3 -m unittest discover -s .claude/hooks
 ```
 
 - `tools/check_size.py` checks the file length limits of `docs/STATIC-ANALYSIS.md` §8.2.
+- `tools/check_comments.py` bans comments (`docs/STATIC-ANALYSIS.md` §6.7). Do not add a comment: put a decision into an ADR in `docs/adr/` and a workaround into an issue. The budget in `tools/comment_budget.json` only goes down; after you delete a counted comment, run `python3 tools/check_comments.py --update`. The skill `/delete-comment` removes the remaining comments.
 - The versions are REUSE 6.3.0, typos 1.52.2, lychee 0.24.2, actionlint 1.7.12, and zizmor 1.33.1. The workflow pins each one. A different local version can give a different result, so CI decides.
 - Ask the user before you install or download a tool, also with `uvx`. With the approval of the user and without `reuse` on the `PATH`, run `uvx --from 'reuse[charset-normalizer]==6.3.0' reuse lint`. Without zizmor 1.33.1, run `uvx zizmor@1.33.1 --offline .`.
 - `lefthook.yml` runs typos and `tools/check_size.py` on the staged files before a commit, and `cargo fmt --check`, the ktfmt check, and `apps/ios/format.sh --check` when a staged file is in their language. It runs `cargo clippy` (when a pushed file is a Rust source, a TOML file, or `Cargo.lock`), `reuse lint`, and the link check before a push, after `lefthook install`. Do not run `lefthook install` for the user: it changes the git hooks of each worktree of the repository.

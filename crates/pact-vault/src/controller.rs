@@ -167,8 +167,6 @@ impl Vault {
     }
 
     fn run(&self, action: Action<'_>) -> Result<VaultStatus> {
-        // Snapshot the epoch before performing I/O. A background transition while waiting for
-        // a file or generating an ID must also cancel setup and unlock.
         if self.closed.load(Ordering::Acquire) {
             return Err(ErrorCategory::Locked);
         }
@@ -307,7 +305,6 @@ impl Operation<'_> {
             }
             return self.delete(other);
         }
-        // Only a crash between a commit and its anchor leaves the previous version alone.
         let previous = boot.version.checked_sub(1).ok_or(STORAGE)?.to_be_bytes();
         let found = self.open_anchor(other)?.ok_or(STORAGE)?;
         if found.expose_secret().get(..previous.len()) != Some(previous.as_slice()) {
@@ -378,7 +375,6 @@ impl Operation<'_> {
             self.delete(other(current))?;
             let fresh = Self::fresh()?;
             self.protect(other(current), &fresh)?;
-            // Encrypt with the generated key and verify with the key opened from the slot.
             let opened = self.required(other(current))?;
             Some((generation, SystemEntropy::public_bytes()?, fresh, opened))
         } else {

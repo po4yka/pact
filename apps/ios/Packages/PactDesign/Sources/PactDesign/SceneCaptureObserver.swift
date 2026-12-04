@@ -61,7 +61,6 @@ final class CaptureTraitView: UIView {
     }
 
     private func report() {
-        // Out of a window, the trait has no value: the state is unknown.
         let capture =
             window == nil ? ScreenCapture.unknown : ScreenCapture(traitCollection.sceneCaptureState)
         onChange?(capture)

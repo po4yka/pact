@@ -1,22 +1,5 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MPL-2.0
-#
-# Checks the Enhanced Security configuration of the application target
-# (docs/ARCHITECTURE.md §13.5, docs/STATIC-ANALYSIS.md §5.6):
-#
-# 1. tools/check_enhanced_security.py checks the entitlements file and the
-#    build settings of the configurations Debug and Release. Enforced memory
-#    tagging is required, and soft mode is refused.
-# 2. A build of the configuration Release for a generic iOS device shows that
-#    the application links with the prebuilt Rust XCFramework. The build is
-#    not signed: a signed device build needs a provisioning profile. The
-#    script also checks that the executable has only the arm64 slice, because
-#    the XCFramework has no arm64e slice.
-#
-#   check-enhanced-security.sh
-#
-# Run tools/packaging/build-xcframework.sh first: the package PactCoreFFI
-# needs the XCFramework of the Rust core.
 
 set -euo pipefail
 

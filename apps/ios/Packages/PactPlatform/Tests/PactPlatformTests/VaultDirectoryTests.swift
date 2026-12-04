@@ -76,7 +76,6 @@ private final class TestSlots: SecureStorage {
         let directory = temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }
         #if targetEnvironment(simulator)
-            // A runtime can accept the attribute write without retaining Complete protection.
             if try !simulatorSupportsCompleteDirectories() {
                 #expect(throws: PactCoreError.storageFailure) {
                     try VaultDirectory.prepare(in: directory)
@@ -135,8 +134,6 @@ private final class TestSlots: SecureStorage {
         let directory = temporaryDirectory()
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }
-        // File protection and key slots are test providers. The controller and its database
-        // use the same linked Rust core as the application on both device and simulator.
         try await exerciseRustVault(in: directory, protect: {})
     }
 

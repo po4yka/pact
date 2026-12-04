@@ -1,14 +1,4 @@
 # SPDX-License-Identifier: MPL-2.0
-# The Android jobs of docs/STATIC-ANALYSIS.md §7.2: android-lint and
-# android-test (blocking), and android-detekt (advisory).
-#
-# Rules (STATIC-ANALYSIS §1, §6.3): each action is pinned by its full commit
-# SHA with the version in a comment; the workflow has no permissions by
-# default. Gradle runs with --warning-mode=fail, except the ktfmt step, whose
-# plugin calls a deprecated Gradle API (§4.4), and the detekt job (§4.5).
-# Gradle dependency verification is strict, so a resolved artifact without a
-# checksum fails the build. A tool update is a dependency change (AGENTS.md,
-# Conventions).
 
 name: android
 
@@ -21,8 +11,6 @@ permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  # A new push cancels the older run of a pull request only; runs on main,
-  # scheduled runs, and manual runs finish.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 defaults:
@@ -36,7 +24,7 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: read
-      security-events: write # Upload of the Android Lint SARIF report (§4.3)
+      security-events: write
     steps:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -52,8 +40,6 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
-          # The open-source (MIT) cache provider. The default provider uses a
-          # library that is not open source (STATIC-ANALYSIS §6.3).
           cache-provider: basic
 
       - name: Install the Android platform and the NDK
@@ -70,13 +56,9 @@ jobs:
       - name: Format (ktfmt)
         run: ./gradlew -Ppact.ktfmt=true ktfmtCheck
 
-      # assembleDebug compiles each module with allWarningsAsErrors and builds
-      # the Rust libraries; lintRelease analyzes each module from :app (§4.3).
       - name: Build, Android Lint, and module rules
         run: ./gradlew --warning-mode=fail assembleDebug :app:lintRelease checkModuleRules
 
-      # A pull request from a fork has a read-only token, and the upload fails.
-      # The upload does not decide the result of the job.
       - name: Upload the Android Lint report to code scanning
         if: ${{ !cancelled() && hashFiles('apps/android/app/build/reports/lint-results-release.sarif') != '' }}
         continue-on-error: true
@@ -106,8 +88,6 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
-          # The open-source (MIT) cache provider. The default provider uses a
-          # library that is not open source (STATIC-ANALYSIS §6.3).
           cache-provider: basic
 
       - name: Install the Android platform and the NDK
@@ -122,13 +102,9 @@ jobs:
           rustup toolchain install
           cargo install --locked cargo-ndk --version 4.1.2
 
-      # Refresh plugin metadata before the other steps reuse the Gradle cache.
       - name: Tests of the build logic
         run: ./gradlew -p build-logic --refresh-dependencies --warning-mode=fail test
 
-      # The unit tests and the Roborazzi screenshot tests run on the JVM with
-      # Robolectric. Each test step runs also when an earlier test step
-      # failed, so one run reports each result.
       - name: Unit tests
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: ./gradlew --warning-mode=fail testDebugUnitTest
@@ -137,8 +113,6 @@ jobs:
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: ./gradlew --warning-mode=fail verifyRoborazziDebug
 
-      # R8 shrinks the release build; the 16 KB page alignment check runs
-      # after the APK is packaged.
       - name: Release build
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: ./gradlew --warning-mode=fail assembleRelease
@@ -147,12 +121,10 @@ jobs:
     name: android-detekt
     runs-on: ubuntu-24.04
     timeout-minutes: 45
-    # Advisory: detekt 2.0.0-alpha.7 is a pre-release (§1 rule 6, §4.5). The
-    # job is not a required check, and its findings do not fail it.
     continue-on-error: true
     permissions:
       contents: read
-      security-events: write # Upload of the detekt SARIF report (§4.5)
+      security-events: write
     steps:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -168,8 +140,6 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
-          # The open-source (MIT) cache provider. The default provider uses a
-          # library that is not open source (STATIC-ANALYSIS §6.3).
           cache-provider: basic
 
       - name: Install the Android platform

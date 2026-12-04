@@ -14,8 +14,6 @@ use crate::payment::{BankAccount, PaymentDetails};
 use crate::review::{Decision, FreshnessProfile, PaymentClaim, PermittedDecisions};
 use crate::text::CriticalText;
 
-// Positive vectors. An independent CBOR encoder (not `pact-codec`) wrote
-// them from the table of `protocol/schemas/approval-request.md`.
 const CONTACT_CHECK: &str = concat!(
     "b301010258201111111111111111111111111111111111111111111111111111",
     "1111111111110358202222222222222222222222222222222222222222222222",
@@ -275,7 +273,6 @@ fn rejects_a_malformed_structure() {
     extra.push((20, Value::Uint(0)));
     let mut swapped = request_fields(2, map(&claim_fields()));
     swapped.swap(1, 2);
-    // A map header with one byte of length, not the shortest form.
     let mut long_header = vec![0xB8, 0x13];
     long_header.extend_from_slice(&valid[1..]);
     let mut indefinite = vec![0xBF];
@@ -526,7 +523,6 @@ fn encode_rejects_an_invalid_time() {
 #[test]
 fn debug_output_has_no_terms() {
     let text = format!("{:?}", request(Intent::ClaimConfirmation(claim_intent())));
-    // The terms are public test data. The message does not print them.
     for term in ["Nino", "Rent", "GE29", "50000", "GEL"] {
         assert!(!text.contains(term), "the Debug output contains a term");
     }

@@ -28,7 +28,6 @@ public struct KeychainSecureStorage: SecureStorage {
     /// The Keychain service of the items of Pact.
     public static let defaultService = "dev.po4yka.pact.secure-storage"
 
-    // Share one lock per account across adapter instances. Cancellation has its own lock.
     private static let slots = Dictionary(
         uniqueKeysWithValues: SecretItem.allCases.map { (account(of: $0), NSLock()) }
     )
@@ -118,7 +117,6 @@ public struct KeychainSecureStorage: SecureStorage {
         let pending = KeychainPrompt(context: context)
         try prompts.register(pending)
         defer { prompts.remove(pending) }
-        // A persistent reference is the sole item selector for the second lookup.
         var query = readQuery([kSecValuePersistentRef: reference], context: context)
         query[kSecReturnData] = true
         var result: CFTypeRef?
@@ -135,7 +133,6 @@ public struct KeychainSecureStorage: SecureStorage {
         )
     }
 
-    // An update in place can keep the reference. Check the attributes returned with the data.
     func copyValue(
         _ attributes: [CFString: Any],
         item: SecretItem,

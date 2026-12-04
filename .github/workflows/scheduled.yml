@@ -1,12 +1,4 @@
 # SPDX-License-Identifier: MPL-2.0
-# The scheduled jobs of docs/STATIC-ANALYSIS.md §7.2: fuzz (long fuzzing,
-# §3.6) and links-external (the external links of the Markdown documents,
-# §6.2). They are not blocking.
-#
-# Rules (STATIC-ANALYSIS §1, §6.3): each action is pinned by its full commit
-# SHA with the version in a comment; each tool has an exact version; the
-# workflow has no permissions by default. A tool update is a dependency
-# change (AGENTS.md, Conventions).
 
 name: scheduled
 
@@ -19,12 +11,9 @@ permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  # A new push cancels the older run of a pull request only; runs on main,
-  # scheduled runs, and manual runs finish.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  # The nightly toolchain of cargo-fuzz (STATIC-ANALYSIS §3.6).
   PACT_NIGHTLY: nightly-2026-11-28
 
 jobs:

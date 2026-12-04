@@ -39,16 +39,10 @@ LIMIT: int = 400
 TEST_LIMIT: int = 600
 MARKER_LINES: int = 10
 
-# Build directories. Git normally ignores them; the check skips them also
-# when a file in them is tracked or named on the command line. Only the
-# directories before the first `src` directory are compared, so a source
-# package or module with one of these names is checked.
 BUILD_DIRS: frozenset[str] = frozenset(
     {"build", "target", ".build", ".gradle", "DerivedData"}
 )
 
-# Generated UniFFI bindings (§8.2): the Kotlin bindings in `:core:ffi` and the
-# generated Swift target of `PactCoreFFI`.
 GENERATED_PREFIXES: tuple[str, ...] = (
     "apps/android/core/ffi/src/main/kotlin/dev/po4yka/pact/core/ffi/generated/",
     "apps/ios/Packages/PactCoreFFI/Sources/PactCoreBindings/",

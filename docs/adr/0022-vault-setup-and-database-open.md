@@ -1,0 +1,37 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+# ADR-022: Vault setup order and database open rules
+
+- Status: Accepted
+- Date: 2026-12-04
+- Register: [ARCHITECTURE.md §20](../ARCHITECTURE.md#20-architecture-decision-register)
+
+## Context
+
+First setup creates a staged database, protects slots, and writes an anchor. A crash or a background transition can stop it at any point. The order of the steps decides whether a resumed setup finds a consistent state.
+
+## Decision
+
+- The controller snapshots the epoch before it does I/O. A background transition while it waits for a file or generates an ID then also cancels setup and unlock.
+- Only a crash between a commit and its anchor leaves the previous version alone.
+- Setup writes the anchor before the DEK. A resumed setup then always finds an anchor, and the write removes an anchor of an earlier vault.
+- Setup creates the staged database before it protects a slot, and only after all four slots report absence. While the staged database exists, each A slot belongs to this unpublished setup.
+- A slot that fails its presence check is an interrupted write, for example a wrapping key without its file. A transient failure restarts only this setup.
+- Without a staged database, a seed is the state of a lost vault.
+- If no DEK opens the staged database, its seed binding cannot be confirmed. This happens when the process stopped during the store of the DEK, or after setup deleted a lost DEK. A seed in slot A can only be one of this setup.
+- Healthy A slots of a vault whose live database is gone stay for a separate recovery.
+- The setup reserves the file with `create_new`, so setup cannot reopen or replace a vault. It first establishes that all protected slots are empty.
+- Setup enables WAL on an empty file before its first write, so each vault with pages is already in WAL mode. The code never writes a different file before its schema is checked.
+- The connection enters WAL mode as a reader before the platform applies per-file attributes. It keeps its opened sidecars until it closes.
+- A child process holds a copy of the open file between its fork and exec.
+
+## Consequences
+
+A change of the setup steps MUST keep the order: epoch snapshot, anchor, absence check of the four slots, staged database, then DEK. A reviewer checks the crash points between each pair of steps.
+
+## Code
+
+- `crates/pact-vault/src/controller.rs`: the epoch snapshot and the commit-anchor window
+- `crates/pact-vault/src/controller/setup.rs`: the anchor write, the slot absence check, the lost-vault seed cases
+- `crates/pact-vault/src/controller/tests.rs`: the interrupted-setup and healthy-slot tests
+- `crates/pact-vault/src/database.rs`: file creation, WAL entry, and the fork note

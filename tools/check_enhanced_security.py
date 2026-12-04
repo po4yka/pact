@@ -48,9 +48,6 @@ ENTITLEMENTS_FILE: Path = REPOSITORY / "apps/ios" / ENTITLEMENTS_SETTING
 
 PREFIX: str = "com.apple.security.hardened-process"
 
-# Each key and its exact value. The keys and the values are from the Apple
-# entitlement reference (docs/ARCHITECTURE.md §13.5). Each other key that
-# starts with PREFIX is a defect.
 REQUIRED_ENTITLEMENTS: Mapping[str, object] = {
     PREFIX: True,
     f"{PREFIX}.enhanced-security-version-string": "2",
@@ -61,8 +58,6 @@ REQUIRED_ENTITLEMENTS: Mapping[str, object] = {
     f"{PREFIX}.checked-allocations.enable-pure-data": True,
 }
 
-# The reason for some keys that are not permitted. The check refuses each
-# other key with the prefix too.
 FORBIDDEN_REASONS: Mapping[str, str] = {
     f"{PREFIX}.checked-allocations.soft-mode": (
         "soft mode logs a tag mismatch in place of a stop of the process"
@@ -70,13 +65,11 @@ FORBIDDEN_REASONS: Mapping[str, str] = {
     f"{PREFIX}.no-guard-objects": "it turns off guard objects",
 }
 
-# Each build setting and its exact value, for each configuration and SDK.
 REQUIRED_SETTINGS: Mapping[str, str] = {
     "ENABLE_ENHANCED_SECURITY": "YES",
     "CODE_SIGN_ENTITLEMENTS": ENTITLEMENTS_SETTING,
 }
 
-# Build settings that let a later build step change the signed entitlements.
 FORBIDDEN_SETTINGS: Mapping[str, str] = {
     "CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION": "YES",
 }
@@ -98,7 +91,6 @@ def entitlement_defects(entitlements: Mapping[str, object]) -> list[str]:
             defects.append(f"entitlement `{key}` is missing")
             continue
         actual = entitlements[key]
-        # `True == 1` in Python, so the type is compared too.
         if type(actual) is not type(expected) or actual != expected:
             defects.append(f"entitlement `{key}` is {actual!r}, not {expected!r}")
     for key in sorted(entitlements):

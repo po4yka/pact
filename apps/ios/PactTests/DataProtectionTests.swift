@@ -34,8 +34,6 @@ import Testing
                 appropriateFor: nil,
                 create: true
             )
-            // A new directory, so that the class of a directory from an
-            // earlier installation has no effect on the result.
             let directory = support.appending(path: "data-protection-\(UUID().uuidString)")
             defer { try? manager.removeItem(at: directory) }
             try manager.createDirectory(at: directory, withIntermediateDirectories: false)
@@ -44,8 +42,6 @@ import Testing
             try Data([1]).write(to: foundationFile)
             #expect(try Self.protection(of: foundationFile) == .complete)
 
-            // The Rust core creates its files with POSIX calls, not with
-            // Foundation.
             let posixFile = directory.appending(path: "posix")
             let descriptor = unsafe open(posixFile.path, O_CREAT | O_EXCL | O_WRONLY, 0o600)
             try #require(descriptor >= 0)
@@ -104,11 +100,8 @@ enum MachOSection {
         guard let count = uint32(bytes, offset + 64) else { return nil }
         for index in 0..<Int(count) {
             let header = offset + segmentHeaderSize + index * sectionHeaderSize
-            // A header out of bounds ends the search, so a bad count cannot
-            // make a long loop.
             guard let found = name(bytes, header) else { return nil }
             guard found == section else { continue }
-            // A bad size or offset fails the lookup; it does not trap.
             guard let size = uint64(bytes, header + 40), let length = Int(exactly: size),
                 let start = uint32(bytes, header + 48)
             else { return nil }

@@ -41,12 +41,8 @@ class MainActivity : ComponentActivity() {
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // Edge-to-edge is mandatory at API 37 (docs/PLATFORM-STACK.md §3.1). This call also
-        // sets the system bar styles for the light and the dark theme.
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        // The protection is on the window before the window shows content
-        // (docs/ARCHITECTURE.md §14.9).
         window.applyScreenProtection()
         setContent { PactTheme { PactNavDisplay { onAbout -> VaultScreen(vault, onAbout) } } }
     }
@@ -84,9 +80,6 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onPause() {
-        // A paused activity can be partly covered by a window of a different application, so it
-        // starts no prompt. The system prompt is a SystemUI window and does not pause this activity
-        // (docs/ARCHITECTURE.md §14.3).
         foreground = false
         super.onPause()
     }

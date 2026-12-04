@@ -2,23 +2,8 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!--
-        MainActivity hides the application overlay windows of other applications while its
-        window is visible (docs/ARCHITECTURE.md §14.9). System windows and the overlays of
-        accessibility services stay visible. The permission has the protection level
-        "normal": the system grants it at install time, and it gives no access to data.
-    -->
     <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS" />
 
-    <!--
-        Pact excludes its state from each backup and transfer direction
-        (docs/ARCHITECTURE.md §14.8). `allowBackup` is off, and the data
-        extraction rules exclude each domain for each direction.
-
-        Each process of the application uses MTE in the `sync` mode on a
-        device that supports it, in each build type (docs/ARCHITECTURE.md
-        §14.10). A tag mismatch stops the process at the faulting access.
-    -->
     <application
         android:name=".PactApplication"
         android:allowBackup="false"

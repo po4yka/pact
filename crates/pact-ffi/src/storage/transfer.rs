@@ -40,8 +40,6 @@ fn during<T>(
     initial: State,
     callback: impl FnOnce(u64) -> Result<T, PactError>,
 ) -> Result<(T, State), PactError> {
-    // Relaxed suffices for unique numbers. SLOT is thread-local and the
-    // counter does not publish any data to another thread.
     let id = NEXT
         .try_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
         .map_err(|_| PactError::InternalFailure)?;
@@ -94,8 +92,6 @@ fn exchange(
         SLOT.set(Some((current, state)));
         return Err(PactError::StorageFailure);
     }
-    // A bad or repeated call invalidates this transfer even if the adapter
-    // ignores the error. Another thread or an expired ID cannot disturb it.
     SLOT.set(Some((id, State::Failed)));
     SLOT.set(Some((id, copy(state)?)));
     Ok(())

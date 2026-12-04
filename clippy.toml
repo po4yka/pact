@@ -1,22 +1,15 @@
 # SPDX-License-Identifier: MPL-2.0
-#
-# docs/STATIC-ANALYSIS.md §3.3, §3.4, and §8.1.
 
-# Test code can fail on a broken assumption. Production code returns a typed
-# error.
 allow-unwrap-in-tests = true
 allow-expect-in-tests = true
 allow-panic-in-tests = true
 allow-indexing-slicing-in-tests = true
 
-# Size and complexity limits (§8.1).
 too-many-lines-threshold = 50
 too-many-arguments-threshold = 6
 cognitive-complexity-threshold = 15
 excessive-nesting-threshold = 6
 
-
-# Only SystemEntropy can call the OS entropy API (§3.4).
 disallowed-methods = [
     { path = "getrandom::fill", reason = "Randomness comes from EntropyProvider" },
     { path = "getrandom::fill_uninit", reason = "Randomness comes from EntropyProvider" },

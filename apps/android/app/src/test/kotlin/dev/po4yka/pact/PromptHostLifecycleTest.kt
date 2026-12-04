@@ -21,13 +21,11 @@ class PromptHostLifecycleTest {
 
     @Before
     fun grantOverlayPermission() {
-        // The system grants the permission at install time. Robolectric does not.
         shadowOf(application).grantPermissions(Manifest.permission.HIDE_OVERLAY_WINDOWS)
     }
 
     @Test
     fun onlyAResumedActivityIsThePromptHost() {
-        // The controller does not call `visible`, so no screen calls the Rust core.
         val controller = Robolectric.buildActivity(MainActivity::class.java).create().start()
         val activity = controller.get()
         assertNull(activity.promptHost.foregroundActivity())

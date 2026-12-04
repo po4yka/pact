@@ -39,8 +39,6 @@ public struct StatusView: View {
                 }
             }
         } icon: {
-            // Each layer of the symbol uses the content color, the color
-            // whose contrast is tested (docs/DESIGN.md §2.1, §9.2).
             Image(systemName: content.symbolName)
                 .symbolRenderingMode(.monochrome)
                 .frame(width: symbolWidth)

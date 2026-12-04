@@ -1,13 +1,4 @@
 # SPDX-License-Identifier: MPL-2.0
-# Dependabot (docs/STATIC-ANALYSIS.md §6.6). A Dependabot pull request is a
-# proposal: a merge is a dependency change and needs the approval of the user,
-# and a cryptographic dependency needs the evaluation of CRYPTOGRAPHY.md §14.1.
-# Each ecosystem that has a build file is here. Dependabot proposes a release
-# only 7 days after its publication.
-#
-# A Gradle update also needs new entries in the dependency verification files
-# (AGENTS.md, Verification), and a Cargo update needs a cargo vet audit, so a
-# Dependabot pull request fails CI until a contributor adds them.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -34,8 +25,6 @@ updates:
       default-days: 7
     open-pull-requests-limit: 5
 
-  # apps/ios/Tools has the only remote Swift package (SwiftLintPlugins). The
-  # other packages and the Xcode project use local packages only.
   - package-ecosystem: swift
     directory: /apps/ios/Tools
     schedule:

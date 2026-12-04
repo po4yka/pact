@@ -34,14 +34,11 @@ extensions.configure<ApplicationExtension> {
         }
     }
 
-    // The native libraries stay uncompressed and page-aligned in the APK.
     packaging { jniLibs { useLegacyPackaging = false } }
 }
 
 configurePactKotlin(extensions.getByType<KotlinAndroidProjectExtension>())
 
-// Each variant checks the 16 KB alignment of each `.so` file in its APK, including the files
-// of JNA (docs/PLATFORM-STACK.md §3.2, docs/ARCHITECTURE.md §14.11).
 extensions.configure<ApplicationAndroidComponentsExtension> {
     onVariants { variant ->
         val variantName = variant.name.replaceFirstChar(Char::uppercaseChar)
@@ -54,14 +51,9 @@ extensions.configure<ApplicationAndroidComponentsExtension> {
                 requiredLibraries.set(listOf("libpact_ffi.so"))
                 report.set(layout.buildDirectory.file("reports/page-alignment/${variant.name}.txt"))
             }
-        // The check runs after each task that packages the APK, so `assemble` and `install`
-        // cannot skip it. An Android App Bundle is not checked yet.
         tasks.matching { it.name == "package$variantName" }.configureEach { finalizedBy(verify) }
         tasks.matching { it.name == "assemble$variantName" }.configureEach { dependsOn(verify) }
 
-        // Each variant uses MTE in the `sync` mode (docs/ARCHITECTURE.md §14.10). The check
-        // reads the merged manifest, so it also sees a source set or a library manifest. The
-        // APK, the App Bundle, and `install<Variant>` (through `package<Variant>`) depend on it.
         val verifyMemtag =
             tasks.register<VerifyMemtagModeTask>("verify${variantName}MemtagMode") {
                 group = "verification"
@@ -70,8 +62,6 @@ extensions.configure<ApplicationAndroidComponentsExtension> {
                 requiredMode.set("sync")
                 report.set(layout.buildDirectory.file("reports/memtag-mode/${variant.name}.txt"))
             }
-        // The application has one exported activity, the one with the screen protection of its
-        // window (docs/ARCHITECTURE.md §14.9). A library manifest MUST NOT add a second one.
         val verifyExported =
             tasks.register<VerifyExportedActivitiesTask>("verify${variantName}ExportedActivities") {
                 group = "verification"

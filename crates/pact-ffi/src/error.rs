@@ -77,8 +77,6 @@ impl Error for PactError {}
 /// a success.
 impl From<uniffi::UnexpectedUniFFICallbackError> for PactError {
     fn from(_error: uniffi::UnexpectedUniFFICallbackError) -> Self {
-        // The reason of the native error is not kept: it can contain request
-        // data.
         Self::InternalFailure
     }
 }

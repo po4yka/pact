@@ -31,7 +31,6 @@ fn copy_database_as(from: &Path, to: &Path, target: &str) -> TestResult {
 
 #[test]
 fn an_older_live_database_as_the_setup_database_is_rejected() -> TestResult {
-    // One and two later commits put the newer anchor in the other slot and in the same slot.
     for (later, delete_anchors) in [(1, false), (2, false), (1, true)] {
         let dir = Directory::new()?;
         let saved = Directory::new()?;
@@ -105,7 +104,6 @@ fn an_anchor_with_the_same_version_and_another_digest_is_rejected() -> TestResul
 
 #[test]
 fn an_older_complete_database_is_rejected_without_slot_cleanup() -> TestResult {
-    // One and two later commits put the newer anchor in the other slot and in the same slot.
     for later in 1..=2 {
         let dir = Directory::new()?;
         let saved = Directory::new()?;

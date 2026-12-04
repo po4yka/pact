@@ -35,7 +35,6 @@ final class KeychainPrompts: Sendable {
             name: Self.cancellation,
             object: nil
         )
-        // Register first so a retirement after this check must reach the context.
         if retired.withLock({ $0 }) {
             remove(prompt)
             throw .locked
