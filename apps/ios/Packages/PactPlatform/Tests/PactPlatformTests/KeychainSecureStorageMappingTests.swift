@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 
-import PactCoreFFI
+import Dispatch
 import Foundation
+import PactCoreFFI
 import Security
 import Testing
 
@@ -28,6 +29,96 @@ struct KeychainSecureStorageMappingTests {
 
     @Test func unlockedDeviceUsesNoFlag() throws {
         #expect(try KeychainSecureStorage.accessFlags(for: .unlockedDevice).isEmpty)
+    }
+
+    @Test(arguments: [AccessPolicy.userPresence, .unlockedDevice])
+    func theMarkerCannotReplaceTheStoredACL(policy: AccessPolicy) throws {
+        let expected = try KeychainSecureStorage.accessControl(for: policy)
+        let reference = Data([1])
+        let attributes: [CFString: Any] = [
+            kSecAttrGeneric: KeychainSecureStorage.marker(of: policy),
+            kSecAttrAccessible: kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly,
+            kSecAttrSynchronizable: false,
+            kSecAttrAccessControl: try KeychainSecureStorage.accessControl(for: policy),
+            kSecValuePersistentRef: reference,
+        ]
+        func validate(_ candidate: [CFString: Any]) throws -> Data {
+            try KeychainSecureStorage.validate(candidate, policy: policy, access: expected)
+        }
+        #expect(try validate(attributes) == reference)
+        for key in attributes.keys {
+            var missing = attributes
+            missing.removeValue(forKey: key)
+            #expect(throws: PactCoreError.storageFailure) { try validate(missing) }
+        }
+        let other: AccessPolicy = policy == .userPresence ? .unlockedDevice : .userPresence
+        let invalid: [CFString: Any] = [
+            kSecAttrGeneric: KeychainSecureStorage.marker(of: other),
+            kSecAttrAccessible: kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
+            kSecAttrSynchronizable: true,
+            kSecAttrAccessControl: try KeychainSecureStorage.accessControl(for: other),
+            kSecValuePersistentRef: Data(),
+        ]
+        for (key, value) in invalid {
+            var modified = attributes
+            modified[key] = value
+            #expect(throws: PactCoreError.storageFailure) { try validate(modified) }
+        }
+    }
+
+    @Test func aReplacementOrAnUpdateAfterTheAttributeCheckIsRejected() throws {
+        let storage = KeychainSecureStorage(promptReason: "Test")
+        let expected = try KeychainSecureStorage.accessControl(for: .userPresence)
+        let reference = Data([1])
+        let value = Data(repeating: 42, count: SecretItem.vaultDekA.byteCount)
+        var result: [CFString: Any] = [
+            kSecAttrService: KeychainSecureStorage.defaultService,
+            kSecAttrAccount: KeychainSecureStorage.account(of: .vaultDekA),
+            kSecAttrGeneric: KeychainSecureStorage.marker(of: .userPresence),
+            kSecAttrAccessible: kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly,
+            kSecAttrSynchronizable: false,
+            kSecAttrAccessControl: expected,
+            kSecValuePersistentRef: reference,
+            kSecValueData: value,
+        ]
+        func copy() throws -> Data {
+            try storage.copyValue(
+                result,
+                item: .vaultDekA,
+                policy: .userPresence,
+                access: expected,
+                reference: reference
+            )
+        }
+        #expect(try copy() == value)
+        result[kSecValuePersistentRef] = Data([2])
+        #expect(throws: PactCoreError.storageFailure) { try copy() }
+        result[kSecValuePersistentRef] = reference
+        result[kSecAttrAccessControl] = try KeychainSecureStorage.accessControl(
+            for: .unlockedDevice
+        )
+        #expect(throws: PactCoreError.storageFailure) { try copy() }
+    }
+
+    @Test func adaptersSerializeAccessToTheSameSlot() {
+        let exclusive = NSLock()
+        DispatchQueue.concurrentPerform(iterations: 64) { _ in
+            let adapter = KeychainSecureStorage(promptReason: "Test")
+            do {
+                try adapter.withSlot(.recipientSeedA) {
+                    guard exclusive.try() else {
+                        Issue.record("Two adapters entered the same slot.")
+                        return
+                    }
+                    defer { exclusive.unlock() }
+                    // Cancellation must be able to retire an adapter while it owns a slot.
+                    adapter.cancelAuthorization()
+                }
+                #expect(throws: PactCoreError.locked) { try adapter.contains(.recipientSeedA) }
+            } catch {
+                Issue.record(error)
+            }
+        }
     }
 
     @Test func currentBiometryFailsClosed() {
