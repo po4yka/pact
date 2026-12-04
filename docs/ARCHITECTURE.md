@@ -1488,11 +1488,11 @@ The binding generator is fixed together with its version. A small manual C ABI i
 
 #### Secure storage transfer
 
-Each slot holds exactly 32 bytes. UniFFI MUST NOT serialize a slot secret or a pointer. Rust gives a synchronous protect or open callback a unique nonzero transfer number. It is valid only on the calling thread during that callback. A thread can have only one active transfer. The counter MUST NOT wrap. No lock or mutable borrow remains held across a prompt.
+Each slot holds exactly the length of its item: 32 bytes for a DEK, a recipient seed and the probe, and 72 bytes for a [rollback anchor](VAULT-AND-ARCHIVE.md#rollback-anchor). Rust sets the length of each transfer from the typed item. The native side never chooses it. UniFFI MUST NOT serialize a slot secret or a pointer. Rust gives a synchronous protect or open callback a unique nonzero transfer number. It is valid only on the calling thread during that callback. A thread can have only one active transfer. The counter MUST NOT wrap. No lock or mutable borrow remains held across a prompt.
 
 - Protect calls `pact_slot_read_v1` once to copy the secret into a native buffer before protection.
 - Open calls `pact_slot_write_v1` once to supply the authenticated secret. A missing item returns false without a transfer.
-- Each C call receives the number, a pointer and a byte count. Check the number, direction, non-null pointer and exact length before copying. Reject a repeated transfer or a result inconsistent with the copy. The caller MUST provide a live, separate 32-byte allocation with exclusive write access for read, or stable read access for write. Rust never retains the native pointer. Status 0 means success, 1 means storage failure and 2 means internal failure.
+- Each C call receives the number, a pointer and a byte count. Check the number, direction, non-null pointer and the exact length of the item of the transfer before copying. Reject a repeated transfer or a result inconsistent with the copy. The caller MUST provide a live, separate allocation of that length with exclusive write access for read, or stable read access for write. Rust never retains the native pointer. Status 0 means success, 1 means storage failure and 2 means internal failure.
 - Rust uses `SecretBytes` for transfer storage. Revoke the number and drop unclaimed bytes when the callback returns, fails or unwinds. The vault checks the session again before accepting the result. Native adapters clear the temporary buffers they control on every exit. A platform may allocate or copy a value internally before the adapter can check its length. The limits of [§15.7](#157-memory) apply.
 
 ### 15.4. Asynchrony and cancellation

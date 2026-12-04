@@ -48,20 +48,22 @@ private class MemoryStorage(var rejection: PactErrorCategory? = null) : SecureSt
     }
 }
 
+/** The value that the transfer moves for an item of [size] bytes. */
+private fun pattern(size: Int) = ByteArray(size) { it.toByte() }
+
 private class TestTransfer : SlotTransfer {
-    val expected = ByteArray(SecureStorage.ITEM_BYTES) { it.toByte() }
     var taken: ByteArray? = null
     var supplied: ByteArray? = null
 
     override fun read(id: ULong, destination: ByteArray) {
         assertEquals(1uL, id)
-        expected.copyInto(destination)
+        pattern(destination.size).copyInto(destination)
         taken = destination
     }
 
     override fun write(id: ULong, source: ByteArray) {
         assertEquals(2uL, id)
-        assertArrayEquals(expected, source)
+        assertArrayEquals(pattern(source.size), source)
         supplied = source
     }
 }
@@ -192,7 +194,10 @@ class SecureStorageBridgeTest {
 
     @Test
     fun invalidOpenLengthsAreClearedBeforeNativeAllocation() {
-        for (size in listOf(0, 31, 33, 1025)) {
+        val cases =
+            listOf(0, 31, 33, 72, 1025).map { it to GeneratedSecretItem.VAULT_DEK_A } +
+                listOf(0, 32, 71, 73).map { it to GeneratedSecretItem.VAULT_ANCHOR_A }
+        for ((size, item) in cases) {
             val bytes = ByteArray(size) { 7 }
             val storage =
                 object : SecureStorage by MemoryStorage() {
@@ -201,15 +206,37 @@ class SecureStorageBridgeTest {
             val slots = TestTransfer()
             assertThrows(PactException.StorageFailure::class.java) {
                 SecureStorageBridge(storage, slots)
-                    .openItem(
-                        GeneratedSecretItem.VAULT_DEK_A,
-                        GeneratedAccessPolicy.USER_PRESENCE,
-                        2uL,
-                    )
+                    .openItem(item, GeneratedAccessPolicy.USER_PRESENCE, 2uL)
             }
             assertNull(slots.supplied)
             assertArrayEquals(ByteArray(size), bytes)
         }
+    }
+
+    @Test
+    fun anAnchorMovesItsOwnLengthInBothDirections() {
+        val storage = MemoryStorage()
+        val slots = TestTransfer()
+        val bridge = SecureStorageBridge(storage, slots)
+        bridge.protectItem(
+            GeneratedSecretItem.VAULT_ANCHOR_B,
+            GeneratedAccessPolicy.UNLOCKED_DEVICE,
+            1uL,
+        )
+        assertArrayEquals(
+            pattern(SecureStorage.ANCHOR_BYTES),
+            storage.items.getValue(SecretItem.VAULT_ANCHOR_B).second,
+        )
+        assertArrayEquals(ByteArray(SecureStorage.ANCHOR_BYTES), slots.taken)
+        assertEquals(
+            true,
+            bridge.openItem(
+                GeneratedSecretItem.VAULT_ANCHOR_B,
+                GeneratedAccessPolicy.UNLOCKED_DEVICE,
+                2uL,
+            ),
+        )
+        assertArrayEquals(ByteArray(SecureStorage.ANCHOR_BYTES), slots.supplied)
     }
 
     @Test

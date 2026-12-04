@@ -28,10 +28,11 @@ internal class SecureStorageBridge(
         policy: GeneratedAccessPolicy,
         transfer: ULong,
     ): GeneratedProtectionLevel = bridged {
-        val secret = ByteArray(SecureStorage.ITEM_BYTES)
+        val model = item.toModel()
+        val secret = ByteArray(model.byteCount)
         try {
             slots.read(transfer, secret)
-            storage.protect(item.toModel(), policy.toModel(), secret).toGenerated()
+            storage.protect(model, policy.toModel(), secret).toGenerated()
         } finally {
             secret.fill(0)
         }
@@ -42,9 +43,10 @@ internal class SecureStorageBridge(
         policy: GeneratedAccessPolicy,
         transfer: ULong,
     ): Boolean = bridged {
-        val secret = storage.open(item.toModel(), policy.toModel()) ?: return@bridged false
+        val model = item.toModel()
+        val secret = storage.open(model, policy.toModel()) ?: return@bridged false
         try {
-            if (secret.size != SecureStorage.ITEM_BYTES) {
+            if (secret.size != model.byteCount) {
                 throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
             }
             slots.write(transfer, secret)

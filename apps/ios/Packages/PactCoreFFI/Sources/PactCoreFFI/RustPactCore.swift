@@ -65,7 +65,7 @@ final class SecureStorageBridge: PactCoreBindings.SecureStorageProvider {
         policy: PactCoreBindings.AccessPolicy,
         transfer: UInt64
     ) throws -> PactCoreBindings.ProtectionLevel {
-        var secret = Data(count: SecretItem.byteCount)
+        var secret = Data(count: SecretItem(item).byteCount)
         defer { secret.resetBytes(in: secret.indices) }
         let result = unsafe secret.withUnsafeMutableBytes {
             (bytes: UnsafeMutableRawBufferPointer) in
@@ -100,7 +100,7 @@ final class SecureStorageBridge: PactCoreBindings.SecureStorageProvider {
         }
         guard var secret = consume opened else { return false }
         defer { secret.resetBytes(in: secret.indices) }
-        guard secret.count == SecretItem.byteCount else {
+        guard secret.count == SecretItem(item).byteCount else {
             throw PactCoreBindings.PactError.StorageFailure
         }
         let result = unsafe secret.withUnsafeBytes { (bytes: UnsafeRawBufferPointer) in

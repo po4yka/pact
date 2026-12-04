@@ -53,8 +53,9 @@ internal class SecretFileStore(
         if (!exists(item)) return null
         return io {
             file.inputStream().use { stream ->
-                val bytes = stream.readNBytes(WrappedSecret.ENCODED_LENGTH)
-                if (bytes.size != WrappedSecret.ENCODED_LENGTH || stream.read() != -1) {
+                val length = WrappedSecret.encodedLength(item)
+                val bytes = stream.readNBytes(length)
+                if (bytes.size != length || stream.read() != -1) {
                     throw storageFailure()
                 }
                 bytes

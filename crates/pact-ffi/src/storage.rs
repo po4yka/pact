@@ -147,7 +147,7 @@ impl PlatformSecureStorage for ForeignSecureStorage {
         policy: secure_storage::AccessPolicy,
         secret: &SecretBytes,
     ) -> ProviderResult<secure_storage::ProtectionLevel> {
-        transfer::protect(secret, |id| {
+        transfer::protect(item, secret, |id| {
             self.provider.protect_item(item.into(), policy.into(), id)
         })
         .map(Into::into)
@@ -159,8 +159,10 @@ impl PlatformSecureStorage for ForeignSecureStorage {
         item: secure_storage::SecretItem,
         policy: secure_storage::AccessPolicy,
     ) -> ProviderResult<Option<SecretBytes>> {
-        transfer::open(|id| self.provider.open_item(item.into(), policy.into(), id))
-            .map_err(PactError::category)
+        transfer::open(item, |id| {
+            self.provider.open_item(item.into(), policy.into(), id)
+        })
+        .map_err(PactError::category)
     }
 
     fn delete(&self, item: secure_storage::SecretItem) -> ProviderResult<()> {

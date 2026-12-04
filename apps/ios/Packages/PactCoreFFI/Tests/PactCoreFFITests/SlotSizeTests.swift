@@ -15,7 +15,7 @@ private struct InvalidSlot: SecureStorage {
         policy: AccessPolicy,
         secret: Data
     ) throws(PactCoreError) -> ProtectionLevel {
-        guard item == .storageProbe, secret.count == SecretItem.byteCount else {
+        guard item == .storageProbe, secret.count == item.byteCount else {
             throw .internalFailure
         }
         return .keychain

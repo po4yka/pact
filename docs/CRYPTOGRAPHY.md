@@ -311,7 +311,7 @@ These are proposed engineering limits, not limits of the cryptographic primitive
 | Fields of one map | 64 |
 | Usual text field | 4 KiB or less by the specific schema |
 | Simultaneously pending requests of one contact | A small quota, for example 10 |
-| One secret in the platform secure storage, for example the vault DEK | Exactly 32 bytes for every current slot |
+| One value in the platform secure storage | Exactly 32 bytes for a DEK, a recipient seed and the probe; exactly 72 bytes for a vault rollback anchor |
 
 The final limits are refined on real attestation chains and devices. An object over the limit is rejected before expensive cryptographic processing. Compressed attachments and automatically loaded URLs are not necessary in the first version.
 

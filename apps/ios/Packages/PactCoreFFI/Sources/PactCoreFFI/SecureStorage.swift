@@ -5,9 +5,6 @@ public import Foundation
 /// A secret that the platform secure storage keeps. The adapter maps each
 /// item to a fixed name.
 public enum SecretItem: Sendable, Equatable, CaseIterable {
-    /// Exact size of each slot transferred across the native storage ABI.
-    public static let byteCount = 32
-
     /// The vault DEK.
     case vaultDekA
     /// The second vault DEK slot.
@@ -24,6 +21,15 @@ public enum SecretItem: Sendable, Equatable, CaseIterable {
     case vaultAnchorA
     /// The vault rollback anchor of an even manifest version.
     case vaultAnchorB
+
+    /// The exact length of the value of this item. The Rust core sets the
+    /// same length for each transfer.
+    public var byteCount: Int {
+        switch self {
+        case .vaultDekA, .vaultDekB, .recipientSeedA, .recipientSeedB, .storageProbe: 32
+        case .vaultAnchorA, .vaultAnchorB: 72
+        }
+    }
 }
 
 /// The access policy of an item (docs/ARCHITECTURE.md §13.3).

@@ -17,7 +17,20 @@ public enum class SecretItem {
     /** The vault rollback anchor of an odd manifest version. It is not secret. */
     VAULT_ANCHOR_A,
     /** The vault rollback anchor of an even manifest version. */
-    VAULT_ANCHOR_B,
+    VAULT_ANCHOR_B;
+
+    /** The exact length of the value of this item. The Rust core sets the same length. */
+    public val byteCount: Int
+        get() =
+            when (this) {
+                VAULT_DEK_A,
+                STORAGE_PROBE,
+                VAULT_DEK_B,
+                RECIPIENT_SEED_A,
+                RECIPIENT_SEED_B -> SecureStorage.ITEM_BYTES
+                VAULT_ANCHOR_A,
+                VAULT_ANCHOR_B -> SecureStorage.ANCHOR_BYTES
+            }
 }
 
 /**
@@ -66,8 +79,11 @@ public enum class ProtectionLevel {
  */
 public interface SecureStorage {
     public companion object {
-        /** Exact slot size in the native storage ABI. */
+        /** The length of a DEK, a recipient seed, and the probe value. */
         public const val ITEM_BYTES: Int = 32
+
+        /** The length of a vault rollback anchor. */
+        public const val ANCHOR_BYTES: Int = 72
     }
 
     /** Checks slot metadata without authenticating or reading the secret. */

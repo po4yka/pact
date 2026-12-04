@@ -81,7 +81,7 @@ internal constructor(
     ): ProtectionLevel =
         withItem(item) {
             requireSupported(policy)
-            if (secret.size != SecureStorage.ITEM_BYTES)
+            if (secret.size != item.byteCount)
                 throw PactCoreException(PactErrorCategory.MALFORMED_INPUT)
             if (!deviceIsSecure()) {
                 throw PactCoreException(PactErrorCategory.UNSUPPORTED_CAPABILITY)
@@ -116,7 +116,7 @@ internal constructor(
 
     private fun openLocked(item: SecretItem, policy: AccessPolicy): ByteArray? {
         requireSupported(policy)
-        val wrapped = files.read(item)?.let(WrappedSecret::decode) ?: return null
+        val wrapped = files.read(item)?.let { WrappedSecret.decode(it, item) } ?: return null
         // The policy check comes before the prompt, so a mismatch shows no prompt.
         if (wrapped.policy != policy) throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
         // A key without user authentication survives the removal of the lock screen.

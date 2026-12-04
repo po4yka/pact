@@ -95,6 +95,13 @@ nonisolated struct KeychainSecureStorageTests {
         #expect(throws: PactCoreError.storageFailure) {
             try storage.open(.vaultAnchorA, policy: .userPresence)
         }
+        // Each item takes exactly its own length.
+        #expect(throws: PactCoreError.malformedInput) {
+            try storage.protect(.vaultAnchorB, policy: .unlockedDevice, secret: Data(count: 32))
+        }
+        #expect(throws: PactCoreError.malformedInput) {
+            try storage.protect(.vaultDekB, policy: .userPresence, secret: Data(count: 72))
+        }
     }
 
     @Test(.enabled(if: deviceOwnerAuthenticationIsAvailable()))

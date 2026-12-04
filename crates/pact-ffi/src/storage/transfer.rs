@@ -7,15 +7,18 @@ use std::cell::Cell;
 use std::sync::atomic::{AtomicU64, Ordering};
 
 use pact_crypto::secret::SecretBytes;
-use pact_crypto::secure_storage::ITEM_BYTES;
+use pact_crypto::secure_storage::SecretItem;
 
 use super::{PactError, ProtectionLevel};
 use crate::boundary::guard;
 
+/// Rust sets the length of each transfer from the typed item
+/// ([`SecretItem::value_len`]). The native side never chooses it.
 enum State {
     Sending(SecretBytes),
     Sent,
-    Waiting,
+    /// Waits for exactly this many bytes.
+    Waiting(usize),
     Received(SecretBytes),
     Failed,
 }
@@ -55,13 +58,14 @@ fn during<T>(
 }
 
 pub(super) fn protect(
+    item: SecretItem,
     secret: &SecretBytes,
     callback: impl FnOnce(u64) -> Result<ProtectionLevel, PactError>,
 ) -> Result<ProtectionLevel, PactError> {
-    if secret.len() != ITEM_BYTES {
+    if secret.len() != item.value_len() {
         return Err(PactError::MalformedInput);
     }
-    let mut copy = SecretBytes::zeroed(ITEM_BYTES)?;
+    let mut copy = SecretBytes::zeroed(item.value_len())?;
     copy.expose_secret_mut()
         .copy_from_slice(secret.expose_secret());
     match during(State::Sending(copy), callback)? {
@@ -71,10 +75,11 @@ pub(super) fn protect(
 }
 
 pub(super) fn open(
+    item: SecretItem,
     callback: impl FnOnce(u64) -> Result<bool, PactError>,
 ) -> Result<Option<SecretBytes>, PactError> {
-    match during(State::Waiting, callback)? {
-        (false, State::Waiting) => Ok(None),
+    match during(State::Waiting(item.value_len()), callback)? {
+        (false, State::Waiting(_)) => Ok(None),
         (true, State::Received(bytes)) => Ok(Some(bytes)),
         _ => Err(PactError::StorageFailure),
     }
@@ -109,7 +114,8 @@ fn status(result: Result<(), PactError>) -> i32 {
 /// # Safety
 /// This crate alone defines this versioned C symbol.
 /// For a valid transfer and length, a non-null destination must point to
-/// 32 exclusively writable bytes outside Rust storage until this call returns.
+/// `size` exclusively writable bytes outside Rust storage until this call
+/// returns. `size` must be the length of the item of the transfer.
 #[expect(unsafe_code, reason = "Bounded native destination in the storage ABI.")]
 #[unsafe(no_mangle)]
 unsafe extern "C" fn pact_slot_read_v1(id: u64, dest: *mut u8, size: u32) -> i32 {
@@ -118,13 +124,17 @@ unsafe extern "C" fn pact_slot_read_v1(id: u64, dest: *mut u8, size: u32) -> i32
             let State::Sending(bytes) = state else {
                 return Err(PactError::StorageFailure);
             };
-            if dest.is_null() || usize::try_from(size) != Ok(ITEM_BYTES) {
+            let len = bytes.len();
+            if dest.is_null() || usize::try_from(size) != Ok(len) {
                 return Err(PactError::StorageFailure);
             }
-            // SAFETY: Sending holds exactly ITEM_BYTES initialized bytes. The
-            // caller guarantees a disjoint writable range. Both alignments are 1.
+            // SAFETY: The check above proves that `dest` is not null and that
+            // `size` equals `len`, the length of the initialized `Sending`
+            // bytes. For a non-null `dest`, the contract of this function makes
+            // `size` bytes at `dest` writable and disjoint from these Rust-owned
+            // bytes. Both byte pointers require alignment 1.
             unsafe {
-                std::ptr::copy_nonoverlapping(bytes.expose_secret().as_ptr(), dest, ITEM_BYTES);
+                std::ptr::copy_nonoverlapping(bytes.expose_secret().as_ptr(), dest, len);
             }
             Ok(State::Sent)
         })
@@ -135,29 +145,29 @@ unsafe extern "C" fn pact_slot_read_v1(id: u64, dest: *mut u8, size: u32) -> i32
 ///
 /// # Safety
 /// This crate alone defines this versioned C symbol.
-/// For a valid transfer and length, a non-null source must point to
-/// 32 initialized, readable bytes that stay unchanged until this call returns.
+/// For a valid transfer and length, a non-null source must point to `size`
+/// initialized, readable bytes that stay unchanged until this call returns.
+/// `size` must be the length of the item of the transfer.
 #[expect(unsafe_code, reason = "Bounded native source in the storage ABI.")]
 #[unsafe(no_mangle)]
 unsafe extern "C" fn pact_slot_write_v1(id: u64, source: *const u8, size: u32) -> i32 {
     status(guard(|| {
         exchange(id, |state| {
-            if !matches!(state, State::Waiting)
-                || source.is_null()
-                || usize::try_from(size) != Ok(ITEM_BYTES)
-            {
+            let State::Waiting(len) = state else {
+                return Err(PactError::StorageFailure);
+            };
+            if source.is_null() || usize::try_from(size) != Ok(len) {
                 return Err(PactError::StorageFailure);
             }
-            let mut bytes = SecretBytes::zeroed(ITEM_BYTES)?;
-            // SAFETY: The caller guarantees the checked readable byte range.
-            // The new allocation is disjoint, writable and exactly ITEM_BYTES long.
+            let mut bytes = SecretBytes::zeroed(len)?;
+            // SAFETY: The check above proves that `source` is not null and that
+            // `size` equals `len`, the length that Rust set for the item. For a
+            // non-null `source`, the contract of this function makes `size`
+            // initialized bytes at `source` readable. The new allocation is
+            // exactly `len` writable bytes and cannot overlap a native buffer.
             // Both byte pointers require alignment 1.
             unsafe {
-                std::ptr::copy_nonoverlapping(
-                    source,
-                    bytes.expose_secret_mut().as_mut_ptr(),
-                    ITEM_BYTES,
-                );
+                std::ptr::copy_nonoverlapping(source, bytes.expose_secret_mut().as_mut_ptr(), len);
             }
             Ok(State::Received(bytes))
         })

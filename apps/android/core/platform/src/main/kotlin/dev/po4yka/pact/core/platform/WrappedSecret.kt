@@ -6,7 +6,6 @@ import dev.po4yka.pact.core.ffi.AccessPolicy
 import dev.po4yka.pact.core.ffi.PactCoreException
 import dev.po4yka.pact.core.ffi.PactErrorCategory
 import dev.po4yka.pact.core.ffi.SecretItem
-import dev.po4yka.pact.core.ffi.SecureStorage
 
 /**
  * One secret, encrypted by its Keystore key, as the file of the item stores it.
@@ -31,16 +30,16 @@ internal class WrappedSecret(
         private const val HEADER_LENGTH = 3
         private const val TAG_LENGTH = GCM_TAG_BITS / 8
 
-        /** Exact size of a wrapped slot, including the header, IV and tag. */
-        const val ENCODED_LENGTH: Int =
-            HEADER_LENGTH + GCM_IV_LENGTH + TAG_LENGTH + SecureStorage.ITEM_BYTES
+        /** The exact size of the wrapped [item], including the header, IV and tag. */
+        fun encodedLength(item: SecretItem): Int =
+            HEADER_LENGTH + GCM_IV_LENGTH + TAG_LENGTH + item.byteCount
 
         /**
-         * Decodes [bytes], or throws [PactErrorCategory.STORAGE_FAILURE] for each encoding that is
-         * not exactly the one that [encode] writes.
+         * Decodes [bytes] of [item], or throws [PactErrorCategory.STORAGE_FAILURE] for each
+         * encoding that is not exactly the one that [encode] writes for that item.
          */
-        fun decode(bytes: ByteArray): WrappedSecret {
-            if (bytes.size != ENCODED_LENGTH) throw storageFailure()
+        fun decode(bytes: ByteArray, item: SecretItem): WrappedSecret {
+            if (bytes.size != encodedLength(item)) throw storageFailure()
             val policy =
                 policyOf(bytes[1])?.takeIf {
                     bytes[0] == FORMAT_VERSION && bytes[2].toInt() == GCM_IV_LENGTH
