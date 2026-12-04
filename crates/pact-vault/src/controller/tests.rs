@@ -336,7 +336,7 @@ fn rows(db: &Connection) -> rusqlite::Result<Vec<(Vec<u8>, Vec<u8>)>> {
 #[test]
 fn two_exchanged_rows_release_no_record() -> TestResult {
     let dir = Directory::new()?;
-    vault(&dir.0, "").create()?;
+    vault(&dir.0, "")?.create()?;
     let db = Connection::open(dir.0.join("vault.sqlite3"))?;
     let rows = rows(&db)?;
     let [(first, a), (second, b), ..] = rows.as_slice() else {
@@ -347,7 +347,7 @@ fn two_exchanged_rows_release_no_record() -> TestResult {
     assert_eq!(db.execute(swap, (second, a))?, 1);
     drop(db);
     assert!(matches!(
-        vault(&dir.0, "").unlock(),
+        vault(&dir.0, "")?.unlock(),
         Err(ErrorCategory::InvalidEvidence)
     ));
     Ok(())
@@ -356,7 +356,7 @@ fn two_exchanged_rows_release_no_record() -> TestResult {
 #[test]
 fn an_older_row_under_the_current_manifest_is_unavailable() -> TestResult {
     let dir = Directory::new()?;
-    let core = vault(&dir.0, "");
+    let core = vault(&dir.0, "")?;
     core.create()?;
     let db = Connection::open(dir.0.join("vault.sqlite3"))?;
     let old = rows(&db)?;
@@ -376,7 +376,7 @@ fn an_older_row_under_the_current_manifest_is_unavailable() -> TestResult {
     );
     drop(db);
     assert!(matches!(
-        vault(&dir.0, "").unlock(),
+        vault(&dir.0, "")?.unlock(),
         Err(ErrorCategory::InvalidEvidence)
     ));
     Ok(())
