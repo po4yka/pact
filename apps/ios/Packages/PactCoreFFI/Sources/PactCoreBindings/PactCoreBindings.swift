@@ -493,6 +493,22 @@ private let UNIFFI_CALLBACK_UNEXPECTED_ERROR: Int32 = 2
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterUInt8: FfiConverterPrimitive {
+    typealias FfiType = UInt8
+    typealias SwiftType = UInt8
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> UInt8 {
+        return try lift(readInt(&buf))
+    }
+
+    public static func write(_ value: UInt8, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterUInt32: FfiConverterPrimitive {
     typealias FfiType = UInt32
     typealias SwiftType = UInt32
@@ -589,6 +605,67 @@ fileprivate struct FfiConverterString: FfiConverter {
         let len = Int32(value.utf8.count)
         writeInt(&buf, len)
         writeBytes(&buf, value.utf8)
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterData: FfiConverterRustBuffer {
+    typealias SwiftType = Data
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> Data {
+        let len: Int32 = try readInt(&buf)
+        return Data(try readBytes(&buf, count: Int(len)))
+    }
+
+    public static func write(_ value: Data, into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        writeBytes(&buf, value)
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterTimestamp: FfiConverterRustBuffer {
+    typealias SwiftType = Date
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> Date {
+        let seconds: Int64 = try readInt(&buf)
+        let nanoseconds: UInt32 = try readInt(&buf)
+        // Build the Date from whole seconds first, then add the nanoseconds as a
+        // separate TimeInterval.  Date stores CFAbsoluteTime (seconds since 2001),
+        // so adding a small fraction to the ~7.8e8 base is twice as precise as
+        // adding it to the ~1.76e9 Unix-epoch value, because the smaller magnitude
+        // leaves more mantissa bits for the sub-second part.
+        if seconds >= 0 {
+            return Date(timeIntervalSince1970: Double(seconds))
+                .addingTimeInterval(Double(nanoseconds) / 1.0e9)
+        } else {
+            return Date(timeIntervalSince1970: Double(seconds))
+                .addingTimeInterval(-Double(nanoseconds) / 1.0e9)
+        }
+    }
+
+    public static func write(_ value: Date, into buf: inout [UInt8]) {
+        var delta = value.timeIntervalSince1970
+        var sign: Int64 = 1
+        if delta < 0 {
+            // The nanoseconds portion of the epoch offset must always be
+            // positive, to simplify the calculation we will use the absolute
+            // value of the offset.
+            sign = -1
+            delta = -delta
+        }
+        if delta.rounded(.down) > Double(Int64.max) {
+            fatalError("Timestamp overflow, exceeds max bounds supported by Uniffi")
+        }
+        let seconds = Int64(delta)
+        let nanoseconds = UInt32((delta - Double(seconds)) * 1.0e9)
+        writeInt(&buf, sign * seconds)
+        writeInt(&buf, nanoseconds)
     }
 }
 
@@ -943,6 +1020,309 @@ public func FfiConverterTypeCoreInfo_lift(_ buf: RustBuffer) throws -> CoreInfo 
 
 
 /**
+ * The terms of a payment request, as text that the Rust core formatted.
+ */
+public struct PaymentClaim: Equatable, Hashable {
+    /**
+     * The amount with its currency code, for example `500.00 GEL` with a
+     * no-break space.
+     */
+    public let amount: String
+    /**
+     * The ISO 4217 code of the currency, for example `GEL`.
+     */
+    public let currencyCode: String
+    /**
+     * The name of the payee.
+     */
+    public let payeeName: String
+    /**
+     * The full payment details of the payee.
+     */
+    public let paymentDetails: PaymentDetails
+    /**
+     * The exact purpose of the payment.
+     */
+    public let purpose: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * The amount with its currency code, for example `500.00 GEL` with a
+         * no-break space.
+         */amount: String,
+        /**
+         * The ISO 4217 code of the currency, for example `GEL`.
+         */currencyCode: String,
+        /**
+         * The name of the payee.
+         */payeeName: String,
+        /**
+         * The full payment details of the payee.
+         */paymentDetails: PaymentDetails,
+        /**
+         * The exact purpose of the payment.
+         */purpose: String) {
+        self.amount = amount
+        self.currencyCode = currencyCode
+        self.payeeName = payeeName
+        self.paymentDetails = paymentDetails
+        self.purpose = purpose
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension PaymentClaim: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypePaymentClaim: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> PaymentClaim {
+        return
+            try PaymentClaim(
+                amount: FfiConverterString.read(from: &buf),
+                currencyCode: FfiConverterString.read(from: &buf),
+                payeeName: FfiConverterString.read(from: &buf),
+                paymentDetails: FfiConverterTypePaymentDetails.read(from: &buf),
+                purpose: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: PaymentClaim, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.amount, into: &buf)
+        FfiConverterString.write(value.currencyCode, into: &buf)
+        FfiConverterString.write(value.payeeName, into: &buf)
+        FfiConverterTypePaymentDetails.write(value.paymentDetails, into: &buf)
+        FfiConverterString.write(value.purpose, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypePaymentClaim_lift(_ buf: RustBuffer) throws -> PaymentClaim {
+    return try FfiConverterTypePaymentClaim.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypePaymentClaim_lower(_ value: PaymentClaim) -> RustBuffer {
+    return FfiConverterTypePaymentClaim.lower(value)
+}
+
+
+/**
+ * A request that is ready for the review of the user.
+ */
+public struct PreparedApproval: Equatable, Hashable {
+    /**
+     * The identifier of the prepared operation.
+     */
+    public let operationId: PreparedOperationId
+    /**
+     * The local name of the contact who asks.
+     */
+    public let requester: String
+    /**
+     * The terms of the intent.
+     */
+    public let terms: ReviewTerms
+    /**
+     * The freshness profile of the request.
+     */
+    public let freshness: FreshnessProfile
+    /**
+     * The deadline of the request on the wall clock.
+     */
+    public let expiresAt: Date
+    /**
+     * How current the key data of the requester is.
+     */
+    public let keyData: KeyDataStatus
+    /**
+     * The permitted decisions, in the order of the decision bar. The list
+     * is not empty.
+     */
+    public let permittedDecisions: [Decision]
+    /**
+     * The number of system authorization prompts of a decision: 1 or 2.
+     */
+    public let authorizationPrompts: UInt8
+    /**
+     * True if the user committed an approval before. It selects the full or
+     * the short transferability text (`docs/DESIGN.md` §5.2.1).
+     */
+    public let firstApprovalCommitted: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * The identifier of the prepared operation.
+         */operationId: PreparedOperationId,
+        /**
+         * The local name of the contact who asks.
+         */requester: String,
+        /**
+         * The terms of the intent.
+         */terms: ReviewTerms,
+        /**
+         * The freshness profile of the request.
+         */freshness: FreshnessProfile,
+        /**
+         * The deadline of the request on the wall clock.
+         */expiresAt: Date,
+        /**
+         * How current the key data of the requester is.
+         */keyData: KeyDataStatus,
+        /**
+         * The permitted decisions, in the order of the decision bar. The list
+         * is not empty.
+         */permittedDecisions: [Decision],
+        /**
+         * The number of system authorization prompts of a decision: 1 or 2.
+         */authorizationPrompts: UInt8,
+        /**
+         * True if the user committed an approval before. It selects the full or
+         * the short transferability text (`docs/DESIGN.md` §5.2.1).
+         */firstApprovalCommitted: Bool) {
+        self.operationId = operationId
+        self.requester = requester
+        self.terms = terms
+        self.freshness = freshness
+        self.expiresAt = expiresAt
+        self.keyData = keyData
+        self.permittedDecisions = permittedDecisions
+        self.authorizationPrompts = authorizationPrompts
+        self.firstApprovalCommitted = firstApprovalCommitted
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension PreparedApproval: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypePreparedApproval: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> PreparedApproval {
+        return
+            try PreparedApproval(
+                operationId: FfiConverterTypePreparedOperationId.read(from: &buf),
+                requester: FfiConverterString.read(from: &buf),
+                terms: FfiConverterTypeReviewTerms.read(from: &buf),
+                freshness: FfiConverterTypeFreshnessProfile.read(from: &buf),
+                expiresAt: FfiConverterTimestamp.read(from: &buf),
+                keyData: FfiConverterTypeKeyDataStatus.read(from: &buf),
+                permittedDecisions: FfiConverterSequenceTypeDecision.read(from: &buf),
+                authorizationPrompts: FfiConverterUInt8.read(from: &buf),
+                firstApprovalCommitted: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: PreparedApproval, into buf: inout [UInt8]) {
+        FfiConverterTypePreparedOperationId.write(value.operationId, into: &buf)
+        FfiConverterString.write(value.requester, into: &buf)
+        FfiConverterTypeReviewTerms.write(value.terms, into: &buf)
+        FfiConverterTypeFreshnessProfile.write(value.freshness, into: &buf)
+        FfiConverterTimestamp.write(value.expiresAt, into: &buf)
+        FfiConverterTypeKeyDataStatus.write(value.keyData, into: &buf)
+        FfiConverterSequenceTypeDecision.write(value.permittedDecisions, into: &buf)
+        FfiConverterUInt8.write(value.authorizationPrompts, into: &buf)
+        FfiConverterBool.write(value.firstApprovalCommitted, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypePreparedApproval_lift(_ buf: RustBuffer) throws -> PreparedApproval {
+    return try FfiConverterTypePreparedApproval.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypePreparedApproval_lower(_ value: PreparedApproval) -> RustBuffer {
+    return FfiConverterTypePreparedApproval.lower(value)
+}
+
+
+/**
+ * The identifier of a prepared operation: 32 bytes.
+ */
+public struct PreparedOperationId: Equatable, Hashable {
+    /**
+     * The exact bytes of the identifier.
+     */
+    public let bytes: Data
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * The exact bytes of the identifier.
+         */bytes: Data) {
+        self.bytes = bytes
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension PreparedOperationId: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypePreparedOperationId: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> PreparedOperationId {
+        return
+            try PreparedOperationId(
+                bytes: FfiConverterData.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: PreparedOperationId, into buf: inout [UInt8]) {
+        FfiConverterData.write(value.bytes, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypePreparedOperationId_lift(_ buf: RustBuffer) throws -> PreparedOperationId {
+    return try FfiConverterTypePreparedOperationId.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypePreparedOperationId_lower(_ value: PreparedOperationId) -> RustBuffer {
+    return FfiConverterTypePreparedOperationId.lower(value)
+}
+
+
+/**
  * The description of one cryptographic profile.
  */
 public struct ProfileDescriptor: Equatable, Hashable {
@@ -1254,6 +1634,231 @@ public func FfiConverterTypeAccessPolicy_lift(_ buf: RustBuffer) throws -> Acces
 
 
 /**
+ * A decision of the addressee.
+ */
+
+public enum Decision: Equatable, Hashable {
+
+    /**
+     * The addressee approves the exact terms.
+     */
+    case approve
+    /**
+     * The addressee declines the request.
+     */
+    case decline
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension Decision: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeDecision: FfiConverterRustBuffer {
+    typealias SwiftType = Decision
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> Decision {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .approve
+
+        case 2: return .decline
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: Decision, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case .approve:
+            writeInt(&buf, Int32(1))
+
+
+        case .decline:
+            writeInt(&buf, Int32(2))
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeDecision_lift(_ buf: RustBuffer) throws -> Decision {
+    return try FfiConverterTypeDecision.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeDecision_lower(_ value: Decision) -> RustBuffer {
+    return FfiConverterTypeDecision.lower(value)
+}
+
+
+
+/**
+ * The freshness profile of a request (`docs/ARCHITECTURE.md` §9.3).
+ */
+
+public enum FreshnessProfile: Equatable, Hashable {
+
+    /**
+     * The users are in contact at the same time.
+     */
+    case interactive
+    /**
+     * The response can take hours.
+     */
+    case deferred
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension FreshnessProfile: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeFreshnessProfile: FfiConverterRustBuffer {
+    typealias SwiftType = FreshnessProfile
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> FreshnessProfile {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .interactive
+
+        case 2: return .deferred
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: FreshnessProfile, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case .interactive:
+            writeInt(&buf, Int32(1))
+
+
+        case .deferred:
+            writeInt(&buf, Int32(2))
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeFreshnessProfile_lift(_ buf: RustBuffer) throws -> FreshnessProfile {
+    return try FfiConverterTypeFreshnessProfile.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeFreshnessProfile_lower(_ value: FreshnessProfile) -> RustBuffer {
+    return FfiConverterTypeFreshnessProfile.lower(value)
+}
+
+
+
+/**
+ * How current the key data of the requester is.
+ */
+
+public enum KeyDataStatus: Equatable, Hashable {
+
+    /**
+     * The key data is current.
+     */
+    case current
+    /**
+     * The key data is not fully current: the review shows a warning.
+     */
+    case notCurrent
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension KeyDataStatus: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeKeyDataStatus: FfiConverterRustBuffer {
+    typealias SwiftType = KeyDataStatus
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> KeyDataStatus {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .current
+
+        case 2: return .notCurrent
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: KeyDataStatus, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case .current:
+            writeInt(&buf, Int32(1))
+
+
+        case .notCurrent:
+            writeInt(&buf, Int32(2))
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeKeyDataStatus_lift(_ buf: RustBuffer) throws -> KeyDataStatus {
+    return try FfiConverterTypeKeyDataStatus.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeKeyDataStatus_lower(_ value: KeyDataStatus) -> RustBuffer {
+    return FfiConverterTypeKeyDataStatus.lower(value)
+}
+
+
+
+/**
  * The typed error of each exported call (`docs/ARCHITECTURE.md` §15.6).
  *
  * The variants are the categories of [`ErrorCategory`]. An error has no
@@ -1405,6 +2010,78 @@ public func FfiConverterTypePactError_lift(_ buf: RustBuffer) throws -> PactErro
 @Sendable public func FfiConverterTypePactError_lower(_ value: PactError) -> RustBuffer {
     return FfiConverterTypePactError.lower(value)
 }
+
+
+/**
+ * The payment details of a payee, by type.
+ */
+
+public enum PaymentDetails: Equatable, Hashable {
+
+    /**
+     * A bank account number or an IBAN.
+     */
+    case bankAccount(
+        /**
+         * The full value in groups of four characters
+         * (`docs/DESIGN.md` §2.2).
+         */grouped: String
+    )
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension PaymentDetails: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypePaymentDetails: FfiConverterRustBuffer {
+    typealias SwiftType = PaymentDetails
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> PaymentDetails {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .bankAccount(grouped: try FfiConverterString.read(from: &buf)
+        )
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: PaymentDetails, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case let .bankAccount(grouped):
+            writeInt(&buf, Int32(1))
+            FfiConverterString.write(grouped, into: &buf)
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypePaymentDetails_lift(_ buf: RustBuffer) throws -> PaymentDetails {
+    return try FfiConverterTypePaymentDetails.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypePaymentDetails_lower(_ value: PaymentDetails) -> RustBuffer {
+    return FfiConverterTypePaymentDetails.lower(value)
+}
+
 
 
 /**
@@ -1661,6 +2338,88 @@ public func FfiConverterTypeProtectionLevel_lift(_ buf: RustBuffer) throws -> Pr
 #endif
 @Sendable public func FfiConverterTypeProtectionLevel_lower(_ value: ProtectionLevel) -> RustBuffer {
     return FfiConverterTypeProtectionLevel.lower(value)
+}
+
+
+
+/**
+ * The terms of the intent, by intent type (`docs/ARCHITECTURE.md` §7.1).
+ */
+
+public enum ReviewTerms: Equatable, Hashable {
+
+    /**
+     * A response of a trusted device to a fresh request. It has no terms.
+     */
+    case contactCheck
+    /**
+     * A confirmation that the requester asked for this payment. It is not a
+     * payment.
+     */
+    case claimConfirmation(
+        /**
+         * The terms of the payment request.
+         */claim: PaymentClaim
+    )
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension ReviewTerms: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeReviewTerms: FfiConverterRustBuffer {
+    typealias SwiftType = ReviewTerms
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ReviewTerms {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .contactCheck
+
+        case 2: return .claimConfirmation(claim: try FfiConverterTypePaymentClaim.read(from: &buf)
+        )
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: ReviewTerms, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case .contactCheck:
+            writeInt(&buf, Int32(1))
+
+
+        case let .claimConfirmation(claim):
+            writeInt(&buf, Int32(2))
+            FfiConverterTypePaymentClaim.write(claim, into: &buf)
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeReviewTerms_lift(_ buf: RustBuffer) throws -> ReviewTerms {
+    return try FfiConverterTypeReviewTerms.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeReviewTerms_lower(_ value: ReviewTerms) -> RustBuffer {
+    return FfiConverterTypeReviewTerms.lower(value)
 }
 
 
@@ -2256,6 +3015,31 @@ fileprivate struct FfiConverterSequenceTypeSecretItemLength: FfiConverterRustBuf
         seq.reserveCapacity(Int(len))
         for _ in 0 ..< len {
             seq.append(try FfiConverterTypeSecretItemLength.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeDecision: FfiConverterRustBuffer {
+    typealias SwiftType = [Decision]
+
+    public static func write(_ value: [Decision], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeDecision.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [Decision] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [Decision]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeDecision.read(from: &buf))
         }
         return seq
     }

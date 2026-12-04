@@ -537,6 +537,7 @@ name = "pact-ffi"
 version = "0.1.0"
 dependencies = [
  "pact-crypto",
+ "pact-protocol",
  "pact-types",
  "pact-vault",
  "uniffi",
@@ -549,6 +550,9 @@ version = "0.1.0"
 [[package]]
 name = "pact-protocol"
 version = "0.1.0"
+dependencies = [
+ "pact-types",
+]
 
 [[package]]
 name = "pact-test-vectors"

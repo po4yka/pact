@@ -17,6 +17,7 @@ crate-type = ["lib", "staticlib", "cdylib"]
 
 [dependencies]
 pact-crypto.workspace = true
+pact-protocol.workspace = true
 pact-vault.workspace = true
 pact-types.workspace = true
 uniffi.workspace = true
