@@ -1482,6 +1482,8 @@ The default Kotlin integration uses JNA. Take this into account for packaging an
 
 The binding generator is fixed together with its version. A small manual C ABI is permitted if it is simpler for the security review. In that case, buffer ownership, lifetimes, errors, and threads are specified manually.
 
+`SecureStorageProvider` and `VaultFilesProvider` MUST be callback interfaces. Rust calls the native providers. UniFFI MUST NOT export Rust methods or object clone and free functions for either provider. The vault controller owns the file callback and calls it to protect the database and its sidecar files.
+
 #### Secure storage transfer
 
 Each slot holds exactly 32 bytes. UniFFI MUST NOT serialize a slot secret or a pointer. Rust gives a synchronous protect or open callback a unique nonzero transfer number. It is valid only on the calling thread during that callback. A thread can have only one active transfer. The counter MUST NOT wrap. No lock or mutable borrow remains held across a prompt.
