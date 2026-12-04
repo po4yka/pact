@@ -12,6 +12,7 @@ import androidx.compose.ui.semantics.semantics
  *
  * Compose reads the mark from the node itself. A node does not get the mark from its parent, and a
  * node that merges its descendants does not give the mark to them. Thus each node that has the data
- * of a request or of a contact uses this modifier: each text node, and the node that merges them.
+ * of a request, of a contact, or of the vault uses this modifier: each text node, and the node that
+ * merges them.
  */
 public fun Modifier.sensitiveData(): Modifier = semantics { isSensitiveData = true }

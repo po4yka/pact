@@ -3,8 +3,12 @@
 package dev.po4yka.pact.feature.vault
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -65,5 +69,26 @@ class VaultSettingsTest {
         assertEquals(emptyList<String>(), saved)
         compose.onNodeWithText("Save name").performClick()
         assertEquals(listOf("Work"), saved)
+    }
+
+    @Test
+    fun theNodesWithTheDataOfTheVaultAreSensitiveData() {
+        // "Savings" is not one of the fixed names, so the screen shows the label as a text.
+        val status = VaultStatus(4uL, "Savings")
+        compose.setContent {
+            PactTheme {
+                Column { VaultSettings(status, busy = false, save = {}, rotate = {}, verify = {}) }
+            }
+        }
+
+        val sensitive = SemanticsMatcher.expectValue(SemanticsProperties.IsSensitiveData, true)
+        val selectable = SemanticsMatcher.keyIsDefined(SemanticsProperties.Selected)
+        for (text in listOf("Encryption key generation 4", "Savings")) {
+            compose.onNode(hasText(text) and sensitive, useUnmergedTree = true).assertExists()
+        }
+        compose.onAllNodes(selectable and sensitive, useUnmergedTree = true).assertCountEquals(3)
+        compose.onAllNodes(selectable and !sensitive, useUnmergedTree = true).assertCountEquals(0)
+        // A fixed text, such as the label of an action, is not the data of the vault.
+        compose.onNode(hasText("Save name") and !sensitive, useUnmergedTree = true).assertExists()
     }
 }

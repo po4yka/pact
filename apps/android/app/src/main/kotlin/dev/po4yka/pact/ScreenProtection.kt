@@ -28,8 +28,8 @@ import android.view.WindowManager
  *
  * Compose decides the sensitivity of an accessibility event and of a node from the semantics
  * property `isSensitiveData` of the node, not from the view. For this reason each node that shows
- * the data of a request or of a contact also sets that property, with the modifier `sensitiveData`
- * of the design system.
+ * the data of a request, of a contact, or of the vault also sets that property, with the modifier
+ * `sensitiveData` of the design system.
  */
 internal fun Window.applyScreenProtection() {
     addFlags(WindowManager.LayoutParams.FLAG_SECURE)

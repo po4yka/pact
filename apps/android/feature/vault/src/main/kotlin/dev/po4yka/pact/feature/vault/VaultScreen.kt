@@ -38,6 +38,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.PactErrorCategory
 import dev.po4yka.pact.core.ffi.VaultStatus
 
@@ -114,7 +115,12 @@ internal fun VaultSettings(
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         var draft by remember(status) { mutableStateOf(status.label) }
-        Text(stringResource(R.string.vault_generation, status.keyGeneration.toString()))
+        // The key generation, the label, and the selected name are the data of the vault: only an
+        // accessibility tool gets their nodes (docs/ARCHITECTURE.md §14.9).
+        Text(
+            stringResource(R.string.vault_generation, status.keyGeneration.toString()),
+            Modifier.sensitiveData(),
+        )
         Text(stringResource(R.string.vault_label))
         val names =
             listOf(
@@ -122,7 +128,9 @@ internal fun VaultSettings(
                 "Work" to R.string.vault_work,
                 "Family" to R.string.vault_family,
             )
-        if (status.label.isNotEmpty() && names.none { it.first == status.label }) Text(status.label)
+        if (status.label.isNotEmpty() && names.none { it.first == status.label }) {
+            Text(status.label, Modifier.sensitiveData())
+        }
         Column(Modifier.selectableGroup()) {
             names.forEach { (name, resource) ->
                 val selected = draft == name
@@ -135,7 +143,8 @@ internal fun VaultSettings(
                             onClick = { draft = name },
                         )
                         .heightIn(min = 48.dp)
-                        .padding(vertical = 8.dp),
+                        .padding(vertical = 8.dp)
+                        .sensitiveData(),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     RadioButton(selected = selected, onClick = null, enabled = !busy)
