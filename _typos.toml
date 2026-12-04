@@ -13,6 +13,8 @@ extend-exclude = [
   # License texts are copied without change.
   "LICENSE",
   "LICENSES/",
+  # The pinned ISO 4217 table is data: its currency codes are not words.
+  "crates/pact-protocol/src/money/iso4217.rs",
 ]
 
 [default]

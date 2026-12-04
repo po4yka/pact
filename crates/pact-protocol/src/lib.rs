@@ -8,8 +8,25 @@
 //! (`docs/ARCHITECTURE.md` §4.2, §9.1), and the commit of a result before its
 //! release (`docs/ARCHITECTURE.md` §9.4).
 //!
-//! The crate has no code yet. The protocol is not frozen
-//! (`docs/ARCHITECTURE.md` §18.1).
+//! At this time it has the review model of an incoming request,
+//! [`PreparedApproval`] (`docs/ARCHITECTURE.md` §15.5), and the typed values
+//! of its terms: critical text, amounts with the formatting rules of
+//! `docs/DESIGN.md` §6.1, and payment details. The request parser, the
+//! signatures, and the operation states are not implemented. The protocol is
+//! not frozen (`docs/ARCHITECTURE.md` §18.1).
 
 #![forbid(unsafe_code)]
 #![deny(missing_docs)]
+
+mod money;
+mod payment;
+mod review;
+mod text;
+
+pub use money::{Amount, Currency, FormattingRules};
+pub use payment::{BankAccount, PaymentDetails};
+pub use review::{
+    AuthorizationPrompts, Decision, FreshnessProfile, KeyDataStatus, PaymentClaim,
+    PermittedDecisions, PreparedApproval, Review, ReviewTerms,
+};
+pub use text::CriticalText;

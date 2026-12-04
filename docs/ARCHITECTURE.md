@@ -1537,6 +1537,20 @@ Example fields of the model:
 
 A button press passes only the ID of the prepared operation and the selected permitted decision. It does not rebuild the payload from editable text fields.
 
+The crate `pact-protocol` has a candidate of this model. Its rules:
+
+- The model has two intent types: `contact_check`, which has no terms, and `claim_confirmation` of a payment request. A claim has the amount, the payee name, the payment details, and the purpose.
+- The decisions are a closed set: approve and decline. A request permits a set that is not empty and has each decision at most once. The decision bar shows the approve decision first. Rust rejects a selected decision that the request does not permit, and the ID of a different operation.
+- The authorization methods are the number of system prompts of a decision: 1 or 2 ([DESIGN.md §5.2.3](DESIGN.md#523-system-authorization-prompts)).
+- A critical text field has a visible character, has at most 4 KiB, and has no control character, no line or paragraph separator, and no invisible character. The invisible characters are the format characters (general category Cf, which includes the bidi formatting characters) and the default ignorable characters of Unicode 17.0, such as U+200B, U+FEFF, U+3164, the variation selectors, and the tag characters. Thus an emoji with a variation selector is rejected. U+200C ZERO WIDTH NON-JOINER and U+200D ZERO WIDTH JOINER are permitted, because some scripts need them, but a text of only white space and joiners is rejected. Rust keeps the exact text and does not normalize it ([CRYPTOGRAPHY.md §5.2](CRYPTOGRAPHY.md#52-text-and-money)).
+- A bank account has 1 to 34 ASCII letters and digits. Rust gives it in groups of four characters, separated by a space.
+- An amount has the text of the formatting rules of version 1 ([DESIGN.md §6.1](DESIGN.md#61-languages-and-formats)) with ISO 4217 List One of 2026-09-17.
+- The token stays in Rust. The FFI record has the operation ID, the formatted terms, the deadline, and the facts of the review.
+- The model does not have the required policy yet, and it has no separate party on whose behalf a claim is made: in a `claim_confirmation` of this model, the requester is the payer. The policy comes with the request parser.
+- The `Debug` output of the Rust types does not contain the terms. The generated Swift and Kotlin records print each field, so the applications do not log them ([§15.6](#156-errors-and-panic-boundaries)).
+
+These rules are candidates until Stage A freezes the protocol ([§18.1](#181-stage-a-freeze-the-protocol)). No exported call returns the model yet, because the request parser does not exist.
+
 ### 15.6. Errors and panic boundaries
 
 The FFI has typed errors: unsupported capability, locked, cancelled, invalid evidence, stale state, storage failure, malformed input, and internal failure.

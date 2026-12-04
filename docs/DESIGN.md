@@ -396,7 +396,7 @@ The mapping names the standard component that each shared component uses.
 | Item | What must be decided or checked |
 | --- | --- |
 | Two system prompts: measurement | The device spike measures the number of authorization prompts of each decision on each platform, the time that they take, and whether users understand the step text of [§5.2.3](#523-system-authorization-prompts) ([ARCHITECTURE.md §13.3](ARCHITECTURE.md#133-keychain-and-biometrics), [§14.3](ARCHITECTURE.md#143-authorization-of-each-operation)) |
-| Formatting rules in the protocol | The identifier of the formatting rules of version 1 ([§6.1](#61-languages-and-formats)), the pinned ISO 4217 table, the formatter in the Rust core, and its test vectors. Stage A freezes them |
+| Formatting rules in the protocol | The identifier of the formatting rules of version 1 ([§6.1](#61-languages-and-formats)) and their test vectors. The Rust core has a candidate formatter and the ISO 4217 table of 2026-09-17 ([ARCHITECTURE.md §15.5](ARCHITECTURE.md#155-ui-model)). Stage A freezes the identifier, the table, and the vectors |
 | Record of the first approval | The vault record of the fact that the user committed an approval, which selects the full or the short transferability text ([§5.2.1](#521-transferability-explanation)), and its place in the local schema |
 | A test with users | The decisions of [§10.3](#103-decisions-of-the-owner) on the trust state labels, the transferability text, and the input protection had no test with users. A test with users can change the labels of [§3.2](#32-trust-states), the text of [§5.2.1](#521-transferability-explanation), and the time of [§5.2.2](#522-input-protection-of-the-approve-action) |
 

@@ -1,0 +1,120 @@
+// SPDX-License-Identifier: MPL-2.0
+
+use pact_types::ErrorCategory;
+
+use super::CriticalText;
+
+#[test]
+fn keeps_the_exact_text() {
+    for text in [
+        "Nino",
+        "Нино Беридзе",
+        "Rent for December",
+        "a  b",
+        "ქ",
+        // Persian: a zero width non-joiner inside a word.
+        "\u{0645}\u{06CC}\u{200C}\u{062E}\u{0648}\u{0627}\u{0647}\u{0645}",
+        // Devanagari: a zero width joiner after a virama.
+        "\u{0915}\u{094D}\u{200D}\u{0937}",
+    ] {
+        let checked = CriticalText::new(text.to_owned()).unwrap();
+        assert_eq!(checked.as_str(), text);
+    }
+}
+
+#[test]
+fn accepts_the_length_limit() {
+    let text = "a".repeat(CriticalText::MAX_LEN);
+    assert!(CriticalText::new(text).is_ok());
+}
+
+#[test]
+fn rejects_malformed_text() {
+    let long = "a".repeat(CriticalText::MAX_LEN + 1);
+    // A two-byte character that ends past the limit.
+    let long_multibyte = format!("{}é", "a".repeat(CriticalText::MAX_LEN - 1));
+    let cases = [
+        String::new(),
+        " ".to_owned(),
+        "\u{00A0}\u{2003}".to_owned(),
+        long,
+        long_multibyte,
+        "a\nb".to_owned(),
+        "a\tb".to_owned(),
+        "a\u{0}b".to_owned(),
+        "a\u{7F}b".to_owned(),
+        "a\u{85}b".to_owned(),
+        "a\u{061C}b".to_owned(),
+        "a\u{200E}b".to_owned(),
+        "a\u{200F}b".to_owned(),
+        "a\u{2028}b".to_owned(),
+        "a\u{2029}b".to_owned(),
+        "a\u{202A}b".to_owned(),
+        "a\u{202E}b".to_owned(),
+        "a\u{2066}b".to_owned(),
+        "a\u{2069}b".to_owned(),
+        // Joiners without a visible character.
+        "\u{200C}".to_owned(),
+        "\u{200D} \u{200C}".to_owned(),
+        // Invisible characters.
+        "a\u{00AD}b".to_owned(),
+        "a\u{034F}b".to_owned(),
+        "a\u{115F}b".to_owned(),
+        "a\u{180E}b".to_owned(),
+        "a\u{200B}b".to_owned(),
+        "a\u{2060}b".to_owned(),
+        "a\u{206F}b".to_owned(),
+        "a\u{3164}b".to_owned(),
+        "a\u{FE00}b".to_owned(),
+        "a\u{FE0F}b".to_owned(),
+        "a\u{FEFF}b".to_owned(),
+        "a\u{FFA0}b".to_owned(),
+        "a\u{FFF9}b".to_owned(),
+        "a\u{1BCA0}b".to_owned(),
+        "a\u{E0001}b".to_owned(),
+        "a\u{E0041}b".to_owned(),
+        "a\u{E0100}b".to_owned(),
+        "a\u{E0FFF}b".to_owned(),
+    ];
+    for text in cases {
+        assert_eq!(CriticalText::new(text), Err(ErrorCategory::MalformedInput));
+    }
+}
+
+#[test]
+fn debug_output_has_no_text() {
+    let text = CriticalText::new("secret purpose".to_owned()).unwrap();
+    assert_eq!(format!("{text:?}"), "CriticalText(..)");
+}
+
+#[test]
+fn table_is_sorted_and_keeps_the_joiners() {
+    let ranges = super::invisible::RANGES;
+    for (first, last) in ranges {
+        assert!(first <= last);
+    }
+    for pair in ranges.windows(2) {
+        assert!(pair[0].1 < pair[1].0);
+    }
+    for joiner in ['\u{200C}', '\u{200D}'] {
+        assert!(
+            !ranges
+                .iter()
+                .any(|&(first, last)| (first..=last).contains(&joiner))
+        );
+    }
+}
+
+#[test]
+fn accepts_the_neighbors_of_the_table() {
+    for c in [
+        '\u{00AC}',
+        '\u{00AE}',
+        '\u{2010}',
+        '\u{2070}',
+        '\u{FE10}',
+        '\u{1D17B}',
+    ] {
+        assert!(CriticalText::new(format!("a{c}b")).is_ok(), "{c:?}");
+    }
+}
