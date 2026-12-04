@@ -557,7 +557,11 @@ fn setup_rejects_an_unknown_staged_schema_before_it_opens_a_key() -> TestResult 
             move |item| opened.lock().unwrap().push(item)
         })),
     };
-    let core = Vault::new(dir.0.clone(), Arc::new(slots), Box::new(|| Ok(())));
+    let core = Vault::new(
+        dir.0.clone(),
+        CheckedStorage::new(Arc::new(slots)),
+        Box::new(|| Ok(())),
+    );
     assert!(matches!(core.create(), Err(ErrorCategory::InvalidEvidence)));
     assert!(!opened.lock().unwrap().contains(&SecretItem::VaultDekA));
     Ok(())
