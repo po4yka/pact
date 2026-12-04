@@ -541,7 +541,7 @@ fn setup_rejects_an_unknown_staged_schema_before_it_opens_a_key() -> TestResult 
     use std::sync::Mutex;
     let dir = Directory::new()?;
     Connection::open(dir.0.join("setup.sqlite3"))?
-        .execute_batch("CREATE TABLE unknown (x BLOB) STRICT")?;
+        .execute_batch("PRAGMA journal_mode=WAL; CREATE TABLE unknown (x BLOB) STRICT")?;
     fs::write(dir.0.join("test-key-a"), [9; 32])?;
     let opened = Arc::new(Mutex::new(Vec::new()));
     let slots = TestSlots {

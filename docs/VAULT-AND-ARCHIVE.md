@@ -33,7 +33,7 @@ Write record changes and the new manifest together in one durable transaction. C
 
 ### Local schema version 1
 
-The local codec uses minicbor 2.3.1. Accept only definite lengths, shortest integers and lengths, exact keys, fixed byte lengths and complete input. Reject an unknown SQLite schema before opening a key. Schema 1 has no predecessor. A future migration needs a reviewed transaction.
+The local codec uses minicbor 2.3.1. Accept only definite lengths, shortest integers and lengths, exact keys, fixed byte lengths and complete input. Reject an unknown SQLite schema before opening a key. This applies to the live database and to a staged setup database. The rejection is invalid evidence, and it deletes no slot. Schema 1 has no predecessor. A future migration needs a reviewed transaction.
 
 Treat the database file as untrusted input to the SQLite parser. Before the first statement that reads the schema, each connection enables `SQLITE_DBCONFIG_DEFENSIVE`, sets `SQLITE_LIMIT_LENGTH` to 8192 bytes, and sets `trusted_schema=OFF`, `cell_size_check=ON`, `mmap_size=0` and `secure_delete=ON`. Setup enables WAL on the empty staged file before its first write. Thus each database with pages is already in WAL mode. Open a database with pages only if it is in WAL mode, and never change its journal mode. A failure of a setting rejects the open.
 
