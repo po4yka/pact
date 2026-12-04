@@ -6,7 +6,9 @@
 //! `UniFFI` generates the Swift and Kotlin bindings from this crate. The
 //! applications use [`core_info`] for capability information,
 //! [`probe_secure_storage`] for the public provider probe, and [`VaultController`]
-//! for foreground operations on the encrypted local vault.
+//! for foreground operations on the encrypted local vault. [`PreparedApproval`]
+//! is the review model of an incoming request; no exported call returns it
+//! yet.
 //!
 //! Rules of the boundary (`docs/ARCHITECTURE.md` §15.6):
 //!
@@ -25,12 +27,17 @@
 mod boundary;
 mod error;
 mod info;
+mod review;
 mod storage;
 mod vault;
 pub use vault::{VaultController, VaultFilesProvider, VaultStatus};
 
 pub use error::PactError;
 pub use info::{CoreInfo, ProfileDescriptor, ProfilePurpose, ProfileStatus, core_info};
+pub use review::{
+    Decision, FreshnessProfile, KeyDataStatus, PaymentClaim, PaymentDetails, PreparedApproval,
+    PreparedOperationId, ReviewTerms,
+};
 pub use storage::{
     AccessPolicy, ProtectionLevel, SecretItem, SecureStorageProvider, probe_secure_storage,
 };

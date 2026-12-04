@@ -1232,6 +1232,33 @@ private class AndroidSystemCleanable(
 /**
  * @suppress
  */
+public object FfiConverterUByte: FfiConverter<UByte, Byte> {
+    override fun lift(value: Byte): UByte {
+        return value.toUByte()
+    }
+
+    fun lift(value: Int): UByte {
+        return value.toUByte()
+    }
+
+    override fun read(buf: ByteBuffer): UByte {
+        return lift(buf.get())
+    }
+
+    override fun lower(value: UByte): Byte {
+        return value.toByte()
+    }
+
+    override fun allocationSize(value: UByte) = 1UL
+
+    override fun write(value: UByte, buf: ByteBuffer) {
+        buf.put(value.toByte())
+    }
+}
+
+/**
+ * @suppress
+ */
 public object FfiConverterULong: FfiConverter<ULong, Long> {
     override fun lift(value: Long): ULong {
         return value.toULong()
@@ -1329,6 +1356,68 @@ public object FfiConverterString: FfiConverter<String, RustBuffer.ByValue> {
         val byteBuf = toUtf8(value)
         buf.putInt(byteBuf.limit())
         buf.put(byteBuf)
+    }
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterByteArray: FfiConverterRustBuffer<ByteArray> {
+    override fun read(buf: ByteBuffer): ByteArray {
+        val len = buf.getInt()
+        val byteArr = ByteArray(len)
+        buf.get(byteArr)
+        return byteArr
+    }
+    override fun allocationSize(value: ByteArray): ULong {
+        return 4UL + value.size.toULong()
+    }
+    override fun write(value: ByteArray, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        buf.put(value)
+    }
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTimestamp: FfiConverterRustBuffer<java.time.Instant> {
+    override fun read(buf: ByteBuffer): java.time.Instant {
+        val seconds = buf.getLong()
+        // Type mismatch (should be u32) but we check for overflow/underflow below
+        val nanoseconds = buf.getInt().toLong()
+        if (nanoseconds < 0) {
+            throw java.time.DateTimeException("Instant nanoseconds exceed minimum or maximum supported by uniffi")
+        }
+        if (seconds >= 0) {
+            return java.time.Instant.EPOCH.plus(java.time.Duration.ofSeconds(seconds, nanoseconds))
+        } else {
+            return java.time.Instant.EPOCH.minus(java.time.Duration.ofSeconds(-seconds, nanoseconds))
+        }
+    }
+
+    // 8 bytes for seconds, 4 bytes for nanoseconds
+    override fun allocationSize(value: java.time.Instant) = 12UL
+
+    override fun write(value: java.time.Instant, buf: ByteBuffer) {
+        var epochOffset = java.time.Duration.between(java.time.Instant.EPOCH, value)
+
+        var sign = 1
+        if (epochOffset.isNegative()) {
+            sign = -1
+            epochOffset = epochOffset.negated()
+        }
+
+        if (epochOffset.nano < 0) {
+            // Java docs provide guarantee that nano will always be positive, so this should be impossible
+            // See: https://docs.oracle.com/javase/8/docs/api/java/time/Instant.html
+            throw IllegalArgumentException("Invalid timestamp, nano value must be non-negative")
+        }
+
+        buf.putLong(sign * epochOffset.seconds)
+        // Type mismatch (should be u32) but since values will always be between 0 and 999,999,999 it should be OK
+        buf.putInt(epochOffset.nano)
     }
 }
 
@@ -2171,6 +2260,222 @@ public object FfiConverterTypeCoreInfo: FfiConverterRustBuffer<CoreInfo> {
 
 
 /**
+ * The terms of a payment request, as text that the Rust core formatted.
+ */
+data class PaymentClaim (
+    /**
+     * The amount with its currency code, for example `500.00 GEL` with a
+     * no-break space.
+     */
+    val `amount`: kotlin.String
+    ,
+    /**
+     * The ISO 4217 code of the currency, for example `GEL`.
+     */
+    val `currencyCode`: kotlin.String
+    ,
+    /**
+     * The name of the payee.
+     */
+    val `payeeName`: kotlin.String
+    ,
+    /**
+     * The full payment details of the payee.
+     */
+    val `paymentDetails`: PaymentDetails
+    ,
+    /**
+     * The exact purpose of the payment.
+     */
+    val `purpose`: kotlin.String
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePaymentClaim: FfiConverterRustBuffer<PaymentClaim> {
+    override fun read(buf: ByteBuffer): PaymentClaim {
+        return PaymentClaim(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterTypePaymentDetails.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: PaymentClaim) = (
+            FfiConverterString.allocationSize(value.`amount`) +
+            FfiConverterString.allocationSize(value.`currencyCode`) +
+            FfiConverterString.allocationSize(value.`payeeName`) +
+            FfiConverterTypePaymentDetails.allocationSize(value.`paymentDetails`) +
+            FfiConverterString.allocationSize(value.`purpose`)
+    )
+
+    override fun write(value: PaymentClaim, buf: ByteBuffer) {
+            FfiConverterString.write(value.`amount`, buf)
+            FfiConverterString.write(value.`currencyCode`, buf)
+            FfiConverterString.write(value.`payeeName`, buf)
+            FfiConverterTypePaymentDetails.write(value.`paymentDetails`, buf)
+            FfiConverterString.write(value.`purpose`, buf)
+    }
+}
+
+
+
+/**
+ * A request that is ready for the review of the user.
+ */
+data class PreparedApproval (
+    /**
+     * The identifier of the prepared operation.
+     */
+    val `operationId`: PreparedOperationId
+    ,
+    /**
+     * The local name of the contact who asks.
+     */
+    val `requester`: kotlin.String
+    ,
+    /**
+     * The terms of the intent.
+     */
+    val `terms`: ReviewTerms
+    ,
+    /**
+     * The freshness profile of the request.
+     */
+    val `freshness`: FreshnessProfile
+    ,
+    /**
+     * The deadline of the request on the wall clock.
+     */
+    val `expiresAt`: java.time.Instant
+    ,
+    /**
+     * How current the key data of the requester is.
+     */
+    val `keyData`: KeyDataStatus
+    ,
+    /**
+     * The permitted decisions, in the order of the decision bar. The list
+     * is not empty.
+     */
+    val `permittedDecisions`: List<Decision>
+    ,
+    /**
+     * The number of system authorization prompts of a decision: 1 or 2.
+     */
+    val `authorizationPrompts`: kotlin.UByte
+    ,
+    /**
+     * True if the user committed an approval before. It selects the full or
+     * the short transferability text (`docs/DESIGN.md` §5.2.1).
+     */
+    val `firstApprovalCommitted`: kotlin.Boolean
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePreparedApproval: FfiConverterRustBuffer<PreparedApproval> {
+    override fun read(buf: ByteBuffer): PreparedApproval {
+        return PreparedApproval(
+            FfiConverterTypePreparedOperationId.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterTypeReviewTerms.read(buf),
+            FfiConverterTypeFreshnessProfile.read(buf),
+            FfiConverterTimestamp.read(buf),
+            FfiConverterTypeKeyDataStatus.read(buf),
+            FfiConverterSequenceTypeDecision.read(buf),
+            FfiConverterUByte.read(buf),
+            FfiConverterBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: PreparedApproval) = (
+            FfiConverterTypePreparedOperationId.allocationSize(value.`operationId`) +
+            FfiConverterString.allocationSize(value.`requester`) +
+            FfiConverterTypeReviewTerms.allocationSize(value.`terms`) +
+            FfiConverterTypeFreshnessProfile.allocationSize(value.`freshness`) +
+            FfiConverterTimestamp.allocationSize(value.`expiresAt`) +
+            FfiConverterTypeKeyDataStatus.allocationSize(value.`keyData`) +
+            FfiConverterSequenceTypeDecision.allocationSize(value.`permittedDecisions`) +
+            FfiConverterUByte.allocationSize(value.`authorizationPrompts`) +
+            FfiConverterBoolean.allocationSize(value.`firstApprovalCommitted`)
+    )
+
+    override fun write(value: PreparedApproval, buf: ByteBuffer) {
+            FfiConverterTypePreparedOperationId.write(value.`operationId`, buf)
+            FfiConverterString.write(value.`requester`, buf)
+            FfiConverterTypeReviewTerms.write(value.`terms`, buf)
+            FfiConverterTypeFreshnessProfile.write(value.`freshness`, buf)
+            FfiConverterTimestamp.write(value.`expiresAt`, buf)
+            FfiConverterTypeKeyDataStatus.write(value.`keyData`, buf)
+            FfiConverterSequenceTypeDecision.write(value.`permittedDecisions`, buf)
+            FfiConverterUByte.write(value.`authorizationPrompts`, buf)
+            FfiConverterBoolean.write(value.`firstApprovalCommitted`, buf)
+    }
+}
+
+
+
+/**
+ * The identifier of a prepared operation: 32 bytes.
+ */
+data class PreparedOperationId (
+    /**
+     * The exact bytes of the identifier.
+     */
+    val `bytes`: kotlin.ByteArray
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePreparedOperationId: FfiConverterRustBuffer<PreparedOperationId> {
+    override fun read(buf: ByteBuffer): PreparedOperationId {
+        return PreparedOperationId(
+            FfiConverterByteArray.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: PreparedOperationId) = (
+            FfiConverterByteArray.allocationSize(value.`bytes`)
+    )
+
+    override fun write(value: PreparedOperationId, buf: ByteBuffer) {
+            FfiConverterByteArray.write(value.`bytes`, buf)
+    }
+}
+
+
+
+/**
  * The description of one cryptographic profile.
  */
 data class ProfileDescriptor (
@@ -2313,6 +2618,135 @@ public object FfiConverterTypeAccessPolicy: FfiConverterRustBuffer<AccessPolicy>
     override fun allocationSize(value: AccessPolicy) = 4UL
 
     override fun write(value: AccessPolicy, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
+ * A decision of the addressee.
+ */
+
+enum class Decision {
+
+    /**
+     * The addressee approves the exact terms.
+     */
+    APPROVE,
+    /**
+     * The addressee declines the request.
+     */
+    DECLINE;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeDecision: FfiConverterRustBuffer<Decision> {
+    override fun read(buf: ByteBuffer) = try {
+        Decision.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: Decision) = 4UL
+
+    override fun write(value: Decision, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
+ * The freshness profile of a request (`docs/ARCHITECTURE.md` §9.3).
+ */
+
+enum class FreshnessProfile {
+
+    /**
+     * The users are in contact at the same time.
+     */
+    INTERACTIVE,
+    /**
+     * The response can take hours.
+     */
+    DEFERRED;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeFreshnessProfile: FfiConverterRustBuffer<FreshnessProfile> {
+    override fun read(buf: ByteBuffer) = try {
+        FreshnessProfile.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: FreshnessProfile) = 4UL
+
+    override fun write(value: FreshnessProfile, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
+ * How current the key data of the requester is.
+ */
+
+enum class KeyDataStatus {
+
+    /**
+     * The key data is current.
+     */
+    CURRENT,
+    /**
+     * The key data is not fully current: the review shows a warning.
+     */
+    NOT_CURRENT;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeKeyDataStatus: FfiConverterRustBuffer<KeyDataStatus> {
+    override fun read(buf: ByteBuffer) = try {
+        KeyDataStatus.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: KeyDataStatus) = 4UL
+
+    override fun write(value: KeyDataStatus, buf: ByteBuffer) {
         buf.putInt(value.ordinal + 1)
     }
 }
@@ -2514,6 +2948,75 @@ public object FfiConverterTypePactError : FfiConverterRustBuffer<PactException> 
 
 
 /**
+ * The payment details of a payee, by type.
+ */
+sealed class PaymentDetails {
+
+    /**
+     * A bank account number or an IBAN.
+     */
+    data class BankAccount(
+        /**
+         * The full value in groups of four characters
+         * (`docs/DESIGN.md` §2.2).
+         */
+        val `grouped`: kotlin.String) : PaymentDetails()
+
+    {
+
+
+        companion object
+    }
+
+
+
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePaymentDetails : FfiConverterRustBuffer<PaymentDetails>{
+    override fun read(buf: ByteBuffer): PaymentDetails {
+        return when(buf.getInt()) {
+            1 -> PaymentDetails.BankAccount(
+                FfiConverterString.read(buf),
+                )
+            else -> throw RuntimeException("invalid enum value, something is very wrong!!")
+        }
+    }
+
+    override fun allocationSize(value: PaymentDetails): ULong = when(value) {
+        is PaymentDetails.BankAccount -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterString.allocationSize(value.`grouped`)
+            )
+        }
+    }
+
+    override fun write(value: PaymentDetails, buf: ByteBuffer) {
+        when(value) {
+            is PaymentDetails.BankAccount -> {
+                buf.putInt(1)
+                FfiConverterString.write(value.`grouped`, buf)
+                Unit
+            }
+        }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
+    }
+}
+
+
+
+
+
+/**
  * The task of a profile.
  */
 
@@ -2650,6 +3153,92 @@ public object FfiConverterTypeProtectionLevel: FfiConverterRustBuffer<Protection
 
     override fun write(value: ProtectionLevel, buf: ByteBuffer) {
         buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
+ * The terms of the intent, by intent type (`docs/ARCHITECTURE.md` §7.1).
+ */
+sealed class ReviewTerms {
+
+    /**
+     * A response of a trusted device to a fresh request. It has no terms.
+     */
+    object ContactCheck : ReviewTerms()
+
+
+    /**
+     * A confirmation that the requester asked for this payment. It is not a
+     * payment.
+     */
+    data class ClaimConfirmation(
+        /**
+         * The terms of the payment request.
+         */
+        val `claim`: dev.po4yka.pact.core.ffi.generated.PaymentClaim) : ReviewTerms()
+
+    {
+
+
+        companion object
+    }
+
+
+
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeReviewTerms : FfiConverterRustBuffer<ReviewTerms>{
+    override fun read(buf: ByteBuffer): ReviewTerms {
+        return when(buf.getInt()) {
+            1 -> ReviewTerms.ContactCheck
+            2 -> ReviewTerms.ClaimConfirmation(
+                FfiConverterTypePaymentClaim.read(buf),
+                )
+            else -> throw RuntimeException("invalid enum value, something is very wrong!!")
+        }
+    }
+
+    override fun allocationSize(value: ReviewTerms): ULong = when(value) {
+        is ReviewTerms.ContactCheck -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+            )
+        }
+        is ReviewTerms.ClaimConfirmation -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterTypePaymentClaim.allocationSize(value.`claim`)
+            )
+        }
+    }
+
+    override fun write(value: ReviewTerms, buf: ByteBuffer) {
+        when(value) {
+            is ReviewTerms.ContactCheck -> {
+                buf.putInt(1)
+                Unit
+            }
+            is ReviewTerms.ClaimConfirmation -> {
+                buf.putInt(2)
+                FfiConverterTypePaymentClaim.write(value.`claim`, buf)
+                Unit
+            }
+        }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
     }
 }
 
@@ -2904,6 +3493,34 @@ public object FfiConverterSequenceTypeProfileDescriptor: FfiConverterRustBuffer<
         buf.putInt(value.size)
         value.iterator().forEach {
             FfiConverterTypeProfileDescriptor.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeDecision: FfiConverterRustBuffer<List<Decision>> {
+    override fun read(buf: ByteBuffer): List<Decision> {
+        val len = buf.getInt()
+        return List<Decision>(len) {
+            FfiConverterTypeDecision.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<Decision>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeDecision.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<Decision>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeDecision.write(it, buf)
         }
     }
 }
