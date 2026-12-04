@@ -11,7 +11,7 @@ The native Android application: Kotlin, Jetpack Compose, and the Rust core throu
 | `:app` | `PactApplication`, the single activity and the screen protection of its window, and the top-level navigation display |
 | `:core:ffi` | The generated UniFFI bindings, the `.so` files of the Rust core, the dispatcher of the calls into Rust, and the mapping of the typed errors |
 | `:core:platform` | The native adapters: `KeystoreSecureStorage` (Keystore key, system biometric prompt, files in `noBackupFilesDir`) |
-| `:core:designsystem` | The theme, the fixed status colors, the Material Symbols that it uses, and the shared components of `docs/DESIGN.md` §4: status view, fact list, terms row, contact header |
+| `:core:designsystem` | The theme, the fixed status colors, the Material Symbols that it uses, the shared components of `docs/DESIGN.md` §4 (status view, fact list, terms row, contact header), and the presentation of the trust states with its string resources |
 | `:feature:vault` | The local vault screen and its foreground session |
 | `:feature:about` | The screens that show the version of the Rust core and its cryptographic profiles |
 

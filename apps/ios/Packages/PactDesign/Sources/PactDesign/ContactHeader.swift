@@ -57,7 +57,7 @@ public struct ContactHeader: View {
                 ContactHeader(
                     localName: "Boris",
                     deviceName: "iPhone of Boris",
-                    status: CandidateTrustState.verified.content
+                    status: TrustStatePresentation.verified.content
                 )
             }
         }

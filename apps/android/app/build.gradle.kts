@@ -15,6 +15,10 @@ android {
         versionCode = 1
         versionName = "0.1.0"
     }
+
+    // The first version has English only (docs/DESIGN.md §6.1). The filter removes the
+    // translations of the libraries, so that no screen mixes English with another language.
+    androidResources { localeFilters += "en" }
 }
 
 dependencies {
