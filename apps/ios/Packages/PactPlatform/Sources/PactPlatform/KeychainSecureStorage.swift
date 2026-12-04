@@ -22,11 +22,16 @@ internal import Security
 ///   unlocked device and shows no prompt. The vault rollback anchor uses it.
 /// - Not synchronizable, so it does not go into iCloud Keychain.
 ///
-/// The policy is stored in `kSecAttrGeneric`. An open with a different policy
-/// is a rejection. The adapter writes nothing to a log.
+/// On open, both the stored access control and the policy marker must match
+/// the requested policy. The adapter writes nothing to a log.
 public struct KeychainSecureStorage: SecureStorage {
     /// The Keychain service of the items of Pact.
     public static let defaultService = "dev.po4yka.pact.secure-storage"
+
+    // Share one lock per account across adapter instances. Cancellation has its own lock.
+    private static let slots = Dictionary(
+        uniqueKeysWithValues: SecretItem.allCases.map { (account(of: $0), NSLock()) }
+    )
 
     private let service: String
     private let promptReason: String
@@ -48,10 +53,22 @@ public struct KeychainSecureStorage: SecureStorage {
         prompts.cancel()
     }
 
+    func withSlot<T>(
+        _ item: SecretItem,
+        _ operation: () throws(PactCoreError) -> T
+    ) throws(PactCoreError) -> T {
+        guard let lock = Self.slots[Self.account(of: item)] else { throw .internalFailure }
+        lock.lock()
+        defer { lock.unlock() }
+        try prompts.requireActive()
+        return try operation()
+    }
+
     /// Checks the attributes without returning key data or allowing a prompt.
     public func contains(_ item: SecretItem) throws(PactCoreError) -> Bool {
-        try prompts.requireActive()
-        return try storedPolicyMarker(of: item) != nil
+        try withSlot(item) { () throws(PactCoreError) in
+            try metadata(of: item) != nil
+        }
     }
 
     /// Adds the Keychain item of `item`. No prompt shows. The call throws
@@ -62,11 +79,117 @@ public struct KeychainSecureStorage: SecureStorage {
         policy: AccessPolicy,
         secret: Data
     ) throws(PactCoreError) -> ProtectionLevel {
+        try withSlot(item) { () throws(PactCoreError) in
+            let access = try Self.accessControl(for: policy)
+            guard let count = item.byteCount else { throw .internalFailure }
+            guard secret.count == count else { throw .malformedInput }
+            try Self.requireDeviceOwnerAuthentication()
+            var attributes = baseQuery(item)
+            attributes[kSecAttrAccessControl] = access
+            attributes[kSecAttrGeneric] = Self.marker(of: policy)
+            attributes[kSecValueData] = secret
+            let status = SecItemAdd(attributes as CFDictionary, nil)
+            guard status == errSecSuccess else { throw Self.error(of: status) }
+            return .keychain
+        }
+    }
+
+    /// Checks the item without interaction before authorizing a read of that same item.
+    public func open(_ item: SecretItem, policy: AccessPolicy) throws(PactCoreError) -> Data? {
+        guard !Thread.isMainThread else { throw .internalFailure }
+        return try withSlot(item) { () throws(PactCoreError) in
+            let access = try Self.accessControl(for: policy)
+            guard let attributes = try metadata(of: item) else { return nil }
+            let reference = try Self.validate(attributes, policy: policy, access: access)
+            return try read(item, policy: policy, access: access, reference: reference)
+        }
+    }
+
+    private func read(
+        _ item: SecretItem,
+        policy: AccessPolicy,
+        access: SecAccessControl,
+        reference: Data
+    ) throws(PactCoreError) -> Data {
+        let context = LAContext()
+        defer { context.invalidate() }
+        context.touchIDAuthenticationAllowableReuseDuration = 0
+        context.interactionNotAllowed = policy == .unlockedDevice
+        context.localizedReason = promptReason
+        let pending = KeychainPrompt(context: context)
+        try prompts.register(pending)
+        defer { prompts.remove(pending) }
+        // A persistent reference is the sole item selector for the second lookup.
+        var query = readQuery([kSecValuePersistentRef: reference], context: context)
+        query[kSecReturnData] = true
+        var result: CFTypeRef?
+        let status = unsafe SecItemCopyMatching(query as CFDictionary, &result)
+        guard status == errSecSuccess else { throw Self.error(of: status) }
         try prompts.requireActive()
-        let flags = try Self.accessFlags(for: policy)
+        guard let attributes = result as? [CFString: Any] else { throw .storageFailure }
+        return try copyValue(
+            attributes,
+            item: item,
+            policy: policy,
+            access: access,
+            reference: reference
+        )
+    }
+
+    // An update in place can keep the reference. Check the attributes returned with the data.
+    func copyValue(
+        _ attributes: [CFString: Any],
+        item: SecretItem,
+        policy: AccessPolicy,
+        access: SecAccessControl,
+        reference: Data
+    ) throws(PactCoreError) -> Data {
         guard let count = item.byteCount else { throw .internalFailure }
-        guard secret.count == count else { throw .malformedInput }
-        try Self.requireDeviceOwnerAuthentication()
+        guard attributes[kSecAttrService] as? String == service,
+            attributes[kSecAttrAccount] as? String == Self.account(of: item),
+            try Self.validate(attributes, policy: policy, access: access) == reference,
+            let data = attributes[kSecValueData] as? NSData, data.length == count
+        else { throw .storageFailure }
+        return unsafe Data(bytes: data.bytes, count: count)
+    }
+
+    /// Deletes the Keychain item of `item`. No prompt shows.
+    public func delete(_ item: SecretItem) throws(PactCoreError) {
+        try withSlot(item) { () throws(PactCoreError) in
+            let status = SecItemDelete(baseQuery(item) as CFDictionary)
+            guard status == errSecSuccess || status == errSecItemNotFound else {
+                throw .storageFailure
+            }
+        }
+    }
+
+    private func metadata(of item: SecretItem) throws(PactCoreError) -> [CFString: Any]? {
+        let context = LAContext()
+        defer { context.invalidate() }
+        context.interactionNotAllowed = true
+        let query = readQuery(baseQuery(item), context: context)
+        var result: CFTypeRef?
+        let status = unsafe SecItemCopyMatching(query as CFDictionary, &result)
+        if status == errSecItemNotFound { return nil }
+        guard status == errSecSuccess else { throw Self.error(of: status) }
+        guard let attributes = result as? [CFString: Any],
+            attributes[kSecAttrGeneric] is Data
+        else { throw .storageFailure }
+        return attributes
+    }
+
+    private func readQuery(_ selector: [CFString: Any], context: LAContext) -> [CFString: Any] {
+        var query = selector
+        query[kSecUseDataProtectionKeychain] = true
+        query[kSecReturnAttributes] = true
+        query[kSecReturnPersistentRef] = true
+        query[kSecMatchLimit] = kSecMatchLimitOne
+        query[kSecUseAuthenticationContext] = context
+        return query
+    }
+
+    static func accessControl(for policy: AccessPolicy) throws(PactCoreError) -> SecAccessControl {
+        let flags = try accessFlags(for: policy)
         guard
             let access = SecAccessControlCreateWithFlags(
                 nil,
@@ -74,97 +197,25 @@ public struct KeychainSecureStorage: SecureStorage {
                 flags,
                 nil
             )
-        else {
-            throw .storageFailure
-        }
-        var attributes = baseQuery(item)
-        attributes[kSecAttrAccessControl] = access
-        attributes[kSecAttrGeneric] = Self.marker(of: policy)
-        attributes[kSecValueData] = secret
-        let status = SecItemAdd(attributes as CFDictionary, nil)
-        guard status == errSecSuccess else {
-            throw Self.error(of: status)
-        }
-        return .keychain
+        else { throw .storageFailure }
+        return access
     }
 
-    /// Checks the stored policy without a prompt, then reads the data. With
-    /// ``AccessPolicy/userPresence`` the read shows the system prompt for a
-    /// biometric or the passcode; with ``AccessPolicy/unlockedDevice`` it
-    /// shows no prompt.
-    public func open(_ item: SecretItem, policy: AccessPolicy) throws(PactCoreError) -> Data? {
-        // The read blocks until the user answers the prompt; on the main thread it would block
-        // the UI that shows the prompt.
-        try prompts.requireActive()
-        guard !Thread.isMainThread else {
-            throw .internalFailure
-        }
-        _ = try Self.accessFlags(for: policy)
-        guard let storedPolicy = try storedPolicyMarker(of: item) else {
-            return nil
-        }
-        guard storedPolicy == Self.marker(of: policy) else {
-            throw .storageFailure
-        }
-        let context = LAContext()
-        let pending = KeychainPrompt(context: context)
-        try prompts.register(pending)
-        defer { prompts.remove(pending) }
-        context.localizedReason = promptReason
-        var query = baseQuery(item)
-        query[kSecReturnData] = true
-        query[kSecMatchLimit] = kSecMatchLimitOne
-        query[kSecUseAuthenticationContext] = context
-        var result: CFTypeRef?
-        let status = unsafe SecItemCopyMatching(query as CFDictionary, &result)
-        switch status {
-        case errSecSuccess:
-            guard let count = item.byteCount else { throw .internalFailure }
-            guard let data = result as? NSData, data.length == count else {
-                throw .storageFailure
-            }
-            // Give the bridge an owned buffer that it can clear after the transfer.
-            return unsafe Data(bytes: data.bytes, count: count)
-        case errSecItemNotFound:
-            return nil
-        default:
-            throw Self.error(of: status)
-        }
-    }
-
-    /// Deletes the Keychain item of `item`. No prompt shows.
-    public func delete(_ item: SecretItem) throws(PactCoreError) {
-        try prompts.requireActive()
-        let status = SecItemDelete(baseQuery(item) as CFDictionary)
-        guard status == errSecSuccess || status == errSecItemNotFound else {
-            throw .storageFailure
-        }
-    }
-
-    /// Reads the policy marker of `item` without its data, so no prompt
-    /// shows. Returns `nil` if the item does not exist.
-    private func storedPolicyMarker(of item: SecretItem) throws(PactCoreError) -> Data? {
-        let context = LAContext()
-        context.interactionNotAllowed = true
-        var query = baseQuery(item)
-        query[kSecReturnAttributes] = true
-        query[kSecMatchLimit] = kSecMatchLimitOne
-        query[kSecUseAuthenticationContext] = context
-        var result: CFTypeRef?
-        let status = unsafe SecItemCopyMatching(query as CFDictionary, &result)
-        switch status {
-        case errSecSuccess:
-            guard let attributes = result as? [CFString: Any],
-                let marker = attributes[kSecAttrGeneric] as? Data
-            else {
-                throw .storageFailure
-            }
-            return marker
-        case errSecItemNotFound:
-            return nil
-        default:
-            throw Self.error(of: status)
-        }
+    static func validate(
+        _ attributes: [CFString: Any],
+        policy: AccessPolicy,
+        access: SecAccessControl
+    ) throws(PactCoreError) -> Data {
+        guard attributes[kSecAttrGeneric] as? Data == marker(of: policy),
+            attributes[kSecAttrAccessible] as? String
+                == kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly as String,
+            attributes[kSecAttrSynchronizable] as? Bool == false,
+            let actual = attributes[kSecAttrAccessControl],
+            CFGetTypeID(actual as AnyObject) == SecAccessControlGetTypeID(),
+            CFEqual(actual as AnyObject, access),
+            let reference = attributes[kSecValuePersistentRef] as? Data, !reference.isEmpty
+        else { throw .storageFailure }
+        return reference
     }
 
     private func baseQuery(_ item: SecretItem) -> [CFString: Any] {
