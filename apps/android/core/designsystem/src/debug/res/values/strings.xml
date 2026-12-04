@@ -1,18 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <!--
-    The sample text of the previews. Only debug builds have these strings. The trust state
-    labels are the candidates of docs/DESIGN.md §3.2; they are not a mapping of the Rust core.
+    The sample text of the previews. Only debug builds have these strings. The trust state labels
+    are in the main resources (TrustStatePresentation).
 -->
 <resources>
-    <string name="preview_trust_verified">Verified in person</string>
-    <string name="preview_trust_unverified">Not verified</string>
-    <string name="preview_trust_change_pending">Change of keys proposed</string>
-    <string name="preview_trust_stale">Data may be out of date</string>
-    <string name="preview_trust_suspended">Paused on this device</string>
-    <string name="preview_trust_revoked">Revoked</string>
-    <string name="preview_trust_recovery_pending">New keys in verification</string>
-
     <string name="preview_fact_keys">The keys were verified in person</string>
     <string name="preview_fact_device">The response is from the permitted device of Boris</string>
     <string name="preview_fact_request">The request with these payment details is confirmed</string>

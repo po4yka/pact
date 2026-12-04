@@ -9,7 +9,7 @@ use std::sync::Once;
 
 use crate::error::PactError;
 
-/// The one-time installation of the panic hook of the process.
+/// The one-time installation of the panic hook of this library.
 static PANIC_HOOK_INSTALLATION: Once = Once::new();
 
 /// Runs `operation` and converts a panic to [`PactError::InternalFailure`].
@@ -22,7 +22,7 @@ static PANIC_HOOK_INSTALLATION: Once = Once::new();
 /// Thus the panic hook of Pact is in place before the body of the first
 /// exported call runs. In a release build, a panic writes only the source
 /// file and the line of the panic to the standard error stream. In a debug
-/// build, the current hook of the process stays in place. The generated
+/// build, the current hook stays in place. The generated
 /// `UniFFI` code converts the arguments before this function and the return
 /// value after it, outside the boundary (`docs/ARCHITECTURE.md` §15.6).
 ///
@@ -59,18 +59,21 @@ pub(crate) fn guard<T>(
 
 /// Installs the panic hook of Pact, once for each process.
 ///
-/// A release build (`not(debug_assertions)`) replaces the panic hook of the
-/// process with [`report_panic`]. A debug build keeps the current hook of the
-/// process, which is the default hook of the standard library unless the host
-/// set a different one, so that a developer sees the panic message and the
+/// A release build (`not(debug_assertions)`) replaces the current panic hook
+/// with [`report_panic`]. A debug build keeps the current hook, which is the
+/// default hook of the standard library unless Rust code in this library set a
+/// different one, so that a developer sees the panic message and the
 /// backtrace. [`hook_of_this_build`] makes this selection.
 ///
-/// The panic hook is one global value of the process. The installation
-/// replaces the hook that the host application or another Rust library in the
-/// same process set before, and that hook does not run again. After the
-/// installation, a panic in each Rust library of the process writes only the
-/// location line. Pact installs its hook only one time: if other code sets a
-/// hook later, that hook replaces the hook of Pact.
+/// The panic hook is one global value of the copy of the standard library
+/// that is linked into this library. The library exports only the `UniFFI`
+/// functions and no symbol of the standard library, so Swift, Kotlin, and
+/// other native code cannot set the hook. A different Rust library in the same
+/// process has its own standard library and its own hook. Thus only Rust code
+/// that is compiled into this library can set the hook: the Pact crates and
+/// their dependencies. Pact installs its hook only one time: if such code sets
+/// a hook later, that hook replaces the hook of Pact
+/// (`docs/ARCHITECTURE.md` §15.6).
 ///
 /// When several threads make the first call at the same time, one thread
 /// installs the hook. The other threads wait until the installation is

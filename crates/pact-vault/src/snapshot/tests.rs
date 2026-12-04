@@ -11,7 +11,7 @@ const MANIFEST: [u8; 17] = [
 
 /// Public inputs of `tools/compatibility/storage_probe.py`: vault 8, salt 9,
 /// DEK 10, generation 1, nonce 0..24, value C([]).
-fn fixture() -> Result<(SecretBytes, Bootstrap, Record, [u8; 24])> {
+fn fixture() -> Result<(SecretBytes, Bootstrap, Record)> {
     let mut nonce = [0; 24];
     for (i, b) in (0u8..24).zip(&mut nonce) {
         *b = i;
@@ -30,7 +30,7 @@ fn fixture() -> Result<(SecretBytes, Bootstrap, Record, [u8; 24])> {
         version: 1,
         value: Zeroizing::new(vec![0x80]),
     };
-    Ok((SecretBytes::from_vec(vec![10; 32])?, boot, rec, nonce))
+    Ok((SecretBytes::from_vec(vec![10; 32])?, boot, rec))
 }
 
 fn open_record(dek: &SecretBytes, boot: &Bootstrap, rec: &Record, sealed: &[u8]) -> Result<()> {
@@ -54,7 +54,7 @@ fn open_manifest(dek: &SecretBytes, boot: &Bootstrap, sealed: &[u8]) -> Result<(
         &boot.salt,
         &boot.context()?,
         &boot.nonce,
-        &boot.header()?,
+        &boot.header(&boot.nonce)?,
         sealed,
     )?;
     assert_eq!(*value, [0x80]);
@@ -76,22 +76,12 @@ fn flip_tag(sealed: &[u8]) -> Vec<u8> {
     changed
 }
 
-/// Positive record vector: `storage_probe.py` and libsodium 1.0.22 give the
-/// same bytes for record ID 11 and type 2.
+/// Positive record vector: `storage_probe.py` and libsodium 1.0.22 seal these
+/// bytes for record ID 11 and type 2. `seal` draws its own nonce, so Rust opens
+/// the probe bytes with the fixture nonce; `pact-crypto` checks the seal side.
 #[test]
-fn rust_seals_the_same_record_as_the_independent_host_probe() -> Result<()> {
-    let (dek, boot, rec, nonce) = fixture()?;
-    let mut header = Writer::default();
-    rec.header(&boot, &nonce, &mut header)?;
-    let sealed = seal(
-        &dek,
-        &boot.salt,
-        &rec.context(&boot.vault)?,
-        &nonce,
-        &header.finish(),
-        &rec.value,
-    )?;
-    assert_eq!(sealed, RECORD);
+fn rust_opens_the_record_of_the_independent_host_probe() -> Result<()> {
+    let (dek, boot, rec) = fixture()?;
     open_record(&dek, &boot, &rec, &RECORD)
 }
 
@@ -100,7 +90,7 @@ fn rust_seals_the_same_record_as_the_independent_host_probe() -> Result<()> {
 /// fail authentication.
 #[test]
 fn a_changed_record_vector_fails_authentication() -> Result<()> {
-    let (dek, boot, rec, _) = fixture()?;
+    let (dek, boot, rec) = fixture()?;
     let fail = Err(ErrorCategory::InvalidEvidence);
     for sealed in [&flip_tag(&RECORD)[..], &RECORD[..15], &[]] {
         assert_eq!(open_record(&dek, &boot, &rec, sealed), fail);
@@ -121,20 +111,11 @@ fn a_changed_record_vector_fails_authentication() -> Result<()> {
     Ok(())
 }
 
-/// Positive manifest vector: `storage_probe.py` and libsodium 1.0.22 give the
-/// same bytes for manifest version 1.
+/// Positive manifest vector: `storage_probe.py` and libsodium 1.0.22 seal
+/// these bytes for manifest version 1 and generation 1.
 #[test]
-fn rust_seals_the_same_manifest_as_the_independent_host_probe() -> Result<()> {
-    let (dek, boot, _, _) = fixture()?;
-    let sealed = seal(
-        &dek,
-        &boot.salt,
-        &boot.context()?,
-        &boot.nonce,
-        &boot.header()?,
-        &[0x80],
-    )?;
-    assert_eq!(sealed, MANIFEST);
+fn rust_opens_the_manifest_of_the_independent_host_probe() -> Result<()> {
+    let (dek, boot, _) = fixture()?;
     open_manifest(&dek, &boot, &MANIFEST)
 }
 
@@ -143,7 +124,7 @@ fn rust_seals_the_same_manifest_as_the_independent_host_probe() -> Result<()> {
 /// authentication.
 #[test]
 fn a_changed_manifest_vector_fails_authentication() -> Result<()> {
-    let (dek, boot, _, _) = fixture()?;
+    let (dek, boot, _) = fixture()?;
     let fail = Err(ErrorCategory::InvalidEvidence);
     for sealed in [&flip_tag(&MANIFEST)[..], &MANIFEST[..15], &[]] {
         assert_eq!(open_manifest(&dek, &boot, sealed), fail);
