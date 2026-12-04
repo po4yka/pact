@@ -620,3 +620,29 @@ fn a_lock_during_a_seed_prompt_rejects_its_result() -> TestResult {
     ));
     Ok(())
 }
+
+#[test]
+fn setup_rejects_an_unknown_staged_schema_before_it_opens_a_key() -> TestResult {
+    use std::sync::Mutex;
+    let dir = Directory::new()?;
+    Connection::open(dir.0.join("setup.sqlite3"))?
+        .execute_batch("PRAGMA journal_mode=WAL; CREATE TABLE unknown (x BLOB) STRICT")?;
+    fs::write(dir.0.join("test-key-a"), [9; 32])?;
+    let opened = Arc::new(Mutex::new(Vec::new()));
+    let slots = TestSlots {
+        root: dir.0.clone(),
+        fault: String::new(),
+        on_open: Some(Box::new({
+            let opened = Arc::clone(&opened);
+            move |item| opened.lock().unwrap().push(item)
+        })),
+    };
+    let core = Vault::new(
+        dir.0.clone(),
+        CheckedStorage::new(Arc::new(slots)),
+        Box::new(|| Ok(())),
+    )?;
+    assert!(matches!(core.create(), Err(ErrorCategory::InvalidEvidence)));
+    assert!(!opened.lock().unwrap().contains(&SecretItem::VaultDekA));
+    Ok(())
+}
