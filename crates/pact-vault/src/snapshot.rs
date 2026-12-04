@@ -116,7 +116,7 @@ impl Bootstrap {
         Ok(())
     }
 
-    fn header(&self) -> Result<Vec<u8>> {
+    fn header(&self, nonce: &[u8; 24]) -> Result<Vec<u8>> {
         let mut w = Writer::default();
         w.map(5)?;
         w.uint(0)?;
@@ -128,7 +128,7 @@ impl Bootstrap {
         w.uint(3)?;
         w.uint(self.version)?;
         w.uint(4)?;
-        w.bytes(&self.nonce)?;
+        w.bytes(nonce)?;
         Ok(w.finish())
     }
     fn context(&self) -> Result<Vec<u8>> {
@@ -197,7 +197,7 @@ impl Snapshot {
             &boot.salt,
             &boot.context()?,
             &boot.nonce,
-            &boot.header()?,
+            &boot.header(&boot.nonce)?,
             &boot.manifest,
         )?;
         let mut r = Reader::new(&manifest);
@@ -302,15 +302,15 @@ impl Snapshot {
         m.uint(2)?;
         m.array(5)?;
         for rec in &self.records {
-            let nonce = SystemEntropy::public_bytes()?;
-            let mut h = Writer::default();
-            rec.header(&self.boot, &nonce, &mut h)?;
-            let sealed = seal(
+            let (nonce, sealed) = seal(
                 dek,
                 &self.boot.salt,
                 &rec.context(&self.boot.vault)?,
-                &nonce,
-                &h.finish(),
+                |nonce| {
+                    let mut h = Writer::default();
+                    rec.header(&self.boot, nonce, &mut h)?;
+                    Ok(h.finish())
+                },
                 &rec.value,
             )?;
             db.execute(
@@ -324,14 +324,12 @@ impl Snapshot {
             rec.header(&self.boot, &nonce, &mut m)?;
             m.bytes(&digest(&sealed))?;
         }
-        self.boot.nonce = SystemEntropy::public_bytes()?;
         let manifest = Zeroizing::new(m.finish());
-        self.boot.manifest = seal(
+        (self.boot.nonce, self.boot.manifest) = seal(
             dek,
             &self.boot.salt,
             &self.boot.context()?,
-            &self.boot.nonce,
-            &self.boot.header()?,
+            |nonce| self.boot.header(nonce),
             &manifest,
         )?;
         self.boot.store(db)
