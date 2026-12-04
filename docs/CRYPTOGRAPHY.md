@@ -782,6 +782,21 @@ The optimized ARM64 comparison used the public XChaCha20-Poly1305 appendix A.1 v
 
 The RustCrypto AEAD enables explicit cipher key erasure. Pact clears the extract output, the HKDF output block, derived record keys and its owned plaintext buffers. The HMAC outputs are `CtOutput` values, which clear themselves on drop. Platform and library temporaries can survive a return. The upstream constant-time claim for the portable Poly1305 path requires constant-time multiplication. The crates include architecture-specific code and intrinsics. Bundled SQLite also adds native code to both clients. The historical NCC review covered earlier code. These device tests establish interoperability for the tested paths. They do not establish binary-level constant time, memory erasure by the compiler, or a security audit of the pinned releases. [RustCrypto security notes](https://docs.rs/chacha20poly1305/0.11.0/chacha20poly1305/#security-notes)
 
+**Signature verification provider.** On 4 December 2026 the owner selected RustCrypto for the verification of the two signatures of `Pact-Sign-1` ([§7](#7-pact-sign-1-signed-objects)), after the comparison spike of RustCrypto, libcrux and aws-lc-rs. The exact pins are `ml-dsa` 0.1.2 and `p256` 0.14.0 (with `ecdsa` 0.17.0), with their default features disabled. `p256` has only the `ecdsa` feature. The spike, its vectors and the full results are in [the research note](research/2026-12-04-signature-backend-spike.md). The Rust core uses these crates to verify public data. The device signing keys are in the native providers ([ARCHITECTURE.md §13.2](ARCHITECTURE.md#132-secure-enclave-provider), [§14.1](ARCHITECTURE.md#141-hardware-ml-dsa)); a software signing path needs its own decision.
+
+| Criterion | Result |
+| --- | --- |
+| 1. Conformance | The two crates pass the Wycheproof ML-DSA-87 verification vectors (241) and the ECDSA P-256 SHA-256 `r \|\| s` vectors (262) |
+| 2. Parameters and encodings | Pure ML-DSA-87 with a context of 0 to 255 bytes, raw key and signature formats. `p256` also accepts a compressed key and a high-S signature, so `pact-crypto` checks the exact uncompressed key and low-S itself ([§7.2](#72-encodings-of-keys-and-signatures)) |
+| 3. Vectors | The same results on macOS, the iOS simulator and the Android emulator; interop with libcrux and aws-lc-rs in both directions |
+| 4. Constant time | Not measured. Verification uses public inputs. `ml-dsa` had a timing advisory in signing, RUSTSEC-2025-0144, fixed before 0.1.0 |
+| 5. ARM64 targets | Builds and runs on `aarch64-apple-ios-sim` and `aarch64-linux-android`; builds for `aarch64-apple-ios` |
+| 6. Secret memory | Not applicable to verification: no secret enters the crates |
+| 7. Advisories | No open RustSec advisory for the pins on 4 December 2026. `ml-dsa` was never independently audited |
+| 8. `unsafe` and dependencies | No `unsafe` code in `ml-dsa`, `p256` and `ecdsa`; four lines in `elliptic-curve`. Pure Rust. `p256` uses `sha2` 0.11.3, the pin of the vault |
+| 9. Pins | Exact pins in `crates/pact-crypto/Cargo.toml` and `Cargo.lock`; `cargo vet` exemptions until audits exist |
+| 10. Native providers | The native signers produce the signatures; a test of the Secure Enclave and Android Keystore output against this verifier is part of the device spike |
+
 **`zeroize` 1.9.2** (RustCrypto, `Apache-2.0 OR MIT`), approved by the owner on 1 December 2026. `pact-crypto` uses it for the secret buffer type `SecretBytes` ([ARCHITECTURE.md §15.7](ARCHITECTURE.md#157-memory)). It is not a cryptographic primitive.
 
 | Criterion | Result |

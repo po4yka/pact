@@ -41,6 +41,11 @@ criteria = "safe-to-deploy"
 version = "1.5.1"
 criteria = "safe-to-deploy"
 
+[[exemptions.base16ct]]
+version = "1.0.0"
+criteria = "safe-to-deploy"
+notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
+
 [[exemptions.basic-toml]]
 version = "0.1.10"
 criteria = "safe-to-deploy"
@@ -119,10 +124,25 @@ notes = "Owner-approved local vault dependency, 2 December 2026. This exemption 
 version = "0.13.1"
 criteria = "safe-to-deploy"
 
+[[exemptions.const-oid]]
+version = "0.10.3"
+criteria = "safe-to-deploy"
+notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
+
+[[exemptions.cpubits]]
+version = "0.1.1"
+criteria = "safe-to-deploy"
+notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
+
 [[exemptions.cpufeatures]]
 version = "0.3.1"
 criteria = "safe-to-deploy"
 notes = "Owner-approved local vault dependency, 2 December 2026. This exemption records no source audit."
+
+[[exemptions.crypto-bigint]]
+version = "0.7.11"
+criteria = "safe-to-deploy"
+notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
 
 [[exemptions.crypto-common]]
 version = "0.2.2"
@@ -134,10 +154,25 @@ version = "0.4.8"
 criteria = "safe-to-deploy"
 notes = "Owner-approved local vault dependency, 2 December 2026. This exemption records no source audit."
 
+[[exemptions.der]]
+version = "0.8.3"
+criteria = "safe-to-deploy"
+notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
+
 [[exemptions.digest]]
 version = "0.11.3"
 criteria = "safe-to-deploy"
 notes = "Owner-approved local vault dependency, 2 December 2026. This exemption records no source audit."
+
+[[exemptions.ecdsa]]
+version = "0.17.0"
+criteria = "safe-to-deploy"
+notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
+
+[[exemptions.elliptic-curve]]
+version = "0.14.3"
+criteria = "safe-to-deploy"
+notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
 
 [[exemptions.equivalent]]
 version = "1.0.3"
@@ -161,6 +196,11 @@ notes = "Owner-approved local vault dependency, 2 December 2026. This exemption 
 version = "2.5.0"
 criteria = "safe-to-deploy"
 
+[[exemptions.ff]]
+version = "0.14.0"
+criteria = "safe-to-deploy"
+notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
+
 [[exemptions.find-msvc-tools]]
 version = "0.1.16"
 criteria = "safe-to-deploy"
@@ -181,6 +221,11 @@ criteria = "safe-to-deploy"
 [[exemptions.goblin]]
 version = "0.8.2"
 criteria = "safe-to-deploy"
+
+[[exemptions.group]]
+version = "0.14.0"
+criteria = "safe-to-deploy"
+notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
 
 [[exemptions.hashbrown]]
 version = "0.17.2"
@@ -218,6 +263,11 @@ notes = "Owner-approved local vault dependency, 2 December 2026. This exemption 
 version = "1.0.19"
 criteria = "safe-to-deploy"
 
+[[exemptions.keccak]]
+version = "0.2.2"
+criteria = "safe-to-deploy"
+notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
+
 [[exemptions.libc]]
 version = "0.2.191"
 criteria = "safe-to-deploy"
@@ -248,13 +298,33 @@ notes = "Owner-approved local vault dependency, 2 December 2026. This exemption 
 version = "0.2.1"
 criteria = "safe-to-deploy"
 
+[[exemptions.ml-dsa]]
+version = "0.1.2"
+criteria = "safe-to-deploy"
+notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
+
+[[exemptions.module-lattice]]
+version = "0.2.4"
+criteria = "safe-to-deploy"
+notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
+
 [[exemptions.nom]]
 version = "7.1.3"
 criteria = "safe-to-deploy"
 
+[[exemptions.num-traits]]
+version = "0.2.19"
+criteria = "safe-to-deploy"
+notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
+
 [[exemptions.once_cell]]
 version = "1.21.4"
 criteria = "safe-to-deploy"
+
+[[exemptions.p256]]
+version = "0.14.0"
+criteria = "safe-to-deploy"
+notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
 
 [[exemptions.percent-encoding]]
 version = "2.3.2"
@@ -274,6 +344,16 @@ version = "0.9.1"
 criteria = "safe-to-deploy"
 notes = "Owner-approved local vault dependency, 2 December 2026. This exemption records no source audit."
 
+[[exemptions.primefield]]
+version = "0.14.0"
+criteria = "safe-to-deploy"
+notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
+
+[[exemptions.primeorder]]
+version = "0.14.0"
+criteria = "safe-to-deploy"
+notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
+
 [[exemptions.proc-macro2]]
 version = "1.0.107"
 criteria = "safe-to-deploy"
@@ -285,6 +365,16 @@ criteria = "safe-to-deploy"
 [[exemptions.r-efi]]
 version = "6.0.0"
 criteria = "safe-to-deploy"
+
+[[exemptions.rand_core]]
+version = "0.10.1"
+criteria = "safe-to-deploy"
+notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
+
+[[exemptions.rfc6979]]
+version = "0.6.0"
+criteria = "safe-to-deploy"
+notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
 
 [[exemptions.rusqlite]]
 version = "0.43.0"
@@ -306,6 +396,11 @@ criteria = "safe-to-deploy"
 [[exemptions.scroll_derive]]
 version = "0.12.1"
 criteria = "safe-to-deploy"
+
+[[exemptions.sec1]]
+version = "0.8.1"
+criteria = "safe-to-deploy"
+notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
 
 [[exemptions.semver]]
 version = "1.0.28"
@@ -336,10 +431,20 @@ version = "0.11.3"
 criteria = "safe-to-deploy"
 notes = "Owner-approved local vault dependency, 2 December 2026. This exemption records no source audit."
 
+[[exemptions.shake]]
+version = "0.1.0"
+criteria = "safe-to-deploy"
+notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
+
 [[exemptions.shlex]]
 version = "2.0.1"
 criteria = "safe-to-deploy"
 notes = "Owner-approved local vault dependency, 2 December 2026. This exemption records no source audit."
+
+[[exemptions.signature]]
+version = "3.0.0"
+criteria = "safe-to-deploy"
+notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
 
 [[exemptions.siphasher]]
 version = "1.0.4"
@@ -354,6 +459,11 @@ notes = "Owner-approved local vault dependency, 2 December 2026. This exemption 
 version = "0.3.3"
 criteria = "safe-to-deploy"
 
+[[exemptions.sponge-cursor]]
+version = "0.1.0"
+criteria = "safe-to-deploy"
+notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
+
 [[exemptions.static_assertions]]
 version = "1.1.0"
 criteria = "safe-to-deploy"
@@ -361,6 +471,11 @@ criteria = "safe-to-deploy"
 [[exemptions.strsim]]
 version = "0.11.1"
 criteria = "safe-to-deploy"
+
+[[exemptions.subtle]]
+version = "2.6.1"
+criteria = "safe-to-deploy"
+notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
 
 [[exemptions.syn]]
 version = "2.0.119"
@@ -488,6 +603,11 @@ criteria = "safe-to-deploy"
 [[exemptions.winnow]]
 version = "1.0.5"
 criteria = "safe-to-deploy"
+
+[[exemptions.wnaf]]
+version = "0.14.1"
+criteria = "safe-to-deploy"
+notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
 
 [[exemptions.zeroize]]
 version = "1.9.2"
