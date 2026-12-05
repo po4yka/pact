@@ -80,30 +80,23 @@ androidComponents.onVariants { variant ->
     }
 }
 
-dependencies {
-    val navigation = libs.versions.androidx.navigationevent.get()
-    val lifecycle = libs.versions.androidx.lifecycle.get()
-    constraints {
-        listOf(
-                "common-java8",
-                "livedata-core",
-                "process",
-                "runtime-compose",
-                "runtime-compose-android",
-                "viewmodel-savedstate",
-            )
-            .forEach {
-                implementation("androidx.lifecycle:lifecycle-$it:$lifecycle") {
-                    because("Use the transitive version verified for :app")
-                }
+val lifecycleVersion = libs.versions.androidx.lifecycle.get()
+val navigationEventVersion = libs.versions.androidx.navigationevent.get()
+
+configurations.configureEach {
+    resolutionStrategy.eachDependency {
+        val verified =
+            when (requested.group) {
+                "androidx.lifecycle" -> lifecycleVersion
+                "androidx.navigationevent" -> navigationEventVersion
+                else -> return@eachDependency
             }
-        implementation("androidx.navigationevent:navigationevent:$navigation") {
-            because("Use the transitive version verified for :app")
-        }
-        implementation("androidx.navigationevent:navigationevent-compose:$navigation") {
-            because("Use the transitive version verified for :app")
-        }
+        useVersion(verified)
+        because("Resolve the same AndroidX family versions as :app before fetching module metadata")
     }
+}
+
+dependencies {
     implementation(project(":core:designsystem"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.kotlinx.coroutines.android)
