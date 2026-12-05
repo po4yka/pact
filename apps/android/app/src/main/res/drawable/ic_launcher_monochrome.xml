@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <group
+        android:pivotX="512"
+        android:pivotY="512"
+        android:scaleX="0.66"
+        android:scaleY="0.66">
+        <group
+            android:translateX="-4"
+            android:translateY="-11">
+            <path
+                android:fillColor="#FFFFFFFF"
+                android:pathData="M514.84 225.90 L477.15 497.34 Q474.95 513.19 489.26 520.34 L508.64 530.03 Q522.95 537.19 520.75 553.04 L486.88 796.91 Q484.96 810.78 471.05 809.19 A300 300 0 0 1 502.77 212.14 Q516.76 212.04 514.84 225.90 Z" />
+            <path
+                android:fillColor="#FFFFFFFF"
+                android:pathData="M560.69 230.17 L527.25 470.96 Q525.05 486.81 539.36 493.97 L558.74 503.66 Q573.05 510.81 570.85 526.66 L533.24 797.51 Q531.32 811.38 545.26 810.15 A300 300 0 0 0 576.35 218.98 Q562.61 216.30 560.69 230.17 Z" />
+        </group>
+    </group>
+</vector>

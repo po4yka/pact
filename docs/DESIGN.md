@@ -2,8 +2,8 @@
 
 # Pact: Interface Design
 
-- **Document version:** 0.4
-- **Date:** 3 December 2026
+- **Document version:** 0.5
+- **Date:** 5 December 2026
 - **Status:** draft. The rules of this document are the decisions in [§10.3](#103-decisions-of-the-owner): the decisions of the owner and the decisions that were made on the delegation of the owner, from research. The status color values of [§2.1](#21-color), the Android haptic mapping of [§2.5](#25-motion-and-haptics), the formatting rules of [§6.1](#61-languages-and-formats), and the items of [§10.1](#101-open-items) stay candidates. At this time the two applications use the status colors, and the iOS application uses the privacy cover. The Android theme uses the fixed neutral scheme of [§9.3](#93-android-and-material-3).
 - **Platforms:** iOS 27+ and Android 17 / API 37+
 
@@ -86,6 +86,24 @@ Icons are SF Symbols on iOS and Material Symbols on Android ([PLATFORM-STACK.md 
 - When the system setting Reduce Motion (iOS) or Remove animations (Android) is on, Pact uses no custom motion.
 - A result can play a system notification feedback pattern. The pattern follows the status role of the result: `success` only for a `Completed` operation whose facts have no `attention` or `rejected` role, `warning` for `Uncertain`, `Expired`, `Cancelled`, and a result with an `attention` fact, and `error` for a result with a `rejected` fact and for an error ([§5.6](#56-errors)). An `Uncertain` result never plays `success` ([ARCHITECTURE.md §9.2](ARCHITECTURE.md#92-local-invariants), local invariant 8). On iOS, the pattern is `sensoryFeedback(_:trigger:)` with `.success`, `.warning`, or `.error`. Candidate: on Android, `HapticFeedbackConstants.CONFIRM` for `success` and `REJECT` for `warning` and `error`.
 - Pact adds no custom haptic pattern (Core Haptics or a custom vibration waveform). The system setting for haptics controls each pattern.
+
+### 2.6. Application icon
+
+The application icon shows one disc that a cut divides into two halves. An engraved line pattern continues across the cut. The picture refers to a token that two parties divide: each party keeps one half, and only these two halves fit each other.
+
+- The icon uses neutral colors only. It has no status color ([§2.1](#21-color)).
+- The engraved pattern is decoration. Principle 5 of [§1](#1-principles) applies to a screen, and the icon is not a screen.
+- The icon has a light and a dark appearance (sRGB):
+
+| Part | Light | Dark |
+| --- | --- | --- |
+| Background | `#BDBCB6` | `#222222` |
+| Disc | `#F7F6F2` | `#F1F1F0` |
+| Edge of the disc | `#7C7B77` | `#6F6F72` |
+| Engraved lines | `#BEBBB1` | `#B9B6AC` |
+
+- On iOS, the icon is the Icon Composer document `apps/ios/Pact/AppIcon.icon`. It has three layers: the engraved lines, the disc, and the edge of the disc. The background is the fill of the document. The Clear and the Tinted appearances use the colors of the dark appearance.
+- On Android, the icon is an adaptive icon. The foreground layer has the same three parts, and the monochrome layer has the disc only. The colors are color resources with night values.
 
 ## 3. Status presentation
 
@@ -406,7 +424,7 @@ A rule that this document adds later, and that ARCHITECTURE.md and PLATFORM-STAC
 
 ### 10.3. Decisions of the owner
 
-The questions below were decided on 3 December 2026. The column "Basis" gives who decided:
+The questions below were decided on 3 December 2026, unless the column "Basis" gives a different date. The column "Basis" gives who decided:
 
 - **Owner:** a decision of the project owner.
 - **Owner, from research:** decided from research on the delegation of the owner, then confirmed by the owner, without a test with users.
@@ -436,6 +454,7 @@ The named sections state the rules.
 | Status color on glass | A status color can tint glass only on an element that also shows the text label of the status | Owner | [§9.2](#92-ios-27-and-liquid-glass) |
 | Empty state | A calm illustration without status colors is permitted | Owner | [§4](#4-components), [§9.4](#94-component-mapping) |
 | Flexible app bars | Permitted on each Android screen except the review screen | Owner | [§9.3](#93-android-and-material-3) |
+| Application icon | A disc that a cut divides into two halves, with an engraved pattern; neutral colors only; ivory on gray in the light appearance and ivory on graphite in the dark appearance | Owner, 5 December 2026 | [§2.6](#26-application-icon) |
 
 ## 11. Sources
 

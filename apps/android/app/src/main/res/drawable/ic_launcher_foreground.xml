@@ -3,16 +3,96 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M46,54m-12,0a12,12 0,1 1,24 0a12,12 0,1 1,-24 0"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="5" />
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M62,54m-12,0a12,12 0,1 1,24 0a12,12 0,1 1,-24 0"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="5" />
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <group
+        android:pivotX="512"
+        android:pivotY="512"
+        android:scaleX="0.66"
+        android:scaleY="0.66">
+        <group
+            android:translateX="5"
+            android:translateY="11">
+            <path
+                android:fillColor="@color/launcher_edge"
+                android:pathData="M514.84 225.90 L477.15 497.34 Q474.95 513.19 489.26 520.34 L508.64 530.03 Q522.95 537.19 520.75 553.04 L486.88 796.91 Q484.96 810.78 471.05 809.19 A300 300 0 0 1 502.77 212.14 Q516.76 212.04 514.84 225.90 Z" />
+            <path
+                android:fillColor="@color/launcher_edge"
+                android:pathData="M560.69 230.17 L527.25 470.96 Q525.05 486.81 539.36 493.97 L558.74 503.66 Q573.05 510.81 570.85 526.66 L533.24 797.51 Q531.32 811.38 545.26 810.15 A300 300 0 0 0 576.35 218.98 Q562.61 216.30 560.69 230.17 Z" />
+        </group>
+        <group
+            android:translateX="-4"
+            android:translateY="-11">
+            <path
+                android:fillColor="@color/launcher_face"
+                android:pathData="M514.84 225.90 L477.15 497.34 Q474.95 513.19 489.26 520.34 L508.64 530.03 Q522.95 537.19 520.75 553.04 L486.88 796.91 Q484.96 810.78 471.05 809.19 A300 300 0 0 1 502.77 212.14 Q516.76 212.04 514.84 225.90 Z" />
+            <path
+                android:fillColor="@color/launcher_face"
+                android:pathData="M560.69 230.17 L527.25 470.96 Q525.05 486.81 539.36 493.97 L558.74 503.66 Q573.05 510.81 570.85 526.66 L533.24 797.51 Q531.32 811.38 545.26 810.15 A300 300 0 0 0 576.35 218.98 Q562.61 216.30 560.69 230.17 Z" />
+            <path
+                android:strokeColor="@color/launcher_engraving"
+                android:strokeWidth="5"
+                android:pathData="M504.84 623.96 A262 112 0 0 1 484.52 400.62 M543.05 400.79 A262 112 0 0 1 563.70 621.80" />
+            <path
+                android:strokeColor="@color/launcher_engraving"
+                android:strokeWidth="5"
+                android:pathData="M504.76 624.57 A262 112 11.25 0 1 485.37 394.53 M542.61 403.96 A262 112 11.25 0 1 562.32 631.72" />
+            <path
+                android:strokeColor="@color/launcher_engraving"
+                android:strokeWidth="5"
+                android:pathData="M504.18 628.74 A262 112 22.5 0 1 486.70 384.96 M542.66 403.62 A262 112 22.5 0 1 560.48 644.94" />
+            <path
+                android:strokeColor="@color/launcher_engraving"
+                android:strokeWidth="5"
+                android:pathData="M503.04 636.90 A262 112 33.75 0 1 488.59 371.35 M543.24 399.49 A262 112 33.75 0 1 558.10 662.09" />
+            <path
+                android:strokeColor="@color/launcher_engraving"
+                android:strokeWidth="5"
+                android:pathData="M501.23 649.99 A262 112 45 0 1 491.17 352.74 M544.46 390.69 A262 112 45 0 1 555.06 684.03" />
+            <path
+                android:strokeColor="@color/launcher_engraving"
+                android:strokeWidth="5"
+                android:pathData="M498.51 669.59 A262 112 56.25 0 1 494.61 327.96 M546.55 375.60 A262 112 56.25 0 1 551.25 711.44" />
+            <path
+                android:strokeColor="@color/launcher_engraving"
+                android:strokeWidth="5"
+                android:pathData="M494.62 697.57 A262 112 67.5 0 1 498.95 296.71 M549.87 351.68 A262 112 67.5 0 1 546.88 742.93" />
+            <path
+                android:strokeColor="@color/launcher_engraving"
+                android:strokeWidth="5"
+                android:pathData="M489.61 733.65 A262 112 78.75 0 1 503.47 264.17 M554.74 316.63 A262 112 78.75 0 1 543.28 768.86" />
+            <path
+                android:strokeColor="@color/launcher_engraving"
+                android:strokeWidth="5"
+                android:pathData="M485.07 766.32 A262 112 90 0 1 505.37 250.46 M560.42 275.75 A262 112 90 0 1 544.09 763.02" />
+            <path
+                android:strokeColor="@color/launcher_engraving"
+                android:strokeWidth="5"
+                android:pathData="M563.29 255.07 A262 112 101.25 0 1 551.08 712.67 M484.86 767.89 A262 112 101.25 0 1 501.49 278.40" />
+            <path
+                android:strokeColor="@color/launcher_engraving"
+                android:strokeWidth="5"
+                android:pathData="M560.69 273.80 A262 112 112.5 0 1 558.31 660.61 M489.47 734.68 A262 112 112.5 0 1 494.86 326.16" />
+            <path
+                android:strokeColor="@color/launcher_engraving"
+                android:strokeWidth="5"
+                android:pathData="M555.69 309.78 A262 112 123.75 0 1 562.48 630.60 M494.86 695.85 A262 112 123.75 0 1 489.76 362.90" />
+            <path
+                android:strokeColor="@color/launcher_engraving"
+                android:strokeWidth="5"
+                android:pathData="M551.21 342.05 A262 112 135 0 1 564.45 616.38 M498.96 666.35 A262 112 135 0 1 486.69 385.00" />
+            <path
+                android:strokeColor="@color/launcher_engraving"
+                android:strokeWidth="5"
+                android:pathData="M547.89 366.00 A262 112 146.25 0 1 565.19 611.05 M501.70 646.59 A262 112 146.25 0 1 485.02 397.02" />
+            <path
+                android:strokeColor="@color/launcher_engraving"
+                android:strokeWidth="5"
+                android:pathData="M545.56 382.73 A262 112 157.5 0 1 565.19 611.09 M503.43 634.11 A262 112 157.5 0 1 484.26 402.50" />
+            <path
+                android:strokeColor="@color/launcher_engraving"
+                android:strokeWidth="5"
+                android:pathData="M544.01 393.93 A262 112 168.75 0 1 564.66 614.89 M504.43 626.96 A262 112 168.75 0 1 484.14 403.38" />
+        </group>
+    </group>
 </vector>
