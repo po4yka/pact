@@ -12,7 +12,8 @@ The two signatures sign the exact bytes of this object ([CRYPTOGRAPHY.md §7.1](
 - The object is an array of exactly 11 elements in the order of the table. Each element is required. A missing, added, or reordered element is a rejection.
 - An integer has the shortest form. A byte string has exactly the given length.
 - After the decode, the decoder encodes the value again. The two byte sequences MUST be equal.
-- The total size of the object is at most 64 KiB ([CRYPTOGRAPHY.md §5.3](../../docs/CRYPTOGRAPHY.md#53-limits-of-the-first-version)). The decoder checks the total size before it decodes.
+- A signed payload without evidence has this object and both signatures. It is at most 64 KiB ([CRYPTOGRAPHY.md §5.3](../../docs/CRYPTOGRAPHY.md#53-limits-of-the-first-version)). It adds 4,703 bytes to an object of at least 256 bytes: the map head, three keys, three byte string heads, and the two signatures. Thus the object is at most 60,833 bytes. The decoder checks the total size before it decodes.
+- For an approval request, the fields other than the body take at most 275 bytes. This includes the largest trust state version, the null evidence binding, and the 3-byte head of the body byte string. Thus the request body is at most 60,558 bytes.
 
 ## ToBeSigned
 

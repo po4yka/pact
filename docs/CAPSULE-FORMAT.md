@@ -6,7 +6,7 @@
 
 ## Encoding
 
-Use deterministic CBOR as defined in [CRYPTOGRAPHY §5](CRYPTOGRAPHY.md#5-data-format). The following CDDL uses integer map keys. A byte string that contains encoded CBOR holds exactly one item. Reject trailing bytes, unknown or duplicate keys, incorrect lengths, and a non-deterministic encoding. Apply the complete capsule limit of 256 KiB before a key operation. A field limit never increases that budget.
+Use deterministic CBOR as defined in [CRYPTOGRAPHY §5](CRYPTOGRAPHY.md#5-data-format). The following CDDL uses integer map keys. A byte string that contains encoded CBOR holds exactly one item. Reject trailing bytes, unknown or duplicate keys, incorrect lengths, and a non-deterministic encoding. Apply the complete capsule limit of 256 KiB before a key operation. A field limit never increases that budget. A signed payload of tag 0 without the evidence field (key 3) is at most 64 KiB. A signed payload with evidence is a capsule with additional proofs ([CRYPTOGRAPHY §5.3](CRYPTOGRAPHY.md#53-limits-of-the-first-version)).
 
 ```cddl
 capsule = {

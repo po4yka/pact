@@ -10,7 +10,7 @@
 //! and verifies both signatures before it returns the request.
 
 use pact_codec::{Reader, Writer};
-use pact_crypto::signature::CompositeVerifyingKey;
+use pact_crypto::signature::{CompositeVerifyingKey, MLDSA87_SIGNATURE_LEN, P256_SIGNATURE_LEN};
 use pact_types::{
     DeviceId, ErrorCategory, KeyBundleHash, KeyPurpose, MemberReference, RelationshipId,
     TrustStateHash, TrustStateVersion,
@@ -26,6 +26,18 @@ const MESSAGE_APPROVAL_REQUEST: u64 = 1;
 const KEY_USAGE_APPROVAL: u64 = 2;
 const PAYLOAD_MESSAGE: u64 = 0;
 const FIELDS: u64 = 11;
+
+/// The bytes that a signed payload without evidence adds to a `ToBeSigned`
+/// of at least 256 bytes (`docs/CAPSULE-FORMAT.md`): the map head, the key and
+/// the byte string head of each of the three fields, and both signatures.
+const PAYLOAD_OVERHEAD: usize =
+    1 + (1 + 3) + (1 + 2 + P256_SIGNATURE_LEN) + (1 + 3 + MLDSA87_SIGNATURE_LEN);
+
+/// The largest size of the `ToBeSigned` of an approval request without the
+/// bytes of its body: each other field at its largest encoding, the null
+/// evidence binding, and the byte string head of a body of at least 256
+/// bytes.
+const HEADER_MAX_LEN: usize = 275;
 
 /// The trust head of the sender: the version and the hash of its canonical
 /// trust state in the identity scope (`docs/CRYPTOGRAPHY.md` §7.1).
@@ -91,9 +103,17 @@ pub struct VerifiedRequest {
 }
 
 impl SignedRequest {
-    /// The maximum size of the signed object in bytes
-    /// (`docs/CRYPTOGRAPHY.md` §5.3).
-    pub const MAX_LEN: usize = 65_536;
+    /// The maximum size of the signed payload of a capsule in bytes: the
+    /// `ToBeSigned` and both signatures (`docs/CRYPTOGRAPHY.md` §5.3).
+    pub const MAX_PAYLOAD_LEN: usize = 65_536;
+
+    /// The maximum size of a `ToBeSigned` in bytes, so that its signed
+    /// payload fits in [`Self::MAX_PAYLOAD_LEN`].
+    pub const MAX_LEN: usize = Self::MAX_PAYLOAD_LEN - PAYLOAD_OVERHEAD;
+
+    /// The maximum size of an encoded request body in bytes, so that each
+    /// `ToBeSigned` with such a body fits in [`Self::MAX_LEN`].
+    pub const MAX_BODY_LEN: usize = Self::MAX_LEN - HEADER_MAX_LEN;
 
     /// Encodes the exact `ToBeSigned` bytes.
     ///

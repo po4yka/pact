@@ -116,9 +116,9 @@ pub struct ClaimIntent {
 }
 
 impl ApprovalRequest {
-    /// The maximum size of an encoded request in bytes
-    /// (`docs/CRYPTOGRAPHY.md` §5.3).
-    pub const MAX_LEN: usize = 65_536;
+    /// The maximum size of an encoded request in bytes: the largest body
+    /// that fits in a signed object (`docs/CRYPTOGRAPHY.md` §5.3).
+    pub const MAX_LEN: usize = crate::SignedRequest::MAX_BODY_LEN;
 
     /// Decodes the payload of a request.
     ///

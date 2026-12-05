@@ -304,7 +304,7 @@ These are proposed engineering limits, not limits of the cryptographic primitive
 | Object | Proposed limit |
 | --- | ---: |
 | Structured intent | 16 KiB |
-| Usual signed request or response | 64 KiB |
+| Usual signed request or response: the signed payload of a capsule without evidence, with the `ToBeSigned` and both signatures | 64 KiB |
 | Capsule with additional proofs | 256 KiB |
 | Key bundle together with bounded evidence | 128 KiB |
 | Nesting depth | 16 |
@@ -313,7 +313,7 @@ These are proposed engineering limits, not limits of the cryptographic primitive
 | Simultaneously pending requests of one contact | A small quota, for example 10 |
 | One value in the platform secure storage | Exactly 32 bytes for a DEK, a recipient seed and the probe; exactly 72 bytes for a vault rollback anchor |
 
-The final limits are refined on real attestation chains and devices. An object over the limit is rejected before expensive cryptographic processing. Compressed attachments and automatically loaded URLs are not necessary in the first version.
+The limit of an inner object comes from the limit of the object around it, so that each valid inner object fits. For a signed request, the `ToBeSigned` is at most 60,833 bytes and the request body is at most 60,558 bytes ([signed object registry](../protocol/schemas/signed-object.md)). The final limits are refined on real attestation chains and devices. An object over the limit is rejected before expensive cryptographic processing. Compressed attachments and automatically loaded URLs are not necessary in the first version.
 
 ## 6. Key bundle
 
