@@ -33,9 +33,16 @@ private actor DelayedVault: PactVault {
 }
 
 @Suite struct VaultModelTests {
+    @Test func lockCancelsProbesEvenWithoutAVaultHandle() {
+        var cancelled = false
+        let model = VaultModel(cancelProbes: { cancelled = true }) { DelayedVault() }
+        model.lock()
+        #expect(cancelled)
+    }
+
     @Test func lockErasesTheLabelAndRejectsALateSuccess() async throws {
         let handle = DelayedVault()
-        let model = VaultModel { handle }
+        let model = VaultModel(cancelProbes: {}) { handle }
         let request = try #require(model.start(.unlock))
         await handle.waitForRequest()
         model.lock()
@@ -47,7 +54,7 @@ private actor DelayedVault: PactVault {
 
     @Test func cancellationRejectsALateNativeResult() async throws {
         let handle = DelayedVault()
-        let model = VaultModel { handle }
+        let model = VaultModel(cancelProbes: {}) { handle }
         let request = try #require(model.start(.unlock))
         await handle.waitForRequest()
         request.cancel()
@@ -60,7 +67,7 @@ private actor DelayedVault: PactVault {
 
     @Test func aCompletedCallExposesOnlyTheReturnedValuesUntilLock() async throws {
         let handle = DelayedVault()
-        let model = VaultModel { handle }
+        let model = VaultModel(cancelProbes: {}) { handle }
         let request = try #require(model.start(.unlock))
         await handle.waitForRequest()
         #expect(model.start(.rotateDataKey) == nil)

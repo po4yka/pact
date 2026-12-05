@@ -5,6 +5,8 @@ import PactCoreFFI
 import Testing
 
 private struct InvalidSlot: SecureStorage {
+    func cancelAuthorization() {}
+
     let count: Int
 
     func contains(_ item: SecretItem) -> Bool { false }

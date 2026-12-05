@@ -56,6 +56,37 @@ nonisolated struct KeychainSecureStorageTests {
         try test.storage.delete(.vaultDekA)
     }
 
+    @Test func retirementInvalidatesTheRegisteredContext() throws {
+        let prompts = KeychainPrompts()
+        let context = LAContext()
+        let pending = KeychainPrompt(context: context)
+        try prompts.register(pending)
+        defer { prompts.remove(pending) }
+        prompts.cancel()
+        var error: NSError?
+        let usable = unsafe context.canEvaluatePolicy(.deviceOwnerAuthentication, error: &error)
+        #expect(!usable)
+        #expect(error?.code == LAError.invalidContext.rawValue)
+        #expect(throws: PactCoreError.locked) {
+            try prompts.register(KeychainPrompt(context: LAContext()))
+        }
+    }
+
+    @Test(.enabled(if: deviceOwnerAuthenticationIsAvailable()))
+    func aRetiredAdapterCanOnlyRemoveThePublicProbe() throws {
+        let test = TestStorage()
+        defer { test.removeAll() }
+        let storage = test.storage
+        _ = try storage.protect(.storageProbe, policy: .userPresence, secret: secret)
+        storage.cancelAuthorization()
+        #expect(throws: PactCoreError.locked) {
+            try storage.open(.storageProbe, policy: .userPresence)
+        }
+        #expect(throws: PactCoreError.locked) { try storage.delete(.vaultDekA) }
+        try storage.delete(.storageProbe)
+        #expect(try !test.storage.contains(.storageProbe))
+    }
+
     @Test func protectNeedsDeviceOwnerAuthentication() throws {
         let test = TestStorage()
         defer { test.removeAll() }
@@ -182,8 +213,7 @@ nonisolated struct KeychainSecureStorageTests {
             return try RustPactVault(
                 directory: location.path,
                 storage: storage,
-                protectFiles: files.protectFiles,
-                cancelAuthorization: storage.cancelAuthorization
+                protectFiles: files.protectFiles
             )
         }
         let initial = try controller()

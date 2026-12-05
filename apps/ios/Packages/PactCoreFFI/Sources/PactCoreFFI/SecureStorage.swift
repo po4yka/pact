@@ -60,6 +60,10 @@ public enum ProtectionLevel: Sendable, Equatable, CaseIterable {
 /// answers. An error is a rejection: an adapter does not fall back to weaker
 /// protection (AGENTS.md, invariant 3). An adapter does not log the secret.
 public protocol SecureStorage: Sendable {
+    /// Retires this authorization session and interrupts its active prompt.
+    /// Must be safe on any thread while a storage callback is blocked.
+    func cancelAuthorization()
+
     /// Checks the slot metadata without opening the secret or showing a prompt.
     func contains(_ item: SecretItem) throws(PactCoreError) -> Bool
 

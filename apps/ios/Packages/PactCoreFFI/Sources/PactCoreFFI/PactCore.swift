@@ -10,11 +10,15 @@ public protocol PactCore: Sendable {
     /// knows.
     func coreInfo() async throws(PactCoreError) -> CoreInfo
 
+    /// Cancels pending probes when the application locks.
+    func cancelStorageProbes()
+
     /// Checks that `storage` works with `policy`, and returns the protection
     /// level that it reports (docs/CRYPTOGRAPHY.md §4.2).
     ///
     /// The Rust core keeps a fixed value that is not secret under
     /// ``SecretItem/storageProbe``, opens it, compares it, and deletes it.
+    /// Supply a separate storage session for each probe. Cancellation retires that session.
     /// With ``AccessPolicy/userPresence``, the probe can show a system prompt.
     func probeSecureStorage(
         _ storage: any SecureStorage,
@@ -30,6 +34,9 @@ public protocol PactCore: Sendable {
 public struct UnavailablePactCore: PactCore {
     /// Creates the fail-closed core.
     public init() {}
+
+    /// This core cannot start a probe.
+    public func cancelStorageProbes() {}
 
     /// Throws ``PactCoreError/unsupportedCapability``.
     public func coreInfo() async throws(PactCoreError) -> CoreInfo {

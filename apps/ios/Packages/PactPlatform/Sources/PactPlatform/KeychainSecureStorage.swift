@@ -54,12 +54,14 @@ public struct KeychainSecureStorage: SecureStorage {
 
     func withSlot<T>(
         _ item: SecretItem,
+        deleting: Bool = false,
         _ operation: () throws(PactCoreError) -> T
     ) throws(PactCoreError) -> T {
         guard let lock = Self.slots[Self.account(of: item)] else { throw .internalFailure }
         lock.lock()
         defer { lock.unlock() }
-        try prompts.requireActive()
+        // Rust still removes its public probe value after an interrupted read.
+        if !(deleting && item == .storageProbe) { try prompts.requireActive() }
         return try operation()
     }
 
@@ -152,7 +154,7 @@ public struct KeychainSecureStorage: SecureStorage {
 
     /// Deletes the Keychain item of `item`. No prompt shows.
     public func delete(_ item: SecretItem) throws(PactCoreError) {
-        try withSlot(item) { () throws(PactCoreError) in
+        try withSlot(item, deleting: true) { () throws(PactCoreError) in
             let status = SecItemDelete(baseQuery(item) as CFDictionary)
             guard status == errSecSuccess || status == errSecItemNotFound else {
                 throw .storageFailure
