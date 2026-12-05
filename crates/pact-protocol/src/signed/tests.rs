@@ -165,7 +165,7 @@ fn verifies_two_valid_signatures_of_the_pinned_bundle() {
     let (classic, post_quantum) = signatures(&bytes);
     let pinned = bundle(SENDER, KeyPurpose::ApprovalSigning, BUNDLE);
     let verified = SignedRequest::verify(&bytes, &classic, &post_quantum, &pinned).unwrap();
-    assert_eq!(verified.get(), &object());
+    bindings::check_signed_request(verified);
 }
 
 #[test]
@@ -368,3 +368,5 @@ fn each_limit_fits_into_the_limit_around_it() {
     assert!(over.len() <= SignedRequest::MAX_LEN);
     assert_malformed(vec![("body over its limit", over)]);
 }
+
+mod bindings;

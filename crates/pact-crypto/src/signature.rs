@@ -17,7 +17,14 @@ use core::fmt;
 
 use ml_dsa::{EncodedSignature, EncodedVerifyingKey, MlDsa87};
 use p256::ecdsa::signature::Verifier;
-use pact_types::ErrorCategory;
+use pact_types::{ErrorCategory, RequestHash};
+use sha2::{Digest, Sha512};
+
+/// Hashes the exact request signing input, without either signature.
+#[must_use]
+pub fn request_hash(to_be_signed: &[u8]) -> RequestHash {
+    RequestHash::from_bytes(Sha512::digest(to_be_signed).into())
+}
 
 /// The ML-DSA-87 context of `Pact-Sign-1` (§7.1): empty. The device spike
 /// decides if it becomes `Pact-Sign-1` (§3.4); that change is a new profile.
