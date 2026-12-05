@@ -40,6 +40,7 @@ class ScreenProtectionTest {
         )
     }
 
+    /** The Compose view is the host of the accessibility nodes of each screen. */
     @Test
     fun theWindowOfTheMainActivityIsSecureAndHidesOverlayWindows() {
         shadowOf(application).grantPermissions(Manifest.permission.HIDE_OVERLAY_WINDOWS)
@@ -49,7 +50,6 @@ class ScreenProtectionTest {
         assertSecure(window)
         assertHidesOverlayWindows(window)
         assertPermitsOnlyAccessibilityTools(window)
-        // The Compose view is the host of the accessibility nodes of each screen.
         val composeView = window.findViewById<ViewGroup>(android.R.id.content).getChildAt(0)
         assertTrue(composeView.isAccessibilityDataSensitive)
     }

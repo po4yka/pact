@@ -137,6 +137,11 @@ class ComponentsTest {
         composeRule.onNodeWithText("Verified in person").assertIsDisplayed()
     }
 
+    /**
+     * Compose reads the property from the node itself, not from its parent and not from the nodes
+     * that it merges. Thus the test reads each node in the unmerged tree: the node that merges the
+     * texts, then each text node.
+     */
     @Test
     fun theNodesWithTheDataOfARequestOrOfAContactAreSensitiveData() {
         val fact = sampleResultFacts.last()
@@ -158,9 +163,6 @@ class ComponentsTest {
         }
 
         val sensitive = SemanticsMatcher.expectValue(SemanticsProperties.IsSensitiveData, true)
-        // Compose reads the property from the node itself, not from its parent and not from the
-        // nodes that it merges. Thus the test reads each node in the unmerged tree: the node that
-        // merges the texts, then each text node.
         for (text in listOf("500.00 GEL", fact.label, "Boris", "Verified in person")) {
             val id = composeRule.onNode(hasText(text)).fetchSemanticsNode().id
             val sameNode = SemanticsMatcher("has the ID $id") { node -> node.id == id }

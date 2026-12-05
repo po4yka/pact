@@ -46,6 +46,10 @@ import org.junit.runner.RunWith
 class AccessibilityRestrictionDeviceTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
 
+    /**
+     * The control: without the value of the decor view, the service gets the root node. Thus the
+     * service is connected, and the value is the cause.
+     */
     @Test
     fun aServiceThatIsNotAToolGetsNoRootNodeOfTheWindow() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
@@ -53,8 +57,6 @@ class AccessibilityRestrictionDeviceTest {
             assertNotNull("a tool", instrumentation.uiAutomation.waitForRoot())
 
             val service = instrumentation.getUiAutomation(FLAG_NOT_ACCESSIBILITY_TOOL)
-            // The control: without the value of the decor view, the service gets the root node.
-            // Thus the service is connected, and the value is the cause.
             scenario.onActivity { it.setSensitive(false) }
             assertNotNull(service.waitForRoot())
 
@@ -64,12 +66,15 @@ class AccessibilityRestrictionDeviceTest {
         }
     }
 
-    /** The test reads the node tree, so it proves the mark of the node that merges the texts. */
+    /**
+     * The test reads the node tree, so it proves the mark of the node that merges the texts.
+     * Without the value of the decor view, only Compose hides a node. The control: a tool gets the
+     * same nodes with their text, also with the full protection.
+     */
     @Test
     fun aServiceThatIsNotAToolGetsNoSensitiveNodeOfCompose() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             scenario.onActivity { activity ->
-                // Without the value of the decor view, only Compose hides a node.
                 activity.setSensitive(false)
                 activity.setContent {
                     PactTheme {
@@ -86,7 +91,6 @@ class AccessibilityRestrictionDeviceTest {
             assertTrue("$restricted", "Result" in restricted)
             assertFalse("$restricted", restricted.any { "500.00 GEL" in it || "Amount" in it })
 
-            // A tool gets the same nodes with their text, also with the full protection.
             scenario.onActivity { it.setSensitive(true) }
             val tool = instrumentation.uiAutomation
             val full = tool.waitForTexts { texts -> texts.any { "500.00 GEL" in it } }
@@ -94,6 +98,7 @@ class AccessibilityRestrictionDeviceTest {
         }
     }
 
+    /** The control: without the protection, the action of the service has its effect. */
     @Test
     fun theSystemRefusesAnActionOfAServiceThatIsNotATool() {
         val clicks = AtomicInteger()
@@ -108,7 +113,6 @@ class AccessibilityRestrictionDeviceTest {
             service.waitForTexts { "Press" in it }
             val node = checkNotNull(service.rootInActiveWindow?.let { nodeWithText(it, "Press") })
 
-            // The control: without the protection, the action of the service has its effect.
             assertTrue(node.performAction(AccessibilityNodeInfo.ACTION_CLICK))
             instrumentation.waitForIdleSync()
             assertEquals(1, clicks.get())
