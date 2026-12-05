@@ -235,7 +235,6 @@ fn protect(
     if level.is_accepted() {
         Ok(level)
     } else {
-        // A provider that reports success with a rejected level broke its contract.
         storage.delete(item)?;
         Err(ErrorCategory::UnsupportedCapability)
     }
@@ -288,12 +287,9 @@ pub fn probe(
     let probe_value = SecretBytes::from_vec(PROBE_VALUE.to_vec())?;
     let level = protect(storage, item, policy, &probe_value)?;
     let opened = open(storage, item, policy);
-    // The probe item is deleted also when the open failed.
     let deleted = storage.delete(item);
     let opened = opened?;
     deleted?;
-    // The value is not secret, so the comparison does not need to be
-    // constant time.
     let matches = opened.is_some_and(|value| value.expose_secret() == PROBE_VALUE);
     if !matches {
         return Err(ErrorCategory::StorageFailure);

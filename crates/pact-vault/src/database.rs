@@ -112,8 +112,6 @@ impl VaultLease {
         self.sync_parent()
     }
 
-    // Setup must first establish that all protected slots are empty.
-    // Reserve the file with create_new so that setup cannot reopen or replace a vault.
     pub(crate) fn create(&self) -> Result<VaultConnection<'_>, ErrorCategory> {
         File::create_new(self.staged_path()).map_err(|_| ErrorCategory::StorageFailure)?;
         self.sync_parent()?;
@@ -130,8 +128,6 @@ impl VaultLease {
             OpenFlags::SQLITE_OPEN_READ_WRITE | OpenFlags::SQLITE_OPEN_NO_MUTEX,
         )
         .map_err(|_| ErrorCategory::StorageFailure)?;
-        // The file can be crafted, and SQLite parses its schema at the first statement that
-        // needs it. Harden the connection before that statement.
         if !connection
             .set_db_config(DbConfig::SQLITE_DBCONFIG_DEFENSIVE, true)
             .map_err(|_| ErrorCategory::StorageFailure)?
@@ -152,8 +148,6 @@ impl VaultLease {
                  PRAGMA fullfsync=ON;",
             )
             .map_err(|_| ErrorCategory::StorageFailure)?;
-        // Setup enables WAL on an empty file before its first write, so each vault with pages
-        // is already in WAL mode. Never write a different file before its schema is checked.
         let pages: i64 = connection
             .query_row("PRAGMA page_count", [], |row| row.get(0))
             .map_err(|_| ErrorCategory::StorageFailure)?;
@@ -168,8 +162,6 @@ impl VaultLease {
         if !mode.eq_ignore_ascii_case("wal") {
             return Err(ErrorCategory::StorageFailure);
         }
-        // Enter WAL mode as a reader before the platform applies per-file attributes.
-        // The connection keeps its opened sidecars until it closes.
         let _: i64 = connection
             .query_row("PRAGMA schema_version", [], |row| row.get(0))
             .map_err(|_| ErrorCategory::StorageFailure)?;
@@ -204,7 +196,6 @@ mod tests {
         let directory =
             std::env::temp_dir().join(format!("pact-vault-lease-copy-{}", std::process::id()));
         fs::create_dir(&directory)?;
-        // A child process holds a copy like this one between its fork and exec.
         let result = VaultLease::acquire(&directory)
             .map_err(Box::<dyn Error>::from)
             .and_then(|lease| {
@@ -251,7 +242,6 @@ mod tests {
         assert!(lease.create().is_err());
         drop(connection);
         lease.publish()?;
-        // A child that another test spawns can copy this descriptor, but the drop unlocks each copy (the next test), so this acquire cannot see StaleState.
         drop(lease);
         let lease = VaultLease::acquire(directory)?;
         let connection = lease.connect(false)?;

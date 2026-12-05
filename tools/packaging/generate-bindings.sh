@@ -1,15 +1,5 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MPL-2.0
-#
-# Generates the UniFFI bindings of pact-ffi for Kotlin and Swift.
-#
-#   generate-bindings.sh --check   Fail if a committed binding file is not
-#                                  current (the default).
-#   generate-bindings.sh --write   Replace the committed binding files.
-#
-# The generator is the workspace binary `uniffi-bindgen`, so it always has the
-# `uniffi` version of the committed Cargo.lock (docs/ARCHITECTURE.md §15.3).
-# Do not edit a generated file by hand.
 
 set -euo pipefail
 
@@ -33,7 +23,6 @@ header_dest="$repo/apps/ios/Packages/PactCoreFFI/Headers/PactCoreRustFFI"
 cd "$repo"
 cargo build --locked --package pact-ffi --package uniffi-bindgen --target-dir "$target_dir"
 
-# The host library has one of three names. Exactly one MUST exist.
 libraries=()
 for name in libpact_ffi.dylib libpact_ffi.so pact_ffi.dll; do
     if [[ -f "$target_dir/debug/$name" ]]; then
@@ -51,8 +40,6 @@ trap 'rm -rf "$work"' EXIT
 "$target_dir/debug/uniffi-bindgen" generate "${libraries[0]}" \
     --language kotlin --language swift --no-format --out-dir "$work/raw"
 
-# Put the files into the layout of the two applications. Clang looks for the
-# name `module.modulemap` in the headers directory of an XCFramework slice.
 staged="$work/staged"
 mkdir -p "$staged/kotlin" "$staged/swift" "$staged/headers"
 cp "$work/raw/$kotlin_package_dir/pact_ffi.kt" "$staged/kotlin/pact_ffi.kt"
@@ -60,12 +47,6 @@ cp "$work/raw/PactCoreBindings.swift" "$staged/swift/PactCoreBindings.swift"
 cp "$work/raw/PactCoreRustFFI.h" "$staged/headers/PactCoreRustFFI.h"
 cp "$work/raw/PactCoreRustFFI.modulemap" "$staged/headers/module.modulemap"
 
-# :core:ffi compiles with allWarningsAsErrors, extraWarnings, and the warning
-# level of the explicit API mode (docs/STATIC-ANALYSIS.md §4.2). The generated
-# Kotlin file does not state the visibility and the return type of each
-# declaration, and it has redundant `Unit` return types and a `var` that can
-# be a `val`. The generated file alone suppresses these four warnings, so the
-# hand-written sources of :core:ffi keep each check.
 kotlin_suppress='@file:Suppress("NAME_SHADOWING")'
 kotlin_suppress_new='@file:Suppress("NAME_SHADOWING", "NO_EXPLICIT_VISIBILITY_IN_API_MODE_WARNING", "NO_EXPLICIT_RETURN_TYPE_IN_API_MODE_WARNING", "REDUNDANT_RETURN_UNIT_TYPE", "CAN_BE_VAL")'
 if [[ "$(grep -c -x -F "$kotlin_suppress" "$staged/kotlin/pact_ffi.kt")" != "1" ]]; then
@@ -75,7 +56,6 @@ fi
 sed -i.bak "s|^@file:Suppress(\"NAME_SHADOWING\")\$|$kotlin_suppress_new|" "$staged/kotlin/pact_ffi.kt"
 rm "$staged/kotlin/pact_ffi.kt.bak"
 
-# Remove trailing blanks and end each generated file with one newline.
 for file in "$staged"/*/*; do
     printf '%s\n' "$(sed 's/[[:blank:]]*$//' "$file")" > "$file.normalized"
     mv "$file.normalized" "$file"

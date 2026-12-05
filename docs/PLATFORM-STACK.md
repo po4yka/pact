@@ -167,7 +167,7 @@ A feature module depends on `:core:*` modules only. It does not depend on anothe
 | Keys | `AndroidKeyStore`, `KeyGenParameterSpec` |
 | Trusted display | `ConfirmationPrompt` ([ARCHITECTURE.md §14.4](ARCHITECTURE.md#144-protected-confirmation)) |
 | Bluetooth LE | `android.bluetooth.le` |
-| Screen protection | `FLAG_SECURE` and `setHideOverlayWindows` on the window of the single activity ([ARCHITECTURE.md §14.9](ARCHITECTURE.md#149-screen-overlay-and-accessibility)) |
+| Screen protection | `FLAG_SECURE` and `setHideOverlayWindows` on the window of the single activity, and `ACCESSIBILITY_DATA_SENSITIVE_YES` on its decor view; the semantics property `isSensitiveData` on each node that shows the data of a request, of a contact, or of the vault ([ARCHITECTURE.md §14.9](ARCHITECTURE.md#149-screen-overlay-and-accessibility)) |
 | Files and sharing | Storage Access Framework, `Intent.ACTION_SEND` |
 | Revocation data download | `HttpsURLConnection` (Android) and `URLSession` (iOS); the native interface that does the download is an open item ([§6](#6-open-items)) |
 
@@ -222,6 +222,7 @@ On Android, ML Kit gives the decoded payload bytes. On iOS, the platform gives t
 - Tests use fakes of the Rust API and of the platform providers. The project does not use a mocking library.
 - Keystore, biometric, Protected Confirmation, and backup behavior need real devices ([ARCHITECTURE.md §17.4](ARCHITECTURE.md#174-device-tests)). Robolectric does not replace these tests.
 - The instrumented tests of `:core:platform` use the real Keystore and the system prompt on a device or an emulator with a secure lock screen. A person or a script answers each prompt, so the CI test jobs do not run them.
+- The instrumented test of `:app`, `AccessibilityRestrictionDeviceTest`, proves the accessibility restriction of [ARCHITECTURE.md §14.9](ARCHITECTURE.md#149-screen-overlay-and-accessibility) on a device or an emulator. Its automation service is not an accessibility tool. The test shows no prompt. The CI test jobs have no device, so they do not run it.
 
 ### 3.11. Static analysis and supply chain
 

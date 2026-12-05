@@ -42,6 +42,17 @@ The project uses no project generator. `Pact.xcodeproj` is a plain Xcode project
 
   For the components, run the same command in `apps/ios/Packages/PactDesign` with `-scheme PactDesign`. `xcodebuild` gives a variable with the prefix `TEST_RUNNER_` to the test process without the prefix.
 
+## Scripts
+
+Run `tools/packaging/build-xcframework.sh` before each script that builds or tests the application. All scripts take the simulator from `PACT_IOS_DESTINATION` when they need one.
+
+- `test.sh` runs the tests of the application target (the configuration `Default` of `Pact.xctestplan`) and the tests of each Swift package that has tests. It writes a result bundle for each run to `build/TestResults`. When a run fails, it prints the failure texts of the bundle, because `-quiet` does not print them.
+- `sanitize.sh address|thread` runs the same tests with the configuration `Address Sanitizer` or `Thread Sanitizer` and the same sanitizer for the Swift packages. The Rust static library is not instrumented.
+- `format.sh --check` (the default) fails when a source is not formatted. `format.sh --write` formats the sources. The generated UniFFI file is not formatted.
+- `lint.sh` runs SwiftLint 0.65.1 with the command plugin of the package `Tools/`. `analyze.sh` runs the analyzer rules of SwiftLint on the compiler log of a clean build for the simulator.
+- `check-enhanced-security.sh` runs `tools/check_enhanced_security.py` (the entitlements and the build settings of Debug and Release: enforced memory tagging, no soft mode). Then it builds Release for a generic iOS device without signing, to show that the application links with the Rust XCFramework, and it checks that the executable has only the arm64 slice.
+- `voiceover.sh` runs the VoiceOver UI test (see "Tests").
+
 ## Rules
 
 - A view shows the immutable values of `PactCoreFFI`. It takes no protocol or trust decision (`AGENTS.md`, invariant 1).

@@ -129,7 +129,7 @@ def read_cbor(data):
 
 VAULT_ID, SALT, DEK = (bytes([i]) * 32 for i in (8, 9, 10))
 GENERATION = (1).to_bytes(8, "big")
-CONTACT = 7  # Probe-only type. Schema 1 reserves type 2 for the trust root.
+CONTACT = 7
 
 
 def destination_record(ident, nonce, kind):
@@ -222,14 +222,12 @@ class StorageProbe(unittest.TestCase):
         cls.aead = XChaCha()
 
     def test_vault_slot_version_and_snapshot(self):
-        # Same public record as pact-vault/src/snapshot/tests.rs.
         key, root = destination_record(bytes([11]) * 32, bytes(range(24)), 2)
         sealed = self.aead.seal(key, root[6], cbor([]), cbor(root))
         self.assertEqual(sealed.hex(), "b97724edbc6ca33896054f50582fe04daa")
         changed = sealed[:-1] + bytes([sealed[-1] ^ 1])
         with self.assertRaises(ValueError):
             self.aead.open(key, root[6], changed, cbor(root))
-        # Same public manifest as pact-vault/src/snapshot/tests.rs.
         key, aad = manifest_inputs(1, bytes(range(24)))
         sealed = self.aead.seal(key, bytes(range(24)), cbor([]), aad)
         self.assertEqual(sealed.hex(), "63d4e56176adde5a6214b7e41376c992f0")
@@ -254,7 +252,6 @@ class StorageProbe(unittest.TestCase):
         updated = self.aead.seal(key, current[6], cbor(43), cbor(current))
         digest = hashlib.sha512(updated).digest()
         self.assertNotEqual(hashlib.sha512(record).digest(), digest)
-        # A matching old header and ciphertext still authenticate together.
         self.assertEqual(self.aead.open(key, header[6], record, cbor(header)), cbor(42))
 
     def test_archive_authentication(self):
@@ -263,7 +260,7 @@ class StorageProbe(unittest.TestCase):
         password_key = Argon2id(salt=salt, length=32, iterations=3, lanes=4,
                                memory_cost=65536).derive(b"host probe password")
         params = {0: 19, 1: salt, 2: 65536, 3: 3, 4: 4, 5: 32}
-        items = cbor([])  # An empty export is valid and contains no private data.
+        items = cbor([])
         for mode, key, kdf in ((1, bytes(range(32)), {}), (2, password_key, params)):
             with self.subTest(mode=mode):
                 header = {0: 1, 1: mode, 2: 1, 3: nonce, 4: kdf}
@@ -293,7 +290,7 @@ class StorageProbe(unittest.TestCase):
 
         good = archive([contact(1), contact(2)])
         forbidden = contact(4)
-        forbidden[2][1] = bytes([7]) * 32  # Example of an excluded routing reference.
+        forbidden[2][1] = bytes([7]) * 32
         bad_last = archive([contact(3), forbidden])
         bad_cost = archive([], mode=2, kdf={0: 19, 1: bytes(16), 2: 65537, 3: 3, 4: 4, 5: 32})
         with tempfile.TemporaryDirectory() as folder:
@@ -334,7 +331,7 @@ class StorageProbe(unittest.TestCase):
                 no_kdf.assert_not_called()
                 db.execute("DELETE FROM records")
             finally:
-                db.close()  # Closing the connection also discards the uncommitted deletion.
+                db.close()
             reopened = sqlite3.connect(path)
             try:
                 self.assertEqual(read_destination(reopened, self.aead), expected)

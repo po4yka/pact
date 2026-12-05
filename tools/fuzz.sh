@@ -1,16 +1,5 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MPL-2.0
-#
-# Runs each cargo-fuzz target for a fixed time (docs/STATIC-ANALYSIS.md §3.6).
-# The rust-fuzz-smoke CI job runs a short run on each pull request; the
-# scheduled fuzz job runs a long one.
-#
-# Usage: tools/fuzz.sh <seconds per target>
-#
-# The script needs the pinned nightly toolchain and cargo-fuzz 0.13.2. Set
-# PACT_FUZZ_TOOLCHAIN to select a different installed toolchain name.
-#
-# The local vault CBOR parser is the first target.
 
 set -euo pipefail
 

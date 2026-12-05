@@ -9,6 +9,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.isSensitiveData
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 
@@ -21,7 +22,8 @@ import androidx.compose.ui.text.TextStyle
  * intent, for example `500.00 GEL` with the ISO 4217 code of the currency.
  *
  * The title and the value are one semantics node, so TalkBack reads them together and in the order
- * of the screen (docs/DESIGN.md §7).
+ * of the screen (docs/DESIGN.md §7). The node and its text nodes are sensitive data: only an
+ * accessibility tool gets them (docs/ARCHITECTURE.md §14.9).
  */
 @Composable
 public fun TermsRow(
@@ -31,11 +33,12 @@ public fun TermsRow(
     style: TermsValueStyle = TermsValueStyle.Text,
 ) {
     ListItem(
-        modifier = modifier.semantics(mergeDescendants = true) {},
-        overlineContent = { Text(text = title) },
+        modifier = modifier.semantics(mergeDescendants = true) { isSensitiveData = true },
+        overlineContent = { Text(text = title, modifier = Modifier.sensitiveData()) },
     ) {
         Text(
             text = value,
+            modifier = Modifier.sensitiveData(),
             style = valueTextStyle(style),
             softWrap = true,
             maxLines = Int.MAX_VALUE,

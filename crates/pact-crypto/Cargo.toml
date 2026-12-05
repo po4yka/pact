@@ -23,7 +23,6 @@ ml-dsa = { version = "=0.1.2", default-features = false }
 p256 = { version = "=0.14.0", default-features = false, features = ["ecdsa"] }
 
 [dev-dependencies]
-# The reference HKDF for the derivation tests of the vault key.
 hkdf = { version = "=0.13.0", default-features = false }
 
 [lints]

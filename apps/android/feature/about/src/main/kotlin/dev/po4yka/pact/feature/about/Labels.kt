@@ -7,9 +7,6 @@ import dev.po4yka.pact.core.ffi.PactErrorCategory
 import dev.po4yka.pact.core.ffi.ProfilePurpose
 import dev.po4yka.pact.core.ffi.ProfileStatus
 
-// Each mapping is exhaustive and has no `else` branch. A new value in the Rust core is then a
-// compile error here, not a wrong label.
-
 @StringRes
 internal fun ProfilePurpose.labelRes(): Int =
     when (this) {

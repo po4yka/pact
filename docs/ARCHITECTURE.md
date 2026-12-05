@@ -303,6 +303,8 @@ protocol/
 tools/
   packaging/
   compatibility/
+docs/
+  adr/
 ```
 
 iOS receives the Rust library and the generated bindings in a verifiable XCFramework / Swift Package. Android receives the native libraries for the necessary ABIs and the Kotlin bindings in an AAR. Simulator builds and hardware builds are separate. Debug keys and test cryptographic profiles are not included in production.
@@ -1394,12 +1396,15 @@ The application has one activity, and each of its screens shows sensitive data. 
 
 - `FLAG_SECURE` keeps the window out of screenshots, screen recordings, the thumbnail of the recent apps, and displays that are not secure.
 - `setHideOverlayWindows(true)` hides the application overlay windows of other applications while the window is visible. System windows and the overlays of accessibility services stay visible. The manifest declares the `HIDE_OVERLAY_WINDOWS` permission. Its protection level is "normal", so the system grants it at installation, and it gives no access to data. Without the permission the call throws an exception: the activity stops and does not show content without the protection.
+- `setAccessibilityDataSensitive(ACCESSIBILITY_DATA_SENSITIVE_YES)` on the decor view of the window makes each view of the window sensitive, unless the view sets a value of its own. The system then permits interactions with these views only from an accessibility service that declares the property `isAccessibilityTool`. In the Android 17 runtime, a service without the property gets no root node of the window. The system refuses an accessibility action of that service on a view, and it drops a touch that the service injects into a view. [Sensitive accessibility data][s-android-a11y-sensitive].
 
-A Compose `Dialog` or `Popup` has its own window. It keeps the default `SecureFlagPolicy.Inherit`, so its window also gets `FLAG_SECURE`. Pact does not use `SecureFlagPolicy.SecureOff`.
+A Compose `Dialog` or `Popup` has its own window. It keeps the default `SecureFlagPolicy.Inherit`, so its window also gets `FLAG_SECURE`. Pact does not use `SecureFlagPolicy.SecureOff`. The value of the decor view does not reach the window of a `Dialog` or `Popup`. Pact has no such window. A change that adds one MUST set the value on the root view of that window.
+
+Compose UI 1.13.0 decides the sensitivity of an accessibility event and of an accessibility node from the semantics property `isSensitiveData` of the node, not from the view. Without the property, Compose does not hide the events of the node, or the node, from a service that is not an accessibility tool. Compose reads the property from the node itself, not from its parent and not from the nodes that it merges. Thus each semantics node that shows the terms of a request, a fact of a result, the data of a contact, or the data of the vault MUST set `isSensitiveData`: each text node, and the node that merges them. This rule applies to a shared component and to a screen that shows such data with its own nodes. The data of the vault are the key generation, the label, and the selected state of a name. The names of the list are fixed texts. The design system has the modifier `sensitiveData` for this purpose. A node without the property stays readable for a service that is not an accessibility tool: the about screens and the fixed texts of the vault screen do not set it. The instrumented test `AccessibilityRestrictionDeviceTest` uses an automation service that is not an accessibility tool. On an Android 17 emulator it proves three statements: the service gets no root node of the window, the system refuses its accessibility action, and Compose hides a merging node with the property. It also proves that an accessibility tool gets the root node and the text of a sensitive node. No device test proves the statements about an injected touch and about accessibility events: they are from the classes of the Android 17 runtime and of Compose UI 1.13.0.
 
 These are different mechanisms. They do not protect against an external camera or a fully compromised OS. [Secure activities][s-android-screen].
 
-Accessibility is not disabled fully for a formal "hardening": a user of assistive technologies also must verify the amount and the addressee. The screen protection does not disable accessibility services. A service that reads the accessibility node tree, such as TalkBack, works. A screenshot that an accessibility service takes does not include the secure window, so a service that reads the pixels of the screen does not see Pact. The policy and the tests take into account the risk of specific environment capabilities.
+Accessibility is not disabled fully for a formal "hardening": a user of assistive technologies also must verify the amount and the addressee. The screen protection does not disable accessibility tools. A tool that reads the accessibility node tree, such as TalkBack, works. A service that is not an accessibility tool, for example an automation application or a password manager, is restricted: the system refuses its accessibility actions and its injected touches on the views of Pact, and Compose hides the sensitive nodes from it. A user who uses such a service as an assistive technology loses this access. The restriction has limits. The service declares the property `isAccessibilityTool` itself, so a malicious service can declare it. A service without the property can still do a global action, such as Back or Home. It gets no root node of the window, but it can get an accessibility event of a node that does not set `isSensitiveData`, and it can read that node from the event. Thus the restriction decreases the risk of a service that reads the screen or acts for the user, and does not remove it. A screenshot that an accessibility service takes does not include the secure window, so a service that reads the pixels of the screen does not see Pact. The policy and the tests take into account the risk of specific environment capabilities.
 
 ### 14.10. Parser and MTE
 
@@ -1908,6 +1913,21 @@ A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage
 | ADR-018 | SwiftUI with the HIG; Jetpack Compose with Material 3, Navigation 3, and Hilt | Native design on each platform; stable current libraries; minimum OS levels that make most compatibility libraries unnecessary ([PLATFORM-STACK.md](PLATFORM-STACK.md)) |
 | ADR-019 | Bundled ML Kit as the Android QR scanner | Decision of the user over Rust, Java, and C++ decoders; the disclosure of its data collection and the device tests of its byte fidelity are release conditions ([PLATFORM-STACK.md §3.9](PLATFORM-STACK.md#39-camera-and-qr-decoding)) |
 | ADR-020 | Strict lints with warnings as errors on each platform | Clippy denies panics, unchecked arithmetic, and undocumented `unsafe` in all crates; the compilers and the blocking linters treat warnings as errors; detekt 2.0 alpha is advisory by decision of the user ([STATIC-ANALYSIS.md](STATIC-ANALYSIS.md)) |
+| [ADR-021](adr/0021-ffi-panic-boundary-and-native-errors.md) | Panic containment and error handling at the FFI boundary | The FFI boundary uses unwinding, never drops a panic payload, hides native error reasons, and invalidates bad transfers. |
+| [ADR-022](adr/0022-vault-setup-and-database-open.md) | Vault setup order and database open rules | Setup order, anchor timing, slot checks, file creation, WAL entry, and epoch snapshots for the local vault. |
+| [ADR-023](adr/0023-secure-storage-probe-checks.md) | Secure storage probe checks | The probe item is deleted on every path, a rejected level is a broken provider, and the value check is not constant time. |
+| [ADR-024](adr/0024-protocol-test-data-and-parsers.md) | Protocol test data provenance and parser facts | Vector provenance, public test terms, and the range argument of the amount split. |
+| [ADR-025](adr/0025-compatibility-reference-tools.md) | Host-only compatibility reference programs | The Go and Swift reference programs use a private test domain and no product input. |
+| [ADR-026](adr/0026-build-profiles-and-repo-configuration.md) | Build profile and repository configuration choices | Release profiles keep symbols, workspace crates are unpublished, and generated files carry REUSE annotations. |
+| [ADR-027](adr/0027-android-build-manifest-and-pins.md) | Android build rules, manifest facts, and pinned test and preview libraries | Debug manifest, module rules, R8 keep rules, cargo-ndk pin, biometric permission, and owner-approved libraries |
+| [ADR-028](adr/0028-android-presentation-neutral-colors-labels-state.md) | Android presentation: neutral window colors, labels, and private screen state | Window colors equal the neutral scheme, no duplicate icon labels, exhaustive labels, no saved private state |
+| [ADR-029](adr/0029-android-biometric-and-keystore-failures.md) | Android biometric prompt errors and Keystore storage failure handling | Prompt error mapping, main-thread rules, directory sync, and KeyInfo details of the platform adapters |
+| [ADR-030](adr/0030-ios-swiftui-component-behavior.md) | SwiftUI component behavior: loading, labels, identity, and capture state | Why the About screen and shared SwiftUI components load, label, identify rows, and treat unknown capture state as they do |
+| [ADR-031](adr/0031-ios-platform-adapters-and-storage-tests.md) | iOS platform adapters: Keychain concurrency, item lookup, and storage tests | Adapter home and rule, Keychain locks and lookup, and the platform facts behind the storage tests |
+| [ADR-032](adr/0032-ios-test-and-tooling-conventions.md) | iOS test and tooling conventions: snapshots, logger lint, and the tools package | Snapshot device size and tolerance, the logger lint regex, and the product-less tools package |
+| [ADR-033](adr/0033-agent-hook-text-handling.md) | Exact text handling in the agent hook scripts | Split REUSE tag, split on newline only, TOML escapes, last-turn verdict, no TOML parser before 3.11. |
+| [ADR-034](adr/0034-xcframework-and-bindings-packaging.md) | Module naming and symbol checks in the packaging scripts | Unique Clang module name, module map layout, shared iOS minimum, and slot transfer export check. |
+| [ADR-035](adr/0035-ci-check-scripts-details.md) | Details of the repository and CI check scripts | REUSE safe directory, provider export check, entitlement type check, and size check skip list. |
 
 ## 21. Glossary
 
@@ -2069,6 +2089,7 @@ The cryptographic standards, drafts, and theoretical sources are listed in [CRYP
 [s-android-directboot]: https://developer.android.com/privacy-and-security/direct-boot
 [s-android-backup]: https://developer.android.com/identity/data/autobackup
 [s-android-screen]: https://developer.android.com/security/fraud-prevention/activities
+[s-android-a11y-sensitive]: https://developer.android.com/reference/android/view/View#setAccessibilityDataSensitive(int)
 [s-android-service]: https://developer.android.com/guide/topics/manifest/service-element
 [s-android-mte]: https://developer.android.com/ndk/guides/arm-mte
 [s-android-apk]: https://source.android.com/docs/security/features/apksigning/v3-2

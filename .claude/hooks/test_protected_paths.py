@@ -42,7 +42,6 @@ class DecideTests(unittest.TestCase):
         payload = {"tool_name": tool, "tool_input": {"file_path": path}, "cwd": cwd or str(self.root)}
         return hook.decide(payload, self.root)
 
-    # Positive cases: the hook asks.
     def test_absolute_vector_path_asks(self) -> None:
         self.assertIsNotNone(self.edit(str(self.root / "protocol/vectors/sign.cbor")))
 
@@ -56,7 +55,6 @@ class DecideTests(unittest.TestCase):
         self.assertIsNotNone(self.edit("Protocol/Vectors/a.json"))
 
     def test_case_changed_absolute_root_asks(self) -> None:
-        # Review finding: only the part after the root was case-folded.
         self.assertIsNotNone(self.edit(str(self.root).swapcase() + "/protocol/vectors/a.json"))
 
     def test_worktree_vector_path_asks(self) -> None:
@@ -92,7 +90,6 @@ class DecideTests(unittest.TestCase):
     def test_non_object_payload_asks(self) -> None:
         self.assertIsNotNone(hook.decide([], self.root))
 
-    # Negative cases: the hook stays silent.
     def test_other_repo_path_is_silent(self) -> None:
         self.assertIsNone(self.edit("docs/ARCHITECTURE.md"))
 
@@ -136,7 +133,6 @@ class CodexApplyPatchTests(unittest.TestCase):
         }
         return hook.decide(payload, self.root)
 
-    # Positive cases: the hook refuses.
     def test_add_file_in_vectors_refuses(self) -> None:
         self.assertIsNotNone(self.decide(patch("*** Add File: protocol/vectors/a.json", "+{}")))
 
@@ -193,7 +189,6 @@ class CodexApplyPatchTests(unittest.TestCase):
         payload = {"tool_name": "Bash", "tool_input": {"command": command}, "turn_id": "t1"}
         self.assertIsNotNone(hook.decide(payload, self.root))
 
-    # Negative cases: the hook stays silent.
     def test_other_file_is_silent(self) -> None:
         self.assertIsNone(self.decide(patch("*** Update File: docs/ARCHITECTURE.md", "@@", "-a", "+b")))
 
@@ -204,7 +199,6 @@ class CodexApplyPatchTests(unittest.TestCase):
         self.assertIsNone(self.decide(patch("*** Add File: /tmp/protocol/vectors/a.json", "+a")))
 
     def test_marker_text_in_added_content_is_silent(self) -> None:
-        # An added line starts with "+", so a marker inside the content is not a file line.
         self.assertIsNone(self.decide(patch("*** Add File: docs/a.md", "+*** Add File: protocol/vectors/a.json")))
 
     def test_move_between_other_files_is_silent(self) -> None:
@@ -216,7 +210,6 @@ class CodexApplyPatchTests(unittest.TestCase):
         self.assertIsNone(hook.decide(payload, self.root))
 
     def test_codex_bash_in_protected_workdir_refuses(self) -> None:
-        # Codex sends the workdir of the shell call as cwd.
         payload = {"tool_name": "Bash", "tool_input": {"command": "rm a.json"}, "cwd": str(self.root / "protocol/vectors")}
         self.assertIsNotNone(hook.decide(payload, self.root, codex=True))
 
@@ -225,7 +218,6 @@ class CodexApplyPatchTests(unittest.TestCase):
         self.assertIsNone(hook.decide(payload, self.root, codex=True))
 
     def test_claude_bash_workdir_is_not_checked(self) -> None:
-        # Claude Code behavior stays as before: only the command text counts.
         payload = {"tool_name": "Bash", "tool_input": {"command": "ls"}, "cwd": str(self.root / "protocol/vectors")}
         self.assertIsNone(hook.decide(payload, self.root))
 
@@ -308,7 +300,7 @@ class LinkedWorktreeTests(unittest.TestCase):
 
     def test_absolute_main_path_refuses(self) -> None:
         raw = str(self.main / "protocol/vectors/a.json")
-        self.assertIsNone(self.decide(raw, ()))  # the gap without the main checkout
+        self.assertIsNone(self.decide(raw, ()))
         self.assertIsNotNone(self.decide(raw, (self.main,)))
 
     def test_relative_main_path_refuses(self) -> None:
@@ -318,7 +310,6 @@ class LinkedWorktreeTests(unittest.TestCase):
         self.assertIsNone(self.decide(str(self.main / "docs/a.md"), (self.main,)))
 
     def run_main(self, stdin: str, *args: str) -> str:
-        # main() with the script root moved into the temporary worktree.
         saved = (hook.project_root, sys.stdin, sys.stdout)
         hook.project_root = lambda codex=False: self.worktree
         sys.stdin, sys.stdout = io.StringIO(stdin), io.StringIO()
@@ -338,7 +329,6 @@ class LinkedWorktreeTests(unittest.TestCase):
         )
         output = self.run_main(stdin, "--codex")
         self.assertEqual(json.loads(output)["hookSpecificOutput"]["permissionDecision"], "deny")
-        # Claude Code mode is unchanged: it does not add the main checkout.
         self.assertEqual(self.run_main(stdin), "")
 
 
@@ -376,7 +366,6 @@ class CodexProcessTests(unittest.TestCase):
         self.assertEqual(decision["hookEventName"], "PreToolUse")
         self.assertEqual(decision["permissionDecision"], "deny")
         self.assertIn("/hooks", decision["permissionDecisionReason"])
-        # The Claude Code sentence "Approve only if ..." contradicts a denial.
         self.assertNotIn("Approve only", decision["permissionDecisionReason"])
         return decision["permissionDecisionReason"]
 
@@ -406,7 +395,6 @@ class CodexProcessTests(unittest.TestCase):
         self.assert_deny(run_hook(stdin, self.other, "--codex"))
 
     def test_codex_mode_ignores_claude_project_dir(self) -> None:
-        # Without --codex the root comes from CLAUDE_PROJECT_DIR, so the repository path is outside it.
         stdin = self.payload("apply_patch", patch("*** Add File: protocol/vectors/probe.txt", "+x"))
         self.assertIsNone(run_hook(stdin, self.other))
         self.assert_deny(run_hook(stdin, self.other, "--codex"))

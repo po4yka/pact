@@ -1,9 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
-<!--
-    The sample text of the previews. Only debug builds have these strings. The trust state labels
-    are in the main resources (TrustStatePresentation).
--->
 <resources>
     <string name="preview_fact_keys">The keys were verified in person</string>
     <string name="preview_fact_device">The response is from the permitted device of Boris</string>

@@ -6,11 +6,14 @@ import android.Manifest
 import android.app.Activity
 import android.app.Application
 import android.content.pm.PackageManager
+import android.view.View
+import android.view.ViewGroup
 import android.view.Window
 import android.view.WindowManager
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
@@ -39,18 +42,20 @@ class ScreenProtectionTest {
 
     @Test
     fun theWindowOfTheMainActivityIsSecureAndHidesOverlayWindows() {
-        // The system grants the permission at install time. Robolectric does not.
         shadowOf(application).grantPermissions(Manifest.permission.HIDE_OVERLAY_WINDOWS)
 
-        // `create` does not attach the window, so no screen calls the Rust core.
         val window = Robolectric.buildActivity(MainActivity::class.java).create().get().window
 
         assertSecure(window)
         assertHidesOverlayWindows(window)
+        assertPermitsOnlyAccessibilityTools(window)
+        // The Compose view is the host of the accessibility nodes of each screen.
+        val composeView = window.findViewById<ViewGroup>(android.R.id.content).getChildAt(0)
+        assertTrue(composeView.isAccessibilityDataSensitive)
     }
 
     @Test
-    fun theProtectionSetsBothFlagsOnAWindow() {
+    fun theProtectionSetsEachFlagOnAWindow() {
         shadowOf(application).grantPermissions(Manifest.permission.HIDE_OVERLAY_WINDOWS)
         val window = Robolectric.buildActivity(Activity::class.java).create().get().window
 
@@ -58,6 +63,14 @@ class ScreenProtectionTest {
 
         assertSecure(window)
         assertHidesOverlayWindows(window)
+        assertPermitsOnlyAccessibilityTools(window)
+    }
+
+    @Test
+    fun withoutTheProtectionTheDecorViewIsNotSensitive() {
+        val window = Robolectric.buildActivity(Activity::class.java).create().get().window
+
+        assertFalse(window.decorView.isAccessibilityDataSensitive)
     }
 
     @Test
@@ -73,6 +86,12 @@ class ScreenProtectionTest {
             WindowManager.LayoutParams.FLAG_SECURE,
             window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE,
         )
+    }
+
+    /** The content view has no value of its own: it gets the value of the decor view. */
+    private fun assertPermitsOnlyAccessibilityTools(window: Window) {
+        assertTrue(window.decorView.isAccessibilityDataSensitive)
+        assertTrue(window.findViewById<View>(android.R.id.content).isAccessibilityDataSensitive)
     }
 
     /**

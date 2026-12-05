@@ -11,8 +11,6 @@ repository.workspace = true
 publish.workspace = true
 
 [lib]
-# `lib` serves the Rust tests, `staticlib` the iOS XCFramework, and `cdylib`
-# the Android `.so` files and the binding generator.
 crate-type = ["lib", "staticlib", "cdylib"]
 
 [dependencies]

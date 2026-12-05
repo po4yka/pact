@@ -99,7 +99,6 @@ class SecureStorageBridgeTest {
     fun aCheckedExceptionEndsTheVaultCallWithInternalFailureAndLocksTheSession() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         var promptRetired = false
-        // The platform lambda throws a checked exception that callCore does not map, as JNA can.
         val vault =
             rustVaultSession(
                 dispatcher,

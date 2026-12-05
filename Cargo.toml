@@ -18,16 +18,10 @@ pact-crypto = { path = "crates/pact-crypto" }
 pact-codec = { path = "crates/pact-codec" }
 pact-vault = { path = "crates/pact-vault" }
 pact-protocol = { path = "crates/pact-protocol" }
-# The binding generator and the runtime have one exact version
-# (docs/PLATFORM-STACK.md §2, docs/ARCHITECTURE.md §15.3).
 uniffi = { version = "=0.33.0" }
-# Explicit zeroization of secret buffers (AGENTS.md, invariant 10). The
-# evaluation of docs/CRYPTOGRAPHY.md §14.1 is in §14.5 of that document.
 zeroize = { version = "=1.9.2" }
 
 [workspace.lints.rust]
-# docs/STATIC-ANALYSIS.md §3.2. `unsafe` is limited to the FFI boundary. Each
-# crate except `pact-ffi` also has `#![forbid(unsafe_code)]` in its root.
 unsafe_code = "deny"
 unsafe_op_in_unsafe_fn = "deny"
 unreachable_pub = "deny"
@@ -41,8 +35,6 @@ broken_intra_doc_links = "deny"
 private_intra_doc_links = "deny"
 
 [workspace.lints.clippy]
-# docs/STATIC-ANALYSIS.md §3.3 and §8. `-D warnings` makes the pedantic
-# warnings errors.
 all = { level = "deny", priority = -1 }
 pedantic = { level = "warn", priority = -1 }
 unwrap_used = "deny"
@@ -65,18 +57,11 @@ allow_attributes_without_reason = "deny"
 cognitive_complexity = "deny"
 
 [profile.release]
-# The panic boundary of pact-ffi uses `catch_unwind`, which needs unwinding.
 panic = "unwind"
-# An integer overflow that the code did not check panics. The panic boundary
-# of pact-ffi then rejects the operation. Clippy `arithmetic_side_effects`
-# makes such code rare.
 overflow-checks = true
 codegen-units = 1
 lto = "thin"
 
-# The profiles of the libraries that the applications ship. They keep the
-# symbols and the line tables, so a native crash report has Rust file and line
-# data. The application build strips the packaged copy.
 [profile.android-jni]
 inherits = "release"
 strip = "none"

@@ -21,7 +21,6 @@ import UIKit
         defer { host.close() }
         let field = try await host.textField()
 
-        // The default spell checking is off when autocorrection is off.
         #expect(field.autocorrectionType == .no)
         #expect(field.writingToolsBehavior == .none)
     }
@@ -38,7 +37,6 @@ import UIKit
 
         host.setCapture(.inactive)
         try await host.waitUntil { field.isEnabled }
-        // The field does not get the focus again by itself.
         try await host.expectNoFocus(of: field)
     }
 

@@ -3,7 +3,6 @@
 import CryptoKit
 import Foundation
 
-// This program reads only the public Go test fixture. It has no product keys.
 struct Fixture: Decodable {
     let capsule: Data
     let plaintext: Data
@@ -28,7 +27,6 @@ func exchange(_ input: Fixture) throws -> Data {
     guard aad == input.aad, preimage == input.infoInput else { throw CheckFailure.fields }
     let info = Data(SHA512.hash(data: preimage))
 
-    // Verify the exact framing of this one example before slicing it.
     let prefix = Data([0xa3, 0]) + aad + Data([1, 0x59, 0x04, 0x60])
     let encEnd = prefix.count + 1120
     let ctLength = input.plaintext.count + 16
@@ -49,7 +47,6 @@ func exchange(_ input: Fixture) throws -> Data {
         _ = try wrong.open(ct, authenticating: aad + Data([0]))
         throw CheckFailure.tag
     } catch CryptoKitError.authenticationFailure {
-        // Recipient setup succeeded. Open rejected the authenticated data.
     }
 
     var sender = try HPKE.Sender(recipientKey: key.publicKey, ciphersuite: suite, info: info)

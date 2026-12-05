@@ -19,8 +19,6 @@ object ModuleRules {
     ): List<String> {
         val violations = mutableListOf<String>()
         if (modulePath.startsWith(":feature:")) {
-            // A plugin can add the module itself to one of its configurations. That is not a
-            // dependency on a different module.
             for (dependency in dependencyPaths.filter { it != modulePath }) {
                 if (!dependency.startsWith(":core:")) {
                     violations +=

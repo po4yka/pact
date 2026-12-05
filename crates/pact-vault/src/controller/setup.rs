@@ -9,14 +9,12 @@ use crate::snapshot::create_schema;
 impl Operation<'_> {
     fn resume_setup(&self, db: &Connection, previous_seed: bool) -> Result<()> {
         self.files()?;
-        // Reject an unknown schema before the key prompt opens DEK A.
         Bootstrap::read(db)?;
         let dek = self.required(SecretItem::VaultDekA)?;
         let mut snapshot = self.read(db, &dek)?;
         if snapshot.boot.generation != 1 {
             return Err(INVALID);
         }
-        // An older live database placed as the setup database fails here, as at an open.
         self.check_anchor(&snapshot.boot)?;
         if previous_seed {
             let seed = self.required(SecretItem::RecipientSeedA)?;
@@ -45,8 +43,6 @@ impl Operation<'_> {
         create_schema(&t)?;
         snapshot.write(&t, &dek)?;
         self.commit(t)?;
-        // Before the DEK, so a resumed setup always finds an anchor. This also removes an
-        // anchor of an earlier vault.
         self.write_anchor(&snapshot.boot)?;
         self.protect(SecretItem::VaultDekA, &dek)?;
         self.protect(SecretItem::RecipientSeedA, &seed)?;
@@ -75,10 +71,6 @@ impl Operation<'_> {
         if contains(SecretItem::VaultDekB)? || contains(SecretItem::RecipientSeedB)? {
             return Err(STORAGE);
         }
-        // Setup creates the staged database before it protects a slot, and only after all four
-        // slots report absence. Thus while it exists, each A slot belongs to this unpublished
-        // setup. A slot that fails its presence check is treated as an interrupted write, for
-        // example a wrapping key without its file. A transient failure restarts only this setup.
         let staged = lease.exists(true)?;
         let present = |item| match contains(item) {
             Err(ErrorCategory::StorageFailure) if staged => self.delete(item).map(|()| false),
@@ -94,11 +86,9 @@ impl Operation<'_> {
             db
         } else {
             if previous_seed {
-                // Without a staged database, a seed is the state of a lost vault.
                 if !staged {
                     return Err(STORAGE);
                 }
-                // No DEK opens the staged database, so its seed binding cannot be confirmed.
                 self.delete(SecretItem::RecipientSeedA)?;
             }
             lease.discard_unprotected_setup()?;

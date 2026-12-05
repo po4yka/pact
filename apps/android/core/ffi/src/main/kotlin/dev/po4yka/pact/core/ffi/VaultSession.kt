@@ -99,10 +99,7 @@ private class RustVaultSession(
             result.invokeOnCancellation {
                 try {
                     lockVault()
-                } catch (_: PactCoreException) {
-                    // The handle has been retired and closed. The caller already observes
-                    // cancellation.
-                }
+                } catch (_: PactCoreException) {}
             }
             dispatcher.dispatch(result.context) { if (result.isActive) complete(result, action) }
         }
@@ -136,9 +133,7 @@ private class RustVaultSession(
     private fun failClosed(result: CancellableContinuation<VaultStatus>, failure: Throwable) {
         try {
             lockVault()
-        } catch (_: PactCoreException) {
-            // The handle has been retired and closed.
-        } finally {
+        } catch (_: PactCoreException) {} finally {
             result.resumeWithException(
                 failure as? Error ?: PactCoreException(PactErrorCategory.INTERNAL_FAILURE),
             )

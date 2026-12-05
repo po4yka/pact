@@ -1,7 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
 
-// A feature module: the screens, the `ViewModel` types, and the navigation keys of one
-// feature. It depends on `:core:*` modules only (docs/PLATFORM-STACK.md §3.7).
 plugins {
     id("pact.android.library")
     id("pact.android.compose")

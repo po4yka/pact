@@ -52,9 +52,7 @@ WORKTREES_PREFIX: str = ".claude/worktrees/"
 FILE_TOOLS: frozenset[str] = frozenset({"Edit", "Write", "MultiEdit", "NotebookEdit"})
 PATH_KEYS: tuple[str, ...] = ("file_path", "notebook_path", "path")
 
-# The Codex file-edit tool. Its tool_input is {"command": "<patch text>"}.
 APPLY_PATCH_TOOL: str = "apply_patch"
-# Lines of the apply_patch format that name a file (codex-rs/apply-patch/src/parser.rs).
 PATCH_PATH_MARKERS: tuple[str, ...] = (
     "*** Add File: ",
     "*** Update File: ",
@@ -64,8 +62,6 @@ PATCH_PATH_MARKERS: tuple[str, ...] = (
 
 CODEX_FLAG: str = "--codex"
 
-# The approval sentences are for Claude Code, which asks the user. Codex mode
-# removes them, because Codex denies the call.
 APPROVE_PROTECTED: str = " Approve only if you asked for this change."
 APPROVE_UNREADABLE: str = " Approve only if the call does not change protocol/vectors/ or protocol/profiles/."
 REASON_PROTECTED: str = (
@@ -120,10 +116,7 @@ def repo_relative(raw_path: str, cwd: str | None, root: Path) -> str | None:
     candidate = Path(raw_path).expanduser()
     if not candidate.is_absolute():
         candidate = Path(cwd or root) / candidate
-    # resolve() follows symbolic links, so a link into a protected folder is caught.
     resolved = candidate.resolve(strict=False)
-    # The default macOS file system ignores case. Compare the whole path in
-    # lower case, the project root included.
     folded = resolved.as_posix().casefold()
     base = root.as_posix().casefold().rstrip("/") + "/"
     if not folded.startswith(base):
@@ -229,7 +222,6 @@ def decide(payload: Any, root: Path, *, codex: bool = False, other_roots: tuple[
         prefix = protected_command(command)
         if prefix:
             return REASON_PROTECTED.format(path=prefix)
-        # Codex sends the workdir of the shell call as cwd.
         workdir = protected_relative(cwd, None, roots) if codex and cwd else None
         return REASON_PROTECTED.format(path=workdir) if workdir else None
     if tool_name == APPLY_PATCH_TOOL:

@@ -1,16 +1,5 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MPL-2.0
-#
-# Runs the tests of the iOS application with one sanitizer
-# (docs/STATIC-ANALYSIS.md §5.5): the configuration "Address Sanitizer" or
-# "Thread Sanitizer" of the test plan Pact.xctestplan for the application
-# target, and the same sanitizer for the tests of each Swift package. The Rust
-# static library is not instrumented.
-#
-#   sanitize.sh address|thread
-#
-# PACT_IOS_DESTINATION selects the simulator, as in test.sh. Run
-# tools/packaging/build-xcframework.sh first.
 
 set -euo pipefail
 

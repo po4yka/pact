@@ -48,8 +48,6 @@ pub(crate) fn guard<T>(
             if let Err(second_payload) =
                 panic::catch_unwind(AssertUnwindSafe(move || drop(payload)))
             {
-                // A destructor of this payload can panic too. The payload is
-                // kept and never dropped, so no panic leaves the boundary.
                 let _kept = ManuallyDrop::new(second_payload);
             }
             Err(PactError::InternalFailure)
@@ -121,7 +119,6 @@ fn install_once(installation: &Once, install: impl FnOnce()) {
 /// unlocked handle has the same behavior. The core writes nothing else to the
 /// stream, so only other code in the process can hold the lock.
 fn report_panic(info: &PanicHookInfo<'_>) {
-    // A panic hook cannot report a failed write, so the error is ignored.
     let _ignored = write_panic_report(&mut io::stderr().lock(), info);
 }
 

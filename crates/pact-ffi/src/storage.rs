@@ -191,8 +191,6 @@ pub fn probe_secure_storage(
     provider: Box<dyn SecureStorageProvider>,
     policy: AccessPolicy,
 ) -> Result<ProtectionLevel, PactError> {
-    // After a panic, the core does not use `provider` again: the call
-    // returns an internal failure and drops the wrapper.
     guard(AssertUnwindSafe(move || {
         let storage = ForeignSecureStorage::new(provider);
         secure_storage::probe(&storage, policy.into())

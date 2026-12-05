@@ -39,12 +39,9 @@ from pathlib import Path
 REPO: Path = Path(__file__).resolve().parents[2]
 SOURCE_DIR: Path = REPO / ".claude" / "agents"
 TARGET_DIR: Path = REPO / ".codex" / "agents"
-# The tag is split in the source: REUSE reads each line that has the whole tag
-# as a license declaration, and this line is not one.
 SPDX_TAG: str = "SPDX-" "License-Identifier: MPL-2.0"
 SPDX_COMMENT: str = f"<!-- {SPDX_TAG} -->"
 
-# Front matter keys that the Codex role uses, and keys that have no Codex equivalent.
 CODEX_KEYS: frozenset[str] = frozenset({"name", "description", "skills"})
 IGNORED_KEYS: frozenset[str] = frozenset({"tools", "maxTurns", "color"})
 
@@ -61,8 +58,6 @@ class FrontMatterError(ValueError):
 
 def split_front_matter(text: str, source: str) -> tuple[dict[str, object], str]:
     """Return the front matter fields and the body of an agent Markdown file."""
-    # split("\n"), not splitlines(): splitlines() also splits on other characters
-    # (form feed, U+2028), and the join below would change them silently.
     lines = [line.removesuffix("\r") for line in text.split("\n")]
     if not lines or lines[0] != "---":
         raise FrontMatterError(f"{source}: the file does not start with '---'")
@@ -118,10 +113,7 @@ def toml_basic(value: str) -> str:
 
 def toml_multiline(value: str) -> str:
     check_characters(value, "\t\n")
-    # Escape each backslash and each quote: a multi-line basic string accepts
-    # both escapes, and no run of three quotes can then close the string.
     escaped = value.replace("\\", "\\\\").replace('"', '\\"')
-    # TOML removes the newline right after the opening quotes.
     return f'"""\n{escaped}"""'
 
 

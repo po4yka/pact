@@ -1,14 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
-// The module rules of docs/PLATFORM-STACK.md §3.7 (docs/STATIC-ANALYSIS.md §4.6):
-// - a `:feature:*` module depends only on `:core:*` modules;
-// - only `:core:ffi` contains native libraries and the generated UniFFI bindings.
-// `check` depends on the task, so a violation fails the build.
-
 val modulePathOfProject: String = path
 
-// Each configuration counts, also the variant and test configurations such as
-// `debugImplementation` and `testImplementation`.
 val projectDependencies: Provider<List<String>> = provider {
     configurations
         .flatMap { configuration ->

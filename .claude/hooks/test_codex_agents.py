@@ -15,8 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import codex_agents as gen
 
 try:
-    import tomllib  # Python 3.11 and later
-except ModuleNotFoundError:  # Python 3.9 and 3.10 have no TOML parser in the standard library
+    import tomllib
+except ModuleNotFoundError:
     tomllib = None
 
 AUDITORS: tuple[str, ...] = (
@@ -30,7 +30,6 @@ AUDITORS: tuple[str, ...] = (
 
 class DriftTests(unittest.TestCase):
     def test_generated_files_are_current(self) -> None:
-        # Fails when a Markdown agent changed and the TOML was not generated again.
         self.assertEqual(gen.main(["--check"]), 0, "run: python3 .claude/hooks/codex_agents.py")
 
     def test_each_auditor_has_a_codex_role(self) -> None:

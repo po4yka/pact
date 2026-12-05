@@ -105,7 +105,6 @@ pub fn seal(
     Ok((nonce, sealed))
 }
 
-// Private: an explicit nonce is reachable only through `seal` and the tests of this module.
 fn seal_with_nonce(
     dek: &SecretBytes,
     salt: &[u8; 32],

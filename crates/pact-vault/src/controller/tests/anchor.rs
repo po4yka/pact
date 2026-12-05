@@ -33,7 +33,6 @@ fn copy_database_as(from: &Path, to: &Path, target: &str) -> TestResult {
 
 #[test]
 fn an_older_live_database_as_the_setup_database_is_rejected() -> TestResult {
-    // One and two later commits put the newer anchor in the other slot and in the same slot.
     for (later, delete_anchors) in [(1, false), (2, false), (1, true)] {
         let dir = Directory::new()?;
         let saved = Directory::new()?;
@@ -107,7 +106,6 @@ fn an_anchor_with_the_same_version_and_another_digest_is_rejected() -> TestResul
 
 #[test]
 fn an_older_complete_database_is_rejected_without_slot_cleanup() -> TestResult {
-    // One and two later commits put the newer anchor in the other slot and in the same slot.
     for later in 1..=2 {
         let dir = Directory::new()?;
         let saved = Directory::new()?;
@@ -241,7 +239,6 @@ fn an_anchor_failure_after_a_commit_is_an_unknown_outcome() -> TestResult {
     for rotate in [false, true] {
         let dir = Directory::new()?;
         vault(&dir.0, "")?.create()?;
-        // A device that locks after the commit fails each anchor write.
         let failing = hooked(&dir.0, |item| {
             if is_anchor(item) {
                 Err(ErrorCategory::Locked)
@@ -260,7 +257,6 @@ fn an_anchor_failure_after_a_commit_is_an_unknown_outcome() -> TestResult {
             Some(ErrorCategory::OutcomeUnknown),
             "{rotate}"
         );
-        // The commit stays, and the next open anchors it and deletes the retired key.
         assert!(dir.0.join("test-key-a").try_exists()?);
         drop(failing);
         let reopened = vault(&dir.0, "")?.unlock()?;

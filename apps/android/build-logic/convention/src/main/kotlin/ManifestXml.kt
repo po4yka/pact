@@ -9,7 +9,6 @@ import org.w3c.dom.Element
 internal fun parseManifest(manifest: File): Element {
     val factory = DocumentBuilderFactory.newInstance()
     factory.isNamespaceAware = true
-    // A manifest has no document type. These settings stop external entities.
     factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true)
     factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true)
     factory.isExpandEntityReferences = false

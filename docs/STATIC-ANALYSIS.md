@@ -27,7 +27,7 @@ The versions were checked against primary sources on the date of this document. 
 
 1. **CI is the gate.** A blocking CI job MUST pass before a change goes into `main`. Local hooks are a convenience ([§7.1](#71-local-hooks)). They do not replace CI.
 2. **Warnings are errors.** Each compiler and each blocking linter runs with warnings as errors. A warning that nobody fixes becomes noise and hides the next warning.
-3. **Suppressions are local and have a reason.** A suppression applies to one item, not to a file or a module, when the tool permits it. It states the reason in the source. The exceptions that are wider than one item are for the generated bindings and for one library, and this document names them: the generated Swift target ([§5.2](#52-swift-compiler)); the explicit API warning level of `:core:ffi` and the file-level suppression in the generated Kotlin file ([§4.2](#42-kotlin-compiler)); and the two path-scoped exceptions in `lint.xml` for JNA and the generated Kotlin file ([§4.3](#43-android-lint)). A hand-written `unsafe` block in `pact-ffi` gets an item-level exception ([§3.2](#32-compiler-and-rustdoc-lints)). Rust uses `#[expect(lint, reason = "…")]` or `#[allow(lint, reason = "…")]`. The project has no baseline files: Android Lint has no `lint-baseline.xml`, and detekt and SwiftLint have no baseline.
+3. **Suppressions are local and have a reason.** A suppression applies to one item, not to a file or a module, when the tool permits it. It states the reason in the source. The exceptions that are wider than one item are for the generated bindings and for one library, and this document names them: the generated Swift target ([§5.2](#52-swift-compiler)); the explicit API warning level of `:core:ffi` and the file-level suppression in the generated Kotlin file ([§4.2](#42-kotlin-compiler)); and the two path-scoped exceptions in `lint.xml` for JNA and the generated Kotlin file ([§4.3](#43-android-lint)). A hand-written `unsafe` block in `pact-ffi` gets an item-level exception ([§3.2](#32-compiler-and-rustdoc-lints)). Rust uses `#[expect(lint, reason = "…")]` or `#[allow(lint, reason = "…")]`. The project has no baseline files: Android Lint has no `lint-baseline.xml`, and detekt and SwiftLint have no baseline. The comment budget of [§6.7](#67-comments) is the only baseline file. It is a ratchet: its counts only go down.
 4. **Generated code is not formatted or style-linted.** The UniFFI bindings in Kotlin and Swift are excluded from ktfmt, `swift format`, detekt, and SwiftLint. The compilers still check them. [§4.2](#42-kotlin-compiler) and [§5.2](#52-swift-compiler) state the compiler exceptions.
 5. **Tools are pinned.** Each tool has an exact version. A Cargo tool is installed with `cargo install --locked --version`. A Gradle plugin is in the version catalog. A Swift package plugin has an `exact:` requirement. A GitHub Action is pinned by its full commit SHA, with the version in a comment.
 6. **Stable releases only.** The rule of [PLATFORM-STACK.md §1](PLATFORM-STACK.md#1-rules-for-dependencies), rule 1, applies to each tool that builds or checks the release artifact. Two tools are pre-release versions. They never build a release artifact and are not on its build classpath:
@@ -363,6 +363,21 @@ An open CodeQL alert of high or critical severity blocks a release.
 
 Dependabot opens pull requests for Cargo, Gradle, Swift packages, and GitHub Actions. A Dependabot pull request is a proposal. A merge is a dependency change: it needs the approval of the user, and a cryptographic dependency needs the evaluation of [CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria). Dependabot is part of GitHub, so it adds no third-party service. Dependabot proposes a release only 7 days after its publication (`cooldown`). `.github/dependabot.yml` has the ecosystem of each build file that exists: `github-actions`, `cargo` at the root, `gradle` in `apps/android`, and `swift` in `apps/ios/Tools`, which has the only remote Swift package. A Gradle update also needs new dependency verification entries, and a Cargo update needs a `cargo vet` audit, so a Dependabot pull request fails CI until a contributor adds them.
 
+### 6.7. Comments
+
+The code has no comments. A name, a type, a test, or a document says what a comment would say. A decision goes into an architecture decision record in `docs/adr/` and into the register of [ARCHITECTURE.md §20](ARCHITECTURE.md#20-architecture-decision-register). A defect or a workaround goes into an issue. `tools/check_comments.py` enforces the rule in each source and configuration file that git tracks: Rust, Swift, Kotlin, Gradle scripts, Go, C headers, Python, shell, TOML, YAML, XML, ProGuard rules, and properties files. The generated bindings and the files that tools write are not checked.
+
+These comments are permitted, because a tool or a rule needs them:
+
+- Documentation comments (`///`, `//!`, `/** */`) and Python docstrings. `missing_docs` requires them in three crates ([§3.2](#32-compiler-and-rustdoc-lints)).
+- The SPDX license line, and the change notice of an Apache-2.0 file ([§6.1](#61-licenses)).
+- A `SAFETY:` comment before an `unsafe` block ([§3.3](#33-clippy)).
+- A tool directive, for example `swiftlint:`, `swift-tools-version`, `check-size:`, `noqa`, or `zizmor:`.
+- The reason of a suppression ([§1](#1-rules-for-checks), rule 3): a comment on the line of the suppression or directly above it, and each comment in `_typos.toml`.
+- The version comment of a GitHub Action that is pinned by its commit SHA ([§1](#1-rules-for-checks), rule 5).
+
+The comments that existed before the rule are in `tools/comment_budget.json`, as a count of comment lines for each file. The check fails when a file has more comment lines than its budget; a file that is not in the budget has a budget of 0. The check also fails when a file has fewer comment lines than its budget, so the budget only goes down: `python3 tools/check_comments.py --update` writes the lower counts and refuses to raise one. `python3 tools/check_comments.py --list` prints each counted comment. The project skill `/delete-comment` removes the remaining comments in steps.
+
 ## 7. Local hooks and CI gates
 
 ### 7.1. Local hooks
@@ -371,7 +386,7 @@ The user selected lefthook 2.2.4. `lefthook.yml` at the root sets `min_version: 
 
 | Hook | Commands | Files |
 | --- | --- | --- |
-| `pre-commit` | `typos` and `tools/check_size.py` on the staged files; `cargo fmt --all --check`, the ktfmt check, and `apps/ios/format.sh --check` when a staged file is in their language | The staged files; each formatter checks the whole project of its language |
+| `pre-commit` | `typos` and `tools/check_size.py` on the staged files; `tools/check_comments.py`; `cargo fmt --all --check`, the ktfmt check, and `apps/ios/format.sh --check` when a staged file is in their language | The staged files; each formatter checks the whole project of its language |
 | `pre-push` | The two `cargo clippy` runs of `rust-lint` when a pushed file is a Rust source, a TOML file, or `Cargo.lock`; `reuse lint`; the offline link check | The workspace |
 
 The hooks run only fast checks. Android Lint, the iOS build, Miri, and CodeQL run only in CI.
@@ -394,7 +409,7 @@ The `repo` job also runs the [capsule and quorum reference tests](CAPSULE-FORMAT
 | `android-detekt` | Linux | detekt with type resolution | No |
 | `ios-lint` | macOS, Xcode 27.2 | `swift format lint --strict`; the build with warnings as errors; `swiftlint lint --strict`; `swiftlint analyze`; the Enhanced Security check ([§5.6](#56-enhanced-security)) | Yes, after the check of [§5.4](#54-swiftlint) |
 | `ios-test` | macOS, Xcode 27.2 | `apps/ios/test.sh`; `apps/ios/sanitize.sh address`; `apps/ios/sanitize.sh thread` ([§5.5](#55-sanitizers)) | Yes |
-| `repo` | Linux | `reuse lint`; `typos`; the offline link check; `actionlint`; `zizmor`; `tools/check_size.py`; the unit tests of `tools/` ([§8.2](#82-file-length-check), [§5.6](#56-enhanced-security)); the unit tests of the agent hooks ([AGENTS.md](../AGENTS.md#agent-hooks-and-subagents)) | Yes |
+| `repo` | Linux | `reuse lint`; `typos`; the offline link check; `actionlint`; `zizmor`; `tools/check_size.py`; `tools/check_comments.py` ([§6.7](#67-comments)); the unit tests of `tools/` ([§8.2](#82-file-length-check), [§5.6](#56-enhanced-security)); the unit tests of the agent hooks ([AGENTS.md](../AGENTS.md#agent-hooks-and-subagents)) | Yes |
 | `codeql` | Linux | Rust, Kotlin, and GitHub Actions | Alerts are triaged; high and critical alerts block a release |
 | `fuzz`, `links-external` | Linux, schedule | Long fuzzing; external links | No |
 

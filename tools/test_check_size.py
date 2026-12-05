@@ -42,8 +42,6 @@ class CountTest(unittest.TestCase):
         self.assertEqual(cs.count_code_lines("/* a */ // b\n/* c\n*/ // d\n"), 0)
 
     def test_second_block_comment_on_a_line_is_not_followed(self) -> None:
-        # The second `/*` does not start the line, so it opens no comment and
-        # the lines after it count.
         text = "/* a */ /* b\nlet x = 1;\n/* c\n*/ /* d\nlet y = 2;\n"
         self.assertEqual(cs.count_code_lines(text), 4)
 
@@ -62,8 +60,6 @@ class CountTest(unittest.TestCase):
         )
 
     def test_block_comment_after_code_is_not_followed(self) -> None:
-        # Only a `/*` at the start of a line opens a comment, so a `/*` in a
-        # string literal cannot hide the lines after it.
         text = 'let s = "/*";\nlet t = 1;\nlet u = "*/";\n'
         self.assertEqual(cs.count_code_lines(text), 3)
 

@@ -25,9 +25,6 @@ public struct FactList: View {
     /// The section with one status view for each fact.
     public var body: some View {
         Section {
-            // The facts are an immutable list whose order is its meaning, so
-            // the position identifies a row. A status view has no state that
-            // a change of identity could lose.
             ForEach(facts.indices, id: \.self) { index in
                 StatusView(facts[index])
             }

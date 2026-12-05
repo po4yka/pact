@@ -1,24 +1,5 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MPL-2.0
-#
-# Runs each test of the iOS application on a simulator: the tests of the
-# application target, and the tests of each Swift package that has tests.
-#
-#   test.sh
-#
-# PACT_IOS_DESTINATION selects the simulator. The default is an iPhone
-# simulator of the iOS 27 SDK.
-#
-# The application target runs the configuration "Default" of Pact.xctestplan;
-# sanitize.sh runs the sanitizer configurations.
-#
-# Run tools/packaging/build-xcframework.sh first: the package PactCoreFFI
-# needs the XCFramework of the Rust core.
-#
-# Each run writes a result bundle to build/TestResults. `-quiet` does not
-# write the text of a test failure, for example the issue of an accessibility
-# audit. Thus, when a run fails, the script writes the failure texts of its
-# result bundle.
 
 set -euo pipefail
 
@@ -30,8 +11,6 @@ results="$ios/build/TestResults"
 rm -rf "$results"
 mkdir -p "$results"
 
-# Writes the name and the failure text of each failed test in the result
-# bundle $1.
 print_failures() {
     echo "== Test failures in $1"
     xcrun xcresulttool get test-results summary --path "$1" --compact |
@@ -48,8 +27,6 @@ if not failures:
 ' || echo "The result bundle has no readable summary."
 }
 
-# Runs `xcodebuild test` with the arguments $2... and the result bundle $1.
-# Writes the failure texts if the run fails.
 run_tests() {
     local bundle="$1"
     shift

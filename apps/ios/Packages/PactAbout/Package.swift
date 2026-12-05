@@ -3,10 +3,6 @@
 
 import PackageDescription
 
-// The feature that shows the version of the Rust core and its cryptographic
-// profiles: the views and the models (docs/PLATFORM-STACK.md §4.2). The
-// default actor isolation is `MainActor` (docs/PLATFORM-STACK.md §4.3). The compiler settings are those of
-// docs/STATIC-ANALYSIS.md §5.2.
 let settings: [SwiftSetting] = [
     .defaultIsolation(MainActor.self),
     .treatAllWarnings(as: .error),
@@ -26,8 +22,6 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../PactCoreFFI"),
-        // The snapshot tests only (docs/PLATFORM-STACK.md §4.9). No product of
-        // the application links it.
         .package(url: "https://github.com/pointfreeco/swift-snapshot-testing", exact: "1.19.7"),
     ],
     targets: [

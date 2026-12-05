@@ -49,7 +49,6 @@ internal interface WrappingKeys {
  *   the adapter rejects it before use.
  */
 internal class AndroidKeyStoreWrappingKeys : WrappingKeys {
-    // containsAlias can hide a provider error as a missing entry.
     override fun contains(alias: String): Boolean = keystore { it.getKey(alias, null) != null }
 
     override fun create(alias: String, policy: AccessPolicy): SecretKey =
@@ -130,7 +129,6 @@ internal data class WrappingKeyProtection(
 ) {
     /** Checks that the key has exactly the restrictions of [policy]. */
     fun require(policy: AccessPolicy): ProtectionLevel {
-        // KeyInfo documents -1 for each use. Keystore2 reports 0 when AUTH_TIMEOUT is absent.
         val hardwareAuthPerUse =
             authenticationRequired && hardwareEnforced && validitySeconds in -1..0
         val matches =

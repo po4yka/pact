@@ -32,8 +32,6 @@ private struct SensitiveTextEntryModifier: ViewModifier {
     @FocusState private var isFocused: Bool
 
     func body(content: Content) -> some View {
-        // The same conditions as the privacy cover. Before the observer
-        // reports, the capture state is unknown: the field is disabled.
         let isBlocked = PrivacyCover.reason(scenePhase: scenePhase, capture: capture) != nil
         content
             .autocorrectionDisabled()

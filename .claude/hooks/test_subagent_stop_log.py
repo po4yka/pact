@@ -50,7 +50,6 @@ class LogLineTests(unittest.TestCase):
         self.assertEqual(hook.log_lines({"agent_id": "x"}, NOW), [])
 
     def codex_payload(self, message: str | None) -> dict:
-        # The Codex 0.172.0 SubagentStop input: agent_type is the role name.
         return {
             "hook_event_name": "SubagentStop",
             "agent_id": "019a-thread",
@@ -117,7 +116,6 @@ class TranscriptTests(unittest.TestCase):
         self.assertEqual(len(hook.log_lines(payload, NOW)), 2)
 
     def test_old_verdict_before_continuation_does_not_count(self) -> None:
-        # Review finding: a continued run that stops early must still warn.
         records = [
             assistant({"type": "text", "text": "No findings.\nVerdict: pass"}),
             {"type": "user", "message": {"role": "user", "content": "Continue with the next crate."}},

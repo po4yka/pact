@@ -198,7 +198,6 @@ fn the_probe_rejects_a_wrong_value() {
 fn the_probe_rejects_a_delete_that_did_not_delete() {
     let mut storage = FakeStorage::new(ProtectionLevel::Keychain);
     storage.delete_is_ignored = true;
-    // The leftover delete is ignored too, so no item may exist at the start.
     assert_eq!(probe(&storage, POLICY), Err(ErrorCategory::StorageFailure));
 }
 
@@ -271,8 +270,6 @@ fn an_unsupported_policy_is_rejected_before_the_provider() {
         Err(ErrorCategory::UnsupportedCapability)
     );
     assert!(!storage.contains(SecretItem::VaultDekA));
-    // A stored item with that policy would open in the fake; the core does not
-    // ask the provider.
     storage
         .protect(SecretItem::VaultDekA, policy, &secret)
         .unwrap();
@@ -323,7 +320,6 @@ fn the_checked_storage_rejects_a_secret_with_the_wrong_length() {
         Err(ErrorCategory::MalformedInput)
     );
     assert!(!fake.contains(item));
-    // The wrapper rejects a short secret that the provider returns.
     PlatformSecureStorage::protect(fake.as_ref(), item, POLICY, &short).unwrap();
     assert_eq!(
         storage.open(item, POLICY).err(),

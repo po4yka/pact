@@ -22,7 +22,9 @@ import androidx.compose.ui.unit.dp
  *
  * The name is the name that the user gave during pairing. A name inside a request does not replace
  * it (docs/DESIGN.md §4). The header shows the name and the device name exactly as the caller gives
- * them. The name has the heading semantics.
+ * them. The name has the heading semantics. The list item merges the name and the device name into
+ * its node. That node and the two text nodes are sensitive data: only an accessibility tool gets
+ * them (docs/ARCHITECTURE.md §14.9).
  */
 @Composable
 public fun ContactHeader(
@@ -32,14 +34,13 @@ public fun ContactHeader(
     modifier: Modifier = Modifier,
 ) {
     ListItem(
-        modifier = modifier,
+        modifier = modifier.sensitiveData(),
         leadingContent = {
-            // The name follows the icon, so the icon has no description of its own.
             Icon(painter = painterResource(R.drawable.symbol_person), contentDescription = null)
         },
         supportingContent = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(text = deviceName)
+                Text(text = deviceName, modifier = Modifier.sensitiveData())
                 StatusView(status, Modifier.fillMaxWidth())
             }
         },
@@ -47,7 +48,7 @@ public fun ContactHeader(
         Text(
             text = localName,
             style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.semantics { heading() },
+            modifier = Modifier.semantics { heading() }.sensitiveData(),
         )
     }
 }
