@@ -36,6 +36,6 @@ if __name__ == "__main__":
         config = Path(tmp) / "deny.toml"
         config.write_text(stage_policy())
         sys.exit(subprocess.call(
-            ["cargo", "deny", "--locked", "check", "--config", str(config), *sys.argv[1:]],
+            ["cargo", "deny", "--locked", "--config", str(config), "check"],
             cwd=STAGE,
         ))
