@@ -19,6 +19,7 @@
 #![forbid(unsafe_code)]
 #![deny(missing_docs)]
 
+pub mod confirmation;
 mod money;
 mod payment;
 mod request;

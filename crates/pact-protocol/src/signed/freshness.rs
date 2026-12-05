@@ -1,0 +1,163 @@
+// SPDX-License-Identifier: MPL-2.0
+
+use core::time::Duration;
+
+use pact_types::{ErrorCategory, MonotonicTime, UtcTime};
+
+use crate::{ApprovalRequest, FreshnessProfile};
+
+/// A local reading, never taken from the peer or the capsule.
+#[derive(Clone, Copy, Debug)]
+pub struct LocalTime {
+    /// Wall clock used to check the signed interval.
+    pub utc: UtcTime,
+    /// Time since boot including sleep.
+    pub elapsed: MonotonicTime,
+    /// Local boot identity, absent if the platform cannot confirm it.
+    pub boot: Option<[u8; 32]>,
+}
+
+#[derive(Debug)]
+pub(super) struct Deadline {
+    expires: UtcTime,
+    interactive: bool,
+    remaining: Duration,
+    last: Option<LocalTime>,
+}
+
+impl Deadline {
+    pub(super) fn start(request: &ApprovalRequest, now: LocalTime) -> Result<Self, ErrorCategory> {
+        let interactive = request.freshness == FreshnessProfile::Interactive;
+        let limit = if interactive {
+            Duration::from_mins(5)
+        } else {
+            Duration::from_hours(24)
+        };
+        let duration = request
+            .expires_at
+            .since_unix_epoch()
+            .checked_sub(request.issued_at.since_unix_epoch())
+            .ok_or(ErrorCategory::InvalidEvidence)?;
+        if duration.is_zero() || duration > limit {
+            return Err(ErrorCategory::InvalidEvidence);
+        }
+        if now.utc < request.issued_at
+            || now.utc >= request.expires_at
+            || (interactive && now.boot.is_none())
+        {
+            return Err(ErrorCategory::StaleState);
+        }
+        let remaining = request
+            .expires_at
+            .since_unix_epoch()
+            .checked_sub(now.utc.since_unix_epoch())
+            .ok_or(ErrorCategory::StaleState)?;
+        Ok(Self {
+            expires: request.expires_at,
+            interactive,
+            remaining,
+            last: Some(now),
+        })
+    }
+
+    pub(super) fn check(&mut self, now: LocalTime) -> Result<(), ErrorCategory> {
+        let stale = ErrorCategory::StaleState;
+        let last = self.last.take().ok_or(stale)?;
+        if now.utc < last.utc || now.utc >= self.expires {
+            return Err(stale);
+        }
+        let same_boot = now.boot.is_some() && now.boot == last.boot;
+        if self.interactive && !same_boot {
+            return Err(stale);
+        }
+        if same_boot {
+            let elapsed = now
+                .elapsed
+                .since_origin()
+                .checked_sub(last.elapsed.since_origin())
+                .ok_or(stale)?;
+            self.remaining = self.remaining.checked_sub(elapsed).ok_or(stale)?;
+            if self.remaining.is_zero() {
+                return Err(stale);
+            }
+        }
+        self.remaining = self.remaining.min(
+            self.expires
+                .since_unix_epoch()
+                .checked_sub(now.utc.since_unix_epoch())
+                .ok_or(stale)?,
+        );
+        self.last = Some(now);
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{Intent, request::tests::request};
+
+    fn now(seconds: u64) -> LocalTime {
+        LocalTime {
+            utc: UtcTime::from_unix_epoch(Duration::from_secs(seconds)),
+            elapsed: MonotonicTime::from_origin(Duration::from_secs(seconds)),
+            boot: Some([1; 32]),
+        }
+    }
+
+    #[test]
+    fn request_window_rejects_future_issue_overlong_lifetimes_and_expiry() {
+        let mut req = request(Intent::ContactCheck);
+        req.issued_at = now(100).utc;
+        req.expires_at = now(401).utc;
+        assert!(Deadline::start(&req, now(100)).is_err());
+        req.expires_at = now(400).utc;
+        assert!(Deadline::start(&req, now(99)).is_err());
+        assert!(Deadline::start(&req, now(400)).is_err());
+        assert!(
+            Deadline::start(
+                &req,
+                LocalTime {
+                    boot: None,
+                    ..now(100)
+                }
+            )
+            .is_err()
+        );
+        let mut deadline = Deadline::start(&req, now(399)).unwrap();
+        assert!(
+            deadline
+                .check(LocalTime {
+                    elapsed: now(400).elapsed,
+                    ..now(399)
+                })
+                .is_err()
+        );
+    }
+
+    #[test]
+    fn deferred_window_survives_reboot_but_never_a_wall_clock_rollback() {
+        let mut req = request(Intent::ContactCheck);
+        req.freshness = FreshnessProfile::Deferred;
+        req.issued_at = now(100).utc;
+        req.expires_at = now(86_501).utc;
+        assert!(Deadline::start(&req, now(100)).is_err());
+        req.expires_at = now(86_500).utc;
+        let mut deadline = Deadline::start(&req, now(100)).unwrap();
+        let restarted = LocalTime {
+            boot: Some([2; 32]),
+            elapsed: now(0).elapsed,
+            ..now(800)
+        };
+        assert_eq!(deadline.check(restarted), Ok(()));
+        assert!(
+            deadline
+                .check(LocalTime {
+                    utc: now(799).utc,
+                    ..restarted
+                })
+                .is_err()
+        );
+        assert!(deadline.check(restarted).is_err());
+    }
+}

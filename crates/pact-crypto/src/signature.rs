@@ -48,6 +48,24 @@ impl P256PublicKey {
     /// The length of the encoded key in bytes.
     pub const LEN: usize = 65;
 
+    /// Checks the Android `SHA256withECDSA` signature over the original
+    /// `dataThatWasConfirmed` bytes. This check alone does not attest the key.
+    ///
+    /// # Errors
+    ///
+    /// Returns `InvalidEvidence` for invalid DER or a signature mismatch.
+    pub fn verify_confirmation(
+        &self,
+        system_cbor: &[u8],
+        signature_der: &[u8],
+    ) -> Result<(), ErrorCategory> {
+        let signature = p256::ecdsa::Signature::from_der(signature_der)
+            .map_err(|_| ErrorCategory::InvalidEvidence)?;
+        self.0
+            .verify(system_cbor, &signature)
+            .map_err(|_| ErrorCategory::InvalidEvidence)
+    }
+
     /// Imports the encoded key.
     ///
     /// # Errors
