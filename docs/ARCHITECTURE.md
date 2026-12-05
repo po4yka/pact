@@ -1277,7 +1277,7 @@ These rules do not cover all paths:
 
 A request term, an amount, or a payment detail is data that the user must read and check ([§16.7](#167-accessibility-and-error-prevention)). Thus its field is a `TextField`, not a `SecureField`. A `SecureField` hides its text, its text cannot be cut or copied, and iOS hides its dots in a screenshot ([SecureField][s-apple-securefield]). Pact has no secret that the user types at this time.
 
-Pact does not put secrets on the clipboard without an explicit action. It does not publish approval details in notifications, Spotlight, or widgets.
+Pact does not put secrets on the clipboard without an explicit action. It does not publish approval details in notifications, Spotlight, or widgets. [§16.3](#163-notifications-widgets-and-shortcuts) has the full rule for the two platforms.
 
 Pact sends no push notifications, because it has no server that can call APNs ([§16.3](#163-notifications-widgets-and-shortcuts)). Background execution on iOS does not give timely delivery. Lifecycle tests verify how a Bluetooth LE transfer behaves when the application is in the background.
 
@@ -1413,7 +1413,7 @@ A Compose `Dialog` or `Popup` has its own window. It keeps the default `SecureFl
 
 Compose UI 1.13.0 decides the sensitivity of an accessibility event and of an accessibility node from the semantics property `isSensitiveData` of the node, not from the view. Without the property, Compose does not hide the events of the node, or the node, from a service that is not an accessibility tool. Compose reads the property from the node itself, not from its parent and not from the nodes that it merges. Thus each semantics node that shows the terms of a request, a fact of a result, the data of a contact, or the data of the vault MUST set `isSensitiveData`: each text node, and the node that merges them. This rule applies to a shared component and to a screen that shows such data with its own nodes. The data of the vault are the key generation, the label, and the selected state of a name. The names of the list are fixed texts. The design system has the modifier `sensitiveData` for this purpose. A node without the property stays readable for a service that is not an accessibility tool: the about screens and the fixed texts of the vault screen do not set it. The instrumented test `AccessibilityRestrictionDeviceTest` uses an automation service that is not an accessibility tool. On an Android 17 emulator it proves three statements: the service gets no root node of the window, the system refuses its accessibility action, and Compose hides a merging node with the property. It also proves that an accessibility tool gets the root node and the text of a sensitive node. No device test proves the statements about an injected touch and about accessibility events: they are from the classes of the Android 17 runtime and of Compose UI 1.13.0.
 
-These are different mechanisms. They do not protect against an external camera or a fully compromised OS. [Secure activities][s-android-screen].
+These are different mechanisms. They protect the window. [§16.3](#163-notifications-widgets-and-shortcuts) has the rule for the system interfaces outside the window. The mechanisms do not protect against an external camera or a fully compromised OS. [Secure activities][s-android-screen].
 
 Accessibility is not disabled fully for a formal "hardening": a user of assistive technologies also must verify the amount and the addressee. The screen protection does not disable accessibility tools. A tool that reads the accessibility node tree, such as TalkBack, works. A service that is not an accessibility tool, for example an automation application or a password manager, is restricted: the system refuses its accessibility actions and its injected touches on the views of Pact, and Compose hides the sensitive nodes from it. A user who uses such a service as an assistive technology loses this access. The restriction has limits. The service declares the property `isAccessibilityTool` itself, so a malicious service can declare it. A service without the property can still do a global action, such as Back or Home. It gets no root node of the window, but it can get an accessibility event of a node that does not set `isSensitiveData`, and it can read that node from the event. Thus the restriction decreases the risk of a service that reads the screen or acts for the user, and does not remove it. A screenshot that an accessibility service takes does not include the secure window, so a service that reads the pixels of the screen does not see Pact. The policy and the tests take into account the risk of specific environment capabilities.
 
@@ -1652,6 +1652,22 @@ Pact sends no push notifications. A request that arrives through a third-party a
 CloudKit subscriptions can send a push without a server of the developer, because the Apple CloudKit server sends it when a record changes. Pact does not use this path in the first version: it gives no path for Android, and it puts trigger records into a third-party store. [CKSubscription][s-apple-cksubscription].
 
 A widget or a system shortcut can open a card or start the preparation of a request. It does not approve a critical action on the lock screen. A deep link does not bypass the review, the freshness policy, or the key authorization.
+
+The terms of a request, a fact of a result, and the data of a contact are data of the protected window ([§13.8](#138-screen-and-background), [§14.9](#149-screen-overlay-and-accessibility)). Pact MUST NOT give this data to a system interface that shows it outside this window, keeps it in an index of the system, or gives it to other software. These interfaces include:
+
+- a notification, a Live Activity, a widget, and the label of a shortcut;
+- a search index of the system: Spotlight on iOS and AppSearch on Android;
+- an `NSUserActivity` on iOS, which the system can use for Handoff, for Spotlight, and for suggestions;
+- the parameters, the result, and the entities of an App Intent on iOS, and the parameters and the result of an AppFunction on Android;
+- the assist content that an Android activity gives to an assistant.
+
+Such an interface can carry only an opaque identifier, for example a contact ID or an `OperationId`, as a navigation key does ([PLATFORM-STACK.md §3.5](PLATFORM-STACK.md#35-navigation)). After the application opens, Rust decides if the identifier is still valid.
+
+An App Intent, an AppFunction, and each other interface that other software can call have the limits of a shortcut. They MUST NOT approve, decline, or release a decision, and their result MUST NOT contain the data of this rule. A decision needs the review screen and the key authorization.
+
+Pact puts the data of this rule on the clipboard only after an explicit action of the user for one item. On Android, the clip has the flag [`EXTRA_IS_SENSITIVE`][s-android-clip-sensitive], so that the system does not show the content in the clipboard preview. On iOS, the item has the pasteboard option `localOnly`, so that the system does not send it to another device of the user. After the copy, the application where the user pastes can read the item, and Pact does not control it. This rule applies to a copy action of Pact. The system edit menu of a text field is not such an action ([§13.8](#138-screen-and-background)).
+
+A change that adds one of these interfaces or a copy action MUST follow this rule.
 
 ### 16.4. History and transferability of proofs
 
@@ -2105,6 +2121,7 @@ The cryptographic standards, drafts, and theoretical sources are listed in [CRYP
 [s-android-backup]: https://developer.android.com/identity/data/autobackup
 [s-android-screen]: https://developer.android.com/security/fraud-prevention/activities
 [s-android-a11y-sensitive]: https://developer.android.com/reference/android/view/View#setAccessibilityDataSensitive(int)
+[s-android-clip-sensitive]: https://developer.android.com/reference/android/content/ClipDescription#EXTRA_IS_SENSITIVE
 [s-android-service]: https://developer.android.com/guide/topics/manifest/service-element
 [s-android-mte]: https://developer.android.com/ndk/guides/arm-mte
 [s-android-apk]: https://source.android.com/docs/security/features/apksigning/v3-2
