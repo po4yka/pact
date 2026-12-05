@@ -1,0 +1,214 @@
+// SPDX-License-Identifier: MPL-2.0
+
+//! The signed object of `Pact-Sign-1` for an approval request
+//! (`docs/CRYPTOGRAPHY.md` §7.1) and its candidate registry
+//! (`protocol/schemas/signed-object.md`).
+//!
+//! [`SignedRequest::to_be_signed`] gives the exact bytes that the two signing
+//! keys sign. [`SignedRequest::verify`] is the only way to read such bytes: it
+//! decodes them with limits, checks that they name the pinned signing bundle,
+//! and verifies both signatures before it returns the request.
+
+use pact_codec::{Reader, Writer};
+use pact_crypto::signature::CompositeVerifyingKey;
+use pact_types::{
+    DeviceId, ErrorCategory, KeyBundleHash, KeyPurpose, MemberReference, RelationshipId,
+    TrustStateHash, TrustStateVersion,
+};
+
+use crate::request::ApprovalRequest;
+
+const LABEL: &str = "Pact/SignedObject/1";
+const PROTOCOL_VERSION: u64 = 1;
+const SIGNATURE_PROFILE: u64 = 1;
+const MESSAGE_APPROVAL_REQUEST: u64 = 1;
+const KEY_USAGE_APPROVAL: u64 = 2;
+const PAYLOAD_MESSAGE: u64 = 0;
+const FIELDS: u64 = 11;
+
+/// The trust head of the sender: the version and the hash of its canonical
+/// trust state in the identity scope (`docs/CRYPTOGRAPHY.md` §7.1).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct TrustHead {
+    /// The version of the trust state.
+    pub version: TrustStateVersion,
+    /// The hash of the trust state.
+    pub state_hash: TrustStateHash,
+}
+
+/// The signing bundle of the sender, as the contact store pinned it.
+///
+/// The caller takes the four values from one verified bundle of the sender
+/// device. This type does not compute the bundle hash.
+#[derive(Clone, Debug)]
+pub struct PinnedSigningBundle {
+    device: DeviceId,
+    hash: KeyBundleHash,
+    purpose: KeyPurpose,
+    key: CompositeVerifyingKey,
+}
+
+impl PinnedSigningBundle {
+    /// Pins the device, the hash, the purpose, and the two public keys of
+    /// one bundle.
+    #[must_use]
+    pub const fn new(
+        device: DeviceId,
+        hash: KeyBundleHash,
+        purpose: KeyPurpose,
+        key: CompositeVerifyingKey,
+    ) -> Self {
+        Self {
+            device,
+            hash,
+            purpose,
+            key,
+        }
+    }
+}
+
+/// The content of the signed object of an approval request.
+///
+/// The three references of the object come from the request: the sender is
+/// `initiator_device_id`, the recipient is `intended_responder`, and the
+/// relationship is `relationship_id`.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct SignedRequest {
+    /// The request that is the message body.
+    pub request: ApprovalRequest,
+    /// The hash of the signing bundle of the sender.
+    pub signing_bundle_hash: KeyBundleHash,
+    /// The trust head of the sender.
+    pub sender_trust_head: TrustHead,
+}
+
+/// A [`SignedRequest`] whose two signatures are valid for a pinned bundle.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct VerifiedRequest(SignedRequest);
+
+impl VerifiedRequest {
+    /// Returns the verified content.
+    #[must_use]
+    pub const fn get(&self) -> &SignedRequest {
+        &self.0
+    }
+}
+
+impl SignedRequest {
+    /// The maximum size of the signed object in bytes
+    /// (`docs/CRYPTOGRAPHY.md` §5.3).
+    pub const MAX_LEN: usize = 65_536;
+
+    /// Encodes the exact `ToBeSigned` bytes.
+    ///
+    /// # Errors
+    ///
+    /// Returns the errors of [`ApprovalRequest::encode`], and
+    /// [`ErrorCategory::MalformedInput`] if the object is larger than
+    /// [`Self::MAX_LEN`].
+    pub fn to_be_signed(&self) -> Result<Vec<u8>, ErrorCategory> {
+        let body = self.request.encode()?;
+        let mut w = Writer::default();
+        w.array(FIELDS)?;
+        w.text(LABEL)?;
+        w.uint(PROTOCOL_VERSION)?;
+        w.uint(SIGNATURE_PROFILE)?;
+        w.uint(MESSAGE_APPROVAL_REQUEST)?;
+        w.uint(KEY_USAGE_APPROVAL)?;
+        w.bytes(self.signing_bundle_hash.as_bytes())?;
+        w.bytes(self.request.initiator_device_id.as_bytes())?;
+        w.bytes(self.request.intended_responder.as_bytes())?;
+        w.bytes(self.request.relationship_id.as_bytes())?;
+        w.array(2)?;
+        w.uint(self.sender_trust_head.version.get())?;
+        w.bytes(self.sender_trust_head.state_hash.as_bytes())?;
+        w.array(3)?;
+        w.uint(PAYLOAD_MESSAGE)?;
+        w.bytes(&body)?;
+        w.null()?;
+        let bytes = w.finish();
+        if bytes.len() > Self::MAX_LEN {
+            return Err(ErrorCategory::MalformedInput);
+        }
+        Ok(bytes)
+    }
+
+    /// Decodes a signed object and verifies its two signatures.
+    ///
+    /// # Errors
+    ///
+    /// - The errors of [`ApprovalRequest::decode`] for the body.
+    /// - [`ErrorCategory::MalformedInput`] if the object violates the schema,
+    ///   or if a signature does not have the exact length of its algorithm.
+    /// - [`ErrorCategory::InvalidEvidence`] if the object names a different
+    ///   bundle or a different sender device, if the bundle is not an
+    ///   approval bundle, or if a signature is not valid.
+    pub fn verify(
+        to_be_signed: &[u8],
+        p256_signature: &[u8],
+        mldsa87_signature: &[u8],
+        bundle: &PinnedSigningBundle,
+    ) -> Result<VerifiedRequest, ErrorCategory> {
+        let object = Self::decode(to_be_signed)?;
+        if bundle.purpose != KeyPurpose::ApprovalSigning
+            || object.signing_bundle_hash != bundle.hash
+            || object.request.initiator_device_id != bundle.device
+        {
+            return Err(ErrorCategory::InvalidEvidence);
+        }
+        bundle
+            .key
+            .verify(to_be_signed, p256_signature, mldsa87_signature)?;
+        Ok(VerifiedRequest(object))
+    }
+
+    /// Decodes the object without a signature check.
+    fn decode(bytes: &[u8]) -> Result<Self, ErrorCategory> {
+        if bytes.len() > Self::MAX_LEN {
+            return Err(ErrorCategory::MalformedInput);
+        }
+        let mut r = Reader::new(bytes);
+        r.array(FIELDS)?;
+        if r.text(LABEL.len())? != LABEL {
+            return Err(ErrorCategory::MalformedInput);
+        }
+        r.require(PROTOCOL_VERSION)?;
+        r.require(SIGNATURE_PROFILE)?;
+        r.require(MESSAGE_APPROVAL_REQUEST)?;
+        r.require(KEY_USAGE_APPROVAL)?;
+        let signing_bundle_hash = KeyBundleHash::from_bytes(r.fixed()?);
+        let sender = DeviceId::from_bytes(r.fixed()?);
+        let recipient = MemberReference::from_bytes(r.fixed()?);
+        let relationship = RelationshipId::from_bytes(r.fixed()?);
+        r.array(2)?;
+        let sender_trust_head = TrustHead {
+            version: TrustStateVersion::new(r.uint()?),
+            state_hash: TrustStateHash::from_bytes(r.fixed()?),
+        };
+        r.array(3)?;
+        r.require(PAYLOAD_MESSAGE)?;
+        let body = r.bytes(ApprovalRequest::MAX_LEN)?;
+        // A request has no evidence, so its binding is null.
+        r.null()?;
+        r.finish()?;
+        let request = ApprovalRequest::decode(body)?;
+        if request.initiator_device_id != sender
+            || request.intended_responder != recipient
+            || request.relationship_id != relationship
+        {
+            return Err(ErrorCategory::MalformedInput);
+        }
+        let object = Self {
+            request,
+            signing_bundle_hash,
+            sender_trust_head,
+        };
+        if object.to_be_signed()? != bytes {
+            return Err(ErrorCategory::MalformedInput);
+        }
+        Ok(object)
+    }
+}
+
+#[cfg(test)]
+mod tests;

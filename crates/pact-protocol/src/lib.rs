@@ -9,10 +9,11 @@
 //! release (`docs/ARCHITECTURE.md` §9.4).
 //!
 //! At this time it has the review model of an incoming request,
-//! [`PreparedApproval`] (`docs/ARCHITECTURE.md` §15.5), and the typed values
-//! of its terms: critical text, amounts with the formatting rules of
-//! `docs/DESIGN.md` §6.1, and payment details. The request parser, the
-//! signatures, and the operation states are not implemented. The protocol is
+//! [`PreparedApproval`] (`docs/ARCHITECTURE.md` §15.5), the typed values of
+//! its terms (critical text, amounts with the formatting rules of
+//! `docs/DESIGN.md` §6.1, and payment details), the candidate request payload
+//! [`ApprovalRequest`], and its signed object [`SignedRequest`]. The capsule,
+//! the contact store, and the operation states are not implemented. The protocol is
 //! not frozen (`docs/ARCHITECTURE.md` §18.1).
 
 #![forbid(unsafe_code)]
@@ -22,6 +23,7 @@ mod money;
 mod payment;
 mod request;
 mod review;
+mod signed;
 mod text;
 
 pub use money::{Amount, Currency, FormattingRules};
@@ -31,4 +33,5 @@ pub use review::{
     AuthorizationPrompts, Decision, FreshnessProfile, KeyDataStatus, PaymentClaim,
     PermittedDecisions, PreparedApproval, Review, ReviewTerms,
 };
+pub use signed::{PinnedSigningBundle, SignedRequest, TrustHead, VerifiedRequest};
 pub use text::CriticalText;
