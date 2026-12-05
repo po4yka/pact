@@ -16,7 +16,6 @@ pact-crypto.workspace = true
 pact-types.workspace = true
 
 [dev-dependencies]
-# Signing in the tests only, with the pins of pact-crypto (docs/CRYPTOGRAPHY.md §14.5).
 ml-dsa = { version = "=0.1.2", default-features = false }
 p256 = { version = "=0.14.0", default-features = false, features = ["ecdsa"] }
 

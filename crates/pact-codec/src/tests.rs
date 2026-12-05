@@ -93,7 +93,6 @@ fn byte_strings_are_bounded_and_minimal() -> Result<(), ErrorCategory> {
             assert!(Reader::new(&bytes).bytes(short).is_err());
         }
     }
-    // A nonminimal length, an indefinite length, and text in place of bytes.
     for input in [&[0x58, 1, 7][..], &[0x5f, 0x41, 7, 0xff], &[0x61, 0x61]] {
         assert!(Reader::new(input).bytes(8).is_err());
     }
@@ -109,7 +108,6 @@ fn null_is_one_byte_and_nothing_else() -> Result<(), ErrorCategory> {
     let mut reader = Reader::new(&bytes);
     reader.null()?;
     reader.finish()?;
-    // Undefined, false, an empty byte string, zero, and null in two bytes.
     for input in [&[0xf7][..], &[0xf4], &[0x40], &[0x00], &[0xf8, 0x16]] {
         assert!(Reader::new(input).null().is_err());
     }

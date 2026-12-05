@@ -188,7 +188,6 @@ impl SignedRequest {
         r.array(3)?;
         r.require(PAYLOAD_MESSAGE)?;
         let body = r.bytes(ApprovalRequest::MAX_LEN)?;
-        // A request has no evidence, so its binding is null.
         r.null()?;
         r.finish()?;
         let request = ApprovalRequest::decode(body)?;

@@ -13,10 +13,10 @@ use super::{PinnedSigningBundle, SignedRequest, TrustHead};
 use crate::request::Intent;
 use crate::request::tests::{CONTACT_CHECK, hex, request};
 
-// The positive vector. A short Python script that writes each CBOR head by
-// hand (not `pact-codec`) made it from the table of
-// `protocol/schemas/signed-object.md`, with the contact check vector of the
-// request tests as the body.
+/// The positive vector. A short Python script that writes each CBOR head by
+/// hand (not `pact-codec`) made it from the table of
+/// `protocol/schemas/signed-object.md`, with the contact check vector of the
+/// request tests as the body.
 const VECTOR: &str = concat!(
     "8b73506163742f5369676e65644f626a6563742f310101010258409999999999",
     "9999999999999999999999999999999999999999999999999999999999999999",
@@ -175,7 +175,6 @@ fn rejects_another_bundle_or_signature() {
     let (classic, post_quantum) = signatures(&bytes);
     let pinned = bundle(SENDER, KeyPurpose::ApprovalSigning, BUNDLE);
     let invalid = Err(ErrorCategory::InvalidEvidence);
-    // The object names a different bundle, or the bundle has another purpose.
     let other = bundle(SENDER, KeyPurpose::ApprovalSigning, [0x98; 64]);
     assert_eq!(
         SignedRequest::verify(&bytes, &classic, &post_quantum, &other),
@@ -186,14 +185,12 @@ fn rejects_another_bundle_or_signature() {
         SignedRequest::verify(&bytes, &classic, &post_quantum, &management),
         invalid
     );
-    // A changed trust head with the old signatures (CRYPTOGRAPHY §15).
     let changed = with(9, head(5));
     assert!(SignedRequest::decode(&changed).is_ok());
     assert_eq!(
         SignedRequest::verify(&changed, &classic, &post_quantum, &pinned),
         invalid
     );
-    // One valid signature is not enough.
     let (other_classic, other_post_quantum) = signatures(&changed);
     assert_eq!(
         SignedRequest::verify(&bytes, &other_classic, &post_quantum, &pinned),
@@ -215,13 +212,11 @@ fn rejects_another_sender_or_a_changed_body() {
     let bytes = object().to_be_signed().unwrap();
     let (classic, post_quantum) = signatures(&bytes);
     let invalid = Err(ErrorCategory::InvalidEvidence);
-    // The bundle belongs to another device than the signed sender.
     let other_device = bundle([0x34; 32], KeyPurpose::ApprovalSigning, BUNDLE);
     assert_eq!(
         SignedRequest::verify(&bytes, &classic, &post_quantum, &other_device),
         invalid
     );
-    // A changed request field with the old signatures (CRYPTOGRAPHY §15).
     let mut changed = object();
     changed.request.challenge = Challenge::from_bytes([0x23; 32]);
     let changed = changed.to_be_signed().unwrap();
@@ -321,8 +316,6 @@ fn rejects_a_wrong_structure_or_size() {
     extra.push(element(|w| w.uint(0)));
     let mut trailing = hex(VECTOR);
     trailing.push(0);
-    // A valid object followed by padding. Only the limit stops the decoder
-    // before it reads the 611 valid bytes.
     let mut oversized = hex(VECTOR);
     oversized.resize(SignedRequest::MAX_LEN + 1, 0);
     let mut truncated = hex(VECTOR);
