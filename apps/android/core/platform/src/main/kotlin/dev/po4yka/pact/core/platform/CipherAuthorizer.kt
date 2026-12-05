@@ -86,7 +86,6 @@ internal class BiometricPromptAuthorizer(
 
     /** Returns the activity of the prompt. The call must not run on the main thread. */
     private fun promptActivity(): Activity {
-        // The prompt needs the main thread; a wait there would never end.
         if (Looper.getMainLooper().isCurrentThread) {
             throw PactCoreException(PactErrorCategory.INTERNAL_FAILURE)
         }
@@ -100,7 +99,6 @@ internal class BiometricPromptAuthorizer(
         signal: CancellationSignal,
         result: CompletableFuture<Cipher>,
     ) {
-        // An exception on the main thread would stop the process.
         try {
             BiometricPrompt.Builder(activity)
                 .setTitle(title)
@@ -161,11 +159,9 @@ internal class BiometricPromptAuthorizer(
         }
 
         override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
-            // The error text is not kept: the category is enough, and a log gets no prompt text.
             result.completeExceptionally(PactCoreException(categoryOf(errorCode)))
         }
 
-        // A rejected attempt is not an error: the prompt stays and the user can try again.
         override fun onAuthenticationFailed() = Unit
     }
 
@@ -177,7 +173,6 @@ internal class BiometricPromptAuthorizer(
                 BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED,
                 BiometricPrompt.BIOMETRIC_ERROR_CANCELED,
                 BiometricPrompt.BIOMETRIC_ERROR_TIMEOUT,
-                // The sensor is busy for a short time; a later call can work.
                 BiometricPrompt.BIOMETRIC_ERROR_HW_UNAVAILABLE -> PactErrorCategory.CANCELLED
                 BiometricPrompt.BIOMETRIC_ERROR_LOCKOUT,
                 BiometricPrompt.BIOMETRIC_ERROR_LOCKOUT_PERMANENT -> PactErrorCategory.LOCKED
@@ -187,7 +182,6 @@ internal class BiometricPromptAuthorizer(
                 BiometricPrompt.BIOMETRIC_ERROR_NOT_ENABLED_FOR_APPS,
                 BiometricPrompt.BIOMETRIC_ERROR_SECURITY_UPDATE_REQUIRED ->
                     PactErrorCategory.UNSUPPORTED_CAPABILITY
-                // A fault of the platform is not reported as a decision of the user.
                 else -> PactErrorCategory.INTERNAL_FAILURE
             }
     }

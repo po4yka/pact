@@ -71,8 +71,6 @@ private struct PrivacyCoverModifier: ViewModifier {
     func body(content: Content) -> some View {
         let reason = PrivacyCover.reason(scenePhase: scenePhase, capture: capture)
         content
-            // The content stays in the hierarchy and keeps its state. The
-            // cover takes the touches, and VoiceOver reads the cover only.
             .accessibilityHidden(reason != nil)
             .overlay {
                 if let reason {
@@ -110,8 +108,6 @@ struct PrivacyCoverView: View {
 extension PrivacyCoverReason {
     var message: LocalizedStringKey {
         switch self {
-        // An unknown state does not mean a capture, so the cover does not
-        // say that the screen is recorded.
         case .sceneNotActive, .captureStateUnknown:
             "Pact"
         case .capture:

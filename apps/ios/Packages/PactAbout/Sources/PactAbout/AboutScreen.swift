@@ -17,9 +17,6 @@ struct AboutScreen: View {
             onRetry: { attempt += 1 }
         )
         .navigationTitle("About Pact")
-        // The task starts when the screen appears and when the user asks again.
-        // SwiftUI cancels it when the screen goes away. A return to a screen
-        // that has its data does not load the data again.
         .task(id: attempt) {
             let model = model ?? AboutModel(core: core)
             self.model = model
@@ -54,8 +51,6 @@ struct AboutContent: View {
                 } header: {
                     Text("Cryptographic profiles")
                 } footer: {
-                    // The note is true only if the core reports each profile
-                    // as a candidate.
                     if info.profiles.allSatisfy({ $0.status == .candidate }) {
                         Text(
                             """

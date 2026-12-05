@@ -15,7 +15,6 @@ fn amount(minor: u64, code: &str) -> String {
 
 #[test]
 fn formats_the_examples_of_the_design() {
-    // docs/DESIGN.md §6.1.
     assert_eq!(amount(50_000, "GEL"), "500.00\u{00A0}GEL");
     assert_eq!(amount(100_000, "GEL"), "1000.00\u{00A0}GEL");
     assert_eq!(amount(2_500_000, "GEL"), "25\u{202F}000.00\u{00A0}GEL");

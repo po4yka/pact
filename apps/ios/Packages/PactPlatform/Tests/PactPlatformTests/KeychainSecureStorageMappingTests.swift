@@ -111,7 +111,6 @@ struct KeychainSecureStorageMappingTests {
                         return
                     }
                     defer { exclusive.unlock() }
-                    // Cancellation must be able to retire an adapter while it owns a slot.
                     adapter.cancelAuthorization()
                 }
                 #expect(throws: PactCoreError.locked) { try adapter.contains(.recipientSeedA) }

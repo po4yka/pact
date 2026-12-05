@@ -28,9 +28,6 @@ public struct ContactHeader: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             VStack(alignment: .leading, spacing: 2) {
-                // A section header sets a secondary foreground style, and the
-                // hierarchical `.primary` style then resolves to it. The fixed
-                // label colors keep the name readable.
                 Text(verbatim: localName)
                     .font(.title2.weight(.semibold))
                     .foregroundStyle(Color.primary)
@@ -41,8 +38,6 @@ public struct ContactHeader: View {
             }
             StatusView(status)
         }
-        // A section header can change the case of its text. A name and a
-        // device name show as the user wrote them.
         .textCase(nil)
         .padding(.bottom, 8)
     }

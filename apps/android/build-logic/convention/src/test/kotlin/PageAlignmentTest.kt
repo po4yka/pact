@@ -195,7 +195,6 @@ class PageAlignmentTest {
                     zipEntry.crc = CRC32().apply { update(entry.content) }.value
                     val unpaddedDataOffset = offset + LOCAL_HEADER_SIZE + nameSize
                     val padding = Math.floorMod(-unpaddedDataOffset, REQUIRED_PAGE_SIZE).toInt()
-                    // An extra field has a header of four bytes. The padding is at least that long.
                     extraSize =
                         if (padding >= EXTRA_HEADER_SIZE) padding
                         else padding + REQUIRED_PAGE_SIZE.toInt()

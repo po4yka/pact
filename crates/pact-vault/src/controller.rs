@@ -167,8 +167,6 @@ impl Vault {
     }
 
     fn run(&self, action: Action<'_>) -> Result<VaultStatus> {
-        // Snapshot the epoch before performing I/O. A background transition while waiting for
-        // a file or generating an ID must also cancel setup and unlock.
         if self.closed.load(Ordering::Acquire) {
             return Err(ErrorCategory::Locked);
         }
@@ -317,7 +315,6 @@ impl Operation<'_> {
             }
             return self.delete(other);
         }
-        // Only a crash between a commit and its anchor leaves the previous version alone.
         let previous = boot.version.checked_sub(1).ok_or(STORAGE)?.to_be_bytes();
         let found = self.open_anchor(other)?.ok_or(STORAGE)?;
         if found.expose_secret().get(..previous.len()) != Some(previous.as_slice()) {
@@ -388,7 +385,6 @@ impl Operation<'_> {
             self.delete(other(current))?;
             let fresh = Self::fresh()?;
             self.protect(other(current), &fresh)?;
-            // Encrypt with the generated key and verify with the key opened from the slot.
             let opened = self.required(other(current))?;
             Some((generation, SystemEntropy::public_bytes()?, fresh, opened))
         } else {
@@ -416,7 +412,6 @@ impl Operation<'_> {
         Snapshot::read(&t, Bootstrap::read(&t)?, verify)?;
         self.commit(t)?;
         drop(db);
-        // The change is durable now, so an error cannot say that it failed.
         self.release(lease, &snapshot.boot, verify, rotate.then_some(current))
             .map_err(|_| ErrorCategory::OutcomeUnknown)
     }
@@ -434,8 +429,6 @@ impl Operation<'_> {
         if !confirmed.boot.matches(expected) {
             return Err(INVALID);
         }
-        // One retry covers a transient platform error. A locked device or a closed session
-        // fails again, and the next open writes the anchor.
         self.write_anchor(&confirmed.boot)
             .or_else(|_| self.write_anchor(&confirmed.boot))?;
         if let Some(item) = retired {

@@ -14,8 +14,6 @@ import (
 	"testing"
 )
 
-// This reference uses a one-byte message and one-byte evidence in a private test
-// domain. No test key, message registry or previous policy is a product input.
 type signer struct {
 	device  byte
 	classic *ecdsa.PrivateKey
@@ -32,7 +30,7 @@ type priorPolicy struct {
 	identityScope   bool
 	subject         byte
 	threshold       int
-	core            []byte // expected canonical transition from the pinned preceding state
+	core            []byte
 	eligibleDevices int
 	keys            map[[64]byte]permittedKey
 }
@@ -61,7 +59,6 @@ func (s signer) bundle(t *testing.T) [64]byte {
 }
 
 func policy(t *testing.T, keys ...signer) priorPolicy {
-	// Test event core: identity, preceding state hash, next version and action.
 	core := join([]byte{0x84, 1}, bstr(bytes.Repeat([]byte{0x71}, 64)), []byte{4, 2})
 	p := priorPolicy{identityScope: true, subject: 1, threshold: 2, core: core, keys: make(map[[64]byte]permittedKey)}
 	devices := map[byte]bool{}
@@ -143,8 +140,6 @@ func envelope(body, evidence []byte, votes ...[]byte) []byte {
 	return attach(join([]byte{0xa2, 0}, bstr(body), []byte{1}, header, bytes.Join(votes, nil)), 2, evidence)
 }
 
-// The reader accepts only the forms used by these fixtures and checks bounds
-// before slicing. A product decoder must support the full registered schemas.
 type cursor []byte
 
 func (c *cursor) take(n int) ([]byte, bool) {
@@ -252,11 +247,9 @@ func readEvidence(c *cursor, present bool, key byte) ([]byte, bool) {
 		return nil, false
 	}
 	b, ok := c.bstr()
-	// The test evidence schema is one canonical unsigned integer below 24.
 	return b, ok && len(*c) == 0 && len(b) == 1 && b[0] < 24
 }
 
-// No carrier, route identity or forwarder is an input to quorum verification.
 func (policy priorPolicy) accept(content []byte) bool {
 	if len(content) > 256*1024 {
 		return false
@@ -337,8 +330,6 @@ func (policy priorPolicy) acceptEvent(raw []byte) bool {
 	return len(seen) >= policy.threshold
 }
 
-// The policy subject is authenticated by the signed event core. Membership is
-// the forwarder's local state. No recipient has to identify the last hop.
 type circle map[byte]bool
 
 func (p priorPolicy) forForwarding(content []byte, circles []circle, self, contact byte) ([]byte, bool) {
@@ -424,7 +415,6 @@ func TestContent(t *testing.T) {
 		cases["duplicate body field"] = join([]byte{0x82, 1, valid[2] + 1, 0}, bstr(body), valid[3:])
 		relationship := p
 		relationship.identityScope = false
-		// The relationship core also identifies the addressed contact.
 		relationship.core = join([]byte{0x85}, p.core[1:], []byte{9})
 		addressedBody := eventBody(relationship.core, ev)
 		addressedHash := endorsementPayload(addressedBody)

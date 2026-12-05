@@ -43,9 +43,7 @@ import dev.po4yka.pact.core.ffi.VaultStatus
 
 @Composable
 fun VaultScreen(model: VaultViewModel, onAbout: () -> Unit, modifier: Modifier = Modifier) {
-    // Keep the collector active while stopped so a locked screen drops its private label.
     val state by model.uiState.collectAsStateWithLifecycle(minActiveState = Lifecycle.State.CREATED)
-    // Vault screen state stays out of the saved Activity and navigation state.
     CompositionLocalProvider(LocalSaveableStateRegistry provides null) {
         Scaffold(modifier = modifier, contentWindowInsets = WindowInsets.safeDrawing) { insets ->
             Column(

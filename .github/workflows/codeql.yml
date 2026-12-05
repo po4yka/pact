@@ -1,11 +1,4 @@
 # SPDX-License-Identifier: MPL-2.0
-# The codeql job of docs/STATIC-ANALYSIS.md §6.5 and §7.2: Rust, Kotlin, and
-# the GitHub Actions workflows. Alerts are triaged; an open high or critical
-# alert blocks a release. Swift is not analyzed yet (§10).
-#
-# Rules (STATIC-ANALYSIS §1, §6.3): each action is pinned by its full commit
-# SHA with the version in a comment; the workflow has no permissions by
-# default. A tool update is a dependency change (AGENTS.md, Conventions).
 
 name: codeql
 
@@ -20,8 +13,6 @@ permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  # A new push cancels the older run of a pull request only; runs on main,
-  # scheduled runs, and manual runs finish.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -31,7 +22,7 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: read
-      security-events: write # Upload of the CodeQL results
+      security-events: write
     strategy:
       fail-fast: false
       matrix:
@@ -40,8 +31,6 @@ jobs:
             build-mode: none
           - language: rust
             build-mode: none
-          # `build-mode: none` does not analyze Kotlin (§6.5), so the job
-          # compiles the Kotlin sources.
           - language: java-kotlin
             build-mode: manual
     steps:
@@ -57,14 +46,11 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      # The Gradle cache stays off: CodeQL must see each compilation, not a
-      # task output from the cache.
       - name: Set up Gradle
         if: matrix.language == 'java-kotlin'
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
           cache-disabled: true
-          # The open-source (MIT) cache provider (STATIC-ANALYSIS §6.3).
           cache-provider: basic
 
       - name: Install the Android platform
@@ -77,9 +63,6 @@ jobs:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
 
-      # The Kotlin sources of each module, without the Rust libraries: the
-      # compile tasks do not need cargo-ndk. Gradle and the Kotlin compiler run
-      # in the traced process, not in a daemon, so CodeQL sees each compilation.
       - name: Compile the Kotlin sources
         if: matrix.language == 'java-kotlin'
         working-directory: apps/android

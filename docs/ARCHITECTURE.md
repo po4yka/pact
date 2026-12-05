@@ -303,6 +303,8 @@ protocol/
 tools/
   packaging/
   compatibility/
+docs/
+  adr/
 ```
 
 iOS receives the Rust library and the generated bindings in a verifiable XCFramework / Swift Package. Android receives the native libraries for the necessary ABIs and the Kotlin bindings in an AAR. Simulator builds and hardware builds are separate. Debug keys and test cryptographic profiles are not included in production.
@@ -1908,6 +1910,21 @@ A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage
 | ADR-018 | SwiftUI with the HIG; Jetpack Compose with Material 3, Navigation 3, and Hilt | Native design on each platform; stable current libraries; minimum OS levels that make most compatibility libraries unnecessary ([PLATFORM-STACK.md](PLATFORM-STACK.md)) |
 | ADR-019 | Bundled ML Kit as the Android QR scanner | Decision of the user over Rust, Java, and C++ decoders; the disclosure of its data collection and the device tests of its byte fidelity are release conditions ([PLATFORM-STACK.md §3.9](PLATFORM-STACK.md#39-camera-and-qr-decoding)) |
 | ADR-020 | Strict lints with warnings as errors on each platform | Clippy denies panics, unchecked arithmetic, and undocumented `unsafe` in all crates; the compilers and the blocking linters treat warnings as errors; detekt 2.0 alpha is advisory by decision of the user ([STATIC-ANALYSIS.md](STATIC-ANALYSIS.md)) |
+| [ADR-021](adr/0021-ffi-panic-boundary-and-native-errors.md) | Panic containment and error handling at the FFI boundary | The FFI boundary uses unwinding, never drops a panic payload, hides native error reasons, and invalidates bad transfers. |
+| [ADR-022](adr/0022-vault-setup-and-database-open.md) | Vault setup order and database open rules | Setup order, anchor timing, slot checks, file creation, WAL entry, and epoch snapshots for the local vault. |
+| [ADR-023](adr/0023-secure-storage-probe-checks.md) | Secure storage probe checks | The probe item is deleted on every path, a rejected level is a broken provider, and the value check is not constant time. |
+| [ADR-024](adr/0024-protocol-test-data-and-parsers.md) | Protocol test data provenance and parser facts | Vector provenance, public test terms, and the range argument of the amount split. |
+| [ADR-025](adr/0025-compatibility-reference-tools.md) | Host-only compatibility reference programs | The Go and Swift reference programs use a private test domain and no product input. |
+| [ADR-026](adr/0026-build-profiles-and-repo-configuration.md) | Build profile and repository configuration choices | Release profiles keep symbols, workspace crates are unpublished, and generated files carry REUSE annotations. |
+| [ADR-027](adr/0027-android-build-manifest-and-pins.md) | Android build rules, manifest facts, and pinned test and preview libraries | Debug manifest, module rules, R8 keep rules, cargo-ndk pin, biometric permission, and owner-approved libraries |
+| [ADR-028](adr/0028-android-presentation-neutral-colors-labels-state.md) | Android presentation: neutral window colors, labels, and private screen state | Window colors equal the neutral scheme, no duplicate icon labels, exhaustive labels, no saved private state |
+| [ADR-029](adr/0029-android-biometric-and-keystore-failures.md) | Android biometric prompt errors and Keystore storage failure handling | Prompt error mapping, main-thread rules, directory sync, and KeyInfo details of the platform adapters |
+| [ADR-030](adr/0030-ios-swiftui-component-behavior.md) | SwiftUI component behavior: loading, labels, identity, and capture state | Why the About screen and shared SwiftUI components load, label, identify rows, and treat unknown capture state as they do |
+| [ADR-031](adr/0031-ios-platform-adapters-and-storage-tests.md) | iOS platform adapters: Keychain concurrency, item lookup, and storage tests | Adapter home and rule, Keychain locks and lookup, and the platform facts behind the storage tests |
+| [ADR-032](adr/0032-ios-test-and-tooling-conventions.md) | iOS test and tooling conventions: snapshots, logger lint, and the tools package | Snapshot device size and tolerance, the logger lint regex, and the product-less tools package |
+| [ADR-033](adr/0033-agent-hook-text-handling.md) | Exact text handling in the agent hook scripts | Split REUSE tag, split on newline only, TOML escapes, last-turn verdict, no TOML parser before 3.11. |
+| [ADR-034](adr/0034-xcframework-and-bindings-packaging.md) | Module naming and symbol checks in the packaging scripts | Unique Clang module name, module map layout, shared iOS minimum, and slot transfer export check. |
+| [ADR-035](adr/0035-ci-check-scripts-details.md) | Details of the repository and CI check scripts | REUSE safe directory, provider export check, entitlement type check, and size check skip list. |
 
 ## 21. Glossary
 

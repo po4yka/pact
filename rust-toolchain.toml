@@ -1,6 +1,4 @@
 # SPDX-License-Identifier: MPL-2.0
-#
-# The pinned Rust toolchain (docs/PLATFORM-STACK.md §2).
 
 [toolchain]
 channel = "1.100.1"

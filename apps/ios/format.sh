@@ -1,14 +1,5 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MPL-2.0
-#
-# Formats the hand-written Swift sources with `swift format` from the Xcode
-# toolchain (docs/PLATFORM-STACK.md §4.10).
-#
-#   format.sh --check   Fail if a source is not formatted (the default).
-#   format.sh --write   Format the sources in place.
-#
-# The generated UniFFI file in Sources/PactCoreBindings is not formatted: the
-# generator owns it.
 
 set -euo pipefail
 

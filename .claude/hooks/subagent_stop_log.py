@@ -86,8 +86,6 @@ def transcript_text(path: str, max_bytes: int = TRANSCRIPT_TAIL_BYTES) -> str:
         if not isinstance(message, dict):
             continue
         if message.get("role") == "user" and texts and _is_prompt(message):
-            # Keep only the last assistant turn. An earlier report (for
-            # example before a SendMessage continuation) must not count.
             break
         if message.get("role") != "assistant":
             continue

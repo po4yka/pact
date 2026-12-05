@@ -253,7 +253,6 @@ class KeystoreSecureStorageTest {
     fun aFileOfADifferentItemDoesNotDecrypt() {
         storage.protect(SecretItem.VAULT_DEK_A, policy, secret)
         storage.protect(SecretItem.STORAGE_PROBE, policy, ByteArray(32))
-        // The probe file under the name of the DEK, with the key of the DEK.
         File(directory, "storage-probe.bin").copyTo(File(directory, "vault-dek.bin"), true)
         val failure = rejection { storage.open(SecretItem.VAULT_DEK_A, policy) }
         assertEquals(PactErrorCategory.STORAGE_FAILURE, failure)

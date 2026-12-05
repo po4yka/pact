@@ -95,7 +95,6 @@ nonisolated struct KeychainSecureStorageTests {
         #expect(throws: PactCoreError.storageFailure) {
             try storage.open(.vaultAnchorA, policy: .userPresence)
         }
-        // Each item takes exactly its own length.
         #expect(throws: PactCoreError.malformedInput) {
             try storage.protect(.vaultAnchorB, policy: .unlockedDevice, secret: Data(count: 32))
         }
@@ -117,7 +116,6 @@ nonisolated struct KeychainSecureStorageTests {
     func anItemWithWeakerAccessibilityIsRejected(marker: String) throws {
         let test = TestStorage()
         defer { test.removeAll() }
-        // This item needs no passcode, even when its marker claims user presence.
         let attributes: [CFString: Any] = [
             kSecClass: kSecClassGenericPassword,
             kSecAttrService: test.service,

@@ -102,8 +102,6 @@ internal constructor(
                 stored = true
                 level
             } finally {
-                // A failed write can already have published the file. Keep its key
-                // if we cannot confirm durable removal of the new ciphertext.
                 if (!stored) {
                     if (files.exists(item)) files.delete(item)
                     keys.delete(alias)
@@ -117,9 +115,7 @@ internal constructor(
     private fun openLocked(item: SecretItem, policy: AccessPolicy): ByteArray? {
         requireSupported(policy)
         val wrapped = files.read(item)?.let { WrappedSecret.decode(it, item) } ?: return null
-        // The policy check comes before the prompt, so a mismatch shows no prompt.
         if (wrapped.policy != policy) throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
-        // A key without user authentication survives the removal of the lock screen.
         if (policy == AccessPolicy.UNLOCKED_DEVICE && !deviceIsSecure()) {
             throw PactCoreException(PactErrorCategory.UNSUPPORTED_CAPABILITY)
         }
@@ -181,7 +177,6 @@ internal constructor(
             } catch (_: KeyPermanentlyInvalidatedException) {
                 throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
             } catch (_: UserNotAuthenticatedException) {
-                // The key needs an unlocked device (`setUnlockedDeviceRequired`).
                 throw PactCoreException(PactErrorCategory.LOCKED)
             } catch (_: AEADBadTagException) {
                 throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
@@ -199,7 +194,6 @@ internal constructor(
 
 /** Android can wrap a locked-device error in a checked or unchecked provider exception. */
 internal fun providerFailure(exception: Exception): PactCoreException {
-    // Bound the walk even if a provider supplies a cyclic cause chain.
     val locked =
         generateSequence<Throwable>(exception) { it.cause }
             .take(MAX_PROVIDER_CAUSES)

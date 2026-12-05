@@ -39,10 +39,8 @@ class ScreenProtectionTest {
 
     @Test
     fun theWindowOfTheMainActivityIsSecureAndHidesOverlayWindows() {
-        // The system grants the permission at install time. Robolectric does not.
         shadowOf(application).grantPermissions(Manifest.permission.HIDE_OVERLAY_WINDOWS)
 
-        // `create` does not attach the window, so no screen calls the Rust core.
         val window = Robolectric.buildActivity(MainActivity::class.java).create().get().window
 
         assertSecure(window)

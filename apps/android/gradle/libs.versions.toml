@@ -1,60 +1,44 @@
 # SPDX-License-Identifier: MPL-2.0
-#
-# The versions are the selections of docs/PLATFORM-STACK.md §3. A change of a
-# version is a dependency change (AGENTS.md, Conventions). An entry exists
-# only if a module or the build logic uses it.
 
 [versions]
-# Platform levels (docs/PLATFORM-STACK.md §3.1, §3.2)
 android-compileSdk = "37"
-# Compose UI 1.13.0 needs the APIs of platform 37.1.
 android-compileSdkMinor = "1"
 android-minSdk = "37"
 android-targetSdk = "37"
 android-ndk = "30.0.16248370"
 jvm-target = "21"
 
-# Build (§3.2, §3.3)
 agp = "9.5.3"
 kotlin = "2.4.21"
 ksp = "2.3.14"
 
-# Language and concurrency (§3.3)
 kotlinx-coroutines = "1.11.0"
 kotlinx-serialization = "1.13.0"
 kotlinx-collections-immutable = "0.5.2"
 jna = "5.19.1"
 
-# UI (§3.4)
 compose-bom = "2026.11.01"
 androidx-activity = "1.13.0"
 androidx-lifecycle = "2.11.1"
 
-# Navigation (§3.5)
 androidx-navigation3 = "1.2.2"
 
-# Dependency injection (§3.6)
 hilt = "2.60.1"
 androidx-hilt = "1.4.0"
 
-# Tests (§3.10)
 junit = "4.13.2"
 androidx-test-core = "1.7.0"
 androidx-test-ext-junit = "1.3.0"
-# The runner of the instrumented tests of :core:platform, approved by the owner on 2026-12-01.
 androidx-test-runner = "1.7.0"
 robolectric = "4.18.1"
 roborazzi = "1.80.0"
 turbine = "1.2.1"
 
-# Static analysis (docs/STATIC-ANALYSIS.md §4.1)
 ktfmt = "0.65.1"
 ktfmt-gradle = "0.29.0"
 compose-lint-checks = "1.6.1"
-# Advisory only, with `-Ppact.detekt=true` (docs/STATIC-ANALYSIS.md §1 rule 6, §4.5).
 detekt = "2.0.0-alpha.7"
 
-# Shared toolchain (§2). The Gradle task rejects a different cargo-ndk.
 cargo-ndk = "4.1.2"
 
 [libraries]
@@ -66,7 +50,6 @@ jna = { module = "net.java.dev.jna:jna", version.ref = "jna" }
 
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose-bom" }
 compose-ui = { module = "androidx.compose.ui:ui" }
-# The @Preview annotation and the preview renderer, approved by the owner on 2026-12-02.
 compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
 compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
 compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
@@ -96,7 +79,6 @@ turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
 ktfmt = { module = "org.jetbrains.kotlinx:ktfmt", version.ref = "ktfmt" }
 compose-lint-checks = { module = "com.slack.lint.compose:compose-lint-checks", version.ref = "compose-lint-checks" }
 
-# Gradle plugins as dependencies of build-logic
 android-gradle-plugin = { module = "com.android.tools.build:gradle", version.ref = "agp" }
 kotlin-compose-gradle-plugin = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "kotlin" }
 kotlin-serialization-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-serialization", version.ref = "kotlin" }

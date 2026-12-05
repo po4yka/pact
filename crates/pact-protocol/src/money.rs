@@ -116,8 +116,6 @@ impl Amount {
         while digits.len() <= unit {
             digits.insert(0, '0');
         }
-        // The digits are ASCII and outnumber the minor unit, so the split is
-        // in range.
         let split = digits.len().saturating_sub(unit);
         let (integer, fraction) = digits.split_at_checked(split).unwrap_or((&digits, ""));
         let group = integer.len() >= 5;

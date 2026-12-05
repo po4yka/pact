@@ -1,7 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
 
-// The fake core exists only in a debug build. A release build has no code of
-// this file and no way to select it (AGENTS.md, invariant 10).
 #if DEBUG
     import PactCoreFFI
 

@@ -77,7 +77,6 @@ nonisolated final class AboutFlowUITests: XCTestCase {
         }
         try voiceOver.enable()
 
-        // The element that has the focus first is read before the first move.
         var utterances = [(try? voiceOver.currentSpeech())?.utterance].compactMap { $0 }
         while utterances.count < Self.voiceOverStepLimit,
             !(utterances.last ?? "").contains("Pact-Vault-1")
@@ -141,7 +140,6 @@ nonisolated final class AboutFlowUITests: XCTestCase {
     @MainActor
     private func launchWithFakeCore() -> XCUIApplication {
         continueAfterFailure = false
-        // An interrupted earlier run can leave VoiceOver on in the simulator.
         Self.turnOffVoiceOver()
         let app = XCUIApplication()
         app.launchArguments = [Self.fakeCoreArgument]

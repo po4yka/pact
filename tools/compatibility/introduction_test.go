@@ -10,7 +10,6 @@ import (
 	"testing"
 )
 
-// Each peer keeps its own secrets. A pin contains only public material.
 type pin struct {
 	id, generation     byte
 	management, bundle [64]byte
@@ -32,7 +31,6 @@ func newPeer(t *testing.T, id byte) peer {
 	}
 	s := newSigner(t, id)
 	p := pin{id: id, generation: 1, management: s.bundle(t), verification: policy(t, s), encryption: key.PublicKey()}
-	// Test bundle only. The same pin binds the signing pair and the X-Wing key.
 	p.bundle = sha512.Sum512(join([]byte{0x84, id, p.generation}, bstr(p.management[:]), bstr(p.encryption.Bytes())))
 	return peer{p, s, key}
 }
@@ -58,7 +56,6 @@ func (p pin) seal(t *testing.T, route, content []byte) []byte {
 	return join([]byte{0xa3, 0}, aad, []byte{1}, bstr(enc), []byte{2}, bstr(ct))
 }
 
-// Check the exact local reference and framing before setting up the recipient.
 func (p peer) open(route, capsule []byte) []byte {
 	c := cursor(capsule)
 	if len(route) != 32 || len(c) > 256*1024 || !c.prefix(0xa3, 0, 0xa4, 0, 1, 1, 2, 2) {
@@ -92,7 +89,6 @@ func (p peer) open(route, capsule []byte) []byte {
 	return content
 }
 
-// Message numbers and bundle layouts belong to the host test domain only.
 func (p peer) message(t *testing.T, to pin, kind byte, context, data []byte) []byte {
 	body := join([]byte{0x83, 0, 0x84, kind, to.id}, bstr(context), bstr(data), []byte{0xf6})
 	return join([]byte{0x82, 0}, p.signing.sign(t, body))
@@ -125,8 +121,6 @@ func (from pin) read(to pin, kind byte, context, content []byte) []byte {
 	return data
 }
 
-// The test policy permits one existing device to admit the named bundle.
-// Only the relationship-specific exchange can issue a routing reference.
 func admissionPolicy(broker, device pin) priorPolicy {
 	p := broker.verification
 	p.threshold = 1
@@ -153,16 +147,13 @@ const (
 	contactConsent
 )
 
-// Roles come from the order D1, D2, Carol. Each bundle commits to its key
-// generation. The caller reconstructs this context from local pins.
 func linkContext(relationship []byte, admission [64]byte, broker, added, contact pin) []byte {
-	policyHash := sha512.Sum512([]byte{0x82, 4, 1}) // test policy version and threshold
+	policyHash := sha512.Sum512([]byte{0x82, 4, 1})
 	return join([]byte{0x88}, bstr(relationship), bstr(admission[:]),
 		bstr(broker.bundle[:]), bstr(added.bundle[:]), bstr(contact.bundle[:]),
-		bstr(policyHash[:]), []byte{1, 2}) // signature profile, capsule profile
+		bstr(policyHash[:]), []byte{1, 2})
 }
 
-// Only accept a complete array of fixed-width fields in the test schema.
 func fields(raw []byte, count byte) [][]byte {
 	c := cursor(raw)
 	if !c.prefix(0x80 + count) {
@@ -182,8 +173,6 @@ func fields(raw []byte, count byte) [][]byte {
 	return values
 }
 
-// Model one endpoint of §6.2 after both directional references are known.
-// The saved capsule stands for the immutable outbox entry in the protocol.
 type confirmation struct {
 	local            peer
 	remote           pin
@@ -204,7 +193,6 @@ func (s *confirmation) context(kind byte) []byte {
 	}
 	digest := sha512.Sum512(s.transcript)
 	if kind == keyAck {
-		// Include the pairing ID, the ordered bundles and the transcript hash.
 		return join([]byte{0x82}, s.transcript, bstr(digest[:]))
 	}
 	return digest[:]
@@ -338,14 +326,12 @@ func TestSecondDevice(t *testing.T) {
 
 func introduceContact(t *testing.T, d1, d2, carol peer, event [64]byte, setupToD2, setupToD1 []byte) ([]byte, []byte) {
 	t.Helper()
-	// Neither the published bundle nor the accepted event provides a route.
-	oldRoute := fresh() // Carol issued this reference to D1 only.
+	oldRoute := fresh()
 	unrouted := d2.pin.seal(t, oldRoute, []byte{0})
 	if d2.open(nil, unrouted) != nil || d2.open(fresh(), unrouted) != nil {
 		t.Fatal("admission enabled trial decryption or reuse of D1's route")
 	}
 
-	// This relationship requires Carol's consent before disclosing her pin.
 	relationship := fresh()
 	ctx := linkContext(relationship, event, d1.pin, d2.pin, carol.pin)
 	backToD1 := fresh()
@@ -368,7 +354,6 @@ func introduceContact(t *testing.T, d1, d2, carol peer, event [64]byte, setupToD
 		t.Fatal("could not bind the contact to the setup link")
 	}
 
-	// Only D2 knows its pending inbound route until it issues the offer.
 	toD2 := fresh()
 	offerFields := join([]byte{0x83}, bstr(fresh()), bstr(fresh()), bstr(toD2))
 	offer := d2.message(t, carol.pin, routeOffer, gotPins, offerFields)
@@ -402,8 +387,6 @@ func introduceContact(t *testing.T, d1, d2, carol peer, event [64]byte, setupToD
 		t.Fatal("Carol could not authenticate the introduction")
 	}
 
-	// Carol learns the first route solely from the signed offer. D2 learns
-	// the reverse route solely from Carol's direct, encrypted response.
 	toCarol := fresh()
 	replyFields := join([]byte{0x82}, bstr(fresh()), bstr(toCarol))
 	carolOffer := join([]byte{0x82}, ctx, accepted)

@@ -12,9 +12,7 @@ fn keeps_the_exact_text() {
         "Rent for December",
         "a  b",
         "ქ",
-        // Persian: a zero width non-joiner inside a word.
         "\u{0645}\u{06CC}\u{200C}\u{062E}\u{0648}\u{0627}\u{0647}\u{0645}",
-        // Devanagari: a zero width joiner after a virama.
         "\u{0915}\u{094D}\u{200D}\u{0937}",
     ] {
         let checked = CriticalText::new(text.to_owned()).unwrap();
@@ -31,7 +29,6 @@ fn accepts_the_length_limit() {
 #[test]
 fn rejects_malformed_text() {
     let long = "a".repeat(CriticalText::MAX_LEN + 1);
-    // A two-byte character that ends past the limit.
     let long_multibyte = format!("{}é", "a".repeat(CriticalText::MAX_LEN - 1));
     let cases = [
         String::new(),
@@ -53,10 +50,8 @@ fn rejects_malformed_text() {
         "a\u{202E}b".to_owned(),
         "a\u{2066}b".to_owned(),
         "a\u{2069}b".to_owned(),
-        // Joiners without a visible character.
         "\u{200C}".to_owned(),
         "\u{200D} \u{200C}".to_owned(),
-        // Invisible characters.
         "a\u{00AD}b".to_owned(),
         "a\u{034F}b".to_owned(),
         "a\u{115F}b".to_owned(),

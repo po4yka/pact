@@ -102,8 +102,6 @@ fn capture_panic_report(raise: impl FnOnce() + UnwindSafe) -> String {
     let _serial = TEST_HOOK_LOCK
         .lock()
         .unwrap_or_else(PoisonError::into_inner);
-    // A first call of `guard` in a parallel test must not replace the test
-    // hook in a release test build.
     install_panic_hook();
     let captured: Arc<Mutex<Option<Vec<u8>>>> = Arc::new(Mutex::new(None));
     let sink = Arc::clone(&captured);
@@ -137,7 +135,6 @@ fn assert_location_only(report: &str, line: u32) {
 
 #[test]
 fn the_report_of_a_str_payload_has_the_location_and_no_payload_text() {
-    // The panic is on the line after this line.
     let line = line!().checked_add(1).unwrap();
     let report = capture_panic_report(|| panic::panic_any(REQUEST_TEXT));
     assert_location_only(&report, line);
@@ -145,7 +142,6 @@ fn the_report_of_a_str_payload_has_the_location_and_no_payload_text() {
 
 #[test]
 fn the_report_of_a_string_payload_has_the_location_and_no_payload_text() {
-    // The panic is on the line after this line.
     let line = line!().checked_add(1).unwrap();
     let report = capture_panic_report(|| panic::panic_any(REQUEST_TEXT.to_owned()));
     assert_location_only(&report, line);
@@ -153,7 +149,6 @@ fn the_report_of_a_string_payload_has_the_location_and_no_payload_text() {
 
 #[test]
 fn the_report_of_a_formatted_message_has_the_location_and_no_payload_text() {
-    // The panic is on the line after this line.
     let line = line!().checked_add(1).unwrap();
     let report = capture_panic_report(|| panic!("failed on {REQUEST_TEXT}"));
     assert_location_only(&report, line);
@@ -180,7 +175,6 @@ fn the_installation_runs_once_when_threads_race() {
             });
         }
     });
-    // The end of the scope joins each thread, so the count is final.
     assert_eq!(runs.load(Ordering::Relaxed), 1);
     install_once(&installation, || {
         runs.fetch_add(1, Ordering::Relaxed);

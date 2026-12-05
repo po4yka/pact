@@ -40,8 +40,6 @@ public struct TermsRow: View {
             Text(verbatim: value)
                 .monospacedDigit(style == .tabularFigures)
                 .foregroundStyle(.primary)
-                // At a large text size, `LabeledContent` puts the value below
-                // the title. A wrapped value then starts at the leading edge.
                 .multilineTextAlignment(.leading)
                 .lineLimit(nil)
                 .fixedSize(horizontal: false, vertical: true)

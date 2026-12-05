@@ -55,7 +55,6 @@ class WrappingKeyInfoDeviceTest {
     fun theWrappingKeyHasThePromisedRestrictions() {
         val info = createdKeyInfo()
 
-        // A new biometric enrollment must not destroy the key and with it the vault.
         assertFalse(info.isInvalidatedByBiometricEnrollment)
         assertTrue(info.isUserAuthenticationRequired)
         assertTrue(info.userAuthenticationValidityDurationSeconds in -1..0)
@@ -69,7 +68,6 @@ class WrappingKeyInfoDeviceTest {
     @Test
     fun secureHardwareEnforcesTheAuthentication() {
         val info = createdKeyInfo()
-        // An emulator has only a software KeyMint, so it cannot show this.
         assumeTrue(
             "The key is not in the TEE or StrongBox",
             info.securityLevel == KeyProperties.SECURITY_LEVEL_TRUSTED_ENVIRONMENT ||

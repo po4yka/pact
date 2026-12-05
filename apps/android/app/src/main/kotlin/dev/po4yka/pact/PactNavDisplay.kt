@@ -43,7 +43,6 @@ fun PactNavDisplay(modifier: Modifier = Modifier, vaultContent: @Composable (() 
         backStack = backStack,
         modifier = modifier,
         onBack = { backStack.removeLastOrNull() },
-        // Each entry keeps its saved state and gets its own `ViewModel` scope.
         entryDecorators =
             listOf(
                 rememberSaveableStateHolderNavEntryDecorator(),

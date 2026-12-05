@@ -7,20 +7,6 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
-/*
- * The fixed neutral color scheme of Pact (docs/DESIGN.md §2.1, §9.3).
- *
- * Each role except the error roles is a gray without chroma. Wallpaper colors cannot change the
- * scheme, so it never gets a green or a red tone that looks like a trust status. Pact has no accent
- * color: the primary, secondary, and tertiary roles are the same gray. Each role uses the Material 3
- * tone of that role. Without chroma, the tone is the CIE L* value of the gray.
- *
- * The error roles are the Material 3 baseline red of the Compose library. They are not status colors.
- *
- * The project owner approved the values (docs/DESIGN.md §10.3). Each role is set explicitly, because a role that is not set gets the
- * purple baseline color of Material 3.
- */
-
 private val Neutral0 = Color(0xFF000000)
 private val Neutral4 = Color(0xFF0E0E0E)
 private val Neutral6 = Color(0xFF131313)

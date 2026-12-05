@@ -47,7 +47,6 @@ public fun StatusView(status: StatusContent, modifier: Modifier = Modifier) {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.Top,
         ) {
-            // The label carries the meaning, so the symbol has no description of its own.
             Icon(
                 painter = painterResource(status.symbol.drawable),
                 contentDescription = null,

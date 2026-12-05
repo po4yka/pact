@@ -1,23 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
-<!--
-    The labels of the trust states (docs/DESIGN.md §3.2). The first version has English only
-    (docs/DESIGN.md §6.1). The Rust core decides the trust state; these strings are only its
-    presentation.
--->
 <resources>
-    <!-- The pairing in person is complete. -->
     <string name="trust_state_verified">Verified in person</string>
-    <!-- The contact is not linked to a person yet. -->
     <string name="trust_state_unverified">Not verified</string>
-    <!-- The contact proposed new keys or permissions. -->
     <string name="trust_state_change_pending">Change proposed</string>
-    <!-- Pact cannot confirm that the key data is current. -->
     <string name="trust_state_stale">Key data may be out of date</string>
-    <!-- The user or the local policy paused the contact. -->
     <string name="trust_state_suspended">Paused on this device</string>
-    <!-- A valid revocation of the keys is known. -->
     <string name="trust_state_revoked">Revoked</string>
-    <!-- The contact lost access and has new keys. -->
     <string name="trust_state_recovery_pending">New keys waiting for verification</string>
 </resources>

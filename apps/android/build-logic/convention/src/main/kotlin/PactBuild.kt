@@ -63,7 +63,6 @@ internal fun Project.configurePactLint(lint: Lint) {
     lint.abortOnError = true
     lint.checkAllWarnings = true
     lint.checkReleaseBuilds = true
-    // The checks that do not apply to Pact are disabled in lint.xml, each with its reason.
     lint.lintConfig = rootProject.layout.projectDirectory.file("lint.xml").asFile
 }
 
@@ -78,9 +77,6 @@ internal fun Project.configurePactKotlin(kotlin: KotlinAndroidProjectExtension) 
         extraWarnings.set(true)
     }
     when {
-        // The generated UniFFI bindings do not state the visibility of each declaration. In
-        // `:core:ffi`, the explicit API mode reports warnings, and `allWarningsAsErrors` makes them
-        // errors. Only the generated file suppresses these four warnings (generate-bindings.sh).
         path == ":core:ffi" -> kotlin.explicitApiWarning()
         path.startsWith(":core:") -> kotlin.explicitApi()
     }

@@ -1,21 +1,13 @@
 # SPDX-License-Identifier: MPL-2.0
-#
-# Configuration of the generated bindings. A change of a name in this file
-# changes the generated files and the two applications.
 
 [bindings.kotlin]
 package_name = "dev.po4yka.pact.core.ffi.generated"
-# The loader looks for libpact_ffi.so.
 cdylib_name = "pact_ffi"
 android = true
 generate_immutable_records = true
 
 [bindings.swift]
-# The name of the generated Swift file.
 module_name = "PactCoreBindings"
-# The Clang module of the C header. Xcode 27 rejects two Clang modules with
-# the same name, so the name is explicit and tools/packaging checks that it is
-# unique (docs/PLATFORM-STACK.md §2).
 ffi_module_name = "PactCoreRustFFI"
 ffi_module_filename = "PactCoreRustFFI"
 generate_immutable_records = true

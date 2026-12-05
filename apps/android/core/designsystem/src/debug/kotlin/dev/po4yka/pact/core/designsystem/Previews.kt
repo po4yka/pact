@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
 
-// The preview tool calls the private preview functions; the code does not.
 @file:Suppress("UnusedPrivateFunction")
 
 package dev.po4yka.pact.core.designsystem
@@ -16,9 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-
-// The previews of the shared components. Only debug builds compile this file. The sample facts and
-// terms are not data of the Rust core.
 
 /** The presentation of each trust state (docs/DESIGN.md §3.2). */
 @Composable

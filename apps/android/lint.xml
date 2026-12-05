@@ -1,9 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
-<!--
-    The checks of Android Lint that do not apply to Pact (docs/STATIC-ANALYSIS.md §4.3).
-    Each disabled check has its reason. There is no baseline file.
--->
 <lint>
     <!--
         The versions are exact pins. An update is a dependency change that the user approves
