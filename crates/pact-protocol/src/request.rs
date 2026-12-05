@@ -25,7 +25,7 @@ use crate::text::CriticalText;
 
 const PROTOCOL_VERSION: u64 = 1;
 const INTENT_SCHEMA_VERSION: u64 = 1;
-const SIGNATURE_PROFILE: u64 = 1;
+pub(crate) const SIGNATURE_PROFILE: u64 = 1;
 const ENCRYPTION_PROFILE: u64 = 2;
 const STATEMENT_REQUESTED_TRANSFER: u64 = 1;
 const BENEFICIARY_BANK_ACCOUNT: u64 = 1;
@@ -39,6 +39,21 @@ const BENEFICIARY_FIELDS: u64 = 3;
 const CONTACT_CHECK: u64 = 1;
 const CLAIM_CONFIRMATION: u64 = 2;
 const LAST_INTENT_TYPE: u64 = 6;
+
+/// Profiles pinned by fields 18 and 19 of the original request.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct RequiredProfiles {
+    pub(crate) signature: u64,
+    pub(crate) encryption: u64,
+}
+
+impl RequiredProfiles {
+    /// The only pair that the current request schema permits.
+    pub const V1: Self = Self {
+        signature: SIGNATURE_PROFILE,
+        encryption: ENCRYPTION_PROFILE,
+    };
+}
 
 /// The payload of an approval request.
 ///
@@ -75,6 +90,8 @@ pub struct ApprovalRequest {
     pub request_policy_version: PolicyVersion,
     /// The hash of the request policy.
     pub request_policy_hash: PolicyHash,
+    /// Signature and capsule profiles required for the reply.
+    pub required_profiles: RequiredProfiles,
 }
 
 /// An intent that the parser supports (`docs/ARCHITECTURE.md` §7.1).
@@ -172,8 +189,8 @@ impl ApprovalRequest {
         })?;
         key(&mut w, 16)?.uint(self.request_policy_version.get())?;
         key(&mut w, 17)?.bytes(self.request_policy_hash.as_bytes())?;
-        key(&mut w, 18)?.uint(SIGNATURE_PROFILE)?;
-        key(&mut w, 19)?.uint(ENCRYPTION_PROFILE)?;
+        key(&mut w, 18)?.uint(self.required_profiles.signature)?;
+        key(&mut w, 19)?.uint(self.required_profiles.encryption)?;
         Ok(w.finish())
     }
 }
@@ -224,6 +241,7 @@ fn read_request(r: &mut Reader<'_>) -> Result<ApprovalRequest, ErrorCategory> {
         freshness,
         request_policy_version,
         request_policy_hash,
+        required_profiles: RequiredProfiles::V1,
     })
 }
 

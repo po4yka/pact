@@ -447,6 +447,7 @@ A signing provider receives the exact immutable `ToBeSigned` bytes or a handle t
 | --- | --- | --- |
 | `Pact/DeviceKeyBundle/1` | Hash of the device key bundle core | [§6](#6-key-bundle) |
 | `Pact/SigningBundle/1` | Hash of a composite signing bundle | [§6](#6-key-bundle) |
+| `Pact/ProtectedConfirmation/1` | Domain of the Android v1 proof in `extraData` | [ARCHITECTURE §14.4](ARCHITECTURE.md#144-protected-confirmation) |
 | `Pact/SignedObject/1` | Common signed object | [§7.1](#71-domain-separation-and-the-common-signed-object) |
 | `Pact/HPKE/1` | Input of the hash that gives the HPKE `info` of a capsule | [§8.3](#83-context-and-aead) |
 | `Pact/VaultRecord/1` | Key derivation of a vault record | [§9.1](#91-record-format) |

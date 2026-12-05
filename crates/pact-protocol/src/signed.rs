@@ -16,11 +16,12 @@ use pact_types::{
     TrustStateHash, TrustStateVersion,
 };
 
-use crate::request::ApprovalRequest;
+use crate::request::{ApprovalRequest, SIGNATURE_PROFILE};
+
+pub mod binding;
 
 const LABEL: &str = "Pact/SignedObject/1";
 const PROTOCOL_VERSION: u64 = 1;
-const SIGNATURE_PROFILE: u64 = 1;
 const MESSAGE_APPROVAL_REQUEST: u64 = 1;
 const KEY_USAGE_APPROVAL: u64 = 2;
 const PAYLOAD_MESSAGE: u64 = 0;
@@ -84,14 +85,9 @@ pub struct SignedRequest {
 
 /// A [`SignedRequest`] whose two signatures are valid for a pinned bundle.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct VerifiedRequest(SignedRequest);
-
-impl VerifiedRequest {
-    /// Returns the verified content.
-    #[must_use]
-    pub const fn get(&self) -> &SignedRequest {
-        &self.0
-    }
+pub struct VerifiedRequest {
+    object: SignedRequest,
+    hash: pact_types::RequestHash,
 }
 
 impl SignedRequest {
@@ -159,7 +155,10 @@ impl SignedRequest {
         bundle
             .key
             .verify(to_be_signed, p256_signature, mldsa87_signature)?;
-        Ok(VerifiedRequest(object))
+        Ok(VerifiedRequest {
+            object,
+            hash: pact_crypto::signature::request_hash(to_be_signed),
+        })
     }
 
     /// Decodes the object without a signature check. Only a fuzz build has

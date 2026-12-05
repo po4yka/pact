@@ -482,7 +482,7 @@ ApprovalRequest {
 
 `intended_responder` is a verified reference to the expected member. The request and the local policy pin the permitted devices. A carrier cannot replace the addressee.
 
-The candidate field registry of this payload is in [protocol/schemas/approval-request.md](../protocol/schemas/approval-request.md). The crate `pact-protocol` decodes and encodes it. The decoder rejects each field that is missing, unknown, out of order, or outside its table, and each encoding that is not the single permitted one. It supports the intents `contact_check` and `claim_confirmation`. The decoder does not decrypt and does not verify signatures. The signed object of a request has its own [candidate registry](../protocol/schemas/signed-object.md). `SignedRequest::verify` decodes it, checks the pinned signing bundle and its device, and verifies both signatures before it returns the request. No `pact-ffi` export uses it until the capsule decryption and the contact store exist.
+The candidate field registry of this payload is in [protocol/schemas/approval-request.md](../protocol/schemas/approval-request.md). The crate `pact-protocol` decodes and encodes it. The decoder rejects each field that is missing, unknown, out of order, or outside its table, and each encoding that is not the single permitted one. It supports the intents `contact_check` and `claim_confirmation`. The decoder does not decrypt and does not verify signatures. The signed object of a request has its own [candidate registry](../protocol/schemas/signed-object.md). `SignedRequest::verify` decodes it, checks the pinned signing bundle and its device, and verifies both signatures. `VerifiedRequest::bind` checks the authenticated route and the local responder pin before it exposes the request or its trust head. The request retains its profile pair and the hash of the exact signing input. `AddressedRequest::check_response` compares the authenticated response and capsule fields, including any confirmation bindings. `check_release` also requires an unchanged outbound route. These checks have no side effects. They do not verify response signatures, Android attestation or system CBOR, compute freshness, or perform a transport handoff. No `pact-ffi` export uses them until capsule decryption, the contact store and the operation state machine exist.
 
 The request policy contains real requirements, not an arbitrary version string: permitted keys, authorization type, requirements for how current the revocation data is, and additional proofs. The receiving party can apply stricter local restrictions.
 
@@ -559,14 +559,15 @@ approve_request(received_capsule):
     parse_with_limits()
     decrypt_and_authenticate_container()
     verify_sender_bundle_and_both_signatures()
+    match_signed_request_to_route_and_permitted_responder()
+    verify_intent_schema_policy_and_freshness()
     evaluate_sender_trust_head()
     load_local_operation_by_authenticated_scope_and_request_hash()
     reject_conflicting_reuse_of_request_id()
     if operation_is_completed():
-        return_stored_response_capsule_without_new_review()
+        return_release_checked_stored_response_without_new_review()
     if operation_is_in_progress():
         continue_existing_operation_without_second_review()
-    verify_addressing_intent_schema_policy_and_freshness()
     construct_immutable_review_model()
     display_in_native_ui()
     obtain_explicit_decision()
@@ -580,12 +581,16 @@ approve_request(received_capsule):
     release_committed_response()
 ```
 
+Before any trust update or operation lookup, Rust MUST check the signed initiator device and epoch, responder member, permitted device set, relationship and roles against the authenticated route and local pins. It MUST check the schema, policy and freshness even for a duplicate. A mismatch stops processing without a trust update, review or release.
+
 The lookup of the local operation comes before the review. The same request can arrive first through Bluetooth LE and then as a file. The second arrival finds the operation by the authenticated scope from [§9.2](#92-local-invariants) and by the request hash:
 
-- For a completed operation, Pact returns the stored response capsule if its release is still permitted under [§11.2.1](#1121-profile-changes). It opens no review screen and no authorization prompt.
+- For a completed operation, Pact returns the stored response capsule only if the release checks below pass. It opens no review screen and no authorization prompt.
 - For an operation that is in review, in authorization, or in commit, Pact continues that operation. It does not start a second one.
 - For an `Uncertain` operation, Pact first resolves the stored state. It does not open a new review.
 - A request ID with a different hash stays a conflict.
+
+At each transport handoff, including a retry after restart, Rust MUST check [profile permissions](#1121-profile-changes) and the [current outbound route](RECIPIENT-KEY-LIFECYCLE.md). Serialize this check and handoff with key cutover and closure. The committed reference, recipient bundle, key generation, profile, relationship and endpoints MUST still match. Suppress delivery on mismatch, withdrawal or a receive-only route. Keep the committed decision. Do not reseal the response, switch routes or start another review.
 
 The user selects the decision after the review of the immutable terms. Rust puts the decision into the immutable response before a key operation starts. When the policy requires a trusted confirmation proof, the device creates it after the decision and before the response, because the response contains the hash of the proof ([§14.4](#144-protected-confirmation)).
 
@@ -601,18 +606,20 @@ verify_response(capsule):
     decrypt_and_verify_aead()
     parse_signed_response_strictly()
     verify_registered_composite_bundle_and_both_signatures()
-    evaluate_sender_trust_head()
+    match_signed_response_endpoints_relationship_and_roles_to_route()
     load_local_operation_by_authenticated_scope()
     require_operation_exists()
+    require_signature_and_capsule_profiles_pinned_by_original_request()
     require_exact_challenge_and_request_hash_match()
     require_expected_initiator_responder_relationship_and_epochs()
     require_allowed_decision_and_scope()
+    verify_required_optional_evidence()
+    evaluate_sender_trust_head()
     if operation_is_completed():
         require_same_accepted_response_object()
         return_previously_persisted_historical_result()
     require_operation_is_pending()
     require_current_key_permissions_and_trust()
-    verify_required_optional_evidence()
     check_revocation_policy_and_local_deadline()
     atomically_recheck_and_transition_pending_to_terminal()
     return_persisted_result_with_explicit_assurance_details()
@@ -621,6 +628,8 @@ verify_response(capsule):
 The final check is a conjunction. A valid cryptographic signature does not override an incorrect addressee, an expired deadline, or the absence of a locally pending request.
 
 The `Completed` branch returns the stored historical result, not a new authorization. A changed decision or a different canonical response object is a conflict, even with a correct signature. The `Cancelled`, `Expired`, and `Uncertain` states do not accept a response as a new approval. After a key revocation, the historical record can stay visible with a new trust status.
+
+The signature profile of the signed response MUST equal `required_signature_profile` of the stored request. The authenticated capsule profile MUST equal its `required_encryption_profile`. Permission to use another profile does not satisfy either check. Apply both checks before trust updates and duplicate handling.
 
 ### 7.8. Decline and cancel
 
@@ -1330,7 +1339,7 @@ Android sets the attestation challenge when the key is generated. The value of t
 Proposed integration on the responder device:
 
 1. Create a short, unambiguous text from the immutable intent and the selected decision. The text for an approval and the text for a decline are different.
-2. Put the domain separation, the request hash, the challenge, and the decision into `extraData`.
+2. Put the v1 domain `Pact/ProtectedConfirmation/1`, the request hash, the challenge and the decision into `extraData`.
 3. Get the system blob and the signature of the registered confirmation key.
 4. Include the hash of the full `TrustedConfirmationProof` in the ordinary hybrid-signed Pact response. The proof itself goes with the response as bounded evidence.
 
@@ -1340,7 +1349,7 @@ The verifier of the response does these checks:
 2. The confirmation key is the key that is registered in the pinned bundle of `responder_device_id` at `responder_device_epoch`.
 3. The key attestation, `TRUSTED_CONFIRMATION_REQUIRED`, the signature, and freshness are valid.
 4. The shown text agrees with the intent and with the decision.
-5. The decision in the proof is the `decision` of the response.
+5. Decode `extraData` from the signed system CBOR. Require the exact ASCII bytes of `Pact/ProtectedConfirmation/1`, SHA-512 of the original request signing input, the challenge of that request and the signed response decision. Reject a missing, duplicate or different field. Derive the expected request values from local pending state. Matching display text alone cannot bind a proof to an operation.
 
 Check 2 is necessary because the hash of the proof in the response shows only that the responder device signed a response with that hash. Without the registration check, a proof from a different supported phone passes the attestation, signature, and text checks. Check 5 is necessary because the request hash and the challenge are the same for an approval and for a decline. A proof that fails a check does not satisfy a policy that requires trusted display.
 

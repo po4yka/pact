@@ -165,7 +165,7 @@ fn verifies_two_valid_signatures_of_the_pinned_bundle() {
     let (classic, post_quantum) = signatures(&bytes);
     let pinned = bundle(SENDER, KeyPurpose::ApprovalSigning, BUNDLE);
     let verified = SignedRequest::verify(&bytes, &classic, &post_quantum, &pinned).unwrap();
-    assert_eq!(verified.get(), &object());
+    bindings::check_signed_request(verified);
 }
 
 #[test]
@@ -339,3 +339,5 @@ fn rejects_a_wrong_structure_or_size() {
         ("nonminimal byte string length", with(5, nonminimal_hash)),
     ]);
 }
+
+mod bindings;

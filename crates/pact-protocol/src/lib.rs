@@ -28,10 +28,11 @@ mod text;
 
 pub use money::{Amount, Currency, FormattingRules};
 pub use payment::{BankAccount, PaymentDetails};
-pub use request::{ApprovalRequest, ClaimIntent, Intent};
+pub use request::{ApprovalRequest, ClaimIntent, Intent, RequiredProfiles};
 pub use review::{
     AuthorizationPrompts, Decision, FreshnessProfile, KeyDataStatus, PaymentClaim,
     PermittedDecisions, PreparedApproval, Review, ReviewTerms,
 };
+pub use signed::binding;
 pub use signed::{PinnedSigningBundle, SignedRequest, TrustHead, VerifiedRequest};
 pub use text::CriticalText;
