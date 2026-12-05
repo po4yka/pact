@@ -1339,7 +1339,7 @@ Android sets the attestation challenge when the key is generated. The value of t
 Proposed integration on the responder device:
 
 1. Create a short, unambiguous text from the immutable intent and the selected decision. The text for an approval and the text for a decline are different.
-2. Put the domain separation, the request hash, the challenge, and the decision into `extraData`.
+2. Put the v1 domain `Pact/ProtectedConfirmation/1`, the request hash, the challenge and the decision into `extraData`.
 3. Get the system blob and the signature of the registered confirmation key.
 4. Include the hash of the full `TrustedConfirmationProof` in the ordinary hybrid-signed Pact response. The proof itself goes with the response as bounded evidence.
 
@@ -1349,7 +1349,7 @@ The verifier of the response does these checks:
 2. The confirmation key is the key that is registered in the pinned bundle of `responder_device_id` at `responder_device_epoch`.
 3. The key attestation, `TRUSTED_CONFIRMATION_REQUIRED`, the signature, and freshness are valid.
 4. The shown text agrees with the intent and with the decision.
-5. Decode `extraData` from the signed system CBOR. Require the exact nonempty domain pinned by local policy, SHA-512 of the original request signing input, the challenge of that request and the signed response decision. Reject a missing, duplicate or different field. Derive the expected request values from local pending state. Matching display text alone cannot bind a proof to an operation.
+5. Decode `extraData` from the signed system CBOR. Require the exact ASCII bytes of `Pact/ProtectedConfirmation/1`, SHA-512 of the original request signing input, the challenge of that request and the signed response decision. Reject a missing, duplicate or different field. Derive the expected request values from local pending state. Matching display text alone cannot bind a proof to an operation.
 
 Check 2 is necessary because the hash of the proof in the response shows only that the responder device signed a response with that hash. Without the registration check, a proof from a different supported phone passes the attestation, signature, and text checks. Check 5 is necessary because the request hash and the challenge are the same for an approval and for a decline. A proof that fails a check does not satisfy a policy that requires trusted display.
 

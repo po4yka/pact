@@ -12,14 +12,13 @@ use crate::binding::{
 };
 use crate::{Decision, SignedRequest, VerifiedRequest};
 
-const DOMAIN: &[u8] = b"local-test-domain";
+const DOMAIN: &[u8] = b"Pact/ProtectedConfirmation/1";
 
 fn policy() -> ApprovalPolicy {
     ApprovalPolicy {
         version: pact_types::PolicyVersion::new(3),
         hash: pact_types::PolicyHash::from_bytes([0x77; 64]),
         confirmation_required: true,
-        confirmation_domain: DOMAIN,
     }
 }
 
@@ -298,7 +297,7 @@ fn requires_each_confirmation_field_and_the_proof_when_pinned() {
             ..proof
         }),
         Some(ConfirmationBinding {
-            domain: b"other",
+            domain: b"Pact/ProtectedConfirmation/2",
             ..proof
         }),
         Some(ConfirmationBinding {

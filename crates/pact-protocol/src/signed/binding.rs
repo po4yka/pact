@@ -12,6 +12,9 @@ use pact_types::{
 use super::{SignedRequest, VerifiedRequest};
 use crate::Decision;
 
+/// Exact domain bytes of the Android Protected Confirmation v1 proof.
+pub const CONFIRMATION_DOMAIN: &[u8] = b"Pact/ProtectedConfirmation/1";
+
 /// A device at a specific epoch.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Endpoint {
@@ -78,8 +81,6 @@ pub struct ApprovalPolicy {
     pub hash: PolicyHash,
     /// Whether acceptance requires a trusted display proof.
     pub confirmation_required: bool,
-    /// Domain pinned locally for Android Protected Confirmation.
-    pub confirmation_domain: &'static [u8],
 }
 
 /// Fields decoded from the signed Android system CBOR `extraData`.
@@ -232,8 +233,7 @@ impl AddressedRequest {
         match response.confirmation {
             None if !self.policy.confirmation_required => Ok(()),
             Some(proof)
-                if !self.policy.confirmation_domain.is_empty()
-                    && proof.domain == self.policy.confirmation_domain
+                if proof.domain == CONFIRMATION_DOMAIN
                     && proof.request_hash == self.hash()
                     && proof.challenge == request.challenge
                     && proof.decision == response.decision =>
