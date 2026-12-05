@@ -10,7 +10,9 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
@@ -133,6 +135,40 @@ class ComponentsTest {
             .assertIsDisplayed()
         composeRule.onNodeWithText("Pixel of Boris").assertIsDisplayed()
         composeRule.onNodeWithText("Verified in person").assertIsDisplayed()
+    }
+
+    @Test
+    fun theNodesWithTheDataOfARequestOrOfAContactAreSensitiveData() {
+        val fact = sampleResultFacts.last()
+        composeRule.setContent {
+            Themed {
+                LazyColumn {
+                    item { TermsRow("Amount", "500.00 GEL") }
+                    item { FactListItem(fact) }
+                    item {
+                        ContactHeader(
+                            localName = "Boris",
+                            deviceName = "Pixel of Boris",
+                            status = TrustStatePresentation.Verified.content(),
+                        )
+                    }
+                    item { SectionTitle("Result") }
+                }
+            }
+        }
+
+        val sensitive = SemanticsMatcher.expectValue(SemanticsProperties.IsSensitiveData, true)
+        // Compose reads the property from the node itself, not from its parent and not from the
+        // nodes that it merges. Thus the test reads each node in the unmerged tree: the node that
+        // merges the texts, then each text node.
+        for (text in listOf("500.00 GEL", fact.label, "Boris", "Verified in person")) {
+            val id = composeRule.onNode(hasText(text)).fetchSemanticsNode().id
+            val sameNode = SemanticsMatcher("has the ID $id") { node -> node.id == id }
+            composeRule.onNode(sameNode and sensitive, useUnmergedTree = true).assertExists()
+        }
+        val anyText = SemanticsMatcher.keyIsDefined(SemanticsProperties.Text)
+        composeRule.onAllNodes(anyText and !sensitive, useUnmergedTree = true).assertCountEquals(1)
+        composeRule.onNode(hasText("Result") and !sensitive, useUnmergedTree = true).assertExists()
     }
 
     @Test

@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.isSensitiveData
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -27,7 +28,9 @@ import androidx.compose.ui.unit.sp
  * The view is a [Surface] with the fixed container color and content color of the role. It is the
  * only component that uses a status color (docs/DESIGN.md §2.1). Color is never the only signal:
  * the view always shows the label. The symbol and the text are one semantics node, so TalkBack
- * reads the label and the detail line as one element. The symbol grows with the font scale.
+ * reads the label and the detail line as one element. The node and its text nodes are sensitive
+ * data: only an accessibility tool gets them (docs/ARCHITECTURE.md §14.9). The symbol grows with
+ * the font scale.
  *
  * The view is as wide as its content. A row that shows it uses the full width, for example
  * [FactListItem].
@@ -37,7 +40,7 @@ public fun StatusView(status: StatusContent, modifier: Modifier = Modifier) {
     val colors = PactTheme.statusColors.colorOf(status.role)
     val symbolSize = with(LocalDensity.current) { SYMBOL_SIZE.toDp() }
     Surface(
-        modifier = modifier.semantics(mergeDescendants = true) {},
+        modifier = modifier.semantics(mergeDescendants = true) { isSensitiveData = true },
         shape = MaterialTheme.shapes.medium,
         color = colors.container,
         contentColor = colors.content,
@@ -53,9 +56,17 @@ public fun StatusView(status: StatusContent, modifier: Modifier = Modifier) {
                 modifier = Modifier.size(symbolSize),
             )
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(text = status.label, style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    text = status.label,
+                    modifier = Modifier.sensitiveData(),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
                 status.detail?.let { detail ->
-                    Text(text = detail, style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        text = detail,
+                        modifier = Modifier.sensitiveData(),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
                 }
             }
         }
