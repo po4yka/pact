@@ -79,28 +79,28 @@ internal fun ExchangeScreen(
 @Composable
 private fun Start(supported: Boolean, busy: Boolean, start: (Boolean) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-    var proof by remember { mutableStateOf(false) }
-    Text(stringResource(R.string.test_scope))
-    Text(stringResource(R.string.transfer))
-    Text(stringResource(R.string.requirements))
-    if (supported) {
-        Row(
-            Modifier.fillMaxWidth()
-                .toggleable(
-                    value = proof,
-                    enabled = !busy,
-                    role = Role.Checkbox,
-                    onValueChange = { proof = it },
-                ),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Checkbox(checked = proof, onCheckedChange = null)
-            Text(stringResource(R.string.offer_confirmation), Modifier.padding(12.dp))
+        var proof by remember { mutableStateOf(false) }
+        Text(stringResource(R.string.test_scope))
+        Text(stringResource(R.string.transfer))
+        Text(stringResource(R.string.requirements))
+        if (supported) {
+            Row(
+                Modifier.fillMaxWidth()
+                    .toggleable(
+                        value = proof,
+                        enabled = !busy,
+                        role = Role.Checkbox,
+                        onValueChange = { proof = it },
+                    ),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Checkbox(checked = proof, onCheckedChange = null)
+                Text(stringResource(R.string.offer_confirmation), Modifier.padding(12.dp))
+            }
+        } else Text(stringResource(R.string.no_confirmation))
+        Button(onClick = { start(proof) }, modifier = Modifier.fillMaxWidth(), enabled = !busy) {
+            Text(stringResource(R.string.begin))
         }
-    } else Text(stringResource(R.string.no_confirmation))
-    Button(onClick = { start(proof) }, modifier = Modifier.fillMaxWidth(), enabled = !busy) {
-        Text(stringResource(R.string.begin))
-    }
     }
 }
 
@@ -163,29 +163,29 @@ private fun Deadline(screen: ScreenState) {
 @Composable
 private fun Review(screen: ScreenState, choose: (Action) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-    var confirming by remember { mutableStateOf(false) }
-    Text(screen.details, Modifier.sensitiveData())
-    Deadline(screen)
-    Text(stringResource(R.string.transferable))
-    if (confirming) {
-        var ready by remember { mutableStateOf(false) }
-        LaunchedEffect(Unit) {
-            delay(1000L)
-            ready = true
+        var confirming by remember { mutableStateOf(false) }
+        Text(screen.details, Modifier.sensitiveData())
+        Deadline(screen)
+        Text(stringResource(R.string.transferable))
+        if (confirming) {
+            var ready by remember { mutableStateOf(false) }
+            LaunchedEffect(Unit) {
+                delay(1000L)
+                ready = true
+            }
+            Button(
+                { choose(Action.APPROVE) },
+                Modifier.fillMaxWidth().sensitiveData(),
+                enabled = ready,
+            ) {
+                Text(stringResource(R.string.sign_reply), Modifier.sensitiveData())
+            }
+            Choice(android.R.string.cancel) { confirming = false }
+        } else {
+            Button({ confirming = true }, Modifier.fillMaxWidth().sensitiveData()) {
+                Text(stringResource(R.string.approve), Modifier.sensitiveData())
+            }
+            Choice(R.string.decline) { choose(Action.DECLINE) }
         }
-        Button(
-            { choose(Action.APPROVE) },
-            Modifier.fillMaxWidth().sensitiveData(),
-            enabled = ready,
-        ) {
-            Text(stringResource(R.string.sign_reply), Modifier.sensitiveData())
-        }
-        Choice(android.R.string.cancel) { confirming = false }
-    } else {
-        Button({ confirming = true }, Modifier.fillMaxWidth().sensitiveData()) {
-            Text(stringResource(R.string.approve), Modifier.sensitiveData())
-        }
-        Choice(R.string.decline) { choose(Action.DECLINE) }
-    }
     }
 }

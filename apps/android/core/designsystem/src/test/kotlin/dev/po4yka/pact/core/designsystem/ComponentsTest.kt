@@ -213,11 +213,6 @@ class ComponentsTest {
         composeRule.onRoot().captureRoboImage("src/test/screenshots/components_expanded.png")
     }
 
-    @Composable
-    private fun Themed(content: @Composable () -> Unit) {
-        PactTheme(darkTheme = false, content = content)
-    }
-
     private fun SemanticsNodeInteraction.top(): Float = fetchSemanticsNode().boundsInRoot.top
 
     private fun SemanticsNodeInteraction.textLayout(): TextLayoutResult {
@@ -239,4 +234,9 @@ class ComponentsTest {
         const val LARGE_TEXT_GALLERY = "w411dp-h3400dp"
         const val EXPANDED_GALLERY = "w840dp-h2000dp"
     }
+}
+
+@Composable
+private fun Themed(content: @Composable () -> Unit) {
+    PactTheme(darkTheme = false, content = content)
 }

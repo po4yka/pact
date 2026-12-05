@@ -13,6 +13,7 @@ path = [
   "**/*.json",
   "Cargo.lock",
   "fuzz/Cargo.lock",
+  "tools/compatibility/approval-exchange/Cargo.lock",
   "tools/compatibility/signature-backends/Cargo.lock",
   "fuzz/corpus/vault_cbor/seed-*.cbor",
   "fuzz/corpus/approval_request/seed-*.cbor",

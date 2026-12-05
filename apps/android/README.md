@@ -68,3 +68,7 @@ adb shell -T 'run-as dev.po4yka.pact.exchange sh -c "cd no_backup/exchange && ca
 ```
 
 Leaving the screen ends the session and cancels active prompts. The app deletes the test keys, packets and journal at session end and before it starts another session. Delete packet copies from the host after the test.
+
+### Android emulator test
+
+Connect an Android 17 ARM64 emulator. Set `ANDROID_SERIAL` to its serial number. Run `./gradlew --warning-mode=fail -Ppact.exchange=true :exchange:connectedDebugAndroidTest`. The instrumentation APK creates two sessions with temporary JCA keys. It checks the two pairing codes, the encrypted exchange, exact redelivery and rejection of a replay. On a device without KeyMint 5 it also checks that the app refuses to generate signing keys. Hardware authorization and Android Protected Confirmation require separate device tests.
