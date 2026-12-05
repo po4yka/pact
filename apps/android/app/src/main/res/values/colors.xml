@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources>
-    <color name="launcher_background">#FF12372A</color>
+    <color name="launcher_background">#FFBDBCB6</color>
+    <color name="launcher_face">#FFF7F6F2</color>
+    <color name="launcher_edge">#FF7C7B77</color>
+    <color name="launcher_engraving">#FFBEBBB1</color>
     <color name="window_background">#FFF9F9F9</color>
     <color name="window_accent">#FF5E5E5E</color>
 </resources>
