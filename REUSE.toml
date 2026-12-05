@@ -20,6 +20,7 @@ path = [
   "**/*.json",
   "Cargo.lock",
   "fuzz/Cargo.lock",
+  "tools/compatibility/signature-backends/Cargo.lock",
   "fuzz/corpus/vault_cbor/seed-*.cbor",
   "fuzz/corpus/approval_request/seed-*.cbor",
   "**/Package.resolved",
@@ -71,6 +72,14 @@ SPDX-License-Identifier = "Apache-2.0"
 # in each file states this change.
 [[annotations]]
 path = ["apps/android/core/designsystem/src/main/res/drawable/symbol_*.xml"]
+precedence = "override"
+SPDX-FileCopyrightText = "Google LLC"
+SPDX-License-Identifier = "Apache-2.0"
+
+# The Wycheproof vectors of the signature backend spike, converted into a line
+# format by vectors/convert.sh. Wycheproof is Apache-2.0 data of Google LLC.
+[[annotations]]
+path = ["tools/compatibility/signature-backends/vectors/*.txt"]
 precedence = "override"
 SPDX-FileCopyrightText = "Google LLC"
 SPDX-License-Identifier = "Apache-2.0"

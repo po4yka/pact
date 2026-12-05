@@ -37,7 +37,12 @@ allow = [
   "Unicode-3.0",
 ]
 confidence-threshold = 0.93
-exceptions = [{ crate = "minicbor@2.3.1", allow = ["BlueOak-1.0.0"] }]
+exceptions = [
+  { crate = "minicbor@2.3.1", allow = ["BlueOak-1.0.0"] },
+  # The constant-time helpers of the RustCrypto P-256 stack
+  # (docs/CRYPTOGRAPHY.md §14.5).
+  { crate = "subtle@2.6.1", allow = ["BSD-3-Clause"] },
+]
 
 [licenses.private]
 # The workspace crates have `publish = false`. Check their license too.

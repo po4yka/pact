@@ -19,3 +19,5 @@ python3 tools/compatibility/storage_probe.py -v
 ```
 
 If the loader cannot locate libsodium, set `PACT_PROBE_SODIUM` to its full library path. All probe inputs are public test data.
+
+The [signature backend spike](signature-backends/README.md) compares RustCrypto, libcrux, and aws-lc-rs for ECDSA P-256 and ML-DSA-87 with the Wycheproof vectors, on the host, the iOS simulator, and an Android emulator. It is a standalone Cargo project outside the release workspace.

@@ -8,12 +8,14 @@
 //! buffer type [`secret::SecretBytes`], and the checked operations of the
 //! platform secure storage in [`secure_storage`].
 //!
-//! The selected local vault composition is in [`vault`]. Signature and capsule
-//! processing require their own provider decisions (`docs/CRYPTOGRAPHY.md` §14).
+//! The selected local vault composition is in [`vault`]. The verification of
+//! the two signatures of `Pact-Sign-1` is in [`signature`]. Capsule processing
+//! requires its own provider decision (`docs/CRYPTOGRAPHY.md` §14).
 
 #![forbid(unsafe_code)]
 
 pub mod provider;
 pub mod secret;
 pub mod secure_storage;
+pub mod signature;
 pub mod vault;

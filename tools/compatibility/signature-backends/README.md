@@ -1,0 +1,42 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+# Signature backend spike
+
+This standalone Cargo project compares RustCrypto, libcrux, and aws-lc-rs for the two signatures of `Pact-Sign-1`: ECDSA P-256 with SHA-256 and pure ML-DSA-87. It is the comparison spike of [CRYPTOGRAPHY.md §14.1](../../../docs/CRYPTOGRAPHY.md#141-selection-criteria). No release crate depends on it. The results and the recommendation are in [the research note](../../../docs/research/2026-12-04-signature-backend-spike.md).
+
+The program runs the Wycheproof vectors, the public key encoding checks, the interop matrix, and a short timing for each backend. It prints a report and exits with code 1 if a backend gives a wrong result. Each adapter in `src/backend.rs` calls the public API of its crate and adds no check beyond what the API types require.
+
+## Vectors
+
+`vectors/convert.sh` downloads two Wycheproof files at a pinned commit, checks their SHA-256, and writes `mldsa87.txt` and `p256.txt`. The script gives the line format. The vectors are Apache-2.0 data of the Wycheproof project. Run the script again only to change the pin.
+
+## Run
+
+Run each command in this directory. The aws-lc-rs build needs a C compiler. Each command uses its own target directory.
+
+On the host:
+
+```sh
+CARGO_TARGET_DIR=$PWD/target cargo run --release
+```
+
+On a booted iOS simulator:
+
+```sh
+CARGO_TARGET_DIR=$PWD/target cargo build --release --target aarch64-apple-ios-sim
+xcrun simctl spawn booted "$PWD/target/aarch64-apple-ios-sim/release/pact-signature-spike"
+```
+
+The iPhone device build needs the deployment target of `tools/packaging/build-xcframework.sh`:
+
+```sh
+IPHONEOS_DEPLOYMENT_TARGET=27.0 CARGO_TARGET_DIR=$PWD/target cargo build --release --target aarch64-apple-ios
+```
+
+On an arm64 Android emulator or device, with NDK `30.0.16248370` and cargo-ndk 4.1.2:
+
+```sh
+CARGO_TARGET_DIR=$PWD/target cargo ndk -t arm64-v8a -P 31 build --release
+adb push target/aarch64-linux-android/release/pact-signature-spike /data/local/tmp/
+adb shell /data/local/tmp/pact-signature-spike
+```
