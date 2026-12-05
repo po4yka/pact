@@ -207,6 +207,19 @@ impl AddressedRequest {
         self.deadline.check(now)
     }
 
+    /// Carries forward the time spent authorizing a locally issued request.
+    ///
+    /// # Errors
+    ///
+    /// Rejects stale clocks or inconsistent deadlines. Failure is permanent.
+    pub fn finish_signing(
+        &mut self,
+        signing: Deadline,
+        now: LocalTime,
+    ) -> Result<(), ErrorCategory> {
+        self.deadline.tighten(signing, now)
+    }
+
     /// Returns the signed content for policy and freshness checks.
     #[must_use]
     pub const fn get(&self) -> &SignedRequest {

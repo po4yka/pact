@@ -94,7 +94,12 @@ nonisolated final class Session: Sendable {
             guard let core = self.state.withLock({ $0.core }) else {
                 throw ExchangeError.Cancelled
             }
-            try core.trust(appDigest: digest, status: list.body, fetchedAt: list.timestamp)
+            try core.trust(
+                appDigest: digest,
+                status: list.body,
+                fetchedAt: list.timestamp,
+                maxAge: list.maxAge
+            )
             return .secondCode(try core.inspect(introduction: packet))
         }
     }
@@ -103,6 +108,7 @@ nonisolated final class Session: Sendable {
         guard state.withLock({ !$0.closed && $0.core == nil }) else {
             throw ExchangeError.Cancelled
         }
+        try signer.checkHardware()
         let files = try Files()
         let core = try Exchange(native: signer, directory: files.journal.path)
         let active = state.withLock { current in

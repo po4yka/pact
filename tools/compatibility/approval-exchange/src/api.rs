@@ -53,6 +53,12 @@ pub struct PublicKeys {
     pub quantum: Vec<u8>,
 }
 
+#[derive(uniffi::Record)]
+pub struct ExchangeClock {
+    pub elapsed_millis: u64,
+    pub utc_millis: u64,
+}
+
 pub(crate) struct Signatures {
     pub classic: Vec<u8>,
     pub quantum: Vec<u8>,
@@ -63,7 +69,7 @@ pub trait ExchangeNative: Send + Sync {
     fn keys(&self) -> Result<PublicKeys>;
     fn sign_classic(&self, message: Vec<u8>) -> Result<Vec<u8>>;
     fn sign_quantum(&self, message: Vec<u8>) -> Result<Vec<u8>>;
-    fn elapsed_millis(&self) -> Result<u64>;
+    fn clock(&self) -> Result<ExchangeClock>;
     fn enroll(&self, challenge: Vec<u8>) -> Result<Vec<Vec<u8>>>;
     fn confirm(&self, prompt: String, extra: Vec<u8>) -> Result<Vec<u8>>;
     fn sign_confirmation(&self) -> Result<Vec<u8>>;
@@ -187,8 +193,14 @@ impl Exchange {
     pub fn inspect(&self, introduction: Vec<u8>) -> Result<String> {
         self.run(|s| s.inspect(self, &introduction))
     }
-    pub fn trust(&self, app_digest: Vec<u8>, status: Vec<u8>, fetched_at: u64) -> Result<()> {
-        self.run(|s| s.trust(self, app_digest, status, fetched_at))
+    pub fn trust(
+        &self,
+        app_digest: Vec<u8>,
+        status: Vec<u8>,
+        fetched_at: u64,
+        max_age: u64,
+    ) -> Result<()> {
+        self.run(|s| s.trust(self, app_digest, status, fetched_at, max_age))
     }
     pub fn pair(&self) -> Result<()> {
         self.run(|s| s.pair())

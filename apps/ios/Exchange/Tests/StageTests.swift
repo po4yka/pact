@@ -39,7 +39,7 @@ struct StageTests {
                 #expect(error?.code == LAError.invalidContext.rawValue)
             }
         }
-        #expect(throws: ExchangeError.Cancelled) { try signer.elapsedMillis() }
+        #expect(throws: ExchangeError.Cancelled) { try signer.clock() }
     }
 
     @Test

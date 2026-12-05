@@ -9,6 +9,7 @@ nonisolated struct Revocations: Sendable {
     private static let limit = 2 * 1024 * 1024
 
     let timestamp: UInt64
+    let maxAge: UInt64
     let body: Data
 
     @concurrent
@@ -42,8 +43,8 @@ nonisolated struct Revocations: Sendable {
             }
             try Task.checkCancellation()
             guard !body.isEmpty else { throw InvalidStatus() }
-            let timestamp = try effectiveTime(http, started: start, ended: .now)
-            return Revocations(timestamp: timestamp, body: body)
+            let time = try effectiveTime(http, started: start, ended: .now)
+            return Revocations(timestamp: time.issued, maxAge: time.maxAge, body: body)
         } onCancel: {
             bytes.task.cancel()
         }
@@ -53,7 +54,7 @@ nonisolated struct Revocations: Sendable {
         _ http: HTTPURLResponse,
         started: Date,
         ended: Date
-    ) throws -> UInt64 {
+    ) throws -> (issued: UInt64, maxAge: UInt64) {
         let format = DateFormatter()
         format.locale = Locale(identifier: "en_US_POSIX")
         format.timeZone = .gmt
@@ -63,15 +64,12 @@ nonisolated struct Revocations: Sendable {
             issued <= ended, started <= ended,
             let control = http.value(forHTTPHeaderField: "Cache-Control")
         else { throw InvalidStatus() }
-        let lifetime = try min(maxAge(control), 86_400)
+        let lifetime = try maxAge(control)
         let age = try seconds(http.value(forHTTPHeaderField: "Age") ?? "0")
-        guard age < lifetime else { throw InvalidStatus() }
-        let earliest = min(issued, started.addingTimeInterval(-Double(age)))
-        let base = floor(earliest.timeIntervalSince1970) - Double(86_400 - lifetime)
-        guard let timestamp = UInt64(exactly: base),
-            ended.timeIntervalSince1970 < base + 86_400
+        guard lifetime > 0, let start = UInt64(exactly: floor(started.timeIntervalSince1970)),
+            let issue = UInt64(exactly: floor(issued.timeIntervalSince1970)), start >= age
         else { throw InvalidStatus() }
-        return timestamp
+        return (min(issue, start - age), lifetime)
     }
 
     private static func maxAge(_ control: String) throws -> UInt64 {

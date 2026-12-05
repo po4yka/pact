@@ -10,12 +10,11 @@ use crate::{
     capsule::{self, Private, Public},
     identity::{Card, Enrollment},
     pair::Pair,
-    session::utc,
 };
 use hpke::{Kem, kem::XWing};
 use pact_codec::{Reader, Writer};
 use pact_crypto::vault::{SystemEntropy, digest};
-use pact_protocol::binding::Route;
+use pact_protocol::binding::{Deadline, LocalTime, Route};
 use pact_types::{PolicyHash, RelationshipId};
 use zeroize::Zeroizing;
 
@@ -35,8 +34,8 @@ struct Trust {
     app: [u8; 32],
     status: Vec<u8>,
     fetched: u64,
-    observed: u64,
-    elapsed: u64,
+    max_age: u64,
+    observed: LocalTime,
 }
 
 pub(crate) struct Pairing {
@@ -45,6 +44,7 @@ pub(crate) struct Pairing {
     local: Option<Card>,
     peer: Option<Card>,
     trust: Option<Trust>,
+    validity: Option<Deadline>,
     outgoing: Option<Enrollment>,
     incoming: Option<Enrollment>,
     pins: Option<Pair>,
@@ -63,6 +63,7 @@ impl Pairing {
             local: None,
             peer: None,
             trust: None,
+            validity: None,
             outgoing: None,
             incoming: None,
             pins: None,
@@ -141,25 +142,26 @@ impl Pairing {
 
     pub fn trust(
         &mut self,
-        e: &Exchange,
+        observed: LocalTime,
         app: Vec<u8>,
         status: Vec<u8>,
         fetched: u64,
+        max_age: u64,
     ) -> Result<()> {
         if self.incoming.is_some() || status.len() > 2 * 1024 * 1024 || self.trust.is_some() {
             return Err(Rejected);
         }
         self.trust = Some(Trust {
+            max_age,
             app: app.try_into().map_err(|_| Rejected)?,
             status,
             fetched,
-            observed: utc()?.as_secs(),
-            elapsed: e.callback(|n| n.elapsed_millis())?,
+            observed,
         });
         Ok(())
     }
 
-    pub fn check_registration(&self, e: &Exchange) -> Result<()> {
+    fn register(&mut self, e: &Exchange) -> Result<()> {
         let enrollment = self.incoming.as_ref().ok_or(Stale)?;
         let Some((key, certs)) = enrollment.chain.split_first() else {
             return if self.trust.is_none() {
@@ -168,31 +170,39 @@ impl Pairing {
                 Err(Rejected)
             };
         };
-        let trust = self.trust.as_ref().ok_or(Rejected)?;
-        let delta = e
-            .callback(|n| n.elapsed_millis())?
-            .checked_sub(trust.elapsed)
-            .ok_or(Stale)?;
-        let now = utc()?.as_secs();
-        if now < trust.observed || trust.fetched > trust.observed {
+        let trust = self.trust.take().ok_or(Rejected)?;
+        let boot = trust.observed.boot.ok_or(Stale)?;
+        let clock = crate::session::now(e, boot)?;
+        let now = clock.utc.since_unix_epoch().as_secs();
+        if trust.fetched > trust.observed.utc.since_unix_epoch().as_secs() {
             return Err(Stale);
         }
-        let latest = now.max(
-            trust
-                .observed
-                .checked_add(delta.div_ceil(1000))
-                .ok_or(Stale)?,
-        );
         let actual = attestation::verify(
             certs,
             &self.cards()?.0.nonce,
             &trust.app,
-            &trust.status,
-            trust.fetched,
-            latest,
+            attestation::Status {
+                bytes: &trust.status,
+                fetched: trust.fetched,
+                max_age: trust.max_age,
+            },
+            now,
         )?;
-        if actual.as_slice() != key {
+        if actual.key.as_slice() != key {
             return Err(Rejected);
+        }
+        let expires =
+            pact_types::UtcTime::from_unix_epoch(std::time::Duration::from_secs(actual.expires));
+        let mut valid = Deadline::registration(expires, trust.observed)?;
+        valid.check(clock)?;
+        valid.check(crate::session::now(e, boot)?)?;
+        self.validity = Some(valid);
+        Ok(())
+    }
+
+    pub fn check_registration(&mut self, time: LocalTime) -> Result<()> {
+        if let Some(valid) = self.validity.as_mut() {
+            valid.check(time)?;
         }
         Ok(())
     }
@@ -210,7 +220,7 @@ impl Pairing {
         let decoded =
             capsule::decrypt(&self.private, &self.transcript(false)?, &peer.hash, enc, ct)?;
         self.incoming = Some(Enrollment::read(&decoded)?);
-        self.check_registration(e)?;
+        self.register(e)?;
         let head = self.transcript(true)?;
         let (local, peer) = self.cards()?;
         let local = local.pin(self.outgoing.as_ref().ok_or(Stale)?, head)?;

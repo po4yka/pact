@@ -107,11 +107,11 @@ pub(super) fn check(status: &[u8], certs: &[&[u8]]) -> Check<()> {
     Ok(())
 }
 
-pub(super) fn check_age(fetched_at: u64, now: u64) -> Check<()> {
-    if now.checked_sub(fetched_at).ok_or(INVALID)? >= 86_400 {
+pub(super) fn check_age(fetched_at: u64, max_age: u64, now: u64) -> Check<u64> {
+    if now.checked_sub(fetched_at).ok_or(INVALID)? >= 86_400.min(max_age) {
         return Err(INVALID);
     }
-    Ok(())
+    fetched_at.checked_add(max_age.min(86_400)).ok_or(INVALID)
 }
 
 fn serial(bytes: &[u8]) -> Check<String> {
@@ -175,9 +175,12 @@ mod tests {
 
     #[test]
     fn rejects_old_and_future_status() {
-        assert_eq!(check_age(100, 86_499), Ok(()));
-        assert_eq!(check_age(100, 86_500), Err(INVALID));
-        assert_eq!(check_age(100, 99), Err(INVALID));
+        assert_eq!(check_age(100, u64::MAX, 86_499), Ok(86_500));
+        assert_eq!(check_age(100, u64::MAX, 86_500), Err(INVALID));
+        assert_eq!(check_age(100, u64::MAX, 99), Err(INVALID));
+        assert_eq!(check_age(100, 0, 100), Err(INVALID));
+        assert_eq!(check_age(100, 60, 159), Ok(160));
+        assert_eq!(check_age(100, 60, 160), Err(INVALID));
     }
 
     #[test]

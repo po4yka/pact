@@ -5,9 +5,17 @@ package dev.po4yka.pact.exchange
 import android.os.SystemClock
 import android.security.ConfirmationPrompt
 import java.util.concurrent.atomic.AtomicReference
+import uniffi.approval_exchange.ExchangeClock
 import uniffi.approval_exchange.ExchangeException
 import uniffi.approval_exchange.ExchangeNative
 import uniffi.approval_exchange.PublicKeys
+
+internal fun readClock(): ExchangeClock {
+    val elapsed = SystemClock.elapsedRealtime()
+    val utc = System.currentTimeMillis()
+    if (elapsed < 0 || utc < 0) throw ExchangeException.Stale()
+    return ExchangeClock(elapsedMillis = elapsed.toULong(), utcMillis = utc.toULong())
+}
 
 internal class AndroidNative(
     private val activity: ExchangeActivity,
@@ -27,7 +35,7 @@ internal class AndroidNative(
         store.clear()
     }
 
-    override fun elapsedMillis(): ULong = guarded { SystemClock.elapsedRealtime().toULong() }
+    override fun clock(): ExchangeClock = guarded { readClock() }
 
     override fun keys(): PublicKeys = guarded { store.create() }
 

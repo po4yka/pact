@@ -25,16 +25,26 @@ const ROOTS: [&str; 2] = [
     "6d9db4ce6c5c0b293166d08986e05774a8776ceb525d9e4329520de12ba4bcc0",
 ];
 
+pub(crate) struct Status<'a> {
+    pub bytes: &'a [u8],
+    pub fetched: u64,
+    pub max_age: u64,
+}
+
+pub(crate) struct Registration {
+    pub key: [u8; 65],
+    pub expires: u64,
+}
+
 /// Verifies the complete chain in leaf-first order and returns the registered SEC1 key.
 /// The caller must associate the key with the pinned responder device and epoch.
 pub(crate) fn verify(
     chain: &[Vec<u8>],
     challenge: &[u8; 32],
     app_digest: &[u8; 32],
-    status: &[u8],
-    fetched_at: u64,
+    status: Status<'_>,
     now: u64,
-) -> Check<[u8; 65]> {
+) -> Check<Registration> {
     if !(2..=8).contains(&chain.len())
         || chain.iter().any(|c| c.is_empty() || c.len() > 8192)
         || *challenge == [0; 32]
@@ -42,14 +52,15 @@ pub(crate) fn verify(
     {
         return Err(INVALID);
     }
-    revocation::check_age(fetched_at, now)?;
+    let expires = revocation::check_age(status.fetched, status.max_age, now)?;
     let anchor = chain.last().ok_or(INVALID)?;
     if !ROOTS.contains(&hex(digest(&SHA256, anchor).as_ref())?.as_str()) {
         return Err(INVALID);
     }
-    let (key, serials) = check_chain(chain, challenge, app_digest, now)?;
-    revocation::check(status, &serials)?;
-    Ok(key)
+    let (mut registration, serials) = check_chain(chain, challenge, app_digest, now)?;
+    revocation::check(status.bytes, &serials)?;
+    registration.expires = registration.expires.min(expires);
+    Ok(registration)
 }
 
 fn check_chain<'a>(
@@ -57,7 +68,7 @@ fn check_chain<'a>(
     challenge: &[u8; 32],
     app_digest: &[u8; 32],
     now: u64,
-) -> Check<([u8; 65], Vec<&'a [u8]>)> {
+) -> Check<(Registration, Vec<&'a [u8]>)> {
     let certificates = chain
         .iter()
         .map(|cert| CertificateDer::from(cert.as_slice()))
@@ -85,9 +96,11 @@ fn check_chain<'a>(
     {
         return Err(INVALID);
     }
+    let mut expires = u64::MAX;
     let mut serials = Vec::with_capacity(chain.len());
     for (i, cert) in chain.iter().enumerate() {
         let fields = certificate::fields(cert, now, i == 0)?;
+        expires = expires.min(fields.expires);
         serials.push(fields.serial);
         if fields.provisioning && i != 1 {
             return Err(INVALID);
@@ -99,7 +112,7 @@ fn check_chain<'a>(
         }
     }
     let key = certificate::confirmation_key(leaf.subject_public_key_info().as_ref())?;
-    Ok((key, serials))
+    Ok((Registration { key, expires }, serials))
 }
 
 fn invalid<T>(_: T) -> ErrorCategory {

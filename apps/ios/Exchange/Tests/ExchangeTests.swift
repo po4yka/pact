@@ -8,7 +8,7 @@ import Testing
 @testable import Stage
 
 private nonisolated final class TestSigner: ExchangeNative {
-    private let clock = Signer()
+    private let source = Signer()
     private let classic = P256.Signing.PrivateKey()
     private let quantum: MLDSA87.PrivateKey
 
@@ -31,8 +31,8 @@ private nonisolated final class TestSigner: ExchangeNative {
         try quantum.signature(for: message)
     }
 
-    func elapsedMillis() throws -> UInt64 {
-        try clock.elapsedMillis()
+    func clock() throws -> ExchangeClock {
+        try source.clock()
     }
 
     func enroll(challenge: Data) throws -> [Data] { [] }

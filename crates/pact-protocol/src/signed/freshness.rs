@@ -66,6 +66,44 @@ impl Deadline {
         })
     }
 
+    /// Tracks the earliest certificate or status expiry in the current session.
+    ///
+    /// # Errors
+    ///
+    /// Rejects absent boot evidence or a deadline outside the next 24 hours.
+    pub fn registration(expires: UtcTime, now: LocalTime) -> Result<Self, ErrorCategory> {
+        let remaining = expires
+            .since_unix_epoch()
+            .checked_sub(now.utc.since_unix_epoch())
+            .ok_or(ErrorCategory::StaleState)?;
+        if now.boot.is_none() || remaining.is_zero() || remaining > Duration::from_hours(24) {
+            return Err(ErrorCategory::StaleState);
+        }
+        Ok(Self {
+            expires,
+            interactive: true,
+            remaining,
+            last: Some(now),
+        })
+    }
+
+    pub(super) fn tighten(
+        &mut self,
+        mut signing: Self,
+        now: LocalTime,
+    ) -> Result<(), ErrorCategory> {
+        self.check(now)?;
+        if signing.check(now).is_err()
+            || signing.expires != self.expires
+            || signing.interactive != self.interactive
+        {
+            self.last = None;
+            return Err(ErrorCategory::StaleState);
+        }
+        self.remaining = self.remaining.min(signing.remaining);
+        Ok(())
+    }
+
     /// Reduces the remaining interval after each native callback.
     ///
     /// # Errors
@@ -114,6 +152,30 @@ mod tests {
             elapsed: MonotonicTime::from_origin(Duration::from_secs(seconds)),
             boot: Some([1; 32]),
         }
+    }
+
+    #[test]
+    fn registration_expires_during_commit_even_if_the_wall_clock_stops() {
+        let mut valid = Deadline::registration(now(101).utc, now(100)).unwrap();
+        valid.check(now(100)).unwrap();
+        assert!(
+            valid
+                .check(LocalTime {
+                    elapsed: now(101).elapsed,
+                    ..now(100)
+                })
+                .is_err()
+        );
+        assert!(valid.check(now(100)).is_err());
+    }
+
+    #[test]
+    fn binding_does_not_reset_the_last_authorization_clock() {
+        let mut signing = Deadline::registration(now(200).utc, now(100)).unwrap();
+        signing.check(now(160)).unwrap();
+        let mut bound = Deadline::registration(now(200).utc, now(100)).unwrap();
+        assert!(bound.tighten(signing, now(150)).is_err());
+        assert!(bound.check(now(165)).is_err());
     }
 
     #[test]

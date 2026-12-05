@@ -78,6 +78,7 @@ internal fun ExchangeScreen(
 
 @Composable
 private fun Start(supported: Boolean, busy: Boolean, start: (Boolean) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
     var proof by remember { mutableStateOf(false) }
     Text(stringResource(R.string.test_scope))
     Text(stringResource(R.string.transfer))
@@ -99,6 +100,7 @@ private fun Start(supported: Boolean, busy: Boolean, start: (Boolean) -> Unit) {
     } else Text(stringResource(R.string.no_confirmation))
     Button(onClick = { start(proof) }, modifier = Modifier.fillMaxWidth(), enabled = !busy) {
         Text(stringResource(R.string.begin))
+    }
     }
 }
 
@@ -160,6 +162,7 @@ private fun Deadline(screen: ScreenState) {
 
 @Composable
 private fun Review(screen: ScreenState, choose: (Action) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
     var confirming by remember { mutableStateOf(false) }
     Text(screen.details, Modifier.sensitiveData())
     Deadline(screen)
@@ -183,5 +186,6 @@ private fun Review(screen: ScreenState, choose: (Action) -> Unit) {
             Text(stringResource(R.string.approve), Modifier.sensitiveData())
         }
         Choice(R.string.decline) { choose(Action.DECLINE) }
+    }
     }
 }

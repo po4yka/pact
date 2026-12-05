@@ -18,7 +18,7 @@ use pact_protocol::{
     response,
 };
 use pact_types::{MonotonicTime, UtcTime};
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::time::Duration;
 
 struct Committed {
     route: Route,
@@ -41,17 +41,11 @@ pub(crate) struct Session {
     boot: [u8; 32],
 }
 
-pub(crate) fn utc() -> Result<Duration> {
-    SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map_err(|_| Stale)
-}
-
-fn now(exchange: &Exchange, boot: [u8; 32]) -> Result<LocalTime> {
-    let elapsed = exchange.callback(|n| n.elapsed_millis())?;
+pub(crate) fn now(exchange: &Exchange, boot: [u8; 32]) -> Result<LocalTime> {
+    let clock = exchange.callback(|n| n.clock())?;
     Ok(LocalTime {
-        elapsed: MonotonicTime::from_origin(Duration::from_millis(elapsed)),
-        utc: UtcTime::from_unix_epoch(utc()?),
+        elapsed: MonotonicTime::from_origin(Duration::from_millis(clock.elapsed_millis)),
+        utc: UtcTime::from_unix_epoch(Duration::from_millis(clock.utc_millis)),
         boot: Some(boot),
     })
 }
@@ -115,8 +109,16 @@ impl Session {
     pub fn inspect(&mut self, e: &Exchange, bytes: &[u8]) -> Result<String> {
         self.pairing.inspect(e, bytes)
     }
-    pub fn trust(&mut self, e: &Exchange, app: Vec<u8>, status: Vec<u8>, at: u64) -> Result<()> {
-        self.pairing.trust(e, app, status, at)
+    pub fn trust(
+        &mut self,
+        e: &Exchange,
+        app: Vec<u8>,
+        status: Vec<u8>,
+        at: u64,
+        max_age: u64,
+    ) -> Result<()> {
+        self.pairing
+            .trust(now(e, self.boot)?, app, status, at, max_age)
     }
     pub fn pair(&mut self) -> Result<()> {
         self.pairing.pair()
@@ -141,7 +143,8 @@ impl Session {
         let sig = sign(e, &msg, || Ok(deadline.check(now(e, self.boot)?)?))?;
         let content = capsule::signed(&msg, &sig, None)?;
         let mut bound = pair.bind(&content, true, start)?;
-        bound.check_deadline(now(e, self.boot)?)?;
+        let after = now(e, self.boot)?;
+        bound.finish_signing(deadline, after)?;
         let route = pair.route(Direction::Request, true);
         let packet = self.pairing.seal(&route, &content)?;
         e.save(&self.journal, 1, &packet)?;
@@ -251,10 +254,15 @@ impl Session {
             &route,
             &payload,
         )?;
-        self.pairing.check_registration(e)?;
-        bound.check_deadline(now(e, self.boot)?)?;
+        let mut check = || -> Result<()> {
+            let local = now(e, self.boot)?;
+            self.pairing.check_registration(local)?;
+            bound.check_deadline(local)?;
+            Ok(())
+        };
+        check()?;
         e.save(&self.journal, 2, packet)?;
-        bound.check_deadline(now(e, self.boot)?)?;
+        check()?;
         let decision = if binding.decision == Decision::Approve {
             "confirmed"
         } else {

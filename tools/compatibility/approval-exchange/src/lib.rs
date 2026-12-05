@@ -9,7 +9,7 @@ mod pair;
 mod pairing;
 mod session;
 
-pub use api::{Exchange, ExchangeError, ExchangeNative, PublicKeys};
+pub use api::{Exchange, ExchangeClock, ExchangeError, ExchangeNative, PublicKeys};
 
 uniffi::setup_scaffolding!();
 

@@ -55,7 +55,7 @@ apksigner verify --print-certs "$apk"
 adb install "$apk"
 ```
 
-For Android Protected Confirmation, give the iPhone tester the SHA-256 signing certificate digest from the verified APK through a separate trusted channel. Select registration on Android before you start. Registration or confirmation failure ends the test. Use Android as the responder to test this proof.
+For Android Protected Confirmation, the iPhone tester MUST run `apksigner verify --print-certs` on an independently trusted copy of the Stage B APK. Use its SHA-256 signing certificate digest. Reject a digest supplied by the peer. Select registration on Android before you start. Registration or confirmation failure ends the test. Use Android as the responder to test this proof.
 
 Keep both test screens open. Transfer the offers in both directions. Compare every character of the first code on both screens. If the codes match, transfer the introductions and compare the second code. End the session on either mismatch. Choose which device sends the request. Transfer the request, review it, then transfer and verify the signed answer before the deadline.
 

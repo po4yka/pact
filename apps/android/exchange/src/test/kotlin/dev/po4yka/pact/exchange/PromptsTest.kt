@@ -52,7 +52,10 @@ class PromptsTest {
             val prompts = Prompts(activity)
             val pending = CompletableFuture.runAsync {
                 assertThrows(ExchangeException.Cancelled::class.java) {
-                    prompts.authorize(Signature.getInstance("SHA256withECDSA"), R.string.authorize_classic)
+                    prompts.authorize(
+                        Signature.getInstance("SHA256withECDSA"),
+                        R.string.authorize_classic,
+                    )
                 }
             }
             val main = shadowOf(Looper.getMainLooper())

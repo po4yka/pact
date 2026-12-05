@@ -70,42 +70,47 @@ nonisolated final class Signer: ExchangeNative {
         }
     }
 
-    func keys() throws -> PublicKeys {
+    func checkHardware() throws {
         #if targetEnvironment(simulator)
             throw ExchangeError.Unavailable
         #else
-            guard SecureEnclave.isAvailable,
-                let acl = SecAccessControlCreateWithFlags(
-                    nil,
-                    kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly,
-                    [.privateKeyUsage, .userPresence],
-                    nil
-                )
-            else { throw ExchangeError.Unavailable }
-            let classic = try withContext { context in
-                guard unsafe context.canEvaluatePolicy(.deviceOwnerAuthentication, error: nil)
-                else { throw ExchangeError.Unavailable }
-                return try SecureEnclave.P256.Signing.PrivateKey(
-                    accessControl: acl,
-                    authenticationContext: context
-                )
-            }
-            let quantum = try withContext {
-                try SecureEnclave.MLDSA87.PrivateKey(accessControl: acl, authenticationContext: $0)
-            }
-            let handles = Handles(
-                classic: classic.dataRepresentation,
-                quantum: quantum.dataRepresentation
-            )
-            try state.withLock {
-                guard !$0.closed, $0.handles == nil else { throw ExchangeError.Cancelled }
-                $0.handles = handles
-            }
-            return PublicKeys(
-                classic: classic.publicKey.x963Representation,
-                quantum: quantum.publicKey.rawRepresentation
-            )
+            guard SecureEnclave.isAvailable else { throw ExchangeError.Unavailable }
         #endif
+    }
+
+    func keys() throws -> PublicKeys {
+        try checkHardware()
+        guard
+            let acl = SecAccessControlCreateWithFlags(
+                nil,
+                kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly,
+                [.privateKeyUsage, .userPresence],
+                nil
+            )
+        else { throw ExchangeError.Unavailable }
+        let classic = try withContext { context in
+            guard unsafe context.canEvaluatePolicy(.deviceOwnerAuthentication, error: nil)
+            else { throw ExchangeError.Unavailable }
+            return try SecureEnclave.P256.Signing.PrivateKey(
+                accessControl: acl,
+                authenticationContext: context
+            )
+        }
+        let quantum = try withContext {
+            try SecureEnclave.MLDSA87.PrivateKey(accessControl: acl, authenticationContext: $0)
+        }
+        let handles = Handles(
+            classic: classic.dataRepresentation,
+            quantum: quantum.dataRepresentation
+        )
+        try state.withLock {
+            guard !$0.closed, $0.handles == nil else { throw ExchangeError.Cancelled }
+            $0.handles = handles
+        }
+        return PublicKeys(
+            classic: classic.publicKey.x963Representation,
+            quantum: quantum.publicKey.rawRepresentation
+        )
     }
 
     private func authorizedHandles(_ message: Data) throws -> Handles {
@@ -140,10 +145,15 @@ nonisolated final class Signer: ExchangeNative {
         }
     }
 
-    func elapsedMillis() throws -> UInt64 {
+    func clock() throws -> ExchangeClock {
         guard !state.withLock({ $0.closed }) else { throw ExchangeError.Cancelled }
         let elapsed = start.duration(to: .now).components
-        return UInt64(elapsed.seconds) * 1000 + UInt64(elapsed.attoseconds / 1_000_000_000_000_000)
+        guard let utc = UInt64(exactly: floor(Date.now.timeIntervalSince1970 * 1000)) else {
+            throw ExchangeError.Stale
+        }
+        let millis =
+            UInt64(elapsed.seconds) * 1000 + UInt64(elapsed.attoseconds / 1_000_000_000_000_000)
+        return ExchangeClock(elapsedMillis: millis, utcMillis: utc)
     }
 
     func enroll(challenge: Data) throws -> [Data] { [] }

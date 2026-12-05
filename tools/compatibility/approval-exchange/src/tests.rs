@@ -55,8 +55,11 @@ impl ExchangeNative for TestKeys {
             .encode()
             .to_vec())
     }
-    fn elapsed_millis(&self) -> Result<u64> {
-        Ok(self.elapsed.load(Ordering::Acquire))
+    fn clock(&self) -> Result<ExchangeClock> {
+        Ok(ExchangeClock {
+            elapsed_millis: self.elapsed.load(Ordering::Acquire),
+            utc_millis: 1_800_000_000_000,
+        })
     }
     fn enroll(&self, _: Vec<u8>) -> Result<Vec<Vec<u8>>> {
         Ok(Vec::new())

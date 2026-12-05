@@ -18,6 +18,7 @@ const EC_PUBLIC_KEY: ObjectIdentifier = ObjectIdentifier::new_unwrap("1.2.840.10
 const P256: ObjectIdentifier = ObjectIdentifier::new_unwrap("1.2.840.10045.3.1.7");
 
 pub(super) struct Fields<'a> {
+    pub expires: u64,
     pub serial: &'a [u8],
     pub attestation: Option<&'a [u8]>,
     pub provisioning: bool,
@@ -33,7 +34,9 @@ pub(super) fn fields(bytes: &[u8], now: u64, leaf: bool) -> Check<Fields<'_>> {
     read(&mut tbs, Tag::Sequence)?;
     read(&mut tbs, Tag::Sequence)?;
     let mut validity = SliceReader::new(read(&mut tbs, Tag::Sequence)?).map_err(invalid)?;
-    if now < time(&mut validity)? || now > time(&mut validity)? {
+    let start = time(&mut validity)?;
+    let expires = time(&mut validity)?;
+    if now < start || now >= expires {
         return Err(INVALID);
     }
     validity.finish().map_err(invalid)?;
@@ -54,6 +57,7 @@ pub(super) fn fields(bytes: &[u8], now: u64, leaf: bool) -> Check<Fields<'_>> {
         return Err(INVALID);
     }
     Ok(Fields {
+        expires,
         serial,
         attestation: extensions.get(&ATTESTATION).copied(),
         provisioning: extensions.contains_key(&PROVISIONING),

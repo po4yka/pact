@@ -205,9 +205,23 @@ fn validates_signed_path_but_never_trusts_a_test_root() {
     let certs = chain();
     let (key, serials) = check_chain(&certs, &NONCE, &APP, NOW).unwrap();
     assert_eq!(serials, [&[1][..], &[0, 128][..], &[3][..]]);
-    assert_eq!(key.as_slice(), public(1));
+    assert_eq!(key.key.as_slice(), public(1));
+    assert_eq!(key.expires, 1_830_297_600);
     assert_eq!(revocation::check(STATUS, &serials), Ok(()));
-    assert!(verify(&certs, &NONCE, &APP, STATUS, NOW, NOW).is_err());
+    assert!(
+        verify(
+            &certs,
+            &NONCE,
+            &APP,
+            Status {
+                bytes: STATUS,
+                fetched: NOW,
+                max_age: 60
+            },
+            NOW
+        )
+        .is_err()
+    );
     assert!(check_chain(&certs, &NONCE, &APP, NOW + 100_000_000).is_err());
     for serial in ["1", "80", "3"] {
         let blocked = format!(r#"{{"entries":{{"{serial}":{{"status":"SUSPENDED"}}}}}}"#);
