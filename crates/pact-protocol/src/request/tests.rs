@@ -81,6 +81,7 @@ fn claim_intent() -> ClaimIntent {
 
 pub(crate) fn request(intent: Intent) -> ApprovalRequest {
     ApprovalRequest {
+        required_profiles: crate::RequiredProfiles::V1,
         request_id: RequestId::from_bytes([0x11; 32]),
         challenge: Challenge::from_bytes([0x22; 32]),
         initiator_device_id: DeviceId::from_bytes([0x33; 32]),

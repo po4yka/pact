@@ -110,6 +110,12 @@ byte_identifier!(
 );
 
 byte_identifier!(
+    /// SHA-512 of the exact request `ToBeSigned` bytes (CRYPTOGRAPHY §7.1).
+    RequestHash,
+    64
+);
+
+byte_identifier!(
     /// The SHA-512 hash of the immutable payload of an operation
     /// (`docs/ARCHITECTURE.md` §15.4, `immutable_payload_hash`).
     PayloadHash,

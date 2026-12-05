@@ -76,6 +76,8 @@ The verifier accepts the object only if all of these are true:
 - `sender_device_reference` is the device of that bundle;
 - the P-256 signature and the ML-DSA-87 signature are both valid for that bundle ([CRYPTOGRAPHY.md §7.1](../../docs/CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object)).
 
+The verifier hashes the exact signing input with SHA-512. Before the caller can read the signed content, it must bind the request to the authenticated route and local responder permissions ([ARCHITECTURE §7.6](../../docs/ARCHITECTURE.md#76-approval-algorithm)).
+
 The verifier does not compute the bundle hash. The contact store gives the pinned bundle with its device. It does not exist yet.
 
 ## Open
