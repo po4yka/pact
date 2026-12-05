@@ -1,0 +1,158 @@
+// SPDX-License-Identifier: MPL-2.0
+
+import CryptoKit
+import ExchangeBindings
+import Foundation
+import LocalAuthentication
+import Security
+import Synchronization
+
+private nonisolated final class Prompt: NSObject {
+    let context = LAContext()
+
+    @objc func cancel(_ notification: Notification) {
+        context.invalidate()
+    }
+}
+
+nonisolated final class Signer: ExchangeNative {
+    private struct Handles {
+        let classic: Data
+        let quantum: Data
+    }
+
+    private struct State {
+        var closed = false
+        var handles: Handles?
+    }
+
+    private let state = Mutex(State())
+    private let start = ContinuousClock.now
+    private let notices = NotificationCenter()
+    private static let cancellation = Notification.Name("ExchangeRetired")
+
+    func invalidate() {
+        state.withLock {
+            $0.closed = true
+            $0.handles = nil
+        }
+        notices.post(name: Self.cancellation, object: nil)
+    }
+
+    func withContext<T>(_ action: (LAContext) throws -> T) throws -> T {
+        let prompt = Prompt()
+        prompt.context.touchIDAuthenticationAllowableReuseDuration = 0
+        prompt.context.localizedReason = "Authorize a Pact test key operation."
+        notices.addObserver(
+            prompt,
+            selector: #selector(Prompt.cancel),
+            name: Self.cancellation,
+            object: nil
+        )
+        defer {
+            notices.removeObserver(prompt)
+            prompt.context.invalidate()
+        }
+        guard !state.withLock({ $0.closed }) else { throw ExchangeError.Cancelled }
+        do {
+            let result = try action(prompt.context)
+            guard !state.withLock({ $0.closed }) else { throw ExchangeError.Cancelled }
+            return result
+        } catch {
+            if state.withLock({ $0.closed }) { throw ExchangeError.Cancelled }
+            if let failure = error as? LAError {
+                switch failure.code {
+                case .userCancel, .appCancel, .systemCancel: throw ExchangeError.Cancelled
+                default: break
+                }
+            }
+            throw ExchangeError.Unavailable
+        }
+    }
+
+    func keys() throws -> PublicKeys {
+        #if targetEnvironment(simulator)
+            throw ExchangeError.Unavailable
+        #else
+            guard SecureEnclave.isAvailable,
+                let acl = SecAccessControlCreateWithFlags(
+                    nil,
+                    kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly,
+                    [.privateKeyUsage, .userPresence],
+                    nil
+                )
+            else { throw ExchangeError.Unavailable }
+            let classic = try withContext { context in
+                guard unsafe context.canEvaluatePolicy(.deviceOwnerAuthentication, error: nil)
+                else { throw ExchangeError.Unavailable }
+                return try SecureEnclave.P256.Signing.PrivateKey(
+                    accessControl: acl,
+                    authenticationContext: context
+                )
+            }
+            let quantum = try withContext {
+                try SecureEnclave.MLDSA87.PrivateKey(accessControl: acl, authenticationContext: $0)
+            }
+            let handles = Handles(
+                classic: classic.dataRepresentation,
+                quantum: quantum.dataRepresentation
+            )
+            try state.withLock {
+                guard !$0.closed, $0.handles == nil else { throw ExchangeError.Cancelled }
+                $0.handles = handles
+            }
+            return PublicKeys(
+                classic: classic.publicKey.x963Representation,
+                quantum: quantum.publicKey.rawRepresentation
+            )
+        #endif
+    }
+
+    private func authorizedHandles(_ message: Data) throws -> Handles {
+        guard (1...65_536).contains(message.count) else { throw ExchangeError.Rejected }
+        guard let handles = state.withLock({ $0.handles }) else {
+            throw ExchangeError.Cancelled
+        }
+        return handles
+    }
+
+    func signClassic(message: Data) throws -> Data {
+        let handles = try authorizedHandles(message)
+        return try withContext { context in
+            context.localizedReason = "Sign this Pact test with P-256."
+            let key = try SecureEnclave.P256.Signing.PrivateKey(
+                dataRepresentation: handles.classic,
+                authenticationContext: context
+            )
+            return try key.signature(for: message).derRepresentation
+        }
+    }
+
+    func signQuantum(message: Data) throws -> Data {
+        let handles = try authorizedHandles(message)
+        return try withContext { context in
+            context.localizedReason = "Sign this Pact test with ML-DSA-87."
+            let key = try SecureEnclave.MLDSA87.PrivateKey(
+                dataRepresentation: handles.quantum,
+                authenticationContext: context
+            )
+            return try key.signature(for: message)
+        }
+    }
+
+    func elapsedMillis() throws -> UInt64 {
+        guard !state.withLock({ $0.closed }) else { throw ExchangeError.Cancelled }
+        let elapsed = start.duration(to: .now).components
+        return UInt64(elapsed.seconds) * 1000 + UInt64(elapsed.attoseconds / 1_000_000_000_000_000)
+    }
+
+    func enroll(challenge: Data) throws -> [Data] { [] }
+
+    func confirm(prompt: String, extra: Data) throws -> Data {
+        throw ExchangeError.Unavailable
+    }
+
+    func signConfirmation() throws -> Data {
+        throw ExchangeError.Unavailable
+    }
+}

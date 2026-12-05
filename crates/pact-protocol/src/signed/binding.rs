@@ -9,7 +9,7 @@ use pact_types::{
     PolicyVersion, RelationshipId, RequestHash, RequestId, ResponderSetHash, RoutingReference,
 };
 
-use super::freshness::Deadline;
+pub use super::freshness::Deadline;
 pub use super::freshness::LocalTime;
 use super::{SignedRequest, VerifiedRequest};
 use crate::Decision;

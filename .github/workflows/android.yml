@@ -59,6 +59,9 @@ jobs:
       - name: Build, Android Lint, and module rules
         run: ./gradlew --warning-mode=fail assembleDebug :app:lintRelease checkModuleRules
 
+      - name: Build and test the separate Stage B application
+        run: ./gradlew --warning-mode=fail -Ppact.exchange=true :exchange:assembleDebug :exchange:testDebugUnitTest
+
       - name: Upload the Android Lint report to code scanning
         if: ${{ !cancelled() && hashFiles('apps/android/app/build/reports/lint-results-release.sarif') != '' }}
         continue-on-error: true

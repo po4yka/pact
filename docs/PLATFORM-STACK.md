@@ -38,6 +38,8 @@ The versions were checked against primary sources on the date of this document. 
 | cargo-ndk | 4.1.2 | Builds the Android `.so` files for each ABI |
 | `xcodebuild -create-xcframework` | Xcode 27.2 | Builds the iOS XCFramework from the device and simulator slices |
 
+The [Stage B applications](../tools/compatibility/approval-exchange/README.md) build a separate Rust library and generate their own bindings. The Android module is opt-in and debug-only. The iOS development project is separate. Only test targets can use software signing keys. The release applications MUST NOT link this library.
+
 UniFFI facts that affect the applications:
 
 - The Kotlin bindings call native code through JNA. UniFFI 0.33.0 also has an experimental JNI backend. Pact does not use it ([§1](#1-rules-for-dependencies), rule 1).

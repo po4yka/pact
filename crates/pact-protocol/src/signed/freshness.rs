@@ -17,8 +17,9 @@ pub struct LocalTime {
     pub boot: Option<[u8; 32]>,
 }
 
+/// Lifetime of one operation, including time spent in native prompts.
 #[derive(Debug)]
-pub(super) struct Deadline {
+pub struct Deadline {
     expires: UtcTime,
     interactive: bool,
     remaining: Duration,
@@ -26,7 +27,12 @@ pub(super) struct Deadline {
 }
 
 impl Deadline {
-    pub(super) fn start(request: &ApprovalRequest, now: LocalTime) -> Result<Self, ErrorCategory> {
+    /// Starts timing before authorization.
+    ///
+    /// # Errors
+    ///
+    /// Rejects invalid intervals, missing interactive boot evidence and expiry.
+    pub fn start(request: &ApprovalRequest, now: LocalTime) -> Result<Self, ErrorCategory> {
         let interactive = request.freshness == FreshnessProfile::Interactive;
         let limit = if interactive {
             Duration::from_mins(5)
@@ -60,7 +66,12 @@ impl Deadline {
         })
     }
 
-    pub(super) fn check(&mut self, now: LocalTime) -> Result<(), ErrorCategory> {
+    /// Reduces the remaining interval after each native callback.
+    ///
+    /// # Errors
+    ///
+    /// Returns `StaleState` on expiry or clock failure.
+    pub fn check(&mut self, now: LocalTime) -> Result<(), ErrorCategory> {
         let stale = ErrorCategory::StaleState;
         let last = self.last.take().ok_or(stale)?;
         if now.utc < last.utc || now.utc >= self.expires {

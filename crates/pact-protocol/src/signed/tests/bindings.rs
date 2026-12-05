@@ -84,6 +84,7 @@ pub(super) fn check_signed_request(verified: VerifiedRequest) {
         Ok(())
     );
     assert_eq!(bound.get(), &object());
+    response::check_round_trip(&mut bound, &reply);
     assert_eq!(
         bound.hash().as_bytes().as_slice(),
         hex(concat!(
@@ -395,3 +396,5 @@ fn expiry_blocks_acceptance_and_cached_handoff_and_never_reopens() {
         );
     }
 }
+
+mod response;

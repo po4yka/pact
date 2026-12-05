@@ -55,6 +55,7 @@ Message type:
 | Value | Message type | Key usage | Body | Evidence | Decoder |
 | ---: | --- | --- | --- | --- | --- |
 | 1 | Approval request | 2 | [ApprovalRequest](approval-request.md) | None: the binding is null | Supported |
+| 2 | Approval response | 2 | [ApprovalResponse](approval-response.md) | Optional Android confirmation proof | Exact comparison with the pending operation |
 
 Key usage ([ARCHITECTURE.md §5.4](../../docs/ARCHITECTURE.md#54-public-key-bundle)): 1 is device management, 2 is approval. An encryption key does not sign, so it has no value.
 
@@ -83,6 +84,6 @@ The verifier does not compute the bundle hash. The contact store gives the pinne
 
 ## Open
 
-- The other message types: the response, the endorsement of a governing event (capsule tag 1), the key confirmation, and the route introduction.
+- The other message types: the endorsement of a governing event (capsule tag 1), the key confirmation, and the route introduction.
 - The fixed recipient and relationship values of an identity-scope event ([CRYPTOGRAPHY.md §7.3](../../docs/CRYPTOGRAPHY.md#73-signing-in-the-application-flow)).
-- Message types with evidence.
+- Evidence for other message types.

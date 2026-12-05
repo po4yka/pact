@@ -1,0 +1,214 @@
+// SPDX-License-Identifier: MPL-2.0
+
+use pact_types::ErrorCategory;
+use std::sync::{
+    Mutex, Once,
+    atomic::{AtomicBool, Ordering},
+};
+
+use crate::session::Session;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Error)]
+pub enum ExchangeError {
+    Rejected,
+    Stale,
+    Unavailable,
+    Cancelled,
+    Storage,
+    InternalFailure,
+}
+
+impl std::fmt::Display for ExchangeError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{self:?}")
+    }
+}
+
+impl std::error::Error for ExchangeError {}
+
+impl From<uniffi::UnexpectedUniFFICallbackError> for ExchangeError {
+    fn from(_: uniffi::UnexpectedUniFFICallbackError) -> Self {
+        Self::Unavailable
+    }
+}
+
+impl From<ErrorCategory> for ExchangeError {
+    fn from(error: ErrorCategory) -> Self {
+        match error {
+            ErrorCategory::StaleState => Self::Stale,
+            ErrorCategory::UnsupportedCapability => Self::Unavailable,
+            ErrorCategory::Cancelled | ErrorCategory::Locked => Self::Cancelled,
+            ErrorCategory::StorageFailure => Self::Storage,
+            ErrorCategory::InternalFailure => Self::InternalFailure,
+            _ => Self::Rejected,
+        }
+    }
+}
+
+pub(crate) type Result<T> = std::result::Result<T, ExchangeError>;
+
+#[derive(uniffi::Record)]
+pub struct PublicKeys {
+    pub classic: Vec<u8>,
+    pub quantum: Vec<u8>,
+}
+
+pub(crate) struct Signatures {
+    pub classic: Vec<u8>,
+    pub quantum: Vec<u8>,
+}
+
+#[uniffi::export(callback_interface)]
+pub trait ExchangeNative: Send + Sync {
+    fn keys(&self) -> Result<PublicKeys>;
+    fn sign_classic(&self, message: Vec<u8>) -> Result<Vec<u8>>;
+    fn sign_quantum(&self, message: Vec<u8>) -> Result<Vec<u8>>;
+    fn elapsed_millis(&self) -> Result<u64>;
+    fn enroll(&self, challenge: Vec<u8>) -> Result<Vec<Vec<u8>>>;
+    fn confirm(&self, prompt: String, extra: Vec<u8>) -> Result<Vec<u8>>;
+    fn sign_confirmation(&self) -> Result<Vec<u8>>;
+}
+
+#[derive(uniffi::Object)]
+pub struct Exchange {
+    native: Box<dyn ExchangeNative>,
+    closed: AtomicBool,
+    session: Mutex<Option<Box<Session>>>,
+}
+
+fn guard<T>(f: impl FnOnce() -> Result<T>) -> Result<T> {
+    static INSTALL: Once = Once::new();
+    use std::panic::{AssertUnwindSafe, catch_unwind};
+    let run = || {
+        if !cfg!(test) {
+            INSTALL.call_once(|| std::panic::set_hook(Box::new(|_| {})));
+        }
+        f()
+    };
+    match catch_unwind(AssertUnwindSafe(run)) {
+        Ok(result) => result,
+        Err(payload) => {
+            if let Err(second) = catch_unwind(AssertUnwindSafe(|| drop(payload))) {
+                let _kept = std::mem::ManuallyDrop::new(second);
+            }
+            Err(ExchangeError::InternalFailure)
+        }
+    }
+}
+
+impl Exchange {
+    pub(crate) fn save(
+        &self,
+        journal: &crate::journal::Journal,
+        id: u8,
+        packet: &[u8],
+    ) -> Result<()> {
+        let _commit = self
+            .session
+            .lock()
+            .map_err(|_| ExchangeError::InternalFailure)?;
+        self.check()?;
+        journal.save(id, packet)
+    }
+
+    pub(crate) fn callback<T>(
+        &self,
+        f: impl FnOnce(&dyn ExchangeNative) -> Result<T>,
+    ) -> Result<T> {
+        self.check()?;
+        let result = f(self.native.as_ref());
+        self.check()?;
+        result
+    }
+
+    pub(crate) fn check(&self) -> Result<()> {
+        if self.closed.load(Ordering::Acquire) {
+            Err(ExchangeError::Cancelled)
+        } else {
+            Ok(())
+        }
+    }
+
+    fn run<T>(&self, operation: impl FnOnce(&mut Session) -> Result<T>) -> Result<T> {
+        guard(|| {
+            self.check()?;
+            let mut session = self
+                .session
+                .lock()
+                .map_err(|_| ExchangeError::Rejected)?
+                .take()
+                .ok_or(ExchangeError::Stale)?;
+            let result = operation(&mut session);
+            let mut state = self.session.lock().map_err(|_| ExchangeError::Rejected)?;
+            self.check()?;
+            if result.is_ok() {
+                *state = Some(session);
+            } else {
+                self.closed.store(true, Ordering::Release);
+            }
+            result
+        })
+    }
+}
+
+#[uniffi::export]
+impl Exchange {
+    #[uniffi::constructor]
+    pub fn new(native: Box<dyn ExchangeNative>, directory: String) -> Result<Self> {
+        guard(|| {
+            Ok(Self {
+                session: Mutex::new(Some(Box::new(Session::new(directory)?))),
+                native,
+                closed: AtomicBool::new(false),
+            })
+        })
+    }
+
+    pub fn lock(&self) {
+        self.closed.store(true, Ordering::Release);
+        let _ = guard(|| {
+            self.session
+                .lock()
+                .map_err(|_| ExchangeError::Rejected)?
+                .take();
+            Ok(())
+        });
+    }
+
+    pub fn offer(&self) -> Result<Vec<u8>> {
+        self.run(|s| s.offer(self))
+    }
+    pub fn compare(&self, peer: Vec<u8>) -> Result<String> {
+        self.run(|s| s.compare(&peer))
+    }
+    pub fn introduce(&self) -> Result<Vec<u8>> {
+        self.run(|s| s.introduce(self))
+    }
+    pub fn inspect(&self, introduction: Vec<u8>) -> Result<String> {
+        self.run(|s| s.inspect(self, &introduction))
+    }
+    pub fn trust(&self, app_digest: Vec<u8>, status: Vec<u8>, fetched_at: u64) -> Result<()> {
+        self.run(|s| s.trust(self, app_digest, status, fetched_at))
+    }
+    pub fn pair(&self) -> Result<()> {
+        self.run(|s| s.pair())
+    }
+    pub fn deadline_seconds(&self) -> Result<u64> {
+        self.run(|s| s.deadline_seconds())
+    }
+    pub fn handoff(&self, packet: Vec<u8>) -> Result<()> {
+        self.run(|s| s.handoff(self, &packet))
+    }
+    pub fn request(&self) -> Result<Vec<u8>> {
+        self.run(|s| s.request(self))
+    }
+    pub fn review(&self, capsule: Vec<u8>) -> Result<String> {
+        self.run(|s| s.review(self, &capsule))
+    }
+    pub fn reply(&self, approve: bool) -> Result<Vec<u8>> {
+        self.run(|s| s.reply(self, approve))
+    }
+    pub fn accept(&self, capsule: Vec<u8>) -> Result<String> {
+        self.run(|s| s.accept(self, &capsule))
+    }
+}

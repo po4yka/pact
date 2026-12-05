@@ -22,6 +22,7 @@ androidx-activity = "1.13.0"
 androidx-lifecycle = "2.11.1"
 
 androidx-navigation3 = "1.2.2"
+androidx-navigationevent = "1.1.1"
 
 hilt = "2.60.1"
 androidx-hilt = "1.4.0"

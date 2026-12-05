@@ -531,7 +531,7 @@ ApprovalResponse {
 }
 ```
 
-The response gets two signatures and is encrypted for the permitted device of A. If the request is addressed to a person with more than one phone, Pact accepts the response only from a device in the pinned permitted set with valid permissions.
+The [candidate response schema](../protocol/schemas/approval-response.md) defines the signed fields and the optional proof. The response gets two signatures and is encrypted for the permitted device of A. If the request is addressed to a person with more than one phone, Pact accepts the response only from a device in the pinned permitted set with valid permissions.
 
 ### 7.5. Request creation algorithm
 
@@ -1239,7 +1239,7 @@ If the decrypted payload goes to the helper for parsing, the plaintext is also i
 
 App Attest attests a key of the application instance. Apple describes the validation of an attestation as a task of the app server. The validation itself is a local procedure: the certificate chain to the Apple App Attest root, the nonce, the key identifier, and the application identifier. [App Attest][s-apple-attest], [Validation][s-apple-attest-validate].
 
-Pact has no server ([§1.4](#14-autonomy-no-backend-of-its-own)). App Attest is optional evidence. When a network is available, the device creates an attested key and attaches the attestation. The device of a contact verifies the attestation locally in the Rust core, as bounded evidence of the key bundle. This is an additional signal about the application instance. No policy requires it. Key attestation needs the Apple service: without a connection, `attestKey` returns the `serverUnavailable` error. An attested key does not survive a reinstall of the application, a device migration, or a restore. The validation also checks the counter, the `aaguid`, the credential identifier, and the `apple_validation_category_01` field. These facts limit the evidence, and they are the reason why it is optional. [attestKey][s-apple-attestkey].
+Pact has no server ([§1.4](#14-autonomy-no-backend-of-its-own)). App Attest is optional evidence. When a network is available, the device creates an attested key and attaches the attestation. The device of a contact verifies the attestation locally in the Rust core, as bounded evidence of the key bundle. This is an additional signal about the application instance. Enrollment is optional. Once a responder enrolls a key for a Stage B session, its response MUST include a valid proof. An error ends the session. Key attestation needs the Apple service: without a connection, `attestKey` returns the `serverUnavailable` error. An attested key does not survive a reinstall of the application, a device migration, or a restore. The validation also checks the counter, the `aaguid`, the credential identifier, and the `apple_validation_category_01` field. These facts limit the evidence, and they are the reason why it is optional. [attestKey][s-apple-attestkey].
 
 The hash of the Pact bundle in the challenge/context binds the application statement to the bundle. It does not make App Attest a direct universal hardware attestation of each ML-KEM/ML-DSA key.
 
@@ -1330,13 +1330,13 @@ One `CryptoObject` SHOULD NOT be treated as a permission for two independent key
 
 ### 14.4. Protected Confirmation
 
-Protected Confirmation is optional on the devices that support it. The result shows the extra proof. No policy requires it.
+Protected Confirmation is optional on the devices that support it. The result shows the extra proof. Enrollment is optional. Once a responder enrolls a key for a Stage B session, its response MUST include a valid proof. An error ends the session.
 
 On a supported device, a separate key with `setUserConfirmationRequired(true)` can sign the **system CBOR `dataThatWasConfirmed`** that is returned after confirmation. It is not intended to sign an arbitrary Pact `ToBeSigned`. `extraData` is not shown to the person. The verifier MUST match the critical fields against the `promptText` that was really shown. [Protected Confirmation][s-android-confirmation].
 
 **Key registration.** The confirmation key belongs to one responder device. The Android procedure enrolls the key and its attestation certificate with the relying party before the first transaction. In Pact, the relying party is the contact that verifies the proof. Candidate: the public confirmation key is an optional field of the key bundle core. Thus `device_bundle_hash` covers the key, and the contact pins it during pairing or device admission ([CRYPTOGRAPHY.md §6](CRYPTOGRAPHY.md#6-key-bundle)). The key attestation is external evidence of the bundle. A change of the confirmation key is a key rotation and creates a new bundle.
 
-Android sets the attestation challenge when the key is generated. The value of this challenge and its binding to the device identity stay open ([§19](#19-decisions-to-finalize-before-production)).
+Android generates a separate confirmation key with the contact’s fresh, one-use nonce as the attestation challenge. Pin the verified key to the device and epoch before accepting its first proof. The [Stage B verifier](../tools/compatibility/approval-exchange/ATTESTATION.md) requires the Google root, current revocation data, hardware restrictions, locked verified boot and independent application identity. Missing data cannot establish trusted display.
 
 Proposed integration on the responder device:
 
@@ -1866,6 +1866,8 @@ This stage runs first, as a non-production spike. On two real devices, implement
 
 This stage verifies the joints with the most risk: Rust/native bytes, ML-DSA parameters (also the ML-DSA context, [CRYPTOGRAPHY.md §3.4](CRYPTOGRAPHY.md#34-ml-dsa-role-and-use)), X-Wing interoperability, the number of system prompts, and the transactional commit. The UI and hardware compatibility are examined before the functionality grows.
 
+The separate [test applications](../tools/compatibility/approval-exchange/README.md) implement one interactive contact check. Both users compare two full fingerprints in person. There is no persistent trust. Locking the app retires the session. The mobile applications MUST NOT use these temporary introductions or key descriptors for production approvals. Only the tester who verifies Android evidence can start the optional Google status download on iOS.
+
 ### 18.3. Stage C: limited first version
 
 Add the Bluetooth LE channel, the capsule representations (file, QR image, text), encrypted state, clear revocation with the trust head, multiple devices, and data export. Critical recovery transitions stay explicit.
@@ -1899,7 +1901,7 @@ The project owner decided the questions below on 1 December 2026. The section th
 | Freshness | Interactive profile: 5 minutes on a monotonic clock, closed after a reboot ([§9.3](#93-time-and-freshness)) | The boot identifier on each platform needs a device test |
 | Recovery | In the first version: a new identity, a restore of the archive, and a new pairing in person; no continuity of trust is claimed ([§11.5](#115-four-different-kinds-of-recovery)) | Guardian recovery, with permissions, conflicts, and quorum, gets its own specification later |
 | Attestation | On Android, a separate attested key during pairing, with a challenge from the nonce of the contact; it shows the device state at pairing and does not attest the long-term keys again ([§14.5](#145-verification-of-hardware-attestation)) | Trust roots, rotation, revocation, the offline rule for certificates that are no longer valid, and privacy |
-| Protected Confirmation | Optional on the devices that support it; the result shows the extra proof; no policy requires it ([§14.4](#144-protected-confirmation)) | Supported keys, registration of the confirmation key in the bundle, its attestation challenge, the proof schema, and strict prompt verification; device tests |
+| Protected Confirmation | Optional on the devices that support it; the result shows the extra proof; enrollment makes proof mandatory for the responder in that session ([§14.4](#144-protected-confirmation)) | Stage B uses the v1 proof, a separate P-256 key and the contact nonce. Production enrollment, other intents, and device tests remain open |
 | Remote SAS | Not in the first version; a later version gets a remote pairing based on CPace, after CPace is an RFC ([§6.3](#63-short-codes)) | The separate specification and its analysis |
 | History | Full terms for 90 days, then a minimal journal (type, parties, time, decision); the user can delete the history before the 90 days end; the UI explains that signed approvals are transferable ([§16.4](#164-history-and-transferability-of-proofs)) | None for the text: [DESIGN.md §5.2.1](DESIGN.md#521-transferability-explanation) states it, decided on the delegation of the owner on 3 December 2026 |
 | Updates | A vulnerable profile is withdrawn only by an app update; an updated device rejects each object in the withdrawn profile; no central signing key ([CRYPTOGRAPHY.md §3.6](CRYPTOGRAPHY.md#36-cryptographic-agility)) | Peer notification without an application version in the trust head; the transition encoding and the recovery of lost confirmations in [§11.2.1](#1121-profile-changes); the checks in [§17.5.1](#1751-rust-acceptance-criteria-for-profile-changes) |
@@ -1909,7 +1911,7 @@ The project owner decided the questions below on 1 December 2026. The section th
 | Trust head | The forwarding device checks common-circle membership locally and forwards the exact signed envelope ([§11.4](#114-limit-of-offline-revocation)) | The final field format (candidate: [signed object](../protocol/schemas/signed-object.md)), the reaction rules, the message that asks for missing events, and the signed form of an event that is not addressed to one contact |
 | Self-revocation | The OpenPGP key revocation model: the event covers only `device_bundle_hash`, stays valid for later states, and is printed as several QR codes; a holder can revoke, not impersonate ([§11.9](#119-self-revocation-for-a-user-with-one-device)) | The field layout, the paper layout, and the storage of the event |
 | Duress signal | Not in the first version ([§2.2](#22-functions-that-need-a-separate-specification)) | A research section and a threat analysis for version 2 |
-| App Attest | Optional evidence: an attested key when the network is available, attached to the bundle and verified locally by the contact; no policy requires it ([§13.7](#137-app-attest)) | The validation rules in the Rust core; device tests |
+| App Attest | Optional evidence: an attested key when the network is available, attached to the bundle and verified locally by the contact; enrollment makes proof mandatory for the responder in that session ([§13.7](#137-app-attest)) | The validation rules in the Rust core; device tests |
 | Distribution | The first version uses the App Store and Google Play; an APK outside Google Play comes later under developer verification ([§16.8](#168-distribution-of-the-application)) | The plan for a removal from a store |
 | Voice code mode | Not in the first version; a feature for version 2 ([CRYPTOGRAPHY.md §13](CRYPTOGRAPHY.md#13-research-voice-code-mode)) | Its separate specification and analysis |
 | CBOR codec | The local vault codec in `pact-codec` uses minicbor 2.3.1 with explicit canonical checks. The protocol wire codec uses its own strict encoder and decoder ([CRYPTOGRAPHY.md §5.1](CRYPTOGRAPHY.md#51-deterministic-serialization)) | The implementation, its fuzz targets, and its property tests |

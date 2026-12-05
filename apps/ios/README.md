@@ -2,6 +2,8 @@
 
 # Pact for iOS
 
+The [Stage B contact check](Exchange/README.md) has a separate development project for a two-device test.
+
 The native iOS application: SwiftUI and the Rust core through UniFFI. `docs/PLATFORM-STACK.md` §4 selects each framework, tool, and version. The commands to build, test, and format are in `AGENTS.md`, section "Verification".
 
 Run `tools/packaging/build-xcframework.sh` before the first build. The package `PactCoreFFI` needs the XCFramework that this script creates.
