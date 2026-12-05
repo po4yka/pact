@@ -82,7 +82,21 @@ androidComponents.onVariants { variant ->
 
 dependencies {
     val navigation = libs.versions.androidx.navigationevent.get()
+    val lifecycle = libs.versions.androidx.lifecycle.get()
     constraints {
+        listOf(
+                "common-java8",
+                "livedata-core",
+                "process",
+                "runtime-compose",
+                "runtime-compose-android",
+                "viewmodel-savedstate",
+            )
+            .forEach {
+                implementation("androidx.lifecycle:lifecycle-$it:$lifecycle") {
+                    because("Use the transitive version verified for :app")
+                }
+            }
         implementation("androidx.navigationevent:navigationevent:$navigation") {
             because("Use the transitive version verified for :app")
         }
