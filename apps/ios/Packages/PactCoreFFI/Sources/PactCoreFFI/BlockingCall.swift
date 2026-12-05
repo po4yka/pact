@@ -4,7 +4,7 @@ internal import Dispatch
 internal import Synchronization
 
 enum CoreQueues {
-    // Serialize whole probe transactions, including removal of the shared public probe item.
+    /// Serializes whole probe transactions, including removal of the shared public probe item.
     static let authorization = DispatchQueue(
         label: "dev.po4yka.pact.authorization",
         qos: .userInitiated
@@ -34,6 +34,7 @@ final class BlockingCall<Value: Sendable>: Sendable {
         self.interrupt = interrupt
     }
 
+    /// Runs `operation` on `queue`. A cancellation retires the vault even if the worker has not started or has just finished.
     func run(
         on queue: DispatchQueue,
         retire: @Sendable () throws(PactCoreError) -> Void = {},
@@ -55,7 +56,6 @@ final class BlockingCall<Value: Sendable>: Sendable {
             }
         } onCancel: {
             self.cancel()
-            // Retire a vault even if its worker has not started or has just finished.
             do throws(PactCoreError) {
                 try retire()
             } catch {
@@ -67,13 +67,13 @@ final class BlockingCall<Value: Sendable>: Sendable {
         return try response.get()
     }
 
+    /// Cancels the call. It never resumes a task or invalidates a native context under the state lock.
     func cancel() {
         let previous = state.withLock { current in
             let previous = current
             current = .cancelled
             return previous
         }
-        // Never resume a task or invalidate a native context under the state lock.
         switch previous {
         case .queued(let waiter): waiter.resume(returning: .failure(.cancelled))
         case .running: interrupt()
@@ -81,13 +81,13 @@ final class BlockingCall<Value: Sendable>: Sendable {
         }
     }
 
+    /// Runs the operation once. After the start, only the worker resumes the caller, after Rust finishes cleanup.
     private func execute(_ operation: () throws(PactCoreError) -> Value) {
         let waiter = state.withLock { current -> Waiter? in
             guard case .queued(let waiter) = current else { return nil }
             current = .running
             return waiter
         }
-        // Once started, only the worker resumes the caller, after Rust finishes cleanup.
         guard let waiter else { return }
         let result = Result(catching: operation)
         state.withLock { if case .running = $0 { $0 = .finished } }
@@ -104,6 +104,7 @@ final class Authorizations<Value: Sendable>: Sendable {
 
     private let session = Mutex(Session())
 
+    /// Runs `operation` on the authorization queue. A lock can race the delivery even after Rust has returned, so the call rejects the result of a removed call.
     func run(
         interrupt: @escaping @Sendable () -> Void = {},
         retire: @Sendable () throws(PactCoreError) -> Void = {},
@@ -119,7 +120,6 @@ final class Authorizations<Value: Sendable>: Sendable {
         guard registered else { throw .locked }
         defer { session.withLock { $0.calls[id] = nil } }
         let result = try await call.run(on: CoreQueues.authorization, retire: retire, operation)
-        // Lock can race delivery even after Rust has returned.
         guard session.withLock({ $0.calls[id] != nil }), !Task.isCancelled else {
             throw .cancelled
         }
