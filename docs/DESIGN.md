@@ -33,7 +33,7 @@ The words **MUST**, **MUST NOT**, and **SHOULD** state requirements for the appl
 4. **Friction only at a decision.** An approval has one confirmation step that repeats the terms, then the system authorization prompt. A decline has only the system authorization prompt. Pact adds no other confirmation step ([§5.2](#52-review), [ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)).
 5. **Calm.** The interface has no urgency, no celebration, and no decoration on a critical screen. Color marks status. It does not decorate.
 6. **Native.** Each application uses the standard components of its platform: the HIG and Liquid Glass on iOS, Material 3 on Android. Pact has no custom design system that hides the platform. A user knows the standard controls, and the system controls get the accessibility functions of the platform.
-7. **Nothing outside the protected window.** Notifications, widgets, shortcuts, and the app switcher show no request details ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background), [§16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)).
+7. **Nothing outside the protected window.** Notifications, widgets, shortcuts, the system search, the interfaces for other software, and the app switcher show no request details and no contact data ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background), [§16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)).
 
 ## 2. Visual language
 
@@ -319,7 +319,7 @@ Dates and times:
 | Scores, streaks, rewards, leaderboards | They reward use, not correct decisions. A leaderboard needs a server ([ARCHITECTURE.md §1.4](ARCHITECTURE.md#14-autonomy-no-backend-of-its-own)) |
 | A single "safe" mark or a trust percentage | It hides the separate facts ([ARCHITECTURE.md §16.5](ARCHITECTURE.md#165-clear-results)) |
 | A badge with a count of pending requests on the application icon that the user did not turn on, or a badge on a tab or a destination | It pushes the user to open Pact; Pact has no push service ([§5.1](#51-lock-and-start), [ARCHITECTURE.md §16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)) |
-| Request details in a notification, a widget, a Live Activity, or Spotlight | [ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background) |
+| Request details or contact data in a notification, a widget, a Live Activity, Spotlight, an App Intent, or an AppFunction | [ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background), [§16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts) |
 | Approval of a critical action on the Lock Screen, or from a widget, a shortcut, or a deep link without the review screen | [ARCHITECTURE.md §16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts) |
 | Text that shames the user into a decision, for example "No, I do not care about my family" | It pushes a decision |
 | A pre-selected decision or a decision on a timer | [ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention) |
