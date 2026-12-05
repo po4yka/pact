@@ -216,7 +216,7 @@ impl SignedRequest {
         let relationship = RelationshipId::from_bytes(r.fixed()?);
         r.array(2)?;
         let sender_trust_head = TrustHead {
-            version: TrustStateVersion::new(r.uint()?),
+            version: TrustStateVersion::new(r.uint()?).ok_or(ErrorCategory::MalformedInput)?,
             state_hash: TrustStateHash::from_bytes(r.fixed()?),
         };
         r.array(3)?;

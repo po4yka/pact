@@ -835,6 +835,7 @@ The RustCrypto AEAD enables explicit cipher key erasure. Pact clears the extract
 - The same capsule bytes from the file, the QR image, and the text representation.
 - Negative: a signed object without `sender_trust_head`, and a signed object with a changed head.
 - A trust head with the same version and a different hash, and a head that is older than an earlier head of the same device.
+- A trust head with version 0, which no trust state has.
 - An identity-scope trust event that is accepted from a capsule and as an open signed object.
 - Negative: a self-revocation event for a bundle whose earlier policy does not list this path.
 - Negative: a valid trusted confirmation proof from a confirmation key that is not registered in the bundle of the responding device (a different phone).

@@ -49,7 +49,7 @@ fn object() -> SignedRequest {
         request: request(Intent::ContactCheck),
         signing_bundle_hash: KeyBundleHash::from_bytes(BUNDLE),
         sender_trust_head: TrustHead {
-            version: TrustStateVersion::new(4),
+            version: TrustStateVersion::new(4).unwrap(),
             state_hash: TrustStateHash::from_bytes([0xaa; 64]),
         },
     }
@@ -300,6 +300,7 @@ fn rejects_a_malformed_trust_head_or_payload() {
     });
     assert_malformed(vec![
         ("trust head of three", with(9, three)),
+        ("trust state version 0", with(9, head(0))),
         ("short trust state hash", with(9, short_hash)),
         ("payload tag", with(10, tag)),
         ("evidence binding", with(10, evidence)),
@@ -353,7 +354,7 @@ fn each_limit_fits_into_the_limit_around_it() {
     assert_eq!(w.finish().len(), SignedRequest::MAX_PAYLOAD_LEN);
 
     let mut largest = object();
-    largest.sender_trust_head.version = TrustStateVersion::new(u64::MAX);
+    largest.sender_trust_head.version = TrustStateVersion::new(u64::MAX).unwrap();
     let body = largest.request.encode().unwrap().len();
     assert!((256..65_536).contains(&body));
     let header = largest.to_be_signed().unwrap().len() - body;
@@ -370,3 +371,9 @@ fn each_limit_fits_into_the_limit_around_it() {
 }
 
 mod bindings;
+
+#[test]
+fn accepts_the_first_trust_state_version() {
+    let first = SignedRequest::decode(&with(9, head(1))).unwrap();
+    assert_eq!(first.sender_trust_head.version.get(), 1);
+}

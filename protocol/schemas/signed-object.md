@@ -37,7 +37,7 @@ Trust head ([ARCHITECTURE.md §11.2](../../docs/ARCHITECTURE.md#112-governing-ev
 
 | Index | Field | Type | Rule |
 | ---: | --- | --- | --- |
-| 0 | `version` | unsigned integer | `TrustStateVersion` of the identity-scope trust state of the sender |
+| 0 | `version` | unsigned integer | `TrustStateVersion` of the identity-scope trust state of the sender. It is at least 1; the decoder rejects 0 |
 | 1 | `state_hash` | 64 bytes | `TrustStateHash` of that state |
 
 Payload:

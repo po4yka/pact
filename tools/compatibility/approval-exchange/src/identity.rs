@@ -108,7 +108,7 @@ impl Card {
             ),
             reference: enrollment.route,
             head: TrustHead {
-                version: TrustStateVersion::new(1),
+                version: TrustStateVersion::new(1).ok_or(Rejected)?,
                 state_hash: TrustStateHash::from_bytes(head),
             },
             confirmation,

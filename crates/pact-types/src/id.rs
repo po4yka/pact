@@ -3,6 +3,7 @@
 //! Fixed-size identifiers, hashes, and counters.
 
 use core::fmt;
+use core::num::NonZeroU64;
 
 use crate::error::LengthError;
 
@@ -200,11 +201,28 @@ counter!(
     PolicyVersion
 );
 
-counter!(
-    /// The version of the canonical trust state of an identity scope
-    /// (`docs/ARCHITECTURE.md` §11.2, `next_state_version`).
-    TrustStateVersion
-);
+/// The version of the canonical trust state of an identity scope
+/// (`docs/ARCHITECTURE.md` §11.2, `next_state_version`). The first state has
+/// version 1, so no trust state has version 0.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct TrustStateVersion(NonZeroU64);
+
+impl TrustStateVersion {
+    /// Wraps a version, or returns `None` for 0.
+    #[must_use]
+    pub const fn new(value: u64) -> Option<Self> {
+        match NonZeroU64::new(value) {
+            Some(value) => Some(Self(value)),
+            None => None,
+        }
+    }
+
+    /// Returns the value of the version.
+    #[must_use]
+    pub const fn get(self) -> u64 {
+        self.0.get()
+    }
+}
 
 counter!(
     /// The cancellation generation of an operation
