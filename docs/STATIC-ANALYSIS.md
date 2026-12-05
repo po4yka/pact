@@ -401,7 +401,7 @@ The `repo` job also runs the [capsule and quorum reference tests](CAPSULE-FORMAT
 | --- | --- | --- | --- |
 | `rust-lint` | Linux | `cargo fmt --check`; `cargo clippy` with `-D warnings` ([§3.3](#33-clippy)); `cargo doc` with `RUSTDOCFLAGS="-D warnings"` | Yes |
 | `rust-test` | Linux | `cargo test --workspace --locked`, format, Clippy and tests of the isolated Stage B exchange, `tools/packaging/generate-bindings.sh --check`, and a check of the vault provider exports in the host library | Yes |
-| `rust-supply-chain` | Linux | `cargo deny check`; `cargo vet --locked`; `cargo shear`; the release feature check ([§3.5](#35-supply-chain)) | Yes |
+| `rust-supply-chain` | Linux | Cargo deny for the workspace and the separate Stage B graph, `cargo vet --locked`; `cargo shear`; the release feature check ([§3.5](#35-supply-chain)) | Yes |
 | `rust-miri` | Linux, pinned nightly | Miri on the crates of [§3.6](#36-dynamic-analysis-in-ci) | Yes |
 | `rust-fuzz-smoke` | Linux, pinned nightly | A short run of each fuzz target | Yes |
 | `android-lint` | Linux | Stage B debug and test builds, unit tests and Lint. Both apps use the ktfmt check with `-Ppact.ktfmt=true`; `:app:lintRelease`; the build with `allWarningsAsErrors` and `--warning-mode=fail`; the module rules | Yes |
