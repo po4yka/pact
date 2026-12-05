@@ -162,6 +162,19 @@ impl SignedRequest {
         Ok(VerifiedRequest(object))
     }
 
+    /// Decodes the object without a signature check. Only a fuzz build has
+    /// this function: the application gets a request only from
+    /// [`Self::verify`].
+    ///
+    /// # Errors
+    ///
+    /// The errors of the decoder of [`Self::verify`].
+    #[cfg(fuzzing)]
+    #[doc(hidden)]
+    pub fn decode_unverified(bytes: &[u8]) -> Result<Self, ErrorCategory> {
+        Self::decode(bytes)
+    }
+
     /// Decodes the object without a signature check.
     fn decode(bytes: &[u8]) -> Result<Self, ErrorCategory> {
         if bytes.len() > Self::MAX_LEN {

@@ -29,6 +29,7 @@ unused_qualifications = "deny"
 unused_lifetimes = "deny"
 trivial_casts = "deny"
 trivial_numeric_casts = "deny"
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(fuzzing)"] }
 
 [workspace.lints.rustdoc]
 broken_intra_doc_links = "deny"

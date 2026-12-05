@@ -30,3 +30,10 @@ path = "fuzz_targets/approval_request.rs"
 test = false
 doc = false
 bench = false
+
+[[bin]]
+name = "signed_request"
+path = "fuzz_targets/signed_request.rs"
+test = false
+doc = false
+bench = false
