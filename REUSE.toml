@@ -16,6 +16,7 @@ path = [
   "tools/compatibility/signature-backends/Cargo.lock",
   "fuzz/corpus/vault_cbor/seed-*.cbor",
   "fuzz/corpus/approval_request/seed-*.cbor",
+  "fuzz/corpus/signed_request/seed-*.cbor",
   "**/Package.resolved",
   "**/*.png",
   "**/*.xcstrings",
