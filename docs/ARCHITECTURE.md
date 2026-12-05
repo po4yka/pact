@@ -931,6 +931,8 @@ state_hash = SHA512(C(["Pact/TrustState/1", CanonicalTrustState]))
 
 `C(x)` is the deterministic serialization from [CRYPTOGRAPHY.md §5.1](CRYPTOGRAPHY.md#51-deterministic-serialization). `previous_state_hash` is the hash of the preceding canonical trust state. It is not an arbitrarily selected hash of the previous event. The `CanonicalTrustState` schema pins the device set, the permissions, the policy hash, and the version. It does not contain its own state hash. Its final encoding is a condition of the wire format freeze.
 
+The first canonical trust state of an identity scope has version 1. Each accepted event sets `next_state_version` to the version of the preceding state plus 1. No state has version 0, and a decoder MUST reject version 0 as malformed.
+
 Conflicting events with the same previous version are not merged by the rule "the last date wins". The state changes to conflict, and sensitive actions are suspended until resolution by the defined policy.
 
 #### 11.2.1. Profile changes

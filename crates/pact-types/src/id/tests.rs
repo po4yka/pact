@@ -72,3 +72,12 @@ fn a_counter_keeps_its_value_and_its_order() {
         CancellationGeneration::new(1)
     );
 }
+
+#[test]
+fn a_trust_state_version_starts_at_one() {
+    assert_eq!(TrustStateVersion::new(0), None);
+    let first = TrustStateVersion::new(1).unwrap();
+    assert_eq!(first.get(), 1);
+    assert!(first < TrustStateVersion::new(2).unwrap());
+    assert_eq!(TrustStateVersion::new(u64::MAX).unwrap().get(), u64::MAX);
+}
