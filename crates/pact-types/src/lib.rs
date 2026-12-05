@@ -29,7 +29,8 @@ pub use error::{ErrorCategory, LengthError};
 pub use id::{
     CancellationGeneration, Challenge, DeviceEpoch, DeviceId, KeyBundleHash, KeyHandle,
     MemberReference, OperationId, PayloadHash, PolicyHash, PolicyVersion, RelationshipId,
-    RequestId, ResponderSetHash, RoutingReference, SessionGeneration,
+    RequestId, ResponderSetHash, RoutingReference, SessionGeneration, TrustStateHash,
+    TrustStateVersion,
 };
 pub use operation::{KeyPurpose, OperationToken};
 pub use profile::{ProfileId, ProfilePurpose, ProfileStatus};

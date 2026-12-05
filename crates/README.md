@@ -13,7 +13,7 @@ The core implements the encrypted local vault. The secure storage of secrets cro
 | `pact-types` | The identifier types, the counters, `OperationToken`, the time types, the profile list, and the error categories |
 | `pact-crypto` | The native provider interfaces of `docs/ARCHITECTURE.md` §15.2, the fail-closed provider, the secret buffer type `SecretBytes`, the checked operations of the secure storage, and the verification of the two `Pact-Sign-1` signatures over exact bytes |
 | `pact-ffi` | Typed vault operations, the storage callback, the fixed-size C transfer, the panic boundary, and the records of the review model |
-| `pact-protocol` | The decoder and encoder of the candidate `ApprovalRequest` payload, the candidate review model `PreparedApproval`, critical text, amounts with the formatting rules of version 1, and payment details |
+| `pact-protocol` | The decoder and encoder of the candidate `ApprovalRequest` payload, the candidate signed object of a request with the verification of both signatures, the candidate review model `PreparedApproval`, critical text, amounts with the formatting rules of version 1, and payment details |
 | `pact-codec`, `pact-policy`, `pact-trust`, `pact-vault`, `pact-transport`, `pact-test-vectors` | A description only |
 
 ## Dependency direction

@@ -14,7 +14,7 @@ use crate::payment::{BankAccount, PaymentDetails};
 use crate::review::{Decision, FreshnessProfile, PaymentClaim, PermittedDecisions};
 use crate::text::CriticalText;
 
-const CONTACT_CHECK: &str = concat!(
+pub(crate) const CONTACT_CHECK: &str = concat!(
     "b301010258201111111111111111111111111111111111111111111111111111",
     "1111111111110358202222222222222222222222222222222222222222222222",
     "2222222222222222220458203333333333333333333333333333333333333333",
@@ -53,7 +53,7 @@ fn long_text() -> Value {
     Value::Raw(w.finish())
 }
 
-fn hex(text: &str) -> Vec<u8> {
+pub(crate) fn hex(text: &str) -> Vec<u8> {
     text.as_bytes()
         .chunks(2)
         .map(|pair| u8::from_str_radix(core::str::from_utf8(pair).unwrap(), 16).unwrap())
@@ -79,7 +79,7 @@ fn claim_intent() -> ClaimIntent {
     }
 }
 
-fn request(intent: Intent) -> ApprovalRequest {
+pub(crate) fn request(intent: Intent) -> ApprovalRequest {
     ApprovalRequest {
         request_id: RequestId::from_bytes([0x11; 32]),
         challenge: Challenge::from_bytes([0x22; 32]),

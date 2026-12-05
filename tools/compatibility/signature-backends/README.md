@@ -8,7 +8,14 @@ The program runs the Wycheproof vectors, the public key encoding checks, the int
 
 ## Vectors
 
-`vectors/convert.sh` downloads two Wycheproof files at a pinned commit, checks their SHA-256, and writes `mldsa87.txt` and `p256.txt`. The script gives the line format. The vectors are Apache-2.0 data of the Wycheproof project. Run the script again only to change the pin.
+`vectors/convert.sh` downloads two Wycheproof files at a pinned commit, checks their SHA-256, and writes `mldsa87.txt` and `p256.txt`. It needs curl, jq, and shasum. The vectors are Apache-2.0 data of the Wycheproof project. Run the script again only to change the pin.
+
+The line format separates the fields with one space and writes `-` for empty bytes. A line `key <public key>` starts a test group, and each test line after it uses that key:
+
+- `mldsa87.txt`: `<tcId> <valid|invalid> <context> <message> <signature>`
+- `p256.txt`: `<tcId> <valid|invalid> <message> <r || s>`
+
+The P-256 key is the uncompressed point. A test without a context in Wycheproof has the empty context.
 
 ## Run
 

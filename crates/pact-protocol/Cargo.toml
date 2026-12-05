@@ -12,7 +12,12 @@ publish.workspace = true
 
 [dependencies]
 pact-codec.workspace = true
+pact-crypto.workspace = true
 pact-types.workspace = true
+
+[dev-dependencies]
+ml-dsa = { version = "=0.1.2", default-features = false }
+p256 = { version = "=0.14.0", default-features = false, features = ["ecdsa"] }
 
 [lints]
 workspace = true

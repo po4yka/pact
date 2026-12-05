@@ -713,7 +713,10 @@ version = "0.1.0"
 name = "pact-protocol"
 version = "0.1.0"
 dependencies = [
+ "ml-dsa",
+ "p256",
  "pact-codec",
+ "pact-crypto",
  "pact-types",
 ]
 

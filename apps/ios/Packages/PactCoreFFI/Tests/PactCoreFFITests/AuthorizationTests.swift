@@ -48,6 +48,7 @@ private final class PromptStorage: SecureStorage {
 
 @Suite(.serialized, .timeLimit(.minutes(1)))
 struct AuthorizationTests {
+    /// The metadata queue stays responsive during the prompt.
     @Test(arguments: [false, true])
     @MainActor func cancelsAnActiveProbeAndRejectsLateSuccess(lock: Bool) async throws {
         let core = RustPactCore()
@@ -56,7 +57,6 @@ struct AuthorizationTests {
         defer { request.cancel() }
         for await _ in storage.entered.stream { break }
 
-        // The metadata queue stays responsive during the prompt.
         #expect(try await !core.coreInfo().coreVersion.isEmpty)
         if lock { core.cancelStorageProbes() } else { request.cancel() }
         await #expect(throws: PactCoreError.cancelled) { try await request.value }
@@ -80,6 +80,7 @@ struct AuthorizationTests {
         await #expect(throws: PactCoreError.cancelled) { try await request.value }
     }
 
+    /// The test drains the worker while it still owns the actor that receives the result.
     @Test @MainActor func lockBetweenWorkerCompletionAndDeliveryRejectsTheValue() async {
         let actions = Authorizations<String>()
         let completed = Mutex(false)
@@ -90,7 +91,6 @@ struct AuthorizationTests {
                 return "Private label"
             }
         }
-        // Drain the worker while this test still owns the actor that receives the result.
         CoreQueues.authorization.resume()
         CoreQueues.authorization.sync {}
         let finished = completed.withLock { $0 }

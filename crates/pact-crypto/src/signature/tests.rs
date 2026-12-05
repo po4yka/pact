@@ -127,7 +127,6 @@ fn mldsa87_follows_wycheproof() {
 
 #[test]
 fn p256_rejects_a_high_s_signature_that_the_backend_accepts() {
-    // Test 1 has a low `s`; `n - s` is the same signature with a high `s`.
     let c = case(P256_VECTORS, 1);
     let key = P256PublicKey::from_bytes(&c.key).unwrap();
     let high = negate_s(&c.fields[1]);
@@ -165,7 +164,6 @@ fn p256_key_must_be_uncompressed_and_on_the_curve() {
         );
     }
     assert!(P256PublicKey::from_bytes(&key).is_ok());
-    // A coordinate equal to the field prime p is outside the field.
     let p = hex("ffffffff00000001000000000000000000000000ffffffffffffffffffffffff");
     for bad in [
         [&[4], &p[..], &key[33..]].concat(),
@@ -271,7 +269,6 @@ fn composite_accepts_only_two_valid_signatures() {
     let malformed = Err(ErrorCategory::MalformedInput);
     assert_eq!(key.verify(b"", &post_quantum, &classic), malformed);
     assert_eq!(key.verify(b"", &classic, &[]), malformed);
-    // Both lengths are checked before the P-256 verification fails.
     assert_eq!(key.verify(b"", &bad_classic, &[]), malformed);
 }
 

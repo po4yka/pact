@@ -52,6 +52,7 @@ public struct KeychainSecureStorage: SecureStorage {
         prompts.cancel()
     }
 
+    /// Runs `operation` under the lock of the slot of `item`. A deletion of the storage probe skips the prompt check, because Rust still removes its public probe value after an interrupted read.
     func withSlot<T>(
         _ item: SecretItem,
         deleting: Bool = false,
@@ -60,7 +61,6 @@ public struct KeychainSecureStorage: SecureStorage {
         guard let lock = Self.slots[Self.account(of: item)] else { throw .internalFailure }
         lock.lock()
         defer { lock.unlock() }
-        // Rust still removes its public probe value after an interrupted read.
         if !(deleting && item == .storageProbe) { try prompts.requireActive() }
         return try operation()
     }

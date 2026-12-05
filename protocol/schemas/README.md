@@ -9,3 +9,4 @@ The constructions in `docs/ARCHITECTURE.md` and `docs/CRYPTOGRAPHY.md` are candi
 | Schema | Implementation |
 | --- | --- |
 | [ApprovalRequest](approval-request.md) | `crates/pact-protocol/src/request.rs`, with the bounded reader of `crates/pact-codec` |
+| [Signed object](signed-object.md) | `crates/pact-protocol/src/signed.rs`, with the verifier of `crates/pact-crypto` |

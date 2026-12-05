@@ -344,4 +344,4 @@ fn seconds(time: UtcTime) -> Result<u64, ErrorCategory> {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

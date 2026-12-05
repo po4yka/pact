@@ -1,15 +1,5 @@
 #!/bin/sh
 # SPDX-License-Identifier: MPL-2.0
-#
-# Fetches the pinned Wycheproof files, checks their SHA-256, and converts them
-# into the line format that the spike reads. Needs curl, jq and shasum.
-#
-# Line format, fields separated by one space, "-" for empty bytes. A line
-# "key <public key>" starts a test group; each test line after it uses that key:
-#   mldsa87.txt: <tcId> <valid|invalid> <context> <message> <signature>
-#   p256.txt:    <tcId> <valid|invalid> <message> <r || s>
-# The P-256 key is the uncompressed point. A test without a "ctx" field has the
-# empty context.
 set -eu
 
 commit=c0cfeee0654850a5f407628a00381e6e685227cd

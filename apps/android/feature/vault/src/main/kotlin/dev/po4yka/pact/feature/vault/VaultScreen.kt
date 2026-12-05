@@ -102,6 +102,10 @@ private fun VaultMessages(state: VaultUiState, onLock: () -> Unit) {
     }
 }
 
+/**
+ * The key generation, the label, and the selected name are the data of the vault: only an
+ * accessibility tool gets their nodes (docs/ARCHITECTURE.md §14.9).
+ */
 @Composable
 internal fun VaultSettings(
     status: VaultStatus,
@@ -113,8 +117,6 @@ internal fun VaultSettings(
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         var draft by remember(status) { mutableStateOf(status.label) }
-        // The key generation, the label, and the selected name are the data of the vault: only an
-        // accessibility tool gets their nodes (docs/ARCHITECTURE.md §14.9).
         Text(
             stringResource(R.string.vault_generation, status.keyGeneration.toString()),
             Modifier.sensitiveData(),

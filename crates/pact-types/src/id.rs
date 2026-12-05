@@ -160,6 +160,13 @@ byte_identifier!(
 );
 
 byte_identifier!(
+    /// The SHA-512 hash of the canonical trust state of an identity scope
+    /// (`docs/ARCHITECTURE.md` §11.2, `state_hash`).
+    TrustStateHash,
+    64
+);
+
+byte_identifier!(
     /// An opaque reference to a private key that the platform holds
     /// (`docs/ARCHITECTURE.md` §4.3).
     ///
@@ -185,6 +192,12 @@ counter!(
     /// The version of the policy that an operation was prepared under
     /// (`docs/ARCHITECTURE.md` §15.4, `policy_version`).
     PolicyVersion
+);
+
+counter!(
+    /// The version of the canonical trust state of an identity scope
+    /// (`docs/ARCHITECTURE.md` §11.2, `next_state_version`).
+    TrustStateVersion
 );
 
 counter!(

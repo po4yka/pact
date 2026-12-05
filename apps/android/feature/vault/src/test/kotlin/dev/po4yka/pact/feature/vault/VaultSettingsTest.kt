@@ -71,9 +71,12 @@ class VaultSettingsTest {
         assertEquals(listOf("Work"), saved)
     }
 
+    /**
+     * "Savings" is not one of the fixed names, so the screen shows the label as a text. A fixed
+     * text, such as the label of an action, is not the data of the vault.
+     */
     @Test
     fun theNodesWithTheDataOfTheVaultAreSensitiveData() {
-        // "Savings" is not one of the fixed names, so the screen shows the label as a text.
         val status = VaultStatus(4uL, "Savings")
         compose.setContent {
             PactTheme {
@@ -88,7 +91,6 @@ class VaultSettingsTest {
         }
         compose.onAllNodes(selectable and sensitive, useUnmergedTree = true).assertCountEquals(3)
         compose.onAllNodes(selectable and !sensitive, useUnmergedTree = true).assertCountEquals(0)
-        // A fixed text, such as the label of an action, is not the data of the vault.
         compose.onNode(hasText("Save name") and !sensitive, useUnmergedTree = true).assertExists()
     }
 }

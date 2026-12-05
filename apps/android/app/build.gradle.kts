@@ -14,8 +14,6 @@ android {
         applicationId = "dev.po4yka.pact"
         versionCode = 1
         versionName = "0.1.0"
-        // The instrumented test proves the accessibility restriction on a device or an emulator
-        // (docs/ARCHITECTURE.md §14.9). It is not part of the CI test jobs.
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

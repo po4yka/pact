@@ -122,7 +122,6 @@ impl CompositeVerifyingKey {
         p256_signature: &[u8],
         mldsa87_signature: &[u8],
     ) -> Result<(), ErrorCategory> {
-        // Limits first: no verification starts before both lengths are correct.
         if p256_signature.len() != P256_SIGNATURE_LEN
             || mldsa87_signature.len() != MLDSA87_SIGNATURE_LEN
         {
@@ -143,7 +142,6 @@ fn verify_p256(key: &P256PublicKey, message: &[u8], signature: &[u8]) -> Result<
     if signature.len() != P256_SIGNATURE_LEN {
         return Err(ErrorCategory::MalformedInput);
     }
-    // `from_slice` rejects an `r` or an `s` outside [1, n - 1].
     let signature = p256::ecdsa::Signature::from_slice(signature)
         .map_err(|_| ErrorCategory::InvalidEvidence)?;
     if signature.normalize_s() != signature {

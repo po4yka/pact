@@ -1,0 +1,85 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+# Signed object: candidate registry
+
+This is a candidate. Stage A freezes the registry ([ARCHITECTURE.md §18.1](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol)). Until then, these values MUST NOT be used to exchange production approvals. The object is `ToBeSigned` of [CRYPTOGRAPHY.md §7.1](../../docs/CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object). Its payload is the signed content of capsule tag 0 in [CAPSULE-FORMAT.md](../../docs/CAPSULE-FORMAT.md#encoding). `crates/pact-protocol/src/signed.rs` implements this schema for an approval request.
+
+The two signatures sign the exact bytes of this object ([CRYPTOGRAPHY.md §7.1](../../docs/CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object)). They are not part of it.
+
+## Encoding rules
+
+- The encoding is the deterministic CBOR of [CRYPTOGRAPHY.md §5.1](../../docs/CRYPTOGRAPHY.md#51-deterministic-serialization).
+- The object is an array of exactly 11 elements in the order of the table. Each element is required. A missing, added, or reordered element is a rejection.
+- An integer has the shortest form. A byte string has exactly the given length.
+- After the decode, the decoder encodes the value again. The two byte sequences MUST be equal.
+- The total size of the object is at most 64 KiB ([CRYPTOGRAPHY.md §5.3](../../docs/CRYPTOGRAPHY.md#53-limits-of-the-first-version)). The decoder checks the total size before it decodes.
+
+## ToBeSigned
+
+| Index | Field | Type | Rule |
+| ---: | --- | --- | --- |
+| 0 | label | text | Exactly `Pact/SignedObject/1` |
+| 1 | `protocol_version` | unsigned integer | Exactly 1 |
+| 2 | `signature_profile_id` | unsigned integer | Exactly 1, `Pact-Sign-1` |
+| 3 | `message_type` | unsigned integer | A value of the message type table |
+| 4 | `key_usage` | unsigned integer | A value of the key usage table. The message type sets the permitted value |
+| 5 | `signing_bundle_hash` | 64 bytes | `KeyBundleHash` of the signing bundle of the sender ([CRYPTOGRAPHY.md §6](../../docs/CRYPTOGRAPHY.md#6-key-bundle)) |
+| 6 | `sender_device_reference` | 32 bytes | `DeviceId` of the sender device |
+| 7 | `intended_recipient_reference` | 32 bytes | `MemberReference` of the recipient person |
+| 8 | `relationship_reference` | 32 bytes | `RelationshipId` |
+| 9 | `sender_trust_head` | array | The trust head array |
+| 10 | `payload` | array | The payload array |
+
+The recipient is a person, not a device. Thus a sender signs a message once for a person with more than one device. Each device gets its own capsule with the same signed bytes. The receiver checks that its routing entry belongs to that member and relationship ([CAPSULE-FORMAT.md](../../docs/CAPSULE-FORMAT.md#encoding)).
+
+Trust head ([ARCHITECTURE.md §11.2](../../docs/ARCHITECTURE.md#112-governing-events)):
+
+| Index | Field | Type | Rule |
+| ---: | --- | --- | --- |
+| 0 | `version` | unsigned integer | `TrustStateVersion` of the identity-scope trust state of the sender |
+| 1 | `state_hash` | 64 bytes | `TrustStateHash` of that state |
+
+Payload:
+
+| Index | Field | Type | Rule |
+| ---: | --- | --- | --- |
+| 0 | tag | unsigned integer | Exactly 0, a message |
+| 1 | `message_body` | byte string | The exact canonical bytes of one body item of the message type |
+| 2 | `evidence_binding` | null or 64 bytes | Null if the message type has no evidence |
+
+## Value tables
+
+Message type:
+
+| Value | Message type | Key usage | Body | Evidence | Decoder |
+| ---: | --- | --- | --- | --- | --- |
+| 1 | Approval request | 2 | [ApprovalRequest](approval-request.md) | None: the binding is null | Supported |
+
+Key usage ([ARCHITECTURE.md §5.4](../../docs/ARCHITECTURE.md#54-public-key-bundle)): 1 is device management, 2 is approval. An encryption key does not sign, so it has no value.
+
+An integer that is not in a table is malformed input. A key usage that is in the table but is not the value of the message type is malformed input.
+
+## Approval request
+
+For message type 1, the three references are copies of fields of the request body. The decoder rejects an object in which they are different:
+
+| Signed object | Request body |
+| --- | --- |
+| `sender_device_reference` | `initiator_device_id` |
+| `intended_recipient_reference` | `intended_responder` |
+| `relationship_reference` | `relationship_id` |
+
+The verifier accepts the object only if all of these are true:
+
+- the object decodes under this schema;
+- `signing_bundle_hash` is the hash of the pinned bundle of the sender, and that bundle is an approval bundle;
+- `sender_device_reference` is the device of that bundle;
+- the P-256 signature and the ML-DSA-87 signature are both valid for that bundle ([CRYPTOGRAPHY.md §7.1](../../docs/CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object)).
+
+The verifier does not compute the bundle hash. The contact store gives the pinned bundle with its device. It does not exist yet.
+
+## Open
+
+- The other message types: the response, the endorsement of a governing event (capsule tag 1), the key confirmation, and the route introduction.
+- The fixed recipient and relationship values of an identity-scope event ([CRYPTOGRAPHY.md §7.3](../../docs/CRYPTOGRAPHY.md#73-signing-in-the-application-flow)).
+- Message types with evidence.

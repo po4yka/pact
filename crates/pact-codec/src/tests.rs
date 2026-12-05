@@ -79,3 +79,37 @@ fn bounded_arrays_require_a_definite_length_in_range() {
         );
     }
 }
+
+#[test]
+fn byte_strings_are_bounded_and_minimal() -> Result<(), ErrorCategory> {
+    for value in [&[][..], &[7; 23], &[7; 24], &[7; 256]] {
+        let mut writer = Writer::default();
+        writer.bytes(value)?;
+        let bytes = writer.finish();
+        let mut reader = Reader::new(&bytes);
+        assert_eq!(reader.bytes(256)?, value);
+        reader.finish()?;
+        if let Some(short) = value.len().checked_sub(1) {
+            assert!(Reader::new(&bytes).bytes(short).is_err());
+        }
+    }
+    for input in [&[0x58, 1, 7][..], &[0x5f, 0x41, 7, 0xff], &[0x61, 0x61]] {
+        assert!(Reader::new(input).bytes(8).is_err());
+    }
+    Ok(())
+}
+
+#[test]
+fn null_is_one_byte_and_nothing_else() -> Result<(), ErrorCategory> {
+    let mut writer = Writer::default();
+    writer.null()?;
+    let bytes = writer.finish();
+    assert_eq!(bytes, [0xf6]);
+    let mut reader = Reader::new(&bytes);
+    reader.null()?;
+    reader.finish()?;
+    for input in [&[0xf7][..], &[0xf4], &[0x40], &[0x00], &[0xf8, 0x16]] {
+        assert!(Reader::new(input).null().is_err());
+    }
+    Ok(())
+}

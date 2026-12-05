@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 
-//! Bounded deterministic CBOR for the encrypted local vault and the candidate
-//! request payload (`protocol/schemas/approval-request.md`).
+//! Bounded deterministic CBOR for the encrypted local vault, the candidate
+//! request payload (`protocol/schemas/approval-request.md`), and the candidate
+//! signed object (`protocol/schemas/signed-object.md`).
 
 #![forbid(unsafe_code)]
 
@@ -70,6 +71,17 @@ impl Writer {
     pub fn text(&mut self, value: &str) -> Result<(), ErrorCategory> {
         self.0
             .str(value)
+            .map(|_| ())
+            .map_err(|_| ErrorCategory::InternalFailure)
+    }
+    /// Writes the simple value null.
+    ///
+    /// # Errors
+    ///
+    /// Returns an internal error if the encoder rejects the value.
+    pub fn null(&mut self) -> Result<(), ErrorCategory> {
+        self.0
+            .null()
             .map(|_| ())
             .map_err(|_| ErrorCategory::InternalFailure)
     }
@@ -192,6 +204,32 @@ impl<'a> Reader<'a> {
             N,
         )?;
         Ok(value)
+    }
+    /// Borrows a byte string of at most `max` bytes.
+    ///
+    /// # Errors
+    ///
+    /// Returns a malformed-input error if the next field violates the schema.
+    pub fn bytes(&mut self, max: usize) -> Result<&'a [u8], ErrorCategory> {
+        let start = self.0.position();
+        let value = self.0.bytes().map_err(|_| ErrorCategory::MalformedInput)?;
+        if value.len() > max {
+            return Err(ErrorCategory::MalformedInput);
+        }
+        self.width(
+            start,
+            u64::try_from(value.len()).map_err(|_| ErrorCategory::MalformedInput)?,
+            value.len(),
+        )?;
+        Ok(value)
+    }
+    /// Requires the simple value null.
+    ///
+    /// # Errors
+    ///
+    /// Returns a malformed-input error if the next field violates the schema.
+    pub fn null(&mut self) -> Result<(), ErrorCategory> {
+        self.0.null().map_err(|_| ErrorCategory::MalformedInput)
     }
     /// Borrows bounded UTF-8 text.
     ///
