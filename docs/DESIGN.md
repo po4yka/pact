@@ -2,7 +2,7 @@
 
 # Pact: Interface Design
 
-- **Document version:** 0.5
+- **Document version:** 0.6
 - **Date:** 5 December 2026
 - **Status:** draft. The rules of this document are the decisions in [§10.3](#103-decisions-of-the-owner): the decisions of the owner and the decisions that were made on the delegation of the owner, from research. The status color values of [§2.1](#21-color), the Android haptic mapping of [§2.5](#25-motion-and-haptics), the formatting rules of [§6.1](#61-languages-and-formats), and the items of [§10.1](#101-open-items) stay candidates. At this time the two applications use the status colors, and the iOS application uses the privacy cover. The Android theme uses the fixed neutral scheme of [§9.3](#93-android-and-material-3).
 - **Platforms:** iOS 27+ and Android 17 / API 37+
@@ -103,7 +103,7 @@ The application icon shows one disc that a cut divides into two halves. An engra
 | Engraved lines | `#BEBBB1` | `#B9B6AC` |
 
 - On iOS, the icon is the Icon Composer document `apps/ios/Pact/AppIcon.icon`. It has three layers: the engraved lines, the disc, and the edge of the disc. The background is the fill of the document. The Clear and the Tinted appearances use the colors of the dark appearance.
-- On Android, the icon is an adaptive icon. The foreground layer has the same three parts, and the monochrome layer has the disc only. The colors are color resources with night values.
+- On Android, the icon is an adaptive icon. The foreground layer has the same three parts. It uses the colors of the light appearance in each system theme: a launcher draws the icon when the application is installed or updated, and it does not draw the icon again when the system theme changes. The monochrome layer has the disc only. A launcher that shows themed icons colors this layer, and the themed icon follows the system theme.
 
 ## 3. Status presentation
 
@@ -454,7 +454,7 @@ The named sections state the rules.
 | Status color on glass | A status color can tint glass only on an element that also shows the text label of the status | Owner | [§9.2](#92-ios-27-and-liquid-glass) |
 | Empty state | A calm illustration without status colors is permitted | Owner | [§4](#4-components), [§9.4](#94-component-mapping) |
 | Flexible app bars | Permitted on each Android screen except the review screen | Owner | [§9.3](#93-android-and-material-3) |
-| Application icon | A disc that a cut divides into two halves, with an engraved pattern; neutral colors only; ivory on gray in the light appearance and ivory on graphite in the dark appearance | Owner, 5 December 2026 | [§2.6](#26-application-icon) |
+| Application icon | A disc that a cut divides into two halves, with an engraved pattern; neutral colors only; ivory on gray in the light appearance and ivory on graphite in the dark appearance; on Android, ivory on gray in each system theme, and the themed icon follows the theme | Owner, 5 December 2026 | [§2.6](#26-application-icon) |
 
 ## 11. Sources
 
