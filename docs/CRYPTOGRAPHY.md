@@ -729,6 +729,8 @@ The first version does not contain this mode. Version 2 can add it after its sep
 
 ### 14.1. Selection criteria
 
+The [Stage B test](../tools/compatibility/approval-exchange/README.md) uses hpke 0.15.1 for X-Wing and tests the draft-05 key derivation against the Go and Apple check. It uses rustls-webpki 0.103.17, ring 0.17.14, rustls-pki-types 1.16.0 and der 0.8.3 for Android key attestation. These versions are candidates for this isolated test only. Their use does not complete the evaluation for production.
+
 A candidate MUST pass an evaluation of the specific version and the specific modules:
 
 1. Conformance to the necessary FIPS/RFC/draft and its errata.

@@ -9,6 +9,8 @@ use pact_types::{
     PolicyVersion, RelationshipId, RequestHash, RequestId, ResponderSetHash, RoutingReference,
 };
 
+pub use super::freshness::Deadline;
+pub use super::freshness::LocalTime;
 use super::{SignedRequest, VerifiedRequest};
 use crate::Decision;
 
@@ -145,6 +147,7 @@ impl ResponseBinding<'_> {
 /// The binding alone grants no authority to approve or send.
 #[derive(Debug)]
 pub struct AddressedRequest {
+    deadline: Deadline,
     verified: VerifiedRequest,
     policy: ApprovalPolicy,
     initiator: Endpoint,
@@ -156,13 +159,15 @@ impl VerifiedRequest {
     ///
     /// # Errors
     ///
-    /// Returns `InvalidEvidence` for any route or permission mismatch.
+    /// Returns `InvalidEvidence` for a route, duration or permission mismatch.
+    /// An expired request or uncertain local time returns `StaleState`.
     pub fn bind(
         self,
         header: CapsuleBinding,
         route: &Route,
         permitted: &Responder,
         policy: ApprovalPolicy,
+        now: LocalTime,
     ) -> Result<AddressedRequest, ErrorCategory> {
         let request = &self.object.request;
         let initiator = Endpoint {
@@ -183,6 +188,7 @@ impl VerifiedRequest {
             return Err(ErrorCategory::InvalidEvidence);
         }
         Ok(AddressedRequest {
+            deadline: Deadline::start(request, now)?,
             verified: self,
             policy,
             initiator,
@@ -192,6 +198,28 @@ impl VerifiedRequest {
 }
 
 impl AddressedRequest {
+    /// Checks the deadline again after a prompt or before a state transition.
+    ///
+    /// # Errors
+    ///
+    /// Returns `StaleState` on expiry or uncertain time. Failure is permanent.
+    pub fn check_deadline(&mut self, now: LocalTime) -> Result<(), ErrorCategory> {
+        self.deadline.check(now)
+    }
+
+    /// Carries forward the time spent authorizing a locally issued request.
+    ///
+    /// # Errors
+    ///
+    /// Rejects stale clocks or inconsistent deadlines. Failure is permanent.
+    pub fn finish_signing(
+        &mut self,
+        signing: Deadline,
+        now: LocalTime,
+    ) -> Result<(), ErrorCategory> {
+        self.deadline.tighten(signing, now)
+    }
+
     /// Returns the signed content for policy and freshness checks.
     #[must_use]
     pub const fn get(&self) -> &SignedRequest {
@@ -208,13 +236,15 @@ impl AddressedRequest {
     ///
     /// # Errors
     ///
-    /// Returns `InvalidEvidence` on a mismatch.
+    /// Returns `InvalidEvidence` on mismatch or `StaleState` on expiry.
     pub fn check_response(
-        &self,
+        &mut self,
+        now: LocalTime,
         response: &ResponseBinding<'_>,
         header: CapsuleBinding,
         route: &Route,
     ) -> Result<(), ErrorCategory> {
+        self.check_deadline(now)?;
         response.check_route(header, route)?;
         let request = &self.get().request;
         if header.profile != request.required_profiles.encryption
@@ -253,7 +283,8 @@ impl AddressedRequest {
     /// Returns `StaleState` for a missing or changed route and
     /// `InvalidEvidence` for a response binding mismatch.
     pub fn check_release(
-        &self,
+        &mut self,
+        now: LocalTime,
         response: &ResponseBinding<'_>,
         sealed: &Route,
         current: Option<&Route>,
@@ -261,6 +292,6 @@ impl AddressedRequest {
         if Some(sealed) != current {
             return Err(ErrorCategory::StaleState);
         }
-        self.check_response(response, sealed.capsule, sealed)
+        self.check_response(now, response, sealed.capsule, sealed)
     }
 }

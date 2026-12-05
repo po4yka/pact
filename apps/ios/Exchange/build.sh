@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: MPL-2.0
+
+set -euo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+repo="$(cd "$here/../../.." && pwd)"
+target="$repo/target"
+export IPHONEOS_DEPLOYMENT_TARGET=27.0
+cd "$repo"
+cargo build --locked -j 2 -p uniffi-bindgen --target-dir "$target"
+cd tools/compatibility/approval-exchange
+device=aarch64-apple-ios
+sim=aarch64-apple-ios-sim
+for chip in "$device" "$sim"; do
+    cargo build --locked -j 2 --target "$chip" --target-dir "$target/exchange"
+done
+stage="$(mktemp -d)"
+trap 'rm -rf "$stage"' EXIT
+headers="$stage/headers/ExchangeRustFFI"
+mkdir -p "$headers" "$stage/output/Swift"
+"$target/debug/uniffi-bindgen" generate "$target/exchange/$device/debug/libapproval_exchange.dylib" \
+    --language swift --config "$here/Bridge/uniffi.toml" --no-format --out-dir "$stage"
+mv "$stage/ExchangeBindings.swift" "$stage/output/Swift/"
+mv "$stage/ExchangeRustFFI.h" "$headers/"
+mv "$stage/ExchangeRustFFI.modulemap" "$headers/module.modulemap"
+xcodebuild -create-xcframework \
+    -library "$target/exchange/$device/debug/libapproval_exchange.a" -headers "$stage/headers" \
+    -library "$target/exchange/$sim/debug/libapproval_exchange.a" -headers "$stage/headers" \
+    -output "$stage/output/ExchangeRust.xcframework"
+if [[ -d "$here/Bridge/build" ]]; then
+    mv "$here/Bridge/build" "$stage/previous"
+fi
+mv "$stage/output" "$here/Bridge/build"

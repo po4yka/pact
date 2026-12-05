@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: MPL-2.0
+
+[package]
+name = "approval-exchange"
+version = "0.1.0"
+edition = "2024"
+license = "MPL-2.0"
+publish = false
+
+[workspace]
+
+[lib]
+crate-type = ["lib", "staticlib", "cdylib"]
+
+[dependencies]
+pact-codec = { path = "../../../crates/pact-codec" }
+pact-crypto = { path = "../../../crates/pact-crypto" }
+pact-protocol = { path = "../../../crates/pact-protocol" }
+pact-types = { path = "../../../crates/pact-types" }
+uniffi = "=0.33.0"
+hpke = { version = "=0.15.1", default-features = false, features = ["getrandom", "aes", "alloc", "mlkem", "x25519", "hkdfsha2"] }
+rustls-webpki = { version = "=0.103.17", features = ["ring"] }
+rustls-pki-types = "=1.16.0"
+ring = "=0.17.14"
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.154"
+der = { version = "=0.8.3", features = ["alloc", "oid"] }
+rusqlite = { version = "=0.43.0", default-features = false, features = ["bundled"] }
+zeroize = "=1.9.2"
+p256 = { version = "=0.14.0", default-features = false, features = ["ecdsa"] }
+
+[dev-dependencies]
+ml-dsa = { version = "=0.1.2", default-features = false }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.dev]
+opt-level = 2
+debug = 1

@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MPL-2.0
+
+[crates.approval_exchange.bindings.swift]
+module_name = "ExchangeBindings"
+ffi_module_name = "ExchangeRustFFI"
+ffi_module_filename = "ExchangeRustFFI"
+generate_immutable_records = true

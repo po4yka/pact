@@ -1,0 +1,270 @@
+// !$*UTF8*$!
+// SPDX-License-Identifier: MPL-2.0
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+		A16C1A000000000000000010 = {
+			isa = PBXBuildFile;
+			productRef = A16C1A000000000000000020;
+		};
+		A16C1A000000000000000020 = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ExchangeBindings;
+		};
+		A16C1A000000000000000030 = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Bridge;
+		};
+		A16C1A000000000000000040 = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.application";
+			includeInIndex = 0;
+			path = "Stage.app";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+		};
+		A16C1A000000000000000041 = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.cfbundle";
+			includeInIndex = 0;
+			path = "StageTests.xctest";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+		};
+		A16C1A000000000000000050 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = App;
+			sourceTree = "<group>";
+		};
+		A16C1A000000000000000051 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		A16C1A000000000000000060 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (A16C1A000000000000000010);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A16C1A000000000000000061 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A16C1A000000000000000070 = {
+			isa = PBXGroup;
+			children = (A16C1A000000000000000050, A16C1A000000000000000051, A16C1A000000000000000071, A16C1A000000000000000100, A16C1A000000000000000101);
+			sourceTree = "<group>";
+		};
+		A16C1A000000000000000071 = {
+			isa = PBXGroup;
+			children = (A16C1A000000000000000040, A16C1A000000000000000041);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A16C1A000000000000000080 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A16C1A0000000000000000E1;
+			buildPhases = (A16C1A0000000000000000C0, A16C1A000000000000000060, A16C1A0000000000000000B0);
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (A16C1A000000000000000050);
+			name = Stage;
+			packageProductDependencies = (A16C1A000000000000000020);
+			productName = Stage;
+			productReference = A16C1A000000000000000040;
+			productType = "com.apple.product-type.application";
+		};
+		A16C1A000000000000000081 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A16C1A0000000000000000E2;
+			buildPhases = (A16C1A0000000000000000C1, A16C1A000000000000000061, A16C1A0000000000000000B1);
+			buildRules = ();
+			dependencies = (A16C1A000000000000000091);
+			fileSystemSynchronizedGroups = (A16C1A000000000000000051);
+			name = StageTests;
+			productName = StageTests;
+			productReference = A16C1A000000000000000041;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A16C1A000000000000000090 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A16C1A0000000000000000A0;
+			proxyType = 1;
+			remoteGlobalIDString = A16C1A000000000000000080;
+			remoteInfo = Stage;
+		};
+		A16C1A000000000000000091 = {
+			isa = PBXTargetDependency;
+			target = A16C1A000000000000000080;
+			targetProxy = A16C1A000000000000000090;
+		};
+		A16C1A0000000000000000A0 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					A16C1A000000000000000080 = {
+						CreatedOnToolsVersion = "27.2";
+					};
+					A16C1A000000000000000081 = {
+						CreatedOnToolsVersion = "27.2";
+						TestTargetID = A16C1A000000000000000080;
+					};
+				};
+			};
+			buildConfigurationList = A16C1A0000000000000000E0;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base);
+			mainGroup = A16C1A000000000000000070;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (A16C1A000000000000000030);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A16C1A000000000000000071;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (A16C1A000000000000000080, A16C1A000000000000000081);
+		};
+		A16C1A0000000000000000B0 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A16C1A0000000000000000B1 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A16C1A0000000000000000C0 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (A16C1A000000000000000110, A16C1A000000000000000111);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A16C1A0000000000000000C1 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A16C1A0000000000000000D0 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = "27.0";
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_STRICT_MEMORY_SAFETY = YES;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_UPCOMING_FEATURE_EXISTENTIAL_ANY = YES;
+				SWIFT_UPCOMING_FEATURE_INTERNAL_IMPORTS_BY_DEFAULT = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = "6.0";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A16C1A0000000000000000D2 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "../Pact/Pact.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = JDL276HP8G;
+				ENABLE_ENHANCED_SECURITY = YES;
+				ENABLE_POINTER_AUTHENTICATION = NO;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Pact Test";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Pact Test uses Face ID or your passcode to sign a test message on this device.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = "0.1.0";
+				PRODUCT_BUNDLE_IDENTIFIER = "dev.po4yka.pact.exchange";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		A16C1A0000000000000000D4 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = JDL276HP8G;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = "0.1.0";
+				PRODUCT_BUNDLE_IDENTIFIER = "dev.po4yka.pact.exchange.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Stage.app/Stage";
+			};
+			name = Debug;
+		};
+		A16C1A0000000000000000E0 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A16C1A0000000000000000D0);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A16C1A0000000000000000E1 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A16C1A0000000000000000D2);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A16C1A0000000000000000E2 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A16C1A0000000000000000D4);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A16C1A000000000000000100 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "../Packages/PactDesign/Sources/PactDesign/PrivacyCover.swift";
+			sourceTree = "<group>";
+		};
+		A16C1A000000000000000101 = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "../Packages/PactDesign/Sources/PactDesign/SceneCaptureObserver.swift";
+			sourceTree = "<group>";
+		};
+		A16C1A000000000000000110 = {
+			isa = PBXBuildFile;
+			fileRef = A16C1A000000000000000100;
+		};
+		A16C1A000000000000000111 = {
+			isa = PBXBuildFile;
+			fileRef = A16C1A000000000000000101;
+		};
+	};
+	rootObject = A16C1A0000000000000000A0;
+}

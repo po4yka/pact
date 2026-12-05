@@ -7,6 +7,9 @@ mode="${1:---check}"
 ios="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 sources=(
+    "$ios/Exchange/App"
+    "$ios/Exchange/Tests"
+    "$ios/Exchange/Bridge/Package.swift"
     "$ios/Pact"
     "$ios/PactTests"
     "$ios/PactUITests"

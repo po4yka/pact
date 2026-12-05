@@ -1,0 +1,282 @@
+// SPDX-License-Identifier: MPL-2.0
+
+use crate::{
+    api::{
+        Exchange,
+        ExchangeError::{Rejected, Stale},
+        Result,
+    },
+    capsule,
+    journal::Journal,
+    pairing::{Pairing, fingerprint},
+};
+use pact_crypto::vault::{SystemEntropy, digest};
+use pact_protocol::{
+    Decision,
+    binding::{AddressedRequest, Direction, LocalTime, ResponseBinding, Route},
+    confirmation::Prompt,
+    response,
+};
+use pact_types::{MonotonicTime, UtcTime};
+use std::time::Duration;
+
+struct Committed {
+    route: Route,
+    binding: ResponseBinding<'static>,
+    digest: [u8; 64],
+}
+
+enum State {
+    Idle,
+    Pending(AddressedRequest, [u8; 64]),
+    Review(AddressedRequest),
+    Sent(AddressedRequest, Box<Committed>),
+    Accepted,
+}
+
+pub(crate) struct Session {
+    pairing: Pairing,
+    journal: Journal,
+    state: State,
+    boot: [u8; 32],
+}
+
+pub(crate) fn now(exchange: &Exchange, boot: [u8; 32]) -> Result<LocalTime> {
+    let clock = exchange.callback(|n| n.clock())?;
+    Ok(LocalTime {
+        elapsed: MonotonicTime::from_origin(Duration::from_millis(clock.elapsed_millis)),
+        utc: UtcTime::from_unix_epoch(Duration::from_millis(clock.utc_millis)),
+        boot: Some(boot),
+    })
+}
+
+fn sign(
+    e: &Exchange,
+    msg: &[u8],
+    mut check: impl FnMut() -> Result<()>,
+) -> Result<crate::api::Signatures> {
+    check()?;
+    let classic = e.callback(|n| n.sign_classic(msg.to_vec()))?;
+    check()?;
+    if classic.is_empty() || classic.len() > 72 {
+        return Err(Rejected);
+    }
+    let quantum = e.callback(|n| n.sign_quantum(msg.to_vec()))?;
+    check()?;
+    if quantum.len() != 4627 {
+        return Err(Rejected);
+    }
+    Ok(crate::api::Signatures { classic, quantum })
+}
+
+impl Session {
+    pub fn handoff(&mut self, e: &Exchange, packet: &[u8]) -> Result<()> {
+        match &mut self.state {
+            State::Pending(bound, hash) if *hash == digest(packet) => {
+                bound.check_deadline(now(e, self.boot)?)?;
+            }
+            State::Sent(bound, sent) if sent.digest == digest(packet) => {
+                let current = self.pairing.ready()?.route(Direction::Response, true);
+                bound.check_release(
+                    now(e, self.boot)?,
+                    &sent.binding,
+                    &sent.route,
+                    Some(&current),
+                )?;
+            }
+            _ => return Err(Stale),
+        }
+        Ok(())
+    }
+
+    pub fn new(directory: String) -> Result<Self> {
+        Ok(Self {
+            journal: Journal::new(&directory)?,
+            pairing: Pairing::new()?,
+            state: State::Idle,
+            boot: SystemEntropy::public_bytes()?,
+        })
+    }
+    pub fn offer(&mut self, e: &Exchange) -> Result<Vec<u8>> {
+        self.pairing.offer(e)
+    }
+    pub fn compare(&mut self, peer: &[u8]) -> Result<String> {
+        self.pairing.compare(peer)
+    }
+    pub fn introduce(&mut self, e: &Exchange) -> Result<Vec<u8>> {
+        self.pairing.introduce(e)
+    }
+    pub fn inspect(&mut self, e: &Exchange, bytes: &[u8]) -> Result<String> {
+        self.pairing.inspect(e, bytes)
+    }
+    pub fn trust(
+        &mut self,
+        e: &Exchange,
+        app: Vec<u8>,
+        status: Vec<u8>,
+        at: u64,
+        max_age: u64,
+    ) -> Result<()> {
+        self.pairing
+            .trust(now(e, self.boot)?, app, status, at, max_age)
+    }
+    pub fn pair(&mut self) -> Result<()> {
+        self.pairing.pair()
+    }
+    pub fn deadline_seconds(&self) -> Result<u64> {
+        let (State::Pending(bound, _) | State::Review(bound) | State::Sent(bound, _)) = &self.state
+        else {
+            return Err(Stale);
+        };
+        Ok(bound.get().request.expires_at.since_unix_epoch().as_secs())
+    }
+
+    pub fn request(&mut self, e: &Exchange) -> Result<Vec<u8>> {
+        if !matches!(self.state, State::Idle) {
+            return Err(Stale);
+        }
+        let pair = self.pairing.ready()?;
+        let start = now(e, self.boot)?;
+        let request = pair.request(start)?;
+        let mut deadline = pact_protocol::binding::Deadline::start(&request.request, start)?;
+        let msg = request.to_be_signed()?;
+        let sig = sign(e, &msg, || Ok(deadline.check(now(e, self.boot)?)?))?;
+        let content = capsule::signed(&msg, &sig, None)?;
+        let mut bound = pair.bind(&content, true, start)?;
+        let after = now(e, self.boot)?;
+        bound.finish_signing(deadline, after)?;
+        let route = pair.route(Direction::Request, true);
+        let packet = self.pairing.seal(&route, &content)?;
+        e.save(&self.journal, 1, &packet)?;
+        bound.check_deadline(now(e, self.boot)?)?;
+        self.state = State::Pending(bound, digest(&packet));
+        Ok(packet)
+    }
+
+    pub fn review(&mut self, e: &Exchange, packet: &[u8]) -> Result<String> {
+        if !matches!(self.state, State::Idle) {
+            return Err(Stale);
+        }
+        let pair = self.pairing.ready()?;
+        let route = pair.route(Direction::Request, false);
+        let content = self.pairing.open(&route, packet)?;
+        let mut bound = pair.bind(&content, false, now(e, self.boot)?)?;
+        e.save(&self.journal, 1, packet)?;
+        bound.check_deadline(now(e, self.boot)?)?;
+        self.state = State::Review(bound);
+        Ok(format!(
+            "Test contact check\nFrom paired device {}\nConfirm that you received this test request, or decline. No payment is authorized.",
+            fingerprint(route.sender.device.as_bytes())
+        ))
+    }
+
+    pub fn reply(&mut self, e: &Exchange, approve: bool) -> Result<Vec<u8>> {
+        let decision = if approve {
+            Decision::Approve
+        } else {
+            Decision::Decline
+        };
+        let pair = self.pairing.ready()?;
+        let route = pair.route(Direction::Response, true);
+        if let State::Review(bound) = &mut self.state {
+            bound.check_deadline(now(e, self.boot)?)?;
+            let pins = pair.reply_pins(true);
+            let proof = if pins.confirmation.is_some() {
+                let prompt = Prompt::contact_check(bound, decision)?;
+                let system =
+                    e.callback(|n| n.confirm(prompt.text.clone(), prompt.extra.clone()))?;
+                prompt.match_system(&system)?;
+                bound.check_deadline(now(e, self.boot)?)?;
+                let signature = e.callback(|n| n.sign_confirmation())?;
+                Some(response::evidence(&system, &signature)?)
+            } else {
+                None
+            };
+            let msg = pins.prepare(
+                bound,
+                now(e, self.boot)?,
+                &route,
+                decision,
+                proof.as_deref(),
+            )?;
+            let sig = sign(e, &msg, || Ok(bound.check_deadline(now(e, self.boot)?)?))?;
+            let content = capsule::signed(&msg, &sig, proof.as_deref())?;
+            let binding = pins.verify(
+                bound,
+                now(e, self.boot)?,
+                route.capsule,
+                &route,
+                &capsule::parse(&content)?,
+            )?;
+            let packet = self.pairing.seal(&route, &content)?;
+            bound.check_deadline(now(e, self.boot)?)?;
+            e.save(&self.journal, 2, &packet)?;
+            let State::Review(bound) = std::mem::replace(&mut self.state, State::Accepted) else {
+                return Err(Stale);
+            };
+            self.state = State::Sent(
+                bound,
+                Box::new(Committed {
+                    route,
+                    binding,
+                    digest: digest(&packet),
+                }),
+            );
+        }
+        let State::Sent(bound, committed) = &mut self.state else {
+            return Err(Stale);
+        };
+        if committed.binding.decision != decision {
+            return Err(Rejected);
+        }
+        let bytes = self.journal.read(2, &committed.digest)?;
+        bound.check_release(
+            now(e, self.boot)?,
+            &committed.binding,
+            &committed.route,
+            Some(&route),
+        )?;
+        Ok(bytes)
+    }
+
+    pub fn accept(&mut self, e: &Exchange, packet: &[u8]) -> Result<String> {
+        let State::Pending(bound, _) = &mut self.state else {
+            return Err(Stale);
+        };
+        let pair = self.pairing.ready()?;
+        let route = pair.route(Direction::Response, false);
+        let content = self.pairing.open(&route, packet)?;
+        let payload = capsule::parse(&content)?;
+        let binding = pair.reply_pins(false).verify(
+            bound,
+            now(e, self.boot)?,
+            route.capsule,
+            &route,
+            &payload,
+        )?;
+        let mut check = || -> Result<()> {
+            let local = now(e, self.boot)?;
+            self.pairing.check_registration(local)?;
+            bound.check_deadline(local)?;
+            Ok(())
+        };
+        check()?;
+        e.save(&self.journal, 2, packet)?;
+        check()?;
+        let decision = if binding.decision == Decision::Approve {
+            "confirmed"
+        } else {
+            "declined"
+        };
+        let evidence = if binding.confirmation.is_some() {
+            "Android trusted display proof verified."
+        } else {
+            "No trusted display proof."
+        };
+        self.state = State::Accepted;
+        Ok(format!(
+            "Paired device {} {decision} the test contact check.\nBoth signatures matched the keys from this session. The reply arrived within five minutes.\n{evidence}",
+            fingerprint(route.sender.device.as_bytes())
+        ))
+    }
+}
