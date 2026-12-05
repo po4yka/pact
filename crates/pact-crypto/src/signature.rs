@@ -24,10 +24,10 @@ use pact_types::ErrorCategory;
 const MLDSA87_CONTEXT: &[u8] = &[];
 
 /// The length of a P-256 signature `r || s` (§7.2).
-const P256_SIGNATURE_LEN: usize = 64;
+pub const P256_SIGNATURE_LEN: usize = 64;
 
 /// The length of an ML-DSA-87 signature (§3.5).
-const MLDSA87_SIGNATURE_LEN: usize = 4627;
+pub const MLDSA87_SIGNATURE_LEN: usize = 4627;
 
 /// The SEC1 tag of an uncompressed point.
 const UNCOMPRESSED: u8 = 0x04;

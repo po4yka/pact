@@ -10,8 +10,8 @@ use pact_types::{
 };
 
 use super::{PinnedSigningBundle, SignedRequest, TrustHead};
-use crate::request::Intent;
 use crate::request::tests::{CONTACT_CHECK, hex, request};
+use crate::request::{ApprovalRequest, Intent};
 
 /// The positive vector. A short Python script that writes each CBOR head by
 /// hand (not `pact-codec`) made it from the table of
@@ -338,4 +338,33 @@ fn rejects_a_wrong_structure_or_size() {
         ("indefinite array", indefinite),
         ("nonminimal byte string length", with(5, nonminimal_hash)),
     ]);
+}
+
+#[test]
+fn each_limit_fits_into_the_limit_around_it() {
+    let mut w = Writer::default();
+    w.map(3).unwrap();
+    w.uint(0).unwrap();
+    w.bytes(&vec![0; SignedRequest::MAX_LEN]).unwrap();
+    w.uint(1).unwrap();
+    w.bytes(&[0; 64]).unwrap();
+    w.uint(2).unwrap();
+    w.bytes(&vec![0; 4627]).unwrap();
+    assert_eq!(w.finish().len(), SignedRequest::MAX_PAYLOAD_LEN);
+
+    let mut largest = object();
+    largest.sender_trust_head.version = TrustStateVersion::new(u64::MAX);
+    let body = largest.request.encode().unwrap().len();
+    assert!((256..65_536).contains(&body));
+    let header = largest.to_be_signed().unwrap().len() - body;
+    assert_eq!(header, SignedRequest::MAX_LEN - SignedRequest::MAX_BODY_LEN);
+    assert_eq!(ApprovalRequest::MAX_LEN, SignedRequest::MAX_BODY_LEN);
+    assert_eq!(
+        (SignedRequest::MAX_LEN, ApprovalRequest::MAX_LEN),
+        (60_833, 60_558)
+    );
+
+    let over = with(10, payload(&vec![0; ApprovalRequest::MAX_LEN + 1]));
+    assert!(over.len() <= SignedRequest::MAX_LEN);
+    assert_malformed(vec![("body over its limit", over)]);
 }
