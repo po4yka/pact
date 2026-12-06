@@ -89,7 +89,7 @@ impl From<pact_vault::VaultStatus> for VaultStatus {
 
 /// A controller for one foreground application session.
 #[derive(uniffi::Object)]
-pub struct VaultController(pact_vault::Vault);
+pub struct VaultController(Arc<pact_vault::Vault>);
 
 #[uniffi::export]
 impl VaultController {
@@ -106,12 +106,12 @@ impl VaultController {
         clock: Box<dyn VaultClockProvider>,
     ) -> Result<Arc<Self>, PactError> {
         guard(AssertUnwindSafe(move || {
-            Ok(Arc::new(Self(pact_vault::Vault::new(
+            Ok(Arc::new(Self(Arc::new(pact_vault::Vault::new(
                 Box::new(move || self::clock(clock.as_ref())),
                 PathBuf::from(directory),
                 CheckedStorage::new(Arc::new(ForeignSecureStorage::new(storage))),
                 Box::new(move || files.protect_files().map_err(PactError::provider_category)),
-            )?)))
+            )?))))
         }))
     }
     /// Creates the first vault or completes authenticated initial setup after interruption.
@@ -173,6 +173,13 @@ impl VaultController {
 }
 
 impl VaultController {
+    /// Shares the foreground lock and storage adapters with the isolated Rust exchange.
+    /// This method is absent from the native interface.
+    #[must_use]
+    pub fn foreground(&self) -> Arc<pact_vault::Vault> {
+        self.0.clone()
+    }
+
     fn call(
         &self,
         f: impl FnOnce(&pact_vault::Vault) -> Result<pact_vault::VaultStatus, pact_types::ErrorCategory>,

@@ -20,7 +20,14 @@ use pact_protocol::{
 use pact_types::{MonotonicTime, UtcTime};
 use std::time::Duration;
 
+struct Pending {
+    hash: [u8; 64],
+    request: Route,
+    reply: Route,
+}
+
 struct Committed {
+    signer: pact_types::KeyBundleHash,
     route: Route,
     binding: ResponseBinding<'static>,
     digest: [u8; 64],
@@ -28,7 +35,7 @@ struct Committed {
 
 enum State {
     Idle,
-    Pending(AddressedRequest, [u8; 64]),
+    Pending(AddressedRequest, Box<Pending>),
     Review(AddressedRequest),
     Sent(AddressedRequest, Box<Committed>),
     Accepted,
@@ -36,6 +43,8 @@ enum State {
 
 pub(crate) struct Session {
     pairing: Pairing,
+    update_id: u8,
+    update_export: Option<[u8; 64]>,
     journal: Journal,
     state: State,
     boot: [u8; 32],
@@ -71,13 +80,31 @@ fn sign(
 
 impl Session {
     pub fn handoff(&mut self, e: &Exchange, packet: &[u8]) -> Result<()> {
+        self.check_export()?;
         match &mut self.state {
-            State::Pending(bound, hash) if *hash == digest(packet) => {
+            State::Pending(bound, saved) if saved.hash == digest(packet) => {
+                let pair = self.pairing.ready()?;
+                if saved.request != pair.route(Direction::Request, true)
+                    || saved.reply != pair.route(Direction::Response, false)
+                {
+                    return Err(Stale);
+                }
+                self.journal.read(1, &saved.hash)?;
                 bound.check_deadline(now(e, self.boot)?)?;
             }
             State::Sent(bound, sent) if sent.digest == digest(packet) => {
-                self.journal.read(2, &sent.digest)?;
-                let current = self.pairing.ready()?.route(Direction::Response, true);
+                let pair = self.pairing.ready()?;
+                let current = pair.route(Direction::Response, true);
+                if current != sent.route || sent.signer != pair.local.signer_hash {
+                    return Err(Stale);
+                }
+                e.vault
+                    .handoff_response(&sent.route, packet, &sent.digest, |_| {
+                        self.journal
+                            .read(2, &sent.digest)
+                            .map(drop)
+                            .map_err(|_| pact_types::ErrorCategory::StorageFailure)
+                    })?;
                 bound.check_release(
                     now(e, self.boot)?,
                     &sent.binding,
@@ -94,6 +121,8 @@ impl Session {
         Ok(Self {
             journal: Journal::new(&directory)?,
             pairing: Pairing::new()?,
+            update_id: 2,
+            update_export: None,
             state: State::Idle,
             boot: SystemEntropy::public_bytes()?,
         })
@@ -121,8 +150,8 @@ impl Session {
         self.pairing
             .trust(now(e, self.boot)?, app, status, at, max_age)
     }
-    pub fn pair(&mut self) -> Result<()> {
-        self.pairing.pair()
+    pub fn pair(&mut self, e: &Exchange) -> Result<()> {
+        self.pairing.pair(e)
     }
     pub fn deadline_seconds(&self) -> Result<u64> {
         let (State::Pending(bound, _) | State::Review(bound) | State::Sent(bound, _)) = &self.state
@@ -133,6 +162,7 @@ impl Session {
     }
 
     pub fn request(&mut self, e: &Exchange) -> Result<Vec<u8>> {
+        self.check_export()?;
         if !matches!(self.state, State::Idle) {
             return Err(Stale);
         }
@@ -150,17 +180,25 @@ impl Session {
         let packet = self.pairing.seal(&route, &content)?;
         e.save(&self.journal, 1, &packet)?;
         bound.check_deadline(now(e, self.boot)?)?;
-        self.state = State::Pending(bound, digest(&packet));
+        self.state = State::Pending(
+            bound,
+            Box::new(Pending {
+                hash: digest(&packet),
+                request: route,
+                reply: pair.route(Direction::Response, false),
+            }),
+        );
         Ok(packet)
     }
 
     pub fn review(&mut self, e: &Exchange, packet: &[u8]) -> Result<String> {
+        self.check_export()?;
         if !matches!(self.state, State::Idle) {
             return Err(Stale);
         }
         let pair = self.pairing.ready()?;
         let route = pair.route(Direction::Request, false);
-        let content = self.pairing.open(&route, packet)?;
+        let content = self.pairing.open(e, &route, packet)?;
         let mut bound = pair.bind(&content, false, now(e, self.boot)?)?;
         e.save(&self.journal, 1, packet)?;
         bound.check_deadline(now(e, self.boot)?)?;
@@ -172,6 +210,7 @@ impl Session {
     }
 
     pub fn reply(&mut self, e: &Exchange, approve: bool) -> Result<Vec<u8>> {
+        self.check_export()?;
         let decision = if approve {
             Decision::Approve
         } else {
@@ -218,35 +257,42 @@ impl Session {
             self.state = State::Sent(
                 bound,
                 Box::new(Committed {
+                    signer: pair.local.signer_hash,
                     route,
                     binding,
                     digest: digest(&packet),
                 }),
             );
         }
-        let State::Sent(bound, committed) = &mut self.state else {
+        let State::Sent(_, committed) = &self.state else {
             return Err(Stale);
         };
         if committed.binding.decision != decision {
             return Err(Rejected);
         }
+        self.resend_reply(e)
+    }
+
+    pub fn resend_reply(&mut self, e: &Exchange) -> Result<Vec<u8>> {
+        let State::Sent(_, committed) = &self.state else {
+            return Err(Stale);
+        };
         let bytes = self.journal.read(2, &committed.digest)?;
-        bound.check_release(
-            now(e, self.boot)?,
-            &committed.binding,
-            &committed.route,
-            Some(&route),
-        )?;
+        self.handoff(e, &bytes)?;
         Ok(bytes)
     }
 
     pub fn accept(&mut self, e: &Exchange, packet: &[u8]) -> Result<String> {
-        let State::Pending(bound, _) = &mut self.state else {
+        self.check_export()?;
+        let State::Pending(bound, saved) = &mut self.state else {
             return Err(Stale);
         };
         let pair = self.pairing.ready()?;
-        let route = pair.route(Direction::Response, false);
-        let content = self.pairing.open(&route, packet)?;
+        if saved.request != pair.route(Direction::Request, true) {
+            return Err(Stale);
+        }
+        let route = saved.reply;
+        let content = self.pairing.open(e, &route, packet)?;
         let payload = capsule::parse(&content)?;
         let binding = pair.reply_pins(false).verify(
             bound,
@@ -279,5 +325,58 @@ impl Session {
             "Paired device {} {decision} the test contact check.\nBoth signatures matched the keys from this session. The reply arrived within five minutes.\n{evidence}",
             fingerprint(route.sender.device.as_bytes())
         ))
+    }
+}
+
+impl Session {
+    fn check_export(&self) -> Result<()> {
+        if self.update_export.is_some() {
+            return Err(Stale);
+        }
+        Ok(())
+    }
+
+    fn queue(&mut self, e: &Exchange, bytes: Vec<u8>) -> Result<Vec<u8>> {
+        self.update_id = self.update_id.checked_add(1).ok_or(Stale)?;
+        e.save(&self.journal, self.update_id, &bytes)?;
+        self.update_export = Some(digest(&bytes));
+        Ok(bytes)
+    }
+
+    pub fn rotate_key(&mut self, e: &Exchange) -> Result<Vec<u8>> {
+        self.check_export()?;
+        if !matches!(self.state, State::Idle | State::Pending(..)) {
+            return Err(Stale);
+        }
+        let offer = self.pairing.rotate_key(e)?;
+        self.queue(e, offer)
+    }
+    pub fn challenge_key(&mut self, e: &Exchange, packet: &[u8]) -> Result<Vec<u8>> {
+        self.check_export()?;
+        if !matches!(self.state, State::Idle | State::Sent(..) | State::Review(_)) {
+            return Err(Stale);
+        }
+        let challenge = self.pairing.challenge_key(e, packet)?;
+        if matches!(self.state, State::Review(_)) {
+            self.state = State::Accepted;
+        }
+        self.queue(e, challenge)
+    }
+    pub fn prove_key(&mut self, e: &Exchange, packet: &[u8]) -> Result<Vec<u8>> {
+        self.check_export()?;
+        let proof = self.pairing.prove_key(e, packet)?;
+        self.queue(e, proof)
+    }
+    pub fn accept_key(&mut self, e: &Exchange, packet: &[u8]) -> Result<()> {
+        self.check_export()?;
+        self.pairing.accept_key(e, packet)
+    }
+    pub fn handoff_update(&mut self, packet: &[u8]) -> Result<()> {
+        let hash = self.update_export.take().ok_or(Stale)?;
+        if hash != digest(packet) {
+            return Err(Stale);
+        }
+        self.journal.read(self.update_id, &hash)?;
+        Ok(())
     }
 }

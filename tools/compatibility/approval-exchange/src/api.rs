@@ -2,7 +2,7 @@
 
 use pact_types::ErrorCategory;
 use std::sync::{
-    Mutex, Once,
+    Arc, Mutex, Once,
     atomic::{AtomicBool, Ordering},
 };
 
@@ -16,6 +16,7 @@ pub enum ExchangeError {
     Cancelled,
     Storage,
     InternalFailure,
+    OutcomeUnknown,
 }
 
 impl std::fmt::Display for ExchangeError {
@@ -35,6 +36,7 @@ impl From<uniffi::UnexpectedUniFFICallbackError> for ExchangeError {
 impl From<ErrorCategory> for ExchangeError {
     fn from(error: ErrorCategory) -> Self {
         match error {
+            ErrorCategory::OutcomeUnknown => Self::OutcomeUnknown,
             ErrorCategory::StaleState => Self::Stale,
             ErrorCategory::UnsupportedCapability => Self::Unavailable,
             ErrorCategory::Cancelled | ErrorCategory::Locked => Self::Cancelled,
@@ -67,6 +69,9 @@ pub(crate) struct Signatures {
 #[uniffi::export(callback_interface)]
 pub trait ExchangeNative: Send + Sync {
     fn keys(&self) -> Result<PublicKeys>;
+    fn management_keys(&self) -> Result<PublicKeys>;
+    fn sign_management_classic(&self, message: Vec<u8>) -> Result<Vec<u8>>;
+    fn sign_management_quantum(&self, message: Vec<u8>) -> Result<Vec<u8>>;
     fn sign_classic(&self, message: Vec<u8>) -> Result<Vec<u8>>;
     fn sign_quantum(&self, message: Vec<u8>) -> Result<Vec<u8>>;
     fn clock(&self) -> Result<ExchangeClock>;
@@ -78,6 +83,7 @@ pub trait ExchangeNative: Send + Sync {
 #[derive(uniffi::Object)]
 pub struct Exchange {
     native: Box<dyn ExchangeNative>,
+    pub(crate) vault: Arc<pact_vault::Vault>,
     closed: AtomicBool,
     session: Mutex<Option<Box<Session>>>,
 }
@@ -103,6 +109,19 @@ fn guard<T>(f: impl FnOnce() -> Result<T>) -> Result<T> {
 }
 
 impl Exchange {
+    pub(crate) fn foreground(
+        native: Box<dyn ExchangeNative>,
+        directory: String,
+        vault: Arc<pact_vault::Vault>,
+    ) -> Result<Self> {
+        Ok(Self {
+            session: Mutex::new(Some(Box::new(Session::new(directory)?))),
+            native,
+            vault,
+            closed: AtomicBool::new(false),
+        })
+    }
+
     pub(crate) fn save(
         &self,
         journal: &crate::journal::Journal,
@@ -128,7 +147,7 @@ impl Exchange {
     }
 
     pub(crate) fn check(&self) -> Result<()> {
-        if self.closed.load(Ordering::Acquire) {
+        if self.closed.load(Ordering::Acquire) || self.vault.trial_retired() {
             Err(ExchangeError::Cancelled)
         } else {
             Ok(())
@@ -146,6 +165,10 @@ impl Exchange {
                 .ok_or(ExchangeError::Stale)?;
             let result = operation(&mut session);
             let mut state = self.session.lock().map_err(|_| ExchangeError::Rejected)?;
+            if matches!(result, Err(ExchangeError::OutcomeUnknown)) {
+                self.closed.store(true, Ordering::Release);
+                return result;
+            }
             self.check()?;
             if result.is_ok() {
                 *state = Some(session);
@@ -160,19 +183,18 @@ impl Exchange {
 #[uniffi::export]
 impl Exchange {
     #[uniffi::constructor]
-    pub fn new(native: Box<dyn ExchangeNative>, directory: String) -> Result<Self> {
-        guard(|| {
-            Ok(Self {
-                session: Mutex::new(Some(Box::new(Session::new(directory)?))),
-                native,
-                closed: AtomicBool::new(false),
-            })
-        })
+    pub fn new(
+        native: Box<dyn ExchangeNative>,
+        directory: String,
+        vault: Arc<pact_ffi::VaultController>,
+    ) -> Result<Self> {
+        guard(|| Self::foreground(native, directory, vault.foreground()))
     }
 
     pub fn lock(&self) {
         self.closed.store(true, Ordering::Release);
         let _ = guard(|| {
+            self.vault.lock()?;
             self.session
                 .lock()
                 .map_err(|_| ExchangeError::Rejected)?
@@ -203,7 +225,7 @@ impl Exchange {
         self.run(|s| s.trust(self, app_digest, status, fetched_at, max_age))
     }
     pub fn pair(&self) -> Result<()> {
-        self.run(|s| s.pair())
+        self.run(|s| s.pair(self))
     }
     pub fn deadline_seconds(&self) -> Result<u64> {
         self.run(|s| s.deadline_seconds())
@@ -219,6 +241,24 @@ impl Exchange {
     }
     pub fn reply(&self, approve: bool) -> Result<Vec<u8>> {
         self.run(|s| s.reply(self, approve))
+    }
+    pub fn rotate_key(&self) -> Result<Vec<u8>> {
+        self.run(|s| s.rotate_key(self))
+    }
+    pub fn challenge_key(&self, packet: Vec<u8>) -> Result<Vec<u8>> {
+        self.run(|s| s.challenge_key(self, &packet))
+    }
+    pub fn prove_key(&self, packet: Vec<u8>) -> Result<Vec<u8>> {
+        self.run(|s| s.prove_key(self, &packet))
+    }
+    pub fn accept_key(&self, packet: Vec<u8>) -> Result<()> {
+        self.run(|s| s.accept_key(self, &packet))
+    }
+    pub fn handoff_update(&self, packet: Vec<u8>) -> Result<()> {
+        self.run(|s| s.handoff_update(&packet))
+    }
+    pub fn resend_reply(&self) -> Result<Vec<u8>> {
+        self.run(|s| s.resend_reply(self))
     }
     pub fn accept(&self, capsule: Vec<u8>) -> Result<String> {
         self.run(|s| s.accept(self, &capsule))

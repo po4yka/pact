@@ -12,11 +12,17 @@ These separate development apps exchange one test request and one signed decisio
 4. Send a test contact check. Read it on the paired device and confirm or decline it. Each device must authorize two signatures. If the responder enrolled a confirmation key, it must also confirm the decision on the Android trusted display.
 5. Return the encrypted reply before the five-minute deadline. Read the decision, the identity of the paired device, the timing result and the proof status on the requesting device. End both sessions.
 
+## Change a recipient key
+
+After pairing, copy three encrypted packets in order. The key owner exports the offer. Its peer reads the offer and exports a challenge. The owner reads the challenge and exports a proof. The peer reads the proof before it can use the successor. Each device authorizes management signatures. There is no new fingerprint comparison. The apps use the same private test files. No relay or network service is required.
+
+To test a late reply, first export a signed response. Keep that packet on the trusted host. Rotate the requester's key and deliver the offer to the responder. The responder must stop all exports of the stored reply. Complete the update. The requester can accept the earlier copy only during overlap and before the request expires. End the session to start a new request.
+
 ## Security limits
 
-The first comparison covers both offers in hash order. Each contains a temporary device ID, a fresh attestation nonce, two verification keys and an X-Wing public key. HPKE protects each introduction and binds it to both offers and the sender. The second comparison also covers the introductions, including the routing secrets and any confirmation key and certificates. Both comparisons require the users. Neither file transfer nor a matching key alone establishes trust.
+The first comparison covers both offers in hash order. Each contains a temporary device ID, a fresh attestation nonce, separate management and approval verification keys and an X-Wing public key. HPKE protects each introduction and binds it to both offers and the sender. The second comparison also covers the introductions, including the routing secrets and any confirmation key and certificates. Both comparisons require the users. Neither file transfer nor a matching key alone establishes trust.
 
-The resulting member, bundle, policy and trust head apply only to this session. There is no management key, rotation within a session, remote revocation of a pairing, or persistent trust history. Retire both sessions and pair again to change a key. Closing or locking the app invalidates the session. A restarted app cannot resume an exchange.
+The resulting member, bundle, policy and trust head apply only to this session. The paired devices can [rotate X-Wing](../../../docs/RECIPIENT-KEY-LIFECYCLE.md#stage-b-remote-update) with separate hardware management keys. This grants no remote revocation or persistent trust. Closing or locking the app invalidates the session. A restarted app cannot resume an exchange.
 
 The Rust core verifies the [candidate response](../../../protocol/schemas/approval-response.md) and both signatures. It checks local elapsed time and UTC. The SQLite journal stores sealed capsules before release or acceptance. Rust checks the exact committed bytes and the deadline before the app publishes a packet. An exported copy cannot be recalled. The receiving app must check the deadline again. A failed check ends the exchange.
 
@@ -26,4 +32,4 @@ Run `cargo test --locked` in this directory. Host tests use temporary software k
 
 Run `python3 check_dependencies.py` with Python 3.11 or later and the pinned cargo-deny. This check uses the workspace policy. Only the separate Stage B graph permits ISC for ring 0.17.14, rustls-webpki 0.103.17 and untrusted 0.9.0. Vault key management permits BSD-3-Clause for curve25519-dalek 5.1.0 and x25519-dalek 3.0.0. These license permissions are not code audits.
 
-A simulator or host test cannot verify hardware key support, prompt behavior, a live Google attestation chain or the two-device exchange. [Stages A and B](../../../docs/ARCHITECTURE.md#18-implementation-sequence) must finish before production use. The separate Cargo project uses the vault as a test dependency. Its [rotation test](src/tests/rotation.rs) checks a stored reply across a local key change and restart. The test supplies confirmed routes directly. The mobile exchange does not access the persistent vault.
+A simulator or host test cannot verify hardware key support, prompt behavior, a live Google attestation chain or the two-device exchange. [Stages A and B](../../../docs/ARCHITECTURE.md#18-implementation-sequence) must finish before production use. Each test app uses vault v2 and its platform storage adapter. The slot ABI and both generated interfaces link to the same library. A new session rotates the local key and removes all previous test routes. The main Pact application is a separate installation.

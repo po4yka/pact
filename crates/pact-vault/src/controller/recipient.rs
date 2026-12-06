@@ -10,6 +10,9 @@ use crate::{
 };
 use pact_types::PayloadHash;
 
+#[cfg(feature = "test-exchange")]
+mod stage;
+
 impl Vault {
     /// Activates a fresh X-Wing key after re-opening the protected successor.
     ///

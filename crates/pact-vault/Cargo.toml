@@ -12,6 +12,7 @@ publish.workspace = true
 
 [features]
 test-index = []
+test-exchange = []
 
 [dependencies]
 pact-types.workspace = true

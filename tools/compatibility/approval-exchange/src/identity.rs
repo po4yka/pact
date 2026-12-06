@@ -25,25 +25,69 @@ pub(crate) struct Card {
     pub hash: [u8; 64],
     signing: CompositeVerifyingKey,
     keys: PublicKeys,
+    pub management: PublicKeys,
 }
 
 impl Card {
-    pub fn make(keys: &PublicKeys, encryption: &Public) -> Result<Vec<u8>> {
+    pub fn make(
+        keys: &PublicKeys,
+        management: &PublicKeys,
+        encryption: &Public,
+    ) -> Result<Vec<u8>> {
+        Self::encode(
+            SystemEntropy::public_bytes()?,
+            SystemEntropy::public_bytes()?,
+            keys,
+            management,
+            encryption,
+        )
+    }
+
+    pub fn shares_signing_key(&self, peer: &Self) -> bool {
+        [&self.keys, &self.management].iter().any(|a| {
+            [&peer.keys, &peer.management]
+                .iter()
+                .any(|b| a.classic == b.classic || a.quantum == b.quantum)
+        })
+    }
+
+    pub fn successor(&self, public: &Public) -> Result<Self> {
+        if self.encryption == *public {
+            return Err(Rejected);
+        }
+        Self::read(&Self::encode(
+            *self.device.as_bytes(),
+            self.nonce,
+            &self.keys,
+            &self.management,
+            public,
+        )?)
+    }
+
+    fn encode(
+        device: [u8; 32],
+        nonce: [u8; 32],
+        keys: &PublicKeys,
+        management: &PublicKeys,
+        encryption: &Public,
+    ) -> Result<Vec<u8>> {
         let mut w = Writer::default();
-        w.array(5)?;
-        w.bytes(&SystemEntropy::public_bytes::<32>()?)?;
-        w.bytes(&SystemEntropy::public_bytes::<32>()?)?;
+        w.array(7)?;
+        w.bytes(&device)?;
+        w.bytes(&nonce)?;
         w.bytes(&keys.classic)?;
         w.bytes(&keys.quantum)?;
         w.bytes(&encryption.to_bytes())?;
+        w.bytes(&management.classic)?;
+        w.bytes(&management.quantum)?;
         Ok(w.finish())
     }
     pub fn read(input: &[u8]) -> Result<Self> {
-        if input.len() > 4096 {
+        if input.len() > 8192 {
             return Err(Rejected);
         }
         let mut r = Reader::new(input);
-        r.array(5)?;
+        r.array(7)?;
         let device = DeviceId::from_bytes(r.fixed()?);
         let nonce = r.fixed()?;
         let classic = r.bytes(65)?;
@@ -53,8 +97,18 @@ impl Card {
             MlDsa87PublicKey::from_bytes(quantum)?,
         );
         let encryption = Public::from_bytes(r.bytes(1216)?).map_err(|_| Rejected)?;
+        let management = PublicKeys {
+            classic: r.bytes(65)?.to_vec(),
+            quantum: r.bytes(2592)?.to_vec(),
+        };
+        if classic == management.classic || quantum == management.quantum {
+            return Err(Rejected);
+        }
+        P256PublicKey::from_bytes(&management.classic)?;
+        MlDsa87PublicKey::from_bytes(&management.quantum)?;
         r.finish()?;
         Ok(Self {
+            management,
             device,
             nonce,
             encryption,
@@ -80,18 +134,7 @@ impl Card {
             None => w.null()?,
         }
         let bundle = KeyBundleHash::from_bytes(digest(&w.finish()));
-        let mut w = Writer::default();
-        w.array(4)?;
-        w.text("Pact/SigningBundle/1")?;
-        w.bytes(bundle.as_bytes())?;
-        w.uint(2)?;
-        w.array(5)?;
-        w.uint(1)?;
-        w.bytes(&self.keys.classic)?;
-        w.bytes(&self.keys.quantum)?;
-        w.uint(2)?;
-        w.uint(1)?;
-        let signer_hash = KeyBundleHash::from_bytes(digest(&w.finish()));
+        let signer_hash = signing_hash(&self.keys, bundle, 2)?;
         Ok(Identity {
             endpoint: Endpoint {
                 device: self.device,
@@ -106,7 +149,10 @@ impl Card {
                 KeyPurpose::ApprovalSigning,
                 self.signing.clone(),
             ),
+            management_hash: signing_hash(&self.management, bundle, 1)?,
+            generation: enrollment.generation,
             reference: enrollment.route,
+            response: enrollment.response,
             head: TrustHead {
                 version: TrustStateVersion::new(1).ok_or(Rejected)?,
                 state_hash: TrustStateHash::from_bytes(head),
@@ -117,19 +163,23 @@ impl Card {
 }
 
 pub(crate) struct Enrollment {
+    pub generation: u64,
+    pub response: RoutingReference,
     pub route: RoutingReference,
     pub chain: Vec<Vec<u8>>,
     pub hash: Zeroizing<[u8; 64]>,
 }
 
 impl Enrollment {
-    pub fn make(chain: &[Vec<u8>]) -> Result<Zeroizing<Vec<u8>>> {
+    pub fn make(chain: &[Vec<u8>], generation: u64) -> Result<Zeroizing<Vec<u8>>> {
         if chain.len() > 9 || chain.iter().any(|b| b.len() > 8192) {
             return Err(Rejected);
         }
         let mut w = Writer::default();
-        w.array((chain.len() + 2).try_into().map_err(|_| Rejected)?)?;
+        w.array((chain.len() + 4).try_into().map_err(|_| Rejected)?)?;
         w.bytes(&SystemEntropy::public_bytes::<32>()?)?;
+        w.bytes(&SystemEntropy::public_bytes::<32>()?)?;
+        w.uint(generation)?;
         for cert in chain {
             w.bytes(cert)?;
         }
@@ -142,9 +192,11 @@ impl Enrollment {
 
     pub fn read(input: &[u8]) -> Result<Self> {
         let mut r = Reader::new(input);
-        let count = r.array_up_to(11)?.checked_sub(2).ok_or(Rejected)?;
+        let count = r.array_up_to(13)?.checked_sub(4).ok_or(Rejected)?;
         let route = RoutingReference::from_bytes(r.fixed()?);
-        if count == 1 || count == 2 {
+        let response = RoutingReference::from_bytes(r.fixed()?);
+        let generation = r.uint()?;
+        if count == 1 || count == 2 || generation == 0 || route == response {
             return Err(Rejected);
         }
         let mut chain = Vec::new();
@@ -160,8 +212,25 @@ impl Enrollment {
         r.finish()?;
         Ok(Self {
             route,
+            response,
+            generation,
             chain,
             hash: Zeroizing::new(digest(input)),
         })
     }
+}
+
+fn signing_hash(keys: &PublicKeys, bundle: KeyBundleHash, usage: u64) -> Result<KeyBundleHash> {
+    let mut w = Writer::default();
+    w.array(4)?;
+    w.text("Pact/SigningBundle/1")?;
+    w.bytes(bundle.as_bytes())?;
+    w.uint(usage)?;
+    w.array(5)?;
+    w.uint(1)?;
+    w.bytes(&keys.classic)?;
+    w.bytes(&keys.quantum)?;
+    w.uint(usage)?;
+    w.uint(1)?;
+    Ok(KeyBundleHash::from_bytes(digest(&w.finish())))
 }
