@@ -6,6 +6,10 @@ use libfuzzer_sys::fuzz_target;
 use pact_codec::{Reader, Writer, initial_seed_commitment};
 
 fuzz_target!(|data: &[u8]| {
+    if let Ok(capsule) = pact_codec::Capsule::read(data) {
+        assert_eq!(capsule.enc.len(), 1120);
+        assert!(capsule.ciphertext.len() >= 16);
+    }
     if data.len() > 512 {
         return;
     }

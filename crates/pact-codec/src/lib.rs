@@ -6,6 +6,9 @@
 
 #![forbid(unsafe_code)]
 
+mod capsule;
+pub use capsule::Capsule;
+
 use minicbor::{Decoder, Encoder};
 use pact_types::ErrorCategory;
 
