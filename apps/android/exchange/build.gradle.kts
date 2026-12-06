@@ -51,6 +51,7 @@ val buildExchange =
                     "uniffi_pact_ffi_fn_constructor_vaultcontroller_new",
                     "uniffi_approval_exchange_fn_method_exchange_reply",
                     "uniffi_approval_exchange_fn_method_exchange_handoff_update",
+                    "uniffi_approval_exchange_fn_method_exchange_quorum_handoff",
                 ),
         )
     }

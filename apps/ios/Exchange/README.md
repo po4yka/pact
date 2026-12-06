@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 
-# Stage B contact check on iOS
+# Stage B exchange on iOS
 
-Use `Pact Test` for one test contact check with two devices in person. This separate Debug project uses the candidate protocol and a temporary pairing. It uses vault v2 in its own protected sandbox and Keychain group. A new session replaces the old test key and routes. The Pact release target does not link this code.
+Use `Pact Test` for a contact check with two devices or a [quorum test](#quorum-test) with four devices. Meet in person. This separate Debug project uses the candidate protocol and a temporary pairing. It uses vault v2 in its own protected sandbox and Keychain group. A new session replaces the old test key and routes. The Pact release target does not link this code.
 
 ## Build
 
@@ -14,13 +14,13 @@ build-gate -- xcodebuild -project apps/ios/Exchange/Exchange.xcodeproj -scheme S
     -jobs 2 -destination "id=$SIM" -parallel-testing-enabled NO test
 ```
 
-The script builds the separate [exchange crate](../../../tools/compatibility/approval-exchange/). It generates the Swift bindings and the matching static library in `Bridge/build`. Run it again after each Rust change. The simulator app refuses to sign. The test target alone uses temporary software keys to check approval, decline and replay through UniFFI. Tests also exchange management signatures, change recipient keys, deliver an earlier offline reply, and check session cancellation and file handling. They use a test clock to keep the previous key available.
+The script builds the separate [exchange crate](../../../tools/compatibility/approval-exchange/). It generates the Swift bindings and the matching static library in `Bridge/build`. Run it again after each Rust change. The simulator app refuses to sign. The test target alone uses temporary software keys to check approval, decline and replay through UniFFI. Tests also exchange management signatures, change recipient keys, deliver an earlier offline reply, and check session cancellation and file handling. They use a test clock to keep the previous key available. The quorum test runs four independent sessions for each combination of scope and circle.
 
 For a positive test, open `Exchange.xcodeproj` and run the `Stage` scheme on a development iPhone. The iPhone needs a passcode and Secure Enclave support for both P-256 and ML-DSA-87. Each key use requires user presence. Only the current session keeps the encrypted key handles in memory. When the app enters the background or loses access to protected data, it retires the pairing and cancels active prompts. Do not switch apps to copy a packet.
 
 ## Exchange
 
-Connect both devices to a trusted development host by USB. The host can keep copies of packets. Use test data only. Set `PHONE` to the iPhone identifier. Use a private host directory for `PACKET`. Do not use the clipboard or an online file service.
+Connect the devices to a trusted development host by USB. The host can keep copies of packets. Use test data only. Set `PHONE` to the iPhone identifier. Use a private host directory for `PACKET`. Do not use the clipboard or an online file service.
 
 Use these commands in Bash to read `out` from one iPhone or write `in` on the other. Select the correct phone and packet for each command.
 
@@ -32,7 +32,9 @@ xcrun devicectl device copy to --device "$PHONE" "${container[@]}" \
     --source "$PACKET" --destination Library/Caches/Exchange/in
 ```
 
-1. Start pairing on each device. Exchange the offers. Read the other device's offer.
+## Contact check
+
+1. Select **Contact check** and start pairing on each device. Exchange the offers. Read the other device's offer.
 2. Compare the full codes on both screens in person. End the test if any character differs. Confirm the match on each screen.
 3. Exchange introductions. Read the other device's introduction. Compare the second codes in full and confirm the match on each screen.
 4. Ask for a contact check on one device. Transfer its request. On the other device, read the request and check the device identifier and deadline. Decline the check or confirm it on the second screen. Authorize both signing operations.
@@ -73,3 +75,16 @@ xcrun devicectl device copy to --device "$PHONE" "${container[@]}" \
 ```
 
 Select **Fetch Google list and check Android key**. This action fetches the Google revocation list over HTTPS and discloses the network address of the iPhone to Google. Rust must validate the registered key and the evidence before it reports a trusted display result. If the other device did not register a key, select **Read their introduction**. That action needs no network or APK digest.
+
+## Quorum test
+
+The four devices test one policy change. Collector and Voter are devices of one test identity. Both must sign to remove Voter's test approval permission in version 2. The change applies to the whole test identity or only to its relationship with Relay. The test cannot approve a payment. Contact checks and Android Protected Confirmation are unavailable in this mode.
+
+1. Select **Quorum** on each device. Assign each role once. Select the same scope and circle on all four devices. For a forwarding test, select **Whole test identity** and turn on **Relay has a common circle**. This means Relay has the test identity and Reader in the same circle.
+2. Select **Start quorum test**. Use the [USB commands](#exchange) to copy each device's card from `out` to a separate file on the host. On each device, copy one of the other three cards to `in`, then select **Read next card**. Repeat for the other two cards. Do not import your own card or read the same card twice.
+3. Check the four roles, scope and circle in person. Compare every character of the first code on all four screens. If the codes or settings differ, end all four tests. Otherwise confirm the match on each device.
+4. Repeat the transfer with the four encrypted introductions. Each device sends the same introduction file to all three peers. Select **Read next introduction** for each peer. Compare the complete second code and settings in person and confirm the match as in step 3.
+5. Review the device and the scope of the change. On Collector and Voter, select **Vote to remove test permission**, then **Sign vote**. Authorize the management signatures. Collector keeps its own vote locally. Transfer Voter's `out` to Collector. Select **Verify vote and apply event** on Collector.
+6. On Collector, select **Export for Voter** and transfer `out` to Voter. Then select **Export for Relay** and transfer the new `out` to Relay. On each recipient select **Verify and apply event**. An export cannot confirm delivery. Copy each packet before the next operation replaces or removes it.
+7. For identity scope with a common circle, select **Forward to Reader** on Relay. Transfer its `out` to Reader. Select **Verify and apply event** on Reader. For relationship scope or without a common circle, Relay cannot forward the event.
+8. To check a duplicate, copy the same event packet to the same recipient and select **Verify another copy**. A duplicate makes no further policy change. A conflict blocks further operations. End the test on all four devices and delete host copies.

@@ -7,13 +7,14 @@ struct StageView: View {
     let model: StageModel
     @State private var confirming = false
     @State private var rotating = false
+    @State private var group = false
 
     var body: some View {
         NavigationStack {
             Form {
                 Section {
                     Text(
-                        "Development test. Use two devices in person. This test cannot approve a payment."
+                        "Development test. Compare devices in person. This test cannot approve a payment."
                     )
                 }
                 Section {
@@ -43,13 +44,24 @@ struct StageView: View {
         switch model.step {
         case .idle:
             Text(
-                "Keep both test apps open. Leaving the app ends this pairing. Signing can require two authorizations."
+                "Keep all test apps open. Leaving the app ends this pairing. Signing can require two authorizations."
             )
             Text("Transfer test files through a trusted USB host. The host can keep copies.")
             Text(
                 "Starting replaces the previous test key and routes. The test vault needs authorization."
             )
-            button("Start pairing", .start)
+            Picker("Test", selection: $group) {
+                Text("Contact check").tag(false)
+                Text("Quorum").tag(true)
+            }
+            .pickerStyle(.segmented)
+            if group {
+                QuorumSetup(model: model)
+            } else {
+                button("Start pairing", .start)
+            }
+        case .quorum(let trial, let step):
+            QuorumView(model: model, trial: trial, step: step)
         case .offer:
             transfer("pairing offer")
             button("Read their offer", .compare)

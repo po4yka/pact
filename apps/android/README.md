@@ -44,7 +44,7 @@ A feature module depends on `:core:*` modules only.
 
 ## Stage B test exchange
 
-The opt-in `:exchange` module builds a separate debug app for one in-person contact check. It uses the candidate protocol in `tools/compatibility/approval-exchange`. Use only test devices and a trusted USB host. A debug host has access to the app sandbox. The test vault uses device-bound Keystore slots and a separate no-backup directory. A new session replaces the old test key and routes. The app needs ARM64, Android 17, a secure screen lock and hardware ML-DSA-87 and P-256 keys with authentication for each use.
+The opt-in `:exchange` module builds a separate debug app. Choose one in-person contact check or one four-device quorum test. It uses the candidate protocol in `tools/compatibility/approval-exchange`. Use only test devices and a trusted USB host. A debug host has access to the app sandbox. The test vault uses device-bound Keystore slots and a separate no-backup directory. A new session replaces the old test key and routes. The app needs ARM64, Android 17, a secure screen lock and hardware ML-DSA-87 and P-256 keys with authentication for each use.
 
 Run these commands in `apps/android` with the tools from `AGENTS.md`.
 
@@ -82,6 +82,21 @@ To test a delayed reply, first send the request and export its reply. Select **E
 
 If the responder checks a key offer while reviewing the request, Pact closes that request. End the session and pair again to make another request. If the outcome of a key change is uncertain, Pact ends the session. Start a new test on both devices.
 
+### Four-device quorum test
+
+Select **Set up a four-device quorum test**. Use the USB commands above with `adb -s SERIAL` for each Android device. Keep all four screens open. This trial changes one test permission. It cannot authorize a payment and does not use Android Protected Confirmation.
+
+1. Assign one role to each device. Collector and Voter belong to the same test identity. Relay and Reader are contacts. Select the same scope and common circle setting on all four devices.
+2. Copy each public card to the three other devices. Read one card at a time. In person, compare the roles, scope, circle and the entire first code on all four screens. End the test if anything differs.
+3. Confirm the match. Repeat the transfer and comparison with the encrypted introductions and the second code.
+4. Review the proposed change. Version 2 removes the test approval permission from Voter in the selected scope. Both devices retain management permission. Sign on Collector and Voter. Copy the encrypted vote from Voter to Collector. Select **Verify vote and apply event**.
+5. On Collector, export the complete event separately for Voter and Relay. Copy `out` to the named recipient before the next export. Verify on each recipient. A repeat gives a duplicate result without another policy change.
+6. Relay can forward the event to Reader only for the whole identity and only if Relay groups the test identity and Reader in the same circle. Forwarding discloses the identity and its change to Reader. Reader verifies both original votes. A change limited to the relationship with Relay cannot be forwarded.
+
+A conflict blocks further operations. End that test on all four devices. For the candidate encoding, see the [Stage B quorum trial](../../tools/compatibility/approval-exchange/QUORUM.md).
+
 ### Android emulator test
 
 Connect an Android 17 ARM64 emulator. Set `ANDROID_SERIAL` to its serial number. Run `./gradlew --warning-mode=fail -Ppact.exchange=true :exchange:connectedDebugAndroidTest`. The instrumentation APK pairs two sessions with temporary JCA keys and in-memory key slots. It checks a new request after rotation, exact redelivery before the update, rejection of redelivery after the update, acceptance of an earlier copy and rejection of a replay. On a device without KeyMint 5 it also checks that the app refuses to generate signing keys. Hardware authorization and Android Protected Confirmation require separate device tests.
+
+The quorum tests run four separate sessions on the same emulator. They exercise the Android file transfer and the Rust bindings with temporary keys. They check permitted forwarding, duplicate delivery and both restrictions on forwarding.

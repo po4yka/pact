@@ -170,7 +170,7 @@ nonisolated struct ExchangeTests {
         try contact.acceptKey(packet: proof)
     }
 
-    private func create(in folder: URL, name: String) throws -> Exchange {
+    func create(in folder: URL, name: String) throws -> Exchange {
         let directory = folder.appending(path: name)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         return try Exchange(

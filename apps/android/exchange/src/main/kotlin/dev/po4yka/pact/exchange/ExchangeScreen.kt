@@ -43,12 +43,13 @@ internal fun ExchangeScreen(
     screen: ScreenState,
     signingSupported: Boolean,
     proofSupported: Boolean,
-    perform: (Action, Boolean) -> Unit,
+    perform: (Operation, Boolean) -> Unit,
     stop: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Surface(modifier.fillMaxSize()) {
-        key(screen.stage, screen.update) {
+        var setup by remember(screen.stage) { mutableStateOf(false) }
+        key(screen.stage, screen.update, setup, screen.quorum?.step, screen.quorum?.destination) {
             Column(
                 Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -61,7 +62,15 @@ internal fun ExchangeScreen(
                 screen.message?.let { Text(stringResource(it)) }
                 if (screen.stage == Stage.START) {
                     if (!signingSupported) Text(stringResource(R.string.no_signing))
-                    else Start(proofSupported, screen.busy) { perform(Action.START, it) }
+                    else if (!screen.busy) {
+                        if (setup) {
+                            QuorumSetup { perform(it, false) }
+                            Choice(android.R.string.cancel) { setup = false }
+                        } else {
+                            Start(proofSupported) { perform(Action.START, it) }
+                            Choice(R.string.quorum_setup) { setup = true }
+                        }
+                    }
                 } else if (!screen.busy && screen.update != null) {
                     Deadline(screen)
                     KeyUpdate(screen.update) { perform(it, false) }
@@ -80,7 +89,7 @@ internal fun ExchangeScreen(
 }
 
 @Composable
-private fun Start(supported: Boolean, busy: Boolean, start: (Boolean) -> Unit) {
+private fun Start(supported: Boolean, start: (Boolean) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         var proof by remember { mutableStateOf(false) }
         Text(stringResource(R.string.test_scope))
@@ -91,7 +100,6 @@ private fun Start(supported: Boolean, busy: Boolean, start: (Boolean) -> Unit) {
                 Modifier.fillMaxWidth()
                     .toggleable(
                         value = proof,
-                        enabled = !busy,
                         role = Role.Checkbox,
                         onValueChange = { proof = it },
                     ),
@@ -101,16 +109,17 @@ private fun Start(supported: Boolean, busy: Boolean, start: (Boolean) -> Unit) {
                 Text(stringResource(R.string.offer_confirmation), Modifier.padding(12.dp))
             }
         } else Text(stringResource(R.string.no_confirmation))
-        Button(onClick = { start(proof) }, modifier = Modifier.fillMaxWidth(), enabled = !busy) {
+        Button(onClick = { start(proof) }, modifier = Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.begin))
         }
     }
 }
 
 @Composable
-private fun Step(screen: ScreenState, choose: (Action) -> Unit) {
+private fun Step(screen: ScreenState, choose: (Operation) -> Unit) {
     when (screen.stage) {
         Stage.START -> Unit
+        Stage.QUORUM -> QuorumScreen(checkNotNull(screen.quorum), screen.details, choose)
         Stage.OFFER -> {
             Text(stringResource(R.string.swap_offers))
             Choice(R.string.read_offer) { choose(Action.READ_OFFER) }
@@ -194,7 +203,7 @@ private fun KeyUpdate(step: UpdateStep, choose: (Action) -> Unit) {
 }
 
 @Composable
-private fun Choice(title: Int, action: () -> Unit) {
+internal fun Choice(title: Int, action: () -> Unit) {
     OutlinedButton(action, Modifier.fillMaxWidth().sensitiveData()) {
         Text(stringResource(title), Modifier.sensitiveData())
     }

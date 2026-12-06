@@ -4,7 +4,9 @@ package dev.po4yka.pact.exchange
 
 import uniffi.approval_exchange.Exchange
 
-internal enum class Action {
+internal sealed interface Operation
+
+internal enum class Action : Operation {
     START,
     READ_OFFER,
     MATCH_OFFER,
@@ -25,6 +27,7 @@ internal enum class Action {
 
 internal enum class Stage {
     START,
+    QUORUM,
     OFFER,
     FIRST_MATCH,
     INTRODUCTION,
@@ -52,6 +55,7 @@ internal data class ScreenState(
     val busy: Boolean = false,
     val deadline: Long? = null,
     val update: UpdateStep? = null,
+    val quorum: QuorumState? = null,
 ) {
     override fun toString(): String = stage.name
 }
@@ -87,14 +91,22 @@ internal class ExchangeSession(
         }
     }
 
-    fun run(action: Action, previous: ScreenState): ScreenState {
+    fun run(action: Operation, previous: ScreenState): ScreenState {
         native.prompts.requireActive()
-        if (action == Action.START) {
+        if (action == Action.START || action is QuorumTrial) {
             clear()
             exchange = native.vault().use { Exchange(native, files.directory.toString(), it) }
         }
         val core = checkNotNull(exchange)
         native.prompts.requireActive()
+        return when (action) {
+            is Action -> contactCheck(core, action, previous)
+            is QuorumTrial -> QuorumSession(core, files, ::publish).start(action)
+            is QuorumAction -> QuorumSession(core, files, ::publish).advance(action, previous)
+        }
+    }
+
+    private fun contactCheck(core: Exchange, action: Action, previous: ScreenState): ScreenState {
         fun send(packet: ByteArray, next: Stage): ScreenState {
             publish(packet) {
                 if (next == Stage.REQUEST || next == Stage.RESPONSE) core.handoff(packet)

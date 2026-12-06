@@ -146,7 +146,7 @@ nonisolated final class Signer: ExchangeNative {
         return try withContext { context in
             context.localizedReason =
                 management
-                ? "Sign test key update with P-256."
+                ? "Sign this test with the P-256 management key."
                 : "Sign this Pact test with P-256."
             let key = try SecureEnclave.P256.Signing.PrivateKey(
                 dataRepresentation: handles.classic,
@@ -169,7 +169,7 @@ nonisolated final class Signer: ExchangeNative {
         return try withContext { context in
             context.localizedReason =
                 management
-                ? "Sign test key update with ML-DSA-87."
+                ? "Sign this test with the ML-DSA-87 management key."
                 : "Sign this Pact test with ML-DSA-87."
             let key = try SecureEnclave.MLDSA87.PrivateKey(
                 dataRepresentation: handles.quantum,
