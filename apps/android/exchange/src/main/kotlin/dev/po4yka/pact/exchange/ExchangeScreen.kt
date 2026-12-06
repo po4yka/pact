@@ -48,7 +48,7 @@ internal fun ExchangeScreen(
     modifier: Modifier = Modifier,
 ) {
     Surface(modifier.fillMaxSize()) {
-        key(screen.stage) {
+        key(screen.stage, screen.update) {
             Column(
                 Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -62,6 +62,9 @@ internal fun ExchangeScreen(
                 if (screen.stage == Stage.START) {
                     if (!signingSupported) Text(stringResource(R.string.no_signing))
                     else Start(proofSupported, screen.busy) { perform(Action.START, it) }
+                } else if (!screen.busy && screen.update != null) {
+                    Deadline(screen)
+                    KeyUpdate(screen.update) { perform(it, false) }
                 } else if (!screen.busy) {
                     Step(screen) { perform(it, false) }
                 }
@@ -131,15 +134,62 @@ private fun Step(screen: ScreenState, choose: (Action) -> Unit) {
             Text(stringResource(R.string.paired))
             Choice(R.string.request) { choose(Action.ASK) }
             Choice(R.string.read_request) { choose(Action.READ_REQUEST) }
+            RotateKey { choose(Action.ROTATE) }
+            Choice(R.string.read_key_offer) { choose(Action.CHALLENGE) }
         }
         Stage.REQUEST -> {
             Text(stringResource(R.string.request_ready))
             Deadline(screen)
             Choice(R.string.read_reply) { choose(Action.READ_RESPONSE) }
+            Text(stringResource(R.string.rotate_waiting))
+            RotateKey { choose(Action.ROTATE) }
         }
         Stage.REVIEW -> Review(screen, choose)
-        Stage.RESPONSE -> Text(stringResource(R.string.reply_ready))
+        Stage.RESPONSE -> {
+            Text(stringResource(R.string.reply_ready))
+            Deadline(screen)
+            Choice(R.string.resend) { choose(Action.RESEND) }
+            Text(stringResource(R.string.update_saved_reply))
+            Choice(R.string.read_key_offer) { choose(Action.CHALLENGE) }
+        }
+        Stage.WAITING -> {
+            Text(stringResource(R.string.wait_for_exported_reply))
+            Deadline(screen)
+            Choice(R.string.read_reply) { choose(Action.READ_RESPONSE) }
+        }
+        Stage.RESPONSE_BLOCKED -> Text(stringResource(R.string.blocked_reply))
+        Stage.REVIEW_CLOSED -> Text(stringResource(R.string.closed_request))
         Stage.RESULT -> Text(screen.details, Modifier.sensitiveData())
+    }
+}
+
+@Composable
+private fun RotateKey(rotate: () -> Unit) {
+    var confirming by remember { mutableStateOf(false) }
+    if (confirming) {
+        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Text(stringResource(R.string.rotate_warning))
+            Choice(R.string.confirm_rotation, rotate)
+            Choice(android.R.string.cancel) { confirming = false }
+        }
+    } else Choice(R.string.rotate_key) { confirming = true }
+}
+
+@Composable
+private fun KeyUpdate(step: UpdateStep, choose: (Action) -> Unit) {
+    when (step) {
+        UpdateStep.OFFER -> {
+            Text(stringResource(R.string.key_offer_ready))
+            Choice(R.string.read_challenge) { choose(Action.PROVE) }
+        }
+        UpdateStep.CHALLENGE -> {
+            Text(stringResource(R.string.challenge_ready))
+            Choice(R.string.read_proof) { choose(Action.ACCEPT_KEY) }
+        }
+        UpdateStep.PROOF -> {
+            Text(stringResource(R.string.key_proof_ready))
+            Choice(R.string.copied_proof) { choose(Action.PROOF_COPIED) }
+        }
     }
 }
 
@@ -186,6 +236,8 @@ private fun Review(screen: ScreenState, choose: (Action) -> Unit) {
                 Text(stringResource(R.string.approve), Modifier.sensitiveData())
             }
             Choice(R.string.decline) { choose(Action.DECLINE) }
+            Text(stringResource(R.string.update_during_review))
+            Choice(R.string.read_key_offer) { choose(Action.CHALLENGE) }
         }
     }
 }

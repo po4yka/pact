@@ -3,8 +3,8 @@
 <resources>
     <string name="app_name">Pact test exchange</string>
     <string name="test_scope">Pair in person for one test contact check. This session ends when you leave the screen.</string>
-    <string name="transfer">Use a trusted USB host to copy test packets between the devices. The host can keep the packets.</string>
-    <string name="requirements">Both signing keys need hardware support and separate authorization. You will see two system prompts each time you sign.</string>
+    <string name="transfer">Use a trusted USB host to copy test packets. Pact cannot confirm delivery or recall exported copies.</string>
+    <string name="requirements">Starting replaces the previous test key and routes. The test vault needs authorization. Approvals and key updates use separate hardware keys. Each signature pair needs two authorizations.</string>
     <string name="no_signing">This device cannot start the test. Hardware ML-DSA-87 needs KeyMint 5 or later.</string>
     <string name="offer_confirmation">Register an Android Protected Confirmation key. The other tester will receive its attestation certificates.</string>
     <string name="no_confirmation">Android Protected Confirmation is unavailable on this device.</string>
@@ -37,4 +37,28 @@
     <string name="stale">The request or session expired.</string>
     <string name="rejected">Pact rejected this exchange. The session ended.</string>
     <string name="no_input">The incoming packet is missing. Copy it by USB and try again.</string>
+    <string name="manage_classic">Sign test key update with P-256</string>
+    <string name="manage_quantum">Sign test key update with ML-DSA-87</string>
+    <string name="vault_title">Authorize Stage B vault</string>
+    <string name="vault_subtitle">Open protected test data on this device.</string>
+    <string name="resend">Export saved reply again</string>
+    <string name="rotate_key">Rotate my test recipient key</string>
+    <string name="rotate_warning">This replaces your local X-Wing key. The previous key can only receive for up to 24 hours. A restart, an uncertain clock or another rotation ends this period early.</string>
+    <string name="confirm_rotation">Rotate and sign the key offer</string>
+    <string name="rotate_waiting">To test a delayed reply, first copy the request and have the peer export the reply. Rotation removes the request from the export folder.</string>
+    <string name="update_saved_reply">Reading a key offer removes this reply from the export folder. A verified key offer blocks further exports of this reply.</string>
+    <string name="update_during_review">Checking a new key offer closes this request. You will be unable to answer it.</string>
+    <string name="closed_request">The request is closed because it uses the previous reply key. End the session and pair again to send a new request.</string>
+    <string name="key_state_unknown">Pact could not confirm which key is active. The session ended. Pair again to start a fresh test.</string>
+    <string name="read_key_offer">Check the key offer and sign a challenge</string>
+    <string name="key_offer_ready">Copy the encrypted key offer to the peer and wait for a challenge.</string>
+    <string name="read_challenge">Check the challenge and sign the proof</string>
+    <string name="challenge_ready">Copy the encrypted challenge to the peer and wait for proof of the new key.</string>
+    <string name="read_proof">Verify the proof and accept the new key</string>
+    <string name="key_proof_ready">Copy the encrypted proof to the peer before continuing. The peer must verify it to accept your new key.</string>
+    <string name="copied_proof">I copied the proof</string>
+    <string name="proof_copied">This device cannot confirm that the peer accepted the new key.</string>
+    <string name="accepted_key">This device verified the proof and saved the new recipient key for the peer.</string>
+    <string name="blocked_reply">The saved reply targets the previous key. Pact blocks further exports and cannot recall earlier copies.</string>
+    <string name="wait_for_exported_reply">Check the reply exported before the key update. The original deadline still applies.</string>
 </resources>

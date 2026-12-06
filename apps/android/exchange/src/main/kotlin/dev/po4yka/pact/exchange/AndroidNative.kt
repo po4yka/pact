@@ -4,6 +4,16 @@ package dev.po4yka.pact.exchange
 
 import android.os.SystemClock
 import android.security.ConfirmationPrompt
+import dev.po4yka.pact.core.ffi.SecureStorageBridge
+import dev.po4yka.pact.core.ffi.bridged
+import dev.po4yka.pact.core.ffi.generated.VaultBootTime
+import dev.po4yka.pact.core.ffi.generated.VaultClockProvider
+import dev.po4yka.pact.core.ffi.generated.VaultController
+import dev.po4yka.pact.core.ffi.generated.VaultFilesProvider
+import dev.po4yka.pact.core.platform.KeystoreSecureStorage
+import dev.po4yka.pact.core.platform.PromptHost
+import dev.po4yka.pact.core.platform.VaultDirectory
+import dev.po4yka.pact.core.platform.readVaultBootTime
 import java.util.concurrent.atomic.AtomicReference
 import uniffi.approval_exchange.ExchangeClock
 import uniffi.approval_exchange.ExchangeException
@@ -25,7 +35,38 @@ internal class AndroidNative(
     private val confirmed = AtomicReference<ByteArray?>()
     val prompts = Prompts(activity)
 
+    private val storage =
+        KeystoreSecureStorage(
+            activity.applicationContext,
+            PromptHost { if (activity.resumed) activity else null },
+            activity.getString(R.string.vault_title),
+            activity.getString(R.string.vault_subtitle),
+        )
+
+    fun vault(): VaultController = guarded {
+        val directory = VaultDirectory(activity.applicationContext)
+        val files =
+            object : VaultFilesProvider {
+                override fun protectFiles(): Unit = bridged { directory.protectFiles() }
+            }
+        val clock =
+            object : VaultClockProvider {
+                override fun readBootTime(): VaultBootTime? = bridged {
+                    readVaultBootTime(activity.applicationContext)?.let {
+                        VaultBootTime(it.bootId, it.elapsedMillis)
+                    }
+                }
+            }
+        VaultController(
+            directory.prepare().absolutePath,
+            SecureStorageBridge(storage),
+            files,
+            clock,
+        )
+    }
+
     fun retire() {
+        storage.retire()
         prompts.retire()
         confirmed.getAndSet(null)?.fill(0)
     }
@@ -38,6 +79,14 @@ internal class AndroidNative(
     override fun clock(): ExchangeClock = guarded { readClock() }
 
     override fun keys(): PublicKeys = guarded { store.create() }
+
+    override fun managementKeys(): PublicKeys = guarded { store.createManagement() }
+
+    override fun signManagementClassic(message: ByteArray): ByteArray =
+        authorizedSignature(message, SigningKey.MANAGEMENT_CLASSIC, R.string.manage_classic)
+
+    override fun signManagementQuantum(message: ByteArray): ByteArray =
+        authorizedSignature(message, SigningKey.MANAGEMENT_QUANTUM, R.string.manage_quantum)
 
     override fun enroll(challenge: ByteArray): List<ByteArray> = guarded {
         if (!enableConfirmation) emptyList()

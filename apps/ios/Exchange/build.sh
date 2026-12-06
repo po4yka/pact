@@ -21,7 +21,17 @@ headers="$stage/headers/ExchangeRustFFI"
 mkdir -p "$headers" "$stage/output/Swift"
 "$target/debug/uniffi-bindgen" generate "$target/exchange/$device/debug/libapproval_exchange.dylib" \
     --language swift --config "$here/Bridge/uniffi.toml" --no-format --out-dir "$stage"
-mv "$stage/ExchangeBindings.swift" "$stage/output/Swift/"
+packages="$repo/apps/ios/Packages"
+mkdir -p "$stage/output/PactCoreBindings" "$stage/headers/PactCoreRustFFI"
+mv "$stage/PactCoreBindings.swift" "$stage/output/PactCoreBindings/"
+mv "$stage/PactCoreRustFFI.h" "$stage/headers/PactCoreRustFFI/"
+mv "$stage/PactCoreRustFFI.modulemap" "$stage/headers/PactCoreRustFFI/module.modulemap"
+cp "$packages/PactCoreFFI/Headers/PactCoreRustFFI/PactSlot.h" "$stage/headers/PactCoreRustFFI/"
+echo '#include "PactSlot.h"' >> "$stage/headers/PactCoreRustFFI/PactCoreRustFFI.h"
+for module in PactCoreFFI PactPlatform; do
+    cp -R "$packages/$module/Sources/$module" "$stage/output/"
+done
+{ echo 'import PactCoreBindings'; cat "$stage/ExchangeBindings.swift"; } > "$stage/output/Swift/ExchangeBindings.swift"
 mv "$stage/ExchangeRustFFI.h" "$headers/"
 mv "$stage/ExchangeRustFFI.modulemap" "$headers/module.modulemap"
 xcodebuild -create-xcframework \

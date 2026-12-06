@@ -24,6 +24,7 @@ nonisolated final class Signer: ExchangeNative {
     private struct State {
         var closed = false
         var handles: Handles?
+        var management: Handles?
     }
 
     private let state = Mutex(State())
@@ -35,6 +36,7 @@ nonisolated final class Signer: ExchangeNative {
         state.withLock {
             $0.closed = true
             $0.handles = nil
+            $0.management = nil
         }
         notices.post(name: Self.cancellation, object: nil)
     }
@@ -78,7 +80,11 @@ nonisolated final class Signer: ExchangeNative {
         #endif
     }
 
-    func keys() throws -> PublicKeys {
+    func keys() throws -> PublicKeys { try generate(management: false) }
+
+    func managementKeys() throws -> PublicKeys { try generate(management: true) }
+
+    private func generate(management: Bool) throws -> PublicKeys {
         try checkHardware()
         guard
             let acl = SecAccessControlCreateWithFlags(
@@ -104,8 +110,14 @@ nonisolated final class Signer: ExchangeNative {
             quantum: quantum.dataRepresentation
         )
         try state.withLock {
-            guard !$0.closed, $0.handles == nil else { throw ExchangeError.Cancelled }
-            $0.handles = handles
+            guard !$0.closed else { throw ExchangeError.Cancelled }
+            if management {
+                guard $0.management == nil else { throw ExchangeError.Rejected }
+                $0.management = handles
+            } else {
+                guard $0.handles == nil else { throw ExchangeError.Rejected }
+                $0.handles = handles
+            }
         }
         return PublicKeys(
             classic: classic.publicKey.x963Representation,
@@ -113,18 +125,29 @@ nonisolated final class Signer: ExchangeNative {
         )
     }
 
-    private func authorizedHandles(_ message: Data) throws -> Handles {
+    private func authorizedHandles(_ message: Data, management: Bool) throws -> Handles {
         guard (1...65_536).contains(message.count) else { throw ExchangeError.Rejected }
-        guard let handles = state.withLock({ $0.handles }) else {
+        guard let handles = state.withLock({ management ? $0.management : $0.handles }) else {
             throw ExchangeError.Cancelled
         }
         return handles
     }
 
     func signClassic(message: Data) throws -> Data {
-        let handles = try authorizedHandles(message)
+        try signClassic(message, management: false)
+    }
+
+    func signManagementClassic(message: Data) throws -> Data {
+        try signClassic(message, management: true)
+    }
+
+    private func signClassic(_ message: Data, management: Bool) throws -> Data {
+        let handles = try authorizedHandles(message, management: management)
         return try withContext { context in
-            context.localizedReason = "Sign this Pact test with P-256."
+            context.localizedReason =
+                management
+                ? "Sign test key update with P-256."
+                : "Sign this Pact test with P-256."
             let key = try SecureEnclave.P256.Signing.PrivateKey(
                 dataRepresentation: handles.classic,
                 authenticationContext: context
@@ -134,9 +157,20 @@ nonisolated final class Signer: ExchangeNative {
     }
 
     func signQuantum(message: Data) throws -> Data {
-        let handles = try authorizedHandles(message)
+        try signQuantum(message, management: false)
+    }
+
+    func signManagementQuantum(message: Data) throws -> Data {
+        try signQuantum(message, management: true)
+    }
+
+    private func signQuantum(_ message: Data, management: Bool) throws -> Data {
+        let handles = try authorizedHandles(message, management: management)
         return try withContext { context in
-            context.localizedReason = "Sign this Pact test with ML-DSA-87."
+            context.localizedReason =
+                management
+                ? "Sign test key update with ML-DSA-87."
+                : "Sign this Pact test with ML-DSA-87."
             let key = try SecureEnclave.MLDSA87.PrivateKey(
                 dataRepresentation: handles.quantum,
                 authenticationContext: context

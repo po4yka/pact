@@ -41,9 +41,13 @@ internal class PrivateTransfer(val directory: Path) {
         return bytes
     }
 
+    fun discardOutgoing() {
+        Files.deleteIfExists(outbound)
+    }
+
     fun send(bytes: ByteArray, handoff: (() -> Unit) -> Unit) {
         require(bytes.size in 1..MAXIMUM_SIZE)
-        Files.deleteIfExists(outbound)
+        discardOutgoing()
         Files.write(staging, bytes, CREATE_NEW)
         try {
             handoff { Files.move(staging, outbound, ATOMIC_MOVE) }

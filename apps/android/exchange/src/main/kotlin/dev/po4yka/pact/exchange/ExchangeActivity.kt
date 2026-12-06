@@ -15,7 +15,7 @@ import dev.po4yka.pact.core.designsystem.PactTheme
 import java.util.concurrent.Executors
 import uniffi.approval_exchange.ExchangeException
 
-class ExchangeActivity : ComponentActivity() {
+public class ExchangeActivity : ComponentActivity() {
     @Volatile
     internal var resumed = false
         private set
@@ -37,7 +37,14 @@ class ExchangeActivity : ComponentActivity() {
             }
         setContent {
             PactTheme {
-                ExchangeScreen(screen, signing, confirmation, ::perform, { stop(R.string.closed) })
+                val current = screen
+                ExchangeScreen(
+                    current,
+                    signing,
+                    confirmation,
+                    { action, proof -> if (current === screen) perform(action, proof) },
+                    { stop(R.string.closed) },
+                )
             }
         }
     }
@@ -97,6 +104,7 @@ class ExchangeActivity : ComponentActivity() {
             is ExchangeException.Unavailable -> R.string.unavailable
             is ExchangeException.Cancelled -> R.string.closed
             is ExchangeException.InternalFailure -> R.string.internal_failure
+            is ExchangeException.OutcomeUnknown -> R.string.key_state_unknown
             is ExchangeException.Storage,
             is java.io.IOException -> R.string.storage_failure
             else -> R.string.rejected

@@ -6,6 +6,16 @@ import android.content.Context
 import android.security.keystore.KeyProperties
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import dev.po4yka.pact.core.ffi.AccessPolicy
+import dev.po4yka.pact.core.ffi.ProtectionLevel
+import dev.po4yka.pact.core.ffi.SecretItem
+import dev.po4yka.pact.core.ffi.SecureStorage
+import dev.po4yka.pact.core.ffi.SecureStorageBridge
+import dev.po4yka.pact.core.ffi.generated.VaultBootTime
+import dev.po4yka.pact.core.ffi.generated.VaultClockProvider
+import dev.po4yka.pact.core.ffi.generated.VaultController
+import dev.po4yka.pact.core.ffi.generated.VaultFilesProvider
+import dev.po4yka.pact.core.platform.readVaultBootTime
 import java.nio.file.Files
 import java.security.KeyPairGenerator
 import java.security.Signature
@@ -24,7 +34,58 @@ import uniffi.approval_exchange.PublicKeys
 @RunWith(AndroidJUnit4::class)
 class ExchangeDeviceTest {
     @Test
-    fun twoSessionsExchangeOneTestRequestAndRejectReplay() {
+    fun aNewRequestUsesTheRotatedKeyAndReplayIsRejected() = paired { ask, answer ->
+        rotate(owner = answer, peer = ask)
+        val request = ask.request()
+        ask.handoff(request)
+        assertTrue(answer.review(request).contains("Test contact check"))
+        assertEquals(ask.deadlineSeconds(), answer.deadlineSeconds())
+        val reply = answer.reply(true)
+        assertArrayEquals(reply, answer.reply(true))
+        answer.handoff(reply)
+        val result = ask.accept(reply)
+        assertTrue(result.contains("confirmed the test contact check"))
+        assertTrue(result.contains("No trusted display proof"))
+        assertThrows(ExchangeException.Stale::class.java) { ask.accept(reply) }
+    }
+
+    @Test
+    fun updateBlocksRedeliveryButAnEarlierOfflineCopyCanStillArrive() = paired { ask, answer ->
+        val request = ask.request()
+        ask.handoff(request)
+        answer.review(request)
+        val deadline = ask.deadlineSeconds()
+        val saved = answer.reply(false)
+        answer.handoff(saved)
+        val offline = answer.resendReply()
+        assertArrayEquals(saved, offline)
+        answer.handoff(offline)
+        rotate(owner = ask, peer = answer)
+        assertEquals(deadline, ask.deadlineSeconds())
+        assertThrows(ExchangeException.Stale::class.java) { answer.resendReply() }
+        assertTrue(ask.accept(offline).contains("declined the test contact check"))
+    }
+
+    @Test
+    fun updateClosesAnUnansweredRequest() = paired { ask, answer ->
+        val request = ask.request()
+        ask.handoff(request)
+        answer.review(request)
+        rotate(owner = ask, peer = answer)
+        assertThrows(ExchangeException.Stale::class.java) { answer.reply(false) }
+    }
+
+    private fun rotate(owner: Exchange, peer: Exchange) {
+        val offer = owner.rotateKey()
+        owner.handoffUpdate(offer)
+        val challenge = peer.challengeKey(offer)
+        peer.handoffUpdate(challenge)
+        val proof = owner.proveKey(challenge)
+        owner.handoffUpdate(proof)
+        peer.acceptKey(proof)
+    }
+
+    private fun paired(exchange: (Exchange, Exchange) -> Unit) {
         val context: Context = ApplicationProvider.getApplicationContext()
         val packages = context.packageManager
         if (!packages.supportsHardwareSigning()) {
@@ -34,8 +95,10 @@ class ExchangeDeviceTest {
         }
         val root = Files.createTempDirectory(context.noBackupFilesDir.toPath(), "exchange-test")
         try {
-            fun start(name: String) =
-                Exchange(TestKeys(), Files.createDirectory(root.resolve(name)).toString())
+            fun start(name: String): Exchange {
+                val path = Files.createDirectory(root.resolve(name)).toString()
+                return testVault(path).use { Exchange(TestKeys(), path, it) }
+            }
             start("ask").use { ask ->
                 start("answer").use { answer ->
                     val offer = ask.offer()
@@ -44,17 +107,7 @@ class ExchangeDeviceTest {
                     assertEquals(ask.inspect(answer.introduce()), answer.inspect(introduction))
                     ask.pair()
                     answer.pair()
-                    val request = ask.request()
-                    ask.handoff(request)
-                    assertTrue(answer.review(request).contains("Test contact check"))
-                    assertEquals(ask.deadlineSeconds(), answer.deadlineSeconds())
-                    val reply = answer.reply(true)
-                    assertArrayEquals(reply, answer.reply(true))
-                    answer.handoff(reply)
-                    val result = ask.accept(reply)
-                    assertTrue(result.contains("confirmed the test contact check"))
-                    assertTrue(result.contains("No trusted display proof"))
-                    assertThrows(ExchangeException.Stale::class.java) { ask.accept(reply) }
+                    exchange(ask, answer)
                 }
             }
         } finally {
@@ -65,34 +118,20 @@ class ExchangeDeviceTest {
 
 /** In-memory signing keys for the separate instrumentation APK. */
 private class TestKeys : ExchangeNative {
-    private val classic =
-        KeyPairGenerator.getInstance("EC")
-            .apply { initialize(ECGenParameterSpec("secp256r1")) }
-            .generateKeyPair()
-    private val quantum =
-        KeyPairGenerator.getInstance(KeyProperties.KEY_ALGORITHM_ML_DSA_87).generateKeyPair()
+    private val approval = SigningPair()
+    private val management = SigningPair()
 
-    override fun keys() =
-        PublicKeys(
-            rawPublicKey(SigningKey.CLASSIC, classic.public.encoded),
-            rawPublicKey(SigningKey.QUANTUM, quantum.public.encoded),
-        )
+    override fun keys() = approval.keys()
 
-    override fun signClassic(message: ByteArray): ByteArray =
-        Signature.getInstance("SHA256withECDSA")
-            .apply {
-                initSign(classic.private)
-                update(message)
-            }
-            .sign()
+    override fun managementKeys() = management.keys()
 
-    override fun signQuantum(message: ByteArray): ByteArray =
-        Signature.getInstance(KeyProperties.KEY_ALGORITHM_ML_DSA_87)
-            .apply {
-                initSign(quantum.private)
-                update(message)
-            }
-            .sign()
+    override fun signClassic(message: ByteArray) = approval.signClassic(message)
+
+    override fun signQuantum(message: ByteArray) = approval.signQuantum(message)
+
+    override fun signManagementClassic(message: ByteArray) = management.signClassic(message)
+
+    override fun signManagementQuantum(message: ByteArray) = management.signQuantum(message)
 
     override fun clock() = readClock()
 
@@ -102,4 +141,76 @@ private class TestKeys : ExchangeNative {
         throw ExchangeException.Unavailable()
 
     override fun signConfirmation(): ByteArray = throw ExchangeException.Unavailable()
+}
+
+private class SigningPair {
+    private val classic =
+        KeyPairGenerator.getInstance("EC")
+            .apply { initialize(ECGenParameterSpec("secp256r1")) }
+            .generateKeyPair()
+    private val quantum =
+        KeyPairGenerator.getInstance(KeyProperties.KEY_ALGORITHM_ML_DSA_87).generateKeyPair()
+
+    fun keys() =
+        PublicKeys(
+            rawPublicKey(SigningKey.CLASSIC, classic.public.encoded),
+            rawPublicKey(SigningKey.QUANTUM, quantum.public.encoded),
+        )
+
+    fun signClassic(message: ByteArray): ByteArray =
+        Signature.getInstance("SHA256withECDSA")
+            .apply {
+                initSign(classic.private)
+                update(message)
+            }
+            .sign()
+
+    fun signQuantum(message: ByteArray): ByteArray =
+        Signature.getInstance(KeyProperties.KEY_ALGORITHM_ML_DSA_87)
+            .apply {
+                initSign(quantum.private)
+                update(message)
+            }
+            .sign()
+}
+
+private fun testVault(path: String): VaultController {
+    val storage =
+        object : SecureStorage {
+            private val slots = mutableMapOf<SecretItem, Pair<AccessPolicy, ByteArray>>()
+
+            override fun contains(item: SecretItem) = slots.containsKey(item)
+
+            override fun protect(
+                item: SecretItem,
+                policy: AccessPolicy,
+                secret: ByteArray,
+            ): ProtectionLevel {
+                check(slots.put(item, policy to secret.copyOf()) == null)
+                return ProtectionLevel.TRUSTED_ENVIRONMENT
+            }
+
+            override fun open(item: SecretItem, policy: AccessPolicy): ByteArray? =
+                slots[item]?.let { (actual, secret) ->
+                    check(policy == actual)
+                    secret.copyOf()
+                }
+
+            override fun delete(item: SecretItem) {
+                slots.remove(item)?.second?.fill(0)
+            }
+        }
+    return VaultController(
+        path,
+        SecureStorageBridge(storage),
+        object : VaultFilesProvider {
+            override fun protectFiles() = Unit
+        },
+        object : VaultClockProvider {
+            override fun readBootTime(): VaultBootTime? =
+                readVaultBootTime(ApplicationProvider.getApplicationContext())?.let {
+                    VaultBootTime(it.bootId, it.elapsedMillis)
+                }
+        },
+    )
 }
