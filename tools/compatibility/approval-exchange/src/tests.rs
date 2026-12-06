@@ -260,4 +260,14 @@ fn rejects_replaced_committed_bytes() {
     assert_eq!(b.session.reply(true), Err(ExchangeError::Storage));
     assert_eq!(b.prompts.load(Ordering::Acquire), 2);
 }
+#[test]
+fn refuses_final_handoff_if_the_outbox_entry_has_disappeared() {
+    let (a, b) = paired();
+    b.session.review(a.session.request().unwrap()).unwrap();
+    let packet = b.session.reply(false).unwrap();
+    let db = rusqlite::Connection::open(b.path.join("session.sqlite")).unwrap();
+    db.execute("DELETE FROM messages WHERE id=2", []).unwrap();
+    assert_eq!(b.session.handoff(packet), Err(ExchangeError::Storage));
+    assert_eq!(b.prompts.load(Ordering::Acquire), 2);
+}
 mod rotation;

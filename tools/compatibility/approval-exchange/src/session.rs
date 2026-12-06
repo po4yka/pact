@@ -76,6 +76,7 @@ impl Session {
                 bound.check_deadline(now(e, self.boot)?)?;
             }
             State::Sent(bound, sent) if sent.digest == digest(packet) => {
+                self.journal.read(2, &sent.digest)?;
                 let current = self.pairing.ready()?.route(Direction::Response, true);
                 bound.check_release(
                     now(e, self.boot)?,
