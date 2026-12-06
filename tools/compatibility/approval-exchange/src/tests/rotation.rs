@@ -24,7 +24,7 @@ use std::collections::BTreeMap;
 use zeroize::Zeroizing;
 
 #[derive(Default)]
-struct Slots {
+pub(super) struct Slots {
     items: Mutex<BTreeMap<SecretItem, SecretBytes>>,
     opens: AtomicU64,
     readings: Mutex<std::collections::VecDeque<u64>>,
@@ -71,7 +71,14 @@ impl PlatformSecureStorage for Slots {
 }
 
 fn controller(device: &Device, slots: &Arc<Slots>) -> Vault {
-    let time = device.clock.clone();
+    trial_vault(device.path.clone(), device.clock.clone(), slots)
+}
+
+pub(super) fn trial_vault(
+    path: std::path::PathBuf,
+    time: Arc<AtomicU64>,
+    slots: &Arc<Slots>,
+) -> Vault {
     let clock = slots.clone();
     Vault::new(
         Box::new(move || {
@@ -85,7 +92,7 @@ fn controller(device: &Device, slots: &Arc<Slots>) -> Vault {
                     .unwrap_or_else(|| time.load(Ordering::SeqCst)),
             }))
         }),
-        device.path.clone(),
+        path,
         CheckedStorage::new(slots.clone()),
         Box::new(|| Ok(())),
     )
@@ -95,8 +102,16 @@ fn controller(device: &Device, slots: &Arc<Slots>) -> Vault {
 fn identity(device: &Device, vault: &Vault) -> Identity {
     let keys = device.session.callback(|n| n.keys()).unwrap();
     let public = capsule::Public::from_bytes(&vault.recipient_public().unwrap().1).unwrap();
-    let card = Card::read(&Card::make(&keys, &public).unwrap()).unwrap();
-    let intro = Enrollment::read(&Enrollment::make(&[]).unwrap()).unwrap();
+    let card = Card::read(
+        &Card::make(
+            &keys,
+            &device.session.callback(|n| n.management_keys()).unwrap(),
+            &public,
+        )
+        .unwrap(),
+    )
+    .unwrap();
+    let intro = Enrollment::read(&Enrollment::make(&[], 1).unwrap()).unwrap();
     card.pin(&intro, [4; 64]).unwrap()
 }
 
@@ -114,7 +129,11 @@ fn signed(device: &Device, message: &[u8]) -> Vec<u8> {
     capsule::signed(message, &signatures, None).unwrap()
 }
 
-fn open(seed: &SecretBytes, route: &Route, packet: &[u8]) -> ProviderResult<Zeroizing<Vec<u8>>> {
+pub(super) fn open(
+    seed: &SecretBytes,
+    route: &Route,
+    packet: &[u8],
+) -> ProviderResult<Zeroizing<Vec<u8>>> {
     let key = capsule::Private::from_bytes(seed.expose_secret())
         .map_err(|_| ErrorCategory::InvalidEvidence)?;
     capsule::open(&key, route, packet).map_err(|_| ErrorCategory::InvalidEvidence)
@@ -290,4 +309,61 @@ fn exchange(end: End) {
         rest.receive(&new, open).unwrap().1.as_slice(),
         b"new generation"
     );
+}
+
+#[test]
+fn a_new_contact_cannot_use_a_previous_sessions_route_or_seed() {
+    let a = device(1);
+    let b = device(2);
+    let slots = Arc::new(Slots::default());
+    let live = controller(&a, &slots);
+    let peer = controller(&b, &Arc::default());
+    let (generation, key) = live.start_trial().unwrap();
+    peer.start_trial().unwrap();
+    let pair = Pair {
+        local: identity(&a, &live),
+        peer: identity(&b, &peer),
+        relationship: RelationshipId::from_bytes([5; 32]),
+        policy: PolicyHash::from_bytes([6; 64]),
+    };
+    let route = pair.route(Direction::Response, false);
+    live.confirm_route(route, Side::Incoming, &key).unwrap();
+    let packet = capsule::seal(
+        &capsule::Public::from_bytes(&key).unwrap(),
+        &route,
+        b"prior session",
+    )
+    .unwrap();
+    live.lock().unwrap();
+    let next = controller(&a, &slots);
+    let (new, public) = next.start_trial().unwrap();
+    assert_eq!(new, generation + 1);
+    assert_ne!(key, public);
+    assert!(!slots.contains(SecretItem::RecipientSeedA).unwrap());
+    assert!(
+        next.receive(&packet, |_, _, _| panic!("reopened a past session"))
+            .is_err()
+    );
+}
+
+#[test]
+fn saved_reply_rechecks_the_live_vault_even_if_session_pins_have_not_changed() {
+    for final_handoff in [false, true] {
+        let (a, b) = super::paired();
+        b.session.review(a.session.request().unwrap()).unwrap();
+        let saved = b.session.reply(false).unwrap();
+        assert_eq!(b.session.resend_reply().unwrap(), saved);
+        let (route, _) = a.session.vault.receive(&saved, open).unwrap();
+        b.session
+            .vault
+            .suspend_trial_peer(&route, digest(&saved))
+            .unwrap();
+        let result = if final_handoff {
+            b.session.handoff(saved)
+        } else {
+            b.session.resend_reply().map(|_| ())
+        };
+        assert_eq!(result, Err(super::ExchangeError::Stale));
+        assert_eq!(b.prompts.load(Ordering::SeqCst), 2);
+    }
 }

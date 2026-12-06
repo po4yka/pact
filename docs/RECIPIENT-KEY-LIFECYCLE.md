@@ -75,7 +75,29 @@ The [schema 2 vault](VAULT-AND-ARCHIVE.md#recipient-index) implements planned lo
 
 A successful old-key open stores the clock reading taken after decryption. The same session also remembers the final reading after commit. A restart uses the stored reading and the original cutover time.
 
-The Rust route API takes already authenticated pairing results. It cannot authenticate a new contact or learn of a remote rotation by itself. A [host test](../tools/compatibility/approval-exchange/src/tests/rotation.rs) exercises stored response handoff and HPKE receive with real vaults and test pins. The release apps manage their own protected slots. They do not yet exchange permanent contacts, route updates, revocations or production approvals. The separate Stage B apps retain their single-session pairing.
+The Rust route API takes already authenticated pairing results. It cannot authenticate a new contact or learn of a remote rotation by itself. A [host test](../tools/compatibility/approval-exchange/src/tests/rotation.rs) exercises stored response handoff and HPKE receive with real vaults and test pins. The release apps manage their own protected slots. They do not yet exchange permanent contacts, route updates, revocations or production approvals. The separate Stage B apps use the following candidate with a single paired contact.
+
+## Stage B remote update
+
+Each Stage B app uses its own vault v2 with the same storage and clock adapters as the release app. Each new trial starts with a fresh X-Wing key and an empty route index. The two in-person comparisons pin both devices, separate management and approval keys, the X-Wing keys, generations and independent request and response references. A match does not prove possession of a signing key. Rust verifies both signatures at use. Lock, failure or restart ends the session. No stored pin starts another contact.
+
+The candidate uses Pact-Sign-1 type 3, key usage 1, with null evidence. Both management signatures cover the exact common signed object. Require the preceding management bundle, trust head, sender device, intended member and relationship. Compare the reconstructed object byte for byte. Send each phase as signed tag 0 in Pact-Seal-2 on the destination request route. No further in-person comparison is necessary. File delivery has no authority.
+
+In the table, H is SHA-512. Message hashes cover the complete ToBeSigned bytes. The body is canonical CBOR with a limit of 2048 bytes. A and B denote the round owner and its peer. The predecessor is H(C([2, policy_hash, A, B])). Each participant in that array is [device, epoch, bundle_hash, generation, request_reference, response_reference].
+
+| Phase | Body | Destination |
+| --- | --- | --- |
+| Offer | [1, predecessor, next_generation, X-Wing_public_key, request_reference, response_reference] | B, current key |
+| Challenge | [2, H(offer), encapsulation, ciphertext] | A, provisional successor |
+| Proof | [3, H(challenge), H(secret)] | B, current key |
+
+A rotates its protected seed and reserves fresh routes before export. Both devices reconstruct the successor offer card with only the X-Wing key replaced. Recompute the device and signing bundle hashes. Keep the management keys, approval keys, confirmation enrollment and session trust head. This does not refresh attestation. Require the next consecutive generation, a different key and distinct fresh references.
+
+B verifies the offer. It MUST commit removal of the outbound pins for A before it signs the challenge. B draws a fresh 32-byte secret. B encrypts it to the successor with the same HPKE suite, H(offer) as info and the successor card hash as AAD. B signs the encapsulation and ciphertext. The native signer never receives the secret. Only the expected proof remains in memory. A verifies the challenge under B's pinned management keys and opens it with the new protected seed. A signs the proof with its preceding management bundle. B verifies both signatures and compares the exact expected proof before it commits the new pins.
+
+Rust blocks ordinary traffic while the update is pending. Each encrypted update leaves the journal through a single-use check. A commits locally before it exports the proof. This is no receipt from B. If delivery fails, end the trial and pair again. Concurrent rounds, replays and unsolicited proofs cannot restore old permissions.
+
+A saved response keeps its original route, digest, signer and deadline. At every read and handoff, require the live journal entry and outbound vault pin. Each test app uses one worker for all exchanges and packet publication. It checks session retirement before the final file rename. Two independent publishers are outside this trial. Do not sign again, reseal or substitute another route. A can still accept an already exported reply on the exact route of its pending request during the original overlap. Both signatures, the original challenge and the request deadline still apply. A second rotation closes that route.
 
 ## Acceptance cases
 

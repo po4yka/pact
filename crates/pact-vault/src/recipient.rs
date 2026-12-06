@@ -163,6 +163,17 @@ impl Index {
         Ok(pact_types::PayloadHash::from_bytes(digest(&w.finish())))
     }
 
+    #[cfg(feature = "test-exchange")]
+    pub(crate) fn suspend_pair(&mut self, route: &Route) -> Result<()> {
+        self.outgoing(route)?;
+        self.routes.0.retain(|entry| {
+            entry.side != Side::Outgoing
+                || entry.route.relationship != route.relationship
+                || entry.route.recipient != route.recipient
+        });
+        Ok(())
+    }
+
     pub(crate) fn outgoing(&self, sealed: &Route) -> Result<()> {
         self.routes
             .contains(Side::Outgoing, sealed)

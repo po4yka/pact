@@ -5,3 +5,9 @@ package_name = "uniffi.approval_exchange"
 cdylib_name = "approval_exchange"
 android = true
 generate_immutable_records = true
+
+[crates.pact_ffi.bindings.kotlin]
+package_name = "dev.po4yka.pact.core.ffi.generated"
+cdylib_name = "approval_exchange"
+android = true
+generate_immutable_records = true

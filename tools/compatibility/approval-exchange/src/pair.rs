@@ -27,6 +27,9 @@ pub(crate) struct Identity {
     pub signer_hash: KeyBundleHash,
     pub signer: PinnedSigningBundle,
     pub reference: RoutingReference,
+    pub response: RoutingReference,
+    pub generation: u64,
+    pub management_hash: KeyBundleHash,
     pub head: TrustHead,
     pub confirmation: Option<P256PublicKey>,
 }
@@ -47,7 +50,11 @@ impl Pair {
         };
         Route {
             capsule: CapsuleBinding {
-                reference: receiver.reference,
+                reference: if direction == Direction::Request {
+                    receiver.reference
+                } else {
+                    receiver.response
+                },
                 profile: 2,
             },
             direction,
@@ -55,7 +62,7 @@ impl Pair {
             sender: sender.endpoint,
             recipient: receiver.endpoint,
             bundle: receiver.bundle,
-            generation: 1,
+            generation: receiver.generation,
         }
     }
 

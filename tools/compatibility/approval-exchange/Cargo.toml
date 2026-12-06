@@ -29,8 +29,10 @@ rusqlite = { version = "=0.43.0", default-features = false, features = ["bundled
 zeroize = "=1.9.2"
 p256 = { version = "=0.14.0", default-features = false, features = ["ecdsa"] }
 
+pact-ffi = { path = "../../../crates/pact-ffi" }
+pact-vault = { path = "../../../crates/pact-vault", features = ["test-exchange"] }
+
 [dev-dependencies]
-pact-vault = { path = "../../../crates/pact-vault" }
 ml-dsa = { version = "=0.1.2", default-features = false }
 
 [lints.rust]

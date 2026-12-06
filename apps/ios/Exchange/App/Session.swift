@@ -3,6 +3,8 @@
 import Dispatch
 import ExchangeBindings
 import Foundation
+import PactCoreFFI
+import PactPlatform
 import Synchronization
 
 nonisolated enum Step: Equatable, Sendable {
@@ -12,7 +14,11 @@ nonisolated enum Step: Equatable, Sendable {
     case introduction
     case secondCode(String)
     case paired
-    case waiting(UInt64)
+    case proposal(UInt64?)
+    case challenge(ContactStep)
+    case proof(UInt64?)
+    case blocked, closedRequest
+    case waiting(UInt64, updated: Bool)
     case review(String, UInt64)
     case sent(Bool)
     case received(String)
@@ -22,6 +28,19 @@ nonisolated enum Action: Sendable {
     case start, compare, introduce, pair, request, review, accept
     case inspect(android: Bool)
     case reply(Bool)
+    case resend(Bool)
+    case update(Update)
+}
+
+nonisolated enum ContactStep: Equatable, Sendable {
+    case paired, review, sent
+}
+
+nonisolated enum Update: Sendable {
+    case rotate(expiry: UInt64?)
+    case challenge(ContactStep)
+    case prove(expiry: UInt64?)
+    case accept(ContactStep)
 }
 
 nonisolated final class Session: Sendable {
@@ -29,6 +48,7 @@ nonisolated final class Session: Sendable {
         var closed = false
         var files: Files?
         var core: Exchange?
+        var vault: RustPactVault?
     }
 
     private static let queue = DispatchQueue(label: "dev.po4yka.pact.exchange")
@@ -42,6 +62,7 @@ nonisolated final class Session: Sendable {
             return previous
         }
         retired.core?.lock()
+        try? retired.vault?.lock()
         signer.invalidate()
         if let files = retired.files {
             Self.queue.async {
@@ -110,11 +131,23 @@ nonisolated final class Session: Sendable {
         }
         try signer.checkHardware()
         let files = try Files()
-        let core = try Exchange(native: signer, directory: files.journal.path)
+        let directory = try VaultDirectory.prepare()
+        let vault = try RustPactVault(
+            directory: directory.location.path,
+            storage: KeychainSecureStorage(promptReason: "Authorize the Stage B vault operation."),
+            readBootTime: DeviceBootClock.read,
+            protectFiles: directory.protectFiles
+        )
+        let core = try Exchange(
+            native: signer,
+            directory: files.journal.path,
+            vault: vault.trialController
+        )
         let active = state.withLock { current in
             if current.closed { return false }
             current.files = files
             current.core = core
+            current.vault = vault
             return true
         }
         guard active else {
@@ -122,20 +155,55 @@ nonisolated final class Session: Sendable {
             throw ExchangeError.Cancelled
         }
         try files.verifyJournal()
-        try publish(core.offer(), handoff: false)
+        try publish(core.offer(), kind: .pairing)
         return .offer
     }
 
-    private func publish(_ bytes: Data, handoff: Bool) throws {
+    private enum Packet {
+        case pairing, update, message
+    }
+
+    private func publish(_ bytes: Data, kind: Packet) throws {
         let snapshot = state.withLock { $0 }
         guard let files = snapshot.files, let core = snapshot.core else {
             throw ExchangeError.Cancelled
         }
         try files.stage(bytes)
-        if handoff { try core.handoff(packet: bytes) }
+        switch kind {
+        case .pairing: break
+        case .update: try core.handoffUpdate(packet: bytes)
+        case .message: try core.handoff(packet: bytes)
+        }
         try state.withLock {
             guard $0.core === core else { throw ExchangeError.Cancelled }
             try files.publish()
+        }
+    }
+
+    private func update(_ step: Update, core: Exchange, files: Files) throws -> Step {
+        func receive() throws -> Data {
+            let bytes = try files.read(.packet)
+            try files.removeOutput()
+            return bytes
+        }
+        switch step {
+        case .rotate(let expiry):
+            try files.removeOutput()
+            try publish(core.rotateKey(), kind: .update)
+            return .proposal(expiry)
+        case .challenge(let prior):
+            try publish(core.challengeKey(packet: receive()), kind: .update)
+            return .challenge(prior)
+        case .prove(let expiry):
+            try publish(core.proveKey(packet: receive()), kind: .update)
+            return .proof(expiry)
+        case .accept(let prior):
+            try core.acceptKey(packet: receive())
+            switch prior {
+            case .paired: return .paired
+            case .review: return .closedRequest
+            case .sent: return .blocked
+            }
         }
     }
 
@@ -150,7 +218,7 @@ nonisolated final class Session: Sendable {
         case .compare:
             return .firstCode(try core.compare(peer: files.read(.packet)))
         case .introduce:
-            try publish(core.introduce(), handoff: false)
+            try publish(core.introduce(), kind: .pairing)
             return .introduction
         case .inspect(android: true): throw ExchangeError.Rejected
         case .inspect(android: false):
@@ -158,16 +226,22 @@ nonisolated final class Session: Sendable {
         case .pair:
             try core.pair()
             return .paired
+        case .update(let step):
+            return try update(step, core: core, files: files)
         case .request:
             let packet = try core.request()
             let expiry = try core.deadlineSeconds()
-            try publish(packet, handoff: true)
-            return .waiting(expiry)
+            try publish(packet, kind: .message)
+            return .waiting(expiry, updated: false)
         case .review:
             let text = try core.review(capsule: files.read(.packet))
             return .review(text, try core.deadlineSeconds())
         case .reply(let yes):
-            try publish(core.reply(approve: yes), handoff: true)
+            try publish(core.reply(approve: yes), kind: .message)
+            return .sent(yes)
+        case .resend(let yes):
+            try files.removeOutput()
+            try publish(core.resendReply(), kind: .message)
             return .sent(yes)
         case .accept:
             return .received(try core.accept(capsule: files.read(.packet)))
@@ -180,6 +254,8 @@ extension Session {
         switch error {
         case is InvalidStatus, is URLError:
             "The test could not get fresh revocation data from Google. The session ended."
+        case ExchangeError.OutcomeUnknown:
+            "The key change may be saved. This session ended. End the test on the other device and pair again."
         case ExchangeError.InternalFailure:
             "The operation failed. Start a new test."
         case ExchangeError.Unavailable:

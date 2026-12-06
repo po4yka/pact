@@ -53,6 +53,7 @@ dependencies = [
  "p256",
  "pact-codec",
  "pact-crypto",
+ "pact-ffi",
  "pact-protocol",
  "pact-types",
  "pact-vault",
@@ -807,6 +808,17 @@ dependencies = [
  "sha2",
  "x-wing",
  "zeroize",
+]
+
+[[package]]
+name = "pact-ffi"
+version = "0.1.0"
+dependencies = [
+ "pact-crypto",
+ "pact-protocol",
+ "pact-types",
+ "pact-vault",
+ "uniffi",
 ]
 
 [[package]]

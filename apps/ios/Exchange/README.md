@@ -2,7 +2,7 @@
 
 # Stage B contact check on iOS
 
-Use `Pact Test` for one test contact check with two devices in person. This separate Debug project uses the candidate protocol and a temporary pairing. It does not access the Pact vault. The Pact release target does not link this code.
+Use `Pact Test` for one test contact check with two devices in person. This separate Debug project uses the candidate protocol and a temporary pairing. It uses vault v2 in its own protected sandbox and Keychain group. A new session replaces the old test key and routes. The Pact release target does not link this code.
 
 ## Build
 
@@ -11,10 +11,10 @@ Use the pinned Rust toolchain, both ARM64 iOS targets and Xcode 27.2. Run these 
 ```bash
 build-gate -- apps/ios/Exchange/build.sh
 build-gate -- xcodebuild -project apps/ios/Exchange/Exchange.xcodeproj -scheme Stage \
-    -jobs 4 -destination "id=$SIM" -parallel-testing-enabled NO test
+    -jobs 2 -destination "id=$SIM" -parallel-testing-enabled NO test
 ```
 
-The script builds the separate [exchange crate](../../../tools/compatibility/approval-exchange/). It generates the Swift bindings and the matching static library in `Bridge/build`. Run it again after each Rust change. The simulator app refuses to sign. The test target alone uses temporary software keys to check approval, decline and replay through UniFFI. Tests also check session cancellation and file handling.
+The script builds the separate [exchange crate](../../../tools/compatibility/approval-exchange/). It generates the Swift bindings and the matching static library in `Bridge/build`. Run it again after each Rust change. The simulator app refuses to sign. The test target alone uses temporary software keys to check approval, decline and replay through UniFFI. Tests also exchange management signatures, change recipient keys, deliver an earlier offline reply, and check session cancellation and file handling. They use a test clock to keep the previous key available.
 
 For a positive test, open `Exchange.xcodeproj` and run the `Stage` scheme on a development iPhone. The iPhone needs a passcode and Secure Enclave support for both P-256 and ML-DSA-87. Each key use requires user presence. Only the current session keeps the encrypted key handles in memory. When the app enters the background or loses access to protected data, it retires the pairing and cancels active prompts. Do not switch apps to copy a packet.
 
@@ -39,6 +39,27 @@ xcrun devicectl device copy to --device "$PHONE" "${container[@]}" \
 5. Transfer the reply. On the device that asked, verify the reply before the deadline. Read the result and the evidence that Rust verified. End the test on both devices and remove the test packets from the host.
 
 An iPhone cannot issue Android Protected Confirmation evidence. Face ID or a passcode authorizes local key use. It does not attest to what the user saw.
+
+## Update a recipient key
+
+After step 3, either tester can replace the local X-Wing recipient key. For the offline delivery test below, the device that asked replaces its key after step 4. Keep both apps open. The update uses a separate pair of management signing keys. Authorize the prompts on each device.
+
+Each update step removes the previous `out`. Copy the required packets before you continue.
+
+1. On the device that owns the key, select **Rotate test recipient key**. Confirm **Rotate and sign proposal**. Copy its `out` to the contact's `in`.
+2. On the contact device, select **Check proposal and sign challenge**. Copy the challenge from its `out` to the owner's `in`.
+3. On the owner's device, select **Check challenge and sign proof**. Copy the proof from its `out` to the contact's `in`. Select **I copied the proof**.
+4. On the contact device, select **Verify proof and update contact key**. Check this device in person to see that it accepted the proof. The owner cannot confirm delivery from a local export.
+
+If you started after pairing, continue with step 4 of the contact check to test the new key. If the contact reads a valid proposal during review, the request closes without a reply. End the test on both devices and start a fresh pairing. Do the same if either device cannot tell whether the key changed.
+
+### Deliver a reply that was already exported
+
+At the end of step 4 of the contact check, copy the responder's `out` to a private file on the host. Select **Export saved reply again**. Compare the two copies byte for byte. Keep the first copy separate from the update packets.
+
+Update the key of the device that asked. Once the responder has verified the key proposal, it cannot export the saved reply again. It cannot recall a copy already on the host. After the update, copy the first reply to the requesting device's `in` and select **Verify their reply**.
+
+The device must still have permission to receive on the previous key. This permission ends within 24 hours. A reboot, uncertain boot evidence or another rotation can end it earlier. The five-minute request deadline still applies. If the session ends, pair again. Delete the host copies when the test ends.
 
 ## Check an Android confirmation key
 

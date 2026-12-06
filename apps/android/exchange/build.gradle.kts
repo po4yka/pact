@@ -16,7 +16,10 @@ android {
         ndk { abiFilters.retainAll(setOf("arm64-v8a")) }
     }
     androidResources { localeFilters += "en" }
+    packaging.jniLibs.excludes += "**/libpact_ffi.so"
 }
+
+kotlin { explicitApiWarning() }
 
 androidComponents.beforeVariants { it.enable = it.buildType == "debug" }
 
@@ -42,7 +45,14 @@ val buildExchange =
         )
         cargoTargetDirectory.set(layout.buildDirectory.dir("cargo-target"))
         jniLibsDirectory.set(layout.buildDirectory.dir("generated/jniLibs"))
-        requiredExports.set(listOf("uniffi_approval_exchange_fn_method_exchange_reply"))
+        requiredExports.set(
+            REQUIRED_EXPORTS +
+                listOf(
+                    "uniffi_pact_ffi_fn_constructor_vaultcontroller_new",
+                    "uniffi_approval_exchange_fn_method_exchange_reply",
+                    "uniffi_approval_exchange_fn_method_exchange_handoff_update",
+                ),
+        )
     }
 
 abstract class GenerateBindings : Exec() {
@@ -57,6 +67,8 @@ val generateBindings =
         inputs.files(
             library,
             layout.projectDirectory.file("bindings.sh"),
+            root.dir("apps/android/core/ffi/src/main/kotlin"),
+            root.dir("apps/android/core/platform/src/main/kotlin"),
             layout.projectDirectory.file("uniffi.toml"),
             root.file("Cargo.lock"),
             root.dir("tools/packaging/uniffi-bindgen/src"),

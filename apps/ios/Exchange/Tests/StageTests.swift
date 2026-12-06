@@ -3,6 +3,7 @@
 import ExchangeBindings
 import Foundation
 import LocalAuthentication
+import PactCoreFFI
 import Testing
 
 @testable import Stage
@@ -18,7 +19,11 @@ struct StageTests {
                 withIntermediateDirectories: false
             )
             defer { try? FileManager.default.removeItem(at: directory) }
-            let core = try Exchange(native: Signer(), directory: directory.path)
+            let core = try Exchange(
+                native: Signer(),
+                directory: directory.path,
+                vault: trialVault(directory).trialController
+            )
             #expect(throws: ExchangeError.Unavailable) { try core.offer() }
         }
     #endif

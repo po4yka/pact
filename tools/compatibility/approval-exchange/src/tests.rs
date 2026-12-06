@@ -15,6 +15,8 @@ use std::{
 };
 
 struct TestKeys {
+    management: p256::ecdsa::SigningKey,
+    management_pq: SigningKey<MlDsa87>,
     retire: Arc<Mutex<Weak<Exchange>>>,
     key: p256::ecdsa::SigningKey,
     pq: SigningKey<MlDsa87>,
@@ -34,6 +36,39 @@ impl ExchangeNative for TestKeys {
                 .to_vec(),
             quantum: self.pq.expanded_key().verifying_key().encode().to_vec(),
         })
+    }
+    fn management_keys(&self) -> Result<PublicKeys> {
+        Ok(PublicKeys {
+            classic: self
+                .management
+                .verifying_key()
+                .to_sec1_point(false)
+                .as_bytes()
+                .to_vec(),
+            quantum: self
+                .management_pq
+                .expanded_key()
+                .verifying_key()
+                .encode()
+                .to_vec(),
+        })
+    }
+    fn sign_management_classic(&self, message: Vec<u8>) -> Result<Vec<u8>> {
+        if let Some(exchange) = self.retire.lock().unwrap().upgrade() {
+            exchange.vault.lock()?;
+        }
+        let s: Signature = self.management.sign(&message);
+        Ok(s.to_der().as_bytes().to_vec())
+    }
+    fn sign_management_quantum(&self, message: Vec<u8>) -> Result<Vec<u8>> {
+        assert!(self.retire.lock().unwrap().upgrade().is_none());
+        Ok(self
+            .management_pq
+            .expanded_key()
+            .sign_deterministic(&message, &[])
+            .unwrap()
+            .encode()
+            .to_vec())
     }
     fn sign_classic(&self, message: Vec<u8>) -> Result<Vec<u8>> {
         self.elapsed
@@ -99,6 +134,8 @@ fn device(i: u8) -> Device {
     let latency = Arc::new(AtomicU64::new(0));
     let retire = Arc::new(Mutex::new(Weak::new()));
     let keys = TestKeys {
+        management: p256::ecdsa::SigningKey::from_slice(&[i + 16; 32]).unwrap(),
+        management_pq: SigningKey::<MlDsa87>::from_seed(&[i + 16; 32].into()),
         retire: retire.clone(),
         prompts: prompts.clone(),
         latency: latency.clone(),
@@ -106,7 +143,13 @@ fn device(i: u8) -> Device {
         pq: SigningKey::<MlDsa87>::from_seed(&[i; 32].into()),
         elapsed: clock.clone(),
     };
-    let session = Exchange::new(Box::new(keys), path.to_str().unwrap().to_owned()).unwrap();
+    let vault = rotation::trial_vault(path.clone(), clock.clone(), &Arc::default());
+    let session = Exchange::foreground(
+        Box::new(keys),
+        path.to_str().unwrap().to_owned(),
+        Arc::new(vault),
+    )
+    .unwrap();
     Device {
         session: Arc::new(session),
         retire,
@@ -260,4 +303,15 @@ fn rejects_replaced_committed_bytes() {
     assert_eq!(b.session.reply(true), Err(ExchangeError::Storage));
     assert_eq!(b.prompts.load(Ordering::Acquire), 2);
 }
+#[test]
+fn refuses_final_handoff_if_the_outbox_entry_has_disappeared() {
+    let (a, b) = paired();
+    b.session.review(a.session.request().unwrap()).unwrap();
+    let packet = b.session.reply(false).unwrap();
+    let db = rusqlite::Connection::open(b.path.join("session.sqlite")).unwrap();
+    db.execute("DELETE FROM messages WHERE id=2", []).unwrap();
+    assert_eq!(b.session.handoff(packet), Err(ExchangeError::Storage));
+    assert_eq!(b.prompts.load(Ordering::Acquire), 2);
+}
 mod rotation;
+mod updates;

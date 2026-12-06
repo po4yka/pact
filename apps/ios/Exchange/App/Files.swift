@@ -125,10 +125,16 @@ nonisolated struct Files: Sendable {
         guard unsafe rename(source, target) == 0 else { throw ExchangeError.Storage }
     }
 
+    func removeOutput() throws {
+        try remove("out")
+    }
+
     func removePackets() throws {
-        for name in ["in", "out", "apk"] {
-            let path = transport.appending(path: name).path
-            if unsafe unlink(path) != 0, errno != ENOENT { throw ExchangeError.Storage }
-        }
+        for name in ["in", "out", "apk"] { try remove(name) }
+    }
+
+    private func remove(_ name: String) throws {
+        let path = transport.appending(path: name).path
+        if unsafe unlink(path) != 0, errno != ENOENT { throw ExchangeError.Storage }
     }
 }

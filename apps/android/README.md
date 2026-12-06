@@ -44,7 +44,7 @@ A feature module depends on `:core:*` modules only.
 
 ## Stage B test exchange
 
-The opt-in `:exchange` module builds a separate debug app for one in-person contact check. It uses the candidate protocol in `tools/compatibility/approval-exchange`. Use only test devices and a trusted USB host. A debug host has access to the app sandbox. The app needs ARM64, Android 17, a secure screen lock and hardware ML-DSA-87 and P-256 keys with authentication for each use.
+The opt-in `:exchange` module builds a separate debug app for one in-person contact check. It uses the candidate protocol in `tools/compatibility/approval-exchange`. Use only test devices and a trusted USB host. A debug host has access to the app sandbox. The test vault uses device-bound Keystore slots and a separate no-backup directory. A new session replaces the old test key and routes. The app needs ARM64, Android 17, a secure screen lock and hardware ML-DSA-87 and P-256 keys with authentication for each use.
 
 Run these commands in `apps/android` with the tools from `AGENTS.md`.
 
@@ -67,8 +67,21 @@ adb exec-out run-as dev.po4yka.pact.exchange cat no_backup/exchange/out > outgoi
 adb shell -T 'run-as dev.po4yka.pact.exchange sh -c "cd no_backup/exchange && cat > in.tmp && mv in.tmp in"' < incoming.packet
 ```
 
-Leaving the screen ends the session and cancels active prompts. The app deletes the test keys, packets and journal at session end and before it starts another session. Delete packet copies from the host after the test.
+Leaving the screen ends the session and cancels active prompts. The app locks the test vault and deletes the signing keys, packets and session journal. Delete packet copies from the host after the test.
+
+### Update a paired recipient key
+
+Before the request, either device can rotate its X-Wing key. Use the same USB commands for all three encrypted packets. Each update step removes the previous `out` packet. Each device uses its separate management signing keys.
+
+1. On the device that owns the key, select **Rotate my test recipient key** and confirm. Copy its offer to the peer.
+2. On the peer, check the offer and sign a challenge. A verified offer blocks exports to the previous key immediately. Copy the challenge to the owner.
+3. On the owner, check the challenge and sign the proof. Copy the proof to the peer. Select **I copied the proof** on the owner.
+4. On the peer, verify the proof and accept the new key. The owner cannot confirm that the peer completed this step. Wait for the peer to finish before sending a new request.
+
+To test a delayed reply, first send the request and export its reply. Select **Export saved reply again** to check that the bytes match. Keep a copy under a separate name on the host. Rotate the requester's recipient key with the steps above. The responder now blocks further exports of the old reply. Send the saved copy to the requester before the original deadline. The previous key can only receive for up to 24 hours. A restart, an uncertain clock or another rotation ends that period early. An export is a local handoff. Pact cannot recall a copy.
+
+If the responder checks a key offer while reviewing the request, Pact closes that request. End the session and pair again to make another request. If the outcome of a key change is uncertain, Pact ends the session. Start a new test on both devices.
 
 ### Android emulator test
 
-Connect an Android 17 ARM64 emulator. Set `ANDROID_SERIAL` to its serial number. Run `./gradlew --warning-mode=fail -Ppact.exchange=true :exchange:connectedDebugAndroidTest`. The instrumentation APK creates two sessions with temporary JCA keys. It checks the two pairing codes, the encrypted exchange, exact redelivery and rejection of a replay. On a device without KeyMint 5 it also checks that the app refuses to generate signing keys. Hardware authorization and Android Protected Confirmation require separate device tests.
+Connect an Android 17 ARM64 emulator. Set `ANDROID_SERIAL` to its serial number. Run `./gradlew --warning-mode=fail -Ppact.exchange=true :exchange:connectedDebugAndroidTest`. The instrumentation APK pairs two sessions with temporary JCA keys and in-memory key slots. It checks a new request after rotation, exact redelivery before the update, rejection of redelivery after the update, acceptance of an earlier copy and rejection of a replay. On a device without KeyMint 5 it also checks that the app refuses to generate signing keys. Hardware authorization and Android Protected Confirmation require separate device tests.

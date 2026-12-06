@@ -17,7 +17,7 @@ internal interface SlotTransfer {
 
 /** JNA receives a pointer to owned memory. It never marshals a secret array. */
 internal object NativeSlots : SlotTransfer {
-    private val library by lazy { NativeLibrary.getInstance("pact_ffi") }
+    private val library by lazy { NativeLibrary.getInstance(SLOT_LIBRARY) }
 
     override fun read(id: ULong, destination: ByteArray) {
         withBuffer(destination) { buffer ->

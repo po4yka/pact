@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: MPL-2.0
 
 internal import Foundation
-internal import PactCoreBindings
+#if PACT_EXCHANGE
+    public import PactCoreBindings
+#else
+    internal import PactCoreBindings
+#endif
 internal import PactCoreRustFFI
 
 /// The ``PactCore`` that calls the Rust core through the generated UniFFI
@@ -297,6 +301,10 @@ extension ProfileStatus {
 public final class RustPactVault: PactVault {
     private let actions = Authorizations<VaultStatus>()
     private let controller: PactCoreBindings.VaultController
+    #if PACT_EXCHANGE
+        /// Gives the Stage B exchange access to this vault through its Rust controller.
+        public var trialController: PactCoreBindings.VaultController { controller }
+    #endif
     private let cancelAuthorization: @Sendable () -> Void
 
     /// Creates the handle with a private directory and the platform providers.

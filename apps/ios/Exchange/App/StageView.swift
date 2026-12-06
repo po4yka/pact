@@ -6,6 +6,7 @@ import SwiftUI
 struct StageView: View {
     let model: StageModel
     @State private var confirming = false
+    @State private var rotating = false
 
     var body: some View {
         NavigationStack {
@@ -30,7 +31,10 @@ struct StageView: View {
                 }
             }
             .navigationTitle("Pact Test")
-            .onChange(of: model.generation) { confirming = false }
+            .onChange(of: model.generation) {
+                confirming = false
+                rotating = false
+            }
         }
     }
 
@@ -42,6 +46,9 @@ struct StageView: View {
                 "Keep both test apps open. Leaving the app ends this pairing. Signing can require two authorizations."
             )
             Text("Transfer test files through a trusted USB host. The host can keep copies.")
+            Text(
+                "Starting replaces the previous test key and routes. The test vault needs authorization."
+            )
             button("Start pairing", .start)
         case .offer:
             transfer("pairing offer")
@@ -61,18 +68,85 @@ struct StageView: View {
             Text("One device asks for a test contact check. The other reads the encrypted request.")
             button("Ask for a contact check", .request)
             button("Read their request", .review)
-        case .waiting(let expiry):
-            Text("Copy out to the other device’s in. Put its reply in this device’s in.")
-            Deadline(expiry: expiry)
-            button("Verify their reply", .accept)
+            rotate(expiry: nil)
+            button("Check proposal and sign challenge", .update(.challenge(.paired)))
+        case .proposal(let expiry):
+            Text(
+                "Copy the key proposal from out to their in. Put their challenge in this device’s in."
+            )
+            if let expiry { Deadline(expiry: expiry) }
+            button("Check challenge and sign proof", .update(.prove(expiry: expiry)))
+        case .challenge(let prior):
+            Text("Copy the challenge from out to their in. Put their proof in this device’s in.")
+            button("Verify proof and update contact key", .update(.accept(prior)))
+        case .proof(let expiry):
+            let current = model.generation
+            Text(
+                "Copy the proof from out to their in. Ask them to verify it. Pact cannot confirm delivery."
+            )
+            if let expiry { Deadline(expiry: expiry) }
+            Button("I copied the proof") { model.didCopyProof(generation: current) }
+        case .closedRequest:
+            Text(
+                "Updated the contact key. This request is closed. End this test on both devices and pair again."
+            )
+        case .blocked:
+            Text(
+                "Updated the contact key. Pact cannot export the saved reply again or recall an earlier copy."
+            )
+        case .waiting(let expiry, let updated):
+            waiting(expiry: expiry, updated: updated)
         case .review(let text, let expiry):
             review(text, expiry: expiry)
+            Text(
+                "A verified key proposal closes this request. You cannot sign an answer after that."
+            )
+            button("Check proposal and sign challenge", .update(.challenge(.review)))
         case .sent(let approved):
             Text(approved ? "Signed a test contact check" : "Signed a decline")
             Text("Copy out to the other device’s in. This device cannot tell if it arrived.")
+            button("Export saved reply again", .resend(approved))
+            Text(
+                "A verified key proposal blocks further exports of this reply. Pact cannot recall earlier copies."
+            )
+            button("Check proposal and sign challenge", .update(.challenge(.sent)))
         case .received(let text):
             Text(verbatim: text)
         }
+    }
+
+    @ViewBuilder
+    private func waiting(expiry: UInt64, updated: Bool) -> some View {
+        if updated {
+            Text(
+                "Put the reply exported before the update in this device’s in. The original deadline still applies."
+            )
+        } else {
+            Text("Copy out to the other device’s in. Put its reply in this device’s in.")
+        }
+        Deadline(expiry: expiry)
+        button("Verify their reply", .accept)
+        if !updated {
+            Text(
+                "To test an offline reply, save their exported reply on the trusted host before you rotate."
+            )
+            rotate(expiry: expiry)
+        }
+    }
+
+    private func rotate(expiry: UInt64?) -> some View {
+        let current = model.generation
+        return Button("Rotate test recipient key") { rotating = true }
+            .alert("Rotate this test key?", isPresented: $rotating) {
+                Button("Cancel", role: .cancel) {}
+                Button("Rotate and sign proposal", role: .destructive) {
+                    model.run(.update(.rotate(expiry: expiry)), generation: current)
+                }
+            } message: {
+                Text(
+                    "This replaces out. The previous X-Wing key can only receive for up to 24 hours. A restart, an uncertain clock or another rotation ends this period. The request deadline stays the same."
+                )
+            }
     }
 
     private func button(_ label: String, _ action: Action) -> some View {

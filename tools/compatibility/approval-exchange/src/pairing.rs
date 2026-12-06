@@ -11,12 +11,19 @@ use crate::{
     identity::{Card, Enrollment},
     pair::Pair,
 };
-use hpke::{Kem, kem::XWing};
+use hpke::{Deserializable, Serializable};
 use pact_codec::{Reader, Writer};
-use pact_crypto::vault::{SystemEntropy, digest};
+use pact_crypto::vault::digest;
 use pact_protocol::binding::{Deadline, LocalTime, Route};
+use pact_types::{Direction, ErrorCategory};
 use pact_types::{PolicyHash, RelationshipId};
+use pact_vault::Side;
 use zeroize::Zeroizing;
+
+mod management;
+mod message;
+mod successor;
+mod update;
 
 pub(crate) fn fingerprint(bytes: &[u8]) -> String {
     use core::fmt::Write;
@@ -39,8 +46,8 @@ struct Trust {
 }
 
 pub(crate) struct Pairing {
-    private: Box<Private>,
-    public: Public,
+    generation: u64,
+    update: Option<update::Update>,
     local: Option<Card>,
     peer: Option<Card>,
     trust: Option<Trust>,
@@ -53,13 +60,9 @@ pub(crate) struct Pairing {
 
 impl Pairing {
     pub fn new() -> Result<Self> {
-        use pact_crypto::provider::EntropyProvider;
-        let mut seed = Zeroizing::new([0_u8; 32]);
-        SystemEntropy.fill(seed.as_mut())?;
-        let (private, public) = XWing::derive_keypair(seed.as_ref());
         Ok(Self {
-            private: Box::new(private),
-            public,
+            generation: 0,
+            update: None,
             local: None,
             peer: None,
             trust: None,
@@ -76,7 +79,14 @@ impl Pairing {
             return Err(Stale);
         }
         let keys = e.callback(|n| n.keys())?;
-        let bytes = Card::make(&keys, &self.public)?;
+        let management = e.callback(|n| n.management_keys())?;
+        let (generation, public) = e.vault.start_trial()?;
+        self.generation = generation;
+        let bytes = Card::make(
+            &keys,
+            &management,
+            &Public::from_bytes(&public).map_err(|_| Rejected)?,
+        )?;
         self.local = Some(Card::read(&bytes)?);
         Ok(bytes)
     }
@@ -110,6 +120,7 @@ impl Pairing {
         let local = self.local.as_ref().ok_or(Stale)?;
         let peer = Card::read(bytes)?;
         if peer.nonce == local.nonce
+            || peer.shares_signing_key(local)
             || peer.device == local.device
             || peer.encryption == local.encryption
         {
@@ -125,7 +136,7 @@ impl Pairing {
         }
         let (local, peer) = self.cards()?;
         let chain = e.callback(|n| n.enroll(peer.nonce.to_vec()))?;
-        let clear = Enrollment::make(&chain)?;
+        let clear = Enrollment::make(&chain, self.generation)?;
         let (enc, ct) = capsule::encrypt(
             &peer.encryption,
             &self.transcript(false)?,
@@ -217,8 +228,15 @@ impl Pairing {
         let enc = r.bytes(1120)?;
         let ct = r.bytes(70_000)?;
         r.finish()?;
-        let decoded =
-            capsule::decrypt(&self.private, &self.transcript(false)?, &peer.hash, enc, ct)?;
+        let info = self.transcript(false)?;
+        let decoded = e
+            .vault
+            .open_trial_challenge(self.generation, packet, |seed| {
+                let private = Private::from_bytes(seed.expose_secret())
+                    .map_err(|_| ErrorCategory::InvalidEvidence)?;
+                capsule::decrypt(&private, &info, &peer.hash, enc, ct)
+                    .map_err(|_| ErrorCategory::InvalidEvidence)
+            })?;
         self.incoming = Some(Enrollment::read(&decoded)?);
         self.register(e)?;
         let head = self.transcript(true)?;
@@ -238,15 +256,31 @@ impl Pairing {
         Ok(fingerprint(&head))
     }
 
-    pub fn pair(&mut self) -> Result<()> {
+    fn commit_pins(&self, e: &Exchange) -> Result<()> {
+        let pair = self.pins.as_ref().ok_or(Stale)?;
+        let (mine, theirs) = self.cards()?;
+        let local = mine.encryption.to_bytes();
+        let peer = theirs.encryption.to_bytes();
+        let mut entries = Vec::new();
+        for dir in [Direction::Request, Direction::Response] {
+            entries.push((pair.route(dir, false), Side::Incoming, local.as_slice()));
+            entries.push((pair.route(dir, true), Side::Outgoing, peer.as_slice()));
+        }
+        e.vault
+            .confirm_trial_routes(pair.local.generation, &entries)?;
+        Ok(())
+    }
+
+    pub fn pair(&mut self, e: &Exchange) -> Result<()> {
         if self.confirmed || self.pins.is_none() {
             return Err(Stale);
         }
+        self.commit_pins(e)?;
         self.confirmed = true;
         Ok(())
     }
     pub fn ready(&self) -> Result<&Pair> {
-        if !self.confirmed {
+        if !self.confirmed || self.update.is_some() {
             return Err(Stale);
         }
         self.pins.as_ref().ok_or(Stale)
@@ -254,7 +288,18 @@ impl Pairing {
     pub fn seal(&self, route: &Route, content: &[u8]) -> Result<Vec<u8>> {
         capsule::seal(&self.cards()?.1.encryption, route, content)
     }
-    pub fn open(&self, route: &Route, packet: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
-        capsule::open(&self.private, route, packet)
+    pub fn open(&self, e: &Exchange, route: &Route, packet: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
+        if pact_codec::Capsule::read(packet)?.binding != route.capsule {
+            return Err(Rejected);
+        }
+        let (_, clear) = e.vault.receive(packet, |seed, selected, bytes| {
+            if selected != route {
+                return Err(ErrorCategory::StaleState);
+            }
+            let private = Private::from_bytes(seed.expose_secret())
+                .map_err(|_| ErrorCategory::InvalidEvidence)?;
+            capsule::open(&private, route, bytes).map_err(|_| ErrorCategory::InvalidEvidence)
+        })?;
+        Ok(clear)
     }
 }

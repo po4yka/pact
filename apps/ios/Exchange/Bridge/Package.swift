@@ -6,12 +6,35 @@ import PackageDescription
 let package = Package(
     name: "ExchangeBindings",
     platforms: [.iOS("27.0")],
-    products: [.library(name: "ExchangeBindings", targets: ["ExchangeBindings"])],
+    products: [.library(name: "ExchangeBindings", targets: ["ExchangeBindings", "PactPlatform"])],
     targets: [
         .binaryTarget(name: "ExchangeRust", path: "build/ExchangeRust.xcframework"),
         .target(
-            name: "ExchangeBindings",
+            name: "PactCoreBindings",
             dependencies: ["ExchangeRust"],
+            path: "build/PactCoreBindings",
+            swiftSettings: [
+                .treatAllWarnings(as: .error), .strictMemorySafety(),
+                .treatWarning("StrictMemorySafety", as: .warning),
+            ]
+        ),
+        .target(
+            name: "PactCoreFFI",
+            dependencies: ["PactCoreBindings"],
+            path: "build/PactCoreFFI",
+            swiftSettings: [
+                .define("PACT_EXCHANGE"), .strictMemorySafety(), .treatAllWarnings(as: .error),
+            ]
+        ),
+        .target(
+            name: "PactPlatform",
+            dependencies: ["PactCoreFFI"],
+            path: "build/PactPlatform",
+            swiftSettings: [.strictMemorySafety(), .treatAllWarnings(as: .error)]
+        ),
+        .target(
+            name: "ExchangeBindings",
+            dependencies: ["ExchangeRust", "PactCoreBindings"],
             path: "build/Swift",
             swiftSettings: [
                 .treatAllWarnings(as: .error),

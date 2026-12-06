@@ -65,6 +65,12 @@ final class StageModel {
         step = .idle
     }
 
+    func didCopyProof(generation expected: UUID) {
+        guard !busy, generation == expected, case .proof(let expiry) = step else { return }
+        step = expiry.map { .waiting($0, updated: true) } ?? .paired
+        generation = UUID()
+    }
+
     func run(_ action: Action, generation expected: UUID) {
         guard !busy, expected == generation else { return }
         problem = nil

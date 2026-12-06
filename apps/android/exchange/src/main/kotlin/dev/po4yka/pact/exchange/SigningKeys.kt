@@ -21,7 +21,12 @@ internal fun PackageManager.supportsHardwareSigning(): Boolean =
 internal enum class SigningKey(val alias: String) {
     CLASSIC("exchange.classic"),
     QUANTUM("exchange.quantum"),
-    CONFIRMATION("exchange.confirmation"),
+    MANAGEMENT_CLASSIC("exchange.management.classic"),
+    MANAGEMENT_QUANTUM("exchange.management.quantum"),
+    CONFIRMATION("exchange.confirmation");
+
+    val quantum: Boolean
+        get() = this == QUANTUM || this == MANAGEMENT_QUANTUM
 }
 
 internal class SigningKeys(private val packages: PackageManager) {
@@ -36,6 +41,14 @@ internal class SigningKeys(private val packages: PackageManager) {
             throw ExchangeException.Unavailable()
         }
         return PublicKeys(generate(SigningKey.CLASSIC), generate(SigningKey.QUANTUM))
+    }
+
+    fun createManagement(): PublicKeys {
+        if (!packages.supportsHardwareSigning()) throw ExchangeException.Unavailable()
+        return PublicKeys(
+            generate(SigningKey.MANAGEMENT_CLASSIC),
+            generate(SigningKey.MANAGEMENT_QUANTUM),
+        )
     }
 
     fun register(challenge: ByteArray): List<ByteArray> {
@@ -53,7 +66,7 @@ internal class SigningKeys(private val packages: PackageManager) {
             KeyGenParameterSpec.Builder(kind.alias, KeyProperties.PURPOSE_SIGN)
                 .setUnlockedDeviceRequired(true)
         val algorithm =
-            if (kind == SigningKey.QUANTUM) {
+            if (kind.quantum) {
                 spec.setDigests(KeyProperties.DIGEST_NONE)
                 KeyProperties.KEY_ALGORITHM_ML_DSA_87
             } else {
@@ -81,18 +94,14 @@ internal class SigningKeys(private val packages: PackageManager) {
     fun operation(kind: SigningKey): Signature {
         val key = store.getKey(kind.alias, null) as PrivateKey
         checkKey(kind, key)
-        val name =
-            if (kind == SigningKey.QUANTUM) KeyProperties.KEY_ALGORITHM_ML_DSA_87
-            else "SHA256withECDSA"
+        val name = if (kind.quantum) KeyProperties.KEY_ALGORITHM_ML_DSA_87 else "SHA256withECDSA"
         return Signature.getInstance(name).apply { initSign(key) }
     }
 
     private fun checkKey(kind: SigningKey, key: PrivateKey) {
         val info =
             KeyFactory.getInstance(key.algorithm, KEYSTORE).getKeySpec(key, KeyInfo::class.java)
-        val digest =
-            if (kind == SigningKey.QUANTUM) KeyProperties.DIGEST_NONE
-            else KeyProperties.DIGEST_SHA256
+        val digest = if (kind.quantum) KeyProperties.DIGEST_NONE else KeyProperties.DIGEST_SHA256
         val hardware =
             info.securityLevel == KeyProperties.SECURITY_LEVEL_TRUSTED_ENVIRONMENT ||
                 info.securityLevel == KeyProperties.SECURITY_LEVEL_STRONGBOX
@@ -126,7 +135,7 @@ internal class SigningKeys(private val packages: PackageManager) {
 }
 
 internal fun rawPublicKey(kind: SigningKey, encoded: ByteArray): ByteArray {
-    val quantum = kind == SigningKey.QUANTUM
+    val quantum = kind.quantum
     val prefix =
         if (quantum) "30820a32300b060960864801650304031303820a2100"
         else "3059301306072a8648ce3d020106082a8648ce3d030107034200"
