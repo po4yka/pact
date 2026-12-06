@@ -9,6 +9,11 @@ public enum DeviceBootClock {
     /// Returns no sample if the system cannot identify this boot. A simulator
     /// can report the boot of its host, which survives a simulator restart.
     public static func read() -> VaultBootTime? {
+        guard let uuid = bootID() else { return nil }
+        return sample(uuid: uuid, nanos: clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW))
+    }
+
+    private static func bootID() -> [UInt8]? {
         #if targetEnvironment(simulator)
             return nil
         #else
@@ -17,7 +22,7 @@ public enum DeviceBootClock {
             guard unsafe sysctlbyname("kern.bootsessionuuid", &uuid, &size, nil, 0) == 0,
                 size == uuid.count
             else { return nil }
-            return sample(uuid: uuid, nanos: clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW))
+            return uuid
         #endif
     }
 
