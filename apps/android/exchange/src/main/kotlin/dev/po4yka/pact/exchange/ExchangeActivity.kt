@@ -1,0 +1,108 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.exchange
+
+import android.os.Bundle
+import android.security.ConfirmationPrompt
+import android.view.View
+import android.view.WindowManager
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import dev.po4yka.pact.core.designsystem.PactTheme
+import java.util.concurrent.Executors
+import uniffi.approval_exchange.ExchangeException
+
+class ExchangeActivity : ComponentActivity() {
+    @Volatile
+    internal var resumed = false
+        private set
+
+    private var screen by mutableStateOf(ScreenState())
+    private var session: ExchangeSession? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(null)
+        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        window.setHideOverlayWindows(true)
+        window.decorView.setAccessibilityDataSensitive(View.ACCESSIBILITY_DATA_SENSITIVE_YES)
+        val signing = packageManager.supportsHardwareSigning()
+        val confirmation =
+            try {
+                ConfirmationPrompt.isSupported(this)
+            } catch (_: RuntimeException) {
+                false
+            }
+        setContent {
+            PactTheme {
+                ExchangeScreen(screen, signing, confirmation, ::perform, { stop(R.string.closed) })
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        resumed = true
+    }
+
+    override fun onPause() {
+        resumed = false
+        stop(R.string.closed)
+        super.onPause()
+    }
+
+    private fun stop(message: Int) {
+        val old = session ?: return
+        session = null
+        old.retire()
+        screen = ScreenState(message = message)
+        worker.execute {
+            try {
+                old.clear()
+            } catch (_: Exception) {
+                mainExecutor.execute {
+                    if (session == null) screen = ScreenState(message = R.string.storage_failure)
+                }
+            }
+        }
+    }
+
+    private fun perform(action: Action, proof: Boolean) {
+        if (!resumed || screen.busy) return
+        if (action == Action.START) {
+            if (session != null) return
+            val directory = noBackupFilesDir.toPath().resolve("exchange")
+            session = ExchangeSession(AndroidNative(this, proof), PrivateTransfer(directory))
+        }
+        val current = session ?: return
+        val before = screen
+        screen = before.copy(busy = true)
+        worker.execute {
+            try {
+                val next = current.run(action, before)
+                mainExecutor.execute { if (session === current) screen = next }
+            } catch (failure: Exception) {
+                mainExecutor.execute { if (session === current) stop(failure.messageId()) }
+            } catch (_: LinkageError) {
+                mainExecutor.execute { if (session === current) stop(R.string.unavailable) }
+            }
+        }
+    }
+
+    private fun Exception.messageId() =
+        when (this) {
+            is ExchangeException.Stale -> R.string.stale
+            is ExchangeException.Unavailable -> R.string.unavailable
+            is ExchangeException.Cancelled -> R.string.closed
+            is ExchangeException.InternalFailure -> R.string.internal_failure
+            is ExchangeException.Storage,
+            is java.io.IOException -> R.string.storage_failure
+            else -> R.string.rejected
+        }
+
+    private companion object {
+        val worker = Executors.newSingleThreadExecutor()
+    }
+}

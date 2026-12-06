@@ -65,6 +65,13 @@ jobs:
       - name: Tests of the workspace
         run: cargo test --workspace --locked
 
+      - name: Isolated Stage B exchange
+        working-directory: tools/compatibility/approval-exchange
+        run: |
+          cargo fmt --check
+          cargo clippy --all-targets --locked -- -D warnings
+          cargo test --locked
+
       - name: The committed UniFFI bindings are current
         run: tools/packaging/generate-bindings.sh --check
 
@@ -101,6 +108,9 @@ jobs:
 
       - name: Advisories, licenses, bans, and sources (cargo deny)
         run: cargo deny --locked check
+
+      - name: Check advisories, licenses, bans, and sources for Stage B
+        run: python3 tools/compatibility/approval-exchange/check_dependencies.py
 
       - name: Audit records (cargo vet)
         run: cargo vet --locked

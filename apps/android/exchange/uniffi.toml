@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MPL-2.0
+
+[crates.approval_exchange.bindings.kotlin]
+package_name = "uniffi.approval_exchange"
+cdylib_name = "approval_exchange"
+android = true
+generate_immutable_records = true

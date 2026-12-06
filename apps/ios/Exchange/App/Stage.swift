@@ -1,0 +1,92 @@
+// SPDX-License-Identifier: MPL-2.0
+
+import Observation
+import SwiftUI
+import UIKit
+
+#if !DEBUG
+    #error("The exchange test must only run in a development build.")
+#endif
+
+@main
+struct StageApp: App {
+    @UIApplicationDelegateAdaptor(Delegate.self) private var delegate
+
+    var body: some Scene {
+        WindowGroup {
+            StageView(model: delegate.model)
+                .privacyCover()
+        }
+    }
+}
+
+final class Delegate: NSObject, UIApplicationDelegate {
+    let model = StageModel()
+
+    func application(
+        _ application: UIApplication,
+        didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
+    ) -> Bool {
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(endTest),
+            name: UIScene.didEnterBackgroundNotification,
+            object: nil
+        )
+        return true
+    }
+
+    @objc private func endTest() {
+        model.end()
+    }
+
+    func applicationProtectedDataWillBecomeUnavailable(_ application: UIApplication) {
+        model.end()
+    }
+}
+
+@Observable
+final class StageModel {
+    private(set) var step = Step.idle
+    private(set) var problem: String?
+    private(set) var busy = false
+    private(set) var generation = UUID()
+    @ObservationIgnored private var session = Session()
+    @ObservationIgnored private var task: Task<Void, Never>?
+
+    func end() {
+        session.invalidate()
+        task?.cancel()
+        task = nil
+        session = Session()
+        generation = UUID()
+        busy = false
+        problem = nil
+        step = .idle
+    }
+
+    func run(_ action: Action, generation expected: UUID) {
+        guard !busy, expected == generation else { return }
+        problem = nil
+        busy = true
+        task = Task { [session] in
+            do {
+                let next = try await session.run(action)
+                guard !Task.isCancelled, generation == expected else { return }
+                step = next
+                generation = UUID()
+                busy = false
+                task = nil
+            } catch is MissingInput {
+                guard generation == expected else { return }
+                problem = "Copy the required file to this device by USB, then try again."
+                busy = false
+                task = nil
+            } catch {
+                guard generation == expected else { return }
+                end()
+                problem = Session.explanation(for: error)
+            }
+        }
+    }
+}

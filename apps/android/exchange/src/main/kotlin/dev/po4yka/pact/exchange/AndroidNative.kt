@@ -1,0 +1,106 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.exchange
+
+import android.os.SystemClock
+import android.security.ConfirmationPrompt
+import java.util.concurrent.atomic.AtomicReference
+import uniffi.approval_exchange.ExchangeClock
+import uniffi.approval_exchange.ExchangeException
+import uniffi.approval_exchange.ExchangeNative
+import uniffi.approval_exchange.PublicKeys
+
+internal fun readClock(): ExchangeClock {
+    val elapsed = SystemClock.elapsedRealtime()
+    val utc = System.currentTimeMillis()
+    if (elapsed < 0 || utc < 0) throw ExchangeException.Stale()
+    return ExchangeClock(elapsedMillis = elapsed.toULong(), utcMillis = utc.toULong())
+}
+
+internal class AndroidNative(
+    private val activity: ExchangeActivity,
+    private val enableConfirmation: Boolean,
+) : ExchangeNative {
+    private val store = SigningKeys(activity.packageManager)
+    private val confirmed = AtomicReference<ByteArray?>()
+    val prompts = Prompts(activity)
+
+    fun retire() {
+        prompts.retire()
+        confirmed.getAndSet(null)?.fill(0)
+    }
+
+    fun clear() {
+        confirmed.getAndSet(null)?.fill(0)
+        store.clear()
+    }
+
+    override fun clock(): ExchangeClock = guarded { readClock() }
+
+    override fun keys(): PublicKeys = guarded { store.create() }
+
+    override fun enroll(challenge: ByteArray): List<ByteArray> = guarded {
+        if (!enableConfirmation) emptyList()
+        else {
+            if (!ConfirmationPrompt.isSupported(activity)) throw ExchangeException.Unavailable()
+            store.register(challenge)
+        }
+    }
+
+    override fun confirm(prompt: String, extra: ByteArray): ByteArray = guarded {
+        if (!enableConfirmation || confirmed.get() != null) throw ExchangeException.Rejected()
+        val system = prompts.confirm(prompt, extra)
+        if (system.size !in 1..4096) {
+            system.fill(0)
+            throw ExchangeException.Rejected()
+        }
+        confirmed.set(system)
+        system.copyOf()
+    }
+
+    override fun signConfirmation(): ByteArray = guarded {
+        val system = confirmed.getAndSet(null) ?: throw ExchangeException.Rejected()
+        try {
+            val operation = store.operation(SigningKey.CONFIRMATION)
+            prompts.requireActive()
+            operation.update(system)
+            operation.sign()
+        } finally {
+            system.fill(0)
+        }
+    }
+
+    override fun signClassic(message: ByteArray): ByteArray =
+        authorizedSignature(message, SigningKey.CLASSIC, R.string.authorize_classic)
+
+    override fun signQuantum(message: ByteArray): ByteArray =
+        authorizedSignature(message, SigningKey.QUANTUM, R.string.authorize_quantum)
+
+    private fun authorizedSignature(data: ByteArray, kind: SigningKey, title: Int): ByteArray =
+        try {
+            guarded {
+                require(data.size in 1..65_536)
+                val operation = store.operation(kind)
+                prompts.authorize(operation, title)
+                operation.update(data)
+                operation.sign()
+            }
+        } finally {
+            data.fill(0)
+        }
+
+    private inline fun <T> guarded(action: () -> T): T =
+        try {
+            prompts.requireActive()
+            action().also { prompts.requireActive() }
+        } catch (typed: ExchangeException) {
+            confirmed.getAndSet(null)?.fill(0)
+            throw typed
+        } catch (_: Exception) {
+            confirmed.getAndSet(null)?.fill(0)
+            throw ExchangeException.Unavailable()
+        } catch (_: LinkageError) {
+            confirmed.getAndSet(null)?.fill(0)
+            throw ExchangeException.Unavailable()
+        }
+}

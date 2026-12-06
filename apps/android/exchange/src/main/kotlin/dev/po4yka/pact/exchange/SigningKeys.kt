@@ -1,0 +1,138 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.exchange
+
+import android.content.pm.PackageManager
+import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyInfo
+import android.security.keystore.KeyProperties
+import java.security.KeyFactory
+import java.security.KeyPairGenerator
+import java.security.KeyStore
+import java.security.PrivateKey
+import java.security.Signature
+import java.security.spec.ECGenParameterSpec
+import uniffi.approval_exchange.ExchangeException
+import uniffi.approval_exchange.PublicKeys
+
+internal fun PackageManager.supportsHardwareSigning(): Boolean =
+    hasSystemFeature(PackageManager.FEATURE_HARDWARE_KEYSTORE, 500)
+
+internal enum class SigningKey(val alias: String) {
+    CLASSIC("exchange.classic"),
+    QUANTUM("exchange.quantum"),
+    CONFIRMATION("exchange.confirmation"),
+}
+
+internal class SigningKeys(private val packages: PackageManager) {
+    private val store by lazy { KeyStore.getInstance(KEYSTORE).apply { load(null) } }
+
+    fun clear() {
+        SigningKey.entries.forEach { store.deleteEntry(it.alias) }
+    }
+
+    fun create(): PublicKeys {
+        if (!packages.supportsHardwareSigning()) {
+            throw ExchangeException.Unavailable()
+        }
+        return PublicKeys(generate(SigningKey.CLASSIC), generate(SigningKey.QUANTUM))
+    }
+
+    fun register(challenge: ByteArray): List<ByteArray> {
+        require(challenge.size == 32)
+        val point = generate(SigningKey.CONFIRMATION, challenge)
+        val chain = store.getCertificateChain(SigningKey.CONFIRMATION.alias)
+        require(chain.size in 2..8)
+        return listOf(point) +
+            chain.map { cert -> cert.encoded.also { require(it.size in 1..8192) } }
+    }
+
+    private fun generate(kind: SigningKey, challenge: ByteArray? = null): ByteArray {
+        check(!store.containsAlias(kind.alias))
+        val spec =
+            KeyGenParameterSpec.Builder(kind.alias, KeyProperties.PURPOSE_SIGN)
+                .setUnlockedDeviceRequired(true)
+        val algorithm =
+            if (kind == SigningKey.QUANTUM) {
+                spec.setDigests(KeyProperties.DIGEST_NONE)
+                KeyProperties.KEY_ALGORITHM_ML_DSA_87
+            } else {
+                spec.setAlgorithmParameterSpec(ECGenParameterSpec("secp256r1"))
+                spec.setDigests(KeyProperties.DIGEST_SHA256)
+                KeyProperties.KEY_ALGORITHM_EC
+            }
+        if (kind == SigningKey.CONFIRMATION) {
+            spec
+                .setUserConfirmationRequired(true)
+                .setAttestationChallenge(requireNotNull(challenge))
+        } else {
+            spec
+                .setUserAuthenticationRequired(true)
+                .setUserAuthenticationParameters(0, AUTH)
+                .setInvalidatedByBiometricEnrollment(false)
+        }
+        val generator = KeyPairGenerator.getInstance(algorithm, KEYSTORE)
+        generator.initialize(spec.build())
+        val pair = generator.generateKeyPair()
+        checkKey(kind, pair.private)
+        return rawPublicKey(kind, pair.public.encoded)
+    }
+
+    fun operation(kind: SigningKey): Signature {
+        val key = store.getKey(kind.alias, null) as PrivateKey
+        checkKey(kind, key)
+        val name =
+            if (kind == SigningKey.QUANTUM) KeyProperties.KEY_ALGORITHM_ML_DSA_87
+            else "SHA256withECDSA"
+        return Signature.getInstance(name).apply { initSign(key) }
+    }
+
+    private fun checkKey(kind: SigningKey, key: PrivateKey) {
+        val info =
+            KeyFactory.getInstance(key.algorithm, KEYSTORE).getKeySpec(key, KeyInfo::class.java)
+        val digest =
+            if (kind == SigningKey.QUANTUM) KeyProperties.DIGEST_NONE
+            else KeyProperties.DIGEST_SHA256
+        val hardware =
+            info.securityLevel == KeyProperties.SECURITY_LEVEL_TRUSTED_ENVIRONMENT ||
+                info.securityLevel == KeyProperties.SECURITY_LEVEL_STRONGBOX
+        val authorized =
+            if (kind == SigningKey.CONFIRMATION) {
+                info.isUserConfirmationRequired && !info.isUserAuthenticationRequired
+            } else {
+                info.isUserAuthenticationRequired &&
+                    info.isUserAuthenticationRequirementEnforcedBySecureHardware &&
+                    info.userAuthenticationValidityDurationSeconds in -1..0 &&
+                    info.userAuthenticationType == AUTH &&
+                    !info.isInvalidatedByBiometricEnrollment
+            }
+        if (
+            !hardware ||
+                !authorized ||
+                !info.isUnlockedDeviceRequired ||
+                info.keystoreAlias != kind.alias ||
+                info.digests.singleOrNull() != digest ||
+                info.origin != KeyProperties.ORIGIN_GENERATED ||
+                info.purposes != KeyProperties.PURPOSE_SIGN
+        ) {
+            throw ExchangeException.Unavailable()
+        }
+    }
+
+    private companion object {
+        const val KEYSTORE = "AndroidKeyStore"
+        const val AUTH = KeyProperties.AUTH_BIOMETRIC_STRONG or KeyProperties.AUTH_DEVICE_CREDENTIAL
+    }
+}
+
+internal fun rawPublicKey(kind: SigningKey, encoded: ByteArray): ByteArray {
+    val quantum = kind == SigningKey.QUANTUM
+    val prefix =
+        if (quantum) "30820a32300b060960864801650304031303820a2100"
+        else "3059301306072a8648ce3d020106082a8648ce3d030107034200"
+    val bytes = prefix.hexToByteArray()
+    val length = if (quantum) 2592 else 65
+    require(encoded.size == length + bytes.size && bytes.indices.all { encoded[it] == bytes[it] })
+    require(quantum || encoded[bytes.size] == 4.toByte())
+    return encoded.copyOfRange(bytes.size, encoded.size)
+}

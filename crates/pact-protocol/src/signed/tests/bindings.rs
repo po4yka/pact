@@ -14,6 +14,14 @@ use crate::{Decision, SignedRequest, VerifiedRequest};
 
 const DOMAIN: &[u8] = b"Pact/ProtectedConfirmation/1";
 
+fn now() -> crate::binding::LocalTime {
+    crate::binding::LocalTime {
+        utc: object().request.issued_at,
+        elapsed: pact_types::MonotonicTime::from_origin(core::time::Duration::from_secs(77)),
+        boot: Some([4; 32]),
+    }
+}
+
 fn policy() -> ApprovalPolicy {
     ApprovalPolicy {
         version: pact_types::PolicyVersion::new(3),
@@ -67,12 +75,16 @@ pub(super) fn check_signed_request(verified: VerifiedRequest) {
     assert!(
         verified
             .clone()
-            .bind(route.capsule, &substituted, &permitted, policy())
+            .bind(route.capsule, &substituted, &permitted, policy(), now())
             .is_err()
     );
-    let (bound, response, reply) = exchange(verified);
-    assert_eq!(bound.check_release(&response, &reply, Some(&reply)), Ok(()));
+    let (mut bound, response, reply) = exchange(verified);
+    assert_eq!(
+        bound.check_release(now(), &response, &reply, Some(&reply)),
+        Ok(())
+    );
     assert_eq!(bound.get(), &object());
+    response::check_round_trip(&mut bound, &reply);
     assert_eq!(
         bound.hash().as_bytes().as_slice(),
         hex(concat!(
@@ -90,7 +102,7 @@ fn signed_fields(object: SignedRequest) -> VerifiedRequest {
 fn exchange(verified: VerifiedRequest) -> (AddressedRequest, ResponseBinding<'static>, Route) {
     let (route, permitted, reply) = routes();
     let bound = verified
-        .bind(route.capsule, &route, &permitted, policy())
+        .bind(route.capsule, &route, &permitted, policy(), now())
         .unwrap();
     let request = &bound.get().request;
     let response = ResponseBinding {
@@ -149,7 +161,7 @@ fn rejects_a_substituted_route_before_exposing_the_trust_head() {
         assert_eq!(
             signed
                 .clone()
-                .bind(route.capsule, &changed, &permitted, policy())
+                .bind(route.capsule, &changed, &permitted, policy(), now())
                 .unwrap_err(),
             ErrorCategory::InvalidEvidence
         );
@@ -173,7 +185,7 @@ fn rejects_a_substituted_policy_or_responder_pin() {
         assert!(
             signed
                 .clone()
-                .bind(route.capsule, &route, &permitted, changed)
+                .bind(route.capsule, &route, &permitted, changed, now())
                 .is_err()
         );
     }
@@ -190,7 +202,7 @@ fn rejects_a_substituted_policy_or_responder_pin() {
         assert!(
             signed
                 .clone()
-                .bind(route.capsule, &route, &changed, policy())
+                .bind(route.capsule, &route, &changed, policy(), now())
                 .is_err()
         );
     }
@@ -198,9 +210,9 @@ fn rejects_a_substituted_policy_or_responder_pin() {
 
 #[test]
 fn suppresses_a_stored_response_after_rotation_or_withdrawal() {
-    let (request, response, sealed) = exchange(signed_fields(object()));
+    let (mut request, response, sealed) = exchange(signed_fields(object()));
     assert_eq!(
-        request.check_release(&response, &sealed, Some(&sealed)),
+        request.check_release(now(), &response, &sealed, Some(&sealed)),
         Ok(())
     );
     for current in [
@@ -219,7 +231,7 @@ fn suppresses_a_stored_response_after_rotation_or_withdrawal() {
         }),
     ] {
         assert_eq!(
-            request.check_release(&response, &sealed, current.as_ref()),
+            request.check_release(now(), &response, &sealed, current.as_ref()),
             Err(ErrorCategory::StaleState)
         );
     }
@@ -227,9 +239,9 @@ fn suppresses_a_stored_response_after_rotation_or_withdrawal() {
 
 #[test]
 fn checks_each_profile_against_the_original_request() {
-    let (request, response, route) = exchange(signed_fields(object()));
+    let (mut request, response, route) = exchange(signed_fields(object()));
     assert_eq!(
-        request.check_response(&response, route.capsule, &route),
+        request.check_response(now(), &response, route.capsule, &route),
         Ok(())
     );
     for changed in [
@@ -251,19 +263,19 @@ fn checks_each_profile_against_the_original_request() {
         },
     ] {
         assert_eq!(
-            request.check_response(&changed, route.capsule, &route),
+            request.check_response(now(), &changed, route.capsule, &route),
             Err(ErrorCategory::InvalidEvidence)
         );
     }
     let mut old = route;
     old.capsule.profile = 1;
     assert_eq!(
-        request.check_response(&response, old.capsule, &old),
+        request.check_response(now(), &response, old.capsule, &old),
         Err(ErrorCategory::InvalidEvidence)
     );
     assert!(
         request
-            .check_response(&response, routes().0.capsule, &route)
+            .check_response(now(), &response, routes().0.capsule, &route)
             .is_err()
     );
 }
@@ -274,21 +286,21 @@ fn rejects_replayed_protected_confirmation_for_identical_terms() {
     let mut later = object();
     later.request.request_id = pact_types::RequestId::from_bytes([0xfa; 32]);
     later.request.challenge = Challenge::from_bytes([0xfb; 32]);
-    let (request, mut response, route) = exchange(signed_fields(later));
+    let (mut request, mut response, route) = exchange(signed_fields(later));
     assert_eq!(
-        request.check_response(&response, route.capsule, &route),
+        request.check_response(now(), &response, route.capsule, &route),
         Ok(())
     );
     response.confirmation = first.confirmation;
     assert_eq!(
-        request.check_response(&response, route.capsule, &route),
+        request.check_response(now(), &response, route.capsule, &route),
         Err(ErrorCategory::InvalidEvidence)
     );
 }
 
 #[test]
 fn requires_each_confirmation_field_and_the_proof_when_pinned() {
-    let (request, mut response, route) = exchange(signed_fields(object()));
+    let (mut request, mut response, route) = exchange(signed_fields(object()));
     let proof = response.confirmation.unwrap();
     for changed in [
         None,
@@ -315,7 +327,7 @@ fn requires_each_confirmation_field_and_the_proof_when_pinned() {
     ] {
         response.confirmation = changed;
         assert_eq!(
-            request.check_response(&response, route.capsule, &route),
+            request.check_response(now(), &response, route.capsule, &route),
             Err(ErrorCategory::InvalidEvidence)
         );
     }
@@ -329,18 +341,60 @@ fn optional_proof_may_be_absent_but_must_match_if_present() {
         confirmation_required: false,
         ..policy()
     };
-    let bound = signed_fields(object())
-        .bind(route.capsule, &route, &permitted, optional)
+    let mut bound = signed_fields(object())
+        .bind(route.capsule, &route, &permitted, optional, now())
         .unwrap();
     response.confirmation.as_mut().unwrap().decision = Decision::Decline;
     assert!(
         bound
-            .check_response(&response, reply.capsule, &reply)
+            .check_response(now(), &response, reply.capsule, &reply)
             .is_err()
     );
     response.confirmation = None;
     assert_eq!(
-        bound.check_response(&response, reply.capsule, &reply),
+        bound.check_response(now(), &response, reply.capsule, &reply),
         Ok(())
     );
 }
+
+#[test]
+fn expiry_blocks_acceptance_and_cached_handoff_and_never_reopens() {
+    use crate::binding::LocalTime;
+    use core::time::Duration;
+    use pact_types::MonotonicTime;
+
+    for stale in [
+        LocalTime {
+            utc: object().request.expires_at,
+            ..now()
+        },
+        LocalTime {
+            elapsed: MonotonicTime::from_origin(Duration::from_secs(377)),
+            ..now()
+        },
+        LocalTime {
+            elapsed: MonotonicTime::from_origin(Duration::from_secs(76)),
+            ..now()
+        },
+        LocalTime {
+            boot: None,
+            ..now()
+        },
+        LocalTime {
+            boot: Some([5; 32]),
+            ..now()
+        },
+    ] {
+        let (mut request, response, route) = exchange(signed_fields(object()));
+        assert_eq!(
+            request.check_release(stale, &response, &route, Some(&route)),
+            Err(ErrorCategory::StaleState)
+        );
+        assert_eq!(
+            request.check_response(now(), &response, route.capsule, &route),
+            Err(ErrorCategory::StaleState)
+        );
+    }
+}
+
+mod response;

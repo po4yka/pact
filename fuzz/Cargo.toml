@@ -37,3 +37,10 @@ path = "fuzz_targets/signed_request.rs"
 test = false
 doc = false
 bench = false
+
+[[bin]]
+name = "system_confirmation"
+path = "fuzz_targets/system_confirmation.rs"
+test = false
+doc = false
+bench = false

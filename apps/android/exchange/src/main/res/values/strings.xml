@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="app_name">Pact test exchange</string>
+    <string name="test_scope">Pair in person for one test contact check. This session ends when you leave the screen.</string>
+    <string name="transfer">Use a trusted USB host to copy test packets between the devices. The host can keep the packets.</string>
+    <string name="requirements">Both signing keys need hardware support and separate authorization. You will see two system prompts each time you sign.</string>
+    <string name="no_signing">This device cannot start the test. Hardware ML-DSA-87 needs KeyMint 5 or later.</string>
+    <string name="offer_confirmation">Register an Android Protected Confirmation key. The other tester will receive its attestation certificates.</string>
+    <string name="no_confirmation">Android Protected Confirmation is unavailable on this device.</string>
+    <string name="begin">Create a test pairing offer</string>
+    <string name="end_session">End the test session</string>
+    <string name="working">Waiting for the current operation.</string>
+    <string name="swap_offers">Exchange the two offers by USB.</string>
+    <string name="read_offer">Read the other offer</string>
+    <string name="compare_codes">Compare the whole code on both devices in person. End the session if any character differs.</string>
+    <string name="match">I checked both codes and they match</string>
+    <string name="swap_introductions">Exchange the two introductions by USB. You will compare a second code.</string>
+    <string name="read_introduction">Read the other introduction</string>
+    <string name="paired">Devices paired for this test. Choose which device will ask and which will answer.</string>
+    <string name="request">Ask for a test contact check</string>
+    <string name="read_request">Review the incoming test request</string>
+    <string name="request_ready">Transfer your request by USB and wait for the answer.</string>
+    <string name="deadline">Interactive test. Deadline in UTC is %1$s.</string>
+    <string name="read_reply">Check the incoming answer</string>
+    <string name="transferable">The person who asked can show your approval to others.\n\nWhen you approve, this device signs your answer. The person who asked keeps the signed answer. They can show it to other people, and those people can check that this device signed it. Pact cannot take back a signed answer. Pact does not decide whether a signed answer has a legal effect.</string>
+    <string name="approve">Confirm this test contact check</string>
+    <string name="decline">Decline this test contact check</string>
+    <string name="sign_reply">Sign my approval of this test contact check</string>
+    <string name="reply_ready">Transfer your signed test answer by USB before the deadline.</string>
+    <string name="authorize_classic">Sign this test with P-256</string>
+    <string name="authorize_quantum">Sign this test with ML-DSA-87</string>
+    <string name="closed">The session ended. Pair again to start a new test.</string>
+    <string name="storage_failure">Test storage failed. The session ended.</string>
+    <string name="internal_failure">An internal error ended the test session.</string>
+    <string name="unavailable">Required hardware or authorization is unavailable. Check the screen lock, P-256 and ML-DSA-87 support.</string>
+    <string name="stale">The request or session expired.</string>
+    <string name="rejected">Pact rejected this exchange. The session ended.</string>
+    <string name="no_input">The incoming packet is missing. Copy it by USB and try again.</string>
+</resources>

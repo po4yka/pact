@@ -48,3 +48,5 @@ include(":core:designsystem")
 include(":feature:about")
 
 include(":feature:vault")
+
+if (providers.gradleProperty("pact.exchange").orNull == "true") include(":exchange")

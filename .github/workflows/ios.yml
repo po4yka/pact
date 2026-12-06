@@ -82,6 +82,13 @@ jobs:
       - name: Tests (test.sh)
         run: apps/ios/test.sh
 
+      - name: Test the separate Stage B application
+        run: |
+          set -euo pipefail
+          apps/ios/Exchange/build.sh
+          xcodebuild -quiet -project apps/ios/Exchange/Exchange.xcodeproj -scheme Stage \
+            -destination "$PACT_IOS_DESTINATION" -parallel-testing-enabled NO test
+
       - name: Tests with Address Sanitizer (sanitize.sh address)
         if: ${{ !cancelled() && steps.xcframework.outcome == 'success' }}
         run: apps/ios/sanitize.sh address

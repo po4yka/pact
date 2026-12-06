@@ -19,6 +19,7 @@
 #![forbid(unsafe_code)]
 #![deny(missing_docs)]
 
+pub mod confirmation;
 mod money;
 mod payment;
 mod request;
@@ -33,6 +34,6 @@ pub use review::{
     AuthorizationPrompts, Decision, FreshnessProfile, KeyDataStatus, PaymentClaim,
     PermittedDecisions, PreparedApproval, Review, ReviewTerms,
 };
-pub use signed::binding;
 pub use signed::{PinnedSigningBundle, SignedRequest, TrustHead, VerifiedRequest};
+pub use signed::{binding, response};
 pub use text::CriticalText;

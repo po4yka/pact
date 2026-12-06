@@ -19,6 +19,8 @@ use pact_types::{
 use crate::request::{ApprovalRequest, SIGNATURE_PROFILE};
 
 pub mod binding;
+mod freshness;
+pub mod response;
 
 const LABEL: &str = "Pact/SignedObject/1";
 const PROTOCOL_VERSION: u64 = 1;
