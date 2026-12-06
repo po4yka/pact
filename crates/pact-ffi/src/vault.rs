@@ -23,6 +23,47 @@ pub trait VaultFilesProvider: Send + Sync {
     fn protect_files(&self) -> Result<(), PactError>;
 }
 
+/// A local boot marker and monotonic reading that includes sleep.
+#[derive(uniffi::Record)]
+pub struct VaultBootTime {
+    /// Platform evidence that changes at reboot. Never transmitted to a peer.
+    pub boot_id: String,
+    /// Milliseconds from the boot origin.
+    pub elapsed_millis: u64,
+}
+
+/// Supplies time evidence for previous recipient key use.
+#[uniffi::export(callback_interface)]
+pub trait VaultClockProvider: Send + Sync {
+    /// Returns no evidence when the boot identity cannot be established.
+    ///
+    /// # Errors
+    ///
+    /// A provider error aborts the operation.
+    fn read_boot_time(&self) -> Result<Option<VaultBootTime>, PactError>;
+}
+
+fn clock(
+    provider: &dyn VaultClockProvider,
+) -> Result<Option<pact_vault::BootTime>, pact_types::ErrorCategory> {
+    let Some(time) = provider
+        .read_boot_time()
+        .map_err(PactError::provider_category)?
+    else {
+        return Ok(None);
+    };
+    if time.boot_id.is_empty() || time.boot_id.len() > 64 {
+        return Ok(None);
+    }
+    let hash = pact_crypto::vault::digest(time.boot_id.as_bytes());
+    Ok(Some(pact_vault::BootTime {
+        boot: *hash
+            .first_chunk()
+            .ok_or(pact_types::ErrorCategory::InternalFailure)?,
+        millis: time.elapsed_millis,
+    }))
+}
+
 /// The authenticated projection of the open vault.
 #[derive(uniffi::Record)]
 pub struct VaultStatus {
@@ -30,12 +71,18 @@ pub struct VaultStatus {
     pub key_generation: u64,
     /// The local vault name.
     pub label: String,
+    /// Active X-Wing generation.
+    pub recipient_generation: u64,
+    /// Stored previous generation, subject to the receive deadline.
+    pub retiring_generation: Option<u64>,
 }
 impl From<pact_vault::VaultStatus> for VaultStatus {
     fn from(status: pact_vault::VaultStatus) -> Self {
         Self {
             key_generation: status.key_generation,
             label: status.label,
+            recipient_generation: status.recipient_generation,
+            retiring_generation: status.retiring_generation,
         }
     }
 }
@@ -56,9 +103,11 @@ impl VaultController {
         directory: String,
         storage: Box<dyn SecureStorageProvider>,
         files: Box<dyn VaultFilesProvider>,
+        clock: Box<dyn VaultClockProvider>,
     ) -> Result<Arc<Self>, PactError> {
         guard(AssertUnwindSafe(move || {
             Ok(Arc::new(Self(pact_vault::Vault::new(
+                Box::new(move || self::clock(clock.as_ref())),
                 PathBuf::from(directory),
                 CheckedStorage::new(Arc::new(ForeignSecureStorage::new(storage))),
                 Box::new(move || files.protect_files().map_err(PactError::provider_category)),
@@ -88,6 +137,14 @@ impl VaultController {
     /// Rejects a locked session, an incomplete write or an unverified successor.
     pub fn rotate_dek(&self) -> Result<VaultStatus, PactError> {
         self.call(pact_vault::Vault::rotate)
+    }
+    /// Rotates the recipient key of the unlocked vault.
+    ///
+    /// # Errors
+    ///
+    /// Rejects a denied prompt, invalid binding or failed transaction.
+    pub fn rotate_recipient_seed(&self) -> Result<VaultStatus, PactError> {
+        self.call(pact_vault::Vault::rotate_recipient)
     }
     /// Confirms possession of the protected seed without exporting it.
     ///

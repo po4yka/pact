@@ -30,7 +30,9 @@ mod info;
 mod review;
 mod storage;
 mod vault;
-pub use vault::{VaultController, VaultFilesProvider, VaultStatus};
+pub use vault::{
+    VaultBootTime, VaultClockProvider, VaultController, VaultFilesProvider, VaultStatus,
+};
 
 pub use error::PactError;
 pub use info::{CoreInfo, ProfileDescriptor, ProfilePurpose, ProfileStatus, core_info};

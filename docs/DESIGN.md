@@ -264,6 +264,10 @@ A full explanation before each send can cause habituation ([ARCHITECTURE.md §16
 
 Each typed error of [ARCHITECTURE.md §15.6](ARCHITECTURE.md#156-errors-and-panic-boundaries) has its own text. Network loss, expiry, a biometric failure, and missing permissions have different explanations ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)). An error text states what happened and what the user can do. It does not show internal codes or request data.
 
+### Local recipient key rotation
+
+Show the recipient generation separately from the vault encryption key generation. Ask for confirmation before rotation. Explain that the previous recipient key can only receive for up to 24 hours. A reboot, uncertain clock or another rotation can end this period early. Show a retained generation only as stored state. It is no guarantee of remaining time.
+
 ## 6. Writing
 
 1. **State facts, not reassurance.** Use the wording of [ARCHITECTURE.md §1.3](ARCHITECTURE.md#13-what-a-successful-verification-means). Text such as "This is definitely Boris", "safe", "unbreakable", "fraud is impossible", or "quantum-proof" is a defect ([AGENTS.md](../AGENTS.md#claims)).

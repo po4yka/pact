@@ -69,6 +69,12 @@ Opening a seed requires a live unlocked vault session and user presence at the n
 
 A planned rotation stages the successor in a free slot before durable activation. If both slots are occupied, durably close the earlier overlap and its routes before deleting or reusing its slot. A seed removal that fails leaves a closed generation and blocks slot reuse until cleanup succeeds. Cleanup MUST recheck the committed slot binding and serialize with reuse. Never delete a current or receive-only seed during DEK cleanup.
 
+## Implementation scope
+
+The [schema 2 vault](VAULT-AND-ARCHIVE.md#recipient-index) implements planned local cutover. It samples the boot clock just before activation. Time spent committing cannot extend the window. Closure removes the previous binding and all its inbound routes in an anchored transaction before seed deletion. An authenticated unlock retries cleanup. A lock or restart cannot restore a closed binding.
+
+The Rust route API takes already authenticated pairing results. It cannot authenticate a new contact or learn of a remote rotation by itself. A [host test](../tools/compatibility/approval-exchange/src/tests/rotation.rs) exercises stored response handoff and HPKE receive with real vaults and test pins. The release apps manage their own protected slots. They do not yet exchange permanent contacts, route updates, revocations or production approvals. The separate Stage B apps retain their single-session pairing.
+
 ## Acceptance cases
 
 - Start with an admitted D2 and no D2–Carol routes. Deliver the introduction on the D1–Carol route. Complete direct confirmation and exchange messages in both directions with D1 offline. Repeat for another contact without disclosing or reusing either reference.

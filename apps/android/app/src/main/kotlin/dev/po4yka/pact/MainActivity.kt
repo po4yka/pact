@@ -19,6 +19,7 @@ import dev.po4yka.pact.core.ffi.rustVaultSession
 import dev.po4yka.pact.core.platform.KeystoreSecureStorage
 import dev.po4yka.pact.core.platform.PromptHost
 import dev.po4yka.pact.core.platform.VaultDirectory
+import dev.po4yka.pact.core.platform.readVaultBootTime
 import dev.po4yka.pact.feature.vault.VaultScreen
 import dev.po4yka.pact.feature.vault.VaultViewModel
 import javax.inject.Inject
@@ -74,6 +75,7 @@ class MainActivity : ComponentActivity() {
                 { files.prepare().absolutePath },
                 storage,
                 files::protectFiles,
+                { readVaultBootTime(context) },
                 storage::retire,
             )
         }

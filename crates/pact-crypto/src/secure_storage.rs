@@ -18,7 +18,7 @@ use crate::secret::SecretBytes;
 ///
 /// The set is closed. A native adapter maps each item to a fixed name; no
 /// item name comes from text.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum SecretItem {
     /// The vault DEK (`docs/CRYPTOGRAPHY.md` §4.1, §9).
     VaultDekA,

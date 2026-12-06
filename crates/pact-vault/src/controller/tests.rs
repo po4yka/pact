@@ -23,6 +23,7 @@ use rusqlite::Connection;
 type TestResult = Result<(), Box<dyn Error>>;
 
 mod anchor;
+mod recipient;
 
 /// A spawned child briefly shares every open file of this process, the lock file of another
 /// test's lease included. Thus a test that spawns children runs while no other test has a
@@ -114,6 +115,9 @@ impl PlatformSecureStorage for TestSlots {
         f.write_all(secret.expose_secret())
             .and_then(|()| f.sync_all())
             .map_err(|_| ErrorCategory::StorageFailure)?;
+        if self.fault == "seed-staged" && item == SecretItem::RecipientSeedB {
+            stop_child(78);
+        }
         if item == SecretItem::VaultDekB && self.fault == "before-commit" {
             stop_child(71);
         }
@@ -135,6 +139,9 @@ impl PlatformSecureStorage for TestSlots {
         }
     }
     fn delete(&self, item: SecretItem) -> ProviderResult<()> {
+        if self.fault == "seed-closed" && item == SecretItem::RecipientSeedA {
+            stop_child(79);
+        }
         if self.fault == "after-commit" && item == SecretItem::VaultDekA {
             stop_child(72);
         }
@@ -151,6 +158,7 @@ impl PlatformSecureStorage for TestSlots {
 
 fn vault(dir: &Path, fault: &str) -> Result<Vault, ErrorCategory> {
     Vault::new(
+        Box::new(|| Ok(None)),
         dir.to_owned(),
         CheckedStorage::new(Arc::new(TestSlots {
             root: dir.to_owned(),
@@ -252,7 +260,7 @@ fn record_metadata_stays_in_the_encrypted_manifest() -> TestResult {
         .query_map([], |row| row.get::<_, Vec<u8>>(0))?
         .collect::<rusqlite::Result<Vec<_>>>()?;
     let lengths: Vec<_> = sealed.iter().map(Vec::len).collect();
-    assert_eq!(lengths, [17, 17, 17, 1 + label.len() + 16, 69 + 16]);
+    assert_eq!(lengths, [17, 17, 17, 1 + label.len() + 16, 4096]);
     let wal = fs::read(dir.0.join("vault.sqlite3-wal"))?;
     let updated = sealed.get(3).ok_or("missing encrypted label")?;
     assert!(wal.windows(updated.len()).any(|w| w == updated));
@@ -269,19 +277,6 @@ fn record_metadata_stays_in_the_encrypted_manifest() -> TestResult {
 }
 
 #[test]
-fn replaced_seed_does_not_match_its_vault_binding() -> TestResult {
-    let dir = Directory::new()?;
-    let reopened = vault(&dir.0, "")?;
-    reopened.create()?;
-    fs::write(dir.0.join("test-seed-a"), [23; 32])?;
-    assert!(matches!(
-        reopened.verify_seed(),
-        Err(ErrorCategory::InvalidEvidence)
-    ));
-    Ok(())
-}
-
-#[test]
 #[expect(
     clippy::disallowed_methods,
     reason = "Only the test child reads its fault and private test directory from its parent."
@@ -294,6 +289,9 @@ fn child_process() -> TestResult {
     let core = vault(Path::new(&dir), &fault)?;
     if fault == "setup" {
         core.create()?;
+    } else if fault.starts_with("seed-") {
+        core.unlock()?;
+        core.rotate_recipient()?;
     } else {
         core.unlock()?;
         core.rotate()?;
@@ -389,19 +387,6 @@ fn stop_child(code: i32) -> ! {
     std::process::exit(code)
 }
 
-#[test]
-fn setup_inventory_does_not_open_an_orphan_seed() -> TestResult {
-    let dir = Directory::new()?;
-    let seed_path = dir.0.join("test-seed-a");
-    fs::write(&seed_path, [7; 32])?;
-    assert!(matches!(
-        vault(&dir.0, "must-not-open")?.create(),
-        Err(ErrorCategory::StorageFailure)
-    ));
-    assert!(seed_path.try_exists()?);
-    Ok(())
-}
-
 /// Reports a slot as the Android adapter reports a Keystore key without its wrapped file:
 /// presence checks and stores fail until the slot is deleted.
 struct InterruptedSlots {
@@ -472,6 +457,7 @@ fn create_with_lost(
     });
     let storage: Arc<dyn PlatformSecureStorage> = slots.clone();
     let created = Vault::new(
+        Box::new(|| Ok(None)),
         dir.to_owned(),
         CheckedStorage::new(storage),
         Box::new(|| Ok(())),
@@ -604,6 +590,7 @@ fn a_lock_during_a_seed_prompt_rejects_its_result() -> TestResult {
         on_protect: None,
     };
     let core = Arc::new(Vault::new(
+        Box::new(|| Ok(None)),
         dir.0.clone(),
         CheckedStorage::new(Arc::new(slots)),
         Box::new(|| Ok(())),
@@ -641,6 +628,7 @@ fn setup_rejects_an_unknown_staged_schema_before_it_opens_a_key() -> TestResult 
         on_protect: None,
     };
     let core = Vault::new(
+        Box::new(|| Ok(None)),
         dir.0.clone(),
         CheckedStorage::new(Arc::new(slots)),
         Box::new(|| Ok(())),

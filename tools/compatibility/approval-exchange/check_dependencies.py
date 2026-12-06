@@ -8,8 +8,6 @@ from pathlib import Path
 
 STAGE = Path(__file__).resolve().parent
 LICENSES = (
-    ("curve25519-dalek@5.1.0", "BSD-3-Clause"),
-    ("x25519-dalek@3.0.0", "BSD-3-Clause"),
     ("ring@0.17.14", "ISC"),
     ("rustls-webpki@0.103.17", "ISC"),
     ("untrusted@0.9.0", "ISC"),

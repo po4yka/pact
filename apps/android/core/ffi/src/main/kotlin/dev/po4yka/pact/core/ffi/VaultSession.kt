@@ -2,6 +2,8 @@
 
 package dev.po4yka.pact.core.ffi
 
+import dev.po4yka.pact.core.ffi.generated.VaultBootTime as GeneratedVaultBootTime
+import dev.po4yka.pact.core.ffi.generated.VaultClockProvider
 import dev.po4yka.pact.core.ffi.generated.VaultController
 import dev.po4yka.pact.core.ffi.generated.VaultFilesProvider
 import dev.po4yka.pact.core.ffi.generated.VaultStatus as GeneratedVaultStatus
@@ -13,7 +15,15 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.suspendCancellableCoroutine
 
 /** The verified status for one unlocked vault. The label is private. */
-public class VaultStatus(public val keyGeneration: ULong, public val label: String)
+public class VaultStatus(
+    public val keyGeneration: ULong,
+    public val label: String,
+    public val recipientGeneration: ULong,
+    public val retiringGeneration: ULong?,
+)
+
+/** Device boot identity and milliseconds since that boot, including sleep. */
+public class VaultBootTime(public val bootId: String, public val elapsedMillis: ULong)
 
 /** A foreground-only connection. Lock discards this connection permanently. */
 public interface VaultSession {
@@ -24,6 +34,8 @@ public interface VaultSession {
     public suspend fun setVaultLabel(label: String): VaultStatus
 
     public suspend fun rotateDek(): VaultStatus
+
+    public suspend fun rotateRecipientSeed(): VaultStatus
 
     public suspend fun verifyRecipientSeed(): VaultStatus
 
@@ -42,14 +54,17 @@ public fun rustVaultSession(
     directory: () -> String,
     storage: SecureStorage,
     protectFiles: () -> Unit,
+    bootTime: () -> VaultBootTime?,
     cancelPrompt: () -> Unit,
-): VaultSession = RustVaultSession(dispatcher, directory, storage, protectFiles, cancelPrompt)
+): VaultSession =
+    RustVaultSession(dispatcher, directory, storage, protectFiles, bootTime, cancelPrompt)
 
 private class RustVaultSession(
     private val dispatcher: CoroutineDispatcher,
     private val directory: () -> String,
     private val storage: SecureStorage,
     private val protectFiles: () -> Unit,
+    private val bootTime: () -> VaultBootTime?,
     private val cancelPrompt: () -> Unit,
 ) : VaultSession {
     private val monitor = Any()
@@ -67,8 +82,14 @@ private class RustVaultSession(
             object : VaultFilesProvider {
                 override fun protectFiles(): Unit = bridged { this@RustVaultSession.protectFiles() }
             }
+        val clock =
+            object : VaultClockProvider {
+                override fun readBootTime(): GeneratedVaultBootTime? = bridged {
+                    bootTime()?.let { GeneratedVaultBootTime(it.bootId, it.elapsedMillis) }
+                }
+            }
         val path = directory()
-        val fresh = callCore { VaultController(path, SecureStorageBridge(storage), files) }
+        val fresh = callCore { VaultController(path, SecureStorageBridge(storage), files, clock) }
         return synchronized(monitor) {
             if (!retired && controller == null) {
                 controller = fresh
@@ -114,7 +135,14 @@ private class RustVaultSession(
     ) {
         try {
             val status = callCore { action(controller()) }
-            result.resume(VaultStatus(status.keyGeneration, status.label))
+            result.resume(
+                VaultStatus(
+                    status.keyGeneration,
+                    status.label,
+                    status.recipientGeneration,
+                    status.retiringGeneration,
+                ),
+            )
         } catch (failure: PactCoreException) {
             result.resumeWithException(failure)
         } catch (failure: CancellationException) {
@@ -146,6 +174,8 @@ private class RustVaultSession(
     override suspend fun unlockVault(): VaultStatus = execute { it.unlockVault() }
 
     override suspend fun rotateDek(): VaultStatus = execute { it.rotateDek() }
+
+    override suspend fun rotateRecipientSeed(): VaultStatus = execute { it.rotateRecipientSeed() }
 
     override suspend fun verifyRecipientSeed(): VaultStatus = execute { it.verifyRecipientSeed() }
 

@@ -2,7 +2,7 @@
 
 use super::{
     Bootstrap, Connection, ErrorCategory, INVALID, Operation, Result, STORAGE, SecretBytes,
-    SecretItem, Snapshot, VaultLease, digest, tx,
+    SecretItem, Snapshot, VaultLease, tx,
 };
 use crate::snapshot::create_schema;
 
@@ -18,9 +18,7 @@ impl Operation<'_> {
         self.check_anchor(&snapshot.boot)?;
         if previous_seed {
             let seed = self.required(SecretItem::RecipientSeedA)?;
-            if digest(seed.expose_secret()) != snapshot.seed_commitment()? {
-                return Err(INVALID);
-            }
+            snapshot.index()?.current.verify(&seed)?;
         } else {
             let seed = Self::fresh()?;
             snapshot.replace_seed_commitment(&seed)?;
@@ -54,9 +52,7 @@ impl Operation<'_> {
         let dek = self.required(SecretItem::VaultDekA)?;
         let snapshot = self.read(db, &dek)?;
         let seed = self.required(SecretItem::RecipientSeedA)?;
-        if digest(seed.expose_secret()) != snapshot.seed_commitment()? {
-            return Err(INVALID);
-        }
+        snapshot.index()?.current.verify(&seed)?;
         drop(seed);
         self.check_anchor(&snapshot.boot)?;
         Ok(dek)
@@ -72,6 +68,26 @@ impl Operation<'_> {
             return Err(STORAGE);
         }
         let staged = lease.exists(true)?;
+        if staged {
+            let db = lease.connect(true)?;
+            let empty: bool = db.query_row(
+                "SELECT NOT EXISTS (SELECT 1 FROM sqlite_schema) AND user_version=0 FROM pragma_user_version",
+                [], |row| row.get(0)).map_err(|_| STORAGE)?;
+            if empty {
+                for item in [
+                    SecretItem::VaultDekA,
+                    SecretItem::RecipientSeedA,
+                    SecretItem::VaultAnchorA,
+                    SecretItem::VaultAnchorB,
+                ] {
+                    if contains(item)? {
+                        return Err(STORAGE);
+                    }
+                }
+            } else {
+                crate::snapshot::check_schema(&db)?;
+            }
+        }
         let present = |item| match contains(item) {
             Err(ErrorCategory::StorageFailure) if staged => self.delete(item).map(|()| false),
             result => result,
@@ -97,14 +113,7 @@ impl Operation<'_> {
             db
         };
         let dek = self.confirm_setup(&db)?;
-        let (busy, pages, done): (i64, i64, i64) = db
-            .query_row("PRAGMA wal_checkpoint(TRUNCATE)", [], |r| {
-                Ok((r.get(0)?, r.get(1)?, r.get(2)?))
-            })
-            .map_err(|_| STORAGE)?;
-        if busy != 0 || pages != done {
-            return Err(STORAGE);
-        }
+        checkpoint(&db)?;
         drop(db);
         {
             let _session = self.guard()?;
@@ -114,4 +123,16 @@ impl Operation<'_> {
         self.files()?;
         self.read(&live, &dek)
     }
+}
+
+fn checkpoint(db: &Connection) -> Result<()> {
+    let (busy, pages, done): (i64, i64, i64) = db
+        .query_row("PRAGMA wal_checkpoint(TRUNCATE)", [], |r| {
+            Ok((r.get(0)?, r.get(1)?, r.get(2)?))
+        })
+        .map_err(|_| STORAGE)?;
+    if busy != 0 || pages != done {
+        return Err(STORAGE);
+    }
+    Ok(())
 }

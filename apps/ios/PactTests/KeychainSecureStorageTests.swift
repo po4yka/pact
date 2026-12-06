@@ -213,6 +213,7 @@ nonisolated struct KeychainSecureStorageTests {
             return try RustPactVault(
                 directory: location.path,
                 storage: storage,
+                readBootTime: DeviceBootClock.read,
                 protectFiles: files.protectFiles
             )
         }
@@ -220,11 +221,16 @@ nonisolated struct KeychainSecureStorageTests {
         #expect(try await initial.perform(.create).keyGeneration == 1)
         _ = try await initial.perform(.setLabel("Example vault"))
         #expect(try await initial.perform(.rotateDataKey).keyGeneration == 2)
+        let rotated = try await initial.perform(.rotateRecipientSeed)
+        #expect(rotated.recipientGeneration == 2)
+        #expect(rotated.keyGeneration == 2)
+        #expect(rotated.label == "Example vault")
+        #expect(try test.storage.contains(.recipientSeedB))
         try initial.lock()
 
         let reopened = try controller()
         let status = try await reopened.perform(.unlock)
-        #expect(status == VaultStatus(keyGeneration: 2, label: "Example vault"))
+        #expect(status == rotated)
         #expect(try await reopened.perform(.verifyRecipientSeed) == status)
         try reopened.lock()
     }

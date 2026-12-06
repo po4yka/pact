@@ -13,6 +13,7 @@ cargo-fuzz = true
 [workspace]
 
 [dependencies]
+pact-vault = { path = "../crates/pact-vault", features = ["test-index"] }
 libfuzzer-sys = "=0.4.13"
 pact-codec = { path = "../crates/pact-codec" }
 pact-protocol = { path = "../crates/pact-protocol" }

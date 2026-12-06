@@ -30,6 +30,7 @@ zeroize = "=1.9.2"
 p256 = { version = "=0.14.0", default-features = false, features = ["ecdsa"] }
 
 [dev-dependencies]
+pact-vault = { path = "../../../crates/pact-vault" }
 ml-dsa = { version = "=0.1.2", default-features = false }
 
 [lints.rust]

@@ -3,6 +3,10 @@
 package dev.po4yka.pact.feature.vault
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
@@ -13,6 +17,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import dev.po4yka.pact.core.designsystem.PactTheme
@@ -48,7 +53,7 @@ class VaultSettingsTest {
 
     @Test
     fun editingTheVaultNameOnlySavesAfterTheUserConfirms() {
-        val status = VaultStatus(4uL, "Personal")
+        val status = VaultStatus(4uL, "Personal", 1uL, null)
         val saved = mutableListOf<String>()
         compose.setContent {
             PactTheme {
@@ -59,6 +64,7 @@ class VaultSettingsTest {
                         save = { saved += it },
                         rotate = {},
                         verify = {},
+                        rotateRecipient = {},
                     )
                 }
             }
@@ -77,20 +83,66 @@ class VaultSettingsTest {
      */
     @Test
     fun theNodesWithTheDataOfTheVaultAreSensitiveData() {
-        val status = VaultStatus(4uL, "Savings")
+        val status = VaultStatus(4uL, "Savings", 3uL, 2uL)
         compose.setContent {
             PactTheme {
-                Column { VaultSettings(status, busy = false, save = {}, rotate = {}, verify = {}) }
+                Column {
+                    VaultSettings(
+                        status,
+                        busy = false,
+                        save = {},
+                        rotate = {},
+                        verify = {},
+                        rotateRecipient = {},
+                    )
+                }
             }
         }
 
         val sensitive = SemanticsMatcher.expectValue(SemanticsProperties.IsSensitiveData, true)
         val selectable = SemanticsMatcher.keyIsDefined(SemanticsProperties.Selected)
-        for (text in listOf("Encryption key generation 4", "Savings")) {
+        for (text in
+            listOf(
+                "Encryption key generation 4",
+                "Savings",
+                "Recipient key generation 3",
+                "At the last check, Pact retained recipient key generation 2.",
+            )) {
             compose.onNode(hasText(text) and sensitive, useUnmergedTree = true).assertExists()
         }
         compose.onAllNodes(selectable and sensitive, useUnmergedTree = true).assertCountEquals(3)
         compose.onAllNodes(selectable and !sensitive, useUnmergedTree = true).assertCountEquals(0)
         compose.onNode(hasText("Save name") and !sensitive, useUnmergedTree = true).assertExists()
+    }
+
+    @Test
+    fun recipientRotationNeedsConfirmationForThisVaultStatus() {
+        val status = mutableStateOf(VaultStatus(4uL, "Personal", 1uL, null))
+        var rotations = 0
+        compose.setContent {
+            PactTheme {
+                VaultSettings(
+                    status.value,
+                    busy = false,
+                    save = {},
+                    rotate = {},
+                    verify = {},
+                    rotateRecipient = { rotations++ },
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                )
+            }
+        }
+        val rotate = compose.onNodeWithText("Rotate recipient key")
+        val confirm = compose.onNodeWithText("Confirm recipient key rotation")
+        rotate.performScrollTo().performClick()
+        compose.onNodeWithText("up to 24 hours", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Cancel").performClick()
+        rotate.performScrollTo().performClick()
+        compose.runOnIdle { status.value = VaultStatus(4uL, "Personal", 2uL, 1uL) }
+        confirm.assertDoesNotExist()
+        assertEquals(0, rotations)
+        rotate.performScrollTo().performClick()
+        confirm.performScrollTo().performClick()
+        assertEquals(1, rotations)
     }
 }

@@ -137,5 +137,18 @@ pub fn open(
         .map_err(|_| ErrorCategory::InvalidEvidence)
 }
 
+/// Derives a recipient public key from the 32-byte X-Wing private seed.
+/// This is the private seed after HPKE `DeriveKeyPair`.
+///
+/// # Errors
+///
+/// Rejects a value whose length differs from the X-Wing seed length.
+pub fn recipient_public(seed: &SecretBytes) -> ProviderResult<Vec<u8>> {
+    use x_wing::{DecapsulationKey, Decapsulator, KeyExport, KeyInit};
+    let key = DecapsulationKey::new_from_slice(seed.expose_secret())
+        .map_err(|_| ErrorCategory::MalformedInput)?;
+    Ok(key.encapsulation_key().to_bytes().to_vec())
+}
+
 #[cfg(test)]
 mod tests;

@@ -207,6 +207,11 @@ fn draft_05_seed_and_key_match_the_pinned_go_and_apple_check() {
         0x83, 0xe0,
     ];
     let (sk, pk) = XWing::derive_keypair(&ikm);
+    let seed = pact_crypto::secret::SecretBytes::from_vec(sk.to_bytes().to_vec()).unwrap();
+    assert_eq!(
+        pact_crypto::vault::recipient_public(&seed).unwrap(),
+        pk.to_bytes().to_vec()
+    );
     let hex = |v: &[u8]| pairing::fingerprint(v).replace(' ', "");
     assert_eq!(
         hex(&sk.to_bytes()),
@@ -255,3 +260,4 @@ fn rejects_replaced_committed_bytes() {
     assert_eq!(b.session.reply(true), Err(ExchangeError::Storage));
     assert_eq!(b.prompts.load(Ordering::Acquire), 2);
 }
+mod rotation;

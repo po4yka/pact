@@ -51,6 +51,9 @@ public final class VaultModel {
                         error = .cancelled
                         return
                     }
+                    if status?.recipientGeneration != result.recipientGeneration {
+                        verifiedSeed = false
+                    }
                     status = result
                     if case .verifyRecipientSeed = action { verifiedSeed = true }
                     isBusy = false

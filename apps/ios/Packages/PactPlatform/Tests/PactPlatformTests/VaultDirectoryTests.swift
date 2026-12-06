@@ -116,6 +116,7 @@ private final class TestSlots: SecureStorage {
         let vault = try RustPactVault(
             directory: directory.path,
             storage: slots,
+            readBootTime: DeviceBootClock.read,
             protectFiles: { () throws(PactCoreError) in
                 called.withLock { $0 = true }
                 throw .storageFailure
@@ -138,6 +139,42 @@ private final class TestSlots: SecureStorage {
         try await exerciseRustVault(in: directory, protect: {})
     }
 
+    @Test func recipientRotationSurvivesReopenUntilBootEvidenceIsLost() async throws {
+        let directory = temporaryDirectory()
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let slots = TestSlots()
+        let id = UUID().uuidString
+        func controller(at elapsed: UInt64?) throws -> RustPactVault {
+            try RustPactVault(
+                directory: directory.path,
+                storage: slots,
+                readBootTime: { elapsed.map { VaultBootTime(bootID: id, elapsedMillis: $0) } },
+                protectFiles: {}
+            )
+        }
+        let initial = try controller(at: 100)
+        _ = try await initial.perform(.create)
+        let rotated = try await initial.perform(.rotateRecipientSeed)
+        #expect(rotated.keyGeneration == 1)
+        #expect(rotated.recipientGeneration == 2)
+        #expect(rotated.retiringGeneration == 1)
+        try initial.lock()
+        let reopened = try controller(at: 120)
+        #expect(try await reopened.perform(.unlock) == rotated)
+        let again = try await reopened.perform(.rotateRecipientSeed)
+        #expect(again.recipientGeneration == 3)
+        #expect(again.retiringGeneration == 2)
+        try reopened.lock()
+        let uncertain = try controller(at: nil)
+        let closed = try await uncertain.perform(.unlock)
+        #expect(closed.recipientGeneration == 3)
+        #expect(closed.retiringGeneration == nil)
+        #expect(!slots.contains(.recipientSeedB))
+        #expect(try await uncertain.perform(.verifyRecipientSeed) == closed)
+        try uncertain.lock()
+    }
+
     private func exerciseRustVault(
         in directory: URL,
         protect: @escaping @Sendable () throws(PactCoreError) -> Void
@@ -157,6 +194,7 @@ private final class TestSlots: SecureStorage {
             try RustPactVault(
                 directory: directory.path,
                 storage: slots,
+                readBootTime: DeviceBootClock.read,
                 protectFiles: check
             )
         }
@@ -168,7 +206,15 @@ private final class TestSlots: SecureStorage {
         try vault.lock()
         let reopened = try controller()
         let status = try await reopened.perform(.unlock)
-        #expect(status == VaultStatus(keyGeneration: 2, label: "Example label"))
+        #expect(
+            status
+                == VaultStatus(
+                    keyGeneration: 2,
+                    label: "Example label",
+                    recipientGeneration: 1,
+                    retiringGeneration: nil
+                )
+        )
         #expect(try await reopened.perform(.verifyRecipientSeed) == status)
         try reopened.lock()
         let names = seen.withLock { $0 }

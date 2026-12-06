@@ -64,7 +64,14 @@ fun VaultScreen(model: VaultViewModel, onAbout: () -> Unit, modifier: Modifier =
                 if (status == null) {
                     LockedVaultActions(state.busy, model::unlock, model::create)
                 } else {
-                    VaultSettings(status, state.busy, model::save, model::rotate, model::verifySeed)
+                    VaultSettings(
+                        status,
+                        state.busy,
+                        model::save,
+                        model::rotate,
+                        model::verifySeed,
+                        { model.rotateRecipient(status) },
+                    )
                 }
                 VaultMessages(state, onLock = model::lock)
                 TextButton(
@@ -113,10 +120,16 @@ internal fun VaultSettings(
     save: (String) -> Unit,
     rotate: () -> Unit,
     verify: () -> Unit,
+    rotateRecipient: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         var draft by remember(status) { mutableStateOf(status.label) }
+        var confirming by remember(status) { mutableStateOf(false) }
+        if (confirming) {
+            ConfirmRecipientRotation(status, busy, rotateRecipient) { confirming = false }
+            return@Column
+        }
         Text(
             stringResource(R.string.vault_generation, status.keyGeneration.toString()),
             Modifier.sensitiveData(),
@@ -158,8 +171,50 @@ internal fun VaultSettings(
         TextButton(onClick = rotate, enabled = !busy) {
             Text(stringResource(R.string.vault_rotate))
         }
+        RecipientGenerations(status)
         TextButton(onClick = verify, enabled = !busy) {
             Text(stringResource(R.string.vault_verify_seed))
+        }
+        TextButton(onClick = { confirming = true }, enabled = !busy) {
+            Text(stringResource(R.string.vault_rotate_recipient))
+        }
+    }
+}
+
+@Composable
+private fun ConfirmRecipientRotation(
+    status: VaultStatus,
+    busy: Boolean,
+    onConfirm: () -> Unit,
+    onCancel: () -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        RecipientGenerations(status)
+        Text(stringResource(R.string.vault_recipient_warning))
+        Button(onClick = onConfirm, enabled = !busy) {
+            Text(stringResource(R.string.vault_confirm_recipient))
+        }
+        TextButton(onClick = onCancel, enabled = !busy) {
+            Text(stringResource(android.R.string.cancel))
+        }
+    }
+}
+
+@Composable
+private fun RecipientGenerations(status: VaultStatus) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(
+            stringResource(
+                R.string.vault_recipient_generation,
+                status.recipientGeneration.toString(),
+            ),
+            Modifier.sensitiveData(),
+        )
+        status.retiringGeneration?.let {
+            Text(
+                stringResource(R.string.vault_retiring_generation, it.toString()),
+                Modifier.sensitiveData(),
+            )
         }
     }
 }

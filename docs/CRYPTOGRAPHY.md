@@ -545,7 +545,7 @@ header = {0: 1, 1: vault_id, 2: record_id, 3: record_type,
 
 Derive the record key from the generation salt and the vault DEK through HKDF-SHA-512 with the label `Pact/VaultRecord/1`, the vault ID, the record type and the record ID. Generate a fresh 24-byte record nonce for each encryption. For the record nonce and the manifest nonce, the vault seal operation MUST get the nonce from the system CSPRNG and MUST return it with the ciphertext. The public API of the vault seal operation MUST NOT accept a nonce from the caller. Use the entire canonical `C(header)` as AAD. The sealed value MUST NOT include a clear header or nonce prefix.
 
-One [bootstrap row](VAULT-AND-ARCHIVE.md#local-schema-version-1) supplies the vault ID, salt, key generation, manifest version and manifest nonce needed to open the encrypted manifest. Authenticate the manifest before using its entries. Verify exact row membership, digests and record authentication before releasing any value. A complete older snapshot can still authenticate. The [rollback rules](VAULT-AND-ARCHIVE.md#vault-records) apply.
+One [bootstrap row](VAULT-AND-ARCHIVE.md#local-schema-version-2) supplies the vault ID, salt, key generation, manifest version and manifest nonce needed to open the encrypted manifest. Authenticate the manifest before using its entries. Verify exact row membership, digests and record authentication before releasing any value. A complete older snapshot can still authenticate. The [rollback rules](VAULT-AND-ARCHIVE.md#vault-records) apply.
 
 ### 9.2. Why XChaCha20-Poly1305
 
@@ -728,6 +728,8 @@ The first version does not contain this mode. Version 2 can add it after its sep
 ## 14. Cryptographic libraries and trusted code base
 
 ### 14.1. Selection criteria
+
+For local vault keys, use RustCrypto x-wing 0.1.1 with zeroization enabled. The library clears owned private keys. It does not explicitly clear all temporary buffers used for key expansion. The stored 32 bytes are the private X-Wing seed. Import them directly. Do not apply HPKE `DeriveKeyPair` to an existing seed. Compare the derived public key with its authenticated commitment at each use. Stage B checks this import against its draft-05 vector and opens a sealed response with the previous seed. The approval covers local key management only. It grants no production transport or signing authority.
 
 The [Stage B test](../tools/compatibility/approval-exchange/README.md) uses hpke 0.15.1 for X-Wing and tests the draft-05 key derivation against the Go and Apple check. It uses rustls-webpki 0.103.17, ring 0.17.14, rustls-pki-types 1.16.0 and der 0.8.3 for Android key attestation. These versions are candidates for this isolated test only. Their use does not complete the evaluation for production.
 

@@ -7,6 +7,7 @@ public import SwiftUI
 public struct VaultScreen: View {
     private let model: VaultModel
     @Environment(\.scenePhase) private var phase
+    @State private var confirmingRotation = false
 
     /// Shows the vault session from the composition root.
     public init(model: VaultModel) {
@@ -18,7 +19,7 @@ public struct VaultScreen: View {
         Form {
             if let status = model.status {
                 Section("Local vault") {
-                    LabeledContent("Key generation") { Text(status.keyGeneration.formatted()) }
+                    LabeledContent("Data key generation") { Text(status.keyGeneration.formatted()) }
                     if !status.label.isEmpty {
                         LabeledContent("Saved label") { Text(verbatim: status.label) }
                     }
@@ -27,14 +28,11 @@ public struct VaultScreen: View {
                         Button("Work") { perform(.setLabel("Work")) }
                         Button("Family") { perform(.setLabel("Family")) }
                     }
-                }
-                .disabled(model.isBusy)
-                Section {
                     Button("Rotate data encryption key") { perform(.rotateDataKey) }
-                    Button("Verify recipient seed") { perform(.verifyRecipientSeed) }
-                    if model.verifiedSeed { Text("Recipient seed verified") }
                 }
                 .disabled(model.isBusy)
+                recipientControls(status)
+                    .disabled(model.isBusy)
             } else if !model.isBusy {
                 Section {
                     Button("Unlock vault") { perform(.unlock) }
@@ -53,6 +51,40 @@ public struct VaultScreen: View {
             }
         }
         .navigationTitle("Vault")
+        .onChange(of: model.status) { confirmingRotation = false }
+        .onChange(of: phase) { confirmingRotation = false }
+    }
+
+    private func recipientControls(_ status: VaultStatus) -> some View {
+        Section("X-Wing recipient key") {
+            LabeledContent("Recipient key generation") {
+                Text(status.recipientGeneration.formatted())
+            }
+            if let previous = status.retiringGeneration {
+                Text(
+                    "At the last check, Pact retained recipient key generation \(previous.formatted())."
+                )
+            }
+            Button("Verify recipient seed") { perform(.verifyRecipientSeed) }
+            if model.verifiedSeed { Text("Recipient seed verified") }
+            Button("Rotate recipient key") { confirmingRotation = true }
+                .alert("Rotate recipient key?", isPresented: $confirmingRotation) {
+                    Button("Cancel", role: .cancel) {}
+                    Button("Confirm recipient key rotation", role: .destructive) {
+                        guard model.status == status else { return }
+                        perform(.rotateRecipientSeed)
+                    }
+                } message: {
+                    Text(
+                        """
+                        This replaces the local X-Wing key. Pact can use the previous key \
+                        only to receive, for up to 24 hours. A device restart, an uncertain \
+                        clock or another rotation ends this period immediately. After that \
+                        Pact cannot open messages for the previous key.
+                        """
+                    )
+                }
+        }
     }
 
     private func perform(_ action: VaultAction) {

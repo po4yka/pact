@@ -347,6 +347,7 @@ Pact uses no DI library. The composition root in the application target creates 
 
 - [STATIC-ANALYSIS.md §5](STATIC-ANALYSIS.md#5-ios) selects the checks: the Swift compiler settings, `swift format` from the toolchain (swift-format 6.4.4, the version in Xcode 27.2), and SwiftLint 0.65.1.
 - Each Swift package dependency has an `exact:` version. `Package.resolved` is committed.
+- The iOS vault measures the receive interval with the system boot clock (reason 35F9.1). The boot marker and readings stay on the device.
 - The application has a privacy manifest `PrivacyInfo.xcprivacy`. It declares the required-reason APIs of the application and of the Rust library.
 
 ## 5. Excluded technologies

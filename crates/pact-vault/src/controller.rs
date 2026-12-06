@@ -29,12 +29,17 @@ pub struct VaultStatus {
     pub key_generation: u64,
     /// The local name of the vault.
     pub label: String,
+    /// Active X-Wing key generation.
+    pub recipient_generation: u64,
+    /// Previous generation retained for inbound traffic only.
+    pub retiring_generation: Option<u64>,
 }
 
 #[derive(Default)]
 struct Session {
     epoch: u64,
     active: Option<[u8; 32]>,
+    recipient_generation: u64,
     operation: Option<OperationToken>,
 }
 
@@ -42,38 +47,15 @@ struct Session {
 pub struct Vault {
     directory: PathBuf,
     storage: CheckedStorage,
+    clock: Box<dyn Fn() -> Result<Option<crate::BootTime>> + Send + Sync>,
     protect_files: Box<dyn Fn() -> Result<()> + Send + Sync>,
     closed: AtomicBool,
     session: Mutex<Session>,
 }
 
-#[derive(Clone, Copy)]
-enum Action<'a> {
-    Create,
-    Unlock,
-    Rotate,
-    VerifySeed,
-    Label(&'a str),
-}
-
-impl Action<'_> {
-    fn payload_hash(self) -> Result<PayloadHash> {
-        let mut encoded = pact_codec::Writer::default();
-        let (name, argument) = match self {
-            Self::Create => ("create", ""),
-            Self::Unlock => ("unlock", ""),
-            Self::Rotate => ("rotate", ""),
-            Self::VerifySeed => ("verify-seed", ""),
-            Self::Label(label) => ("set-label", label),
-        };
-        encoded.array(2)?;
-        encoded.text(name)?;
-        encoded.text(argument)?;
-        Ok(PayloadHash::from_bytes(digest(&zeroize::Zeroizing::new(
-            encoded.finish(),
-        ))))
-    }
-}
+mod action;
+mod recipient;
+use action::Action;
 
 impl Vault {
     /// Creates a locked controller. The platform supplies a private, non-backup directory.
@@ -82,6 +64,7 @@ impl Vault {
     ///
     /// Rejects a directory that is not absolute or that has a `..` component. The check is lexical and does not read the file system.
     pub fn new(
+        clock: Box<dyn Fn() -> Result<Option<crate::BootTime>> + Send + Sync>,
         directory: PathBuf,
         storage: CheckedStorage,
         protect_files: Box<dyn Fn() -> Result<()> + Send + Sync>,
@@ -93,6 +76,7 @@ impl Vault {
             return Err(ErrorCategory::MalformedInput);
         }
         Ok(Self {
+            clock,
             directory,
             storage,
             protect_files,
@@ -167,6 +151,29 @@ impl Vault {
     }
 
     fn run(&self, action: Action<'_>) -> Result<VaultStatus> {
+        self.perform(
+            action.payload_hash()?,
+            matches!(action, Action::Create | Action::Unlock),
+            matches!(action, Action::Rotate | Action::Label(_)),
+            |op, lease| {
+                let snapshot = if matches!(action, Action::Create) {
+                    op.setup(lease)?
+                } else {
+                    op.use_vault(lease, action)?
+                };
+                Ok((snapshot, ()))
+            },
+        )
+        .map(|(status, ())| status)
+    }
+
+    fn perform<T>(
+        &self,
+        hash: PayloadHash,
+        opens: bool,
+        commits: bool,
+        operation: impl FnOnce(&Operation<'_>, &VaultLease) -> Result<(Snapshot, T)>,
+    ) -> Result<(VaultStatus, T)> {
         if self.closed.load(Ordering::Acquire) {
             return Err(ErrorCategory::Locked);
         }
@@ -178,7 +185,7 @@ impl Vault {
             session_generation: SessionGeneration::new(epoch),
             device_epoch: DeviceEpoch::new(0),
             policy_version: PolicyVersion::new(1),
-            immutable_payload_hash: action.payload_hash()?,
+            immutable_payload_hash: hash,
             cancellation_generation: CancellationGeneration::new(epoch),
         };
         {
@@ -186,31 +193,38 @@ impl Vault {
             if self.closed.load(Ordering::Acquire) || s.epoch != epoch {
                 return Err(ErrorCategory::Cancelled);
             }
-            if !matches!(action, Action::Create | Action::Unlock) && s.active.is_none() {
+            if !opens && s.active.is_none() {
                 return Err(ErrorCategory::Locked);
             }
             s.operation = Some(token);
         }
-        let op = Operation { vault: self, token };
-        let commits = matches!(action, Action::Rotate | Action::Label(_));
-        let result = if matches!(action, Action::Create) {
-            op.setup(&lease)
-        } else {
-            op.use_vault(&lease, action)
+        let op = Operation {
+            vault: self,
+            token,
+            index_committed: std::cell::Cell::new(false),
         };
+        let result = operation(&op, &lease);
         let mut s = self.state()?;
         if self.closed.load(Ordering::Acquire) || s.operation != Some(token) {
-            return Err(interrupted(commits, &result));
+            return Err(if op.index_committed.get() {
+                ErrorCategory::OutcomeUnknown
+            } else {
+                interrupted(commits, &result)
+            });
         }
         s.operation = None;
         match result {
-            Ok(snapshot) => {
+            Ok((snapshot, output)) => {
+                let index = snapshot.index()?;
                 let status = VaultStatus {
+                    recipient_generation: index.current.generation,
+                    retiring_generation: index.retiring(),
                     key_generation: snapshot.boot.generation,
                     label: snapshot.label()?.to_owned(),
                 };
+                s.recipient_generation = index.current.generation;
                 s.active = Some(snapshot.boot.vault);
-                Ok(status)
+                Ok((status, output))
             }
             Err(e) => {
                 s.active = None;
@@ -224,7 +238,8 @@ impl Vault {
 /// outcome of a committed change stays unknown, not cancelled.
 fn interrupted<T>(commits: bool, result: &Result<T>) -> ErrorCategory {
     match result {
-        Ok(_) | Err(ErrorCategory::OutcomeUnknown) if commits => ErrorCategory::OutcomeUnknown,
+        Err(ErrorCategory::OutcomeUnknown) => ErrorCategory::OutcomeUnknown,
+        Ok(_) if commits => ErrorCategory::OutcomeUnknown,
         _ => ErrorCategory::Cancelled,
     }
 }
@@ -232,6 +247,7 @@ fn interrupted<T>(commits: bool, result: &Result<T>) -> ErrorCategory {
 struct Operation<'a> {
     vault: &'a Vault,
     token: OperationToken,
+    index_committed: std::cell::Cell<bool>,
 }
 
 fn slot(generation: u64) -> SecretItem {
@@ -339,7 +355,11 @@ impl Operation<'_> {
         Ok(snapshot)
     }
 
-    fn use_vault(&self, lease: &VaultLease, action: Action<'_>) -> Result<Snapshot> {
+    fn authenticated<'l>(
+        &self,
+        lease: &'l VaultLease,
+        unlock: bool,
+    ) -> Result<(crate::database::VaultConnection<'l>, Snapshot, SecretBytes)> {
         let db = lease.connect(false)?;
         self.files()?;
         let bootstrap = Bootstrap::read(&db)?;
@@ -350,19 +370,24 @@ impl Operation<'_> {
             return Err(INVALID);
         }
         self.check_anchor(&snapshot.boot)?;
-        if !matches!(action, Action::Unlock) && self.guard()?.active != Some(snapshot.boot.vault) {
+        if !unlock && self.guard()?.active != Some(snapshot.boot.vault) {
             return Err(ErrorCategory::StaleState);
         }
+        let snapshot = self.maintain(lease, &key, snapshot)?;
+        Ok((db, snapshot, key))
+    }
+
+    fn use_vault(&self, lease: &VaultLease, action: Action<'_>) -> Result<Snapshot> {
+        let (db, snapshot, key) = self.authenticated(lease, matches!(action, Action::Unlock))?;
+        let current = slot(snapshot.boot.generation);
         match action {
             Action::Unlock => {
                 self.delete(other(current))?;
                 Ok(snapshot)
             }
             Action::VerifySeed => {
-                let seed = self.required(SecretItem::RecipientSeedA)?;
-                if digest(seed.expose_secret()) != snapshot.seed_commitment()? {
-                    return Err(INVALID);
-                }
+                let active = snapshot.index()?.current;
+                active.verify(&self.required(active.slot())?)?;
                 Ok(snapshot)
             }
             Action::Rotate | Action::Label(_) => self.update(lease, db, snapshot, &key, action),

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
+use crate::recipient::{Binding, Index};
 use pact_codec::{Reader, Writer};
 use pact_crypto::secret::SecretBytes;
 use pact_crypto::vault::{SystemEntropy, digest, open, seal};
@@ -16,13 +17,22 @@ const ROWS: &str =
     "CREATE TABLE records (id BLOB PRIMARY KEY, sealed BLOB NOT NULL) STRICT, WITHOUT ROWID";
 
 pub(super) fn create_schema(db: &Connection) -> Result<()> {
+    db.pragma_update(None, "user_version", 2)
+        .map_err(|_| STORAGE)?;
     for ddl in [BOOT, ROWS] {
         db.execute_batch(ddl).map_err(|_| STORAGE)?;
     }
     Ok(())
 }
 
-fn check_schema(db: &Connection) -> Result<()> {
+pub(super) fn check_schema(db: &Connection) -> Result<()> {
+    if db
+        .pragma_query_value(None, "user_version", |row| row.get::<_, u32>(0))
+        .map_err(|_| INVALID)?
+        != 2
+    {
+        return Err(INVALID);
+    }
     let mut stmt = db
         .prepare("SELECT sql FROM sqlite_schema ORDER BY name LIMIT 3")
         .map_err(|_| STORAGE)?;
@@ -172,12 +182,7 @@ impl Snapshot {
             let mut w = Writer::default();
             match kind {
                 4 => w.text("")?,
-                5 => {
-                    w.array(3)?;
-                    w.uint(1)?;
-                    w.uint(1)?;
-                    w.bytes(&digest(seed.expose_secret()))?;
-                }
+                5 => Index::initial(Binding::new(1, seed)?).write(&mut w)?,
                 _ => w.array(0)?,
             }
             records.push(Record {
@@ -219,7 +224,7 @@ impl Snapshot {
         let mut r = Reader::new(&manifest);
         r.map(3)?;
         r.require(0)?;
-        r.require(1)?;
+        r.require(2)?;
         r.require(1)?;
         r.array(3)?;
         let roots: [Id; 3] = [r.fixed()?, r.fixed()?, r.fixed()?];
@@ -256,7 +261,7 @@ impl Snapshot {
             r.finish()?;
         }
         snapshot.label()?;
-        snapshot.seed_commitment()?;
+        snapshot.index()?;
         Ok(snapshot)
     }
 
@@ -285,23 +290,25 @@ impl Snapshot {
         Ok(())
     }
     pub(super) fn replace_seed_commitment(&mut self, seed: &SecretBytes) -> Result<()> {
+        self.set_index(&Index::initial(Binding::new(1, seed)?))
+    }
+
+    pub(super) fn set_index(&mut self, index: &Index) -> Result<()> {
         let rec = self
             .records
             .iter_mut()
             .find(|r| r.kind == 5)
             .ok_or(INVALID)?;
         let mut w = Writer::default();
-        w.array(3)?;
-        w.uint(1)?;
-        w.uint(1)?;
-        w.bytes(&digest(seed.expose_secret()))?;
+        index.write(&mut w)?;
         rec.value = Zeroizing::new(w.finish());
         rec.version = rec.version.checked_add(1).ok_or(STORAGE)?;
         self.boot.version = self.boot.version.checked_add(1).ok_or(STORAGE)?;
         Ok(())
     }
-    pub(super) fn seed_commitment(&self) -> Result<[u8; 64]> {
-        pact_codec::initial_seed_commitment(&self.record(5)?.value)
+
+    pub(super) fn index(&self) -> Result<Index> {
+        Index::read(&self.record(5)?.value)
     }
 
     /// The caller holds a SQLite write transaction until every row and the manifest are ready.
@@ -309,7 +316,7 @@ impl Snapshot {
         let mut m = Writer::default();
         m.map(3)?;
         m.uint(0)?;
-        m.uint(1)?;
+        m.uint(2)?;
         m.uint(1)?;
         m.array(3)?;
         for kind in 1..=3 {
