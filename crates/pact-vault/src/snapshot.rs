@@ -251,18 +251,45 @@ impl Snapshot {
         }
         r.finish()?;
         let snapshot = Self { boot, records };
+        snapshot.check_roots(roots)?;
+        snapshot.label()?;
+        snapshot.index()?;
+        Ok(snapshot)
+    }
+
+    fn check_roots(&self, roots: [Id; 3]) -> Result<()> {
         for (kind, root) in (1..=3).zip(roots) {
-            let rec = snapshot.record(kind)?;
+            let rec = self.record(kind)?;
             if rec.id != root {
                 return Err(INVALID);
+            }
+            #[cfg(feature = "test-exchange")]
+            if kind == 2 {
+                self.trial_history()?;
+                continue;
             }
             let mut r = Reader::new(&rec.value);
             r.array(0)?;
             r.finish()?;
         }
-        snapshot.label()?;
-        snapshot.index()?;
-        Ok(snapshot)
+        Ok(())
+    }
+
+    #[cfg(feature = "test-exchange")]
+    pub(super) fn trial_history(&self) -> Result<Option<crate::quorum::History>> {
+        crate::quorum::History::read(&self.record(2)?.value)
+    }
+
+    #[cfg(feature = "test-exchange")]
+    pub(super) fn set_history(&mut self, history: &crate::quorum::History) -> Result<()> {
+        let rec = self
+            .records
+            .iter_mut()
+            .find(|r| r.kind == 2)
+            .ok_or(INVALID)?;
+        rec.value = history.encode()?;
+        rec.version = rec.version.checked_add(1).ok_or(STORAGE)?;
+        Ok(())
     }
 
     fn record(&self, kind: u64) -> Result<&Record> {

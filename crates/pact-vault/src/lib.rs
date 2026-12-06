@@ -8,7 +8,11 @@ mod controller;
 mod recipient;
 pub use recipient::{BootTime, Side};
 mod database;
+#[cfg(feature = "test-exchange")]
+mod quorum;
 mod snapshot;
+#[cfg(feature = "test-exchange")]
+pub use quorum::{TrialPolicy, TrialResult};
 
 pub use controller::{Vault, VaultStatus};
 

@@ -107,13 +107,27 @@ impl ExchangeNative for TestKeys {
     }
 }
 
-struct Device {
-    session: Arc<Exchange>,
+pub(crate) struct Device {
+    slots: Arc<rotation::Slots>,
+    pub(crate) session: Arc<Exchange>,
     retire: Arc<Mutex<Weak<Exchange>>>,
     clock: Arc<AtomicU64>,
     latency: Arc<AtomicU64>,
     prompts: Arc<AtomicU64>,
-    path: PathBuf,
+    pub(crate) path: PathBuf,
+}
+
+impl Device {
+    pub(crate) fn interrupt_signing(&self) {
+        *self.retire.lock().unwrap() = Arc::downgrade(&self.session);
+    }
+
+    pub(crate) fn reopen(&self) -> pact_vault::Vault {
+        self.session.lock();
+        let v = rotation::trial_vault(self.path.clone(), self.clock.clone(), &self.slots);
+        v.unlock().unwrap();
+        v
+    }
 }
 
 impl Drop for Device {
@@ -123,7 +137,7 @@ impl Drop for Device {
     }
 }
 
-fn device(i: u8) -> Device {
+pub(crate) fn device(i: u8) -> Device {
     let path = std::env::temp_dir().join(format!(
         "pact-session-{}",
         u64::from_be_bytes(SystemEntropy::public_bytes().unwrap())
@@ -143,7 +157,8 @@ fn device(i: u8) -> Device {
         pq: SigningKey::<MlDsa87>::from_seed(&[i; 32].into()),
         elapsed: clock.clone(),
     };
-    let vault = rotation::trial_vault(path.clone(), clock.clone(), &Arc::default());
+    let slots = Arc::default();
+    let vault = rotation::trial_vault(path.clone(), clock.clone(), &slots);
     let session = Exchange::foreground(
         Box::new(keys),
         path.to_str().unwrap().to_owned(),
@@ -151,6 +166,7 @@ fn device(i: u8) -> Device {
     )
     .unwrap();
     Device {
+        slots,
         session: Arc::new(session),
         retire,
         prompts,

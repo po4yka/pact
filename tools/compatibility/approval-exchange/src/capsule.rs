@@ -131,6 +131,12 @@ pub(crate) fn parse(bytes: &[u8]) -> Result<Payload<'_>> {
     r.array(2)?;
     r.require(0)?;
     let proof = bytes.get(2) == Some(&0xa4);
+    let payload = read_fields(&mut r, proof)?;
+    r.finish()?;
+    Ok(payload)
+}
+
+pub(crate) fn read_fields<'a>(r: &mut Reader<'a>, proof: bool) -> Result<Payload<'a>> {
     r.map(if proof { 4 } else { 3 })?;
     r.require(0)?;
     let message = r.bytes(SignedRequest::MAX_LEN)?;
@@ -144,7 +150,6 @@ pub(crate) fn parse(bytes: &[u8]) -> Result<Payload<'_>> {
     } else {
         None
     };
-    r.finish()?;
     Ok(Payload {
         message,
         classic,
