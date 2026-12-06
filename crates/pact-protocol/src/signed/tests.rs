@@ -165,6 +165,8 @@ fn verifies_two_valid_signatures_of_the_pinned_bundle() {
     let (classic, post_quantum) = signatures(&bytes);
     let pinned = bundle(SENDER, KeyPurpose::ApprovalSigning, BUNDLE);
     let verified = SignedRequest::verify(&bytes, &classic, &post_quantum, &pinned).unwrap();
+    assert_eq!(verified.object.to_be_signed().unwrap(), bytes);
+    assert_eq!(verified.hash, pact_crypto::signature::request_hash(&bytes));
     bindings::check_signed_request(verified);
 }
 
