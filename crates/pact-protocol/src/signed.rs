@@ -98,6 +98,12 @@ pub struct SignedRequest {
 }
 
 /// A [`SignedRequest`] whose two signatures are valid for a pinned bundle.
+///
+/// It keeps no copy of the signed bytes. The decoder accepts only input that
+/// the object encodes again to the same bytes, so
+/// [`SignedRequest::to_be_signed`] gives the exact bytes that were verified.
+/// The request hash is taken from those bytes at verification. The two
+/// signatures are not kept.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct VerifiedRequest {
     object: SignedRequest,
