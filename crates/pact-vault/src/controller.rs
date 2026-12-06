@@ -8,10 +8,7 @@ use pact_crypto::provider::EntropyProvider;
 use pact_crypto::secret::SecretBytes;
 use pact_crypto::secure_storage::{AccessPolicy, CheckedStorage, SecretItem};
 use pact_crypto::vault::{SystemEntropy, digest};
-use pact_types::{
-    CancellationGeneration, DeviceEpoch, ErrorCategory, OperationId, OperationToken, PayloadHash,
-    PolicyVersion, SessionGeneration,
-};
+use pact_types::{ErrorCategory, OperationToken, PayloadHash};
 use rusqlite::{Connection, Transaction, TransactionBehavior};
 
 use crate::database::VaultLease;
@@ -29,51 +26,34 @@ pub struct VaultStatus {
     pub key_generation: u64,
     /// The local name of the vault.
     pub label: String,
+    /// Active X-Wing key generation.
+    pub recipient_generation: u64,
+    /// Previous generation retained for inbound traffic only.
+    pub retiring_generation: Option<u64>,
 }
 
 #[derive(Default)]
 struct Session {
     epoch: u64,
     active: Option<[u8; 32]>,
+    recipient_generation: u64,
     operation: Option<OperationToken>,
+    last_time: Option<crate::BootTime>,
 }
 
 /// Coordinates protected storage, SQLite and foreground session invalidation.
 pub struct Vault {
     directory: PathBuf,
     storage: CheckedStorage,
+    clock: Box<dyn Fn() -> Result<Option<crate::BootTime>> + Send + Sync>,
     protect_files: Box<dyn Fn() -> Result<()> + Send + Sync>,
     closed: AtomicBool,
     session: Mutex<Session>,
 }
 
-#[derive(Clone, Copy)]
-enum Action<'a> {
-    Create,
-    Unlock,
-    Rotate,
-    VerifySeed,
-    Label(&'a str),
-}
-
-impl Action<'_> {
-    fn payload_hash(self) -> Result<PayloadHash> {
-        let mut encoded = pact_codec::Writer::default();
-        let (name, argument) = match self {
-            Self::Create => ("create", ""),
-            Self::Unlock => ("unlock", ""),
-            Self::Rotate => ("rotate", ""),
-            Self::VerifySeed => ("verify-seed", ""),
-            Self::Label(label) => ("set-label", label),
-        };
-        encoded.array(2)?;
-        encoded.text(name)?;
-        encoded.text(argument)?;
-        Ok(PayloadHash::from_bytes(digest(&zeroize::Zeroizing::new(
-            encoded.finish(),
-        ))))
-    }
-}
+mod action;
+mod recipient;
+use action::Action;
 
 impl Vault {
     /// Creates a locked controller. The platform supplies a private, non-backup directory.
@@ -82,6 +62,7 @@ impl Vault {
     ///
     /// Rejects a directory that is not absolute or that has a `..` component. The check is lexical and does not read the file system.
     pub fn new(
+        clock: Box<dyn Fn() -> Result<Option<crate::BootTime>> + Send + Sync>,
         directory: PathBuf,
         storage: CheckedStorage,
         protect_files: Box<dyn Fn() -> Result<()> + Send + Sync>,
@@ -93,6 +74,7 @@ impl Vault {
             return Err(ErrorCategory::MalformedInput);
         }
         Ok(Self {
+            clock,
             directory,
             storage,
             protect_files,
@@ -167,50 +149,69 @@ impl Vault {
     }
 
     fn run(&self, action: Action<'_>) -> Result<VaultStatus> {
+        self.perform(
+            action.payload_hash()?,
+            matches!(action, Action::Create | Action::Unlock),
+            matches!(action, Action::Rotate | Action::Label(_)),
+            |op, lease| {
+                let snapshot = if matches!(action, Action::Create) {
+                    op.setup(lease)?
+                } else {
+                    op.use_vault(lease, action)?
+                };
+                Ok((snapshot, ()))
+            },
+        )
+        .map(|(status, ())| status)
+    }
+
+    fn perform<T>(
+        &self,
+        hash: PayloadHash,
+        opens: bool,
+        commits: bool,
+        operation: impl FnOnce(&Operation<'_>, &VaultLease) -> Result<(Snapshot, T)>,
+    ) -> Result<(VaultStatus, T)> {
         if self.closed.load(Ordering::Acquire) {
             return Err(ErrorCategory::Locked);
         }
         let epoch = self.state()?.epoch;
         let lease = VaultLease::acquire(&self.directory)?;
-        let operation_id = OperationId::from_bytes(SystemEntropy::public_bytes()?);
-        let token = OperationToken {
-            operation_id,
-            session_generation: SessionGeneration::new(epoch),
-            device_epoch: DeviceEpoch::new(0),
-            policy_version: PolicyVersion::new(1),
-            immutable_payload_hash: action.payload_hash()?,
-            cancellation_generation: CancellationGeneration::new(epoch),
-        };
+        let token = action::token(epoch, hash)?;
         {
             let mut s = self.state()?;
             if self.closed.load(Ordering::Acquire) || s.epoch != epoch {
                 return Err(ErrorCategory::Cancelled);
             }
-            if !matches!(action, Action::Create | Action::Unlock) && s.active.is_none() {
+            if !opens && s.active.is_none() {
                 return Err(ErrorCategory::Locked);
             }
             s.operation = Some(token);
         }
-        let op = Operation { vault: self, token };
-        let commits = matches!(action, Action::Rotate | Action::Label(_));
-        let result = if matches!(action, Action::Create) {
-            op.setup(&lease)
-        } else {
-            op.use_vault(&lease, action)
+        let op = Operation {
+            vault: self,
+            token,
+            index_committed: std::cell::Cell::new(false),
         };
+        let result = operation(&op, &lease);
         let mut s = self.state()?;
         if self.closed.load(Ordering::Acquire) || s.operation != Some(token) {
-            return Err(interrupted(commits, &result));
+            let changed = op.index_committed.get()
+                || matches!(result, Err(ErrorCategory::OutcomeUnknown))
+                || (commits && result.is_ok());
+            return Err(if changed {
+                ErrorCategory::OutcomeUnknown
+            } else {
+                ErrorCategory::Cancelled
+            });
         }
         s.operation = None;
         match result {
-            Ok(snapshot) => {
-                let status = VaultStatus {
-                    key_generation: snapshot.boot.generation,
-                    label: snapshot.label()?.to_owned(),
-                };
+            Ok((snapshot, output)) => {
+                let status = action::status(&snapshot)?;
+                s.recipient_generation = status.recipient_generation;
                 s.active = Some(snapshot.boot.vault);
-                Ok(status)
+                Ok((status, output))
             }
             Err(e) => {
                 s.active = None;
@@ -220,18 +221,10 @@ impl Vault {
     }
 }
 
-/// The error of an operation that a lock interrupted. A lock does not undo a commit, so the
-/// outcome of a committed change stays unknown, not cancelled.
-fn interrupted<T>(commits: bool, result: &Result<T>) -> ErrorCategory {
-    match result {
-        Ok(_) | Err(ErrorCategory::OutcomeUnknown) if commits => ErrorCategory::OutcomeUnknown,
-        _ => ErrorCategory::Cancelled,
-    }
-}
-
 struct Operation<'a> {
     vault: &'a Vault,
     token: OperationToken,
+    index_committed: std::cell::Cell<bool>,
 }
 
 fn slot(generation: u64) -> SecretItem {
@@ -339,7 +332,11 @@ impl Operation<'_> {
         Ok(snapshot)
     }
 
-    fn use_vault(&self, lease: &VaultLease, action: Action<'_>) -> Result<Snapshot> {
+    fn authenticated<'l>(
+        &self,
+        lease: &'l VaultLease,
+        unlock: bool,
+    ) -> Result<(crate::database::VaultConnection<'l>, Snapshot, SecretBytes)> {
         let db = lease.connect(false)?;
         self.files()?;
         let bootstrap = Bootstrap::read(&db)?;
@@ -350,19 +347,24 @@ impl Operation<'_> {
             return Err(INVALID);
         }
         self.check_anchor(&snapshot.boot)?;
-        if !matches!(action, Action::Unlock) && self.guard()?.active != Some(snapshot.boot.vault) {
+        if !unlock && self.guard()?.active != Some(snapshot.boot.vault) {
             return Err(ErrorCategory::StaleState);
         }
+        let snapshot = self.maintain(lease, &key, snapshot)?;
+        Ok((db, snapshot, key))
+    }
+
+    fn use_vault(&self, lease: &VaultLease, action: Action<'_>) -> Result<Snapshot> {
+        let (db, snapshot, key) = self.authenticated(lease, matches!(action, Action::Unlock))?;
+        let current = slot(snapshot.boot.generation);
         match action {
             Action::Unlock => {
                 self.delete(other(current))?;
                 Ok(snapshot)
             }
             Action::VerifySeed => {
-                let seed = self.required(SecretItem::RecipientSeedA)?;
-                if digest(seed.expose_secret()) != snapshot.seed_commitment()? {
-                    return Err(INVALID);
-                }
+                let active = snapshot.index()?.current;
+                active.verify(&self.required(active.slot())?)?;
                 Ok(snapshot)
             }
             Action::Rotate | Action::Label(_) => self.update(lease, db, snapshot, &key, action),

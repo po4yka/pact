@@ -303,6 +303,7 @@ public final class RustPactVault: PactVault {
     public init(
         directory: String,
         storage: any SecureStorage,
+        readBootTime: @escaping @Sendable () -> VaultBootTime?,
         protectFiles: @escaping @Sendable () throws(PactCoreError) -> Void
     ) throws(PactCoreError) {
         cancelAuthorization = storage.cancelAuthorization
@@ -310,7 +311,8 @@ public final class RustPactVault: PactVault {
             try PactCoreBindings.VaultController(
                 directory: directory,
                 storage: SecureStorageBridge(storage),
-                files: VaultFilesBridge(protectFiles)
+                files: VaultFilesBridge(protectFiles),
+                clock: VaultClockBridge(readBootTime)
             )
         }
     }
@@ -329,10 +331,16 @@ public final class RustPactVault: PactVault {
             case .create: result = try controller.createVault()
             case .unlock: result = try controller.unlockVault()
             case .rotateDataKey: result = try controller.rotateDek()
+            case .rotateRecipientSeed: result = try controller.rotateRecipientSeed()
             case .verifyRecipientSeed: result = try controller.verifyRecipientSeed()
             case .setLabel(let label): result = try controller.setVaultLabel(label: label)
             }
-            return VaultStatus(keyGeneration: result.keyGeneration, label: result.label)
+            return VaultStatus(
+                keyGeneration: result.keyGeneration,
+                label: result.label,
+                recipientGeneration: result.recipientGeneration,
+                retiringGeneration: result.retiringGeneration
+            )
         }
     }
 
@@ -341,6 +349,20 @@ public final class RustPactVault: PactVault {
         actions.cancelAll(closing: true)
         defer { cancelAuthorization() }
         try callCore { try controller.lockVault() }
+    }
+}
+
+private final class VaultClockBridge: PactCoreBindings.VaultClockProvider {
+    private let sample: @Sendable () -> VaultBootTime?
+
+    init(_ sample: @escaping @Sendable () -> VaultBootTime?) {
+        self.sample = sample
+    }
+
+    func readBootTime() -> PactCoreBindings.VaultBootTime? {
+        sample().map {
+            PactCoreBindings.VaultBootTime(bootId: $0.bootID, elapsedMillis: $0.elapsedMillis)
+        }
     }
 }
 

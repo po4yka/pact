@@ -55,6 +55,7 @@ dependencies = [
  "pact-crypto",
  "pact-protocol",
  "pact-types",
+ "pact-vault",
  "ring",
  "rusqlite",
  "rustls-pki-types",
@@ -804,6 +805,7 @@ dependencies = [
  "p256",
  "pact-types",
  "sha2",
+ "x-wing",
  "zeroize",
 ]
 
@@ -819,6 +821,17 @@ dependencies = [
 [[package]]
 name = "pact-types"
 version = "0.1.0"
+
+[[package]]
+name = "pact-vault"
+version = "0.1.0"
+dependencies = [
+ "pact-codec",
+ "pact-crypto",
+ "pact-types",
+ "rusqlite",
+ "zeroize",
+]
 
 [[package]]
 name = "percent-encoding"

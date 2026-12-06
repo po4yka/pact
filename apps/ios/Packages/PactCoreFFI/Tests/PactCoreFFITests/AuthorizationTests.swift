@@ -120,6 +120,7 @@ struct AuthorizationTests {
         let vault = try RustPactVault(
             directory: directory.path,
             storage: storage,
+            readBootTime: { nil },
             protectFiles: storage.waitForCancellation
         )
         let request = Task { try await vault.perform(.create) }

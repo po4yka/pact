@@ -65,6 +65,10 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
 
     internal fun rotate() = run { rotateDek() }
 
+    internal fun rotateRecipient(reviewed: VaultStatus) {
+        if (state.value.status === reviewed) run { rotateRecipientSeed() }
+    }
+
     internal fun verifySeed() = run(verify = true) { verifyRecipientSeed() }
 
     private fun run(verify: Boolean = false, operation: suspend VaultSession.() -> VaultStatus) {

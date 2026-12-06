@@ -154,6 +154,16 @@ version = "0.4.8"
 criteria = "safe-to-deploy"
 notes = "Owner-approved local vault dependency, 2 December 2026. This exemption records no source audit."
 
+[[exemptions.curve25519-dalek]]
+version = "5.1.0"
+criteria = "safe-to-deploy"
+notes = "Owner-approved recipient vault dependency, 6 December 2026. This exemption records no source audit."
+
+[[exemptions.curve25519-dalek-derive]]
+version = "0.1.1"
+criteria = "safe-to-deploy"
+notes = "Owner-approved recipient vault dependency, 6 December 2026. This exemption records no source audit."
+
 [[exemptions.der]]
 version = "0.8.3"
 criteria = "safe-to-deploy"
@@ -200,6 +210,11 @@ criteria = "safe-to-deploy"
 version = "0.14.0"
 criteria = "safe-to-deploy"
 notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
+
+[[exemptions.fiat-crypto]]
+version = "0.3.0"
+criteria = "safe-to-deploy"
+notes = "Owner-approved recipient vault dependency, 6 December 2026. This exemption records no source audit."
 
 [[exemptions.find-msvc-tools]]
 version = "0.1.16"
@@ -268,6 +283,11 @@ version = "0.2.2"
 criteria = "safe-to-deploy"
 notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
 
+[[exemptions.kem]]
+version = "0.3.0"
+criteria = "safe-to-deploy"
+notes = "Owner-approved recipient vault dependency, 6 December 2026. This exemption records no source audit."
+
 [[exemptions.libc]]
 version = "0.2.191"
 criteria = "safe-to-deploy"
@@ -302,6 +322,11 @@ criteria = "safe-to-deploy"
 version = "0.1.2"
 criteria = "safe-to-deploy"
 notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
+
+[[exemptions.ml-kem]]
+version = "0.3.4"
+criteria = "safe-to-deploy"
+notes = "Owner-approved recipient vault dependency, 6 December 2026. This exemption records no source audit."
 
 [[exemptions.module-lattice]]
 version = "0.2.4"
@@ -385,6 +410,11 @@ notes = "Owner-approved local vault dependency, 2 December 2026. This exemption 
 version = "2.1.3"
 criteria = "safe-to-deploy"
 
+[[exemptions.rustc_version]]
+version = "0.4.1"
+criteria = "safe-to-deploy"
+notes = "Owner-approved recipient vault dependency, 6 December 2026. This exemption records no source audit."
+
 [[exemptions.rustix]]
 version = "1.1.6"
 criteria = "safe-to-deploy"
@@ -430,6 +460,11 @@ criteria = "safe-to-deploy"
 version = "0.11.3"
 criteria = "safe-to-deploy"
 notes = "Owner-approved local vault dependency, 2 December 2026. This exemption records no source audit."
+
+[[exemptions.sha3]]
+version = "0.12.0"
+criteria = "safe-to-deploy"
+notes = "Owner-approved recipient vault dependency, 6 December 2026. This exemption records no source audit."
 
 [[exemptions.shake]]
 version = "0.1.0"
@@ -608,6 +643,16 @@ criteria = "safe-to-deploy"
 version = "0.14.1"
 criteria = "safe-to-deploy"
 notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
+
+[[exemptions.x-wing]]
+version = "0.1.1"
+criteria = "safe-to-deploy"
+notes = "Owner-approved recipient vault dependency, 6 December 2026. This exemption records no source audit."
+
+[[exemptions.x25519-dalek]]
+version = "3.0.0"
+criteria = "safe-to-deploy"
+notes = "Owner-approved recipient vault dependency, 6 December 2026. This exemption records no source audit."
 
 [[exemptions.zeroize]]
 version = "1.9.2"

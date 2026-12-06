@@ -79,6 +79,7 @@ class SecureStorageBridgeTest {
                 { throw AssertionError("cancelled work opened files") },
                 MemoryStorage(),
                 { throw AssertionError("cancelled work touched files") },
+                { throw AssertionError("cancelled work accessed the clock") },
                 { promptRetired = true },
             )
         val operation = launch(start = CoroutineStart.UNDISPATCHED) { vault.unlockVault() }
@@ -105,6 +106,7 @@ class SecureStorageBridgeTest {
                 { throw IOException("native detail") },
                 MemoryStorage(),
                 { throw AssertionError("files were touched without a controller") },
+                { throw AssertionError("clock was read without a controller") },
                 { promptRetired = true },
             )
         val categories =

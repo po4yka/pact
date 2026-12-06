@@ -224,6 +224,7 @@ fn hooked(
         on_protect: Some(Box::new(on_protect)),
     };
     Vault::new(
+        Box::new(|| Ok(None)),
         dir.to_owned(),
         CheckedStorage::new(Arc::new(slots)),
         Box::new(|| Ok(())),

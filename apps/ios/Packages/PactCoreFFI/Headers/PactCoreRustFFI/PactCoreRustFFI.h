@@ -271,6 +271,13 @@ typedef void (*UniffiCallbackInterfaceSecureStorageProviderMethod3)(uint64_t, Ru
     );
 
 #endif
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_VAULT_CLOCK_PROVIDER_METHOD0
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_VAULT_CLOCK_PROVIDER_METHOD0
+typedef void (*UniffiCallbackInterfaceVaultClockProviderMethod0)(uint64_t, RustBuffer* _Nonnull,
+        RustCallStatus *_Nonnull uniffiCallStatus
+    );
+
+#endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_VAULT_FILES_PROVIDER_METHOD0
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_VAULT_FILES_PROVIDER_METHOD0
 typedef void (*UniffiCallbackInterfaceVaultFilesProviderMethod0)(uint64_t, void* _Nonnull,
@@ -288,6 +295,15 @@ typedef struct UniffiVTableCallbackInterfaceSecureStorageProvider {
     UniffiCallbackInterfaceSecureStorageProviderMethod2 _Nonnull openItem;
     UniffiCallbackInterfaceSecureStorageProviderMethod3 _Nonnull deleteItem;
 } UniffiVTableCallbackInterfaceSecureStorageProvider;
+
+#endif
+#ifndef UNIFFI_FFIDEF_V_TABLE_CALLBACK_INTERFACE_VAULT_CLOCK_PROVIDER
+#define UNIFFI_FFIDEF_V_TABLE_CALLBACK_INTERFACE_VAULT_CLOCK_PROVIDER
+typedef struct UniffiVTableCallbackInterfaceVaultClockProvider {
+    UniffiCallbackInterfaceFree _Nonnull uniffiFree;
+    UniffiCallbackInterfaceClone _Nonnull uniffiClone;
+    UniffiCallbackInterfaceVaultClockProviderMethod0 _Nonnull readBootTime;
+} UniffiVTableCallbackInterfaceVaultClockProvider;
 
 #endif
 #ifndef UNIFFI_FFIDEF_V_TABLE_CALLBACK_INTERFACE_VAULT_FILES_PROVIDER
@@ -311,7 +327,7 @@ void uniffi_pact_ffi_fn_free_vaultcontroller(uint64_t handle, RustCallStatus *_N
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_CONSTRUCTOR_VAULTCONTROLLER_NEW
 #define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_CONSTRUCTOR_VAULTCONTROLLER_NEW
-uint64_t uniffi_pact_ffi_fn_constructor_vaultcontroller_new(RustBuffer directory, uint64_t storage, uint64_t files, RustCallStatus *_Nonnull out_status
+uint64_t uniffi_pact_ffi_fn_constructor_vaultcontroller_new(RustBuffer directory, uint64_t storage, uint64_t files, uint64_t clock, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_CREATE_VAULT
@@ -327,6 +343,11 @@ void uniffi_pact_ffi_fn_method_vaultcontroller_lock_vault(uint64_t ptr, RustCall
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_ROTATE_DEK
 #define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_ROTATE_DEK
 RustBuffer uniffi_pact_ffi_fn_method_vaultcontroller_rotate_dek(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_ROTATE_RECIPIENT_SEED
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_ROTATE_RECIPIENT_SEED
+RustBuffer uniffi_pact_ffi_fn_method_vaultcontroller_rotate_recipient_seed(uint64_t ptr, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_SET_VAULT_LABEL
@@ -347,6 +368,11 @@ RustBuffer uniffi_pact_ffi_fn_method_vaultcontroller_verify_recipient_seed(uint6
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_INIT_CALLBACK_VTABLE_SECURESTORAGEPROVIDER
 #define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_INIT_CALLBACK_VTABLE_SECURESTORAGEPROVIDER
 void uniffi_pact_ffi_fn_init_callback_vtable_securestorageprovider(const UniffiVTableCallbackInterfaceSecureStorageProvider* _Nonnull vtable
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_INIT_CALLBACK_VTABLE_VAULTCLOCKPROVIDER
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_INIT_CALLBACK_VTABLE_VAULTCLOCKPROVIDER
+void uniffi_pact_ffi_fn_init_callback_vtable_vaultclockprovider(const UniffiVTableCallbackInterfaceVaultClockProvider* _Nonnull vtable
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_INIT_CALLBACK_VTABLE_VAULTFILESPROVIDER
@@ -667,6 +693,12 @@ uint16_t uniffi_pact_ffi_checksum_method_vaultcontroller_rotate_dek(void
 
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCONTROLLER_ROTATE_RECIPIENT_SEED
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCONTROLLER_ROTATE_RECIPIENT_SEED
+uint16_t uniffi_pact_ffi_checksum_method_vaultcontroller_rotate_recipient_seed(void
+
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCONTROLLER_SET_VAULT_LABEL
 #define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCONTROLLER_SET_VAULT_LABEL
 uint16_t uniffi_pact_ffi_checksum_method_vaultcontroller_set_vault_label(void
@@ -712,6 +744,12 @@ uint16_t uniffi_pact_ffi_checksum_method_securestorageprovider_open_item(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_SECURESTORAGEPROVIDER_DELETE_ITEM
 #define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_SECURESTORAGEPROVIDER_DELETE_ITEM
 uint16_t uniffi_pact_ffi_checksum_method_securestorageprovider_delete_item(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCLOCKPROVIDER_READ_BOOT_TIME
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCLOCKPROVIDER_READ_BOOT_TIME
+uint16_t uniffi_pact_ffi_checksum_method_vaultclockprovider_read_boot_time(void
 
 );
 #endif

@@ -32,6 +32,7 @@ struct AppComposition {
             return try RustPactVault(
                 directory: directory.location.path,
                 storage: storage,
+                readBootTime: DeviceBootClock.read,
                 protectFiles: directory.protectFiles
             )
         }

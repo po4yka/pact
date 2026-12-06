@@ -59,6 +59,7 @@ class VaultDeviceTest {
                         { files.prepare().absolutePath },
                         storage,
                         files::protectFiles,
+                        { readVaultBootTime(host) },
                         storage::retire,
                     )
                 }
@@ -68,6 +69,9 @@ class VaultDeviceTest {
                         assertEquals(1uL, first.createVault().keyGeneration)
                         assertEquals("Device test", first.setVaultLabel("Device test").label)
                         assertEquals(2uL, first.rotateDek().keyGeneration)
+                        val rotated = first.rotateRecipientSeed()
+                        assertEquals(2uL, rotated.recipientGeneration)
+                        assertEquals(1uL, rotated.retiringGeneration)
                     }
                 } finally {
                     first.lockVault()
@@ -77,6 +81,8 @@ class VaultDeviceTest {
                     runBlocking {
                         val status = next.unlockVault()
                         assertEquals(2uL, status.keyGeneration)
+                        assertEquals(2uL, status.recipientGeneration)
+                        assertEquals(1uL, status.retiringGeneration)
                         assertEquals("Device test", status.label)
                         assertEquals(status.keyGeneration, next.verifyRecipientSeed().keyGeneration)
                     }

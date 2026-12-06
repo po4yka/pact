@@ -13,6 +13,11 @@
     <string name="vault_family">Family</string>
     <string name="vault_save">Save name</string>
     <string name="vault_rotate">Rotate encryption key</string>
+    <string name="vault_recipient_generation">Recipient key generation %1$s</string>
+    <string name="vault_retiring_generation">At the last check, Pact retained recipient key generation %1$s.</string>
+    <string name="vault_rotate_recipient">Rotate recipient key</string>
+    <string name="vault_recipient_warning">This replaces the local X-Wing key. Pact can use the previous key only to receive, for up to 24 hours. A device restart, an uncertain clock or another rotation ends this period immediately. After that Pact cannot open messages for the previous key.</string>
+    <string name="vault_confirm_recipient">Confirm recipient key rotation</string>
     <string name="vault_verify_seed">Check recipient key storage</string>
     <string name="vault_seed_checked">The stored recipient seed matches this vault.</string>
     <string name="vault_unsupported">This device cannot protect the vault with the required settings.</string>

@@ -5,6 +5,7 @@ public enum VaultAction: Sendable {
     case create
     case unlock
     case rotateDataKey
+    case rotateRecipientSeed
     case verifyRecipientSeed
     case setLabel(String)
 }
@@ -16,10 +17,36 @@ public struct VaultStatus: Equatable, Sendable {
     /// The label stored in the encrypted vault.
     public let label: String
 
+    /// The generation of the current X-Wing recipient key.
+    public let recipientGeneration: UInt64
+    /// The former generation retained at the last check. This value grants no use of the key.
+    public let retiringGeneration: UInt64?
+
     /// Creates a verified view model or a sample for a test.
-    public init(keyGeneration: UInt64, label: String) {
+    public init(
+        keyGeneration: UInt64,
+        label: String,
+        recipientGeneration: UInt64,
+        retiringGeneration: UInt64?
+    ) {
+        self.recipientGeneration = recipientGeneration
+        self.retiringGeneration = retiringGeneration
         self.keyGeneration = keyGeneration
         self.label = label
+    }
+}
+
+/// A sample of elapsed time during a single device boot.
+public struct VaultBootTime: Sendable {
+    /// The identifier assigned by the operating system to this boot.
+    public let bootID: String
+    /// The number of whole milliseconds since boot, including sleep.
+    public let elapsedMillis: UInt64
+
+    /// Creates a sample from the local operating system clock.
+    public init(bootID: String, elapsedMillis: UInt64) {
+        self.bootID = bootID
+        self.elapsedMillis = elapsedMillis
     }
 }
 

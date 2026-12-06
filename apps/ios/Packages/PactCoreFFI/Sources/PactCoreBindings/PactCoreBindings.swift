@@ -705,6 +705,15 @@ public protocol VaultControllerProtocol: AnyObject, Sendable {
     func rotateDek() throws  -> VaultStatus
 
     /**
+     * Rotates the recipient key of the unlocked vault.
+     *
+     * # Errors
+     *
+     * Rejects a denied prompt, invalid binding or failed transaction.
+     */
+    func rotateRecipientSeed() throws  -> VaultStatus
+
+    /**
      * Commits the local name to the encrypted settings record.
      *
      * # Errors
@@ -781,14 +790,15 @@ open class VaultController: VaultControllerProtocol, @unchecked Sendable {
      *
      * Rejects an invalid path.
      */
-public convenience init(directory: String, storage: SecureStorageProvider, files: VaultFilesProvider)throws  {
+public convenience init(directory: String, storage: SecureStorageProvider, files: VaultFilesProvider, clock: VaultClockProvider)throws  {
     let handle =
         try rustCallWithError(FfiConverterTypePactError_lift) {
         uniffiCallStatus in
     uniffi_pact_ffi_fn_constructor_vaultcontroller_new(
         FfiConverterString.lower(directory),
         FfiConverterCallbackInterfaceSecureStorageProvider_lower(storage),
-        FfiConverterCallbackInterfaceVaultFilesProvider_lower(files),uniffiCallStatus
+        FfiConverterCallbackInterfaceVaultFilesProvider_lower(files),
+        FfiConverterCallbackInterfaceVaultClockProvider_lower(clock),uniffiCallStatus
     )
 }
     self.init(unsafeFromHandle: handle)
@@ -848,6 +858,22 @@ open func rotateDek()throws  -> VaultStatus  {
     return try  FfiConverterTypeVaultStatus_lift(try rustCallWithError(FfiConverterTypePactError_lift) {
         uniffiCallStatus in
     uniffi_pact_ffi_fn_method_vaultcontroller_rotate_dek(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Rotates the recipient key of the unlocked vault.
+     *
+     * # Errors
+     *
+     * Rejects a denied prompt, invalid binding or failed transaction.
+     */
+open func rotateRecipientSeed()throws  -> VaultStatus  {
+    return try  FfiConverterTypeVaultStatus_lift(try rustCallWithError(FfiConverterTypePactError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_ffi_fn_method_vaultcontroller_rotate_recipient_seed(
             self.uniffiCloneHandle(),uniffiCallStatus
     )
 })
@@ -1475,6 +1501,75 @@ public func FfiConverterTypeSecretItemLength_lift(_ buf: RustBuffer) throws -> S
 
 
 /**
+ * A local boot marker and monotonic reading that includes sleep.
+ */
+public struct VaultBootTime: Equatable, Hashable {
+    /**
+     * Platform evidence that changes at reboot. Never transmitted to a peer.
+     */
+    public let bootId: String
+    /**
+     * Milliseconds from the boot origin.
+     */
+    public let elapsedMillis: UInt64
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * Platform evidence that changes at reboot. Never transmitted to a peer.
+         */bootId: String,
+        /**
+         * Milliseconds from the boot origin.
+         */elapsedMillis: UInt64) {
+        self.bootId = bootId
+        self.elapsedMillis = elapsedMillis
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension VaultBootTime: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeVaultBootTime: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> VaultBootTime {
+        return
+            try VaultBootTime(
+                bootId: FfiConverterString.read(from: &buf),
+                elapsedMillis: FfiConverterUInt64.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: VaultBootTime, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.bootId, into: &buf)
+        FfiConverterUInt64.write(value.elapsedMillis, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeVaultBootTime_lift(_ buf: RustBuffer) throws -> VaultBootTime {
+    return try FfiConverterTypeVaultBootTime.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeVaultBootTime_lower(_ value: VaultBootTime) -> RustBuffer {
+    return FfiConverterTypeVaultBootTime.lower(value)
+}
+
+
+/**
  * The authenticated projection of the open vault.
  */
 public struct VaultStatus: Equatable, Hashable {
@@ -1486,6 +1581,14 @@ public struct VaultStatus: Equatable, Hashable {
      * The local vault name.
      */
     public let label: String
+    /**
+     * Active X-Wing generation.
+     */
+    public let recipientGeneration: UInt64
+    /**
+     * Stored previous generation, subject to the receive deadline.
+     */
+    public let retiringGeneration: UInt64?
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
@@ -1495,9 +1598,17 @@ public struct VaultStatus: Equatable, Hashable {
          */keyGeneration: UInt64,
         /**
          * The local vault name.
-         */label: String) {
+         */label: String,
+        /**
+         * Active X-Wing generation.
+         */recipientGeneration: UInt64,
+        /**
+         * Stored previous generation, subject to the receive deadline.
+         */retiringGeneration: UInt64?) {
         self.keyGeneration = keyGeneration
         self.label = label
+        self.recipientGeneration = recipientGeneration
+        self.retiringGeneration = retiringGeneration
     }
 
 
@@ -1517,13 +1628,17 @@ public struct FfiConverterTypeVaultStatus: FfiConverterRustBuffer {
         return
             try VaultStatus(
                 keyGeneration: FfiConverterUInt64.read(from: &buf),
-                label: FfiConverterString.read(from: &buf)
+                label: FfiConverterString.read(from: &buf),
+                recipientGeneration: FfiConverterUInt64.read(from: &buf),
+                retiringGeneration: FfiConverterOptionUInt64.read(from: &buf)
         )
     }
 
     public static func write(_ value: VaultStatus, into buf: inout [UInt8]) {
         FfiConverterUInt64.write(value.keyGeneration, into: &buf)
         FfiConverterString.write(value.label, into: &buf)
+        FfiConverterUInt64.write(value.recipientGeneration, into: &buf)
+        FfiConverterOptionUInt64.write(value.retiringGeneration, into: &buf)
     }
 }
 
@@ -2829,6 +2944,151 @@ public func FfiConverterCallbackInterfaceSecureStorageProvider_lift(_ handle: UI
 
 
 /**
+ * Supplies time evidence for previous recipient key use.
+ */
+public protocol VaultClockProvider: AnyObject, Sendable {
+
+    /**
+     * Returns no evidence when the boot identity cannot be established.
+     *
+     * # Errors
+     *
+     * A provider error aborts the operation.
+     */
+    func readBootTime() throws  -> VaultBootTime?
+
+}
+
+
+// Put the implementation in a struct so we don't pollute the top-level namespace
+fileprivate struct UniffiCallbackInterfaceVaultClockProvider {
+
+    // Create the VTable using a series of closures.
+    // Swift automatically converts these into C callback functions.
+    //
+    // Store the vtable directly.
+    static let vtable: UniffiVTableCallbackInterfaceVaultClockProvider = UniffiVTableCallbackInterfaceVaultClockProvider(
+        uniffiFree: { (uniffiHandle: UInt64) -> () in
+            do {
+                try FfiConverterCallbackInterfaceVaultClockProvider.handleMap.remove(handle: uniffiHandle)
+            } catch {
+                print("Uniffi callback interface VaultClockProvider: handle missing in uniffiFree")
+            }
+        },
+        uniffiClone: { (uniffiHandle: UInt64) -> UInt64 in
+            do {
+                return try FfiConverterCallbackInterfaceVaultClockProvider.handleMap.clone(handle: uniffiHandle)
+            } catch {
+                fatalError("Uniffi callback interface VaultClockProvider: handle missing in uniffiClone")
+            }
+        },
+        readBootTime: { (
+            uniffiHandle: UInt64,
+            uniffiOutReturn: UnsafeMutablePointer<RustBuffer>,
+            uniffiCallStatus: UnsafeMutablePointer<RustCallStatus>
+        ) in
+
+            let makeCall: @Sendable () throws -> VaultBootTime? = {
+                () throws -> VaultBootTime? in
+                guard let uniffiObj = try? FfiConverterCallbackInterfaceVaultClockProvider.handleMap.get(handle: uniffiHandle) else {
+                    throw UniffiInternalError.unexpectedStaleHandle
+                }
+                return try uniffiObj.readBootTime(
+                )
+            }
+
+
+            let writeReturn = { uniffiOutReturn.pointee = FfiConverterOptionTypeVaultBootTime.lower($0) }
+            uniffiTraitInterfaceCallWithError(
+                callStatus: uniffiCallStatus,
+                makeCall: makeCall,
+                writeReturn: writeReturn,
+                lowerError: FfiConverterTypePactError_lower
+            )
+        }
+    )
+
+    // Rust stores this pointer for future callback invocations, so it must live
+    // for the process lifetime (not just for the init function call).
+    //
+    // `nonisolated(unsafe)` is needed under Swift 6 strict concurrency.
+    // This is safe because the pointee is initialized once during static init
+    // and never mutated by either side of the FFI.  Its fields are C function pointers.
+    nonisolated(unsafe) static let vtablePtr: UnsafePointer<UniffiVTableCallbackInterfaceVaultClockProvider> = {
+        let ptr = UnsafeMutablePointer<UniffiVTableCallbackInterfaceVaultClockProvider>.allocate(capacity: 1)
+        ptr.initialize(to: vtable)
+        return UnsafePointer(ptr)
+    }()
+}
+
+private func uniffiCallbackInitVaultClockProvider() {
+    uniffi_pact_ffi_fn_init_callback_vtable_vaultclockprovider(UniffiCallbackInterfaceVaultClockProvider.vtablePtr)
+}
+
+// FfiConverter protocol for callback interfaces
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterCallbackInterfaceVaultClockProvider {
+    fileprivate static let handleMap = UniffiHandleMap<VaultClockProvider>()
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+extension FfiConverterCallbackInterfaceVaultClockProvider : FfiConverter {
+    typealias SwiftType = VaultClockProvider
+    typealias FfiType = UInt64
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public static func lift(_ handle: UInt64) throws -> SwiftType {
+        try handleMap.get(handle: handle)
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public static func lower(_ v: SwiftType) -> UInt64 {
+        return handleMap.insert(obj: v)
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public static func write(_ v: SwiftType, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(v))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterCallbackInterfaceVaultClockProvider_lift(_ handle: UInt64) throws -> VaultClockProvider {
+    return try FfiConverterCallbackInterfaceVaultClockProvider.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterCallbackInterfaceVaultClockProvider_lower(_ v: VaultClockProvider) -> UInt64 {
+    return FfiConverterCallbackInterfaceVaultClockProvider.lower(v)
+}
+
+
+
+
+/**
  * Protects the private database and the sidecars created by SQLite.
  */
 public protocol VaultFilesProvider: AnyObject, Sendable {
@@ -2968,6 +3228,54 @@ public func FfiConverterCallbackInterfaceVaultFilesProvider_lift(_ handle: UInt6
 #endif
 @Sendable public func FfiConverterCallbackInterfaceVaultFilesProvider_lower(_ v: VaultFilesProvider) -> UInt64 {
     return FfiConverterCallbackInterfaceVaultFilesProvider.lower(v)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterOptionUInt64: FfiConverterRustBuffer {
+    typealias SwiftType = UInt64?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterUInt64.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterUInt64.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterOptionTypeVaultBootTime: FfiConverterRustBuffer {
+    typealias SwiftType = VaultBootTime?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypeVaultBootTime.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypeVaultBootTime.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
 }
 
 #if swift(>=5.8)
@@ -3134,6 +3442,9 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_ffi_checksum_method_vaultcontroller_rotate_dek() != 34095) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_pact_ffi_checksum_method_vaultcontroller_rotate_recipient_seed() != 23888) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_pact_ffi_checksum_method_vaultcontroller_set_vault_label() != 25421) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -3143,7 +3454,7 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_ffi_checksum_method_vaultcontroller_verify_recipient_seed() != 10750) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_ffi_checksum_constructor_vaultcontroller_new() != 25959) {
+    if (uniffi_pact_ffi_checksum_constructor_vaultcontroller_new() != 6202) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_ffi_checksum_method_securestorageprovider_contains_item() != 27495) {
@@ -3158,11 +3469,15 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_ffi_checksum_method_securestorageprovider_delete_item() != 59596) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_pact_ffi_checksum_method_vaultclockprovider_read_boot_time() != 53888) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_pact_ffi_checksum_method_vaultfilesprovider_protect_files() != 31911) {
         return InitializationResult.apiChecksumMismatch
     }
 
     uniffiCallbackInitSecureStorageProvider()
+    uniffiCallbackInitVaultClockProvider()
     uniffiCallbackInitVaultFilesProvider()
     return InitializationResult.ok
 }()

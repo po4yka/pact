@@ -64,7 +64,14 @@ fun VaultScreen(model: VaultViewModel, onAbout: () -> Unit, modifier: Modifier =
                 if (status == null) {
                     LockedVaultActions(state.busy, model::unlock, model::create)
                 } else {
-                    VaultSettings(status, state.busy, model::save, model::rotate, model::verifySeed)
+                    VaultSettings(
+                        status,
+                        state.busy,
+                        model::save,
+                        model::rotate,
+                        model::verifySeed,
+                        { model.rotateRecipient(status) },
+                    )
                 }
                 VaultMessages(state, onLock = model::lock)
                 TextButton(
@@ -113,14 +120,40 @@ internal fun VaultSettings(
     save: (String) -> Unit,
     rotate: () -> Unit,
     verify: () -> Unit,
+    rotateRecipient: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         var draft by remember(status) { mutableStateOf(status.label) }
+        var confirming by remember(status) { mutableStateOf(false) }
+        if (confirming) {
+            ConfirmRecipientRotation(status, busy, rotateRecipient) { confirming = false }
+            return@Column
+        }
         Text(
             stringResource(R.string.vault_generation, status.keyGeneration.toString()),
             Modifier.sensitiveData(),
         )
+        VaultNames(status.label, draft, busy) { draft = it }
+        Button(onClick = { save(draft) }, enabled = !busy && draft != status.label) {
+            Text(stringResource(R.string.vault_save))
+        }
+        TextButton(onClick = rotate, enabled = !busy) {
+            Text(stringResource(R.string.vault_rotate))
+        }
+        RecipientGenerations(status)
+        TextButton(onClick = verify, enabled = !busy) {
+            Text(stringResource(R.string.vault_verify_seed))
+        }
+        TextButton(onClick = { confirming = true }, enabled = !busy) {
+            Text(stringResource(R.string.vault_rotate_recipient))
+        }
+    }
+}
+
+@Composable
+private fun VaultNames(label: String, draft: String, busy: Boolean, select: (String) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(stringResource(R.string.vault_label))
         val names =
             listOf(
@@ -128,8 +161,8 @@ internal fun VaultSettings(
                 "Work" to R.string.vault_work,
                 "Family" to R.string.vault_family,
             )
-        if (status.label.isNotEmpty() && names.none { it.first == status.label }) {
-            Text(status.label, Modifier.sensitiveData())
+        if (label.isNotEmpty() && names.none { it.first == label }) {
+            Text(label, Modifier.sensitiveData())
         }
         Column(Modifier.selectableGroup()) {
             names.forEach { (name, resource) ->
@@ -140,7 +173,7 @@ internal fun VaultSettings(
                             selected = selected,
                             enabled = !busy,
                             role = Role.RadioButton,
-                            onClick = { draft = name },
+                            onClick = { select(name) },
                         )
                         .heightIn(min = 48.dp)
                         .padding(vertical = 8.dp)
@@ -152,14 +185,43 @@ internal fun VaultSettings(
                 }
             }
         }
-        Button(onClick = { save(draft) }, enabled = !busy && draft != status.label) {
-            Text(stringResource(R.string.vault_save))
+    }
+}
+
+@Composable
+private fun ConfirmRecipientRotation(
+    status: VaultStatus,
+    busy: Boolean,
+    onConfirm: () -> Unit,
+    onCancel: () -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        RecipientGenerations(status)
+        Text(stringResource(R.string.vault_recipient_warning))
+        Button(onClick = onConfirm, enabled = !busy) {
+            Text(stringResource(R.string.vault_confirm_recipient))
         }
-        TextButton(onClick = rotate, enabled = !busy) {
-            Text(stringResource(R.string.vault_rotate))
+        TextButton(onClick = onCancel, enabled = !busy) {
+            Text(stringResource(android.R.string.cancel))
         }
-        TextButton(onClick = verify, enabled = !busy) {
-            Text(stringResource(R.string.vault_verify_seed))
+    }
+}
+
+@Composable
+private fun RecipientGenerations(status: VaultStatus) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(
+            stringResource(
+                R.string.vault_recipient_generation,
+                status.recipientGeneration.toString(),
+            ),
+            Modifier.sensitiveData(),
+        )
+        status.retiringGeneration?.let {
+            Text(
+                stringResource(R.string.vault_retiring_generation, it.toString()),
+                Modifier.sensitiveData(),
+            )
         }
     }
 }

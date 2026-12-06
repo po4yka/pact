@@ -38,9 +38,9 @@ class VaultViewModelTest {
             model.enterForeground { fresh }
             model.unlock()
             testScheduler.runCurrent()
-            fresh.answer.complete(VaultStatus(2uL, "Current session"))
+            fresh.answer.complete(VaultStatus(2uL, "Current session", 1uL, null))
             testScheduler.runCurrent()
-            blocked.answer.complete(VaultStatus(1uL, "Stale session"))
+            blocked.answer.complete(VaultStatus(1uL, "Stale session", 1uL, null))
             testScheduler.runCurrent()
             assertEquals("Current session", model.uiState.value.status?.label)
             assertFalse(fresh.locked)
@@ -81,7 +81,7 @@ class VaultViewModelTest {
             val vault = RecordingVault()
             model.enterForeground { vault }
             model.unlock()
-            vault.answer.complete(VaultStatus(1uL, "Private name"))
+            vault.answer.complete(VaultStatus(1uL, "Private name", 1uL, null))
             testScheduler.runCurrent()
             assertEquals("Private name", model.uiState.value.status?.label)
             model.rotate()
@@ -94,10 +94,36 @@ class VaultViewModelTest {
         }
     }
 
+    @Test
+    fun anOldConfirmationCannotRotateTheNewRecipientKey() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(dispatcher)
+        try {
+            val model = VaultViewModel(dispatcher)
+            val vault = RecordingVault()
+            model.enterForeground { vault }
+            val first = VaultStatus(1uL, "Private name", 1uL, null)
+            vault.answer.complete(first)
+            model.unlock()
+            testScheduler.runCurrent()
+            model.rotateRecipient(first)
+            model.rotateRecipient(first)
+            testScheduler.runCurrent()
+            assertEquals(2uL, model.uiState.value.status?.recipientGeneration)
+            assertEquals(1uL, model.uiState.value.status?.retiringGeneration)
+            model.rotateRecipient(first)
+            testScheduler.runCurrent()
+            assertEquals(1, vault.rotations)
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
     private class RecordingVault : VaultSession {
         val answer = CompletableDeferred<VaultStatus>()
         var called = false
         var locked = false
+        var rotations = 0
 
         override suspend fun unlockVault(): VaultStatus {
             called = true
@@ -107,6 +133,11 @@ class VaultViewModelTest {
         override suspend fun createVault() = unlockVault()
 
         override suspend fun verifyRecipientSeed() = unlockVault()
+
+        override suspend fun rotateRecipientSeed(): VaultStatus {
+            rotations++
+            return VaultStatus(1uL, "Private name", 2uL, 1uL)
+        }
 
         override suspend fun setVaultLabel(label: String) = unlockVault()
 

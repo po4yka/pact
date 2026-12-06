@@ -23,7 +23,9 @@ mod error;
 mod id;
 mod operation;
 mod profile;
+mod route;
 mod time;
+pub use route::{CapsuleBinding, Direction, Endpoint, Route};
 
 pub use error::{ErrorCategory, LengthError};
 pub use id::{

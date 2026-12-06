@@ -24,8 +24,15 @@ private actor DelayedVault: PactVault {
         }
     }
 
-    func finish() {
-        response?.resume(returning: VaultStatus(keyGeneration: 7, label: "Private label"))
+    func finish(generation: UInt64 = 1) {
+        response?.resume(
+            returning: VaultStatus(
+                keyGeneration: 7,
+                label: "Private label",
+                recipientGeneration: generation,
+                retiringGeneration: nil
+            )
+        )
         response = nil
     }
 
@@ -33,6 +40,22 @@ private actor DelayedVault: PactVault {
 }
 
 @Suite struct VaultModelTests {
+    @Test func rotationClearsVerificationOfThePreviousSeed() async throws {
+        let handle = DelayedVault()
+        let model = VaultModel(cancelProbes: {}) { handle }
+        let verify = try #require(model.start(.verifyRecipientSeed))
+        await handle.waitForRequest()
+        await handle.finish()
+        await verify.value
+        #expect(model.verifiedSeed)
+        let rotate = try #require(model.start(.rotateRecipientSeed))
+        await handle.waitForRequest()
+        await handle.finish(generation: 2)
+        await rotate.value
+        #expect(model.status?.recipientGeneration == 2)
+        #expect(!model.verifiedSeed)
+    }
+
     @Test func lockCancelsProbesEvenWithoutAVaultHandle() {
         var cancelled = false
         let model = VaultModel(cancelProbes: { cancelled = true }) { DelayedVault() }
@@ -73,7 +96,15 @@ private actor DelayedVault: PactVault {
         #expect(model.start(.rotateDataKey) == nil)
         await handle.finish()
         await request.value
-        #expect(model.status == VaultStatus(keyGeneration: 7, label: "Private label"))
+        #expect(
+            model.status
+                == VaultStatus(
+                    keyGeneration: 7,
+                    label: "Private label",
+                    recipientGeneration: 1,
+                    retiringGeneration: nil
+                )
+        )
         model.lock()
         #expect(model.status == nil)
     }

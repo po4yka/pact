@@ -85,29 +85,19 @@ pub(crate) fn seal(key: &Public, route: &Route, content: &[u8]) -> Result<Vec<u8
 }
 
 pub(crate) fn open(key: &Private, route: &Route, bytes: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
-    if bytes.len() > 262_144 || route.capsule.profile != 2 {
+    let capsule = pact_codec::Capsule::read(bytes)?;
+    if capsule.binding != route.capsule
+        || capsule.ciphertext.len() > SignedRequest::MAX_PAYLOAD_LEN + 2 + 16
+    {
         return Err(Rejected);
     }
-    let mut r = Reader::new(bytes);
-    r.map(3)?;
-    r.require(0)?;
-    r.map(4)?;
-    for field in [0, 1, 1, 2, 2] {
-        r.require(field)?;
-    }
-    let id = r.fixed()?;
-    r.require(3)?;
-    if &r.fixed::<32>()? != route.capsule.reference.as_bytes() {
-        return Err(Rejected);
-    }
-    r.require(1)?;
-    let enc = r.bytes(1120)?;
-    r.require(2)?;
-    let ct = r.bytes(SignedRequest::MAX_PAYLOAD_LEN + 2 + 16)?;
-    r.finish()?;
-    let mut aad = Writer::default();
-    header(&mut aad, route, &id)?;
-    decrypt(key, &info(route)?, &aad.finish(), enc, ct)
+    decrypt(
+        key,
+        &info(route)?,
+        capsule.header,
+        capsule.enc,
+        capsule.ciphertext,
+    )
 }
 
 pub(crate) fn signed(

@@ -6,6 +6,9 @@
 
 #![forbid(unsafe_code)]
 
+mod capsule;
+pub use capsule::Capsule;
+
 use minicbor::{Decoder, Encoder};
 use pact_types::ErrorCategory;
 
@@ -19,6 +22,12 @@ impl Default for Writer {
 }
 
 impl Writer {
+    /// Number of encoded bytes before any fixed-size record padding.
+    #[must_use]
+    pub fn byte_count(&self) -> usize {
+        self.0.writer().len()
+    }
+
     /// Starts a map of a known length.
     ///
     /// # Errors
@@ -154,13 +163,24 @@ impl<'a> Reader<'a> {
     /// Returns a malformed-input error for an indefinite length, a length of
     /// zero or over `max`, or a nonminimal length.
     pub fn array_up_to(&mut self, max: u64) -> Result<u64, ErrorCategory> {
+        self.array_in(1..=max)
+    }
+    /// Reads a definite array with a bounded number of elements.
+    ///
+    /// # Errors
+    ///
+    /// Rejects nonminimal lengths and counts outside the range.
+    pub fn array_in(
+        &mut self,
+        range: core::ops::RangeInclusive<u64>,
+    ) -> Result<u64, ErrorCategory> {
         let start = self.0.position();
         let length = self
             .0
             .array()
             .map_err(|_| ErrorCategory::MalformedInput)?
             .ok_or(ErrorCategory::MalformedInput)?;
-        if length == 0 || length > max {
+        if !range.contains(&length) {
             return Err(ErrorCategory::MalformedInput);
         }
         self.width(start, length, 0)?;
@@ -261,21 +281,6 @@ impl<'a> Reader<'a> {
             Err(ErrorCategory::MalformedInput)
         }
     }
-}
-
-/// Reads the generation-1 seed commitment in local vault schema 1.
-///
-/// # Errors
-///
-/// Rejects a wrong generation or slot, noncanonical encoding, incorrect digest length or trailing bytes.
-pub fn initial_seed_commitment(bytes: &[u8]) -> Result<[u8; 64], ErrorCategory> {
-    let mut reader = Reader::new(bytes);
-    reader.array(3)?;
-    reader.require(1)?;
-    reader.require(1)?;
-    let digest = reader.fixed()?;
-    reader.finish()?;
-    Ok(digest)
 }
 
 #[cfg(test)]

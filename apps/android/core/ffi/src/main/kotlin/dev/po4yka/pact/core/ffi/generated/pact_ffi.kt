@@ -722,6 +722,9 @@ internal interface UniffiCallbackInterfaceSecureStorageProviderMethod2 : com.sun
 internal interface UniffiCallbackInterfaceSecureStorageProviderMethod3 : com.sun.jna.Callback {
     fun callback(`uniffiHandle`: Long,`item`: RustBuffer.ByValue,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
+internal interface UniffiCallbackInterfaceVaultClockProviderMethod0 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`uniffiOutReturn`: RustBuffer,uniffiCallStatus: UniffiRustCallStatus,)
+}
 internal interface UniffiCallbackInterfaceVaultFilesProviderMethod0 : com.sun.jna.Callback {
     fun callback(`uniffiHandle`: Long,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
@@ -750,6 +753,25 @@ internal open class UniffiVTableCallbackInterfaceSecureStorageProvider(
         `protectItem` = other.`protectItem`
         `openItem` = other.`openItem`
         `deleteItem` = other.`deleteItem`
+    }
+
+}
+@Structure.FieldOrder("uniffiFree", "uniffiClone", "readBootTime")
+internal open class UniffiVTableCallbackInterfaceVaultClockProvider(
+    @JvmField internal var `uniffiFree`: UniffiCallbackInterfaceFree? = null,
+    @JvmField internal var `uniffiClone`: UniffiCallbackInterfaceClone? = null,
+    @JvmField internal var `readBootTime`: UniffiCallbackInterfaceVaultClockProviderMethod0? = null,
+) : Structure() {
+    class UniffiByValue(
+        `uniffiFree`: UniffiCallbackInterfaceFree? = null,
+        `uniffiClone`: UniffiCallbackInterfaceClone? = null,
+        `readBootTime`: UniffiCallbackInterfaceVaultClockProviderMethod0? = null,
+    ): UniffiVTableCallbackInterfaceVaultClockProvider(`uniffiFree`,`uniffiClone`,`readBootTime`,), Structure.ByValue
+
+   internal fun uniffiSetValue(other: UniffiVTableCallbackInterfaceVaultClockProvider) {
+        `uniffiFree` = other.`uniffiFree`
+        `uniffiClone` = other.`uniffiClone`
+        `readBootTime` = other.`readBootTime`
     }
 
 }
@@ -809,6 +831,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_ffi_checksum_method_vaultcontroller_rotate_dek(
     ): Int
+    external fun uniffi_pact_ffi_checksum_method_vaultcontroller_rotate_recipient_seed(
+    ): Int
     external fun uniffi_pact_ffi_checksum_method_vaultcontroller_set_vault_label(
     ): Int
     external fun uniffi_pact_ffi_checksum_method_vaultcontroller_unlock_vault(
@@ -824,6 +848,8 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_pact_ffi_checksum_method_securestorageprovider_open_item(
     ): Int
     external fun uniffi_pact_ffi_checksum_method_securestorageprovider_delete_item(
+    ): Int
+    external fun uniffi_pact_ffi_checksum_method_vaultclockprovider_read_boot_time(
     ): Int
     external fun uniffi_pact_ffi_checksum_method_vaultfilesprovider_protect_files(
     ): Int
@@ -845,6 +871,7 @@ internal object UniffiLib {
         Native.register(UniffiLib::class.java, findLibraryName(componentName = "pact_ffi"))
         uniffiEnsureInitialized()
         uniffiCallbackInterfaceSecureStorageProvider.register(this)
+        uniffiCallbackInterfaceVaultClockProvider.register(this)
         uniffiCallbackInterfaceVaultFilesProvider.register(this)
 
     }
@@ -854,13 +881,15 @@ internal object UniffiLib {
     ): Long
     external fun uniffi_pact_ffi_fn_free_vaultcontroller(`handle`: Long,uniffi_out_err: Pointer,
     ): Unit
-    external fun uniffi_pact_ffi_fn_constructor_vaultcontroller_new(`directory`: RustBuffer.ByValue,`storage`: Long,`files`: Long,uniffi_out_err: Pointer,
+    external fun uniffi_pact_ffi_fn_constructor_vaultcontroller_new(`directory`: RustBuffer.ByValue,`storage`: Long,`files`: Long,`clock`: Long,uniffi_out_err: Pointer,
     ): Long
     external fun uniffi_pact_ffi_fn_method_vaultcontroller_create_vault(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_ffi_fn_method_vaultcontroller_lock_vault(`ptr`: Long,uniffi_out_err: Pointer,
     ): Unit
     external fun uniffi_pact_ffi_fn_method_vaultcontroller_rotate_dek(`ptr`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_ffi_fn_method_vaultcontroller_rotate_recipient_seed(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_ffi_fn_method_vaultcontroller_set_vault_label(`ptr`: Long,`label`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
@@ -869,6 +898,8 @@ internal object UniffiLib {
     external fun uniffi_pact_ffi_fn_method_vaultcontroller_verify_recipient_seed(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_ffi_fn_init_callback_vtable_securestorageprovider(`vtable`: UniffiVTableCallbackInterfaceSecureStorageProvider,
+    ): Unit
+    external fun uniffi_pact_ffi_fn_init_callback_vtable_vaultclockprovider(`vtable`: UniffiVTableCallbackInterfaceVaultClockProvider,
     ): Unit
     external fun uniffi_pact_ffi_fn_init_callback_vtable_vaultfilesprovider(`vtable`: UniffiVTableCallbackInterfaceVaultFilesProvider,
     ): Unit
@@ -1015,6 +1046,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_rotate_dek() and 0xFFFF) != 34095) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_rotate_recipient_seed() and 0xFFFF) != 23888) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_set_vault_label() and 0xFFFF) != 25421) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -1024,7 +1058,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_verify_recipient_seed() and 0xFFFF) != 10750) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_ffi_checksum_constructor_vaultcontroller_new() and 0xFFFF) != 25959) {
+    if ((lib.uniffi_pact_ffi_checksum_constructor_vaultcontroller_new() and 0xFFFF) != 6202) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_ffi_checksum_method_securestorageprovider_contains_item() and 0xFFFF) != 27495) {
@@ -1037,6 +1071,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_ffi_checksum_method_securestorageprovider_delete_item() and 0xFFFF) != 59596) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_ffi_checksum_method_vaultclockprovider_read_boot_time() and 0xFFFF) != 53888) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_ffi_checksum_method_vaultfilesprovider_protect_files() and 0xFFFF) != 31911) {
@@ -1574,6 +1611,15 @@ public interface VaultControllerInterface {
     fun `rotateDek`(): VaultStatus
 
     /**
+     * Rotates the recipient key of the unlocked vault.
+     *
+     * # Errors
+     *
+     * Rejects a denied prompt, invalid binding or failed transaction.
+     */
+    fun `rotateRecipientSeed`(): VaultStatus
+
+    /**
      * Commits the local name to the encrypted settings record.
      *
      * # Errors
@@ -1637,7 +1683,7 @@ open class VaultController: Disposable, AutoCloseable, VaultControllerInterface
      *
      * Rejects an invalid path.
      */
-    constructor(`directory`: kotlin.String, `storage`: SecureStorageProvider, `files`: VaultFilesProvider) :
+    constructor(`directory`: kotlin.String, `storage`: SecureStorageProvider, `files`: VaultFilesProvider, `clock`: VaultClockProvider) :
         this(UniffiWithHandle,
     uniffiRustCallWithError(PactException) { _status ->
     UniffiLib.uniffi_pact_ffi_fn_constructor_vaultcontroller_new(
@@ -1645,7 +1691,8 @@ open class VaultController: Disposable, AutoCloseable, VaultControllerInterface
 
         FfiConverterString.lower(`directory`),
         FfiConverterTypeSecureStorageProvider.lower(`storage`),
-        FfiConverterTypeVaultFilesProvider.lower(`files`),_status)
+        FfiConverterTypeVaultFilesProvider.lower(`files`),
+        FfiConverterTypeVaultClockProvider.lower(`clock`),_status)
 }
     )
 
@@ -1784,6 +1831,27 @@ open class VaultController: Disposable, AutoCloseable, VaultControllerInterface
     callWithHandle {
     uniffiRustCallWithError(PactException) { _status ->
     UniffiLib.uniffi_pact_ffi_fn_method_vaultcontroller_rotate_dek(
+        it,
+        _status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Rotates the recipient key of the unlocked vault.
+     *
+     * # Errors
+     *
+     * Rejects a denied prompt, invalid binding or failed transaction.
+     */
+    @Throws(PactException::class)override fun `rotateRecipientSeed`(): VaultStatus {
+            return FfiConverterTypeVaultStatus.lift(
+    callWithHandle {
+    uniffiRustCallWithError(PactException) { _status ->
+    UniffiLib.uniffi_pact_ffi_fn_method_vaultcontroller_rotate_recipient_seed(
         it,
         _status)
 }
@@ -2264,6 +2332,53 @@ public object FfiConverterTypeSecretItemLength: FfiConverterRustBuffer<SecretIte
 
 
 /**
+ * A local boot marker and monotonic reading that includes sleep.
+ */
+data class VaultBootTime (
+    /**
+     * Platform evidence that changes at reboot. Never transmitted to a peer.
+     */
+    val `bootId`: kotlin.String
+    ,
+    /**
+     * Milliseconds from the boot origin.
+     */
+    val `elapsedMillis`: kotlin.ULong
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeVaultBootTime: FfiConverterRustBuffer<VaultBootTime> {
+    override fun read(buf: ByteBuffer): VaultBootTime {
+        return VaultBootTime(
+            FfiConverterString.read(buf),
+            FfiConverterULong.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: VaultBootTime) = (
+            FfiConverterString.allocationSize(value.`bootId`) +
+            FfiConverterULong.allocationSize(value.`elapsedMillis`)
+    )
+
+    override fun write(value: VaultBootTime, buf: ByteBuffer) {
+            FfiConverterString.write(value.`bootId`, buf)
+            FfiConverterULong.write(value.`elapsedMillis`, buf)
+    }
+}
+
+
+
+/**
  * The authenticated projection of the open vault.
  */
 data class VaultStatus (
@@ -2276,6 +2391,16 @@ data class VaultStatus (
      * The local vault name.
      */
     val `label`: kotlin.String
+    ,
+    /**
+     * Active X-Wing generation.
+     */
+    val `recipientGeneration`: kotlin.ULong
+    ,
+    /**
+     * Stored previous generation, subject to the receive deadline.
+     */
+    val `retiringGeneration`: kotlin.ULong?
 
 ){
 
@@ -2294,17 +2419,23 @@ public object FfiConverterTypeVaultStatus: FfiConverterRustBuffer<VaultStatus> {
         return VaultStatus(
             FfiConverterULong.read(buf),
             FfiConverterString.read(buf),
+            FfiConverterULong.read(buf),
+            FfiConverterOptionalULong.read(buf),
         )
     }
 
     override fun allocationSize(value: VaultStatus) = (
             FfiConverterULong.allocationSize(value.`keyGeneration`) +
-            FfiConverterString.allocationSize(value.`label`)
+            FfiConverterString.allocationSize(value.`label`) +
+            FfiConverterULong.allocationSize(value.`recipientGeneration`) +
+            FfiConverterOptionalULong.allocationSize(value.`retiringGeneration`)
     )
 
     override fun write(value: VaultStatus, buf: ByteBuffer) {
             FfiConverterULong.write(value.`keyGeneration`, buf)
             FfiConverterString.write(value.`label`, buf)
+            FfiConverterULong.write(value.`recipientGeneration`, buf)
+            FfiConverterOptionalULong.write(value.`retiringGeneration`, buf)
     }
 }
 
@@ -3238,6 +3369,80 @@ public object FfiConverterTypeSecureStorageProvider: FfiConverterCallbackInterfa
 
 
 /**
+ * Supplies time evidence for previous recipient key use.
+ */
+public interface VaultClockProvider {
+
+    /**
+     * Returns no evidence when the boot identity cannot be established.
+     *
+     * # Errors
+     *
+     * A provider error aborts the operation.
+     */
+    fun `readBootTime`(): VaultBootTime?
+
+    companion object
+}
+
+
+
+// Put the implementation in an object so we don't pollute the top-level namespace
+internal object uniffiCallbackInterfaceVaultClockProvider {
+    internal object `readBootTime`: UniffiCallbackInterfaceVaultClockProviderMethod0 {
+        override fun callback(`uniffiHandle`: Long,`uniffiOutReturn`: RustBuffer,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeVaultClockProvider.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`readBootTime`(
+                )
+            }
+            val writeReturn = { value: VaultBootTime? -> uniffiOutReturn.setValue(FfiConverterOptionalTypeVaultBootTime.lower(value)) }
+            uniffiTraitInterfaceCallWithError(
+                uniffiCallStatus,
+                makeCall,
+                writeReturn,
+                { e: PactException -> FfiConverterTypePactError.lower(e) }
+            )
+        }
+    }
+
+    internal object uniffiFree: UniffiCallbackInterfaceFree {
+        override fun callback(handle: Long) {
+            FfiConverterTypeVaultClockProvider.handleMap.remove(handle)
+        }
+    }
+
+    internal object uniffiClone: UniffiCallbackInterfaceClone {
+        override fun callback(handle: Long): Long {
+            return FfiConverterTypeVaultClockProvider.handleMap.clone(handle)
+        }
+    }
+
+    internal var vtable = UniffiVTableCallbackInterfaceVaultClockProvider.UniffiByValue(
+        uniffiFree,
+        uniffiClone,
+        `readBootTime`,
+    )
+
+    // Registers the foreign callback with the Rust side.
+    // This method is generated for each callback interface.
+    internal fun register(lib: UniffiLib) {
+        lib.uniffi_pact_ffi_fn_init_callback_vtable_vaultclockprovider(vtable)
+    }
+}
+
+/**
+ * The ffiConverter which transforms the Callbacks in to handles to pass to Rust.
+ *
+ * @suppress
+ */
+public object FfiConverterTypeVaultClockProvider: FfiConverterCallbackInterface<VaultClockProvider>()
+
+
+
+
+
+/**
  * Protects the private database and the sidecars created by SQLite.
  */
 public interface VaultFilesProvider {
@@ -3306,6 +3511,70 @@ internal object uniffiCallbackInterfaceVaultFilesProvider {
  * @suppress
  */
 public object FfiConverterTypeVaultFilesProvider: FfiConverterCallbackInterface<VaultFilesProvider>()
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalULong: FfiConverterRustBuffer<kotlin.ULong?> {
+    override fun read(buf: ByteBuffer): kotlin.ULong? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterULong.read(buf)
+    }
+
+    override fun allocationSize(value: kotlin.ULong?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterULong.allocationSize(value)
+        }
+    }
+
+    override fun write(value: kotlin.ULong?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterULong.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalTypeVaultBootTime: FfiConverterRustBuffer<VaultBootTime?> {
+    override fun read(buf: ByteBuffer): VaultBootTime? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeVaultBootTime.read(buf)
+    }
+
+    override fun allocationSize(value: VaultBootTime?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeVaultBootTime.allocationSize(value)
+        }
+    }
+
+    override fun write(value: VaultBootTime?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeVaultBootTime.write(value, buf)
+        }
+    }
+}
 
 
 
