@@ -4,6 +4,8 @@
 
 These separate development apps exchange one test request and one signed decision. They cannot authorize a payment or establish a permanent contact. Use two devices in person and a trusted USB host. Follow the [Android instructions](../../../apps/android/README.md#stage-b-test-exchange) and the [iOS instructions](../../../apps/ios/Exchange/README.md) to build the apps and transfer packets between their private directories.
 
+The separate [quorum trial](QUORUM.md) uses four participants. It cannot run in a contact check session.
+
 ## Run one check
 
 1. Start a new session on each device. To test [Android Protected Confirmation](ATTESTATION.md), use Android as the responder and select enrollment before pairing. On iOS, supply the independently verified APK certificate digest and explicitly request the Google status list. Google sees the network address of the verifier.

@@ -441,6 +441,8 @@ The request, response, and trust event structures that become `payload` are in [
 
 An endorsement of an identity-scope trust event is not addressed to one contact. Candidate: in its signed object, `intended_recipient_reference` and `relationship_reference` have a fixed value that means each holder of a pinned bundle of this identity. Thus the same signed event is valid for each contact, and a contact or the holder of a paper copy can forward it without a change. A relationship-scope event keeps the two references of its relationship. The fixed value and its encoding are part of the trust head decision in [ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production).
 
+The [Stage B quorum trial](../tools/compatibility/approval-exchange/QUORUM.md) implements a two-device permission change and contact forwarding. The candidate state and addressing rules apply only to that trial.
+
 A signing provider receives the exact immutable `ToBeSigned` bytes or a handle to the related buffer. A hash in an operation token binds a callback to the operation. It does not replace the message to sign. See [ARCHITECTURE.md §15.2](ARCHITECTURE.md#152-native-interfaces).
 
 ### 7.4. Domain separation labels

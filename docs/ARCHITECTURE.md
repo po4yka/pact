@@ -941,6 +941,8 @@ The first canonical trust state of an identity scope has version 1. Each accepte
 
 Conflicting events with the same previous version are not merged by the rule "the last date wins". The state changes to conflict, and sensitive actions are suspended until resolution by the defined policy.
 
+The [Stage B quorum trial](../tools/compatibility/approval-exchange/QUORUM.md) implements a two-device permission change and contact forwarding. The candidate state and addressing rules apply only to that trial.
+
 #### 11.2.1. Profile changes
 
 **Candidate for Stage A.** These rules apply to the signature and capsule profiles of a relationship. Rust permits an operation only when both the local application policy and the committed relationship policy permit each profile for its purpose. Installing support for a successor does not give it authority over an existing contact.
