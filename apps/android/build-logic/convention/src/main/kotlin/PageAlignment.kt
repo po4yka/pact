@@ -162,6 +162,31 @@ object PageAlignment {
         return defects
     }
 
+    /**
+     * Returns the defects of the APKs that bundletool makes from one App Bundle.
+     *
+     * Each APK MUST pass [apkDefects]. A split APK has the libraries of one ABI only, so the
+     * requirement of each library of [requiredLibraries] for each ABI of [requiredAbis] applies to
+     * all APKs together.
+     */
+    fun apkSetDefects(
+        apks: List<File>,
+        requiredAbis: List<String>,
+        requiredLibraries: List<String>,
+    ): List<String> {
+        if (apks.isEmpty()) return listOf("the APK set has no APK")
+        val defects = apks.flatMap { apkDefects(it, emptyList(), emptyList()) }.toMutableList()
+        val names = apks.flatMap { apk -> nativeLibraries(apk).map { it.name } }.toSet()
+        for (abi in requiredAbis) {
+            for (library in requiredLibraries) {
+                if ("lib/$abi/$library" !in names) {
+                    defects += "the APK set has no $library for the ABI $abi"
+                }
+            }
+        }
+        return defects
+    }
+
     private fun centralDirectory(file: RandomAccessFile): Pair<Int, Long> {
         val length = file.length()
         require(length >= END_OF_CENTRAL_DIRECTORY_SIZE) { "The file is not a ZIP archive" }

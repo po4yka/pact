@@ -122,7 +122,7 @@ jobs:
 
       - name: Release build
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
-        run: ./gradlew --warning-mode=fail assembleRelease
+        run: ./gradlew --warning-mode=fail assembleRelease bundleRelease
 
   android-detekt:
     name: android-detekt

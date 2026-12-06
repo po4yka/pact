@@ -69,6 +69,7 @@ API 37 has these effects on the UI:
 | --- | --- |
 | Gradle | 9.9.3 |
 | Android Gradle Plugin | 9.5.3 |
+| bundletool (build-logic, `compileOnly`; the version that AGP 9.5.3 uses) | 1.18.3 |
 | JDK that runs Gradle | 21 (`gradle/gradle-daemon-jvm.properties` pins the level; the build is verified with 21.0.13.1) |
 | JVM bytecode target | 21 |
 | Android NDK | r30 LTS (`30.0.16248370`) |
@@ -76,7 +77,7 @@ API 37 has these effects on the UI:
 - Gradle uses the Kotlin DSL, one version catalog (`gradle/libs.versions.toml`), and convention plugins in an included build `build-logic`.
 - AGP 9 has built-in Kotlin support. The build does not apply `org.jetbrains.kotlin.android`.
 - The default NDK of AGP 9.5 is 28.2. The build sets `ndkVersion` explicitly to the LTS release.
-- A Gradle task calls `cargo ndk` and puts the `.so` files into `jniLibs`. The release build verifies the 16 KB alignment of each `.so` file, including the files of JNA ([ARCHITECTURE.md §14.11](ARCHITECTURE.md#1411-delivery-and-compatibility)). The `libjnidispatch.so` files of JNA 5.19.1 for `arm64-v8a` and `x86_64` pass this check.
+- A Gradle task calls `cargo ndk` and puts the `.so` files into `jniLibs`. The build verifies the 16 KB alignment of each `.so` file in each APK and, after each `bundle<Variant>` task, in the APKs that bundletool makes from the App Bundle, including the files of JNA ([ARCHITECTURE.md §14.11](ARCHITECTURE.md#1411-delivery-and-compatibility)). The `libjnidispatch.so` files of JNA 5.19.1 for `arm64-v8a` and `x86_64` pass this check.
 - R8 runs in full mode. The keep rules cover the UniFFI bindings and JNA.
 - The manifest of `:app` sets `android:memtagMode="sync"` on `<application>` for each build type ([ARCHITECTURE.md §14.10](ARCHITECTURE.md#1410-parser-and-mte)). No source set overrides it. The Rust libraries are not built with `-fsanitize=memtag`.
 

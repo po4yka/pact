@@ -53,6 +53,25 @@ extensions.configure<ApplicationAndroidComponentsExtension> {
             }
         tasks.matching { it.name == "package$variantName" }.configureEach { finalizedBy(verify) }
         tasks.matching { it.name == "assemble$variantName" }.configureEach { dependsOn(verify) }
+        val verifyBundle =
+            tasks.register<VerifyBundlePageAlignmentTask>(
+                "verify${variantName}BundlePageAlignment",
+            ) {
+                group = "verification"
+                description =
+                    "Checks the 16 KB alignment of each native library in the APKs of the bundle."
+                bundle.set(variant.artifacts.get(SingleArtifact.BUNDLE))
+                aapt2.set(sdkComponents.aapt2.flatMap { it.executable })
+                bundletoolVersion.set(project.pactVersion("bundletool"))
+                requiredAbis.set(pactAbis)
+                requiredLibraries.set(listOf("libpact_ffi.so"))
+                report.set(
+                    layout.buildDirectory.file("reports/page-alignment/${variant.name}-bundle.txt"),
+                )
+            }
+        tasks
+            .matching { it.name == "bundle$variantName" }
+            .configureEach { finalizedBy(verifyBundle) }
 
         val verifyMemtag =
             tasks.register<VerifyMemtagModeTask>("verify${variantName}MemtagMode") {

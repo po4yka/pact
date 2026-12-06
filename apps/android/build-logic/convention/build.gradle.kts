@@ -40,6 +40,7 @@ if (pactDetekt) {
 
 dependencies {
     compileOnly(libs.android.gradle.plugin)
+    compileOnly(libs.bundletool)
     compileOnly(libs.kotlin.compose.gradle.plugin)
     compileOnly(libs.kotlin.serialization.gradle.plugin)
     compileOnly(libs.ksp.gradle.plugin)
