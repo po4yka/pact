@@ -141,6 +141,65 @@ class PageAlignmentTest {
     }
 
     @Test
+    fun splitApksThatTogetherHaveEachAbiHaveNoDefect() {
+        val apks =
+            listOf(
+                apk(listOf(Entry("classes.dex", ByteArray(64)))),
+                apk(listOf(Entry("lib/arm64-v8a/libpact_ffi.so", elf(16_384)))),
+                apk(listOf(Entry("lib/x86_64/libpact_ffi.so", elf(16_384)))),
+            )
+
+        assertEquals(
+            emptyList<String>(),
+            PageAlignment.apkSetDefects(apks, listOf("arm64-v8a", "x86_64"), rustLibrary),
+        )
+    }
+
+    @Test
+    fun anAbiThatNoApkOfTheSetHasIsADefect() {
+        val apks = listOf(apk(listOf(Entry("lib/arm64-v8a/libpact_ffi.so", elf(16_384)))))
+
+        val defects = PageAlignment.apkSetDefects(apks, listOf("arm64-v8a", "x86_64"), rustLibrary)
+
+        assertEquals(listOf("the APK set has no libpact_ffi.so for the ABI x86_64"), defects)
+    }
+
+    @Test
+    fun aDefectOfOneApkOfTheSetIsADefectOfTheSet() {
+        val aligned = apk(listOf(Entry("lib/arm64-v8a/libpact_ffi.so", elf(16_384))))
+        val unaligned =
+            apk(listOf(Entry("lib/x86_64/libpact_ffi.so", elf(16_384), aligned = false)))
+
+        val defects =
+            PageAlignment.apkSetDefects(
+                listOf(aligned, unaligned),
+                listOf("arm64-v8a", "x86_64"),
+                rustLibrary,
+            )
+
+        assertEquals(1, defects.size)
+        assertTrue(defects.single().startsWith("${unaligned.name}: lib/x86_64/libpact_ffi.so"))
+    }
+
+    @Test
+    fun aFileOfTheSetThatIsNotAnApkIsRejected() {
+        val apk = apk(listOf(Entry("lib/arm64-v8a/libpact_ffi.so", elf(16_384))))
+        val file = temporaryFolder.newFile("toc.apk").apply { writeBytes(ByteArray(1_024)) }
+
+        assertThrows(IllegalArgumentException::class.java) {
+            PageAlignment.apkSetDefects(listOf(apk, file), listOf("arm64-v8a"), rustLibrary)
+        }
+    }
+
+    @Test
+    fun anEmptyApkSetIsADefect() {
+        assertEquals(
+            listOf("the APK set has no APK"),
+            PageAlignment.apkSetDefects(emptyList(), listOf("arm64-v8a"), rustLibrary),
+        )
+    }
+
+    @Test
     fun aFileThatIsNotAZipArchiveIsRejected() {
         val file = temporaryFolder.newFile("not-an.apk").apply { writeBytes(ByteArray(1_024)) }
 

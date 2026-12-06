@@ -406,7 +406,7 @@ The `repo` job also runs the [capsule and quorum reference tests](CAPSULE-FORMAT
 | `rust-miri` | Linux, pinned nightly | Miri on the crates of [§3.6](#36-dynamic-analysis-in-ci) | Yes |
 | `rust-fuzz-smoke` | Linux, pinned nightly | A short run of each fuzz target | Yes |
 | `android-lint` | Linux | Stage B debug and test builds, unit tests and Lint. Both apps use the ktfmt check with `-Ppact.ktfmt=true`; `:app:lintRelease`; the build with `allWarningsAsErrors` and `--warning-mode=fail`; the module rules | Yes |
-| `android-test` | Linux | `testDebugUnitTest`; `verifyRoborazziDebug`; `assembleRelease` with R8, the 16 KB alignment check, and the MTE mode and exported activity checks ([§4.7](#47-mte-mode-and-exported-activities)); the tests of `build-logic` | Yes |
+| `android-test` | Linux | `testDebugUnitTest`; `verifyRoborazziDebug`; `assembleRelease` and `bundleRelease` with R8, the 16 KB alignment check of the APK and of the APKs that bundletool makes from the App Bundle, and the MTE mode and exported activity checks ([§4.7](#47-mte-mode-and-exported-activities)); the tests of `build-logic` | Yes |
 | `android-detekt` | Linux | detekt with type resolution | No |
 | `ios-lint` | macOS, Xcode 27.2 | `swift format lint --strict`; the build with warnings as errors; `swiftlint lint --strict`; `swiftlint analyze`; the Enhanced Security check ([§5.6](#56-enhanced-security)) | Yes, after the check of [§5.4](#54-swiftlint) |
 | `ios-test` | macOS, Xcode 27.2 | Stage B simulator tests, `apps/ios/test.sh`; `apps/ios/sanitize.sh address`; `apps/ios/sanitize.sh thread` ([§5.5](#55-sanitizers)) | Yes |
