@@ -10,6 +10,10 @@ pluginManagement {
                 includeGroupByRegex("androidx.*")
             }
         }
+        maven("https://maven-central.storage-download.googleapis.com/maven2") {
+            name = "MavenCentralMirror"
+            allowInsecureContinueWhenDisabled = true
+        }
         mavenCentral()
         gradlePluginPortal {
             content {
@@ -30,6 +34,10 @@ dependencyResolutionManagement {
                 includeGroupByRegex("com\\.google.*")
                 includeGroupByRegex("androidx.*")
             }
+        }
+        maven("https://maven-central.storage-download.googleapis.com/maven2") {
+            name = "MavenCentralMirror"
+            allowInsecureContinueWhenDisabled = true
         }
         mavenCentral()
     }

@@ -341,6 +341,7 @@ The tools in this section run on GitHub and on the computers of contributors. Th
 - A job that uploads SARIF has `security-events: write`, with an inline comment that states the reason. zizmor with `--persona=pedantic` reports a permission without such a comment.
 - `.github/actionlint.yaml` declares the runner label `xcode-27`. actionlint 1.7.12 is older than this GitHub-hosted label and reports it as unknown.
 - Each `gradle/actions/setup-gradle` step sets `cache-provider: basic`, the MIT-licensed cache provider. The default provider uses a library that is not open source.
+- The `codeql` job restores the Gradle cache with `cache-read-only: true`. It does not save the cache. Fewer downloads from Maven Central decrease the HTTP 429 answers.
 
 ### 6.4. Secrets
 
