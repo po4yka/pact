@@ -1,6 +1,12 @@
 // SPDX-License-Identifier: MPL-2.0
 
-use super::{PayloadHash, Result, digest};
+use pact_crypto::vault::SystemEntropy;
+use pact_types::{
+    CancellationGeneration, DeviceEpoch, OperationId, OperationToken, PolicyVersion,
+    SessionGeneration,
+};
+
+use super::{PayloadHash, Result, Snapshot, VaultStatus, digest};
 
 #[derive(Clone, Copy)]
 pub(super) enum Action<'a> {
@@ -28,4 +34,26 @@ impl Action<'_> {
             encoded.finish(),
         ))))
     }
+}
+
+pub(super) fn token(epoch: u64, hash: PayloadHash) -> Result<OperationToken> {
+    let operation_id = OperationId::from_bytes(SystemEntropy::public_bytes()?);
+    Ok(OperationToken {
+        operation_id,
+        session_generation: SessionGeneration::new(epoch),
+        device_epoch: DeviceEpoch::new(0),
+        policy_version: PolicyVersion::new(1),
+        immutable_payload_hash: hash,
+        cancellation_generation: CancellationGeneration::new(epoch),
+    })
+}
+
+pub(super) fn status(snapshot: &Snapshot) -> Result<VaultStatus> {
+    let index = snapshot.index()?;
+    Ok(VaultStatus {
+        recipient_generation: index.current.generation,
+        retiring_generation: index.retiring(),
+        key_generation: snapshot.boot.generation,
+        label: snapshot.label()?.to_owned(),
+    })
 }

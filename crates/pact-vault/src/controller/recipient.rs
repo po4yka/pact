@@ -39,7 +39,18 @@ impl Vault {
 
 impl Operation<'_> {
     fn clock(&self) -> Result<Option<BootTime>> {
-        self.callback(|| (self.vault.clock)())
+        let Some(now) = self.callback(|| (self.vault.clock)())? else {
+            return Ok(None);
+        };
+        let mut session = self.guard()?;
+        if session
+            .last_time
+            .is_some_and(|last| last.boot == now.boot && now.millis < last.millis)
+        {
+            return Ok(None);
+        }
+        session.last_time = Some(now);
+        Ok(Some(now))
     }
 
     fn persist(

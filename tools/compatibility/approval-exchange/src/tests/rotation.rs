@@ -122,15 +122,26 @@ fn open(seed: &SecretBytes, route: &Route, packet: &[u8]) -> ProviderResult<Zero
 
 #[test]
 fn offline_reply_opens_during_overlap_but_committed_peer_cutover_suppresses_handoff() {
-    exchange(false);
+    exchange(End::Deadline);
 }
 
 #[test]
 fn a_clock_regression_across_authorization_closes_the_old_slot() {
-    exchange(true);
+    exchange(End::DuringPrompt);
 }
 
-fn exchange(regress: bool) {
+#[test]
+fn the_next_operation_cannot_go_back_before_the_final_release_check() {
+    exchange(End::AfterRelease);
+}
+
+enum End {
+    Deadline,
+    DuringPrompt,
+    AfterRelease,
+}
+
+fn exchange(end: End) {
     let a = device(1);
     let b = device(2);
     let sa = Arc::new(Slots::default());
@@ -240,14 +251,22 @@ fn exchange(regress: bool) {
     assert_eq!(b.prompts.load(Ordering::SeqCst), 2);
     assert_eq!(stored, packet);
 
-    if regress {
-        let start = a.clock.load(Ordering::SeqCst);
-        sa.readings
+    let start = a.clock.load(Ordering::SeqCst);
+    match end {
+        End::DuringPrompt => sa
+            .readings
             .lock()
             .unwrap()
-            .extend([start, start + 500, start + 300]);
-    } else {
-        *sa.expire_on_open.lock().unwrap() = Some(a.clock.clone());
+            .extend([start, start + 500, start + 300]),
+        End::AfterRelease => {
+            sa.readings
+                .lock()
+                .unwrap()
+                .extend([start, start, start, start, start, start + 500]);
+            receiver.receive(&stored, open).unwrap();
+            a.clock.store(start + 300, Ordering::SeqCst);
+        }
+        End::Deadline => *sa.expire_on_open.lock().unwrap() = Some(a.clock.clone()),
     }
     assert!(
         receiver

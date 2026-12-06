@@ -8,10 +8,7 @@ use pact_crypto::provider::EntropyProvider;
 use pact_crypto::secret::SecretBytes;
 use pact_crypto::secure_storage::{AccessPolicy, CheckedStorage, SecretItem};
 use pact_crypto::vault::{SystemEntropy, digest};
-use pact_types::{
-    CancellationGeneration, DeviceEpoch, ErrorCategory, OperationId, OperationToken, PayloadHash,
-    PolicyVersion, SessionGeneration,
-};
+use pact_types::{ErrorCategory, OperationToken, PayloadHash};
 use rusqlite::{Connection, Transaction, TransactionBehavior};
 
 use crate::database::VaultLease;
@@ -41,6 +38,7 @@ struct Session {
     active: Option<[u8; 32]>,
     recipient_generation: u64,
     operation: Option<OperationToken>,
+    last_time: Option<crate::BootTime>,
 }
 
 /// Coordinates protected storage, SQLite and foreground session invalidation.
@@ -179,15 +177,7 @@ impl Vault {
         }
         let epoch = self.state()?.epoch;
         let lease = VaultLease::acquire(&self.directory)?;
-        let operation_id = OperationId::from_bytes(SystemEntropy::public_bytes()?);
-        let token = OperationToken {
-            operation_id,
-            session_generation: SessionGeneration::new(epoch),
-            device_epoch: DeviceEpoch::new(0),
-            policy_version: PolicyVersion::new(1),
-            immutable_payload_hash: hash,
-            cancellation_generation: CancellationGeneration::new(epoch),
-        };
+        let token = action::token(epoch, hash)?;
         {
             let mut s = self.state()?;
             if self.closed.load(Ordering::Acquire) || s.epoch != epoch {
@@ -206,23 +196,20 @@ impl Vault {
         let result = operation(&op, &lease);
         let mut s = self.state()?;
         if self.closed.load(Ordering::Acquire) || s.operation != Some(token) {
-            return Err(if op.index_committed.get() {
+            let changed = op.index_committed.get()
+                || matches!(result, Err(ErrorCategory::OutcomeUnknown))
+                || (commits && result.is_ok());
+            return Err(if changed {
                 ErrorCategory::OutcomeUnknown
             } else {
-                interrupted(commits, &result)
+                ErrorCategory::Cancelled
             });
         }
         s.operation = None;
         match result {
             Ok((snapshot, output)) => {
-                let index = snapshot.index()?;
-                let status = VaultStatus {
-                    recipient_generation: index.current.generation,
-                    retiring_generation: index.retiring(),
-                    key_generation: snapshot.boot.generation,
-                    label: snapshot.label()?.to_owned(),
-                };
-                s.recipient_generation = index.current.generation;
+                let status = action::status(&snapshot)?;
+                s.recipient_generation = status.recipient_generation;
                 s.active = Some(snapshot.boot.vault);
                 Ok((status, output))
             }
@@ -231,16 +218,6 @@ impl Vault {
                 Err(e)
             }
         }
-    }
-}
-
-/// The error of an operation that a lock interrupted. A lock does not undo a commit, so the
-/// outcome of a committed change stays unknown, not cancelled.
-fn interrupted<T>(commits: bool, result: &Result<T>) -> ErrorCategory {
-    match result {
-        Err(ErrorCategory::OutcomeUnknown) => ErrorCategory::OutcomeUnknown,
-        Ok(_) if commits => ErrorCategory::OutcomeUnknown,
-        _ => ErrorCategory::Cancelled,
     }
 }
 

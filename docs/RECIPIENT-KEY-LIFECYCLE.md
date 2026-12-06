@@ -73,6 +73,8 @@ A planned rotation stages the successor in a free slot before durable activation
 
 The [schema 2 vault](VAULT-AND-ARCHIVE.md#recipient-index) implements planned local cutover. It samples the boot clock just before activation. Time spent committing cannot extend the window. Closure removes the previous binding and all its inbound routes in an anchored transaction before seed deletion. An authenticated unlock retries cleanup. A lock or restart cannot restore a closed binding.
 
+A successful old-key open stores the clock reading taken after decryption. The same session also remembers the final reading after commit. A restart uses the stored reading and the original cutover time.
+
 The Rust route API takes already authenticated pairing results. It cannot authenticate a new contact or learn of a remote rotation by itself. A [host test](../tools/compatibility/approval-exchange/src/tests/rotation.rs) exercises stored response handoff and HPKE receive with real vaults and test pins. The release apps manage their own protected slots. They do not yet exchange permanent contacts, route updates, revocations or production approvals. The separate Stage B apps retain their single-session pairing.
 
 ## Acceptance cases

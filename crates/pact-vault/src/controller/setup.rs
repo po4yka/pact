@@ -58,6 +58,30 @@ impl Operation<'_> {
         Ok(dek)
     }
 
+    fn check_staged(&self, lease: &VaultLease) -> Result<()> {
+        let db = lease.connect(true)?;
+        let query = "SELECT user_version=0 AND NOT EXISTS (SELECT 1 FROM sqlite_schema)
+                     FROM pragma_user_version";
+        let empty: bool = db
+            .query_row(query, [], |row| row.get(0))
+            .map_err(|_| STORAGE)?;
+        if empty {
+            for item in [
+                SecretItem::VaultDekA,
+                SecretItem::RecipientSeedA,
+                SecretItem::VaultAnchorA,
+                SecretItem::VaultAnchorB,
+            ] {
+                if self.callback(|| self.vault.storage.contains(item))? {
+                    return Err(STORAGE);
+                }
+            }
+        } else {
+            crate::snapshot::check_schema(&db)?;
+        }
+        Ok(())
+    }
+
     pub(super) fn setup(&self, lease: &VaultLease) -> Result<Snapshot> {
         if lease.exists(false)? {
             return Err(ErrorCategory::StaleState);
@@ -69,24 +93,7 @@ impl Operation<'_> {
         }
         let staged = lease.exists(true)?;
         if staged {
-            let db = lease.connect(true)?;
-            let empty: bool = db.query_row(
-                "SELECT NOT EXISTS (SELECT 1 FROM sqlite_schema) AND user_version=0 FROM pragma_user_version",
-                [], |row| row.get(0)).map_err(|_| STORAGE)?;
-            if empty {
-                for item in [
-                    SecretItem::VaultDekA,
-                    SecretItem::RecipientSeedA,
-                    SecretItem::VaultAnchorA,
-                    SecretItem::VaultAnchorB,
-                ] {
-                    if contains(item)? {
-                        return Err(STORAGE);
-                    }
-                }
-            } else {
-                crate::snapshot::check_schema(&db)?;
-            }
+            self.check_staged(lease)?;
         }
         let present = |item| match contains(item) {
             Err(ErrorCategory::StorageFailure) if staged => self.delete(item).map(|()| false),

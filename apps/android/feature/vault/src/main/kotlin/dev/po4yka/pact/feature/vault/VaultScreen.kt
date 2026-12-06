@@ -134,37 +134,7 @@ internal fun VaultSettings(
             stringResource(R.string.vault_generation, status.keyGeneration.toString()),
             Modifier.sensitiveData(),
         )
-        Text(stringResource(R.string.vault_label))
-        val names =
-            listOf(
-                "Personal" to R.string.vault_personal,
-                "Work" to R.string.vault_work,
-                "Family" to R.string.vault_family,
-            )
-        if (status.label.isNotEmpty() && names.none { it.first == status.label }) {
-            Text(status.label, Modifier.sensitiveData())
-        }
-        Column(Modifier.selectableGroup()) {
-            names.forEach { (name, resource) ->
-                val selected = draft == name
-                Row(
-                    Modifier.fillMaxWidth()
-                        .selectable(
-                            selected = selected,
-                            enabled = !busy,
-                            role = Role.RadioButton,
-                            onClick = { draft = name },
-                        )
-                        .heightIn(min = 48.dp)
-                        .padding(vertical = 8.dp)
-                        .sensitiveData(),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    RadioButton(selected = selected, onClick = null, enabled = !busy)
-                    Text(stringResource(resource), Modifier.padding(start = 12.dp))
-                }
-            }
-        }
+        VaultNameChoices(status.label, draft, busy) { draft = it }
         Button(onClick = { save(draft) }, enabled = !busy && draft != status.label) {
             Text(stringResource(R.string.vault_save))
         }
@@ -177,6 +147,43 @@ internal fun VaultSettings(
         }
         TextButton(onClick = { confirming = true }, enabled = !busy) {
             Text(stringResource(R.string.vault_rotate_recipient))
+        }
+    }
+}
+
+@Composable
+private fun VaultNameChoices(label: String, draft: String, busy: Boolean, select: (String) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(stringResource(R.string.vault_label))
+        val names =
+            listOf(
+                "Personal" to R.string.vault_personal,
+                "Work" to R.string.vault_work,
+                "Family" to R.string.vault_family,
+            )
+        if (label.isNotEmpty() && names.none { it.first == label }) {
+            Text(label, Modifier.sensitiveData())
+        }
+        Column(Modifier.selectableGroup()) {
+            names.forEach { (name, resource) ->
+                val selected = draft == name
+                Row(
+                    Modifier.fillMaxWidth()
+                        .selectable(
+                            selected = selected,
+                            enabled = !busy,
+                            role = Role.RadioButton,
+                            onClick = { select(name) },
+                        )
+                        .heightIn(min = 48.dp)
+                        .padding(vertical = 8.dp)
+                        .sensitiveData(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RadioButton(selected = selected, onClick = null, enabled = !busy)
+                    Text(stringResource(resource), Modifier.padding(start = 12.dp))
+                }
+            }
         }
     }
 }
