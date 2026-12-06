@@ -12,8 +12,19 @@ pluginManagement {
         maven("https://maven-central.storage-download.googleapis.com/maven2") {
             name = "MavenCentralMirror"
             allowInsecureContinueWhenDisabled = true
+            content {
+                excludeGroup("org.gradle.kotlin.kotlin-dsl")
+                excludeGroup("org.gradle.kotlin")
+                excludeGroup("com.ncorti.ktfmt.gradle")
+            }
         }
-        mavenCentral()
+        mavenCentral {
+            content {
+                excludeGroup("org.gradle.kotlin.kotlin-dsl")
+                excludeGroup("org.gradle.kotlin")
+                excludeGroup("com.ncorti.ktfmt.gradle")
+            }
+        }
         gradlePluginPortal {
             content {
                 includeModuleByRegex(".*", ".*\\.gradle\\.plugin")
@@ -37,8 +48,19 @@ dependencyResolutionManagement {
         maven("https://maven-central.storage-download.googleapis.com/maven2") {
             name = "MavenCentralMirror"
             allowInsecureContinueWhenDisabled = true
+            content {
+                excludeGroup("org.gradle.kotlin.kotlin-dsl")
+                excludeGroup("org.gradle.kotlin")
+                excludeGroup("com.ncorti.ktfmt.gradle")
+            }
         }
-        mavenCentral()
+        mavenCentral {
+            content {
+                excludeGroup("org.gradle.kotlin.kotlin-dsl")
+                excludeGroup("org.gradle.kotlin")
+                excludeGroup("com.ncorti.ktfmt.gradle")
+            }
+        }
         gradlePluginPortal {
             content {
                 includeModuleByRegex(".*", ".*\\.gradle\\.plugin")
