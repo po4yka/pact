@@ -22,6 +22,30 @@ pub struct TrialPolicy {
 }
 
 impl TrialPolicy {
+    fn read_state(r: &mut Reader<'_>) -> Result<Self> {
+        r.array(4)?;
+        let version = r.uint()?;
+        let policy = PolicyHash::from_bytes(r.fixed()?);
+        let relationship = RelationshipId::from_bytes(r.fixed()?);
+        r.array(2)?;
+        let mut device = |approval| -> Result<_> {
+            r.array(4)?;
+            let pair = (
+                DeviceId::from_bytes(r.fixed()?),
+                KeyBundleHash::from_bytes(r.fixed()?),
+            );
+            r.require(1)?;
+            r.require(approval)?;
+            Ok(pair)
+        };
+        let devices = [device(1)?, device(u64::from(version == 1))?];
+        Ok(Self {
+            policy,
+            relationship,
+            devices,
+        })
+    }
+
     fn state(&self, w: &mut Writer, applied: bool) -> Result<()> {
         if self.devices[0].0 == self.devices[1].0 || self.devices[0].1 == self.devices[1].1 {
             return Err(INVALID);
@@ -98,27 +122,7 @@ impl History {
         let mut r = Reader::new(bytes);
         r.array(5)?;
         let generation = r.uint()?;
-        r.array(4)?;
-        let version = r.uint()?;
-        let policy = PolicyHash::from_bytes(r.fixed()?);
-        let relationship = RelationshipId::from_bytes(r.fixed()?);
-        r.array(2)?;
-        let mut device = |approval| -> Result<_> {
-            r.array(4)?;
-            let pair = (
-                DeviceId::from_bytes(r.fixed()?),
-                KeyBundleHash::from_bytes(r.fixed()?),
-            );
-            r.require(1)?;
-            r.require(approval)?;
-            Ok(pair)
-        };
-        let devices = [device(1)?, device(u64::from(version == 1))?];
-        let pins = TrialPolicy {
-            policy,
-            relationship,
-            devices,
-        };
+        let pins = TrialPolicy::read_state(&mut r)?;
         let mut hash = || -> Result<_> {
             if r.array_in(0..=1)? == 0 {
                 Ok(None)

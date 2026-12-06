@@ -90,7 +90,6 @@ class QuorumDeviceTest {
             }
             assertEquals(expected, device.screen.quorum?.step)
             assertTrue(device.screen.details.isNotBlank())
-            // Do not print fingerprints if the comparison fails.
             assertTrue(device.screen.details == all.first().screen.details)
         }
     }
