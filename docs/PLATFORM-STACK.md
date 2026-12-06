@@ -38,7 +38,7 @@ The versions were checked against primary sources on the date of this document. 
 | cargo-ndk | 4.1.2 | Builds the Android `.so` files for each ABI |
 | `xcodebuild -create-xcframework` | Xcode 27.2 | Builds the iOS XCFramework from the device and simulator slices |
 
-The [Stage B applications](../tools/compatibility/approval-exchange/README.md) build a separate Rust library and generate their own bindings. The Android module is opt-in and debug-only. The iOS development project is separate. Only test targets can use software signing keys. The release applications MUST NOT link this library.
+The [Stage B applications](../tools/compatibility/approval-exchange/README.md) build a separate Rust library and generate their own bindings. Both generated interfaces and the one-use slot ABI MUST link to the same Rust image. The build reuses the platform storage sources. Each app has its own sandbox and vault. The Android module is opt-in and debug-only. The iOS development project is separate. Only test targets can use software signing keys. The release applications MUST NOT link this library.
 
 UniFFI facts that affect the applications:
 

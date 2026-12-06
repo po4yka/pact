@@ -56,6 +56,7 @@ Message type:
 | ---: | --- | --- | --- | --- | --- |
 | 1 | Approval request | 2 | [ApprovalRequest](approval-request.md) | None: the binding is null | Supported |
 | 2 | Approval response | 2 | [ApprovalResponse](approval-response.md) | Optional Android confirmation proof | Exact comparison with the pending operation |
+| 3 | Recipient key update | 1 | [Stage B update](../../docs/RECIPIENT-KEY-LIFECYCLE.md#stage-b-remote-update) | None | Stage B only |
 
 Key usage ([ARCHITECTURE.md §5.4](../../docs/ARCHITECTURE.md#54-public-key-bundle)): 1 is device management, 2 is approval. An encryption key does not sign, so it has no value.
 

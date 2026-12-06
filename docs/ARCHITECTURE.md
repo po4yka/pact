@@ -843,6 +843,8 @@ The [candidate record and manifest format](VAULT-AND-ARCHIVE.md#vault-records) d
 
 The vault is a transactional store that encrypts sensitive values before the write to SQLite. The engine is SQLite, which is bundled in the application through the `rusqlite` crate with the bundled-SQLite feature. The owner selected version 0.43.0 with the bundled SQLite feature. The journal mode is WAL with full synchronous writes. SQLite stores opaque IDs and AEAD records (XChaCha20-Poly1305). Private search indexes MUST NOT accidentally store plaintext. The record format `Pact-Vault-1` and its key derivation are in [CRYPTOGRAPHY.md §9](CRYPTOGRAPHY.md#9-pact-vault-1-local-storage-encryption).
 
+The [Stage B trial](RECIPIENT-KEY-LIFECYCLE.md#stage-b-remote-update) exchanges signed updates with a contact from the current session. The release app has no authority to accept these updates.
+
 The vault can rotate its X-Wing key independently of the DEK. The [recipient index](VAULT-AND-ARCHIVE.md#recipient-index) persists the local generations, cutoff and confirmed routes. The native clock supplies boot evidence and elapsed time only. Rust decides whether the previous key is usable. A missing reading closes the overlap. The apps expose the generation numbers and require explicit confirmation before rotation. No private key or route crosses this interface.
 
 The [DEK rotation procedure](VAULT-AND-ARCHIVE.md#dek-rotation-and-restart) keeps the old generation recoverable until the successor snapshot commits. The [recipient seed storage rules](RECIPIENT-KEY-LIFECYCLE.md#seed-storage-and-session-access) use separate slots.

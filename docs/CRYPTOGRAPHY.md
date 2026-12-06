@@ -244,6 +244,8 @@ The platform-specific behavior is in [ARCHITECTURE.md §13](ARCHITECTURE.md#13-i
 
 The [recipient key lifecycle](RECIPIENT-KEY-LIFECYCLE.md) specifies planned receive-only use, immediate closure after compromise, and deletion after offline delivery. Only a planned key rotation within a permitted profile has a receive-only period.
 
+In the isolated Stage B trial, [signed object type 3](RECIPIENT-KEY-LIFECYCLE.md#stage-b-remote-update) changes the recipient key of a paired device. Only the preceding management bundles can authorize the change. Both signatures and proof of the new private key are mandatory.
+
 A rotation creates new keys and a new bundle. It does not change the material under the earlier identifier. The old bundle stays in the verification history, but its current permissions end by the rules of the event.
 
 Deletion of a local record or an encrypted blob does not prove the destruction of all earlier copies. For this reason, a compromise needs a key revocation in the protocol. Senders MUST stop encryption to a revoked recipient key.
