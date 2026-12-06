@@ -134,7 +134,7 @@ internal fun VaultSettings(
             stringResource(R.string.vault_generation, status.keyGeneration.toString()),
             Modifier.sensitiveData(),
         )
-        VaultNameChoices(status.label, draft, busy) { draft = it }
+        VaultNames(status.label, draft, busy) { draft = it }
         Button(onClick = { save(draft) }, enabled = !busy && draft != status.label) {
             Text(stringResource(R.string.vault_save))
         }
@@ -152,7 +152,7 @@ internal fun VaultSettings(
 }
 
 @Composable
-private fun VaultNameChoices(label: String, draft: String, busy: Boolean, select: (String) -> Unit) {
+private fun VaultNames(label: String, draft: String, busy: Boolean, select: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(stringResource(R.string.vault_label))
         val names =
