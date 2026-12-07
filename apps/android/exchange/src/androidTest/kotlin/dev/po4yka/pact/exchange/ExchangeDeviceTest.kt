@@ -97,7 +97,7 @@ class ExchangeDeviceTest {
         try {
             fun start(name: String): Exchange {
                 val path = Files.createDirectory(root.resolve(name)).toString()
-                return testVault(path).use { Exchange(TestKeys(), path, it) }
+                return testExchange(path)
             }
             start("ask").use { ask ->
                 start("answer").use { answer ->
@@ -173,6 +173,9 @@ private class SigningPair {
             }
             .sign()
 }
+
+internal fun testExchange(path: String): Exchange =
+    testVault(path).use { Exchange(TestKeys(), path, it) }
 
 private fun testVault(path: String): VaultController {
     val storage =

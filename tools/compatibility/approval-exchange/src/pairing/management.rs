@@ -7,6 +7,14 @@ use pact_crypto::signature::{CompositeVerifyingKey, MlDsa87PublicKey, P256Public
 /// Only management keys from the compared offer can endorse an update.
 pub(super) fn verify<'a>(sender: &Card, signed: &'a [u8]) -> Result<&'a [u8]> {
     let payload = capsule::parse(signed)?;
+    verify_fields(sender, &payload)?;
+    Ok(payload.message)
+}
+
+pub(crate) fn verify_fields(
+    sender: &Card,
+    payload: &pact_protocol::response::Payload<'_>,
+) -> Result<()> {
     if payload.evidence.is_some() {
         return Err(Rejected);
     }
@@ -15,10 +23,10 @@ pub(super) fn verify<'a>(sender: &Card, signed: &'a [u8]) -> Result<&'a [u8]> {
         MlDsa87PublicKey::from_bytes(&sender.management.quantum)?,
     );
     verifier.verify(payload.message, payload.classic, payload.quantum)?;
-    Ok(payload.message)
+    Ok(())
 }
 
-pub(super) fn endorse(e: &Exchange, local: &Card, tbs: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
+pub(crate) fn endorse(e: &Exchange, local: &Card, tbs: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
     let classic = e.callback(|n| n.sign_management_classic(tbs.to_vec()))?;
     if classic.is_empty() || classic.len() > 72 {
         return Err(Rejected);

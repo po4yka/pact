@@ -2,7 +2,7 @@
 
 # Signed object: candidate registry
 
-This is a candidate. Stage A freezes the registry ([ARCHITECTURE.md §18.1](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol)). Until then, these values MUST NOT be used to exchange production approvals. The object is `ToBeSigned` of [CRYPTOGRAPHY.md §7.1](../../docs/CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object). Its payload is the signed content of capsule tag 0 in [CAPSULE-FORMAT.md](../../docs/CAPSULE-FORMAT.md#encoding). `crates/pact-protocol/src/signed.rs` implements this schema for an approval request.
+This is a candidate. Stage A freezes the registry ([ARCHITECTURE.md §18.1](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol)). Until then, these values MUST NOT be used to exchange production approvals. The object is `ToBeSigned` of [CRYPTOGRAPHY.md §7.1](../../docs/CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object). Types 1 to 3 use capsule tag 0. Type 4 signs a commitment to the event in tag 1 in [CAPSULE-FORMAT.md](../../docs/CAPSULE-FORMAT.md#encoding). `crates/pact-protocol/src/signed.rs` implements this schema for an approval request.
 
 The two signatures sign the exact bytes of this object ([CRYPTOGRAPHY.md §7.1](../../docs/CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object)). They are not part of it.
 
@@ -31,7 +31,9 @@ The two signatures sign the exact bytes of this object ([CRYPTOGRAPHY.md §7.1](
 | 9 | `sender_trust_head` | array | The trust head array |
 | 10 | `payload` | array | The payload array |
 
-The recipient is a person, not a device. Thus a sender signs a message once for a person with more than one device. Each device gets its own capsule with the same signed bytes. The receiver checks that its routing entry belongs to that member and relationship ([CAPSULE-FORMAT.md](../../docs/CAPSULE-FORMAT.md#encoding)).
+Type 4 identity endorsements have 32 zero bytes in fields 7 and 8. Relationship endorsements bind the affected relationship and its contact, including on a copy sent between voting devices.
+
+For ordinary messages the recipient is a person. Thus a sender signs a message once for a person with more than one device. Each device gets its own capsule with the same signed bytes. The receiver checks that its routing entry belongs to that member and relationship ([CAPSULE-FORMAT.md](../../docs/CAPSULE-FORMAT.md#encoding)).
 
 Trust head ([ARCHITECTURE.md §11.2](../../docs/ARCHITECTURE.md#112-governing-events)):
 
@@ -40,7 +42,7 @@ Trust head ([ARCHITECTURE.md §11.2](../../docs/ARCHITECTURE.md#112-governing-ev
 | 0 | `version` | unsigned integer | `TrustStateVersion` of the identity-scope trust state of the sender. It is at least 1; the decoder rejects 0 |
 | 1 | `state_hash` | 64 bytes | `TrustStateHash` of that state |
 
-Payload:
+Type 4 uses the two-element payload `[1, event_hash]`. Other types use the following payload.
 
 | Index | Field | Type | Rule |
 | ---: | --- | --- | --- |
@@ -57,6 +59,7 @@ Message type:
 | 1 | Approval request | 2 | [ApprovalRequest](approval-request.md) | None: the binding is null | Supported |
 | 2 | Approval response | 2 | [ApprovalResponse](approval-response.md) | Optional Android confirmation proof | Exact comparison with the pending operation |
 | 3 | Recipient key update | 1 | [Stage B update](../../docs/RECIPIENT-KEY-LIFECYCLE.md#stage-b-remote-update) | None | Stage B only |
+| 4 | Governing endorsement | 1 | [Stage B quorum](../../tools/compatibility/approval-exchange/QUORUM.md) | Signed in the event body | Stage B only |
 
 Key usage ([ARCHITECTURE.md §5.4](../../docs/ARCHITECTURE.md#54-public-key-bundle)): 1 is device management, 2 is approval. An encryption key does not sign, so it has no value.
 

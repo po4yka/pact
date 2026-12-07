@@ -154,7 +154,19 @@ impl Exchange {
         }
     }
 
-    fn run<T>(&self, operation: impl FnOnce(&mut Session) -> Result<T>) -> Result<T> {
+    pub(crate) fn run<T>(&self, operation: impl FnOnce(&mut Session) -> Result<T>) -> Result<T> {
+        self.run_session(|s| {
+            if s.quorum.is_some() {
+                return Err(ExchangeError::Stale);
+            }
+            operation(s)
+        })
+    }
+
+    pub(crate) fn run_session<T>(
+        &self,
+        operation: impl FnOnce(&mut Session) -> Result<T>,
+    ) -> Result<T> {
         guard(|| {
             self.check()?;
             let mut session = self

@@ -121,9 +121,7 @@ impl Card {
         })
     }
 
-    pub fn pin(&self, enrollment: &Enrollment, head: [u8; 64]) -> Result<Identity> {
-        let public = enrollment.chain.first().map(Vec::as_slice);
-        let confirmation = public.map(P256PublicKey::from_bytes).transpose()?;
+    pub fn bundle(&self, public: Option<&[u8]>) -> Result<(KeyBundleHash, KeyBundleHash)> {
         let mut w = Writer::default();
         w.array(2)?;
         w.text("Pact/DeviceKeyBundle/1")?;
@@ -134,6 +132,13 @@ impl Card {
             None => w.null()?,
         }
         let bundle = KeyBundleHash::from_bytes(digest(&w.finish()));
+        Ok((bundle, signing_hash(&self.management, bundle, 1)?))
+    }
+
+    pub fn pin(&self, enrollment: &Enrollment, head: [u8; 64]) -> Result<Identity> {
+        let public = enrollment.chain.first().map(Vec::as_slice);
+        let confirmation = public.map(P256PublicKey::from_bytes).transpose()?;
+        let (bundle, management_hash) = self.bundle(public)?;
         let signer_hash = signing_hash(&self.keys, bundle, 2)?;
         Ok(Identity {
             endpoint: Endpoint {
@@ -149,7 +154,7 @@ impl Card {
                 KeyPurpose::ApprovalSigning,
                 self.signing.clone(),
             ),
-            management_hash: signing_hash(&self.management, bundle, 1)?,
+            management_hash,
             generation: enrollment.generation,
             reference: enrollment.route,
             response: enrollment.response,

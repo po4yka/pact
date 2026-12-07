@@ -7,7 +7,9 @@ mod identity;
 mod journal;
 mod pair;
 mod pairing;
+mod quorum;
 mod session;
+pub use quorum::{QuorumResult, QuorumRole, QuorumScope};
 
 pub use api::{Exchange, ExchangeClock, ExchangeError, ExchangeNative, PublicKeys};
 

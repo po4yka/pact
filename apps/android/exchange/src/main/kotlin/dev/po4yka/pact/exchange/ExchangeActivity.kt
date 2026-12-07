@@ -76,12 +76,16 @@ public class ExchangeActivity : ComponentActivity() {
         }
     }
 
-    private fun perform(action: Action, proof: Boolean) {
+    private fun perform(action: Operation, proof: Boolean) {
         if (!resumed || screen.busy) return
-        if (action == Action.START) {
+        if (action == Action.START || action is QuorumTrial) {
             if (session != null) return
             val directory = noBackupFilesDir.toPath().resolve("exchange")
-            session = ExchangeSession(AndroidNative(this, proof), PrivateTransfer(directory))
+            session =
+                ExchangeSession(
+                    AndroidNative(this, proof, action is QuorumTrial),
+                    PrivateTransfer(directory),
+                )
         }
         val current = session ?: return
         val before = screen
@@ -104,7 +108,7 @@ public class ExchangeActivity : ComponentActivity() {
             is ExchangeException.Unavailable -> R.string.unavailable
             is ExchangeException.Cancelled -> R.string.closed
             is ExchangeException.InternalFailure -> R.string.internal_failure
-            is ExchangeException.OutcomeUnknown -> R.string.key_state_unknown
+            is ExchangeException.OutcomeUnknown -> R.string.outcome_unknown
             is ExchangeException.Storage,
             is java.io.IOException -> R.string.storage_failure
             else -> R.string.rejected

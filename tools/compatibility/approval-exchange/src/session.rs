@@ -42,10 +42,11 @@ enum State {
 }
 
 pub(crate) struct Session {
-    pairing: Pairing,
+    pub(crate) pairing: Pairing,
+    pub(crate) quorum: Option<crate::quorum::Trial>,
     update_id: u8,
     update_export: Option<[u8; 64]>,
-    journal: Journal,
+    pub(crate) journal: Journal,
     state: State,
     boot: [u8; 32],
 }
@@ -121,6 +122,7 @@ impl Session {
         Ok(Self {
             journal: Journal::new(&directory)?,
             pairing: Pairing::new()?,
+            quorum: None,
             update_id: 2,
             update_export: None,
             state: State::Idle,

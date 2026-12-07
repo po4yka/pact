@@ -9,6 +9,7 @@ import Synchronization
 
 nonisolated enum Step: Equatable, Sendable {
     case idle
+    case quorum(QuorumTrial, QuorumStep)
     case offer
     case firstCode(String)
     case introduction
@@ -26,6 +27,8 @@ nonisolated enum Step: Equatable, Sendable {
 
 nonisolated enum Action: Sendable {
     case start, compare, introduce, pair, request, review, accept
+    case startQuorum(QuorumTrial)
+    case quorum(QuorumTrial, QuorumAction)
     case inspect(android: Bool)
     case reply(Bool)
     case resend(Bool)
@@ -125,7 +128,7 @@ nonisolated final class Session: Sendable {
         }
     }
 
-    private func start() throws -> Step {
+    private func start(trial: QuorumTrial? = nil) throws -> Step {
         guard state.withLock({ !$0.closed && $0.core == nil }) else {
             throw ExchangeError.Cancelled
         }
@@ -155,12 +158,21 @@ nonisolated final class Session: Sendable {
             throw ExchangeError.Cancelled
         }
         try files.verifyJournal()
+        if let trial {
+            let card = try core.quorumStart(
+                role: trial.role.binding,
+                scope: trial.scope.binding,
+                commonCircle: trial.commonCircle
+            )
+            try publish(card, kind: .pairing)
+            return .quorum(trial, .receive(.card, 0))
+        }
         try publish(core.offer(), kind: .pairing)
         return .offer
     }
 
     private enum Packet {
-        case pairing, update, message
+        case pairing, update, message, quorum
     }
 
     private func publish(_ bytes: Data, kind: Packet) throws {
@@ -173,6 +185,7 @@ nonisolated final class Session: Sendable {
         case .pairing: break
         case .update: try core.handoffUpdate(packet: bytes)
         case .message: try core.handoff(packet: bytes)
+        case .quorum: try core.quorumHandoff(packet: bytes)
         }
         try state.withLock {
             guard $0.core === core else { throw ExchangeError.Cancelled }
@@ -207,14 +220,56 @@ nonisolated final class Session: Sendable {
         }
     }
 
+    private func quorum(_ action: QuorumAction, core: Exchange, files: Files) throws -> QuorumStep {
+        switch action {
+        case .receive(let round, let count):
+            let input = try files.read(.packet)
+            let code: String?
+            switch round {
+            case .card: code = try core.quorumCard(packet: input)
+            case .introduction: code = try core.quorumIntro(packet: input)
+            }
+            if let code { return .compare(round, code) }
+            return .receive(round, count + 1)
+        case .match(.card):
+            try files.removeOutput()
+            try publish(core.quorumIntroduce(), kind: .pairing)
+            return .receive(.introduction, 0)
+        case .match(.introduction):
+            try files.removeOutput()
+            return .review(try core.quorumConfirm())
+        case .vote:
+            try files.removeOutput()
+            if let packet = try core.quorumVote() {
+                try publish(packet, kind: .quorum)
+            }
+            return .voted
+        case .collect:
+            let input = try files.read(.packet)
+            try files.removeOutput()
+            return QuorumStep(try core.quorumCollect(packet: input))
+        case .apply:
+            let input = try files.read(.packet)
+            try files.removeOutput()
+            return QuorumStep(try core.quorumApply(packet: input))
+        case .send(let destination):
+            try files.removeOutput()
+            try publish(core.quorumSend(destination: destination.binding), kind: .quorum)
+            return .exported(destination)
+        }
+    }
+
     private func execute(_ action: Action) throws -> Step {
         if case .start = action { return try start() }
+        if case .startQuorum(let trial) = action { return try start(trial: trial) }
         let snapshot = state.withLock { $0 }
         guard let files = snapshot.files, let core = snapshot.core else {
             throw ExchangeError.Cancelled
         }
         switch action {
-        case .start: throw ExchangeError.Rejected
+        case .start, .startQuorum: throw ExchangeError.Rejected
+        case .quorum(let trial, let action):
+            return .quorum(trial, try quorum(action, core: core, files: files))
         case .compare:
             return .firstCode(try core.compare(peer: files.read(.packet)))
         case .introduce:
@@ -255,7 +310,7 @@ extension Session {
         case is InvalidStatus, is URLError:
             "The test could not get fresh revocation data from Google. The session ended."
         case ExchangeError.OutcomeUnknown:
-            "The key change may be saved. This session ended. End the test on the other device and pair again."
+            "The change may be saved. This session ended. End the test on all devices and pair again."
         case ExchangeError.InternalFailure:
             "The operation failed. Start a new test."
         case ExchangeError.Unavailable:
@@ -267,7 +322,7 @@ extension Session {
         case ExchangeError.Storage, is CocoaError:
             "The test could not read or write a protected file. Check the files and start again."
         default:
-            "Pact rejected the exchange. Start a new test with both devices."
+            "Pact rejected the exchange. Start a new test with all participants."
         }
     }
 }

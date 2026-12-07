@@ -20,7 +20,7 @@ use pact_types::{PolicyHash, RelationshipId};
 use pact_vault::Side;
 use zeroize::Zeroizing;
 
-mod management;
+pub(crate) mod management;
 mod message;
 mod successor;
 mod update;
@@ -89,6 +89,12 @@ impl Pairing {
         )?;
         self.local = Some(Card::read(&bytes)?);
         Ok(bytes)
+    }
+
+    pub(crate) fn take_trial_card(&mut self, e: &Exchange) -> Result<(u64, Vec<u8>)> {
+        let bytes = self.offer(e)?;
+        self.local.take();
+        Ok((self.generation, bytes))
     }
 
     fn cards(&self) -> Result<(&Card, &Card)> {

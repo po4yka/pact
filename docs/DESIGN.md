@@ -266,6 +266,8 @@ Each typed error of [ARCHITECTURE.md §15.6](ARCHITECTURE.md#156-errors-and-pani
 
 ### Local recipient key rotation
 
+The quorum trial shows the role, scope, two fingerprint checks and the permission change before signing. Distinguish a single vote, a committed change, a duplicate, a conflict and an export.
+
 In Stage B, warn that a new session replaces the previous test key and routes. Describe an export as a local handoff. The app cannot confirm delivery or recall a copy.
 
 Show the recipient generation separately from the vault encryption key generation. Ask for confirmation before rotation. Explain that the previous recipient key can only receive for up to 24 hours. A reboot, uncertain clock or another rotation can end this period early. Show a retained generation only as stored state. It is no guarantee of remaining time.

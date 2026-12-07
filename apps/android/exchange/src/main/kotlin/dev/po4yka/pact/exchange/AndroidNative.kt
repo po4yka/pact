@@ -30,6 +30,7 @@ internal fun readClock(): ExchangeClock {
 internal class AndroidNative(
     private val activity: ExchangeActivity,
     private val enableConfirmation: Boolean,
+    private val quorum: Boolean = false,
 ) : ExchangeNative {
     private val store = SigningKeys(activity.packageManager)
     private val confirmed = AtomicReference<ByteArray?>()
@@ -83,10 +84,18 @@ internal class AndroidNative(
     override fun managementKeys(): PublicKeys = guarded { store.createManagement() }
 
     override fun signManagementClassic(message: ByteArray): ByteArray =
-        authorizedSignature(message, SigningKey.MANAGEMENT_CLASSIC, R.string.manage_classic)
+        authorizedSignature(
+            message,
+            SigningKey.MANAGEMENT_CLASSIC,
+            if (quorum) R.string.quorum_classic else R.string.manage_classic,
+        )
 
     override fun signManagementQuantum(message: ByteArray): ByteArray =
-        authorizedSignature(message, SigningKey.MANAGEMENT_QUANTUM, R.string.manage_quantum)
+        authorizedSignature(
+            message,
+            SigningKey.MANAGEMENT_QUANTUM,
+            if (quorum) R.string.quorum_quantum else R.string.manage_quantum,
+        )
 
     override fun enroll(challenge: ByteArray): List<ByteArray> = guarded {
         if (!enableConfirmation) emptyList()
