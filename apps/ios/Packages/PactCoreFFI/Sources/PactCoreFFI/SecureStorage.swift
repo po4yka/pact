@@ -58,7 +58,7 @@ public enum ProtectionLevel: Sendable, Equatable, CaseIterable {
 /// The core calls each method synchronously from a background thread. A
 /// method can show a system prompt and block that thread until the user
 /// answers. An error is a rejection: an adapter does not fall back to weaker
-/// protection (AGENTS.md, invariant 3). An adapter does not log the secret.
+/// protection (INVARIANTS.md, invariant 3). An adapter does not log the secret.
 public protocol SecureStorage: Sendable {
     /// Retires this authorization session and interrupts its active prompt.
     /// Must be safe on any thread while a storage callback is blocked.

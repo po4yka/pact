@@ -45,10 +45,10 @@ Rules:
 - The workspace lints are in the root `Cargo.toml`. Each crate inherits them with `[lints] workspace = true`.
 - Only `pact-ffi` permits hand-written unsafe operations. Each native slot copy has a local lint exception and a safety comment. Miri runs the Rust tests of the slot copies (`docs/STATIC-ANALYSIS.md` §3.6).
 - Library code has no `unwrap`, `expect`, `panic!`, or indexing that can panic. Test code can use them.
-- A new dependency needs the approval of the user and an exact version (`AGENTS.md`, Conventions).
+- A new dependency needs the approval of the user and an exact version (`docs/INVARIANTS.md`, Conventions).
 
 ## Bindings
 
 `tools/packaging/uniffi-bindgen` is the binding generator. It has the same `uniffi` version as `pact-ffi`. `tools/packaging/generate-bindings.sh` writes the generated Kotlin and Swift files into the two applications, and its `--check` mode fails when a committed file is not current.
 
-The commands to build, test, and lint are in `AGENTS.md`, section "Verification".
+`python3 tools/check.py --area rust --slow --list` prints the commands to build, test, and lint. The toolchain is in `tools/README.md`.

@@ -14,7 +14,7 @@
 
 - `PactPlatform` is the home of the native adapters: Secure Enclave, Keychain, `LAContext`, lifecycle, clock, Core Bluetooth, and files (PLATFORM-STACK.md §4.2, §4.7). The adapters implement the native provider interfaces of ARCHITECTURE.md §15.2.
 - The provider interfaces are Rust traits in `crates/pact-crypto`. An adapter is added together with the export of its interface by `pact-ffi`.
-- A provider that cannot work on the device is not replaced by a weaker one. It reports the unsupported capability (AGENTS.md, invariant 3).
+- A provider that cannot work on the device is not replaced by a weaker one. It reports the unsupported capability (`docs/INVARIANTS.md`, invariant 3).
 - `KeychainSecureStorage` shares one lock per account across adapter instances. Cancellation has its own lock.
 - A prompt registers its context first. A retirement after the check then reaches the context. Without the early registration, the retirement could miss it.
 - An update in place can keep the persistent reference. The adapter checks the attributes that the Keychain returns with the data.

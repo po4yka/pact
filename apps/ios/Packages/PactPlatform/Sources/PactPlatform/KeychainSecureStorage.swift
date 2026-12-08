@@ -13,7 +13,7 @@ internal import Security
 ///
 /// - `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly`: the item needs a set
 ///   passcode and an unlocked device. It does not go into a backup or to a
-///   new device, and a removal of the passcode deletes it (AGENTS.md,
+///   new device, and a removal of the passcode deletes it (INVARIANTS.md,
 ///   invariant 12).
 /// - With ``AccessPolicy/userPresence``, the `SecAccessControl` flag
 ///   `.userPresence`: each read of the data needs a biometric or the device

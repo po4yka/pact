@@ -77,8 +77,8 @@ public enum class ProtectionLevel {
  *
  * The core calls each method synchronously from a background thread. A method can show a system
  * prompt and block that thread until the user answers. Each failure throws [PactCoreException]: an
- * adapter does not fall back to weaker protection (AGENTS.md, invariant 3). An adapter does not log
- * the secret.
+ * adapter does not fall back to weaker protection (INVARIANTS.md, invariant 3). An adapter does not
+ * log the secret.
  */
 public interface SecureStorage {
     public companion object {

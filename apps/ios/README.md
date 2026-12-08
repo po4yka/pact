@@ -4,7 +4,7 @@
 
 The [Stage B contact check](Exchange/README.md) has a separate development project for a two-device test.
 
-The native iOS application: SwiftUI and the Rust core through UniFFI. `docs/PLATFORM-STACK.md` §4 selects each framework, tool, and version. The commands to build, test, and format are in `AGENTS.md`, section "Verification".
+The native iOS application: SwiftUI and the Rust core through UniFFI. `docs/PLATFORM-STACK.md` §4 selects each framework, tool, and version. The build needs Xcode 27.2 and an installed iOS 27 simulator. `python3 tools/check.py --area ios --slow --list` prints the commands to build, test, and format.
 
 Run `tools/packaging/build-xcframework.sh` before the first build. The package `PactCoreFFI` needs the XCFramework that this script creates.
 
@@ -32,7 +32,7 @@ The project uses no project generator. `Pact.xcodeproj` is a plain Xcode project
 
 `apps/ios/test.sh` runs each test. `docs/PLATFORM-STACK.md` §4.9 selects the tools.
 
-- **UI tests.** The vault navigation test uses the normal composition. The About tests launch the application with the launch argument `-PactUITestFakeCore`. The composition root (`Pact/AppComposition.swift`) then uses `UITestFakeCore`, which returns one fixed description. Only a debug build compiles the fake core, so a release build ignores the argument (`AGENTS.md`, invariant 10). The tests check the navigation from About to a profile and back, the accessibility audit of Xcode (`performAccessibilityAudit()`), and the text that VoiceOver reads (`XCUIVoiceOverService`). CI does not run the VoiceOver test: on the GitHub runner, VoiceOver refuses each navigation command. `Pact.xctestplan` skips it, and `apps/ios/voiceover.sh` runs it with `PactVoiceOver.xctestplan`. Run the script on a Mac after a change of the UI. The audit accepts two kinds of issues, "Contrast nearly passed" and one Dynamic Type issue of the footer of the profile list. `AboutFlowUITests.isAcceptedAuditIssue` gives the reasons. Each other issue fails the test.
+- **UI tests.** The vault navigation test uses the normal composition. The About tests launch the application with the launch argument `-PactUITestFakeCore`. The composition root (`Pact/AppComposition.swift`) then uses `UITestFakeCore`, which returns one fixed description. Only a debug build compiles the fake core, so a release build ignores the argument (`docs/INVARIANTS.md`, invariant 10). The tests check the navigation from About to a profile and back, the accessibility audit of Xcode (`performAccessibilityAudit()`), and the text that VoiceOver reads (`XCUIVoiceOverService`). CI does not run the VoiceOver test: on the GitHub runner, VoiceOver refuses each navigation command. `Pact.xctestplan` skips it, and `apps/ios/voiceover.sh` runs it with `PactVoiceOver.xctestplan`. Run the script on a Mac after a change of the UI. The audit accepts two kinds of issues, "Contrast nearly passed" and one Dynamic Type issue of the footer of the profile list. `AboutFlowUITests.isAcceptedAuditIssue` gives the reasons. Each other issue fails the test.
 - **Snapshot tests.** `Packages/PactAbout/Tests/PactAboutTests/ScreenSnapshotTests.swift` compares the About and Profile screens with the images in `__Snapshots__/ScreenSnapshotTests/`: the light and dark appearances and the accessibility text size AX2, on the iPhone 18 Pro Max screen. The images are correct only on the simulator of CI: the iPhone 18 Pro Max with iOS 27.2. `test.sh` names no iOS version, so set the simulator before a local run: `PACT_IOS_DESTINATION='platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.2' apps/ios/test.sh`. The images have the height of the screen, so at the text size AX2 they do not show the end of the About screen. `Packages/PactDesign/Tests/PactDesignTests/ComponentSnapshotTests.swift` does the same for the shared components (the status views, the fact list, the terms rows, and the contact header) with the trust states of `TrustStatePresentation` and the sample data of `PreviewSamples.swift`. The package `swift-snapshot-testing` is in the test targets only.
 - **Record the snapshots again** after an intended change of the UI. Run the tests of the package with the record mode `all`, which writes each image again. The tests that record an image fail; run them again without the record mode, and review each new image before you commit it:
 
@@ -57,7 +57,7 @@ Run `tools/packaging/build-xcframework.sh` before each script that builds or tes
 
 ## Rules
 
-- A view shows the immutable values of `PactCoreFFI`. It takes no protocol or trust decision (`AGENTS.md`, invariant 1).
+- A view shows the immutable values of `PactCoreFFI`. It takes no protocol or trust decision (`docs/INVARIANTS.md`, invariant 1).
 - `RustPactCore.swift` is the only hand-written source of a product that imports `PactCoreBindings`. The tests of the wrapper also import it.
 - A route contains only opaque identifiers, and the application stores no navigation path (`docs/PLATFORM-STACK.md` §4.5).
 - The application targets iPhone only at this time. `docs/PLATFORM-STACK.md` §4.5 requires a `NavigationSplitView` root on iPad, and the phone uses a tab for each flow. Add iPad to `TARGETED_DEVICE_FAMILY` together with the split-view root.

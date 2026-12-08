@@ -24,7 +24,7 @@ public enum class PactErrorCategory {
  * The core rejected a call.
  *
  * The exception has a category and no other data, so a log of it cannot contain request data. It is
- * always a rejection: no caller reacts to it with a weaker operation (AGENTS.md, invariant 3).
+ * always a rejection: no caller reacts to it with a weaker operation (INVARIANTS.md, invariant 3).
  */
 public class PactCoreException(public val category: PactErrorCategory) : Exception(category.name)
 

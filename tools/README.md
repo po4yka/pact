@@ -13,3 +13,14 @@ Build and verification tools of the repository (`docs/ARCHITECTURE.md` §4.5).
 | `check_release_features.py` | The release feature check of `docs/STATIC-ANALYSIS.md` §3.5: no `test-` feature in the dependency graph of `pact-ffi`. `test_check_release_features.py` has its unit tests |
 | `test_ios_entitlements.py` | The check of `docs/ARCHITECTURE.md` §13.4: the entitlements file of the iOS application sets the default Data Protection class to Complete, and each configuration of the application target uses that file |
 | `check_enhanced_security.py` | The Enhanced Security check of `docs/STATIC-ANALYSIS.md` §5.6: the entitlements of the iOS application and its build settings. `apps/ios/check-enhanced-security.sh` runs it. `test_check_enhanced_security.py` has its unit tests |
+| `check.py` | Runs the checks of each area that a change touches, from the same list as the workflows: `python3 tools/check.py [--list] [--area <name>] [--slow] [--all]`. `test_check.py` fails when the list and the workflows differ |
+| `check_claims.py` | The Claims rule of `docs/INVARIANTS.md`: no absolute security claim in a string resource or in a string literal of the app sources. `test_check_claims.py` has its unit tests |
+| `check_pins.py` | An exact version (`=x.y.z`) for each Cargo dependency. If `.claude/settings.json` gets a skill marketplace again, a full commit SHA for it. `test_check_pins.py` has its unit tests |
+
+## Toolchain
+
+- Rust: `rust-toolchain.toml` pins the toolchain, and `Cargo.lock` pins each crate. The supply-chain tools are cargo-deny 0.22.2, cargo-vet 0.10.3, cargo-shear 1.14.1, and cargo-fuzz 0.13.2: `cargo install --locked --version <version> <tool>`. Miri and cargo-fuzz use the pinned nightly of `tools/check.py` (`NIGHTLY`) with the `miri` and `rust-src` components.
+- Repository checks: REUSE 6.3.0, typos 1.52.2, lychee 0.24.2, actionlint 1.7.12, and zizmor 1.33.1. Without a local `reuse`, `uvx --from 'reuse[charset-normalizer]==6.3.0' reuse lint` gives the same check.
+- Go 1.27.4 runs the reference exchanges in `tools/compatibility/` (`python3 tools/check.py --slow`).
+- Python: the scripts in `tools/` need Python 3.11 or later, because `check_pins.py` reads TOML with `tomllib`. The hooks in `.claude/hooks/` need Python 3.9 or later.
+- `lefthook.yml` has optional git hooks for these checks. `lefthook install` turns them on for each worktree of the repository.

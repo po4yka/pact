@@ -46,7 +46,7 @@ struct AppComposition {
     /// A debug build uses the fake core of the UI tests when the arguments
     /// contain ``UITestFakeCore/launchArgument``. A release build does not
     /// compile the fake core, so it always uses the live composition
-    /// (AGENTS.md, invariant 10).
+    /// (INVARIANTS.md, invariant 10).
     static func forLaunch(
         arguments: [String] = ProcessInfo.processInfo.arguments
     ) -> AppComposition {

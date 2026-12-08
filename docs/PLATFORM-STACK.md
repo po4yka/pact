@@ -9,7 +9,7 @@
 
 This document selects the frameworks, libraries, tools, and versions of the iOS and Android applications. [ARCHITECTURE.md](ARCHITECTURE.md) describes what the applications do. [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md) selects the cryptographic libraries ([CRYPTOGRAPHY.md §14](CRYPTOGRAPHY.md#14-cryptographic-libraries-and-trusted-code-base)). This document does not select a cryptographic library.
 
-The versions were checked against primary sources on the date of this document. The change that adds the build system pins each version in a lock file or a version catalog. A later update of a version is a dependency change ([AGENTS.md](../AGENTS.md#conventions)).
+The versions were checked against primary sources on the date of this document. The change that adds the build system pins each version in a lock file or a version catalog. A later update of a version is a dependency change ([INVARIANTS.md](INVARIANTS.md#conventions)).
 
 ## Contents
 
@@ -31,18 +31,13 @@ The versions were checked against primary sources on the date of this document. 
 
 ## 2. Shared toolchain and the FFI boundary
 
-| Component | Version | Note |
-| --- | --- | --- |
-| Rust | 1.100.1 (stable, 2026-11-25) | Pinned in `rust-toolchain.toml` |
-| UniFFI | 0.33.0 | Generates the Swift and Kotlin bindings ([ARCHITECTURE.md §15.3](ARCHITECTURE.md#153-uniffi)) |
-| cargo-ndk | 4.1.2 | Builds the Android `.so` files for each ABI |
-| `xcodebuild -create-xcframework` | Xcode 27.2 | Builds the iOS XCFramework from the device and simulator slices |
+The Rust version is in `rust-toolchain.toml`. The UniFFI version is in `Cargo.toml`. UniFFI generates the Swift and Kotlin bindings ([ARCHITECTURE.md §15.3](ARCHITECTURE.md#153-uniffi)). The cargo-ndk version is in `apps/android/gradle/libs.versions.toml`. cargo-ndk builds the Android `.so` files for each ABI. `xcodebuild -create-xcframework` (Xcode 27.2) builds the iOS XCFramework from the device and simulator slices.
 
 The [Stage B applications](../tools/compatibility/approval-exchange/README.md) build a separate Rust library and generate their own bindings. Both generated interfaces and the one-use slot ABI MUST link to the same Rust image. The build reuses the platform storage sources. Each app has its own sandbox and vault. The Android module is opt-in and debug-only. The iOS development project is separate. Only test targets can use software signing keys. The release applications MUST NOT link this library.
 
 UniFFI facts that affect the applications:
 
-- The Kotlin bindings call native code through JNA. UniFFI 0.33.0 also has an experimental JNI backend. Pact does not use it ([§1](#1-rules-for-dependencies), rule 1).
+- The Kotlin bindings call native code through JNA. UniFFI also has an experimental JNI backend. Pact does not use it ([§1](#1-rules-for-dependencies), rule 1).
 - UniFFI has no built-in cancellation of a future. Pact uses the `OperationToken` mechanism ([ARCHITECTURE.md §15.4](ARCHITECTURE.md#154-asynchrony-and-cancellation)).
 - Issue 2448 (Swift 6 and `Sendable` for traits and callbacks) is open. A thin hand-written Swift layer wraps the generated code ([§4.3](#43-language-and-concurrency)).
 - From 0.33.0, the binding module name is the library name by default. Xcode 27 rejects two Clang modules with the same name. The packaging check verifies that the module name is unique.
@@ -51,11 +46,10 @@ UniFFI facts that affect the applications:
 
 ### 3.1. Platform levels
 
-| Setting | Value | Reason |
-| --- | --- | --- |
-| `minSdk` | 37 | Hardware ML-DSA in Android Keystore starts with Android 17 ([ARCHITECTURE.md §14.1](ARCHITECTURE.md#141-hardware-ml-dsa)) |
-| `targetSdk` | 37 | |
-| `compileSdk` | 37, minor API level 1 (platform 37.1) | AGP 9.5 supports API 37. Compose UI 1.13.0 needs the APIs of platform 37.1 or later |
+The levels are in `apps/android/gradle/libs.versions.toml` (`android-minSdk`, `android-targetSdk`, `android-compileSdk`, `android-compileSdkMinor`).
+
+- `minSdk` is the level that has hardware ML-DSA in Android Keystore. It starts with Android 17 ([ARCHITECTURE.md §14.1](ARCHITECTURE.md#141-hardware-ml-dsa)).
+- `compileSdk` has a minor API level, because Compose UI 1.13.0 needs the APIs of platform 37.1 or later.
 
 API 37 has these effects on the UI:
 
@@ -65,32 +59,18 @@ API 37 has these effects on the UI:
 
 ### 3.2. Build
 
-| Component | Version |
-| --- | --- |
-| Gradle | 9.9.3 |
-| Android Gradle Plugin | 9.5.3 |
-| bundletool (build-logic, `compileOnly`; the version that AGP 9.5.3 uses) | 1.18.3 |
-| JDK that runs Gradle | 21 (`gradle/gradle-daemon-jvm.properties` pins the level; the build is verified with 21.0.13.1) |
-| JVM bytecode target | 21 |
-| Android NDK | r30 LTS (`30.0.16248370`) |
+The versions of the Android Gradle Plugin, bundletool (build-logic, `compileOnly`; the version that the AGP uses), the JVM bytecode target, and the Android NDK are in `apps/android/gradle/libs.versions.toml`. The Gradle version is in `apps/android/gradle/wrapper/gradle-wrapper.properties`. `gradle/gradle-daemon-jvm.properties` pins the level of the JDK that runs Gradle. The build is verified with JDK 21.0.13.1.
 
 - Gradle uses the Kotlin DSL, one version catalog (`gradle/libs.versions.toml`), and convention plugins in an included build `build-logic`.
 - AGP 9 has built-in Kotlin support. The build does not apply `org.jetbrains.kotlin.android`.
-- The default NDK of AGP 9.5 is 28.2. The build sets `ndkVersion` explicitly to the LTS release.
-- A Gradle task calls `cargo ndk` and puts the `.so` files into `jniLibs`. The build verifies the 16 KB alignment of each `.so` file in each APK and, after each `bundle<Variant>` task, in the APKs that bundletool makes from the App Bundle, including the files of JNA ([ARCHITECTURE.md §14.11](ARCHITECTURE.md#1411-delivery-and-compatibility)). The `libjnidispatch.so` files of JNA 5.19.1 for `arm64-v8a` and `x86_64` pass this check.
+- The default NDK of AGP 9.5 is 28.2. The build sets `ndkVersion` explicitly to the LTS release (`android-ndk` in the catalog).
+- A Gradle task calls `cargo ndk` and puts the `.so` files into `jniLibs`. The build verifies the 16 KB alignment of each `.so` file in each APK and, after each `bundle<Variant>` task, in the APKs that bundletool makes from the App Bundle, including the files of JNA ([ARCHITECTURE.md §14.11](ARCHITECTURE.md#1411-delivery-and-compatibility)). The `libjnidispatch.so` files of the JNA version of the catalog for `arm64-v8a` and `x86_64` pass this check.
 - R8 runs in full mode. The keep rules cover the UniFFI bindings and JNA.
 - The manifest of `:app` sets `android:memtagMode="sync"` on `<application>` for each build type ([ARCHITECTURE.md §14.10](ARCHITECTURE.md#1410-parser-and-mte)). No source set overrides it. The Rust libraries are not built with `-fsanitize=memtag`.
 
 ### 3.3. Language and concurrency
 
-| Library | Coordinates | Version |
-| --- | --- | --- |
-| Kotlin (K2) and the Compose compiler plugin | `org.jetbrains.kotlin.plugin.compose` | 2.4.21 |
-| KSP | `com.google.devtools.ksp` | 2.3.14 |
-| Coroutines | `org.jetbrains.kotlinx:kotlinx-coroutines-android` | 1.11.0 |
-| Serialization | `org.jetbrains.kotlinx:kotlinx-serialization-core` | 1.13.0 |
-| Immutable collections | `org.jetbrains.kotlinx:kotlinx-collections-immutable` | 0.5.2 |
-| JNA | `net.java.dev.jna:jna@aar` | 5.19.1 |
+The versions and coordinates of Kotlin (K2) with the Compose compiler plugin, KSP, coroutines, serialization, immutable collections, and JNA are in `apps/android/gradle/libs.versions.toml`.
 
 - The UI uses unidirectional data flow. A `ViewModel` calls the Rust API, holds a `StateFlow<UiState>`, and gets user events as method calls. `UiState` contains the immutable models from Rust ([ARCHITECTURE.md §15.5](ARCHITECTURE.md#155-ui-model)).
 - Compose collects state with `collectAsStateWithLifecycle`. Lists in `UiState` use the immutable collections, so Compose can skip stable parameters.
@@ -99,13 +79,11 @@ API 37 has these effects on the UI:
 
 ### 3.4. UI and design
 
+The versions of the Compose BOM, Activity, and Lifecycle are in `apps/android/gradle/libs.versions.toml`. Material 3 and Compose UI come from the BOM. The catalog has no entry yet for the libraries below:
+
 | Library | Coordinates | Version |
 | --- | --- | --- |
-| Compose BOM | `androidx.compose:compose-bom` | 2026.11.01 (UI 1.13.0) |
-| Material 3 | `androidx.compose.material3:material3` | 1.5.0 (from the BOM) |
 | Material 3 Adaptive | `androidx.compose.material3.adaptive:adaptive`, `adaptive-layout`, `adaptive-navigation3` | 1.3.0 |
-| Activity | `androidx.activity:activity-compose` | 1.13.0 |
-| Lifecycle | `androidx.lifecycle:lifecycle-runtime-compose`, `lifecycle-viewmodel-compose` | 2.11.1 |
 | Core | `androidx.core:core-ktx` | 1.19.1 |
 | Splash screen | `androidx.core:core-splashscreen` | 1.2.0 |
 | Baseline profiles | Plugin `androidx.baselineprofile`; `androidx.profileinstaller:profileinstaller` | 1.5.0; 1.4.1 |
@@ -121,11 +99,7 @@ Design rules ([DESIGN.md](DESIGN.md) gives the principles, the components, and t
 
 ### 3.5. Navigation
 
-| Library | Coordinates | Version |
-| --- | --- | --- |
-| Navigation 3 | `androidx.navigation3:navigation3-runtime`, `navigation3-ui` | 1.2.2 |
-| ViewModel scope of an entry | `androidx.lifecycle:lifecycle-viewmodel-navigation3` | 2.11.1 |
-| List-detail and supporting-pane scenes | `androidx.compose.material3.adaptive:adaptive-navigation3` | 1.3.0 |
+The versions of Navigation 3 and of the `ViewModel` scope of an entry (`lifecycle-viewmodel-navigation3`) are in `apps/android/gradle/libs.versions.toml`. The list-detail and supporting-pane scenes come from `adaptive-navigation3` ([§3.4](#34-ui-and-design)).
 
 - The application owns the back stack as state: `rememberNavBackStack` with `NavKey` types. `NavDisplay` shows it.
 - Each `NavDisplay` uses `rememberSaveableStateHolderNavEntryDecorator()` and `rememberViewModelStoreNavEntryDecorator()`. Each entry gets its own `ViewModel` scope.
@@ -136,10 +110,7 @@ Design rules ([DESIGN.md](DESIGN.md) gives the principles, the components, and t
 
 ### 3.6. Dependency injection
 
-| Library | Coordinates | Version |
-| --- | --- | --- |
-| Hilt | `com.google.dagger:hilt-android`, `hilt-compiler` | 2.60.1 |
-| Hilt ViewModel for Compose | `androidx.hilt:hilt-lifecycle-viewmodel-compose` | 1.4.0 |
+The versions of Hilt and of Hilt ViewModel for Compose are in `apps/android/gradle/libs.versions.toml`.
 
 - The annotation processors run with KSP. The build has no kapt, because KSP cannot see the types that kapt generates.
 - `hiltViewModel()` comes from `hilt-lifecycle-viewmodel-compose`. `hilt-navigation-compose` is for Navigation 2 and is not used.
@@ -209,15 +180,7 @@ On Android, ML Kit gives the decoded payload bytes. On iOS, the platform gives t
 
 ### 3.10. Tests
 
-| Library | Coordinates | Version |
-| --- | --- | --- |
-| JUnit 4 | `junit:junit` | 4.13.2 |
-| AndroidX Test | `androidx.test:runner`, `androidx.test:core`; `androidx.test.ext:junit` | 1.7.0; 1.3.0 |
-| Compose UI test | `androidx.compose.ui:ui-test-junit4` | 1.13.0 (from the BOM) |
-| Robolectric | `org.robolectric:robolectric` | 4.18.1 |
-| Roborazzi | `io.github.takahirom.roborazzi:roborazzi`, `roborazzi-compose`; plugin `io.github.takahirom.roborazzi` | 1.80.0 |
-| Coroutines test | `org.jetbrains.kotlinx:kotlinx-coroutines-test` | 1.11.0 |
-| Turbine | `app.cash.turbine:turbine` | 1.2.1 |
+The versions of JUnit 4, AndroidX Test, Robolectric, Roborazzi, the coroutines test library, and Turbine are in `apps/android/gradle/libs.versions.toml`. The Compose UI test library comes from the BOM.
 
 - All tests use JUnit 4. Robolectric and AndroidX Test have no stable JUnit 5 or 6 support.
 - Compose UI tests use the v2 rules in `androidx.compose.ui.test.junit4.v2`. They use `StandardTestDispatcher`.
@@ -229,7 +192,7 @@ On Android, ML Kit gives the decoded payload bytes. On iOS, the platform gives t
 
 ### 3.11. Static analysis and supply chain
 
-- [STATIC-ANALYSIS.md §4](STATIC-ANALYSIS.md#4-android) selects the checks: the Kotlin compiler options, Android Lint 32.5.3 with the Compose lint checks, ktfmt 0.65.1, and the advisory detekt job.
+- [STATIC-ANALYSIS.md §4](STATIC-ANALYSIS.md#4-android) selects the checks: the Kotlin compiler options, Android Lint 32.5.3 with the Compose lint checks, ktfmt, and the advisory detekt job (the ktfmt and detekt versions are in `apps/android/gradle/libs.versions.toml`).
 - Gradle dependency verification checks the SHA-256 checksum and the PGP signature of each artifact ([ARCHITECTURE.md §17.6](ARCHITECTURE.md#176-supply-chain)).
 - Gradle gets artifacts from these repositories, in this order: Google Maven, the Google Cloud mirror of Maven Central, Maven Central, and the Gradle Plugin Portal. The Plugin Portal gives only plugin markers and the groups `com.ncorti.ktfmt.gradle` and `org.gradle.kotlin`. The Kotlin DSL and ktfmt plugin groups resolve only through the Portal. A Central error cannot prevent a lookup of those groups. The mirror is first, because Maven Central answers CI runners with HTTP 429. When Gradle disables the mirror after an error, it continues with Maven Central. Dependency verification is the same for each repository.
 - `gradle.properties` sets the internal Gradle properties `org.gradle.internal.repository.max.tentatives` to 6 and `org.gradle.internal.repository.initial.backoff` to 2000 ms. Gradle tries a failed request up to 6 times and doubles the wait after each attempt. After the last attempt, Gradle disables the repository for the rest of the build. A new Gradle version can change or remove these properties.
@@ -240,7 +203,7 @@ On Android, ML Kit gives the decoded payload bytes. On iOS, the platform gives t
 
 | Setting | Value | Reason |
 | --- | --- | --- |
-| Deployment target | iOS 27.0 | The specification targets iOS 27 ([ARCHITECTURE.md §13](ARCHITECTURE.md#13-ios-27-native-implementation)). The one-time KEM key types start with iOS 27 ([CRYPTOGRAPHY.md §11.5](CRYPTOGRAPHY.md#115-one-time-native-keys)) |
+| Deployment target | Set in `apps/ios/Pact.xcodeproj/project.pbxproj` and in each `Package.swift` | The specification targets iOS 27 ([ARCHITECTURE.md §13](ARCHITECTURE.md#13-ios-27-native-implementation)). The one-time KEM key types start with iOS 27 ([CRYPTOGRAPHY.md §11.5](CRYPTOGRAPHY.md#115-one-time-native-keys)) |
 | Xcode | 27.2 (27B52) | Runs only on Apple silicon with macOS Tahoe 26.6 or later |
 | Swift | 6.4.2, the version in Xcode 27.2 (27B52) | Swift 6 language mode |
 
@@ -251,7 +214,7 @@ The iOS 27 SDK has these effects on the application:
 - `@State` is a macro in Xcode 27. It does not evaluate its initializer again.
 - The Xcode 27 compiler gives a warning when the default value of an `@Entry` key is a class instance or a closure ([§4.6](#46-dependency-injection)).
 
-The local vault bundles SQLite through rusqlite 0.43.0. On the iOS ARM64 build the linked binary imports `statfs` and `fstatfs`. SQLite uses filesystem metadata to select VFS behavior. Apple lists these functions in the Disk Space required-reason API category. App Store submission needs review of a valid declared purpose for this use or a change that removes it. [Apple required-reason API categories](https://developer.apple.com/documentation/bundleresources/app-privacy-configuration/nsprivacyaccessedapitypes/nsprivacyaccessedapitype)
+The local vault bundles SQLite through rusqlite (`crates/pact-vault/Cargo.toml`). On the iOS ARM64 build the linked binary imports `statfs` and `fstatfs`. SQLite uses filesystem metadata to select VFS behavior. Apple lists these functions in the Disk Space required-reason API category. App Store submission needs review of a valid declared purpose for this use or a change that removes it. [Apple required-reason API categories](https://developer.apple.com/documentation/bundleresources/app-privacy-configuration/nsprivacyaccessedapitypes/nsprivacyaccessedapitype)
 
 ### 4.2. Project structure
 
@@ -269,13 +232,12 @@ The iOS project is in `apps/ios/` ([ARCHITECTURE.md §4.5](ARCHITECTURE.md#45-na
 
 The project uses no project generator such as Tuist or XcodeGen. Synchronized folders remove most merge conflicts in the project file.
 
-The application target enables Enhanced Security (`ENABLE_ENHANCED_SECURITY = YES`) and signs with `Pact/Pact.entitlements` in each configuration ([ARCHITECTURE.md §13.5](ARCHITECTURE.md#135-process-protection)). The file has the `com.apple.security.hardened-process` keys with enforced memory tagging and no soft mode. Other sections that need an entitlement add their keys to the same file. `ENABLE_POINTER_AUTHENTICATION = NO`, because the Rust XCFramework has no `arm64e` slice. `apps/ios/check-enhanced-security.sh` checks this configuration ([STATIC-ANALYSIS.md §5.6](STATIC-ANALYSIS.md#56-enhanced-security)).
+The application target enables Enhanced Security and signs with `Pact/Pact.entitlements` in each configuration ([ARCHITECTURE.md §13.5](ARCHITECTURE.md#135-process-protection)). The file has the `com.apple.security.hardened-process` keys with enforced memory tagging and no soft mode. Other sections that need an entitlement add their keys to the same file. The build settings are in `apps/ios/Pact.xcodeproj/project.pbxproj`. Pointer authentication is off, because the Rust XCFramework has no `arm64e` slice. `apps/ios/check-enhanced-security.sh` checks this configuration ([STATIC-ANALYSIS.md §5.6](STATIC-ANALYSIS.md#56-enhanced-security)).
 
 ### 4.3. Language and concurrency
 
-- The project uses the Swift 6 language mode with complete strict concurrency checking.
-- `SWIFT_APPROACHABLE_CONCURRENCY` is on for each target.
-- `SWIFT_DEFAULT_ACTOR_ISOLATION` is `MainActor` for the application target, the feature packages, and `PactDesign`. It is `nonisolated` for `PactCoreFFI` and `PactPlatform`, which call Rust and the system frameworks from other executors.
+- The project uses the Swift 6 language mode with complete strict concurrency checking and approachable concurrency. The settings are in `apps/ios/Pact.xcodeproj/project.pbxproj` and in each `Package.swift`.
+- The default actor isolation is `MainActor` for the application target, the feature packages, and `PactDesign`. It is `nonisolated` for `PactCoreFFI` and `PactPlatform`, which call Rust and the system frameworks from other executors.
 - The hand-written wrapper in `PactCoreFFI` exposes `Sendable` value types and `async` functions. It hides the generated types that issue 2448 affects. It maps each UniFFI error to a typed Swift error ([ARCHITECTURE.md §15.6](ARCHITECTURE.md#156-errors-and-panic-boundaries)).
 - `PactCoreFFI` runs blocking UniFFI calls on dedicated dispatch queues. A checked continuation suspends the Swift caller. Session invalidation runs synchronously outside these queues ([ARCHITECTURE.md §15.4](ARCHITECTURE.md#154-asynchrony-and-cancellation)).
 - State uses the Observation framework: `@Observable` models and the `@State` macro. A stream from Rust becomes an `AsyncStream`. `Observations` observes model changes outside a view.
@@ -305,7 +267,7 @@ Pact uses no DI library. The composition root in the application target creates 
 
 - An initializer of a model receives its services as parameters.
 - An `@Observable` model goes into the view hierarchy with `.environment(_:)`. A view reads it with `@Environment(ModelType.self)`.
-- A service that has a protocol type goes into the environment through an `@Entry` key. The default value of the key is a value type that fails closed: each call returns the "unsupported capability" error. It is not a class instance, so the Xcode 27 warning does not apply. A missing injection then rejects the operation and does not use a weaker service ([AGENTS.md](../AGENTS.md#invariants), invariant 3).
+- A service that has a protocol type goes into the environment through an `@Entry` key. The default value of the key is a value type that fails closed: each call returns the "unsupported capability" error. It is not a class instance, so the Xcode 27 warning does not apply. A missing injection then rejects the operation and does not use a weaker service ([INVARIANTS.md](INVARIANTS.md#invariants), invariant 3).
 - Tests and previews create their own composition root with fakes.
 
 ### 4.7. Platform frameworks
@@ -330,16 +292,12 @@ Pact uses no DI library. The composition root in the application target creates 
 
 ### 4.9. Tests
 
-| Tool | Version |
-| --- | --- |
-| Swift Testing | Swift 6.4.2 toolchain |
-| XCTest and XCUITest | Xcode 27.2 |
-| swift-snapshot-testing (Point-Free) | 1.19.7 |
+Swift Testing comes with the Swift 6.4.2 toolchain. XCTest and XCUITest come with Xcode 27.2. The swift-snapshot-testing version (Point-Free) is in `apps/ios/Packages/PactAbout/Package.swift` and `apps/ios/Packages/PactDesign/Package.swift`.
 
 - Unit tests use Swift Testing. The cross-platform vectors use parameterized tests.
 - UI tests use XCUITest. Accessibility tests use `XCUIVoiceOverService` (iOS 27) and the accessibility audit of XCUITest (`performAccessibilityAudit()`).
 - CI runs the audit, but not the VoiceOver test. On the GitHub runner image `xcode-27`, VoiceOver starts in the simulator, but it refuses each navigation command (observed on 1 December 2026). The test plan `Pact.xctestplan` skips the VoiceOver test, and `apps/ios/voiceover.sh` runs it on a Mac with the test plan `PactVoiceOver.xctestplan`.
-- A UI test launches the application with a fake of the Rust API. The launch argument `-PactUITestFakeCore` selects it in the composition root. Only a debug build compiles the fake, so a release build ignores the argument ([AGENTS.md](../AGENTS.md#invariants), invariant 10).
+- A UI test launches the application with a fake of the Rust API. The launch argument `-PactUITestFakeCore` selects it in the composition root. Only a debug build compiles the fake, so a release build ignores the argument ([INVARIANTS.md](INVARIANTS.md#invariants), invariant 10).
 - Snapshot tests use swift-snapshot-testing in the test targets only, with an `exact:` version. SwiftPM also resolves swift-custom-dump, swift-issue-reporting (a dependency of swift-custom-dump), and swift-syntax, and `apps/ios/Packages/PactAbout/Package.resolved` pins them. The product `SnapshotTesting` has no dependency, so the build does not compile these packages. The snapshots cover the light and dark appearances, the default text size and the accessibility text size AX2, and the iPhone layout. The change that adds iPad support also adds the iPad snapshots ([§4.5](#45-navigation)).
 - A snapshot is correct only on one simulator: the iPhone 18 Pro Max with the iOS runtime of CI. `apps/ios/README.md` tells how to record the snapshots again.
 - Previews use `#Preview`, with `#Preview(arguments:)` for variants.
@@ -348,7 +306,7 @@ Pact uses no DI library. The composition root in the application target creates 
 
 ### 4.10. Formatting and supply chain
 
-- [STATIC-ANALYSIS.md §5](STATIC-ANALYSIS.md#5-ios) selects the checks: the Swift compiler settings, `swift format` from the toolchain (swift-format 6.4.4, the version in Xcode 27.2), and SwiftLint 0.65.1.
+- [STATIC-ANALYSIS.md §5](STATIC-ANALYSIS.md#5-ios) selects the checks: the Swift compiler settings, `swift format` from the toolchain (swift-format 6.4.4, the version in Xcode 27.2), and SwiftLint (the version is in `apps/ios/Tools/Package.swift`).
 - Each Swift package dependency has an `exact:` version. `Package.resolved` is committed.
 - The iOS vault measures the receive interval with the system boot clock (reason 35F9.1). The boot marker and readings stay on the device.
 - The application has a privacy manifest `PrivacyInfo.xcprivacy`. It declares the required-reason APIs of the application and of the Rust library.

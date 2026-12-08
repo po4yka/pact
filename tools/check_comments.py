@@ -19,6 +19,9 @@ Exempt comments do not count:
   suppression or directly above it, and each comment in `_typos.toml`.
 - The version comment of a GitHub Action that is pinned by its commit SHA
   (§1, rule 5).
+- The reason of a workflow permission above the minimum: a comment at the
+  end of a `<scope>: write` line in `.github/workflows/`, which
+  `zizmor --persona=pedantic` requires.
 
 Usage: `check_comments.py` checks; `--list [files]` prints each counted
 comment; `--update` writes the budget and refuses to raise an entry.
@@ -51,7 +54,6 @@ SKIP_PREFIXES: tuple[str, ...] = (
     "apps/ios/Packages/PactCoreFFI/Headers/PactCoreRustFFI/",
     "supply-chain/",
     "apps/android/gradle/wrapper/",
-    ".codex/agents/",
 )
 SKIP_NAMES = {"verification-metadata.xml", "gradlew"}
 
@@ -64,6 +66,8 @@ SUPPRESSION = re.compile(
     r"|tools:ignore|-dontwarn|noqa|zizmor:|id = \"RUSTSEC-"
 )
 PINNED_ACTION = re.compile(r"uses:\s*\S+@[0-9a-f]{40}\b")
+WRITE_PERMISSION = re.compile(r"^\s*[a-z-]+:\s*write\s*#\s*\S")
+WORKFLOWS = ".github/workflows/"
 REASON_FILES = {"_typos.toml"}
 
 
@@ -233,7 +237,11 @@ def counted(path: str, src: str) -> list[Comment]:
     for c in found:
         code_line = lines[c.line - 1]
         if c.trailing:
-            if not (DIRECTIVE.search(c.text) or SUPPRESSION.search(code_line) or PINNED_ACTION.search(code_line)):
+            permission = path.startswith(WORKFLOWS) and bool(WRITE_PERMISSION.match(code_line))
+            if not (
+                DIRECTIVE.search(c.text) or SUPPRESSION.search(code_line) or PINNED_ACTION.search(code_line)
+                or permission
+            ):
                 out.append(c)
             continue
         if unit and c.line != unit[-1].line + 1:

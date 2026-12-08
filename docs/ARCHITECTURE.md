@@ -1966,7 +1966,7 @@ A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage
 | [ADR-030](adr/0030-ios-swiftui-component-behavior.md) | SwiftUI component behavior: loading, labels, identity, and capture state | Why the About screen and shared SwiftUI components load, label, identify rows, and treat unknown capture state as they do |
 | [ADR-031](adr/0031-ios-platform-adapters-and-storage-tests.md) | iOS platform adapters: Keychain concurrency, item lookup, and storage tests | Adapter home and rule, Keychain locks and lookup, and the platform facts behind the storage tests |
 | [ADR-032](adr/0032-ios-test-and-tooling-conventions.md) | iOS test and tooling conventions: snapshots, logger lint, and the tools package | Snapshot device size and tolerance, the logger lint regex, and the product-less tools package |
-| [ADR-033](adr/0033-agent-hook-text-handling.md) | Exact text handling in the agent hook scripts | Split REUSE tag, split on newline only, TOML escapes, last-turn verdict, no TOML parser before 3.11. |
+| [ADR-033](adr/0033-agent-hook-text-handling.md) | Exact text handling in the agent hook scripts | Last-turn final message. Partly superseded on 2026-12-08: the rules for the deleted `codex_agents.py` no longer apply. |
 | [ADR-034](adr/0034-xcframework-and-bindings-packaging.md) | Module naming and symbol checks in the packaging scripts | Unique Clang module name, module map layout, shared iOS minimum, and slot transfer export check. |
 | [ADR-035](adr/0035-ci-check-scripts-details.md) | Details of the repository and CI check scripts | REUSE safe directory, provider export check, entitlement type check, and size check skip list. |
 

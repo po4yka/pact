@@ -130,7 +130,7 @@ impl ProtectionLevel {
     ///
     /// Software protection is a rejection: the core does not keep a secret
     /// with weaker protection than the platform promises
-    /// (`AGENTS.md`, invariant 3).
+    /// (`INVARIANTS.md`, invariant 3).
     #[must_use]
     pub const fn is_accepted(self) -> bool {
         match self {

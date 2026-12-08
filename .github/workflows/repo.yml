@@ -76,13 +76,19 @@ jobs:
         run: actionlint
 
       - name: Workflow security (zizmor)
-        run: zizmor --offline .
+        run: zizmor --persona=pedantic --offline .
 
       - name: File length (tools/check_size.py)
         run: python3 tools/check_size.py
 
       - name: Comment ban (tools/check_comments.py)
         run: python3 tools/check_comments.py
+
+      - name: Absolute claims in UI text (tools/check_claims.py)
+        run: python3 tools/check_claims.py
+
+      - name: Exact dependency and skill pins (tools/check_pins.py)
+        run: python3 tools/check_pins.py
 
       - name: Unit tests of tools/
         run: python3 -m unittest discover -s tools

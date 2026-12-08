@@ -30,7 +30,7 @@ The Android build has rules that no specification section states with their reas
 - A change of `ModuleRules` MUST keep the count of the variant and test configurations.
 - A change of a keep rule for the UniFFI bindings or JNA MUST be checked with the release build (R8 full mode).
 - A new test or preview library needs the approval of the owner and an exact pin.
-- A reviewer checks that a change to the cargo-ndk version changes the version catalog, PLATFORM-STACK.md §2, and AGENTS.md together.
+- A reviewer checks that a change to the cargo-ndk version changes the version catalog, the `cargo install` steps of `.github/workflows/android.yml`, and `apps/android/README.md` together.
 
 ## Code
 

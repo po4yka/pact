@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: read
-      security-events: write
+      security-events: write # CodeQL uploads its results to code scanning
     strategy:
       fail-fast: false
       matrix:

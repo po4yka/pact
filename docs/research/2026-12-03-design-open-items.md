@@ -49,7 +49,7 @@ No source shows that a delay of a few seconds stops a victim whom a caller coach
 
 The other labels and all symbols stay. `ChangePending` and `RecoveryPending` keep one symbol, because each shows new keys that wait for a check, and the label tells them apart. Color and symbol are never the only signal ([ARCHITECTURE.md §16.7](../ARCHITECTURE.md#167-accessibility-and-error-prevention)).
 
-**Implementation.** `TrustStatePresentation` in `PactDesign` and in `:core:designsystem` maps each state to its role, symbol, and label. The labels are in the String Catalog of `PactDesign` and in `strings.xml` of `:core:designsystem`, with a comment for the translator. The Rust core decides the state; the type takes no decision, and no Rust model was added ([AGENTS.md](../../AGENTS.md#invariants), invariant 1).
+**Implementation.** `TrustStatePresentation` in `PactDesign` and in `:core:designsystem` maps each state to its role, symbol, and label. The labels are in the String Catalog of `PactDesign` and in `strings.xml` of `:core:designsystem`, with a comment for the translator. The Rust core decides the state; the type takes no decision, and no Rust model was added ([INVARIANTS.md](../INVARIANTS.md#invariants), invariant 1).
 
 ## 3. Neutral status role
 
@@ -83,7 +83,7 @@ The other labels and all symbols stay. `ChangePending` and `RecoveryPending` kee
 
 - The text appears just in time: on the review screen of the first approval, before the user decides.
 - The same pattern as the carrier warning of the owner applies: the full text once, then a short line ([DESIGN.md §5.5](../DESIGN.md#55-sending-a-capsule)).
-- The text states the facts of [ARCHITECTURE.md §16.4](../ARCHITECTURE.md#164-history-and-transferability-of-proofs): the person who asked keeps the signed answer, can show it, and others can check it; Pact cannot take it back; Pact does not decide whether it has a legal effect. It does not say "safe" or "secure" ([AGENTS.md](../../AGENTS.md#claims)).
+- The text states the facts of [ARCHITECTURE.md §16.4](../ARCHITECTURE.md#164-history-and-transferability-of-proofs): the person who asked keeps the signed answer, can show it, and others can check it; Pact cannot take it back; Pact does not decide whether it has a legal effect. It does not say "safe" or "secure" ([INVARIANTS.md](../INVARIANTS.md#claims)).
 - The Rust vault keeps the fact that the user committed an approval, because Pact stores no state in `UserDefaults` or `SharedPreferences`.
 
 **Rejected options.** A separate screen before the first approval: it is a confirmation step without a decision. The full text before each approval: habituation [F5].
@@ -107,7 +107,7 @@ The other labels and all symbols stay. `ChangePending` and `RecoveryPending` kee
 
 - A translation of security text needs a review of each claim. A partial translation mixes languages on one screen. The Android build therefore keeps only the English resources of its libraries. Inference: iOS uses the localizations that the application declares for its system components, so the iOS project declares English only.
 - When each device formats an amount with its own locale, two devices can show different text for one signed value, and `1.000` can mean one or one thousand. The Rust core formats the value, so the text depends only on the signed bytes and the rules version ([CRYPTOGRAPHY.md §5.2](../CRYPTOGRAPHY.md#52-text-and-money)).
-- Version 1 uses the full stop and groups only five or more digits with U+202F, as [L3] permits. It shows the ISO 4217 code, not a symbol ([DESIGN.md §4](../DESIGN.md#4-components)). It rejects a currency without a minor unit, so that Rust never guesses the number of decimals ([AGENTS.md](../../AGENTS.md#invariants), invariant 3).
+- Version 1 uses the full stop and groups only five or more digits with U+202F, as [L3] permits. It shows the ISO 4217 code, not a symbol ([DESIGN.md §4](../DESIGN.md#4-components)). It rejects a currency without a minor unit, so that Rust never guesses the number of decimals ([INVARIANTS.md](../INVARIANTS.md#invariants), invariant 3).
 - A numeric date has a different order of the day and the month in different locales [L5]. A date with the month as a word has no such ambiguity.
 
 **Open.** The identifier of the rules, the pinned ISO 4217 table, the Rust formatter, and its vectors come with Stage A ([DESIGN.md §10.1](../DESIGN.md#101-open-items)).

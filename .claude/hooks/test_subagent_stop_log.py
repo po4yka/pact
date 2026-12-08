@@ -20,27 +20,9 @@ NOW = "2026-11-30T00:00:00Z"
 
 
 class LogLineTests(unittest.TestCase):
-    def test_auditor_with_verdict_has_no_warning(self) -> None:
-        payload = {"agent_type": "unsafe-auditor", "agent_id": "a1", "last_assistant_message": "No findings.\nVerdict: pass"}
-        self.assertEqual(len(hook.log_lines(payload, NOW)), 1)
-
-    def test_bold_verdict_is_accepted(self) -> None:
-        payload = {"agent_type": "layer-auditor", "last_assistant_message": "**Verdict:** findings"}
-        self.assertEqual(len(hook.log_lines(payload, NOW)), 1)
-
-    def test_auditor_without_verdict_warns(self) -> None:
-        payload = {"agent_type": "vector-reviewer", "agent_id": "a2", "last_assistant_message": "I read two files"}
-        lines = hook.log_lines(payload, NOW)
-        self.assertEqual(len(lines), 2)
-        self.assertIn("WARNING vector-reviewer", lines[1])
-
-    def test_verdict_word_inside_text_is_not_enough(self) -> None:
-        payload = {"agent_type": "privacy-reviewer", "last_assistant_message": "The verdict: unclear"}
-        self.assertEqual(len(hook.log_lines(payload, NOW)), 2)
-
-    def test_other_agent_is_logged_without_check(self) -> None:
-        payload = {"agent_type": "Explore", "last_assistant_message": ""}
-        self.assertEqual(len(hook.log_lines(payload, NOW)), 1)
+    def test_line_has_type_id_and_length(self) -> None:
+        payload = {"agent_type": "Explore", "agent_id": "a1", "last_assistant_message": "four"}
+        self.assertEqual(hook.log_lines(payload, NOW), [f"{NOW} agent_type=Explore agent_id=a1 msg_len=4"])
 
     def test_message_text_is_not_logged(self) -> None:
         payload = {"agent_type": "Explore", "last_assistant_message": "secret-looking text"}
@@ -49,24 +31,10 @@ class LogLineTests(unittest.TestCase):
     def test_missing_agent_type_logs_nothing(self) -> None:
         self.assertEqual(hook.log_lines({"agent_id": "x"}, NOW), [])
 
-    def codex_payload(self, message: str | None) -> dict:
-        return {
-            "hook_event_name": "SubagentStop",
-            "agent_id": "019a-thread",
-            "agent_type": "layer-auditor",
-            "agent_transcript_path": None,
-            "last_assistant_message": message,
-            "stop_hook_active": False,
-            "turn_id": "t1",
-        }
-
-    def test_codex_auditor_with_verdict_has_no_warning(self) -> None:
-        self.assertEqual(len(hook.log_lines(self.codex_payload("No findings.\nVerdict: pass"), NOW)), 1)
-
-    def test_codex_auditor_without_message_warns(self) -> None:
-        lines = hook.log_lines(self.codex_payload(None), NOW)
-        self.assertEqual(len(lines), 2)
-        self.assertIn("WARNING layer-auditor", lines[1])
+    def test_codex_payload_without_message_has_length_zero(self) -> None:
+        payload = {"hook_event_name": "SubagentStop", "agent_id": "019a-thread", "agent_type": "reviewer",
+                   "agent_transcript_path": None, "last_assistant_message": None, "turn_id": "t1"}
+        self.assertIn("msg_len=0", hook.log_lines(payload, NOW)[0])
 
 
 def write_transcript(directory: Path, records: list[dict]) -> str:
@@ -89,31 +57,30 @@ class TranscriptTests(unittest.TestCase):
     def tearDown(self) -> None:
         self.tmp.cleanup()
 
+    def final(self, records: list[dict]) -> str:
+        return hook.final_message({"agent_transcript_path": write_transcript(self.dir, records)})
+
     def test_verdict_in_last_text_block(self) -> None:
         records = [
             {"type": "user", "message": {"role": "user", "content": "audit"}},
             assistant({"type": "text", "text": "No findings.\nVerdict: pass"}),
             {"type": "attachment"},
         ]
-        payload = {"agent_type": "unsafe-auditor", "agent_transcript_path": write_transcript(self.dir, records)}
-        self.assertEqual(len(hook.log_lines(payload, NOW)), 1)
+        self.assertIn("Verdict: pass", self.final(records))
 
     def test_verdict_in_tool_call_input(self) -> None:
         records = [assistant({"type": "tool_use", "name": "Handback", "input": {"report": "Findings: 1\nVerdict: findings"}})]
-        payload = {"agent_type": "layer-auditor", "agent_transcript_path": write_transcript(self.dir, records)}
-        self.assertEqual(len(hook.log_lines(payload, NOW)), 1)
+        self.assertIn("Verdict: findings", self.final(records))
 
-    def test_transcript_without_verdict_warns(self) -> None:
+    def test_invalid_transcript_line_is_skipped(self) -> None:
         records = [assistant({"type": "text", "text": "I read three files."}), "not json"]
         path = self.dir / "agent.jsonl"
         path.write_text(json.dumps(records[0]) + "\nnot json\n", encoding="utf-8")
-        payload = {"agent_type": "privacy-reviewer", "agent_transcript_path": str(path)}
-        self.assertEqual(len(hook.log_lines(payload, NOW)), 2)
+        self.assertEqual(hook.final_message({"agent_transcript_path": str(path)}), "I read three files.")
 
     def test_user_text_with_verdict_does_not_count(self) -> None:
         records = [{"type": "user", "message": {"role": "user", "content": "End with Verdict: pass"}}]
-        payload = {"agent_type": "vector-reviewer", "agent_transcript_path": write_transcript(self.dir, records)}
-        self.assertEqual(len(hook.log_lines(payload, NOW)), 2)
+        self.assertEqual(self.final(records), "")
 
     def test_old_verdict_before_continuation_does_not_count(self) -> None:
         records = [
@@ -123,8 +90,7 @@ class TranscriptTests(unittest.TestCase):
             {"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "content": "..."}]}},
             assistant({"type": "text", "text": "I am still reading."}),
         ]
-        payload = {"agent_type": "unsafe-auditor", "agent_transcript_path": write_transcript(self.dir, records)}
-        self.assertEqual(len(hook.log_lines(payload, NOW)), 2)
+        self.assertNotIn("Verdict", self.final(records))
 
     def test_verdict_before_tool_result_in_same_turn_counts(self) -> None:
         records = [
@@ -133,12 +99,10 @@ class TranscriptTests(unittest.TestCase):
             assistant({"type": "tool_use", "name": "Handback", "input": {"report": "see above"}}),
             {"type": "user", "message": {"role": "user", "content": [{"type": "tool_result", "content": "ok"}]}},
         ]
-        payload = {"agent_type": "unsafe-auditor", "agent_transcript_path": write_transcript(self.dir, records)}
-        self.assertEqual(len(hook.log_lines(payload, NOW)), 1)
+        self.assertIn("Verdict: pass", self.final(records))
 
-    def test_missing_transcript_file_warns(self) -> None:
-        payload = {"agent_type": "unsafe-auditor", "agent_transcript_path": str(self.dir / "absent.jsonl")}
-        self.assertEqual(len(hook.log_lines(payload, NOW)), 2)
+    def test_missing_transcript_file_gives_empty_text(self) -> None:
+        self.assertEqual(hook.final_message({"agent_transcript_path": str(self.dir / "absent.jsonl")}), "")
 
 
 class ProcessTests(unittest.TestCase):
@@ -151,12 +115,11 @@ class ProcessTests(unittest.TestCase):
     def test_writes_log_and_prints_nothing(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            result = self.run_hook(json.dumps({"agent_type": "ffi-boundary-auditor", "agent_id": "z"}), root)
+            result = self.run_hook(json.dumps({"agent_type": "reviewer", "agent_id": "z"}), root)
             self.assertEqual(result.returncode, 0)
             self.assertEqual(result.stdout, "")
             log = (root / ".claude/logs/subagent-stop.log").read_text(encoding="utf-8")
-            self.assertIn("agent_type=ffi-boundary-auditor", log)
-            self.assertIn("WARNING", log)
+            self.assertIn("agent_type=reviewer agent_id=z msg_len=0", log)
 
     def test_malformed_input_exits_zero(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

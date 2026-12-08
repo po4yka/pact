@@ -113,7 +113,7 @@ A status view has three parts in one row: a symbol, a short label, and an option
 
 ### 3.2. Trust states
 
-The table maps the trust states of [ARCHITECTURE.md §5.5](ARCHITECTURE.md#55-trust-states) to the status roles, the English labels, and the symbols ([§10.3](#103-decisions-of-the-owner)). The Rust core decides the state. `TrustStatePresentation` in `PactDesign` and in `:core:designsystem` maps a state to this row and takes no decision ([AGENTS.md](../AGENTS.md#invariants), invariant 1). The labels are string resources ([§6.1](#61-languages-and-formats)).
+The table maps the trust states of [ARCHITECTURE.md §5.5](ARCHITECTURE.md#55-trust-states) to the status roles, the English labels, and the symbols ([§10.3](#103-decisions-of-the-owner)). The Rust core decides the state. `TrustStatePresentation` in `PactDesign` and in `:core:designsystem` maps a state to this row and takes no decision ([INVARIANTS.md](INVARIANTS.md#invariants), invariant 1). The labels are string resources ([§6.1](#61-languages-and-formats)).
 
 | Trust state | Role | Label | SF Symbol | Material Symbol |
 | --- | --- | --- | --- | --- |
@@ -147,11 +147,11 @@ The interface shows the operation states of [ARCHITECTURE.md §9.1](ARCHITECTURE
 | `Completed` | The result facts ([§5.3](#53-result)) |
 | `Uncertain` | That Pact cannot confirm the result. The interface MUST NOT show this state as a success ([ARCHITECTURE.md §9.2](ARCHITECTURE.md#92-local-invariants), local invariant 8) |
 
-`Authorizing` and `Committing` show a system progress indicator. The interface shows a result only after Rust reports the durable commit ([AGENTS.md](../AGENTS.md#invariants), invariant 7).
+`Authorizing` and `Committing` show a system progress indicator. The interface shows a result only after Rust reports the durable commit ([INVARIANTS.md](INVARIANTS.md#invariants), invariant 7).
 
 ## 4. Components
 
-`PactDesign` (iOS) and `:core:designsystem` (Android) own the shared components ([PLATFORM-STACK.md §3.7](PLATFORM-STACK.md#37-module-structure), [§4.2](PLATFORM-STACK.md#42-project-structure)). A component shows an immutable model from Rust. It takes no protocol or trust decision ([AGENTS.md](../AGENTS.md#invariants), invariant 1).
+`PactDesign` (iOS) and `:core:designsystem` (Android) own the shared components ([PLATFORM-STACK.md §3.7](PLATFORM-STACK.md#37-module-structure), [§4.2](PLATFORM-STACK.md#42-project-structure)). A component shows an immutable model from Rust. It takes no protocol or trust decision ([INVARIANTS.md](INVARIANTS.md#invariants), invariant 1).
 
 | Component | Content | Rules |
 | --- | --- | --- |
@@ -238,7 +238,7 @@ A decision can need two system prompts in a row, for example one for each key of
 2. **Before the first prompt.** When a decision needs two prompts, the review screen states this in one line above the decision bar, for example "Your device asks you to confirm 2 times". The confirmation step of an approval repeats the line.
 3. **Text of a prompt.** The reason text of each prompt names the decision and the step, for example "Approve the request, step 1 of 2". It names no amount, payee, contact, or device, because the screen protection does not cover a system prompt ([§9.1](#91-rules-for-both-platforms)). On Android the text is the title and the subtitle of `BiometricPrompt`. On iOS the system shows the reason only for Touch ID and the device passcode, not during a Face ID scan.
 4. **Between the prompts.** The Pact screen under the prompts shows a system progress indicator and the step that comes next, for example "Step 2 of 2". Pact shows no other screen between the prompts.
-5. **Failure of a prompt.** When the user cancels a prompt, or a prompt fails, times out, or is locked out, Pact sends no answer. The Rust core discards each signature that it already has, because an answer needs both signatures ([AGENTS.md](../AGENTS.md#invariants), invariant 2), and it ends the operation. The screen states which kind of failure happened, each with its own text ([§5.6](#56-errors)), and that Pact sent no answer. The request stays in the inbox, and the user can review it again while the deadline is valid ([ARCHITECTURE.md §9.3](ARCHITECTURE.md#93-time-and-freshness)). Pact does not repeat only the second prompt.
+5. **Failure of a prompt.** When the user cancels a prompt, or a prompt fails, times out, or is locked out, Pact sends no answer. The Rust core discards each signature that it already has, because an answer needs both signatures ([INVARIANTS.md](INVARIANTS.md#invariants), invariant 2), and it ends the operation. The screen states which kind of failure happened, each with its own text ([§5.6](#56-errors)), and that Pact sent no answer. The request stays in the inbox, and the user can review it again while the deadline is valid ([ARCHITECTURE.md §9.3](ARCHITECTURE.md#93-time-and-freshness)). Pact does not repeat only the second prompt.
 6. **Deadline.** When the deadline passes during the prompts, Rust rejects the late result. The screen states that the deadline passed and that Pact sent no answer. The addressee has no action to create a new request: the action of `Expired` in [§3.3](#33-operation-states) is for the initiator.
 7. **Per-use ACL.** A reuse of an authorization context or window MUST NOT weaken the per-use ACL of a key ([ARCHITECTURE.md §13.3](ARCHITECTURE.md#133-keychain-and-biometrics)). The device spike decides how many prompts that leaves on each platform.
 
@@ -274,7 +274,7 @@ Show the recipient generation separately from the vault encryption key generatio
 
 ## 6. Writing
 
-1. **State facts, not reassurance.** Use the wording of [ARCHITECTURE.md §1.3](ARCHITECTURE.md#13-what-a-successful-verification-means). Text such as "This is definitely Boris", "safe", "unbreakable", "fraud is impossible", or "quantum-proof" is a defect ([AGENTS.md](../AGENTS.md#claims)).
+1. **State facts, not reassurance.** Use the wording of [ARCHITECTURE.md §1.3](ARCHITECTURE.md#13-what-a-successful-verification-means). Text such as "This is definitely Boris", "safe", "unbreakable", "fraud is impossible", or "quantum-proof" is a defect ([INVARIANTS.md](INVARIANTS.md#claims)).
 2. **Name the device.** Write "The device whose keys you earlier linked to Boris approved this request", not "Boris approved".
 3. **Name the action.** A button label is a verb and its object: "Decline request", "Confirm that I asked for 500.00 GEL".
 4. **No urgency.** No exclamation marks, no countdown in red, no words such as "now" or "hurry". A deadline is a fact: "The request ends in 4 minutes" for the interactive profile, "Answer by 14:05" for the deferred profile.
@@ -289,7 +289,7 @@ These rules were decided on the delegation of the owner, from research. The owne
 Languages:
 
 - The first version has English and Russian text. English is the development language of the two applications.
-- A new language comes only as a complete translation of each text, reviewed against [§6](#6-writing) and the Claims rules of [AGENTS.md](../AGENTS.md#claims). A partial translation is not permitted, because the text that Pact supplies on one screen MUST NOT mix two languages. A system component, for example a system authorization prompt or the share sheet, shows its own text in the language of the system. For this reason, until the Russian translation of each text is complete, the Android application keeps only the English resources of its libraries (`localeFilters` in `apps/android/app/build.gradle.kts`), and the iOS project has only the English localization. The complete translation adds Russian to both in the same change.
+- A new language comes only as a complete translation of each text, reviewed against [§6](#6-writing) and the Claims rules of [INVARIANTS.md](INVARIANTS.md#claims). A partial translation is not permitted, because the text that Pact supplies on one screen MUST NOT mix two languages. A system component, for example a system authorization prompt or the share sheet, shows its own text in the language of the system. For this reason, until the Russian translation of each text is complete, the Android application keeps only the English resources of its libraries (`localeFilters` in `apps/android/app/build.gradle.kts`), and the iOS project has only the English localization. The complete translation adds Russian to both in the same change.
 - Text that the user sees is a string resource: a String Catalog entry on iOS, a `strings.xml` entry on Android. The trust state labels of [§3.2](#32-trust-states) are the first such entries. The screens move their text to resources before a second language comes.
 - A layout SHOULD use the leading and trailing edges, not left and right, so that a right-to-left language needs no layout change.
 

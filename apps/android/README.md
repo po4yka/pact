@@ -2,7 +2,7 @@
 
 # Pact for Android
 
-The native Android application: Kotlin, Jetpack Compose, and the Rust core through UniFFI. `docs/PLATFORM-STACK.md` §3 selects each library, tool, and version. The commands to build, test, and lint are in `AGENTS.md`, section "Verification".
+The native Android application: Kotlin, Jetpack Compose, and the Rust core through UniFFI. `docs/PLATFORM-STACK.md` §3 selects each library, tool, and version. `python3 tools/check.py --area android --list` prints the commands to build, test, and lint.
 
 ## Modules
 
@@ -37,7 +37,7 @@ A feature module depends on `:core:*` modules only.
 
 ## Rules
 
-- A screen shows the immutable models of `:core:ffi`. It takes no protocol or trust decision (`AGENTS.md`, invariant 1).
+- A screen shows the immutable models of `:core:ffi`. It takes no protocol or trust decision (`docs/INVARIANTS.md`, invariant 1).
 - `UniffiPactCore.kt`, `VaultSession.kt`, and `SecureStorageBridge.kt` are the production sources that use the generated package `dev.po4yka.pact.core.ffi.generated`. Their tests also use the package. An adapter in `:core:platform` implements the hand-written interface `SecureStorage`, not a generated one.
 - A navigation key contains only opaque identifiers (`docs/PLATFORM-STACK.md` §3.5).
 - The application excludes its state from each backup and transfer direction (`docs/ARCHITECTURE.md` §14.8).
@@ -46,7 +46,7 @@ A feature module depends on `:core:*` modules only.
 
 The opt-in `:exchange` module builds a separate debug app. Choose one in-person contact check or one four-device quorum test. It uses the candidate protocol in `tools/compatibility/approval-exchange`. Use only test devices and a trusted USB host. A debug host has access to the app sandbox. The test vault uses device-bound Keystore slots and a separate no-backup directory. A new session replaces the old test key and routes. The app needs ARM64, Android 17, a secure screen lock and hardware ML-DSA-87 and P-256 keys with authentication for each use.
 
-Run these commands in `apps/android` with the tools from `AGENTS.md`.
+Run these commands in `apps/android` with the toolchain of section "Build and check notes".
 
 ```sh
 CARGO_BUILD_JOBS=2 ./gradlew --warning-mode=fail -Ppact.exchange=true :exchange:assembleDebug :exchange:testDebugUnitTest
@@ -100,3 +100,24 @@ A conflict blocks further operations. End that test on all four devices. For the
 Connect an Android 17 ARM64 emulator. Set `ANDROID_SERIAL` to its serial number. Run `./gradlew --warning-mode=fail -Ppact.exchange=true :exchange:connectedDebugAndroidTest`. The instrumentation APK pairs two sessions with temporary JCA keys and in-memory key slots. It checks a new request after rotation, exact redelivery before the update, rejection of redelivery after the update, acceptance of an earlier copy and rejection of a replay. On a device without KeyMint 5 it also checks that the app refuses to generate signing keys. Hardware authorization and Android Protected Confirmation require separate device tests.
 
 The quorum tests run four separate sessions on the same emulator. They exercise the Android file transfer and the Rust bindings with temporary keys. They check permitted forwarding, duplicate delivery and both restrictions on forwarding.
+
+## Build and check notes
+
+The build needs JDK 21, the Android SDK with platform 37 and NDK `30.0.16248370`, and `cargo-ndk` 4.1.2. `python3 tools/check.py --area android --slow --list` prints the check commands, with the release build and detekt 2.0.0-alpha.7 (advisory).
+
+- The Kotlin compiler treats warnings as errors (`docs/STATIC-ANALYSIS.md` §4.2). `lint.xml` lists the disabled Lint checks with their reasons.
+- The ktfmt plugin is applied only with `-Ppact.ktfmt=true`, because it calls a deprecated Gradle API (`docs/STATIC-ANALYSIS.md` §4.4). `./gradlew -Ppact.ktfmt=true ktfmtFormat` formats the Kotlin sources, the Gradle scripts of each project, and `build-logic/convention`. `./gradlew recordRoborazziDebug` records the screenshots again after an intended change of the UI.
+- `:core:ffi:cargoNdkBuild` calls `cargo ndk` for `arm64-v8a` and `x86_64`, and it rejects a cargo-ndk version that is not the pinned one. `:app:verifyDebugPageAlignment` and `:app:verifyReleasePageAlignment` run after each task that packages an APK. They check each `.so` file in the APK, including the files of JNA, and they require `libpact_ffi.so` for each ABI. `:app:verifyDebugBundlePageAlignment` and `:app:verifyReleaseBundlePageAlignment` run after each `bundle<Variant>` task. bundletool 1.18.3 makes the APKs of the App Bundle with the `aapt2` of AGP, and the task checks each `.so` file in them. The task fails if the plugin classpath has a bundletool version that is not the version of the catalog. Together, these APKs must have `libpact_ffi.so` for each ABI. The reports are in `app/build/reports/page-alignment/`.
+- `:app:verifyDebugMemtagMode`, `:app:verifyReleaseMemtagMode`, `:app:verifyDebugExportedActivities`, and `:app:verifyReleaseExportedActivities` run before `package<Variant>`, `bundle<Variant>`, and `assemble<Variant>`. They require `android:memtagMode="sync"` and exactly one exported activity in the merged manifest (`docs/STATIC-ANALYSIS.md` §4.7). The reports are `app/build/reports/memtag-mode/` and `app/build/reports/exported-activities/`.
+- detekt is advisory and runs only with `-Ppact.detekt=true` (`docs/STATIC-ANALYSIS.md` §4.5). Without the property, `build-logic` does not compile the plugin `pact.detekt` and the detekt plugin is not on the classpath. `config/detekt/detekt.yml` has the limits of `docs/STATIC-ANALYSIS.md` §8.1. The findings do not fail the build. Read the report, and fix a new finding of a size or complexity limit, or add a suppression with a reason (`docs/STATIC-ANALYSIS.md` §8.3). `build/reports/detekt/detekt.sarif` is the merged SARIF report.
+- The screenshots cover the light theme, the dark theme, a font scale of 2, and an expanded window. Robolectric downloads its Android runtime JAR files when a test runs: Gradle dependency verification does not cover this download.
+- `gradle/verification-metadata.xml` has the SHA-256 checksum of each artifact and the trusted PGP keys; `gradle/verification-keyring.keys` has the keys. The key servers did not give some of the signing keys, so the artifacts of those keys are checked by checksum only. `build-logic/gradle/` has the same files for the build of `build-logic` alone (`./gradlew -p build-logic test`).
+- After an approved dependency change, update the metadata in two steps, because `--write-verification-metadata` in the root build does not record the artifacts that the included build `build-logic` resolves:
+  1. `./gradlew -p build-logic -Ppact.detekt=true --write-verification-metadata pgp,sha256 --export-keys build`
+  2. `./gradlew -Ppact.detekt=true --write-verification-metadata pgp,sha256 --export-keys` with the Gradle tasks that `python3 tools/check.py --area android --slow --list` prints, then copy the new entries of `build-logic/gradle/verification-metadata.xml` into `gradle/verification-metadata.xml`.
+
+  `-Ppact.detekt=true` makes Gradle resolve the detekt artifacts too. Gradle writes `"/>` and `"` in the XML declaration; the committed root file uses ` />` and `'`, so change the root file back to that form before you review the diff.
+
+  Delete the `verification-keyring.gpg` files (the build reads the armored `.keys` files) and review the diff.
+
+  CI runs on Linux. Its Gradle home is empty when no cache entry exists. A local run does not record two kinds of entries that CI needs: the Linux variant of a platform-specific artifact (for example `aapt2-<version>-linux.jar`, where macOS resolves the `osx` variant), and the metadata of a version that conflict resolution replaces, when the local Gradle home already has it in its cache. Add such an entry with the SHA-256 of the file from its repository, and let CI confirm it.

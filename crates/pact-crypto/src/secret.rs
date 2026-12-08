@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
-//! The secret buffer type of the core (`AGENTS.md`, invariant 10;
+//! The secret buffer type of the core (`INVARIANTS.md`, invariant 10;
 //! `docs/ARCHITECTURE.md` §15.7).
 
 use pact_types::ErrorCategory;

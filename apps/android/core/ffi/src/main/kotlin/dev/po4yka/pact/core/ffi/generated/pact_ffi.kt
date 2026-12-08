@@ -3206,7 +3206,7 @@ public object FfiConverterTypeSecretItem: FfiConverterRustBuffer<SecretItem> {
  * Each method can show a system prompt and block the calling thread until
  * the user answers. The core calls it from the thread of an exported call and
  * holds no lock during the call. An error is a rejection: the adapter does
- * not fall back to weaker protection (`AGENTS.md`, invariant 3).
+ * not fall back to weaker protection (`INVARIANTS.md`, invariant 3).
  */
 public interface SecureStorageProvider {
 

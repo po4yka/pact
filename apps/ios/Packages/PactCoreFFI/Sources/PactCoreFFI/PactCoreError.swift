@@ -5,7 +5,7 @@
 ///
 /// A case has no associated value, so a log of the error cannot contain
 /// request data. An error is always a rejection: no caller reacts to it with
-/// a weaker operation (AGENTS.md, invariant 3).
+/// a weaker operation (INVARIANTS.md, invariant 3).
 public enum PactCoreError: Error, Sendable, Equatable, CaseIterable {
     case unsupportedCapability
     case locked
