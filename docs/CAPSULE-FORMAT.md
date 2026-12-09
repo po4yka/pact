@@ -65,7 +65,7 @@ The [host check](../tools/compatibility/capsule_test.go) uses Go 1.27.4 and only
 
 The generator uses the public test random source `testing/cryptotest.SetGlobalRandom(t, 1)`. Two independent devices sign the same event hash with P-256 and ML-DSA-87. The test uses its own signed-object domain, one preceding policy, and small message and evidence schemas. It cannot authorize a Pact intent. Go opens the capsule, checks both votes, checks the forwarder's local circle, and seals the unchanged event to a second recipient with independent key material. The receiving verifier takes the preceding policy and decrypted bytes as inputs.
 
-The [content checks](../tools/compatibility/quorum_test.go) cover both tags, present and absent evidence, one missing vote, duplicate device votes, different bundles for one device, unauthorized signers, changed evidence, mixed event bodies and invalid component signatures. The capsule checks also reject an altered header, context, encapsulation or AEAD tag. Product message registries, state persistence and product providers have separate release checks.
+The [content checks](../tools/compatibility/quorum_test.go) cover both tags, present and absent evidence, one missing vote, duplicate device votes, different bundles for one device, unauthorized signers, changed evidence, mixed event bodies and invalid component signatures. They also cover device IDs and a key version of 24 or more, and they reject evidence that is not exactly one deterministic CBOR item. The [CBOR helpers](../tools/compatibility/cbor_test.go) encode each length and integer in its shortest form, and they decode the subset of [CRYPTOGRAPHY §5.1](CRYPTOGRAPHY.md#51-deterministic-serialization) with its depth and map field limits. The capsule checks also reject an altered header, context, encapsulation or AEAD tag. Product message registries, state persistence and product providers have separate release checks.
 
 | Reference value | Bytes or value |
 | --- | --- |
@@ -79,7 +79,7 @@ The [content checks](../tools/compatibility/quorum_test.go) cover both tags, pre
 From the repository root, run:
 
 ```sh
-go test -count=1 -v tools/compatibility/capsule_test.go tools/compatibility/quorum_test.go
+go test -count=1 -v tools/compatibility/capsule_test.go tools/compatibility/quorum_test.go tools/compatibility/cbor_test.go
 ```
 
 For the independent Apple check, run these commands on a Mac with an iOS 27 arm64 simulator booted. The [CryptoKit check](../tools/compatibility/capsule-apple.swift) imports the published test seed, verifies the public key, parses the reference framing, opens the Go capsule, and rejects altered associated data. It seals the same plaintext in a new context. Go opens that result. The random return capsule has a different fingerprint.
@@ -89,12 +89,12 @@ For the independent Apple check, run these commands on a Mac with an iOS 27 arm6
   set -eu
   work=$(mktemp -d)
   trap 'rm -rf "$work"' EXIT
-  go test -count=1 -v tools/compatibility/capsule_test.go tools/compatibility/quorum_test.go -args -emit-capsule > "$work/result"
+  go test -count=1 -v tools/compatibility/capsule_test.go tools/compatibility/quorum_test.go tools/compatibility/cbor_test.go -args -emit-capsule > "$work/result"
   sed -n '/^{/p' "$work/result" > "$work/input.json"
   xcrun --sdk iphonesimulator swiftc -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" \
     -target arm64-apple-ios27.0-simulator tools/compatibility/capsule-apple.swift -o "$work/apple"
   xcrun simctl spawn booted "$work/apple" < "$work/input.json" > "$work/return.cbor"
-  go test -count=1 -v tools/compatibility/capsule_test.go tools/compatibility/quorum_test.go -args -returned-capsule "$work/return.cbor"
+  go test -count=1 -v tools/compatibility/capsule_test.go tools/compatibility/quorum_test.go tools/compatibility/cbor_test.go -args -returned-capsule "$work/return.cbor"
 )
 ```
 

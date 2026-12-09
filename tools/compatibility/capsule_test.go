@@ -7,7 +7,6 @@ import (
 	"crypto/hpke"
 	"crypto/sha256"
 	"crypto/sha512"
-	"encoding/binary"
 	"encoding/hex"
 	"encoding/json"
 	"flag"
@@ -20,29 +19,14 @@ import (
 var emit = flag.Bool("emit-capsule", false, "print the public compatibility input as JSON")
 var returned = flag.String("returned-capsule", "", "open a raw capsule from a second provider")
 
-func bstr(value []byte) []byte {
-	var head []byte
-	switch n := len(value); {
-	case n < 24:
-		head = []byte{0x40 + byte(n)}
-	case n < 256:
-		head = []byte{0x58, byte(n)}
-	case n < 65536:
-		head = binary.BigEndian.AppendUint16([]byte{0x59}, uint16(n))
-	default:
-		panic("reference byte string exceeds 65535 bytes")
-	}
-	return append(head, value...)
-}
-
 func join(parts ...[]byte) []byte { return bytes.Join(parts, nil) }
 
 func capsuleHeader(id, route []byte) []byte {
 	return join([]byte{0xa4, 0, 1, 1, 2, 2}, bstr(id), []byte{3}, bstr(route))
 }
 
-func capsuleInfoInput(bundle []byte, version byte) []byte {
-	return join([]byte{0x84, 0x6b}, []byte("Pact/HPKE/1"), []byte{2}, bstr(bundle), []byte{version})
+func capsuleInfoInput(profile uint64, bundle []byte, version uint64) []byte {
+	return join([]byte{0x84}, tstr("Pact/HPKE/1"), cborUint(profile), bstr(bundle), cborUint(version))
 }
 
 func mustHex(t *testing.T, value string) []byte {
@@ -74,7 +58,7 @@ func TestCapsule(t *testing.T) {
 	route := bytes.Repeat([]byte{0x22}, 32)
 	bundleHash := bytes.Repeat([]byte{0x33}, 64)
 	aad := capsuleHeader(id, route)
-	infoInput := capsuleInfoInput(bundleHash, 7)
+	infoInput := capsuleInfoInput(2, bundleHash, 7)
 	info := sha512.Sum512(infoInput)
 	alice, bob := newSigner(t, 1), newSigner(t, 2)
 	previous := policy(t, alice, bob)
@@ -108,7 +92,7 @@ func TestCapsule(t *testing.T) {
 	nextRoute := bytes.Repeat([]byte{0x44}, 32)
 	nextBundle := bytes.Repeat([]byte{0x55}, 64)
 	nextAAD := capsuleHeader(bytes.Repeat([]byte{0x66}, 32), nextRoute)
-	nextInfo := sha512.Sum512(capsuleInfoInput(nextBundle, 3))
+	nextInfo := sha512.Sum512(capsuleInfoInput(2, nextBundle, 300))
 	forwardEnc, forward, err := hpke.NewSender(nextKey.PublicKey(), hpke.HKDFSHA256(), hpke.AES256GCM(), nextInfo[:])
 	if err != nil {
 		t.Fatal(err)
@@ -136,7 +120,7 @@ func TestCapsule(t *testing.T) {
 	}
 	oldHeader := bytes.Clone(aad)
 	oldHeader[4] = 1
-	oldInfo := sha512.Sum512(join([]byte{0x84, 0x6b}, []byte("Pact/HPKE/1"), []byte{1}, bstr(bundleHash), []byte{7}))
+	oldInfo := sha512.Sum512(capsuleInfoInput(1, bundleHash, 7))
 	for _, test := range []struct {
 		name               string
 		enc, ct, aad, info []byte
@@ -163,8 +147,8 @@ func TestCapsule(t *testing.T) {
 	if len(enc) != 1120 || len(ct) != len(plaintext)+16 {
 		t.Fatal("wrong KEM or AEAD size")
 	}
-	prefix := join([]byte{0xa3, 0}, aad, []byte{1, 0x59, 0x04, 0x60})
-	middle := binary.BigEndian.AppendUint16([]byte{2, 0x59}, uint16(len(ct)))
+	prefix := join([]byte{0xa3, 0}, aad, []byte{1}, head(majorBytes, uint64(len(enc))))
+	middle := join([]byte{2}, head(majorBytes, uint64(len(ct))))
 	capsule := join(prefix, enc, middle, ct)
 	const expected = "22d98c37571454a929be3bb703f02280ef8bec3fa3bbcdb656e5321d701e8a97"
 	fingerprint := fmt.Sprintf("%x", sha256.Sum256(capsule))
