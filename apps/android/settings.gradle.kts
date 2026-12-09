@@ -64,4 +64,7 @@ include(":feature:about")
 
 include(":feature:vault")
 
-if (providers.gradleProperty("pact.exchange").orNull == "true") include(":exchange")
+if (providers.gradleProperty("pact.exchange").orNull == "true") {
+    include(":exchange")
+    include(":exchange:bindings")
+}
