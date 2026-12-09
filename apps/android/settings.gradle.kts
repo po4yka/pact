@@ -26,13 +26,7 @@ pluginManagement {
                 excludeGroup("com.ncorti.ktfmt.gradle")
             }
         }
-        gradlePluginPortal {
-            content {
-                includeModuleByRegex(".*", ".*\\.gradle\\.plugin")
-                includeGroup("com.ncorti.ktfmt.gradle")
-                includeGroup("org.gradle.kotlin")
-            }
-        }
+        gradlePluginPortal()
     }
 }
 
