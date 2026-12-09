@@ -2,27 +2,18 @@
 
 package dev.po4yka.pact
 
-import android.Manifest
-import android.app.Application
-import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
-import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
-import org.robolectric.Shadows.shadowOf
 
 /** The prompt host of docs/ARCHITECTURE.md §14.3: only a resumed activity starts a prompt. */
 @RunWith(AndroidJUnit4::class)
 class PromptHostLifecycleTest {
-    private val application: Application = ApplicationProvider.getApplicationContext()
-
-    @Before
-    fun grantOverlayPermission() {
-        shadowOf(application).grantPermissions(Manifest.permission.HIDE_OVERLAY_WINDOWS)
-    }
+    @get:Rule val hideOverlayWindows = GrantHideOverlayWindowsRule()
 
     @Test
     fun onlyAResumedActivityIsThePromptHost() {
