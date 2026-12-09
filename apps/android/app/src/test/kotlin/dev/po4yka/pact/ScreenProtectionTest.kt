@@ -17,6 +17,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
@@ -25,6 +26,8 @@ import org.robolectric.Shadows.shadowOf
 /** The screen protection of docs/ARCHITECTURE.md §14.9. */
 @RunWith(AndroidJUnit4::class)
 class ScreenProtectionTest {
+    @get:Rule val hideOverlayWindows = GrantHideOverlayWindowsRule()
+
     private val application: Application = ApplicationProvider.getApplicationContext()
 
     @Test
@@ -43,8 +46,6 @@ class ScreenProtectionTest {
     /** The Compose view is the host of the accessibility nodes of each screen. */
     @Test
     fun theWindowOfTheMainActivityIsSecureAndHidesOverlayWindows() {
-        shadowOf(application).grantPermissions(Manifest.permission.HIDE_OVERLAY_WINDOWS)
-
         val window = Robolectric.buildActivity(MainActivity::class.java).create().get().window
 
         assertSecure(window)
@@ -56,7 +57,6 @@ class ScreenProtectionTest {
 
     @Test
     fun theProtectionSetsEachFlagOnAWindow() {
-        shadowOf(application).grantPermissions(Manifest.permission.HIDE_OVERLAY_WINDOWS)
         val window = Robolectric.buildActivity(Activity::class.java).create().get().window
 
         window.applyScreenProtection()
