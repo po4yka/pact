@@ -23,14 +23,15 @@ from pathlib import Path, PurePosixPath
 ROOT = Path(__file__).resolve().parent.parent
 
 BANNED = re.compile(
-    r"\bunbreakable\b|\bunhackable\b|\bquantum[- ](?:proof|safe)\b"
-    r"|\b(?:fraud|a break-in|an attack|forgery) is impossible\b"
-    r"|\b(?:100 ?%|completely|totally|perfectly|absolutely) (?:secure|safe)\b"
-    r"|\bguaranteed (?:secure|safe)\b|\bmilitary[- ]grade\b"
-    r"|\bthe transfer is safe\b|\bcannot be (?:hacked|broken|forged)\b",
+    r"\bunbreakable\b|\bunhackable\b|\bquantum[-\s]+(?:proof|safe)\b"
+    r"|\b(?:fraud|a\s+break-in|an\s+attack|forgery)\s+is\s+impossible\b"
+    r"|\b(?:100\s*%|completely|totally|perfectly|absolutely)\s+(?:secure|safe)\b"
+    r"|\bguaranteed\s+(?:secure|safe)\b|\bmilitary[-\s]+grade\b"
+    r"|\bthe\s+transfer\s+is\s+safe\b|\bcannot\s+be\s+(?:hacked|broken|forged)\b",
     re.IGNORECASE,
 )
-LITERAL = re.compile(r'"((?:[^"\\]|\\.)*)"')
+SWIFT_LITERAL = re.compile(r'"""((?:[^\\]|\\.)*?)"""|"((?:[^"\\\n]|\\.)*)"', re.DOTALL)
+KOTLIN_LITERAL = re.compile(r'"""(.*?)"""|"((?:[^"\\\n]|\\.)*)"', re.DOTALL)
 NOT_UI_PARTS = ("/test/", "/androidTest/", "/generated/", "Tests/", "/PactCoreBindings/")
 
 
@@ -49,12 +50,22 @@ def is_user_facing(path: str) -> bool:
     return is_resource(path) or is_ui_source(path)
 
 
-def findings(path: str, text: str) -> list[str]:
-    literals_only = is_ui_source(path)
+def parts(path: str, text: str) -> list[tuple[int, str]]:
+    if not is_ui_source(path):
+        return [(0, text)]
+    joined = text.replace("\\\n", " \n") if path.endswith(".swift") else text
     return [
-        f"{path}:{number}: absolute claim `{match.group(0)}`"
-        for number, line in enumerate(text.splitlines(), start=1)
-        for part in (LITERAL.findall(line) if literals_only else [line])
+        (literal.start(group), literal.group(group))
+        for literal in (SWIFT_LITERAL if path.endswith(".swift") else KOTLIN_LITERAL).finditer(joined)
+        for group in (1, 2)
+        if literal.group(group) is not None
+    ]
+
+
+def findings(path: str, text: str) -> list[str]:
+    return [
+        f"{path}:{text.count(chr(10), 0, start + match.start()) + 1}: absolute claim `{' '.join(match.group(0).split())}`"
+        for start, part in parts(path, text)
         for match in BANNED.finditer(part)
     ]
 

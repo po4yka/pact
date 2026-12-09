@@ -54,6 +54,33 @@ class ClaimsTest(unittest.TestCase):
         self.assertEqual(len(check_claims.findings(path, 'Text("The transfer is safe.")')), 1)
         self.assertEqual(check_claims.findings(path, "let unbreakable = true"), [])
 
+    def test_multi_line_literals_are_checked(self) -> None:
+        swift = 'let a = 1\nlet b = """\n    Your approval\n    is unbreakable.\n    """\n'
+        self.assertEqual(
+            check_claims.findings("apps/ios/P/A.swift", swift),
+            ["apps/ios/P/A.swift:4: absolute claim `unbreakable`"],
+        )
+        kotlin = 'val a = """\n  The transfer\n  is safe.\n"""\nval unbreakable = "ok"\n'
+        self.assertEqual(
+            check_claims.findings("apps/android/app/src/main/kotlin/A.kt", kotlin),
+            ["apps/android/app/src/main/kotlin/A.kt:2: absolute claim `The transfer is safe`"],
+        )
+
+    def test_swift_line_continuation_is_joined(self) -> None:
+        swift = 'let b = """\n    The transfer \\\n    is safe.\n    """\n'
+        self.assertEqual(
+            check_claims.findings("apps/ios/P/A.swift", swift),
+            ["apps/ios/P/A.swift:2: absolute claim `The transfer is safe`"],
+        )
+
+    def test_escaped_quotes_do_not_end_a_multi_line_literal(self) -> None:
+        swift = 'let a = """\n x \\""" y\n """\nlet unbreakable = true\nlet b = """\n z\n """\n'
+        self.assertEqual(check_claims.findings("apps/ios/P/A.swift", swift), [])
+
+    def test_kotlin_raw_string_has_no_escapes(self) -> None:
+        kotlin = 'val p = """C:\\"""\nval unbreakable = true\nval q = """x"""\n'
+        self.assertEqual(check_claims.findings("apps/android/app/src/main/kotlin/A.kt", kotlin), [])
+
     def test_main_fails_on_a_claim(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             path = Path("app") / "res" / "values" / "strings.xml"
