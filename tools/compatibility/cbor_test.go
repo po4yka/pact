@@ -21,8 +21,9 @@ const (
 	majorTag    = 6
 	majorSimple = 7
 
-	maxDepth     = 16
-	maxMapFields = 64
+	maxDepth         = 16
+	maxMapFields     = 64
+	maxArrayElements = 64
 )
 
 func head(major byte, n uint64) []byte {
@@ -137,7 +138,7 @@ func (c *cursor) item(depth int) bool {
 		b, _ := c.take(int(n))
 		return major == majorBytes || utf8.Valid(b)
 	case majorArray:
-		if n > uint64(len(*c)) {
+		if n > maxArrayElements || n > uint64(len(*c)) {
 			return false
 		}
 		for range n {
@@ -248,6 +249,8 @@ func TestCanonicalItem(t *testing.T) {
 		"64 map fields":        wideMap(64),
 		"map with 24 as key":   join([]byte{0xa1}, cborUint(24), tstr("x")),
 		"array of 25 elements": join(head(majorArray, 25), bytes.Repeat([]byte{0}, 25)),
+		"64 array elements":    join(head(majorArray, 64), bytes.Repeat([]byte{0}, 64)),
+		"value at depth 16":    append(bytes.Repeat([]byte{0x81}, 14), 0xa1, 0x00, 0x00),
 	} {
 		if !canonicalItem(raw) {
 			t.Errorf("rejected %s: %x", name, raw)
@@ -273,6 +276,8 @@ func TestCanonicalItem(t *testing.T) {
 		"array past the input":   {0x9a, 0x7f, 0xff, 0xff, 0xff},
 		"depth 17":               nested(17),
 		"65 map fields":          wideMap(65),
+		"65 array elements":      join(head(majorArray, 65), bytes.Repeat([]byte{0}, 65)),
+		"value at depth 17":      append(bytes.Repeat([]byte{0x81}, 15), 0xa1, 0x00, 0x00),
 	} {
 		if canonicalItem(raw) {
 			t.Errorf("accepted %s: %x", name, raw)
