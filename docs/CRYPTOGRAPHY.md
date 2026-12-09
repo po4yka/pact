@@ -311,9 +311,12 @@ These are proposed engineering limits, not limits of the cryptographic primitive
 | Key bundle together with bounded evidence | 128 KiB |
 | Nesting depth | 16 |
 | Fields of one map | 64 |
+| Elements of one array | The bound of the schema; 64 for a decoder without a schema |
 | Usual text field | 4 KiB or less by the specific schema |
 | Simultaneously pending requests of one contact | A small quota, for example 10 |
 | One value in the platform secure storage | Exactly 32 bytes for a DEK, a recipient seed and the probe; exactly 72 bytes for a vault rollback anchor |
+
+The root item has depth 1. An element of an array and a value of a map have the depth of their container plus 1; a map key does not add depth. Thus 15 nested arrays around a scalar have depth 16 ([ADR-036](adr/0036-cbor-depth-array-and-evidence-limits.md)).
 
 The limit of an inner object comes from the limit of the object around it, so that each valid inner object fits. For a signed request, the `ToBeSigned` is at most 60,833 bytes and the request body is at most 60,558 bytes ([signed object registry](../protocol/schemas/signed-object.md)). The final limits are refined on real attestation chains and devices. An object over the limit is rejected before expensive cryptographic processing. Compressed attachments and automatically loaded URLs are not necessary in the first version.
 

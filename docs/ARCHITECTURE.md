@@ -1998,6 +1998,7 @@ A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage
 | [ADR-033](adr/0033-agent-hook-text-handling.md) | Exact text handling in the agent hook scripts | Last-turn final message. Partly superseded on 2026-12-08: the rules for the deleted `codex_agents.py` no longer apply. |
 | [ADR-034](adr/0034-xcframework-and-bindings-packaging.md) | Module naming and symbol checks in the packaging scripts | Unique Clang module name, module map layout, shared iOS minimum, and slot transfer export check. |
 | [ADR-035](adr/0035-ci-check-scripts-details.md) | Details of the repository and CI check scripts | REUSE safe directory, provider export check, entitlement type check, and size check skip list. |
+| [ADR-036](adr/0036-cbor-depth-array-and-evidence-limits.md) | CBOR nesting depth, array limit, and evidence check | Depth counted from the root item, 64 elements for an array without a schema, and the evidence check without a schema. |
 
 ## 21. Glossary
 
