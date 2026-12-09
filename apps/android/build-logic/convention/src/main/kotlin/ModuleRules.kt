@@ -18,23 +18,28 @@ object ModuleRules {
         files: List<ModuleFile>,
     ): List<String> {
         val violations = mutableListOf<String>()
+        val dependencies = dependencyPaths.filter { it != modulePath }
         if (modulePath.startsWith(":feature:")) {
-            for (dependency in dependencyPaths.filter { it != modulePath }) {
+            for (dependency in dependencies) {
                 if (!dependency.startsWith(":core:")) {
                     violations +=
                         "$modulePath depends on $dependency; a feature module depends only on :core:* modules"
                 }
             }
         }
-        if (modulePath != FFI_MODULE) {
+        if (modulePath != FFI_MODULE && UNIFFI_BINDINGS_MODULE in dependencies) {
+            violations +=
+                "$modulePath depends on $UNIFFI_BINDINGS_MODULE; only $FFI_MODULE uses the generated bindings"
+        }
+        if (modulePath != UNIFFI_BINDINGS_MODULE) {
             for (file in files) {
                 if (file.name.endsWith(".so")) {
                     violations +=
-                        "$modulePath contains the native library ${file.name}; only $FFI_MODULE contains native libraries"
+                        "$modulePath contains the native library ${file.name}; only $UNIFFI_BINDINGS_MODULE contains native libraries"
                 }
                 if (file.isUniffiBinding) {
                     violations +=
-                        "$modulePath contains the UniFFI binding ${file.name}; only $FFI_MODULE contains the bindings"
+                        "$modulePath contains the UniFFI binding ${file.name}; only $UNIFFI_BINDINGS_MODULE contains the bindings"
                 }
             }
         }

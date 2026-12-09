@@ -8,7 +8,7 @@
 
 ## Context
 
-The Android build has rules that no specification section states with their reason. They concern the debug manifest, the module graph check, the detekt report, the R8 rules of the JNA bindings, the cargo-ndk pin, the biometric permission, and two libraries that the owner approved.
+The Android build has rules that no specification section states with their reason. They concern the debug manifest, the module graph check, the detekt report, the R8 rules of the JNA bindings, the cargo-ndk pin, the biometric permission, and three libraries that the owner approved.
 
 ## Decision
 
@@ -16,11 +16,12 @@ The Android build has rules that no specification section states with their reas
 - The module rules count each configuration of a module, also the variant and test configurations such as `debugImplementation` and `testImplementation`. A test dependency on a forbidden module breaks the graph in the same way as a main dependency.
 - The module rules ignore a plugin that adds the module itself to one of its configurations. That is not a dependency on a different module.
 - The merged detekt report takes only the reports of the debug variant. `detektDebug` and `detektRelease` both analyze `src/main`, so the use of both reports would list each finding twice. No module has a source set of the release build type, so no finding is lost.
-- The R8 consumer rules of `:core:ffi` keep the names and members of the JNA structures, callbacks, and library methods that the generated UniFFI bindings use. JNA finds them by reflection, so R8 MUST NOT rename or remove them.
-- The Gradle task `:core:ffi:cargoNdkBuild` rejects a `cargo-ndk` version that is not the shared toolchain version of the version catalog. The two Rust-for-Android builds of a contributor and of CI then use the same tool.
+- The R8 consumer rules of `:core:ffi:bindings` keep the names and members of the JNA structures, callbacks, and library methods that the generated UniFFI bindings use. JNA finds them by reflection, so R8 MUST NOT rename or remove them.
+- The Gradle task `:core:ffi:bindings:cargoNdkBuild` rejects a `cargo-ndk` version that is not the shared toolchain version of the version catalog. The two Rust-for-Android builds of a contributor and of CI then use the same tool.
 - The manifest of `:core:platform` declares the install-time permission for the platform `BiometricPrompt` of the secure storage. The prompt needs it also when the user answers with the device credential.
 - The instrumented test runner of `:core:platform` was approved by the owner on 2026-12-01.
 - The `@Preview` annotation and the preview renderer were approved by the owner on 2026-12-02.
+- `androidx.annotation` 1.7.1 was approved by the owner on 2026-12-09. `:core:ffi:bindings` uses it as `compileOnly`, because the generated UniFFI file uses `@RequiresApi`. Before the split, the same version came to `:core:ffi` through Hilt.
 - Compose UI 1.13.0 needs the APIs of platform 37.1, so the catalog comment for `compileSdk` names that level.
 - A test of the page alignment check builds a ZIP entry with an extra field. An extra field has a header of four bytes, so the padding of the entry is at least that long.
 
@@ -39,6 +40,6 @@ The Android build has rules that no specification section states with their reas
 - `apps/android/build-logic/convention/src/main/kotlin/pact.module-rules.gradle.kts`: the count of each configuration.
 - `apps/android/build-logic/convention/src/detekt/kotlin/PactDetektPlugin.kt`: the merged report of the debug variant.
 - `apps/android/build-logic/convention/src/test/kotlin/PageAlignmentTest.kt`: the extra field of the ZIP entry.
-- `apps/android/core/ffi/consumer-rules.pro`: the keep rules for JNA.
+- `apps/android/core/ffi/bindings/consumer-rules.pro`: the keep rules for JNA.
 - `apps/android/core/platform/src/main/AndroidManifest.xml`: the biometric permission.
-- `apps/android/gradle/libs.versions.toml`: the platform 37.1 comment, the cargo-ndk pin, the instrumented test runner, and the `@Preview` renderer.
+- `apps/android/gradle/libs.versions.toml`: the platform 37.1 comment, the cargo-ndk pin, the instrumented test runner, the `@Preview` renderer, and `androidx.annotation`.

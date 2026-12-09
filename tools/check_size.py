@@ -44,7 +44,7 @@ BUILD_DIRS: frozenset[str] = frozenset(
 )
 
 GENERATED_PREFIXES: tuple[str, ...] = (
-    "apps/android/core/ffi/src/main/kotlin/dev/po4yka/pact/core/ffi/generated/",
+    "apps/android/core/ffi/bindings/src/main/kotlin/dev/po4yka/pact/core/ffi/generated/",
     "apps/ios/Packages/PactCoreFFI/Sources/PactCoreBindings/",
 )
 

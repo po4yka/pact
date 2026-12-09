@@ -10,7 +10,7 @@ These tools give the Rust core to the two applications (`docs/ARCHITECTURE.md` Â
 | `generate-bindings.sh` | Generates the Kotlin file, the Swift file, the C header, and the module map from the host library of `pact-ffi`. `--check` (the default) fails if a committed file is not current. `--write` replaces the committed files |
 | `build-xcframework.sh` | Builds `PactCoreRust.xcframework` from the device slice and the simulator slice. It first checks that the committed bindings are current and that the name of the Clang module is unique |
 
-The Android application does not use a script of this directory to build the native libraries. The Gradle task `:core:ffi:cargoNdkBuild` calls `cargo ndk` and fills the generated `jniLibs` directory.
+The Android application does not use a script of this directory to build the native libraries. The Gradle task `:core:ffi:bindings:cargoNdkBuild` calls `cargo ndk` and fills the generated `jniLibs` directory.
 
 ## Generated files
 
@@ -18,7 +18,7 @@ The Android application does not use a script of this directory to build the nat
 
 | File | Consumer |
 | --- | --- |
-| `apps/android/core/ffi/src/main/kotlin/dev/po4yka/pact/core/ffi/generated/pact_ffi.kt` | `:core:ffi` |
+| `apps/android/core/ffi/bindings/src/main/kotlin/dev/po4yka/pact/core/ffi/generated/pact_ffi.kt` | `:core:ffi:bindings` |
 | `apps/ios/Packages/PactCoreFFI/Sources/PactCoreBindings/PactCoreBindings.swift` | The `PactCoreBindings` target |
 | `apps/ios/Packages/PactCoreFFI/Headers/PactCoreRustFFI/PactCoreRustFFI.h` and `module.modulemap` | `build-xcframework.sh` |
 
@@ -29,7 +29,7 @@ These files are not in the repository. The build creates them from the current r
 | File | Created by |
 | --- | --- |
 | `apps/ios/Packages/PactCoreFFI/Artifacts/PactCoreRust.xcframework` | `build-xcframework.sh` |
-| `apps/android/core/ffi/build/generated/jniLibs/<abi>/libpact_ffi.so` | `:core:ffi:cargoNdkBuild` |
+| `apps/android/core/ffi/bindings/build/generated/jniLibs/<abi>/libpact_ffi.so` | `:core:ffi:bindings:cargoNdkBuild` |
 
 ## Rule for a change of the FFI
 

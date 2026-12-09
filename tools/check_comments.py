@@ -49,7 +49,7 @@ HASH_STYLE = {".sh", ".toml", ".yml", ".yaml", ".pro", ".properties"}
 SUFFIXES = C_STYLE | HASH_STYLE | {".py", ".xml"}
 
 SKIP_PREFIXES: tuple[str, ...] = (
-    "apps/android/core/ffi/src/main/kotlin/dev/po4yka/pact/core/ffi/generated/",
+    "apps/android/core/ffi/bindings/src/main/kotlin/dev/po4yka/pact/core/ffi/generated/",
     "apps/ios/Packages/PactCoreFFI/Sources/PactCoreBindings/",
     "apps/ios/Packages/PactCoreFFI/Headers/PactCoreRustFFI/",
     "supply-chain/",

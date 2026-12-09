@@ -16,7 +16,7 @@ repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 target_dir="$repo/target"
 
 kotlin_package_dir="dev/po4yka/pact/core/ffi/generated"
-kotlin_dest="$repo/apps/android/core/ffi/src/main/kotlin/$kotlin_package_dir"
+kotlin_dest="$repo/apps/android/core/ffi/bindings/src/main/kotlin/$kotlin_package_dir"
 swift_dest="$repo/apps/ios/Packages/PactCoreFFI/Sources/PactCoreBindings"
 header_dest="$repo/apps/ios/Packages/PactCoreFFI/Headers/PactCoreRustFFI"
 
@@ -46,15 +46,6 @@ cp "$work/raw/$kotlin_package_dir/pact_ffi.kt" "$staged/kotlin/pact_ffi.kt"
 cp "$work/raw/PactCoreBindings.swift" "$staged/swift/PactCoreBindings.swift"
 cp "$work/raw/PactCoreRustFFI.h" "$staged/headers/PactCoreRustFFI.h"
 cp "$work/raw/PactCoreRustFFI.modulemap" "$staged/headers/module.modulemap"
-
-kotlin_suppress='@file:Suppress("NAME_SHADOWING")'
-kotlin_suppress_new='@file:Suppress("NAME_SHADOWING", "NO_EXPLICIT_VISIBILITY_IN_API_MODE_WARNING", "NO_EXPLICIT_RETURN_TYPE_IN_API_MODE_WARNING", "REDUNDANT_RETURN_UNIT_TYPE", "CAN_BE_VAL")'
-if [[ "$(grep -c -x -F "$kotlin_suppress" "$staged/kotlin/pact_ffi.kt")" != "1" ]]; then
-    echo "error: the generated Kotlin file has no single line '$kotlin_suppress'" >&2
-    exit 1
-fi
-sed -i.bak "s|^@file:Suppress(\"NAME_SHADOWING\")\$|$kotlin_suppress_new|" "$staged/kotlin/pact_ffi.kt"
-rm "$staged/kotlin/pact_ffi.kt.bak"
 
 for file in "$staged"/*/*; do
     printf '%s\n' "$(sed 's/[[:blank:]]*$//' "$file")" > "$file.normalized"

@@ -33,7 +33,7 @@ path = [
   "apps/android/build-logic/gradle/verification-keyring.keys",
   "supply-chain/*.toml",
   "supply-chain/imports.lock",
-  "apps/android/core/ffi/src/main/kotlin/dev/po4yka/pact/core/ffi/generated/*.kt",
+  "apps/android/core/ffi/bindings/src/main/kotlin/dev/po4yka/pact/core/ffi/generated/*.kt",
   "apps/ios/Packages/PactCoreFFI/Sources/PactCoreBindings/*.swift",
   "apps/ios/Packages/PactCoreFFI/Headers/PactCoreRustFFI/*",
 ]

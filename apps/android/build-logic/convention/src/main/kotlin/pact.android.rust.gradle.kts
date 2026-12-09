@@ -3,7 +3,9 @@
 import com.android.build.api.dsl.LibraryExtension
 import com.android.build.api.variant.LibraryAndroidComponentsExtension
 
-check(path == ":core:ffi") { "Only :core:ffi can apply pact.android.rust, not $path" }
+check(path == UNIFFI_BINDINGS_MODULE) {
+    "Only $UNIFFI_BINDINGS_MODULE can apply pact.android.rust, not $path"
+}
 
 val workspace: Directory = rootProject.layout.projectDirectory.dir("../..")
 
