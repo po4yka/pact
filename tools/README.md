@@ -20,7 +20,7 @@ Build and verification tools of the repository (`docs/ARCHITECTURE.md` §4.5).
 ## Toolchain
 
 - Rust: `rust-toolchain.toml` pins the toolchain, and `Cargo.lock` pins each crate. The supply-chain tools are cargo-deny 0.22.2, cargo-vet 0.10.3, cargo-shear 1.14.1, and cargo-fuzz 0.13.2: `cargo install --locked --version <version> <tool>`. Miri and cargo-fuzz use the pinned nightly of `tools/check.py` (`NIGHTLY`) with the `miri` and `rust-src` components.
-- Repository checks: REUSE 6.3.0, typos 1.52.2, lychee 0.24.2, actionlint 1.7.12, and zizmor 1.33.1. Without a local `reuse`, `uvx --from 'reuse[charset-normalizer]==6.3.0' reuse lint` gives the same check.
+- Repository checks: REUSE 6.3.0, typos 1.52.2, lychee 0.24.2, actionlint 1.7.12, and zizmor 1.33.1. Without a local `reuse`, `uvx --from 'reuse[charset-normalizer]==6.3.0' reuse lint` gives the same check, and `check.py` runs it when `uvx` is installed.
 - Go 1.27.4 runs the reference exchanges in `tools/compatibility/` (`python3 tools/check.py --slow`).
 - Python: the scripts in `tools/` need Python 3.11 or later, because `check_pins.py` reads TOML with `tomllib`. The hooks in `.claude/hooks/` need Python 3.9 or later.
 - `lefthook.yml` has optional git hooks for these checks. `lefthook install` turns them on for each worktree of the repository.

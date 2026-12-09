@@ -241,6 +241,20 @@ class SelectionTest(unittest.TestCase):
         self.assertIsNone(check.missing_tool(check.Check("repo", "x", "RUSTDOCFLAGS='-D warnings' python3 -V")))
         self.assertIsNone(check.missing_tool(check.Check("repo", "x", "tools/fuzz.sh 30")))
 
+    def test_fallback_runs_when_the_tool_is_missing(self) -> None:
+        both = check.Check("repo", "x", "pact-no-such-tool", fallback="python3 -V")
+        self.assertEqual(check.runnable(both), ("python3 -V", None))
+        neither = check.Check("repo", "x", "pact-no-such-tool", fallback="pact-no-such-fallback")
+        self.assertEqual(check.runnable(neither), ("pact-no-such-tool", "pact-no-such-tool"))
+        present = check.Check("repo", "x", "python3 -V", fallback="pact-no-such-fallback")
+        self.assertEqual(check.runnable(present), ("python3 -V", None))
+
+    def test_each_fallback_parses(self) -> None:
+        for item in check.CHECKS:
+            if item.fallback:
+                with self.subTest(item.name):
+                    self.assertTrue(check.programs(item.fallback))
+
     def test_missing_tool_later_in_the_command_is_named(self) -> None:
         for command in (
             "python3 -V && pact-no-such-tool --flag",
