@@ -11,7 +11,9 @@ a long build. `test_check.py` keeps this list equal to the workflows in
 `.github/workflows/`: a CI command without a check here or in `CI_ONLY`, a
 check here that claims a CI command that does not exist, or a claimed CI
 command that is not part of the local command fails the tests. A workflow
-command that is neither a known tool nor a known setup step also fails them.
+command that is neither a known tool nor a known setup step also fails them,
+and so does a `uses:` step that is neither a known setup action nor an action
+with a local check.
 
 Exit status: 0 when each selected check passes, 1 when a check fails, 2 on a
 usage or git error. Standard library only (Python 3.9 or later).
@@ -20,7 +22,9 @@ usage or git error. Standard library only (Python 3.9 or later).
 from __future__ import annotations
 
 import argparse
+import glob
 import os
+import re
 import shlex
 import shutil
 import subprocess
@@ -39,7 +43,12 @@ EXCHANGE_GRADLE: tuple[str, ...] = (
 )
 MIRI_PACKAGES = "-p pact-types -p pact-codec -p pact-crypto -p pact-protocol -p pact-policy"
 CI_ONLY: dict[str, str] = {
-    "nm -D": "it reads the exports of the Linux shared library, and a local macOS build makes a dylib",
+    "nm -D --defined-only --format=just-symbols target/debug/libpact_ffi.so"
+    " | grep -E '^uniffi_pact_ffi_fn_.*_(securestorageprovider|vaultfilesprovider)(_|$)'"
+    " | LC_ALL=C sort"
+    " | diff -u <(printf 'uniffi_pact_ffi_fn_init_callback_vtable_%s\\n' securestorageprovider vaultfilesprovider) -": (
+        "it reads the exports of the Linux shared library, and a local macOS build makes a dylib"
+    ),
 }
 
 
@@ -224,16 +233,21 @@ BUILTINS = frozenset(
 )
 
 
-def programs(command: str) -> list[str]:
+CARGO_COMPONENTS = frozenset({"fmt", "clippy", "miri"})
+CARGO_EXTERNAL = frozenset({"deny", "vet", "shear", "fuzz", "ndk", "nextest"})
+
+
+def invocations(command: str) -> list[list[str]]:
     lexer = shlex.shlex(command, posix=True, punctuation_chars=True)
     lexer.whitespace_split = True
-    found: list[str] = []
+    found: list[list[str]] = []
     expect, wrapper, value, loop = True, "", False, False
     for word in lexer:
         if set(word) <= OPERATORS:
             expect, wrapper, value, loop = True, "", False, False
         elif not expect:
-            continue
+            if found and not loop:
+                found[-1].append(word)
         elif loop:
             continue
         elif word in RESERVED and not wrapper:
@@ -247,15 +261,61 @@ def programs(command: str) -> list[str]:
         elif word in WRAPPERS:
             wrapper = word
         else:
-            found.append(word)
+            found.append([word])
             expect, wrapper = False, ""
     return found
 
 
+def programs(command: str) -> list[str]:
+    return [words[0] for words in invocations(command)]
+
+
+HOST_TRIPLE = r"-[a-z0-9_]+-[a-z0-9_]+-[a-z0-9_]+(?:-[a-z0-9_]+)?"
+
+
+def toolchain_dirs(toolchain: str) -> list[str]:
+    home = os.environ.get("RUSTUP_HOME") or os.path.join(os.path.expanduser("~"), ".rustup")
+    name = re.compile(re.escape(toolchain) + HOST_TRIPLE)
+    found = glob.glob(os.path.join(home, "toolchains", glob.escape(toolchain) + "-*"))
+    return sorted(path for path in found if name.fullmatch(os.path.basename(path)))
+
+
+def missing_cargo_part(arguments: list[str]) -> str | None:
+    toolchain = arguments[0][1:] if arguments and arguments[0].startswith("+") else ""
+    rest = arguments[1:] if toolchain else arguments
+    subcommand = rest[0] if rest and not rest[0].startswith("-") else ""
+    if toolchain:
+        found = toolchain_dirs(toolchain)
+        if not found:
+            return f"Rust toolchain {toolchain}"
+        if subcommand in CARGO_COMPONENTS and not any(
+            os.path.isfile(os.path.join(path, "bin", f"cargo-{subcommand}")) for path in found
+        ):
+            return f"cargo-{subcommand} of {toolchain}"
+        if subcommand == "miri" and not any(
+            os.path.isdir(os.path.join(path, "lib", "rustlib", "src")) for path in found
+        ):
+            return f"rust-src of {toolchain}"
+    if subcommand in CARGO_EXTERNAL and not shutil.which(f"cargo-{subcommand}"):
+        return f"cargo-{subcommand}"
+    return None
+
+
 def missing_tool(check: Check) -> str | None:
-    for tool in programs(check.command):
-        if "/" not in tool and tool not in BUILTINS and not shutil.which(tool):
+    try:
+        found = invocations(check.command)
+    except ValueError:
+        return None
+    for words in found:
+        tool = words[0]
+        if "/" in tool or tool in BUILTINS:
+            continue
+        if not shutil.which(tool):
             return tool
+        if tool == "cargo":
+            part = missing_cargo_part(words[1:])
+            if part:
+                return part
     return None
 
 
@@ -301,8 +361,8 @@ def main(argv: Sequence[str]) -> int:
     if options.list:
         for check in checks:
             print(f"{check.area}\t{check.cwd}\t{check.command}")
-        for prefix, reason in CI_ONLY.items():
-            print(f"ci-only\t.\t{prefix} ...: {reason}")
+        for command, reason in CI_ONLY.items():
+            print(f"ci-only\t.\t{command}: {reason}")
         return 0
     return run(checks)
 

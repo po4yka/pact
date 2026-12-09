@@ -3,8 +3,12 @@
 
 from __future__ import annotations
 
+import os
 import re
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 import check
 
@@ -30,6 +34,12 @@ SETUP = re.compile(
     r")$"
 )
 MAPPING = re.compile(r"^[\w-]+:(?:\s|$)")
+USES = re.compile(r"""^\s*(?:-\s+)?["']?uses["']?\s*:\s*["']?([^@\s"']*)""")
+USES_ANYWHERE = re.compile(r"""\buses["']?\s*:""")
+SETUP_ACTIONS = frozenset(
+    {"actions/checkout", "actions/setup-java", "gradle/actions/setup-gradle", "github/codeql-action/upload-sarif"}
+)
+ACTION_CHECKS: dict[str, str] = {"docker://fsfe/reuse": "reuse lint"}
 RUN = re.compile(r"^(\s*)(?:- )?run:\s*(.*)$")
 NOT_LOCAL_GATES = frozenset({"codeql.yml", "scheduled.yml"})
 INSTALL_ARGUMENTS = frozenset({"zizmor"})
@@ -96,7 +106,24 @@ def unclassified(found: set[str]) -> list[str]:
 
 
 def ci_only(command: str) -> bool:
-    return command.startswith(tuple(check.CI_ONLY))
+    return command in check.CI_ONLY
+
+
+def workflow_actions() -> set[str]:
+    found: set[str] = set()
+    for workflow in sorted((check.ROOT / ".github" / "workflows").glob("*.yml")):
+        if workflow.name in NOT_LOCAL_GATES:
+            continue
+        lines = workflow.read_text(encoding="utf-8").splitlines()
+        for index, line in enumerate(lines):
+            match = USES.match(line)
+            if match and not match.group(1) and index + 1 < len(lines):
+                found.add(lines[index + 1].strip().split("@")[0].strip("\"'"))
+            elif match:
+                found.add(match.group(1))
+            elif USES_ANYWHERE.search(line.split("#")[0]):
+                found.add(line.strip())
+    return found
 
 
 class DriftTest(unittest.TestCase):
@@ -119,8 +146,23 @@ class DriftTest(unittest.TestCase):
 
     def test_each_ci_only_entry_matches_a_command(self) -> None:
         found = workflow_commands()
-        for prefix in check.CI_ONLY:
-            self.assertTrue(any(line.startswith(prefix) for line in found), prefix)
+        for command in check.CI_ONLY:
+            self.assertIn(command, found)
+
+    def test_each_workflow_action_is_setup_or_has_a_check(self) -> None:
+        unknown = sorted(workflow_actions() - SETUP_ACTIONS - set(ACTION_CHECKS))
+        self.assertEqual(unknown, [], "add the action to SETUP_ACTIONS, or to ACTION_CHECKS with its local check")
+
+    def test_each_action_check_exists(self) -> None:
+        found = workflow_actions()
+        commands = {item.command for item in check.CHECKS}
+        for action, command in ACTION_CHECKS.items():
+            self.assertIn(action, found)
+            self.assertIn(command, commands)
+
+    def test_each_check_command_parses(self) -> None:
+        for item in check.CHECKS:
+            self.assertTrue(check.invocations(item.command), item.name)
 
     def test_local_command_runs_each_claimed_ci_command(self) -> None:
         for item in check.CHECKS:
@@ -223,6 +265,51 @@ class SelectionTest(unittest.TestCase):
                 self.assertEqual(check.missing_tool(check.Check("repo", "x", command)), "pact-no-such-tool")
         self.assertIsNone(check.missing_tool(check.Check("repo", "x", "cd tools && python3 -V | cat")))
         self.assertIsNone(check.missing_tool(check.Check("repo", "x", "grep -c then README.md 2>&1")))
+
+    def test_unparsable_command_is_left_to_the_shell(self) -> None:
+        self.assertIsNone(check.missing_tool(check.Check("repo", "x", "python3 -c 'print(1)")))
+
+    def test_missing_cargo_subcommand_is_named(self) -> None:
+        with mock.patch.object(check.shutil, "which", lambda name: None if name.startswith("cargo-") else name):
+            self.assertEqual(check.missing_tool(check.Check("rust", "x", "cargo deny --locked check")), "cargo-deny")
+            for command in ("cargo test --locked && cargo fmt --check", "cargo install --locked x", "cargo b", "cargo fix"):
+                with self.subTest(command=command):
+                    self.assertIsNone(check.missing_tool(check.Check("rust", "x", command)))
+
+    def test_uses_spellings_are_found(self) -> None:
+        text = (
+            "      -   uses: a/one@v1\n        uses:\n          a/two@v1\n      - {name: x, uses: a/three@v1}\n"
+            '        "uses": a/four@v1\n        uses : a/five@v1\n'
+        )
+        with tempfile.TemporaryDirectory() as root:
+            workflows = Path(root) / ".github" / "workflows"
+            workflows.mkdir(parents=True)
+            (workflows / "x.yml").write_text(text, encoding="utf-8")
+            with mock.patch.object(check, "ROOT", Path(root)):
+                found = workflow_actions()
+        self.assertEqual(
+            found, {"a/one", "a/two", "- {name: x, uses: a/three@v1}", "a/four", "a/five"}
+        )
+
+    def test_missing_toolchain_and_component_are_named(self) -> None:
+        command = "cargo +nightly-2000-01-01 miri test --locked"
+        with tempfile.TemporaryDirectory() as home, mock.patch.dict(os.environ, {"RUSTUP_HOME": home}), mock.patch.object(
+            check.shutil, "which", lambda name: name
+        ):
+            self.assertEqual(check.missing_tool(check.Check("rust", "x", command)), "Rust toolchain nightly-2000-01-01")
+            binary = Path(home) / "toolchains" / "nightly-2000-01-01-aarch64-apple-darwin" / "bin"
+            binary.mkdir(parents=True)
+            self.assertEqual(check.missing_tool(check.Check("rust", "x", command)), "cargo-miri of nightly-2000-01-01")
+            (binary / "cargo-miri").touch()
+            self.assertEqual(check.missing_tool(check.Check("rust", "x", command)), "rust-src of nightly-2000-01-01")
+            (binary.parent / "lib" / "rustlib" / "src").mkdir(parents=True)
+            self.assertIsNone(check.missing_tool(check.Check("rust", "x", command)))
+
+    def test_channel_does_not_match_a_dated_toolchain(self) -> None:
+        with tempfile.TemporaryDirectory() as home, mock.patch.dict(os.environ, {"RUSTUP_HOME": home}):
+            (Path(home) / "toolchains" / "nightly-2026-11-28-aarch64-apple-darwin").mkdir(parents=True)
+            self.assertEqual(check.toolchain_dirs("nightly"), [])
+            self.assertEqual(len(check.toolchain_dirs("nightly-2026-11-28")), 1)
 
     def test_slow_checks_need_the_flag(self) -> None:
         fast = check.select(["rust"], slow=False)
