@@ -10,7 +10,8 @@ runs. `--slow` adds the checks that need a pinned nightly, a simulator, Go, or
 a long build. `test_check.py` keeps this list equal to the workflows in
 `.github/workflows/`: a CI command without a check here or in `CI_ONLY`, a
 check here that claims a CI command that does not exist, or a claimed CI
-command that is not part of the local command fails the tests.
+command that is not part of the local command fails the tests. A workflow
+command that is neither a known tool nor a known setup step also fails them.
 
 Exit status: 0 when each selected check passes, 1 when a check fails, 2 on a
 usage or git error. Standard library only (Python 3.9 or later).
@@ -208,12 +209,54 @@ def changed_paths(base: str) -> list[str]:
     return git("diff", "--name-only", merge_base) + git("ls-files", "--others", "--exclude-standard")
 
 
+OPERATORS = frozenset("();|&")
+RESERVED = frozenset(
+    {"{", "}", "!", "if", "then", "elif", "else", "fi", "while", "until", "do", "done", "for", "case", "esac"}
+    | {"select", "function", "time"}
+)
+WRAPPERS: dict[str, frozenset[str]] = {
+    "xargs": frozenset({"-n", "-I", "-J", "-P", "-L", "-s", "-E", "-d", "-a", "--max-args", "--max-procs"}),
+    "env": frozenset({"-u", "-C", "-S", "-P", "--unset", "--chdir"}),
+}
+BUILTINS = frozenset(
+    {"cd", "set", "export", "unset", "test", "true", "false", ":", "[", "[[", "source", ".", "eval", "exec", "exit"}
+    | {"read", "wait", "trap", "shift", "return", "pushd", "popd", "local", "declare"}
+)
+
+
+def programs(command: str) -> list[str]:
+    lexer = shlex.shlex(command, posix=True, punctuation_chars=True)
+    lexer.whitespace_split = True
+    found: list[str] = []
+    expect, wrapper, value, loop = True, "", False, False
+    for word in lexer:
+        if set(word) <= OPERATORS:
+            expect, wrapper, value, loop = True, "", False, False
+        elif not expect:
+            continue
+        elif loop:
+            continue
+        elif word in RESERVED and not wrapper:
+            loop = word in ("for", "case", "select", "function")
+        elif value:
+            value = False
+        elif wrapper and word.startswith("-"):
+            value = word in WRAPPERS[wrapper]
+        elif "=" in word:
+            continue
+        elif word in WRAPPERS:
+            wrapper = word
+        else:
+            found.append(word)
+            expect, wrapper = False, ""
+    return found
+
+
 def missing_tool(check: Check) -> str | None:
-    words = [word for word in shlex.split(check.command) if "=" not in word]
-    tool = words[0] if words else ""
-    if not tool or "/" in tool or shutil.which(tool):
-        return None
-    return tool
+    for tool in programs(check.command):
+        if "/" not in tool and tool not in BUILTINS and not shutil.which(tool):
+            return tool
+    return None
 
 
 def run(checks: Sequence[Check]) -> int:

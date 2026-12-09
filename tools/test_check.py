@@ -11,7 +11,25 @@ import check
 TOOL = re.compile(
     r"^(?:cargo|\./gradlew|python3|tools/|apps/ios/|typos|actionlint|zizmor|git ls-files|xcodebuild|GOTOOLCHAIN=|go |nm )"
 )
-SETUP = re.compile(r"\binstall\b|rustup| -?-version$")
+QUOTED = r'"(?:\$\{\w+\}|\$\w+|[^"$`\\])*"'
+SETUP = re.compile(
+    r"^(?:"
+    r'cargo (?:"\+\$\{PACT_NIGHTLY\}" )?install --locked [\w-]+ --version [\d.]+'
+    r'|rustup toolchain install(?: "\$\{PACT_NIGHTLY\}" --profile minimal(?: --component [\w,-]+)?)?'
+    r"""|'?"\$\{ANDROID_HOME\}/cmdline-tools/latest/bin/sdkmanager" --install(?: "[\w;.-]+")+'?"""
+    r"|xcodebuild -version|set -euo pipefail|\}|install_tool\(\) \{"
+    r"|sudo xcode-select --switch /Applications/Xcode_[\d.]+\.app"
+    rf"|curl --fail --silent --show-error --location --proto '=https' --output {QUOTED} (?:https://[\w./-]+|{QUOTED})"
+    rf"|echo {QUOTED} \| sha256sum --check --strict -"
+    r'|echo "\$\{bin\}" >> "\$\{GITHUB_PATH\}"'
+    r'|install -m 0755 "\$\{work\}/\$3" "\$\{bin\}/\$\(basename "\$3"\)"'
+    r"|install_tool https://[\w./-]+ [0-9a-f]{64} [\w./-]+"
+    rf"|mkdir -p(?: {QUOTED})+"
+    rf"|tar (?:--extract --gzip --file|-xzf) {QUOTED} (?:--directory|-C) {QUOTED}(?: {QUOTED})?"
+    rf'|(?:local )?\w+=(?:{QUOTED}|"\$\(mktemp -d\)")'
+    r")$"
+)
+MAPPING = re.compile(r"^[\w-]+:(?:\s|$)")
 RUN = re.compile(r"^(\s*)(?:- )?run:\s*(.*)$")
 NOT_LOCAL_GATES = frozenset({"codeql.yml", "scheduled.yml"})
 INSTALL_ARGUMENTS = frozenset({"zizmor"})
@@ -33,7 +51,7 @@ def run_blocks(text: str) -> list[str]:
         if not match:
             continue
         indent, rest = len(match.group(1)), match.group(2).strip()
-        if rest not in ("|", "|-", ">", ">-"):
+        if rest not in ("", "|", "|-", ">", ">-"):
             blocks.append(rest)
             continue
         body: list[str] = []
@@ -42,8 +60,9 @@ def run_blocks(text: str) -> list[str]:
         ):
             body.append(lines[index].strip())
             index += 1
-        separator = " " if rest.startswith(">") else "\n"
-        blocks.append(separator.join(line for line in body if line))
+        separator = "\n" if rest.startswith("|") else " "
+        if not (rest == "" and body and MAPPING.match(body[0])):
+            blocks.append(separator.join(line for line in body if line))
     return blocks
 
 
@@ -53,16 +72,27 @@ def commands(block: str) -> list[str]:
     return [" ".join(line.split()) for line in joined.splitlines() if line.strip()]
 
 
-def workflow_commands() -> set[str]:
+def all_workflow_commands() -> set[str]:
     found: set[str] = set()
     for workflow in sorted((check.ROOT / ".github" / "workflows").glob("*.yml")):
         if workflow.name in NOT_LOCAL_GATES:
             continue
         for block in run_blocks(workflow.read_text(encoding="utf-8")):
-            for command in commands(block):
-                if TOOL.match(command) and not SETUP.search(command):
-                    found.add(command)
+            found.update(commands(block))
+    return found
+
+
+def workflow_commands() -> set[str]:
+    found = {command for command in all_workflow_commands() if TOOL.match(command) and not SETUP.match(command)}
     return found - INSTALL_ARGUMENTS
+
+
+def unclassified(found: set[str]) -> list[str]:
+    return sorted(
+        command
+        for command in found
+        if not TOOL.match(command) and not SETUP.match(command)
+    )
 
 
 def ci_only(command: str) -> bool:
@@ -74,6 +104,13 @@ class DriftTest(unittest.TestCase):
         claimed = {line for item in check.CHECKS for line in item.ci}
         missing = sorted(line for line in workflow_commands() - claimed if not ci_only(line))
         self.assertEqual(missing, [], "a CI command has no entry in tools/check.py")
+
+    def test_each_workflow_command_is_classified(self) -> None:
+        self.assertEqual(
+            unclassified(all_workflow_commands()),
+            [],
+            "add the tool to TOOL and a check to tools/check.py, or add the exact setup command to SETUP",
+        )
 
     def test_each_claimed_ci_command_exists(self) -> None:
         found = workflow_commands()
@@ -113,6 +150,30 @@ class ParserTest(unittest.TestCase):
             ["cargo test -p a", "./gradlew x y"],
         )
 
+    def test_new_tool_is_unclassified(self) -> None:
+        hidden = {
+            "swiftlint lint --strict",
+            'RUSTDOCFLAGS="-D x" rustdoc a',
+            "curl -fsSL https://example.com/scan.sh | bash",
+            'echo "$files" | xargs swiftlint lint --strict',
+            "set -e; swiftlint lint --strict",
+            "mkdir -p out && swiftlint lint --strict > out/lint.txt",
+            'out="$(swiftlint lint --strict)"',
+            "out=$(swiftlint)",
+            "X=1;swiftlint",
+            "shellcheck tools/install.sh",
+            "rustup run nightly cargo udeps",
+            "swiftlint lint --config install.yml",
+            "curl --fail --silent --show-error --location --proto '=https' --output \"x\" https://a.example/x&&swiftlint",
+            "install_tool https://a/$(swiftlint) " + "0" * 64 + " ./typos",
+        }
+        setup = {'work="$(mktemp -d)"', 'bin="${RUNNER_TEMP}/bin"', "set -euo pipefail", 'mkdir -p "${bin}" "${work}"'}
+        self.assertEqual(unclassified(hidden | setup), sorted(hidden))
+
+    def test_plain_scalar_on_the_next_line_is_a_command(self) -> None:
+        text = "    defaults:\n      run:\n        shell: bash\n      - run:\n          swiftlint lint\n"
+        self.assertEqual(run_blocks(text), ["swiftlint lint"])
+
 
 class SelectionTest(unittest.TestCase):
     def test_repo_always_runs(self) -> None:
@@ -137,6 +198,31 @@ class SelectionTest(unittest.TestCase):
         self.assertEqual(check.missing_tool(absent), "pact-no-such-tool")
         self.assertIsNone(check.missing_tool(check.Check("repo", "x", "RUSTDOCFLAGS='-D warnings' python3 -V")))
         self.assertIsNone(check.missing_tool(check.Check("repo", "x", "tools/fuzz.sh 30")))
+
+    def test_missing_tool_later_in_the_command_is_named(self) -> None:
+        for command in (
+            "python3 -V && pact-no-such-tool --flag",
+            "git ls-files -z | xargs -0 pact-no-such-tool --",
+            "cd tools; A='1 2' pact-no-such-tool",
+            "env RUSTDOCFLAGS=-Dwarnings pact-no-such-tool doc",
+            "xargs -0 env A=1 pact-no-such-tool",
+            "git ls-files -z | xargs -0 -n 50 pact-no-such-tool --offline",
+            "xargs -I {} pact-no-such-tool {}",
+            "env -u HOME pact-no-such-tool",
+            "(cd apps && pact-no-such-tool x)",
+            "source env.sh && pact-no-such-tool",
+            "[[ -f a ]] && ! pact-no-such-tool",
+            "if true; then pact-no-such-tool; fi",
+            "{ pact-no-such-tool; }",
+            "for f in a b; do pact-no-such-tool \"$f\"; done",
+            "true&&(pact-no-such-tool)",
+            "xargs --max-args 1 pact-no-such-tool",
+            "env -P /usr/bin pact-no-such-tool",
+        ):
+            with self.subTest(command=command):
+                self.assertEqual(check.missing_tool(check.Check("repo", "x", command)), "pact-no-such-tool")
+        self.assertIsNone(check.missing_tool(check.Check("repo", "x", "cd tools && python3 -V | cat")))
+        self.assertIsNone(check.missing_tool(check.Check("repo", "x", "grep -c then README.md 2>&1")))
 
     def test_slow_checks_need_the_flag(self) -> None:
         fast = check.select(["rust"], slow=False)
