@@ -14,4 +14,4 @@ The instrumented tests in `src/androidTest` use a device with a secure lock scre
 
 The test uses a separate application ID, a new database directory and unique Keystore aliases. It creates a vault, saves a name, rotates the DEK, opens a new session and verifies the protected recipient seed.
 
-Rule for each adapter: a provider that cannot work on the device is not replaced by a weaker one. It reports the unsupported capability (`AGENTS.md`, invariant 3).
+Rule for each adapter: a provider that cannot work on the device is not replaced by a weaker one. It reports the unsupported capability (`docs/INVARIANTS.md`, invariant 3).

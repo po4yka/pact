@@ -1,0 +1,268 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MPL-2.0
+"""The checks of each part of the repository, as one runnable list.
+
+`python3 tools/check.py` runs the checks of each area that the change touches:
+the files that differ from `--base` (default `main`), with the files that git
+does not track yet. `--area` selects areas by name, `--list` prints the
+commands without a run, and `--all` selects each area. The repo area always
+runs. `--slow` adds the checks that need a pinned nightly, a simulator, Go, or
+a long build. `test_check.py` keeps this list equal to the workflows in
+`.github/workflows/`: a CI command without a check here or in `CI_ONLY`, a
+check here that claims a CI command that does not exist, or a claimed CI
+command that is not part of the local command fails the tests.
+
+Exit status: 0 when each selected check passes, 1 when a check fails, 2 on a
+usage or git error. Standard library only (Python 3.9 or later).
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import shlex
+import shutil
+import subprocess
+import sys
+from collections.abc import Iterable, Sequence
+from dataclasses import dataclass, field
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+NIGHTLY = "nightly-2026-11-28"
+IOS_DESTINATION = '"${PACT_IOS_DESTINATION:-platform=iOS Simulator,name=iPhone 18 Pro Max}"'
+EXCHANGE_GRADLE: tuple[str, ...] = (
+    "./gradlew -Ppact.ktfmt=true -Ppact.exchange=true :exchange:ktfmtCheck",
+    "./gradlew --warning-mode=fail -Ppact.exchange=true :exchange:assembleDebug "
+    ":exchange:assembleDebugAndroidTest :exchange:testDebugUnitTest :exchange:lintDebug",
+)
+MIRI_PACKAGES = "-p pact-types -p pact-codec -p pact-crypto -p pact-protocol -p pact-policy"
+CI_ONLY: dict[str, str] = {
+    "nm -D": "it reads the exports of the Linux shared library, and a local macOS build makes a dylib",
+}
+
+
+@dataclass(frozen=True)
+class Check:
+    area: str
+    name: str
+    command: str
+    cwd: str = "."
+    slow: bool = False
+    ci: tuple[str, ...] = field(default_factory=tuple)
+
+
+def _same(command: str) -> tuple[str, ...]:
+    return (command,)
+
+
+CHECKS: tuple[Check, ...] = (
+    Check("rust", "format", "cargo fmt --all --check", ci=_same("cargo fmt --all --check")),
+    Check(
+        "rust", "clippy", "cargo clippy --workspace --all-targets --all-features --locked -- -D warnings",
+        ci=_same("cargo clippy --workspace --all-targets --all-features --locked -- -D warnings"),
+    ),
+    Check(
+        "rust", "clippy without default features",
+        "cargo clippy --workspace --all-targets --no-default-features --locked -- -D warnings",
+        ci=_same("cargo clippy --workspace --all-targets --no-default-features --locked -- -D warnings"),
+    ),
+    Check(
+        "rust", "documentation", "RUSTDOCFLAGS='-D warnings' cargo doc --workspace --no-deps --locked",
+        ci=_same("cargo doc --workspace --no-deps --locked"),
+    ),
+    Check("rust", "test", "cargo test --workspace --locked", ci=_same("cargo test --workspace --locked")),
+    Check(
+        "rust", "Stage B exchange",
+        "cargo fmt --check && cargo clippy --all-targets --locked -- -D warnings && cargo test --locked",
+        cwd="tools/compatibility/approval-exchange",
+        ci=("cargo fmt --check", "cargo clippy --all-targets --locked -- -D warnings", "cargo test --locked"),
+    ),
+    Check(
+        "rust", "committed bindings are current", "tools/packaging/generate-bindings.sh --check",
+        ci=_same("tools/packaging/generate-bindings.sh --check"),
+    ),
+    Check("rust", "cargo deny", "cargo deny --locked check", ci=_same("cargo deny --locked check")),
+    Check(
+        "rust", "Stage B dependencies", "python3 tools/compatibility/approval-exchange/check_dependencies.py",
+        ci=_same("python3 tools/compatibility/approval-exchange/check_dependencies.py"),
+    ),
+    Check("rust", "cargo vet", "cargo vet --locked", ci=_same("cargo vet --locked")),
+    Check("rust", "cargo shear", "cargo shear", ci=_same("cargo shear")),
+    Check(
+        "rust", "no test feature in release", "python3 tools/check_release_features.py",
+        ci=_same("python3 tools/check_release_features.py"),
+    ),
+    Check(
+        "rust", "Miri",
+        f"cargo +{NIGHTLY} miri test --locked {MIRI_PACKAGES}",
+        slow=True,
+        ci=_same(f'cargo "+${{PACT_NIGHTLY}}" miri test --locked {MIRI_PACKAGES}'),
+    ),
+    Check(
+        "rust", "Miri on the slot ABI", f"cargo +{NIGHTLY} miri test --locked -p pact-ffi --lib storage::transfer",
+        slow=True,
+        ci=_same('cargo "+${PACT_NIGHTLY}" miri test --locked -p pact-ffi --lib storage::transfer'),
+    ),
+    Check("rust", "fuzz smoke run", "tools/fuzz.sh 30", slow=True, ci=_same("tools/fuzz.sh 30")),
+    Check(
+        "rust", "Go reference exchanges", "go test -count=1 tools/compatibility/*_test.go", slow=True,
+        ci=_same('GOTOOLCHAIN=local "$work/go/bin/go" test -count=1 tools/compatibility/*_test.go'),
+    ),
+    Check("android", "format", "./gradlew -Ppact.ktfmt=true ktfmtCheck", cwd="apps/android",
+          ci=_same("./gradlew -Ppact.ktfmt=true ktfmtCheck")),
+    Check(
+        "android", "build, lint, module rules",
+        "./gradlew --warning-mode=fail assembleDebug :app:lintRelease checkModuleRules", cwd="apps/android",
+        ci=_same("./gradlew --warning-mode=fail assembleDebug :app:lintRelease checkModuleRules"),
+    ),
+    Check(
+        "android", "Stage B application",
+        " && ".join(EXCHANGE_GRADLE),
+        cwd="apps/android", slow=True,
+        ci=EXCHANGE_GRADLE,
+    ),
+    Check("android", "build logic tests", "./gradlew -p build-logic --warning-mode=fail test", cwd="apps/android",
+          ci=_same("./gradlew -p build-logic --refresh-dependencies --warning-mode=fail test")),
+    Check("android", "unit tests", "./gradlew --warning-mode=fail testDebugUnitTest", cwd="apps/android",
+          ci=_same("./gradlew --warning-mode=fail testDebugUnitTest")),
+    Check("android", "screenshot tests", "./gradlew --warning-mode=fail verifyRoborazziDebug", cwd="apps/android",
+          ci=_same("./gradlew --warning-mode=fail verifyRoborazziDebug")),
+    Check(
+        "android", "release build and bundle", "./gradlew --warning-mode=fail assembleRelease bundleRelease",
+        cwd="apps/android", slow=True, ci=_same("./gradlew --warning-mode=fail assembleRelease bundleRelease"),
+    ),
+    Check("android", "detekt (advisory)", "./gradlew -Ppact.detekt=true detektMain detektTest",
+          cwd="apps/android", slow=True, ci=_same("./gradlew -Ppact.detekt=true detektMain detektTest")),
+    Check("ios", "XCFramework", "tools/packaging/build-xcframework.sh",
+          ci=_same("tools/packaging/build-xcframework.sh")),
+    Check("ios", "format", "apps/ios/format.sh --check", ci=_same("apps/ios/format.sh --check")),
+    Check("ios", "SwiftLint", "apps/ios/lint.sh", ci=_same("apps/ios/lint.sh")),
+    Check("ios", "SwiftLint analyzer", "apps/ios/analyze.sh", slow=True, ci=_same("apps/ios/analyze.sh")),
+    Check("ios", "Enhanced Security", "apps/ios/check-enhanced-security.sh", slow=True,
+          ci=_same("apps/ios/check-enhanced-security.sh")),
+    Check("ios", "tests", "apps/ios/test.sh", slow=True, ci=_same("apps/ios/test.sh")),
+    Check(
+        "ios", "Stage B application",
+        "apps/ios/Exchange/build.sh && xcodebuild -quiet -project apps/ios/Exchange/Exchange.xcodeproj "
+        f"-scheme Stage -destination {IOS_DESTINATION} -parallel-testing-enabled NO test",
+        slow=True,
+        ci=(
+            "apps/ios/Exchange/build.sh",
+            "xcodebuild -quiet -project apps/ios/Exchange/Exchange.xcodeproj -scheme Stage "
+            '-destination "$PACT_IOS_DESTINATION" -parallel-testing-enabled NO test',
+        ),
+    ),
+    Check("ios", "Address Sanitizer", "apps/ios/sanitize.sh address", slow=True,
+          ci=_same("apps/ios/sanitize.sh address")),
+    Check("ios", "Thread Sanitizer", "apps/ios/sanitize.sh thread", slow=True,
+          ci=_same("apps/ios/sanitize.sh thread")),
+    Check("repo", "licenses", "reuse lint"),
+    Check("repo", "spelling", "typos", ci=_same("typos")),
+    Check("repo", "links and anchors",
+          "git ls-files -z -- '*.md' | xargs -0 lychee --offline --include-fragments --no-progress --",
+          ci=_same("git ls-files -z -- '*.md' | xargs -0 lychee --offline --include-fragments --no-progress --")),
+    Check("repo", "workflow syntax", "actionlint", ci=_same("actionlint")),
+    Check("repo", "workflow security", "zizmor --persona=pedantic --offline .",
+          ci=_same("zizmor --persona=pedantic --offline .")),
+    Check("repo", "file length", "python3 tools/check_size.py", ci=_same("python3 tools/check_size.py")),
+    Check("repo", "comment ban", "python3 tools/check_comments.py", ci=_same("python3 tools/check_comments.py")),
+    Check("repo", "absolute claims", "python3 tools/check_claims.py", ci=_same("python3 tools/check_claims.py")),
+    Check("repo", "exact pins", "python3 tools/check_pins.py", ci=_same("python3 tools/check_pins.py")),
+    Check("repo", "tools tests", "python3 -m unittest discover -s tools",
+          ci=_same("python3 -m unittest discover -s tools")),
+    Check("repo", "agent hook tests", "python3 -m unittest discover -s .claude/hooks",
+          ci=_same("python3 -m unittest discover -s .claude/hooks")),
+)
+
+AREAS: tuple[str, ...] = ("rust", "android", "ios", "repo")
+
+AREA_PREFIXES: dict[str, tuple[str, ...]] = {
+    "rust": ("crates/", "fuzz/", "protocol/", "Cargo.", "rust-toolchain.toml", "rustfmt.toml", "clippy.toml",
+             "deny.toml", "supply-chain/", "tools/packaging/", "tools/compatibility/", "tools/fuzz.sh"),
+    "android": ("apps/android/", "crates/pact-ffi/"),
+    "ios": ("apps/ios/", "crates/pact-ffi/", "tools/packaging/"),
+}
+
+
+def areas_for(paths: Iterable[str]) -> list[str]:
+    touched = {"repo"}
+    for path in paths:
+        for area, prefixes in AREA_PREFIXES.items():
+            if path.startswith(prefixes):
+                touched.add(area)
+    return [area for area in AREAS if area in touched]
+
+
+def select(areas: Sequence[str], slow: bool) -> list[Check]:
+    return [check for check in CHECKS if check.area in areas and (slow or not check.slow)]
+
+
+def changed_paths(base: str) -> list[str]:
+    def git(*args: str) -> list[str]:
+        return subprocess.run(
+            ["git", *args], cwd=ROOT, check=True, capture_output=True, text=True
+        ).stdout.splitlines()
+
+    merge_base = git("merge-base", base, "HEAD")[0]
+    return git("diff", "--name-only", merge_base) + git("ls-files", "--others", "--exclude-standard")
+
+
+def missing_tool(check: Check) -> str | None:
+    words = [word for word in shlex.split(check.command) if "=" not in word]
+    tool = words[0] if words else ""
+    if not tool or "/" in tool or shutil.which(tool):
+        return None
+    return tool
+
+
+def run(checks: Sequence[Check]) -> int:
+    failed: list[str] = []
+    for check in checks:
+        print(f"== {check.area}: {check.name}: {check.command}", flush=True)
+        tool = missing_tool(check)
+        if tool:
+            print(f"== `{tool}` is not installed: tools/README.md, section \"Toolchain\", gives the setup", flush=True)
+            failed.append(f"{check.area}: {check.name} (`{tool}` is not installed)")
+            continue
+        code = subprocess.run(
+            check.command, shell=True, cwd=ROOT / check.cwd, env=os.environ, check=False
+        ).returncode
+        print(f"== exit {code}", flush=True)
+        if code != 0:
+            failed.append(f"{check.area}: {check.name} (exit {code})")
+    for line in failed:
+        print(f"FAILED {line}")
+    return 1 if failed else 0
+
+
+def main(argv: Sequence[str]) -> int:
+    parser = argparse.ArgumentParser(description="Run the checks of the touched areas.")
+    parser.add_argument("--base", default="main")
+    parser.add_argument("--area", action="append", choices=AREAS)
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--slow", action="store_true")
+    parser.add_argument("--list", action="store_true")
+    options = parser.parse_args(argv)
+    try:
+        if options.all:
+            areas = list(AREAS)
+        elif options.area:
+            areas = sorted(set(options.area) | {"repo"}, key=AREAS.index)
+        else:
+            areas = areas_for(changed_paths(options.base))
+    except (OSError, subprocess.CalledProcessError, IndexError) as error:
+        print(f"check: cannot find the changed files: {error}", file=sys.stderr)
+        return 2
+    checks = select(areas, options.slow)
+    if options.list:
+        for check in checks:
+            print(f"{check.area}\t{check.cwd}\t{check.command}")
+        for prefix, reason in CI_ONLY.items():
+            print(f"ci-only\t.\t{prefix} ...: {reason}")
+        return 0
+    return run(checks)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

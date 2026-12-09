@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""SubagentStop hook: log each finished subagent and flag an auditor without a verdict.
+"""SubagentStop hook: log each finished subagent.
 
 The hook only observes. It never blocks and never prints to stdout: a
 "block" decision on SubagentStop would keep the subagent running. It always
@@ -11,12 +11,10 @@ UTC time, the agent type, the agent ID, and the length of the text of the
 last assistant turn (text blocks and tool call inputs).
 The hook does not write the message text: a report can quote test data.
 
-The Pact auditors end their report with a line "Verdict: ...". When an
-auditor finishes without that line, the hook adds a WARNING line, because
-the run probably stopped early (for example at its turn limit). The hook
-reads the final message from "last_assistant_message" when the payload has
-it. Otherwise it reads the last assistant records of the subagent transcript
-("agent_transcript_path"): Claude Code 2.1.332 sends only the transcript.
+The hook reads the final message from "last_assistant_message" when the
+payload has it. Otherwise it reads the last assistant records of the subagent
+transcript ("agent_transcript_path"): Claude Code 2.1.332 sends only the
+transcript. A length of 0 shows a subagent that stopped without a report.
 
 Disable: PACT_SUBAGENT_LOG=off
 """
@@ -25,17 +23,12 @@ from __future__ import annotations
 
 import json
 import os
-import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-AUDITORS: frozenset[str] = frozenset(
-    {"unsafe-auditor", "ffi-boundary-auditor", "layer-auditor", "privacy-reviewer", "vector-reviewer"}
-)
 TRANSCRIPT_TAIL_BYTES = 2 * 1024 * 1024
 ASSISTANT_TEXTS_LIMIT = 20
-VERDICT_LINE = re.compile(r"^\s*\**Verdict:\**\s*(pass|findings|blocked)\b", re.IGNORECASE | re.MULTILINE)
 
 
 def project_root() -> Path:
@@ -121,10 +114,7 @@ def log_lines(payload: dict, now: str) -> list[str]:
         return []
     agent_id = str(payload.get("agent_id") or "")
     message = final_message(payload)
-    lines = [f"{now} agent_type={agent_type} agent_id={agent_id} msg_len={len(message)}"]
-    if agent_type in AUDITORS and not VERDICT_LINE.search(message):
-        lines.append(f"{now} WARNING {agent_type} finished without a 'Verdict:' line")
-    return lines
+    return [f"{now} agent_type={agent_type} agent_id={agent_id} msg_len={len(message)}"]
 
 
 def main() -> int:

@@ -8,7 +8,7 @@ public import Foundation
 ///
 /// The Rust core decides the trust state of a contact. This type only gives
 /// the presentation of a state that Rust reports: it takes no trust decision
-/// (AGENTS.md, invariant 1). No Rust model of the trust states exists yet, so
+/// (INVARIANTS.md, invariant 1). No Rust model of the trust states exists yet, so
 /// the caller selects the case. The labels are in the String Catalog of this
 /// package (docs/DESIGN.md §6.1).
 public nonisolated enum TrustStatePresentation: Sendable, CaseIterable {

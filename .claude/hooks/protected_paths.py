@@ -66,7 +66,7 @@ APPROVE_PROTECTED: str = " Approve only if you asked for this change."
 APPROVE_UNREADABLE: str = " Approve only if the call does not change protocol/vectors/ or protocol/profiles/."
 REASON_PROTECTED: str = (
     "{path} is a protected Pact path. Test vectors and pinned profiles change "
-    "only with the approval of the user (CRYPTOGRAPHY.md §3 and §15, AGENTS.md "
+    "only with the approval of the user (CRYPTOGRAPHY.md §3 and §15, INVARIANTS.md "
     "invariant 4)." + APPROVE_PROTECTED
 )
 REASON_UNREADABLE: str = "The protected-path hook could not read the tool call ({error})." + APPROVE_UNREADABLE

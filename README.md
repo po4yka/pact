@@ -71,8 +71,9 @@ The first version does not include a relay server, push notifications, messaging
 | [docs/DESIGN.md](docs/DESIGN.md) | Interface design of the two applications: principles, color, typography, status presentation, components, screen patterns, writing rules, accessibility, and the excluded patterns |
 | [docs/research/2026-11-30-technology-review.md](docs/research/2026-11-30-technology-review.md) | Review of the standards, platform interfaces, libraries, carriers, and prior art against primary sources, with proposed changes to the specification |
 | [docs/research/2026-12-02-minimalist-app-design-review.md](docs/research/2026-12-02-minimalist-app-design-review.md) | Review of the interface patterns of minimalist and focus applications, and their relevance to Pact |
-| [AGENTS.md](AGENTS.md) | Working rules for contributors and coding agents, and the setup of the pinned agent skills |
-| [.claude/settings.json](.claude/settings.json) | Shared Claude Code settings: the pinned skill marketplaces (Rust, Trail of Bits, Android, Appllama) and the enabled plugins |
+| [docs/INVARIANTS.md](docs/INVARIANTS.md) | The invariants, the rules for claims, the conventions, and the rules that the checks cannot decide |
+| [AGENTS.md](AGENTS.md) | The root instructions for coding agents: what Pact is and the command that runs the checks |
+| [.claude/settings.json](.claude/settings.json) | Shared Claude Code settings: the hooks that protect the test vectors and profiles and log each subagent |
 
 ## Repository layout
 
@@ -86,7 +87,7 @@ tools/       Packaging and compatibility tools
 docs/        Specification
 ```
 
-Each directory exists. [crates/README.md](crates/README.md) gives the content of each crate and the dependency direction. Most crates have a description only: their content depends on decisions that are not final. The commands to build, test, and lint each part are in [AGENTS.md](AGENTS.md#verification).
+Each directory exists. [crates/README.md](crates/README.md) gives the content of each crate and the dependency direction. Most crates have a description only: their content depends on decisions that are not final. The commands to build, test, and lint each part are in [docs/INVARIANTS.md](docs/INVARIANTS.md#checks).
 
 ## Roadmap
 

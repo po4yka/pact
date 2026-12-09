@@ -235,7 +235,7 @@ pub trait AttestationProvider: Send + Sync {
 ///
 /// Each call returns [`ErrorCategory::UnsupportedCapability`]. A component
 /// that has no real provider uses this type, so a missing provider rejects
-/// the operation and is not replaced by a weaker one (`AGENTS.md`,
+/// the operation and is not replaced by a weaker one (`INVARIANTS.md`,
 /// invariant 3).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Unsupported;

@@ -3,7 +3,7 @@
 """Release feature check of docs/STATIC-ANALYSIS.md §3.5.
 
 A test feature (test RNG, test profiles) MUST NOT be in a release build
-(AGENTS.md, invariant 10). A test feature is a Cargo feature whose name
+(INVARIANTS.md, invariant 10). A test feature is a Cargo feature whose name
 starts with `test-`.
 
 The release artifact is the `pact-ffi` library. The packaging scripts build

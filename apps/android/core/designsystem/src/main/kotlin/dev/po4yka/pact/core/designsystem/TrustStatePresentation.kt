@@ -12,8 +12,8 @@ import androidx.compose.ui.res.stringResource
  * and the label of the table in docs/DESIGN.md §3.2.
  *
  * The Rust core decides the trust state of a contact. This type only gives the presentation of a
- * state that Rust reports: it takes no trust decision (AGENTS.md, invariant 1). No Rust model of
- * the trust states exists yet, so the caller selects the entry. The labels are string resources
+ * state that Rust reports: it takes no trust decision (INVARIANTS.md, invariant 1). No Rust model
+ * of the trust states exists yet, so the caller selects the entry. The labels are string resources
  * (docs/DESIGN.md §6.1).
  */
 public enum class TrustStatePresentation(

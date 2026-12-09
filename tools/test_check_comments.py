@@ -68,6 +68,11 @@ class OtherLanguageTest(unittest.TestCase):
         src = f"# yes\n- uses: actions/checkout@{sha} # v6.0.0\n- uses: x/y@v1 # yes\nurl: https://a#b\n"
         self.assertEqual(lines("w.yml", src), [1, 3])
 
+    def test_workflow_permission_reason_is_exempt(self) -> None:
+        src = "permissions:\n  contents: read # no\n  security-events: write # SARIF upload\n  checks: write #\n"
+        self.assertEqual(lines(".github/workflows/w.yml", src), [2, 4])
+        self.assertEqual(lines("other/w.yml", src), [2, 3, 4])
+
     def test_xml_comment_lines(self) -> None:
         src = f"<?xml version=\"1.0\"?>\n<!-- {SPDX_TAG} -->\n<!--\n a\n-->\n<a/> <!-- b -->\n"
         self.assertEqual(lines("a.xml", src), [3, 4, 5, 6])

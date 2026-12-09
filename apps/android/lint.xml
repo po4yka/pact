@@ -3,7 +3,7 @@
 <lint>
     <!--
         The versions are exact pins. An update is a dependency change that the user approves
-        (AGENTS.md, Conventions), so a newer version is not a defect of the build.
+        (INVARIANTS.md, Conventions), so a newer version is not a defect of the build.
     -->
     <issue id="GradleDependency" severity="ignore" />
     <issue id="NewerVersionAvailable" severity="ignore" />
