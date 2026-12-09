@@ -56,19 +56,46 @@ class ModuleRulesTest {
     }
 
     @Test
-    fun aNativeLibraryOutsideTheFfiModuleIsAViolation() {
+    fun aNativeLibraryOutsideTheBindingsModuleIsAViolation() {
         val files = listOf(ModuleFile("libpact_ffi.so", isUniffiBinding = false))
 
         assertEquals(1, ModuleRules.violations(":core:platform", emptyList(), files).size)
-        assertEquals(emptyList<String>(), ModuleRules.violations(":core:ffi", emptyList(), files))
+        assertEquals(1, ModuleRules.violations(":core:ffi", emptyList(), files).size)
+        assertEquals(
+            emptyList<String>(),
+            ModuleRules.violations(":core:ffi:bindings", emptyList(), files),
+        )
     }
 
     @Test
-    fun aUniffiBindingOutsideTheFfiModuleIsAViolation() {
+    fun aUniffiBindingOutsideTheBindingsModuleIsAViolation() {
         val files = listOf(ModuleFile("pact_ffi.kt", isUniffiBinding = true))
 
         assertEquals(1, ModuleRules.violations(":feature:about", listOf(":core:ffi"), files).size)
-        assertEquals(emptyList<String>(), ModuleRules.violations(":core:ffi", emptyList(), files))
+        assertEquals(1, ModuleRules.violations(":core:ffi", emptyList(), files).size)
+        assertEquals(
+            emptyList<String>(),
+            ModuleRules.violations(":core:ffi:bindings", emptyList(), files),
+        )
+    }
+
+    @Test
+    fun onlyTheFfiModuleDependsOnTheBindingsModule() {
+        assertEquals(
+            emptyList<String>(),
+            ModuleRules.violations(":core:ffi", listOf(":core:ffi:bindings"), emptyList()),
+        )
+        assertEquals(
+            emptyList<String>(),
+            ModuleRules.violations(":core:ffi:bindings", listOf(":core:ffi:bindings"), emptyList()),
+        )
+        for (module in listOf(":core:platform", ":feature:about", ":app")) {
+            val violations =
+                ModuleRules.violations(module, listOf(":core:ffi:bindings"), emptyList())
+
+            assertEquals(1, violations.size)
+            assertTrue(violations.single().contains(":core:ffi:bindings"))
+        }
     }
 
     @Test

@@ -68,16 +68,18 @@ internal fun Project.configurePactLint(lint: Lint) {
 
 /**
  * The Kotlin compiler options of each module (docs/STATIC-ANALYSIS.md §4.2). The `:core:*` modules
- * also use the explicit API mode.
+ * also use the explicit API mode. [UNIFFI_BINDINGS_MODULE] holds only the generated UniFFI file, so
+ * it has neither the extra warnings nor the explicit API mode.
  */
 internal fun Project.configurePactKotlin(kotlin: KotlinAndroidProjectExtension) {
+    val generated = path == UNIFFI_BINDINGS_MODULE
     kotlin.compilerOptions {
         jvmTarget.set(pactJvmTarget)
         allWarningsAsErrors.set(true)
-        extraWarnings.set(true)
+        extraWarnings.set(!generated)
     }
-    when {
-        path == ":core:ffi" -> kotlin.explicitApiWarning()
-        path.startsWith(":core:") -> kotlin.explicitApi()
-    }
+    if (!generated && path.startsWith(":core:")) kotlin.explicitApi()
 }
+
+/** The module that holds the generated UniFFI Kotlin file and the native libraries. */
+internal const val UNIFFI_BINDINGS_MODULE: String = ":core:ffi:bindings"

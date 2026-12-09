@@ -124,14 +124,15 @@ The Android project is in `apps/android/` ([ARCHITECTURE.md §4.5](ARCHITECTURE.
 | Module | Content |
 | --- | --- |
 | `:app` | `Application`, the single `Activity` and the screen protection of its window, the top-level `NavDisplay`, the Hilt entry point |
-| `:core:ffi` | The generated UniFFI bindings, the `.so` files, the dispatcher, the mapping of typed errors |
+| `:core:ffi` | The dispatcher, the mapping of typed errors, the hand-written provider interfaces |
+| `:core:ffi:bindings` | The generated UniFFI bindings and the `.so` files. Only `:core:ffi` depends on it |
 | `:core:platform` | Keystore, biometric prompt, Protected Confirmation, lifecycle, clock, Bluetooth LE, and file adapters |
 | `:core:designsystem` | Theme, status colors, typography, shared components |
 | `:feature:<name>` | One module for each feature: the screens, the `ViewModel` types, and the navigation keys |
 
 A feature module depends on `:core:*` modules only. It does not depend on another feature module.
 
-`:core:platform` depends on `:core:ffi` for the hand-written provider interfaces, such as `SecureStorage`. It does not use the generated bindings.
+`:core:platform` depends on `:core:ffi` for the hand-written provider interfaces, such as `SecureStorage`. It does not use the generated bindings: the module rules ([STATIC-ANALYSIS.md §4.6](STATIC-ANALYSIS.md#46-module-rules)) permit only `:core:ffi` to depend on `:core:ffi:bindings`.
 
 ### 3.8. Platform APIs without a library
 

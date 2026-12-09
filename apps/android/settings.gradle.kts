@@ -60,6 +60,8 @@ include(":app")
 
 include(":core:ffi")
 
+include(":core:ffi:bindings")
+
 include(":core:platform")
 
 include(":core:designsystem")

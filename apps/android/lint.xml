@@ -18,7 +18,7 @@
     </issue>
     <!--
         JNA refers to java.awt for the desktop. Android never loads these classes, and the
-        consumer rules of :core:ffi tell R8 that they are absent. The exception is for JNA only.
+        consumer rules of :core:ffi:bindings tell R8 that they are absent. The exception is for JNA only.
     -->
     <issue id="InvalidPackage">
         <ignore path="**/jna-5.19.1/**" />

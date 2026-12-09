@@ -15,7 +15,7 @@ A later update of a tool is a dependency change ([INVARIANTS.md](INVARIANTS.md#c
 
 1. **CI is the gate.** A blocking CI job MUST pass before a change goes into `main`. Local hooks are a convenience ([§7.1](#71-local-hooks)). They do not replace CI.
 2. **Warnings are errors.** Each compiler and each blocking linter runs with warnings as errors. A warning that nobody fixes becomes noise and hides the next warning.
-3. **Suppressions are local and have a reason.** A suppression applies to one item, not to a file or a module, when the tool permits it. It states the reason in the source. The exceptions that are wider than one item are for the generated bindings and for one library, and this document names them: the generated Swift target ([§5.2](#52-swift-compiler)); the explicit API warning level of `:core:ffi` and the file-level suppression in the generated Kotlin file ([§4.2](#42-kotlin-compiler)); and the two path-scoped exceptions in `lint.xml` for JNA and the generated Kotlin file ([§4.3](#43-android-lint)). A hand-written `unsafe` block in `pact-ffi` gets an item-level exception ([§3.2](#32-compiler-and-rustdoc-lints)). Rust uses `#[expect(lint, reason = "…")]` or `#[allow(lint, reason = "…")]`. The project has no baseline files: Android Lint has no `lint-baseline.xml`, and detekt and SwiftLint have no baseline. The comment budget of [§6.7](#67-comments) is the only baseline file. It is a ratchet: its counts only go down.
+3. **Suppressions are local and have a reason.** A suppression applies to one item, not to a file or a module, when the tool permits it. It states the reason in the source. The exceptions that are wider than one item are for the generated bindings and for one library, and this document names them: the generated Swift target ([§5.2](#52-swift-compiler)); the compiler options of the bindings module `:core:ffi:bindings` ([§4.2](#42-kotlin-compiler)); and the two path-scoped exceptions in `lint.xml` for JNA and the generated Kotlin file ([§4.3](#43-android-lint)). A hand-written `unsafe` block in `pact-ffi` gets an item-level exception ([§3.2](#32-compiler-and-rustdoc-lints)). Rust uses `#[expect(lint, reason = "…")]` or `#[allow(lint, reason = "…")]`. The project has no baseline files: Android Lint has no `lint-baseline.xml`, and detekt and SwiftLint have no baseline. The comment budget of [§6.7](#67-comments) is the only baseline file. It is a ratchet: its counts only go down.
 4. **Generated code is not formatted or style-linted.** The UniFFI bindings in Kotlin and Swift are excluded from ktfmt, `swift format`, detekt, and SwiftLint. The compilers still check them. [§4.2](#42-kotlin-compiler) and [§5.2](#52-swift-compiler) state the compiler exceptions.
 5. **Tools are pinned.** Each tool has an exact version. A Cargo tool is installed with `cargo install --locked --version`. A Gradle plugin is in the version catalog. A Swift package plugin has an `exact:` requirement. A GitHub Action is pinned by its full commit SHA, with the version in a comment.
 6. **Stable releases only.** The rule of [PLATFORM-STACK.md §1](PLATFORM-STACK.md#1-rules-for-dependencies), rule 1, applies to each tool that builds or checks the release artifact. Two tools are pre-release versions. They never build a release artifact and are not on its build classpath:
@@ -117,9 +117,9 @@ The tools are the Kotlin compiler, Android Lint, the Compose lint checks (Slack)
 
 ### 4.2. Kotlin compiler
 
-A convention plugin in `build-logic` sets the compiler options for each module: warnings are errors, the extra warnings are on, and the `:core:*` modules use the explicit API mode. Each declaration of a `:core` module states its visibility, so a module exposes only what a feature module needs.
+A convention plugin in `build-logic` sets the compiler options for each module: warnings are errors, the extra warnings are on, and the `:core:*` modules use the explicit API mode. The only exception is `:core:ffi:bindings`, which has warnings as errors only (see "The generated bindings" below). Each declaration of a `:core` module states its visibility, so a module exposes only what a feature module needs.
 
-- **The generated bindings.** The UniFFI Kotlin file does not state the visibility and the return type of each declaration. It also has redundant `Unit` return types and a `var` that can be a `val`, which the extra warnings report. The explicit API mode applies to a whole module, so `:core:ffi` uses the warning level, and warnings as errors makes each of these warnings an error in the hand-written sources. `tools/packaging/generate-bindings.sh` adds the matching diagnostics to the `@file:Suppress` line of the generated file only. The `--check` mode of the script includes this line.
+- **The generated bindings.** The UniFFI Kotlin file does not state the visibility and the return type of each declaration. It also has redundant `Unit` return types and a `var` that can be a `val`, which the extra warnings report. The explicit API mode and the extra warnings apply to a whole module, so the generated file is alone in the module `:core:ffi:bindings`. That module has warnings as errors, but neither the extra warnings nor the explicit API mode. The hand-written sources of `:core:ffi` use the explicit API mode as each other `:core` module does. The generated file keeps the `@file:Suppress` line of UniFFI without change.
 - The unused return value checker (`-Xreturn-value-checker`) is experimental in Kotlin 2.4. Pact does not use it ([§10](#10-open-items)).
 - Gradle runs with `--warning-mode=fail` in CI (`.github/workflows/android.yml`), so a deprecated Gradle API fails the build.
 
@@ -137,7 +137,7 @@ The convention plugin in `build-logic` sets the Lint options: warnings are error
 - The ktfmt Gradle plugin applies the Kotlin language style to each module, to the Gradle scripts, and to `build-logic/convention`.
 - **The plugin is applied only on request.** The plugin calls `Configuration.setVisible`, which Gradle deprecates, so a build that applies it fails with `--warning-mode=fail` ([§4.2](#42-kotlin-compiler)). The convention plugin applies it only when the Gradle property `pact.ktfmt=true` is set, as for detekt ([§4.5](#45-detekt-advisory)). The user selected this solution.
 - CI runs the check as a separate step, without `--warning-mode=fail` (`.github/workflows/android.yml`). A contributor runs the format task or the lefthook hook ([§7.1](#71-local-hooks)). `python3 tools/check.py --area android --list` prints the commands.
-- The generated UniFFI Kotlin file in `:core:ffi` is excluded.
+- The generated UniFFI Kotlin file in `:core:ffi:bindings` is excluded.
 
 ### 4.5. detekt (advisory)
 
@@ -152,7 +152,7 @@ The user approved detekt 2.0 in an alpha release as an advisory check. detekt 1.
 
 ### 4.6. Module rules
 
-A task in `build-logic` checks the module graph of [PLATFORM-STACK.md §3.7](PLATFORM-STACK.md#37-module-structure): a `:feature:*` module depends only on `:core:*` modules, and only `:core:ffi` contains the `.so` files and the UniFFI bindings. The task fails the build on a violation. No library is necessary for this check.
+A task in `build-logic` checks the module graph of [PLATFORM-STACK.md §3.7](PLATFORM-STACK.md#37-module-structure): a `:feature:*` module depends only on `:core:*` modules, only `:core:ffi:bindings` contains the `.so` files and the UniFFI bindings, and only `:core:ffi` depends on `:core:ffi:bindings`. The task checks the direct dependencies only. `:core:ffi` uses `implementation` for `:core:ffi:bindings`, so the generated types do not reach the modules that depend on `:core:ffi`. The task fails the build on a violation. No library is necessary for this check.
 
 ### 4.7. MTE mode and exported activities
 

@@ -210,7 +210,7 @@ class SelectTest(unittest.TestCase):
     def test_uniffi_bindings_are_excluded(self) -> None:
         self.assertTrue(
             cs.is_excluded(
-                "apps/android/core/ffi/src/main/kotlin/dev/po4yka/pact/core/ffi/"
+                "apps/android/core/ffi/bindings/src/main/kotlin/dev/po4yka/pact/core/ffi/"
                 "generated/pact_ffi.kt"
             )
         )
