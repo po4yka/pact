@@ -31,7 +31,7 @@ func newPeer(t *testing.T, id byte) peer {
 	}
 	s := newSigner(t, id)
 	p := pin{id: id, generation: 1, management: s.bundle(t), verification: policy(t, s), encryption: key.PublicKey()}
-	p.bundle = sha512.Sum512(join([]byte{0x84, id, p.generation}, bstr(p.management[:]), bstr(p.encryption.Bytes())))
+	p.bundle = sha512.Sum512(join([]byte{0x84}, cborUint(uint64(id)), cborUint(uint64(p.generation)), bstr(p.management[:]), bstr(p.encryption.Bytes())))
 	return peer{p, s, key}
 }
 
@@ -44,7 +44,7 @@ func fresh() []byte {
 func (p pin) seal(t *testing.T, route, content []byte) []byte {
 	t.Helper()
 	aad := capsuleHeader(fresh(), route)
-	info := sha512.Sum512(capsuleInfoInput(p.bundle[:], p.generation))
+	info := sha512.Sum512(capsuleInfoInput(2, p.bundle[:], uint64(p.generation)))
 	enc, sender, err := hpke.NewSender(p.encryption, hpke.HKDFSHA256(), hpke.AES256GCM(), info[:])
 	if err != nil {
 		t.Fatal(err)
@@ -77,7 +77,7 @@ func (p peer) open(route, capsule []byte) []byte {
 	if !ok || len(ct) < 16 || len(c) != 0 {
 		return nil
 	}
-	info := sha512.Sum512(capsuleInfoInput(p.bundle[:], p.generation))
+	info := sha512.Sum512(capsuleInfoInput(2, p.bundle[:], uint64(p.generation)))
 	r, err := hpke.NewRecipient(enc, p.key, hpke.HKDFSHA256(), hpke.AES256GCM(), info[:])
 	if err != nil {
 		return nil
@@ -90,8 +90,12 @@ func (p peer) open(route, capsule []byte) []byte {
 }
 
 func (p peer) message(t *testing.T, to pin, kind byte, context, data []byte) []byte {
-	body := join([]byte{0x83, 0, 0x84, kind, to.id}, bstr(context), bstr(data), []byte{0xf6})
+	body := join(messagePrefix(to, kind), bstr(context), bstr(data), []byte{0xf6})
 	return join([]byte{0x82, 0}, p.signing.sign(t, body))
+}
+
+func messagePrefix(to pin, kind byte) []byte {
+	return join([]byte{0x83, 0, 0x84}, cborUint(uint64(kind)), cborUint(uint64(to.id)))
 }
 
 func (from pin) read(to pin, kind byte, context, content []byte) []byte {
@@ -108,7 +112,7 @@ func (from pin) read(to pin, kind byte, context, content []byte) []byte {
 		return nil
 	}
 	c = payload
-	if !c.prefix(0x83, 0, 0x84, kind, to.id) || !c.prefix(bstr(context)...) {
+	if !c.prefix(messagePrefix(to, kind)...) || !c.prefix(bstr(context)...) {
 		return nil
 	}
 	data, ok := c.bstr()
@@ -156,7 +160,7 @@ func linkContext(relationship []byte, admission [64]byte, broker, added, contact
 
 func fields(raw []byte, count byte) [][]byte {
 	c := cursor(raw)
-	if !c.prefix(0x80 + count) {
+	if n, ok := c.arrayLen(); !ok || n != uint64(count) {
 		return nil
 	}
 	var values [][]byte

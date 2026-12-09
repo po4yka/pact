@@ -84,7 +84,7 @@ func eventBody(core, evidence []byte) []byte {
 
 func eventHash(body []byte) [64]byte {
 	const label = "Pact/TrustEvent/1"
-	return sha512.Sum512(join([]byte{0x82, 0x60 + byte(len(label))}, []byte(label), body))
+	return sha512.Sum512(join([]byte{0x82}, tstr(label), body))
 }
 
 func endorsementPayload(body []byte) []byte {
@@ -99,8 +99,7 @@ func ordinaryPayload(evidence []byte) []byte {
 const fixtureDomain = "Pact/SealFixture/2"
 
 func signingPrefix(device byte, hash [64]byte) []byte {
-	return join([]byte{0x84, 0x60 + byte(len(fixtureDomain))}, []byte(fixtureDomain),
-		[]byte{device}, bstr(hash[:]))
+	return join([]byte{0x84}, tstr(fixtureDomain), cborUint(uint64(device)), bstr(hash[:]))
 }
 
 func (s signer) sign(t *testing.T, payload []byte) []byte {
@@ -128,70 +127,12 @@ func attach(fields []byte, key byte, evidence []byte) []byte {
 		return fields
 	}
 	fields[0]++
-	return join(fields, []byte{key}, bstr(evidence))
+	return join(fields, cborUint(uint64(key)), bstr(evidence))
 }
 
 func envelope(body, evidence []byte, votes ...[]byte) []byte {
-	n := len(votes)
-	header := []byte{0x80 + byte(n)}
-	if n >= 24 {
-		header = []byte{0x98, byte(n)}
-	}
+	header := head(majorArray, uint64(len(votes)))
 	return attach(join([]byte{0xa2, 0}, bstr(body), []byte{1}, header, bytes.Join(votes, nil)), 2, evidence)
-}
-
-type cursor []byte
-
-func (c *cursor) take(n int) ([]byte, bool) {
-	if n > len(*c) {
-		return nil, false
-	}
-	b := (*c)[:n]
-	*c = (*c)[n:]
-	return b, true
-}
-func (c *cursor) prefix(expected ...byte) bool {
-	b, ok := c.take(len(expected))
-	return ok && bytes.Equal(b, expected)
-}
-func (c *cursor) voteCount() (int, bool) {
-	h, ok := c.take(1)
-	if !ok {
-		return 0, false
-	}
-	if h[0] == 0x98 {
-		n, ok := c.take(1)
-		if ok && n[0] >= 24 && n[0] <= 55 {
-			return int(n[0]), true
-		}
-	} else if h[0] >= 0x81 && h[0] <= 0x97 {
-		return int(h[0] - 0x80), true
-	}
-	return 0, false
-}
-
-func (c *cursor) bstr() ([]byte, bool) {
-	h, ok := c.take(1)
-	if !ok {
-		return nil, false
-	}
-	switch {
-	case h[0] >= 0x40 && h[0] < 0x58:
-		return c.take(int(h[0] - 0x40))
-	case h[0] == 0x58:
-		n, ok := c.take(1)
-		if !ok || n[0] < 24 {
-			return nil, false
-		}
-		return c.take(int(n[0]))
-	case h[0] == 0x59:
-		n, ok := c.take(2)
-		if !ok || n[0] == 0 {
-			return nil, false
-		}
-		return c.take(int(n[0])<<8 | int(n[1]))
-	}
-	return nil, false
 }
 
 type proof struct{ object, classic, pq []byte }
@@ -215,10 +156,10 @@ func readProofFields(c *cursor) (proof, bool) {
 
 func (p proof) verify(policy priorPolicy, payload []byte) (byte, bool) {
 	o := cursor(p.object)
-	if !o.prefix(0x84, 0x60+byte(len(fixtureDomain))) || !o.prefix([]byte(fixtureDomain)...) {
+	if !o.prefix(0x84) || !o.prefix(tstr(fixtureDomain)...) {
 		return 0, false
 	}
-	device, ok := o.take(1)
+	device, ok := o.uint()
 	if !ok {
 		return 0, false
 	}
@@ -227,7 +168,7 @@ func (p proof) verify(policy priorPolicy, payload []byte) (byte, bool) {
 		return 0, false
 	}
 	key, ok := policy.keys[[64]byte(hash)]
-	if !ok || key.device != device[0] {
+	if !ok || uint64(key.device) != device {
 		return 0, false
 	}
 	digest := sha256.Sum256(p.object)
@@ -243,11 +184,11 @@ func readEvidence(c *cursor, present bool, key byte) ([]byte, bool) {
 	if !present {
 		return nil, len(*c) == 0
 	}
-	if !c.prefix(key) {
+	if !c.prefix(cborUint(uint64(key))...) {
 		return nil, false
 	}
 	b, ok := c.bstr()
-	return b, ok && len(*c) == 0 && len(b) == 1 && b[0] < 24
+	return b, ok && len(*c) == 0 && canonicalItem(b)
 }
 
 func (policy priorPolicy) accept(content []byte) bool {
@@ -258,11 +199,11 @@ func (policy priorPolicy) accept(content []byte) bool {
 	if !c.prefix(0x82) {
 		return false
 	}
-	tag, ok := c.take(1)
+	tag, ok := c.uint()
 	if !ok {
 		return false
 	}
-	switch tag[0] {
+	switch tag {
 	case 0:
 		m, ok := c.take(1)
 		if !ok {
@@ -448,6 +389,44 @@ func TestContent(t *testing.T) {
 		stricter.threshold = 3
 		if stricter.accept(valid) {
 			t.Fatal("accepted fewer votes than the preceding threshold")
+		}
+	}
+}
+
+func TestValuesOf24AndMore(t *testing.T) {
+	carol, dave := newSigner(t, 24), newSigner(t, 200)
+	p := policy(t, carol, dave)
+	evidence := join([]byte{0xa2}, cborUint(1), bstr(bytes.Repeat([]byte{0x5a}, 300)), cborUint(24), tstr("evidence"))
+	if len(evidence) < 256 || !canonicalItem(evidence) {
+		t.Fatalf("invalid reference evidence: %d bytes", len(evidence))
+	}
+	body := eventBody(p.core, evidence)
+	payload := endorsementPayload(body)
+	c, d := carol.sign(t, payload), dave.sign(t, payload)
+	domain := join([]byte{0x84}, tstr(fixtureDomain))
+	if !bytes.HasPrefix(signingPrefix(24, carol.bundle(t)), join(domain, []byte{0x18, 0x18})) ||
+		!bytes.HasPrefix(signingPrefix(200, dave.bundle(t)), join(domain, []byte{0x18, 0xc8})) {
+		t.Fatal("device IDs of 24 and more are not encoded as two-byte integers")
+	}
+	event := join([]byte{0x82, 1}, envelope(body, evidence, c, d))
+	single := join([]byte{0x82, 0}, attach(dave.sign(t, ordinaryPayload(evidence)), 3, evidence))
+	if !p.accept(event) || !p.accept(single) {
+		t.Fatal("rejected content with device IDs and evidence of 24 and more")
+	}
+	for name, ev := range map[string][]byte{
+		"nonminimal evidence": {0x18, 0x01},
+		"two evidence items":  {0x01, 0x02},
+		"float evidence":      {0xf9, 0x3c, 0x00},
+		"tagged evidence":     {0xc0, 0x00},
+		"unsorted evidence":   {0xa2, 0x02, 0x00, 0x01, 0x00},
+	} {
+		evBody := eventBody(p.core, ev)
+		evPayload := endorsementPayload(evBody)
+		if p.accept(join([]byte{0x82, 1}, envelope(evBody, ev, carol.sign(t, evPayload), dave.sign(t, evPayload)))) {
+			t.Errorf("accepted an event with %s", name)
+		}
+		if p.accept(join([]byte{0x82, 0}, attach(dave.sign(t, ordinaryPayload(ev)), 3, ev))) {
+			t.Errorf("accepted a message with %s", name)
 		}
 	}
 }

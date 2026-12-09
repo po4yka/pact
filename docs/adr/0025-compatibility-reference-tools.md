@@ -30,6 +30,7 @@ A reference program MUST NOT take a product key, registry, or policy as input. A
 
 - `tools/compatibility/capsule_test.go`
 - `tools/compatibility/capsule-apple.swift`
+- `tools/compatibility/cbor_test.go`: the deterministic CBOR encoder and decoder of the Go references
 - `tools/compatibility/introduction_test.go`: the role order and the route knowledge
 - `tools/compatibility/quorum_test.go`
 - `tools/compatibility/storage_probe.py`: the probe-only type
