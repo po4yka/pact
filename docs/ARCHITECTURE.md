@@ -1316,7 +1316,7 @@ The approval key uses suitable restrictions:
 - `BiometricPrompt.CryptoObject` with the specific permitted operation;
 - `setUnlockedDeviceRequired(true)` as an additional condition;
 - an explicitly selected behavior on lock removal;
-- `setInvalidatedByBiometricEnrollment(false)`, so that a biometric change does not destroy the keys. The instrumented test `WrappingKeyInfoDeviceTest` creates a vault wrapping key with the production key spec and reads its `KeyInfo`. It confirms that this flag is false, that each use needs authentication with a strong biometric or the device credential, and that the key needs an unlocked device. When the key is in the TEE or StrongBox, the test also confirms that the secure hardware enforces the authentication. An emulator has no secure hardware, so it skips that part. The test does not enroll a biometric. The behavior after a real enrollment is a device test of [§17.4](#174-device-tests) that is not done yet.
+- `setInvalidatedByBiometricEnrollment(false)`, so that a biometric change does not destroy the keys. The instrumented test `WrappingKeyInfoDeviceTest` creates a vault wrapping key with the production key spec and reads its `KeyInfo`. It confirms that this flag is false, that each use needs authentication with a strong biometric or the device credential, and that the key needs an unlocked device. When the key is in the TEE or StrongBox, the test also confirms that the secure hardware enforces the authentication. An emulator has no secure hardware, so it skips that part. The test does not enroll a biometric. The manual device test of [§17.4.1](#1741-android-biometric-enrollment-and-the-vault-wrapping-key) checks the behavior after a real enrollment.
 
 The approval keys and the management keys both use these restrictions. Each use needs the presence of the user. The AES-256-GCM key that wraps the vault DEK uses them too, in StrongBox when the device has it, otherwise in the TEE. The wrapped DEK is a file in `noBackupFilesDir` ([§14.8](#148-backup-and-transfer-to-ios), [§15.2](#152-native-interfaces)). The file format and its AEAD associated data, which binds the item and the policy, are local to the adapter: no other device reads them, so they are not a protocol format.
 
@@ -1800,6 +1800,35 @@ Criterion: no ambiguous situation creates a new valid authorization, and a succe
 | Import of a capsule from a file, a QR image, and text | Import of a capsule from a file, a QR image, and text |
 
 A simulator is useful for UI logic, but it does not confirm hardware guarantees.
+
+#### 17.4.1. Android: biometric enrollment and the vault wrapping key
+
+An emulator has only a software KeyMint, and an enrollment needs a person. Thus CI cannot show that a new biometric enrollment keeps the vault wrapping key. Do this test by hand on a physical device before each release, and also after each change of the key spec of `KeystoreSecureStorage`.
+
+Preconditions:
+
+- A physical Android device with a secure lock screen and at least one enrolled strong biometric.
+- The key is in the TEE or StrongBox. To check this, run `WrappingKeyInfoDeviceTest` in `apps/android`. The test `secureHardwareEnforcesTheAuthentication` must pass. If the test runner reports it as skipped, the device is not applicable.
+
+  ```bash
+  ./gradlew :core:platform:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=dev.po4yka.pact.core.platform.WrappingKeyInfoDeviceTest
+  ```
+
+Procedure, with the debug build of the release commit:
+
+1. Open Pact. Select **Create vault** and authorize with the enrolled biometric. Save a vault name, then select **Lock vault**.
+2. Select **Unlock vault** and authorize with the same biometric. The vault opens and shows the saved name.
+3. Lock the vault. In the system settings, enroll one more biometric, for example a second fingerprint.
+4. Select **Unlock vault** and authorize with the new biometric. Then lock the vault and unlock it with the device credential.
+5. Remove the biometric that you added in step 3, and unlock the vault one more time.
+
+Expected result: each unlock in steps 4 and 5 opens the vault and shows the saved name. The test fails if Pact shows "Pact could not open or update the vault." (an invalidated key maps to a storage failure) or if Pact asks to create a new vault.
+
+Record each run in this table, in the same change as the release.
+
+| Date | Pact commit | Device and Android version | Security level | Result |
+| --- | --- | --- | --- | --- |
+| No run is recorded yet | | | | |
 
 ### 17.5. Fuzzing and negative tests
 
