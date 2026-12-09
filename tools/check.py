@@ -60,6 +60,7 @@ class Check:
     cwd: str = "."
     slow: bool = False
     ci: tuple[str, ...] = field(default_factory=tuple)
+    fallback: str = ""
 
 
 def _same(command: str) -> tuple[str, ...]:
@@ -167,7 +168,8 @@ CHECKS: tuple[Check, ...] = (
           ci=_same("apps/ios/sanitize.sh address")),
     Check("ios", "Thread Sanitizer", "apps/ios/sanitize.sh thread", slow=True,
           ci=_same("apps/ios/sanitize.sh thread")),
-    Check("repo", "licenses", "reuse lint"),
+    Check("repo", "licenses", "reuse lint",
+          fallback="uvx --from 'reuse[charset-normalizer]==6.3.0' reuse lint"),
     Check("repo", "spelling", "typos", ci=_same("typos")),
     Check("repo", "links and anchors",
           "git ls-files -z -- '*.md' | xargs -0 lychee --offline --include-fragments --no-progress --",
@@ -319,17 +321,27 @@ def missing_tool(check: Check) -> str | None:
     return None
 
 
+def runnable(check: Check) -> tuple[str, str | None]:
+    """Returns the command to run and the missing tool, if neither the command nor its fallback can run."""
+    tool = missing_tool(check)
+    if tool and check.fallback and not missing_tool(Check(check.area, check.name, check.fallback)):
+        return check.fallback, None
+    return check.command, tool
+
+
 def run(checks: Sequence[Check]) -> int:
     failed: list[str] = []
     for check in checks:
         print(f"== {check.area}: {check.name}: {check.command}", flush=True)
-        tool = missing_tool(check)
+        command, tool = runnable(check)
+        if command != check.command:
+            print(f"== `{programs(check.command)[0]}` is not installed; the fallback runs: {command}", flush=True)
         if tool:
             print(f"== `{tool}` is not installed: tools/README.md, section \"Toolchain\", gives the setup", flush=True)
             failed.append(f"{check.area}: {check.name} (`{tool}` is not installed)")
             continue
         code = subprocess.run(
-            check.command, shell=True, cwd=ROOT / check.cwd, env=os.environ, check=False
+            command, shell=True, cwd=ROOT / check.cwd, env=os.environ, check=False
         ).returncode
         print(f"== exit {code}", flush=True)
         if code != 0:
