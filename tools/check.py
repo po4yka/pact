@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parent.parent
 NIGHTLY = "nightly-2026-11-28"
 IOS_DESTINATION = '"${PACT_IOS_DESTINATION:-platform=iOS Simulator,name=iPhone 18 Pro Max}"'
 EXCHANGE_GRADLE: tuple[str, ...] = (
-    "./gradlew -Ppact.ktfmt=true -Ppact.exchange=true :exchange:ktfmtCheck",
+    "./gradlew -Ppact.ktfmt=true -Ppact.exchange=true :exchange:ktfmtCheck :exchange:bindings:ktfmtCheck",
     "./gradlew --warning-mode=fail -Ppact.exchange=true :exchange:assembleDebug "
     ":exchange:assembleDebugAndroidTest :exchange:testDebugUnitTest :exchange:lintDebug",
 )

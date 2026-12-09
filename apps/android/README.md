@@ -45,7 +45,7 @@ A feature module depends on `:core:*` modules only.
 
 ## Stage B test exchange
 
-The opt-in `:exchange` module builds a separate debug app. Choose one in-person contact check or one four-device quorum test. It uses the candidate protocol in `tools/compatibility/approval-exchange`. Use only test devices and a trusted USB host. A debug host has access to the app sandbox. The test vault uses device-bound Keystore slots and a separate no-backup directory. A new session replaces the old test key and routes. The app needs ARM64, Android 17, a secure screen lock and hardware ML-DSA-87 and P-256 keys with authentication for each use.
+The opt-in `:exchange` module builds a separate debug app. Its module `:exchange:bindings` builds `libapproval_exchange.so` and generates the UniFFI bindings. Choose one in-person contact check or one four-device quorum test. It uses the candidate protocol in `tools/compatibility/approval-exchange`. Use only test devices and a trusted USB host. A debug host has access to the app sandbox. The test vault uses device-bound Keystore slots and a separate no-backup directory. A new session replaces the old test key and routes. The app needs ARM64, Android 17, a secure screen lock and hardware ML-DSA-87 and P-256 keys with authentication for each use.
 
 Run these commands in `apps/android` with the toolchain of section "Build and check notes".
 
