@@ -11,12 +11,23 @@ val projectDependencies: Provider<List<String>> = provider {
         .sorted()
 }
 
+val exportedProjectDependencies: Provider<List<String>> = provider {
+    configurations
+        .filter { it.name == "api" || it.name.endsWith("Api") }
+        .flatMap { configuration ->
+            configuration.dependencies.withType<ProjectDependency>().map { it.path }
+        }
+        .distinct()
+        .sorted()
+}
+
 val checkModuleRules =
     tasks.register<CheckModuleRulesTask>("checkModuleRules") {
         group = "verification"
         description = "Checks the module rules of docs/PLATFORM-STACK.md §3.7."
         modulePath.set(modulePathOfProject)
         dependencyPaths.set(projectDependencies)
+        exportedDependencyPaths.set(exportedProjectDependencies)
         sources.from(
             fileTree("src") {
                 include("**/*.so", "**/*.kt")

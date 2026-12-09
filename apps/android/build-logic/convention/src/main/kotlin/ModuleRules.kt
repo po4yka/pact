@@ -11,11 +11,15 @@ object ModuleRules {
     /** Returns whether [line] is the first comment of a file that UniFFI generates. */
     fun isUniffiHeader(line: String): Boolean = line.contains(UNIFFI_HEADER)
 
-    /** Returns the violations of the module [modulePath], or an empty list. */
+    /**
+     * Returns the violations of the module [modulePath], or an empty list. [exportedPaths] are the
+     * project dependencies in an `api` configuration.
+     */
     fun violations(
         modulePath: String,
         dependencyPaths: List<String>,
         files: List<ModuleFile>,
+        exportedPaths: List<String> = emptyList(),
     ): List<String> {
         val violations = mutableListOf<String>()
         val dependencies = dependencyPaths.filter { it != modulePath }
@@ -30,6 +34,10 @@ object ModuleRules {
         if (modulePath != FFI_MODULE && UNIFFI_BINDINGS_MODULE in dependencies) {
             violations +=
                 "$modulePath depends on $UNIFFI_BINDINGS_MODULE; only $FFI_MODULE uses the generated bindings"
+        }
+        if (UNIFFI_BINDINGS_MODULE in exportedPaths) {
+            violations +=
+                "$modulePath exposes $UNIFFI_BINDINGS_MODULE through an api configuration; use implementation"
         }
         if (modulePath != UNIFFI_BINDINGS_MODULE) {
             for (file in files) {
