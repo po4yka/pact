@@ -21,6 +21,9 @@ abstract class CheckModuleRulesTask : DefaultTask() {
 
     @get:Input abstract val dependencyPaths: ListProperty<String>
 
+    /** The project dependencies in an `api` configuration, which a consumer also sees. */
+    @get:Input abstract val exportedDependencyPaths: ListProperty<String>
+
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val sources: ConfigurableFileCollection
@@ -40,7 +43,13 @@ abstract class CheckModuleRulesTask : DefaultTask() {
                             },
                 )
             }
-        val violations = ModuleRules.violations(modulePath.get(), dependencyPaths.get(), files)
+        val violations =
+            ModuleRules.violations(
+                modulePath.get(),
+                dependencyPaths.get(),
+                files,
+                exportedDependencyPaths.get(),
+            )
         report
             .get()
             .asFile

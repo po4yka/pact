@@ -152,7 +152,7 @@ The user approved detekt 2.0 in an alpha release as an advisory check. detekt 1.
 
 ### 4.6. Module rules
 
-A task in `build-logic` checks the module graph of [PLATFORM-STACK.md §3.7](PLATFORM-STACK.md#37-module-structure): a `:feature:*` module depends only on `:core:*` modules, only `:core:ffi:bindings` contains the `.so` files and the UniFFI bindings, and only `:core:ffi` depends on `:core:ffi:bindings`. The task checks the files in `src`; the opt-in `:exchange:bindings` makes its `.so` file and UniFFI files in `build`. The task checks the direct dependencies only. `:core:ffi` uses `implementation` for `:core:ffi:bindings`, so the generated types do not reach the modules that depend on `:core:ffi`. The task fails the build on a violation. No library is necessary for this check.
+A task in `build-logic` checks the module graph of [PLATFORM-STACK.md §3.7](PLATFORM-STACK.md#37-module-structure): a `:feature:*` module depends only on `:core:*` modules, only `:core:ffi:bindings` contains the `.so` files and the UniFFI bindings, and only `:core:ffi` depends on `:core:ffi:bindings`. The task checks the files in `src`; the opt-in `:exchange:bindings` makes its `.so` file and UniFFI files in `build`. The task checks the direct dependencies. It also rejects `:core:ffi:bindings` in an `api` configuration, so the generated types do not reach the modules that depend on `:core:ffi`. The task fails the build on a violation. No library is necessary for this check.
 
 ### 4.7. MTE mode and exported activities
 

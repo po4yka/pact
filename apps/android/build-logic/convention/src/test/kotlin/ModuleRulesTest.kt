@@ -99,6 +99,21 @@ class ModuleRulesTest {
     }
 
     @Test
+    fun theFfiModuleDoesNotExposeTheBindingsModule() {
+        val dependencies = listOf(":core:ffi:bindings")
+
+        assertEquals(
+            emptyList<String>(),
+            ModuleRules.violations(":core:ffi", dependencies, emptyList(), emptyList()),
+        )
+        val violations =
+            ModuleRules.violations(":core:ffi", dependencies, emptyList(), dependencies)
+
+        assertEquals(1, violations.size)
+        assertTrue(violations.single().contains("api"))
+    }
+
+    @Test
     fun theHeaderOfAGeneratedFileIsRecognized() {
         assertTrue(
             ModuleRules.isUniffiHeader(
