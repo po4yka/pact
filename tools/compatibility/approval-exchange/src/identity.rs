@@ -43,6 +43,21 @@ impl Card {
         )
     }
 
+    pub(crate) fn matches_keys(&self, keys: &PublicKeys, management: &PublicKeys) -> bool {
+        self.keys.classic == keys.classic
+            && self.keys.quantum == keys.quantum
+            && self.management.classic == management.classic
+            && self.management.quantum == management.quantum
+    }
+
+    pub(crate) fn approval_verifier(&self) -> &CompositeVerifyingKey {
+        &self.signing
+    }
+
+    pub(crate) fn approval_bundle_hash(&self) -> Result<KeyBundleHash> {
+        signing_hash(&self.keys, self.bundle(None)?.0, 2)
+    }
+
     pub fn shares_signing_key(&self, peer: &Self) -> bool {
         [&self.keys, &self.management].iter().any(|a| {
             [&peer.keys, &peer.management]

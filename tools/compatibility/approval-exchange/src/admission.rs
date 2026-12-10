@@ -1,0 +1,252 @@
+// SPDX-License-Identifier: MPL-2.0
+
+use crate::{
+    api::{
+        Exchange,
+        ExchangeError::{Rejected, Stale},
+        Result, guard,
+    },
+    capsule,
+    identity::Card,
+};
+use hpke::{Deserializable, Serializable};
+use pact_codec::{Reader, Writer};
+use pact_crypto::vault::{SystemEntropy, digest};
+use pact_types::ErrorCategory;
+use std::sync::atomic::Ordering;
+use zeroize::Zeroizing;
+
+mod admission_event;
+mod broker;
+mod direct;
+mod setup;
+mod state;
+mod wire;
+pub use state::{AdmissionAction, AdmissionRole, AdmissionView};
+use state::{AdmissionAction as Action, AdmissionRole as Role, Delivery, State, Step};
+use wire::Pin;
+const MAX: usize = 70_000;
+fn fresh() -> Result<[u8; 32]> {
+    Ok(SystemEntropy::public_bytes()?)
+}
+
+struct Flight<'a>(&'a Exchange);
+
+impl Drop for Flight<'_> {
+    fn drop(&mut self) {
+        if let Ok(mut flight) = self.0.admission_flight.lock() {
+            *flight = None;
+        }
+    }
+}
+
+impl Exchange {
+    fn begin_admission_flight(&self, expected: [u8; 64]) -> Result<Flight<'_>> {
+        let mut flight = self.admission_flight.lock().map_err(|_| Rejected)?;
+        if flight.is_some() {
+            return Err(Stale);
+        }
+        *flight = Some((expected, self.admission_serial.load(Ordering::Acquire)));
+        Ok(Flight(self))
+    }
+
+    pub(crate) fn check_admission_flight(&self) -> Result<()> {
+        let flight = *self.admission_flight.lock().map_err(|_| Rejected)?;
+        if let Some((expected, serial)) = flight {
+            if serial != self.admission_serial.load(Ordering::Acquire) {
+                return Err(Stale);
+            }
+            let (_, state) = self.vault.read_admission()?;
+            if digest(&state) != expected || serial != self.admission_serial.load(Ordering::Acquire)
+            {
+                return Err(Stale);
+            }
+        }
+        Ok(())
+    }
+    fn admission_state(&self) -> Result<(State, [u8; 64])> {
+        self.check()?;
+        let (_, bytes) = self.vault.read_admission()?;
+        Ok((State::read(&bytes)?, digest(&bytes)))
+    }
+    fn authorized_admission(&self) -> Result<(State, [u8; 64])> {
+        let (state, hash) = self.admission_state()?;
+        let card = digest(&state.cards[state.role as usize]);
+        if *self.admission_card.lock().map_err(|_| Rejected)? != Some(card) {
+            return Err(Stale);
+        }
+        Ok((state, hash))
+    }
+    fn store_admission(
+        &self,
+        state: &State,
+        previous: Option<[u8; 64]>,
+        pins: &[Pin],
+    ) -> Result<AdmissionView> {
+        let entries: Vec<_> = pins
+            .iter()
+            .map(|p| (p.route, p.side, p.key.as_slice()))
+            .collect();
+        self.check()?;
+        self.vault.commit_admission(
+            state.generation,
+            digest(&state.cards[state.role as usize]),
+            previous,
+            &state.encode()?,
+            &entries,
+        )?;
+        self.admission_state()?.0.view()
+    }
+}
+
+#[uniffi::export]
+impl Exchange {
+    pub fn admission_start(&self, role: AdmissionRole) -> Result<AdmissionView> {
+        guard(|| {
+            self.check()?;
+            let (generation, public) = self.vault.start_trial()?;
+            let card = Card::make(
+                &self.callback(|n| n.keys())?,
+                &self.callback(|n| n.management_keys())?,
+                &capsule::Public::from_bytes(&public).map_err(|_| Rejected)?,
+            )?;
+            let mut state = State::new(role, generation, card);
+            state.output = state.card_file()?;
+            let view = self.store_admission(&state, None, &[])?;
+            *self.admission_card.lock().map_err(|_| Rejected)? =
+                Some(digest(&state.cards[state.role as usize]));
+            Ok(view)
+        })
+    }
+    pub fn admission_resume(&self) -> Result<AdmissionView> {
+        guard(|| {
+            *self.admission_card.lock().map_err(|_| Rejected)? = None;
+            self.check()?;
+            self.vault.open_admission_vault(false)?;
+            let (s, _) = self.admission_state()?;
+            let local = s.local()?;
+            if !local.matches_keys(
+                &self.callback(|n| n.keys())?,
+                &self.callback(|n| n.management_keys())?,
+            ) {
+                return Err(Stale);
+            }
+            let (generation, key) = self.vault.recipient_public()?;
+            if generation != s.generation || local.encryption.to_bytes().as_slice() != key {
+                return Err(Stale);
+            }
+            let (state, _) = self.admission_state()?;
+            if state.cards[state.role as usize] != s.cards[s.role as usize] {
+                return Err(Stale);
+            }
+            let view = state.view()?;
+            *self.admission_card.lock().map_err(|_| Rejected)? = Some(local.hash);
+            Ok(view)
+        })
+    }
+    pub fn admission_submit(
+        &self,
+        action: AdmissionAction,
+        input: Vec<u8>,
+    ) -> Result<AdmissionView> {
+        guard(|| {
+            if input.len() > MAX
+                || (matches!(
+                    action,
+                    Action::ReadCard | Action::ReadSetup | Action::Receive | Action::Retry
+                ) == input.is_empty())
+            {
+                return Err(Rejected);
+            }
+            let (mut s, old) = self.authorized_admission()?;
+            let _flight = self.begin_admission_flight(old)?;
+            let hash = digest(&input);
+            if !input.is_empty()
+                && let Some(prior) = s.history.iter().find(|d| {
+                    (d.action == action as u64 || (action == Action::Retry && !d.packet.is_empty()))
+                        && d.input == hash
+                })
+            {
+                s.output = prior.packet.clone();
+                return self.store_admission(&s, Some(old), &[]);
+            }
+            if !s.actions().contains(&action) {
+                return Err(Stale);
+            }
+            let preceding = s.step;
+            s.output.clear();
+            let pins = match action {
+                Action::ReadCard
+                | Action::ConfirmPeer
+                | Action::ReadSetup
+                | Action::ConfirmLink => s.setup(self, action, &input)?,
+                _ if matches!(
+                    s.step,
+                    Step::Direct | Step::Active | Step::Waiting | Step::Review
+                ) =>
+                {
+                    s.direct(self, action, &input)?
+                }
+                _ => s.broker(self, action, &input)?,
+            };
+            if input.is_empty()
+                && !s.output.is_empty()
+                && matches!(
+                    (preceding, action),
+                    (Step::First, Action::ConfirmPeer)
+                        | (Step::Second, Action::ConfirmLink)
+                        | (Step::AskConsent, Action::Consent)
+                        | (Step::Admission, Action::Admit)
+                        | (Step::Review, Action::Verify)
+                )
+                && let Some(prior) = s.history.last_mut()
+            {
+                prior.packet.clone_from(&s.output);
+            }
+            if !input.is_empty() {
+                if s.history.len() >= 24 {
+                    return Err(Stale);
+                }
+                s.history.push(Delivery {
+                    input: hash,
+                    action: action as u64,
+                    packet: s.output.clone(),
+                });
+            }
+            self.check_admission_flight()?;
+            self.store_admission(&s, Some(old), &pins)
+        })
+    }
+    pub fn admission_packet(&self) -> Result<Vec<u8>> {
+        guard(|| {
+            let (s, _) = self.authorized_admission()?;
+            if s.output.is_empty() {
+                return Err(Stale);
+            }
+            Ok(s.output)
+        })
+    }
+    pub fn admission_handoff(&self, packet: Vec<u8>) -> Result<()> {
+        guard(|| {
+            if packet.is_empty() || packet.len() > MAX || packet != self.admission_packet()? {
+                return Err(Stale);
+            }
+            self.check()
+        })
+    }
+    pub fn admission_cancel(&self) -> Result<()> {
+        guard(|| {
+            self.admission_serial.fetch_add(1, Ordering::AcqRel);
+            self.check()?;
+            self.vault.open_admission_vault(true)?;
+            let bound = *self.admission_card.lock().map_err(|_| Rejected)?;
+            let target = match bound {
+                Some(card) => Some(card),
+                None => self.vault.admission_identity()?,
+            };
+            self.vault.cancel_admission(target)?;
+            *self.admission_card.lock().map_err(|_| Rejected)? = None;
+            Ok(())
+        })
+    }
+}

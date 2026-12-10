@@ -9,6 +9,7 @@ import Synchronization
 
 nonisolated enum Step: Equatable, Sendable {
     case idle
+    case admission(AdmissionView)
     case quorum(QuorumTrial, QuorumStep)
     case offer
     case firstCode(String)
@@ -27,12 +28,34 @@ nonisolated enum Step: Equatable, Sendable {
 
 nonisolated enum Action: Sendable {
     case start, compare, introduce, pair, request, review, accept
+    case admissionStart(AdmissionRole), admissionResume, admissionCancel
+    case admissionSubmit(AdmissionAction), admissionExport(AdmissionView)
     case startQuorum(QuorumTrial)
     case quorum(QuorumTrial, QuorumAction)
     case inspect(android: Bool)
     case reply(Bool)
     case resend(Bool)
     case update(Update)
+}
+
+extension Action {
+    nonisolated var isAdmission: Bool {
+        switch self {
+        case .admissionStart, .admissionResume, .admissionCancel, .admissionSubmit,
+            .admissionExport:
+            true
+        default: false
+        }
+    }
+}
+
+extension AdmissionAction {
+    nonisolated var readsPacket: Bool {
+        switch self {
+        case .readCard, .readSetup, .receive, .retry: true
+        default: false
+        }
+    }
 }
 
 nonisolated enum ContactStep: Equatable, Sendable {
@@ -49,6 +72,7 @@ nonisolated enum Update: Sendable {
 nonisolated final class Session: Sendable {
     private struct State {
         var closed = false
+        var admission = false
         var files: Files?
         var core: Exchange?
         var vault: RustPactVault?
@@ -128,16 +152,21 @@ nonisolated final class Session: Sendable {
         }
     }
 
-    private func start(trial: QuorumTrial? = nil) throws -> Step {
+    private func openCore(admission: Bool = false) throws -> (Exchange, Files) {
         guard state.withLock({ !$0.closed && $0.core == nil }) else {
             throw ExchangeError.Cancelled
         }
         try signer.checkHardware()
         let files = try Files()
-        let directory = try VaultDirectory.prepare()
+        let directory = try admission ? VaultDirectory.prepareAdmission() : VaultDirectory.prepare()
         let vault = try RustPactVault(
             directory: directory.location.path,
-            storage: KeychainSecureStorage(promptReason: "Authorize the Stage B vault operation."),
+            storage: KeychainSecureStorage(
+                service: admission
+                    ? "dev.po4yka.pact.exchange.admission.vault"
+                    : KeychainSecureStorage.defaultService,
+                promptReason: "Authorize the Stage B vault operation."
+            ),
             readBootTime: DeviceBootClock.read,
             protectFiles: directory.protectFiles
         )
@@ -148,6 +177,7 @@ nonisolated final class Session: Sendable {
         )
         let active = state.withLock { current in
             if current.closed { return false }
+            current.admission = admission
             current.files = files
             current.core = core
             current.vault = vault
@@ -158,6 +188,11 @@ nonisolated final class Session: Sendable {
             throw ExchangeError.Cancelled
         }
         try files.verifyJournal()
+        return (core, files)
+    }
+
+    private func start(trial: QuorumTrial? = nil) throws -> Step {
+        let (core, _) = try openCore()
         if let trial {
             let card = try core.quorumStart(
                 role: trial.role.binding,
@@ -172,7 +207,7 @@ nonisolated final class Session: Sendable {
     }
 
     private enum Packet {
-        case pairing, update, message, quorum
+        case pairing, update, message, quorum, admission
     }
 
     private func publish(_ bytes: Data, kind: Packet) throws {
@@ -186,6 +221,7 @@ nonisolated final class Session: Sendable {
         case .update: try core.handoffUpdate(packet: bytes)
         case .message: try core.handoff(packet: bytes)
         case .quorum: try core.quorumHandoff(packet: bytes)
+        case .admission: try core.admissionHandoff(packet: bytes)
         }
         try state.withLock {
             guard $0.core === core else { throw ExchangeError.Cancelled }
@@ -260,6 +296,7 @@ nonisolated final class Session: Sendable {
     }
 
     private func execute(_ action: Action) throws -> Step {
+        if action.isAdmission { return try executeAdmission(action) }
         if case .start = action { return try start() }
         if case .startQuorum(let trial) = action { return try start(trial: trial) }
         let snapshot = state.withLock { $0 }
@@ -267,7 +304,9 @@ nonisolated final class Session: Sendable {
             throw ExchangeError.Cancelled
         }
         switch action {
-        case .start, .startQuorum: throw ExchangeError.Rejected
+        case .start, .startQuorum, .admissionStart, .admissionResume, .admissionCancel,
+            .admissionSubmit, .admissionExport:
+            throw ExchangeError.Rejected
         case .quorum(let trial, let action):
             return .quorum(trial, try quorum(action, core: core, files: files))
         case .compare:
@@ -304,25 +343,52 @@ nonisolated final class Session: Sendable {
     }
 }
 
-extension Session {
-    static func explanation(for error: any Error) -> String {
-        switch error {
-        case is InvalidStatus, is URLError:
-            "The test could not get fresh revocation data from Google. The session ended."
-        case ExchangeError.OutcomeUnknown:
-            "The change may be saved. This session ended. End the test on all devices and pair again."
-        case ExchangeError.InternalFailure:
-            "The operation failed. Start a new test."
-        case ExchangeError.Unavailable:
-            "Check the device passcode and Secure Enclave support for P-256 and ML-DSA-87. The test ended."
-        case ExchangeError.Cancelled, is CancellationError:
-            "Authorization was cancelled. The test ended."
-        case ExchangeError.Stale:
-            "The request or session is no longer current. Start another test."
-        case ExchangeError.Storage, is CocoaError:
-            "The test could not read or write a protected file. Check the files and start again."
-        default:
-            "Pact rejected the exchange. Start a new test with all participants."
+private extension Session {
+    func admissionStep(_ view: AdmissionView, core: Exchange) throws -> Step {
+        if view.hasPacket {
+            try publish(core.admissionPacket(), kind: .admission)
+        }
+        return .admission(view)
+    }
+
+    func executeAdmission(_ action: Action) throws -> Step {
+        switch action {
+        case .admissionStart(let role):
+            try signer.configure(.startAdmission)
+            let (core, _) = try openCore(admission: true)
+            return try admissionStep(core.admissionStart(role: role), core: core)
+        case .admissionResume:
+            try signer.configure(.resumeAdmission)
+            let (core, _) = try openCore(admission: true)
+            return .admission(try core.admissionResume())
+        case .admissionCancel:
+            let core: Exchange
+            let current = state.withLock { $0 }
+            if let active = current.core {
+                guard current.admission else { throw ExchangeError.Rejected }
+                core = active
+            } else {
+                core = try openCore(admission: true).0
+            }
+            try core.admissionCancel()
+            try AdmissionKeys.remove()
+            return .idle
+        default: break
+        }
+        let snapshot = state.withLock { $0 }
+        guard snapshot.admission, let files = snapshot.files, let core = snapshot.core else {
+            throw ExchangeError.Cancelled
+        }
+        switch action {
+        case .admissionSubmit(let action):
+            let input = try action.readsPacket ? files.read(.admissionPacket) : Data()
+            try files.removeOutput()
+            return try admissionStep(core.admissionSubmit(action: action, input: input), core: core)
+        case .admissionExport(let view):
+            try files.removeOutput()
+            try publish(core.admissionPacket(), kind: .admission)
+            return .admission(view)
+        default: throw ExchangeError.Rejected
         }
     }
 }

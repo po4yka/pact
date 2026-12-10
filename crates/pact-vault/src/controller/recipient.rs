@@ -11,6 +11,8 @@ use crate::{
 use pact_types::PayloadHash;
 
 #[cfg(feature = "test-exchange")]
+mod admission;
+#[cfg(feature = "test-exchange")]
 mod quorum;
 #[cfg(feature = "test-exchange")]
 mod stage;

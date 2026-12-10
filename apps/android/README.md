@@ -45,7 +45,7 @@ A feature module depends on `:core:*` modules only.
 
 ## Stage B test exchange
 
-The opt-in `:exchange` module builds a separate debug app. Its module `:exchange:bindings` builds `libapproval_exchange.so` and generates the UniFFI bindings. Choose one in-person contact check or one four-device quorum test. It uses the candidate protocol in `tools/compatibility/approval-exchange`. Use only test devices and a trusted USB host. A debug host has access to the app sandbox. The test vault uses device-bound Keystore slots and a separate no-backup directory. A new session replaces the old test key and routes. The app needs ARM64, Android 17, a secure screen lock and hardware ML-DSA-87 and P-256 keys with authentication for each use.
+The opt-in `:exchange` module builds a separate debug app. Its module `:exchange:bindings` builds `libapproval_exchange.so` and generates the UniFFI bindings. Choose an in-person contact check, a four-device quorum test or a three-device admission. It uses the candidate protocol in `tools/compatibility/approval-exchange`. Use only test devices and a trusted USB host. A debug host has access to the app sandbox. The test vault uses device-bound Keystore slots and a separate no-backup directory. A new contact or quorum session replaces its old test key and routes. The admission has its own vault and Keystore aliases. The app needs ARM64, Android 17, a secure screen lock and hardware ML-DSA-87 and P-256 keys with authentication for each use.
 
 Run these commands in `apps/android` with the toolchain of section "Build and check notes".
 
@@ -68,7 +68,17 @@ adb exec-out run-as dev.po4yka.pact.exchange cat no_backup/exchange/out > outgoi
 adb shell -T 'run-as dev.po4yka.pact.exchange sh -c "cd no_backup/exchange && cat > in.tmp && mv in.tmp in"' < incoming.packet
 ```
 
-Leaving the screen ends the session and cancels active prompts. The app locks the test vault and deletes the signing keys, packets and session journal. Delete packet copies from the host after the test.
+Leaving a contact or quorum test ends the session and cancels active prompts. The app locks that test vault and deletes its signing keys, packets and session journal. Delete packet copies from the host after the test.
+
+### Admit a second device
+
+Select **Add a second test device** on three devices. Choose D1 (existing device), D2 (new device) and Carol (existing contact). For the USB commands above, use `no_backup/admission-exchange` in both directions. Transfer only the current `out` file to the intended peer.
+
+1. D1 and Carol exchange public cards. Compare the full fingerprints before confirming. Exchange the encrypted setup packets and compare the second fingerprints. Repeat both comparisons between D1 and D2. Carol and D2 do not pair in person.
+2. D2 sends its proof to D1. D1 reviews and signs the admission for contact checks only. Transfer the admission to Carol. Carol reviews it and explicitly permits disclosure of her contact data. Return Carol’s signed consent to D1.
+3. D1 sends Carol’s pin to D2. D2 returns its addressed offer through D1. D1 introduces D2 to Carol. Carol sends her reply directly to D2. Each endpoint now sends its own challenge and answers the peer’s challenge. Transfer each acknowledgment directly to the other endpoint. Complete the test contact check over the new link.
+4. To check recovery, keep a copy of an exported encrypted packet on the trusted host. Close and restart the app on the same OS boot. Select **Unlock and resume saved admission**, then **Export the saved packet again**. Compare the files with `cmp`. Deliver the saved copy. A receiver can select **Read an exact copy of an earlier incoming packet** to retry the stored delivery. Use the original five-minute deadline.
+5. **Lock this device** closes the foreground handle and clears the local transport files. **Cancel saved admission** closes the exchange in the vault and removes its admission signing aliases. Confirm cancellation on each device.
 
 ### Update a paired recipient key
 
@@ -101,6 +111,8 @@ A conflict blocks further operations. End that test on all four devices. For the
 Connect an Android 17 ARM64 emulator. Set `ANDROID_SERIAL` to its serial number. Run `./gradlew --warning-mode=fail -Ppact.exchange=true :exchange:connectedDebugAndroidTest`. The instrumentation APK pairs two sessions with temporary JCA keys and in-memory key slots. It checks a new request after rotation, exact redelivery before the update, rejection of redelivery after the update, acceptance of an earlier copy and rejection of a replay. On a device without KeyMint 5 it also checks that the app refuses to generate signing keys. Hardware authorization and Android Protected Confirmation require separate device tests.
 
 The quorum tests run four separate sessions on the same emulator. They exercise the Android file transfer and the Rust bindings with temporary keys. They check permitted forwarding, duplicate delivery and both restrictions on forwarding.
+
+The admission test runs D1, D2 and Carol with three vaults. Before D1 introduces D2 to Carol, the test locks D2 and removes its transport files and session journal. It constructs a fresh controller, rejects different signing keys, unlocks the vault with its original test keys and checks the saved packet byte for byte. D2 and Carol then complete the direct contact check. The test APK supplies software signing keys and test storage slots.
 
 ## Build and check notes
 

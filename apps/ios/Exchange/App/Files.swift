@@ -77,19 +77,26 @@ nonisolated struct Files: Sendable {
     }
 
     func read(_ input: Input) throws -> Data {
-        let url = transport.appending(path: input.rawValue)
+        let url = transport.appending(path: input.name)
         let bytes = try Self.read(url, limit: input.limit)
-        if input == .packet { try FileManager.default.removeItem(at: url) }
+        if input != .digest { try FileManager.default.removeItem(at: url) }
         return bytes
     }
 
-    enum Input: String {
-        case packet = "in"
-        case digest = "apk"
+    enum Input {
+        case packet, admissionPacket, digest
+
+        var name: String {
+            switch self {
+            case .packet, .admissionPacket: "in"
+            case .digest: "apk"
+            }
+        }
 
         var limit: Int {
             switch self {
             case .packet: 262_144
+            case .admissionPacket: 70_000
             case .digest: 32
             }
         }

@@ -28,3 +28,8 @@ pub fn round_trip_index(bytes: &[u8]) -> Result<Vec<u8>, pact_types::ErrorCatego
     index.write(&mut w)?;
     Ok(w.finish())
 }
+
+#[cfg(feature = "test-exchange")]
+mod admission;
+#[cfg(feature = "test-exchange")]
+pub(crate) use admission::{ADMISSION_LIMIT, AdmissionRecord};

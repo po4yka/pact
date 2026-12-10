@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.exchange
 
+import uniffi.approval_exchange.AdmissionView
 import uniffi.approval_exchange.Exchange
 
 internal sealed interface Operation
@@ -28,6 +29,7 @@ internal enum class Action : Operation {
 internal enum class Stage {
     START,
     QUORUM,
+    ADMISSION,
     OFFER,
     FIRST_MATCH,
     INTRODUCTION,
@@ -56,6 +58,7 @@ internal data class ScreenState(
     val deadline: Long? = null,
     val update: UpdateStep? = null,
     val quorum: QuorumState? = null,
+    val admission: AdmissionView? = null,
 ) {
     override fun toString(): String = stage.name
 }
@@ -72,12 +75,15 @@ internal class ExchangeSession(
         exchange?.lock()
     }
 
+    val admission: Boolean
+        get() = native.admission
+
     fun clear() {
         exchange?.close()
         try {
             files.clear()
         } finally {
-            native.clear()
+            if (!admission) native.clearKeys()
         }
     }
 
@@ -93,13 +99,18 @@ internal class ExchangeSession(
 
     fun run(action: Operation, previous: ScreenState): ScreenState {
         native.prompts.requireActive()
-        if (action == Action.START || action is QuorumTrial) {
-            clear()
+        if (action.opensSession(previous)) {
+            if (admission) files.clear() else clear()
             exchange = native.vault().use { Exchange(native, files.directory.toString(), it) }
         }
         val core = checkNotNull(exchange)
         native.prompts.requireActive()
         return when (action) {
+            is AdmissionCommand -> {
+                AdmissionSession(core, files, ::publish).run(action, previous).also {
+                    if (action == AdmissionCommand.Cancel) native.clearKeys()
+                }
+            }
             is Action -> contactCheck(core, action, previous)
             is QuorumTrial -> QuorumSession(core, files, ::publish).start(action)
             is QuorumAction -> QuorumSession(core, files, ::publish).advance(action, previous)

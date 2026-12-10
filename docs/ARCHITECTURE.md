@@ -900,6 +900,8 @@ Proposed process:
 6. Each contact enforces the restrictions and any separate confirmation required by the relationship policy. Admission alone creates no route to the new device.
 7. For a selected contact, an authorized existing device sends an addressed [RouteIntroduction](RECIPIENT-KEY-LIFECYCLE.md#second-device-introduction) on its confirmed route. The new device and the contact use their own provisional routes for direct key confirmation (§6.2). Each stores the result before it enables ordinary traffic.
 
+The separate [Stage B apps](../tools/compatibility/approval-exchange/ADMISSION.md) implement this path with a one-of-one preceding policy and one selected contact. A process restart can resume the original admission after the local user opens its vault.
+
 Automatic acceptance of a new phone only on the basis of a sign-in to an Apple ID, a Google Account, or an account of a carrier is prohibited.
 
 A QR code that links a device is a phishing target: attackers have used malicious device-linking QR codes against a messenger. The admission screen names the new device and the consequences, and the scan of a QR code alone does not admit a device. [Google Threat Intelligence Group][s-gtig-linking].

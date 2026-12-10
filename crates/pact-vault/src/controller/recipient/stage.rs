@@ -29,6 +29,9 @@ impl Vault {
                 true,
                 |op, lease| {
                     let (_, snapshot, dek) = op.authenticated(lease, false)?;
+                    if snapshot.admission()?.is_some() {
+                        return Err(ErrorCategory::StaleState);
+                    }
                     let rotated = op.rotate_recipient(lease, &dek, snapshot)?;
                     let key = rotated.index()?.current;
                     let clean = op.persist(lease, &dek, rotated, &Index::initial(key))?;

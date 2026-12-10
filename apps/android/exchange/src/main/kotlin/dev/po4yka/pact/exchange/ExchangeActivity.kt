@@ -43,7 +43,7 @@ public class ExchangeActivity : ComponentActivity() {
                     signing,
                     confirmation,
                     { action, proof -> if (current === screen) perform(action, proof) },
-                    { stop(R.string.closed) },
+                    ::lockSession,
                 )
             }
         }
@@ -56,8 +56,12 @@ public class ExchangeActivity : ComponentActivity() {
 
     override fun onPause() {
         resumed = false
-        stop(R.string.closed)
+        lockSession()
         super.onPause()
+    }
+
+    private fun lockSession() {
+        stop(if (session?.admission == true) R.string.admission_locked else R.string.closed)
     }
 
     private fun stop(message: Int) {
@@ -78,12 +82,16 @@ public class ExchangeActivity : ComponentActivity() {
 
     private fun perform(action: Operation, proof: Boolean) {
         if (!resumed || screen.busy) return
-        if (action == Action.START || action is QuorumTrial) {
+        if (action.opensSession(screen)) {
             if (session != null) return
-            val directory = noBackupFilesDir.toPath().resolve("exchange")
+            val admission = action is AdmissionCommand
+            val directory =
+                noBackupFilesDir
+                    .toPath()
+                    .resolve(if (admission) "admission-exchange" else "exchange")
             session =
                 ExchangeSession(
-                    AndroidNative(this, proof, action is QuorumTrial),
+                    AndroidNative(this, proof, action),
                     PrivateTransfer(directory),
                 )
         }
@@ -93,22 +101,31 @@ public class ExchangeActivity : ComponentActivity() {
         worker.execute {
             try {
                 val next = current.run(action, before)
-                mainExecutor.execute { if (session === current) screen = next }
+                mainExecutor.execute {
+                    if (session === current) {
+                        if (action == AdmissionCommand.Cancel) stop(R.string.admission_cancelled)
+                        else screen = next
+                    }
+                }
             } catch (failure: Exception) {
-                mainExecutor.execute { if (session === current) stop(failure.messageId()) }
+                mainExecutor.execute {
+                    if (session === current) stop(failure.messageId(current.admission))
+                }
             } catch (_: LinkageError) {
                 mainExecutor.execute { if (session === current) stop(R.string.unavailable) }
             }
         }
     }
 
-    private fun Exception.messageId() =
+    private fun Exception.messageId(admission: Boolean) =
         when (this) {
-            is ExchangeException.Stale -> R.string.stale
+            is ExchangeException.Stale ->
+                if (admission) R.string.admission_stale else R.string.stale
             is ExchangeException.Unavailable -> R.string.unavailable
             is ExchangeException.Cancelled -> R.string.closed
             is ExchangeException.InternalFailure -> R.string.internal_failure
-            is ExchangeException.OutcomeUnknown -> R.string.outcome_unknown
+            is ExchangeException.OutcomeUnknown ->
+                if (admission) R.string.admission_unknown else R.string.outcome_unknown
             is ExchangeException.Storage,
             is java.io.IOException -> R.string.storage_failure
             else -> R.string.rejected

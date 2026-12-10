@@ -2,7 +2,7 @@
 
 # Signed object: candidate registry
 
-This is a candidate. Stage A freezes the registry ([ARCHITECTURE.md §18.1](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol)). Until then, these values MUST NOT be used to exchange production approvals. The object is `ToBeSigned` of [CRYPTOGRAPHY.md §7.1](../../docs/CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object). Types 1 to 3 use capsule tag 0. Type 4 signs a commitment to the event in tag 1 in [CAPSULE-FORMAT.md](../../docs/CAPSULE-FORMAT.md#encoding). `crates/pact-protocol/src/signed.rs` implements this schema for an approval request.
+This is a candidate. Stage A freezes the registry ([ARCHITECTURE.md §18.1](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol)). Until then, these values MUST NOT be used to exchange production approvals. The object is `ToBeSigned` of [CRYPTOGRAPHY.md §7.1](../../docs/CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object). Types 1 to 3 and 5 to 14 use capsule tag 0. Type 4 signs a commitment to the event in tag 1 in [CAPSULE-FORMAT.md](../../docs/CAPSULE-FORMAT.md#encoding). `crates/pact-protocol/src/signed.rs` implements this schema for an approval request.
 
 The two signatures sign the exact bytes of this object ([CRYPTOGRAPHY.md §7.1](../../docs/CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object)). They are not part of it.
 
@@ -60,8 +60,18 @@ Message type:
 | 2 | Approval response | 2 | [ApprovalResponse](approval-response.md) | Optional Android confirmation proof | Exact comparison with the pending operation |
 | 3 | Recipient key update | 1 | [Stage B update](../../docs/RECIPIENT-KEY-LIFECYCLE.md#stage-b-remote-update) | None | Stage B only |
 | 4 | Governing endorsement | 1 | [Stage B quorum](../../tools/compatibility/approval-exchange/QUORUM.md) | Signed in the event body | Stage B only |
+| 5 | Contact consent | 1 | [Admission](../../tools/compatibility/approval-exchange/ADMISSION.md#message-checks) | None | Stage B only |
+| 6 | Selected contact disclosure | 1 | Admission | None | Stage B only |
+| 7 | Route offer | 1 | Admission | None | Stage B only |
+| 8 | Route offer submission | 1 | Admission | None | Stage B only |
+| 9 | Route introduction | 1 | Admission | None | Stage B only |
+| 10 | Direct route reply | 1 | Admission | None | Stage B only |
+| 11 | Direct key challenge | 1 | Admission | None | Stage B only |
+| 12 | Direct key acknowledgment | 1 | Admission | None | Stage B only |
+| 13 | Pairing confirmation | 1 | [Possession](../../tools/compatibility/approval-exchange/ADMISSION-EVENT.md) | None | Stage B only |
+| 14 | Approval key possession | 3 | Possession | None | Stage B only |
 
-Key usage ([ARCHITECTURE.md §5.4](../../docs/ARCHITECTURE.md#54-public-key-bundle)): 1 is device management, 2 is approval. An encryption key does not sign, so it has no value.
+Key usage ([ARCHITECTURE.md §5.4](../../docs/ARCHITECTURE.md#54-public-key-bundle)): 1 is device management, 2 is approval, and 3 is possession of the approval keys for Stage B admission. An encryption key does not sign, so it has no value.
 
 An integer that is not in a table is malformed input. A key usage that is in the table but is not the value of the message type is malformed input.
 

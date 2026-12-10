@@ -9,7 +9,7 @@ import Testing
 
 @testable import Stage
 
-private nonisolated final class TestSigner: ExchangeNative {
+nonisolated final class TestSigner: ExchangeNative {
     private let source = Signer()
     private let manager = P256.Signing.PrivateKey()
     private let managerPQ: MLDSA87.PrivateKey
@@ -181,17 +181,19 @@ nonisolated struct ExchangeTests {
     }
 }
 
-nonisolated func trialVault(_ directory: URL) throws -> RustPactVault {
+nonisolated func trialVault(_ directory: URL, slots: TestSlots = TestSlots()) throws
+    -> RustPactVault
+{
     try RustPactVault(
         directory: directory.path,
-        storage: TestSlots(),
+        storage: slots,
         readBootTime: { VaultBootTime(bootID: "test", elapsedMillis: 42) },
         protectFiles: {}
     )
 }
 
 /// A memory-only platform key provider for the database integration test.
-private nonisolated final class TestSlots: SecureStorage {
+nonisolated final class TestSlots: SecureStorage {
     func cancelAuthorization() {}
 
     private let items = Mutex<[SecretItem: Data]>([:])

@@ -10,8 +10,17 @@ import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.LinkOption
 
+/** Private files and wrapping keys for one vault. Only Stage B selects a second vault. */
+internal enum class VaultDomain(val prefix: String) {
+    DEFAULT(""),
+    ADMISSION("admission-"),
+}
+
 /** All SQLite files for this vault must stay in credential-encrypted, non-backup storage. */
-public class VaultDirectory(private val context: Context) {
+public class VaultDirectory
+internal constructor(private val context: Context, private val domain: VaultDomain) {
+    public constructor(context: Context) : this(context, VaultDomain.DEFAULT)
+
     /** Creates the directory before Rust opens its database. */
     public fun prepare(): File = checked {
         val directory = directory()
@@ -37,7 +46,7 @@ public class VaultDirectory(private val context: Context) {
     }
 
     private fun directory(): File =
-        File(credentialProtectedNoBackupDirectory(context).canonicalFile, "vault")
+        File(credentialProtectedNoBackupDirectory(context).canonicalFile, "${domain.prefix}vault")
 
     private fun verifyDirectory(directory: File) {
         if (!Files.isDirectory(directory.toPath(), LinkOption.NOFOLLOW_LINKS)) {

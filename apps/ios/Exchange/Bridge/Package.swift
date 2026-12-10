@@ -30,7 +30,9 @@ let package = Package(
             name: "PactPlatform",
             dependencies: ["PactCoreFFI"],
             path: "build/PactPlatform",
-            swiftSettings: [.strictMemorySafety(), .treatAllWarnings(as: .error)]
+            swiftSettings: [
+                .define("PACT_EXCHANGE"), .strictMemorySafety(), .treatAllWarnings(as: .error),
+            ]
         ),
         .target(
             name: "ExchangeBindings",
