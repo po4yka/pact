@@ -110,7 +110,6 @@
     <string name="admission_device">D2 · New device</string>
     <string name="admission_contact">Carol · Existing contact</string>
     <string name="admission_resume">Unlock and resume saved admission</string>
-    <string name="admission_device_fingerprint">New device D2 · Full bundle fingerprint</string>
     <string name="admission_read_card">Read the peer’s card</string>
     <string name="admission_confirm_peer">Both first fingerprints match</string>
     <string name="admission_read_setup">Read the encrypted setup packet</string>

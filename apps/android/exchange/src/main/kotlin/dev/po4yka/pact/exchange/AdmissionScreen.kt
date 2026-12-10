@@ -58,12 +58,7 @@ internal fun AdmissionScreen(view: AdmissionView, choose: (AdmissionCommand) -> 
     val admissionDecision =
         AdmissionAction.CONSENT in view.actions || AdmissionAction.ADMIT in view.actions
     view.fingerprint?.let {
-        Text(
-            stringResource(
-                if (admissionDecision) R.string.admission_device_fingerprint
-                else R.string.compare_codes,
-            ),
-        )
+        Text(stringResource(R.string.compare_codes))
         Text(it, Modifier.sensitiveData(), fontFamily = FontFamily.Monospace)
     }
     if (admissionDecision) Text(stringResource(R.string.admission_terms))
