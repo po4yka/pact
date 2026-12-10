@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use super::*;
+mod relaunch;
 use crate::admission::{AdmissionAction as Action, AdmissionRole as Role, AdmissionView};
 
 fn apply(d: &Device, action: Action, input: &[u8]) -> AdmissionView {
@@ -41,7 +42,11 @@ fn compare(broker: &Device, peer: &Device) -> String {
 /// device key provider reopens the same keys, as Keystore and Keychain do.
 fn restart(d: &mut Device, key: u8) {
     d.session.lock();
-    let journal = d.path.join(format!(
+    d.session = reopen(d, &d.path, key);
+}
+
+fn reopen(d: &Device, path: &std::path::Path, key: u8) -> Arc<Exchange> {
+    let journal = path.join(format!(
         "open-{}",
         u64::from_be_bytes(SystemEntropy::public_bytes().unwrap())
     ));
@@ -56,19 +61,23 @@ fn restart(d: &mut Device, key: u8) {
         latency: d.latency.clone(),
         prompts: d.prompts.clone(),
     };
-    let vault = rotation::trial_vault(d.path.clone(), d.clock.clone(), &d.slots);
-    d.session = Arc::new(
+    let vault = rotation::trial_vault(path.to_owned(), d.clock.clone(), &d.slots);
+    Arc::new(
         Exchange::foreground(
             Box::new(signer),
             journal.to_str().unwrap().into(),
             Arc::new(vault),
         )
         .unwrap(),
-    );
+    )
 }
 
 #[test]
 fn admission_restores_the_exact_introduction_and_completes_directly() {
+    if let Some(path) = std::env::var_os(relaunch::DATABASE) {
+        relaunch::resume_in_child(std::path::Path::new(&path));
+        return;
+    }
     let mut broker = device(1);
     let mut new = device(2);
     let contact = device(3);
@@ -108,6 +117,7 @@ fn admission_restores_the_exact_introduction_and_completes_directly() {
     receive(&broker, &offer);
     let intro = packet(&broker);
 
+    relaunch::check(&broker, &intro);
     restart(&mut broker, 4);
     assert!(broker.session.admission_resume().is_err());
     assert!(broker.session.admission_packet().is_err());
