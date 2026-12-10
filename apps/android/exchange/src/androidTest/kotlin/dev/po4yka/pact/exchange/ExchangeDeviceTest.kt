@@ -117,7 +117,7 @@ class ExchangeDeviceTest {
 }
 
 /** In-memory signing keys for the separate instrumentation APK. */
-private class TestKeys : ExchangeNative {
+internal class TestKeys : ExchangeNative {
     private val approval = SigningPair()
     private val management = SigningPair()
 
@@ -177,33 +177,33 @@ private class SigningPair {
 internal fun testExchange(path: String): Exchange =
     testVault(path).use { Exchange(TestKeys(), path, it) }
 
-private fun testVault(path: String): VaultController {
-    val storage =
-        object : SecureStorage {
-            private val slots = mutableMapOf<SecretItem, Pair<AccessPolicy, ByteArray>>()
+internal class TestSlots : SecureStorage {
+    private val slots = mutableMapOf<SecretItem, Pair<AccessPolicy, ByteArray>>()
 
-            override fun contains(item: SecretItem) = slots.containsKey(item)
+    override fun contains(item: SecretItem) = slots.containsKey(item)
 
-            override fun protect(
-                item: SecretItem,
-                policy: AccessPolicy,
-                secret: ByteArray,
-            ): ProtectionLevel {
-                check(slots.put(item, policy to secret.copyOf()) == null)
-                return ProtectionLevel.TRUSTED_ENVIRONMENT
-            }
+    override fun protect(
+        item: SecretItem,
+        policy: AccessPolicy,
+        secret: ByteArray,
+    ): ProtectionLevel {
+        check(slots.put(item, policy to secret.copyOf()) == null)
+        return ProtectionLevel.TRUSTED_ENVIRONMENT
+    }
 
-            override fun open(item: SecretItem, policy: AccessPolicy): ByteArray? =
-                slots[item]?.let { (actual, secret) ->
-                    check(policy == actual)
-                    secret.copyOf()
-                }
-
-            override fun delete(item: SecretItem) {
-                slots.remove(item)?.second?.fill(0)
-            }
+    override fun open(item: SecretItem, policy: AccessPolicy): ByteArray? =
+        slots[item]?.let { (actual, secret) ->
+            check(policy == actual)
+            secret.copyOf()
         }
-    return VaultController(
+
+    override fun delete(item: SecretItem) {
+        slots.remove(item)?.second?.fill(0)
+    }
+}
+
+internal fun testVault(path: String, storage: TestSlots = TestSlots()): VaultController =
+    VaultController(
         path,
         SecureStorageBridge(storage),
         object : VaultFilesProvider {
@@ -216,4 +216,3 @@ private fun testVault(path: String): VaultController {
                 }
         },
     )
-}

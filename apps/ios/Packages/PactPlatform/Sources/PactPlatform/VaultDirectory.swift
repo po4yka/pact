@@ -14,15 +14,25 @@ public struct VaultDirectory: Sendable {
 
     /// Applies Complete protection and excludes the directory and its files from backup.
     public static func prepare() throws(PactCoreError) -> VaultDirectory {
-        let manager = FileManager.default
+        try prepare(named: "vault")
+    }
+
+    #if PACT_EXCHANGE
+        /// The admission trial must keep its protected vault when another trial starts.
+        public static func prepareAdmission() throws(PactCoreError) -> VaultDirectory {
+            try prepare(named: "admission-vault")
+        }
+    #endif
+
+    private static func prepare(named name: String) throws(PactCoreError) -> VaultDirectory {
         do {
-            let support = try manager.url(
+            let support = try FileManager.default.url(
                 for: .applicationSupportDirectory,
                 in: .userDomainMask,
                 appropriateFor: nil,
                 create: true
             )
-            return try prepare(in: support.appending(path: "vault", directoryHint: .isDirectory))
+            return try prepare(in: support.appending(path: name, directoryHint: .isDirectory))
         } catch {
             throw .storageFailure
         }

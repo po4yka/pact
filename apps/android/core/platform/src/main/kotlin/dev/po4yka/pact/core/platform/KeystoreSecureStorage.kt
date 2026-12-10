@@ -45,6 +45,7 @@ internal constructor(
     private val files: SecretFileStore,
     private val keys: WrappingKeys,
     private val authorizer: CipherAuthorizer,
+    private val domain: VaultDomain = VaultDomain.DEFAULT,
     private val deviceIsSecure: () -> Boolean,
 ) : SecureStorage {
     /**
@@ -56,11 +57,23 @@ internal constructor(
         promptHost: PromptHost,
         promptTitle: CharSequence,
         promptSubtitle: CharSequence,
+    ) : this(context, promptHost, promptTitle, promptSubtitle, VaultDomain.DEFAULT)
+
+    internal constructor(
+        context: Context,
+        promptHost: PromptHost,
+        promptTitle: CharSequence,
+        promptSubtitle: CharSequence,
+        domain: VaultDomain,
     ) : this(
-        files = SecretFileStore(File(credentialProtectedNoBackupDirectory(context), DIRECTORY)),
+        files =
+            SecretFileStore(
+                File(credentialProtectedNoBackupDirectory(context), "${domain.prefix}$DIRECTORY"),
+            ),
         keys = AndroidKeyStoreWrappingKeys(),
         authorizer = BiometricPromptAuthorizer(promptHost, promptTitle, promptSubtitle),
         deviceIsSecure = { context.getSystemService(KeyguardManager::class.java).isDeviceSecure },
+        domain = domain,
     )
 
     /** Cancels a pending authorization without acquiring its item lock. */
@@ -145,6 +158,9 @@ internal constructor(
             keys.delete(alias(item))
         }
 
+    private fun alias(item: SecretItem): String =
+        "dev.po4yka.pact.${domain.prefix}secure-storage.${item.fileName()}"
+
     private companion object {
         const val DIRECTORY = "secure-storage"
         const val TRANSFORMATION = "AES/GCM/NoPadding"
@@ -152,8 +168,6 @@ internal constructor(
         /** One lock for each item, shared by each instance in the process. */
         val itemLocks: Map<SecretItem, ReentrantLock> =
             SecretItem.entries.associateWith { ReentrantLock() }
-
-        fun alias(item: SecretItem): String = "dev.po4yka.pact.secure-storage.${item.fileName()}"
 
         fun newCipher(): Cipher = Cipher.getInstance(TRANSFORMATION)
 

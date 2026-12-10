@@ -38,6 +38,12 @@ import dev.po4yka.pact.core.designsystem.sensitiveData
 import java.time.Instant
 import kotlinx.coroutines.delay
 
+private enum class Setup {
+    CONTACT,
+    QUORUM,
+    ADMISSION,
+}
+
 @Composable
 internal fun ExchangeScreen(
     screen: ScreenState,
@@ -48,7 +54,7 @@ internal fun ExchangeScreen(
     modifier: Modifier = Modifier,
 ) {
     Surface(modifier.fillMaxSize()) {
-        var setup by remember(screen.stage) { mutableStateOf(false) }
+        var setup by remember(screen.stage) { mutableStateOf(Setup.CONTACT) }
         key(screen.stage, screen.update, setup, screen.quorum?.step, screen.quorum?.destination) {
             Column(
                 Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
@@ -63,12 +69,17 @@ internal fun ExchangeScreen(
                 if (screen.stage == Stage.START) {
                     if (!signingSupported) Text(stringResource(R.string.no_signing))
                     else if (!screen.busy) {
-                        if (setup) {
-                            QuorumSetup { perform(it, false) }
-                            Choice(android.R.string.cancel) { setup = false }
-                        } else {
-                            Start(proofSupported) { perform(Action.START, it) }
-                            Choice(R.string.quorum_setup) { setup = true }
+                        when (setup) {
+                            Setup.QUORUM -> QuorumSetup { perform(it, false) }
+                            Setup.ADMISSION -> AdmissionSetup { perform(it, false) }
+                            Setup.CONTACT -> {
+                                Start(proofSupported) { perform(Action.START, it) }
+                                Choice(R.string.quorum_setup) { setup = Setup.QUORUM }
+                                Choice(R.string.admission_setup) { setup = Setup.ADMISSION }
+                            }
+                        }
+                        if (setup != Setup.CONTACT) {
+                            Choice(android.R.string.cancel) { setup = Setup.CONTACT }
                         }
                     }
                 } else if (!screen.busy && screen.update != null) {
@@ -80,7 +91,13 @@ internal fun ExchangeScreen(
                 if (screen.busy) Text(stringResource(R.string.working))
                 if (screen.busy || screen.stage != Stage.START) {
                     TextButton(stop, Modifier.fillMaxWidth()) {
-                        Text(stringResource(R.string.end_session))
+                        Text(
+                            stringResource(
+                                if (screen.stage == Stage.ADMISSION || setup == Setup.ADMISSION)
+                                    R.string.admission_lock
+                                else R.string.end_session,
+                            ),
+                        )
                     }
                 }
             }
@@ -119,6 +136,7 @@ private fun Start(supported: Boolean, start: (Boolean) -> Unit) {
 private fun Step(screen: ScreenState, choose: (Operation) -> Unit) {
     when (screen.stage) {
         Stage.START -> Unit
+        Stage.ADMISSION -> AdmissionScreen(checkNotNull(screen.admission), choose)
         Stage.QUORUM -> QuorumScreen(checkNotNull(screen.quorum), screen.details, choose)
         Stage.OFFER -> {
             Text(stringResource(R.string.swap_offers))

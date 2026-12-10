@@ -3,11 +3,13 @@
 import Foundation
 import SwiftUI
 
+private enum TrialMode { case contact, quorum, admission }
+
 struct StageView: View {
     let model: StageModel
     @State private var confirming = false
     @State private var rotating = false
-    @State private var group = false
+    @State private var mode = TrialMode.contact
 
     var body: some View {
         NavigationStack {
@@ -27,7 +29,9 @@ struct StageView: View {
                 if let problem = model.problem {
                     Text(problem)
                 }
-                if model.step != .idle || model.busy {
+                if case .admission = model.step {
+                    Button("Lock admission on this device") { model.end() }
+                } else if model.step != .idle || model.busy {
                     Button("End test", role: .destructive) { model.end() }
                 }
             }
@@ -43,23 +47,26 @@ struct StageView: View {
     private var content: some View {
         switch model.step {
         case .idle:
-            Text(
-                "Keep all test apps open. Leaving the app ends this pairing. Signing can require two authorizations."
-            )
             Text("Transfer test files through a trusted USB host. The host can keep copies.")
-            Text(
-                "Starting replaces the previous test key and routes. The test vault needs authorization."
-            )
-            Picker("Test", selection: $group) {
-                Text("Contact check").tag(false)
-                Text("Quorum").tag(true)
+            Picker("Test", selection: $mode) {
+                Text("Contact check").tag(TrialMode.contact)
+                Text("Quorum").tag(TrialMode.quorum)
+                Text("Second device").tag(TrialMode.admission)
             }
-            .pickerStyle(.segmented)
-            if group {
-                QuorumSetup(model: model)
+            if mode == .admission {
+                AdmissionSetup(model: model)
             } else {
-                button("Start pairing", .start)
+                Text(
+                    "Keep the test apps open. Starting replaces the previous test key and routes. Signing can require two authorizations."
+                )
+                if mode == .quorum {
+                    QuorumSetup(model: model)
+                } else {
+                    button("Start pairing", .start)
+                }
             }
+        case .admission(let view):
+            AdmissionControls(model: model, snapshot: view)
         case .quorum(let trial, let step):
             QuorumView(model: model, trial: trial, step: step)
         case .offer:

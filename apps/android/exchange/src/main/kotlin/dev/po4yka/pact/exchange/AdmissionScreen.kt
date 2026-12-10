@@ -1,0 +1,91 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.exchange
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.designsystem.sensitiveData
+import uniffi.approval_exchange.AdmissionAction
+import uniffi.approval_exchange.AdmissionRole
+import uniffi.approval_exchange.AdmissionView
+
+private val AdmissionRole.label: Int
+    get() =
+        when (this) {
+            AdmissionRole.BROKER -> R.string.admission_broker
+            AdmissionRole.DEVICE -> R.string.admission_device
+            AdmissionRole.CONTACT -> R.string.admission_contact
+        }
+
+private fun AdmissionAction.label(role: AdmissionRole): Int =
+    when (this) {
+        AdmissionAction.READ_CARD -> R.string.admission_read_card
+        AdmissionAction.CONFIRM_PEER -> R.string.admission_confirm_peer
+        AdmissionAction.READ_SETUP -> R.string.admission_read_setup
+        AdmissionAction.CONFIRM_LINK -> R.string.admission_confirm_link
+        AdmissionAction.CONSENT -> R.string.admission_consent
+        AdmissionAction.ADMIT -> R.string.admission_admit
+        AdmissionAction.RECEIVE -> R.string.admission_receive
+        AdmissionAction.RETRY -> R.string.admission_retry
+        AdmissionAction.CHALLENGE -> R.string.admission_challenge
+        AdmissionAction.VERIFY ->
+            if (role == AdmissionRole.CONTACT) R.string.admission_verify_receipt
+            else R.string.admission_verify
+    }
+
+@Composable
+internal fun AdmissionSetup(choose: (AdmissionCommand) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text(stringResource(R.string.admission_terms))
+        Text(stringResource(R.string.admission_sequence))
+        Choice(R.string.admission_resume) { choose(AdmissionCommand.Resume) }
+        AdmissionRole.entries.forEach { role ->
+            Choice(role.label) { choose(AdmissionCommand.Start(role)) }
+        }
+        CancelAdmission { choose(AdmissionCommand.Cancel) }
+    }
+}
+
+@Composable
+internal fun AdmissionScreen(view: AdmissionView, choose: (AdmissionCommand) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text(stringResource(view.role.label))
+        Text(view.step, Modifier.sensitiveData())
+        val admissionDecision =
+            AdmissionAction.CONSENT in view.actions || AdmissionAction.ADMIT in view.actions
+        view.fingerprint?.let {
+            Text(stringResource(R.string.compare_codes))
+            Text(it, Modifier.sensitiveData(), fontFamily = FontFamily.Monospace)
+        }
+        if (admissionDecision) Text(stringResource(R.string.admission_terms))
+        for (action in view.actions) {
+            Choice(action.label(view.role)) { choose(AdmissionCommand.Submit(action)) }
+        }
+        if (view.hasPacket) {
+            Choice(R.string.admission_export) { choose(AdmissionCommand.Export) }
+        }
+        CancelAdmission { choose(AdmissionCommand.Cancel) }
+    }
+}
+
+@Composable
+private fun CancelAdmission(cancel: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        var confirm by remember { mutableStateOf(false) }
+        if (confirm) {
+            Text(stringResource(R.string.admission_cancel_warning))
+            Choice(R.string.admission_cancel_confirm, cancel)
+            Choice(android.R.string.cancel) { confirm = false }
+        } else Choice(R.string.admission_cancel) { confirm = true }
+    }
+}

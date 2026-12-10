@@ -175,9 +175,9 @@ criteria = "safe-to-deploy"
 notes = "Owner-approved local vault dependency, 2 December 2026. This exemption records no source audit."
 
 [[exemptions.ecdsa]]
-version = "0.17.0"
+version = "0.17.1"
 criteria = "safe-to-deploy"
-notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
+notes = "Owner-approved signature verification dependency, 10 December 2026. This exemption records no source audit."
 
 [[exemptions.elliptic-curve]]
 version = "0.14.3"

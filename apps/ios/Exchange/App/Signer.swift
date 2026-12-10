@@ -16,21 +16,28 @@ private nonisolated final class Prompt: NSObject {
 }
 
 nonisolated final class Signer: ExchangeNative {
-    private struct Handles {
-        let classic: Data
-        let quantum: Data
-    }
+    enum Mode { case ephemeral, startAdmission, resumeAdmission }
 
     private struct State {
         var closed = false
-        var handles: Handles?
-        var management: Handles?
+        var mode = Mode.ephemeral
+        var handles: EnclaveHandles?
+        var management: EnclaveHandles?
     }
 
     private let state = Mutex(State())
     private let start = ContinuousClock.now
     private let notices = NotificationCenter()
     private static let cancellation = Notification.Name("ExchangeRetired")
+
+    func configure(_ mode: Mode) throws {
+        try state.withLock {
+            guard !$0.closed, $0.handles == nil, $0.management == nil else {
+                throw ExchangeError.Cancelled
+            }
+            $0.mode = mode
+        }
+    }
 
     func invalidate() {
         state.withLock {
@@ -62,6 +69,7 @@ nonisolated final class Signer: ExchangeNative {
             return result
         } catch {
             if state.withLock({ $0.closed }) { throw ExchangeError.Cancelled }
+            if let failure = error as? ExchangeError { throw failure }
             if let failure = error as? LAError {
                 switch failure.code {
                 case .userCancel, .appCancel, .systemCancel: throw ExchangeError.Cancelled
@@ -80,12 +88,63 @@ nonisolated final class Signer: ExchangeNative {
         #endif
     }
 
-    func keys() throws -> PublicKeys { try generate(management: false) }
+    func keys() throws -> PublicKeys { try publicKeys(management: false) }
 
-    func managementKeys() throws -> PublicKeys { try generate(management: true) }
+    func managementKeys() throws -> PublicKeys { try publicKeys(management: true) }
 
-    private func generate(management: Bool) throws -> PublicKeys {
+    private func publicKeys(management: Bool) throws -> PublicKeys {
         try checkHardware()
+        let current = state.withLock { $0 }
+        guard !current.closed else { throw ExchangeError.Cancelled }
+        let handles: EnclaveHandles
+        if current.mode == .ephemeral {
+            let generated = try generate()
+            handles = generated.0
+            try state.withLock {
+                guard !$0.closed else { throw ExchangeError.Cancelled }
+                if management {
+                    guard $0.management == nil else { throw ExchangeError.Rejected }
+                    $0.management = handles
+                } else {
+                    guard $0.handles == nil else { throw ExchangeError.Rejected }
+                    $0.handles = handles
+                }
+            }
+            return generated.1
+        } else if let stored = management ? current.management : current.handles {
+            handles = stored
+        } else {
+            let set: AdmissionKeys
+            if current.mode == .startAdmission {
+                set = try AdmissionKeys(approval: generate().0, management: generate().0)
+                try set.save()
+            } else {
+                set = try withContext { try AdmissionKeys.restore(using: $0) }
+            }
+            try state.withLock {
+                guard !$0.closed else { throw ExchangeError.Cancelled }
+                $0.handles = set.approval
+                $0.management = set.management
+            }
+            handles = management ? set.management : set.approval
+        }
+        return try withContext { context in
+            let classic = try SecureEnclave.P256.Signing.PrivateKey(
+                dataRepresentation: handles.classic,
+                authenticationContext: context
+            )
+            let quantum = try SecureEnclave.MLDSA87.PrivateKey(
+                dataRepresentation: handles.quantum,
+                authenticationContext: context
+            )
+            return PublicKeys(
+                classic: classic.publicKey.x963Representation,
+                quantum: quantum.publicKey.rawRepresentation
+            )
+        }
+    }
+
+    private func generate() throws -> (EnclaveHandles, PublicKeys) {
         guard
             let acl = SecAccessControlCreateWithFlags(
                 nil,
@@ -105,27 +164,19 @@ nonisolated final class Signer: ExchangeNative {
         let quantum = try withContext {
             try SecureEnclave.MLDSA87.PrivateKey(accessControl: acl, authenticationContext: $0)
         }
-        let handles = Handles(
-            classic: classic.dataRepresentation,
-            quantum: quantum.dataRepresentation
-        )
-        try state.withLock {
-            guard !$0.closed else { throw ExchangeError.Cancelled }
-            if management {
-                guard $0.management == nil else { throw ExchangeError.Rejected }
-                $0.management = handles
-            } else {
-                guard $0.handles == nil else { throw ExchangeError.Rejected }
-                $0.handles = handles
-            }
-        }
-        return PublicKeys(
-            classic: classic.publicKey.x963Representation,
-            quantum: quantum.publicKey.rawRepresentation
+        return (
+            EnclaveHandles(
+                classic: classic.dataRepresentation,
+                quantum: quantum.dataRepresentation
+            ),
+            PublicKeys(
+                classic: classic.publicKey.x963Representation,
+                quantum: quantum.publicKey.rawRepresentation
+            )
         )
     }
 
-    private func authorizedHandles(_ message: Data, management: Bool) throws -> Handles {
+    private func authorizedHandles(_ message: Data, management: Bool) throws -> EnclaveHandles {
         guard (1...65_536).contains(message.count) else { throw ExchangeError.Rejected }
         guard let handles = state.withLock({ management ? $0.management : $0.handles }) else {
             throw ExchangeError.Cancelled

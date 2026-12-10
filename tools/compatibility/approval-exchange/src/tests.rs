@@ -331,3 +331,5 @@ fn refuses_final_handoff_if_the_outbox_entry_has_disappeared() {
 }
 mod rotation;
 mod updates;
+
+mod admission;

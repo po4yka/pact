@@ -13,6 +13,7 @@ import dev.po4yka.pact.core.ffi.generated.VaultFilesProvider
 import dev.po4yka.pact.core.platform.KeystoreSecureStorage
 import dev.po4yka.pact.core.platform.PromptHost
 import dev.po4yka.pact.core.platform.VaultDirectory
+import dev.po4yka.pact.core.platform.VaultDomain
 import dev.po4yka.pact.core.platform.readVaultBootTime
 import java.util.concurrent.atomic.AtomicReference
 import uniffi.approval_exchange.ExchangeClock
@@ -30,11 +31,15 @@ internal fun readClock(): ExchangeClock {
 internal class AndroidNative(
     private val activity: ExchangeActivity,
     private val enableConfirmation: Boolean,
-    private val quorum: Boolean = false,
+    private val initial: Operation = Action.START,
 ) : ExchangeNative {
-    private val store = SigningKeys(activity.packageManager)
+    val admission: Boolean = initial is AdmissionCommand
+    private val resume = initial == AdmissionCommand.Resume || initial == AdmissionCommand.Cancel
+    private val store = SigningKeys(activity.packageManager, admission)
     private val confirmed = AtomicReference<ByteArray?>()
     val prompts = Prompts(activity)
+
+    private val domain = if (admission) VaultDomain.ADMISSION else VaultDomain.DEFAULT
 
     private val storage =
         KeystoreSecureStorage(
@@ -42,10 +47,11 @@ internal class AndroidNative(
             PromptHost { if (activity.resumed) activity else null },
             activity.getString(R.string.vault_title),
             activity.getString(R.string.vault_subtitle),
+            domain,
         )
 
     fun vault(): VaultController = guarded {
-        val directory = VaultDirectory(activity.applicationContext)
+        val directory = VaultDirectory(activity.applicationContext, domain)
         val files =
             object : VaultFilesProvider {
                 override fun protectFiles(): Unit = bridged { directory.protectFiles() }
@@ -72,29 +78,37 @@ internal class AndroidNative(
         confirmed.getAndSet(null)?.fill(0)
     }
 
-    fun clear() {
+    fun clearKeys() {
         confirmed.getAndSet(null)?.fill(0)
         store.clear()
     }
 
     override fun clock(): ExchangeClock = guarded { readClock() }
 
-    override fun keys(): PublicKeys = guarded { store.create() }
+    override fun keys(): PublicKeys = guarded { store.create(resume) }
 
-    override fun managementKeys(): PublicKeys = guarded { store.createManagement() }
+    override fun managementKeys(): PublicKeys = guarded { store.createManagement(resume) }
 
     override fun signManagementClassic(message: ByteArray): ByteArray =
         authorizedSignature(
             message,
             SigningKey.MANAGEMENT_CLASSIC,
-            if (quorum) R.string.quorum_classic else R.string.manage_classic,
+            when (initial) {
+                is AdmissionCommand -> R.string.admission_classic
+                is QuorumTrial -> R.string.quorum_classic
+                else -> R.string.manage_classic
+            },
         )
 
     override fun signManagementQuantum(message: ByteArray): ByteArray =
         authorizedSignature(
             message,
             SigningKey.MANAGEMENT_QUANTUM,
-            if (quorum) R.string.quorum_quantum else R.string.manage_quantum,
+            when (initial) {
+                is AdmissionCommand -> R.string.admission_quantum
+                is QuorumTrial -> R.string.quorum_quantum
+                else -> R.string.manage_quantum
+            },
         )
 
     override fun enroll(challenge: ByteArray): List<ByteArray> = guarded {

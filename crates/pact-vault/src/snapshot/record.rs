@@ -33,7 +33,14 @@ impl Record {
             .map_err(|_| INVALID)?
             .as_blob()
             .map_err(|_| INVALID)?;
-        if rec.id != id || !(16..=4096).contains(&sealed.len()) || digest(sealed) != expected {
+        let limit = 4096;
+        #[cfg(feature = "test-exchange")]
+        let limit = if rec.kind == 3 {
+            crate::ADMISSION_LIMIT + 256
+        } else {
+            limit
+        };
+        if rec.id != id || !(16..=limit).contains(&sealed.len()) || digest(sealed) != expected {
             return Err(INVALID);
         }
         let mut h = Writer::default();

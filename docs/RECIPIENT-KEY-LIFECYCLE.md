@@ -20,6 +20,8 @@ Carol verifies the complete `DeviceAdmission` under the preceding policy and che
 
 For each selected contact device, D1 sends a private `RouteIntroduction` on its current route to that device. This is an addressed management message under tag 0 of [Pact-Seal-2](CAPSULE-FORMAT.md#encoding). Carol MUST verify both signatures by D1, the addressed relationship, the sender and recipient selected by the route, and D1's current authority under the relationship policy. The introduction MUST name the accepted admission by its event hash. D1's route stays bound to D1. Contact forwarding under §11.4 is prohibited for this exchange.
 
+The [Stage B admission trial](../tools/compatibility/approval-exchange/ADMISSION.md) implements this exchange for one selected contact. Each endpoint can reopen its protected vault and resume on the same boot.
+
 ### Proposed exchange
 
 The following names describe candidate messages. The message registry and the final transcript encoding are open under [ARCHITECTURE §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production). Each signed message uses a distinct type, management key usage, explicit sender and recipient, and [both signatures](CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object).

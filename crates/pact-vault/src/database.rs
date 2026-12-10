@@ -134,9 +134,7 @@ impl VaultLease {
         {
             return Err(ErrorCategory::StorageFailure);
         }
-        connection
-            .set_limit(rusqlite::limits::Limit::SQLITE_LIMIT_LENGTH, 8192)
-            .map_err(|_| ErrorCategory::StorageFailure)?;
+        limit_row_size(&connection)?;
         connection
             .execute_batch(
                 "PRAGMA trusted_schema=OFF;
@@ -170,6 +168,19 @@ impl VaultLease {
             _owner: self,
         })
     }
+}
+
+fn limit_row_size(connection: &Connection) -> Result<(), ErrorCategory> {
+    #[cfg(not(feature = "test-exchange"))]
+    let limit = 8192;
+    #[cfg(feature = "test-exchange")]
+    let limit =
+        i32::try_from(crate::ADMISSION_LIMIT + 8192).map_err(|_| ErrorCategory::StorageFailure)?;
+    connection
+        .set_limit(rusqlite::limits::Limit::SQLITE_LIMIT_LENGTH, limit)
+        .map_err(|_| ErrorCategory::StorageFailure)?;
+
+    Ok(())
 }
 
 #[cfg(test)]

@@ -3,7 +3,7 @@
 use pact_types::ErrorCategory;
 use std::sync::{
     Arc, Mutex, Once,
-    atomic::{AtomicBool, Ordering},
+    atomic::{AtomicBool, AtomicU64, Ordering},
 };
 
 use crate::session::Session;
@@ -85,10 +85,13 @@ pub struct Exchange {
     native: Box<dyn ExchangeNative>,
     pub(crate) vault: Arc<pact_vault::Vault>,
     closed: AtomicBool,
+    pub(crate) admission_serial: AtomicU64,
+    pub(crate) admission_flight: Mutex<Option<([u8; 64], u64)>>,
+    pub(crate) admission_card: Mutex<Option<[u8; 64]>>,
     session: Mutex<Option<Box<Session>>>,
 }
 
-fn guard<T>(f: impl FnOnce() -> Result<T>) -> Result<T> {
+pub(crate) fn guard<T>(f: impl FnOnce() -> Result<T>) -> Result<T> {
     static INSTALL: Once = Once::new();
     use std::panic::{AssertUnwindSafe, catch_unwind};
     let run = || {
@@ -119,6 +122,9 @@ impl Exchange {
             native,
             vault,
             closed: AtomicBool::new(false),
+            admission_card: Mutex::new(None),
+            admission_serial: AtomicU64::new(0),
+            admission_flight: Mutex::new(None),
         })
     }
 
@@ -141,8 +147,10 @@ impl Exchange {
         f: impl FnOnce(&dyn ExchangeNative) -> Result<T>,
     ) -> Result<T> {
         self.check()?;
+        self.check_admission_flight()?;
         let result = f(self.native.as_ref());
         self.check()?;
+        self.check_admission_flight()?;
         result
     }
 

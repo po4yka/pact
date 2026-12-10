@@ -29,41 +29,66 @@ internal enum class SigningKey(val alias: String) {
         get() = this == QUANTUM || this == MANAGEMENT_QUANTUM
 }
 
-internal class SigningKeys(private val packages: PackageManager) {
+internal class SigningKeys(
+    private val packages: PackageManager,
+    private val admission: Boolean = false,
+) {
+    private fun alias(kind: SigningKey): String =
+        if (admission) "admission.${kind.alias}" else kind.alias
+
+    private val created = mutableSetOf<SigningKey>()
     private val store by lazy { KeyStore.getInstance(KEYSTORE).apply { load(null) } }
 
     fun clear() {
-        SigningKey.entries.forEach { store.deleteEntry(it.alias) }
+        SigningKey.entries.forEach { store.deleteEntry(alias(it)) }
+        created.clear()
     }
 
-    fun create(): PublicKeys {
+    fun create(resume: Boolean = false): PublicKeys {
         if (!packages.supportsHardwareSigning()) {
             throw ExchangeException.Unavailable()
         }
-        return PublicKeys(generate(SigningKey.CLASSIC), generate(SigningKey.QUANTUM))
+        return pair(SigningKey.CLASSIC, SigningKey.QUANTUM, resume)
     }
 
-    fun createManagement(): PublicKeys {
+    fun createManagement(resume: Boolean = false): PublicKeys {
         if (!packages.supportsHardwareSigning()) throw ExchangeException.Unavailable()
-        return PublicKeys(
-            generate(SigningKey.MANAGEMENT_CLASSIC),
-            generate(SigningKey.MANAGEMENT_QUANTUM),
-        )
+        return pair(SigningKey.MANAGEMENT_CLASSIC, SigningKey.MANAGEMENT_QUANTUM, resume)
+    }
+
+    private fun pair(classic: SigningKey, quantum: SigningKey, resume: Boolean): PublicKeys {
+        if (!resume && (!admission || classic !in created)) {
+            if (store.containsAlias(alias(classic)) || store.containsAlias(alias(quantum))) {
+                throw ExchangeException.Stale()
+            }
+            val result = PublicKeys(generate(classic), generate(quantum))
+            if (admission) created.add(classic)
+            return result
+        }
+        check(admission)
+        fun restore(kind: SigningKey): ByteArray {
+            val name = alias(kind)
+            val private = store.getKey(name, null) as? PrivateKey ?: throw ExchangeException.Stale()
+            checkKey(kind, private)
+            val public = store.getCertificate(name)?.publicKey ?: throw ExchangeException.Stale()
+            return rawPublicKey(kind, public.encoded)
+        }
+        return PublicKeys(restore(classic), restore(quantum))
     }
 
     fun register(challenge: ByteArray): List<ByteArray> {
         require(challenge.size == 32)
         val point = generate(SigningKey.CONFIRMATION, challenge)
-        val chain = store.getCertificateChain(SigningKey.CONFIRMATION.alias)
+        val chain = store.getCertificateChain(alias(SigningKey.CONFIRMATION))
         require(chain.size in 2..8)
         return listOf(point) +
             chain.map { cert -> cert.encoded.also { require(it.size in 1..8192) } }
     }
 
     private fun generate(kind: SigningKey, challenge: ByteArray? = null): ByteArray {
-        check(!store.containsAlias(kind.alias))
+        check(!store.containsAlias(alias(kind)))
         val spec =
-            KeyGenParameterSpec.Builder(kind.alias, KeyProperties.PURPOSE_SIGN)
+            KeyGenParameterSpec.Builder(alias(kind), KeyProperties.PURPOSE_SIGN)
                 .setUnlockedDeviceRequired(true)
         val algorithm =
             if (kind.quantum) {
@@ -92,7 +117,7 @@ internal class SigningKeys(private val packages: PackageManager) {
     }
 
     fun operation(kind: SigningKey): Signature {
-        val key = store.getKey(kind.alias, null) as PrivateKey
+        val key = store.getKey(alias(kind), null) as PrivateKey
         checkKey(kind, key)
         val name = if (kind.quantum) KeyProperties.KEY_ALGORITHM_ML_DSA_87 else "SHA256withECDSA"
         return Signature.getInstance(name).apply { initSign(key) }
@@ -119,7 +144,7 @@ internal class SigningKeys(private val packages: PackageManager) {
             !hardware ||
                 !authorized ||
                 !info.isUnlockedDeviceRequired ||
-                info.keystoreAlias != kind.alias ||
+                info.keystoreAlias != alias(kind) ||
                 info.digests.singleOrNull() != digest ||
                 info.origin != KeyProperties.ORIGIN_GENERATED ||
                 info.purposes != KeyProperties.PURPOSE_SIGN

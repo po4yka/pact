@@ -79,6 +79,10 @@ final class StageModel {
             do {
                 let next = try await session.run(action)
                 guard !Task.isCancelled, generation == expected else { return }
+                if case .admissionCancel = action {
+                    end()
+                    return
+                }
                 step = next
                 generation = UUID()
                 busy = false
@@ -91,7 +95,11 @@ final class StageModel {
             } catch {
                 guard generation == expected else { return }
                 end()
-                problem = Session.explanation(for: error)
+                if action.isAdmission {
+                    problem = Session.admissionExplanation(for: error)
+                } else {
+                    problem = Session.explanation(for: error)
+                }
             }
         }
     }

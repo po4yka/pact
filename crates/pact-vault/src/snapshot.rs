@@ -268,6 +268,11 @@ impl Snapshot {
                 self.trial_history()?;
                 continue;
             }
+            #[cfg(feature = "test-exchange")]
+            if kind == 3 {
+                crate::AdmissionRecord::read(&rec.value)?;
+                continue;
+            }
             let mut r = Reader::new(&rec.value);
             r.array(0)?;
             r.finish()?;
@@ -289,6 +294,23 @@ impl Snapshot {
             .ok_or(INVALID)?;
         rec.value = history.encode()?;
         rec.version = rec.version.checked_add(1).ok_or(STORAGE)?;
+        Ok(())
+    }
+
+    #[cfg(feature = "test-exchange")]
+    pub(super) fn admission(&self) -> Result<Option<crate::AdmissionRecord<'_>>> {
+        crate::AdmissionRecord::read(&self.record(3)?.value)
+    }
+
+    #[cfg(feature = "test-exchange")]
+    pub(super) fn set_admission(&mut self, value: Zeroizing<Vec<u8>>) -> Result<()> {
+        let record = self
+            .records
+            .iter_mut()
+            .find(|r| r.kind == 3)
+            .ok_or(INVALID)?;
+        record.version = record.version.checked_add(1).ok_or(STORAGE)?;
+        record.value = value;
         Ok(())
     }
 

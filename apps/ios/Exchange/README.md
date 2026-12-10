@@ -2,7 +2,7 @@
 
 # Stage B exchange on iOS
 
-Use `Pact Test` for a contact check with two devices or a [quorum test](#quorum-test) with four devices. Meet in person. This separate Debug project uses the candidate protocol and a temporary pairing. It uses vault v2 in its own protected sandbox and Keychain group. A new session replaces the old test key and routes. The Pact release target does not link this code.
+Use `Pact Test` for a contact check with two devices, a [quorum test](#quorum-test) with four devices, or a [second-device admission](#second-device-admission) with three devices. Meet in person. This separate Debug project uses the candidate protocol and a temporary pairing. It uses vault v2 in its own protected sandbox and Keychain group. A new session replaces the old test key and routes. The Pact release target does not link this code.
 
 ## Build
 
@@ -16,7 +16,7 @@ build-gate -- xcodebuild -project apps/ios/Exchange/Exchange.xcodeproj -scheme S
 
 The script builds the separate [exchange crate](../../../tools/compatibility/approval-exchange/). It generates the Swift bindings and the matching static library in `Bridge/build`. Run it again after each Rust change. The simulator app refuses to sign. The test target alone uses temporary software keys to check approval, decline and replay through UniFFI. Tests also exchange management signatures, change recipient keys, deliver an earlier offline reply, and check session cancellation and file handling. They use a test clock to keep the previous key available. The quorum test runs four independent sessions for each combination of scope and circle.
 
-For a positive test, open `Exchange.xcodeproj` and run the `Stage` scheme on a development iPhone. The iPhone needs a passcode and Secure Enclave support for both P-256 and ML-DSA-87. Each key use requires user presence. Only the current session keeps the encrypted key handles in memory. When the app enters the background or loses access to protected data, it retires the pairing and cancels active prompts. Do not switch apps to copy a packet.
+For a positive test, open `Exchange.xcodeproj` and run the `Stage` scheme on a development iPhone. The iPhone needs a passcode and Secure Enclave support for both P-256 and ML-DSA-87. Each key use requires user presence. For contact checks and quorum tests, only the current session keeps the encrypted key handles in memory. When the app enters the background or loses access to protected data, it retires the pairing and cancels active prompts. Do not switch apps to copy a packet.
 
 ## Exchange
 
@@ -88,3 +88,16 @@ The four devices test one policy change. Collector and Voter are devices of one 
 6. On Collector, select **Export for Voter** and transfer `out` to Voter. Then select **Export for Relay** and transfer the new `out` to Relay. On each recipient select **Verify and apply event**. An export cannot confirm delivery. Copy each packet before the next operation replaces or removes it.
 7. For identity scope with a common circle, select **Forward to Reader** on Relay. Transfer its `out` to Reader. Select **Verify and apply event** on Reader. For relationship scope or without a common circle, Relay cannot forward the event.
 8. To check a duplicate, copy the same event packet to the same recipient and select **Verify another copy**. A duplicate makes no further policy change. A conflict blocks further operations. End the test on all four devices and delete host copies.
+
+## Second-device admission
+
+Use three test devices. D1 is the existing device, D2 is the new device and Carol is the contact. D1 first authenticates its link to Carol. It then authenticates its private setup link to D2. D2 and Carol do not pair in person.
+
+1. Select **Second device**. Choose the role of this phone and start admission. Follow the step shown for this device. Copy each outgoing file from `out` to the intended peer’s `in` using the [USB transfer instructions](#exchange).
+2. On each link to D1, read the public cards and compare the complete first code on both screens. Confirm the match. Exchange the encrypted setups and compare and confirm the complete second code. Cancel locally if any character differs.
+3. On D1, review the admission of D2 for test contact checks. D2 receives no authority to manage the identity. Carol decides whether D1 may share her contact details and verified keys with D2. Confirm each decision separately and authorize the signing prompts.
+4. Deliver D2’s offer through D1 to Carol. After the introduction, transfer the encrypted reply, challenges and acknowledgments directly between Carol and D2. Follow the direct contact check on the two devices. Local confirmation gives no delivery receipt for a peer.
+5. To test recovery, save a copy of an exported encrypted packet on the USB host. Terminate and reopen the test app. Select **Second device** and **Resume from vault** within the original five minutes on the same OS boot. Unlock the vault and select **Export saved packet again**. Compare the host files with `cmp`. The bytes must match. To retry an earlier inbound transfer, copy its original file back to `in` and use the saved-reply action when it is available. Continue from the restored step.
+6. To close the exchange, select **Cancel admission on this device** and confirm. Repeat on each device. Resuming or exporting from a cancelled exchange must fail.
+
+The admission uses a dedicated vault and Keychain service. The four Secure Enclave key handles use a nonsynchronizable Keychain item with device-only passcode protection and user presence. Locking the admission releases the live controller. Explicit cancellation closes the saved exchange and deletes its signing handles. A new test needs fresh keys. A host unit test exercises exact setup redelivery through a new controller with software test keys and the same vault database. Positive hardware signing and prompt checks require a passcode-equipped iPhone.

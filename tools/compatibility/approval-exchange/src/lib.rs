@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
+mod admission;
+pub use admission::{AdmissionAction, AdmissionRole, AdmissionView};
 mod api;
 mod attestation;
 mod capsule;
