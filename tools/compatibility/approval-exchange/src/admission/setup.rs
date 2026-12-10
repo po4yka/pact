@@ -102,6 +102,9 @@ impl State {
                 let [g, _, _] = unpack(&self.links[i].theirs, [8, 32, 32])?;
                 self.pin_generation(self.peer, u64::from_be_bytes(id(g)?))?;
                 self.links[i].head = self.second()?.to_vec();
+                if self.role == Role::Contact || self.peer == Role::Contact {
+                    self.contact_head.clone_from(&self.links[i].head);
+                }
                 let pins = self.pins(self.peer, false)?;
                 match (self.role, self.peer) {
                     (Role::Broker, Role::Contact) => {

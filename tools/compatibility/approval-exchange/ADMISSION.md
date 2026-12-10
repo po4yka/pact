@@ -8,7 +8,7 @@ Use three separate installations. D1 is the broker. D2 is the new device. Carol 
 2. Send D2's possession proof to D1. D1 checks both signing purposes, reviews the proposed D2 bundle and authorizes the admission. Deliver the event from D1 to Carol. Carol verifies the preceding policy, reviews D2 and authorizes disclosure. Return her signed consent to D1.
 3. Send D1's private contact disclosure to D2. Return D2's submission to D1. Deliver D1's signed introduction to Carol. Send Carol's reply directly to D2. Each recipient creates its own fresh reference. The old D1 routes stay separate.
 4. Each endpoint sends a direct challenge. Deliver each challenge to the other endpoint and return its acknowledgment. Either endpoint can answer first. Each endpoint activates its two routes when it has committed its answer and verified the answer to its own challenge.
-5. D2 sends a signed contact check on the active route. Carol verifies it and can confirm receipt. Return her signed decision to D2. This completes the trial.
+5. D2 sends a signed contact check on the active route. Carol verifies it and can confirm receipt. Return her signed decision to D2. The request and response retain the original contact relationship and policy. The request carries the admitted identity at version 2. The response addresses the same member as D1 and carries Carol’s version 1 head. This completes the trial.
 
 ## Message checks
 
@@ -35,4 +35,4 @@ Each role can resume after a process restart on the same OS boot. Open the same 
 
 To test recovery, terminate D1 after it commits the introduction and before D2 receives an acknowledgment. Reopen D1, select resume, and export the saved packet. Compare every byte with the first export. Resubmit the original encrypted offer or select the exact-input retry and verify the same result. An altered input fails. The Rust host regression also recreates D2 while it awaits the final acknowledgment and completes a signed contact check.
 
-Explicit cancellation clears the trial and its routes. A missing boot identifier, reboot, clock regression, expiry or invalidated route index closes the exchange. A fresh trial requires new comparisons and consent. Native test providers exercise recovery and signing in the test suites. Successful hardware prompts and interoperability across three physical devices require a separate device run.
+Explicit cancellation clears the trial and its routes. A missing boot identifier, reboot, clock regression, expiry or invalidated route index closes the exchange. A fresh trial rotates the local recipient seed and requires new comparisons and consent. Native test providers exercise recovery and signing in the test suites. Successful hardware prompts and interoperability across three physical devices require a separate device run.

@@ -73,15 +73,7 @@ struct AdmissionControls: View {
             )
             Text(verbatim: fingerprint).font(.body.monospaced())
         }
-        ForEach(snapshot.actions, id: \.self) { action in
-            Button(action.label(for: snapshot.role)) {
-                if action == .consent || action == .admit {
-                    confirmation = action
-                } else {
-                    model.run(.admissionSubmit(action), generation: current)
-                }
-            }
-        }
+        actions
         if snapshot.hasPacket {
             Text(
                 "After a resume, export the saved packet. Copy out to the intended peer’s in. A local export gives no receipt."
@@ -91,26 +83,39 @@ struct AdmissionControls: View {
             }
         }
         CancelAdmission(model: model)
-            .alert(
-                confirmation == .consent
-                    ? "Share contact details with D2?" : "Admit the new device D2?",
-                isPresented: Binding(
-                    get: { confirmation != nil },
-                    set: { if !$0 { confirmation = nil } }
-                ),
-                presenting: confirmation
-            ) { action in
-                Button("Go back", role: .cancel) {}
-                Button(action.label(for: snapshot.role)) {
+    }
+
+    private var actions: some View {
+        let current = model.generation
+        return ForEach(snapshot.actions, id: \.self) { action in
+            Button(action.label(for: snapshot.role)) {
+                if action == .consent || action == .admit {
+                    confirmation = action
+                } else {
                     model.run(.admissionSubmit(action), generation: current)
                 }
-            } message: { action in
-                Text(
-                    action == .consent
-                        ? "D1 will introduce your device and its verified keys to D2. D2 and this device must then confirm their own keys directly."
-                        : "D2 can exchange test contact checks with the selected contact after direct key confirmation. D2 receives no management authority."
-                )
             }
+        }
+        .alert(
+            confirmation == .consent
+                ? "Share contact details with D2?" : "Admit the new device D2?",
+            isPresented: Binding(
+                get: { confirmation != nil },
+                set: { if !$0 { confirmation = nil } }
+            ),
+            presenting: confirmation
+        ) { action in
+            Button("Go back", role: .cancel) {}
+            Button(action.label(for: snapshot.role)) {
+                model.run(.admissionSubmit(action), generation: current)
+            }
+        } message: { action in
+            Text(
+                action == .consent
+                    ? "D1 will introduce your device and its verified keys to D2. D2 and this device must then confirm their own keys directly."
+                    : "D2 can exchange test contact checks with the selected contact after direct key confirmation. D2 receives no management authority."
+            )
+        }
     }
 }
 

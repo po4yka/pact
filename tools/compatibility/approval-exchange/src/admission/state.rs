@@ -123,6 +123,7 @@ pub(super) struct State {
     pub generations: [u64; 3],
     pub cards: [Vec<u8>; 3],
     pub links: [Link; 3],
+    pub contact_head: Vec<u8>,
     pub event: Vec<u8>,
     pub proof: Vec<u8>,
     pub consent: Vec<u8>,
@@ -130,7 +131,7 @@ pub(super) struct State {
     pub reply: Vec<u8>,
     pub request: Vec<u8>,
     pub secret: Zeroizing<Vec<u8>>,
-    pub challenge_packet: Vec<u8>,
+    pub pending_packet: Vec<u8>,
     pub answered: bool,
     pub proved: bool,
     pub output: Vec<u8>,
@@ -151,6 +152,7 @@ impl State {
             generations,
             cards,
             links: Default::default(),
+            contact_head: Vec::new(),
             event: vec![],
             proof: vec![],
             consent: vec![],
@@ -158,7 +160,7 @@ impl State {
             reply: vec![],
             request: vec![],
             secret: Zeroizing::default(),
-            challenge_packet: Vec::new(),
+            pending_packet: Vec::new(),
             answered: false,
             proved: false,
             output: vec![],
@@ -185,7 +187,7 @@ impl State {
 
     pub fn encode(&self) -> Result<Zeroizing<Vec<u8>>> {
         let mut w = Writer::default();
-        w.array(20)?;
+        w.array(21)?;
         w.uint(1)?;
         w.uint(self.role as u64)?;
         w.uint(self.peer as u64)?;
@@ -207,6 +209,7 @@ impl State {
             w.bytes(&l.head)?;
         }
         for b in [
+            &self.contact_head,
             &self.event,
             &self.proof,
             &self.consent,
@@ -214,7 +217,7 @@ impl State {
             &self.reply,
             &self.request,
             &*self.secret,
-            &self.challenge_packet,
+            &self.pending_packet,
         ] {
             w.bytes(b)?;
         }
@@ -233,7 +236,7 @@ impl State {
 
     pub fn read(bytes: &[u8]) -> Result<Self> {
         let mut r = Reader::new(bytes);
-        r.array(20)?;
+        r.array(21)?;
         r.require(1)?;
         let role = AdmissionRole::read(r.uint()?)?;
         let peer = AdmissionRole::read(r.uint()?)?;
@@ -257,6 +260,7 @@ impl State {
             l.theirs = r.bytes(256)?.to_vec();
             l.head = r.bytes(64)?.to_vec();
         }
+        let contact_head = r.bytes(64)?.to_vec();
         let event = r.bytes(MAX)?.to_vec();
         let proof = r.bytes(MAX)?.to_vec();
         let consent = r.bytes(MAX)?.to_vec();
@@ -264,7 +268,7 @@ impl State {
         let reply = r.bytes(MAX)?.to_vec();
         let request = r.bytes(MAX)?.to_vec();
         let secret = Zeroizing::new(r.bytes(64)?.to_vec());
-        let challenge_packet = r.bytes(MAX)?.to_vec();
+        let pending_packet = r.bytes(MAX)?.to_vec();
         let mut flag = || match r.uint()? {
             0 => Ok(false),
             1 => Ok(true),
@@ -274,7 +278,7 @@ impl State {
         let proved = flag()?;
         let output = r.bytes(MAX)?.to_vec();
         let mut history = Vec::new();
-        for _ in 0..r.array_up_to(24)? {
+        for _ in 0..r.array_in(0..=24)? {
             r.array(3)?;
             history.push(Delivery {
                 input: r.fixed()?,
@@ -291,6 +295,7 @@ impl State {
             generations,
             cards,
             links,
+            contact_head,
             event,
             proof,
             consent,
@@ -298,7 +303,7 @@ impl State {
             reply,
             request,
             secret,
-            challenge_packet,
+            pending_packet,
             answered,
             proved,
             output,
@@ -312,9 +317,10 @@ impl State {
             First => vec![ConfirmPeer],
             Setup => vec![ReadSetup],
             Second => vec![ConfirmLink],
-            Proof | Notice | Permission | Pins | Submission | Introduction | Reply | Waiting => {
+            Proof | Notice | Permission | Pins | Submission | Introduction | Reply => {
                 vec![Receive]
             }
+            Waiting => vec![Receive, Verify],
             Admission => vec![Admit],
             Step::AskConsent => vec![AdmissionAction::Consent],
             Direct => {

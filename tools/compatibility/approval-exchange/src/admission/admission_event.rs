@@ -303,5 +303,42 @@ impl State {
     }
 }
 
+impl State {
+    pub(super) fn accepted_head(&self, role: Role) -> Result<pact_protocol::TrustHead> {
+        use pact_types::{TrustStateHash, TrustStateVersion};
+        let owner = if role == Role::Contact {
+            Role::Contact
+        } else {
+            Role::Broker
+        };
+        let primary = self.card(owner)?;
+        let prior = Prior::from_broker(&primary)?;
+        let (version, hash) = if owner == Role::Contact {
+            (1, prior.head)
+        } else {
+            let mut w = Writer::default();
+            w.array(2)?;
+            w.text("Pact/TrustState/1")?;
+            w.array(4)?;
+            w.uint(2)?;
+            w.bytes(&prior.policy)?;
+            w.bytes(&[0; 32])?;
+            w.array(2)?;
+            for (card, management) in [(primary, 1), (self.card(Role::Device)?, 0)] {
+                w.array(4)?;
+                w.bytes(card.device.as_bytes())?;
+                w.bytes(card.bundle(None)?.0.as_bytes())?;
+                w.uint(management)?;
+                w.uint(1)?;
+            }
+            (2, digest(&w.finish()))
+        };
+        Ok(pact_protocol::TrustHead {
+            version: TrustStateVersion::new(version).ok_or(Rejected)?,
+            state_hash: TrustStateHash::from_bytes(hash),
+        })
+    }
+}
+
 #[cfg(test)]
 mod tests;

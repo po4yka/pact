@@ -35,13 +35,14 @@ pub(super) fn id<const N: usize>(bytes: &[u8]) -> Result<[u8; N]> {
     Ok(b)
 }
 
-pub(super) fn object(
-    sender: &Card,
-    recipient: &Card,
-    kind: u64,
-    head: &[u8; 64],
-    body: &[u8],
-) -> Result<Zeroizing<Vec<u8>>> {
+struct Address {
+    member: [u8; 32],
+    relationship: [u8; 32],
+    version: u64,
+    trust: [u8; 64],
+}
+
+fn object(sender: &Card, address: &Address, kind: u64, body: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
     let mut w = Writer::default();
     w.array(11)?;
     w.text("Pact/SignedObject/1")?;
@@ -50,11 +51,11 @@ pub(super) fn object(
     }
     w.bytes(sender.bundle(None)?.1.as_bytes())?;
     w.bytes(sender.device.as_bytes())?;
-    w.bytes(&recipient.nonce)?;
-    w.bytes(&head[..32])?;
+    w.bytes(&address.member)?;
+    w.bytes(&address.relationship)?;
     w.array(2)?;
-    w.uint(1)?;
-    w.bytes(head)?;
+    w.uint(address.version)?;
+    w.bytes(&address.trust)?;
     w.array(3)?;
     w.uint(0)?;
     w.bytes(body)?;
@@ -67,6 +68,25 @@ pub(super) fn checked<'a>(
     to: &Card,
     kind: u64,
     head: &[u8; 64],
+    packet: &'a [u8],
+) -> Result<&'a [u8]> {
+    let address = setup_address(to, head)?;
+    read_object(from, &address, kind, packet)
+}
+
+fn setup_address(to: &Card, head: &[u8; 64]) -> Result<Address> {
+    Ok(Address {
+        member: to.nonce,
+        relationship: head[..32].try_into().map_err(|_| Rejected)?,
+        version: 1,
+        trust: *head,
+    })
+}
+
+fn read_object<'a>(
+    from: &Card,
+    address: &Address,
+    kind: u64,
     packet: &'a [u8],
 ) -> Result<&'a [u8]> {
     let exact = crate::pairing::management::verify(from, packet)?;
@@ -87,7 +107,7 @@ pub(super) fn checked<'a>(
     let body = r.bytes(58_000)?;
     r.null()?;
     r.finish()?;
-    if object(from, to, kind, head, body)?.as_slice() != exact {
+    if object(from, address, kind, body)?.as_slice() != exact {
         return Err(Rejected);
     }
     Ok(body)
@@ -105,6 +125,50 @@ impl State {
     pub(super) fn local(&self) -> Result<Card> {
         self.card(self.role)
     }
+    fn address(&self, from: Role, to: Role, kind: u64, context: &[u8; 64]) -> Result<Address> {
+        if kind == 13 {
+            return setup_address(&self.card(to)?, context);
+        }
+        let member = if to == Role::Device {
+            self.card(Role::Broker)?.nonce
+        } else {
+            self.card(to)?.nonce
+        };
+        let head = self.accepted_head(from)?;
+        let link = if matches!(kind, 6 | 8) {
+            context.as_slice()
+        } else {
+            &self.contact_head
+        };
+        let relationship = id::<64>(link)?[..32].try_into().map_err(|_| Rejected)?;
+        Ok(Address {
+            member,
+            relationship,
+            version: head.version.get(),
+            trust: *head.state_hash.as_bytes(),
+        })
+    }
+    pub(super) fn checked<'a>(
+        &self,
+        from: Role,
+        to: Role,
+        kind: u64,
+        context: &[u8; 64],
+        packet: &'a [u8],
+    ) -> Result<&'a [u8]> {
+        let body = read_object(
+            &self.card(from)?,
+            &self.address(from, to, kind, context)?,
+            kind,
+            packet,
+        )?;
+        let [bound, data] = unpack(body, [64, 58_000])?;
+        if bound != context {
+            return Err(Rejected);
+        }
+        Ok(data)
+    }
+
     pub(super) fn signed(
         &self,
         e: &Exchange,
@@ -114,11 +178,13 @@ impl State {
         body: &[u8],
     ) -> Result<Zeroizing<Vec<u8>>> {
         let local = self.local()?;
-        crate::pairing::management::endorse(
-            e,
-            &local,
-            &object(&local, &self.card(to)?, kind, head, body)?,
-        )
+        let address = self.address(self.role, to, kind, head)?;
+        let wrapped = if kind == 13 {
+            Zeroizing::new(body.to_vec())
+        } else {
+            pack(&[head, body])?
+        };
+        crate::pairing::management::endorse(e, &local, &object(&local, &address, kind, &wrapped)?)
     }
     pub(super) fn pin(&self, other: Role, out: bool, direct: bool) -> Result<Pin> {
         let (sender, recipient) = if out {
@@ -133,7 +199,11 @@ impl State {
         if generation != self.pinned_generation(recipient)? {
             return Err(Rejected);
         }
-        let head: [u8; 64] = id(&link.head)?;
+        let head: [u8; 64] = if direct {
+            id(&self.contact_head)?
+        } else {
+            id(&link.head)?
+        };
         let a = self.card(sender)?;
         let b = self.card(recipient)?;
         let endpoint = |c: &Card| Endpoint {

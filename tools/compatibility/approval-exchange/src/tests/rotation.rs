@@ -27,6 +27,7 @@ use zeroize::Zeroizing;
 pub(super) struct Slots {
     items: Mutex<BTreeMap<SecretItem, SecretBytes>>,
     opens: AtomicU64,
+    pub(super) rebooted: std::sync::atomic::AtomicBool,
     readings: Mutex<std::collections::VecDeque<u64>>,
     expire_on_open: Mutex<Option<Arc<AtomicU64>>>,
 }
@@ -83,7 +84,11 @@ pub(super) fn trial_vault(
     Vault::new(
         Box::new(move || {
             Ok(Some(BootTime {
-                boot: [1; 32],
+                boot: [if clock.rebooted.load(Ordering::Acquire) {
+                    2
+                } else {
+                    1
+                }; 32],
                 millis: clock
                     .readings
                     .lock()

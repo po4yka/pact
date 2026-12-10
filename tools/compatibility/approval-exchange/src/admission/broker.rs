@@ -2,7 +2,7 @@
 
 use super::*;
 use Role::{Broker, Contact, Device};
-use wire::{Pin, checked, id, pack, unpack};
+use wire::{Pin, id, pack, unpack};
 
 impl State {
     fn route_head(&self, role: Role) -> Result<[u8; 64]> {
@@ -56,7 +56,7 @@ impl State {
             (Broker, Step::Permission, Action::Receive) => {
                 let msg = self.open(e, Contact, false, true, packet)?;
                 let head = self.route_head(Contact)?;
-                if checked(&self.card(Contact)?, &self.local()?, 5, &head, &msg)?
+                if self.checked(Contact, Broker, 5, &head, &msg)?
                     != self.consent_body(&head)?.as_slice()
                 {
                     return Err(Rejected);
@@ -74,11 +74,9 @@ impl State {
                 self.step = Step::Submission;
             }
             (Device, Step::Pins, Action::Receive) => {
-                let from = self.card(Broker)?;
-                let local = self.local()?;
                 let msg = self.open(e, Broker, false, true, packet)?;
                 let (card, generation, head, notice, consent) = {
-                    let data = checked(&from, &local, 6, &self.route_head(Broker)?, &msg)?;
+                    let data = self.checked(Broker, Device, 6, &self.route_head(Broker)?, &msg)?;
                     let [card, generation, head, notice, consent] =
                         unpack(data, [8192, 8, 64, 40_000, 8192])?;
                     (
@@ -92,8 +90,9 @@ impl State {
                 self.accept_event(notice)?;
                 self.accept_card(Contact, card)?;
                 self.pin_generation(Contact, generation)?;
+                self.contact_head = head.to_vec();
                 let binding = self.consent_body(&head)?;
-                if checked(&self.card(Contact)?, &from, 5, &head, consent)? != binding.as_slice() {
+                if self.checked(Contact, Broker, 5, &head, consent)? != binding.as_slice() {
                     return Err(Rejected);
                 }
                 self.consent = consent.to_vec();
@@ -114,10 +113,9 @@ impl State {
             }
             (Broker, Step::Submission, Action::Receive) => {
                 let msg = self.open(e, Device, false, true, packet)?;
-                let device = self.card(Device)?;
-                let offer = checked(&device, &self.local()?, 8, &self.route_head(Device)?, &msg)?;
+                let offer = self.checked(Device, Broker, 8, &self.route_head(Device)?, &msg)?;
                 let ctx = digest(&self.consent_body(&self.route_head(Contact)?)?);
-                let body = checked(&device, &self.card(Contact)?, 7, &ctx, offer)?;
+                let body = self.checked(Device, Contact, 7, &ctx, offer)?;
                 self.verify_offer(&ctx, body)?;
                 let intro = self.signed(e, Contact, 9, &self.route_head(Contact)?, offer)?;
                 self.output = self.seal(Contact, false, &intro)?;
@@ -125,11 +123,10 @@ impl State {
             }
             (Contact, Step::Introduction, Action::Receive) => {
                 let msg = self.open(e, Broker, false, true, packet)?;
-                let local = self.local()?;
                 let head = self.route_head(Broker)?;
-                let signed = checked(&self.card(Broker)?, &local, 9, &head, &msg)?;
+                let signed = self.checked(Broker, Contact, 9, &head, &msg)?;
                 let ctx = digest(&self.consent_body(&head)?);
-                let body = checked(&self.card(Device)?, &local, 7, &ctx, signed)?;
+                let body = self.checked(Device, Contact, 7, &ctx, signed)?;
                 self.offer = body.to_vec();
                 let theirs = self.verify_offer(&ctx, body)?.to_vec();
                 let mine = self.make_binding()?;
@@ -151,7 +148,7 @@ impl State {
             (Device, Step::Reply, Action::Receive) => {
                 let msg = self.open(e, Contact, true, false, packet)?;
                 let ctx = self.route_head(Contact)?;
-                let body = checked(&self.card(Contact)?, &self.local()?, 10, &ctx, &msg)?;
+                let body = self.checked(Contact, Device, 10, &ctx, &msg)?;
                 let [offer, theirs] = unpack(body, [64, 128])?;
                 if offer != digest(&self.offer) {
                     return Err(Rejected);

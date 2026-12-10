@@ -170,6 +170,19 @@ impl VaultLease {
     }
 }
 
+fn limit_row_size(connection: &Connection) -> Result<(), ErrorCategory> {
+    #[cfg(not(feature = "test-exchange"))]
+    let limit = 8192;
+    #[cfg(feature = "test-exchange")]
+    let limit =
+        i32::try_from(crate::ADMISSION_LIMIT + 8192).map_err(|_| ErrorCategory::StorageFailure)?;
+    connection
+        .set_limit(rusqlite::limits::Limit::SQLITE_LIMIT_LENGTH, limit)
+        .map_err(|_| ErrorCategory::StorageFailure)?;
+
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use std::error::Error;
@@ -275,17 +288,4 @@ mod tests {
         assert!(!directory.join("vault.sqlite3-wal").try_exists()?);
         Ok(())
     }
-}
-
-fn limit_row_size(connection: &Connection) -> Result<(), ErrorCategory> {
-    #[cfg(not(feature = "test-exchange"))]
-    let limit = 8192;
-    #[cfg(feature = "test-exchange")]
-    let limit =
-        i32::try_from(crate::ADMISSION_LIMIT + 8192).map_err(|_| ErrorCategory::StorageFailure)?;
-    connection
-        .set_limit(rusqlite::limits::Limit::SQLITE_LIMIT_LENGTH, limit)
-        .map_err(|_| ErrorCategory::StorageFailure)?;
-
-    Ok(())
 }

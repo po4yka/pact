@@ -71,6 +71,8 @@ Message type:
 | 13 | Pairing confirmation | 1 | [Possession](../../tools/compatibility/approval-exchange/ADMISSION-EVENT.md) | None | Stage B only |
 | 14 | Approval key possession | 3 | Possession | None | Stage B only |
 
+For Stage B types 5 through 12, the signed message body contains two byte strings: the expected link or offer transcript commitment and the type-specific body. Types 6 and 8 use the private D1–D2 relationship. The other types keep the original contact relationship. The recipient reference identifies the member. D1 and D2 belong to the same member. Each sender binds its accepted trust head.
+
 Key usage ([ARCHITECTURE.md §5.4](../../docs/ARCHITECTURE.md#54-public-key-bundle)): 1 is device management, 2 is approval, and 3 is possession of the approval keys for Stage B admission. An encryption key does not sign, so it has no value.
 
 An integer that is not in a table is malformed input. A key usage that is in the table but is not the value of the message type is malformed input.

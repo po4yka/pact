@@ -19,7 +19,7 @@ fn receive(d: &Device, bytes: &[u8]) -> AdmissionView {
     apply(d, Action::Receive, bytes)
 }
 
-fn compare(broker: &Device, peer: &Device) {
+fn compare(broker: &Device, peer: &Device) -> String {
     let a = packet(broker);
     let b = packet(peer);
     let af = apply(broker, Action::ReadCard, &b);
@@ -34,6 +34,7 @@ fn compare(broker: &Device, peer: &Device) {
     assert_eq!(af.fingerprint, bf.fingerprint);
     apply(broker, Action::ConfirmLink, &[]);
     apply(peer, Action::ConfirmLink, &[]);
+    af.fingerprint.unwrap()
 }
 
 /// Recreate the Rust objects, SQLite connection and disposable file journal. The
@@ -78,7 +79,12 @@ fn admission_restores_the_exact_introduction_and_completes_directly() {
     ] {
         d.session.admission_start(role).unwrap();
     }
-    compare(&broker, &contact);
+    let original = compare(&broker, &contact);
+    let broker_card = packet(&broker);
+    let mut r = pact_codec::Reader::new(&broker_card);
+    r.array(2).unwrap();
+    r.bytes(1).unwrap();
+    let owner = crate::identity::Card::read(r.bytes(8192).unwrap()).unwrap();
     compare(&broker, &new);
     receive(&broker, &packet(&new));
     let notice = allow(&broker, Action::Admit);
@@ -154,8 +160,58 @@ fn admission_restores_the_exact_introduction_and_completes_directly() {
     assert_eq!(packet(&contact), ack_contact);
     receive(&new, &ack_contact);
     let check = allow(&new, Action::Verify);
+    apply(&new, Action::Retry, &b);
+    assert_eq!(packet(&new), ack_new);
+    restart(&mut new, 2);
+    new.session.admission_resume().unwrap();
+    assert_eq!(allow(&new, Action::Verify), check);
+    let (route, clear) = contact
+        .session
+        .vault
+        .receive(&check, rotation::open)
+        .unwrap();
+    let message = crate::capsule::parse(&clear).unwrap().message;
+    let mut r = pact_codec::Reader::new(message);
+    r.array(11).unwrap();
+    r.text(32).unwrap();
+    for value in [1, 1, 1, 2] {
+        r.require(value).unwrap();
+    }
+    r.fixed::<64>().unwrap();
+    r.fixed::<32>().unwrap();
+    r.fixed::<32>().unwrap();
+    assert_eq!(&r.fixed::<32>().unwrap(), route.relationship.as_bytes());
+    r.array(2).unwrap();
+    r.require(2).unwrap();
+    r.fixed::<64>().unwrap();
+    r.array(3).unwrap();
+    r.require(0).unwrap();
+    let request = pact_protocol::ApprovalRequest::decode(r.bytes(65536).unwrap()).unwrap();
+    assert_eq!(
+        crate::pairing::fingerprint(request.request_policy_hash.as_bytes()),
+        original
+    );
+    assert_eq!(route.relationship, request.relationship_id);
+    assert_eq!(
+        route.relationship.as_bytes(),
+        &request.request_policy_hash.as_bytes()[..32]
+    );
     receive(&contact, &check);
     let answer = allow(&contact, Action::Verify);
+    let (response_route, clear) = new.session.vault.receive(&answer, rotation::open).unwrap();
+    assert_eq!(response_route.relationship, route.relationship);
+    let mut r = pact_codec::Reader::new(crate::capsule::parse(&clear).unwrap().message);
+    r.array(11).unwrap();
+    r.text(32).unwrap();
+    for value in [1, 1, 2, 2] {
+        r.require(value).unwrap();
+    }
+    r.fixed::<64>().unwrap();
+    r.fixed::<32>().unwrap();
+    assert_eq!(r.fixed::<32>().unwrap(), owner.nonce);
+    assert_eq!(&r.fixed::<32>().unwrap(), route.relationship.as_bytes());
+    r.array(2).unwrap();
+    r.require(1).unwrap();
     let done = receive(&new, &answer);
     assert_eq!(done.step, "Trial completed");
 }
@@ -185,4 +241,21 @@ fn pending_admission_does_not_extend_the_deadline_or_survive_cancel() {
     assert!(next_key.0 > previous_key.0);
     assert_ne!(next_key.1, previous_key.1);
     assert!(d.session.admission_handoff(original).is_err());
+}
+
+#[test]
+fn reboot_rejects_recovery_and_cancellation_retires_the_foreground_handle() {
+    let mut d = device(1);
+    d.session.admission_start(Role::Broker).unwrap();
+    let saved = packet(&d);
+    d.slots.rebooted.store(true, Ordering::Release);
+    restart(&mut d, 1);
+    assert!(d.session.admission_resume().is_err());
+    assert!(d.session.admission_handoff(saved).is_err());
+    d.session.admission_cancel().unwrap();
+    let cancelled = d.session.clone();
+    restart(&mut d, 1);
+    d.session.admission_start(Role::Contact).unwrap();
+    assert!(cancelled.admission_cancel().is_err());
+    assert!(!packet(&d).is_empty());
 }

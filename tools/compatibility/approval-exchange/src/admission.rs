@@ -120,15 +120,17 @@ impl Exchange {
     }
     pub fn admission_resume(&self) -> Result<AdmissionView> {
         guard(|| {
-            *self.admission_card.lock().map_err(|_| Rejected)? = None;
+            let bound = *self.admission_card.lock().map_err(|_| Rejected)?;
             self.check()?;
             self.vault.open_admission_vault(false)?;
             let (s, _) = self.admission_state()?;
             let local = s.local()?;
-            if !local.matches_keys(
-                &self.callback(|n| n.keys())?,
-                &self.callback(|n| n.management_keys())?,
-            ) {
+            if bound.is_some_and(|previous| previous != local.hash)
+                || !local.matches_keys(
+                    &self.callback(|n| n.keys())?,
+                    &self.callback(|n| n.management_keys())?,
+                )
+            {
                 return Err(Stale);
             }
             let (generation, key) = self.vault.recipient_public()?;
@@ -245,7 +247,7 @@ impl Exchange {
                 None => self.vault.admission_identity()?,
             };
             self.vault.cancel_admission(target)?;
-            *self.admission_card.lock().map_err(|_| Rejected)? = None;
+            self.lock();
             Ok(())
         })
     }
