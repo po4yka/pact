@@ -344,14 +344,14 @@ nonisolated final class Session: Sendable {
 }
 
 private extension Session {
-    func admissionStep(_ view: AdmissionView, core: Exchange) throws -> Step {
+    nonisolated func admissionStep(_ view: AdmissionView, core: Exchange) throws -> Step {
         if view.hasPacket {
             try publish(core.admissionPacket(), kind: .admission)
         }
         return .admission(view)
     }
 
-    func executeAdmission(_ action: Action) throws -> Step {
+    nonisolated func executeAdmission(_ action: Action) throws -> Step {
         switch action {
         case .admissionStart(let role):
             try signer.configure(.startAdmission)

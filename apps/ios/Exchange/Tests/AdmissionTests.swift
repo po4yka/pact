@@ -2,6 +2,7 @@
 
 import ExchangeBindings
 import Foundation
+import PactCoreFFI
 import Security
 import Testing
 
@@ -34,10 +35,10 @@ nonisolated struct AdmissionTests {
     @Test
     func deviceOnlyKeyHandleAccessChecksTheStoredACL() throws {
         let policy = kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly
-        let presence = try #require(
-            SecAccessControlCreateWithFlags(nil, policy, .userPresence, nil)
-        )
-        let weak = try #require(SecAccessControlCreateWithFlags(nil, policy, [], nil))
+        let presenceACL = SecAccessControlCreateWithFlags(nil, policy, .userPresence, nil)
+        let weakACL = SecAccessControlCreateWithFlags(nil, policy, [], nil)
+        let presence = try #require(presenceACL)
+        let weak = try #require(weakACL)
         let reference = Data([42])
         let attributes: [CFString: Any] = [
             kSecAttrService: "dev.po4yka.pact.exchange.admission.handles",
