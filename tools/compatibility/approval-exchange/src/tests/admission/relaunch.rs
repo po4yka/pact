@@ -20,7 +20,7 @@ use std::{
 };
 use zeroize::Zeroizing;
 
-pub(super) const DATABASE: &str = "PACT_TEST_REOPEN_ADMISSION_DATABASE";
+pub(super) const MARKER: &str = ".pact-admission-relaunch-test";
 const ITEMS: [SecretItem; 6] = [
     VaultDekA,
     VaultDekB,
@@ -32,12 +32,13 @@ const ITEMS: [SecretItem; 6] = [
 
 pub(super) fn check(d: &Device, expected: &[u8]) {
     d.session.lock();
+    std::fs::write(d.path.join(MARKER), []).unwrap();
     let mut child = Command::new(std::env::current_exe().unwrap())
         .args([
             "--exact",
             "tests::admission::admission_restores_the_exact_introduction_and_completes_directly",
         ])
-        .env(DATABASE, &d.path)
+        .current_dir(&d.path)
         .stdin(Stdio::piped())
         .spawn()
         .unwrap();

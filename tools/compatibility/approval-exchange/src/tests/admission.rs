@@ -74,8 +74,8 @@ fn reopen(d: &Device, path: &std::path::Path, key: u8) -> Arc<Exchange> {
 
 #[test]
 fn admission_restores_the_exact_introduction_and_completes_directly() {
-    if let Some(path) = std::env::var_os(relaunch::DATABASE) {
-        relaunch::resume_in_child(std::path::Path::new(&path));
+    if std::path::Path::new(relaunch::MARKER).exists() {
+        relaunch::resume_in_child(&std::env::current_dir().unwrap());
         return;
     }
     let mut broker = device(1);
