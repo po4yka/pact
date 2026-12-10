@@ -5,7 +5,7 @@ use crate::api::Signatures;
 use pact_crypto::signature::{CompositeVerifyingKey, MlDsa87PublicKey, P256PublicKey};
 
 /// Only management keys from the compared offer can endorse an update.
-pub(super) fn verify<'a>(sender: &Card, signed: &'a [u8]) -> Result<&'a [u8]> {
+pub(crate) fn verify<'a>(sender: &Card, signed: &'a [u8]) -> Result<&'a [u8]> {
     let payload = capsule::parse(signed)?;
     verify_fields(sender, &payload)?;
     Ok(payload.message)
