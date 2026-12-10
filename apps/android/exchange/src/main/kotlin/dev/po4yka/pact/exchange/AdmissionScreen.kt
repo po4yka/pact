@@ -2,6 +2,8 @@
 
 package dev.po4yka.pact.exchange
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -11,6 +13,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import uniffi.approval_exchange.AdmissionAction
 import uniffi.approval_exchange.AdmissionRole
@@ -42,41 +45,47 @@ private fun AdmissionAction.label(role: AdmissionRole): Int =
 
 @Composable
 internal fun AdmissionSetup(choose: (AdmissionCommand) -> Unit) {
-    Text(stringResource(R.string.admission_terms))
-    Text(stringResource(R.string.admission_sequence))
-    Choice(R.string.admission_resume) { choose(AdmissionCommand.Resume) }
-    AdmissionRole.entries.forEach { role ->
-        Choice(role.label) { choose(AdmissionCommand.Start(role)) }
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text(stringResource(R.string.admission_terms))
+        Text(stringResource(R.string.admission_sequence))
+        Choice(R.string.admission_resume) { choose(AdmissionCommand.Resume) }
+        AdmissionRole.entries.forEach { role ->
+            Choice(role.label) { choose(AdmissionCommand.Start(role)) }
+        }
+        CancelAdmission { choose(AdmissionCommand.Cancel) }
     }
-    CancelAdmission { choose(AdmissionCommand.Cancel) }
 }
 
 @Composable
 internal fun AdmissionScreen(view: AdmissionView, choose: (AdmissionCommand) -> Unit) {
-    Text(stringResource(view.role.label))
-    Text(view.step, Modifier.sensitiveData())
-    val admissionDecision =
-        AdmissionAction.CONSENT in view.actions || AdmissionAction.ADMIT in view.actions
-    view.fingerprint?.let {
-        Text(stringResource(R.string.compare_codes))
-        Text(it, Modifier.sensitiveData(), fontFamily = FontFamily.Monospace)
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text(stringResource(view.role.label))
+        Text(view.step, Modifier.sensitiveData())
+        val admissionDecision =
+            AdmissionAction.CONSENT in view.actions || AdmissionAction.ADMIT in view.actions
+        view.fingerprint?.let {
+            Text(stringResource(R.string.compare_codes))
+            Text(it, Modifier.sensitiveData(), fontFamily = FontFamily.Monospace)
+        }
+        if (admissionDecision) Text(stringResource(R.string.admission_terms))
+        for (action in view.actions) {
+            Choice(action.label(view.role)) { choose(AdmissionCommand.Submit(action)) }
+        }
+        if (view.hasPacket) {
+            Choice(R.string.admission_export) { choose(AdmissionCommand.Export) }
+        }
+        CancelAdmission { choose(AdmissionCommand.Cancel) }
     }
-    if (admissionDecision) Text(stringResource(R.string.admission_terms))
-    for (action in view.actions) {
-        Choice(action.label(view.role)) { choose(AdmissionCommand.Submit(action)) }
-    }
-    if (view.hasPacket) {
-        Choice(R.string.admission_export) { choose(AdmissionCommand.Export) }
-    }
-    CancelAdmission { choose(AdmissionCommand.Cancel) }
 }
 
 @Composable
 private fun CancelAdmission(cancel: () -> Unit) {
-    var confirm by remember { mutableStateOf(false) }
-    if (confirm) {
-        Text(stringResource(R.string.admission_cancel_warning))
-        Choice(R.string.admission_cancel_confirm, cancel)
-        Choice(android.R.string.cancel) { confirm = false }
-    } else Choice(R.string.admission_cancel) { confirm = true }
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        var confirm by remember { mutableStateOf(false) }
+        if (confirm) {
+            Text(stringResource(R.string.admission_cancel_warning))
+            Choice(R.string.admission_cancel_confirm, cancel)
+            Choice(android.R.string.cancel) { confirm = false }
+        } else Choice(R.string.admission_cancel) { confirm = true }
+    }
 }
