@@ -11,7 +11,7 @@ import org.gradle.kotlin.dsl.register
 import org.gradle.kotlin.dsl.withType
 
 /**
- * The plugin `pact.detekt`: detekt 2.0.0-alpha.7 as an advisory check (docs/STATIC-ANALYSIS.md
+ * The plugin `pact.detekt`: detekt 2.0.0-alpha.8 as an advisory check (docs/STATIC-ANALYSIS.md
  * §4.5).
  *
  * build-logic compiles this class, and puts the detekt plugin on the classpath, only with
@@ -42,8 +42,6 @@ class PactDetektPlugin : Plugin<Project> {
         val reportMerge = rootProject.tasks.named<ReportMergeTask>(REPORT_MERGE_TASK)
         tasks.withType<Detekt>().configureEach {
             exclude("dev/po4yka/pact/core/ffi/generated/**")
-            val kspTask = "ksp${name.removePrefix("detekt")}Kotlin"
-            dependsOn(tasks.matching { it.name == kspTask })
             reports.sarif.required.set(true)
             if (!name.contains(RELEASE_VARIANT)) {
                 finalizedBy(reportMerge)
