@@ -18,7 +18,7 @@ kotlinx-serialization = "1.13.0"
 kotlinx-collections-immutable = "0.5.2"
 jna = "5.19.1"
 
-compose-bom = "2026.11.01"
+compose-bom = "2026.12.00"
 androidx-activity = "1.13.0"
 androidx-annotation = "1.7.1"
 androidx-lifecycle = "2.11.1"
