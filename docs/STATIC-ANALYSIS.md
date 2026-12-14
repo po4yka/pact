@@ -148,7 +148,6 @@ The user approved detekt 2.0 in an alpha release as an advisory check. detekt 1.
 - The CI job runs detekt with type resolution. The job is not a required check. Its SARIF report goes to GitHub code scanning.
 - An alpha release can change the configuration format and the rule names. When detekt 2.0 has a stable release, the job becomes blocking ([§10](#10-open-items)).
 - `detektMain` runs `detektDebug` and `detektRelease`, and both analyze `src/main`. The merged report holds only the reports of the tasks whose names do not contain `Release`, so each finding occurs once. No module has a source set of the release build type. A change that adds one MUST also merge its report.
-- This alpha release does not declare the dependency of `detekt<Variant>` on `ksp<Variant>Kotlin`, so the plugin adds it.
 
 ### 4.6. Module rules
 
@@ -414,7 +413,7 @@ A protocol state machine or a generated table can need an exception. Protocol te
 - [ktfmt releases](https://github.com/Kotlin/ktfmt/releases) and [ktfmt-gradle releases](https://github.com/cortinico/ktfmt-gradle/releases).
 - [Compose lint checks](https://repo1.maven.org/maven2/com/slack/lint/compose/compose-lint-checks/) and [Android security lints](https://github.com/google/android-security-lints).
 - [detekt releases](https://github.com/detekt/detekt/releases), [detekt compatibility](https://detekt.dev/docs/introduction/compatibility/), [detekt 2.0 migration](https://detekt.dev/docs/next/introduction/migration), and [detekt issue 8865](https://github.com/detekt/detekt/issues/8865).
-- [detekt 2.0.0-alpha.7 default configuration](https://github.com/detekt/detekt/blob/v2.0.0-alpha.7/detekt-core/src/main/resources/default-detekt-config.yml).
+- [detekt 2.0.0-alpha.8 default configuration](https://github.com/detekt/detekt/blob/v2.0.0-alpha.8/detekt-core/src/main/resources/default-detekt-config.yml).
 - [Gradle command-line interface](https://docs.gradle.org/current/userguide/command_line_interface.html) and [gradle/actions releases](https://github.com/gradle/actions/releases).
 
 ### 11.3. Apple
