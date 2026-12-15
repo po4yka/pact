@@ -14,6 +14,13 @@ extension ProfilePurpose {
 }
 
 extension ProfileStatus {
+    var usage: LocalizedStringKey {
+        switch self {
+        case .candidate: "Not used in this version"
+        case .implementedCandidate: "Used in this version"
+        }
+    }
+
     var label: LocalizedStringKey {
         switch self {
         case .candidate: "Candidate"

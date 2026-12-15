@@ -5,6 +5,7 @@ import SwiftUI
 
 struct AboutScreen: View {
     let core: any PactCore
+    var selection: ProfileID?
     let onOpenProfile: (ProfileID) -> Void
 
     @State private var model: AboutModel?
@@ -13,6 +14,7 @@ struct AboutScreen: View {
     var body: some View {
         AboutContent(
             state: model?.state ?? .loading,
+            selection: selection,
             onOpenProfile: onOpenProfile,
             onRetry: { attempt += 1 }
         )
@@ -32,6 +34,7 @@ struct AboutScreen: View {
 /// and previews can show each state.
 struct AboutContent: View {
     let state: AboutModel.State
+    var selection: ProfileID?
     let onOpenProfile: (ProfileID) -> Void
     let onRetry: () -> Void
 
@@ -40,20 +43,46 @@ struct AboutContent: View {
         case .loading:
             ProgressView("Loading")
         case .loaded(let info):
-            List {
-                Section {
-                    LabeledContent("Version of the Rust core") {
-                        Text(verbatim: info.coreVersion).foregroundStyle(.primary)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 24) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Cryptographic profiles")
+                                .font(.headline)
+                                .accessibilityAddTraits(.isHeader)
+                            Text("These profile formats are under review.")
+                                .font(.callout)
+                        }
+                        .padding()
+                        ForEach(info.profiles) { profile in
+                            Divider().padding(.leading)
+                            ProfileRow(profile: profile, selected: profile.id == selection) {
+                                onOpenProfile(profile.id)
+                            }
+                        }
                     }
-                }
-                Section {
-                    ForEach(info.profiles) { profile in
-                        ProfileRow(profile: profile) { onOpenProfile(profile.id) }
+                    .background(Color(uiColor: .secondarySystemGroupedBackground))
+                    .clipShape(.rect(cornerRadius: 24))
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Technical details")
+                            .font(.headline)
+                            .accessibilityAddTraits(.isHeader)
+                        LabeledContent("Version of the Rust core") {
+                            Text(verbatim: info.coreVersion).foregroundStyle(.primary)
+                        }
                     }
-                } header: {
-                    Text("Cryptographic profiles").foregroundStyle(Color.primary).font(.headline)
+                    .padding()
+                    .background(
+                        Color(uiColor: .secondarySystemGroupedBackground),
+                        in: .rect(cornerRadius: 24)
+                    )
                 }
+                .frame(maxWidth: 640, alignment: .leading)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 16)
+                .frame(maxWidth: .infinity)
             }
+            .background(Color(uiColor: .systemGroupedBackground))
         case .failed(let error):
             ContentUnavailableView {
                 Label("Pact cannot show this data", systemImage: "exclamationmark.triangle")
@@ -68,22 +97,42 @@ struct AboutContent: View {
 
 private struct ProfileRow: View {
     let profile: CryptoProfile
+    let selected: Bool
     let onOpen: () -> Void
 
     var body: some View {
         Button(action: onOpen) {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(verbatim: profile.id.rawValue).font(.headline)
-                    Text(profile.purpose.label).font(.callout)
-                    Text(profile.status.label).font(.subheadline.weight(.medium))
+                    Text(profile.purpose.label).font(.headline)
+                    Text(profile.status.usage).font(.callout)
+                    Text(verbatim: profile.id.rawValue)
+                        .font(.subheadline.monospaced())
+                        .foregroundStyle(Color.primary.opacity(0.75))
                 }
                 Spacer()
-                Image(systemName: "chevron.forward").accessibilityHidden(true)
+                Image(systemName: "chevron.forward")
+                    .foregroundStyle(Color.primary)
+                    .accessibilityHidden(true)
             }
+            .padding(.horizontal)
+            .padding(.vertical, 12)
+            .contentShape(Rectangle())
         }
         .tint(.primary)
+        .background(selected ? Color.primary.opacity(0.1) : Color.clear)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityLabel(spokenLabel)
         .accessibilityHint("Shows the profile")
+    }
+
+    private var spokenLabel: Text {
+        let purpose = Text(profile.purpose.label)
+        let identifier = Text(verbatim: profile.id.rawValue)
+        switch profile.status {
+        case .candidate: return Text("\(purpose), Not used here, \(identifier)")
+        case .implementedCandidate: return Text("\(purpose), Used here, \(identifier)")
+        }
     }
 }
 

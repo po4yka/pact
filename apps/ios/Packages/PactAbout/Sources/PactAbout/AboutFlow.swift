@@ -3,7 +3,7 @@
 import PactCoreFFI
 public import SwiftUI
 
-/// The About flow: a navigation stack with a typed path
+/// The About flow uses one typed path for the stack and the split view
 /// (docs/PLATFORM-STACK.md §4.5).
 ///
 /// The flow reads the Rust core from the environment. Without an injection,
@@ -11,24 +11,68 @@ public import SwiftUI
 /// unsupported-capability error.
 public struct AboutFlow: View {
     @Environment(\.pactCore) private var core
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var router = AboutRouter()
 
     /// Creates the flow. It reads the Rust core from the environment.
     public init() {}
 
-    /// The navigation stack of the flow.
+    /// The layout adapts to the current width without changing the selected profile.
     public var body: some View {
         @Bindable var router = router
-        NavigationStack(path: $router.path) {
-            AboutScreen(core: core) { profileID in
-                router.open(.profile(profileID))
-            }
-            .navigationDestination(for: AboutRoute.self) { route in
-                switch route {
-                case .profile(let profileID):
+        if sizeClass == .regular {
+            AboutSplitView {
+                AboutScreen(core: core, selection: router.selectedProfile) { profileID in
+                    withAnimation(reduceMotion ? nil : .smooth) {
+                        router.select(profileID)
+                    }
+                }
+            } detail: {
+                if let profileID = router.selectedProfile {
                     ProfileScreen(profileID: profileID, core: core)
+                        .id(profileID)
+                        .transition(.opacity)
+                } else {
+                    ContentUnavailableView("Select a profile", systemImage: "list.bullet")
+                }
+            }
+        } else {
+            NavigationStack(path: $router.path) {
+                AboutScreen(core: core) { profileID in
+                    router.open(.profile(profileID))
+                }
+                .navigationDestination(for: AboutRoute.self) { route in
+                    switch route {
+                    case .profile(let profileID):
+                        ProfileScreen(profileID: profileID, core: core)
+                    }
                 }
             }
         }
+    }
+}
+
+/// Keep the selected row beside its details when the window has space for both.
+struct AboutSplitView<Sidebar: View, Detail: View>: View {
+    @ViewBuilder let sidebar: () -> Sidebar
+    @ViewBuilder let detail: () -> Detail
+
+    var body: some View {
+        NavigationSplitView {
+            sidebar()
+                .navigationSplitViewColumnWidth(min: 300, ideal: 360)
+                .toolbar {
+                    ToolbarItem(placement: .principal) {
+                        Text("About Pact")
+                            .font(.headline)
+                            .foregroundStyle(Color.primary)
+                            .accessibilityAddTraits(.isHeader)
+                    }
+                }
+        } detail: {
+            detail()
+        }
+        .navigationSplitViewStyle(.balanced)
     }
 }

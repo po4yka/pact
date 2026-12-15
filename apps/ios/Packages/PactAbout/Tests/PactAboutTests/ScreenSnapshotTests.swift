@@ -34,6 +34,39 @@ import UIKit
         assertSnapshot(of: screen, as: variant.strategy(), named: variant.rawValue)
     }
 
+    @Test func theWideLayoutShowsTheSelectedProfileAndItsDetails() {
+        let profile = sampleCoreInfo.profiles[2]
+        let screen = AboutSplitView {
+            AboutContent(
+                state: .loaded(sampleCoreInfo),
+                selection: profile.id,
+                onOpenProfile: { _ in },
+                onRetry: {}
+            )
+            .navigationTitle("About Pact")
+        } detail: {
+            ProfileContent(state: .loaded(profile))
+                .navigationTitle(Text(verbatim: profile.id.rawValue))
+        }
+        let traits = UITraitCollection { traits in
+            traits.userInterfaceIdiom = .pad
+            traits.displayScale = 2
+            traits.horizontalSizeClass = .regular
+            traits.verticalSizeClass = .regular
+            traits.userInterfaceStyle = .light
+            traits.preferredContentSizeCategory = .large
+        }
+        let tablet = ViewImageConfig(
+            safeArea: UIEdgeInsets(top: 24, left: 0, bottom: 20, right: 0),
+            size: CGSize(width: 1194, height: 834),
+            traits: traits
+        )
+        assertSnapshot(
+            of: screen,
+            as: .image(perceptualPrecision: 0.98, layout: .device(config: tablet), traits: traits)
+        )
+    }
+
     @Test(arguments: SnapshotVariant.allCases)
     func theProfileScreenAgreesWithItsRecordedSnapshot(variant: SnapshotVariant) {
         let profile = sampleCoreInfo.profiles[0]

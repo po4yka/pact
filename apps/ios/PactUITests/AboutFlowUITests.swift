@@ -26,7 +26,7 @@ nonisolated final class AboutFlowUITests: XCTestCase {
         ("Pact-Vault-1", "Vault encryption"),
     ]
     /// The largest count of VoiceOver steps from the top of the About screen
-    /// to the last profile row. The screen has fewer elements.
+    /// to the version after the last profile. The screen has fewer elements.
     private static let voiceOverStepLimit = 20
 
     @MainActor
@@ -113,7 +113,7 @@ nonisolated final class AboutFlowUITests: XCTestCase {
 
         var utterances = [(try? voiceOver.currentSpeech())?.utterance].compactMap { $0 }
         while utterances.count < Self.voiceOverStepLimit,
-            !(utterances.last ?? "").contains("Pact-Vault-1")
+            !(utterances.last ?? "").contains(Self.fakeCoreVersion)
         {
             utterances.append(try voiceOver.moveForward().utterance)
         }
@@ -127,7 +127,8 @@ nonisolated final class AboutFlowUITests: XCTestCase {
                 utterances.contains { utterance in
                     utterance.contains(identifier) && utterance.contains(purpose)
                         && utterance.contains(
-                            identifier == "Pact-Vault-1" ? "Implemented candidate" : "Candidate"
+                            identifier == "Pact-Vault-1"
+                                ? "Used here" : "Not used here"
                         )
                         && utterance.localizedCaseInsensitiveContains("button")
                 },
@@ -163,10 +164,10 @@ nonisolated final class AboutFlowUITests: XCTestCase {
     }
 
     /// The button of the profile `identifier` on the About screen. VoiceOver
-    /// reads the label of the row with the identifier first.
+    /// reads the purpose and usage before the identifier.
     @MainActor
     private func profileRow(_ identifier: String, in app: XCUIApplication) -> XCUIElement {
-        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", identifier))
+        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", identifier))
             .firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: Self.timeout))
         return row

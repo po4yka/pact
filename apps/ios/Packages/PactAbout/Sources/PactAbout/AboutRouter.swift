@@ -21,6 +21,17 @@ public final class AboutRouter {
     /// Creates a router with an empty path.
     public init() {}
 
+    /// The split view and the compact stack use the same opaque selection.
+    var selectedProfile: ProfileID? {
+        if case .profile(let identifier) = path.last { return identifier }
+        return nil
+    }
+
+    /// Replace the detail instead of building a stack of sibling profiles.
+    func select(_ profile: ProfileID) {
+        path = [.profile(profile)]
+    }
+
     /// Shows the destination of `route` above the current screen.
     public func open(_ route: AboutRoute) {
         path.append(route)

@@ -45,13 +45,22 @@ struct ProfileContent: View {
             ProgressView("Loading")
         case .loaded(let profile):
             List {
-                LabeledContent("Purpose") { Text(profile.purpose.label).foregroundStyle(.primary) }
                 Section {
+                    LabeledContent("Purpose") {
+                        Text(profile.purpose.label).foregroundStyle(.primary)
+                    }
                     LabeledContent("Status") {
                         Text(profile.status.label).foregroundStyle(.primary)
                     }
-                } footer: {
-                    Text(profile.status.explanation).foregroundStyle(Color.primary).font(.callout)
+                }
+                Section {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Use in Pact")
+                            .font(.headline)
+                            .accessibilityAddTraits(.isHeader)
+                        Text(profile.status.explanation)
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
                 }
             }
         case .unknownProfile:
