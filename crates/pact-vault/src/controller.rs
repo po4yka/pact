@@ -39,6 +39,8 @@ struct Session {
     recipient_generation: u64,
     operation: Option<OperationToken>,
     last_time: Option<crate::BootTime>,
+    #[cfg(feature = "test-exchange")]
+    command: Option<command::Command>,
 }
 
 /// Coordinates protected storage, SQLite and foreground session invalidation.
@@ -52,6 +54,8 @@ pub struct Vault {
 }
 
 mod action;
+#[cfg(feature = "test-exchange")]
+mod command;
 mod recipient;
 use action::Action;
 
@@ -96,7 +100,7 @@ impl Vault {
     pub fn lock(&self) -> Result<()> {
         self.closed.store(true, Ordering::Release);
         let mut s = self.state()?;
-        s.active = None;
+        s.deactivate();
         s.operation = None;
         s.epoch = s
             .epoch
@@ -109,6 +113,7 @@ impl Vault {
     /// # Errors
     ///
     /// Refuses existing state, unavailable protection and incomplete storage writes.
+    /// Reports an unknown outcome if confirmation fails after publication.
     pub fn create(&self) -> Result<VaultStatus> {
         self.run(Action::Create)
     }
@@ -152,7 +157,7 @@ impl Vault {
         self.perform(
             action.payload_hash()?,
             matches!(action, Action::Create | Action::Unlock),
-            matches!(action, Action::Rotate | Action::Label(_)),
+            matches!(action, Action::Create | Action::Rotate | Action::Label(_)),
             |op, lease| {
                 let snapshot = if matches!(action, Action::Create) {
                     op.setup(lease)?
@@ -214,7 +219,7 @@ impl Vault {
                 Ok((status, output))
             }
             Err(e) => {
-                s.active = None;
+                s.deactivate();
                 Err(e)
             }
         }
@@ -288,6 +293,10 @@ impl Operation<'_> {
     /// Records `boot` as the newest committed snapshot. The caller releases the commit only
     /// after this returns, so a crash leaves at most one unreleased commit without an anchor.
     fn write_anchor(&self, boot: &Bootstrap) -> Result<()> {
+        self.delete(self.protect_anchor(boot)?)
+    }
+    /// Protects the new anchor and returns the slot that can now be deleted.
+    fn protect_anchor(&self, boot: &Bootstrap) -> Result<SecretItem> {
         let (current, other) = anchor_slots(boot.version);
         let anchor = SecretBytes::from_vec(boot.anchor()?)?;
         self.delete(current)?;
@@ -297,7 +306,7 @@ impl Operation<'_> {
                 .protect(current, ANCHOR, &anchor)
                 .map(|_| ())
         })?;
-        self.delete(other)
+        Ok(other)
     }
     /// Rejects an authenticated snapshot that is older than the anchor, before any slot change.
     fn check_anchor(&self, boot: &Bootstrap) -> Result<()> {
@@ -337,12 +346,21 @@ impl Operation<'_> {
         lease: &'l VaultLease,
         unlock: bool,
     ) -> Result<(crate::database::VaultConnection<'l>, Snapshot, SecretBytes)> {
+        self.authenticated_with(lease, unlock, |boot| self.required(slot(boot.generation)))
+    }
+
+    fn authenticated_with<'l, K: std::borrow::Borrow<SecretBytes>>(
+        &self,
+        lease: &'l VaultLease,
+        unlock: bool,
+        open: impl FnOnce(&Bootstrap) -> Result<K>,
+    ) -> Result<(crate::database::VaultConnection<'l>, Snapshot, K)> {
         let db = lease.connect(false)?;
         self.files()?;
         let bootstrap = Bootstrap::read(&db)?;
         let current = slot(bootstrap.generation);
-        let key = self.required(current)?;
-        let snapshot = self.read(&db, &key)?;
+        let key = open(&bootstrap)?;
+        let snapshot = self.read(&db, key.borrow())?;
         if current != slot(snapshot.boot.generation) {
             return Err(INVALID);
         }
@@ -350,7 +368,7 @@ impl Operation<'_> {
         if !unlock && self.guard()?.active != Some(snapshot.boot.vault) {
             return Err(ErrorCategory::StaleState);
         }
-        let snapshot = self.maintain(lease, &key, snapshot)?;
+        let snapshot = self.maintain(lease, key.borrow(), snapshot)?;
         Ok((db, snapshot, key))
     }
 
@@ -431,8 +449,10 @@ impl Operation<'_> {
         if !confirmed.boot.matches(expected) {
             return Err(INVALID);
         }
-        self.write_anchor(&confirmed.boot)
-            .or_else(|_| self.write_anchor(&confirmed.boot))?;
+        let previous = self
+            .protect_anchor(&confirmed.boot)
+            .or_else(|_| self.protect_anchor(&confirmed.boot))?;
+        self.delete(previous).or_else(|_| self.delete(previous))?;
         if let Some(item) = retired {
             self.delete(item)?;
         }

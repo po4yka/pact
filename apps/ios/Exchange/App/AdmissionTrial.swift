@@ -24,6 +24,7 @@ extension AdmissionAction {
         case .consent: "Allow D1 to share my contact details with D2"
         case .receive: "Verify incoming packet"
         case .retry: "Reissue the saved reply to this input file"
+        case .resend: "Resend the saved test contact check"
         case .challenge: "Send direct X-Wing challenge"
         case .verify:
             role == .device
@@ -72,6 +73,11 @@ struct AdmissionControls: View {
                 "Compare every character on both screens in person. Cancel the admission if anything differs."
             )
             Text(verbatim: fingerprint).font(.body.monospaced())
+        }
+        if snapshot.actions.contains(.verify) {
+            Text(
+                "Pact checks the vault three times to sign, prepare the file and confirm export. The two signing keys can also require separate approval."
+            )
         }
         actions
         if snapshot.hasPacket {

@@ -10,6 +10,12 @@ Use three separate installations. D1 is the broker. D2 is the new device. Carol 
 4. Each endpoint sends a direct challenge. Deliver each challenge to the other endpoint and return its acknowledgment. Either endpoint can answer first. Each endpoint activates its two routes when it has committed its answer and verified the answer to its own challenge.
 5. D2 sends a signed contact check on the active route. Carol verifies it and can confirm receipt. Return her signed decision to D2. The request and response retain the original contact relationship and policy. The request carries the admitted identity at version 2. The response addresses the same member as D1 and carries Carol’s version 1 head. This completes the trial.
 
+## User presence
+
+One synchronous admission command opens the protected vault key once for its record reads and commit. Each read still authenticates the current snapshot, anchor, routes and time. Only the calling thread can use this key for the same vault, salt and generation. An error, return or lock ends access. Other vault operations, recipient seeds and signing keys keep their own authorization checks.
+
+For a contact check or response, expect three vault authorizations. The command signs and saves the message. The app then reads the packet and checks it again before the final file rename. The two signing keys can require separate prompts. The platform determines how many dialogs appear.
+
 ## Message checks
 
 Use the [signed object registry](../../../protocol/schemas/signed-object.md) and the [event and possession rules](ADMISSION-EVENT.md). Each type from 5 through 13 requires both signatures of the verified management bundle. Type 14 uses both approval keys with possession purpose 3. Capsule tag 0 carries each addressed signed message. Tag 1 carries the admission event. Unknown types, mismatched fields and missing signatures stop the operation.
@@ -32,6 +38,10 @@ The receiver selects the expected reference before opening a seed. Provisional r
 ## Recovery and redelivery
 
 Each role can resume after a process restart on the same OS boot. Open the same protected vault and authorize access to the same signing keys. Compare the complete key set and the X-Wing public key with the stored card. Recover the step and outbox from the encrypted replay root. An empty transport directory is sufficient. The interactive deadline is five minutes from local reservation. Restart, retry and authorization prompts never renew it.
+
+While D2 waits for Carol's response, select **Resend the saved test contact check** to export the original encrypted request again. This action requires no input file or new signature. It remains available after resume until the request expires or D2 accepts the response.
+
+The direct contact check also has a signed UTC deadline. D2 starts its timer before the first signature. Carol starts hers when she receives the verified request. Each endpoint stores the signed expiry, the latest UTC reading and the earliest permitted end time since boot in the encrypted trial record. Elapsed time includes sleep. A later UTC reading can reduce the remaining interval. It cannot extend that interval. At either limit, or if a clock moves backward, the check closes. The app checks both clocks after each prompt, on resume, before acceptance and before each export or retry. A trial record from version 1 can resume only if it contains no direct request. Cancel an older pending check and start a new trial.
 
 To test recovery, terminate D1 after it commits the introduction and before D2 receives an acknowledgment. Reopen D1, select resume, and export the saved packet. Compare every byte with the first export. Resubmit the original encrypted offer or select the exact-input retry and verify the same result. An altered input fails. The Rust host regression opens the committed D1 vault in a separate process and compares its exported introduction byte for byte. An anonymous pipe supplies the test key store. The regression also recreates D2 while it awaits the final acknowledgment and completes a signed contact check.
 

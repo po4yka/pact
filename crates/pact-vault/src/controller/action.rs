@@ -8,6 +8,16 @@ use pact_types::{
 
 use super::{PayloadHash, Result, Snapshot, VaultStatus, digest};
 
+impl super::Session {
+    pub(super) fn deactivate(&mut self) {
+        self.active = None;
+        #[cfg(feature = "test-exchange")]
+        if let Some(command) = &mut self.command {
+            command.invalidate();
+        }
+    }
+}
+
 #[derive(Clone, Copy)]
 pub(super) enum Action<'a> {
     Create,

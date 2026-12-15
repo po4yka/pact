@@ -18,6 +18,7 @@ use zeroize::Zeroizing;
 
 mod admission_event;
 mod broker;
+mod deadline;
 mod direct;
 mod setup;
 mod state;
@@ -30,39 +31,60 @@ fn fresh() -> Result<[u8; 32]> {
     Ok(SystemEntropy::public_bytes()?)
 }
 
-struct Flight<'a>(&'a Exchange);
+pub(crate) struct Snapshot {
+    pub(crate) boot: pact_vault::BootTime,
+    pub(crate) before: u64,
+    bytes: Zeroizing<Vec<u8>>,
+}
+
+struct Flight<'a> {
+    exchange: &'a Exchange,
+    hash: [u8; 64],
+}
 
 impl Drop for Flight<'_> {
     fn drop(&mut self) {
-        if let Ok(mut flight) = self.0.admission_flight.lock() {
+        if let Ok(mut flight) = self.exchange.admission_flight.lock() {
             *flight = None;
         }
     }
 }
 
 impl Exchange {
+    fn admission_command<T>(&self, run: impl FnOnce() -> Result<T>) -> Result<T> {
+        guard(|| self.vault.with_admission_command(run))
+    }
+
     fn begin_admission_flight(&self, expected: [u8; 64]) -> Result<Flight<'_>> {
         let mut flight = self.admission_flight.lock().map_err(|_| Rejected)?;
         if flight.is_some() {
             return Err(Stale);
         }
         *flight = Some((expected, self.admission_serial.load(Ordering::Acquire)));
-        Ok(Flight(self))
+        Ok(Flight {
+            exchange: self,
+            hash: expected,
+        })
     }
 
-    pub(crate) fn check_admission_flight(&self) -> Result<()> {
+    pub(crate) fn check_admission_flight(&self) -> Result<Option<Snapshot>> {
         let flight = *self.admission_flight.lock().map_err(|_| Rejected)?;
         if let Some((expected, serial)) = flight {
             if serial != self.admission_serial.load(Ordering::Acquire) {
                 return Err(Stale);
             }
-            let (_, state) = self.vault.read_admission()?;
+            let (boot, state) = self.vault.read_admission()?;
             if digest(&state) != expected || serial != self.admission_serial.load(Ordering::Acquire)
             {
                 return Err(Stale);
             }
+            return Ok(Some(Snapshot {
+                boot,
+                before: boot.millis,
+                bytes: state,
+            }));
         }
-        Ok(())
+        Ok(None)
     }
     fn admission_state(&self) -> Result<(State, [u8; 64])> {
         self.check()?;
@@ -77,32 +99,33 @@ impl Exchange {
         }
         Ok((state, hash))
     }
-    fn store_admission(
+    fn write_admission(
         &self,
         state: &State,
         previous: Option<[u8; 64]>,
         pins: &[Pin],
-    ) -> Result<AdmissionView> {
+    ) -> Result<[u8; 64]> {
         let entries: Vec<_> = pins
             .iter()
             .map(|p| (p.route, p.side, p.key.as_slice()))
             .collect();
         self.check()?;
+        let bytes = state.encode()?;
         self.vault.commit_admission(
             state.generation,
             digest(&state.cards[state.role as usize]),
             previous,
-            &state.encode()?,
+            &bytes,
             &entries,
         )?;
-        self.admission_state()?.0.view()
+        Ok(digest(&bytes))
     }
 }
 
 #[uniffi::export]
 impl Exchange {
     pub fn admission_start(&self, role: AdmissionRole) -> Result<AdmissionView> {
-        guard(|| {
+        self.admission_command(|| {
             self.check()?;
             let (generation, public) = self.vault.start_trial()?;
             let card = Card::make(
@@ -112,36 +135,38 @@ impl Exchange {
             )?;
             let mut state = State::new(role, generation, card);
             state.output = state.card_file()?;
-            let view = self.store_admission(&state, None, &[])?;
+            self.write_admission(&state, None, &[])?;
+            let view = self.admission_state()?.0.view()?;
             *self.admission_card.lock().map_err(|_| Rejected)? =
                 Some(digest(&state.cards[state.role as usize]));
             Ok(view)
         })
     }
     pub fn admission_resume(&self) -> Result<AdmissionView> {
-        guard(|| {
+        self.admission_command(|| {
             let bound = *self.admission_card.lock().map_err(|_| Rejected)?;
             self.check()?;
             self.vault.open_admission_vault(false)?;
-            let (s, _) = self.admission_state()?;
+            let (mut s, old) = self.admission_state()?;
+            let mut flight = self.begin_admission_flight(old)?;
             let local = s.local()?;
-            if bound.is_some_and(|previous| previous != local.hash)
-                || !local.matches_keys(
-                    &self.callback(|n| n.keys())?,
-                    &self.callback(|n| n.management_keys())?,
-                )
-            {
+            if bound.is_some_and(|previous| previous != local.hash) {
+                return Err(Stale);
+            }
+            flight.check_deadline(&mut s)?;
+            let keys = self.callback(|n| n.keys())?;
+            flight.check_deadline(&mut s)?;
+            let management = self.callback(|n| n.management_keys())?;
+            flight.check_deadline(&mut s)?;
+            if !local.matches_keys(&keys, &management) {
                 return Err(Stale);
             }
             let (generation, key) = self.vault.recipient_public()?;
             if generation != s.generation || local.encryption.to_bytes().as_slice() != key {
                 return Err(Stale);
             }
-            let (state, _) = self.admission_state()?;
-            if state.cards[state.role as usize] != s.cards[s.role as usize] {
-                return Err(Stale);
-            }
-            let view = state.view()?;
+            flight.revalidate(&mut s)?;
+            let view = s.view()?;
             *self.admission_card.lock().map_err(|_| Rejected)? = Some(local.hash);
             Ok(view)
         })
@@ -151,7 +176,7 @@ impl Exchange {
         action: AdmissionAction,
         input: Vec<u8>,
     ) -> Result<AdmissionView> {
-        guard(|| {
+        self.admission_command(|| {
             if input.len() > MAX
                 || (matches!(
                     action,
@@ -161,7 +186,8 @@ impl Exchange {
                 return Err(Rejected);
             }
             let (mut s, old) = self.authorized_admission()?;
-            let _flight = self.begin_admission_flight(old)?;
+            let mut flight = self.begin_admission_flight(old)?;
+            flight.check_deadline(&mut s)?;
             let hash = digest(&input);
             if !input.is_empty()
                 && let Some(prior) = s.history.iter().find(|d| {
@@ -170,7 +196,7 @@ impl Exchange {
                 })
             {
                 s.output = prior.packet.clone();
-                return self.store_admission(&s, Some(old), &[]);
+                return flight.store(&mut s, &[]);
             }
             if !s.actions().contains(&action) {
                 return Err(Stale);
@@ -187,7 +213,7 @@ impl Exchange {
                     Step::Direct | Step::Active | Step::Waiting | Step::Review
                 ) =>
                 {
-                    s.direct(self, action, &input)?
+                    s.direct(&mut flight, action, &input)?
                 }
                 _ => s.broker(self, action, &input)?,
             };
@@ -215,13 +241,14 @@ impl Exchange {
                     packet: s.output.clone(),
                 });
             }
-            self.check_admission_flight()?;
-            self.store_admission(&s, Some(old), &pins)
+            flight.store(&mut s, &pins)
         })
     }
     pub fn admission_packet(&self) -> Result<Vec<u8>> {
-        guard(|| {
-            let (s, _) = self.authorized_admission()?;
+        self.admission_command(|| {
+            let (mut s, old) = self.authorized_admission()?;
+            let mut flight = self.begin_admission_flight(old)?;
+            flight.check_deadline(&mut s)?;
             if s.output.is_empty() {
                 return Err(Stale);
             }

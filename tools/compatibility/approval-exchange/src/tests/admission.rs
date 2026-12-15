@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use super::*;
+mod deadline;
+mod presence;
 mod relaunch;
 use crate::admission::{AdmissionAction as Action, AdmissionRole as Role, AdmissionView};
 
@@ -58,6 +60,8 @@ fn reopen(d: &Device, path: &std::path::Path, key: u8) -> Arc<Exchange> {
         pq: SigningKey::from_seed(&[key; 32].into()),
         retire: d.retire.clone(),
         elapsed: d.clock.clone(),
+        utc: d.utc.clone(),
+        cancel_on_clock: d.cancel_on_clock.clone(),
         latency: d.latency.clone(),
         prompts: d.prompts.clone(),
     };
@@ -173,8 +177,16 @@ fn admission_restores_the_exact_introduction_and_completes_directly() {
     apply(&new, Action::Retry, &b);
     assert_eq!(packet(&new), ack_new);
     restart(&mut new, 2);
-    new.session.admission_resume().unwrap();
-    assert_eq!(allow(&new, Action::Verify), check);
+    let waiting = new.session.admission_resume().unwrap();
+    assert!(waiting.actions.contains(&Action::Resend));
+    assert!(!waiting.actions.contains(&Action::Verify));
+    let prompts = new.prompts.load(Ordering::Acquire);
+    assert!(matches!(
+        new.session.admission_submit(Action::Verify, vec![]),
+        Err(ExchangeError::Stale)
+    ));
+    assert_eq!(allow(&new, Action::Resend), check);
+    assert_eq!(new.prompts.load(Ordering::Acquire), prompts);
     let (route, clear) = contact
         .session
         .vault
@@ -224,6 +236,7 @@ fn admission_restores_the_exact_introduction_and_completes_directly() {
     r.require(1).unwrap();
     let done = receive(&new, &answer);
     assert_eq!(done.step, "Trial completed");
+    assert!(!done.actions.contains(&Action::Resend));
 }
 
 #[test]

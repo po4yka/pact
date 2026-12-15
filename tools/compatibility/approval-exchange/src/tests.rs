@@ -21,6 +21,8 @@ struct TestKeys {
     key: p256::ecdsa::SigningKey,
     pq: SigningKey<MlDsa87>,
     elapsed: Arc<AtomicU64>,
+    utc: Arc<AtomicU64>,
+    cancel_on_clock: Arc<Mutex<Weak<Exchange>>>,
     latency: Arc<AtomicU64>,
     prompts: Arc<AtomicU64>,
 }
@@ -91,9 +93,16 @@ impl ExchangeNative for TestKeys {
             .to_vec())
     }
     fn clock(&self) -> Result<ExchangeClock> {
+        if let Some(exchange) = self.cancel_on_clock.lock().unwrap().upgrade() {
+            exchange.admission_cancel()?;
+        }
+        let utc_millis = self.utc.load(Ordering::Acquire);
+        if utc_millis == u64::MAX {
+            return Err(ExchangeError::Unavailable);
+        }
         Ok(ExchangeClock {
             elapsed_millis: self.elapsed.load(Ordering::Acquire),
-            utc_millis: 1_800_000_000_000,
+            utc_millis,
         })
     }
     fn enroll(&self, _: Vec<u8>) -> Result<Vec<Vec<u8>>> {
@@ -112,6 +121,8 @@ pub(crate) struct Device {
     pub(crate) session: Arc<Exchange>,
     retire: Arc<Mutex<Weak<Exchange>>>,
     clock: Arc<AtomicU64>,
+    utc: Arc<AtomicU64>,
+    cancel_on_clock: Arc<Mutex<Weak<Exchange>>>,
     latency: Arc<AtomicU64>,
     prompts: Arc<AtomicU64>,
     pub(crate) path: PathBuf,
@@ -144,9 +155,11 @@ pub(crate) fn device(i: u8) -> Device {
     ));
     std::fs::create_dir(&path).unwrap();
     let clock = Arc::new(AtomicU64::new(3000));
+    let utc = Arc::new(AtomicU64::new(1_800_000_000_000));
     let prompts = Arc::new(AtomicU64::new(0));
     let latency = Arc::new(AtomicU64::new(0));
     let retire = Arc::new(Mutex::new(Weak::new()));
+    let cancel_on_clock = Arc::new(Mutex::new(Weak::new()));
     let keys = TestKeys {
         management: p256::ecdsa::SigningKey::from_slice(&[i + 16; 32]).unwrap(),
         management_pq: SigningKey::<MlDsa87>::from_seed(&[i + 16; 32].into()),
@@ -156,6 +169,8 @@ pub(crate) fn device(i: u8) -> Device {
         key: p256::ecdsa::SigningKey::from_slice(&[i; 32]).unwrap(),
         pq: SigningKey::<MlDsa87>::from_seed(&[i; 32].into()),
         elapsed: clock.clone(),
+        utc: utc.clone(),
+        cancel_on_clock: cancel_on_clock.clone(),
     };
     let slots = Arc::default();
     let vault = rotation::trial_vault(path.clone(), clock.clone(), &slots);
@@ -172,6 +187,8 @@ pub(crate) fn device(i: u8) -> Device {
         prompts,
         latency,
         clock,
+        utc,
+        cancel_on_clock,
         path,
     }
 }

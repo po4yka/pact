@@ -3,7 +3,7 @@
 use super::*;
 use crate::{api::Signatures, identity::Enrollment, pair::Pair};
 use pact_crypto::provider::EntropyProvider;
-use pact_protocol::{Decision, binding::LocalTime};
+use pact_protocol::Decision;
 use pact_types::{PolicyHash, RelationshipId, RoutingReference};
 use wire::{Pin, id, pack, unpack};
 use zeroize::Zeroize;
@@ -11,10 +11,11 @@ use zeroize::Zeroize;
 impl State {
     pub(super) fn direct(
         &mut self,
-        e: &Exchange,
+        flight: &mut Flight,
         action: Action,
         input: &[u8],
     ) -> Result<Vec<Pin>> {
+        let e = flight.exchange;
         let remote = self.remote()?;
         let head = id(&self.links[remote as usize].head)?;
         let transcript = self.transcript()?;
@@ -90,10 +91,12 @@ impl State {
             }
             (Step::Active, Action::Verify) if self.role == Role::Device => {
                 let pair = self.direct_pair()?;
-                let now = self.check_time(e)?;
-                let msg = pair.request(now)?.to_be_signed()?;
-                let content = self.sign_check(e, &msg)?;
-                pair.bind(&content, true, self.check_time(e)?)?;
+                let now = flight.now(self)?;
+                let request = pair.request(now)?;
+                self.deadline = Some(deadline::Window::start(request.request.expires_at, now)?);
+                let msg = request.to_be_signed()?;
+                let content = self.sign_check(flight, &msg)?;
+                pair.bind(&content, true, flight.now(self)?)?;
                 self.output = self.seal(remote, true, &content)?;
                 self.pending_packet.clone_from(&self.output);
                 self.request = content;
@@ -101,27 +104,32 @@ impl State {
             }
             (Step::Active, Action::Receive) if self.role == Role::Contact => {
                 let content = self.open(e, remote, true, true, input)?;
-                self.direct_pair()?
-                    .bind(&content, false, self.check_time(e)?)?;
+                let now = flight.now(self)?;
+                let bound = self.direct_pair()?.bind(&content, false, now)?;
+                self.deadline = Some(deadline::Window::start(
+                    bound.get().request.expires_at,
+                    now,
+                )?);
                 self.request = content.to_vec();
                 self.step = Step::Review;
             }
             (Step::Review, Action::Verify) => {
                 let pair = self.direct_pair()?;
-                let mut bound = pair.bind(&self.request, false, self.check_time(e)?)?;
+                let now = flight.now(self)?;
+                let mut bound = pair.bind(&self.request, false, now)?;
                 let route = pair.route(pact_types::Direction::Response, true);
                 let pins = pair.reply_pins(true);
                 let msg = pins.prepare(
                     &mut bound,
-                    self.check_time(e)?,
+                    flight.now(self)?,
                     &route,
                     Decision::Approve,
                     None,
                 )?;
-                let content = self.sign_check(e, &msg)?;
+                let content = self.sign_check(flight, &msg)?;
                 pins.verify(
                     &mut bound,
-                    self.check_time(e)?,
+                    flight.now(self)?,
                     route.capsule,
                     &route,
                     &capsule::parse(&content)?,
@@ -129,17 +137,18 @@ impl State {
                 self.output = self.seal(remote, true, &content)?;
                 self.step = Step::Done;
             }
-            (Step::Waiting, Action::Verify) => {
+            (Step::Waiting, Action::Resend) => {
                 self.output.clone_from(&self.pending_packet);
             }
             (Step::Waiting, Action::Receive) => {
                 let content = self.open(e, remote, true, true, input)?;
                 let pair = self.direct_pair()?;
-                let mut bound = pair.bind(&self.request, true, self.check_time(e)?)?;
+                let now = flight.now(self)?;
+                let mut bound = pair.bind(&self.request, true, now)?;
                 let route = pair.route(pact_types::Direction::Response, false);
                 let binding = pair.reply_pins(false).verify(
                     &mut bound,
-                    self.check_time(e)?,
+                    flight.now(self)?,
                     route.capsule,
                     &route,
                     &capsule::parse(&content)?,
@@ -155,18 +164,14 @@ impl State {
         Ok(vec![])
     }
 
-    fn sign_check(&self, e: &Exchange, msg: &[u8]) -> Result<Vec<u8>> {
+    fn sign_check(&mut self, flight: &mut Flight, msg: &[u8]) -> Result<Vec<u8>> {
+        let e = flight.exchange;
+        flight.check_deadline(self)?;
         let classic = e.callback(|n| n.sign_classic(msg.to_vec()))?;
-        self.check_time(e)?;
+        flight.check_deadline(self)?;
         let quantum = e.callback(|n| n.sign_quantum(msg.to_vec()))?;
+        flight.check_deadline(self)?;
         capsule::signed(msg, &Signatures { classic, quantum }, None)
-    }
-    fn check_time(&self, e: &Exchange) -> Result<LocalTime> {
-        let (boot, _) = e.vault.read_admission()?;
-        let mut now = crate::session::now(e, boot.boot)?;
-        now.elapsed =
-            pact_types::MonotonicTime::from_origin(std::time::Duration::from_millis(boot.millis));
-        Ok(now)
     }
     fn direct_pair(&self) -> Result<Pair> {
         let other = self.remote()?;

@@ -15,8 +15,8 @@ First setup creates a staged database, protects slots, and writes an anchor. A c
 - The controller snapshots the epoch before it does I/O. A background transition while it waits for a file or generates an ID then also cancels setup and unlock.
 - Only a crash between a commit and its anchor leaves the previous version alone.
 - Setup writes the anchor before the DEK. A resumed setup then always finds an anchor, and the write removes an anchor of an earlier vault.
-- Setup creates the staged database before it protects a slot, and only after all four slots report absence. While the staged database exists, each A slot belongs to this unpublished setup.
-- A slot that fails its presence check is an interrupted write, for example a wrapping key without its file. A transient failure restarts only this setup.
+- Setup creates the staged database before it protects a slot, and only after all four slots report absence. Only a staged database with the expected schema can own the A slots. With an empty file, require all four key slots to report absence. An earlier setup can leave an anchor before it protects the DEK.
+- With the expected staged schema, a failed A slot presence check indicates an interrupted write, for example a wrapping key without its file. A transient failure restarts only this setup.
 - Without a staged database, a seed is the state of a lost vault.
 - If no DEK opens the staged database, its seed binding cannot be confirmed. This happens when the process stopped during the store of the DEK, or after setup deleted a lost DEK. A seed in slot A can only be one of this setup.
 - Healthy A slots of a vault whose live database is gone stay for a separate recovery.
@@ -24,13 +24,14 @@ First setup creates a staged database, protects slots, and writes an anchor. A c
 - Setup enables WAL on an empty file before its first write, so each vault with pages is already in WAL mode. The code never writes a different file before its schema is checked.
 - The connection enters WAL mode as a reader before the platform applies per-file attributes. It keeps its opened sidecars until it closes.
 - A child process holds a copy of the open file between its fork and exec.
+- The rename to the live database publishes setup. A failure of the parent directory sync, a failed confirmation or a session lock after that point returns `OutcomeUnknown`. Earlier setup errors keep their original category.
 - After the commit of a change, the change is durable. A failure of the confirmation, the anchor write, or the deletion of the retired slot is then reported as `OutcomeUnknown`, never as a failure of the change.
-- The anchor write after a commit is retried once, to cover a transient platform error. A locked device or a closed session fails again; the next open then writes the anchor ([VAULT-AND-ARCHIVE.md](../VAULT-AND-ARCHIVE.md), the anchor table).
+- After a live commit, retry a failed anchor replacement once. Once the new anchor is protected, retry only the deletion of the previous one. A failed deletion can have removed the previous anchor. If a locked device or a closed session prevents completion, the next open checks both slots ([VAULT-AND-ARCHIVE.md](../VAULT-AND-ARCHIVE.md), the anchor table).
 - The lease test needs no guard against spawned processes. A child that another test spawns can copy the lock descriptor, but the drop of the lease unlocks each copy, so the next acquire cannot see `StaleState`.
 
 ## Consequences
 
-A change of the setup steps MUST keep the order: epoch snapshot, anchor, absence check of the four slots, staged database, then DEK. A reviewer checks the crash points between each pair of steps.
+A change of the setup steps MUST keep the order: epoch snapshot, absence check of the four key slots, staged database, anchor, then DEK. A reviewer checks the crash points between each pair of steps.
 
 ## Code
 

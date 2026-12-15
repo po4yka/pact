@@ -32,6 +32,7 @@ pub enum AdmissionAction {
     Challenge,
     Verify,
     Retry,
+    Resend,
 }
 use AdmissionAction::*;
 
@@ -130,6 +131,7 @@ pub(super) struct State {
     pub offer: Vec<u8>,
     pub reply: Vec<u8>,
     pub request: Vec<u8>,
+    pub deadline: Option<deadline::Window>,
     pub secret: Zeroizing<Vec<u8>>,
     pub pending_packet: Vec<u8>,
     pub answered: bool,
@@ -159,6 +161,7 @@ impl State {
             offer: vec![],
             reply: vec![],
             request: vec![],
+            deadline: None,
             secret: Zeroizing::default(),
             pending_packet: Vec::new(),
             answered: false,
@@ -187,8 +190,8 @@ impl State {
 
     pub fn encode(&self) -> Result<Zeroizing<Vec<u8>>> {
         let mut w = Writer::default();
-        w.array(21)?;
-        w.uint(1)?;
+        w.array(22)?;
+        w.uint(2)?;
         w.uint(self.role as u64)?;
         w.uint(self.peer as u64)?;
         w.uint(self.step as u64)?;
@@ -231,13 +234,14 @@ impl State {
             w.uint(d.action)?;
             w.bytes(&d.packet)?;
         }
+        deadline::Window::write(self.deadline, &mut w)?;
         Ok(Zeroizing::new(w.finish()))
     }
 
     pub fn read(bytes: &[u8]) -> Result<Self> {
         let mut r = Reader::new(bytes);
-        r.array(21)?;
-        r.require(1)?;
+        let version = r.array_in(21..=22)? - 20;
+        r.require(version)?;
         let role = AdmissionRole::read(r.uint()?)?;
         let peer = AdmissionRole::read(r.uint()?)?;
         let step = Step::read(r.uint()?)?;
@@ -286,6 +290,7 @@ impl State {
                 packet: r.bytes(MAX)?.to_vec(),
             });
         }
+        let deadline = deadline::Window::read(&mut r, version, &request)?;
         r.finish()?;
         Ok(Self {
             role,
@@ -302,6 +307,7 @@ impl State {
             offer,
             reply,
             request,
+            deadline,
             secret,
             pending_packet,
             answered,
@@ -320,7 +326,7 @@ impl State {
             Proof | Notice | Permission | Pins | Submission | Introduction | Reply => {
                 vec![Receive]
             }
-            Waiting => vec![Receive, Verify],
+            Waiting => vec![Receive, Resend],
             Admission => vec![Admit],
             Step::AskConsent => vec![AdmissionAction::Consent],
             Direct => {

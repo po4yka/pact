@@ -37,7 +37,8 @@ impl Vault {
             false,
             true,
             |op, lease| {
-                let (_, mut snapshot, dek) = op.authenticated(lease, false)?;
+                let (_, mut snapshot, dek) =
+                    op.authenticated_with(lease, false, |boot| op.admission_key(boot))?;
                 let mut index = snapshot.index()?;
                 let mut record = snapshot.admission()?.ok_or(STALE)?;
                 let now = op.clock()?;
@@ -101,7 +102,8 @@ impl Vault {
             false,
             true,
             |op, lease| {
-                let (_, mut snapshot, dek) = op.authenticated(lease, false)?;
+                let (_, mut snapshot, dek) =
+                    op.authenticated_with(lease, false, |boot| op.admission_key(boot))?;
                 let mut index = snapshot.index()?;
                 if index.current.generation != generation {
                     return Err(STALE);

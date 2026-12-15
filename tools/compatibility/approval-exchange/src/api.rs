@@ -146,12 +146,23 @@ impl Exchange {
         &self,
         f: impl FnOnce(&dyn ExchangeNative) -> Result<T>,
     ) -> Result<T> {
+        self.observed_callback(f).map(|(result, _)| result)
+    }
+
+    pub(crate) fn observed_callback<T>(
+        &self,
+        f: impl FnOnce(&dyn ExchangeNative) -> Result<T>,
+    ) -> Result<(T, Option<crate::admission::Snapshot>)> {
         self.check()?;
-        self.check_admission_flight()?;
+        let start = self.check_admission_flight()?.map(|s| s.boot.millis);
         let result = f(self.native.as_ref());
         self.check()?;
-        self.check_admission_flight()?;
-        result
+        let mut snapshot = self.check_admission_flight()?;
+        if let (Some(first), Some(last)) = (start, &mut snapshot) {
+            last.before = first;
+        }
+        self.check()?;
+        Ok((result?, snapshot))
     }
 
     pub(crate) fn check(&self) -> Result<()> {

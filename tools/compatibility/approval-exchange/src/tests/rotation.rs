@@ -26,6 +26,7 @@ use zeroize::Zeroizing;
 #[derive(Default)]
 pub(super) struct Slots {
     items: Mutex<BTreeMap<SecretItem, SecretBytes>>,
+    pub(super) presence: AtomicU64,
     opens: AtomicU64,
     pub(super) rebooted: std::sync::atomic::AtomicBool,
     readings: Mutex<std::collections::VecDeque<u64>>,
@@ -43,12 +44,18 @@ impl PlatformSecureStorage for Slots {
         secret: &SecretBytes,
     ) -> ProviderResult<ProtectionLevel> {
         assert!(item.accepts(policy));
+        if policy == AccessPolicy::UserPresence {
+            self.presence.fetch_add(1, Ordering::SeqCst);
+        }
         let bytes = SecretBytes::from_vec(secret.expose_secret().to_vec())?;
         assert!(self.items.lock().unwrap().insert(item, bytes).is_none());
         Ok(ProtectionLevel::TrustedEnvironment)
     }
     fn open(&self, item: SecretItem, policy: AccessPolicy) -> ProviderResult<Option<SecretBytes>> {
         assert!(item.accepts(policy));
+        if policy == AccessPolicy::UserPresence {
+            self.presence.fetch_add(1, Ordering::SeqCst);
+        }
         if matches!(
             item,
             SecretItem::RecipientSeedA | SecretItem::RecipientSeedB
