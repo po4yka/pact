@@ -101,6 +101,9 @@ impl PlatformSecureStorage for TestSlots {
         secret: &SecretBytes,
     ) -> ProviderResult<ProtectionLevel> {
         assert!(item.accepts(policy) && item != SecretItem::StorageProbe);
+        if self.fault == "late-delete" && item == SecretItem::VaultAnchorB {
+            assert!(self.path(SecretItem::VaultAnchorA).exists());
+        }
         if let Some(callback) = &self.on_protect {
             callback(item)?;
         }
@@ -149,6 +152,9 @@ impl PlatformSecureStorage for TestSlots {
             stop_child(76);
         }
         match fs::remove_file(self.path(item)) {
+            Ok(()) if self.fault == "late-delete" && item == SecretItem::VaultAnchorA => {
+                Err(ErrorCategory::StorageFailure)
+            }
             Ok(()) => Ok(()),
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
             Err(_) => Err(ErrorCategory::StorageFailure),

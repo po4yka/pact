@@ -298,6 +298,10 @@ impl Operation<'_> {
     /// Records `boot` as the newest committed snapshot. The caller releases the commit only
     /// after this returns, so a crash leaves at most one unreleased commit without an anchor.
     fn write_anchor(&self, boot: &Bootstrap) -> Result<()> {
+        self.delete(self.protect_anchor(boot)?)
+    }
+    /// Protects the new anchor and returns the slot that can now be deleted.
+    fn protect_anchor(&self, boot: &Bootstrap) -> Result<SecretItem> {
         let (current, other) = anchor_slots(boot.version);
         let anchor = SecretBytes::from_vec(boot.anchor()?)?;
         self.delete(current)?;
@@ -307,7 +311,7 @@ impl Operation<'_> {
                 .protect(current, ANCHOR, &anchor)
                 .map(|_| ())
         })?;
-        self.delete(other)
+        Ok(other)
     }
     /// Rejects an authenticated snapshot that is older than the anchor, before any slot change.
     fn check_anchor(&self, boot: &Bootstrap) -> Result<()> {
@@ -450,8 +454,10 @@ impl Operation<'_> {
         if !confirmed.boot.matches(expected) {
             return Err(INVALID);
         }
-        self.write_anchor(&confirmed.boot)
-            .or_else(|_| self.write_anchor(&confirmed.boot))?;
+        let previous = self
+            .protect_anchor(&confirmed.boot)
+            .or_else(|_| self.protect_anchor(&confirmed.boot))?;
+        self.delete(previous).or_else(|_| self.delete(previous))?;
         if let Some(item) = retired {
             self.delete(item)?;
         }

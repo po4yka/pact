@@ -25,7 +25,7 @@ First setup creates a staged database, protects slots, and writes an anchor. A c
 - The connection enters WAL mode as a reader before the platform applies per-file attributes. It keeps its opened sidecars until it closes.
 - A child process holds a copy of the open file between its fork and exec.
 - After the commit of a change, the change is durable. A failure of the confirmation, the anchor write, or the deletion of the retired slot is then reported as `OutcomeUnknown`, never as a failure of the change.
-- The anchor write after a commit is retried once, to cover a transient platform error. A locked device or a closed session fails again; the next open then writes the anchor ([VAULT-AND-ARCHIVE.md](../VAULT-AND-ARCHIVE.md), the anchor table).
+- After a live commit, retry a failed anchor replacement once. Once the new anchor is protected, retry only the deletion of the previous one. A failed deletion can have removed the previous anchor. If a locked device or a closed session prevents completion, the next open checks both slots ([VAULT-AND-ARCHIVE.md](../VAULT-AND-ARCHIVE.md), the anchor table).
 - The lease test needs no guard against spawned processes. A child that another test spawns can copy the lock descriptor, but the drop of the lease unlocks each copy, so the next acquire cannot see `StaleState`.
 
 ## Consequences

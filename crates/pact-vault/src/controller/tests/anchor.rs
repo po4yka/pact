@@ -327,3 +327,16 @@ fn a_lock_after_a_commit_is_an_unknown_outcome_not_a_cancellation() -> TestResul
     assert_eq!(vault(&dir.0, "")?.unlock()?.label, "committed");
     Ok(())
 }
+
+#[test]
+fn a_late_delete_error_retries_only_the_retired_anchor() -> TestResult {
+    let dir = Directory::new()?;
+    vault(&dir.0, "")?.create()?;
+    let writer = vault(&dir.0, "late-delete")?;
+    writer.unlock()?;
+    assert_eq!(writer.set_label("committed")?.label, "committed");
+    assert!(!dir.0.join("test-anchor-a").try_exists()?);
+    assert!(dir.0.join("test-anchor-b").try_exists()?);
+    assert_eq!(vault(&dir.0, "")?.unlock()?.label, "committed");
+    Ok(())
+}
