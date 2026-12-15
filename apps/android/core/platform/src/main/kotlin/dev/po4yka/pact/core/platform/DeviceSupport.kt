@@ -41,9 +41,7 @@ public fun readDeviceSupport(context: Context): DeviceSupport? =
                 packages.hasSystemFeature(PackageManager.FEATURE_HARDWARE_KEYSTORE, KEYMINT_5),
             protectedConfirmation = ConfirmationPrompt.isSupported(context),
         )
-    } catch (_: SecurityException) {
-        null
-    } catch (_: IllegalStateException) {
+    } catch (_: RuntimeException) {
         null
     }
 
