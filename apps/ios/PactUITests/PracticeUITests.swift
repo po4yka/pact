@@ -5,7 +5,6 @@ import XCTest
 nonisolated final class PracticeUITests: XCTestCase {
     @MainActor
     func testRussianExercisesAndProfileLabels() throws {
-        continueAfterFailure = false
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(ru)", "-AppleLocale", "ru_RU"]
         app.launch()
@@ -13,8 +12,8 @@ nonisolated final class PracticeUITests: XCTestCase {
         XCTAssertTrue(tabs["Хранилище"].waitForExistence(timeout: 15))
         tabs["Запросы"].tap()
         XCTAssertTrue(app.buttons["Запрос отклонён"].waitForExistence(timeout: 10))
-        try app.performAccessibilityAudit()
         capture(app, name: "requests")
+        try app.performAccessibilityAudit()
         app.buttons["Запрос подтверждён"].tap()
         XCTAssertTrue(
             app.staticTexts.matching(
@@ -31,8 +30,8 @@ nonisolated final class PracticeUITests: XCTestCase {
         tabs["Контакты"].tap()
         let equal = app.buttons["Все строки совпадают"]
         XCTAssertTrue(equal.waitForExistence(timeout: 5))
-        try app.performAccessibilityAudit()
         capture(app, name: "contacts")
+        try app.performAccessibilityAudit()
         equal.tap()
         XCTAssertTrue(app.buttons["Новые коды"].waitForExistence(timeout: 5))
         app.buttons["Новые коды"].tap()

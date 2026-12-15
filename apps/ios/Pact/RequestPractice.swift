@@ -84,7 +84,14 @@ struct RequestPractice: View {
                             .font(.subheadline.monospacedDigit())
                             .contentTransition(reduceMotion ? .identity : .numericText())
                             .animation(reduceMotion ? nil : .smooth(duration: 0.18), value: index)
-                        Text(current.example).font(.headline)
+                        Text(current.example)
+                            .font(.headline)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if choice == nil {
+                            Text("What can you conclude?")
+                                .font(.body)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
                     }
                     .accessibilityElement(children: .combine)
                     .accessibilityFocused($focus, equals: .prompt)
@@ -92,28 +99,28 @@ struct RequestPractice: View {
                 if let choice {
                     feedback(choice)
                 } else {
-                    Section {
-                        Text("What can you conclude?")
-                            .font(.headline)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .accessibilityAddTraits(.isHeader)
-                        ForEach(
-                            [ReplyLesson.approve, .decline, .invalid, .expired, .unknown],
-                            id: \.self
-                        ) { answer in
-                            Button {
-                                choice = answer
-                                focus = .feedback
-                            } label: {
-                                Text(answer.answer)
-                                    .fixedSize(horizontal: false, vertical: true)
-                                    .frame(minHeight: 44)
-                            }
-                        }
-                    }
+                    choices
                 }
             }
             .navigationTitle("Requests")
+        }
+    }
+
+    private var choices: some View {
+        Section {
+            ForEach(
+                [ReplyLesson.approve, .decline, .invalid, .expired, .unknown],
+                id: \.self
+            ) { answer in
+                Button {
+                    choice = answer
+                    focus = .feedback
+                } label: {
+                    Text(answer.answer)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(minHeight: 44)
+                }
+            }
         }
     }
 
