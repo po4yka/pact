@@ -7,6 +7,7 @@ import android.app.Application
 import android.app.KeyguardManager
 import android.os.Looper
 import android.view.WindowManager
+import androidx.compose.ui.platform.ComposeView
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import java.security.Signature
@@ -21,6 +22,7 @@ import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.shadows.ShadowBiometricPrompt
+import org.robolectric.shadows.ShadowDialog
 import uniffi.approval_exchange.ExchangeException
 
 @RunWith(AndroidJUnit4::class)
@@ -69,6 +71,36 @@ class PromptsTest {
             prompts.retire()
             main.idle()
             pending.get(5, TimeUnit.SECONDS)
+        }
+    }
+
+    @Test
+    fun separateConfirmationWindowsProtectContentAndFilterObscuredTouches() {
+        val app: Application = ApplicationProvider.getApplicationContext()
+        shadowOf(app).grantPermissions(Manifest.permission.HIDE_OVERLAY_WINDOWS)
+        Robolectric.buildActivity(ExchangeActivity::class.java).setup().use { controller ->
+            val content = ComposeView(controller.get())
+            content.setContent {
+                DecisionDialog(
+                    R.string.propose_vote,
+                    "Remove test permission",
+                    null,
+                    true,
+                    {},
+                    {
+                        error("Displaying the terms must never sign")
+                    },
+                )
+            }
+            controller.get().setContentView(content)
+            content.createComposition()
+            shadowOf(Looper.getMainLooper()).idle()
+            val dialog = checkNotNull(ShadowDialog.getLatestDialog())
+            assertTrue(dialog.isShowing)
+            val window = checkNotNull(dialog.window)
+            assertTrue(window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE != 0)
+            assertTrue(window.decorView.isAccessibilityDataSensitive)
+            assertTrue(window.decorView.filterTouchesWhenObscured)
         }
     }
 

@@ -7,7 +7,6 @@ private enum TrialMode { case contact, quorum, admission }
 
 struct StageView: View {
     let model: StageModel
-    @State private var rotating = false
     @State private var mode = TrialMode.contact
 
     var body: some View {
@@ -35,9 +34,6 @@ struct StageView: View {
                 }
             }
             .navigationTitle("Pact Test")
-            .onChange(of: model.generation) {
-                rotating = false
-            }
         }
     }
 
@@ -153,17 +149,13 @@ struct StageView: View {
 
     private func rotate(expiry: UInt64?) -> some View {
         let current = model.generation
-        return Button("Rotate test recipient key") { rotating = true }
-            .alert("Rotate this test key?", isPresented: $rotating) {
-                Button("Cancel", role: .cancel) {}
-                Button("Rotate and sign proposal", role: .destructive) {
-                    model.run(.update(.rotate(expiry: expiry)), generation: current)
-                }
-            } message: {
-                Text(
-                    "This replaces out. The previous X-Wing key can only receive for up to 24 hours. A restart, an uncertain clock or another rotation ends this period. The request deadline stays the same."
-                )
-            }
+        return ConfirmDecision(
+            label: "Rotate and sign proposal",
+            text:
+                "This replaces out. The previous X-Wing key can only receive for up to 24 hours. A restart, an uncertain clock or another rotation ends this period. The request deadline stays the same."
+        ) {
+            model.run(.update(.rotate(expiry: expiry)), generation: current)
+        }
     }
 
     private func button(_ label: String, _ action: Action) -> some View {
@@ -190,8 +182,10 @@ struct StageView: View {
         ContactApproval(text: text, expiry: expiry) {
             model.run(.reply(true), generation: current)
         }
-        button("Decline test contact check", .reply(false))
-            .buttonStyle(.bordered)
+        DecisionButton(label: "Decline test contact check", expiry: expiry) {
+            model.run(.reply(false), generation: current)
+        }
+        .buttonStyle(.bordered)
     }
 }
 
@@ -199,7 +193,6 @@ struct ContactApproval: View {
     let text: String
     let expiry: UInt64
     let approve: () -> Void
-    @State private var confirming = false
 
     var body: some View {
         Text("The person who asked can show your approval to others").font(.headline)
@@ -211,49 +204,11 @@ struct ContactApproval: View {
             whether a signed answer has a legal effect.
             """
         )
-        DecisionButton(label: "Confirm test contact check", expiry: expiry) { confirming = true }
-            .buttonStyle(.borderedProminent)
-            .sheet(isPresented: $confirming) {
-                ConfirmCheck(text: text, expiry: expiry) {
-                    confirming = false
-                    approve()
-                }
-                .privacyCover()
-            }
-    }
-}
-
-private struct ConfirmCheck: View {
-    let text: String
-    let expiry: UInt64
-    let approve: () -> Void
-    @Environment(\.dismiss) private var dismiss
-    @Environment(\.scenePhase) private var phase
-    @State private var capture = ScreenCapture.unknown
-    @State private var ready = false
-
-    var body: some View {
-        let visible = PrivacyCover.reason(scenePhase: phase, capture: capture) == nil
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                Text("Sign this contact check?").font(.title)
-                Text(verbatim: text)
-                Deadline(expiry: expiry)
-                DecisionButton(label: "Confirm test contact check", expiry: expiry, action: approve)
-                    .buttonStyle(.borderedProminent)
-                    .disabled(!visible || !ready)
-                Button("Cancel", role: .cancel) { dismiss() }.buttonStyle(.bordered)
-            }
-            .padding()
-        }
-        .background { SceneCaptureObserver { capture = $0 } }
-        .task(id: visible) {
-            ready = false
-            guard visible else { return }
-            do {
-                try await Task.sleep(for: .seconds(1))
-                if !Task.isCancelled { ready = true }
-            } catch { return }
-        }
+        ConfirmDecision(
+            label: "Confirm test contact check",
+            text: text,
+            expiry: expiry,
+            approve: approve
+        )
     }
 }

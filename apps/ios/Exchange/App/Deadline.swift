@@ -45,16 +45,20 @@ struct Deadline: View {
 /// Recheck the deadline on the press even when the last frame still showed an enabled button.
 struct DecisionButton: View {
     let label: String
-    let expiry: UInt64
+    let expiry: UInt64?
     let action: () -> Void
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 1)) { clock in
-            Button(label) {
-                guard RemainingTime(expiry: expiry, at: .now) != .expired else { return }
-                action()
+        if let expiry {
+            TimelineView(.periodic(from: .now, by: 1)) { clock in
+                Button(label) {
+                    guard RemainingTime(expiry: expiry, at: .now) != .expired else { return }
+                    action()
+                }
+                .disabled(RemainingTime(expiry: expiry, at: clock.date) == .expired)
             }
-            .disabled(RemainingTime(expiry: expiry, at: clock.date) == .expired)
+        } else {
+            Button(label, action: action)
         }
     }
 }

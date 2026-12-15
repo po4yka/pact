@@ -60,7 +60,6 @@ struct AdmissionSetup: View {
 struct AdmissionControls: View {
     let model: StageModel
     let snapshot: AdmissionView
-    @State private var confirmation: AdmissionAction?
 
     var body: some View {
         let current = model.generation
@@ -101,35 +100,25 @@ struct AdmissionControls: View {
                         model.run(.admissionSubmit(action), generation: current)
                     }
                 }
-            } else {
-                Button(action.label) {
-                    if action == .consent || action == .admit {
-                        confirmation = action
-                    } else {
+            } else if action == .decline {
+                if let expiry = snapshot.deadlineSeconds {
+                    DecisionButton(label: action.label, expiry: expiry) {
                         model.run(.admissionSubmit(action), generation: current)
                     }
                 }
-            }
-        }
-        .alert(
-            confirmation == .consent
-                ? "Share contact details with D2?" : "Admit the new device D2?",
-            isPresented: Binding(
-                get: { confirmation != nil },
-                set: { if !$0 { confirmation = nil } }
-            ),
-            presenting: confirmation
-        ) { action in
-            Button("Go back", role: .cancel) {}
-            Button(action.label) {
-                model.run(.admissionSubmit(action), generation: current)
-            }
-        } message: { action in
-            Text(
-                action == .consent
+            } else if action == .consent || action == .admit {
+                let terms =
+                    action == .consent
                     ? "D1 will introduce your device and its verified keys to D2. D2 and this device must then confirm their own keys directly."
                     : "D2 can exchange test contact checks with the selected contact after direct key confirmation. D2 receives no management authority."
-            )
+                ConfirmDecision(label: action.label, text: "\(snapshot.step)\n\n\(terms)") {
+                    model.run(.admissionSubmit(action), generation: current)
+                }
+            } else {
+                Button(action.label) {
+                    model.run(.admissionSubmit(action), generation: current)
+                }
+            }
         }
     }
 }
