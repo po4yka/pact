@@ -106,7 +106,7 @@ pub(crate) fn signed(
     proof: Option<&[u8]>,
 ) -> Result<Vec<u8>> {
     let signature = p256::ecdsa::Signature::from_der(&signatures.classic).map_err(|_| Rejected)?;
-    let mut w = Writer::default();
+    let mut w = Writer::with_cleanup(zeroize::Zeroize::zeroize);
     w.array(2)?;
     w.uint(0)?;
     w.map(if proof.is_some() { 4 } else { 3 })?;

@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use super::*;
-use zeroize::Zeroize;
 
 mod view;
 
@@ -103,16 +102,9 @@ impl Step {
 
 #[derive(Default)]
 pub(super) struct Link {
-    pub mine: Vec<u8>,
-    pub theirs: Vec<u8>,
+    pub mine: Zeroizing<Vec<u8>>,
+    pub theirs: Zeroizing<Vec<u8>>,
     pub head: Vec<u8>,
-}
-
-impl Drop for Link {
-    fn drop(&mut self) {
-        self.mine.zeroize();
-        self.theirs.zeroize();
-    }
 }
 
 pub(super) struct Delivery {
@@ -133,8 +125,8 @@ pub(super) struct State {
     pub event: Vec<u8>,
     pub proof: Vec<u8>,
     pub consent: Vec<u8>,
-    pub offer: Vec<u8>,
-    pub reply: Vec<u8>,
+    pub offer: Zeroizing<Vec<u8>>,
+    pub reply: Zeroizing<Vec<u8>>,
     pub request: Vec<u8>,
     pub deadline: Option<deadline::Window>,
     pub secret: Zeroizing<Vec<u8>>,
@@ -163,8 +155,8 @@ impl State {
             event: vec![],
             proof: vec![],
             consent: vec![],
-            offer: vec![],
-            reply: vec![],
+            offer: Zeroizing::default(),
+            reply: Zeroizing::default(),
             request: vec![],
             deadline: None,
             secret: Zeroizing::default(),
@@ -194,7 +186,7 @@ impl State {
     }
 
     pub fn encode(&self) -> Result<Zeroizing<Vec<u8>>> {
-        let mut w = Writer::default();
+        let mut w = Writer::with_cleanup(zeroize::Zeroize::zeroize);
         w.array(22)?;
         w.uint(2)?;
         w.uint(self.role as u64)?;
@@ -265,16 +257,16 @@ impl State {
         let mut links: [Link; 3] = Default::default();
         for l in &mut links {
             r.array(3)?;
-            l.mine = r.bytes(256)?.to_vec();
-            l.theirs = r.bytes(256)?.to_vec();
+            l.mine = Zeroizing::new(r.bytes(256)?.to_vec());
+            l.theirs = Zeroizing::new(r.bytes(256)?.to_vec());
             l.head = r.bytes(64)?.to_vec();
         }
         let contact_head = r.bytes(64)?.to_vec();
         let event = r.bytes(MAX)?.to_vec();
         let proof = r.bytes(MAX)?.to_vec();
         let consent = r.bytes(MAX)?.to_vec();
-        let offer = r.bytes(MAX)?.to_vec();
-        let reply = r.bytes(MAX)?.to_vec();
+        let offer = Zeroizing::new(r.bytes(MAX)?.to_vec());
+        let reply = Zeroizing::new(r.bytes(MAX)?.to_vec());
         let request = r.bytes(MAX)?.to_vec();
         let secret = Zeroizing::new(r.bytes(64)?.to_vec());
         let pending_packet = r.bytes(MAX)?.to_vec();

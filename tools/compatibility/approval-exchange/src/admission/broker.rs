@@ -103,10 +103,10 @@ impl State {
                 self.links[Contact as usize] = state::Link {
                     head: context.to_vec(),
                     mine,
-                    theirs: vec![],
+                    theirs: Zeroizing::default(),
                 };
-                self.offer = offer.to_vec();
                 let signed = self.signed(e, Contact, 7, &context, &offer)?;
+                self.offer = offer;
                 let submit = self.signed(e, Broker, 8, &self.route_head(Broker)?, &signed)?;
                 self.output = self.seal(Broker, false, &submit)?;
                 self.step = Step::Reply;
@@ -127,14 +127,14 @@ impl State {
                 let signed = self.checked(Broker, Contact, 9, &head, &msg)?;
                 let ctx = digest(&self.consent_body(&head)?);
                 let body = self.checked(Device, Contact, 7, &ctx, signed)?;
-                self.offer = body.to_vec();
-                let theirs = self.verify_offer(&ctx, body)?.to_vec();
+                self.offer = Zeroizing::new(body.to_vec());
+                let theirs = Zeroizing::new(self.verify_offer(&ctx, body)?.to_vec());
                 let mine = self.make_binding()?;
                 self.check_reference(self.role, &mine)?;
                 if unpack(&mine, [8, 32, 32])?[1] == unpack(&theirs, [8, 32, 32])?[1] {
                     return Err(Rejected);
                 }
-                self.reply = pack(&[&digest(body), &mine])?.to_vec();
+                self.reply = pack(&[&digest(body), &mine])?;
                 self.links[Device as usize] = state::Link {
                     head: ctx.to_vec(),
                     mine,
@@ -154,8 +154,8 @@ impl State {
                     return Err(Rejected);
                 }
                 self.check_reference(Contact, theirs)?;
-                self.links[Contact as usize].theirs = theirs.to_vec();
-                self.reply = body.to_vec();
+                self.links[Contact as usize].theirs = Zeroizing::new(theirs.to_vec());
+                self.reply = Zeroizing::new(body.to_vec());
                 self.finish_reply()?;
                 self.step = Step::Direct;
             }

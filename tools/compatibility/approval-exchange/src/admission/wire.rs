@@ -8,7 +8,7 @@ use pact_types::{
 use pact_vault::Side;
 
 pub(super) fn pack(fields: &[&[u8]]) -> Result<Zeroizing<Vec<u8>>> {
-    let mut w = Writer::default();
+    let mut w = Writer::with_cleanup(zeroize::Zeroize::zeroize);
     w.array(fields.len() as u64)?;
     for field in fields {
         w.bytes(field)?;
@@ -43,7 +43,7 @@ struct Address {
 }
 
 fn object(sender: &Card, address: &Address, kind: u64, body: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
-    let mut w = Writer::default();
+    let mut w = Writer::with_cleanup(zeroize::Zeroize::zeroize);
     w.array(11)?;
     w.text("Pact/SignedObject/1")?;
     for n in [1, 1, kind, 1] {
@@ -277,7 +277,8 @@ impl State {
         Ok(e.vault
             .open_trial_challenge(self.generation, packet, open)?)
     }
-    pub(super) fn make_binding(&self) -> Result<Vec<u8>> {
-        Ok(pack(&[&self.generation.to_be_bytes(), &fresh()?, &fresh()?])?.to_vec())
+    pub(super) fn make_binding(&self) -> Result<Zeroizing<Vec<u8>>> {
+        let nonce = Zeroizing::new(fresh()?);
+        pack(&[&self.generation.to_be_bytes(), &fresh()?, nonce.as_ref()])
     }
 }

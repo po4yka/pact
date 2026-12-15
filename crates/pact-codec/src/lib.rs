@@ -12,20 +12,63 @@ pub use capsule::Capsule;
 use minicbor::{Decoder, Encoder};
 use pact_types::ErrorCategory;
 
+#[derive(Default)]
+struct Buffer {
+    bytes: Vec<u8>,
+    wipe: Option<fn(&mut [u8])>,
+}
+
+impl minicbor::encode::Write for Buffer {
+    type Error = std::collections::TryReserveError;
+
+    fn write_all(&mut self, data: &[u8]) -> Result<(), Self::Error> {
+        let needed = self.bytes.len().saturating_add(data.len());
+        if needed > self.bytes.capacity()
+            && let Some(wipe) = self.wipe
+        {
+            let mut next = Vec::new();
+            next.try_reserve_exact(needed.max(self.bytes.capacity().saturating_mul(2)).max(64))?;
+            next.extend_from_slice(&self.bytes);
+            wipe(&mut self.bytes);
+            self.bytes = next;
+        }
+        self.bytes.extend_from_slice(data);
+        Ok(())
+    }
+}
+
+impl Drop for Buffer {
+    fn drop(&mut self) {
+        if let Some(wipe) = self.wipe {
+            wipe(&mut self.bytes);
+        }
+    }
+}
+
 /// A canonical CBOR writer for the closed local schemas.
-pub struct Writer(Encoder<Vec<u8>>);
+pub struct Writer(Encoder<Buffer>);
 
 impl Default for Writer {
     fn default() -> Self {
-        Self(Encoder::new(Vec::new()))
+        Self(Encoder::new(Buffer::default()))
     }
 }
 
 impl Writer {
+    /// Wipes each replaced allocation and unfinished buffer. The caller must
+    /// protect the vector returned by `finish`.
+    #[must_use]
+    pub fn with_cleanup(wipe: fn(&mut [u8])) -> Self {
+        Self(Encoder::new(Buffer {
+            bytes: Vec::new(),
+            wipe: Some(wipe),
+        }))
+    }
+
     /// Number of encoded bytes before any fixed-size record padding.
     #[must_use]
     pub fn byte_count(&self) -> usize {
-        self.0.writer().len()
+        self.0.writer().bytes.len()
     }
 
     /// Starts a map of a known length.
@@ -97,7 +140,7 @@ impl Writer {
     /// Takes the encoded bytes.
     #[must_use]
     pub fn finish(self) -> Vec<u8> {
-        self.0.into_writer()
+        std::mem::take(&mut self.0.into_writer().bytes)
     }
 }
 
