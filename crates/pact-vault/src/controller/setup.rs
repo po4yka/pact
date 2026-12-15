@@ -58,28 +58,20 @@ impl Operation<'_> {
         Ok(dek)
     }
 
-    fn check_staged(&self, lease: &VaultLease) -> Result<()> {
+    fn has_staged_snapshot(lease: &VaultLease) -> Result<bool> {
+        if !lease.exists(true)? {
+            return Ok(false);
+        }
         let db = lease.connect(true)?;
         let query = "SELECT user_version=0 AND NOT EXISTS (SELECT 1 FROM sqlite_schema)
                      FROM pragma_user_version";
         let empty: bool = db
             .query_row(query, [], |row| row.get(0))
             .map_err(|_| STORAGE)?;
-        if empty {
-            for item in [
-                SecretItem::VaultDekA,
-                SecretItem::RecipientSeedA,
-                SecretItem::VaultAnchorA,
-                SecretItem::VaultAnchorB,
-            ] {
-                if self.callback(|| self.vault.storage.contains(item))? {
-                    return Err(STORAGE);
-                }
-            }
-        } else {
+        if !empty {
             crate::snapshot::check_schema(&db)?;
         }
-        Ok(())
+        Ok(!empty)
     }
 
     pub(super) fn setup(&self, lease: &VaultLease) -> Result<Snapshot> {
@@ -91,10 +83,7 @@ impl Operation<'_> {
         if contains(SecretItem::VaultDekB)? || contains(SecretItem::RecipientSeedB)? {
             return Err(STORAGE);
         }
-        let staged = lease.exists(true)?;
-        if staged {
-            self.check_staged(lease)?;
-        }
+        let staged = Self::has_staged_snapshot(lease)?;
         let present = |item| match contains(item) {
             Err(ErrorCategory::StorageFailure) if staged => self.delete(item).map(|()| false),
             result => result,

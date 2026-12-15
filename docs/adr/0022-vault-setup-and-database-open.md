@@ -15,8 +15,8 @@ First setup creates a staged database, protects slots, and writes an anchor. A c
 - The controller snapshots the epoch before it does I/O. A background transition while it waits for a file or generates an ID then also cancels setup and unlock.
 - Only a crash between a commit and its anchor leaves the previous version alone.
 - Setup writes the anchor before the DEK. A resumed setup then always finds an anchor, and the write removes an anchor of an earlier vault.
-- Setup creates the staged database before it protects a slot, and only after all four slots report absence. While the staged database exists, each A slot belongs to this unpublished setup.
-- A slot that fails its presence check is an interrupted write, for example a wrapping key without its file. A transient failure restarts only this setup.
+- Setup creates the staged database before it protects a slot, and only after all four slots report absence. Only a staged database with the expected schema can own the A slots. With an empty file, require all four key slots to report absence. An earlier setup can leave an anchor before it protects the DEK.
+- With the expected staged schema, a failed A slot presence check indicates an interrupted write, for example a wrapping key without its file. A transient failure restarts only this setup.
 - Without a staged database, a seed is the state of a lost vault.
 - If no DEK opens the staged database, its seed binding cannot be confirmed. This happens when the process stopped during the store of the DEK, or after setup deleted a lost DEK. A seed in slot A can only be one of this setup.
 - Healthy A slots of a vault whose live database is gone stay for a separate recovery.
@@ -30,7 +30,7 @@ First setup creates a staged database, protects slots, and writes an anchor. A c
 
 ## Consequences
 
-A change of the setup steps MUST keep the order: epoch snapshot, anchor, absence check of the four slots, staged database, then DEK. A reviewer checks the crash points between each pair of steps.
+A change of the setup steps MUST keep the order: epoch snapshot, absence check of the four key slots, staged database, anchor, then DEK. A reviewer checks the crash points between each pair of steps.
 
 ## Code
 

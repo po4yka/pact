@@ -213,7 +213,7 @@ fn interrupted_setup_and_both_sides_of_commit_recover() -> TestResult {
 }
 
 /// A vault whose storage runs `on_protect` before each protect.
-fn hooked(
+pub(super) fn hooked(
     dir: &Path,
     on_protect: impl Fn(SecretItem) -> Result<(), ErrorCategory> + Send + Sync + 'static,
 ) -> Result<Vault, ErrorCategory> {

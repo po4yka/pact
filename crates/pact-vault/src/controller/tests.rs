@@ -24,6 +24,7 @@ type TestResult = Result<(), Box<dyn Error>>;
 
 mod anchor;
 mod recipient;
+mod setup;
 
 /// A spawned child briefly shares every open file of this process, the lock file of another
 /// test's lease included. Thus a test that spawns children runs while no other test has a
