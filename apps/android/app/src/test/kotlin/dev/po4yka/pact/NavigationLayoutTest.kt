@@ -4,6 +4,7 @@ package dev.po4yka.pact
 
 import android.content.ComponentName
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
@@ -14,6 +15,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import dev.po4yka.pact.core.designsystem.PactTheme
@@ -55,7 +57,7 @@ class NavigationLayoutTest {
         compose.setContent {
             PactTheme(darkTheme = false) { PactNavDisplay(onLeaveVault = {}) {} }
         }
-        compose.onNodeWithText("Запросы").performClick()
+        compose.onNodeWithText("Запросы").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("Запрос отклонён").assertIsDisplayed()
         compose.onRoot().captureRoboImage("src/test/screenshots/navigation_requests_ru.png")
         compose.onNodeWithText("Запрос подтверждён").performClick()
