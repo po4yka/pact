@@ -1,0 +1,305 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.feature.vault
+
+import android.view.View
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.DialogWindowProvider
+import androidx.compose.ui.window.SecureFlagPolicy
+import dev.po4yka.pact.core.designsystem.sensitiveData
+import dev.po4yka.pact.core.ffi.VaultStatus
+
+private class NameDraft(val original: String, val selection: String)
+
+/** A draft belongs to a session. Confirmation belongs to one exact snapshot in that session. */
+@Composable
+internal fun VaultSettings(
+    status: VaultStatus,
+    operation: VaultOperation?,
+    completed: VaultOperation?,
+    save: (String) -> Unit,
+    rotate: () -> Unit,
+    verify: () -> Unit,
+    rotateRecipient: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val busy = operation != null
+    var draft by remember { mutableStateOf<NameDraft?>(null) }
+    val current = draft
+    val changed = current != null && current.selection != status.label
+    val conflict = changed && current.original != status.label
+    LaunchedEffect(status.label) {
+        if (draft?.selection == status.label) draft = null
+    }
+    Column(
+        modifier = modifier.padding(bottom = 20.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        SettingsGroup(R.string.vault_label) {
+            VaultNames(status.label, current?.selection ?: status.label, busy) {
+                draft = if (it == status.label) null else NameDraft(status.label, it)
+            }
+            if (changed) Notice(if (conflict) R.string.vault_changed else R.string.vault_unsaved)
+            Button(
+                onClick = { if (current != null) save(current.selection) },
+                enabled = !busy && changed && !conflict,
+            ) {
+                ActionLabel(
+                    operation == VaultOperation.SAVE,
+                    R.string.vault_saving,
+                    R.string.vault_save,
+                )
+            }
+            if (completed == VaultOperation.SAVE && !changed) Notice(R.string.vault_saved)
+        }
+        SettingsGroup(R.string.vault_data) {
+            Text(
+                stringResource(R.string.vault_data_help),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Text(
+                stringResource(R.string.vault_generation, status.keyGeneration.toString()),
+                Modifier.sensitiveData(),
+            )
+            TextButton(onClick = rotate, enabled = !busy) {
+                ActionLabel(
+                    operation == VaultOperation.ROTATE_DATA,
+                    R.string.vault_rotating_data,
+                    R.string.vault_rotate,
+                )
+            }
+            if (completed == VaultOperation.ROTATE_DATA) Notice(R.string.vault_rotated_data)
+        }
+        SettingsGroup(R.string.vault_incoming) {
+            Text(
+                stringResource(R.string.vault_incoming_help),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            RecipientGenerations(status)
+            TextButton(onClick = verify, enabled = !busy) {
+                ActionLabel(
+                    operation == VaultOperation.VERIFY,
+                    R.string.vault_checking_seed,
+                    R.string.vault_verify_seed,
+                )
+            }
+            if (completed == VaultOperation.VERIFY) Notice(R.string.vault_seed_checked)
+            RotateRecipient(status, operation, rotateRecipient)
+            if (completed == VaultOperation.ROTATE_RECIPIENT)
+                Notice(R.string.vault_rotated_recipient)
+        }
+    }
+}
+
+@Composable
+private fun SettingsGroup(title: Int, content: @Composable () -> Unit) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.extraLarge,
+        color = MaterialTheme.colorScheme.surfaceContainer,
+    ) {
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(
+                stringResource(title),
+                Modifier.semantics { heading() },
+                style = MaterialTheme.typography.titleMedium,
+            )
+            content()
+        }
+    }
+}
+
+@Composable
+private fun ActionLabel(running: Boolean, progress: Int, title: Int) {
+    if (running) ProgressIcon()
+    Text(
+        stringResource(if (running) progress else title),
+        Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        color = if (running) MaterialTheme.colorScheme.onSurface else LocalContentColor.current,
+    )
+}
+
+@Composable
+private fun Notice(message: Int) {
+    Text(
+        stringResource(message),
+        Modifier.semantics { liveRegion = LiveRegionMode.Polite }.sensitiveData(),
+        style = MaterialTheme.typography.bodyMedium,
+    )
+}
+
+@Composable
+private fun VaultNames(label: String, draft: String, busy: Boolean, select: (String) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        val names =
+            listOf(
+                "Personal" to R.string.vault_personal,
+                "Work" to R.string.vault_work,
+                "Family" to R.string.vault_family,
+            )
+        if (label.isNotEmpty() && names.none { it.first == label }) {
+            Text(label, Modifier.sensitiveData())
+        }
+        Column(Modifier.selectableGroup()) {
+            names.forEach { (name, resource) ->
+                val selected = draft == name
+                Row(
+                    Modifier.fillMaxWidth()
+                        .selectable(
+                            selected = selected,
+                            enabled = !busy,
+                            role = Role.RadioButton,
+                            onClick = { select(name) },
+                        )
+                        .heightIn(min = 48.dp)
+                        .padding(vertical = 8.dp)
+                        .sensitiveData(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RadioButton(selected = selected, onClick = null, enabled = !busy)
+                    Text(stringResource(resource), Modifier.padding(start = 12.dp))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RotateRecipient(
+    status: VaultStatus,
+    operation: VaultOperation?,
+    onConfirm: () -> Unit,
+) {
+    var confirming by remember(status, operation) { mutableStateOf(false) }
+    val source = remember { FocusRequester() }
+    TextButton(
+        onClick = { confirming = true },
+        enabled = operation == null,
+        modifier = Modifier.focusRequester(source),
+    ) {
+        ActionLabel(
+            operation == VaultOperation.ROTATE_RECIPIENT,
+            R.string.vault_rotating_recipient,
+            R.string.vault_rotate_recipient,
+        )
+    }
+    if (confirming) {
+        ConfirmRecipientRotation(
+            status,
+            onConfirm = {
+                confirming = false
+                onConfirm()
+            },
+            onCancel = {
+                confirming = false
+                source.requestFocus()
+            },
+        )
+    }
+}
+
+/** Scroll the actions with the warning so that a large font cannot push the warning offscreen. */
+@Composable
+private fun ConfirmRecipientRotation(
+    status: VaultStatus,
+    onConfirm: () -> Unit,
+    onCancel: () -> Unit,
+) {
+    Dialog(
+        onDismissRequest = onCancel,
+        properties =
+            DialogProperties(
+                securePolicy = SecureFlagPolicy.SecureOn,
+                usePlatformDefaultWidth = false,
+            ),
+    ) {
+        val view = LocalView.current
+        SideEffect {
+            val window = (view.parent as DialogWindowProvider).window
+            window.setHideOverlayWindows(true)
+            window.decorView.filterTouchesWhenObscured = true
+            window.decorView.setAccessibilityDataSensitive(View.ACCESSIBILITY_DATA_SENSITIVE_YES)
+        }
+        Surface(
+            modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(12.dp),
+            shape = MaterialTheme.shapes.extraLarge,
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        ) {
+            Column(
+                Modifier.verticalScroll(rememberScrollState()).padding(24.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                Text(
+                    stringResource(R.string.vault_recipient_title),
+                    Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.headlineSmall,
+                )
+                Text(stringResource(R.string.vault_recipient_warning))
+                RecipientGenerations(status)
+                Button(onClick = onConfirm, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.vault_confirm_recipient))
+                }
+                TextButton(onClick = onCancel, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(android.R.string.cancel))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RecipientGenerations(status: VaultStatus) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(
+            stringResource(
+                R.string.vault_recipient_generation,
+                status.recipientGeneration.toString(),
+            ),
+            Modifier.sensitiveData(),
+        )
+        status.retiringGeneration?.let {
+            Text(
+                stringResource(R.string.vault_retiring_generation, it.toString()),
+                Modifier.sensitiveData(),
+            )
+        }
+    }
+}

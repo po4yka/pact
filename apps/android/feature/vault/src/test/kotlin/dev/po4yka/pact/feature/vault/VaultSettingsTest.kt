@@ -2,22 +2,31 @@
 
 package dev.po4yka.pact.feature.vault
 
+import android.Manifest
+import android.view.WindowManager
+import androidx.activity.ComponentDialog
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import dev.po4yka.pact.core.designsystem.PactTheme
@@ -27,10 +36,14 @@ import dev.po4yka.pact.core.ffi.VaultStatus
 import dev.po4yka.pact.core.platform.AuthenticationSupport
 import dev.po4yka.pact.core.platform.DeviceSupport
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowDialog
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -57,21 +70,23 @@ class VaultSettingsTest {
         val support = mutableStateOf(supported)
         compose.setContent {
             PactTheme(darkTheme = false) {
-                VaultContent(state.value, SupportCheck(support.value), { actions += it }, {}, {}) {}
+                VaultContent(state.value, SupportCheck(support.value), { actions += it }, {}) {}
             }
         }
         compose.onNodeWithText("Create vault").assertIsDisplayed()
         compose.onNodeWithText("Unlock vault").assertDoesNotExist()
         compose.onRoot().captureRoboImage("src/test/screenshots/vault_create.png")
-        compose.onNodeWithText("Create vault").performClick()
+        compose.onNodeWithText("Create vault").performSemanticsAction(SemanticsActions.OnClick)
         support.value = supported.copy(authentication = AuthenticationSupport.SET_LOCK)
         compose.onNodeWithText("Create vault").assertDoesNotExist()
         compose.onNodeWithText("Check again").assertIsDisplayed()
-        compose.onNodeWithText("Check again").performClick()
+        compose.onNodeWithText("Set a PIN", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Check again").performSemanticsAction(SemanticsActions.OnClick)
         support.value = supported
         state.value = VaultUiState(entry = VaultEntry.RESUME)
         compose.onNodeWithText("Continue setup").assertIsDisplayed()
         compose.onNodeWithText("Create vault").assertDoesNotExist()
+        compose.onRoot().captureRoboImage("src/test/screenshots/vault_resume.png")
         compose.onNodeWithText("Continue setup").performClick()
         assertEquals(listOf(VaultEntry.CREATE, null, VaultEntry.RESUME), actions)
         state.value = VaultUiState(error = PactErrorCategory.STORAGE_FAILURE)
@@ -92,7 +107,6 @@ class VaultSettingsTest {
                     SupportCheck(supported),
                     {},
                     {},
-                    {},
                 ) {}
             }
         }
@@ -108,13 +122,12 @@ class VaultSettingsTest {
                     SupportCheck(supported),
                     {},
                     {},
-                    {},
                 ) {}
             }
         }
         compose.onNodeWithText("Unlock vault").assertIsDisplayed()
         compose.onNodeWithText("Create vault").assertDoesNotExist()
-        compose.onNodeWithText("Check device support").assertIsDisplayed()
+        compose.onNodeWithText("Show device details").assertIsDisplayed()
         compose.onRoot().captureRoboImage("src/test/screenshots/$file")
     }
 
@@ -144,10 +157,11 @@ class VaultSettingsTest {
         val saved = mutableListOf<String>()
         compose.setContent {
             PactTheme {
-                Column(Modifier.verticalScroll(rememberScrollState())) {
+                VaultContent(VaultUiState(status = status), null, {}, {}) { current ->
                     VaultSettings(
-                        status,
-                        busy = false,
+                        current,
+                        operation = null,
+                        completed = null,
                         save = { saved += it },
                         rotate = {},
                         verify = {},
@@ -178,7 +192,8 @@ class VaultSettingsTest {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
                     VaultSettings(
                         status,
-                        busy = false,
+                        operation = null,
+                        completed = null,
                         save = {},
                         rotate = {},
                         verify = {},
@@ -205,28 +220,43 @@ class VaultSettingsTest {
     }
 
     @Test
-    fun recipientRotationNeedsConfirmationForThisVaultStatus() {
+    fun recipientRotationNeedsConfirmationForThisVaultStatus() =
+        reviewRotation(1f, "vault_rotation")
+
+    @Test
+    fun largeTextKeepsTheStartOfTheWarningVisible() =
+        reviewRotation(2f, "vault_rotation_large_text")
+
+    private fun reviewRotation(scale: Float, file: String) {
+        shadowOf(RuntimeEnvironment.getApplication())
+            .grantPermissions(Manifest.permission.HIDE_OVERLAY_WINDOWS)
         val status = mutableStateOf(VaultStatus(4uL, "Personal", 1uL, null))
         var rotations = 0
+        RuntimeEnvironment.setFontScale(scale)
         compose.setContent {
             PactTheme {
-                VaultSettings(
-                    status.value,
-                    busy = false,
-                    save = {},
-                    rotate = {},
-                    verify = {},
-                    rotateRecipient = { rotations++ },
-                    modifier = Modifier.verticalScroll(rememberScrollState()),
-                )
+                VaultContent(VaultUiState(status = status.value), null, {}, {}) { snapshot ->
+                    VaultSettings(snapshot, null, null, {}, {}, {}, { rotations++ })
+                }
             }
         }
         val rotate = compose.onNodeWithText("Rotate recipient key")
         val confirm = compose.onNodeWithText("Confirm recipient key rotation")
-        rotate.performScrollTo().performClick()
+        rotate.performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("up to 24 hours", substring = true).assertIsDisplayed()
-        compose.onRoot().captureRoboImage("src/test/screenshots/vault_rotation.png")
-        compose.onNodeWithText("Cancel").performClick()
+        compose.onNodeWithText("Rotate recipient key?").assertIsDisplayed()
+        if (scale == 2f) confirm.assertIsNotDisplayed()
+        val dialog = ShadowDialog.getLatestDialog() as ComponentDialog
+        val window = checkNotNull(dialog.window)
+        assertTrue(window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE != 0)
+        assertTrue(window.decorView.isAccessibilityDataSensitive)
+        assertTrue(window.decorView.filterTouchesWhenObscured)
+        compose.onNode(isDialog()).captureRoboImage("src/test/screenshots/$file.png")
+        compose.runOnIdle { dialog.onBackPressedDispatcher.onBackPressed() }
+        confirm.assertDoesNotExist()
+        rotate.assertIsDisplayed().performClick()
+        compose.onNodeWithText("Cancel").performScrollTo().performClick()
+        rotate.assertIsDisplayed()
         rotate.performScrollTo().performClick()
         compose.runOnIdle { status.value = VaultStatus(4uL, "Personal", 2uL, 1uL) }
         confirm.assertDoesNotExist()
@@ -234,5 +264,85 @@ class VaultSettingsTest {
         rotate.performScrollTo().performClick()
         confirm.performScrollTo().performClick()
         assertEquals(1, rotations)
+    }
+
+    @Test
+    fun refreshingKeysPreservesAnEditUntilTheVaultLocks() {
+        val status = mutableStateOf<VaultStatus?>(VaultStatus(4uL, "Personal", 1uL, null))
+        compose.setContent {
+            PactTheme {
+                VaultContent(
+                    VaultUiState(status = status.value),
+                    SupportCheck(supported),
+                    {},
+                    { status.value = null },
+                ) { current ->
+                    VaultSettings(current, null, null, {}, {}, {}, {})
+                }
+            }
+        }
+        val work = compose.onNodeWithText("Work")
+        val save = compose.onNodeWithText("Save name")
+        work.performScrollTo().performClick()
+        for (updated in
+            listOf(
+                VaultStatus(4uL, "Personal", 1uL, null),
+                VaultStatus(5uL, "Personal", 1uL, null),
+                VaultStatus(5uL, "Personal", 2uL, 1uL),
+            )) {
+            compose.runOnIdle { status.value = updated }
+            work.assertIsSelected()
+            save.assertIsEnabled()
+        }
+        compose.runOnIdle { status.value = VaultStatus(5uL, "Family", 2uL, 1uL) }
+        compose.onNodeWithText("The saved name changed", substring = true).assertExists()
+        save.assertIsNotEnabled()
+        work.performClick()
+        save.assertIsEnabled()
+        compose.onNodeWithText("Lock vault").assertIsDisplayed().performClick()
+        work.assertDoesNotExist()
+        compose.runOnIdle { status.value = VaultStatus(5uL, "Personal", 2uL, 1uL) }
+        compose.onNodeWithText("Personal").assertIsSelected()
+        save.assertIsNotEnabled()
+    }
+
+    @Test
+    fun unlockingHasOneLabeledProgressIndicatorAndALockAction() {
+        compose.setContent {
+            PactTheme {
+                VaultContent(
+                    VaultUiState(operation = VaultOperation.UNLOCK),
+                    SupportCheck(supported),
+                    {},
+                    {},
+                ) {}
+            }
+        }
+        compose.onNodeWithText("Vault locked").assertIsDisplayed()
+        compose.onNodeWithText("Unlocking vault…").assertIsDisplayed().assertIsNotEnabled()
+        compose.onNodeWithText("Lock vault").assertIsDisplayed()
+    }
+
+    @Test
+    fun deviceDetailsOpenAndCloseWithoutStartingAnOperation() {
+        compose.setContent {
+            PactTheme {
+                VaultContent(
+                    VaultUiState(entry = VaultEntry.UNLOCK),
+                    SupportCheck(supported),
+                    { error("Unexpected access") },
+                    {},
+                ) {}
+            }
+        }
+        val details = compose.onNodeWithText("requires KeyMint 5", substring = true)
+        details.assertDoesNotExist()
+        compose
+            .onNodeWithText("Show device details")
+            .performSemanticsAction(SemanticsActions.OnClick)
+        details.performScrollTo().assertIsDisplayed()
+        compose.onRoot().captureRoboImage("src/test/screenshots/vault_details.png")
+        compose.onNodeWithText("Hide device details").performScrollTo().performClick()
+        details.assertDoesNotExist()
     }
 }

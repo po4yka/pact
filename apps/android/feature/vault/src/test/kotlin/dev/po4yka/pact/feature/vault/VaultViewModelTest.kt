@@ -10,6 +10,7 @@ import dev.po4yka.pact.core.ffi.VaultStatus
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -239,6 +240,37 @@ class VaultViewModelTest {
             model.leaveForeground()
             assertTrue(vault.locked)
             assertEquals(VaultUiState(), model.uiState.value)
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
+    @Test
+    fun onlyTheCurrentOperationGivesFeedbackAndTheNextLockClearsItsResult() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(dispatcher)
+        try {
+            val model = VaultViewModel(dispatcher)
+            val signals = mutableListOf<VaultFeedback>()
+            backgroundScope.launch { model.feedbackEvents.collect { signals += it } }
+            val vault = RecordingVault()
+            model.enterForeground { vault }
+            model.unlock()
+            assertEquals(VaultOperation.UNLOCK, model.uiState.value.operation)
+            vault.answer.complete(VaultStatus(1uL, "Personal", 1uL, null))
+            testScheduler.runCurrent()
+            assertTrue(signals.isEmpty())
+            model.verifySeed()
+            assertEquals(VaultOperation.VERIFY, model.uiState.value.operation)
+            testScheduler.runCurrent()
+            assertEquals(VaultOperation.VERIFY, model.uiState.value.completed)
+            assertEquals(listOf(VaultFeedback.CONFIRM), signals)
+            model.rotate()
+            assertNull(model.uiState.value.completed)
+            testScheduler.runCurrent()
+            assertEquals(listOf(VaultFeedback.CONFIRM, VaultFeedback.REJECT), signals)
+            assertNull(model.uiState.value.status)
+            assertTrue(model.feedbackEvents.replayCache.isEmpty())
         } finally {
             Dispatchers.resetMain()
         }

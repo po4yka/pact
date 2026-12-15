@@ -2,8 +2,27 @@
 
 package dev.po4yka.pact
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -12,8 +31,10 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.serialization.SavedStateConfiguration
 import dev.po4yka.pact.feature.about.AboutKey
+import dev.po4yka.pact.feature.about.ProfileKey
 import dev.po4yka.pact.feature.about.aboutEntries
 import dev.po4yka.pact.feature.about.aboutNavKeys
+import dev.po4yka.pact.feature.about.profilePaneWidth
 import dev.po4yka.pact.feature.vault.VaultKey
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
@@ -35,26 +56,123 @@ private val navigationStateConfiguration = SavedStateConfiguration {
     }
 }
 
-/** The top-level navigation display. The application owns the back stack as state. */
+/** Keep Vault at the bottom of the stack. A profile replaces its sibling on wide screens. */
+internal fun openDestination(stack: MutableList<NavKey>, key: NavKey, onLeaveVault: () -> Unit) {
+    if (stack.last() == key) return
+    when (key) {
+        VaultKey -> stack.subList(1, stack.size).clear()
+        AboutKey -> {
+            if (stack.last() == VaultKey) {
+                onLeaveVault()
+                stack.add(AboutKey)
+            } else if (stack.last() is ProfileKey) {
+                stack.removeAt(stack.lastIndex)
+            }
+        }
+        is ProfileKey ->
+            when (stack.last()) {
+                is ProfileKey -> stack[stack.lastIndex] = key
+                AboutKey -> stack.add(key)
+            }
+    }
+}
+
 @Composable
-fun PactNavDisplay(modifier: Modifier = Modifier, vaultContent: @Composable (() -> Unit) -> Unit) {
+fun PactNavDisplay(
+    onLeaveVault: () -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
     val backStack = rememberNavBackStack(navigationStateConfiguration, VaultKey)
-    NavDisplay(
-        backStack = backStack,
-        modifier = modifier,
-        onBack = { backStack.removeLastOrNull() },
-        entryDecorators =
-            listOf(
-                rememberSaveableStateHolderNavEntryDecorator(),
-                rememberViewModelStoreNavEntryDecorator(),
-            ),
-        entryProvider =
-            entryProvider {
-                entry<VaultKey> { vaultContent { backStack.add(AboutKey) } }
-                aboutEntries(
-                    onOpenProfile = { key -> backStack.add(key) },
-                    onBack = { backStack.removeLastOrNull() },
-                )
-            },
+    val select: (NavKey) -> Unit = { openDestination(backStack, it, onLeaveVault) }
+    PactDestinations(backStack.last() == VaultKey, select, modifier) { split ->
+        val pane = (backStack.last() as? ProfileKey)?.takeIf { split }
+        NavDisplay(
+            backStack = if (pane == null) backStack else backStack.dropLast(1),
+            modifier = Modifier.fillMaxSize(),
+            onBack = { if (backStack.size > 1) backStack.removeLastOrNull() },
+            entryDecorators =
+                listOf(
+                    rememberSaveableStateHolderNavEntryDecorator(),
+                    rememberViewModelStoreNavEntryDecorator(),
+                ),
+            entryProvider =
+                entryProvider {
+                    entry<VaultKey> { content() }
+                    aboutEntries(
+                        paneSelection = pane,
+                        onOpenProfile = select,
+                        onBack = {
+                            if (backStack.lastOrNull() is ProfileKey) backStack.removeLastOrNull()
+                        },
+                    )
+                },
+        )
+        BackHandler(enabled = pane != null) {
+            if (backStack.lastOrNull() is ProfileKey) backStack.removeLastOrNull()
+        }
+    }
+}
+
+@Composable
+private fun PactDestinations(
+    vaultSelected: Boolean,
+    select: (NavKey) -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable (Boolean) -> Unit,
+) {
+    BoxWithConstraints(modifier.fillMaxSize()) {
+        val wide = maxWidth >= 600.dp
+        val coveredEdge = if (wide) WindowInsetsSides.Start else WindowInsetsSides.Bottom
+        Row(Modifier.fillMaxSize()) {
+            if (wide) {
+                NavigationRail {
+                    NavigationRailItem(
+                        selected = vaultSelected,
+                        onClick = { select(VaultKey) },
+                        icon = { DestinationIcon(true) },
+                        label = { Text(stringResource(R.string.tab_vault)) },
+                    )
+                    NavigationRailItem(
+                        selected = !vaultSelected,
+                        onClick = { select(AboutKey) },
+                        icon = { DestinationIcon(false) },
+                        label = { Text(stringResource(R.string.tab_about)) },
+                    )
+                }
+            }
+            Column(Modifier.weight(1f)) {
+                BoxWithConstraints(
+                    Modifier.weight(1f)
+                        .consumeWindowInsets(WindowInsets.safeDrawing.only(coveredEdge)),
+                ) {
+                    content(maxWidth >= profilePaneWidth)
+                }
+                if (!wide) {
+                    NavigationBar {
+                        NavigationBarItem(
+                            selected = vaultSelected,
+                            onClick = { select(VaultKey) },
+                            icon = { DestinationIcon(true) },
+                            label = { Text(stringResource(R.string.tab_vault)) },
+                        )
+                        NavigationBarItem(
+                            selected = !vaultSelected,
+                            onClick = { select(AboutKey) },
+                            icon = { DestinationIcon(false) },
+                            label = { Text(stringResource(R.string.tab_about)) },
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DestinationIcon(vault: Boolean) {
+    Icon(
+        painterResource(if (vault) R.drawable.tab_vault else R.drawable.tab_about),
+        contentDescription = null,
     )
 }

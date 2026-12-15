@@ -45,7 +45,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         window.applyScreenProtection()
-        setContent { PactTheme { PactNavDisplay { onAbout -> VaultScreen(vault, onAbout) } } }
+        setContent {
+            PactTheme { PactNavDisplay(onLeaveVault = vault::lock) { VaultScreen(vault) } }
+        }
     }
 
     override fun onStart() {

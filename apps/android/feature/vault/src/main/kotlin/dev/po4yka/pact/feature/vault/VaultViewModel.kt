@@ -13,21 +13,44 @@ import dev.po4yka.pact.core.ffi.VaultSession
 import dev.po4yka.pact.core.ffi.VaultStatus
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+internal enum class VaultOperation {
+    CHECK,
+    CREATE,
+    RESUME,
+    UNLOCK,
+    SAVE,
+    ROTATE_DATA,
+    VERIFY,
+    ROTATE_RECIPIENT,
+}
+
+internal enum class VaultFeedback {
+    CONFIRM,
+    REJECT,
+}
+
 /** The label exists only in memory while the vault screen is unlocked. */
 internal data class VaultUiState(
     val entry: VaultEntry? = null,
-    val checking: Boolean = false,
+    val operation: VaultOperation? = null,
     val status: VaultStatus? = null,
-    val busy: Boolean = false,
-    val seedVerified: Boolean = false,
+    val completed: VaultOperation? = null,
     val error: PactErrorCategory? = null,
     val needsReconciliation: Boolean = false,
-)
+) {
+    val checking: Boolean
+        get() = operation == VaultOperation.CHECK
+
+    val busy: Boolean
+        get() = operation != null && !checking
+}
 
 /** The activity calls the lifecycle methods synchronously on its main thread. */
 @HiltViewModel
@@ -41,6 +64,12 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
     private var lastVerified = Any()
     private val state = MutableStateFlow(VaultUiState())
     internal val uiState = state.asStateFlow()
+    private val feedback = MutableSharedFlow<VaultFeedback>(extraBufferCapacity = 1)
+    internal val feedbackEvents = feedback.asSharedFlow()
+
+    /** Scope drafts to an open session, even if two snapshots have the same label. */
+    internal val sessionKey: Any
+        get() = generation
 
     fun enterForeground(createSession: () -> VaultSession) {
         factory = createSession
@@ -80,39 +109,47 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
     internal fun checkEntry() {
         val current = state.value
         if (current.checking || current.busy || current.status != null) return
-        launchOperation(checking = true) { handle ->
+        launchOperation(VaultOperation.CHECK) { handle ->
             val entry = handle.entry()
             if (state.value.needsReconciliation && entry != VaultEntry.UNLOCK) {
                 throw PactCoreException(PactErrorCategory.OUTCOME_UNKNOWN)
             }
-            state.value.copy(entry = entry, checking = false)
+            state.value.copy(entry = entry, operation = null)
         }
     }
 
     internal fun create() {
-        if (!state.value.needsReconciliation) run { createVault() }
+        if (state.value.needsReconciliation) return
+        val next =
+            if (state.value.entry == VaultEntry.RESUME) VaultOperation.RESUME
+            else VaultOperation.CREATE
+        run(next) { createVault() }
     }
 
-    internal fun unlock() = run { unlockVault() }
+    internal fun unlock() = run(VaultOperation.UNLOCK) { unlockVault() }
 
-    internal fun save(label: String) = run { setVaultLabel(label) }
+    internal fun save(label: String) = run(VaultOperation.SAVE) { setVaultLabel(label) }
 
-    internal fun rotate() = run { rotateDek() }
+    internal fun rotate() = run(VaultOperation.ROTATE_DATA) { rotateDek() }
 
     internal fun rotateRecipient(reviewed: VaultStatus) {
-        if (state.value.status === reviewed) run { rotateRecipientSeed() }
+        if (state.value.status === reviewed)
+            run(VaultOperation.ROTATE_RECIPIENT) { rotateRecipientSeed() }
     }
 
-    internal fun verifySeed() = run(verify = true) { verifyRecipientSeed() }
+    internal fun verifySeed() = run(VaultOperation.VERIFY) { verifyRecipientSeed() }
 
-    private fun run(verify: Boolean = false, operation: suspend VaultSession.() -> VaultStatus) {
-        launchOperation(checking = false) { handle ->
-            VaultUiState(status = handle.operation(), seedVerified = verify)
+    private fun run(kind: VaultOperation, operation: suspend VaultSession.() -> VaultStatus) {
+        launchOperation(kind) { handle ->
+            VaultUiState(
+                status = handle.operation(),
+                completed = kind.takeIf { state.value.status != null },
+            )
         }
     }
 
     private fun launchOperation(
-        checking: Boolean,
+        kind: VaultOperation,
         operation: suspend (VaultSession) -> VaultUiState,
     ) {
         val create = factory ?: return
@@ -121,11 +158,10 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
         val observed = lastVerified
         state.value =
             state.value.copy(
-                busy = !checking,
-                checking = checking,
+                operation = kind,
                 entry = null,
                 error = null,
-                seedVerified = false,
+                completed = null,
             )
         viewModelScope.launch {
             try {
@@ -138,13 +174,20 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
                 session = current
                 val updated = operation(current)
                 if (generation === expected) {
-                    if (!checking) lastVerified = Any()
+                    if (kind != VaultOperation.CHECK) lastVerified = Any()
                     state.value = updated
+                    if (updated.completed != null) feedback.tryEmit(VaultFeedback.CONFIRM)
                 }
             } catch (failure: PactCoreException) {
                 if (generation === expected) {
                     lock()
                     report(failure.category)
+                    if (
+                        kind != VaultOperation.CHECK &&
+                            failure.category != PactErrorCategory.CANCELLED
+                    ) {
+                        feedback.tryEmit(VaultFeedback.REJECT)
+                    }
                 } else if (
                     failure.category == PactErrorCategory.OUTCOME_UNKNOWN &&
                         lastVerified === observed
