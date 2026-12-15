@@ -81,12 +81,12 @@ Icons are SF Symbols on iOS and Material Symbols on Android ([PLATFORM-STACK.md 
 
 ### 2.5. Motion and haptics
 
-- Use system transitions for navigation and dialogs. The split disc settles once on entry. Its halves stay separate. In a comparison, a change of tone identifies the active step. It has no success state.
+- Use system transitions for navigation and dialogs. The split disc settles once on entry. During vault access it scales down slightly. It returns to rest when access ends. Its halves stay separate. In a comparison, a change of tone identifies the active step. It has no success state.
 - Keep the heading and the action area in place during vault access. Show an indicator and the current operation. A disclosure can reverse direction. Replace codes and amounts immediately. Hide private content immediately on lock.
 - A result appears without an animation that suggests success, for example a check mark that draws itself or confetti.
 - When the system setting Reduce Motion (iOS) or Remove animations (Android) is on, Pact uses no custom motion.
 - A result can play a system notification feedback pattern. The pattern follows the status role of the result: `success` only for a `Completed` operation whose facts have no `attention` or `rejected` role, `warning` for `Uncertain`, `Expired`, `Cancelled`, and a result with an `attention` fact, and `error` for a result with a `rejected` fact and for an error ([§5.6](#56-errors)). An `Uncertain` result never plays `success` ([ARCHITECTURE.md §9.2](ARCHITECTURE.md#92-local-invariants), local invariant 8). On iOS, the pattern is `sensoryFeedback(_:trigger:)` with `.success`, `.warning`, or `.error`. On Android, use `HapticFeedbackConstants.CONFIRM` for `success` and `REJECT` for `warning` and `error`.
-- Pact adds no custom haptic pattern (Core Haptics or a custom vibration waveform). The system setting for haptics controls each pattern.
+- The vault preference can turn feedback off until the application restarts. Pact adds no custom haptic pattern (Core Haptics or a custom vibration waveform). The system setting for haptics controls each pattern.
 
 ### 2.6. Application icon
 
@@ -170,7 +170,9 @@ The interface shows the operation states of [ARCHITECTURE.md §9.1](ARCHITECTURE
 
 After a launch, the application shows the lock screen or the root screen. It does not restore a review screen ([PLATFORM-STACK.md §3.5](PLATFORM-STACK.md#35-navigation), [§4.5](PLATFORM-STACK.md#45-navigation)). The Vault tab opens first. A check without a prompt selects one action. An empty store permits creation. A setup file permits continuation. An existing vault requires an unlock. If the check fails, the user can repeat it. The lock screen has one action to unlock the vault. It shows no count of pending requests.
 
-Keep device details in a disclosure below the entry action. Show a required change to device settings above the action. Keep the draft name in the open session only. Show a conflict if the saved name changes. Give the data key and the recipient key separate sections. Keep the lock action in the top bar. Start a recipient key change in a separate protected dialog at the first line of its warning.
+Keep device details in a disclosure below the entry action. Show a required change to device settings above the action. Keep the draft name in the open session only. Show a conflict if the saved name changes. Show the name and the two key generations on the overview. Use a separate detail screen for the name, the data key, and the recipient key. After an uncertain change, check the committed values before another write. Do not repeat the change. A cancelled sign-in leaves the vault locked. Keep the lock action in the top bar. Start a recipient key change in a separate protected dialog at the first line of its warning.
+
+In the current applications, **Requests** and **Contacts** are practice screens. Each screen identifies the exercise before the first choice. The exercises do not use vault data, accept real codes, sign a reply, or create trust. The reply exercise separates the decision from signature validity and the deadline. The code exercise generates fresh examples and explains when to stop. Leaving **Vault** for any other tab locks the session.
 
 The application icon shows a badge with the count of pending requests only when the user turns on this option in the settings. The option is off by default. Pact has no push service, so the application updates the count only while it runs, and the count can be out of date ([ARCHITECTURE.md §16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)). A tab or a navigation destination never shows a badge.
 
@@ -253,7 +255,9 @@ The result screen shows the fact list in the order of [ARCHITECTURE.md §16.5](A
 
 ### 5.4. Pairing
 
-In the USB test, label the offer as comparison 1 of 2 and the introduction as comparison 2 of 2. Show the mismatch action with each code. The split disc is a visual aid. The text gives the same information.
+In the USB test, put the device decision before the device identifier. A valid signature can cover a refusal. Keep the verification facts separate from the decision.
+
+In the USB test, label the offer as comparison 1 of 2 and the introduction as comparison 2 of 2. Show the mismatch action with each code. Number each full group in the same order on both platforms. Users can mark a row while they compare it. This action has no effect on verification. The split disc is a visual aid. The text gives the same information.
 
 For multipart QR input, count unique accepted parts for the current code only. Show an indeterminate indicator if the total is unknown. A complete scan does not establish trust.
 
@@ -298,8 +302,8 @@ These rules were decided on the delegation of the owner, from research. The owne
 Languages:
 
 - The first version has English and Russian text. English is the development language of the two applications.
-- A new language comes only as a complete translation of each text, reviewed against [§6](#6-writing) and the Claims rules of [INVARIANTS.md](INVARIANTS.md#claims). A partial translation is not permitted, because the text that Pact supplies on one screen MUST NOT mix two languages. A system component, for example a system authorization prompt or the share sheet, shows its own text in the language of the system. For this reason, until the Russian translation of each text is complete, the Android application keeps only the English resources of its libraries (`localeFilters` in `apps/android/app/build.gradle.kts`), and the iOS project has only the English localization. The complete translation adds Russian to both in the same change.
-- Text that the user sees is a string resource: a String Catalog entry on iOS, a `strings.xml` entry on Android. The trust state labels of [§3.2](#32-trust-states) are the first such entries. The screens move their text to resources before a second language comes.
+- A new language comes only as a complete translation of each text, reviewed against [§6](#6-writing) and the Claims rules of [INVARIANTS.md](INVARIANTS.md#claims). A partial translation is not permitted, because the text that Pact supplies on one screen MUST NOT mix two languages. A system component, for example a system authorization prompt or the share sheet, shows its own text in the language of the system.
+- The main applications include English and Russian. Use String Catalogs in each iOS bundle and resource files for both languages on Android. Translate labels, accessibility hints, and prompt reasons. Keep identifiers and the critical values from Rust unchanged.
 - A layout SHOULD use the leading and trailing edges, not left and right, so that a right-to-left language needs no layout change.
 
 Amounts ([CRYPTOGRAPHY.md §5.2](CRYPTOGRAPHY.md#52-text-and-money)):

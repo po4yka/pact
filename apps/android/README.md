@@ -6,7 +6,11 @@ The native Android application: Kotlin, Jetpack Compose, and the Rust core throu
 
 The app opens the Vault screen. It checks the local store without an authentication prompt. If the check fails, select **Check again**. The app offers **Create vault** only for an empty store.
 
-The navigation bar moves to a side rail in a wide window. Select **About** to see how Pact uses each profile. This locks the vault and clears any unsaved name. In a wide window, the list stays next to the selected profile. A check or a key change in the same vault keeps the unsaved name.
+The navigation bar moves to a side rail in a wide window. When you leave **Vault**, Pact locks it and clears the draft name. In the vault, select a row to see its details. The list stays next to the details in a wide window. A key check or a key change keeps the draft. You can turn off haptic feedback until you restart Pact.
+
+**Requests** and **Contacts** contain local practice exercises in English and Russian. Try to distinguish a signed refusal from an invalid reply. Compare pairs of short codes and find the different row. These exercises do not send data, sign decisions, or create a trusted contact. The separate Exchange application runs the two-device test.
+
+Select **About** to see how Pact uses each profile.
 
 ## Modules
 
@@ -18,7 +22,7 @@ The navigation bar moves to a side rail in a wide window. Select **About** to se
 | `:core:platform` | The native adapters: `KeystoreSecureStorage` (Keystore key, system biometric prompt, files in `noBackupFilesDir`) |
 | `:core:designsystem` | The theme, the fixed status colors, the Material Symbols that it uses, the shared components of `docs/DESIGN.md` §4 (status view, fact list, terms row, contact header), and the presentation of the trust states with its string resources |
 | `:feature:vault` | The local vault screen and its foreground session |
-| `:feature:about` | The screens that show the version of the Rust core and its cryptographic profiles |
+| `:feature:about` | The practice exercises, the version of the Rust core, and the cryptographic profiles |
 
 A feature module depends on `:core:*` modules only.
 

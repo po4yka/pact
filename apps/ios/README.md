@@ -10,7 +10,11 @@ Run `tools/packaging/build-xcframework.sh` before the first build. The package `
 
 The app opens the Vault screen. It checks the local store without an authentication prompt. If the check fails, select **Check again**. The app offers **Create vault** only for an empty store.
 
-The system tab bar and toolbar use Liquid Glass. Select **About** to see how Pact uses each profile. This locks the vault and clears any unsaved name. In a wide window, the list stays next to the selected profile. A check or a key change in the same vault keeps the unsaved name.
+The system tab bar and toolbar use Liquid Glass. When you leave **Vault**, Pact locks it and clears the draft name. In the vault, select a row to see its details. The list stays next to the details in a wide window. A key check or a key change keeps the draft. You can turn off haptic feedback until you restart Pact.
+
+**Requests** and **Contacts** contain local practice exercises in English and Russian. Try to distinguish a signed refusal from an invalid reply. Compare pairs of short codes and find the different row. These exercises do not send data, sign decisions, or create a trusted contact. The separate Exchange application runs the two-device test.
+
+Select **About** to see how Pact uses each profile.
 
 ## Structure
 
@@ -22,7 +26,7 @@ The system tab bar and toolbar use Liquid Glass. Select **About** to see how Pac
 | `Packages/PactCoreFFI` | The binary target `PactCoreRust` (the XCFramework), the target `PactCoreBindings` (the generated UniFFI Swift file), and the product `PactCoreFFI` (the hand-written `Sendable` wrapper) |
 | `Packages/PactPlatform` | The native adapters: `KeychainSecureStorage`. Its Keychain tests are in `PactTests`, because the Keychain needs a host application |
 | `Packages/PactVault` | The local vault screen and its session model. Vault actions use the Rust controller and the device Keychain |
-| `Packages/PactDesign` | The fixed status colors, the shared components, the presentation of the trust states with its String Catalog (`Localizable.xcstrings`, English only), the privacy cover, which hides the content when the scene is not active or when the screen is captured, and the modifier of a sensitive text field, which closes the keyboard under the same conditions |
+| `Packages/PactDesign` | The fixed status colors, the shared components, the presentation of the trust states with its String Catalog (`Localizable.xcstrings`, English and Russian), the privacy cover, which hides the content when the scene is not active or when the screen is captured, and the modifier of a sensitive text field, which closes the keyboard under the same conditions |
 | `Packages/PactAbout` | The views and the models that show the version of the Rust core and its cryptographic profiles |
 
 The project uses no project generator. `Pact.xcodeproj` is a plain Xcode project.
