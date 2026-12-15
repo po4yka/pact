@@ -19,8 +19,8 @@ private actor DelayedVault: PactVault {
         return try result.get()
     }
 
-    func failAfterCommit() {
-        response?.resume(returning: .failure(.outcomeUnknown))
+    func fail(_ failure: PactCoreError = .outcomeUnknown) {
+        response?.resume(returning: .failure(failure))
         response = nil
     }
 
@@ -100,11 +100,51 @@ private actor DelayedVault: PactVault {
             await unlock.value
             model.lock()
         }
-        await first.failAfterCommit()
+        await first.fail()
         await request.value
         #expect(model.error == (reopened ? nil : .outcomeUnknown))
         #expect(model.status == nil)
         #expect(!model.isBusy)
+    }
+
+    @Test(arguments: [false, true])
+    func onlyVerifiedStateClearsAnUncertainCommit(late: Bool) async throws {
+        let first = DelayedVault()
+        let retry = DelayedVault()
+        let final = DelayedVault()
+        var next = first
+        let model = VaultModel(cancelProbes: {}) { next }
+        let request = try #require(model.start(.rotateDataKey))
+        await first.waitForRequest()
+        model.lock()
+        if !late {
+            await first.fail()
+            await request.value
+            model.lock()
+            #expect(model.error == .outcomeUnknown)
+        }
+
+        next = retry
+        let attempt = try #require(model.start(.unlock))
+        await retry.waitForRequest()
+        await retry.fail(.cancelled)
+        await attempt.value
+        if late {
+            await first.fail()
+            await request.value
+        }
+        model.lock()
+        #expect(model.error == .outcomeUnknown)
+        #expect(model.status == nil)
+
+        next = final
+        let unlock = try #require(model.start(.unlock))
+        await final.waitForRequest()
+        #expect(model.error == .outcomeUnknown)
+        await final.finish()
+        await unlock.value
+        #expect(model.error == nil)
+        #expect(model.status != nil)
     }
 
     @Test func cancellationRejectsALateNativeResult() async throws {
