@@ -8,7 +8,7 @@ public import SwiftUI
 public struct VaultScreen: View {
     private let model: VaultModel
     @Environment(\.scenePhase) private var phase
-    @State private var draft = ""
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var confirmingRotation = false
     @State private var readiness: VaultReadiness?
 
@@ -20,209 +20,233 @@ public struct VaultScreen: View {
     /// Shows only actions that apply to the current view state.
     public var body: some View {
         Group {
-            if model.status == nil && !model.isBusy {
-                VaultAccess(
-                    entry: model.entry,
-                    checking: model.checking,
-                    failure: model.error,
-                    readiness: readiness,
-                    perform: perform,
-                    retry: { Task { await refresh() } }
-                )
+            if let status = model.status {
+                settings(status)
+                    .transition(
+                        AsymmetricTransition(
+                            insertion: OpacityTransition(),
+                            removal: IdentityTransition()
+                        )
+                    )
             } else {
-                settings
+                access
             }
         }
+        .animation(
+            reduceMotion || model.status == nil ? nil : .smooth(duration: 0.2),
+            value: model.status != nil
+        )
         .navigationTitle("Vault")
-        .task(id: phase == .active && model.screenVisible && model.status == nil && !model.isBusy) {
+        .toolbar {
+            if model.status != nil || model.isBusy {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        model.lock()
+                    } label: {
+                        Image(systemName: "lock")
+                            .symbolRenderingMode(.monochrome)
+                            .foregroundStyle(Color(uiColor: .label))
+                    }
+                    .accessibilityLabel("Lock vault")
+                }
+            }
+        }
+        .task(id: visible && model.status == nil && !model.isBusy) {
             guard model.status == nil, !model.isBusy else { return }
             await refresh(retry: false)
         }
-        .disabled(!model.screenVisible || phase != .active)
-        .onChange(of: model.screenVisible) { confirmingRotation = false }
-        .onChange(of: model.status, initial: true) {
-            confirmingRotation = false
-            draft = model.status?.label ?? ""
-        }
+        .disabled(!visible)
+        .onChange(of: visible) { confirmingRotation = false }
+        .onChange(of: model.status) { confirmingRotation = false }
         .onChange(of: model.error) {
-            if let error = model.error {
-                AccessibilityNotification.Announcement(String(localized: error.vaultMessage)).post()
-            }
+            if let error = model.error, visible { announce(error.vaultMessage) }
         }
-        .onChange(of: phase) { confirmingRotation = false }
+        .onChange(of: model.completed) {
+            if let result = model.completed?.message, visible { announce(result) }
+        }
+        .sensoryFeedback(trigger: model.completed) {
+            guard visible, model.completed != nil, model.error == nil else { return nil }
+            return .success
+        }
+        .sensoryFeedback(trigger: model.error) {
+            guard visible, let error = model.error else { return nil }
+            return error == .cancelled || error == .outcomeUnknown ? .warning : .error
+        }
+    }
+
+    private var visible: Bool { phase == .active && model.screenVisible }
+
+    private func announce(_ message: LocalizedStringResource) {
+        AccessibilityNotification.Announcement(String(localized: message)).post()
+    }
+
+    private var access: some View {
+        let entry: VaultEntry?
+        if case .access(let opening) = model.operation {
+            entry = opening
+        } else {
+            entry = model.entry
+        }
+        return VaultAccess(
+            entry: entry,
+            checking: model.checking,
+            failure: model.error,
+            readiness: readiness,
+            perform: { next in
+                guard next == model.entry else { return }
+                perform(next == .unlock ? .unlock : .create)
+            },
+            retry: { Task { await refresh() } },
+            opening: model.isBusy
+        )
     }
 
     private func refresh(retry: Bool = true) async {
-        guard phase == .active, model.screenVisible else { return }
+        guard visible else { return }
         let result = await VaultReadiness.check()
-        guard !Task.isCancelled, phase == .active, model.screenVisible else { return }
+        guard !Task.isCancelled, visible else { return }
         readiness = result
         if retry || model.error == nil { await model.checkEntry() }
     }
 
-    private var settings: some View {
+    private func settings(_ status: VaultStatus) -> some View {
         Form {
-            if let status = model.status {
-                nameControls(status)
-                Section("Stored data") {
-                    Text(
-                        "This key protects data on this device. Changing it keeps your saved data."
+            nameControls(status)
+            Section {
+                Text("This key protects data on this device. Changing it keeps your saved data.")
+                LabeledContent("Encryption key generation") {
+                    Text(status.keyGeneration.formatted()).monospacedDigit().foregroundStyle(
+                        .primary
                     )
-                    LabeledContent("Encryption key generation") {
-                        Text(status.keyGeneration.formatted()).foregroundStyle(.primary)
-                    }
+                }
+                if model.operation == .rotateData {
+                    ProgressView("Changing the encryption key")
+                } else {
                     Button("Rotate encryption key") { perform(.rotateDataKey) }
                 }
-                .disabled(model.isBusy)
-                recipientControls(status)
-                    .disabled(model.isBusy)
+                completion(.rotateData)
+            } header: {
+                Label("Stored data", systemImage: "externaldrive").foregroundStyle(.primary)
             }
-            if model.isBusy { ProgressView("Working") }
-            Button("Lock vault") { model.lock() }
+            recipientControls(status)
         }
+        .disabled(model.isBusy)
     }
 
     private func nameControls(_ status: VaultStatus) -> some View {
-        Section("Vault name") {
-            Picker("Name", selection: $draft) {
-                if !["Personal", "Work", "Family"].contains(status.label) {
-                    Text(status.label.isEmpty ? "Choose a name" : status.label)
+        let hasPreset = ["Personal", "Work", "Family"].contains(status.label)
+        let selection = Binding(get: { model.draft ?? status.label }, set: model.selectName)
+        return Section {
+            Picker("Name", selection: selection) {
+                if !hasPreset {
+                    Text(status.label.isEmpty ? "Choose a name" : "Saved name")
                         .tag(status.label)
                 }
                 Text("Personal").tag("Personal")
                 Text("Work").tag("Work")
                 Text("Family").tag("Family")
             }
-            Button("Save name") { perform(.setLabel(draft)) }
-                .disabled(draft == status.label || draft.isEmpty)
-            if draft != status.label {
-                Text("Leaving the vault discards the unsaved name.").font(.callout)
+            .tint(.primary)
+            if !status.label.isEmpty && !hasPreset {
+                LabeledContent("Saved name") { Text(verbatim: status.label) }
             }
+            if model.nameConflict {
+                Text("The saved name changed. Select a name again or use the saved name.")
+                Button("Use saved name") { model.selectName(status.label) }
+            } else if model.operation == .saveName {
+                ProgressView("Saving name")
+            } else if let draft = model.draft {
+                Button("Save name") { perform(.setLabel(draft)) }
+                    .disabled(draft.isEmpty)
+                Text("Leaving the vault discards the unsaved name.").font(.callout)
+            } else {
+                completion(.saveName)
+            }
+        } header: {
+            Label("Vault name", systemImage: "tag").foregroundStyle(.primary)
         }
-        .disabled(model.isBusy)
     }
 
     private func recipientControls(_ status: VaultStatus) -> some View {
-        Section("Incoming messages") {
-            Text(
-                "The recipient key lets this device open encrypted messages. It is separate from the key for stored data."
-            )
+        Section {
+            Text("The recipient key opens incoming messages. A separate key protects stored data.")
             LabeledContent("Recipient key generation") {
-                Text(status.recipientGeneration.formatted())
+                Text(status.recipientGeneration.formatted()).monospacedDigit().foregroundStyle(
+                    .primary
+                )
             }
             if let previous = status.retiringGeneration {
                 Text(
                     "At the last check, Pact retained recipient key generation \(previous.formatted())."
                 )
+                .font(.callout)
             }
-            Button("Check recipient key storage") { perform(.verifyRecipientSeed) }
-            if model.verifiedSeed { Text("The stored recipient key matches this vault.") }
-            Button("Rotate recipient key") {
-                guard phase == .active, model.screenVisible else { return }
-                confirmingRotation = true
-            }
-            .alert("Rotate recipient key?", isPresented: $confirmingRotation) {
-                Button("Cancel", role: .cancel) {}
-                Button("Confirm recipient key rotation", role: .destructive) {
-                    guard model.status == status else { return }
-                    perform(.rotateRecipientSeed)
+            if model.operation == .verifyRecipient {
+                ProgressView("Checking recipient key storage")
+            } else {
+                Button("Check recipient key storage") { perform(.verifyRecipientSeed) }
+                if model.verifiedSeed {
+                    Text("The stored recipient key matches this vault.").font(.callout)
                 }
-            } message: {
-                Text(
-                    """
-                    This replaces the local X-Wing key. Pact can use the previous key \
-                    only to receive, for up to 24 hours. A device restart, an uncertain \
-                    clock or another rotation ends this period immediately. After that \
-                    Pact cannot open messages for the previous key.
-                    """
-                )
             }
+            if model.operation == .rotateRecipient {
+                ProgressView("Changing the recipient key")
+            } else {
+                rotationButton(status)
+            }
+            completion(.rotateRecipient)
+        } header: {
+            Label("Incoming messages", systemImage: "envelope").foregroundStyle(.primary)
         }
     }
 
+    private func rotationButton(_ status: VaultStatus) -> some View {
+        Button("Rotate recipient key") {
+            guard visible, !model.isBusy else { return }
+            confirmingRotation = true
+        }
+        .alert("Rotate recipient key?", isPresented: $confirmingRotation) {
+            Button("Cancel", role: .cancel) {}
+            Button("Rotate key", role: .destructive) {
+                guard model.status == status else { return }
+                perform(.rotateRecipientSeed)
+            }
+        } message: {
+            Text(
+                """
+                Pact can open messages for the previous key for up to 24 hours. \
+                The previous key can only receive messages. A restart, an uncertain \
+                clock or another rotation ends this period immediately. After that \
+                Pact cannot open messages for the previous key.
+                """
+            )
+        }
+    }
+
+    private func completion(_ action: VaultOperation) -> some View {
+        Group {
+            if model.completed == action, let message = action.message {
+                Text(message).font(.callout)
+                    .transition(.opacity)
+            }
+        }
+        .animation(reduceMotion ? nil : .smooth(duration: 0.18), value: model.completed)
+    }
+
     private func perform(_ action: VaultAction) {
-        guard phase == .active, model.screenVisible else { return }
+        guard visible else { return }
         model.start(action)
     }
 }
 
-struct VaultAccess: View {
-    let entry: VaultEntry?
-    let checking: Bool
-    let failure: PactCoreError?
-    let readiness: VaultReadiness?
-    let perform: (VaultAction) -> Void
-    let retry: () -> Void
-
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                Text(
-                    "Pact helps you verify contacts. This version only manages an encrypted vault on this device."
-                )
-                if let failure {
-                    Text(failure.vaultMessage).font(.body.weight(.medium))
-                }
-                if checking || (entry == nil && failure == nil) {
-                    ProgressView("Checking vault")
-                } else {
-                    Button {
-                        if let next {
-                            perform(next == .unlock ? .unlock : .create)
-                        } else {
-                            retry()
-                        }
-                    } label: {
-                        Text(next?.title ?? "Check again")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity, minHeight: 44)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .tint(.primary)
-                    .foregroundStyle(.background)
-                }
-                if let readiness {
-                    Divider()
-                    Text("Device support").font(.headline).accessibilityAddTraits(.isHeader)
-                    Text(readiness.authentication.guidance).font(.callout)
-                    Text(readiness.signingGuidance).font(.callout)
-                }
-            }
-            .frame(maxWidth: 540, alignment: .leading)
-            .padding()
-        }
-    }
-
-    private var next: VaultEntry? {
-        readiness?.authentication == .needsPasscode ? nil : entry
-    }
-}
-
-extension VaultEntry {
-    var title: LocalizedStringKey {
+extension VaultOperation {
+    fileprivate var message: LocalizedStringResource? {
         switch self {
-        case .create: "Create vault"
-        case .resume: "Continue setup"
-        case .unlock: "Unlock vault"
-        }
-    }
-}
-
-extension PactCoreError {
-    fileprivate var vaultMessage: LocalizedStringResource {
-        switch self {
-        case .unsupportedCapability:
-            "Check your device passcode in Settings. Pact needs a protected Keychain on this iPhone."
-        case .locked: "The vault is locked. Check it again to unlock it."
-        case .cancelled: "The operation stopped. Check the vault to try again."
-        case .invalidEvidence:
-            "Pact cannot verify the vault. Keep the data and check the device again."
-        case .staleState: "The vault changed. Unlock it again."
-        case .storageFailure: "Pact cannot access the vault. Check device support, then try again."
-        case .malformedInput: "Pact cannot read this format. Check the vault again."
-        case .internalFailure: "Pact could not complete the operation. Try again."
-        case .outcomeUnknown:
-            "The change may be saved. Unlock the vault again to see the current state."
+        case .access: nil
+        case .saveName: "Vault name saved."
+        case .rotateData: "Encryption key changed."
+        case .rotateRecipient: "Recipient key changed."
+        case .verifyRecipient: "The stored recipient key matches this vault."
         }
     }
 }

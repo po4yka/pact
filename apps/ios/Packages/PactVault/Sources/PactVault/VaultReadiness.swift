@@ -58,9 +58,9 @@ nonisolated enum VaultAuthentication: Equatable, Sendable {
         case .needsPasscode:
             "Set a device passcode in Settings. Then return to Pact."
         case .authenticationUnavailable:
-            "Device authentication is unavailable. Unlock this iPhone and try again."
+            "Device authentication is unavailable. Unlock your device and try again."
         case .passcode:
-            "Use your device passcode. Biometric authentication is unavailable."
+            "Use your device passcode."
         case .biometrics:
             "Use biometric authentication or your device passcode."
         }

@@ -22,12 +22,13 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../PactCoreFFI"),
+        .package(path: "../PactDesign"),
         .package(url: "https://github.com/pointfreeco/swift-snapshot-testing", exact: "1.19.7"),
     ],
     targets: [
         .target(
             name: "PactVault",
-            dependencies: ["PactCoreFFI"],
+            dependencies: ["PactCoreFFI", "PactDesign"],
             swiftSettings: settings
         ),
         .testTarget(

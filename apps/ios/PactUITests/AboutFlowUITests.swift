@@ -52,6 +52,11 @@ nonisolated final class AboutFlowUITests: XCTestCase {
         let signing = app.staticTexts.matching(
             NSPredicate(format: "label CONTAINS %@", "Secure Enclave")
         )
+        let support = app.buttons.matching(
+            NSPredicate(format: "label CONTAINS %@", "Device support")
+        ).firstMatch
+        XCTAssertTrue(support.waitForExistence(timeout: Self.timeout))
+        if !signing.firstMatch.exists { support.tap() }
         XCTAssertTrue(signing.firstMatch.waitForExistence(timeout: Self.timeout))
         try app.performAccessibilityAudit()
         if title == "Check again" {

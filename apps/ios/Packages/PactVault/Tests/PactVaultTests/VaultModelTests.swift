@@ -6,7 +6,7 @@ import Testing
 @testable import PactVault
 
 /// Lets a test deliver a native result after the application locks.
-private actor DelayedVault: PactVault {
+actor DelayedVault: PactVault {
     private var response: CheckedContinuation<Result<VaultStatus, PactCoreError>, Never>?
     private var started: CheckedContinuation<Void, Never>?
 
@@ -34,12 +34,12 @@ private actor DelayedVault: PactVault {
         }
     }
 
-    func finish(generation: UInt64 = 1) {
+    func finish(generation: UInt64 = 1, label: String = "Private label") {
         response?.resume(
             returning: .success(
                 VaultStatus(
                     keyGeneration: 7,
-                    label: "Private label",
+                    label: label,
                     recipientGeneration: generation,
                     retiringGeneration: nil
                 )
@@ -65,6 +65,75 @@ private actor DelayedVault: PactVault {
         model.setScreenVisible(false)
         #expect(model.entry == nil)
         #expect(!model.checking)
+    }
+
+    @Test func continuingSetupKeepsItsOwnProgressUntilCompletion() async throws {
+        let handle = DelayedVault(.resume)
+        let model = VaultModel(cancelProbes: {}) { handle }
+        model.setScreenVisible(true)
+        await model.checkEntry()
+        let task = try #require(model.start(.create))
+        await handle.waitForRequest()
+        #expect(model.entry == nil)
+        #expect(model.operation == .access(.resume))
+        #expect(model.completed == nil)
+        await handle.finish()
+        await task.value
+        #expect(model.operation == nil)
+        #expect(model.completed == .access(.resume))
+    }
+
+    @Test func aKeyChangeKeepsTheDraftUntilSaveOrLock() async throws {
+        let handle = DelayedVault()
+        let model = VaultModel(cancelProbes: {}) { handle }
+        model.setScreenVisible(true)
+        let open = try #require(model.start(.unlock))
+        await handle.waitForRequest()
+        await handle.finish()
+        await open.value
+        model.selectName("Work")
+        let rotate = try #require(model.start(.rotateRecipientSeed))
+        await handle.waitForRequest()
+        #expect(model.operation == .rotateRecipient)
+        #expect(model.completed == nil)
+        model.selectName("Family")
+        await handle.finish(generation: 2)
+        await rotate.value
+        #expect(model.draft == "Work")
+        #expect(!model.nameConflict)
+        #expect(model.completed == .rotateRecipient)
+        let save = try #require(model.start(.setLabel("Work")))
+        await handle.waitForRequest()
+        await handle.finish(generation: 2, label: "Work")
+        await save.value
+        #expect(model.draft == nil)
+        #expect(model.completed == .saveName)
+        model.selectName("Family")
+        model.lock()
+        #expect(model.draft == nil)
+        #expect(model.completed == nil)
+        model.selectName("Work")
+        #expect(model.draft == nil)
+    }
+
+    @Test func anotherStoredNameRequiresAnExplicitChoice() async throws {
+        let handle = DelayedVault()
+        let model = VaultModel(cancelProbes: {}) { handle }
+        model.setScreenVisible(true)
+        let open = try #require(model.start(.unlock))
+        await handle.waitForRequest()
+        await handle.finish(label: "Personal")
+        await open.value
+        model.selectName("Work")
+        let verify = try #require(model.start(.verifyRecipientSeed))
+        await handle.waitForRequest()
+        await handle.finish(label: "Family")
+        await verify.value
+        #expect(model.draft == "Work")
+        #expect(model.nameConflict)
+        model.selectName("Family")
+        #expect(model.draft == nil)
+        #expect(!model.nameConflict)
     }
 
     @Test func aLateUncertainCommitRevokesAnEarlierOfferToCreate() async throws {

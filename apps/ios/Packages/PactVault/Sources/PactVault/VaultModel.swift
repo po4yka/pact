@@ -3,6 +3,23 @@
 public import Observation
 public import PactCoreFFI
 
+/// Progress contains no private label and lasts only for the current call.
+enum VaultOperation: Equatable {
+    case access(VaultEntry)
+    case saveName, rotateData, rotateRecipient, verifyRecipient
+
+    init(_ action: VaultAction, entry: VaultEntry?) {
+        switch action {
+        case .create: self = .access(entry == .resume ? .resume : .create)
+        case .unlock: self = .access(.unlock)
+        case .setLabel: self = .saveName
+        case .rotateDataKey: self = .rotateData
+        case .rotateRecipientSeed: self = .rotateRecipient
+        case .verifyRecipientSeed: self = .verifyRecipient
+        }
+    }
+}
+
 /// The session shared by the scenes of the application.
 @Observable
 public final class VaultModel {
@@ -16,7 +33,21 @@ public final class VaultModel {
     /// The category of the last rejected action.
     public private(set) var error: PactCoreError?
     /// Indicates that an operation is outstanding.
-    public private(set) var isBusy = false
+    public var isBusy: Bool { operation != nil }
+    private(set) var operation: VaultOperation?
+    private(set) var completed: VaultOperation?
+
+    /// A key change does not discard an edit. A lock clears it synchronously.
+    private(set) var draft: String?
+    private(set) var nameConflict = false
+
+    func selectName(_ name: String) {
+        guard let status, !isBusy else { return }
+        draft = name == status.label ? nil : name
+        nameConflict = false
+        if completed == .saveName { completed = nil }
+    }
+
     /// Indicates that the core verified the recipient seed in this session.
     public private(set) var verifiedSeed = false
 
@@ -90,8 +121,9 @@ public final class VaultModel {
         let pending = verification
         do {
             let handle = try session()
+            operation = VaultOperation(action, entry: entry)
+            completed = nil
             entry = nil
-            isBusy = true
             record(nil)
             return Task {
                 do throws(PactCoreError) {
@@ -107,9 +139,7 @@ public final class VaultModel {
                     }
                     verification = Verification()
                     error = nil
-                    status = result
-                    if case .verifyRecipientSeed = action { verifiedSeed = true }
-                    isBusy = false
+                    accept(result)
                 } catch let failure {
                     guard vault === handle else {
                         if pending === verification, failure == .outcomeUnknown {
@@ -127,6 +157,19 @@ public final class VaultModel {
         }
     }
 
+    private func accept(_ result: VaultStatus) {
+        if operation == .saveName || result.label == draft {
+            draft = nil
+            nameConflict = false
+        } else if draft != nil, result.label != status?.label {
+            nameConflict = true
+        }
+        if operation == .verifyRecipient { verifiedSeed = true }
+        status = result
+        completed = operation
+        operation = nil
+    }
+
     private func record(_ failure: PactCoreError?) {
         if error != .outcomeUnknown { error = failure }
         if error == .outcomeUnknown && entry != .unlock { entry = nil }
@@ -141,7 +184,10 @@ public final class VaultModel {
         checking = false
         status = nil
         verifiedSeed = false
-        isBusy = false
+        operation = nil
+        completed = nil
+        draft = nil
+        nameConflict = false
         record(nil)
         do {
             try previous?.lock()
