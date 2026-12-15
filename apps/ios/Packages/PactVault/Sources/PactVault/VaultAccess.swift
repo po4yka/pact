@@ -98,11 +98,11 @@ struct VaultAccess: View {
             } label: {
                 Text(actionTitle)
                     .font(.headline)
+                    .foregroundStyle(Color(uiColor: .systemBackground))
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
             .buttonStyle(.borderedProminent)
-            .tint(.primary)
-            .foregroundStyle(.background)
+            .tint(Color(uiColor: .label))
         }
     }
 
