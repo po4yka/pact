@@ -37,6 +37,11 @@ public final class VaultModel {
     private(set) var operation: VaultOperation?
     private(set) var completed: VaultOperation?
 
+    /// This switch applies to all scenes until the application exits.
+    public var hapticsEnabled = true
+    private(set) var checkedLastChange = false
+    private(set) var signInCancelled = false
+
     /// A key change does not discard an edit. A lock clears it synchronously.
     private(set) var draft: String?
     private(set) var nameConflict = false
@@ -117,12 +122,17 @@ public final class VaultModel {
     @discardableResult
     public func start(_ action: VaultAction) -> Task<Void, Never>? {
         guard screenVisible, !isBusy, !checking else { return nil }
-        if case .create = action, error == .outcomeUnknown { return nil }
+        if error == .outcomeUnknown {
+            guard case .unlock = action else { return nil }
+        }
+        if case .setLabel = action, nameConflict { return nil }
         let pending = verification
         do {
             let handle = try session()
             operation = VaultOperation(action, entry: entry)
             completed = nil
+            checkedLastChange = false
+            signInCancelled = false
             entry = nil
             record(nil)
             return Task {
@@ -130,14 +140,14 @@ public final class VaultModel {
                     let result = try await handle.perform(action)
                     guard vault === handle else { return }
                     if Task.isCancelled {
-                        lock()
-                        record(.cancelled)
+                        reject(.cancelled)
                         return
                     }
                     if status?.recipientGeneration != result.recipientGeneration {
                         verifiedSeed = false
                     }
                     verification = Verification()
+                    checkedLastChange = error == .outcomeUnknown
                     error = nil
                     accept(result)
                 } catch let failure {
@@ -147,14 +157,20 @@ public final class VaultModel {
                         }
                         return
                     }
-                    lock()
-                    record(failure)
+                    reject(failure)
                 }
             }
         } catch let failure {
             record(failure)
             return nil
         }
+    }
+
+    private func reject(_ failure: PactCoreError) {
+        let signingIn = status == nil
+        lock()
+        record(failure)
+        signInCancelled = signingIn && error == .cancelled
     }
 
     private func accept(_ result: VaultStatus) {
@@ -186,6 +202,8 @@ public final class VaultModel {
         verifiedSeed = false
         operation = nil
         completed = nil
+        checkedLastChange = false
+        signInCancelled = false
         draft = nil
         nameConflict = false
         record(nil)

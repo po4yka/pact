@@ -131,6 +131,7 @@ actor DelayedVault: PactVault {
         await verify.value
         #expect(model.draft == "Work")
         #expect(model.nameConflict)
+        #expect(model.start(.setLabel("Work")) == nil)
         model.selectName("Family")
         #expect(model.draft == nil)
         #expect(!model.nameConflict)
@@ -291,6 +292,10 @@ actor DelayedVault: PactVault {
         #expect(model.error == .outcomeUnknown)
         #expect(model.status == nil)
 
+        #expect(model.start(.rotateDataKey) == nil)
+        #expect(model.start(.rotateRecipientSeed) == nil)
+        #expect(model.start(.setLabel("Family")) == nil)
+        #expect(model.start(.verifyRecipientSeed) == nil)
         next = final
         let unlock = try #require(model.start(.unlock))
         await final.waitForRequest()
@@ -299,6 +304,34 @@ actor DelayedVault: PactVault {
         await unlock.value
         #expect(model.error == nil)
         #expect(model.status != nil)
+        #expect(model.checkedLastChange)
+        model.lock()
+        #expect(!model.checkedLastChange)
+    }
+
+    @Test func hapticsAreLocalAndSurviveLock() {
+        let model = VaultModel(cancelProbes: {}) { DelayedVault() }
+        #expect(model.hapticsEnabled)
+        model.hapticsEnabled = false
+        model.lock()
+        #expect(!model.hapticsEnabled)
+    }
+
+    @Test func cancellingAnEditDoesNotReportAFailedSignIn() async throws {
+        let handle = DelayedVault()
+        let model = VaultModel(cancelProbes: {}) { handle }
+        model.setScreenVisible(true)
+        let open = try #require(model.start(.unlock))
+        await handle.waitForRequest()
+        await handle.finish()
+        await open.value
+        let rotate = try #require(model.start(.rotateDataKey))
+        await handle.waitForRequest()
+        await handle.fail(.cancelled)
+        await rotate.value
+        #expect(model.error == .cancelled)
+        #expect(!model.signInCancelled)
+        #expect(model.status == nil)
     }
 
     @Test func cancellationRejectsALateNativeResult() async throws {
@@ -311,6 +344,7 @@ actor DelayedVault: PactVault {
         await handle.finish()
         await request.value
         #expect(model.error == .cancelled)
+        #expect(model.signInCancelled)
         #expect(model.status == nil)
         #expect(!model.isBusy)
     }
