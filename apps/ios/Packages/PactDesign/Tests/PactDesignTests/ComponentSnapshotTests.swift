@@ -22,6 +22,24 @@ import UIKit
 /// screen. At the text size AX2, the last fact of the fact list is below the
 /// image, so a separate snapshot covers a status view with a detail line.
 @Suite struct ComponentSnapshotTests {
+    @Test func acceptedPartsCountOnce() {
+        let progress = ScanProgress(accepted: Set([-1, 0, 0, 2, 4]), total: 4)
+        #expect(progress.count == 2)
+        #expect(ScanProgress(accepted: [1], total: nil).count == 0)
+        #expect(ScanProgress(accepted: [0], total: -1).count == 0)
+        let samples = VStack(spacing: 20) {
+            HStack {
+                ForEach(0...2, id: \.self) { stage in
+                    SplitDisc(stage: stage).frame(width: 96, height: 96)
+                }
+            }
+            progress
+        }
+        .padding()
+        .frame(width: 360)
+        assertSnapshot(of: samples, as: .image(layout: .sizeThatFits))
+    }
+
     @Test(arguments: SnapshotVariant.allCases)
     func theStatusViewsAgreeWithTheirRecordedSnapshot(variant: SnapshotVariant) {
         let screen = NavigationStack {

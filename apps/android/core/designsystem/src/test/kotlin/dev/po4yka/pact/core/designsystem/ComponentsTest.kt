@@ -2,6 +2,9 @@
 
 package dev.po4yka.pact.core.designsystem
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.MaterialTheme
@@ -42,6 +45,24 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class ComponentsTest {
     @get:Rule val composeRule = createComposeRule()
+
+    @Test
+    fun eachAcceptedCodePartCountsOnce() {
+        assertEquals(0, ScanParts(setOf(1), total = null).count)
+        assertEquals(0, ScanParts(setOf(0), total = -1).count)
+        composeRule.setContent {
+            Themed {
+                Column {
+                    Row {
+                        for (stage in 0..2) SplitDisc(stage, Modifier.size(96.dp))
+                    }
+                    ScanProgress(ScanParts(setOf(-1, 0, 0, 2, 4), total = 4))
+                }
+            }
+        }
+        composeRule.onNodeWithText("Code parts read: 2 of 4").assertIsDisplayed()
+        composeRule.onRoot().captureRoboImage("src/test/screenshots/pairing.png")
+    }
 
     @Test
     fun aStatusViewIsOneNodeWithItsLabelAndItsDetail() {
