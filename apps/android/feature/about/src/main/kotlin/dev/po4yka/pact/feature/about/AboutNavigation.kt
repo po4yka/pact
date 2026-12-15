@@ -38,6 +38,8 @@ import kotlinx.serialization.modules.subclass
 
 /** Registers the serializers of the navigation keys of this feature. */
 fun PolymorphicModuleBuilder<NavKey>.aboutNavKeys() {
+    subclass(ContactsKey::class)
+    subclass(RequestsKey::class)
     subclass(AboutKey::class)
     subclass(ProfileKey::class)
 }
@@ -52,6 +54,8 @@ fun EntryProviderScope<NavKey>.aboutEntries(
     onBack: () -> Unit,
 ) {
     val open: (ProfileId) -> Unit = { onOpenProfile(ProfileKey(it.value)) }
+    entry<ContactsKey> { ContactPractice() }
+    entry<RequestsKey> { RequestPractice() }
     entry<AboutKey> {
         AboutLayout(
             selection = paneSelection,

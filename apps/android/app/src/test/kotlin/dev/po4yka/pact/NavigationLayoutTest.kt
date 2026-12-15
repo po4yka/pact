@@ -12,6 +12,8 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import dev.po4yka.pact.core.designsystem.PactTheme
@@ -46,6 +48,26 @@ class NavigationLayoutTest {
     @Test
     @Config(qualifiers = "w840dp-h720dp")
     fun wideWindowShowsTheNavigationRail() = checkLayout("rail")
+
+    @Test
+    @Config(qualifiers = "ru-rRU-w360dp-h800dp")
+    fun russianPracticeShowsTheDecisionAndRestartsTheComparison() {
+        compose.setContent {
+            PactTheme(darkTheme = false) { PactNavDisplay(onLeaveVault = {}) {} }
+        }
+        compose.onNodeWithText("Запросы").performClick()
+        compose.onNodeWithText("Запрос отклонён").assertIsDisplayed()
+        compose.onRoot().captureRoboImage("src/test/screenshots/navigation_requests_ru.png")
+        compose.onNodeWithText("Запрос подтверждён").performClick()
+        compose.onNodeWithText("Посмотрите пояснение").assertIsDisplayed()
+        compose.onNodeWithText("Следующий пример").performScrollTo().performClick()
+        compose.onNodeWithText("Срок истёк").performScrollTo().performClick()
+        compose.onNodeWithText("Верно").assertIsDisplayed()
+        compose.onNodeWithText("Контакты").performClick()
+        compose.onNodeWithText("Все строки совпадают").performScrollTo().performClick()
+        compose.onNodeWithText("Новые коды").performScrollTo().performClick()
+        compose.onNodeWithText("Все строки совпадают").performScrollTo().assertIsDisplayed()
+    }
 
     private fun checkLayout(file: String) {
         val vault = VaultViewModel(Dispatchers.Unconfined)

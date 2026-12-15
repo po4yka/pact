@@ -31,7 +31,9 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.serialization.SavedStateConfiguration
 import dev.po4yka.pact.feature.about.AboutKey
+import dev.po4yka.pact.feature.about.ContactsKey
 import dev.po4yka.pact.feature.about.ProfileKey
+import dev.po4yka.pact.feature.about.RequestsKey
 import dev.po4yka.pact.feature.about.aboutEntries
 import dev.po4yka.pact.feature.about.aboutNavKeys
 import dev.po4yka.pact.feature.about.profilePaneWidth
@@ -61,13 +63,12 @@ internal fun openDestination(stack: MutableList<NavKey>, key: NavKey, onLeaveVau
     if (stack.last() == key) return
     when (key) {
         VaultKey -> stack.subList(1, stack.size).clear()
-        AboutKey -> {
-            if (stack.last() == VaultKey) {
-                onLeaveVault()
-                stack.add(AboutKey)
-            } else if (stack.last() is ProfileKey) {
-                stack.removeAt(stack.lastIndex)
-            }
+        AboutKey,
+        ContactsKey,
+        RequestsKey -> {
+            if (stack.last() == VaultKey) onLeaveVault()
+            stack.subList(1, stack.size).clear()
+            stack.add(key)
         }
         is ProfileKey ->
             when (stack.last()) {
@@ -85,7 +86,8 @@ fun PactNavDisplay(
 ) {
     val backStack = rememberNavBackStack(navigationStateConfiguration, VaultKey)
     val select: (NavKey) -> Unit = { openDestination(backStack, it, onLeaveVault) }
-    PactDestinations(backStack.last() == VaultKey, select, modifier) { split ->
+    val current = if (backStack.last() is ProfileKey) AboutKey else backStack.last()
+    PactDestinations(current, select, modifier) { split ->
         val pane = (backStack.last() as? ProfileKey)?.takeIf { split }
         NavDisplay(
             backStack = if (pane == null) backStack else backStack.dropLast(1),
@@ -116,7 +118,7 @@ fun PactNavDisplay(
 
 @Composable
 private fun PactDestinations(
-    vaultSelected: Boolean,
+    current: NavKey,
     select: (NavKey) -> Unit,
     modifier: Modifier = Modifier,
     content: @Composable (Boolean) -> Unit,
@@ -127,18 +129,14 @@ private fun PactDestinations(
         Row(Modifier.fillMaxSize()) {
             if (wide) {
                 NavigationRail {
-                    NavigationRailItem(
-                        selected = vaultSelected,
-                        onClick = { select(VaultKey) },
-                        icon = { DestinationIcon(true) },
-                        label = { Text(stringResource(R.string.tab_vault)) },
-                    )
-                    NavigationRailItem(
-                        selected = !vaultSelected,
-                        onClick = { select(AboutKey) },
-                        icon = { DestinationIcon(false) },
-                        label = { Text(stringResource(R.string.tab_about)) },
-                    )
+                    destinations.forEach { item ->
+                        NavigationRailItem(
+                            selected = current == item.key,
+                            onClick = { select(item.key) },
+                            icon = { DestinationIcon(item) },
+                            label = { Text(stringResource(item.label)) },
+                        )
+                    }
                 }
             }
             Column(Modifier.weight(1f)) {
@@ -150,18 +148,14 @@ private fun PactDestinations(
                 }
                 if (!wide) {
                     NavigationBar {
-                        NavigationBarItem(
-                            selected = vaultSelected,
-                            onClick = { select(VaultKey) },
-                            icon = { DestinationIcon(true) },
-                            label = { Text(stringResource(R.string.tab_vault)) },
-                        )
-                        NavigationBarItem(
-                            selected = !vaultSelected,
-                            onClick = { select(AboutKey) },
-                            icon = { DestinationIcon(false) },
-                            label = { Text(stringResource(R.string.tab_about)) },
-                        )
+                        destinations.forEach { item ->
+                            NavigationBarItem(
+                                selected = current == item.key,
+                                onClick = { select(item.key) },
+                                icon = { DestinationIcon(item) },
+                                label = { Text(stringResource(item.label)) },
+                            )
+                        }
                     }
                 }
             }
@@ -169,10 +163,17 @@ private fun PactDestinations(
     }
 }
 
-@Composable
-private fun DestinationIcon(vault: Boolean) {
-    Icon(
-        painterResource(if (vault) R.drawable.tab_vault else R.drawable.tab_about),
-        contentDescription = null,
+private data class Destination(val key: NavKey, val label: Int, val icon: Int)
+
+private val destinations =
+    listOf(
+        Destination(VaultKey, R.string.tab_vault, R.drawable.tab_vault),
+        Destination(RequestsKey, R.string.tab_requests, R.drawable.tab_requests),
+        Destination(ContactsKey, R.string.tab_contacts, R.drawable.tab_contacts),
+        Destination(AboutKey, R.string.tab_about, R.drawable.tab_about),
     )
+
+@Composable
+private fun DestinationIcon(item: Destination) {
+    Icon(painterResource(item.icon), contentDescription = null)
 }

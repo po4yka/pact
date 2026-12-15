@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="practice">Practice</string>
+    <string name="request_lesson">Read a reply</string>
+    <string name="request_notice">Practice only. This exercise sends no requests.</string>
+    <string name="request_question">What can you conclude?</string>
+    <string name="contact_lesson">Compare two codes</string>
+    <string name="contact_notice">Practice only. These codes do not link devices or save contacts.</string>
+    <string name="contact_instruction">Compare each pair. Select the row that differs or confirm that all rows match.</string>
+    <string name="contact_same">All rows match</string>
+    <string name="contact_explain">When you meet, compare the full codes on both phones. If any character differs, stop.</string>
+    <string name="contact_equal">All rows match. A real check also requires you to confirm who is with you.</string>
+    <string name="contact_difference">The codes differ in row %1$d. Stop the comparison.</string>
+    <string name="contact_row">Row %1$d</string>
+    <string name="contact_retry">New codes</string>
+    <string name="lesson_correct">Correct</string>
+    <string name="lesson_review">Check the explanation</string>
+    <string name="lesson_next">Next example</string>
+    <string name="lesson_reset">Start again</string>
+    <string name="lesson_count">Example %1$d of %2$d</string>
+    <string name="request_decline">The device signed a refusal. Both signatures are valid.</string>
+    <string name="request_decline_why">The signatures confirm who signed the reply. The decision was to decline.</string>
+    <string name="request_expired">The deadline passed before the reply arrived.</string>
+    <string name="request_expired_why">A late reply cannot confirm this request. Start a new check if needed.</string>
+    <string name="request_invalid">A signature does not match the expected key.</string>
+    <string name="request_invalid_why">You cannot rely on this reply. Check the keys together in person.</string>
+    <string name="request_unknown">The app closed before it could verify the result of sending a reply.</string>
+    <string name="request_unknown_why">Check the saved state before you try again. An interruption does not prove that sending failed.</string>
+    <string name="request_approve">The device signed an approval. Both signatures and the deadline check passed.</string>
+    <string name="request_approve_why">The device approved this request. This does not prove that a payment took place.</string>
+    <string name="approved">Request approved</string>
+    <string name="declined">Request declined</string>
+    <string name="invalid">Reply could not be verified</string>
+    <string name="expired">Deadline passed</string>
+    <string name="unknown">Outcome unknown</string>
+</resources>
