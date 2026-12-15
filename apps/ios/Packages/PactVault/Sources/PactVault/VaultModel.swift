@@ -18,6 +18,7 @@ public final class VaultModel {
     private let cancelProbes: () -> Void
     private let makeVault: () throws(PactCoreError) -> any PactVault
     private var vault: (any PactVault)?
+    @ObservationIgnored private weak var retired: (any PactVault)?
 
     /// The factory supplies a fresh Rust controller after each lock.
     public init(
@@ -32,6 +33,7 @@ public final class VaultModel {
     @discardableResult
     public func start(_ action: VaultAction) -> Task<Void, Never>? {
         guard !isBusy else { return nil }
+        retired = nil
         do {
             let handle: any PactVault
             if let vault {
@@ -58,7 +60,10 @@ public final class VaultModel {
                     if case .verifyRecipientSeed = action { verifiedSeed = true }
                     isBusy = false
                 } catch let failure {
-                    guard vault === handle else { return }
+                    guard vault === handle else {
+                        if retired === handle, failure == .outcomeUnknown { error = failure }
+                        return
+                    }
                     lock()
                     error = failure
                 }
@@ -73,6 +78,7 @@ public final class VaultModel {
     public func lock() {
         cancelProbes()
         let previous = vault
+        if let previous { retired = previous }
         vault = nil
         status = nil
         verifiedSeed = false

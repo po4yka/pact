@@ -7,15 +7,21 @@ import Testing
 
 /// Lets a test deliver a native result after the application locks.
 private actor DelayedVault: PactVault {
-    private var response: CheckedContinuation<VaultStatus, Never>?
+    private var response: CheckedContinuation<Result<VaultStatus, PactCoreError>, Never>?
     private var started: CheckedContinuation<Void, Never>?
 
     func perform(_ action: VaultAction) async throws(PactCoreError) -> VaultStatus {
-        await withCheckedContinuation { continuation in
+        let result = await withCheckedContinuation { continuation in
             response = continuation
             started?.resume()
             started = nil
         }
+        return try result.get()
+    }
+
+    func failAfterCommit() {
+        response?.resume(returning: .failure(.outcomeUnknown))
+        response = nil
     }
 
     func waitForRequest() async {
@@ -26,11 +32,13 @@ private actor DelayedVault: PactVault {
 
     func finish(generation: UInt64 = 1) {
         response?.resume(
-            returning: VaultStatus(
-                keyGeneration: 7,
-                label: "Private label",
-                recipientGeneration: generation,
-                retiringGeneration: nil
+            returning: .success(
+                VaultStatus(
+                    keyGeneration: 7,
+                    label: "Private label",
+                    recipientGeneration: generation,
+                    retiringGeneration: nil
+                )
             )
         )
         response = nil
@@ -71,6 +79,30 @@ private actor DelayedVault: PactVault {
         model.lock()
         await handle.finish()
         await request.value
+        #expect(model.status == nil)
+        #expect(!model.isBusy)
+    }
+
+    @Test(arguments: [false, true])
+    func lockPreservesOnlyTheLastSessionsCommitWarning(reopened: Bool) async throws {
+        let first = DelayedVault()
+        let second = DelayedVault()
+        var next = first
+        let model = VaultModel(cancelProbes: {}) { next }
+        let request = try #require(model.start(.create))
+        await first.waitForRequest()
+        model.lock()
+        if reopened {
+            next = second
+            let unlock = try #require(model.start(.unlock))
+            await second.waitForRequest()
+            await second.finish()
+            await unlock.value
+            model.lock()
+        }
+        await first.failAfterCommit()
+        await request.value
+        #expect(model.error == (reopened ? nil : .outcomeUnknown))
         #expect(model.status == nil)
         #expect(!model.isBusy)
     }

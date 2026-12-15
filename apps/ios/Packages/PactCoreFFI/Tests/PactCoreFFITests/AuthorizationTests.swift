@@ -65,6 +65,22 @@ struct AuthorizationTests {
         #expect(!storage.contains(.storageProbe))
     }
 
+    @Test(arguments: [false, true])
+    @MainActor func preservesCommitUncertaintyAfterCancellation(lock: Bool) async {
+        let actions = Authorizations<Int>()
+        let storage = PromptStorage()
+        let request = Task {
+            try await actions.run(interrupt: storage.cancelAuthorization) {
+                () throws(PactCoreError) -> Int in
+                try storage.waitForCancellation()
+                throw .outcomeUnknown
+            }
+        }
+        for await _ in storage.entered.stream { break }
+        if lock { actions.cancelAll(closing: true) } else { request.cancel() }
+        await #expect(throws: PactCoreError.outcomeUnknown) { try await request.value }
+    }
+
     @Test func cancelledQueuedWorkDoesNotWaitForTheWorkerOrEnterRust() async {
         let queue = DispatchQueue(label: "test.blocked")
         queue.suspend()

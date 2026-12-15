@@ -1591,7 +1591,7 @@ These rules are candidates until Stage A freezes the protocol ([§18.1](#181-sta
 
 The FFI has typed errors: unsupported capability, locked, cancelled, invalid evidence, stale state, storage failure, malformed input, internal failure, and outcome unknown.
 
-"Outcome unknown" means that the durable commit succeeded and a later step of the call failed, also a lock of the session. The call releases no result, and the next open shows the current state ([VAULT-AND-ARCHIVE.md, Rollback anchor](VAULT-AND-ARCHIVE.md#rollback-anchor)). Only the core returns it. A native provider that returns it fails as an internal failure.
+"Outcome unknown" means that the durable commit succeeded and a later step of the call failed, also a lock of the session. The call releases no result, and the next open shows the current state ([VAULT-AND-ARCHIVE.md, Rollback anchor](VAULT-AND-ARCHIVE.md#rollback-anchor)). Only the core returns it. A native provider that returns it fails as an internal failure. On iOS a lock or task cancellation preserves this error from Rust. The locked screen can show the warning for the last session. It cannot show a late success or data from that session.
 
 A Rust panic MUST NOT cross the ABI. The build and the wrapper define the policy at the boundary: conversion of permitted errors, safe completion of the operation, or safe termination of the process. In production, it is not possible to "continue as if the signature succeeded" after an internal failure.
 
