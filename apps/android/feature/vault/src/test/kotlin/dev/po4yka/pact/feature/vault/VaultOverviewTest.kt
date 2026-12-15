@@ -2,10 +2,14 @@
 
 package dev.po4yka.pact.feature.vault
 
+import androidx.activity.OnBackPressedDispatcher
+import androidx.activity.findViewTreeOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
@@ -39,7 +43,14 @@ class VaultOverviewTest {
     @Config(qualifiers = "w840dp-h690dp")
     fun resizingPreservesTheDetailAndBackReturnsToTheSameOverview() {
         val width = mutableStateOf(840.dp)
+        lateinit var systemBack: OnBackPressedDispatcher
         compose.setContent {
+            val view = LocalView.current
+            SideEffect {
+                systemBack =
+                    checkNotNull(view.findViewTreeOnBackPressedDispatcherOwner())
+                        .onBackPressedDispatcher
+            }
             PactTheme {
                 Box(Modifier.width(width.value)) {
                     VaultContent(VaultUiState(status = current), null, {}, {}) {
@@ -56,7 +67,7 @@ class VaultOverviewTest {
         width.value = 360.dp
         compose.onNodeWithText("Open on this device").assertDoesNotExist()
         compose.onNodeWithText("Recipient key generation 2").assertIsDisplayed()
-        compose.onNodeWithContentDescription("Back to vault").performClick()
+        compose.runOnIdle { systemBack.onBackPressed() }
         compose.onNodeWithText("Open on this device").assertIsDisplayed()
     }
 
