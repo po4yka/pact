@@ -69,7 +69,7 @@ private fun FingerprintGroup(
     number: Int,
     total: Int,
     highlighted: Boolean,
-    modifier: Modifier,
+    modifier: Modifier = Modifier,
     toggle: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
