@@ -23,7 +23,7 @@ import UIKit
                 perform: { _ in },
                 retry: {}
             )
-            .navigationTitle("Vault")
+            .navigationTitle(Text(vaultText("Vault")))
         }
         verify(
             screen,
@@ -33,19 +33,21 @@ import UIKit
         )
     }
 
-    @Test func aStorageFailureShowsTheNextStep() {
+    @Test(arguments: [PactCoreError.cancelled, .outcomeUnknown, .storageFailure])
+    func anInterruptedActionShowsTheNextStep(failure: PactCoreError) {
         let screen = NavigationStack {
             VaultAccess(
                 entry: nil,
                 checking: false,
-                failure: .storageFailure,
+                failure: failure,
                 readiness: VaultReadiness(authentication: .passcode, secureEnclaveAvailable: true),
                 perform: { _ in },
-                retry: {}
+                retry: {},
+                signInCancelled: true
             )
-            .navigationTitle("Vault")
+            .navigationTitle(Text(vaultText("Vault")))
         }
-        verify(screen, name: "unavailable")
+        verify(screen, name: String(describing: failure), russian: failure != .storageFailure)
     }
 
     @Test func settingsShowThePendingChoiceAndLockAction() async throws {
@@ -57,11 +59,20 @@ import UIKit
         await handle.finish(label: "Personal")
         await open.value
         model.selectName("Work")
-        let screen = NavigationStack {
-            VaultScreen(model: model)
+        let screen = VaultScreen(model: model).environment(\.scenePhase, .active)
+        verify(screen, name: "settings")
+        verify(screen, name: "split", tablet: true, russian: true)
+        verify(screen, name: "dynamic", large: true, russian: true)
+        let status = try #require(model.status)
+        let detail = NavigationStack {
+            VaultDetail(model: model, status: status, panel: .incoming)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) { LockVaultButton(model: model) }
+                }
         }
         .environment(\.scenePhase, .active)
-        verify(screen, name: "settings")
+        .tint(.primary)
+        verify(detail, name: "incoming", dark: true, russian: true)
     }
 
     private func verify<Screen: View>(
@@ -69,24 +80,31 @@ import UIKit
         name: String,
         dark: Bool = false,
         large: Bool = false,
+        tablet: Bool = false,
+        russian: Bool = false,
         testName: String = #function
     ) {
         let traits = UITraitCollection { traits in
-            traits.userInterfaceIdiom = .phone
-            traits.displayScale = 3
-            traits.horizontalSizeClass = .compact
+            traits.userInterfaceIdiom = tablet ? .pad : .phone
+            traits.displayScale = tablet ? 2 : 3
+            traits.horizontalSizeClass = tablet ? .regular : .compact
             traits.verticalSizeClass = .regular
             traits.userInterfaceStyle = dark ? .dark : .light
             traits.preferredContentSizeCategory = large ? .accessibilityLarge : .large
         }
-        let phone = ViewImageConfig(
-            safeArea: UIEdgeInsets(top: 62, left: 0, bottom: 34, right: 0),
-            size: CGSize(width: 440, height: 956),
+        let device = ViewImageConfig(
+            safeArea: UIEdgeInsets(
+                top: tablet ? 24 : 62,
+                left: 0,
+                bottom: tablet ? 20 : 34,
+                right: 0
+            ),
+            size: tablet ? CGSize(width: 1194, height: 834) : CGSize(width: 440, height: 956),
             traits: traits
         )
         assertSnapshot(
-            of: screen,
-            as: .image(perceptualPrecision: 0.98, layout: .device(config: phone), traits: traits),
+            of: screen.environment(\.locale, Locale(identifier: russian ? "ru" : "en")),
+            as: .image(perceptualPrecision: 0.98, layout: .device(config: device), traits: traits),
             named: name,
             testName: testName
         )
