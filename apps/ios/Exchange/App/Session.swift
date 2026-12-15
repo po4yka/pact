@@ -169,7 +169,7 @@ nonisolated final class Session: Sendable {
                 service: admission
                     ? "dev.po4yka.pact.exchange.admission.vault"
                     : KeychainSecureStorage.defaultService,
-                promptReason: "Authorize the Stage B vault operation."
+                promptReason: String(localized: "Authorize the Stage B vault operation.")
             ),
             readBootTime: DeviceBootClock.read,
             protectFiles: directory.protectFiles
@@ -177,7 +177,8 @@ nonisolated final class Session: Sendable {
         let core = try Exchange(
             native: signer,
             directory: files.journal.path,
-            vault: vault.trialController
+            vault: vault.trialController,
+            language: Bundle.main.preferredLocalizations.first == "ru" ? .russian : .english
         )
         let active = state.withLock { current in
             if current.closed { return false }

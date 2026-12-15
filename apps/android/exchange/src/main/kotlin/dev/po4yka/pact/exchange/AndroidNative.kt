@@ -19,6 +19,7 @@ import java.util.concurrent.atomic.AtomicReference
 import uniffi.approval_exchange.Authorization
 import uniffi.approval_exchange.ExchangeClock
 import uniffi.approval_exchange.ExchangeException
+import uniffi.approval_exchange.ExchangeLanguage
 import uniffi.approval_exchange.ExchangeNative
 import uniffi.approval_exchange.PublicKeys
 
@@ -34,6 +35,9 @@ internal class AndroidNative(
     private val enableConfirmation: Boolean,
     private val initial: Operation = Action.START,
 ) : ExchangeNative {
+    val language =
+        if (activity.resources.configuration.locales[0].language == "ru") ExchangeLanguage.RUSSIAN
+        else ExchangeLanguage.ENGLISH
     val admission: Boolean = initial is AdmissionCommand
     private val resume = initial == AdmissionCommand.Resume || initial == AdmissionCommand.Cancel
     private val store = SigningKeys(activity.packageManager, admission)

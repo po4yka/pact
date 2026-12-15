@@ -1,12 +1,22 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import ExchangeBindings
+import Foundation
 
-nonisolated enum Role: String, CaseIterable, Sendable {
-    case collector = "Collector"
-    case voter = "Voter"
-    case relay = "Relay"
-    case reader = "Reader"
+nonisolated enum Role: CaseIterable, Sendable {
+    case collector
+    case voter
+    case relay
+    case reader
+
+    var name: String {
+        switch self {
+        case .collector: String(localized: "Collector")
+        case .voter: String(localized: "Voter")
+        case .relay: String(localized: "Relay")
+        case .reader: String(localized: "Reader")
+        }
+    }
 
     var binding: QuorumRole {
         switch self {
@@ -18,9 +28,16 @@ nonisolated enum Role: String, CaseIterable, Sendable {
     }
 }
 
-nonisolated enum Scope: String, CaseIterable, Sendable {
-    case identity = "Whole test identity"
-    case relationship = "Relationship with Relay"
+nonisolated enum Scope: CaseIterable, Sendable {
+    case identity
+    case relationship
+
+    var name: String {
+        switch self {
+        case .identity: String(localized: "Whole test identity")
+        case .relationship: String(localized: "Relationship with Relay")
+        }
+    }
 
     var binding: QuorumScope {
         switch self {
@@ -36,8 +53,16 @@ nonisolated struct QuorumTrial: Equatable, Sendable {
     var commonCircle = false
 }
 
-nonisolated enum Round: String, Sendable {
+nonisolated enum Round: Sendable {
     case card, introduction
+
+    var name: String {
+        switch self {
+        case .card: String(localized: "card")
+        case .introduction: String(localized: "introduction")
+        }
+    }
+
 }
 
 nonisolated enum QuorumStep: Equatable, Sendable {

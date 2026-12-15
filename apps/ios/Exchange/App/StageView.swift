@@ -79,12 +79,12 @@ struct StageView: View {
         case .quorum(let trial, let step):
             QuorumView(model: model, trial: trial, step: step)
         case .offer:
-            transfer("pairing offer")
+            transfer(String(localized: "pairing offer"))
             button("Read their offer", .compare)
         case .firstCode(let code):
             comparison(code, match: .introduce)
         case .introduction:
-            transfer("introduction")
+            transfer(String(localized: "introduction"))
             button("Read their introduction", .inspect(android: false))
             Text(
                 "If the other tester registered an Android confirmation key, supply the APK signer from your own trusted host. Fetching the revocation list shares this device’s network address with Google."
@@ -133,7 +133,7 @@ struct StageView: View {
                 button("Check proposal and sign challenge", .update(.challenge(.review)))
             }
         case .sent(let approved):
-            Text(approved ? "Signed a test contact check" : "Signed a decline")
+            if approved { Text("Signed a test contact check") } else { Text("Signed a decline") }
             Text("Copy out to the other device’s in. This device cannot tell if it arrived.")
             button("Export saved reply again", .resend(approved))
             Text(
@@ -149,7 +149,7 @@ struct StageView: View {
             }
             .font(.title2.bold())
             .accessibilityAddTraits(.isHeader)
-            Label("Paired device", systemImage: "iphone")
+            Label("Paired device", systemImage: "rectangle.portrait")
             Text(verbatim: result.deviceId).font(.body.monospaced())
             Label(
                 "Both signatures matched the keys from this session.",
@@ -186,15 +186,18 @@ struct StageView: View {
     private func rotate(expiry: UInt64?) -> some View {
         let current = model.generation
         return ConfirmDecision(
-            label: "Rotate and sign proposal",
+            label: String(localized: "Rotate and sign proposal"),
             text:
-                "This replaces out. The previous X-Wing key can only receive for up to 24 hours. A restart, an uncertain clock or another rotation ends this period. The request deadline stays the same."
+                String(
+                    localized:
+                        "This replaces out. The previous X-Wing key can only receive for up to 24 hours. A restart, an uncertain clock or another rotation ends this period. The request deadline stays the same."
+                )
         ) {
             model.run(.update(.rotate(expiry: expiry)), generation: current)
         }
     }
 
-    private func button(_ label: String, _ action: Action) -> some View {
+    private func button(_ label: LocalizedStringKey, _ action: Action) -> some View {
         let current = model.generation
         return Button(label) { model.run(action, generation: current) }
     }
@@ -235,7 +238,7 @@ struct StageView: View {
         ContactApproval(text: text, expiry: expiry) {
             model.run(.reply(true), generation: current)
         }
-        DecisionButton(label: "Decline test contact check", expiry: expiry) {
+        DecisionButton(label: String(localized: "Decline test contact check"), expiry: expiry) {
             model.run(.reply(false), generation: current)
         }
         .buttonStyle(.bordered)
@@ -258,7 +261,7 @@ struct ContactApproval: View {
             """
         )
         ConfirmDecision(
-            label: "Confirm test contact check",
+            label: String(localized: "Confirm test contact check"),
             text: text,
             expiry: expiry,
             approve: approve

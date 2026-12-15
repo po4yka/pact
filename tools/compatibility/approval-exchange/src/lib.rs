@@ -15,7 +15,7 @@ pub use quorum::{QuorumResult, QuorumRole, QuorumScope};
 
 pub use api::{
     Authorization, ContactDecision, ContactResult, Exchange, ExchangeClock, ExchangeError,
-    ExchangeNative, PublicKeys,
+    ExchangeLanguage, ExchangeNative, PublicKeys,
 };
 
 uniffi::setup_scaffolding!();

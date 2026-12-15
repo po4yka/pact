@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import ExchangeBindings
+import Foundation
 import Observation
 import SwiftUI
 import UIKit
@@ -79,7 +80,7 @@ final class StageModel {
         problem = nil
         progress = nil
         busy = true
-        task = Task { [session] in
+        task = Task { [self, session] in
             do {
                 let next = try await session.run(action) { [weak self] text in
                     Task { @MainActor in
@@ -100,7 +101,9 @@ final class StageModel {
             } catch is MissingInput {
                 guard generation == expected else { return }
                 progress = nil
-                problem = "Copy the required file to this device by USB, then try again."
+                problem = String(
+                    localized: "Copy the required file to this device by USB, then try again."
+                )
                 busy = false
                 task = nil
             } catch {

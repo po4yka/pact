@@ -105,7 +105,10 @@ internal class ExchangeSession(
         native.prompts.requireActive()
         if (action.opensSession(previous)) {
             if (admission) files.clear() else clear()
-            exchange = native.vault().use { Exchange(native, files.directory.toString(), it) }
+            exchange =
+                native.vault().use {
+                    Exchange(native, files.directory.toString(), it, native.language)
+                }
         }
         val core = checkNotNull(exchange)
         native.prompts.requireActive()

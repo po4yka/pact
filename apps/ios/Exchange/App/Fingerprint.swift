@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: MPL-2.0
 
+import Foundation
 import SwiftUI
+import UIKit
 
 struct Fingerprint: View {
     let code: String
     @State private var current: Int?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .body) private var minimumWidth = 148.0
 
     nonisolated static func groups(_ value: String) -> [String] {
@@ -17,8 +20,9 @@ struct Fingerprint: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Tap a group to highlight it while you read. This does not confirm a match.")
                 .font(.callout)
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: minimumWidth), spacing: 8)], spacing: 8)
-            {
+            let column: GridItem.Size =
+                dynamicTypeSize.isAccessibilitySize ? .flexible() : .adaptive(minimum: minimumWidth)
+            LazyVGrid(columns: [GridItem(column, spacing: 8)], spacing: 8) {
                 ForEach(groups.indices, id: \.self) { index in
                     let group = groups[index]
                     let active = current == index

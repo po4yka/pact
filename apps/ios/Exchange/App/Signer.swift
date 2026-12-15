@@ -61,7 +61,7 @@ nonisolated final class Signer: ExchangeNative {
     func withContext<T>(_ action: (LAContext) throws -> T) throws -> T {
         let prompt = Prompt()
         prompt.context.touchIDAuthenticationAllowableReuseDuration = 0
-        prompt.context.localizedReason = "Authorize a Pact test key operation."
+        prompt.context.localizedReason = String(localized: "Authorize a Pact test key operation.")
         notices.addObserver(
             prompt,
             selector: #selector(Prompt.cancel),

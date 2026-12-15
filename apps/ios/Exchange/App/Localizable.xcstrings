@@ -1,0 +1,1716 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "A common circle means Relay has the test identity and Reader in the same circle.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У Посредника тестовая учётная запись и Читатель входят в один круг."
+          }
+        }
+      }
+    },
+    "A verified key proposal blocks further exports of this reply. Pact cannot recall earlier copies.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "После проверки предложения новый ключ заблокирует выгрузку ответа. Pact не может отозвать прежние копии."
+          }
+        }
+      }
+    },
+    "A verified key proposal closes this request. You cannot sign an answer after that.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "После проверки предложения ключа запрос закроется. Подписать ответ больше не получится."
+          }
+        }
+      }
+    },
+    "Admit D2 for test contact checks": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешить D2 тестовые проверки контакта"
+          }
+        }
+      }
+    },
+    "After a resume, export the saved packet. Copy out to the intended peer’s in. A local export gives no receipt.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "После возобновления выгрузите сохранённый пакет. Скопируйте out в папку in получателя. Локальная выгрузка не подтверждает доставку."
+          }
+        }
+      }
+    },
+    "All four codes and settings match": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Все четыре кода и настройки совпадают"
+          }
+        }
+      }
+    },
+    "Allow D1 to share my contact details with D2": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешить D1 передать мои контактные данные устройству D2"
+          }
+        }
+      }
+    },
+    "Android trusted display proof verified.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доказательство доверенного экрана Android проверено."
+          }
+        }
+      }
+    },
+    "Ask for a contact check": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запросить проверку контакта"
+          }
+        }
+      }
+    },
+    "Authorization %lld of %lld · %@": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Авторизация %lld из %lld · %@"
+          }
+        }
+      }
+    },
+    "Authorization stopped. Unlock the vault to resume a saved admission.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Авторизация прервана. Откройте хранилище, чтобы продолжить сохранённое добавление."
+          }
+        }
+      }
+    },
+    "Authorization timed out. Check the saved state before you try again.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Время авторизации истекло. Перед повторной попыткой проверьте сохранённое состояние."
+          }
+        }
+      }
+    },
+    "Authorization was cancelled. The test ended.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Авторизация отменена. Тест завершён."
+          }
+        }
+      }
+    },
+    "Authorize a Pact test key operation.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешите операцию с тестовым ключом Pact."
+          }
+        }
+      }
+    },
+    "Authorize the Stage B vault operation.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешите операцию в хранилище этапа B."
+          }
+        }
+      }
+    },
+    "Both signatures matched the keys from this session.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обе подписи соответствуют ключам этого сеанса."
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отмена"
+          }
+        }
+      }
+    },
+    "Cancel admission on this device": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отменить добавление на этом устройстве"
+          }
+        }
+      }
+    },
+    "Carol · Contact": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кэрол · Контакт"
+          }
+        }
+      }
+    },
+    "Check challenge and sign proof": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить запрос и подписать доказательство"
+          }
+        }
+      }
+    },
+    "Check proposal and sign challenge": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить предложение и подписать запрос"
+          }
+        }
+      }
+    },
+    "Check the device and scope. Both votes are needed. End the test if you disagree.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте устройство и область. Нужны оба голоса. Если вы против, завершите тест."
+          }
+        }
+      }
+    },
+    "Check the device passcode and Secure Enclave support for P-256 and ML-DSA-87.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте код-пароль устройства и поддержку P-256 и ML-DSA-87 в Secure Enclave."
+          }
+        }
+      }
+    },
+    "Check the device passcode and Secure Enclave support for P-256 and ML-DSA-87. The test ended.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте код-пароль устройства и поддержку P-256 и ML-DSA-87 в Secure Enclave. Тест завершён."
+          }
+        }
+      }
+    },
+    "Checking the command in the vault…": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверка команды в хранилище…"
+          }
+        }
+      }
+    },
+    "Checking the export before local handoff…": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверка выгрузки перед локальной передачей…"
+          }
+        }
+      }
+    },
+    "Code parts read: %lld of %lld": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитано частей кода — %lld из %lld"
+          }
+        }
+      }
+    },
+    "Codes differ. End test": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Коды различаются. Завершить тест"
+          }
+        }
+      }
+    },
+    "Collector": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сборщик"
+          }
+        }
+      }
+    },
+    "Common circle at Relay": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У Посредника есть общий круг"
+          }
+        }
+      }
+    },
+    "Compare every character on both screens in person. Cancel the admission if anything differs.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "При личной встрече сверьте каждый символ на обоих экранах. При любом отличии отмените добавление."
+          }
+        }
+      }
+    },
+    "Compare every character on both screens in person. End the test if anything differs.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "При личной встрече сверьте каждый символ на обоих экранах. При любом отличии завершите тест."
+          }
+        }
+      }
+    },
+    "Compare two codes in person, first for the offer and then for the introduction.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сверьте два кода при личной встрече. Сначала предложение, затем данные знакомства."
+          }
+        }
+      }
+    },
+    "Comparison 1 of 2 · Public data": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сверка 1 из 2 · Открытые данные"
+          }
+        }
+      }
+    },
+    "Comparison 2 of 2 · Encrypted data": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сверка 2 из 2 · Зашифрованные данные"
+          }
+        }
+      }
+    },
+    "Confirm test contact check": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подтвердить тестовую проверку контакта"
+          }
+        }
+      }
+    },
+    "Conflicting events. Further operations are blocked. End the test on all devices.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Конфликт событий. Дальнейшие операции заблокированы. Завершите тест на всех устройствах."
+          }
+        }
+      }
+    },
+    "Contact check": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверка контакта"
+          }
+        }
+      }
+    },
+    "Contact key update": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обновление ключа контакта"
+          }
+        }
+      }
+    },
+    "Copy out to %@ before the next operation. Pact cannot confirm delivery or recall a copy.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте out до следующей операции. Получатель — %@. Pact не может подтвердить доставку или отозвать копию."
+          }
+        }
+      }
+    },
+    "Copy out to Collector. Wait for the complete event. Put it in this device’s in.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте out Сборщику. Дождитесь полного события и поместите его в папку in этого устройства."
+          }
+        }
+      }
+    },
+    "Copy out to the other device’s in. Put its reply in this device’s in.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте out в папку in другого устройства. Поместите ответ в папку in этого устройства."
+          }
+        }
+      }
+    },
+    "Copy out to the other device’s in. This device cannot tell if it arrived.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте out в папку in другого устройства. Это устройство не может подтвердить доставку."
+          }
+        }
+      }
+    },
+    "Copy the challenge from out to their in. Put their proof in this device’s in.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте запрос из out в папку in другого устройства. Поместите его доказательство в папку in этого устройства."
+          }
+        }
+      }
+    },
+    "Copy the key proposal from out to their in. Put their challenge in this device’s in.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте предложение ключа из out в папку in другого устройства. Поместите его проверочный запрос в папку in этого устройства."
+          }
+        }
+      }
+    },
+    "Copy the proof from out to their in. Ask them to verify it. Pact cannot confirm delivery.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте доказательство из out в папку in другого устройства. Попросите участника проверить его. Pact не может подтвердить доставку."
+          }
+        }
+      }
+    },
+    "Copy the required file to this device by USB, then try again.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте нужный файл на это устройство по USB и повторите попытку."
+          }
+        }
+      }
+    },
+    "Copy your %@ from out to all three peers. Put one peer’s file at a time in this device’s in.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопируйте файл «%@» из out всем трём участникам. Помещайте их файлы в папку in этого устройства по одному."
+          }
+        }
+      }
+    },
+    "D1 sets up separate links with Carol and D2. D2 can use the admitted link for a test contact check. It receives no management permission.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 создаёт отдельные каналы с Кэрол и D2. D2 сможет использовать новый канал для тестовой проверки контакта. Прав управления у D2 не будет."
+          }
+        }
+      }
+    },
+    "D1 will introduce your device and its verified keys to D2. D2 and this device must then confirm their own keys directly.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 передаст данные вашего устройства и его проверенные ключи устройству D2. Затем D2 и это устройство должны подтвердить свои ключи напрямую."
+          }
+        }
+      }
+    },
+    "D1 · Existing device": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D1 · Текущее устройство"
+          }
+        }
+      }
+    },
+    "D2 can exchange test contact checks with the selected contact after direct key confirmation. D2 receives no management authority.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "После прямого подтверждения ключей D2 сможет обмениваться тестовыми запросами с выбранным контактом. D2 не получит прав управления."
+          }
+        }
+      }
+    },
+    "D2 · New device": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D2 · Новое устройство"
+          }
+        }
+      }
+    },
+    "Deadline %@": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Срок действия до %@"
+          }
+        }
+      }
+    },
+    "Decline test contact check": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отклонить тестовую проверку контакта"
+          }
+        }
+      }
+    },
+    "Development test. Compare devices in person. This test cannot approve a payment.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тест для разработчиков. Сверьте устройства лично. В этом тесте нельзя подтвердить платёж."
+          }
+        }
+      }
+    },
+    "Discard admission": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отменить добавление"
+          }
+        }
+      }
+    },
+    "Discard this device’s saved admission?": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отменить сохранённое добавление на этом устройстве?"
+          }
+        }
+      }
+    },
+    "Duplicate event. The local policy did not change again.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повтор события. Локальные правила не изменились повторно."
+          }
+        }
+      }
+    },
+    "End test": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завершить тест"
+          }
+        }
+      }
+    },
+    "Exchange the %@ by USB. On each device, copy out to the other device’s in.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обменяйтесь файлами «%@» по USB. На каждом устройстве скопируйте out в папку in другого устройства."
+          }
+        }
+      }
+    },
+    "Export for Relay": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выгрузить для Посредника"
+          }
+        }
+      }
+    },
+    "Export for Voter": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выгрузить для Голосующего"
+          }
+        }
+      }
+    },
+    "Export saved packet again": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повторно выгрузить сохранённый пакет"
+          }
+        }
+      }
+    },
+    "Export saved reply again": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повторно выгрузить сохранённый ответ"
+          }
+        }
+      }
+    },
+    "Export separately for each recipient. The next export replaces out.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выгружайте файл отдельно для каждого получателя. Следующая выгрузка заменит out."
+          }
+        }
+      }
+    },
+    "Fetch Google list and check Android key": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Получить список Google и проверить ключ Android"
+          }
+        }
+      }
+    },
+    "Forward to Reader": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переслать Читателю"
+          }
+        }
+      }
+    },
+    "Forwarding to Reader is blocked. It requires identity scope and a common circle at Relay.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пересылка Читателю заблокирована. Нужны область всей учётной записи и общий круг у Посредника."
+          }
+        }
+      }
+    },
+    "Group %lld of %lld, %@": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Группа %lld из %lld, %@"
+          }
+        }
+      }
+    },
+    "I compared the full card code with my peer": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Я сверил с участником весь код карточки"
+          }
+        }
+      }
+    },
+    "I compared the full setup code with my peer": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Я сверил с участником весь код настройки"
+          }
+        }
+      }
+    },
+    "I copied the proof": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доказательство скопировано"
+          }
+        }
+      }
+    },
+    "If a forwarded event arrives, put it in this device’s in.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если придёт пересланное событие, поместите его в папку in этого устройства."
+          }
+        }
+      }
+    },
+    "If the other tester registered an Android confirmation key, supply the APK signer from your own trusted host. Fetching the revocation list shares this device’s network address with Google.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если другой участник зарегистрировал ключ подтверждения Android, укажите ключ подписи APK со своего доверенного компьютера. При загрузке списка отзыва Google получит сетевой адрес этого устройства."
+          }
+        }
+      }
+    },
+    "In person, check all four roles, scope and circle. Compare the entire %@ code on all four screens. End the test if anything differs.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "При личной встрече проверьте все четыре роли, область и круг. Сверьте весь код «%@» на четырёх экранах. При любом отличии завершите тест."
+          }
+        }
+      }
+    },
+    "Keep admission": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранить добавление"
+          }
+        }
+      }
+    },
+    "Keep the test apps open. Starting replaces the previous test key and routes. Signing can require two authorizations.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Держите тестовые приложения открытыми. При запуске заменятся прежний тестовый ключ и маршруты. Для подписи могут потребоваться две авторизации."
+          }
+        }
+      }
+    },
+    "Lock admission on this device": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Заблокировать добавление на этом устройстве"
+          }
+        }
+      }
+    },
+    "No": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет"
+          }
+        }
+      }
+    },
+    "No trusted display proof.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доказательства доверенного экрана нет."
+          }
+        }
+      }
+    },
+    "One device asks for a test contact check. The other reads the encrypted request.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Одно устройство запрашивает тестовую проверку контакта. Другое читает зашифрованный запрос."
+          }
+        }
+      }
+    },
+    "One test policy change. Collector and Voter belong to the same test identity. Version 2 removes test approval permission from Voter for the whole identity.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Одно тестовое изменение правил. Сборщик и Голосующий принадлежат одной тестовой учётной записи. В версии 2 Голосующий потеряет право тестового подтверждения для всей учётной записи."
+          }
+        }
+      }
+    },
+    "One test policy change. Collector and Voter belong to the same test identity. Version 2 removes test approval permission from Voter only for the relationship with Relay.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Одно тестовое изменение правил. Сборщик и Голосующий принадлежат одной тестовой учётной записи. В версии 2 Голосующий потеряет право тестового подтверждения только для связи с Посредником."
+          }
+        }
+      }
+    },
+    "One vote cannot change the policy.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Одного голоса недостаточно для изменения правил."
+          }
+        }
+      }
+    },
+    "Pact": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact"
+          }
+        }
+      }
+    },
+    "Pact Test": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тест Pact"
+          }
+        }
+      }
+    },
+    "Pact hides its content while the screen is recorded, mirrored, or shared.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact скрывает содержимое во время записи, дублирования или трансляции экрана."
+          }
+        }
+      }
+    },
+    "Pact rejected the exchange. Start a new test with all participants.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact отклонил обмен. Начните новый тест со всеми участниками."
+          }
+        }
+      }
+    },
+    "Pact rejected this operation. Check the device, role and input file before you resume.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pact отклонил операцию. Перед возобновлением проверьте устройство, роль и входящий файл."
+          }
+        }
+      }
+    },
+    "Paired device": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сопряжённое устройство"
+          }
+        }
+      }
+    },
+    "Preparing the saved packet…": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подготовка сохранённого пакета…"
+          }
+        }
+      }
+    },
+    "Put Collector’s complete event in this device’s in.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поместите полное событие Сборщика в папку in этого устройства."
+          }
+        }
+      }
+    },
+    "Put Voter’s encrypted vote in this device’s in.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поместите зашифрованный голос Голосующего в папку in этого устройства."
+          }
+        }
+      }
+    },
+    "Put the reply exported before the update in this device’s in. The original deadline still applies.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поместите ответ, выгруженный до обновления, в папку in этого устройства. Исходный срок действия не изменился."
+          }
+        }
+      }
+    },
+    "Quorum": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Кворум"
+          }
+        }
+      }
+    },
+    "Read %lld of 3 peer files": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитано файлов участников — %lld из 3"
+          }
+        }
+      }
+    },
+    "Read next %@": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитать следующий файл «%@»"
+          }
+        }
+      }
+    },
+    "Read peer’s encrypted setup": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитать зашифрованные данные настройки"
+          }
+        }
+      }
+    },
+    "Read peer’s public card": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитать открытую карточку участника"
+          }
+        }
+      }
+    },
+    "Read their introduction": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитать встречные данные"
+          }
+        }
+      }
+    },
+    "Read their offer": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитать встречное предложение"
+          }
+        }
+      }
+    },
+    "Read their request": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прочитать запрос"
+          }
+        }
+      }
+    },
+    "Reader": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Читатель"
+          }
+        }
+      }
+    },
+    "Reading code": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чтение кода"
+          }
+        }
+      }
+    },
+    "Recipients can keep and show the signed votes. Pact cannot recall a copy.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Получатели смогут сохранить и показать подписанные голоса. Pact не сможет отозвать копию."
+          }
+        }
+      }
+    },
+    "Reissue the saved reply to this input file": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повторно выдать сохранённый ответ на этот входящий файл"
+          }
+        }
+      }
+    },
+    "Relationship with Relay": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Связь с Посредником"
+          }
+        }
+      }
+    },
+    "Relay": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Посредник"
+          }
+        }
+      }
+    },
+    "Relay has a common circle": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У Посредника есть общий круг"
+          }
+        }
+      }
+    },
+    "Reopen the admission vault to check the saved step before another transfer.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откройте хранилище добавления и проверьте сохранённый шаг перед следующей передачей."
+          }
+        }
+      }
+    },
+    "Resend the saved test contact check": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повторно отправить сохранённый тестовый запрос"
+          }
+        }
+      }
+    },
+    "Resume from vault": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продолжить из хранилища"
+          }
+        }
+      }
+    },
+    "Rotate and sign proposal": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сменить ключ и подписать предложение"
+          }
+        }
+      }
+    },
+    "Scope": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Область"
+          }
+        }
+      }
+    },
+    "Second device": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Второе устройство"
+          }
+        }
+      }
+    },
+    "Send direct X-Wing challenge": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отправить прямой проверочный запрос X-Wing"
+          }
+        }
+      }
+    },
+    "Sign a decline for D2": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подписать отказ для D2"
+          }
+        }
+      }
+    },
+    "Sign a test contact check for Carol": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подписать тестовый запрос проверки контакта для Кэрол"
+          }
+        }
+      }
+    },
+    "Sign this Pact test with ML-DSA-87.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подпишите этот тест Pact с помощью ML-DSA-87."
+          }
+        }
+      }
+    },
+    "Sign this Pact test with P-256.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подпишите этот тест Pact с помощью P-256."
+          }
+        }
+      }
+    },
+    "Sign this test with the ML-DSA-87 management key.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подпишите этот тест ключом управления ML-DSA-87."
+          }
+        }
+      }
+    },
+    "Sign this test with the P-256 management key.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подпишите этот тест ключом управления P-256."
+          }
+        }
+      }
+    },
+    "Signed a decline": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отказ подписан"
+          }
+        }
+      }
+    },
+    "Signed a test contact check": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тестовая проверка контакта подписана"
+          }
+        }
+      }
+    },
+    "Start admission as %@": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Начать добавление в роли «%@»"
+          }
+        }
+      }
+    },
+    "Start pairing": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Начать сопряжение"
+          }
+        }
+      }
+    },
+    "Start quorum test": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Начать тест кворума"
+          }
+        }
+      }
+    },
+    "Tap a group to highlight it while you read. This does not confirm a match.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Коснитесь группы для подсветки при чтении. Это не подтверждает совпадение."
+          }
+        }
+      }
+    },
+    "Test": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тест"
+          }
+        }
+      }
+    },
+    "The change may be saved. This session ended. End the test on all devices and pair again.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изменение могло сохраниться. Сеанс завершён. Завершите тест на всех устройствах и повторите сопряжение."
+          }
+        }
+      }
+    },
+    "The deadline has passed.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Срок действия истёк."
+          }
+        }
+      }
+    },
+    "The full codes match": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Коды полностью совпадают"
+          }
+        }
+      }
+    },
+    "The operation failed. Start a new test.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось выполнить операцию. Начните новый тест."
+          }
+        }
+      }
+    },
+    "The paired device confirmed the test contact check": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сопряжённое устройство подтвердило тестовую проверку контакта"
+          }
+        }
+      }
+    },
+    "The paired device declined the test contact check": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сопряжённое устройство отклонило тестовую проверку контакта"
+          }
+        }
+      }
+    },
+    "The person who asked can show your approval to others": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Инициатор запроса сможет показать ваше подтверждение другим людям"
+          }
+        }
+      }
+    },
+    "The reply arrived within five minutes.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ответ получен в течение пяти минут."
+          }
+        }
+      }
+    },
+    "The request ends in %lld minutes.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "До окончания срока действия запроса %lld мин."
+          }
+        }
+      }
+    },
+    "The request ends in 1 minute.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "До окончания срока действия запроса 1 минута."
+          }
+        }
+      }
+    },
+    "The request ends in less than 1 minute.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "До окончания срока действия запроса меньше минуты."
+          }
+        }
+      }
+    },
+    "The request or session is no longer current. Start another test.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запрос или сеанс уже неактуален. Начните новый тест."
+          }
+        }
+      }
+    },
+    "The test could not get fresh revocation data from Google. The session ended.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось получить свежие данные об отзыве от Google. Сеанс завершён."
+          }
+        }
+      }
+    },
+    "The test could not read or write a protected file. Check the files and start again.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось прочитать или записать защищённый файл. Проверьте файлы и начните заново."
+          }
+        }
+      }
+    },
+    "This device": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Это устройство"
+          }
+        }
+      }
+    },
+    "This ends local recovery and repeat exports. Packets already copied to other devices remain there.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Локальное восстановление и повторная выгрузка станут недоступны. Скопированные пакеты останутся на других устройствах."
+          }
+        }
+      }
+    },
+    "This replaces out. The previous X-Wing key can only receive for up to 24 hours. A restart, an uncertain clock or another rotation ends this period. The request deadline stays the same.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Файл out будет заменён. Прежний ключ X-Wing сможет только принимать данные не более 24 часов. Перезагрузка, ненадёжное время или новая смена ключа сократят этот срок. Срок действия запроса не изменится."
+          }
+        }
+      }
+    },
+    "This step is no longer available. Resume a pending admission before its original deadline, or cancel it before starting again.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этот шаг недоступен. Продолжите добавление до исходного срока или отмените его перед повторным запуском."
+          }
+        }
+      }
+    },
+    "To continue after a restart, unlock this device on the same boot within the original five minutes.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "После перезапуска откройте это устройство без перезагрузки в течение исходных пяти минут."
+          }
+        }
+      }
+    },
+    "To test an offline reply, save their exported reply on the trusted host before you rotate.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для проверки отложенного ответа сохраните выгруженный ответ участника на доверенном компьютере перед сменой ключа."
+          }
+        }
+      }
+    },
+    "Transfer test files through a trusted USB host. The host can keep copies.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Передавайте тестовые файлы через доверенный компьютер по USB. Компьютер может сохранять копии."
+          }
+        }
+      }
+    },
+    "Updated the contact key. Pact cannot export the saved reply again or recall an earlier copy.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ключ контакта обновлён. Pact не может повторно выгрузить сохранённый ответ или отозвать прежнюю копию."
+          }
+        }
+      }
+    },
+    "Updated the contact key. This request is closed. End this test on both devices and pair again.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ключ контакта обновлён. Запрос закрыт. Завершите тест на обоих устройствах и повторите сопряжение."
+          }
+        }
+      }
+    },
+    "Use four devices. Give each a different role. Choose the same scope and circle on all four.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Используйте четыре устройства и назначьте каждому отдельную роль. На всех четырёх выберите одинаковую область и настройку круга."
+          }
+        }
+      }
+    },
+    "Vault checks for this decision: %lld. Pact checks the command, prepares the file and checks the export. You also authorize both signing keys.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверок хранилища для этого решения — %lld. Pact проверит команду, подготовит файл и проверит выгрузку. Оба ключа подписи требуют отдельной авторизации."
+          }
+        }
+      }
+    },
+    "Verified both votes and applied version 2 here.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оба голоса проверены. На этом устройстве применена версия 2."
+          }
+        }
+      }
+    },
+    "Verify and apply event": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить и применить событие"
+          }
+        }
+      }
+    },
+    "Verify another copy": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить другую копию"
+          }
+        }
+      }
+    },
+    "Verify incoming packet": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить входящий пакет"
+          }
+        }
+      }
+    },
+    "Verify proof and update contact key": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить доказательство и обновить ключ контакта"
+          }
+        }
+      }
+    },
+    "Verify their reply": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить ответ"
+          }
+        }
+      }
+    },
+    "Verify vote and apply event": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить голос и применить событие"
+          }
+        }
+      }
+    },
+    "Vote to remove test permission": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проголосовать за отзыв тестового права"
+          }
+        }
+      }
+    },
+    "Voter": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Голосующий"
+          }
+        }
+      }
+    },
+    "Waiting for the operation": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ожидание завершения операции"
+          }
+        }
+      }
+    },
+    "When you approve, this device signs your answer. The person who asked keeps the signed answer. They can show it to other people, and those people can check that this device signed it. Pact cannot take back a signed answer. Pact does not decide whether a signed answer has a legal effect.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если вы согласитесь, устройство подпишет ответ. Инициатор сохранит его и сможет показать другим людям. Они смогут проверить, что это устройство подписало ответ. Отозвать подпись через Pact нельзя. Pact не определяет юридическую силу подписанного ответа."
+          }
+        }
+      }
+    },
+    "Whole test identity": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вся тестовая учётная запись"
+          }
+        }
+      }
+    },
+    "Yes": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Да"
+          }
+        }
+      }
+    },
+    "card": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "карточка"
+          }
+        }
+      }
+    },
+    "introduction": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "знакомство"
+          }
+        }
+      }
+    },
+    "pairing offer": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "предложение сопряжения"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

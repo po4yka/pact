@@ -95,13 +95,22 @@ impl Trial {
         let pins = self.roster.pin(e)?;
         self.pins = Some(pins);
         let scope = match self.roster.scope {
-            QuorumScope::Identity => "the test identity",
-            QuorumScope::Relationship => "only the relationship with Relay",
+            QuorumScope::Identity => e
+                .language
+                .choose("the test identity", "всей тестовой учётной записи"),
+            QuorumScope::Relationship => e
+                .language
+                .choose("only the relationship with Relay", "связи с Посредником"),
         };
-        Ok(format!(
-            "Version 1 to 2 for {scope}. Remove test approval permission from Voter ({}). Both management permissions remain. Collector and Voter must both sign. No payment is authorized.",
-            fingerprint(pins.devices[1].0.as_bytes())
-        ))
+        let voter = fingerprint(pins.devices[1].0.as_bytes());
+        Ok(match e.language {
+            crate::ExchangeLanguage::English => format!(
+                "Version 1 to 2 for {scope}. Remove test approval permission from Voter ({voter}). Both management permissions remain. Collector and Voter must both sign. No payment is authorized."
+            ),
+            crate::ExchangeLanguage::Russian => format!(
+                "Смена версии 1 на 2 для {scope}. Отозвать у Голосующего ({voter}) право тестового подтверждения. Оба права управления сохранятся. Нужны подписи Сборщика и Голосующего. Платежи не разрешаются."
+            ),
+        })
     }
 
     fn proposed(&self) -> Result<Event> {

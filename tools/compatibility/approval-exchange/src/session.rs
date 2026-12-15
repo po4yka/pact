@@ -214,10 +214,15 @@ impl Session {
         e.save(&self.journal, 1, packet)?;
         bound.check_deadline(now(e, self.boot)?)?;
         self.state = State::Review(bound);
-        Ok(format!(
-            "Test contact check\nFrom paired device {}\nConfirm that you received this test request, or decline. No payment is authorized.",
-            fingerprint(route.sender.device.as_bytes())
-        ))
+        let source = fingerprint(route.sender.device.as_bytes());
+        Ok(match e.language {
+            crate::ExchangeLanguage::English => format!(
+                "Test contact check\nFrom paired device {source}\nConfirm that you received this test request, or decline. No payment is authorized."
+            ),
+            crate::ExchangeLanguage::Russian => format!(
+                "Тестовая проверка контакта\nОт сопряжённого устройства {source}\nПодтвердите получение тестового запроса или отклоните его. Платежи не разрешаются."
+            ),
+        })
     }
 
     pub fn reply(&mut self, e: &Exchange, approve: bool) -> Result<Vec<u8>> {
