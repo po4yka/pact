@@ -13,6 +13,7 @@ public struct SplitDisc: View {
         self.stage = stage
     }
 
+    /// The disc with the current half highlighted. The step label is outside this view.
     public var body: some View {
         ZStack {
             ForEach(1...2, id: \.self) { side in
@@ -76,6 +77,7 @@ public struct ScanProgress: View {
         count = accepted.filter { (0..<limit).contains($0) }.count
     }
 
+    /// The accepted count or an indeterminate indicator.
     public var body: some View {
         if total > 0 {
             ProgressView(value: Double(count), total: Double(total)) {
