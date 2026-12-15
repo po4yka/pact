@@ -115,9 +115,14 @@ impl Operation<'_> {
             let _session = self.guard()?;
             lease.publish()?;
         }
+        self.read_published(lease, &dek)
+            .map_err(|_| ErrorCategory::OutcomeUnknown)
+    }
+
+    fn read_published(&self, lease: &VaultLease, dek: &SecretBytes) -> Result<Snapshot> {
         let live = lease.connect(false)?;
         self.files()?;
-        self.read(&live, &dek)
+        self.read(&live, dek)
     }
 }
 

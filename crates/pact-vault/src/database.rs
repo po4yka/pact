@@ -110,6 +110,7 @@ impl VaultLease {
         std::fs::rename(self.staged_path(), &self.database_path)
             .map_err(|_| ErrorCategory::StorageFailure)?;
         self.sync_parent()
+            .map_err(|_| ErrorCategory::OutcomeUnknown)
     }
 
     pub(crate) fn create(&self) -> Result<VaultConnection<'_>, ErrorCategory> {

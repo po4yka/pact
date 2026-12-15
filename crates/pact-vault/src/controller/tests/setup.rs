@@ -86,3 +86,39 @@ fn an_empty_stage_never_authorizes_key_cleanup() -> TestResult {
     }
     Ok(())
 }
+
+#[test]
+fn a_file_protection_failure_after_publication_has_an_unknown_outcome() -> TestResult {
+    let dir = Directory::new()?;
+    let live = dir.0.join("vault.sqlite3");
+    let core = with_file_hook(&dir.0, move || {
+        if live.exists() {
+            return Err(ErrorCategory::StorageFailure);
+        }
+        Ok(())
+    })?;
+    assert_eq!(core.create().err(), Some(ErrorCategory::OutcomeUnknown));
+    assert_eq!(core.create().err(), Some(ErrorCategory::StaleState));
+    assert_vault_opens(&dir.0)
+}
+
+#[test]
+fn a_session_lock_after_publication_has_an_unknown_outcome() -> TestResult {
+    use std::sync::{OnceLock, Weak};
+
+    let dir = Directory::new()?;
+    let live = dir.0.join("vault.sqlite3");
+    let created = Arc::new(OnceLock::<Weak<Vault>>::new());
+    let core = Arc::new(with_file_hook(&dir.0, {
+        let created = Arc::clone(&created);
+        move || {
+            if live.exists() {
+                created.get().unwrap().upgrade().unwrap().lock()?;
+            }
+            Ok(())
+        }
+    })?);
+    assert!(created.set(Arc::downgrade(&core)).is_ok());
+    assert_eq!(core.create().err(), Some(ErrorCategory::OutcomeUnknown));
+    assert_vault_opens(&dir.0)
+}

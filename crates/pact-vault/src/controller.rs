@@ -115,6 +115,7 @@ impl Vault {
     /// # Errors
     ///
     /// Refuses existing state, unavailable protection and incomplete storage writes.
+    /// Reports an unknown outcome if confirmation fails after publication.
     pub fn create(&self) -> Result<VaultStatus> {
         self.run(Action::Create)
     }
@@ -158,7 +159,7 @@ impl Vault {
         self.perform(
             action.payload_hash()?,
             matches!(action, Action::Create | Action::Unlock),
-            matches!(action, Action::Rotate | Action::Label(_)),
+            matches!(action, Action::Create | Action::Rotate | Action::Label(_)),
             |op, lease| {
                 let snapshot = if matches!(action, Action::Create) {
                     op.setup(lease)?
