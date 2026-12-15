@@ -41,6 +41,10 @@ impl Drop for Flight<'_> {
 }
 
 impl Exchange {
+    fn admission_command<T>(&self, run: impl FnOnce() -> Result<T>) -> Result<T> {
+        guard(|| self.vault.with_admission_command(run))
+    }
+
     fn begin_admission_flight(&self, expected: [u8; 64]) -> Result<Flight<'_>> {
         let mut flight = self.admission_flight.lock().map_err(|_| Rejected)?;
         if flight.is_some() {
@@ -102,7 +106,7 @@ impl Exchange {
 #[uniffi::export]
 impl Exchange {
     pub fn admission_start(&self, role: AdmissionRole) -> Result<AdmissionView> {
-        guard(|| {
+        self.admission_command(|| {
             self.check()?;
             let (generation, public) = self.vault.start_trial()?;
             let card = Card::make(
@@ -119,7 +123,7 @@ impl Exchange {
         })
     }
     pub fn admission_resume(&self) -> Result<AdmissionView> {
-        guard(|| {
+        self.admission_command(|| {
             let bound = *self.admission_card.lock().map_err(|_| Rejected)?;
             self.check()?;
             self.vault.open_admission_vault(false)?;
@@ -151,7 +155,7 @@ impl Exchange {
         action: AdmissionAction,
         input: Vec<u8>,
     ) -> Result<AdmissionView> {
-        guard(|| {
+        self.admission_command(|| {
             if input.len() > MAX
                 || (matches!(
                     action,
@@ -220,7 +224,7 @@ impl Exchange {
         })
     }
     pub fn admission_packet(&self) -> Result<Vec<u8>> {
-        guard(|| {
+        self.admission_command(|| {
             let (s, _) = self.authorized_admission()?;
             if s.output.is_empty() {
                 return Err(Stale);

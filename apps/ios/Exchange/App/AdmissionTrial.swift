@@ -73,6 +73,11 @@ struct AdmissionControls: View {
             )
             Text(verbatim: fingerprint).font(.body.monospaced())
         }
+        if snapshot.actions.contains(.verify) {
+            Text(
+                "Pact checks the vault three times to sign, prepare the file and confirm export. The two signing keys can also require separate approval."
+            )
+        }
         actions
         if snapshot.hasPacket {
             Text(

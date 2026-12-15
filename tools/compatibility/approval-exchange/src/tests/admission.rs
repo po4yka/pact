@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use super::*;
+mod presence;
 mod relaunch;
 use crate::admission::{AdmissionAction as Action, AdmissionRole as Role, AdmissionView};
 

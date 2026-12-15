@@ -68,6 +68,9 @@ internal fun AdmissionScreen(view: AdmissionView, choose: (AdmissionCommand) -> 
             Text(it, Modifier.sensitiveData(), fontFamily = FontFamily.Monospace)
         }
         if (admissionDecision) Text(stringResource(R.string.admission_terms))
+        if (AdmissionAction.VERIFY in view.actions) {
+            Text(stringResource(R.string.admission_authorizations))
+        }
         for (action in view.actions) {
             Choice(action.label(view.role)) { choose(AdmissionCommand.Submit(action)) }
         }

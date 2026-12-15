@@ -10,6 +10,12 @@ Use three separate installations. D1 is the broker. D2 is the new device. Carol 
 4. Each endpoint sends a direct challenge. Deliver each challenge to the other endpoint and return its acknowledgment. Either endpoint can answer first. Each endpoint activates its two routes when it has committed its answer and verified the answer to its own challenge.
 5. D2 sends a signed contact check on the active route. Carol verifies it and can confirm receipt. Return her signed decision to D2. The request and response retain the original contact relationship and policy. The request carries the admitted identity at version 2. The response addresses the same member as D1 and carries Carol’s version 1 head. This completes the trial.
 
+## User presence
+
+One synchronous admission command opens the protected vault key once for its record reads and commit. Each read still authenticates the current snapshot, anchor, routes and time. Only the calling thread can use this key for the same vault, salt and generation. An error, return or lock ends access. Other vault operations, recipient seeds and signing keys keep their own authorization checks.
+
+For a contact check or response, expect three vault authorizations. The command signs and saves the message. The app then reads the packet and checks it again before the final file rename. The two signing keys can require separate prompts. The platform determines how many dialogs appear.
+
 ## Message checks
 
 Use the [signed object registry](../../../protocol/schemas/signed-object.md) and the [event and possession rules](ADMISSION-EVENT.md). Each type from 5 through 13 requires both signatures of the verified management bundle. Type 14 uses both approval keys with possession purpose 3. Capsule tag 0 carries each addressed signed message. Tag 1 carries the admission event. Unknown types, mismatched fields and missing signatures stop the operation.

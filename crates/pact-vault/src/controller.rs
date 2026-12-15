@@ -39,6 +39,8 @@ struct Session {
     recipient_generation: u64,
     operation: Option<OperationToken>,
     last_time: Option<crate::BootTime>,
+    #[cfg(feature = "test-exchange")]
+    command: Option<command::Command>,
 }
 
 /// Coordinates protected storage, SQLite and foreground session invalidation.
@@ -52,6 +54,8 @@ pub struct Vault {
 }
 
 mod action;
+#[cfg(feature = "test-exchange")]
+mod command;
 mod recipient;
 use action::Action;
 
@@ -98,6 +102,8 @@ impl Vault {
         let mut s = self.state()?;
         s.active = None;
         s.operation = None;
+        #[cfg(feature = "test-exchange")]
+        s.command.take();
         s.epoch = s
             .epoch
             .checked_add(1)
@@ -215,6 +221,10 @@ impl Vault {
             }
             Err(e) => {
                 s.active = None;
+                #[cfg(feature = "test-exchange")]
+                if let Some(command) = &mut s.command {
+                    command.invalidate();
+                }
                 Err(e)
             }
         }
@@ -337,12 +347,21 @@ impl Operation<'_> {
         lease: &'l VaultLease,
         unlock: bool,
     ) -> Result<(crate::database::VaultConnection<'l>, Snapshot, SecretBytes)> {
+        self.authenticated_with(lease, unlock, |boot| self.required(slot(boot.generation)))
+    }
+
+    fn authenticated_with<'l, K: std::borrow::Borrow<SecretBytes>>(
+        &self,
+        lease: &'l VaultLease,
+        unlock: bool,
+        open: impl FnOnce(&Bootstrap) -> Result<K>,
+    ) -> Result<(crate::database::VaultConnection<'l>, Snapshot, K)> {
         let db = lease.connect(false)?;
         self.files()?;
         let bootstrap = Bootstrap::read(&db)?;
         let current = slot(bootstrap.generation);
-        let key = self.required(current)?;
-        let snapshot = self.read(&db, &key)?;
+        let key = open(&bootstrap)?;
+        let snapshot = self.read(&db, key.borrow())?;
         if current != slot(snapshot.boot.generation) {
             return Err(INVALID);
         }
@@ -350,7 +369,7 @@ impl Operation<'_> {
         if !unlock && self.guard()?.active != Some(snapshot.boot.vault) {
             return Err(ErrorCategory::StaleState);
         }
-        let snapshot = self.maintain(lease, &key, snapshot)?;
+        let snapshot = self.maintain(lease, key.borrow(), snapshot)?;
         Ok((db, snapshot, key))
     }
 
