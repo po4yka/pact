@@ -91,7 +91,7 @@ impl Session {
                     return Err(Stale);
                 }
                 self.journal.read(1, &saved.hash)?;
-                bound.check_deadline(now(e, self.boot)?)?;
+                bound.check_deadline(self.pairing.registered_time(e, self.boot)?)?;
             }
             State::Sent(bound, sent) if sent.digest == digest(packet) => {
                 let pair = self.pairing.ready()?;
@@ -141,6 +141,9 @@ impl Session {
     pub fn inspect(&mut self, e: &Exchange, bytes: &[u8]) -> Result<String> {
         self.pairing.inspect(e, bytes)
     }
+    pub(crate) fn local_time(&self, e: &Exchange) -> Result<LocalTime> {
+        now(e, self.boot)
+    }
     pub fn trust(
         &mut self,
         e: &Exchange,
@@ -150,10 +153,10 @@ impl Session {
         max_age: u64,
     ) -> Result<()> {
         self.pairing
-            .trust(now(e, self.boot)?, app, status, at, max_age)
+            .trust(self.local_time(e)?, app, status, at, max_age)
     }
     pub fn pair(&mut self, e: &Exchange) -> Result<()> {
-        self.pairing.pair(e)
+        self.pairing.pair(e, self.boot)
     }
     pub fn deadline_seconds(&self) -> Result<u64> {
         let (State::Pending(bound, _) | State::Review(bound) | State::Sent(bound, _)) = &self.state
@@ -168,26 +171,28 @@ impl Session {
         if !matches!(self.state, State::Idle) {
             return Err(Stale);
         }
-        let pair = self.pairing.ready()?;
-        let start = now(e, self.boot)?;
-        let request = pair.request(start)?;
+        let start = self.pairing.registered_time(e, self.boot)?;
+        let request = self.pairing.ready()?.request(start)?;
         let mut deadline = pact_protocol::binding::Deadline::start(&request.request, start)?;
         let msg = request.to_be_signed()?;
-        let sig = sign(e, &msg, || Ok(deadline.check(now(e, self.boot)?)?))?;
+        let sig = sign(e, &msg, || {
+            Ok(deadline.check(self.pairing.registered_time(e, self.boot)?)?)
+        })?;
         let content = capsule::signed(&msg, &sig, None)?;
+        let pair = self.pairing.ready()?;
         let mut bound = pair.bind(&content, true, start)?;
-        let after = now(e, self.boot)?;
-        bound.finish_signing(deadline, after)?;
         let route = pair.route(Direction::Request, true);
+        let reply = pair.route(Direction::Response, false);
+        bound.finish_signing(deadline, self.pairing.registered_time(e, self.boot)?)?;
         let packet = self.pairing.seal(&route, &content)?;
         e.save(&self.journal, 1, &packet)?;
-        bound.check_deadline(now(e, self.boot)?)?;
+        bound.check_deadline(self.pairing.registered_time(e, self.boot)?)?;
         self.state = State::Pending(
             bound,
             Box::new(Pending {
                 hash: digest(&packet),
                 request: route,
-                reply: pair.route(Direction::Response, false),
+                reply,
             }),
         );
         Ok(packet)
@@ -289,6 +294,7 @@ impl Session {
         let State::Pending(bound, saved) = &mut self.state else {
             return Err(Stale);
         };
+        bound.check_deadline(self.pairing.registered_time(e, self.boot)?)?;
         let pair = self.pairing.ready()?;
         if saved.request != pair.route(Direction::Request, true) {
             return Err(Stale);
@@ -304,9 +310,7 @@ impl Session {
             &payload,
         )?;
         let mut check = || -> Result<()> {
-            let local = now(e, self.boot)?;
-            self.pairing.check_registration(local)?;
-            bound.check_deadline(local)?;
+            bound.check_deadline(self.pairing.registered_time(e, self.boot)?)?;
             Ok(())
         };
         check()?;

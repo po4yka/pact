@@ -202,6 +202,13 @@ pub(crate) fn device(i: u8) -> Device {
 }
 
 pub(crate) fn paired() -> (Device, Device) {
+    let (a, b) = compared();
+    a.session.pair().unwrap();
+    b.session.pair().unwrap();
+    (a, b)
+}
+
+fn compared() -> (Device, Device) {
     let a = device(1);
     let b = device(2);
     let ac = a.session.offer().unwrap();
@@ -216,8 +223,6 @@ pub(crate) fn paired() -> (Device, Device) {
         a.session.inspect(bi).unwrap(),
         b.session.inspect(ai).unwrap()
     );
-    a.session.pair().unwrap();
-    b.session.pair().unwrap();
     (a, b)
 }
 
@@ -354,6 +359,7 @@ fn refuses_final_handoff_if_the_outbox_entry_has_disappeared() {
     assert_eq!(b.session.handoff(packet), Err(ExchangeError::Storage));
     assert_eq!(b.prompts.load(Ordering::Acquire), 2);
 }
+mod registration;
 mod rotation;
 mod updates;
 

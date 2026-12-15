@@ -222,11 +222,17 @@ impl Pairing {
         Ok(())
     }
 
-    pub fn check_registration(&mut self, time: LocalTime) -> Result<()> {
+    #[cfg(test)]
+    pub(crate) fn set_registration_deadline(&mut self, deadline: Deadline) {
+        self.validity = Some(deadline);
+    }
+
+    pub fn registered_time(&mut self, e: &Exchange, boot: [u8; 32]) -> Result<LocalTime> {
+        let time = crate::session::now(e, boot)?;
         if let Some(valid) = self.validity.as_mut() {
             valid.check(time)?;
         }
-        Ok(())
+        Ok(time)
     }
 
     pub fn inspect(&mut self, e: &Exchange, packet: &[u8]) -> Result<String> {
@@ -293,11 +299,17 @@ impl Pairing {
         Ok(())
     }
 
-    pub fn pair(&mut self, e: &Exchange) -> Result<()> {
+    pub fn pair(&mut self, e: &Exchange, boot: [u8; 32]) -> Result<()> {
         if self.confirmed || self.pins.is_none() {
             return Err(Stale);
         }
+        if self.validity.is_some() {
+            self.registered_time(e, boot)?;
+        }
         self.commit_pins(e)?;
+        if self.validity.is_some() {
+            self.registered_time(e, boot)?;
+        }
         self.confirmed = true;
         Ok(())
     }
