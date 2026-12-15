@@ -13,6 +13,7 @@ public struct AboutFlow: View {
     @Environment(\.pactCore) private var core
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Namespace private var profileZoom
     @State private var router = AboutRouter()
 
     /// Creates the flow. It reads the Rust core from the environment.
@@ -42,13 +43,18 @@ public struct AboutFlow: View {
             }
         } else {
             NavigationStack(path: $router.path) {
-                AboutScreen(core: core) { profileID in
+                AboutScreen(core: core, zoom: reduceMotion ? nil : profileZoom) { profileID in
                     router.open(.profile(profileID))
                 }
                 .navigationDestination(for: AboutRoute.self) { route in
                     switch route {
                     case .profile(let profileID):
-                        ProfileScreen(profileID: profileID, core: core)
+                        let screen = ProfileScreen(profileID: profileID, core: core)
+                        if reduceMotion {
+                            screen
+                        } else {
+                            screen.navigationTransition(.zoom(sourceID: profileID, in: profileZoom))
+                        }
                     }
                 }
             }

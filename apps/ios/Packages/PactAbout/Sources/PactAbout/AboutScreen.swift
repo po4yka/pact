@@ -6,6 +6,7 @@ import SwiftUI
 struct AboutScreen: View {
     let core: any PactCore
     var selection: ProfileID?
+    var zoom: Namespace.ID?
     let onOpenProfile: (ProfileID) -> Void
 
     @State private var model: AboutModel?
@@ -15,6 +16,7 @@ struct AboutScreen: View {
         AboutContent(
             state: model?.state ?? .loading,
             selection: selection,
+            zoom: zoom,
             onOpenProfile: onOpenProfile,
             onRetry: { attempt += 1 }
         )
@@ -35,6 +37,7 @@ struct AboutScreen: View {
 struct AboutContent: View {
     let state: AboutModel.State
     var selection: ProfileID?
+    var zoom: Namespace.ID?
     let onOpenProfile: (ProfileID) -> Void
     let onRetry: () -> Void
 
@@ -56,8 +59,16 @@ struct AboutContent: View {
                         .padding()
                         ForEach(info.profiles) { profile in
                             Divider().padding(.leading)
-                            ProfileRow(profile: profile, selected: profile.id == selection) {
+                            let row = ProfileRow(
+                                profile: profile,
+                                selected: profile.id == selection
+                            ) {
                                 onOpenProfile(profile.id)
+                            }
+                            if let zoom {
+                                row.matchedTransitionSource(id: profile.id, in: zoom)
+                            } else {
+                                row
                             }
                         }
                     }
