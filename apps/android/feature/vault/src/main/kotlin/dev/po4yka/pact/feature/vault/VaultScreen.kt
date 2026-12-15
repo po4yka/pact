@@ -195,6 +195,9 @@ private fun VaultAccess(
     val title =
         when {
             state.needsReconciliation -> R.string.vault_uncertain_title
+            state.error == PactErrorCategory.CANCELLED ->
+                if (state.cancelledWhileOpen) R.string.vault_action_cancelled
+                else R.string.vault_sign_in_cancelled
             state.error != null -> R.string.vault_failure_title
             needsLock -> R.string.vault_set_lock_title
             checking -> R.string.vault_title
@@ -254,6 +257,8 @@ private fun VaultAccess(
                 action == VaultEntry.CREATE -> R.string.vault_create
                 action == VaultEntry.RESUME -> R.string.vault_resume
                 action == VaultEntry.UNLOCK -> R.string.vault_unlock
+                state.error == PactErrorCategory.CANCELLED && !state.needsReconciliation ->
+                    R.string.vault_try_again
                 else -> R.string.vault_retry
             }
         Button(

@@ -276,10 +276,58 @@ class VaultViewModelTest {
         }
     }
 
+    @Test
+    fun anUnknownOutcomeAllowsOnlyAReadAndAnUnlock() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(dispatcher)
+        try {
+            val failed = RecordingVault()
+            val model = VaultViewModel(dispatcher)
+            model.enterForeground { failed }
+            model.create()
+            failed.answer.completeExceptionally(
+                PactCoreException(PactErrorCategory.OUTCOME_UNKNOWN),
+            )
+            testScheduler.runCurrent()
+            val next = RecordingVault()
+            model.enterForeground { next }
+            model.create()
+            model.save("Work")
+            model.rotate()
+            model.verifySeed()
+            testScheduler.runCurrent()
+            assertFalse(next.called)
+            assertNull(model.uiState.value.operation)
+            next.entryResult = VaultEntry.RESUME
+            model.checkEntry()
+            testScheduler.runCurrent()
+            assertNull(model.uiState.value.entry)
+            assertTrue(model.uiState.value.needsReconciliation)
+            val valid = RecordingVault()
+            model.enterForeground { valid }
+            model.checkEntry()
+            testScheduler.runCurrent()
+            assertEquals(VaultEntry.UNLOCK, model.uiState.value.entry)
+            assertTrue(model.uiState.value.needsReconciliation)
+            assertFalse(valid.called)
+            model.unlock()
+            valid.answer.complete(VaultStatus(5uL, "Work", 2uL, null))
+            testScheduler.runCurrent()
+            assertTrue(model.uiState.value.reconciled)
+            assertFalse(model.uiState.value.needsReconciliation)
+            assertNull(model.uiState.value.completed)
+            assertEquals("Work", model.uiState.value.status?.label)
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
     private class RecordingVault : VaultSession {
         val answer = CompletableDeferred<VaultStatus>()
 
-        override suspend fun entry() = VaultEntry.UNLOCK
+        var entryResult = VaultEntry.UNLOCK
+
+        override suspend fun entry() = entryResult
 
         var called = false
         var locked = false

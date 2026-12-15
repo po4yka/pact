@@ -44,6 +44,8 @@ internal data class VaultUiState(
     val completed: VaultOperation? = null,
     val error: PactErrorCategory? = null,
     val needsReconciliation: Boolean = false,
+    val reconciled: Boolean = false,
+    val cancelledWhileOpen: Boolean = false,
 ) {
     val checking: Boolean
         get() = operation == VaultOperation.CHECK
@@ -85,6 +87,7 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
         state.value =
             VaultUiState(
                 error = state.value.error,
+                cancelledWhileOpen = state.value.cancelledWhileOpen,
                 needsReconciliation = state.value.needsReconciliation,
             )
         val old = session
@@ -96,10 +99,11 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
         }
     }
 
-    private fun report(category: PactErrorCategory) {
+    private fun report(category: PactErrorCategory, wasOpen: Boolean = false) {
         state.value =
             state.value.copy(
                 error = category,
+                cancelledWhileOpen = wasOpen && category == PactErrorCategory.CANCELLED,
                 needsReconciliation =
                     state.value.needsReconciliation ||
                         category == PactErrorCategory.OUTCOME_UNKNOWN,
@@ -140,8 +144,13 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
     internal fun verifySeed() = run(VaultOperation.VERIFY) { verifyRecipientSeed() }
 
     private fun run(kind: VaultOperation, operation: suspend VaultSession.() -> VaultStatus) {
+        // A delayed tap cannot repeat a write after the session closes or its outcome changes.
+        val stateBefore = state.value
+        if (stateBefore.needsReconciliation && kind != VaultOperation.UNLOCK) return
+        if (stateBefore.status == null && kind !in accessOperations) return
         launchOperation(kind) { handle ->
             VaultUiState(
+                reconciled = stateBefore.needsReconciliation,
                 status = handle.operation(),
                 completed = kind.takeIf { state.value.status != null },
             )
@@ -156,12 +165,15 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
         if (state.value.busy || state.value.checking) return
         val expected = generation
         val observed = lastVerified
+        val wasOpen = state.value.status != null
         state.value =
             state.value.copy(
                 operation = kind,
                 entry = null,
                 error = null,
                 completed = null,
+                cancelledWhileOpen = false,
+                reconciled = false,
             )
         viewModelScope.launch {
             try {
@@ -181,7 +193,7 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
             } catch (failure: PactCoreException) {
                 if (generation === expected) {
                     lock()
-                    report(failure.category)
+                    report(failure.category, wasOpen)
                     if (
                         kind != VaultOperation.CHECK &&
                             failure.category != PactErrorCategory.CANCELLED
@@ -196,6 +208,11 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
                 }
             }
         }
+    }
+
+    private companion object {
+        val accessOperations =
+            setOf(VaultOperation.CREATE, VaultOperation.RESUME, VaultOperation.UNLOCK)
     }
 
     override fun onCleared() {

@@ -8,6 +8,9 @@
     <string name="vault_locked_title">Vault locked</string>
     <string name="vault_set_lock_title">Set a screen lock</string>
     <string name="vault_failure_title">Vault unavailable</string>
+    <string name="vault_sign_in_cancelled">Sign-in canceled</string>
+    <string name="vault_action_cancelled">Action canceled</string>
+    <string name="vault_try_again">Try again</string>
     <string name="vault_uncertain_title">Check the last change</string>
     <string name="vault_creating">Creating vault…</string>
     <string name="vault_resuming">Continuing setup…</string>
@@ -49,13 +52,13 @@
     <string name="vault_seed_checked">The stored recipient key matches this vault.</string>
     <string name="vault_unsupported">Android could not provide the required key protection or authentication. Check device support below.</string>
     <string name="vault_locked">The vault is locked. Check it again to unlock it.</string>
-    <string name="vault_cancelled">Authorization stopped. If authentication is unavailable, try again later.</string>
+    <string name="vault_cancelled">The vault is locked. You can try again when you are ready.</string>
     <string name="vault_invalid">Pact cannot verify the vault. Keep the data and check the device again.</string>
     <string name="vault_stale">The vault changed. Unlock it again.</string>
     <string name="vault_storage">Pact cannot access the vault. Check your device settings and try again.</string>
     <string name="vault_malformed">Pact cannot read this format. Check the vault again.</string>
     <string name="vault_internal">Pact could not complete the operation. Try again.</string>
-    <string name="vault_outcome_unknown">The change may be saved. Unlock the vault again to see the current state.</string>
+    <string name="vault_outcome_unknown">The change may be saved. Check the vault and unlock it to see the current state. Pact will not repeat the change.</string>
     <string name="support_check">Show device details</string>
     <string name="support_hide">Hide device details</string>
     <string name="support_unknown">Pact could not check this device. Try again later.</string>

@@ -99,6 +99,28 @@ class VaultSettingsTest {
     }
 
     @Test
+    fun cancellationOffersAReadOnlyRetryAndNeverClaimsAnOutage() {
+        val state = mutableStateOf(VaultUiState(error = PactErrorCategory.CANCELLED))
+        val requests = mutableListOf<VaultEntry?>()
+        compose.setContent {
+            PactTheme {
+                VaultContent(state.value, SupportCheck(supported), { requests += it }, {}) {}
+            }
+        }
+        compose.onNodeWithText("Sign-in canceled").assertIsDisplayed()
+        compose.onNodeWithText("Vault unavailable").assertDoesNotExist()
+        compose.onNodeWithText("Try again").performClick()
+        assertEquals(listOf<VaultEntry?>(null), requests)
+        state.value = state.value.copy(cancelledWhileOpen = true)
+        compose.onNodeWithText("Action canceled").assertIsDisplayed()
+        state.value = state.value.copy(needsReconciliation = true)
+        compose.onNodeWithText("Check the last change").assertIsDisplayed()
+        compose.onNodeWithText("Try again").assertDoesNotExist()
+        compose.onNodeWithText("Check again").performScrollTo().performClick()
+        assertEquals(listOf<VaultEntry?>(null, null), requests)
+    }
+
+    @Test
     fun aStorageFailureOnlyOffersARepeatCheck() {
         compose.setContent {
             PactTheme(darkTheme = false) {
