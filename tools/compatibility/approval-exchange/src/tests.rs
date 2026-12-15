@@ -201,7 +201,7 @@ pub(crate) fn device(i: u8) -> Device {
     }
 }
 
-fn paired() -> (Device, Device) {
+pub(crate) fn paired() -> (Device, Device) {
     let a = device(1);
     let b = device(2);
     let ac = a.session.offer().unwrap();
