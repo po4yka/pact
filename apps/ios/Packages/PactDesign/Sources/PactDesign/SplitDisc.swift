@@ -81,12 +81,12 @@ public struct ScanProgress: View {
     public var body: some View {
         if total > 0 {
             ProgressView(value: Double(count), total: Double(total)) {
-                Text("Code parts read: \(count) of \(total)")
+                Text("Code parts read: \(count) of \(total)", bundle: .module)
                     .monospacedDigit()
             }
             .tint(.primary)
         } else {
-            ProgressView("Reading code")
+            ProgressView(String(localized: "Reading code", bundle: .module))
         }
     }
 }

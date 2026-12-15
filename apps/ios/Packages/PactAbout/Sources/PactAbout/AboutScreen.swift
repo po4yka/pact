@@ -18,7 +18,7 @@ struct AboutScreen: View {
             onOpenProfile: onOpenProfile,
             onRetry: { attempt += 1 }
         )
-        .navigationTitle("About Pact")
+        .navigationTitle(String(localized: "About Pact", bundle: .module))
         .task(id: attempt) {
             let model = model ?? AboutModel(core: core)
             self.model = model
@@ -41,16 +41,16 @@ struct AboutContent: View {
     var body: some View {
         switch state {
         case .loading:
-            ProgressView("Loading")
+            ProgressView(String(localized: "Loading", bundle: .module))
         case .loaded(let info):
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     VStack(alignment: .leading, spacing: 0) {
                         VStack(alignment: .leading, spacing: 4) {
-                            Text("Cryptographic profiles")
+                            Text("Cryptographic profiles", bundle: .module)
                                 .font(.headline)
                                 .accessibilityAddTraits(.isHeader)
-                            Text("These profile formats are under review.")
+                            Text("These profile formats are under review.", bundle: .module)
                                 .font(.callout)
                         }
                         .padding()
@@ -73,27 +73,32 @@ struct AboutContent: View {
             .background(Color(uiColor: .systemGroupedBackground))
         case .failed(let error):
             ContentUnavailableView {
-                Label("Pact cannot show this data", systemImage: "exclamationmark.triangle")
+                Label(
+                    String(localized: "Pact cannot show this data", bundle: .module),
+                    systemImage: "exclamationmark.triangle"
+                )
             } description: {
-                Text(error.message)
+                Text(error.message, bundle: .module)
             } actions: {
-                Button("Try again", action: onRetry)
+                Button(String(localized: "Try again", bundle: .module), action: onRetry)
             }
         }
     }
 
     private func technicalDetails(_ version: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Technical details")
+            Text("Technical details", bundle: .module)
                 .font(.headline)
                 .accessibilityAddTraits(.isHeader)
             VStack(alignment: .leading, spacing: 4) {
-                Text("Version of the Rust core")
+                Text("Version of the Rust core", bundle: .module)
                 Text(verbatim: version).font(.callout.monospaced())
             }
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityElement(children: .combine)
-            .accessibilityLabel("Version of the Rust core, \(version)")
+            .accessibilityLabel(
+                String(localized: "Version of the Rust core, \(version)", bundle: .module)
+            )
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
@@ -113,10 +118,10 @@ private struct ProfileRow: View {
         Button(action: onOpen) {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(profile.purpose.label)
+                    Text(profile.purpose.label, bundle: .module)
                         .font(.headline)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text(profile.status.usage)
+                    Text(profile.status.usage, bundle: .module)
                         .font(.callout)
                         .fixedSize(horizontal: false, vertical: true)
                     Text(verbatim: profile.id.rawValue)
@@ -138,15 +143,16 @@ private struct ProfileRow: View {
         .background(selected ? Color.primary.opacity(0.1) : Color.clear)
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityLabel(spokenLabel)
-        .accessibilityHint("Shows the profile")
+        .accessibilityHint(String(localized: "Shows the profile", bundle: .module))
     }
 
     private var spokenLabel: Text {
-        let purpose = Text(profile.purpose.label)
+        let purpose = Text(profile.purpose.label, bundle: .module)
         let identifier = Text(verbatim: profile.id.rawValue)
         switch profile.status {
-        case .candidate: return Text("\(purpose), Not used here, \(identifier)")
-        case .implementedCandidate: return Text("\(purpose), Used here, \(identifier)")
+        case .candidate: return Text("\(purpose), Not used here, \(identifier)", bundle: .module)
+        case .implementedCandidate:
+            return Text("\(purpose), Used here, \(identifier)", bundle: .module)
         }
     }
 }
@@ -169,7 +175,7 @@ private struct ProfileRow: View {
             onOpenProfile: { _ in },
             onRetry: {}
         )
-        .navigationTitle("About Pact")
+        .navigationTitle(String(localized: "About Pact", bundle: .module))
     }
 }
 

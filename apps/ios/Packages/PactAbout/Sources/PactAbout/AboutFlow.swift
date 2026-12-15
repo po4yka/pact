@@ -34,7 +34,10 @@ public struct AboutFlow: View {
                         .id(profileID)
                         .transition(.opacity)
                 } else {
-                    ContentUnavailableView("Select a profile", systemImage: "list.bullet")
+                    ContentUnavailableView(
+                        String(localized: "Select a profile", bundle: .module),
+                        systemImage: "list.bullet"
+                    )
                 }
             }
         } else {
@@ -64,7 +67,7 @@ struct AboutSplitView<Sidebar: View, Detail: View>: View {
                 .navigationSplitViewColumnWidth(min: 300, ideal: 360)
                 .toolbar {
                     ToolbarItem(placement: .principal) {
-                        Text("About Pact")
+                        Text("About Pact", bundle: .module)
                             .font(.headline)
                             .foregroundStyle(Color.primary)
                             .accessibilityAddTraits(.isHeader)

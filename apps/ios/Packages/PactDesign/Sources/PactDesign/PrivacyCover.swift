@@ -102,7 +102,7 @@ struct PrivacyCoverView: View {
             Image(systemName: "lock.fill")
                 .font(.largeTitle)
                 .accessibilityHidden(true)
-            Text(reason.message)
+            Text(reason.message, bundle: .module)
                 .font(.body)
                 .multilineTextAlignment(.center)
         }

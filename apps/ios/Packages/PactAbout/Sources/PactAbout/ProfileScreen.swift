@@ -29,7 +29,7 @@ struct ProfileScreen: View {
         if case .loaded(let profile) = model?.state {
             Text(verbatim: profile.id.rawValue)
         } else {
-            Text("Profile")
+            Text("Profile", bundle: .module)
         }
     }
 }
@@ -42,40 +42,46 @@ struct ProfileContent: View {
     var body: some View {
         switch state {
         case .loading:
-            ProgressView("Loading")
+            ProgressView(String(localized: "Loading", bundle: .module))
         case .loaded(let profile):
             List {
                 Section {
-                    LabeledContent("Purpose") {
-                        Text(profile.purpose.label).foregroundStyle(.primary)
+                    LabeledContent(String(localized: "Purpose", bundle: .module)) {
+                        Text(profile.purpose.label, bundle: .module).foregroundStyle(.primary)
                     }
-                    LabeledContent("Status") {
-                        Text(profile.status.label).foregroundStyle(.primary)
+                    LabeledContent(String(localized: "Status", bundle: .module)) {
+                        Text(profile.status.label, bundle: .module).foregroundStyle(.primary)
                     }
                 }
                 Section {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Use in Pact")
+                        Text("Use in Pact", bundle: .module)
                             .font(.headline)
                             .accessibilityAddTraits(.isHeader)
-                        Text(profile.status.explanation)
+                        Text(profile.status.explanation, bundle: .module)
                     }
                     .fixedSize(horizontal: false, vertical: true)
                 }
             }
         case .unknownProfile:
             ContentUnavailableView {
-                Label("Unknown profile", systemImage: "questionmark.circle")
+                Label(
+                    String(localized: "Unknown profile", bundle: .module),
+                    systemImage: "questionmark.circle"
+                )
             } description: {
-                Text("This version of Pact does not know this profile.")
+                Text("This version of Pact does not know this profile.", bundle: .module)
             }
         case .failed(let error):
             ContentUnavailableView {
-                Label("Pact cannot show this data", systemImage: "exclamationmark.triangle")
+                Label(
+                    String(localized: "Pact cannot show this data", bundle: .module),
+                    systemImage: "exclamationmark.triangle"
+                )
             } description: {
-                Text(error.message)
+                Text(error.message, bundle: .module)
             } actions: {
-                Button("Try again", action: onRetry)
+                Button(String(localized: "Try again", bundle: .module), action: onRetry)
             }
         }
     }

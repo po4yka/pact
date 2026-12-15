@@ -16,6 +16,7 @@ let settings: [SwiftSetting] = [
 
 let package = Package(
     name: "PactAbout",
+    defaultLocalization: "en",
     platforms: [.iOS("27.0")],
     products: [
         .library(name: "PactAbout", targets: ["PactAbout"])
@@ -28,6 +29,7 @@ let package = Package(
         .target(
             name: "PactAbout",
             dependencies: ["PactCoreFFI"],
+            resources: [.process("Localizable.xcstrings")],
             swiftSettings: settings
         ),
         .testTarget(
