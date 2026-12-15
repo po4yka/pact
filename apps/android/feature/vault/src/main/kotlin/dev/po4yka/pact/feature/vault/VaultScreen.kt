@@ -2,7 +2,9 @@
 
 package dev.po4yka.pact.feature.vault
 
+import android.animation.ValueAnimator
 import android.view.HapticFeedbackConstants
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,6 +40,7 @@ import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -211,8 +214,23 @@ private fun VaultAccess(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
     ) {
-        if (action == VaultEntry.CREATE) {
-            SplitDisc(stage = 0, modifier = Modifier.size(100.dp))
+        if (action == VaultEntry.CREATE || action == VaultEntry.UNLOCK) {
+            val opening = state.operation == VaultOperation.UNLOCK
+            val scale by
+                animateFloatAsState(
+                    targetValue =
+                        if (opening && ValueAnimator.areAnimatorsEnabled()) 0.965f else 1f,
+                    animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+                    label = "Opening vault",
+                )
+            SplitDisc(
+                stage = 0,
+                modifier =
+                    Modifier.size(100.dp).graphicsLayer {
+                        scaleX = scale
+                        scaleY = scale
+                    },
+            )
         } else {
             Surface(shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
                 Icon(

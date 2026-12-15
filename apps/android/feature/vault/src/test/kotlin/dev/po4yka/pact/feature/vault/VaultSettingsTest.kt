@@ -105,6 +105,7 @@ class VaultSettingsTest {
             }
         }
         compose.onNodeWithText("Sign-in canceled").assertIsDisplayed()
+        compose.onRoot().captureRoboImage("src/test/screenshots/vault_canceled.png")
         compose.onNodeWithText("Vault unavailable").assertDoesNotExist()
         compose.onNodeWithText("Try again").performClick()
         assertEquals(listOf<VaultEntry?>(null), requests)
