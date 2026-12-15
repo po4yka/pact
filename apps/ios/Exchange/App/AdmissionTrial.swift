@@ -69,7 +69,7 @@ struct AdmissionControls: View {
             Text(
                 "Compare every character on both screens in person. Cancel the admission if anything differs."
             )
-            Text(verbatim: fingerprint).font(.body.monospaced())
+            Fingerprint(code: fingerprint)
         }
         if let expiry = snapshot.deadlineSeconds {
             Deadline(expiry: expiry)

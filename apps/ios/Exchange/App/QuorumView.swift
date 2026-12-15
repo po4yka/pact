@@ -62,7 +62,7 @@ struct QuorumView: View {
             Text(
                 "In person, check all four roles, scope and circle. Compare the entire \(round.rawValue) code on all four screens. End the test if anything differs."
             )
-            Text(verbatim: code).font(.body.monospaced())
+            Fingerprint(code: code)
             button("All four codes and settings match", .match(round))
         case .review(let text):
             Text(verbatim: text)

@@ -24,6 +24,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -35,7 +36,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.SplitDisc
 import dev.po4yka.pact.core.designsystem.StatusContent
@@ -43,6 +43,7 @@ import dev.po4yka.pact.core.designsystem.StatusRole
 import dev.po4yka.pact.core.designsystem.StatusSymbol
 import dev.po4yka.pact.core.designsystem.StatusView
 import dev.po4yka.pact.core.designsystem.sensitiveData
+import uniffi.approval_exchange.AdmissionAction
 import uniffi.approval_exchange.ContactDecision
 import uniffi.approval_exchange.ContactResult
 
@@ -64,26 +65,41 @@ internal fun ExchangeScreen(
     Surface(modifier.fillMaxSize()) {
         Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
             var setup by remember(screen.stage) { mutableStateOf(Setup.CONTACT) }
-            key(
+            val scroll = rememberScrollState()
+            LaunchedEffect(
                 screen.stage,
-                screen.update,
                 setup,
+                screen.update,
                 screen.quorum?.step,
-                screen.quorum?.destination,
+                screen.admission,
+                screen.busy,
             ) {
-                Column(
-                    Modifier.widthIn(max = 600.dp)
-                        .fillMaxWidth()
-                        .verticalScroll(rememberScrollState())
-                        .padding(24.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                scroll.scrollTo(0)
+            }
+            Column(
+                Modifier.widthIn(max = 600.dp).fillMaxWidth().verticalScroll(scroll).padding(24.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                Text(
+                    stringResource(R.string.app_name),
+                    Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.headlineSmall,
+                )
+                val phase = screen.comparisonPhase()
+                if (phase != null && (screen.stage != Stage.START || setup == Setup.CONTACT)) {
+                    PairingStep(phase)
+                }
+                screen.message?.let {
+                    Text(stringResource(it), style = MaterialTheme.typography.titleMedium)
+                }
+                key(
+                    screen.stage,
+                    screen.update,
+                    screen.admission,
+                    setup,
+                    screen.quorum?.step,
+                    screen.quorum?.destination,
                 ) {
-                    Text(
-                        stringResource(R.string.app_name),
-                        Modifier.semantics { heading() },
-                        style = MaterialTheme.typography.headlineSmall,
-                    )
-                    screen.message?.let { Text(stringResource(it)) }
                     if (screen.stage == Stage.START) {
                         if (!signingSupported) Text(stringResource(R.string.no_signing))
                         else if (!screen.busy) {
@@ -142,7 +158,6 @@ private fun Start(supported: Boolean, start: (Boolean) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         var proof by remember { mutableStateOf(false) }
         Text(stringResource(R.string.test_scope))
-        PairingStep(0)
         Text(stringResource(R.string.transfer))
         Text(stringResource(R.string.requirements))
         if (supported) {
@@ -177,9 +192,8 @@ private fun Step(screen: ScreenState, choose: (Operation) -> Unit) {
         }
         Stage.FIRST_MATCH,
         Stage.SECOND_MATCH -> {
-            PairingStep(if (screen.stage == Stage.FIRST_MATCH) 1 else 2)
             Text(stringResource(R.string.compare_codes))
-            Text(screen.details, Modifier.sensitiveData(), fontFamily = FontFamily.Monospace)
+            Fingerprint(screen.details)
             Choice(R.string.match) {
                 choose(
                     if (screen.stage == Stage.FIRST_MATCH) Action.MATCH_OFFER
@@ -223,6 +237,34 @@ private fun Step(screen: ScreenState, choose: (Operation) -> Unit) {
         Stage.RESULT -> ResultFacts(checkNotNull(screen.result))
     }
 }
+
+internal fun ScreenState.comparisonPhase(): Int? =
+    when (stage) {
+        Stage.START -> 0
+        Stage.OFFER,
+        Stage.FIRST_MATCH -> 1
+        Stage.INTRODUCTION,
+        Stage.SECOND_MATCH -> 2
+        Stage.QUORUM ->
+            when (quorum?.step) {
+                QuorumStep.CARDS,
+                QuorumStep.FIRST_MATCH -> 1
+                QuorumStep.INTRODUCTIONS,
+                QuorumStep.SECOND_MATCH -> 2
+                else -> null
+            }
+        Stage.ADMISSION ->
+            when {
+                admission?.actions?.any {
+                    it == AdmissionAction.READ_CARD || it == AdmissionAction.CONFIRM_PEER
+                } == true -> 1
+                admission?.actions?.any {
+                    it == AdmissionAction.READ_SETUP || it == AdmissionAction.CONFIRM_LINK
+                } == true -> 2
+                else -> null
+            }
+        else -> null
+    }
 
 @Composable
 private fun PairingStep(stage: Int) {

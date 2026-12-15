@@ -22,7 +22,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import uniffi.approval_exchange.QuorumResult
@@ -116,7 +115,7 @@ internal fun QuorumScreen(state: QuorumState, details: String, choose: (QuorumAc
             QuorumStep.SECOND_MATCH -> {
                 val first = state.step == QuorumStep.FIRST_MATCH
                 Text(stringResource(R.string.quorum_compare, if (first) 1 else 2))
-                Text(details, Modifier.sensitiveData(), fontFamily = FontFamily.Monospace)
+                Fingerprint(details)
                 Choice(R.string.quorum_match) {
                     choose(if (first) QuorumAction.INTRODUCE else QuorumAction.CONFIRM)
                 }

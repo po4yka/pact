@@ -142,8 +142,8 @@
     <string name="admission_classic">Sign the device admission step with P-256</string>
     <string name="admission_quantum">Sign the device admission step with ML-DSA-87</string>
     <string name="pairing_steps">Compare two codes in person, first for the offer and then for the introduction.</string>
-    <string name="first_code">Comparison 1 of 2 · Pairing offer</string>
-    <string name="second_code">Comparison 2 of 2 · Introduction</string>
+    <string name="first_code">Comparison 1 of 2 · Public data</string>
+    <string name="second_code">Comparison 2 of 2 · Encrypted data</string>
     <string name="contact_approved">The paired device confirmed the test contact check</string>
     <string name="contact_declined">The paired device declined the test contact check</string>
     <string name="paired_device">Paired device\n%1$s</string>
@@ -159,4 +159,6 @@
     <string name="check_vault">Checking the command in the vault…</string>
     <string name="prepare_packet">Preparing the saved packet…</string>
     <string name="check_export">Checking the export before local handoff…</string>
+    <string name="highlight_hint">Tap a group to highlight it while you read. This does not confirm a match.</string>
+    <string name="fingerprint_group">Group %1$d of %2$d, %3$s</string>
 </resources>

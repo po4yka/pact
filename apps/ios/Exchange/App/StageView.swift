@@ -18,6 +18,9 @@ struct StageView: View {
                         "Development test. Compare devices in person. This test cannot approve a payment."
                     )
                 }
+                if let phase = model.step.comparisonPhase, model.step != .idle || mode == .contact {
+                    pairingStep(phase)
+                }
                 Section {
                     content
                 }
@@ -68,7 +71,6 @@ struct StageView: View {
                 if mode == .quorum {
                     QuorumSetup(model: model)
                 } else {
-                    pairingStep(0)
                     button("Start pairing", .start)
                 }
             }
@@ -80,7 +82,7 @@ struct StageView: View {
             transfer("pairing offer")
             button("Read their offer", .compare)
         case .firstCode(let code):
-            comparison(code, stage: 1, match: .introduce)
+            comparison(code, match: .introduce)
         case .introduction:
             transfer("introduction")
             button("Read their introduction", .inspect(android: false))
@@ -89,7 +91,7 @@ struct StageView: View {
             )
             button("Fetch Google list and check Android key", .inspect(android: true))
         case .secondCode(let code):
-            comparison(code, stage: 2, match: .pair)
+            comparison(code, match: .pair)
         case .paired:
             Text("One device asks for a test contact check. The other reads the encrypted request.")
             button("Ask for a contact check", .request)
@@ -207,8 +209,8 @@ struct StageView: View {
             SplitDisc(stage: stage).frame(width: 64, height: 64)
             Group {
                 switch stage {
-                case 1: Text("Comparison 1 of 2 · Pairing offer")
-                case 2: Text("Comparison 2 of 2 · Introduction")
+                case 1: Text("Comparison 1 of 2 · Public data")
+                case 2: Text("Comparison 2 of 2 · Encrypted data")
                 default:
                     Text(
                         "Compare two codes in person, first for the offer and then for the introduction."
@@ -219,10 +221,9 @@ struct StageView: View {
     }
 
     @ViewBuilder
-    private func comparison(_ code: String, stage: Int, match: Action) -> some View {
-        pairingStep(stage)
+    private func comparison(_ code: String, match: Action) -> some View {
         Text("Compare every character on both screens in person. End the test if anything differs.")
-        Text(verbatim: code).font(.body.monospaced())
+        Fingerprint(code: code)
         button("The full codes match", match)
     }
 
@@ -262,5 +263,22 @@ struct ContactApproval: View {
             expiry: expiry,
             approve: approve
         )
+    }
+}
+
+extension Step {
+    nonisolated var comparisonPhase: Int? {
+        switch self {
+        case .idle: return 0
+        case .offer, .firstCode: return 1
+        case .introduction, .secondCode: return 2
+        case .quorum(_, .receive(let round, _)), .quorum(_, .compare(let round, _)):
+            return round == .card ? 1 : 2
+        case .admission(let view):
+            if view.actions.contains(.readCard) || view.actions.contains(.confirmPeer) { return 1 }
+            if view.actions.contains(.readSetup) || view.actions.contains(.confirmLink) { return 2 }
+            return nil
+        default: return nil
+        }
     }
 }
