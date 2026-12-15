@@ -63,19 +63,7 @@ struct AboutContent: View {
                     }
                     .background(Color(uiColor: .secondarySystemGroupedBackground))
                     .clipShape(.rect(cornerRadius: 24))
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Technical details")
-                            .font(.headline)
-                            .accessibilityAddTraits(.isHeader)
-                        LabeledContent("Version of the Rust core") {
-                            Text(verbatim: info.coreVersion).foregroundStyle(.primary)
-                        }
-                    }
-                    .padding()
-                    .background(
-                        Color(uiColor: .secondarySystemGroupedBackground),
-                        in: .rect(cornerRadius: 24)
-                    )
+                    technicalDetails(info.coreVersion)
                 }
                 .frame(maxWidth: 640, alignment: .leading)
                 .padding(.horizontal, 20)
@@ -93,6 +81,27 @@ struct AboutContent: View {
             }
         }
     }
+
+    private func technicalDetails(_ version: String) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Technical details")
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Version of the Rust core")
+                Text(verbatim: version).font(.callout.monospaced())
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("Version of the Rust core, \(version)")
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+        .background(
+            Color(uiColor: .secondarySystemGroupedBackground),
+            in: .rect(cornerRadius: 24)
+        )
+    }
 }
 
 private struct ProfileRow: View {
@@ -104,13 +113,19 @@ private struct ProfileRow: View {
         Button(action: onOpen) {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(profile.purpose.label).font(.headline)
-                    Text(profile.status.usage).font(.callout)
+                    Text(profile.purpose.label)
+                        .font(.headline)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(profile.status.usage)
+                        .font(.callout)
+                        .fixedSize(horizontal: false, vertical: true)
                     Text(verbatim: profile.id.rawValue)
                         .font(.subheadline.monospaced())
                         .foregroundStyle(Color.primary.opacity(0.75))
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                Spacer()
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .multilineTextAlignment(.leading)
                 Image(systemName: "chevron.forward")
                     .foregroundStyle(Color.primary)
                     .accessibilityHidden(true)
