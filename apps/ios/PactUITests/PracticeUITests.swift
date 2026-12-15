@@ -2,7 +2,7 @@
 
 import XCTest
 
-final class PracticeUITests: XCTestCase {
+nonisolated final class PracticeUITests: XCTestCase {
     @MainActor
     func testRussianExercisesAndProfileLabels() throws {
         continueAfterFailure = false
