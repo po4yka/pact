@@ -1,0 +1,62 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact
+
+import android.content.ComponentName
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.captureRoboImage
+import dev.po4yka.pact.core.designsystem.PactTheme
+import dev.po4yka.pact.core.ffi.PactCoreException
+import dev.po4yka.pact.core.ffi.PactErrorCategory
+import dev.po4yka.pact.feature.vault.VaultScreen
+import dev.po4yka.pact.feature.vault.VaultViewModel
+import kotlinx.coroutines.Dispatchers
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class NavigationLayoutTest {
+    init {
+        val app = RuntimeEnvironment.getApplication()
+        shadowOf(app.packageManager)
+            .addActivityIfNotPresent(ComponentName(app, ComponentActivity::class.java))
+    }
+
+    @get:Rule val compose = createComposeRule()
+
+    @Test
+    @Config(qualifiers = "w360dp-h800dp")
+    fun compactWindowShowsTheNavigationBar() = checkLayout("bar")
+
+    @Test
+    @Config(qualifiers = "w840dp-h720dp")
+    fun wideWindowShowsTheNavigationRail() = checkLayout("rail")
+
+    private fun checkLayout(file: String) {
+        val vault = VaultViewModel(Dispatchers.Unconfined)
+        vault.enterForeground { throw PactCoreException(PactErrorCategory.STORAGE_FAILURE) }
+        compose.setContent {
+            PactTheme(darkTheme = false) {
+                PactNavDisplay(onLeaveVault = vault::lock) { VaultScreen(vault) }
+            }
+        }
+        compose.onNode(hasText("Vault") and hasClickAction()).assertIsSelected()
+        compose.onNodeWithText("About").assertIsDisplayed()
+        compose.onNodeWithText("Check again").assertIsDisplayed()
+        compose.onRoot().captureRoboImage("src/test/screenshots/navigation_$file.png")
+    }
+}
