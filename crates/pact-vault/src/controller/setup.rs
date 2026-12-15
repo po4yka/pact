@@ -47,7 +47,7 @@ impl Operation<'_> {
         Ok(())
     }
 
-    fn confirm_setup(&self, db: &Connection) -> Result<SecretBytes> {
+    fn confirm_setup(&self, db: &Connection) -> Result<(SecretBytes, Bootstrap)> {
         Bootstrap::read(db)?;
         let dek = self.required(SecretItem::VaultDekA)?;
         let snapshot = self.read(db, &dek)?;
@@ -55,7 +55,7 @@ impl Operation<'_> {
         snapshot.index()?.current.verify(&seed)?;
         drop(seed);
         self.check_anchor(&snapshot.boot)?;
-        Ok(dek)
+        Ok((dek, snapshot.boot))
     }
 
     fn mark_setup(&self, boot: &Bootstrap) -> Result<()> {
@@ -98,9 +98,7 @@ impl Operation<'_> {
     }
 
     pub(super) fn setup(&self, lease: &VaultLease) -> Result<Snapshot> {
-        if lease.exists(false)? {
-            return Err(ErrorCategory::StaleState);
-        }
+        lease.require_empty_destination()?;
         self.files()?;
         let contains = |item| self.callback(|| self.vault.storage.contains(item));
         if contains(SecretItem::VaultDekB)? || contains(SecretItem::RecipientSeedB)? {
@@ -133,21 +131,33 @@ impl Operation<'_> {
             self.initialize_setup(&db)?;
             db
         };
-        let dek = self.confirm_setup(&db)?;
+        let (dek, expected) = self.confirm_setup(&db)?;
         checkpoint(&db)?;
         drop(db);
         {
             let _session = self.guard()?;
             lease.publish()?;
         }
-        self.read_published(lease, &dek)
+        self.read_published(lease, &dek, &expected)
             .map_err(|_| ErrorCategory::OutcomeUnknown)
     }
 
-    fn read_published(&self, lease: &VaultLease, dek: &SecretBytes) -> Result<Snapshot> {
+    fn read_published(
+        &self,
+        lease: &VaultLease,
+        dek: &SecretBytes,
+        expected: &Bootstrap,
+    ) -> Result<Snapshot> {
         let live = lease.connect(false)?;
         self.files()?;
-        self.read(&live, dek)
+        let snapshot = self.read(&live, dek)?;
+        let (current, _) = super::anchor_slots(expected.version);
+        if !snapshot.boot.matches(expected)
+            || self.open_anchor(current)?.ok_or(STORAGE)?.expose_secret() != expected.anchor()?
+        {
+            return Err(INVALID);
+        }
+        Ok(snapshot)
     }
 }
 

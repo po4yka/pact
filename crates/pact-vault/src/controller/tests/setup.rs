@@ -122,3 +122,71 @@ fn a_session_lock_after_publication_has_an_unknown_outcome() -> TestResult {
     assert_eq!(core.create().err(), Some(ErrorCategory::OutcomeUnknown));
     assert_vault_opens(&dir.0)
 }
+
+#[test]
+fn publication_rejects_a_wal_from_an_earlier_snapshot() -> TestResult {
+    let dir = Directory::new()?;
+    let core = vault(&dir.0, "")?;
+    core.create()?;
+    let live = dir.0.join("vault.sqlite3");
+    let wal = dir.0.join("vault.sqlite3-wal");
+    let db = Connection::open(&live)?;
+    let _: i64 = db.query_row("SELECT count(*) FROM records", [], |r| r.get(0))?;
+    core.set_label("before")?;
+    let old = fs::read(&wal)?;
+    drop(db);
+    core.set_label("after")?;
+    core.lock()?;
+    fs::rename(&live, dir.0.join("setup.sqlite3"))?;
+    fs::write(&wal, &old)?;
+    assert_eq!(
+        vault(&dir.0, "")?.create().err(),
+        Some(ErrorCategory::StaleState)
+    );
+    assert!(!live.try_exists()?);
+    assert_eq!(fs::read(&wal)?, old);
+    fs::remove_file(wal)?;
+    assert_eq!(vault(&dir.0, "")?.create()?.label, "after");
+    assert_eq!(vault(&dir.0, "")?.unlock()?.label, "after");
+    Ok(())
+}
+
+#[test]
+fn setup_rechecks_the_destination_at_publication() -> TestResult {
+    for suffix in ["wal", "shm", "journal"] {
+        let dir = Directory::new()?;
+        let sidecar = dir.0.join(format!("vault.sqlite3-{suffix}"));
+        let core = hooked(&dir.0, {
+            let file = sidecar.clone();
+            move |item| {
+                if item == SecretItem::RecipientSeedA {
+                    fs::write(&file, b"other").map_err(|_| ErrorCategory::StorageFailure)?;
+                }
+                Ok(())
+            }
+        })?;
+        assert_eq!(core.create().err(), Some(ErrorCategory::StaleState));
+        assert_eq!(fs::read(&sidecar)?, b"other");
+        assert!(!dir.0.join("vault.sqlite3").try_exists()?);
+        fs::remove_file(sidecar)?;
+        vault(&dir.0, "")?.create()?;
+        assert_vault_opens(&dir.0)?;
+    }
+    Ok(())
+}
+
+#[test]
+fn a_missing_anchor_after_publication_prevents_release() -> TestResult {
+    let dir = Directory::new()?;
+    let live = dir.0.join("vault.sqlite3");
+    let anchor = dir.0.join("test-anchor-a");
+    let core = with_file_hook(&dir.0, move || {
+        if live.exists() && anchor.exists() {
+            fs::remove_file(&anchor).map_err(|_| ErrorCategory::StorageFailure)?;
+        }
+        Ok(())
+    })?;
+    assert_eq!(core.create().err(), Some(ErrorCategory::OutcomeUnknown));
+    assert_eq!(core.unlock().err(), Some(ErrorCategory::StorageFailure));
+    Ok(())
+}

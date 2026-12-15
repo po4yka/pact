@@ -103,10 +103,24 @@ impl VaultLease {
         .map_err(|_| ErrorCategory::StorageFailure)
     }
 
-    pub(super) fn publish(&self) -> Result<(), ErrorCategory> {
-        if self.exists(false)? {
-            return Err(ErrorCategory::StaleState);
+    pub(super) fn require_empty_destination(&self) -> Result<(), ErrorCategory> {
+        for name in [
+            "vault.sqlite3",
+            "vault.sqlite3-wal",
+            "vault.sqlite3-shm",
+            "vault.sqlite3-journal",
+        ] {
+            match self.database_path.with_file_name(name).symlink_metadata() {
+                Ok(_) => return Err(ErrorCategory::StaleState),
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+                Err(_) => return Err(ErrorCategory::StorageFailure),
+            }
         }
+        Ok(())
+    }
+
+    pub(super) fn publish(&self) -> Result<(), ErrorCategory> {
+        self.require_empty_destination()?;
         std::fs::rename(self.staged_path(), &self.database_path)
             .map_err(|_| ErrorCategory::StorageFailure)?;
         self.sync_parent()
