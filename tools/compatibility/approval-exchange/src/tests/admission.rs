@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use super::*;
+mod deadline;
 mod presence;
 mod relaunch;
 use crate::admission::{AdmissionAction as Action, AdmissionRole as Role, AdmissionView};
@@ -59,6 +60,8 @@ fn reopen(d: &Device, path: &std::path::Path, key: u8) -> Arc<Exchange> {
         pq: SigningKey::from_seed(&[key; 32].into()),
         retire: d.retire.clone(),
         elapsed: d.clock.clone(),
+        utc: d.utc.clone(),
+        cancel_on_clock: d.cancel_on_clock.clone(),
         latency: d.latency.clone(),
         prompts: d.prompts.clone(),
     };

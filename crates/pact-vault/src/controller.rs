@@ -100,10 +100,8 @@ impl Vault {
     pub fn lock(&self) -> Result<()> {
         self.closed.store(true, Ordering::Release);
         let mut s = self.state()?;
-        s.active = None;
+        s.deactivate();
         s.operation = None;
-        #[cfg(feature = "test-exchange")]
-        s.command.take();
         s.epoch = s
             .epoch
             .checked_add(1)
@@ -221,11 +219,7 @@ impl Vault {
                 Ok((status, output))
             }
             Err(e) => {
-                s.active = None;
-                #[cfg(feature = "test-exchange")]
-                if let Some(command) = &mut s.command {
-                    command.invalidate();
-                }
+                s.deactivate();
                 Err(e)
             }
         }
