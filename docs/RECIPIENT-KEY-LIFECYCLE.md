@@ -81,7 +81,7 @@ The Rust route API takes already authenticated pairing results. It cannot authen
 
 ## Stage B remote update
 
-Each Stage B app uses its own vault v2 with the same storage and clock adapters as the release app. Each new trial starts with a fresh X-Wing key and an empty route index. The two in-person comparisons pin both devices, separate management and approval keys, the X-Wing keys, generations and independent request and response references. A match does not prove possession of a signing key. Rust verifies both signatures at use. Lock, failure or restart ends the session. No stored pin starts another contact.
+Each Stage B app uses its own vault v2 with the same storage and clock adapters as the release app. Each new trial starts with a fresh X-Wing key and an empty route index. Commit the successor and empty index together without a receive-only predecessor. A failure after that commit, including failure to read the new public key, returns `OutcomeUnknown`. The two in-person comparisons pin both devices, separate management and approval keys, the X-Wing keys, generations and independent request and response references. A match does not prove possession of a signing key. Rust verifies both signatures at use. Lock, failure or restart ends the session. No stored pin starts another contact.
 
 The candidate uses Pact-Sign-1 type 3, key usage 1, with null evidence. Both management signatures cover the exact common signed object. Require the preceding management bundle, trust head, sender device, intended member and relationship. Compare the reconstructed object byte for byte. Send each phase as signed tag 0 in Pact-Seal-2 on the destination request route. No further in-person comparison is necessary. File delivery has no authority.
 

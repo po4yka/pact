@@ -32,11 +32,8 @@ impl Vault {
                     if snapshot.admission()?.is_some() {
                         return Err(ErrorCategory::StaleState);
                     }
-                    let rotated = op.rotate_recipient(lease, &dek, snapshot)?;
-                    let key = rotated.index()?.current;
-                    let clean = op.persist(lease, &dek, rotated, &Index::initial(key))?;
-                    op.delete(key.opposite())
-                        .map_err(|_| ErrorCategory::OutcomeUnknown)?;
+                    let clean =
+                        op.rotate_recipient(lease, &dek, snapshot, super::Rotation::NewTrial)?;
                     Ok((clean, ()))
                 },
             )?;
@@ -44,6 +41,7 @@ impl Vault {
             self.create()?;
         }
         self.recipient_public()
+            .map_err(|_| ErrorCategory::OutcomeUnknown)
     }
 
     /// Opens a pairing or possession challenge with the current protected key only.
