@@ -251,7 +251,7 @@ private fun Review(screen: ScreenState, choose: (Action) -> Unit) {
 }
 
 @Composable
-internal fun ContactApproval(approve: () -> Unit, otherActions: @Composable () -> Unit) {
+internal fun ContactApproval(approve: () -> Unit, content: @Composable () -> Unit) {
     var confirming by remember { mutableStateOf(false) }
     Text(stringResource(R.string.transferable))
     if (confirming) {
@@ -272,6 +272,6 @@ internal fun ContactApproval(approve: () -> Unit, otherActions: @Composable () -
         Button({ confirming = true }, Modifier.fillMaxWidth().sensitiveData()) {
             Text(stringResource(R.string.approve), Modifier.sensitiveData())
         }
-        otherActions()
+        content()
     }
 }

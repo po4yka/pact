@@ -74,24 +74,22 @@ internal fun AdmissionScreen(view: AdmissionView, choose: (AdmissionCommand) -> 
         if (AdmissionAction.VERIFY in view.actions) {
             Text(stringResource(R.string.admission_authorizations))
         }
-        if (view.role == AdmissionRole.CONTACT && AdmissionAction.VERIFY in view.actions) {
-            ContactApproval({ choose(AdmissionCommand.Submit(AdmissionAction.VERIFY)) }) {
-                OtherActions(view.actions - AdmissionAction.VERIFY, choose)
+        val reviewing = view.role == AdmissionRole.CONTACT && AdmissionAction.VERIFY in view.actions
+        val actions: @Composable () -> Unit = {
+            for (action in view.actions) {
+                if (reviewing && action == AdmissionAction.VERIFY) continue
+                Choice(action.label) { choose(AdmissionCommand.Submit(action)) }
             }
+        }
+        if (reviewing) {
+            ContactApproval({ choose(AdmissionCommand.Submit(AdmissionAction.VERIFY)) }, actions)
         } else {
-            OtherActions(view.actions, choose)
+            actions()
         }
         if (view.hasPacket) {
             Choice(R.string.admission_export) { choose(AdmissionCommand.Export) }
         }
         CancelAdmission { choose(AdmissionCommand.Cancel) }
-    }
-}
-
-@Composable
-private fun OtherActions(actions: List<AdmissionAction>, choose: (AdmissionCommand) -> Unit) {
-    for (action in actions) {
-        Choice(action.label) { choose(AdmissionCommand.Submit(action)) }
     }
 }
 
