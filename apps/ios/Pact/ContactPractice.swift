@@ -10,6 +10,12 @@ struct CodeExercise {
     struct Row {
         let first: String
         let second: String
+
+        var reading: String {
+            [first, second].map { $0.map(String.init).joined(separator: " ") }.joined(
+                separator: ", "
+            )
+        }
     }
 
     private static func digits(_ value: UInt16) -> String {
@@ -31,6 +37,7 @@ struct CodeExercise {
 }
 
 struct ContactPractice: View {
+    @Environment(\.dynamicTypeSize) private var size
     @State private var exercise = CodeExercise()
     private enum Answer { case pending, correct, incorrect }
     @State private var answer = Answer.pending
@@ -50,9 +57,10 @@ struct ContactPractice: View {
                             "Compare each pair. Select the row that differs or confirm that all rows match."
                         )
                         .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityFocused($startFocused)
                     }
                 }
+                .accessibilityElement(children: .combine)
+                .accessibilityFocused($startFocused)
                 if answer != .pending {
                     PracticeGroup {
                         feedback(answer == .correct)
@@ -102,41 +110,32 @@ struct ContactPractice: View {
         Button {
             choose(number)
         } label: {
-            ViewThatFits(in: .horizontal) {
-                HStack {
-                    Text("Row \(number)").fixedSize()
-                    Spacer(minLength: 12)
-                    digits(row)
-                }
-                VStack(alignment: .leading) {
-                    Text("Row \(number)")
-                    digits(row)
-                }
+            let vertical = size >= .xxLarge
+            let layout =
+                vertical
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+                : AnyLayout(HStackLayout(spacing: 14))
+            layout {
+                Text("Row \(number)")
+                    .font(.body)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(verbatim: row.first).monospaced()
+                Text(verbatim: row.second).monospaced()
             }
-            .frame(minHeight: 44)
+            .font(.body)
+            .padding(.vertical, 4)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             .contentShape(Rectangle())
         }
+        .accessibilityLabel(Text("Row \(number)"))
+        .accessibilityValue(Text(verbatim: row.reading))
         .foregroundStyle(.primary)
         .disabled(answer != .pending)
         .background(
             answer != .pending && exercise.difference == number
                 ? Color.primary.opacity(0.10) : Color(uiColor: .secondarySystemGroupedBackground)
         )
-    }
-
-    private func digits(_ row: CodeExercise.Row) -> some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 24) { pair(row) }.fixedSize()
-            VStack(alignment: .leading) { pair(row) }
-        }
-        .font(.body.monospaced().weight(.medium))
-        .environment(\.layoutDirection, .leftToRight)
-    }
-
-    @ViewBuilder
-    private func pair(_ row: CodeExercise.Row) -> some View {
-        Text(verbatim: row.first).speechSpellsOutCharacters()
-        Text(verbatim: row.second).speechSpellsOutCharacters()
     }
 
     private func feedback(_ correct: Bool) -> some View {
