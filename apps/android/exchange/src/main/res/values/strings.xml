@@ -122,7 +122,7 @@
     <string name="admission_receive">Read the incoming packet</string>
     <string name="admission_challenge">Send my direct X-Wing challenge</string>
     <string name="admission_verify">Sign and send a direct test contact check</string>
-    <string name="admission_verify_receipt">Confirm and sign the direct test contact check</string>
+    <string name="admission_decline">Sign a decline for D2</string>
     <string name="admission_export">Export the saved packet again</string>
     <string name="admission_exported">The saved packet is ready to copy.</string>
     <string name="admission_cancel">Cancel saved admission</string>

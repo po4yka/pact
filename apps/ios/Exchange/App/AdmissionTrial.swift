@@ -14,7 +14,7 @@ extension AdmissionRole {
 }
 
 extension AdmissionAction {
-    fileprivate nonisolated func label(for role: AdmissionRole) -> String {
+    fileprivate nonisolated var label: String {
         switch self {
         case .readCard: "Read peer’s public card"
         case .confirmPeer: "I compared the full card code with my peer"
@@ -26,10 +26,8 @@ extension AdmissionAction {
         case .retry: "Reissue the saved reply to this input file"
         case .resend: "Resend the saved test contact check"
         case .challenge: "Send direct X-Wing challenge"
-        case .verify:
-            role == .device
-                ? "Sign a test contact check for Carol"
-                : "Sign the test contact check response for D2"
+        case .verify: "Sign a test contact check for Carol"
+        case .decline: "Sign a decline for D2"
         }
     }
 }
@@ -74,6 +72,9 @@ struct AdmissionControls: View {
             )
             Text(verbatim: fingerprint).font(.body.monospaced())
         }
+        if let expiry = snapshot.deadlineSeconds {
+            Deadline(expiry: expiry)
+        }
         if snapshot.actions.contains(.verify) {
             Text(
                 "Pact checks the vault three times to sign, prepare the file and confirm export. The two signing keys can also require separate approval."
@@ -94,11 +95,19 @@ struct AdmissionControls: View {
     private var actions: some View {
         let current = model.generation
         return ForEach(snapshot.actions, id: \.self) { action in
-            Button(action.label(for: snapshot.role)) {
-                if action == .consent || action == .admit {
-                    confirmation = action
-                } else {
-                    model.run(.admissionSubmit(action), generation: current)
+            if action == .verify && snapshot.role == .contact {
+                if let expiry = snapshot.deadlineSeconds {
+                    ContactApproval(text: snapshot.step, expiry: expiry) {
+                        model.run(.admissionSubmit(action), generation: current)
+                    }
+                }
+            } else {
+                Button(action.label) {
+                    if action == .consent || action == .admit {
+                        confirmation = action
+                    } else {
+                        model.run(.admissionSubmit(action), generation: current)
+                    }
                 }
             }
         }
@@ -112,7 +121,7 @@ struct AdmissionControls: View {
             presenting: confirmation
         ) { action in
             Button("Go back", role: .cancel) {}
-            Button(action.label(for: snapshot.role)) {
+            Button(action.label) {
                 model.run(.admissionSubmit(action), generation: current)
             }
         } message: { action in

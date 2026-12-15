@@ -12,7 +12,7 @@ pub(super) fn message(pair: &Pair, local: bool, body: &[u8]) -> Result<Zeroizing
     } else {
         (&pair.peer, &pair.local)
     };
-    let mut w = Writer::default();
+    let mut w = Writer::with_cleanup(zeroize::Zeroize::zeroize);
     w.array(11)?;
     w.text(LABEL)?;
     for n in [1, 1, UPDATE, MANAGEMENT] {
@@ -64,7 +64,7 @@ pub(super) fn predecessor(pair: &Pair, local: bool) -> Result<[u8; 64]> {
     } else {
         [&pair.peer, &pair.local]
     };
-    let mut w = Writer::default();
+    let mut w = Writer::with_cleanup(zeroize::Zeroize::zeroize);
     w.array(4)?;
     w.uint(2)?;
     w.bytes(pair.policy.as_bytes())?;
@@ -84,7 +84,7 @@ pub(super) fn proof(challenge_hash: [u8; 64], secret: &[u8]) -> Result<Zeroizing
     if secret.len() != 32 {
         return Err(Rejected);
     }
-    let mut w = Writer::default();
+    let mut w = Writer::with_cleanup(zeroize::Zeroize::zeroize);
     w.array(3)?;
     w.uint(3)?;
     w.bytes(&challenge_hash)?;

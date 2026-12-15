@@ -13,6 +13,10 @@ pub(super) struct Window {
 }
 
 impl Window {
+    pub(super) fn expires_seconds(self) -> u64 {
+        self.expires / 1000
+    }
+
     pub(super) fn start(expires: UtcTime, now: LocalTime) -> Result<Self> {
         let mut window = Self {
             expires: expires
@@ -39,6 +43,12 @@ impl Window {
             .elapsed_limit
             .min(elapsed.saturating_add(self.expires - utc));
         Ok(())
+    }
+
+    fn observe(&mut self, time: &mut LocalTime, snapshot: &Snapshot) -> Result<()> {
+        self.check(*time)?;
+        time.elapsed = MonotonicTime::from_origin(Duration::from_millis(snapshot.boot.millis));
+        self.check(*time)
     }
 
     pub(super) fn write(window: Option<Self>, w: &mut Writer) -> Result<()> {
@@ -124,10 +134,7 @@ impl Flight<'_> {
             return Ok(now);
         };
         let previous = *window;
-        let result = window.check(now).and_then(|_| {
-            now.elapsed = MonotonicTime::from_origin(Duration::from_millis(snapshot.boot.millis));
-            window.check(now)
-        });
+        let result = window.observe(&mut now, &snapshot);
         if *window != previous {
             let mut saved = State::read(&snapshot.bytes)?;
             if saved.deadline.is_some() {
@@ -135,13 +142,21 @@ impl Flight<'_> {
                 self.commit(&saved, &[])?;
                 result?;
                 let (mut last, current) = self.sample()?;
-                last.elapsed =
-                    MonotonicTime::from_origin(Duration::from_millis(current.boot.millis));
-                if let Err(error) = window.check(last) {
+                let checked = window.observe(&mut last, &current);
+                if saved.deadline != Some(*window) {
                     saved.deadline = Some(*window);
                     self.commit(&saved, &[])?;
-                    return Err(error);
+                    checked?;
+                    let end = self.exchange.check_admission_flight()?.ok_or(Stale)?;
+                    last.elapsed =
+                        MonotonicTime::from_origin(Duration::from_millis(end.boot.millis));
+                    if let Err(error) = window.check(last) {
+                        saved.deadline = Some(*window);
+                        self.commit(&saved, &[])?;
+                        return Err(error);
+                    }
                 }
+                checked?;
                 return Ok(last);
             }
         }

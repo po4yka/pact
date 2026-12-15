@@ -784,7 +784,7 @@ Production gets randomness from the system CSPRNG through a verified adapter. A 
 
 All required checks, with KEM input validation and the handling of an incorrect ciphertext, come from the specific specification and implementation. Own "accelerations" of the mathematics and early exits that depend on secrets are prohibited without a separate analysis.
 
-Comparison of secret values and MACs uses suitable constant-time primitives. Rate limits and size limits are necessary even with correct cryptography: an expensive signature does not make DoS impossible.
+Comparison of secret values and MACs uses suitable constant-time primitives. Stage B uses the RustCrypto constant-time slice comparison for both the direct challenge digest and the full expected signed input of a recipient key proof. The encoded lengths are public. Rate limits and size limits are necessary even with correct cryptography: an expensive signature does not make DoS impossible.
 
 ### 14.5. Evaluated dependencies
 

@@ -62,6 +62,7 @@ final class BlockingCall<Value: Sendable>: Sendable {
                 cancellationFailure.withLock { $0 = error }
             }
         }
+        if case .failure(.outcomeUnknown) = response { throw .outcomeUnknown }
         if Task.isCancelled { throw cancellationFailure.withLock { $0 } ?? .cancelled }
         if case .cancelled = state.withLock({ $0 }) { throw .cancelled }
         return try response.get()

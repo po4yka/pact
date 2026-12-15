@@ -2,6 +2,7 @@
 
 use super::{Card, Exchange, Rejected, Result, Zeroizing, capsule};
 use crate::api::Signatures;
+use p256::elliptic_curve::ctutils::CtEq;
 use pact_crypto::signature::{CompositeVerifyingKey, MlDsa87PublicKey, P256PublicKey};
 
 /// Only management keys from the compared offer can endorse an update.
@@ -44,4 +45,21 @@ pub(crate) fn endorse(e: &Exchange, local: &Card, tbs: &[u8]) -> Result<Zeroizin
         return Err(Rejected);
     }
     Ok(signed)
+}
+
+pub(crate) fn matches_proof(expected: &[u8], received: &[u8]) -> bool {
+    bool::from(expected.ct_eq(received))
+}
+
+#[test]
+fn challenge_proofs_require_every_byte_and_the_exact_length() {
+    let expected = [23; 64];
+    assert!(matches_proof(&expected, &expected));
+    assert!(!matches_proof(&expected, &expected[..63]));
+    assert!(!matches_proof(&expected, &[23; 65]));
+    for i in 0..expected.len() {
+        let mut changed = expected;
+        changed[i] ^= 1;
+        assert!(!matches_proof(&expected, &changed));
+    }
 }

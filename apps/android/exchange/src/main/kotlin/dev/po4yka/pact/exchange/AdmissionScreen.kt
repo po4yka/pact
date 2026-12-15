@@ -27,22 +27,22 @@ private val AdmissionRole.label: Int
             AdmissionRole.CONTACT -> R.string.admission_contact
         }
 
-private fun AdmissionAction.label(role: AdmissionRole): Int =
-    when (this) {
-        AdmissionAction.READ_CARD -> R.string.admission_read_card
-        AdmissionAction.CONFIRM_PEER -> R.string.admission_confirm_peer
-        AdmissionAction.READ_SETUP -> R.string.admission_read_setup
-        AdmissionAction.CONFIRM_LINK -> R.string.admission_confirm_link
-        AdmissionAction.CONSENT -> R.string.admission_consent
-        AdmissionAction.ADMIT -> R.string.admission_admit
-        AdmissionAction.RECEIVE -> R.string.admission_receive
-        AdmissionAction.RETRY -> R.string.admission_retry
-        AdmissionAction.RESEND -> R.string.admission_resend
-        AdmissionAction.CHALLENGE -> R.string.admission_challenge
-        AdmissionAction.VERIFY ->
-            if (role == AdmissionRole.CONTACT) R.string.admission_verify_receipt
-            else R.string.admission_verify
-    }
+private val AdmissionAction.label: Int
+    get() =
+        when (this) {
+            AdmissionAction.READ_CARD -> R.string.admission_read_card
+            AdmissionAction.CONFIRM_PEER -> R.string.admission_confirm_peer
+            AdmissionAction.READ_SETUP -> R.string.admission_read_setup
+            AdmissionAction.CONFIRM_LINK -> R.string.admission_confirm_link
+            AdmissionAction.CONSENT -> R.string.admission_consent
+            AdmissionAction.ADMIT -> R.string.admission_admit
+            AdmissionAction.RECEIVE -> R.string.admission_receive
+            AdmissionAction.RETRY -> R.string.admission_retry
+            AdmissionAction.RESEND -> R.string.admission_resend
+            AdmissionAction.CHALLENGE -> R.string.admission_challenge
+            AdmissionAction.VERIFY -> R.string.admission_verify
+            AdmissionAction.DECLINE -> R.string.admission_decline
+        }
 
 @Composable
 internal fun AdmissionSetup(choose: (AdmissionCommand) -> Unit) {
@@ -68,12 +68,23 @@ internal fun AdmissionScreen(view: AdmissionView, choose: (AdmissionCommand) -> 
             Text(stringResource(R.string.compare_codes))
             Text(it, Modifier.sensitiveData(), fontFamily = FontFamily.Monospace)
         }
+        val deadline = view.deadlineSeconds?.toLong()
+        Deadline(deadline)
         if (admissionDecision) Text(stringResource(R.string.admission_terms))
         if (AdmissionAction.VERIFY in view.actions) {
             Text(stringResource(R.string.admission_authorizations))
         }
-        for (action in view.actions) {
-            Choice(action.label(view.role)) { choose(AdmissionCommand.Submit(action)) }
+        val reviewing = view.role == AdmissionRole.CONTACT && AdmissionAction.VERIFY in view.actions
+        val actions: @Composable () -> Unit = {
+            for (action in view.actions) {
+                if (reviewing && action == AdmissionAction.VERIFY) continue
+                Choice(action.label) { choose(AdmissionCommand.Submit(action)) }
+            }
+        }
+        if (reviewing) {
+            ContactApproval({ choose(AdmissionCommand.Submit(AdmissionAction.VERIFY)) }, actions)
+        } else {
+            actions()
         }
         if (view.hasPacket) {
             Choice(R.string.admission_export) { choose(AdmissionCommand.Export) }

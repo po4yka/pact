@@ -26,7 +26,7 @@ impl Operation<'_> {
             self.files()?;
             snapshot.write(&t, &dek)?;
             self.commit(t)?;
-            self.write_anchor(&snapshot.boot)?;
+            self.mark_setup(&snapshot.boot)?;
             self.protect(SecretItem::RecipientSeedA, &seed)?;
         }
         Ok(())
@@ -41,13 +41,13 @@ impl Operation<'_> {
         create_schema(&t)?;
         snapshot.write(&t, &dek)?;
         self.commit(t)?;
-        self.write_anchor(&snapshot.boot)?;
+        self.mark_setup(&snapshot.boot)?;
         self.protect(SecretItem::VaultDekA, &dek)?;
         self.protect(SecretItem::RecipientSeedA, &seed)?;
         Ok(())
     }
 
-    fn confirm_setup(&self, db: &Connection) -> Result<SecretBytes> {
+    fn confirm_setup(&self, db: &Connection) -> Result<(SecretBytes, Bootstrap)> {
         Bootstrap::read(db)?;
         let dek = self.required(SecretItem::VaultDekA)?;
         let snapshot = self.read(db, &dek)?;
@@ -55,12 +55,35 @@ impl Operation<'_> {
         snapshot.index()?.current.verify(&seed)?;
         drop(seed);
         self.check_anchor(&snapshot.boot)?;
-        Ok(dek)
+        Ok((dek, snapshot.boot))
     }
 
-    fn has_staged_snapshot(lease: &VaultLease) -> Result<bool> {
+    fn mark_setup(&self, boot: &Bootstrap) -> Result<()> {
+        let other = self.protect_anchor(boot)?;
+        self.delete(other)?;
+        let marker = SecretBytes::from_vec(boot.anchor()?)?;
+        self.callback(|| {
+            self.vault
+                .storage
+                .protect(other, super::ANCHOR, &marker)
+                .map(|_| ())
+        })
+    }
+
+    fn require_unpublished(&self, staged: Option<&Bootstrap>) -> Result<()> {
+        let boot = staged.filter(|b| b.generation == 1).ok_or(STORAGE)?;
+        let expected = boot.anchor()?;
+        for slot in [SecretItem::VaultAnchorA, SecretItem::VaultAnchorB] {
+            if self.open_anchor(slot)?.ok_or(STORAGE)?.expose_secret() != expected {
+                return Err(STORAGE);
+            }
+        }
+        Ok(())
+    }
+
+    fn staged_snapshot(lease: &VaultLease) -> Result<Option<Bootstrap>> {
         if !lease.exists(true)? {
-            return Ok(false);
+            return Ok(None);
         }
         let db = lease.connect(true)?;
         let query = "SELECT user_version=0 AND NOT EXISTS (SELECT 1 FROM sqlite_schema)
@@ -68,29 +91,31 @@ impl Operation<'_> {
         let empty: bool = db
             .query_row(query, [], |row| row.get(0))
             .map_err(|_| STORAGE)?;
-        if !empty {
-            crate::snapshot::check_schema(&db)?;
+        if empty {
+            return Ok(None);
         }
-        Ok(!empty)
+        Bootstrap::read(&db).map(Some)
     }
 
     pub(super) fn setup(&self, lease: &VaultLease) -> Result<Snapshot> {
-        if lease.exists(false)? {
-            return Err(ErrorCategory::StaleState);
-        }
+        lease.require_empty_destination()?;
         self.files()?;
         let contains = |item| self.callback(|| self.vault.storage.contains(item));
         if contains(SecretItem::VaultDekB)? || contains(SecretItem::RecipientSeedB)? {
             return Err(STORAGE);
         }
-        let staged = Self::has_staged_snapshot(lease)?;
+        let staged = Self::staged_snapshot(lease)?;
         let present = |item| match contains(item) {
-            Err(ErrorCategory::StorageFailure) if staged => self.delete(item).map(|()| false),
+            Err(ErrorCategory::StorageFailure) => {
+                self.require_unpublished(staged.as_ref())?;
+                self.delete(item)?;
+                Ok(false)
+            }
             result => result,
         };
         let previous_seed = present(SecretItem::RecipientSeedA)?;
         let db = if present(SecretItem::VaultDekA)? {
-            if !staged {
+            if staged.is_none() {
                 return Err(STORAGE);
             }
             let db = lease.connect(true)?;
@@ -98,9 +123,7 @@ impl Operation<'_> {
             db
         } else {
             if previous_seed {
-                if !staged {
-                    return Err(STORAGE);
-                }
+                self.require_unpublished(staged.as_ref())?;
                 self.delete(SecretItem::RecipientSeedA)?;
             }
             lease.discard_unprotected_setup()?;
@@ -108,21 +131,33 @@ impl Operation<'_> {
             self.initialize_setup(&db)?;
             db
         };
-        let dek = self.confirm_setup(&db)?;
+        let (dek, expected) = self.confirm_setup(&db)?;
         checkpoint(&db)?;
         drop(db);
         {
             let _session = self.guard()?;
             lease.publish()?;
         }
-        self.read_published(lease, &dek)
+        self.read_published(lease, &dek, &expected)
             .map_err(|_| ErrorCategory::OutcomeUnknown)
     }
 
-    fn read_published(&self, lease: &VaultLease, dek: &SecretBytes) -> Result<Snapshot> {
+    fn read_published(
+        &self,
+        lease: &VaultLease,
+        dek: &SecretBytes,
+        expected: &Bootstrap,
+    ) -> Result<Snapshot> {
         let live = lease.connect(false)?;
         self.files()?;
-        self.read(&live, dek)
+        let snapshot = self.read(&live, dek)?;
+        let (current, _) = super::anchor_slots(expected.version);
+        if !snapshot.boot.matches(expected)
+            || self.open_anchor(current)?.ok_or(STORAGE)?.expose_secret() != expected.anchor()?
+        {
+            return Err(INVALID);
+        }
+        Ok(snapshot)
     }
 }
 

@@ -340,3 +340,79 @@ fn a_late_delete_error_retries_only_the_retired_anchor() -> TestResult {
     assert_eq!(vault(&dir.0, "")?.unlock()?.label, "committed");
     Ok(())
 }
+
+#[test]
+fn staged_files_never_authorize_cleanup_of_published_keys() -> TestResult {
+    for stale in [true, false] {
+        let dir = Directory::new()?;
+        let saved = Directory::new()?;
+        let core = vault(&dir.0, "")?;
+        core.create()?;
+        copy_database(&dir.0, &saved.0)?;
+        if stale {
+            core.set_label("after")?;
+        }
+        core.lock()?;
+        let key = fs::read(dir.0.join("test-key-a"))?;
+        let seed = fs::read(dir.0.join("test-seed-a"))?;
+        fs::rename(dir.0.join("vault.sqlite3"), dir.0.join("restore.sqlite3"))?;
+        copy_database_as(&saved.0, &dir.0, "setup.sqlite3")?;
+        for slot in [SecretItem::VaultDekA, SecretItem::RecipientSeedA] {
+            let (result, deleted) = super::create_with_lost(&dir.0, &[slot])?;
+            assert_eq!(result, Err(ErrorCategory::StorageFailure));
+            assert_eq!(deleted, []);
+            assert_eq!(fs::read(dir.0.join("test-key-a"))?, key);
+            assert_eq!(fs::read(dir.0.join("test-seed-a"))?, seed);
+        }
+        fs::remove_file(dir.0.join("test-key-a"))?;
+        let (result, deleted) = super::create_with_lost(&dir.0, &[])?;
+        assert_eq!(result, Err(ErrorCategory::StorageFailure));
+        assert_eq!(deleted, []);
+        assert_eq!(fs::read(dir.0.join("test-seed-a"))?, seed);
+    }
+    Ok(())
+}
+
+#[test]
+fn setup_with_a_single_matching_anchor_and_both_keys_can_resume() -> TestResult {
+    let dir = Directory::new()?;
+    let core = vault(&dir.0, "")?;
+    core.create()?;
+    core.lock()?;
+    assert!(!dir.0.join("test-anchor-b").try_exists()?);
+    fs::rename(dir.0.join("vault.sqlite3"), dir.0.join("setup.sqlite3"))?;
+    let (result, deleted) = super::create_with_lost(&dir.0, &[])?;
+    assert_eq!(result, Ok(1));
+    assert_eq!(deleted, []);
+    super::assert_vault_opens(&dir.0)
+}
+
+#[test]
+fn incomplete_setup_markers_survive_repeated_stops_without_authorizing_cleanup() -> TestResult {
+    let dir = Directory::new()?;
+    let stop_at = |target| {
+        hooked(&dir.0, move |item| {
+            if item == target {
+                return Err(ErrorCategory::Cancelled);
+            }
+            Ok(())
+        })
+    };
+    for target in [
+        SecretItem::VaultAnchorB,
+        SecretItem::RecipientSeedA,
+        SecretItem::VaultAnchorA,
+    ] {
+        assert_eq!(
+            stop_at(target)?.create().err(),
+            Some(ErrorCategory::Cancelled)
+        );
+    }
+    let dek = fs::read(dir.0.join("test-key-a"))?;
+    let (result, deleted) = super::create_with_lost(&dir.0, &[SecretItem::VaultDekA])?;
+    assert_eq!(result, Err(ErrorCategory::StorageFailure));
+    assert_eq!(deleted, []);
+    assert_eq!(vault(&dir.0, "")?.create()?.key_generation, 1);
+    assert_eq!(fs::read(dir.0.join("test-key-a"))?, dek);
+    super::assert_vault_opens(&dir.0)
+}

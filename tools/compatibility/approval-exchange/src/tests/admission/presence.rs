@@ -57,7 +57,10 @@ fn one_admission_key_open_per_command_including_signature_checks() {
     let answer = step(&c, Action::Verify, &[]);
     let respond = count(&c) - before;
     let done = receive(&d, &answer);
-    assert_eq!(done.step, "Trial completed");
+    assert_eq!(
+        done.step,
+        "Carol confirmed the test contact check. Both signatures verified."
+    );
     let totals = [count(&b), count(&d), count(&c)];
     assert_eq!((send, respond), (3, 3), "{totals:?}");
     assert_eq!(totals, [43, 46, 47]);

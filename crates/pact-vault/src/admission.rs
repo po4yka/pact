@@ -48,7 +48,7 @@ impl<'a> AdmissionRecord<'a> {
         if self.body.len() > ADMISSION_LIMIT {
             return Err(ErrorCategory::MalformedInput);
         }
-        let mut w = Writer::default();
+        let mut w = Writer::with_cleanup(zeroize::Zeroize::zeroize);
         w.array(8)?;
         w.uint(1)?;
         w.uint(self.generation)?;

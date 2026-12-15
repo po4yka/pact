@@ -195,7 +195,7 @@ impl Enrollment {
         if chain.len() > 9 || chain.iter().any(|b| b.len() > 8192) {
             return Err(Rejected);
         }
-        let mut w = Writer::default();
+        let mut w = Writer::with_cleanup(zeroize::Zeroize::zeroize);
         w.array((chain.len() + 4).try_into().map_err(|_| Rejected)?)?;
         w.bytes(&SystemEntropy::public_bytes::<32>()?)?;
         w.bytes(&SystemEntropy::public_bytes::<32>()?)?;

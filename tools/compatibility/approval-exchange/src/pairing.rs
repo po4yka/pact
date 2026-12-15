@@ -18,6 +18,7 @@ use pact_protocol::binding::{Deadline, LocalTime, Route};
 use pact_types::{Direction, ErrorCategory};
 use pact_types::{PolicyHash, RelationshipId};
 use pact_vault::Side;
+use std::collections::BTreeSet;
 use zeroize::Zeroizing;
 
 pub(crate) mod management;
@@ -55,6 +56,8 @@ pub(crate) struct Pairing {
     outgoing: Option<Enrollment>,
     incoming: Option<Enrollment>,
     pins: Option<Pair>,
+    used_encryption_keys: BTreeSet<[u8; 64]>,
+    used_references: BTreeSet<[u8; 64]>,
     confirmed: bool,
 }
 
@@ -70,6 +73,8 @@ impl Pairing {
             outgoing: None,
             incoming: None,
             pins: None,
+            used_encryption_keys: BTreeSet::new(),
+            used_references: BTreeSet::new(),
             confirmed: false,
         })
     }
@@ -217,11 +222,17 @@ impl Pairing {
         Ok(())
     }
 
-    pub fn check_registration(&mut self, time: LocalTime) -> Result<()> {
+    #[cfg(test)]
+    pub(crate) fn set_registration_deadline(&mut self, deadline: Deadline) {
+        self.validity = Some(deadline);
+    }
+
+    pub fn registered_time(&mut self, e: &Exchange, boot: [u8; 32]) -> Result<LocalTime> {
+        let time = crate::session::now(e, boot)?;
         if let Some(valid) = self.validity.as_mut() {
             valid.check(time)?;
         }
-        Ok(())
+        Ok(time)
     }
 
     pub fn inspect(&mut self, e: &Exchange, packet: &[u8]) -> Result<String> {
@@ -249,7 +260,10 @@ impl Pairing {
         let (local, peer) = self.cards()?;
         let local = local.pin(self.outgoing.as_ref().ok_or(Stale)?, head)?;
         let peer = peer.pin(self.incoming.as_ref().ok_or(Stale)?, head)?;
-        if local.reference == peer.reference {
+        if [local.reference, local.response]
+            .iter()
+            .any(|r| *r == peer.reference || *r == peer.response)
+        {
             return Err(Rejected);
         }
         let pair = Pair {
@@ -262,7 +276,7 @@ impl Pairing {
         Ok(fingerprint(&head))
     }
 
-    fn commit_pins(&self, e: &Exchange) -> Result<()> {
+    fn commit_pins(&mut self, e: &Exchange) -> Result<()> {
         let pair = self.pins.as_ref().ok_or(Stale)?;
         let (mine, theirs) = self.cards()?;
         let local = mine.encryption.to_bytes();
@@ -274,14 +288,28 @@ impl Pairing {
         }
         e.vault
             .confirm_trial_routes(pair.local.generation, &entries)?;
+        self.used_encryption_keys
+            .extend([digest(&local), digest(&peer)]);
+        for pin in [&pair.local, &pair.peer] {
+            self.used_references.extend([
+                digest(pin.reference.as_bytes()),
+                digest(pin.response.as_bytes()),
+            ]);
+        }
         Ok(())
     }
 
-    pub fn pair(&mut self, e: &Exchange) -> Result<()> {
+    pub fn pair(&mut self, e: &Exchange, boot: [u8; 32]) -> Result<()> {
         if self.confirmed || self.pins.is_none() {
             return Err(Stale);
         }
+        if self.validity.is_some() {
+            self.registered_time(e, boot)?;
+        }
         self.commit_pins(e)?;
+        if self.validity.is_some() {
+            self.registered_time(e, boot)?;
+        }
         self.confirmed = true;
         Ok(())
     }

@@ -17,6 +17,13 @@ mod quorum;
 #[cfg(feature = "test-exchange")]
 mod stage;
 
+#[derive(Clone, Copy)]
+enum Rotation {
+    Planned,
+    #[cfg(feature = "test-exchange")]
+    NewTrial,
+}
+
 impl Vault {
     /// Activates a fresh X-Wing key after re-opening the protected successor.
     ///
@@ -30,13 +37,7 @@ impl Vault {
             true,
             |op, lease| {
                 let (_, snapshot, dek) = op.authenticated(lease, false)?;
-                let updated = op.rotate_recipient(lease, &dek, snapshot).map_err(|e| {
-                    if op.index_committed.get() {
-                        ErrorCategory::OutcomeUnknown
-                    } else {
-                        e
-                    }
-                })?;
+                let updated = op.rotate_recipient(lease, &dek, snapshot, Rotation::Planned)?;
                 Ok((updated, ()))
             },
         )
@@ -111,7 +112,25 @@ impl Operation<'_> {
         &self,
         lease: &VaultLease,
         dek: &SecretBytes,
+        snapshot: Snapshot,
+        rotation: Rotation,
+    ) -> Result<Snapshot> {
+        self.replace_recipient(lease, dek, snapshot, rotation)
+            .map_err(|error| {
+                if self.index_committed.get() {
+                    ErrorCategory::OutcomeUnknown
+                } else {
+                    error
+                }
+            })
+    }
+
+    fn replace_recipient(
+        &self,
+        lease: &VaultLease,
+        dek: &SecretBytes,
         mut snapshot: Snapshot,
+        rotation: Rotation,
     ) -> Result<Snapshot> {
         let mut index = snapshot.index()?;
         let current = index.current;
@@ -131,10 +150,14 @@ impl Operation<'_> {
         drop(seed);
         next.verify(&self.required(next.slot())?)?;
         index.activate(next, self.clock()?)?;
+        match rotation {
+            Rotation::Planned => {}
+            #[cfg(feature = "test-exchange")]
+            Rotation::NewTrial => index = Index::initial(next),
+        }
         let committed = self.persist(lease, dek, snapshot, &index)?;
         if !index.overlaps() {
-            self.delete(current.slot())
-                .map_err(|_| ErrorCategory::OutcomeUnknown)?;
+            self.delete(current.slot())?;
         }
         Ok(committed)
     }

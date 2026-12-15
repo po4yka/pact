@@ -113,3 +113,34 @@ fn null_is_one_byte_and_nothing_else() -> Result<(), ErrorCategory> {
     }
     Ok(())
 }
+
+#[test]
+fn sensitive_writes_clean_up_on_growth_and_early_return() -> Result<(), ErrorCategory> {
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    static CLEARED: AtomicUsize = AtomicUsize::new(0);
+    fn wipe(bytes: &mut [u8]) {
+        if !bytes.is_empty() {
+            CLEARED.fetch_add(1, Ordering::Relaxed);
+            bytes.fill(0);
+        }
+    }
+    let mut w = Writer::with_cleanup(wipe);
+    w.array(2)?;
+    w.bytes(&[7; 32])?;
+    w.bytes(&[9; 4096])?;
+    let original = w.byte_count();
+    let bytes = w.finish();
+    assert_eq!(bytes.len(), original);
+    let mut r = Reader::new(&bytes);
+    r.array(2)?;
+    assert_eq!(r.bytes(32)?, &[7; 32]);
+    assert_eq!(r.bytes(4096)?, &[9; 4096]);
+    r.finish()?;
+    let count = CLEARED.load(Ordering::Relaxed);
+    assert!(count > 0);
+    let mut incomplete = Writer::with_cleanup(wipe);
+    incomplete.bytes(&[1; 16])?;
+    drop(incomplete);
+    assert_eq!(CLEARED.load(Ordering::Relaxed), count + 1);
+    Ok(())
+}

@@ -3,7 +3,7 @@
 use super::{
     Direction, ErrorCategory, Exchange, Pairing, Private, Public, Reader, Rejected, Result, Side,
     Stale, Writer, Zeroizing, capsule, digest,
-    management::{endorse, verify},
+    management::{endorse, matches_proof, verify},
     message::{body, message, predecessor, proof},
     successor::Successor,
 };
@@ -142,7 +142,7 @@ impl Pairing {
         let pair = self.ready()?;
         let signed = self.open(e, &pair.route(Direction::Request, false), packet)?;
         let tbs = verify(self.cards()?.1, &signed)?;
-        if tbs != expected.as_slice() {
+        if !matches_proof(&expected, tbs) {
             return Err(Rejected);
         }
         self.peer = Some(next.card);

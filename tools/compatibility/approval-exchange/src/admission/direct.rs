@@ -1,12 +1,22 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use super::*;
+use crate::pairing::management::matches_proof;
 use crate::{api::Signatures, identity::Enrollment, pair::Pair};
 use pact_crypto::provider::EntropyProvider;
 use pact_protocol::Decision;
 use pact_types::{PolicyHash, RelationshipId, RoutingReference};
 use wire::{Pin, id, pack, unpack};
 use zeroize::Zeroize;
+
+impl Step {
+    fn decided(decision: Decision) -> Self {
+        match decision {
+            Decision::Approve => Self::Done,
+            Decision::Decline => Self::Declined,
+        }
+    }
+}
 
 impl State {
     pub(super) fn direct(
@@ -64,7 +74,7 @@ impl State {
                                 .map_err(|_| ErrorCategory::InvalidEvidence)
                         })?;
                     let proof = digest(&secret);
-                    if secret.len() != 32 || self.secret.as_slice() == proof {
+                    if secret.len() != 32 || matches_proof(&self.secret, &proof) {
                         return Err(Rejected);
                     }
                     let ack = self.signed(e, remote, 12, &head, &pack(&[&transcript, &proof])?)?;
@@ -76,7 +86,7 @@ impl State {
                     if self.proved
                         || self.secret.len() != 64
                         || t != transcript.as_slice()
-                        || secret != self.secret.as_slice()
+                        || !matches_proof(&self.secret, secret)
                     {
                         return Err(Rejected);
                     }
@@ -113,19 +123,18 @@ impl State {
                 self.request = content.to_vec();
                 self.step = Step::Review;
             }
-            (Step::Review, Action::Verify) => {
+            (Step::Review, Action::Verify | Action::Decline) if self.role == Role::Contact => {
+                let decision = if action == Action::Decline {
+                    Decision::Decline
+                } else {
+                    Decision::Approve
+                };
                 let pair = self.direct_pair()?;
                 let now = flight.now(self)?;
                 let mut bound = pair.bind(&self.request, false, now)?;
                 let route = pair.route(pact_types::Direction::Response, true);
                 let pins = pair.reply_pins(true);
-                let msg = pins.prepare(
-                    &mut bound,
-                    flight.now(self)?,
-                    &route,
-                    Decision::Approve,
-                    None,
-                )?;
+                let msg = pins.prepare(&mut bound, flight.now(self)?, &route, decision, None)?;
                 let content = self.sign_check(flight, &msg)?;
                 pins.verify(
                     &mut bound,
@@ -135,7 +144,7 @@ impl State {
                     &capsule::parse(&content)?,
                 )?;
                 self.output = self.seal(remote, true, &content)?;
-                self.step = Step::Done;
+                self.step = Step::decided(decision);
             }
             (Step::Waiting, Action::Resend) => {
                 self.output.clone_from(&self.pending_packet);
@@ -154,10 +163,7 @@ impl State {
                     &capsule::parse(&content)?,
                 )?;
                 self.pending_packet.clear();
-                if binding.decision != Decision::Approve {
-                    return Err(Rejected);
-                }
-                self.step = Step::Done;
+                self.step = Step::decided(binding.decision);
             }
             _ => return Err(Stale),
         }

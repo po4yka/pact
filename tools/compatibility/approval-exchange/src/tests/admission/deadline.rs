@@ -30,6 +30,47 @@ fn direct() -> (Device, Device) {
 }
 
 #[test]
+fn signed_decline_survives_resume_and_exact_redelivery() {
+    let (mut d, mut c) = direct();
+    assert_eq!(
+        d.session.admission_submit(Action::Decline, vec![]).err(),
+        Some(ExchangeError::Stale)
+    );
+    let request = allow(&d, Action::Verify);
+    let review = receive(&c, &request);
+    assert!(review.actions.contains(&Action::Verify));
+    assert!(review.actions.contains(&Action::Decline));
+    let expiry = d.utc.load(Ordering::Acquire) / 1000 + 300;
+    assert_eq!(review.deadline_seconds, Some(expiry));
+    restart(&mut c, 3);
+    let restored = c.session.admission_resume().unwrap();
+    assert!(restored.actions.contains(&Action::Decline));
+    assert_eq!(restored.deadline_seconds, Some(expiry));
+    let signed = apply(&c, Action::Decline, &[]);
+    assert_eq!(signed.step, "You signed a decline for D2.");
+    let answer = packet(&c);
+    let prompts = c.prompts.load(Ordering::Acquire);
+    restart(&mut c, 3);
+    assert_eq!(c.session.admission_resume().unwrap().step, signed.step);
+    assert_eq!(
+        c.session.admission_submit(Action::Verify, vec![]).err(),
+        Some(ExchangeError::Stale)
+    );
+    apply(&c, Action::Retry, &request);
+    assert_eq!(packet(&c), answer);
+    assert_eq!(c.prompts.load(Ordering::Acquire), prompts);
+    let result = receive(&d, &answer);
+    assert_eq!(
+        result.step,
+        "Carol declined the test contact check. Both signatures verified."
+    );
+    assert!(!result.actions.contains(&Action::Resend));
+    restart(&mut d, 2);
+    assert_eq!(d.session.admission_resume().unwrap().step, result.step);
+    assert_eq!(receive(&d, &answer).step, result.step);
+}
+
+#[test]
 fn review_keeps_the_first_observation_after_restart_even_if_utc_stops() {
     let (d, mut c) = direct();
     let ask = allow(&d, Action::Verify);
@@ -166,4 +207,39 @@ fn cancellation_during_handoff_never_releases_the_previous_generation() {
     assert!(d.session.vault.recipient_public().unwrap().0 > old);
     assert!(d.session.admission_handoff(ask).is_err());
     assert!(!packet(&d).is_empty());
+}
+
+#[test]
+fn handoff_keeps_the_last_clock_sample() {
+    let (d, c) = direct();
+    let ask = allow(&d, Action::Verify);
+    receive(&c, &ask);
+    let answer = allow(&c, Action::Verify);
+    let start = c.utc.load(Ordering::Acquire);
+    CLOCK_READS.with(|q| q.borrow_mut().extend([start + 290_000, start + 299_000]));
+    c.session.admission_handoff(answer.clone()).unwrap();
+    CLOCK_READS.with(|q| assert!(q.borrow().is_empty()));
+    c.clock.fetch_add(2_000, Ordering::Release);
+    c.utc.store(start + 291_000, Ordering::Release);
+    assert_eq!(
+        c.session.admission_handoff(answer),
+        Err(ExchangeError::Stale)
+    );
+}
+
+#[test]
+fn restart_keeps_the_shortest_window_even_if_the_last_utc_reading_stays_fixed() {
+    let (mut d, _c) = direct();
+    let ask = allow(&d, Action::Verify);
+    let start = d.utc.load(Ordering::Acquire);
+    CLOCK_READS.with(|q| q.borrow_mut().extend([start + 290_000, start + 299_000]));
+    d.session.admission_handoff(ask).unwrap();
+    CLOCK_READS.with(|q| assert!(q.borrow().is_empty()));
+    d.clock.fetch_add(1_000, Ordering::Release);
+    d.utc.store(start + 299_000, Ordering::Release);
+    restart(&mut d, 2);
+    assert_eq!(
+        d.session.admission_resume().err(),
+        Some(ExchangeError::Stale)
+    );
 }

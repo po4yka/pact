@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use super::*;
-use zeroize::Zeroize;
+
+mod view;
 
 #[derive(Clone, Copy, PartialEq, Eq, uniffi::Enum)]
 pub enum AdmissionRole {
@@ -33,8 +34,8 @@ pub enum AdmissionAction {
     Verify,
     Retry,
     Resend,
+    Decline,
 }
-use AdmissionAction::*;
 
 #[derive(uniffi::Record)]
 pub struct AdmissionView {
@@ -43,6 +44,7 @@ pub struct AdmissionView {
     pub fingerprint: Option<String>,
     pub actions: Vec<AdmissionAction>,
     pub has_packet: bool,
+    pub deadline_seconds: Option<u64>,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -65,6 +67,7 @@ pub(super) enum Step {
     Review,
     Waiting,
     Done,
+    Declined,
 }
 use Step::*;
 
@@ -89,6 +92,7 @@ impl Step {
             Review,
             Waiting,
             Done,
+            Declined,
         ]
         .get(usize::try_from(n).map_err(|_| Rejected)?)
         .copied()
@@ -98,16 +102,9 @@ impl Step {
 
 #[derive(Default)]
 pub(super) struct Link {
-    pub mine: Vec<u8>,
-    pub theirs: Vec<u8>,
+    pub mine: Zeroizing<Vec<u8>>,
+    pub theirs: Zeroizing<Vec<u8>>,
     pub head: Vec<u8>,
-}
-
-impl Drop for Link {
-    fn drop(&mut self) {
-        self.mine.zeroize();
-        self.theirs.zeroize();
-    }
 }
 
 pub(super) struct Delivery {
@@ -128,8 +125,8 @@ pub(super) struct State {
     pub event: Vec<u8>,
     pub proof: Vec<u8>,
     pub consent: Vec<u8>,
-    pub offer: Vec<u8>,
-    pub reply: Vec<u8>,
+    pub offer: Zeroizing<Vec<u8>>,
+    pub reply: Zeroizing<Vec<u8>>,
     pub request: Vec<u8>,
     pub deadline: Option<deadline::Window>,
     pub secret: Zeroizing<Vec<u8>>,
@@ -158,8 +155,8 @@ impl State {
             event: vec![],
             proof: vec![],
             consent: vec![],
-            offer: vec![],
-            reply: vec![],
+            offer: Zeroizing::default(),
+            reply: Zeroizing::default(),
             request: vec![],
             deadline: None,
             secret: Zeroizing::default(),
@@ -189,7 +186,7 @@ impl State {
     }
 
     pub fn encode(&self) -> Result<Zeroizing<Vec<u8>>> {
-        let mut w = Writer::default();
+        let mut w = Writer::with_cleanup(zeroize::Zeroize::zeroize);
         w.array(22)?;
         w.uint(2)?;
         w.uint(self.role as u64)?;
@@ -260,16 +257,16 @@ impl State {
         let mut links: [Link; 3] = Default::default();
         for l in &mut links {
             r.array(3)?;
-            l.mine = r.bytes(256)?.to_vec();
-            l.theirs = r.bytes(256)?.to_vec();
+            l.mine = Zeroizing::new(r.bytes(256)?.to_vec());
+            l.theirs = Zeroizing::new(r.bytes(256)?.to_vec());
             l.head = r.bytes(64)?.to_vec();
         }
         let contact_head = r.bytes(64)?.to_vec();
         let event = r.bytes(MAX)?.to_vec();
         let proof = r.bytes(MAX)?.to_vec();
         let consent = r.bytes(MAX)?.to_vec();
-        let offer = r.bytes(MAX)?.to_vec();
-        let reply = r.bytes(MAX)?.to_vec();
+        let offer = Zeroizing::new(r.bytes(MAX)?.to_vec());
+        let reply = Zeroizing::new(r.bytes(MAX)?.to_vec());
         let request = r.bytes(MAX)?.to_vec();
         let secret = Zeroizing::new(r.bytes(64)?.to_vec());
         let pending_packet = r.bytes(MAX)?.to_vec();
@@ -314,96 +311,6 @@ impl State {
             proved,
             output,
             history,
-        })
-    }
-
-    pub fn actions(&self) -> Vec<AdmissionAction> {
-        let mut actions = match self.step {
-            Card => vec![ReadCard],
-            First => vec![ConfirmPeer],
-            Setup => vec![ReadSetup],
-            Second => vec![ConfirmLink],
-            Proof | Notice | Permission | Pins | Submission | Introduction | Reply => {
-                vec![Receive]
-            }
-            Waiting => vec![Receive, Resend],
-            Admission => vec![Admit],
-            Step::AskConsent => vec![AdmissionAction::Consent],
-            Direct => {
-                let mut v = vec![Receive];
-                if !self.proved {
-                    v.push(Challenge);
-                }
-                v
-            }
-            Active if self.role == Device => vec![Verify],
-            Active => vec![Receive],
-            Review => vec![Verify],
-            Done => vec![],
-        };
-        if self.history.iter().any(|h| !h.packet.is_empty()) {
-            actions.push(Retry);
-        }
-        actions
-    }
-
-    pub fn view(&self) -> Result<AdmissionView> {
-        let (step, fp) = match self.step {
-            Card => ("Exchange public cards with the indicated peer", None),
-            First => (
-                "Compare the full public card fingerprint",
-                Some(self.first()?),
-            ),
-            Setup => ("Exchange private link setup packets", None),
-            Second => (
-                "Compare the full private link fingerprint",
-                Some(self.second()?),
-            ),
-            Proof => ("Receive the new device's proofs of possession", None),
-            Admission => ("Admit this device for contact checks only", None),
-            Notice => ("Receive the signed device admission from the broker", None),
-            Step::AskConsent => (
-                "Allow the broker to share this contact with the admitted device",
-                None,
-            ),
-            Permission => ("Read the contact's signed consent", None),
-            Pins => ("Read the selected contact from the broker", None),
-            Submission => ("Read the new device's offer for this contact", None),
-            Introduction => ("Read the broker's addressed introduction", None),
-            Reply => ("Read the contact's direct reply", None),
-            Direct => (
-                "Exchange direct X-Wing challenges and acknowledgments",
-                None,
-            ),
-            Active => ("Direct route confirmed for a test contact check", None),
-            Review => ("Confirm receipt of the direct contact check", None),
-            Waiting => ("Read the signed reply on the new route", None),
-            Done => ("Trial completed", None),
-        };
-        let name = match self.peer {
-            Broker => "D1",
-            Device => "D2",
-            Contact => "contact",
-        };
-        let candidate = if matches!(self.step, Admission | AskConsent) {
-            Some(crate::pairing::fingerprint(
-                self.card(Device)?.bundle(None)?.0.as_bytes(),
-            ))
-        } else {
-            None
-        };
-        Ok(AdmissionView {
-            role: self.role,
-            step: if let Some(id) = candidate {
-                format!("{step}. D2 bundle {id}")
-            } else if matches!(self.step, Card | First | Setup | Second) {
-                format!("{step} ({name})")
-            } else {
-                step.into()
-            },
-            fingerprint: fp.map(|f| crate::pairing::fingerprint(&f)),
-            actions: self.actions(),
-            has_packet: !self.output.is_empty(),
         })
     }
 }

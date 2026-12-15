@@ -95,7 +95,7 @@ impl State {
                         return Err(Rejected);
                     }
                 }
-                self.links[i].theirs = binding.to_vec();
+                self.links[i].theirs = binding;
                 self.step = Step::Second;
             }
             Action::ConfirmLink => {

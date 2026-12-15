@@ -14,6 +14,12 @@ use std::{
     },
 };
 
+thread_local! {
+    static CLOCK_READS: std::cell::RefCell<std::collections::VecDeque<u64>> = const {
+        std::cell::RefCell::new(std::collections::VecDeque::new())
+    };
+}
+
 struct TestKeys {
     management: p256::ecdsa::SigningKey,
     management_pq: SigningKey<MlDsa87>,
@@ -96,7 +102,9 @@ impl ExchangeNative for TestKeys {
         if let Some(exchange) = self.cancel_on_clock.lock().unwrap().upgrade() {
             exchange.admission_cancel()?;
         }
-        let utc_millis = self.utc.load(Ordering::Acquire);
+        let utc_millis = CLOCK_READS
+            .with(|q| q.borrow_mut().pop_front())
+            .unwrap_or_else(|| self.utc.load(Ordering::Acquire));
         if utc_millis == u64::MAX {
             return Err(ExchangeError::Unavailable);
         }
@@ -193,7 +201,14 @@ pub(crate) fn device(i: u8) -> Device {
     }
 }
 
-fn paired() -> (Device, Device) {
+pub(crate) fn paired() -> (Device, Device) {
+    let (a, b) = compared();
+    a.session.pair().unwrap();
+    b.session.pair().unwrap();
+    (a, b)
+}
+
+fn compared() -> (Device, Device) {
     let a = device(1);
     let b = device(2);
     let ac = a.session.offer().unwrap();
@@ -208,8 +223,6 @@ fn paired() -> (Device, Device) {
         a.session.inspect(bi).unwrap(),
         b.session.inspect(ai).unwrap()
     );
-    a.session.pair().unwrap();
-    b.session.pair().unwrap();
     (a, b)
 }
 
@@ -346,6 +359,7 @@ fn refuses_final_handoff_if_the_outbox_entry_has_disappeared() {
     assert_eq!(b.session.handoff(packet), Err(ExchangeError::Storage));
     assert_eq!(b.prompts.load(Ordering::Acquire), 2);
 }
+mod registration;
 mod rotation;
 mod updates;
 
