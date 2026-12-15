@@ -23,7 +23,7 @@ nonisolated enum Step: Equatable, Sendable {
     case waiting(UInt64, updated: Bool)
     case review(String, UInt64)
     case sent(Bool)
-    case received(String)
+    case received(ContactResult)
 }
 
 nonisolated enum Action: Sendable {

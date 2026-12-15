@@ -9,6 +9,9 @@
     <string name="offer_confirmation">Register an Android Protected Confirmation key. The other tester will receive its attestation certificates.</string>
     <string name="no_confirmation">Android Protected Confirmation is unavailable on this device.</string>
     <string name="begin">Create a test pairing offer</string>
+    <string name="mismatch">Codes differ. End test</string>
+    <string name="show_update">Contact key update</string>
+    <string name="hide_update">Hide contact key update</string>
     <string name="end_session">End the test session</string>
     <string name="working">Waiting for the current operation.</string>
     <string name="swap_offers">Exchange the two offers by USB.</string>
@@ -138,4 +141,10 @@
     <string name="admission_stale">This step is unavailable. Resume a pending admission on the same boot within five minutes. Cancel the saved admission before starting again.</string>
     <string name="admission_classic">Sign the device admission step with P-256</string>
     <string name="admission_quantum">Sign the device admission step with ML-DSA-87</string>
+    <string name="pairing_steps">Compare two codes in person, first for the offer and then for the introduction.</string>
+    <string name="first_code">Comparison 1 of 2 · Pairing offer</string>
+    <string name="second_code">Comparison 2 of 2 · Introduction</string>
+    <string name="contact_result">Contact check result</string>
+    <string name="trusted_display">Android trusted display proof verified.</string>
+    <string name="no_proof">No trusted display proof.</string>
 </resources>

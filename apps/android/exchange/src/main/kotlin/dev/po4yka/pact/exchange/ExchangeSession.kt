@@ -3,6 +3,7 @@
 package dev.po4yka.pact.exchange
 
 import uniffi.approval_exchange.AdmissionView
+import uniffi.approval_exchange.ContactResult
 import uniffi.approval_exchange.Exchange
 
 internal sealed interface Operation
@@ -59,6 +60,7 @@ internal data class ScreenState(
     val update: UpdateStep? = null,
     val quorum: QuorumState? = null,
     val admission: AdmissionView? = null,
+    val result: ContactResult? = null,
 ) {
     override fun toString(): String = stage.name
 }
@@ -155,7 +157,11 @@ internal class ExchangeSession(
                     files.discardOutgoing()
                     send(core.resendReply(), Stage.RESPONSE)
                 }
-                Action.READ_RESPONSE -> receive(Stage.RESULT, core::accept)
+                Action.READ_RESPONSE -> {
+                    val packet =
+                        files.receive() ?: return previous.copy(message = R.string.no_input)
+                    ScreenState(Stage.RESULT, result = core.accept(packet))
+                }
                 Action.ROTATE -> {
                     files.discardOutgoing()
                     update(core.rotateKey(), UpdateStep.OFFER)

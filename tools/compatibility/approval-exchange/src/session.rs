@@ -289,7 +289,7 @@ impl Session {
         Ok(bytes)
     }
 
-    pub fn accept(&mut self, e: &Exchange, packet: &[u8]) -> Result<String> {
+    pub fn accept(&mut self, e: &Exchange, packet: &[u8]) -> Result<crate::ContactResult> {
         self.check_export()?;
         let State::Pending(bound, saved) = &mut self.state else {
             return Err(Stale);
@@ -321,16 +321,16 @@ impl Session {
         } else {
             "declined"
         };
-        let evidence = if binding.confirmation.is_some() {
-            "Android trusted display proof verified."
-        } else {
-            "No trusted display proof."
-        };
         self.state = State::Accepted;
-        Ok(format!(
-            "Paired device {} {decision} the test contact check.\nBoth signatures matched the keys from this session. The reply arrived within five minutes.\n{evidence}",
-            fingerprint(route.sender.device.as_bytes())
-        ))
+        Ok(crate::ContactResult {
+            decision: format!(
+                "Paired device {} {decision} the test contact check.",
+                fingerprint(route.sender.device.as_bytes())
+            ),
+            signatures: "Both signatures matched the keys from this session.".into(),
+            timeliness: "The reply arrived within five minutes.".into(),
+            trusted_display: binding.confirmation.is_some(),
+        })
     }
 }
 

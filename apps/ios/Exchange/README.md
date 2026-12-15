@@ -34,6 +34,8 @@ xcrun devicectl device copy to --device "$PHONE" "${container[@]}" \
 
 ## Contact check
 
+The left half of the disc marks the first comparison. The right half marks the second. Only a full manual comparison can establish a match. The result shows the decision, the signature checks, the time check and the presence or absence of trusted display evidence separately.
+
 1. Select **Contact check** and start pairing on each device. Exchange the offers. Read the other device's offer.
 2. Compare the full codes on both screens in person. End the test if any character differs. Confirm the match on each screen.
 3. Exchange introductions. Read the other device's introduction. Compare the second codes in full and confirm the match on each screen.
@@ -49,7 +51,7 @@ After step 3, either tester can replace the local X-Wing recipient key. For the 
 Each update step removes the previous `out`. Copy the required packets before you continue.
 
 1. On the device that owns the key, select **Rotate test recipient key**. Confirm **Rotate and sign proposal**. Copy its `out` to the contact's `in`.
-2. On the contact device, select **Check proposal and sign challenge**. Copy the challenge from its `out` to the owner's `in`.
+2. On the contact device, expand **Contact key update** during a review. Select **Check proposal and sign challenge**. Copy the challenge from its `out` to the owner's `in`.
 3. On the owner's device, select **Check challenge and sign proof**. Copy the proof from its `out` to the contact's `in`. Select **I copied the proof**.
 4. On the contact device, select **Verify proof and update contact key**. Check this device in person to see that it accepted the proof. The owner cannot confirm delivery from a local export.
 

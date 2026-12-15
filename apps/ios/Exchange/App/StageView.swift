@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
+import ExchangeBindings
 import Foundation
 import SwiftUI
 
@@ -30,7 +31,14 @@ struct StageView: View {
                 if case .admission = model.step {
                     Button("Lock admission on this device") { model.end() }
                 } else if model.step != .idle || model.busy {
-                    Button("End test", role: .destructive) { model.end() }
+                    Button(role: .destructive) {
+                        model.end()
+                    } label: {
+                        switch model.step {
+                        case .firstCode, .secondCode: Text("Codes differ. End test")
+                        default: Text("End test")
+                        }
+                    }
                 }
             }
             .navigationTitle("Pact Test")
@@ -56,6 +64,7 @@ struct StageView: View {
                 if mode == .quorum {
                     QuorumSetup(model: model)
                 } else {
+                    pairingStep(0)
                     button("Start pairing", .start)
                 }
             }
@@ -67,7 +76,7 @@ struct StageView: View {
             transfer("pairing offer")
             button("Read their offer", .compare)
         case .firstCode(let code):
-            comparison(code, match: .introduce)
+            comparison(code, stage: 1, match: .introduce)
         case .introduction:
             transfer("introduction")
             button("Read their introduction", .inspect(android: false))
@@ -76,7 +85,7 @@ struct StageView: View {
             )
             button("Fetch Google list and check Android key", .inspect(android: true))
         case .secondCode(let code):
-            comparison(code, match: .pair)
+            comparison(code, stage: 2, match: .pair)
         case .paired:
             Text("One device asks for a test contact check. The other reads the encrypted request.")
             button("Ask for a contact check", .request)
@@ -111,10 +120,12 @@ struct StageView: View {
             waiting(expiry: expiry, updated: updated)
         case .review(let text, let expiry):
             review(text, expiry: expiry)
-            Text(
-                "A verified key proposal closes this request. You cannot sign an answer after that."
-            )
-            button("Check proposal and sign challenge", .update(.challenge(.review)))
+            DisclosureGroup("Contact key update") {
+                Text(
+                    "A verified key proposal closes this request. You cannot sign an answer after that."
+                )
+                button("Check proposal and sign challenge", .update(.challenge(.review)))
+            }
         case .sent(let approved):
             Text(approved ? "Signed a test contact check" : "Signed a decline")
             Text("Copy out to the other device’s in. This device cannot tell if it arrived.")
@@ -123,8 +134,16 @@ struct StageView: View {
                 "A verified key proposal blocks further exports of this reply. Pact cannot recall earlier copies."
             )
             button("Check proposal and sign challenge", .update(.challenge(.sent)))
-        case .received(let text):
-            Text(verbatim: text)
+        case .received(let result):
+            Text("Contact check result").font(.headline).accessibilityAddTraits(.isHeader)
+            Label(result.decision, systemImage: "iphone")
+            Label(result.signatures, systemImage: "checkmark.seal")
+            Label(result.timeliness, systemImage: "clock")
+            if result.trustedDisplay {
+                Label("Android trusted display proof verified.", systemImage: "checkmark.shield")
+            } else {
+                Label("No trusted display proof.", systemImage: "questionmark.circle")
+            }
         }
     }
 
@@ -168,7 +187,25 @@ struct StageView: View {
     }
 
     @ViewBuilder
-    private func comparison(_ code: String, match: Action) -> some View {
+    private func pairingStep(_ stage: Int) -> some View {
+        HStack(spacing: 16) {
+            SplitDisc(stage: stage).frame(width: 64, height: 64)
+            Group {
+                switch stage {
+                case 1: Text("Comparison 1 of 2 · Pairing offer")
+                case 2: Text("Comparison 2 of 2 · Introduction")
+                default:
+                    Text(
+                        "Compare two codes in person, first for the offer and then for the introduction."
+                    )
+                }
+            }.font(.headline).accessibilityAddTraits(.isHeader)
+        }
+    }
+
+    @ViewBuilder
+    private func comparison(_ code: String, stage: Int, match: Action) -> some View {
+        pairingStep(stage)
         Text("Compare every character on both screens in person. End the test if anything differs.")
         Text(verbatim: code).font(.body.monospaced())
         button("The full codes match", match)

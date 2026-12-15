@@ -49,6 +49,15 @@ impl From<ErrorCategory> for ExchangeError {
 
 pub(crate) type Result<T> = std::result::Result<T, ExchangeError>;
 
+/// Separate local facts. Only a verified, committed reply produces this record.
+#[derive(Debug, PartialEq, Eq, uniffi::Record)]
+pub struct ContactResult {
+    pub decision: String,
+    pub signatures: String,
+    pub timeliness: String,
+    pub trusted_display: bool,
+}
+
 #[derive(uniffi::Record)]
 pub struct PublicKeys {
     pub classic: Vec<u8>,
@@ -291,7 +300,7 @@ impl Exchange {
     pub fn resend_reply(&self) -> Result<Vec<u8>> {
         self.run(|s| s.resend_reply(self))
     }
-    pub fn accept(&self, capsule: Vec<u8>) -> Result<String> {
+    pub fn accept(&self, capsule: Vec<u8>) -> Result<ContactResult> {
         self.run(|s| s.accept(self, &capsule))
     }
 }

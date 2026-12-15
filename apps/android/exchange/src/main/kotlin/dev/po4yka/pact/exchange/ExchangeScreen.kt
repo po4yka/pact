@@ -3,17 +3,21 @@
 package dev.po4yka.pact.exchange
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -33,7 +37,13 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.designsystem.SplitDisc
+import dev.po4yka.pact.core.designsystem.StatusContent
+import dev.po4yka.pact.core.designsystem.StatusRole
+import dev.po4yka.pact.core.designsystem.StatusSymbol
+import dev.po4yka.pact.core.designsystem.StatusView
 import dev.po4yka.pact.core.designsystem.sensitiveData
+import uniffi.approval_exchange.ContactResult
 
 private enum class Setup {
     CONTACT,
@@ -51,50 +61,74 @@ internal fun ExchangeScreen(
     modifier: Modifier = Modifier,
 ) {
     Surface(modifier.fillMaxSize()) {
-        var setup by remember(screen.stage) { mutableStateOf(Setup.CONTACT) }
-        key(screen.stage, screen.update, setup, screen.quorum?.step, screen.quorum?.destination) {
-            Column(
-                Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
+        Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
+            var setup by remember(screen.stage) { mutableStateOf(Setup.CONTACT) }
+            key(
+                screen.stage,
+                screen.update,
+                setup,
+                screen.quorum?.step,
+                screen.quorum?.destination,
             ) {
-                Text(
-                    stringResource(R.string.app_name),
-                    Modifier.semantics { heading() },
-                    style = MaterialTheme.typography.headlineSmall,
-                )
-                screen.message?.let { Text(stringResource(it)) }
-                if (screen.stage == Stage.START) {
-                    if (!signingSupported) Text(stringResource(R.string.no_signing))
-                    else if (!screen.busy) {
-                        when (setup) {
-                            Setup.QUORUM -> QuorumSetup { perform(it, false) }
-                            Setup.ADMISSION -> AdmissionSetup { perform(it, false) }
-                            Setup.CONTACT -> {
-                                Start(proofSupported) { perform(Action.START, it) }
-                                Choice(R.string.quorum_setup) { setup = Setup.QUORUM }
-                                Choice(R.string.admission_setup) { setup = Setup.ADMISSION }
+                Column(
+                    Modifier.widthIn(max = 600.dp)
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
+                        .padding(24.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    Text(
+                        stringResource(R.string.app_name),
+                        Modifier.semantics { heading() },
+                        style = MaterialTheme.typography.headlineSmall,
+                    )
+                    screen.message?.let { Text(stringResource(it)) }
+                    if (screen.stage == Stage.START) {
+                        if (!signingSupported) Text(stringResource(R.string.no_signing))
+                        else if (!screen.busy) {
+                            when (setup) {
+                                Setup.QUORUM -> QuorumSetup { perform(it, false) }
+                                Setup.ADMISSION -> AdmissionSetup { perform(it, false) }
+                                Setup.CONTACT -> {
+                                    Start(proofSupported) { perform(Action.START, it) }
+                                    Choice(R.string.quorum_setup) { setup = Setup.QUORUM }
+                                    Choice(R.string.admission_setup) { setup = Setup.ADMISSION }
+                                }
+                            }
+                            if (setup != Setup.CONTACT) {
+                                Choice(android.R.string.cancel) { setup = Setup.CONTACT }
                             }
                         }
-                        if (setup != Setup.CONTACT) {
-                            Choice(android.R.string.cancel) { setup = Setup.CONTACT }
+                    } else if (!screen.busy && screen.update != null) {
+                        Deadline(screen.deadline)
+                        KeyUpdate(screen.update) { perform(it, false) }
+                    } else if (!screen.busy) {
+                        Step(screen) { perform(it, false) }
+                    }
+                    if (screen.busy) {
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            CircularProgressIndicator(Modifier.size(24.dp))
+                            Text(stringResource(R.string.working))
                         }
                     }
-                } else if (!screen.busy && screen.update != null) {
-                    Deadline(screen.deadline)
-                    KeyUpdate(screen.update) { perform(it, false) }
-                } else if (!screen.busy) {
-                    Step(screen) { perform(it, false) }
-                }
-                if (screen.busy) Text(stringResource(R.string.working))
-                if (screen.busy || screen.stage != Stage.START) {
-                    TextButton(stop, Modifier.fillMaxWidth()) {
-                        Text(
-                            stringResource(
-                                if (screen.stage == Stage.ADMISSION || setup == Setup.ADMISSION)
-                                    R.string.admission_lock
-                                else R.string.end_session,
-                            ),
-                        )
+                    if (screen.busy || screen.stage != Stage.START) {
+                        TextButton(stop, Modifier.fillMaxWidth()) {
+                            Text(
+                                stringResource(
+                                    if (screen.stage == Stage.ADMISSION || setup == Setup.ADMISSION)
+                                        R.string.admission_lock
+                                    else if (
+                                        screen.stage == Stage.FIRST_MATCH ||
+                                            screen.stage == Stage.SECOND_MATCH
+                                    )
+                                        R.string.mismatch
+                                    else R.string.end_session,
+                                ),
+                            )
+                        }
                     }
                 }
             }
@@ -107,6 +141,7 @@ private fun Start(supported: Boolean, start: (Boolean) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         var proof by remember { mutableStateOf(false) }
         Text(stringResource(R.string.test_scope))
+        PairingStep(0)
         Text(stringResource(R.string.transfer))
         Text(stringResource(R.string.requirements))
         if (supported) {
@@ -141,6 +176,7 @@ private fun Step(screen: ScreenState, choose: (Operation) -> Unit) {
         }
         Stage.FIRST_MATCH,
         Stage.SECOND_MATCH -> {
+            PairingStep(if (screen.stage == Stage.FIRST_MATCH) 1 else 2)
             Text(stringResource(R.string.compare_codes))
             Text(screen.details, Modifier.sensitiveData(), fontFamily = FontFamily.Monospace)
             Choice(R.string.match) {
@@ -183,8 +219,61 @@ private fun Step(screen: ScreenState, choose: (Operation) -> Unit) {
         }
         Stage.RESPONSE_BLOCKED -> Text(stringResource(R.string.blocked_reply))
         Stage.REVIEW_CLOSED -> Text(stringResource(R.string.closed_request))
-        Stage.RESULT -> Text(screen.details, Modifier.sensitiveData())
+        Stage.RESULT -> ResultFacts(checkNotNull(screen.result))
     }
+}
+
+@Composable
+private fun PairingStep(stage: Int) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        SplitDisc(stage, Modifier.size(64.dp))
+        val title =
+            when (stage) {
+                1 -> R.string.first_code
+                2 -> R.string.second_code
+                else -> R.string.pairing_steps
+            }
+        Text(
+            stringResource(title),
+            Modifier.semantics { heading() },
+            style = MaterialTheme.typography.titleMedium,
+        )
+    }
+}
+
+@Composable
+private fun ResultFacts(result: ContactResult) {
+    Text(
+        stringResource(R.string.contact_result),
+        Modifier.semantics { heading() },
+        style = MaterialTheme.typography.titleLarge,
+    )
+    StatusView(
+        StatusContent(StatusRole.Neutral, StatusSymbol.Smartphone, result.decision),
+        Modifier.sensitiveData(),
+    )
+    StatusView(
+        StatusContent(StatusRole.Verified, StatusSymbol.HowToReg, result.signatures),
+        Modifier.sensitiveData(),
+    )
+    StatusView(
+        StatusContent(StatusRole.Verified, StatusSymbol.Schedule, result.timeliness),
+        Modifier.sensitiveData(),
+    )
+    val display =
+        if (result.trustedDisplay) {
+            StatusContent(
+                StatusRole.Verified,
+                StatusSymbol.Verified,
+                stringResource(R.string.trusted_display),
+            )
+        } else {
+            StatusContent(StatusRole.Neutral, StatusSymbol.Help, stringResource(R.string.no_proof))
+        }
+    StatusView(display, Modifier.sensitiveData())
 }
 
 @Composable
@@ -224,8 +313,14 @@ private fun Review(screen: ScreenState, choose: (Action) -> Unit) {
         Deadline(screen.deadline)
         ContactApproval(screen.details, screen.deadline, { choose(Action.APPROVE) }) {
             DeclineDecision(R.string.decline, screen.deadline) { choose(Action.DECLINE) }
-            Text(stringResource(R.string.update_during_review))
-            Choice(R.string.read_key_offer) { choose(Action.CHALLENGE) }
+            var showUpdate by remember(screen.details, screen.deadline) { mutableStateOf(false) }
+            TextButton(onClick = { showUpdate = !showUpdate }) {
+                Text(stringResource(if (showUpdate) R.string.hide_update else R.string.show_update))
+            }
+            if (showUpdate) {
+                Text(stringResource(R.string.update_during_review))
+                Choice(R.string.read_key_offer) { choose(Action.CHALLENGE) }
+            }
         }
     }
 }

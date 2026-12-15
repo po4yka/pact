@@ -44,8 +44,8 @@ class ExchangeDeviceTest {
         assertArrayEquals(reply, answer.reply(true))
         answer.handoff(reply)
         val result = ask.accept(reply)
-        assertTrue(result.contains("confirmed the test contact check"))
-        assertTrue(result.contains("No trusted display proof"))
+        assertTrue(result.decision.contains("confirmed the test contact check"))
+        assertTrue(!result.trustedDisplay)
         assertThrows(ExchangeException.Stale::class.java) { ask.accept(reply) }
     }
 
@@ -63,7 +63,7 @@ class ExchangeDeviceTest {
         rotate(owner = ask, peer = answer)
         assertEquals(deadline, ask.deadlineSeconds())
         assertThrows(ExchangeException.Stale::class.java) { answer.resendReply() }
-        assertTrue(ask.accept(offline).contains("declined the test contact check"))
+        assertTrue(ask.accept(offline).decision.contains("declined the test contact check"))
     }
 
     @Test

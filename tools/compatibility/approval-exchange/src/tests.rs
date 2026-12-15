@@ -243,8 +243,10 @@ fn authenticates_both_decisions_and_releases_only_committed_bytes() {
         b.session.handoff(packet.clone()).unwrap();
         assert_eq!(b.prompts.load(Ordering::Acquire), 2);
         let result = a.session.accept(packet.clone()).unwrap();
-        assert!(result.contains(word));
-        assert!(result.contains("No trusted display proof."));
+        assert!(result.decision.contains(word));
+        assert!(result.signatures.contains("Both signatures matched"));
+        assert!(result.timeliness.contains("within five minutes"));
+        assert!(!result.trusted_display);
         assert_eq!(a.session.accept(packet), Err(ExchangeError::Stale));
     }
 }
