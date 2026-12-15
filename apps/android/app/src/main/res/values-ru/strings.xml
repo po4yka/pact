@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="app_name">Pact</string>
+    <string name="vault_prompt_title">Подтвердите доступ к хранилищу</string>
+    <string name="vault_prompt_subtitle">Для операции с ключом используйте биометрию или код устройства.</string>
+    <string name="tab_vault">Хранилище</string>
+    <string name="tab_about">О Pact</string>
+</resources>
