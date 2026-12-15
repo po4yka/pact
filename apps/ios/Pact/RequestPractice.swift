@@ -52,7 +52,11 @@ struct PracticeHeader: View {
                         .accessibilityAddTraits(.isHeader)
                 }
             }
-            Text(notice).font(.callout).fixedSize(horizontal: false, vertical: true)
+            Text(notice)
+                .font(.body)
+                .lineSpacing(3)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.vertical, 6)
     }

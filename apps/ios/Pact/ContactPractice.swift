@@ -56,11 +56,13 @@ struct ContactPractice: View {
                         Text(
                             "Compare each pair. Select the row that differs or confirm that all rows match."
                         )
+                        .font(.headline)
+                        .lineSpacing(3)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                         .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityFocused($startFocused)
                     }
                 }
-                .accessibilityElement(children: .combine)
-                .accessibilityFocused($startFocused)
                 if answer != .pending {
                     PracticeGroup {
                         feedback(answer == .correct)
