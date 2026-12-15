@@ -9,6 +9,7 @@ import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -56,6 +57,9 @@ class NavigationLayoutTest {
         }
         compose.onNode(hasText("Vault") and hasClickAction()).assertIsSelected()
         compose.onNodeWithText("About").assertIsDisplayed()
+        compose.waitUntil(timeoutMillis = 5000) {
+            compose.onAllNodesWithText("Check again").fetchSemanticsNodes().size == 1
+        }
         compose.onNodeWithText("Check again").assertIsDisplayed()
         compose.onRoot().captureRoboImage("src/test/screenshots/navigation_$file.png")
     }
