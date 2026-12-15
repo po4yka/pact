@@ -41,6 +41,13 @@ struct ComparisonTests {
         let image = try #require(renderer.uiImage)
         #expect(image.size.height > 200)
         Attachment.record(try #require(image.pngData()), named: "fingerprint-ru.png")
+        let large = ImageRenderer(
+            content: interface.environment(\.dynamicTypeSize, .accessibility5)
+        )
+        let accessible = try #require(large.uiImage)
+        #expect(accessible.size.width == image.size.width)
+        #expect(accessible.size.height > image.size.height * 2)
+        Attachment.record(try #require(accessible.pngData()), named: "fingerprint-ru-large.png")
         let intro = try first.introduce()
         let secondCode = try first.inspect(introduction: second.introduce())
         #expect(try second.inspect(introduction: intro) == secondCode)
@@ -54,12 +61,39 @@ struct ComparisonTests {
     }
 
     @Test
-    func eachDiscHalfStaysVisibleDuringTransferAndComparisonOnly() {
+    func transfersDuringAdmissionKeepBothHalvesNeutral() {
+        func phase(_ action: AdmissionAction, _ code: String? = nil) -> Int? {
+            Step.admission(
+                AdmissionView(
+                    role: .device,
+                    step: "",
+                    fingerprint: code,
+                    actions: [action],
+                    hasPacket: false,
+                    decisionVaultChecks: nil,
+                    deadlineSeconds: nil
+                )
+            ).comparisonPhase
+        }
+        #expect(phase(.readCard) == 0)
+        #expect(phase(.confirmPeer, "00abcdef") == 1)
+        #expect(phase(.readSetup) == 0)
+        #expect(phase(.confirmLink, "fedcba00") == 2)
+        #expect(phase(.verify) == nil)
+    }
+
+    @Test
+    func onlyTheDisplayedCodeHighlightsADiscHalf() {
         #expect(Step.idle.comparisonPhase == 0)
-        #expect(Step.offer.comparisonPhase == 1)
+        #expect(Step.offer.comparisonPhase == 0)
         #expect(Step.firstCode("00abcdef").comparisonPhase == 1)
-        #expect(Step.introduction.comparisonPhase == 2)
+        #expect(Step.introduction.comparisonPhase == 0)
         #expect(Step.secondCode("fedcba00").comparisonPhase == 2)
         #expect(Step.paired.comparisonPhase == nil)
+        let trial = QuorumTrial()
+        #expect(Step.quorum(trial, .receive(.card, 0)).comparisonPhase == 0)
+        #expect(Step.quorum(trial, .compare(.card, "00abcdef")).comparisonPhase == 1)
+        #expect(Step.quorum(trial, .receive(.introduction, 2)).comparisonPhase == 0)
+        #expect(Step.quorum(trial, .compare(.introduction, "fedcba00")).comparisonPhase == 2)
     }
 }

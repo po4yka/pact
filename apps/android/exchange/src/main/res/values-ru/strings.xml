@@ -17,7 +17,7 @@
     <string name="swap_offers">Обменяйтесь предложениями по USB.</string>
     <string name="read_offer">Прочитать встречное предложение</string>
     <string name="compare_codes">При личной встрече сверьте весь код на обоих устройствах. Завершите сеанс при любом отличии.</string>
-    <string name="match">Я сверил оба кода, они совпадают</string>
+    <string name="match">Код совпадает на обоих устройствах</string>
     <string name="swap_introductions">Обменяйтесь зашифрованными данными по USB. Затем сверьте второй код.</string>
     <string name="read_introduction">Прочитать встречные данные</string>
     <string name="paired">Устройства сопряжены для теста. Выберите, какое устройство отправит запрос, а какое ответит.</string>

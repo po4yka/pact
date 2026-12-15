@@ -1321,12 +1321,12 @@
         }
       }
     },
-    "The full codes match": {
+    "The full code matches on both devices": {
       "localizations": {
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Коды полностью совпадают"
+            "value": "Код совпадает на обоих устройствах"
           }
         }
       }

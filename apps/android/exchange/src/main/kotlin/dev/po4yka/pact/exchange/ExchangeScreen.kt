@@ -240,28 +240,30 @@ private fun Step(screen: ScreenState, choose: (Operation) -> Unit) {
 
 internal fun ScreenState.comparisonPhase(): Int? =
     when (stage) {
-        Stage.START -> 0
+        Stage.START,
         Stage.OFFER,
-        Stage.FIRST_MATCH -> 1
-        Stage.INTRODUCTION,
-        Stage.SECOND_MATCH -> 2
+        Stage.INTRODUCTION -> 0
+        Stage.FIRST_MATCH -> if (busy || details.isEmpty()) 0 else 1
+        Stage.SECOND_MATCH -> if (busy || details.isEmpty()) 0 else 2
         Stage.QUORUM ->
             when (quorum?.step) {
                 QuorumStep.CARDS,
-                QuorumStep.FIRST_MATCH -> 1
-                QuorumStep.INTRODUCTIONS,
-                QuorumStep.SECOND_MATCH -> 2
+                QuorumStep.INTRODUCTIONS -> 0
+                QuorumStep.FIRST_MATCH -> if (busy || details.isEmpty()) 0 else 1
+                QuorumStep.SECOND_MATCH -> if (busy || details.isEmpty()) 0 else 2
                 else -> null
             }
         Stage.ADMISSION ->
-            when {
-                admission?.actions?.any {
-                    it == AdmissionAction.READ_CARD || it == AdmissionAction.CONFIRM_PEER
-                } == true -> 1
-                admission?.actions?.any {
-                    it == AdmissionAction.READ_SETUP || it == AdmissionAction.CONFIRM_LINK
-                } == true -> 2
-                else -> null
+            admission?.let {
+                when {
+                    AdmissionAction.READ_CARD in it.actions ||
+                        AdmissionAction.READ_SETUP in it.actions -> 0
+                    it.fingerprint == null -> null
+                    busy -> 0
+                    AdmissionAction.CONFIRM_PEER in it.actions -> 1
+                    AdmissionAction.CONFIRM_LINK in it.actions -> 2
+                    else -> null
+                }
             }
         else -> null
     }

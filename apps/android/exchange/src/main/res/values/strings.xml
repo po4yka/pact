@@ -17,7 +17,7 @@
     <string name="swap_offers">Exchange the two offers by USB.</string>
     <string name="read_offer">Read the other offer</string>
     <string name="compare_codes">Compare the whole code on both devices in person. End the session if any character differs.</string>
-    <string name="match">I checked both codes and they match</string>
+    <string name="match">The full code matches on both devices</string>
     <string name="swap_introductions">Exchange the two introductions by USB. You will compare a second code.</string>
     <string name="read_introduction">Read the other introduction</string>
     <string name="paired">Devices paired for this test. Choose which device will ask and which will answer.</string>
