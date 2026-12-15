@@ -6,8 +6,8 @@
     <string name="request_notice">Это тренировка. Запросы не отправляются.</string>
     <string name="request_question">Какой вывод можно сделать?</string>
     <string name="contact_lesson">Сверьте два кода</string>
-    <string name="contact_notice">Это тренировка. Коды не связывают устройства и не сохраняют контакты.</string>
-    <string name="contact_instruction">Сравните пары. Выберите строку с отличием или подтвердите, что все строки совпадают.</string>
+    <string name="contact_notice">Учебные коды. Контакт не сохраняется.</string>
+    <string name="contact_instruction">Выберите строку с отличием. Если отличий нет, подтвердите совпадение.</string>
     <string name="contact_same">Все строки совпадают</string>
     <string name="contact_explain">При встрече сравните коды целиком на обоих телефонах. Если различается хотя бы один символ, остановитесь.</string>
     <string name="contact_equal">Все строки совпадают. При настоящей сверке также убедитесь, что перед вами нужный человек.</string>
