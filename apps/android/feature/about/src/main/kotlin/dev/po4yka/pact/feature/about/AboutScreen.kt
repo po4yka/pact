@@ -52,6 +52,7 @@ internal fun AboutScreen(
     onOpenProfile: (ProfileId) -> Unit,
     selection: ProfileId? = null,
     viewModel: AboutViewModel = hiltViewModel(),
+    bounds: @Composable (String) -> Modifier = { Modifier },
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     AboutContent(
@@ -59,6 +60,7 @@ internal fun AboutScreen(
         onOpenProfile = onOpenProfile,
         onRetry = viewModel::retry,
         selection = selection,
+        bounds = bounds,
     )
 }
 
@@ -69,6 +71,7 @@ internal fun AboutContent(
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
     selection: ProfileId? = null,
+    bounds: @Composable (String) -> Modifier = { Modifier },
 ) {
     Scaffold(modifier = modifier, contentWindowInsets = WindowInsets.safeDrawing) { innerPadding ->
         val contentModifier = Modifier.fillMaxSize().consumeWindowInsets(innerPadding)
@@ -84,6 +87,7 @@ internal fun AboutContent(
                 CoreInfoContent(
                     info = uiState.info,
                     selection = selection,
+                    bounds = bounds,
                     onOpenProfile = onOpenProfile,
                     contentPadding = innerPadding,
                     modifier = contentModifier,
@@ -107,6 +111,7 @@ private fun CoreInfoContent(
     onOpenProfile: (ProfileId) -> Unit,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
+    bounds: @Composable (String) -> Modifier,
 ) {
     LazyColumn(modifier = modifier, contentPadding = contentPadding) {
         item(key = "title") { ScreenTitle(stringResource(R.string.about_title)) }
@@ -128,7 +133,7 @@ private fun CoreInfoContent(
             }
         }
         items(items = info.profiles, key = { it.id.value }) { profile ->
-            ProfileRow(profile, profile.id == selection, onOpenProfile)
+            ProfileRow(profile, profile.id == selection, onOpenProfile, bounds(profile.id.value))
         }
         item(key = "version") {
             Text(
@@ -148,6 +153,7 @@ private fun ProfileRow(
     profile: CryptoProfile,
     isSelected: Boolean,
     onOpenProfile: (ProfileId) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
     val background by
@@ -161,6 +167,7 @@ private fun ProfileRow(
             Modifier.widthIn(max = 600.dp)
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 3.dp)
+                .then(modifier)
                 .clip(MaterialTheme.shapes.large)
                 .background(background)
                 .semantics { selected = isSelected }

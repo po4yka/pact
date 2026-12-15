@@ -50,6 +50,7 @@ val profilePaneWidth = 720.dp
 /** Adds the entries of this feature to the navigation display of the application. */
 fun EntryProviderScope<NavKey>.aboutEntries(
     paneSelection: ProfileKey? = null,
+    bounds: @Composable (String) -> Modifier = { Modifier },
     onOpenProfile: (ProfileKey) -> Unit,
     onBack: () -> Unit,
 ) {
@@ -62,17 +63,18 @@ fun EntryProviderScope<NavKey>.aboutEntries(
             list = {
                 AboutScreen(
                     onOpenProfile = open,
+                    bounds = bounds,
                     selection = paneSelection?.let { ProfileId(it.profileId) },
                 )
             },
-            detail = { ProfileScreen(it, onBack) },
+            detail = { ProfileScreen(it, onBack, modifier = bounds(it.profileId)) },
         )
     }
     entry<ProfileKey> { key ->
         AboutLayout(
             selection = key,
             list = { AboutScreen(onOpenProfile = open, selection = ProfileId(key.profileId)) },
-            detail = { ProfileScreen(it, onBack) },
+            detail = { ProfileScreen(it, onBack, modifier = bounds(it.profileId)) },
         )
     }
 }

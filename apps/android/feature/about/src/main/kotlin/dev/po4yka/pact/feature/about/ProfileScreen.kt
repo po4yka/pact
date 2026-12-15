@@ -30,6 +30,7 @@ import dev.po4yka.pact.core.ffi.CryptoProfile
 internal fun ProfileScreen(
     key: ProfileKey,
     onBack: () -> Unit,
+    modifier: Modifier = Modifier,
     viewModel: ProfileViewModel =
         hiltViewModel<ProfileViewModel, ProfileViewModel.Factory>(
             key = key.profileId,
@@ -37,7 +38,12 @@ internal fun ProfileScreen(
         ),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    ProfileContent(uiState = uiState, onRetry = viewModel::retry, onBack = onBack)
+    ProfileContent(
+        uiState = uiState,
+        onRetry = viewModel::retry,
+        onBack = onBack,
+        modifier = modifier,
+    )
 }
 
 /**

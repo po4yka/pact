@@ -3,6 +3,7 @@
 package dev.po4yka.pact
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -28,6 +29,7 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.serialization.SavedStateConfiguration
 import dev.po4yka.pact.feature.about.AboutKey
@@ -89,27 +91,39 @@ fun PactNavDisplay(
     val current = if (backStack.last() is ProfileKey) AboutKey else backStack.last()
     PactDestinations(current, select, modifier) { split ->
         val pane = (backStack.last() as? ProfileKey)?.takeIf { split }
-        NavDisplay(
-            backStack = if (pane == null) backStack else backStack.dropLast(1),
-            modifier = Modifier.fillMaxSize(),
-            onBack = { if (backStack.size > 1) backStack.removeLastOrNull() },
-            entryDecorators =
-                listOf(
-                    rememberSaveableStateHolderNavEntryDecorator(),
-                    rememberViewModelStoreNavEntryDecorator(),
-                ),
-            entryProvider =
-                entryProvider {
-                    entry<VaultKey> { content() }
-                    aboutEntries(
-                        paneSelection = pane,
-                        onOpenProfile = select,
-                        onBack = {
-                            if (backStack.lastOrNull() is ProfileKey) backStack.removeLastOrNull()
-                        },
+        SharedTransitionLayout {
+            val bounds: @Composable (String) -> Modifier = { id ->
+                if (split) Modifier
+                else
+                    Modifier.sharedBounds(
+                        sharedContentState = rememberSharedContentState(id),
+                        animatedVisibilityScope = LocalNavAnimatedContentScope.current,
                     )
-                },
-        )
+            }
+            NavDisplay(
+                backStack = if (pane == null) backStack else backStack.dropLast(1),
+                modifier = Modifier.fillMaxSize(),
+                onBack = { if (backStack.size > 1) backStack.removeLastOrNull() },
+                entryDecorators =
+                    listOf(
+                        rememberSaveableStateHolderNavEntryDecorator(),
+                        rememberViewModelStoreNavEntryDecorator(),
+                    ),
+                entryProvider =
+                    entryProvider {
+                        entry<VaultKey> { content() }
+                        aboutEntries(
+                            paneSelection = pane,
+                            bounds = bounds,
+                            onOpenProfile = select,
+                            onBack = {
+                                if (backStack.lastOrNull() is ProfileKey)
+                                    backStack.removeLastOrNull()
+                            },
+                        )
+                    },
+            )
+        }
         BackHandler(enabled = pane != null) {
             if (backStack.lastOrNull() is ProfileKey) backStack.removeLastOrNull()
         }
