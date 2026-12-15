@@ -16,6 +16,7 @@ let settings: [SwiftSetting] = [
 
 let package = Package(
     name: "PactVault",
+    defaultLocalization: "en",
     platforms: [.iOS("27.0")],
     products: [
         .library(name: "PactVault", targets: ["PactVault"])
@@ -29,6 +30,7 @@ let package = Package(
         .target(
             name: "PactVault",
             dependencies: ["PactCoreFFI", "PactDesign"],
+            resources: [.process("Localizable.xcstrings")],
             swiftSettings: settings
         ),
         .testTarget(

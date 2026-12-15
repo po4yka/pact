@@ -14,6 +14,7 @@ struct VaultAccess: View {
     let perform: (VaultEntry) -> Void
     let retry: () -> Void
     var opening = false
+    var signInCancelled = false
     @State private var expanded = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -36,14 +37,17 @@ struct VaultAccess: View {
 
     @ViewBuilder private var introduction: some View {
         if let failure {
-            ContentUnavailableView {
-                Label(
-                    failure == .outcomeUnknown ? "Check the change" : "Vault unavailable",
-                    systemImage: "exclamationmark.triangle"
-                )
-            } description: {
-                Text(failure.vaultMessage).foregroundStyle(.primary)
+            VStack(spacing: 12) {
+                Image(systemName: failure == .cancelled ? "lock" : "exclamationmark.triangle")
+                    .font(.system(size: 50))
+                    .frame(height: 90)
+                    .accessibilityHidden(true)
+                Text(failure.heading(signInCancelled: signInCancelled))
+                    .font(.title2.bold())
+                    .accessibilityAddTraits(.isHeader)
+                Text(failure.vaultMessage)
             }
+            .multilineTextAlignment(.center)
         } else if let entry {
             VStack(spacing: 12) {
                 if entry == .create {
@@ -60,9 +64,9 @@ struct VaultAccess: View {
                     .font(.title2.bold())
                     .accessibilityAddTraits(.isHeader)
                 if entry == .create {
-                    Text("Pact stores your encrypted data on this device.")
+                    Text(vaultText("Pact stores your encrypted data on this device."))
                 } else if entry == .resume {
-                    Text("Continue setup on this device.")
+                    Text(vaultText("Continue setup on this device."))
                 }
             }
             .multilineTextAlignment(.center)
@@ -77,10 +81,10 @@ struct VaultAccess: View {
 
     @ViewBuilder private var action: some View {
         if checking || (entry == nil && failure == nil) {
-            ProgressView("Checking vault")
+            ProgressView { Text(vaultText("Checking vault")) }
                 .frame(minHeight: 60)
         } else if opening, let entry {
-            ProgressView(entry.progress)
+            ProgressView { Text(entry.progress) }
                 .frame(minHeight: 60)
         } else {
             Button {
@@ -90,7 +94,7 @@ struct VaultAccess: View {
                     retry()
                 }
             } label: {
-                Text(next?.title ?? "Check again")
+                Text(actionTitle)
                     .font(.headline)
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
@@ -108,14 +112,18 @@ struct VaultAccess: View {
                     Text(readiness.authentication.guidance)
                 }
                 Text(readiness.signingGuidance)
-                Text("These checks do not test access to the vault.")
+                Text(vaultText("These checks do not test access to the vault."))
             }
             .font(.callout)
             .padding(.vertical, 8)
         } label: {
-            Label("Device support", systemImage: "iphone")
-                .font(.headline)
-                .frame(minHeight: 44)
+            Label {
+                Text(vaultText("Device support"))
+            } icon: {
+                Image(systemName: "iphone")
+            }
+            .font(.headline)
+            .frame(minHeight: 44)
         }
         .tint(.primary)
         .padding(.horizontal, 18)
@@ -124,6 +132,12 @@ struct VaultAccess: View {
         .transaction { transaction in
             if reduceMotion { transaction.disablesAnimations = true }
         }
+    }
+
+    private var actionTitle: LocalizedStringResource {
+        if failure == .cancelled { return vaultText("Try again") }
+        if failure == .outcomeUnknown { return vaultText("Check the last change") }
+        return next?.title ?? vaultText("Check again")
     }
 
     private var next: VaultEntry? {
@@ -139,46 +153,60 @@ extension VaultAuthentication {
 }
 
 extension VaultEntry {
-    fileprivate var heading: LocalizedStringKey {
+    fileprivate var heading: LocalizedStringResource {
         switch self {
-        case .create: "Your local vault"
-        case .resume: "Setup is incomplete"
-        case .unlock: "Vault locked"
+        case .create: vaultText("Your local vault")
+        case .resume: vaultText("Setup is incomplete")
+        case .unlock: vaultText("Vault locked")
         }
     }
 
-    var title: LocalizedStringKey {
+    var title: LocalizedStringResource {
         switch self {
-        case .create: "Create vault"
-        case .resume: "Continue setup"
-        case .unlock: "Unlock vault"
+        case .create: vaultText("Create vault")
+        case .resume: vaultText("Continue setup")
+        case .unlock: vaultText("Unlock vault")
         }
     }
 
-    fileprivate var progress: LocalizedStringKey {
+    fileprivate var progress: LocalizedStringResource {
         switch self {
-        case .create: "Creating vault"
-        case .resume: "Continuing setup"
-        case .unlock: "Unlocking vault"
+        case .create: vaultText("Creating vault")
+        case .resume: vaultText("Continuing setup")
+        case .unlock: vaultText("Unlocking vault")
         }
     }
 }
 
 extension PactCoreError {
+    func heading(signInCancelled: Bool) -> LocalizedStringResource {
+        switch self {
+        case .cancelled:
+            signInCancelled ? vaultText("Sign-in canceled") : vaultText("Action canceled")
+        case .outcomeUnknown: vaultText("Change not confirmed")
+        default: vaultText("Vault unavailable")
+        }
+    }
+
     var vaultMessage: LocalizedStringResource {
         switch self {
         case .unsupportedCapability:
-            "Check your passcode in Settings. Pact needs a protected Keychain on this device."
-        case .locked: "The vault is locked. Check it again to unlock it."
-        case .cancelled: "The operation stopped. Check the vault to try again."
+            vaultText(
+                "Check your passcode in Settings. Pact needs a protected Keychain on this device."
+            )
+        case .locked: vaultText("The vault is locked. Check it again to unlock it.")
+        case .cancelled: vaultText("Your vault is locked. You can try again when you are ready.")
         case .invalidEvidence:
-            "Pact cannot verify the vault. Keep the data and check the device again."
-        case .staleState: "The vault changed. Unlock it again."
-        case .storageFailure: "Pact cannot access the vault. Unlock your device and check again."
-        case .malformedInput: "Pact cannot read this format. Check the vault again."
-        case .internalFailure: "Pact could not complete the operation. Try again."
+            vaultText("Pact cannot verify the vault. Keep the data and check the device again.")
+        case .staleState: vaultText("The vault changed. Unlock it again.")
+        case .storageFailure:
+            vaultText("Pact cannot access the vault. Unlock your device and check again.")
+        case .malformedInput: vaultText("Pact cannot read this format. Check the vault again.")
+        case .internalFailure: vaultText("Pact could not complete the operation. Try again.")
         case .outcomeUnknown:
-            "The change may be saved. Unlock the vault again to see the current state."
+            vaultText(
+                "The change may be saved. Unlock the vault to check it. Pact will not repeat the change."
+            )
         }
     }
 }
