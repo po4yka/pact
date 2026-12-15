@@ -74,6 +74,7 @@ fun VaultScreen(model: VaultViewModel, onAbout: () -> Unit, modifier: Modifier =
                     )
                 }
                 VaultMessages(state, onLock = model::lock)
+                if (status == null && !state.busy) DeviceSupportPanel(state.error)
                 TextButton(
                     onClick = {
                         model.lock()
