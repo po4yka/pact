@@ -211,7 +211,7 @@ struct ContactApproval: View {
             whether a signed answer has a legal effect.
             """
         )
-        Button("Confirm test contact check") { confirming = true }
+        DecisionButton(label: "Confirm test contact check", expiry: expiry) { confirming = true }
             .buttonStyle(.borderedProminent)
             .sheet(isPresented: $confirming) {
                 ConfirmCheck(text: text, expiry: expiry) {
@@ -220,22 +220,6 @@ struct ContactApproval: View {
                 }
                 .privacyCover()
             }
-    }
-}
-
-struct Deadline: View {
-    let expiry: UInt64
-
-    var body: some View {
-        let end = Date(timeIntervalSince1970: Double(expiry))
-        Text("Deadline \(end.formatted(date: .abbreviated, time: .complete))")
-        TimelineView(.periodic(from: .now, by: 1)) { clock in
-            if clock.date < end {
-                Text("Time left \(end, style: .timer)")
-            } else {
-                Text("The deadline has passed.")
-            }
-        }
     }
 }
 
@@ -255,7 +239,7 @@ private struct ConfirmCheck: View {
                 Text("Sign this contact check?").font(.title)
                 Text(verbatim: text)
                 Deadline(expiry: expiry)
-                Button("Sign my approval of this contact check", action: approve)
+                DecisionButton(label: "Confirm test contact check", expiry: expiry, action: approve)
                     .buttonStyle(.borderedProminent)
                     .disabled(!visible || !ready)
                 Button("Cancel", role: .cancel) { dismiss() }.buttonStyle(.bordered)

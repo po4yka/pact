@@ -35,7 +35,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.sensitiveData
-import java.time.Instant
 import kotlinx.coroutines.delay
 
 private enum class Setup {
@@ -228,21 +227,11 @@ internal fun Choice(title: Int, action: () -> Unit) {
 }
 
 @Composable
-internal fun Deadline(deadline: Long?) {
-    deadline?.let {
-        Text(
-            stringResource(R.string.deadline, Instant.ofEpochSecond(it).toString()),
-            Modifier.sensitiveData(),
-        )
-    }
-}
-
-@Composable
 private fun Review(screen: ScreenState, choose: (Action) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text(screen.details, Modifier.sensitiveData())
         Deadline(screen.deadline)
-        ContactApproval({ choose(Action.APPROVE) }) {
+        ContactApproval(screen.deadline, { choose(Action.APPROVE) }) {
             Choice(R.string.decline) { choose(Action.DECLINE) }
             Text(stringResource(R.string.update_during_review))
             Choice(R.string.read_key_offer) { choose(Action.CHALLENGE) }
@@ -251,8 +240,17 @@ private fun Review(screen: ScreenState, choose: (Action) -> Unit) {
 }
 
 @Composable
-internal fun ContactApproval(approve: () -> Unit, content: @Composable () -> Unit) {
-    var confirming by remember { mutableStateOf(false) }
+internal fun ContactApproval(
+    deadline: Long?,
+    approve: () -> Unit,
+    content: @Composable () -> Unit,
+) {
+    if (deadline == null) {
+        Text(stringResource(R.string.deadline_passed), Modifier.sensitiveData())
+        return
+    }
+    var confirming by remember(deadline) { mutableStateOf(false) }
+    val valid = remainingMinutes(deadline) >= 0
     Text(stringResource(R.string.transferable))
     if (confirming) {
         var ready by remember { mutableStateOf(false) }
@@ -261,15 +259,15 @@ internal fun ContactApproval(approve: () -> Unit, content: @Composable () -> Uni
             ready = true
         }
         Button(
-            approve,
+            { if (beforeDeadline(deadline)) approve() },
             Modifier.fillMaxWidth().sensitiveData(),
-            enabled = ready,
+            enabled = ready && valid,
         ) {
             Text(stringResource(R.string.sign_reply), Modifier.sensitiveData())
         }
         Choice(android.R.string.cancel) { confirming = false }
     } else {
-        Button({ confirming = true }, Modifier.fillMaxWidth().sensitiveData()) {
+        Button({ confirming = true }, Modifier.fillMaxWidth().sensitiveData(), enabled = valid) {
             Text(stringResource(R.string.approve), Modifier.sensitiveData())
         }
         content()

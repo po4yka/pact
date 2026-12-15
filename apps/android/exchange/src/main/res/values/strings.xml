@@ -21,7 +21,13 @@
     <string name="request">Ask for a test contact check</string>
     <string name="read_request">Review the incoming test request</string>
     <string name="request_ready">Transfer your request by USB and wait for the answer.</string>
-    <string name="deadline">Interactive test. Deadline in UTC is %1$s.</string>
+    <string name="deadline">Deadline %1$s, %2$s</string>
+    <string name="deadline_passed">The deadline has passed.</string>
+    <string name="deadline_soon">The request ends in less than 1 minute.</string>
+    <plurals name="deadline_minutes">
+        <item quantity="one">The request ends in %1$d minute.</item>
+        <item quantity="other">The request ends in %1$d minutes.</item>
+    </plurals>
     <string name="read_reply">Check the incoming answer</string>
     <string name="transferable">The person who asked can show your approval to others.\n\nWhen you approve, this device signs your answer. The person who asked keeps the signed answer. They can show it to other people, and those people can check that this device signed it. Pact cannot take back a signed answer. Pact does not decide whether a signed answer has a legal effect.</string>
     <string name="approve">Confirm this test contact check</string>

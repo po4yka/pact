@@ -82,7 +82,11 @@ internal fun AdmissionScreen(view: AdmissionView, choose: (AdmissionCommand) -> 
             }
         }
         if (reviewing) {
-            ContactApproval({ choose(AdmissionCommand.Submit(AdmissionAction.VERIFY)) }, actions)
+            ContactApproval(
+                deadline,
+                { choose(AdmissionCommand.Submit(AdmissionAction.VERIFY)) },
+                actions,
+            )
         } else {
             actions()
         }
