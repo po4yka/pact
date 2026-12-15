@@ -102,7 +102,7 @@ struct PrivacyCoverView: View {
             Image(systemName: "lock.fill")
                 .font(.largeTitle)
                 .accessibilityHidden(true)
-            Text(reason.message, bundle: .module)
+            Text(reason.message, bundle: .pactDesign)
                 .font(.body)
                 .multilineTextAlignment(.center)
         }
@@ -124,5 +124,16 @@ extension PrivacyCoverReason {
             Pact hides its content while the screen is recorded, mirrored, or shared.
             """
         }
+    }
+}
+
+extension Bundle {
+    /// Exchange compiles the shared views directly. The app loads the Swift package.
+    static var pactDesign: Bundle {
+        #if SWIFT_PACKAGE
+            .module
+        #else
+            .main
+        #endif
     }
 }
