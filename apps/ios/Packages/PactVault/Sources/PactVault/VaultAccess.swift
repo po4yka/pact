@@ -50,12 +50,14 @@ struct VaultAccess: View {
             .multilineTextAlignment(.center)
         } else if let entry {
             VStack(spacing: 12) {
-                if entry == .create {
+                if entry == .create || entry == .unlock {
                     SplitDisc(stage: 0)
                         .frame(width: 104, height: 104)
+                        .scaleEffect(opening && !reduceMotion ? 0.96 : 1)
+                        .animation(reduceMotion ? nil : .smooth(duration: 0.18), value: opening)
                         .accessibilityHidden(true)
                 } else {
-                    Image(systemName: entry == .unlock ? "lock" : "arrow.clockwise.circle")
+                    Image(systemName: "arrow.clockwise.circle")
                         .font(.system(size: 50, weight: .regular))
                         .frame(height: 90)
                         .accessibilityHidden(true)
