@@ -24,6 +24,17 @@ import Testing
         #expect(tab == .about)
     }
 
+    @Test func practiceCodesOnlyDifferInTheChosenRow() {
+        for difference: Int? in [nil, 1, 2, 3, 4] {
+            let exercise = CodeExercise(difference: difference)
+            #expect(exercise.rows.count == 4)
+            for (index, row) in exercise.rows.enumerated() {
+                #expect(row.first.count == 4 && row.second.count == 4)
+                #expect((row.first != row.second) == (index + 1 == difference))
+            }
+        }
+    }
+
     @Test func theLiveCompositionReachesTheRustCore() async throws {
         let info = try await AppComposition.live.core.coreInfo()
 
