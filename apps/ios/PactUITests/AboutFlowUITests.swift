@@ -30,7 +30,7 @@ nonisolated final class AboutFlowUITests: XCTestCase {
     private static let voiceOverStepLimit = 20
 
     @MainActor
-    func testTheVaultIsReachableFromANormalLaunch() {
+    func testTheVaultIsReachableFromANormalLaunch() throws {
         let app = XCUIApplication()
         app.launch()
         let tab = app.tabBars.buttons["Vault"]
@@ -39,7 +39,14 @@ nonisolated final class AboutFlowUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Vault"].waitForExistence(timeout: Self.timeout))
         XCTAssertTrue(app.buttons["Unlock vault"].exists)
         XCTAssertTrue(app.buttons["Create vault"].exists)
+        XCTAssertTrue(app.buttons["Unlock vault"].isEnabled)
+        XCTAssertTrue(app.buttons["Create vault"].isEnabled)
         XCTAssertFalse(app.buttons["Rotate data encryption key"].exists)
+        try app.performAccessibilityAudit { issue in Self.isAcceptedAuditIssue(issue) }
+        app.tabBars.buttons["About"].tap()
+        XCTAssertTrue(app.navigationBars["About Pact"].waitForExistence(timeout: Self.timeout))
+        tab.tap()
+        XCTAssertTrue(app.buttons["Unlock vault"].waitForExistence(timeout: Self.timeout))
     }
 
     @MainActor
