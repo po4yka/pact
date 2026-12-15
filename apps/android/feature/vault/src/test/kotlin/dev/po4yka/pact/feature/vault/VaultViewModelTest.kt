@@ -95,6 +95,105 @@ class VaultViewModelTest {
     }
 
     @Test
+    fun aRestartKeepsOnlyTheFailureCategoryUntilTheNextAttempt() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(dispatcher)
+        try {
+            val vault = RecordingVault()
+            val model = VaultViewModel(dispatcher)
+            model.enterForeground { vault }
+            model.create()
+            vault.answer.completeExceptionally(
+                PactCoreException(PactErrorCategory.UNSUPPORTED_CAPABILITY),
+            )
+            testScheduler.runCurrent()
+            model.leaveForeground()
+            model.leaveForeground()
+            val next = RecordingVault()
+            model.enterForeground { next }
+            assertTrue(vault.locked)
+            assertEquals(
+                VaultUiState(error = PactErrorCategory.UNSUPPORTED_CAPABILITY),
+                model.uiState.value,
+            )
+            model.unlock()
+            assertNull(model.uiState.value.error)
+            next.answer.complete(VaultStatus(1uL, "Fresh", 1uL, null))
+            testScheduler.runCurrent()
+            assertEquals("Fresh", model.uiState.value.status?.label)
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
+    @Test
+    fun aCommitWarningSurvivesRepeatedLocksAndAFailedUnlockUntilTheNextSnapshot() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(dispatcher)
+        try {
+            val blocked = RecordingVault()
+            val model = VaultViewModel(dispatcher)
+            model.enterForeground { blocked }
+            model.create()
+            testScheduler.runCurrent()
+            model.leaveForeground()
+            blocked.answer.completeExceptionally(
+                PactCoreException(PactErrorCategory.OUTCOME_UNKNOWN),
+            )
+            testScheduler.runCurrent()
+            model.leaveForeground()
+            assertEquals(VaultUiState(needsReconciliation = true), model.uiState.value)
+
+            val rejected = RecordingVault()
+            model.enterForeground { rejected }
+            model.unlock()
+            rejected.answer.completeExceptionally(PactCoreException(PactErrorCategory.CANCELLED))
+            testScheduler.runCurrent()
+            assertTrue(model.uiState.value.needsReconciliation)
+            assertEquals(PactErrorCategory.CANCELLED, model.uiState.value.error)
+
+            val next = RecordingVault()
+            model.enterForeground { next }
+            model.unlock()
+            assertTrue(model.uiState.value.needsReconciliation)
+            next.answer.complete(VaultStatus(2uL, "Current", 1uL, null))
+            testScheduler.runCurrent()
+            assertFalse(model.uiState.value.needsReconciliation)
+            assertNull(model.uiState.value.error)
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
+    @Test
+    fun aLateCommitWarningCannotReplaceANewerVerifiedSnapshot() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(dispatcher)
+        try {
+            val blocked = RecordingVault()
+            val model = VaultViewModel(dispatcher)
+            model.enterForeground { blocked }
+            model.create()
+            testScheduler.runCurrent()
+            model.lock()
+            val next = RecordingVault()
+            model.enterForeground { next }
+            model.unlock()
+            val current = VaultStatus(2uL, "Current", 1uL, null)
+            next.answer.complete(current)
+            testScheduler.runCurrent()
+            blocked.answer.completeExceptionally(
+                PactCoreException(PactErrorCategory.OUTCOME_UNKNOWN),
+            )
+            testScheduler.runCurrent()
+            assertEquals(VaultUiState(status = current), model.uiState.value)
+            assertFalse(next.locked)
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
+    @Test
     fun anOldConfirmationCannotRotateTheNewRecipientKey() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         Dispatchers.setMain(dispatcher)

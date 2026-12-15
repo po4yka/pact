@@ -21,12 +21,17 @@
     <string name="request">Ask for a test contact check</string>
     <string name="read_request">Review the incoming test request</string>
     <string name="request_ready">Transfer your request by USB and wait for the answer.</string>
-    <string name="deadline">Interactive test. Deadline in UTC is %1$s.</string>
+    <string name="deadline">Deadline %1$s, %2$s</string>
+    <string name="deadline_passed">The deadline has passed.</string>
+    <string name="deadline_soon">The request ends in less than 1 minute.</string>
+    <plurals name="deadline_minutes">
+        <item quantity="one">The request ends in %1$d minute.</item>
+        <item quantity="other">The request ends in %1$d minutes.</item>
+    </plurals>
     <string name="read_reply">Check the incoming answer</string>
     <string name="transferable">The person who asked can show your approval to others.\n\nWhen you approve, this device signs your answer. The person who asked keeps the signed answer. They can show it to other people, and those people can check that this device signed it. Pact cannot take back a signed answer. Pact does not decide whether a signed answer has a legal effect.</string>
     <string name="approve">Confirm this test contact check</string>
     <string name="decline">Decline this test contact check</string>
-    <string name="sign_reply">Sign my approval of this test contact check</string>
     <string name="reply_ready">Transfer your signed test answer by USB before the deadline.</string>
     <string name="authorize_classic">Sign this test with P-256</string>
     <string name="authorize_quantum">Sign this test with ML-DSA-87</string>
@@ -44,7 +49,6 @@
     <string name="resend">Export saved reply again</string>
     <string name="rotate_key">Rotate my test recipient key</string>
     <string name="rotate_warning">This replaces your local X-Wing key. The previous key can only receive for up to 24 hours. A restart, an uncertain clock or another rotation ends this period early.</string>
-    <string name="confirm_rotation">Rotate and sign the key offer</string>
     <string name="rotate_waiting">To test a delayed reply, first copy the request and have the peer export the reply. Rotation removes the request from the export folder.</string>
     <string name="update_saved_reply">Reading a key offer removes this reply from the export folder. A verified key offer blocks further exports of this reply.</string>
     <string name="update_during_review">Checking a new key offer closes this request. You will be unable to answer it.</string>
@@ -83,7 +87,6 @@
     <string name="quorum_match">All four codes and settings match</string>
     <string name="propose_vote">Vote to remove test permission</string>
     <string name="confirm_vote">Check the device and scope. Both votes are required. This vote needs two authorizations. End the test if you disagree.</string>
-    <string name="sign_vote">Sign my test vote</string>
     <string name="collect_vote">Only your vote is ready. The policy has not changed. Put the encrypted vote from Voter in the inbox.</string>
     <string name="vote_ready">Copy your encrypted vote from out to Collector. One vote cannot change the policy. Wait for the complete event from Collector.</string>
     <string name="from_collector">Put the complete event from Collector in the inbox.</string>

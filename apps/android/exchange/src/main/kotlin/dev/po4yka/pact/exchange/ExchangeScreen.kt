@@ -20,7 +20,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -35,8 +34,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.sensitiveData
-import java.time.Instant
-import kotlinx.coroutines.delay
 
 private enum class Setup {
     CONTACT,
@@ -192,14 +189,7 @@ private fun Step(screen: ScreenState, choose: (Operation) -> Unit) {
 
 @Composable
 private fun RotateKey(rotate: () -> Unit) {
-    var confirming by remember { mutableStateOf(false) }
-    if (confirming) {
-        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Text(stringResource(R.string.rotate_warning))
-            Choice(R.string.confirm_rotation, rotate)
-            Choice(android.R.string.cancel) { confirming = false }
-        }
-    } else Choice(R.string.rotate_key) { confirming = true }
+    ConfirmDecision(R.string.rotate_key, stringResource(R.string.rotate_warning), approve = rotate)
 }
 
 @Composable
@@ -228,22 +218,12 @@ internal fun Choice(title: Int, action: () -> Unit) {
 }
 
 @Composable
-internal fun Deadline(deadline: Long?) {
-    deadline?.let {
-        Text(
-            stringResource(R.string.deadline, Instant.ofEpochSecond(it).toString()),
-            Modifier.sensitiveData(),
-        )
-    }
-}
-
-@Composable
 private fun Review(screen: ScreenState, choose: (Action) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text(screen.details, Modifier.sensitiveData())
         Deadline(screen.deadline)
-        ContactApproval({ choose(Action.APPROVE) }) {
-            Choice(R.string.decline) { choose(Action.DECLINE) }
+        ContactApproval(screen.details, screen.deadline, { choose(Action.APPROVE) }) {
+            DeclineDecision(R.string.decline, screen.deadline) { choose(Action.DECLINE) }
             Text(stringResource(R.string.update_during_review))
             Choice(R.string.read_key_offer) { choose(Action.CHALLENGE) }
         }
@@ -251,27 +231,17 @@ private fun Review(screen: ScreenState, choose: (Action) -> Unit) {
 }
 
 @Composable
-internal fun ContactApproval(approve: () -> Unit, content: @Composable () -> Unit) {
-    var confirming by remember { mutableStateOf(false) }
-    Text(stringResource(R.string.transferable))
-    if (confirming) {
-        var ready by remember { mutableStateOf(false) }
-        LaunchedEffect(Unit) {
-            delay(1000L)
-            ready = true
-        }
-        Button(
-            approve,
-            Modifier.fillMaxWidth().sensitiveData(),
-            enabled = ready,
-        ) {
-            Text(stringResource(R.string.sign_reply), Modifier.sensitiveData())
-        }
-        Choice(android.R.string.cancel) { confirming = false }
-    } else {
-        Button({ confirming = true }, Modifier.fillMaxWidth().sensitiveData()) {
-            Text(stringResource(R.string.approve), Modifier.sensitiveData())
-        }
-        content()
+internal fun ContactApproval(
+    details: String,
+    deadline: Long?,
+    approve: () -> Unit,
+    content: @Composable () -> Unit,
+) {
+    if (deadline == null) {
+        Text(stringResource(R.string.deadline_passed), Modifier.sensitiveData())
+        return
     }
+    Text(stringResource(R.string.transferable))
+    ConfirmDecision(R.string.approve, details, deadline, approve)
+    content()
 }

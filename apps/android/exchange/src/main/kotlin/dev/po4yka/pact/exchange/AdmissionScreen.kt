@@ -78,11 +78,27 @@ internal fun AdmissionScreen(view: AdmissionView, choose: (AdmissionCommand) -> 
         val actions: @Composable () -> Unit = {
             for (action in view.actions) {
                 if (reviewing && action == AdmissionAction.VERIFY) continue
-                Choice(action.label) { choose(AdmissionCommand.Submit(action)) }
+                if (action == AdmissionAction.CONSENT || action == AdmissionAction.ADMIT) {
+                    val terms = stringResource(R.string.admission_terms)
+                    ConfirmDecision(action.label, "${view.step}\n\n$terms") {
+                        choose(AdmissionCommand.Submit(action))
+                    }
+                } else if (action == AdmissionAction.DECLINE) {
+                    DeclineDecision(action.label, deadline) {
+                        choose(AdmissionCommand.Submit(action))
+                    }
+                } else {
+                    Choice(action.label) { choose(AdmissionCommand.Submit(action)) }
+                }
             }
         }
         if (reviewing) {
-            ContactApproval({ choose(AdmissionCommand.Submit(AdmissionAction.VERIFY)) }, actions)
+            ContactApproval(
+                view.step,
+                deadline,
+                { choose(AdmissionCommand.Submit(AdmissionAction.VERIFY)) },
+                actions,
+            )
         } else {
             actions()
         }

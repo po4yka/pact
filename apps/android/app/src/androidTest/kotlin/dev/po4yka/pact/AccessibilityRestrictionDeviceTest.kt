@@ -63,6 +63,7 @@ class AccessibilityRestrictionDeviceTest {
             scenario.onActivity { it.setSensitive(true) }
             service.clearCache()
             assertNull(service.rootInActiveWindow)
+            scenario.onActivity { assertTrue(it.hasWindowFocus()) }
         }
     }
 
@@ -111,7 +112,7 @@ class AccessibilityRestrictionDeviceTest {
             }
             val service = instrumentation.getUiAutomation(FLAG_NOT_ACCESSIBILITY_TOOL)
             service.waitForTexts { "Press" in it }
-            val node = checkNotNull(service.rootInActiveWindow?.let { nodeWithText(it, "Press") })
+            val node = checkNotNull(service.pactRoot()?.let { nodeWithText(it, "Press") })
 
             assertTrue(node.performAction(AccessibilityNodeInfo.ACTION_CLICK))
             instrumentation.waitForIdleSync()
@@ -138,9 +139,14 @@ class AccessibilityRestrictionDeviceTest {
     private fun MainActivity.composeHost(): View =
         window.findViewById<ViewGroup>(android.R.id.content).getChildAt(0)
 
+    private fun UiAutomation.pactRoot(): AccessibilityNodeInfo? = rootInActiveWindow?.takeIf {
+        it.packageName == instrumentation.targetContext.packageName
+    }
+
     private fun UiAutomation.waitForRoot(): AccessibilityNodeInfo? {
         repeat(ATTEMPTS) {
-            rootInActiveWindow?.let { root ->
+            clearCache()
+            pactRoot()?.let { root ->
                 return root
             }
             Thread.sleep(INTERVAL_MS)
@@ -153,7 +159,7 @@ class AccessibilityRestrictionDeviceTest {
         var texts = emptyList<String>()
         repeat(ATTEMPTS) {
             clearCache()
-            texts = rootInActiveWindow?.let(::nodesOf).orEmpty().flatMap(::textsOf)
+            texts = pactRoot()?.let(::nodesOf).orEmpty().flatMap(::textsOf)
             if (done(texts)) return texts
             Thread.sleep(INTERVAL_MS)
         }

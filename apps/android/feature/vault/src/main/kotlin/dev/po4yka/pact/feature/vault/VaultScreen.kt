@@ -74,6 +74,7 @@ fun VaultScreen(model: VaultViewModel, onAbout: () -> Unit, modifier: Modifier =
                     )
                 }
                 VaultMessages(state, onLock = model::lock)
+                if (status == null && !state.busy) DeviceSupportPanel(state.error)
                 TextButton(
                     onClick = {
                         model.lock()
@@ -102,6 +103,9 @@ private fun VaultMessages(state: VaultUiState, onLock: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (state.busy) CircularProgressIndicator()
         if (state.seedVerified) Text(stringResource(R.string.vault_seed_checked))
+        if (state.needsReconciliation && state.error != PactErrorCategory.OUTCOME_UNKNOWN) {
+            Text(stringResource(R.string.vault_outcome_unknown))
+        }
         state.error?.let { Text(stringResource(it.message())) }
         if (state.status != null || state.busy) {
             TextButton(onClick = onLock) { Text(stringResource(R.string.vault_lock)) }

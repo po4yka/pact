@@ -10,6 +10,20 @@ import Testing
 
 @MainActor
 struct StageTests {
+    @Test
+    func requestTimeUsesWholeMinutesAndClosesAtExpiry() {
+        func status(_ now: TimeInterval) -> RemainingTime {
+            RemainingTime(expiry: 300, at: Date(timeIntervalSince1970: now))
+        }
+        #expect(status(180) == .minutes(2))
+        #expect(status(240) == .minutes(1))
+        #expect(status(240.1) == .lessThanOneMinute)
+        #expect(status(299.99) == .lessThanOneMinute)
+        #expect(status(300) == .expired)
+        #expect(status(301) == .expired)
+        #expect(status(-1) == .expired)
+    }
+
     #if targetEnvironment(simulator)
         @Test
         func aSimulatorCannotCreateAPairingOffer() throws {

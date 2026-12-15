@@ -40,7 +40,6 @@ struct QuorumView: View {
     let model: StageModel
     let trial: QuorumTrial
     let step: QuorumStep
-    @State private var signing = false
 
     var body: some View {
         LabeledContent("This device", value: trial.role.rawValue)
@@ -67,7 +66,7 @@ struct QuorumView: View {
             button("All four codes and settings match", .match(round))
         case .review(let text):
             Text(verbatim: text)
-            review
+            review(text)
         case .voted:
             Text("One vote cannot change the policy.")
             if trial.role == .collector {
@@ -96,21 +95,18 @@ struct QuorumView: View {
     }
 
     @ViewBuilder
-    private var review: some View {
+    private func review(_ details: String) -> some View {
         switch trial.role {
         case .collector, .voter:
             let current = model.generation
             Text("Check the device and scope. Both votes are needed. End the test if you disagree.")
             Text("Recipients can keep and show the signed votes. Pact cannot recall a copy.")
-            Button("Vote to remove test permission") { signing = true }
-                .alert("Sign this test vote?", isPresented: $signing) {
-                    Button("Cancel", role: .cancel) {}
-                    Button("Sign vote", role: .destructive) {
-                        model.run(.quorum(trial, .vote), generation: current)
-                    }
-                } message: {
-                    Text(trial.terms)
-                }
+            ConfirmDecision(
+                label: "Vote to remove test permission",
+                text: "\(trial.terms)\n\n\(details)"
+            ) {
+                model.run(.quorum(trial, .vote), generation: current)
+            }
         case .relay:
             Text("Put Collector’s complete event in this device’s in.")
             button("Verify and apply event", .apply)

@@ -94,15 +94,14 @@ private fun Option(label: Int, selected: Boolean, select: () -> Unit) {
 internal fun QuorumScreen(state: QuorumState, details: String, choose: (QuorumAction) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
         val trial = state.trial
-        Text(
+        val settings =
             stringResource(
                 R.string.quorum_settings,
                 stringResource(trial.role.label),
                 stringResource(trial.scope.label),
                 stringResource(if (trial.commonCircle) R.string.circle_yes else R.string.circle_no),
-            ),
-            Modifier.sensitiveData(),
-        )
+            )
+        Text(settings, Modifier.sensitiveData())
         if (state.step != QuorumStep.REVIEW) Text(stringResource(R.string.quorum_terms))
         when (state.step) {
             QuorumStep.CARDS,
@@ -126,7 +125,12 @@ internal fun QuorumScreen(state: QuorumState, details: String, choose: (QuorumAc
                 Text(details, Modifier.sensitiveData())
                 when (trial.role) {
                     QuorumRole.COLLECTOR,
-                    QuorumRole.VOTER -> Vote { choose(QuorumAction.VOTE) }
+                    QuorumRole.VOTER -> {
+                        Text(stringResource(R.string.confirm_vote))
+                        ConfirmDecision(R.string.propose_vote, "$settings\n\n$details") {
+                            choose(QuorumAction.VOTE)
+                        }
+                    }
                     QuorumRole.RELAY -> ReceiveEvent(R.string.from_collector, choose)
                     QuorumRole.READER -> {
                         if (trial.scope == QuorumScope.RELATIONSHIP)
@@ -148,18 +152,6 @@ internal fun QuorumScreen(state: QuorumState, details: String, choose: (QuorumAc
             QuorumStep.RESULT -> EventResult(state, choose)
         }
     }
-}
-
-@Composable
-private fun Vote(sign: () -> Unit) {
-    var confirming by remember { mutableStateOf(false) }
-    if (confirming) {
-        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Text(stringResource(R.string.confirm_vote))
-            Choice(R.string.sign_vote, sign)
-            Choice(android.R.string.cancel) { confirming = false }
-        }
-    } else Choice(R.string.propose_vote) { confirming = true }
 }
 
 @Composable

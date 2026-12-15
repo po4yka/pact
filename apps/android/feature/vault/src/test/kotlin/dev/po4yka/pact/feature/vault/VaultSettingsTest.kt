@@ -22,6 +22,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import dev.po4yka.pact.core.designsystem.PactTheme
 import dev.po4yka.pact.core.ffi.VaultStatus
+import dev.po4yka.pact.core.platform.AuthenticationSupport
+import dev.po4yka.pact.core.platform.DeviceSupport
 import kotlinx.coroutines.test.StandardTestDispatcher
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -48,7 +50,28 @@ class VaultSettingsTest {
         val model = VaultViewModel(StandardTestDispatcher())
         compose.setContent { PactTheme(darkTheme = dark) { VaultScreen(model, onAbout = {}) } }
         compose.onNodeWithText("Unlock vault").assertIsDisplayed()
+        compose.onNodeWithText("Check device support").assertIsDisplayed()
         compose.onRoot().captureRoboImage("src/test/screenshots/$file")
+    }
+
+    @Test
+    fun supportDetailsSeparateTheScreenLockFromSigningAndMarkBothAsSensitive() {
+        val support =
+            DeviceSupport(
+                authentication = AuthenticationSupport.SET_LOCK,
+                hardwareKeystore = true,
+                strongBox = false,
+                hardwareMlDsa = false,
+                protectedConfirmation = false,
+            )
+        compose.setContent { PactTheme { DeviceSupportDetails(support) } }
+        val sensitive = SemanticsMatcher.expectValue(SemanticsProperties.IsSensitiveData, true)
+        for (text in
+            listOf("Set a PIN", "requires KeyMint 5", "Protected Confirmation is unavailable")) {
+            compose
+                .onNode(hasText(text, substring = true) and sensitive, useUnmergedTree = true)
+                .assertExists()
+        }
     }
 
     @Test

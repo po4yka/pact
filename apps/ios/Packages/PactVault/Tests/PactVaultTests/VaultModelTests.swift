@@ -19,8 +19,8 @@ private actor DelayedVault: PactVault {
         return try result.get()
     }
 
-    func failAfterCommit() {
-        response?.resume(returning: .failure(.outcomeUnknown))
+    func fail(_ failure: PactCoreError = .outcomeUnknown) {
+        response?.resume(returning: .failure(failure))
         response = nil
     }
 
@@ -48,9 +48,36 @@ private actor DelayedVault: PactVault {
 }
 
 @Suite struct VaultModelTests {
+    @Test func captureBlocksNewActionsAndClosesTheActiveHandle() async throws {
+        let handle = DelayedVault()
+        var cancelled = false
+        let model = VaultModel(cancelProbes: { cancelled = true }) { handle }
+        #expect(model.start(.unlock) == nil)
+        model.setScreenVisible(true)
+        let unlock = try #require(model.start(.unlock))
+        await handle.waitForRequest()
+        await handle.finish()
+        await unlock.value
+        #expect(model.status != nil)
+
+        let rotation = try #require(model.start(.rotateRecipientSeed))
+        await handle.waitForRequest()
+        model.setScreenVisible(false)
+        #expect(cancelled)
+        #expect(model.status == nil)
+        #expect(model.start(.rotateRecipientSeed) == nil)
+        #expect(model.start(.unlock) == nil)
+        model.setScreenVisible(true)
+        await handle.finish(generation: 2)
+        await rotation.value
+        #expect(model.status == nil)
+        #expect(!model.isBusy)
+    }
+
     @Test func rotationClearsVerificationOfThePreviousSeed() async throws {
         let handle = DelayedVault()
         let model = VaultModel(cancelProbes: {}) { handle }
+        model.setScreenVisible(true)
         let verify = try #require(model.start(.verifyRecipientSeed))
         await handle.waitForRequest()
         await handle.finish()
@@ -74,6 +101,7 @@ private actor DelayedVault: PactVault {
     @Test func lockErasesTheLabelAndRejectsALateSuccess() async throws {
         let handle = DelayedVault()
         let model = VaultModel(cancelProbes: {}) { handle }
+        model.setScreenVisible(true)
         let request = try #require(model.start(.unlock))
         await handle.waitForRequest()
         model.lock()
@@ -89,6 +117,7 @@ private actor DelayedVault: PactVault {
         let second = DelayedVault()
         var next = first
         let model = VaultModel(cancelProbes: {}) { next }
+        model.setScreenVisible(true)
         let request = try #require(model.start(.create))
         await first.waitForRequest()
         model.lock()
@@ -100,16 +129,58 @@ private actor DelayedVault: PactVault {
             await unlock.value
             model.lock()
         }
-        await first.failAfterCommit()
+        await first.fail()
         await request.value
         #expect(model.error == (reopened ? nil : .outcomeUnknown))
         #expect(model.status == nil)
         #expect(!model.isBusy)
     }
 
+    @Test(arguments: [false, true])
+    func onlyVerifiedStateClearsAnUncertainCommit(late: Bool) async throws {
+        let first = DelayedVault()
+        let retry = DelayedVault()
+        let final = DelayedVault()
+        var next = first
+        let model = VaultModel(cancelProbes: {}) { next }
+        model.setScreenVisible(true)
+        let request = try #require(model.start(.rotateDataKey))
+        await first.waitForRequest()
+        model.lock()
+        if !late {
+            await first.fail()
+            await request.value
+            model.lock()
+            #expect(model.error == .outcomeUnknown)
+        }
+
+        next = retry
+        let attempt = try #require(model.start(.unlock))
+        await retry.waitForRequest()
+        await retry.fail(.cancelled)
+        await attempt.value
+        if late {
+            await first.fail()
+            await request.value
+        }
+        model.lock()
+        #expect(model.error == .outcomeUnknown)
+        #expect(model.status == nil)
+
+        next = final
+        let unlock = try #require(model.start(.unlock))
+        await final.waitForRequest()
+        #expect(model.error == .outcomeUnknown)
+        await final.finish()
+        await unlock.value
+        #expect(model.error == nil)
+        #expect(model.status != nil)
+    }
+
     @Test func cancellationRejectsALateNativeResult() async throws {
         let handle = DelayedVault()
         let model = VaultModel(cancelProbes: {}) { handle }
+        model.setScreenVisible(true)
         let request = try #require(model.start(.unlock))
         await handle.waitForRequest()
         request.cancel()
@@ -123,6 +194,7 @@ private actor DelayedVault: PactVault {
     @Test func aCompletedCallExposesOnlyTheReturnedValuesUntilLock() async throws {
         let handle = DelayedVault()
         let model = VaultModel(cancelProbes: {}) { handle }
+        model.setScreenVisible(true)
         let request = try #require(model.start(.unlock))
         await handle.waitForRequest()
         #expect(model.start(.rotateDataKey) == nil)

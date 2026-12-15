@@ -4,8 +4,6 @@ package dev.po4yka.pact.exchange
 
 import android.os.Bundle
 import android.security.ConfirmationPrompt
-import android.view.View
-import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.getValue
@@ -25,9 +23,7 @@ public class ExchangeActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(null)
-        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        window.setHideOverlayWindows(true)
-        window.decorView.setAccessibilityDataSensitive(View.ACCESSIBILITY_DATA_SENSITIVE_YES)
+        window.protectExchange()
         val signing = packageManager.supportsHardwareSigning()
         val confirmation =
             try {

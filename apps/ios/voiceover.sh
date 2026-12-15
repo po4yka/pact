@@ -9,7 +9,8 @@ derived_data="$ios/build/DerivedData"
 
 echo "== Pact (application target), VoiceOver UI test"
 xcodebuild test -project "$ios/Pact.xcodeproj" -scheme Pact \
-    -testPlan PactVoiceOver \
+    -testPlan PactVoiceOver -parallel-testing-enabled NO \
+    -testLanguage en -testRegion US \
     -destination "$destination" -derivedDataPath "$derived_data" -quiet
 
 echo "The VoiceOver UI test passed."
