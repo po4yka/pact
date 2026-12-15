@@ -8,6 +8,7 @@ public struct VaultScreen: View {
     private let model: VaultModel
     @Environment(\.scenePhase) private var phase
     @State private var confirmingRotation = false
+    @State private var readiness: VaultReadiness?
 
     /// Shows the vault session from the composition root.
     public init(model: VaultModel) {
@@ -34,10 +35,7 @@ public struct VaultScreen: View {
                 recipientControls(status)
                     .disabled(model.isBusy)
             } else if !model.isBusy {
-                Section {
-                    Button("Unlock vault") { perform(.unlock) }
-                    Button("Create vault") { perform(.create) }
-                }
+                accessControls
             }
             if model.isBusy { ProgressView("Working") }
             if model.status != nil || model.isBusy {
@@ -55,6 +53,24 @@ public struct VaultScreen: View {
         .onChange(of: model.screenVisible) { confirmingRotation = false }
         .onChange(of: model.status) { confirmingRotation = false }
         .onChange(of: phase) { confirmingRotation = false }
+    }
+
+    private var accessControls: some View {
+        Section {
+            Button("Unlock vault") { perform(.unlock) }
+            Button("Create vault") { perform(.create) }
+        } footer: {
+            if let readiness {
+                Text(readiness.authentication.guidance)
+                Text(readiness.signingGuidance)
+            }
+        }
+        .task(id: phase == .active && model.screenVisible) {
+            readiness = nil
+            guard phase == .active, model.screenVisible else { return }
+            let result = await VaultReadiness.check()
+            if !Task.isCancelled { readiness = result }
+        }
     }
 
     private func recipientControls(_ status: VaultStatus) -> some View {
@@ -101,7 +117,8 @@ public struct VaultScreen: View {
 extension PactCoreError {
     fileprivate var vaultMessage: LocalizedStringKey {
         switch self {
-        case .unsupportedCapability: "This device cannot provide the required key protection."
+        case .unsupportedCapability:
+            "Check your device passcode in Settings. Pact needs a protected Keychain on this iPhone."
         case .locked: "The vault is locked."
         case .cancelled: "The operation was cancelled."
         case .invalidEvidence: "The vault data failed verification."
