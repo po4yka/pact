@@ -66,6 +66,14 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
     private var lastVerified = Any()
     private val state = MutableStateFlow(VaultUiState())
     internal val uiState = state.asStateFlow()
+    // This preference is process-local. It must never be written to disk.
+    private val haptics = MutableStateFlow(true)
+    val hapticsEnabled = haptics.asStateFlow()
+
+    internal fun setHapticsEnabled(enabled: Boolean) {
+        haptics.value = enabled
+    }
+
     private val feedback = MutableSharedFlow<VaultFeedback>(extraBufferCapacity = 1)
     internal val feedbackEvents = feedback.asSharedFlow()
 
@@ -188,14 +196,16 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
                 if (generation === expected) {
                     if (kind != VaultOperation.CHECK) lastVerified = Any()
                     state.value = updated
-                    if (updated.completed != null) feedback.tryEmit(VaultFeedback.CONFIRM)
+                    if (haptics.value && updated.completed != null)
+                        feedback.tryEmit(VaultFeedback.CONFIRM)
                 }
             } catch (failure: PactCoreException) {
                 if (generation === expected) {
                     lock()
                     report(failure.category, wasOpen)
                     if (
-                        kind != VaultOperation.CHECK &&
+                        haptics.value &&
+                            kind != VaultOperation.CHECK &&
                             failure.category != PactErrorCategory.CANCELLED
                     ) {
                         feedback.tryEmit(VaultFeedback.REJECT)

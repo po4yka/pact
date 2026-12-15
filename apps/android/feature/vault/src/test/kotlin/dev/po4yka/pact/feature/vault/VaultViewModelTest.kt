@@ -322,6 +322,33 @@ class VaultViewModelTest {
         }
     }
 
+    @Test
+    fun disablingFeedbackAffectsSuccessAndFailureAndDoesNotSurviveANewModel() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(dispatcher)
+        try {
+            val model = VaultViewModel(dispatcher)
+            val signals = mutableListOf<VaultFeedback>()
+            backgroundScope.launch { model.feedbackEvents.collect { signals += it } }
+            model.setHapticsEnabled(false)
+            val vault = RecordingVault()
+            model.enterForeground { vault }
+            model.unlock()
+            vault.answer.complete(VaultStatus(1uL, "Personal", 1uL, null))
+            testScheduler.runCurrent()
+            model.verifySeed()
+            testScheduler.runCurrent()
+            model.rotate()
+            testScheduler.runCurrent()
+            assertTrue(signals.isEmpty())
+            model.leaveForeground()
+            assertFalse(model.hapticsEnabled.value)
+            assertTrue(VaultViewModel(dispatcher).hapticsEnabled.value)
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
     private class RecordingVault : VaultSession {
         val answer = CompletableDeferred<VaultStatus>()
 
