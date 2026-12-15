@@ -28,11 +28,25 @@ pub(crate) fn verify_fields(
 }
 
 pub(crate) fn endorse(e: &Exchange, local: &Card, tbs: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
-    let classic = e.callback(|n| n.sign_management_classic(tbs.to_vec()))?;
+    endorse_pair(e, local, tbs, 1, 2)
+}
+
+pub(crate) fn endorse_pair(
+    e: &Exchange,
+    local: &Card,
+    tbs: &[u8],
+    first: u8,
+    total: u8,
+) -> Result<Zeroizing<Vec<u8>>> {
+    let classic = e.callback(|n| {
+        n.sign_management_classic(tbs.to_vec(), crate::Authorization::new(first, total))
+    })?;
     if classic.is_empty() || classic.len() > 72 {
         return Err(Rejected);
     }
-    let quantum = e.callback(|n| n.sign_management_quantum(tbs.to_vec()))?;
+    let quantum = e.callback(|n| {
+        n.sign_management_quantum(tbs.to_vec(), crate::Authorization::new(first + 1, total))
+    })?;
     if quantum.len() != 4627 {
         return Err(Rejected);
     }

@@ -184,7 +184,20 @@ impl State {
         } else {
             pack(&[head, body])?
         };
-        crate::pairing::management::endorse(e, &local, &object(&local, &address, kind, &wrapped)?)
+        // The direct offer and its broker envelope share one command. The
+        // possession envelope follows a pair of approval signatures.
+        let (first, total) = match kind {
+            7 => (1, 4),
+            8 | 13 => (3, 4),
+            _ => (1, 2),
+        };
+        crate::pairing::management::endorse_pair(
+            e,
+            &local,
+            &object(&local, &address, kind, &wrapped)?,
+            first,
+            total,
+        )
     }
     pub(super) fn pin(&self, other: Role, out: bool, direct: bool) -> Result<Pin> {
         let (sender, recipient) = if out {

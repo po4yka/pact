@@ -130,9 +130,9 @@ fn valid_hpke_with_either_wrong_management_signature_is_insufficient() {
                     .session
                     .callback(|n| {
                         if classic {
-                            n.sign_classic(msg.to_vec())
+                            n.sign_classic(msg.to_vec(), crate::Authorization::new(1, 2))
                         } else {
-                            n.sign_management_classic(msg.to_vec())
+                            n.sign_management_classic(msg.to_vec(), crate::Authorization::new(1, 2))
                         }
                     })
                     .unwrap(),
@@ -140,9 +140,9 @@ fn valid_hpke_with_either_wrong_management_signature_is_insufficient() {
                     .session
                     .callback(|n| {
                         if classic {
-                            n.sign_management_quantum(msg.to_vec())
+                            n.sign_management_quantum(msg.to_vec(), crate::Authorization::new(2, 2))
                         } else {
-                            n.sign_quantum(msg.to_vec())
+                            n.sign_quantum(msg.to_vec(), crate::Authorization::new(2, 2))
                         }
                     })
                     .unwrap(),
@@ -168,11 +168,15 @@ fn both_real_signatures_cannot_substitute_for_possession() {
         let sig = crate::api::Signatures {
             classic: a
                 .session
-                .callback(|n| n.sign_management_classic(tbs.clone()))
+                .callback(|n| {
+                    n.sign_management_classic(tbs.clone(), crate::Authorization::new(1, 2))
+                })
                 .unwrap(),
             quantum: a
                 .session
-                .callback(|n| n.sign_management_quantum(tbs.clone()))
+                .callback(|n| {
+                    n.sign_management_quantum(tbs.clone(), crate::Authorization::new(2, 2))
+                })
                 .unwrap(),
         };
         capsule::signed(&tbs, &sig, None).unwrap()
@@ -257,11 +261,15 @@ fn signed_header_pins_type_three_and_management_usage() {
             let sig = crate::api::Signatures {
                 classic: a
                     .session
-                    .callback(|n| n.sign_management_classic(tbs.clone()))
+                    .callback(|n| {
+                        n.sign_management_classic(tbs.clone(), crate::Authorization::new(1, 2))
+                    })
                     .unwrap(),
                 quantum: a
                     .session
-                    .callback(|n| n.sign_management_quantum(tbs.clone()))
+                    .callback(|n| {
+                        n.sign_management_quantum(tbs.clone(), crate::Authorization::new(2, 2))
+                    })
                     .unwrap(),
             };
             capsule::signed(&tbs, &sig, None).unwrap()

@@ -23,7 +23,11 @@ struct StageView: View {
                 }
                 .disabled(model.busy)
                 if model.busy {
-                    ProgressView("Waiting for the operation")
+                    if let progress = model.progress {
+                        ProgressView { Text(verbatim: progress) }
+                    } else {
+                        ProgressView("Waiting for the operation")
+                    }
                 }
                 if let problem = model.problem {
                     Text(problem)

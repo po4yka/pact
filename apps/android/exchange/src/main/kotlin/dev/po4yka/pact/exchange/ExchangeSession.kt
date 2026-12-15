@@ -56,6 +56,7 @@ internal data class ScreenState(
     val details: String = "",
     val message: Int? = null,
     val busy: Boolean = false,
+    val progress: String? = null,
     val deadline: Long? = null,
     val update: UpdateStep? = null,
     val quorum: QuorumState? = null,
@@ -99,7 +100,8 @@ internal class ExchangeSession(
         }
     }
 
-    fun run(action: Operation, previous: ScreenState): ScreenState {
+    fun run(action: Operation, previous: ScreenState, report: (String) -> Unit): ScreenState {
+        native.report = report
         native.prompts.requireActive()
         if (action.opensSession(previous)) {
             if (admission) files.clear() else clear()
@@ -109,7 +111,7 @@ internal class ExchangeSession(
         native.prompts.requireActive()
         return when (action) {
             is AdmissionCommand -> {
-                AdmissionSession(core, files, ::publish).run(action, previous).also {
+                AdmissionSession(core, files, native::phase, ::publish).run(action, previous).also {
                     if (action == AdmissionCommand.Cancel) native.clearKeys()
                 }
             }

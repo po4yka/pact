@@ -29,6 +29,7 @@ internal fun Operation.opensSession(state: ScreenState): Boolean =
 internal class AdmissionSession(
     private val core: Exchange,
     private val files: PrivateTransfer,
+    private val phase: (Int) -> Unit = {},
     private val publish: (ByteArray, () -> Unit) -> Unit,
 ) {
     fun run(command: AdmissionCommand, previous: ScreenState): ScreenState {
@@ -59,6 +60,7 @@ internal class AdmissionSession(
                             else -> byteArrayOf()
                         }
                     files.discardOutgoing()
+                    phase(R.string.check_vault)
                     core.admissionSubmit(command.action, input)
                 }
             }
@@ -68,8 +70,12 @@ internal class AdmissionSession(
 
     private fun export() {
         files.discardOutgoing()
+        phase(R.string.prepare_packet)
         val packet = core.admissionPacket()
-        publish(packet) { core.admissionHandoff(packet) }
+        publish(packet) {
+            phase(R.string.check_export)
+            core.admissionHandoff(packet)
+        }
     }
 
     private fun screen(view: AdmissionView): ScreenState =

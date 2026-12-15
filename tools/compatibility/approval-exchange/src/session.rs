@@ -63,15 +63,19 @@ pub(crate) fn now(exchange: &Exchange, boot: [u8; 32]) -> Result<LocalTime> {
 fn sign(
     e: &Exchange,
     msg: &[u8],
+    protected: bool,
     mut check: impl FnMut() -> Result<()>,
 ) -> Result<crate::api::Signatures> {
     check()?;
-    let classic = e.callback(|n| n.sign_classic(msg.to_vec()))?;
+    let total = if protected { 3 } else { 2 };
+    let classic =
+        e.callback(|n| n.sign_classic(msg.to_vec(), crate::Authorization::new(total - 1, total)))?;
     check()?;
     if classic.is_empty() || classic.len() > 72 {
         return Err(Rejected);
     }
-    let quantum = e.callback(|n| n.sign_quantum(msg.to_vec()))?;
+    let quantum =
+        e.callback(|n| n.sign_quantum(msg.to_vec(), crate::Authorization::new(total, total)))?;
     check()?;
     if quantum.len() != 4627 {
         return Err(Rejected);
@@ -175,7 +179,7 @@ impl Session {
         let request = self.pairing.ready()?.request(start)?;
         let mut deadline = pact_protocol::binding::Deadline::start(&request.request, start)?;
         let msg = request.to_be_signed()?;
-        let sig = sign(e, &msg, || {
+        let sig = sign(e, &msg, false, || {
             Ok(deadline.check(self.pairing.registered_time(e, self.boot)?)?)
         })?;
         let content = capsule::signed(&msg, &sig, None)?;
@@ -230,8 +234,13 @@ impl Session {
             let pins = pair.reply_pins(true);
             let proof = if pins.confirmation.is_some() {
                 let prompt = Prompt::contact_check(bound, decision)?;
-                let system =
-                    e.callback(|n| n.confirm(prompt.text.clone(), prompt.extra.clone()))?;
+                let system = e.callback(|n| {
+                    n.confirm(
+                        prompt.text.clone(),
+                        prompt.extra.clone(),
+                        crate::Authorization::new(1, 3),
+                    )
+                })?;
                 prompt.match_system(&system)?;
                 bound.check_deadline(now(e, self.boot)?)?;
                 let signature = e.callback(|n| n.sign_confirmation())?;
@@ -246,7 +255,9 @@ impl Session {
                 decision,
                 proof.as_deref(),
             )?;
-            let sig = sign(e, &msg, || Ok(bound.check_deadline(now(e, self.boot)?)?))?;
+            let sig = sign(e, &msg, proof.is_some(), || {
+                Ok(bound.check_deadline(now(e, self.boot)?)?)
+            })?;
             let content = capsule::signed(&msg, &sig, proof.as_deref())?;
             let binding = pins.verify(
                 bound,

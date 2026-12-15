@@ -104,6 +104,7 @@ impl State {
             fingerprint: fp.map(|f| crate::pairing::fingerprint(&f)),
             actions: self.actions(),
             has_packet: !self.output.is_empty(),
+            decision_vault_checks: self.actions().contains(&Verify).then_some(3),
             deadline_seconds: self.deadline.map(deadline::Window::expires_seconds),
         })
     }

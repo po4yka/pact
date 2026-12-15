@@ -71,8 +71,8 @@ internal fun AdmissionScreen(view: AdmissionView, choose: (AdmissionCommand) -> 
         val deadline = view.deadlineSeconds?.toLong()
         Deadline(deadline)
         if (admissionDecision) Text(stringResource(R.string.admission_terms))
-        if (AdmissionAction.VERIFY in view.actions) {
-            Text(stringResource(R.string.admission_authorizations))
+        view.decisionVaultChecks?.let {
+            Text(stringResource(R.string.admission_authorizations, it.toInt()))
         }
         val reviewing = view.role == AdmissionRole.CONTACT && AdmissionAction.VERIFY in view.actions
         val actions: @Composable () -> Unit = {

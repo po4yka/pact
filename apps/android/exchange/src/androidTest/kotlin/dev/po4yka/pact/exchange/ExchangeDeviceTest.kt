@@ -26,6 +26,7 @@ import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import uniffi.approval_exchange.Authorization
 import uniffi.approval_exchange.ContactDecision
 import uniffi.approval_exchange.Exchange
 import uniffi.approval_exchange.ExchangeException
@@ -127,19 +128,23 @@ internal class TestKeys : ExchangeNative {
 
     override fun managementKeys() = management.keys()
 
-    override fun signClassic(message: ByteArray) = approval.signClassic(message)
+    override fun signClassic(message: ByteArray, progress: Authorization) =
+        approval.signClassic(message)
 
-    override fun signQuantum(message: ByteArray) = approval.signQuantum(message)
+    override fun signQuantum(message: ByteArray, progress: Authorization) =
+        approval.signQuantum(message)
 
-    override fun signManagementClassic(message: ByteArray) = management.signClassic(message)
+    override fun signManagementClassic(message: ByteArray, progress: Authorization) =
+        management.signClassic(message)
 
-    override fun signManagementQuantum(message: ByteArray) = management.signQuantum(message)
+    override fun signManagementQuantum(message: ByteArray, progress: Authorization) =
+        management.signQuantum(message)
 
     override fun clock() = readClock()
 
     override fun enroll(challenge: ByteArray): List<ByteArray> = emptyList()
 
-    override fun confirm(prompt: String, extra: ByteArray): ByteArray =
+    override fun confirm(prompt: String, extra: ByteArray, progress: Authorization): ByteArray =
         throw ExchangeException.Unavailable()
 
     override fun signConfirmation(): ByteArray = throw ExchangeException.Unavailable()

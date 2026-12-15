@@ -31,6 +31,7 @@ struct TestKeys {
     cancel_on_clock: Arc<Mutex<Weak<Exchange>>>,
     latency: Arc<AtomicU64>,
     prompts: Arc<AtomicU64>,
+    authorizations: Arc<Mutex<Vec<Authorization>>>,
 }
 
 impl ExchangeNative for TestKeys {
@@ -61,14 +62,24 @@ impl ExchangeNative for TestKeys {
                 .to_vec(),
         })
     }
-    fn sign_management_classic(&self, message: Vec<u8>) -> Result<Vec<u8>> {
+    fn sign_management_classic(
+        &self,
+        message: Vec<u8>,
+        progress: Authorization,
+    ) -> Result<Vec<u8>> {
+        self.authorizations.lock().unwrap().push(progress);
         if let Some(exchange) = self.retire.lock().unwrap().upgrade() {
             exchange.vault.lock()?;
         }
         let s: Signature = self.management.sign(&message);
         Ok(s.to_der().as_bytes().to_vec())
     }
-    fn sign_management_quantum(&self, message: Vec<u8>) -> Result<Vec<u8>> {
+    fn sign_management_quantum(
+        &self,
+        message: Vec<u8>,
+        progress: Authorization,
+    ) -> Result<Vec<u8>> {
+        self.authorizations.lock().unwrap().push(progress);
         assert!(self.retire.lock().unwrap().upgrade().is_none());
         Ok(self
             .management_pq
@@ -78,7 +89,8 @@ impl ExchangeNative for TestKeys {
             .encode()
             .to_vec())
     }
-    fn sign_classic(&self, message: Vec<u8>) -> Result<Vec<u8>> {
+    fn sign_classic(&self, message: Vec<u8>, progress: Authorization) -> Result<Vec<u8>> {
+        self.authorizations.lock().unwrap().push(progress);
         self.elapsed
             .fetch_add(self.latency.load(Ordering::Acquire), Ordering::Release);
         self.prompts.fetch_add(1, Ordering::Release);
@@ -88,7 +100,8 @@ impl ExchangeNative for TestKeys {
         let signature: Signature = self.key.sign(&message);
         Ok(signature.to_der().as_bytes().to_vec())
     }
-    fn sign_quantum(&self, message: Vec<u8>) -> Result<Vec<u8>> {
+    fn sign_quantum(&self, message: Vec<u8>, progress: Authorization) -> Result<Vec<u8>> {
+        self.authorizations.lock().unwrap().push(progress);
         self.prompts.fetch_add(1, Ordering::Release);
         Ok(self
             .pq
@@ -116,7 +129,7 @@ impl ExchangeNative for TestKeys {
     fn enroll(&self, _: Vec<u8>) -> Result<Vec<Vec<u8>>> {
         Ok(Vec::new())
     }
-    fn confirm(&self, _: String, _: Vec<u8>) -> Result<Vec<u8>> {
+    fn confirm(&self, _: String, _: Vec<u8>, _: Authorization) -> Result<Vec<u8>> {
         panic!("No proof requested")
     }
     fn sign_confirmation(&self) -> Result<Vec<u8>> {
@@ -133,6 +146,7 @@ pub(crate) struct Device {
     cancel_on_clock: Arc<Mutex<Weak<Exchange>>>,
     latency: Arc<AtomicU64>,
     prompts: Arc<AtomicU64>,
+    authorizations: Arc<Mutex<Vec<Authorization>>>,
     pub(crate) path: PathBuf,
 }
 
@@ -168,11 +182,13 @@ pub(crate) fn device(i: u8) -> Device {
     let latency = Arc::new(AtomicU64::new(0));
     let retire = Arc::new(Mutex::new(Weak::new()));
     let cancel_on_clock = Arc::new(Mutex::new(Weak::new()));
+    let authorizations = Arc::new(Mutex::new(Vec::new()));
     let keys = TestKeys {
         management: p256::ecdsa::SigningKey::from_slice(&[i + 16; 32]).unwrap(),
         management_pq: SigningKey::<MlDsa87>::from_seed(&[i + 16; 32].into()),
         retire: retire.clone(),
         prompts: prompts.clone(),
+        authorizations: authorizations.clone(),
         latency: latency.clone(),
         key: p256::ecdsa::SigningKey::from_slice(&[i; 32]).unwrap(),
         pq: SigningKey::<MlDsa87>::from_seed(&[i; 32].into()),
@@ -193,6 +209,7 @@ pub(crate) fn device(i: u8) -> Device {
         session: Arc::new(session),
         retire,
         prompts,
+        authorizations,
         latency,
         clock,
         utc,
@@ -245,6 +262,10 @@ fn authenticates_both_decisions_and_releases_only_committed_bytes() {
         assert_eq!(b.session.reply(decision).unwrap(), packet);
         b.session.handoff(packet.clone()).unwrap();
         assert_eq!(b.prompts.load(Ordering::Acquire), 2);
+        assert_eq!(
+            *b.authorizations.lock().unwrap(),
+            [Authorization::new(1, 2), Authorization::new(2, 2)]
+        );
         let result = a.session.accept(packet.clone()).unwrap();
         assert_eq!(result.decision, expected);
         let id = result.device_id.replace(' ', "");

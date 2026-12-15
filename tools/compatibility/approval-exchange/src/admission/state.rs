@@ -44,6 +44,8 @@ pub struct AdmissionView {
     pub fingerprint: Option<String>,
     pub actions: Vec<AdmissionAction>,
     pub has_packet: bool,
+    /// A fresh direct decision submits, prepares the packet and checks the handoff.
+    pub decision_vault_checks: Option<u8>,
     pub deadline_seconds: Option<u64>,
 }
 

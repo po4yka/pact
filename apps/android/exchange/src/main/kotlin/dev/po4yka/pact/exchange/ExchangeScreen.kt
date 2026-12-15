@@ -112,7 +112,7 @@ internal fun ExchangeScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             CircularProgressIndicator(Modifier.size(24.dp))
-                            Text(stringResource(R.string.working))
+                            Text(screen.progress ?: stringResource(R.string.working))
                         }
                     }
                     if (screen.busy || screen.stage != Stage.START) {

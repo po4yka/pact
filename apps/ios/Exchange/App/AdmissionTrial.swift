@@ -74,9 +74,9 @@ struct AdmissionControls: View {
         if let expiry = snapshot.deadlineSeconds {
             Deadline(expiry: expiry)
         }
-        if snapshot.actions.contains(.verify) {
+        if let checks = snapshot.decisionVaultChecks {
             Text(
-                "Pact checks the vault three times to sign, prepare the file and confirm export. The two signing keys can also require separate approval."
+                "Vault checks for this decision: \(Int(checks)). Pact checks the command, prepares the file and checks the export. You also authorize both signing keys."
             )
         }
         actions

@@ -14,6 +14,7 @@ pub enum ExchangeError {
     Stale,
     Unavailable,
     Cancelled,
+    AuthorizationTimeout,
     Storage,
     InternalFailure,
     OutcomeUnknown,
@@ -80,17 +81,32 @@ pub(crate) struct Signatures {
     pub quantum: Vec<u8>,
 }
 
+/// Counts authorizations for this signing operation, not OS dialogs or vault access.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Record)]
+pub struct Authorization {
+    pub position: u8,
+    pub total: u8,
+}
+
+impl Authorization {
+    pub(crate) const fn new(position: u8, total: u8) -> Self {
+        Self { position, total }
+    }
+}
+
 #[uniffi::export(callback_interface)]
 pub trait ExchangeNative: Send + Sync {
     fn keys(&self) -> Result<PublicKeys>;
     fn management_keys(&self) -> Result<PublicKeys>;
-    fn sign_management_classic(&self, message: Vec<u8>) -> Result<Vec<u8>>;
-    fn sign_management_quantum(&self, message: Vec<u8>) -> Result<Vec<u8>>;
-    fn sign_classic(&self, message: Vec<u8>) -> Result<Vec<u8>>;
-    fn sign_quantum(&self, message: Vec<u8>) -> Result<Vec<u8>>;
+    fn sign_management_classic(&self, message: Vec<u8>, progress: Authorization)
+    -> Result<Vec<u8>>;
+    fn sign_management_quantum(&self, message: Vec<u8>, progress: Authorization)
+    -> Result<Vec<u8>>;
+    fn sign_classic(&self, message: Vec<u8>, progress: Authorization) -> Result<Vec<u8>>;
+    fn sign_quantum(&self, message: Vec<u8>, progress: Authorization) -> Result<Vec<u8>>;
     fn clock(&self) -> Result<ExchangeClock>;
     fn enroll(&self, challenge: Vec<u8>) -> Result<Vec<Vec<u8>>>;
-    fn confirm(&self, prompt: String, extra: Vec<u8>) -> Result<Vec<u8>>;
+    fn confirm(&self, prompt: String, extra: Vec<u8>, progress: Authorization) -> Result<Vec<u8>>;
     fn sign_confirmation(&self) -> Result<Vec<u8>>;
 }
 

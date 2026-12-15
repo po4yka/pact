@@ -28,11 +28,11 @@ nonisolated final class TestSigner: ExchangeNative {
         )
     }
 
-    func signManagementClassic(message: Data) throws -> Data {
+    func signManagementClassic(message: Data, progress: Authorization) throws -> Data {
         try manager.signature(for: message).derRepresentation
     }
 
-    func signManagementQuantum(message: Data) throws -> Data {
+    func signManagementQuantum(message: Data, progress: Authorization) throws -> Data {
         try managerPQ.signature(for: message)
     }
 
@@ -43,11 +43,11 @@ nonisolated final class TestSigner: ExchangeNative {
         )
     }
 
-    func signClassic(message: Data) throws -> Data {
+    func signClassic(message: Data, progress: Authorization) throws -> Data {
         try classic.signature(for: message).derRepresentation
     }
 
-    func signQuantum(message: Data) throws -> Data {
+    func signQuantum(message: Data, progress: Authorization) throws -> Data {
         try quantum.signature(for: message)
     }
 
@@ -57,7 +57,7 @@ nonisolated final class TestSigner: ExchangeNative {
 
     func enroll(challenge: Data) throws -> [Data] { [] }
 
-    func confirm(prompt: String, extra: Data) throws -> Data {
+    func confirm(prompt: String, extra: Data, progress: Authorization) throws -> Data {
         throw ExchangeError.Unavailable
     }
 

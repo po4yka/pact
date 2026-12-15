@@ -6,6 +6,8 @@ import Foundation
 extension Session {
     static func admissionExplanation(for error: any Error) -> String {
         switch error {
+        case ExchangeError.AuthorizationTimeout:
+            "Authorization timed out. Check the saved state before you try again."
         case ExchangeError.Unavailable:
             "Check the device passcode and Secure Enclave support for P-256 and ML-DSA-87."
         case ExchangeError.Stale:
@@ -27,6 +29,8 @@ extension Session {
             "The change may be saved. This session ended. End the test on all devices and pair again."
         case ExchangeError.InternalFailure:
             "The operation failed. Start a new test."
+        case ExchangeError.AuthorizationTimeout:
+            "Authorization timed out. Check the saved state before you try again."
         case ExchangeError.Unavailable:
             "Check the device passcode and Secure Enclave support for P-256 and ML-DSA-87. The test ended."
         case ExchangeError.Cancelled, is CancellationError:

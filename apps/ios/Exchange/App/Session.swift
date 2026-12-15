@@ -99,8 +99,12 @@ nonisolated final class Session: Sendable {
         }
     }
 
-    func run(_ action: Action) async throws -> Step {
-        try await withTaskCancellationHandler {
+    func run(_ action: Action, report: @escaping @Sendable (String) -> Void = { _ in }) async throws
+        -> Step
+    {
+        signer.observe(report)
+        defer { signer.observe(nil) }
+        return try await withTaskCancellationHandler {
             try Task.checkCancellation()
             let next: Step
             if case .inspect(android: true) = action {
@@ -221,7 +225,9 @@ nonisolated final class Session: Sendable {
         case .update: try core.handoffUpdate(packet: bytes)
         case .message: try core.handoff(packet: bytes)
         case .quorum: try core.quorumHandoff(packet: bytes)
-        case .admission: try core.admissionHandoff(packet: bytes)
+        case .admission:
+            signer.report(String(localized: "Checking the export before local handoff…"))
+            try core.admissionHandoff(packet: bytes)
         }
         try state.withLock {
             guard $0.core === core else { throw ExchangeError.Cancelled }
@@ -346,6 +352,7 @@ nonisolated final class Session: Sendable {
 private extension Session {
     nonisolated func admissionStep(_ view: AdmissionView, core: Exchange) throws -> Step {
         if view.hasPacket {
+            signer.report(String(localized: "Preparing the saved packet…"))
             try publish(core.admissionPacket(), kind: .admission)
         }
         return .admission(view)
@@ -383,12 +390,28 @@ private extension Session {
         case .admissionSubmit(let action):
             let input = try action.readsPacket ? files.read(.admissionPacket) : Data()
             try files.removeOutput()
+            signer.report(String(localized: "Checking the command in the vault…"))
             return try admissionStep(core.admissionSubmit(action: action, input: input), core: core)
         case .admissionExport(let view):
             try files.removeOutput()
+            signer.report(String(localized: "Preparing the saved packet…"))
             try publish(core.admissionPacket(), kind: .admission)
             return .admission(view)
         default: throw ExchangeError.Rejected
         }
+    }
+}
+
+extension Step {
+    nonisolated var expired: Bool {
+        let deadline: UInt64?
+        switch self {
+        case .review(_, let value), .waiting(let value, _): deadline = value
+        case .proof(let value), .proposal(let value): deadline = value
+        case .admission(let view): deadline = view.deadlineSeconds
+        default: deadline = nil
+        }
+        guard let deadline else { return false }
+        return RemainingTime(expiry: deadline, at: .now) == .expired
     }
 }

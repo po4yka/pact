@@ -23,6 +23,7 @@ import org.robolectric.Robolectric
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.shadows.ShadowBiometricPrompt
 import org.robolectric.shadows.ShadowDialog
+import uniffi.approval_exchange.Authorization
 import uniffi.approval_exchange.ExchangeException
 
 @RunWith(AndroidJUnit4::class)
@@ -39,7 +40,9 @@ class PromptsTest {
             native.retire()
             assertThrows(ExchangeException.Cancelled::class.java) { native.signConfirmation() }
             val message = byteArrayOf(1, 2)
-            assertThrows(ExchangeException.Cancelled::class.java) { native.signQuantum(message) }
+            assertThrows(ExchangeException.Cancelled::class.java) {
+                native.signQuantum(message, Authorization(2u, 2u))
+            }
             assertArrayEquals(byteArrayOf(0, 0), message)
         }
     }
@@ -57,6 +60,7 @@ class PromptsTest {
                     prompts.authorize(
                         Signature.getInstance("SHA256withECDSA"),
                         R.string.authorize_classic,
+                        "Authorization 1 of 2",
                     )
                 }
             }

@@ -131,11 +131,11 @@ fn signed(device: &Device, message: &[u8]) -> Vec<u8> {
     let signatures = Signatures {
         classic: device
             .session
-            .callback(|n| n.sign_classic(message.to_vec()))
+            .callback(|n| n.sign_classic(message.to_vec(), crate::Authorization::new(1, 2)))
             .unwrap(),
         quantum: device
             .session
-            .callback(|n| n.sign_quantum(message.to_vec()))
+            .callback(|n| n.sign_quantum(message.to_vec(), crate::Authorization::new(2, 2)))
             .unwrap(),
     };
     capsule::signed(message, &signatures, None).unwrap()

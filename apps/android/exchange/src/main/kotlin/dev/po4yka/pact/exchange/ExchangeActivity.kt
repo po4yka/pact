@@ -93,10 +93,16 @@ public class ExchangeActivity : ComponentActivity() {
         }
         val current = session ?: return
         val before = screen
-        screen = before.copy(busy = true)
+        screen = before.copy(busy = true, message = null)
         worker.execute {
             try {
-                val next = current.run(action, before)
+                val next =
+                    current.run(action, before) { progress ->
+                        mainExecutor.execute {
+                            if (session === current && screen.busy)
+                                screen = screen.copy(progress = progress)
+                        }
+                    }
                 mainExecutor.execute {
                     if (session === current) {
                         if (action == AdmissionCommand.Cancel) stop(R.string.admission_cancelled)
@@ -105,7 +111,13 @@ public class ExchangeActivity : ComponentActivity() {
                 }
             } catch (failure: Exception) {
                 mainExecutor.execute {
-                    if (session === current) stop(failure.messageId(current.admission))
+                    if (session === current)
+                        stop(
+                            failure.messageId(
+                                current.admission,
+                                before.deadline ?: before.admission?.deadlineSeconds?.toLong(),
+                            ),
+                        )
                 }
             } catch (_: LinkageError) {
                 mainExecutor.execute { if (session === current) stop(R.string.unavailable) }
@@ -113,12 +125,18 @@ public class ExchangeActivity : ComponentActivity() {
         }
     }
 
-    private fun Exception.messageId(admission: Boolean) =
+    private fun Exception.messageId(admission: Boolean, expiry: Long?) =
         when (this) {
             is ExchangeException.Stale ->
-                if (admission) R.string.admission_stale else R.string.stale
+                when {
+                    expiry != null && !beforeDeadline(expiry) -> R.string.deadline_passed
+                    admission -> R.string.admission_stale
+                    else -> R.string.stale
+                }
             is ExchangeException.Unavailable -> R.string.unavailable
-            is ExchangeException.Cancelled -> R.string.closed
+            is ExchangeException.Cancelled ->
+                if (admission) R.string.admission_interrupted else R.string.authorization_cancelled
+            is ExchangeException.AuthorizationTimeout -> R.string.authorization_timeout
             is ExchangeException.InternalFailure -> R.string.internal_failure
             is ExchangeException.OutcomeUnknown ->
                 if (admission) R.string.admission_unknown else R.string.outcome_unknown
