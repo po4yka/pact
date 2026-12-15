@@ -40,6 +40,7 @@ extensions.configure<ApplicationExtension> {
 configurePactKotlin(extensions.getByType<KotlinAndroidProjectExtension>())
 
 extensions.configure<ApplicationAndroidComponentsExtension> {
+    project.checkConnectedTests(sdkComponents.adb)
     onVariants { variant ->
         val variantName = variant.name.replaceFirstChar(Char::uppercaseChar)
         val verify =

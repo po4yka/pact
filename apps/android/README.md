@@ -114,6 +114,12 @@ The quorum tests run four separate sessions on the same emulator. They exercise 
 
 The admission test runs D1, D2 and Carol with three vaults. Before D1 introduces D2 to Carol, the test locks D2 and removes its transport files and session journal. It constructs a fresh controller, rejects different signing keys, unlocks the vault with its original test keys and checks the saved packet byte for byte. D2 and Carol then complete the direct contact check. The test APK supplies software signing keys and test storage slots.
 
+## Connected test results
+
+Set `ANDROID_SERIAL` to select one test device. Without it, each online device must report results. Wait for the system and its package manager to start. The Gradle convention checks readiness before each `connectedDebugAndroidTest` task of the app, platform and exchange modules. After the task it requires a fresh XML report from each device. A missing suite, incomplete run, duplicate case, failure or skipped test fails the task. A class or method filter must produce results for each selection. Update the suite counts in `ConnectedTests.kt` when you change the device tests.
+
+A full platform run needs a [physical device with the required key protection](core/platform/README.md). An emulator can run the app and exchange suites. The exchange test keys do not prove hardware support.
+
 ## Build and check notes
 
 The build needs JDK 21, the Android SDK with platform 37 and NDK `30.0.16248370`, and `cargo-ndk` 4.1.2. `python3 tools/check.py --area android --slow --list` prints the check commands, with the release build and detekt 2.0.0-alpha.7 (advisory).

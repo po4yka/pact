@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import com.android.build.api.dsl.LibraryExtension
+import com.android.build.api.variant.LibraryAndroidComponentsExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 
 plugins {
@@ -17,3 +18,7 @@ extensions.configure<LibraryExtension> {
 }
 
 configurePactKotlin(extensions.getByType<KotlinAndroidProjectExtension>())
+
+extensions.configure<LibraryAndroidComponentsExtension> {
+    project.checkConnectedTests(sdkComponents.adb)
+}
