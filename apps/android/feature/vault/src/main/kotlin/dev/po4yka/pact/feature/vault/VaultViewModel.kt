@@ -66,7 +66,6 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
     private var lastVerified = Any()
     private val state = MutableStateFlow(VaultUiState())
     internal val uiState = state.asStateFlow()
-    // This preference is process-local. It must never be written to disk.
     private val haptics = MutableStateFlow(true)
     val hapticsEnabled = haptics.asStateFlow()
 
@@ -152,7 +151,6 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
     internal fun verifySeed() = run(VaultOperation.VERIFY) { verifyRecipientSeed() }
 
     private fun run(kind: VaultOperation, operation: suspend VaultSession.() -> VaultStatus) {
-        // A delayed tap cannot repeat a write after the session closes or its outcome changes.
         val stateBefore = state.value
         if (stateBefore.needsReconciliation && kind != VaultOperation.UNLOCK) return
         if (stateBefore.status == null && kind !in accessOperations) return

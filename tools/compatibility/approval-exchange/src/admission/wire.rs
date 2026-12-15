@@ -184,8 +184,6 @@ impl State {
         } else {
             pack(&[head, body])?
         };
-        // The direct offer and its broker envelope share one command. The
-        // possession envelope follows a pair of approval signatures.
         let (first, total) = match kind {
             7 => (1, 4),
             8 | 13 => (3, 4),

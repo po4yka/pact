@@ -107,7 +107,6 @@ public struct VaultScreen: View {
         let result = await VaultReadiness.check()
         guard !Task.isCancelled, visible else { return }
         readiness = result
-        // Only an explicit retry may open an existing vault. Never replay a write.
         let tryUnlock = retry && (model.error == .outcomeUnknown || model.error == .cancelled)
         if retry || model.error == nil { await model.checkEntry() }
         if tryUnlock, visible, !Task.isCancelled, model.entry == .unlock,
