@@ -6,6 +6,10 @@ public import SwiftUI
 public nonisolated enum TermsValueStyle: Sendable, Equatable, CaseIterable {
     /// Text, for example a payee or a purpose.
     case text
+    /// An amount and currency as supplied by the core.
+    case amount
+    /// The full name of the recipient.
+    case payee
     /// Tabular figures, for an amount, an account number, a code, or a date
     /// (docs/DESIGN.md §2.2).
     case tabularFigures
@@ -34,11 +38,20 @@ public struct TermsRow: View {
         self.style = style
     }
 
+    private var valueFont: Font {
+        switch style {
+        case .amount: .title2.bold()
+        case .payee: .headline
+        case .text, .tabularFigures: .body
+        }
+    }
+
     /// The title and the full value.
     public var body: some View {
         LabeledContent {
             Text(verbatim: value)
-                .monospacedDigit(style == .tabularFigures)
+                .font(valueFont)
+                .monospacedDigit(style == .tabularFigures || style == .amount)
                 .foregroundStyle(.primary)
                 .multilineTextAlignment(.leading)
                 .lineLimit(nil)
@@ -61,8 +74,8 @@ extension Text {
     #Preview("Terms of a request") {
         List {
             Section("Terms") {
-                TermsRow("Amount", value: "500.00 GEL", style: .tabularFigures)
-                TermsRow("Payee", value: "Boris Ivanov")
+                TermsRow("Amount", value: "500.00 GEL", style: .amount)
+                TermsRow("Payee", value: "Boris Ivanov", style: .payee)
                 TermsRow("Account", value: "GE29 NB00 0000 0101 9049 17", style: .tabularFigures)
                 TermsRow("Purpose", value: "Rent for December, the flat on the second floor")
                 TermsRow("Answer by", value: "2 December 2026, 14:05", style: .tabularFigures)

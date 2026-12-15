@@ -47,7 +47,7 @@ public struct ContactHeader: View {
     #Preview("Contact header") {
         List {
             Section {
-                TermsRow("Amount", value: "500.00 GEL", style: .tabularFigures)
+                TermsRow("Amount", value: "500.00 GEL", style: .amount)
             } header: {
                 ContactHeader(
                     localName: "Boris",

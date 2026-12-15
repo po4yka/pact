@@ -55,15 +55,41 @@ class ComponentsTest {
     }
 
     @Test
+    @Config(qualifiers = "w411dp-h1000dp")
     fun theFactListKeepsTheOrderOfTheFacts() {
         composeRule.setContent {
             Themed { LazyColumn { factList(sampleResultFacts, title = "Result") } }
         }
 
         val tops = sampleResultFacts.map { fact -> composeRule.onNodeWithText(fact.label).top() }
+        val notice =
+            composeRule.onNode(
+                hasText(checkNotNull(sampleResultFacts.last().detail)) and isHeading(),
+            )
+        assertTrue(notice.top() < tops.first())
         assertEquals(tops.sorted(), tops)
         assertTrue(composeRule.onNodeWithText("Result").top() < tops.first())
         composeRule.onNode(hasText("Result") and isHeading()).assertIsDisplayed()
+    }
+
+    @Test
+    fun theSummaryPrefersARejectionToAnEarlierWarning() {
+        val rejected = StatusContent(StatusRole.Rejected, StatusSymbol.Block, "Revoked")
+        composeRule.setContent {
+            Themed { LazyColumn { factList(listOf(sampleResultFacts.last(), rejected)) } }
+        }
+        composeRule.onNode(hasText(rejected.label) and isHeading()).assertIsDisplayed()
+        composeRule.onAllNodesWithText(rejected.label).assertCountEquals(2)
+    }
+
+    @Test
+    fun verifiedFactsHaveNoWarning() {
+        composeRule.setContent {
+            Themed {
+                LazyColumn { factList(sampleResultFacts.filter { it.role == StatusRole.Verified }) }
+            }
+        }
+        composeRule.onNode(isHeading()).assertDoesNotExist()
     }
 
     @Test
@@ -80,9 +106,11 @@ class ComponentsTest {
 
     @Test
     fun eachValueStyleUsesItsTypeRoleAndTabularFiguresOnlyForFigures() {
+        var titleMedium: TextStyle? = null
         var headlineSmall: TextStyle? = null
         composeRule.setContent {
             Themed {
+                titleMedium = MaterialTheme.typography.titleMedium
                 headlineSmall = MaterialTheme.typography.headlineSmall
                 LazyColumn {
                     item { TermsRow("Amount", "500.00 GEL", style = TermsValueStyle.Amount) }
@@ -93,7 +121,7 @@ class ComponentsTest {
                             style = TermsValueStyle.TabularFigures,
                         )
                     }
-                    item { TermsRow("Payee", "Boris Ivanov") }
+                    item { TermsRow("Payee", "Boris Ivanov", style = TermsValueStyle.Payee) }
                 }
             }
         }
@@ -107,6 +135,7 @@ class ComponentsTest {
         assertEquals("tnum", amount.layoutInput.style.fontFeatureSettings)
         assertEquals(checkNotNull(headlineSmall).fontSize, amount.layoutInput.style.fontSize)
         assertEquals("tnum", date.layoutInput.style.fontFeatureSettings)
+        assertEquals(checkNotNull(titleMedium).fontWeight, payee.layoutInput.style.fontWeight)
         assertEquals(payee.layoutInput.style.fontSize, date.layoutInput.style.fontSize)
         assertNull(payee.layoutInput.style.fontFeatureSettings)
     }

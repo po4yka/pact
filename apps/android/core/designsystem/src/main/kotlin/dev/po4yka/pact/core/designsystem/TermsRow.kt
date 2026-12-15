@@ -53,6 +53,7 @@ internal const val TABULAR_FIGURES_FEATURE: String = "tnum"
 @ReadOnlyComposable
 private fun valueTextStyle(style: TermsValueStyle): TextStyle =
     when (style) {
+        TermsValueStyle.Payee -> MaterialTheme.typography.titleMedium
         TermsValueStyle.Text -> LocalTextStyle.current
         TermsValueStyle.TabularFigures ->
             LocalTextStyle.current.copy(fontFeatureSettings = TABULAR_FIGURES_FEATURE)

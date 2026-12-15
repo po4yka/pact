@@ -7,6 +7,15 @@ import UIKit
 @testable import PactDesign
 
 @Suite struct StatusContentTests {
+    @Test func aRejectionTakesPriorityWithoutReorderingFacts() throws {
+        let attention = try #require(sampleResultFacts.last)
+        let rejection = TrustStatePresentation.revoked.content
+        #expect(FactList.priorityIssue(in: sampleResultFacts) == attention)
+        #expect(FactList.priorityIssue(in: sampleResultFacts + [rejection]) == rejection)
+        #expect(FactList.priorityIssue(in: [TrustStatePresentation.verified.content]) == nil)
+        #expect(FactList.priorityIssue(in: []) == nil)
+    }
+
     @Test func theDetailLineIsOptional() {
         let content = StatusContent(
             role: .rejected,

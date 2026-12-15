@@ -41,7 +41,8 @@ import UIKit
         let screen = NavigationStack {
             List {
                 Section {
-                    TermsRow("Amount", value: "500.00 GEL", style: .tabularFigures)
+                    TermsRow("Amount", value: "500.00 GEL", style: .amount)
+                    TermsRow("Payee", value: "Boris Ivanov", style: .payee)
                     TermsRow(
                         "Account",
                         value: "GE29 NB00 0000 0101 9049 17",
@@ -66,7 +67,7 @@ import UIKit
     func theFactListAgreesWithItsRecordedSnapshot(variant: SnapshotVariant) {
         let screen = NavigationStack {
             List {
-                FactList("Result", facts: sampleResultFacts)
+                FactList(facts: sampleResultFacts)
             }
             .navigationTitle("Result")
         }
