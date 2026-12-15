@@ -23,6 +23,7 @@ internal data class VaultUiState(
     val busy: Boolean = false,
     val seedVerified: Boolean = false,
     val error: PactErrorCategory? = null,
+    val needsReconciliation: Boolean = false,
 )
 
 /** The activity calls the lifecycle methods synchronously on its main thread. */
@@ -33,6 +34,8 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
     private var factory: (() -> VaultSession)? = null
     private var session: VaultSession? = null
     private var generation = Any()
+    /** Only a successful read of the current snapshot settles an earlier commit. */
+    private var lastVerified = Any()
     private val state = MutableStateFlow(VaultUiState())
     internal val uiState = state.asStateFlow()
 
@@ -47,14 +50,28 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
 
     fun lock() {
         generation = Any()
-        state.value = VaultUiState(error = state.value.error)
+        state.value =
+            VaultUiState(
+                error = state.value.error,
+                needsReconciliation = state.value.needsReconciliation,
+            )
         val old = session
         session = null
         try {
             old?.lockVault()
         } catch (failure: PactCoreException) {
-            state.value = VaultUiState(error = failure.category)
+            report(failure.category)
         }
+    }
+
+    private fun report(category: PactErrorCategory) {
+        state.value =
+            state.value.copy(
+                error = category,
+                needsReconciliation =
+                    state.value.needsReconciliation ||
+                        category == PactErrorCategory.OUTCOME_UNKNOWN,
+            )
     }
 
     internal fun create() = run { createVault() }
@@ -75,6 +92,7 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
         val create = factory ?: return
         if (state.value.busy) return
         val expected = generation
+        val observed = lastVerified
         state.value = state.value.copy(busy = true, error = null, seedVerified = false)
         viewModelScope.launch {
             try {
@@ -87,12 +105,18 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
                 session = current
                 val status = current.operation()
                 if (generation === expected) {
+                    lastVerified = Any()
                     state.value = VaultUiState(status = status, seedVerified = verify)
                 }
             } catch (failure: PactCoreException) {
                 if (generation === expected) {
                     lock()
-                    state.value = VaultUiState(error = failure.category)
+                    report(failure.category)
+                } else if (
+                    failure.category == PactErrorCategory.OUTCOME_UNKNOWN &&
+                        lastVerified === observed
+                ) {
+                    state.value = state.value.copy(needsReconciliation = true)
                 }
             }
         }
