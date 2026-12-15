@@ -34,6 +34,7 @@ nonisolated final class PracticeUITests: XCTestCase {
         try app.performAccessibilityAudit()
         equal.tap()
         XCTAssertTrue(app.buttons["Новые коды"].waitForExistence(timeout: 5))
+        capture(app, name: "comparison")
         app.buttons["Новые коды"].tap()
         XCTAssertTrue(equal.waitForExistence(timeout: 5))
         tabs["О Pact"].tap()

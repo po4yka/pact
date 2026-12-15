@@ -171,10 +171,14 @@ struct RequestPractice: View {
             }
             .accessibilityElement(children: .combine)
             .accessibilityFocused($focus, equals: .feedback)
-            Button(index + 1 == examples.count ? "Start again" : "Next example") {
+            Button {
                 self.choice = nil
                 index = (index + 1) % examples.count
                 focus = .prompt
+            } label: {
+                Text(index + 1 == examples.count ? "Start again" : "Next example")
+                    .foregroundStyle(Color(uiColor: .systemBackground))
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .buttonStyle(.borderedProminent)
             .tint(Color(uiColor: .label))

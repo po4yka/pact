@@ -64,10 +64,14 @@ struct ContactPractice: View {
                 if answer != .pending {
                     PracticeGroup {
                         feedback(answer == .correct)
-                        Button("New codes") {
+                        Button {
                             exercise = CodeExercise()
                             answer = .pending
                             startFocused = true
+                        } label: {
+                            Text("New codes")
+                                .foregroundStyle(Color(uiColor: .systemBackground))
+                                .fixedSize(horizontal: false, vertical: true)
                         }
                         .buttonStyle(.borderedProminent)
                         .tint(Color(uiColor: .label))
