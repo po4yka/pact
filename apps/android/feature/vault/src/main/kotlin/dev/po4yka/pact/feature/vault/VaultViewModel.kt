@@ -47,7 +47,7 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
 
     fun lock() {
         generation = Any()
-        state.value = VaultUiState()
+        state.value = VaultUiState(error = state.value.error)
         val old = session
         session = null
         try {
