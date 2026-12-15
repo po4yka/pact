@@ -80,11 +80,11 @@
     <string name="support_auth_unavailable">Check the screen lock and biometric settings on this device.</string>
     <string name="support_hardware">Android reports hardware key storage for AES and P-256.</string>
     <string name="support_no_hardware">Android does not report hardware key storage for AES and P-256.</string>
-    <string name="support_strongbox">Android reports StrongBox support.</string>
-    <string name="support_no_strongbox">StrongBox is unavailable. Pact requires a trusted execution environment instead.</string>
-    <string name="support_mldsa">Android reports KeyMint 5 or later for ML-DSA-87 signing.</string>
-    <string name="support_no_mldsa">ML-DSA-87 signing requires KeyMint 5 or later. The local vault checks AES separately.</string>
-    <string name="support_confirmation">Android reports support for Protected Confirmation.</string>
-    <string name="support_no_confirmation">Android Protected Confirmation is unavailable.</string>
+    <string name="support_strongbox">Android reports support for StrongBox, a separate chip that protects keys.</string>
+    <string name="support_no_strongbox">The StrongBox chip is unavailable. Pact requires an isolated environment to protect keys.</string>
+    <string name="support_mldsa">Android reports support for KeyMint 5 or later. This component manages keys for ML-DSA-87 signatures.</string>
+    <string name="support_no_mldsa">ML-DSA-87 signing requires KeyMint 5 or later to manage keys. The vault checks AES encryption separately.</string>
+    <string name="support_confirmation">Android supports Protected Confirmation on a trusted system screen.</string>
+    <string name="support_no_confirmation">Android Protected Confirmation is unavailable. It lets you confirm actions on a trusted system screen.</string>
     <string name="support_limits">These are system capabilities. Pact checks each vault key before use. If protection fails, use a compatible device.</string>
 </resources>

@@ -43,6 +43,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -209,8 +210,10 @@ private fun Overview(
             )
         }
         OverviewLink(active, VaultSection.NAME, open) {
-            SplitDisc(stage = 0, modifier = Modifier.size(68.dp))
+            val largeText = LocalDensity.current.fontScale > 1.3f
+            if (!largeText) SplitDisc(stage = 0, modifier = Modifier.size(68.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                if (largeText) SplitDisc(stage = 0, modifier = Modifier.size(54.dp))
                 Text(
                     stringResource(R.string.vault_label),
                     style = MaterialTheme.typography.labelMedium,
