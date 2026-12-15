@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
 
-import PactDesign
 import SwiftUI
 
 /// Local reading exercise. These short codes never enter a pairing session.
@@ -40,8 +39,8 @@ struct ContactPractice: View {
 
     var body: some View {
         NavigationStack {
-            List {
-                Section {
+            PracticePage {
+                PracticeGroup {
                     PracticeHeader(
                         title: "Compare two codes",
                         notice: "Practice only. These codes do not link devices or save contacts."
@@ -50,31 +49,47 @@ struct ContactPractice: View {
                         Text(
                             "Compare each pair. Select the row that differs or confirm that all rows match."
                         )
+                        .fixedSize(horizontal: false, vertical: true)
                         .accessibilityFocused($startFocused)
                     }
                 }
                 if answer != .pending {
-                    Section {
+                    PracticeGroup {
                         feedback(answer == .correct)
                         Button("New codes") {
                             exercise = CodeExercise()
                             answer = .pending
                             startFocused = true
                         }
-                        .frame(minHeight: 44)
+                        .buttonStyle(.borderedProminent)
+                        .tint(Color(uiColor: .label))
+                        .controlSize(.large)
                     }
                 }
-                Section {
-                    ForEach(Array(exercise.rows.enumerated()), id: \.offset) { index, row in
-                        comparison(index + 1, row: row)
-                    }
-                    if answer == .pending {
-                        Button("All rows match") { choose(nil) }
-                            .frame(minHeight: 44)
-                    }
-                }
+                codeRows
             }
             .navigationTitle("Contacts")
+        }
+    }
+
+    private var codeRows: some View {
+        PracticeGroup {
+            ForEach(Array(exercise.rows.enumerated()), id: \.offset) { index, row in
+                if index > 0 { Divider() }
+                comparison(index + 1, row: row)
+            }
+            if answer == .pending {
+                Divider()
+                Button {
+                    choose(nil)
+                } label: {
+                    Text("All rows match")
+                        .font(.headline)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+            }
         }
     }
 
@@ -103,7 +118,7 @@ struct ContactPractice: View {
         }
         .foregroundStyle(.primary)
         .disabled(answer != .pending)
-        .listRowBackground(
+        .background(
             answer != .pending && exercise.difference == number
                 ? Color.primary.opacity(0.10) : Color(uiColor: .secondarySystemGroupedBackground)
         )

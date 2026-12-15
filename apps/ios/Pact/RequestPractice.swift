@@ -3,20 +3,56 @@
 import PactDesign
 import SwiftUI
 
+struct PracticePage<Content: View>: View {
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20, content: content)
+                .frame(maxWidth: 640)
+                .padding(20)
+                .frame(maxWidth: .infinity)
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+        .buttonStyle(.plain)
+        .foregroundStyle(Color(uiColor: .label))
+    }
+}
+
+struct PracticeGroup<Content: View>: View {
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12, content: content)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(16)
+            .background(
+                Color(uiColor: .secondarySystemGroupedBackground),
+                in: .rect(cornerRadius: 24)
+            )
+    }
+}
+
 struct PracticeHeader: View {
+    @Environment(\.dynamicTypeSize) private var size
     let title: LocalizedStringKey
     let notice: LocalizedStringKey
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 12) {
+            let layout =
+                size.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
+                : AnyLayout(HStackLayout(spacing: 12))
+            layout {
                 SplitDisc(stage: 0).frame(width: 52, height: 52)
                 VStack(alignment: .leading) {
                     Text("Practice").font(.subheadline)
-                    Text(title).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                    Text(title).font(.title2.bold()).fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
                 }
             }
-            Text(notice).font(.callout)
+            Text(notice).font(.callout).fixedSize(horizontal: false, vertical: true)
         }
         .padding(.vertical, 6)
     }
@@ -73,8 +109,8 @@ struct RequestPractice: View {
 
     var body: some View {
         NavigationStack {
-            List {
-                Section {
+            PracticePage {
+                PracticeGroup {
                     PracticeHeader(
                         title: "Read a reply",
                         notice: "Practice only. This exercise sends no requests."
@@ -107,25 +143,27 @@ struct RequestPractice: View {
     }
 
     private var choices: some View {
-        Section {
+        PracticeGroup {
             ForEach(
                 [ReplyLesson.approve, .decline, .invalid, .expired, .unknown],
                 id: \.self
             ) { answer in
+                if answer != .approve { Divider() }
                 Button {
                     choice = answer
                     focus = .feedback
                 } label: {
                     Text(answer.answer)
                         .fixedSize(horizontal: false, vertical: true)
-                        .frame(minHeight: 44)
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        .contentShape(Rectangle())
                 }
             }
         }
     }
 
     private func feedback(_ choice: ReplyLesson) -> some View {
-        Section {
+        PracticeGroup {
             VStack(alignment: .leading, spacing: 8) {
                 Text(choice == current ? "Correct" : "Check the explanation").font(.subheadline)
                 Text(current.answer).font(.headline)
@@ -138,7 +176,9 @@ struct RequestPractice: View {
                 index = (index + 1) % examples.count
                 focus = .prompt
             }
-            .frame(minHeight: 44)
+            .buttonStyle(.borderedProminent)
+            .tint(Color(uiColor: .label))
+            .controlSize(.large)
         }
     }
 }
