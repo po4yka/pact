@@ -121,11 +121,7 @@ public final class VaultModel {
     /// Captures the handle before dispatch. A later lock also invalidates queued calls.
     @discardableResult
     public func start(_ action: VaultAction) -> Task<Void, Never>? {
-        guard screenVisible, !isBusy, !checking else { return nil }
-        if error == .outcomeUnknown {
-            guard case .unlock = action else { return nil }
-        }
-        if case .setLabel = action, nameConflict { return nil }
+        guard screenVisible, !isBusy, !checking, permits(action) else { return nil }
         let pending = verification
         do {
             let handle = try session()
@@ -164,6 +160,14 @@ public final class VaultModel {
             record(failure)
             return nil
         }
+    }
+
+    private func permits(_ action: VaultAction) -> Bool {
+        if error == .outcomeUnknown {
+            guard case .unlock = action else { return false }
+        }
+        if case .setLabel = action, nameConflict { return false }
+        return true
     }
 
     private func reject(_ failure: PactCoreError) {
