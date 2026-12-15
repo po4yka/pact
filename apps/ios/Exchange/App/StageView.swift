@@ -135,10 +135,21 @@ struct StageView: View {
             )
             button("Check proposal and sign challenge", .update(.challenge(.sent)))
         case .received(let result):
-            Text("Contact check result").font(.headline).accessibilityAddTraits(.isHeader)
-            Label(result.decision, systemImage: "iphone")
-            Label(result.signatures, systemImage: "checkmark.seal")
-            Label(result.timeliness, systemImage: "clock")
+            Group {
+                switch result.decision {
+                case .approved: Text("The paired device confirmed the test contact check")
+                case .declined: Text("The paired device declined the test contact check")
+                }
+            }
+            .font(.title2.bold())
+            .accessibilityAddTraits(.isHeader)
+            Label("Paired device", systemImage: "iphone")
+            Text(verbatim: result.deviceId).font(.body.monospaced())
+            Label(
+                "Both signatures matched the keys from this session.",
+                systemImage: "checkmark.seal"
+            )
+            Label("The reply arrived within five minutes.", systemImage: "clock")
             if result.trustedDisplay {
                 Label("Android trusted display proof verified.", systemImage: "checkmark.shield")
             } else {

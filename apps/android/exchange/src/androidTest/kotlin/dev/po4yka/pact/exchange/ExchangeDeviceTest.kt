@@ -26,6 +26,7 @@ import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import uniffi.approval_exchange.ContactDecision
 import uniffi.approval_exchange.Exchange
 import uniffi.approval_exchange.ExchangeException
 import uniffi.approval_exchange.ExchangeNative
@@ -44,7 +45,8 @@ class ExchangeDeviceTest {
         assertArrayEquals(reply, answer.reply(true))
         answer.handoff(reply)
         val result = ask.accept(reply)
-        assertTrue(result.decision.contains("confirmed the test contact check"))
+        assertEquals(ContactDecision.APPROVED, result.decision)
+        assertEquals(64, result.deviceId.replace(" ", "").length)
         assertTrue(!result.trustedDisplay)
         assertThrows(ExchangeException.Stale::class.java) { ask.accept(reply) }
     }
@@ -63,7 +65,7 @@ class ExchangeDeviceTest {
         rotate(owner = ask, peer = answer)
         assertEquals(deadline, ask.deadlineSeconds())
         assertThrows(ExchangeException.Stale::class.java) { answer.resendReply() }
-        assertTrue(ask.accept(offline).decision.contains("declined the test contact check"))
+        assertEquals(ContactDecision.DECLINED, ask.accept(offline).decision)
     }
 
     @Test

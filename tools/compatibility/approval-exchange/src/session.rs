@@ -316,19 +316,14 @@ impl Session {
         check()?;
         e.save(&self.journal, 2, packet)?;
         check()?;
-        let decision = if binding.decision == Decision::Approve {
-            "confirmed"
-        } else {
-            "declined"
+        let decision = match binding.decision {
+            Decision::Approve => crate::ContactDecision::Approved,
+            Decision::Decline => crate::ContactDecision::Declined,
         };
         self.state = State::Accepted;
         Ok(crate::ContactResult {
-            decision: format!(
-                "Paired device {} {decision} the test contact check.",
-                fingerprint(route.sender.device.as_bytes())
-            ),
-            signatures: "Both signatures matched the keys from this session.".into(),
-            timeliness: "The reply arrived within five minutes.".into(),
+            decision,
+            device_id: fingerprint(route.sender.device.as_bytes()),
             trusted_display: binding.confirmation.is_some(),
         })
     }

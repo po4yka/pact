@@ -43,6 +43,7 @@ import dev.po4yka.pact.core.designsystem.StatusRole
 import dev.po4yka.pact.core.designsystem.StatusSymbol
 import dev.po4yka.pact.core.designsystem.StatusView
 import dev.po4yka.pact.core.designsystem.sensitiveData
+import uniffi.approval_exchange.ContactDecision
 import uniffi.approval_exchange.ContactResult
 
 private enum class Setup {
@@ -247,20 +248,33 @@ private fun PairingStep(stage: Int) {
 @Composable
 private fun ResultFacts(result: ContactResult) {
     Text(
-        stringResource(R.string.contact_result),
+        stringResource(
+            when (result.decision) {
+                ContactDecision.APPROVED -> R.string.contact_approved
+                ContactDecision.DECLINED -> R.string.contact_declined
+            },
+        ),
         Modifier.semantics { heading() },
         style = MaterialTheme.typography.titleLarge,
     )
     StatusView(
-        StatusContent(StatusRole.Neutral, StatusSymbol.Smartphone, result.decision),
+        StatusContent(
+            StatusRole.Neutral,
+            StatusSymbol.Smartphone,
+            stringResource(R.string.paired_device, result.deviceId),
+        ),
         Modifier.sensitiveData(),
     )
     StatusView(
-        StatusContent(StatusRole.Verified, StatusSymbol.HowToReg, result.signatures),
+        StatusContent(
+            StatusRole.Verified,
+            StatusSymbol.HowToReg,
+            stringResource(R.string.signatures_verified),
+        ),
         Modifier.sensitiveData(),
     )
     StatusView(
-        StatusContent(StatusRole.Verified, StatusSymbol.Schedule, result.timeliness),
+        StatusContent(StatusRole.Verified, StatusSymbol.Schedule, stringResource(R.string.in_time)),
         Modifier.sensitiveData(),
     )
     val display =

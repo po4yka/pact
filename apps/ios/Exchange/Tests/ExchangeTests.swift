@@ -89,7 +89,8 @@ nonisolated struct ExchangeTests {
         #expect(try second.reply(approve: approve) == packet)
         try second.handoff(packet: packet)
         let result = try first.accept(capsule: packet)
-        #expect(result.decision.contains(approve ? "confirmed" : "declined"))
+        #expect(result.decision == (approve ? .approved : .declined))
+        #expect(result.deviceId.filter { $0 != " " }.count == 64)
         #expect(!result.trustedDisplay)
         #expect(throws: ExchangeError.Stale) { try first.accept(capsule: packet) }
     }
@@ -123,7 +124,7 @@ nonisolated struct ExchangeTests {
             #expect(throws: ExchangeError.Stale) { try contact.resendReply() }
         }
         let result = try owner.accept(capsule: reply)
-        #expect(result.decision.contains("confirmed"))
+        #expect(result.decision == .approved)
         #expect(!result.trustedDisplay)
         #expect(throws: ExchangeError.Stale) { try owner.accept(capsule: reply) }
     }

@@ -144,7 +144,11 @@
     <string name="pairing_steps">Compare two codes in person, first for the offer and then for the introduction.</string>
     <string name="first_code">Comparison 1 of 2 · Pairing offer</string>
     <string name="second_code">Comparison 2 of 2 · Introduction</string>
-    <string name="contact_result">Contact check result</string>
+    <string name="contact_approved">The paired device confirmed the test contact check</string>
+    <string name="contact_declined">The paired device declined the test contact check</string>
+    <string name="paired_device">Paired device\n%1$s</string>
+    <string name="signatures_verified">Both signatures matched the keys from this session.</string>
+    <string name="in_time">The reply arrived within five minutes.</string>
     <string name="trusted_display">Android trusted display proof verified.</string>
     <string name="no_proof">No trusted display proof.</string>
 </resources>

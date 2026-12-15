@@ -49,12 +49,17 @@ impl From<ErrorCategory> for ExchangeError {
 
 pub(crate) type Result<T> = std::result::Result<T, ExchangeError>;
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
+pub enum ContactDecision {
+    Approved,
+    Declined,
+}
+
 /// Separate local facts. Only a verified, committed reply produces this record.
 #[derive(Debug, PartialEq, Eq, uniffi::Record)]
 pub struct ContactResult {
-    pub decision: String,
-    pub signatures: String,
-    pub timeliness: String,
+    pub decision: ContactDecision,
+    pub device_id: String,
     pub trusted_display: bool,
 }
 

@@ -228,7 +228,10 @@ fn compared() -> (Device, Device) {
 
 #[test]
 fn authenticates_both_decisions_and_releases_only_committed_bytes() {
-    for (decision, word) in [(true, "confirmed"), (false, "declined")] {
+    for (decision, expected) in [
+        (true, ContactDecision::Approved),
+        (false, ContactDecision::Declined),
+    ] {
         let (a, b) = paired();
         let request = a.session.request().unwrap();
         a.session.handoff(request.clone()).unwrap();
@@ -243,9 +246,10 @@ fn authenticates_both_decisions_and_releases_only_committed_bytes() {
         b.session.handoff(packet.clone()).unwrap();
         assert_eq!(b.prompts.load(Ordering::Acquire), 2);
         let result = a.session.accept(packet.clone()).unwrap();
-        assert!(result.decision.contains(word));
-        assert!(result.signatures.contains("Both signatures matched"));
-        assert!(result.timeliness.contains("within five minutes"));
+        assert_eq!(result.decision, expected);
+        let id = result.device_id.replace(' ', "");
+        assert_eq!(id.len(), 64);
+        assert!(id.bytes().all(|byte| byte.is_ascii_hexdigit()));
         assert!(!result.trusted_display);
         assert_eq!(a.session.accept(packet), Err(ExchangeError::Stale));
     }

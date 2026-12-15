@@ -37,12 +37,9 @@ fn remote_rotations_in_both_directions_keep_the_contact_usable() {
     rotate(&b, &a);
     rotate(&a, &b);
     let reply = reply(&a, &b);
-    assert!(
-        a.session
-            .accept(reply)
-            .unwrap()
-            .decision
-            .contains("confirmed")
+    assert_eq!(
+        a.session.accept(reply).unwrap().decision,
+        crate::ContactDecision::Approved
     );
     assert_eq!(a.session.vault.recipient_public().unwrap().0, 3);
 }
@@ -65,12 +62,9 @@ fn peer_cutover_forbids_every_path_to_the_outbox_but_cannot_recall_an_export() {
             .query_row("SELECT capsule FROM messages WHERE id=2", [], |r| r.get(0))
             .unwrap();
         assert_eq!(packet, saved);
-        assert!(
-            a.session
-                .accept(packet)
-                .unwrap()
-                .decision
-                .contains("confirmed")
+        assert_eq!(
+            a.session.accept(packet).unwrap().decision,
+            crate::ContactDecision::Approved
         );
     }
 }
