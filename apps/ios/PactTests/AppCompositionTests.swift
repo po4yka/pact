@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import PactCoreFFI
+import PactVault
 import Testing
 
 @testable import Pact
@@ -8,6 +9,21 @@ import Testing
 /// These tests run inside the application on a simulator. They prove the
 /// path from the composition root to the Rust core.
 @Suite struct AppCompositionTests {
+    @MainActor
+    @Test func onlyLeavingTheVaultTabLocksTheSession() {
+        var cancellations = 0
+        let vault = VaultModel(cancelProbes: { cancellations += 1 }) {
+            () throws(PactCoreError) -> any PactVault in throw .locked
+        }
+        var tab = RootTab.about
+        tab.select(.vault, vault: vault)
+        tab.select(.vault, vault: vault)
+        #expect(cancellations == 0)
+        tab.select(.about, vault: vault)
+        #expect(cancellations == 1)
+        #expect(tab == .about)
+    }
+
     @Test func theLiveCompositionReachesTheRustCore() async throws {
         let info = try await AppComposition.live.core.coreInfo()
 
