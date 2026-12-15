@@ -51,6 +51,8 @@ public struct VaultScreen: View {
             }
         }
         .navigationTitle("Vault")
+        .disabled(!model.screenVisible || phase != .active)
+        .onChange(of: model.screenVisible) { confirmingRotation = false }
         .onChange(of: model.status) { confirmingRotation = false }
         .onChange(of: phase) { confirmingRotation = false }
     }
@@ -67,28 +69,31 @@ public struct VaultScreen: View {
             }
             Button("Verify recipient seed") { perform(.verifyRecipientSeed) }
             if model.verifiedSeed { Text("Recipient seed verified") }
-            Button("Rotate recipient key") { confirmingRotation = true }
-                .alert("Rotate recipient key?", isPresented: $confirmingRotation) {
-                    Button("Cancel", role: .cancel) {}
-                    Button("Confirm recipient key rotation", role: .destructive) {
-                        guard model.status == status else { return }
-                        perform(.rotateRecipientSeed)
-                    }
-                } message: {
-                    Text(
-                        """
-                        This replaces the local X-Wing key. Pact can use the previous key \
-                        only to receive, for up to 24 hours. A device restart, an uncertain \
-                        clock or another rotation ends this period immediately. After that \
-                        Pact cannot open messages for the previous key.
-                        """
-                    )
+            Button("Rotate recipient key") {
+                guard phase == .active, model.screenVisible else { return }
+                confirmingRotation = true
+            }
+            .alert("Rotate recipient key?", isPresented: $confirmingRotation) {
+                Button("Cancel", role: .cancel) {}
+                Button("Confirm recipient key rotation", role: .destructive) {
+                    guard model.status == status else { return }
+                    perform(.rotateRecipientSeed)
                 }
+            } message: {
+                Text(
+                    """
+                    This replaces the local X-Wing key. Pact can use the previous key \
+                    only to receive, for up to 24 hours. A device restart, an uncertain \
+                    clock or another rotation ends this period immediately. After that \
+                    Pact cannot open messages for the previous key.
+                    """
+                )
+            }
         }
     }
 
     private func perform(_ action: VaultAction) {
-        guard phase == .active else { return }
+        guard phase == .active, model.screenVisible else { return }
         model.start(action)
     }
 }

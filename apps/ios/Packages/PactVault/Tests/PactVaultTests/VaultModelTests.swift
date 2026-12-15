@@ -48,9 +48,36 @@ private actor DelayedVault: PactVault {
 }
 
 @Suite struct VaultModelTests {
+    @Test func captureBlocksNewActionsAndClosesTheActiveHandle() async throws {
+        let handle = DelayedVault()
+        var cancelled = false
+        let model = VaultModel(cancelProbes: { cancelled = true }) { handle }
+        #expect(model.start(.unlock) == nil)
+        model.setScreenVisible(true)
+        let unlock = try #require(model.start(.unlock))
+        await handle.waitForRequest()
+        await handle.finish()
+        await unlock.value
+        #expect(model.status != nil)
+
+        let rotation = try #require(model.start(.rotateRecipientSeed))
+        await handle.waitForRequest()
+        model.setScreenVisible(false)
+        #expect(cancelled)
+        #expect(model.status == nil)
+        #expect(model.start(.rotateRecipientSeed) == nil)
+        #expect(model.start(.unlock) == nil)
+        model.setScreenVisible(true)
+        await handle.finish(generation: 2)
+        await rotation.value
+        #expect(model.status == nil)
+        #expect(!model.isBusy)
+    }
+
     @Test func rotationClearsVerificationOfThePreviousSeed() async throws {
         let handle = DelayedVault()
         let model = VaultModel(cancelProbes: {}) { handle }
+        model.setScreenVisible(true)
         let verify = try #require(model.start(.verifyRecipientSeed))
         await handle.waitForRequest()
         await handle.finish()
@@ -74,6 +101,7 @@ private actor DelayedVault: PactVault {
     @Test func lockErasesTheLabelAndRejectsALateSuccess() async throws {
         let handle = DelayedVault()
         let model = VaultModel(cancelProbes: {}) { handle }
+        model.setScreenVisible(true)
         let request = try #require(model.start(.unlock))
         await handle.waitForRequest()
         model.lock()
@@ -89,6 +117,7 @@ private actor DelayedVault: PactVault {
         let second = DelayedVault()
         var next = first
         let model = VaultModel(cancelProbes: {}) { next }
+        model.setScreenVisible(true)
         let request = try #require(model.start(.create))
         await first.waitForRequest()
         model.lock()
@@ -114,6 +143,7 @@ private actor DelayedVault: PactVault {
         let final = DelayedVault()
         var next = first
         let model = VaultModel(cancelProbes: {}) { next }
+        model.setScreenVisible(true)
         let request = try #require(model.start(.rotateDataKey))
         await first.waitForRequest()
         model.lock()
@@ -150,6 +180,7 @@ private actor DelayedVault: PactVault {
     @Test func cancellationRejectsALateNativeResult() async throws {
         let handle = DelayedVault()
         let model = VaultModel(cancelProbes: {}) { handle }
+        model.setScreenVisible(true)
         let request = try #require(model.start(.unlock))
         await handle.waitForRequest()
         request.cancel()
@@ -163,6 +194,7 @@ private actor DelayedVault: PactVault {
     @Test func aCompletedCallExposesOnlyTheReturnedValuesUntilLock() async throws {
         let handle = DelayedVault()
         let model = VaultModel(cancelProbes: {}) { handle }
+        model.setScreenVisible(true)
         let request = try #require(model.start(.unlock))
         await handle.waitForRequest()
         #expect(model.start(.rotateDataKey) == nil)

@@ -59,18 +59,24 @@ extension View {
     /// translucent `backgroundStyle`. The cover does not hide a presented
     /// view or the keyboard: a sheet with sensitive data has its own cover,
     /// and each text field uses `sensitiveTextEntry()`.
-    public func privacyCover() -> some View {
-        modifier(PrivacyCoverModifier())
+    /// The optional observer reports capture separately from scene inactivity.
+    /// A system authentication prompt can make the scene inactive.
+    public func privacyCover(
+        onCaptureChange: @escaping (ScreenCapture) -> Void = { _ in }
+    ) -> some View {
+        modifier(PrivacyCoverModifier(onCaptureChange: onCaptureChange))
     }
 }
 
 private struct PrivacyCoverModifier: ViewModifier {
     @Environment(\.scenePhase) private var scenePhase
     @State private var capture = ScreenCapture.unknown
+    let onCaptureChange: (ScreenCapture) -> Void
 
     func body(content: Content) -> some View {
         let reason = PrivacyCover.reason(scenePhase: scenePhase, capture: capture)
         content
+            .disabled(reason != nil)
             .accessibilityHidden(reason != nil)
             .overlay {
                 if let reason {
@@ -78,8 +84,11 @@ private struct PrivacyCoverModifier: ViewModifier {
                 }
             }
             .background {
-                SceneCaptureObserver { capture = $0 }
-                    .accessibilityHidden(true)
+                SceneCaptureObserver { state in
+                    capture = state
+                    onCaptureChange(state)
+                }
+                .accessibilityHidden(true)
             }
     }
 }

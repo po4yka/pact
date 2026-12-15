@@ -18,9 +18,8 @@ extension ScreenCapture {
 
 /// Reports the `sceneCaptureState` trait of the window scene.
 ///
-/// SwiftUI has no API for this trait, so this is the one use of UIKit for it
-/// (docs/PLATFORM-STACK.md §4.4). The view draws nothing and takes no
-/// touches.
+/// The UIKit trait distinguishes an unspecified state from an inactive capture.
+/// SwiftUI's Boolean isSceneCaptured does not provide that distinction.
 struct SceneCaptureObserver: UIViewRepresentable {
     let onChange: (ScreenCapture) -> Void
 

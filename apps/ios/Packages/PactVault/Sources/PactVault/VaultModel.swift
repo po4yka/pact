@@ -15,6 +15,9 @@ public final class VaultModel {
     /// Indicates that the core verified the recipient seed in this session.
     public private(set) var verifiedSeed = false
 
+    /// Access starts only after the scene reports that the screen is not captured.
+    public private(set) var screenVisible = false
+
     private let cancelProbes: () -> Void
     private let makeVault: () throws(PactCoreError) -> any PactVault
     private var vault: (any PactVault)?
@@ -31,10 +34,18 @@ public final class VaultModel {
         self.makeVault = makeVault
     }
 
+    /// Capture and loss of capture evidence invalidate the session and its prompts.
+    /// Scene inactivity alone can come from our own authentication prompt.
+    public func setScreenVisible(_ visible: Bool) {
+        guard visible != screenVisible else { return }
+        screenVisible = visible
+        if !visible { lock() }
+    }
+
     /// Captures the handle before dispatch. A later lock also invalidates queued calls.
     @discardableResult
     public func start(_ action: VaultAction) -> Task<Void, Never>? {
-        guard !isBusy else { return nil }
+        guard screenVisible, !isBusy else { return nil }
         let pending = verification
         do {
             let handle: any PactVault
