@@ -2,6 +2,22 @@
 
 package dev.po4yka.pact.feature.about
 
+import androidx.compose.animation.Crossfade
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import dev.po4yka.pact.core.ffi.ProfileId
@@ -26,13 +42,74 @@ fun PolymorphicModuleBuilder<NavKey>.aboutNavKeys() {
     subclass(ProfileKey::class)
 }
 
+/** Minimum content width after the navigation rail. */
+val profilePaneWidth = 720.dp
+
 /** Adds the entries of this feature to the navigation display of the application. */
 fun EntryProviderScope<NavKey>.aboutEntries(
+    paneSelection: ProfileKey? = null,
     onOpenProfile: (ProfileKey) -> Unit,
     onBack: () -> Unit,
 ) {
+    val open: (ProfileId) -> Unit = { onOpenProfile(ProfileKey(it.value)) }
     entry<AboutKey> {
-        AboutScreen(onOpenProfile = { id: ProfileId -> onOpenProfile(ProfileKey(id.value)) })
+        AboutLayout(
+            selection = paneSelection,
+            list = {
+                AboutScreen(
+                    onOpenProfile = open,
+                    selection = paneSelection?.let { ProfileId(it.profileId) },
+                )
+            },
+            detail = { ProfileScreen(it, onBack) },
+        )
     }
-    entry<ProfileKey> { key -> ProfileScreen(key, onBack) }
+    entry<ProfileKey> { key ->
+        AboutLayout(
+            selection = key,
+            list = { AboutScreen(onOpenProfile = open, selection = ProfileId(key.profileId)) },
+            detail = { ProfileScreen(it, onBack) },
+        )
+    }
+}
+
+/** A resize keeps the navigation key. The available width already excludes the navigation rail. */
+@Composable
+internal fun AboutLayout(
+    selection: ProfileKey?,
+    list: @Composable () -> Unit,
+    detail: @Composable (ProfileKey) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    BoxWithConstraints(modifier.fillMaxSize()) {
+        if (maxWidth >= profilePaneWidth) {
+            val listWidth = (maxWidth * 0.46f).coerceAtMost(440.dp)
+            Row(Modifier.fillMaxSize()) {
+                Box(Modifier.width(listWidth)) { list() }
+                VerticalDivider()
+                Surface(Modifier.weight(1f).fillMaxSize()) {
+                    Crossfade(
+                        targetState = selection,
+                        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+                        label = "Profile details",
+                    ) { profile ->
+                        if (profile == null) {
+                            Box(Modifier.padding(24.dp), contentAlignment = Alignment.Center) {
+                                Text(
+                                    stringResource(R.string.profile_select),
+                                    style = MaterialTheme.typography.titleMedium,
+                                )
+                            }
+                        } else {
+                            detail(profile)
+                        }
+                    }
+                }
+            }
+        } else if (selection == null) {
+            list()
+        } else {
+            detail(selection)
+        }
+    }
 }

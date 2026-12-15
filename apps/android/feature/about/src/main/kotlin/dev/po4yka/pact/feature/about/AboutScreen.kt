@@ -2,6 +2,8 @@
 
 package dev.po4yka.pact.feature.about
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -18,6 +20,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
@@ -27,11 +30,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -44,10 +50,16 @@ import dev.po4yka.pact.core.ffi.ProfileId
 @Composable
 internal fun AboutScreen(
     onOpenProfile: (ProfileId) -> Unit,
+    selection: ProfileId? = null,
     viewModel: AboutViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    AboutContent(uiState = uiState, onOpenProfile = onOpenProfile, onRetry = viewModel::retry)
+    AboutContent(
+        uiState = uiState,
+        onOpenProfile = onOpenProfile,
+        onRetry = viewModel::retry,
+        selection = selection,
+    )
 }
 
 @Composable
@@ -56,6 +68,7 @@ internal fun AboutContent(
     onOpenProfile: (ProfileId) -> Unit,
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
+    selection: ProfileId? = null,
 ) {
     Scaffold(modifier = modifier, contentWindowInsets = WindowInsets.safeDrawing) { innerPadding ->
         val contentModifier = Modifier.fillMaxSize().consumeWindowInsets(innerPadding)
@@ -70,6 +83,7 @@ internal fun AboutContent(
             is AboutUiState.Loaded ->
                 CoreInfoContent(
                     info = uiState.info,
+                    selection = selection,
                     onOpenProfile = onOpenProfile,
                     contentPadding = innerPadding,
                     modifier = contentModifier,
@@ -89,17 +103,13 @@ internal fun AboutContent(
 @Composable
 private fun CoreInfoContent(
     info: CoreInfo,
+    selection: ProfileId?,
     onOpenProfile: (ProfileId) -> Unit,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(modifier = modifier, contentPadding = contentPadding) {
         item(key = "title") { ScreenTitle(stringResource(R.string.about_title)) }
-        item(key = "version") {
-            ListItem(supportingContent = { Text(info.coreVersion) }) {
-                Text(stringResource(R.string.about_core_version_label))
-            }
-        }
         item(key = "profiles") {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
@@ -118,17 +128,42 @@ private fun CoreInfoContent(
             }
         }
         items(items = info.profiles, key = { it.id.value }) { profile ->
-            ProfileRow(profile = profile, onOpenProfile = onOpenProfile)
+            ProfileRow(profile, profile.id == selection, onOpenProfile)
+        }
+        item(key = "version") {
+            Text(
+                stringResource(R.string.about_technical),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(start = 16.dp, top = 20.dp).semantics { heading() },
+            )
+            ListItem(supportingContent = { Text(info.coreVersion) }) {
+                Text(stringResource(R.string.about_core_version_label))
+            }
         }
     }
 }
 
 @Composable
-private fun ProfileRow(profile: CryptoProfile, onOpenProfile: (ProfileId) -> Unit) {
+private fun ProfileRow(
+    profile: CryptoProfile,
+    isSelected: Boolean,
+    onOpenProfile: (ProfileId) -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    val background by
+        animateColorAsState(
+            if (isSelected) colors.secondaryContainer else colors.surfaceContainer,
+            animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+            label = "Profile selection",
+        )
     Column(
         modifier =
             Modifier.widthIn(max = 600.dp)
                 .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 3.dp)
+                .clip(MaterialTheme.shapes.large)
+                .background(background)
+                .semantics { selected = isSelected }
                 .clickable(
                     role = Role.Button,
                     onClick = dropUnlessResumed { onOpenProfile(profile.id) },
@@ -139,7 +174,7 @@ private fun ProfileRow(profile: CryptoProfile, onOpenProfile: (ProfileId) -> Uni
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(
-                profile.id.value,
+                stringResource(profile.purpose.labelRes()),
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.titleMedium,
             )
@@ -150,10 +185,16 @@ private fun ProfileRow(profile: CryptoProfile, onOpenProfile: (ProfileId) -> Uni
             )
         }
         Text(
-            stringResource(profile.purpose.labelRes()),
+            stringResource(profile.status.usageRes()),
             style = MaterialTheme.typography.bodyMedium,
         )
-        Text(stringResource(profile.status.labelRes()), style = MaterialTheme.typography.labelLarge)
+        Text(
+            profile.id.value,
+            modifier = Modifier.fillMaxWidth(),
+            style = MaterialTheme.typography.labelLarge,
+            fontFamily = FontFamily.Monospace,
+            color = colors.onSurfaceVariant,
+        )
     }
 }
 
@@ -168,33 +209,36 @@ internal fun ScreenTitle(text: String, modifier: Modifier = Modifier) {
 
 @Composable
 internal fun MessageContent(
-    title: String,
+    title: String?,
     message: String,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(modifier = modifier, contentPadding = contentPadding) {
-        item(key = "title") { ScreenTitle(title) }
+        if (title != null) item(key = "title") { ScreenTitle(title) }
         item(key = "message") {
-            Text(
-                text = message,
-                style = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier.padding(horizontal = 16.dp),
-            )
+            Row(
+                Modifier.padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                CircularProgressIndicator()
+                Text(text = message, style = MaterialTheme.typography.bodyLarge)
+            }
         }
     }
 }
 
 @Composable
 internal fun ErrorContent(
-    title: String,
+    title: String?,
     category: PactErrorCategory,
     onRetry: (() -> Unit)?,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(modifier = modifier, contentPadding = contentPadding) {
-        item(key = "title") { ScreenTitle(title) }
+        if (title != null) item(key = "title") { ScreenTitle(title) }
         item(key = "message") {
             Text(
                 text = stringResource(category.messageRes()),

@@ -8,6 +8,11 @@
     <string name="about_loading">Loading</string>
     <string name="about_retry">Try again</string>
 
+    <string name="about_technical">Technical details</string>
+    <string name="profile_used">Used in this version</string>
+    <string name="profile_unused">Not used in this version</string>
+    <string name="profile_select">Select a profile</string>
+    <string name="profile_usage">Use in Pact</string>
     <string name="profile_back">Back to profiles</string>
     <string name="profile_title">Profile</string>
     <string name="profile_purpose_label">Purpose</string>

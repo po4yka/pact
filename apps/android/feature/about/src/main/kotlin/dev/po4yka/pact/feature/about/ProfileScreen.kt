@@ -9,13 +9,16 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -29,6 +32,7 @@ internal fun ProfileScreen(
     onBack: () -> Unit,
     viewModel: ProfileViewModel =
         hiltViewModel<ProfileViewModel, ProfileViewModel.Factory>(
+            key = key.profileId,
             creationCallback = { factory -> factory.create(key) },
         ),
 ) {
@@ -47,12 +51,28 @@ internal fun ProfileContent(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Scaffold(modifier = modifier, contentWindowInsets = WindowInsets.safeDrawing) { innerPadding ->
+    Scaffold(
+        modifier = modifier,
+        contentWindowInsets = WindowInsets.safeDrawing,
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.profile_title)) },
+                navigationIcon = {
+                    IconButton(onClick = dropUnlessResumed { onBack() }) {
+                        Icon(
+                            painterResource(R.drawable.profile_back),
+                            contentDescription = stringResource(R.string.profile_back),
+                        )
+                    }
+                },
+            )
+        },
+    ) { innerPadding ->
         val contentModifier = Modifier.fillMaxSize().consumeWindowInsets(innerPadding)
         when (uiState) {
             ProfileUiState.Loading ->
                 MessageContent(
-                    title = stringResource(R.string.profile_title),
+                    title = null,
                     message = stringResource(R.string.about_loading),
                     contentPadding = innerPadding,
                     modifier = contentModifier,
@@ -65,22 +85,16 @@ internal fun ProfileContent(
                 )
             ProfileUiState.UnknownProfile ->
                 LazyColumn(modifier = contentModifier, contentPadding = innerPadding) {
-                    item { ScreenTitle(stringResource(R.string.profile_title)) }
                     item {
                         Text(
                             stringResource(R.string.profile_unknown),
                             Modifier.padding(horizontal = 16.dp),
                         )
                     }
-                    item {
-                        TextButton(onClick = dropUnlessResumed { onBack() }) {
-                            Text(stringResource(R.string.profile_back))
-                        }
-                    }
                 }
             is ProfileUiState.Failed ->
                 ErrorContent(
-                    title = stringResource(R.string.profile_title),
+                    title = null,
                     category = uiState.category,
                     onRetry = onRetry,
                     contentPadding = innerPadding,
@@ -106,14 +120,17 @@ private fun ProfileDetails(
         item(key = "status") {
             ListItem(
                 supportingContent = {
-                    Text(
-                        stringResource(profile.status.labelRes()) +
-                            "\n" +
-                            stringResource(profile.status.descriptionRes()),
-                    )
+                    Text(stringResource(profile.status.labelRes()))
                 },
             ) {
                 Text(stringResource(R.string.profile_status_label))
+            }
+        }
+        item(key = "usage") {
+            ListItem(
+                supportingContent = { Text(stringResource(profile.status.descriptionRes())) },
+            ) {
+                Text(stringResource(R.string.profile_usage))
             }
         }
     }
