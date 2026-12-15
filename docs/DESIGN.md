@@ -81,10 +81,11 @@ Icons are SF Symbols on iOS and Material Symbols on Android ([PLATFORM-STACK.md 
 
 ### 2.5. Motion and haptics
 
-- Transitions are the platform defaults. Pact adds no decorative animation.
+- Use system transitions for navigation and dialogs. The split disc settles once on entry. Its halves stay separate. In a comparison, a change of tone identifies the active step. It has no success state.
+- Keep the heading and the action area in place during vault access. Show an indicator and the current operation. A disclosure can reverse direction. Replace codes and amounts immediately. Hide private content immediately on lock.
 - A result appears without an animation that suggests success, for example a check mark that draws itself or confetti.
 - When the system setting Reduce Motion (iOS) or Remove animations (Android) is on, Pact uses no custom motion.
-- A result can play a system notification feedback pattern. The pattern follows the status role of the result: `success` only for a `Completed` operation whose facts have no `attention` or `rejected` role, `warning` for `Uncertain`, `Expired`, `Cancelled`, and a result with an `attention` fact, and `error` for a result with a `rejected` fact and for an error ([§5.6](#56-errors)). An `Uncertain` result never plays `success` ([ARCHITECTURE.md §9.2](ARCHITECTURE.md#92-local-invariants), local invariant 8). On iOS, the pattern is `sensoryFeedback(_:trigger:)` with `.success`, `.warning`, or `.error`. Candidate: on Android, `HapticFeedbackConstants.CONFIRM` for `success` and `REJECT` for `warning` and `error`.
+- A result can play a system notification feedback pattern. The pattern follows the status role of the result: `success` only for a `Completed` operation whose facts have no `attention` or `rejected` role, `warning` for `Uncertain`, `Expired`, `Cancelled`, and a result with an `attention` fact, and `error` for a result with a `rejected` fact and for an error ([§5.6](#56-errors)). An `Uncertain` result never plays `success` ([ARCHITECTURE.md §9.2](ARCHITECTURE.md#92-local-invariants), local invariant 8). On iOS, the pattern is `sensoryFeedback(_:trigger:)` with `.success`, `.warning`, or `.error`. On Android, use `HapticFeedbackConstants.CONFIRM` for `success` and `REJECT` for `warning` and `error`.
 - Pact adds no custom haptic pattern (Core Haptics or a custom vibration waveform). The system setting for haptics controls each pattern.
 
 ### 2.6. Application icon
@@ -169,6 +170,8 @@ The interface shows the operation states of [ARCHITECTURE.md §9.1](ARCHITECTURE
 
 After a launch, the application shows the lock screen or the root screen. It does not restore a review screen ([PLATFORM-STACK.md §3.5](PLATFORM-STACK.md#35-navigation), [§4.5](PLATFORM-STACK.md#45-navigation)). The Vault tab opens first. A check without a prompt selects one action. An empty store permits creation. A setup file permits continuation. An existing vault requires an unlock. If the check fails, the user can repeat it. The lock screen has one action to unlock the vault. It shows no count of pending requests.
 
+Keep device details in a disclosure below the entry action. Show a required change to device settings above the action. Keep the draft name in the open session only. Show a conflict if the saved name changes. Give the data key and the recipient key separate sections. Keep the lock action in the top bar. Start a recipient key change in a separate protected dialog at the first line of its warning.
+
 The application icon shows a badge with the count of pending requests only when the user turns on this option in the settings. The option is off by default. Pact has no push service, so the application updates the count only while it runs, and the count can be out of date ([ARCHITECTURE.md §16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)). A tab or a navigation destination never shows a badge.
 
 ### 5.2. Review
@@ -244,9 +247,15 @@ A decision can need two system prompts in a row, for example one for each key of
 
 ### 5.3. Result
 
+Before the list, repeat the first rejected check. If no check failed, repeat the first fact that needs attention, if any. Use the specific reason and the symbol of that fact. Keep all facts in their original order.
+
 The result screen shows the fact list in the order of [ARCHITECTURE.md §16.5](ARCHITECTURE.md#165-clear-results). For the deferred profile, it also shows the delay between the request and the response, and that freshness depends on the clock of the device ([ARCHITECTURE.md §9.3](ARCHITECTURE.md#93-time-and-freshness)).
 
 ### 5.4. Pairing
+
+In the USB test, label the offer as comparison 1 of 2 and the introduction as comparison 2 of 2. Show the mismatch action with each code. The split disc is a visual aid. The text gives the same information.
+
+For multipart QR input, count unique accepted parts for the current code only. Show an indeterminate indicator if the total is unknown. A complete scan does not establish trust.
 
 The pairing screen shows the QR code, or the animated series of QR codes, and one sentence of instruction. It tells the user to scan the code directly from the screen of the contact, not from a photo or a forwarded image ([ARCHITECTURE.md §6.1](ARCHITECTURE.md#61-primary-path-verification-in-person)). Before the confirmation, each user sees whom they add and with which permissions, and confirms this. This confirmation is the decision of pairing (step 8 of §6.1). The screen shows success only after Rust stores the trusted link. While one party waits for the last confirmation, the screen says "Waiting for completion", not "Paired" ([ARCHITECTURE.md §6.2](ARCHITECTURE.md#62-transcript-binding)).
 

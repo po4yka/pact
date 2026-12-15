@@ -10,6 +10,8 @@ Run `tools/packaging/build-xcframework.sh` before the first build. The package `
 
 The app opens the Vault screen. It checks the local store without an authentication prompt. If the check fails, select **Check again**. The app offers **Create vault** only for an empty store.
 
+The system tab bar and toolbar use Liquid Glass. Select **About** to see how Pact uses each profile. This locks the vault and clears any unsaved name. In a wide window, the list stays next to the selected profile. A check or a key change in the same vault keeps the unsaved name.
+
 ## Structure
 
 | Package or target | Content |
