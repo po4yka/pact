@@ -8,7 +8,13 @@ Use three separate installations. D1 is the broker. D2 is the new device. Carol 
 2. Send D2's possession proof to D1. D1 checks both signing purposes, reviews the proposed D2 bundle and authorizes the admission. Deliver the event from D1 to Carol. Carol verifies the preceding policy, reviews D2 and authorizes disclosure. Return her signed consent to D1.
 3. Send D1's private contact disclosure to D2. Return D2's submission to D1. Deliver D1's signed introduction to Carol. Send Carol's reply directly to D2. Each recipient creates its own fresh reference. The old D1 routes stay separate.
 4. Each endpoint sends a direct challenge. Deliver each challenge to the other endpoint and return its acknowledgment. Either endpoint can answer first. Each endpoint activates its two routes when it has committed its answer and verified the answer to its own challenge.
-5. D2 sends a signed contact check on the active route. Carol verifies it and can confirm receipt. Return her signed decision to D2. The request and response retain the original contact relationship and policy. The request carries the admitted identity at version 2. The response addresses the same member as D1 and carries Carol’s version 1 head. This completes the trial.
+5. D2 sends a signed contact check on the active route. Carol checks the signed deadline and chooses to confirm receipt or decline. Return her signed decision to D2. D2 verifies both signatures and shows the decision. The request and response retain the original contact relationship and policy. The request carries the admitted identity at version 2. The response addresses the same member as D1 and carries Carol’s version 1 head. This completes the trial.
+
+## Direct decisions
+
+The review shows the signed deadline and explains that D2 can show a signed answer to other people. To confirm receipt, select the confirmation action. Check the terms again. The final approval action ignores input for the first second. A decline goes directly to authorization. Both decisions require both signatures. Cancelling the admission sends no signed decision.
+
+A completed check retains its decision on both endpoints. Resume on the same boot before expiry to see the saved decision. An exact retry of the request returns the same encrypted answer. Neither endpoint can change the decision or sign again.
 
 ## User presence
 

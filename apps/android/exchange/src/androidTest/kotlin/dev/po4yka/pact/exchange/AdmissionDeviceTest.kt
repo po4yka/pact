@@ -23,6 +23,15 @@ import uniffi.approval_exchange.ExchangeException
 class AdmissionDeviceTest {
     @Test
     fun restartReissuesTheSavedOfferAndBothEndpointsCompleteTheDirectContactCheck() {
+        runTrial(AdmissionAction.VERIFY, "confirmed")
+    }
+
+    @Test
+    fun signedDeclineIsVerifiedOnTheNewDevice() {
+        runTrial(AdmissionAction.DECLINE, "declined")
+    }
+
+    private fun runTrial(decision: AdmissionAction, expected: String) {
         val context: Context = ApplicationProvider.getApplicationContext()
         val root = Files.createTempDirectory(context.noBackupFilesDir.toPath(), "admission-test")
         try {
@@ -60,8 +69,15 @@ class AdmissionDeviceTest {
                         carol.receive(deviceAck)
                         signAndResend(d2)
                         carol.receive(d2.packet())
-                        carol.submit(AdmissionAction.VERIFY)
+                        assertTrue(AdmissionAction.VERIFY in carol.actions)
+                        assertTrue(AdmissionAction.DECLINE in carol.actions)
+                        assertEquals(
+                            checkNotNull(d2.view.deadlineSeconds),
+                            carol.view.deadlineSeconds,
+                        )
+                        carol.submit(decision)
                         d2.receive(carol.packet())
+                        assertTrue(d2.view.step.contains(expected))
                         assertFalse(d2.hasPacket)
                         assertTrue(d2.actions.none { it != AdmissionAction.RETRY })
                         d2.cancel()
@@ -110,14 +126,17 @@ private class AdmissionParticipant(root: Path, role: AdmissionRole) : AutoClosea
     private var state = screen().run(AdmissionCommand.Start(role), ScreenState())
 
     val out: Path = files.directory.resolve("out")
+    val view
+        get() = checkNotNull(state.admission)
+
     val fingerprint: String?
-        get() = checkNotNull(state.admission).fingerprint
+        get() = view.fingerprint
 
     val hasPacket: Boolean
-        get() = checkNotNull(state.admission).hasPacket
+        get() = view.hasPacket
 
     val actions: List<AdmissionAction>
-        get() = checkNotNull(state.admission).actions
+        get() = view.actions
 
     private fun controller(signer: TestKeys): Exchange =
         testVault(vault, slots).use { Exchange(signer, files.directory.toString(), it) }

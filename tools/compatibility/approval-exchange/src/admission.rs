@@ -225,7 +225,7 @@ impl Exchange {
                         | (Step::Second, Action::ConfirmLink)
                         | (Step::AskConsent, Action::Consent)
                         | (Step::Admission, Action::Admit)
-                        | (Step::Review, Action::Verify)
+                        | (Step::Review, Action::Verify | Action::Decline)
                 )
                 && let Some(prior) = s.history.last_mut()
             {

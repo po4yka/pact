@@ -13,6 +13,10 @@ pub(super) struct Window {
 }
 
 impl Window {
+    pub(super) fn expires_seconds(self) -> u64 {
+        self.expires / 1000
+    }
+
     pub(super) fn start(expires: UtcTime, now: LocalTime) -> Result<Self> {
         let mut window = Self {
             expires: expires

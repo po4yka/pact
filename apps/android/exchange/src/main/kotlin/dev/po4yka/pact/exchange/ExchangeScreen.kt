@@ -83,7 +83,7 @@ internal fun ExchangeScreen(
                         }
                     }
                 } else if (!screen.busy && screen.update != null) {
-                    Deadline(screen)
+                    Deadline(screen.deadline)
                     KeyUpdate(screen.update) { perform(it, false) }
                 } else if (!screen.busy) {
                     Step(screen) { perform(it, false) }
@@ -166,7 +166,7 @@ private fun Step(screen: ScreenState, choose: (Operation) -> Unit) {
         }
         Stage.REQUEST -> {
             Text(stringResource(R.string.request_ready))
-            Deadline(screen)
+            Deadline(screen.deadline)
             Choice(R.string.read_reply) { choose(Action.READ_RESPONSE) }
             Text(stringResource(R.string.rotate_waiting))
             RotateKey { choose(Action.ROTATE) }
@@ -174,14 +174,14 @@ private fun Step(screen: ScreenState, choose: (Operation) -> Unit) {
         Stage.REVIEW -> Review(screen, choose)
         Stage.RESPONSE -> {
             Text(stringResource(R.string.reply_ready))
-            Deadline(screen)
+            Deadline(screen.deadline)
             Choice(R.string.resend) { choose(Action.RESEND) }
             Text(stringResource(R.string.update_saved_reply))
             Choice(R.string.read_key_offer) { choose(Action.CHALLENGE) }
         }
         Stage.WAITING -> {
             Text(stringResource(R.string.wait_for_exported_reply))
-            Deadline(screen)
+            Deadline(screen.deadline)
             Choice(R.string.read_reply) { choose(Action.READ_RESPONSE) }
         }
         Stage.RESPONSE_BLOCKED -> Text(stringResource(R.string.blocked_reply))
@@ -228,8 +228,8 @@ internal fun Choice(title: Int, action: () -> Unit) {
 }
 
 @Composable
-private fun Deadline(screen: ScreenState) {
-    screen.deadline?.let {
+internal fun Deadline(deadline: Long?) {
+    deadline?.let {
         Text(
             stringResource(R.string.deadline, Instant.ofEpochSecond(it).toString()),
             Modifier.sensitiveData(),
@@ -240,31 +240,38 @@ private fun Deadline(screen: ScreenState) {
 @Composable
 private fun Review(screen: ScreenState, choose: (Action) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        var confirming by remember { mutableStateOf(false) }
         Text(screen.details, Modifier.sensitiveData())
-        Deadline(screen)
-        Text(stringResource(R.string.transferable))
-        if (confirming) {
-            var ready by remember { mutableStateOf(false) }
-            LaunchedEffect(Unit) {
-                delay(1000L)
-                ready = true
-            }
-            Button(
-                { choose(Action.APPROVE) },
-                Modifier.fillMaxWidth().sensitiveData(),
-                enabled = ready,
-            ) {
-                Text(stringResource(R.string.sign_reply), Modifier.sensitiveData())
-            }
-            Choice(android.R.string.cancel) { confirming = false }
-        } else {
-            Button({ confirming = true }, Modifier.fillMaxWidth().sensitiveData()) {
-                Text(stringResource(R.string.approve), Modifier.sensitiveData())
-            }
+        Deadline(screen.deadline)
+        ContactApproval({ choose(Action.APPROVE) }) {
             Choice(R.string.decline) { choose(Action.DECLINE) }
             Text(stringResource(R.string.update_during_review))
             Choice(R.string.read_key_offer) { choose(Action.CHALLENGE) }
         }
+    }
+}
+
+@Composable
+internal fun ContactApproval(approve: () -> Unit, otherActions: @Composable () -> Unit) {
+    var confirming by remember { mutableStateOf(false) }
+    Text(stringResource(R.string.transferable))
+    if (confirming) {
+        var ready by remember { mutableStateOf(false) }
+        LaunchedEffect(Unit) {
+            delay(1000L)
+            ready = true
+        }
+        Button(
+            approve,
+            Modifier.fillMaxWidth().sensitiveData(),
+            enabled = ready,
+        ) {
+            Text(stringResource(R.string.sign_reply), Modifier.sensitiveData())
+        }
+        Choice(android.R.string.cancel) { confirming = false }
+    } else {
+        Button({ confirming = true }, Modifier.fillMaxWidth().sensitiveData()) {
+            Text(stringResource(R.string.approve), Modifier.sensitiveData())
+        }
+        otherActions()
     }
 }

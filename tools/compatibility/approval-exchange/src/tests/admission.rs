@@ -235,7 +235,10 @@ fn admission_restores_the_exact_introduction_and_completes_directly() {
     r.array(2).unwrap();
     r.require(1).unwrap();
     let done = receive(&new, &answer);
-    assert_eq!(done.step, "Trial completed");
+    assert_eq!(
+        done.step,
+        "Carol confirmed the test contact check. Both signatures verified."
+    );
     assert!(!done.actions.contains(&Action::Resend));
 }
 

@@ -30,6 +30,47 @@ fn direct() -> (Device, Device) {
 }
 
 #[test]
+fn signed_decline_survives_resume_and_exact_redelivery() {
+    let (mut d, mut c) = direct();
+    assert_eq!(
+        d.session.admission_submit(Action::Decline, vec![]).err(),
+        Some(ExchangeError::Stale)
+    );
+    let request = allow(&d, Action::Verify);
+    let review = receive(&c, &request);
+    assert!(review.actions.contains(&Action::Verify));
+    assert!(review.actions.contains(&Action::Decline));
+    let expiry = d.utc.load(Ordering::Acquire) / 1000 + 300;
+    assert_eq!(review.deadline_seconds, Some(expiry));
+    restart(&mut c, 3);
+    let restored = c.session.admission_resume().unwrap();
+    assert!(restored.actions.contains(&Action::Decline));
+    assert_eq!(restored.deadline_seconds, Some(expiry));
+    let signed = apply(&c, Action::Decline, &[]);
+    assert_eq!(signed.step, "You signed a decline for D2.");
+    let answer = packet(&c);
+    let prompts = c.prompts.load(Ordering::Acquire);
+    restart(&mut c, 3);
+    assert_eq!(c.session.admission_resume().unwrap().step, signed.step);
+    assert_eq!(
+        c.session.admission_submit(Action::Verify, vec![]).err(),
+        Some(ExchangeError::Stale)
+    );
+    apply(&c, Action::Retry, &request);
+    assert_eq!(packet(&c), answer);
+    assert_eq!(c.prompts.load(Ordering::Acquire), prompts);
+    let result = receive(&d, &answer);
+    assert_eq!(
+        result.step,
+        "Carol declined the test contact check. Both signatures verified."
+    );
+    assert!(!result.actions.contains(&Action::Resend));
+    restart(&mut d, 2);
+    assert_eq!(d.session.admission_resume().unwrap().step, result.step);
+    assert_eq!(receive(&d, &answer).step, result.step);
+}
+
+#[test]
 fn review_keeps_the_first_observation_after_restart_even_if_utc_stops() {
     let (d, mut c) = direct();
     let ask = allow(&d, Action::Verify);

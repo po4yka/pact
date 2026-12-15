@@ -7,7 +7,6 @@ private enum TrialMode { case contact, quorum, admission }
 
 struct StageView: View {
     let model: StageModel
-    @State private var confirming = false
     @State private var rotating = false
     @State private var mode = TrialMode.contact
 
@@ -37,7 +36,6 @@ struct StageView: View {
             }
             .navigationTitle("Pact Test")
             .onChange(of: model.generation) {
-                confirming = false
                 rotating = false
             }
         }
@@ -189,6 +187,21 @@ struct StageView: View {
         let current = model.generation
         Text(verbatim: text)
         Deadline(expiry: expiry)
+        ContactApproval(text: text, expiry: expiry) {
+            model.run(.reply(true), generation: current)
+        }
+        button("Decline test contact check", .reply(false))
+            .buttonStyle(.bordered)
+    }
+}
+
+struct ContactApproval: View {
+    let text: String
+    let expiry: UInt64
+    let approve: () -> Void
+    @State private var confirming = false
+
+    var body: some View {
         Text("The person who asked can show your approval to others").font(.headline)
         Text(
             """
@@ -203,16 +216,14 @@ struct StageView: View {
             .sheet(isPresented: $confirming) {
                 ConfirmCheck(text: text, expiry: expiry) {
                     confirming = false
-                    model.run(.reply(true), generation: current)
+                    approve()
                 }
                 .privacyCover()
             }
-        button("Decline test contact check", .reply(false))
-            .buttonStyle(.bordered)
     }
 }
 
-private struct Deadline: View {
+struct Deadline: View {
     let expiry: UInt64
 
     var body: some View {

@@ -110,8 +110,8 @@ nonisolated struct AdmissionTests {
         #expect(throws: ExchangeError.Stale) { try closed.admissionResume() }
     }
 
-    @Test
-    func brokeredAdmissionContinuesDirectlyAfterBrokerRestarts() throws {
+    @Test(arguments: [AdmissionAction.verify, .decline])
+    func brokeredAdmissionContinuesDirectlyAfterBrokerRestarts(decision: AdmissionAction) throws {
         let folder = URL.temporaryDirectory.appending(path: UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: folder) }
         let brokerKeys = try AdmissionDevice(folder.appending(path: "d1"))
@@ -153,8 +153,12 @@ nonisolated struct AdmissionTests {
         #expect(try packet(second) == saved)
         let review = try deliver(second, to: contact)
         #expect(review.actions.contains(.verify))
-        _ = try contact.admissionSubmit(action: .verify, input: Data())
+        #expect(review.actions.contains(.decline))
+        let expiry = try #require(review.deadlineSeconds)
+        #expect(expiry == waiting.deadlineSeconds)
+        _ = try contact.admissionSubmit(action: decision, input: Data())
         let result = try deliver(contact, to: second)
+        #expect(result.step.contains(decision == .verify ? "confirmed" : "declined"))
         #expect(!result.actions.contains(.verify) && !result.actions.contains(.receive))
     }
 
