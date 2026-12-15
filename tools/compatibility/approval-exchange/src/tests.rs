@@ -14,6 +14,12 @@ use std::{
     },
 };
 
+thread_local! {
+    static CLOCK_READS: std::cell::RefCell<std::collections::VecDeque<u64>> = const {
+        std::cell::RefCell::new(std::collections::VecDeque::new())
+    };
+}
+
 struct TestKeys {
     management: p256::ecdsa::SigningKey,
     management_pq: SigningKey<MlDsa87>,
@@ -96,7 +102,9 @@ impl ExchangeNative for TestKeys {
         if let Some(exchange) = self.cancel_on_clock.lock().unwrap().upgrade() {
             exchange.admission_cancel()?;
         }
-        let utc_millis = self.utc.load(Ordering::Acquire);
+        let utc_millis = CLOCK_READS
+            .with(|q| q.borrow_mut().pop_front())
+            .unwrap_or_else(|| self.utc.load(Ordering::Acquire));
         if utc_millis == u64::MAX {
             return Err(ExchangeError::Unavailable);
         }
