@@ -18,7 +18,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    androidResources { localeFilters += "en" }
+    androidResources { localeFilters += listOf("en", "ru") }
 }
 
 dependencies {
