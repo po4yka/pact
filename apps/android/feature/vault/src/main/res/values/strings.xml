@@ -2,6 +2,16 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources>
     <string name="vault_title">Vault</string>
+    <string name="vault_open">Open on this device</string>
+    <string name="vault_default_name">My vault</string>
+    <string name="vault_draft">Unsaved name</string>
+    <string name="vault_key_summary">Key generation %1$s</string>
+    <string name="vault_back">Back to vault</string>
+    <string name="vault_preferences">Preferences</string>
+    <string name="vault_haptics">Haptic feedback</string>
+    <string name="vault_haptics_help">Android settings apply. Your choice resets when Pact restarts.</string>
+    <string name="vault_use_saved">Use saved name</string>
+    <string name="vault_reconciled">Review the current name and key generations. Pact read the vault without repeating the change.</string>
     <string name="vault_new_title">Your local vault</string>
     <string name="vault_resume_title">Finish setup</string>
     <string name="vault_resume_help">Continue setting up the encrypted vault on this device.</string>
@@ -30,9 +40,9 @@
     <string name="vault_resume">Continue setup</string>
     <string name="vault_unsaved">Leaving the vault discards the unsaved name.</string>
     <string name="vault_data">Stored data</string>
-    <string name="vault_data_help">This key protects data on this device. Changing it keeps your saved data.</string>
-    <string name="vault_incoming">Incoming messages</string>
-    <string name="vault_incoming_help">The recipient key lets this device open encrypted messages. It is separate from the key for stored data.</string>
+    <string name="vault_data_help">This key protects data on this device. A generation is a version of the key. Rotation creates a new version and keeps your saved data.</string>
+    <string name="vault_incoming">Incoming requests</string>
+    <string name="vault_incoming_help">The recipient key lets this device open encrypted requests. It is separate from the key for stored data. The generation number changes each time you rotate the key.</string>
     <string name="vault_unlock">Unlock vault</string>
     <string name="vault_create">Create vault</string>
     <string name="vault_lock">Lock vault</string>

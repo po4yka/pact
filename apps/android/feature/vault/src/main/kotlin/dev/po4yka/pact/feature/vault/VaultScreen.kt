@@ -61,6 +61,7 @@ import dev.po4yka.pact.core.platform.AuthenticationSupport
 @Composable
 fun VaultScreen(model: VaultViewModel, modifier: Modifier = Modifier) {
     val state by model.uiState.collectAsStateWithLifecycle(minActiveState = Lifecycle.State.CREATED)
+    val hapticsEnabled by model.hapticsEnabled.collectAsStateWithLifecycle()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val view = LocalView.current
     LaunchedEffect(model, lifecycle, view) {
@@ -110,6 +111,9 @@ fun VaultScreen(model: VaultViewModel, modifier: Modifier = Modifier) {
                 model::rotate,
                 model::verifySeed,
                 { model.rotateRecipient(status) },
+                reconciled = state.reconciled,
+                hapticsEnabled = hapticsEnabled,
+                onHapticsChange = model::setHapticsEnabled,
             )
         }
     }
@@ -131,7 +135,7 @@ internal fun VaultContent(
                 if (status == null) {
                     VaultAccess(state, support, onAccess, onLock)
                 } else {
-                    Column(Modifier.widthIn(max = 600.dp).fillMaxWidth()) {
+                    Column(Modifier.widthIn(max = 1100.dp).fillMaxWidth()) {
                         Row(
                             Modifier.fillMaxWidth()
                                 .padding(start = 20.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
@@ -144,13 +148,7 @@ internal fun VaultContent(
                             )
                             LockButton(onLock)
                         }
-                        Column(
-                            Modifier.verticalScroll(rememberScrollState())
-                                .padding(horizontal = 16.dp),
-                        ) {
-                            VaultMessages(state)
-                            settings(status)
-                        }
+                        settings(status)
                     }
                 }
             }

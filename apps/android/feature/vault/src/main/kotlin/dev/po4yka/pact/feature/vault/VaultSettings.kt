@@ -60,6 +60,9 @@ internal fun VaultSettings(
     verify: () -> Unit,
     rotateRecipient: () -> Unit,
     modifier: Modifier = Modifier,
+    reconciled: Boolean = false,
+    hapticsEnabled: Boolean = true,
+    onHapticsChange: (Boolean) -> Unit = {},
 ) {
     val busy = operation != null
     var draft by remember { mutableStateOf<NameDraft?>(null) }
@@ -69,80 +72,67 @@ internal fun VaultSettings(
     LaunchedEffect(status.label) {
         if (draft?.selection == status.label) draft = null
     }
-    Column(
-        modifier = modifier.padding(bottom = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        SettingsGroup(R.string.vault_label) {
-            VaultNames(status.label, current?.selection ?: status.label, busy) {
-                draft = if (it == status.label) null else NameDraft(status.label, it)
+    VaultLayout(status, reconciled, changed, hapticsEnabled, onHapticsChange, modifier) { section ->
+        when (section) {
+            VaultSection.NAME -> {
+                VaultNames(status.label, current?.selection ?: status.label, busy) {
+                    draft = if (it == status.label) null else NameDraft(status.label, it)
+                }
+                if (changed)
+                    Notice(if (conflict) R.string.vault_changed else R.string.vault_unsaved)
+                if (conflict) {
+                    TextButton(onClick = { draft = null }, enabled = !busy) {
+                        Text(stringResource(R.string.vault_use_saved))
+                    }
+                }
+                Button(
+                    onClick = { if (current != null) save(current.selection) },
+                    enabled = !busy && changed && !conflict,
+                ) {
+                    ActionLabel(
+                        operation == VaultOperation.SAVE,
+                        R.string.vault_saving,
+                        R.string.vault_save,
+                    )
+                }
+                if (completed == VaultOperation.SAVE && !changed) Notice(R.string.vault_saved)
             }
-            if (changed) Notice(if (conflict) R.string.vault_changed else R.string.vault_unsaved)
-            Button(
-                onClick = { if (current != null) save(current.selection) },
-                enabled = !busy && changed && !conflict,
-            ) {
-                ActionLabel(
-                    operation == VaultOperation.SAVE,
-                    R.string.vault_saving,
-                    R.string.vault_save,
+            VaultSection.DATA -> {
+                Text(
+                    stringResource(R.string.vault_data_help),
+                    style = MaterialTheme.typography.bodyMedium,
                 )
-            }
-            if (completed == VaultOperation.SAVE && !changed) Notice(R.string.vault_saved)
-        }
-        SettingsGroup(R.string.vault_data) {
-            Text(
-                stringResource(R.string.vault_data_help),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            Text(
-                stringResource(R.string.vault_generation, status.keyGeneration.toString()),
-                Modifier.sensitiveData(),
-            )
-            TextButton(onClick = rotate, enabled = !busy) {
-                ActionLabel(
-                    operation == VaultOperation.ROTATE_DATA,
-                    R.string.vault_rotating_data,
-                    R.string.vault_rotate,
+                Text(
+                    stringResource(R.string.vault_generation, status.keyGeneration.toString()),
+                    Modifier.sensitiveData(),
                 )
+                TextButton(onClick = rotate, enabled = !busy) {
+                    ActionLabel(
+                        operation == VaultOperation.ROTATE_DATA,
+                        R.string.vault_rotating_data,
+                        R.string.vault_rotate,
+                    )
+                }
+                if (completed == VaultOperation.ROTATE_DATA) Notice(R.string.vault_rotated_data)
             }
-            if (completed == VaultOperation.ROTATE_DATA) Notice(R.string.vault_rotated_data)
-        }
-        SettingsGroup(R.string.vault_incoming) {
-            Text(
-                stringResource(R.string.vault_incoming_help),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            RecipientGenerations(status)
-            TextButton(onClick = verify, enabled = !busy) {
-                ActionLabel(
-                    operation == VaultOperation.VERIFY,
-                    R.string.vault_checking_seed,
-                    R.string.vault_verify_seed,
+            VaultSection.INCOMING -> {
+                Text(
+                    stringResource(R.string.vault_incoming_help),
+                    style = MaterialTheme.typography.bodyMedium,
                 )
+                RecipientGenerations(status)
+                TextButton(onClick = verify, enabled = !busy) {
+                    ActionLabel(
+                        operation == VaultOperation.VERIFY,
+                        R.string.vault_checking_seed,
+                        R.string.vault_verify_seed,
+                    )
+                }
+                if (completed == VaultOperation.VERIFY) Notice(R.string.vault_seed_checked)
+                RotateRecipient(status, operation, rotateRecipient)
+                if (completed == VaultOperation.ROTATE_RECIPIENT)
+                    Notice(R.string.vault_rotated_recipient)
             }
-            if (completed == VaultOperation.VERIFY) Notice(R.string.vault_seed_checked)
-            RotateRecipient(status, operation, rotateRecipient)
-            if (completed == VaultOperation.ROTATE_RECIPIENT)
-                Notice(R.string.vault_rotated_recipient)
-        }
-    }
-}
-
-@Composable
-private fun SettingsGroup(title: Int, content: @Composable () -> Unit) {
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.extraLarge,
-        color = MaterialTheme.colorScheme.surfaceContainer,
-    ) {
-        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(
-                stringResource(title),
-                Modifier.semantics { heading() },
-                style = MaterialTheme.typography.titleMedium,
-            )
-            content()
         }
     }
 }

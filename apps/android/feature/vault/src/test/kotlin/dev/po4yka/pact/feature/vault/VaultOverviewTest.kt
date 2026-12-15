@@ -1,0 +1,98 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.feature.vault
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.unit.dp
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.captureRoboImage
+import dev.po4yka.pact.core.designsystem.PactTheme
+import dev.po4yka.pact.core.ffi.VaultStatus
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class VaultOverviewTest {
+    @get:Rule val compose = createComposeRule()
+    private val current = VaultStatus(4uL, "Personal", 2uL, 1uL)
+
+    @Test
+    @Config(qualifiers = "w840dp-h690dp")
+    fun resizingPreservesTheDetailAndBackReturnsToTheSameOverview() {
+        val width = mutableStateOf(840.dp)
+        compose.setContent {
+            PactTheme {
+                Box(Modifier.width(width.value)) {
+                    VaultContent(VaultUiState(status = current), null, {}, {}) {
+                        VaultSettings(it, null, null, {}, {}, {}, {})
+                    }
+                }
+            }
+        }
+        compose.onNodeWithText("Save name").assertIsDisplayed()
+        compose.onNodeWithText("Incoming requests").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("Open on this device").assertIsDisplayed()
+        compose.onNodeWithText("Recipient key generation 2").assertIsDisplayed()
+        compose.onRoot().captureRoboImage("src/test/screenshots/vault_tablet.png")
+        width.value = 360.dp
+        compose.onNodeWithText("Open on this device").assertDoesNotExist()
+        compose.onNodeWithText("Recipient key generation 2").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Back to vault").performClick()
+        compose.onNodeWithText("Open on this device").assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = "w390dp-h780dp")
+    fun theOverviewUsesTheLastSnapshotAndOffersAFeedbackPreference() {
+        val feedback = mutableStateOf(true)
+        compose.setContent {
+            PactTheme(darkTheme = true) {
+                VaultContent(VaultUiState(status = current, reconciled = true), null, {}, {}) {
+                    VaultSettings(
+                        it,
+                        null,
+                        null,
+                        {},
+                        {},
+                        {},
+                        {},
+                        reconciled = true,
+                        hapticsEnabled = feedback.value,
+                        onHapticsChange = { enabled -> feedback.value = enabled },
+                    )
+                }
+            }
+        }
+        compose.onNodeWithText("Key generation 4").assertIsDisplayed()
+        compose.onNodeWithText("Key generation 2").assertIsDisplayed()
+        compose.onNodeWithText("Review the current name", substring = true).assertIsDisplayed()
+        val option = compose.onNodeWithText("Haptic feedback")
+        option.assertIsOn()
+        compose.onRoot().captureRoboImage("src/test/screenshots/vault_recovered_dark.png")
+        option.performScrollTo().performClick()
+        option.assertIsOff()
+        compose.onNodeWithText("Vault name").performScrollTo().performClick()
+        compose.onNodeWithText("Personal").assertIsSelected()
+        compose.onNodeWithContentDescription("Back to vault").performClick()
+        option.assertIsOff()
+    }
+}

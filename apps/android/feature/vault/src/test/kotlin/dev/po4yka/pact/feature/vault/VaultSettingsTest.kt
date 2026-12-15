@@ -5,11 +5,7 @@ package dev.po4yka.pact.feature.vault
 import android.Manifest
 import android.view.WindowManager
 import androidx.activity.ComponentDialog
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
@@ -22,6 +18,7 @@ import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -192,8 +189,10 @@ class VaultSettingsTest {
                 }
             }
         }
+        compose.onNodeWithText("Key generation 4").assertIsDisplayed()
+        compose.onRoot().captureRoboImage("src/test/screenshots/vault_overview.png")
+        open("Vault name")
         compose.onRoot().captureRoboImage("src/test/screenshots/vault_name.png")
-        compose.onNodeWithText("Encryption key generation 4").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Save name").assertIsNotEnabled()
         compose.onNodeWithText("Work").performScrollTo().performClick()
         compose.onNodeWithText("Leaving the vault", substring = true).assertExists()
@@ -211,34 +210,40 @@ class VaultSettingsTest {
         val status = VaultStatus(4uL, "Savings", 3uL, 2uL)
         compose.setContent {
             PactTheme {
-                Column(Modifier.verticalScroll(rememberScrollState())) {
-                    VaultSettings(
-                        status,
-                        operation = null,
-                        completed = null,
-                        save = {},
-                        rotate = {},
-                        verify = {},
-                        rotateRecipient = {},
-                    )
-                }
+                VaultSettings(status, null, null, {}, {}, {}, {})
             }
         }
-
         val sensitive = SemanticsMatcher.expectValue(SemanticsProperties.IsSensitiveData, true)
-        val selectable = SemanticsMatcher.keyIsDefined(SemanticsProperties.Selected)
-        for (text in
-            listOf(
-                "Encryption key generation 4",
-                "Savings",
-                "Recipient key generation 3",
-                "At the last check, Pact retained recipient key generation 2.",
-            )) {
+        fun assertSensitive(text: String) {
             compose.onNode(hasText(text) and sensitive, useUnmergedTree = true).assertExists()
         }
+        assertSensitive("Savings")
+        assertSensitive("Key generation 4")
+        assertSensitive("Key generation 3")
+        open("Stored data")
+        assertSensitive("Encryption key generation 4")
+        goBack()
+        open("Incoming requests")
+        assertSensitive("Recipient key generation 3")
+        assertSensitive("At the last check, Pact retained recipient key generation 2.")
+        goBack()
+        open("Vault name")
+        assertSensitive("Savings")
+        val selectable = SemanticsMatcher.keyIsDefined(SemanticsProperties.Selected)
         compose.onAllNodes(selectable and sensitive, useUnmergedTree = true).assertCountEquals(3)
         compose.onAllNodes(selectable and !sensitive, useUnmergedTree = true).assertCountEquals(0)
         compose.onNode(hasText("Save name") and !sensitive, useUnmergedTree = true).assertExists()
+    }
+
+    private fun open(label: String) {
+        compose
+            .onNodeWithText(label)
+            .performScrollTo()
+            .performSemanticsAction(SemanticsActions.OnClick)
+    }
+
+    private fun goBack() {
+        compose.onNodeWithContentDescription("Back to vault").performClick()
     }
 
     @Test
@@ -262,6 +267,7 @@ class VaultSettingsTest {
                 }
             }
         }
+        open("Incoming requests")
         val rotate = compose.onNodeWithText("Rotate recipient key")
         val confirm = compose.onNodeWithText("Confirm recipient key rotation")
         rotate.performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
@@ -303,9 +309,13 @@ class VaultSettingsTest {
                 }
             }
         }
+        open("Vault name")
         val work = compose.onNodeWithText("Work")
         val save = compose.onNodeWithText("Save name")
         work.performScrollTo().performClick()
+        goBack()
+        compose.onNodeWithText("Unsaved name").assertExists()
+        open("Vault name")
         for (updated in
             listOf(
                 VaultStatus(4uL, "Personal", 1uL, null),
@@ -319,11 +329,15 @@ class VaultSettingsTest {
         compose.runOnIdle { status.value = VaultStatus(5uL, "Family", 2uL, 1uL) }
         compose.onNodeWithText("The saved name changed", substring = true).assertExists()
         save.assertIsNotEnabled()
-        work.performClick()
+        compose.onNodeWithText("Use saved name").performScrollTo().performClick()
+        compose.onNodeWithText("Family").assertIsSelected()
+        save.assertIsNotEnabled()
+        work.performScrollTo().performClick()
         save.assertIsEnabled()
         compose.onNodeWithText("Lock vault").assertIsDisplayed().performClick()
         work.assertDoesNotExist()
         compose.runOnIdle { status.value = VaultStatus(5uL, "Personal", 2uL, 1uL) }
+        open("Vault name")
         compose.onNodeWithText("Personal").assertIsSelected()
         save.assertIsNotEnabled()
     }
