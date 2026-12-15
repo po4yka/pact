@@ -32,6 +32,7 @@ pub enum AdmissionAction {
     Challenge,
     Verify,
     Retry,
+    Resend,
 }
 use AdmissionAction::*;
 
@@ -320,7 +321,7 @@ impl State {
             Proof | Notice | Permission | Pins | Submission | Introduction | Reply => {
                 vec![Receive]
             }
-            Waiting => vec![Receive, Verify],
+            Waiting => vec![Receive, Resend],
             Admission => vec![Admit],
             Step::AskConsent => vec![AdmissionAction::Consent],
             Direct => {

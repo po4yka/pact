@@ -37,6 +37,7 @@ private fun AdmissionAction.label(role: AdmissionRole): Int =
         AdmissionAction.ADMIT -> R.string.admission_admit
         AdmissionAction.RECEIVE -> R.string.admission_receive
         AdmissionAction.RETRY -> R.string.admission_retry
+        AdmissionAction.RESEND -> R.string.admission_resend
         AdmissionAction.CHALLENGE -> R.string.admission_challenge
         AdmissionAction.VERIFY ->
             if (role == AdmissionRole.CONTACT) R.string.admission_verify_receipt

@@ -58,7 +58,7 @@ class AdmissionDeviceTest {
                         carol.receive(deviceChallenge)
                         d2.receive(carol.packet())
                         carol.receive(deviceAck)
-                        d2.submit(AdmissionAction.VERIFY)
+                        signAndResend(d2)
                         carol.receive(d2.packet())
                         carol.submit(AdmissionAction.VERIFY)
                         d2.receive(carol.packet())
@@ -71,6 +71,15 @@ class AdmissionDeviceTest {
         } finally {
             check(root.toFile().deleteRecursively())
         }
+    }
+
+    private fun signAndResend(d2: AdmissionParticipant) {
+        d2.submit(AdmissionAction.VERIFY)
+        assertTrue(AdmissionAction.RESEND in d2.actions)
+        assertFalse(AdmissionAction.VERIFY in d2.actions)
+        val saved = d2.packet()
+        d2.submit(AdmissionAction.RESEND)
+        assertArrayEquals(saved, d2.packet())
     }
 
     private fun setupLink(a: AdmissionParticipant, b: AdmissionParticipant) {

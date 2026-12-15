@@ -129,7 +129,7 @@ impl State {
                 self.output = self.seal(remote, true, &content)?;
                 self.step = Step::Done;
             }
-            (Step::Waiting, Action::Verify) => {
+            (Step::Waiting, Action::Resend) => {
                 self.output.clone_from(&self.pending_packet);
             }
             (Step::Waiting, Action::Receive) => {

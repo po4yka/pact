@@ -24,6 +24,7 @@ extension AdmissionAction {
         case .consent: "Allow D1 to share my contact details with D2"
         case .receive: "Verify incoming packet"
         case .retry: "Reissue the saved reply to this input file"
+        case .resend: "Resend the saved test contact check"
         case .challenge: "Send direct X-Wing challenge"
         case .verify:
             role == .device

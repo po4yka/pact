@@ -117,6 +117,7 @@
     <string name="admission_confirm_link">Both second fingerprints match</string>
     <string name="admission_consent">Allow D1 to share my contact data with D2</string>
     <string name="admission_admit">Admit this D2 for test contact checks</string>
+    <string name="admission_resend">Resend the saved test contact check</string>
     <string name="admission_retry">Read an exact copy of an earlier incoming packet</string>
     <string name="admission_receive">Read the incoming packet</string>
     <string name="admission_challenge">Send my direct X-Wing challenge</string>

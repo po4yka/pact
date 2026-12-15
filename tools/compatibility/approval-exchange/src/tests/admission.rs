@@ -174,8 +174,16 @@ fn admission_restores_the_exact_introduction_and_completes_directly() {
     apply(&new, Action::Retry, &b);
     assert_eq!(packet(&new), ack_new);
     restart(&mut new, 2);
-    new.session.admission_resume().unwrap();
-    assert_eq!(allow(&new, Action::Verify), check);
+    let waiting = new.session.admission_resume().unwrap();
+    assert!(waiting.actions.contains(&Action::Resend));
+    assert!(!waiting.actions.contains(&Action::Verify));
+    let prompts = new.prompts.load(Ordering::Acquire);
+    assert!(matches!(
+        new.session.admission_submit(Action::Verify, vec![]),
+        Err(ExchangeError::Stale)
+    ));
+    assert_eq!(allow(&new, Action::Resend), check);
+    assert_eq!(new.prompts.load(Ordering::Acquire), prompts);
     let (route, clear) = contact
         .session
         .vault
@@ -225,6 +233,7 @@ fn admission_restores_the_exact_introduction_and_completes_directly() {
     r.require(1).unwrap();
     let done = receive(&new, &answer);
     assert_eq!(done.step, "Trial completed");
+    assert!(!done.actions.contains(&Action::Resend));
 }
 
 #[test]
