@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use super::*;
+use crate::pairing::management::matches_proof;
 use crate::{api::Signatures, identity::Enrollment, pair::Pair};
 use pact_crypto::provider::EntropyProvider;
 use pact_protocol::Decision;
@@ -64,7 +65,7 @@ impl State {
                                 .map_err(|_| ErrorCategory::InvalidEvidence)
                         })?;
                     let proof = digest(&secret);
-                    if secret.len() != 32 || self.secret.as_slice() == proof {
+                    if secret.len() != 32 || matches_proof(&self.secret, &proof) {
                         return Err(Rejected);
                     }
                     let ack = self.signed(e, remote, 12, &head, &pack(&[&transcript, &proof])?)?;
@@ -76,7 +77,7 @@ impl State {
                     if self.proved
                         || self.secret.len() != 64
                         || t != transcript.as_slice()
-                        || secret != self.secret.as_slice()
+                        || !matches_proof(&self.secret, secret)
                     {
                         return Err(Rejected);
                     }
