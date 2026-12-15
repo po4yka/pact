@@ -8,19 +8,20 @@
     <string name="about_loading">Loading</string>
     <string name="about_retry">Try again</string>
 
+    <string name="profile_back">Back to profiles</string>
     <string name="profile_title">Profile</string>
     <string name="profile_purpose_label">Purpose</string>
     <string name="profile_status_label">Status</string>
     <string name="profile_unknown">This version of Pact does not know this profile.</string>
 
-    <string name="profile_purpose_signature">Signatures of signed objects</string>
+    <string name="profile_purpose_signature">Digital signatures</string>
     <string name="profile_purpose_capsule_encryption">Encryption of capsules</string>
-    <string name="profile_purpose_local_storage_encryption">Encryption of local storage</string>
+    <string name="profile_purpose_local_storage_encryption">Vault encryption</string>
 
     <string name="profile_status_implemented_candidate">Implemented candidate</string>
     <string name="profile_status_implemented_candidate_description">Pact uses this candidate to encrypt local vault data. Its format is under review.</string>
     <string name="profile_status_candidate">Candidate</string>
-    <string name="profile_status_candidate_description">The specification describes this profile as a candidate. Its format is not final, and this version of Pact does not implement it.</string>
+    <string name="profile_status_candidate_description">This profile is under review. This version of Pact does not use it.</string>
 
     <string name="error_unsupported_capability">This device or this version of Pact does not have the necessary capability.</string>
     <string name="error_locked">Pact is locked.</string>

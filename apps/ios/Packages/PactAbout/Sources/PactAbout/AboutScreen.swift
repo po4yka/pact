@@ -42,23 +42,16 @@ struct AboutContent: View {
         case .loaded(let info):
             List {
                 Section {
-                    LabeledContent("Version of the Rust core", value: info.coreVersion)
+                    LabeledContent("Version of the Rust core") {
+                        Text(verbatim: info.coreVersion).foregroundStyle(.primary)
+                    }
                 }
                 Section {
                     ForEach(info.profiles) { profile in
                         ProfileRow(profile: profile) { onOpenProfile(profile.id) }
                     }
                 } header: {
-                    Text("Cryptographic profiles")
-                } footer: {
-                    if info.profiles.allSatisfy({ $0.status == .candidate }) {
-                        Text(
-                            """
-                            Each profile is a candidate. Its format is not final, and this \
-                            version of Pact does no cryptographic operation with it.
-                            """
-                        )
-                    }
+                    Text("Cryptographic profiles").foregroundStyle(Color.primary).font(.headline)
                 }
             }
         case .failed(let error):
@@ -79,17 +72,14 @@ private struct ProfileRow: View {
 
     var body: some View {
         Button(action: onOpen) {
-            LabeledContent {
-                HStack(spacing: 6) {
-                    Text(profile.status.label)
-                    Image(systemName: "chevron.forward")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.tertiary)
-                        .accessibilityHidden(true)
+            HStack {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(verbatim: profile.id.rawValue).font(.headline)
+                    Text(profile.purpose.label).font(.callout)
+                    Text(profile.status.label).font(.subheadline.weight(.medium))
                 }
-            } label: {
-                Text(verbatim: profile.id.rawValue)
-                Text(profile.purpose.label)
+                Spacer()
+                Image(systemName: "chevron.forward").accessibilityHidden(true)
             }
         }
         .tint(.primary)

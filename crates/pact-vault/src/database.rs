@@ -104,13 +104,18 @@ impl VaultLease {
     }
 
     pub(super) fn require_empty_destination(&self) -> Result<(), ErrorCategory> {
-        for name in [
-            "vault.sqlite3",
-            "vault.sqlite3-wal",
-            "vault.sqlite3-shm",
-            "vault.sqlite3-journal",
-        ] {
-            match self.database_path.with_file_name(name).symlink_metadata() {
+        Self::require_absent(&self.database_path)
+    }
+
+    pub(super) fn require_empty_setup(&self) -> Result<(), ErrorCategory> {
+        Self::require_absent(&self.staged_path())
+    }
+
+    fn require_absent(path: &Path) -> Result<(), ErrorCategory> {
+        for suffix in ["", "-wal", "-shm", "-journal"] {
+            let mut name = path.as_os_str().to_owned();
+            name.push(suffix);
+            match Path::new(&name).symlink_metadata() {
                 Ok(_) => return Err(ErrorCategory::StaleState),
                 Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
                 Err(_) => return Err(ErrorCategory::StorageFailure),

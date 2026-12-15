@@ -19,8 +19,6 @@ import UIKit
 /// tells how to run the tests on that simulator and how to record the images
 /// again after an intended change of the UI.
 ///
-/// The images have the height of the screen. At the text size AX2, the end of
-/// the About screen is below the image, so the snapshot does not cover it.
 @Suite struct ScreenSnapshotTests {
     @Test(arguments: SnapshotVariant.allCases)
     func theAboutScreenAgreesWithItsRecordedSnapshot(variant: SnapshotVariant) {

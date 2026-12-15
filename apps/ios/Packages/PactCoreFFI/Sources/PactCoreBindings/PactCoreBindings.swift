@@ -732,6 +732,15 @@ public protocol VaultControllerProtocol: AnyObject, Sendable {
     func unlockVault() throws  -> VaultStatus
 
     /**
+     * Checks local metadata without requesting user presence.
+     *
+     * # Errors
+     *
+     * Refuses inaccessible or ambiguous state.
+     */
+    func vaultEntry() throws  -> VaultEntry
+
+    /**
      * Confirms possession of the protected seed without exporting it.
      *
      * # Errors
@@ -907,6 +916,22 @@ open func unlockVault()throws  -> VaultStatus  {
     return try  FfiConverterTypeVaultStatus_lift(try rustCallWithError(FfiConverterTypePactError_lift) {
         uniffiCallStatus in
     uniffi_pact_ffi_fn_method_vaultcontroller_unlock_vault(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Checks local metadata without requesting user presence.
+     *
+     * # Errors
+     *
+     * Refuses inaccessible or ambiguous state.
+     */
+open func vaultEntry()throws  -> VaultEntry  {
+    return try  FfiConverterTypeVaultEntry_lift(try rustCallWithError(FfiConverterTypePactError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_ffi_fn_method_vaultcontroller_vault_entry(
             self.uniffiCloneHandle(),uniffiCallStatus
     )
 })
@@ -2667,6 +2692,91 @@ public func FfiConverterTypeSecretItem_lift(_ buf: RustBuffer) throws -> SecretI
 
 
 
+/**
+ * The available action before authentication.
+ */
+
+public enum VaultEntry: Equatable, Hashable {
+
+    /**
+     * Start initial setup.
+     */
+    case create
+    /**
+     * Continue interrupted setup.
+     */
+    case resume
+    /**
+     * Authenticate the existing vault.
+     */
+    case unlock
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension VaultEntry: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeVaultEntry: FfiConverterRustBuffer {
+    typealias SwiftType = VaultEntry
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> VaultEntry {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .create
+
+        case 2: return .resume
+
+        case 3: return .unlock
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: VaultEntry, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case .create:
+            writeInt(&buf, Int32(1))
+
+
+        case .resume:
+            writeInt(&buf, Int32(2))
+
+
+        case .unlock:
+            writeInt(&buf, Int32(3))
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeVaultEntry_lift(_ buf: RustBuffer) throws -> VaultEntry {
+    return try FfiConverterTypeVaultEntry.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeVaultEntry_lower(_ value: VaultEntry) -> RustBuffer {
+    return FfiConverterTypeVaultEntry.lower(value)
+}
+
+
+
 
 
 /**
@@ -3449,6 +3559,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_ffi_checksum_method_vaultcontroller_unlock_vault() != 57717) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_ffi_checksum_method_vaultcontroller_vault_entry() != 40764) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_ffi_checksum_method_vaultcontroller_verify_recipient_seed() != 10750) {

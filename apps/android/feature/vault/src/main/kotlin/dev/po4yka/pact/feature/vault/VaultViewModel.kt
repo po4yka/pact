@@ -8,6 +8,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.po4yka.pact.core.ffi.FfiDispatcher
 import dev.po4yka.pact.core.ffi.PactCoreException
 import dev.po4yka.pact.core.ffi.PactErrorCategory
+import dev.po4yka.pact.core.ffi.VaultEntry
 import dev.po4yka.pact.core.ffi.VaultSession
 import dev.po4yka.pact.core.ffi.VaultStatus
 import javax.inject.Inject
@@ -19,6 +20,8 @@ import kotlinx.coroutines.withContext
 
 /** The label exists only in memory while the vault screen is unlocked. */
 internal data class VaultUiState(
+    val entry: VaultEntry? = null,
+    val checking: Boolean = false,
     val status: VaultStatus? = null,
     val busy: Boolean = false,
     val seedVerified: Boolean = false,
@@ -74,7 +77,21 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
             )
     }
 
-    internal fun create() = run { createVault() }
+    internal fun checkEntry() {
+        val current = state.value
+        if (current.checking || current.busy || current.status != null) return
+        launchOperation(checking = true) { handle ->
+            val entry = handle.entry()
+            if (state.value.needsReconciliation && entry != VaultEntry.UNLOCK) {
+                throw PactCoreException(PactErrorCategory.OUTCOME_UNKNOWN)
+            }
+            state.value.copy(entry = entry, checking = false)
+        }
+    }
+
+    internal fun create() {
+        if (!state.value.needsReconciliation) run { createVault() }
+    }
 
     internal fun unlock() = run { unlockVault() }
 
@@ -89,11 +106,27 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
     internal fun verifySeed() = run(verify = true) { verifyRecipientSeed() }
 
     private fun run(verify: Boolean = false, operation: suspend VaultSession.() -> VaultStatus) {
+        launchOperation(checking = false) { handle ->
+            VaultUiState(status = handle.operation(), seedVerified = verify)
+        }
+    }
+
+    private fun launchOperation(
+        checking: Boolean,
+        operation: suspend (VaultSession) -> VaultUiState,
+    ) {
         val create = factory ?: return
-        if (state.value.busy) return
+        if (state.value.busy || state.value.checking) return
         val expected = generation
         val observed = lastVerified
-        state.value = state.value.copy(busy = true, error = null, seedVerified = false)
+        state.value =
+            state.value.copy(
+                busy = !checking,
+                checking = checking,
+                entry = null,
+                error = null,
+                seedVerified = false,
+            )
         viewModelScope.launch {
             try {
                 if (generation !== expected) return@launch
@@ -103,10 +136,10 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
                     return@launch
                 }
                 session = current
-                val status = current.operation()
+                val updated = operation(current)
                 if (generation === expected) {
-                    lastVerified = Any()
-                    state.value = VaultUiState(status = status, seedVerified = verify)
+                    if (!checking) lastVerified = Any()
+                    state.value = updated
                 }
             } catch (failure: PactCoreException) {
                 if (generation === expected) {

@@ -37,6 +37,25 @@ class ProfileViewModelTest {
     }
 
     @Test
+    fun retryKeepsTheRouteAndCoalescesRepeatedTaps() = runTest {
+        val core =
+            FakePactCore(
+                Answer.Rejection(PactErrorCategory.STORAGE_FAILURE),
+                Answer.Info(sampleCoreInfo),
+            )
+        val model = ProfileViewModel(ProfileKey("Pact-Vault-1"), core)
+        model.uiState.test {
+            assertEquals(ProfileUiState.Loading, awaitItem())
+            assertEquals(ProfileUiState.Failed(PactErrorCategory.STORAGE_FAILURE), awaitItem())
+            model.retry()
+            model.retry()
+            assertEquals(ProfileUiState.Loading, awaitItem())
+            assertEquals(ProfileUiState.Loaded(sampleCoreInfo.profiles.last()), awaitItem())
+            assertEquals(2, core.calls)
+        }
+    }
+
+    @Test
     fun aRejectionOfTheCoreShowsNoProfile() = runTest {
         val core = FakePactCore(Answer.Rejection(PactErrorCategory.LOCKED))
         val viewModel = ProfileViewModel(ProfileKey("Pact-Sign-1"), core)

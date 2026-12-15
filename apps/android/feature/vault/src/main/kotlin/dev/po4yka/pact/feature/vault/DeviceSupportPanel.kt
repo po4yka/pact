@@ -27,47 +27,53 @@ import dev.po4yka.pact.core.platform.readDeviceSupport
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+internal data class SupportCheck(val report: DeviceSupport?)
+
 @Composable
-internal fun DeviceSupportPanel(error: PactErrorCategory?) {
+internal fun deviceSupport(attempt: Int): SupportCheck? {
+    val context = LocalContext.current.applicationContext
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    var report by remember(attempt) { mutableStateOf<SupportCheck?>(null) }
+    LaunchedEffect(lifecycle, context, attempt) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            report = withContext(Dispatchers.IO) { SupportCheck(readDeviceSupport(context)) }
+        }
+    }
+    return report
+}
+
+@Composable
+internal fun DeviceSupportPanel(error: PactErrorCategory?, report: DeviceSupport?) {
     var expanded by
         remember(error) { mutableStateOf(error == PactErrorCategory.UNSUPPORTED_CAPABILITY) }
+    if (report != null) AuthenticationGuidance(report)
     TextButton(onClick = { expanded = !expanded }) {
         Text(stringResource(if (expanded) R.string.support_hide else R.string.support_check))
     }
     if (expanded) {
-        val context = LocalContext.current.applicationContext
-        val lifecycle = LocalLifecycleOwner.current.lifecycle
-        var report by remember { mutableStateOf<DeviceSupport?>(null) }
-        var loading by remember { mutableStateOf(true) }
-        LaunchedEffect(lifecycle, context) {
-            lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                loading = true
-                report = withContext(Dispatchers.IO) { readDeviceSupport(context) }
-                loading = false
-            }
-        }
-        val result = report
-        when {
-            loading -> Text(stringResource(R.string.support_loading))
-            result == null -> Text(stringResource(R.string.support_unknown))
-            else -> DeviceSupportDetails(result)
-        }
+        if (report == null) Text(stringResource(R.string.support_unknown))
+        else DeviceSupportDetails(report, includeGuidance = false)
     }
 }
 
 @Composable
-internal fun DeviceSupportDetails(report: DeviceSupport) {
+private fun AuthenticationGuidance(report: DeviceSupport) {
+    SupportLine(
+        when (report.authentication) {
+            AuthenticationSupport.SET_LOCK -> R.string.support_set_lock
+            AuthenticationSupport.STRONG_BIOMETRIC -> R.string.support_strong
+            AuthenticationSupport.DEVICE_CREDENTIAL -> R.string.support_credential
+            AuthenticationSupport.UPDATE_REQUIRED -> R.string.support_update
+            AuthenticationSupport.TEMPORARILY_UNAVAILABLE -> R.string.support_retry
+            AuthenticationSupport.UNAVAILABLE -> R.string.support_auth_unavailable
+        },
+    )
+}
+
+@Composable
+internal fun DeviceSupportDetails(report: DeviceSupport, includeGuidance: Boolean = true) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        SupportLine(
-            when (report.authentication) {
-                AuthenticationSupport.SET_LOCK -> R.string.support_set_lock
-                AuthenticationSupport.STRONG_BIOMETRIC -> R.string.support_strong
-                AuthenticationSupport.DEVICE_CREDENTIAL -> R.string.support_credential
-                AuthenticationSupport.UPDATE_REQUIRED -> R.string.support_update
-                AuthenticationSupport.TEMPORARILY_UNAVAILABLE -> R.string.support_retry
-                AuthenticationSupport.UNAVAILABLE -> R.string.support_auth_unavailable
-            },
-        )
+        if (includeGuidance) AuthenticationGuidance(report)
         SupportLine(
             if (report.hardwareKeystore) R.string.support_hardware
             else R.string.support_no_hardware,

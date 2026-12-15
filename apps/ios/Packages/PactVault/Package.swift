@@ -21,7 +21,8 @@ let package = Package(
         .library(name: "PactVault", targets: ["PactVault"])
     ],
     dependencies: [
-        .package(path: "../PactCoreFFI")
+        .package(path: "../PactCoreFFI"),
+        .package(url: "https://github.com/pointfreeco/swift-snapshot-testing", exact: "1.19.7"),
     ],
     targets: [
         .target(
@@ -31,7 +32,12 @@ let package = Package(
         ),
         .testTarget(
             name: "PactVaultTests",
-            dependencies: ["PactVault", "PactCoreFFI"],
+            dependencies: [
+                "PactVault",
+                "PactCoreFFI",
+                .product(name: "SnapshotTesting", package: "swift-snapshot-testing"),
+            ],
+            exclude: ["__Snapshots__"],
             swiftSettings: settings
         ),
     ],

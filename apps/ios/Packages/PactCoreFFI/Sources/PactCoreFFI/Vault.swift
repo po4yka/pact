@@ -50,8 +50,16 @@ public struct VaultBootTime: Sendable {
     }
 }
 
+/// An action that can be offered before authentication.
+public enum VaultEntry: Sendable, Equatable {
+    case create, resume, unlock
+}
+
 /// One native handle to a Rust vault session.
 public protocol PactVault: AnyObject, Sendable {
+    /// Checks file and slot metadata without a prompt.
+    func entry() async throws(PactCoreError) -> VaultEntry
+
     /// Completes an action on a background executor. It can show a system prompt.
     func perform(_ action: VaultAction) async throws(PactCoreError) -> VaultStatus
 

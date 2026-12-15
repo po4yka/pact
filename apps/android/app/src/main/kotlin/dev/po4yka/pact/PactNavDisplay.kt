@@ -51,7 +51,10 @@ fun PactNavDisplay(modifier: Modifier = Modifier, vaultContent: @Composable (() 
         entryProvider =
             entryProvider {
                 entry<VaultKey> { vaultContent { backStack.add(AboutKey) } }
-                aboutEntries(onOpenProfile = { key -> backStack.add(key) })
+                aboutEntries(
+                    onOpenProfile = { key -> backStack.add(key) },
+                    onBack = { backStack.removeLastOrNull() },
+                )
             },
     )
 }

@@ -32,7 +32,7 @@ nonisolated struct VaultReadiness: Sendable {
 
     var signingGuidance: LocalizedStringKey {
         if secureEnclaveAvailable {
-            "Secure Enclave is available. P-256 and ML-DSA-87 signing need separate key checks."
+            "Secure Enclave is available. Signing needs a separate key check."
         } else {
             "Secure Enclave signing is unavailable. The local vault uses the Keychain."
         }

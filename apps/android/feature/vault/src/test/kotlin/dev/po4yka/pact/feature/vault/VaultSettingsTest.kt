@@ -21,10 +21,11 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import dev.po4yka.pact.core.designsystem.PactTheme
+import dev.po4yka.pact.core.ffi.PactErrorCategory
+import dev.po4yka.pact.core.ffi.VaultEntry
 import dev.po4yka.pact.core.ffi.VaultStatus
 import dev.po4yka.pact.core.platform.AuthenticationSupport
 import dev.po4yka.pact.core.platform.DeviceSupport
-import kotlinx.coroutines.test.StandardTestDispatcher
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -46,10 +47,73 @@ class VaultSettingsTest {
         checkLockedScreen(dark = true, file = "vault_locked_dark.png")
     }
 
+    private val supported =
+        DeviceSupport(AuthenticationSupport.DEVICE_CREDENTIAL, true, false, false, false)
+
+    @Test
+    fun entryNeverOffersCreationForAResumeAnErrorOrAnUncertainCommit() {
+        val actions = mutableListOf<VaultEntry?>()
+        val state = mutableStateOf(VaultUiState(entry = VaultEntry.CREATE))
+        val support = mutableStateOf(supported)
+        compose.setContent {
+            PactTheme(darkTheme = false) {
+                VaultContent(state.value, SupportCheck(support.value), { actions += it }, {}, {}) {}
+            }
+        }
+        compose.onNodeWithText("Create vault").assertIsDisplayed()
+        compose.onNodeWithText("Unlock vault").assertDoesNotExist()
+        compose.onRoot().captureRoboImage("src/test/screenshots/vault_create.png")
+        compose.onNodeWithText("Create vault").performClick()
+        support.value = supported.copy(authentication = AuthenticationSupport.SET_LOCK)
+        compose.onNodeWithText("Create vault").assertDoesNotExist()
+        compose.onNodeWithText("Check again").assertIsDisplayed()
+        compose.onNodeWithText("Check again").performClick()
+        support.value = supported
+        state.value = VaultUiState(entry = VaultEntry.RESUME)
+        compose.onNodeWithText("Continue setup").assertIsDisplayed()
+        compose.onNodeWithText("Create vault").assertDoesNotExist()
+        compose.onNodeWithText("Continue setup").performClick()
+        assertEquals(listOf(VaultEntry.CREATE, null, VaultEntry.RESUME), actions)
+        state.value = VaultUiState(error = PactErrorCategory.STORAGE_FAILURE)
+        compose.onNodeWithText("Check again").assertIsDisplayed()
+        compose.onNodeWithText("Create vault").assertDoesNotExist()
+        compose.onNodeWithText("Unlock vault").assertDoesNotExist()
+        state.value = VaultUiState(needsReconciliation = true, entry = VaultEntry.CREATE)
+        compose.onNodeWithText("Create vault").assertDoesNotExist()
+        compose.onNodeWithText("The change may be saved", substring = true).assertIsDisplayed()
+    }
+
+    @Test
+    fun aStorageFailureOnlyOffersARepeatCheck() {
+        compose.setContent {
+            PactTheme(darkTheme = false) {
+                VaultContent(
+                    VaultUiState(error = PactErrorCategory.STORAGE_FAILURE),
+                    SupportCheck(supported),
+                    {},
+                    {},
+                    {},
+                ) {}
+            }
+        }
+        compose.onNodeWithText("Check again").assertIsDisplayed()
+        compose.onRoot().captureRoboImage("src/test/screenshots/vault_failure.png")
+    }
+
     private fun checkLockedScreen(dark: Boolean, file: String) {
-        val model = VaultViewModel(StandardTestDispatcher())
-        compose.setContent { PactTheme(darkTheme = dark) { VaultScreen(model, onAbout = {}) } }
+        compose.setContent {
+            PactTheme(darkTheme = dark) {
+                VaultContent(
+                    VaultUiState(entry = VaultEntry.UNLOCK),
+                    SupportCheck(supported),
+                    {},
+                    {},
+                    {},
+                ) {}
+            }
+        }
         compose.onNodeWithText("Unlock vault").assertIsDisplayed()
+        compose.onNodeWithText("Create vault").assertDoesNotExist()
         compose.onNodeWithText("Check device support").assertIsDisplayed()
         compose.onRoot().captureRoboImage("src/test/screenshots/$file")
     }
@@ -80,7 +144,7 @@ class VaultSettingsTest {
         val saved = mutableListOf<String>()
         compose.setContent {
             PactTheme {
-                Column {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
                     VaultSettings(
                         status,
                         busy = false,
@@ -92,11 +156,13 @@ class VaultSettingsTest {
                 }
             }
         }
-        compose.onNodeWithText("Encryption key generation 4").assertIsDisplayed()
+        compose.onRoot().captureRoboImage("src/test/screenshots/vault_name.png")
+        compose.onNodeWithText("Encryption key generation 4").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Save name").assertIsNotEnabled()
-        compose.onNodeWithText("Work").performClick()
+        compose.onNodeWithText("Work").performScrollTo().performClick()
+        compose.onNodeWithText("Leaving the vault", substring = true).assertExists()
         assertEquals(emptyList<String>(), saved)
-        compose.onNodeWithText("Save name").performClick()
+        compose.onNodeWithText("Save name").performScrollTo().performClick()
         assertEquals(listOf("Work"), saved)
     }
 
@@ -109,7 +175,7 @@ class VaultSettingsTest {
         val status = VaultStatus(4uL, "Savings", 3uL, 2uL)
         compose.setContent {
             PactTheme {
-                Column {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
                     VaultSettings(
                         status,
                         busy = false,
@@ -159,6 +225,7 @@ class VaultSettingsTest {
         val confirm = compose.onNodeWithText("Confirm recipient key rotation")
         rotate.performScrollTo().performClick()
         compose.onNodeWithText("up to 24 hours", substring = true).assertIsDisplayed()
+        compose.onRoot().captureRoboImage("src/test/screenshots/vault_rotation.png")
         compose.onNodeWithText("Cancel").performClick()
         rotate.performScrollTo().performClick()
         compose.runOnIdle { status.value = VaultStatus(4uL, "Personal", 2uL, 1uL) }

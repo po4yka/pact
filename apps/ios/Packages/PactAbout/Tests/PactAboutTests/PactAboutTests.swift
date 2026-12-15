@@ -51,6 +51,17 @@ import Testing
         #expect(model.state == .unknownProfile)
     }
 
+    @Test func retryAfterAReadFailureKeepsTheSelectedProfile() async {
+        let model = ProfileModel(
+            profileID: ProfileID(rawValue: "Pact-Vault-1"),
+            core: FakePactCore(result: .success(sampleCoreInfo), firstFailure: .storageFailure)
+        )
+        await model.load()
+        #expect(model.state == .failed(.storageFailure))
+        await model.load()
+        #expect(model.state == .loaded(sampleCoreInfo.profiles[2]))
+    }
+
     @Test func aRejectionOfTheCoreShowsNoProfile() async {
         let model = ProfileModel(
             profileID: ProfileID(rawValue: "Pact-Sign-1"),

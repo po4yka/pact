@@ -1,7 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources>
-    <string name="vault_title">Local vault</string>
+    <string name="vault_title">Pact</string>
+    <string name="vault_intro">Pact helps you verify contacts. This version only manages an encrypted vault on this device.</string>
+    <string name="vault_checking">Checking vault…</string>
+    <string name="vault_retry">Check again</string>
+    <string name="vault_resume">Continue setup</string>
+    <string name="vault_unsaved">Leaving the vault discards the unsaved name.</string>
+    <string name="vault_data">Stored data</string>
+    <string name="vault_data_help">This key protects data on this device. Changing it keeps your saved data.</string>
+    <string name="vault_incoming">Incoming messages</string>
+    <string name="vault_incoming_help">The recipient key lets this device open encrypted messages. It is separate from the key for stored data.</string>
     <string name="vault_unlock">Unlock vault</string>
     <string name="vault_create">Create vault</string>
     <string name="vault_lock">Lock vault</string>
@@ -19,19 +28,18 @@
     <string name="vault_recipient_warning">This replaces the local X-Wing key. Pact can use the previous key only to receive, for up to 24 hours. A device restart, an uncertain clock or another rotation ends this period immediately. After that Pact cannot open messages for the previous key.</string>
     <string name="vault_confirm_recipient">Confirm recipient key rotation</string>
     <string name="vault_verify_seed">Check recipient key storage</string>
-    <string name="vault_seed_checked">The stored recipient seed matches this vault.</string>
+    <string name="vault_seed_checked">The stored recipient key matches this vault.</string>
     <string name="vault_unsupported">Android could not provide the required key protection or authentication. Check device support below.</string>
-    <string name="vault_locked">The vault is locked.</string>
+    <string name="vault_locked">The vault is locked. Check it again to unlock it.</string>
     <string name="vault_cancelled">Authorization stopped. If authentication is unavailable, try again later.</string>
-    <string name="vault_invalid">Pact could not verify the vault data.</string>
+    <string name="vault_invalid">Pact cannot verify the vault. Keep the data and check the device again.</string>
     <string name="vault_stale">The vault changed. Unlock it again.</string>
-    <string name="vault_storage">Pact could not open or update the vault.</string>
-    <string name="vault_malformed">The vault data has an invalid format.</string>
-    <string name="vault_internal">Pact could not complete this operation.</string>
+    <string name="vault_storage">Pact cannot access the vault. Check device support, then try again.</string>
+    <string name="vault_malformed">Pact cannot read this format. Check the vault again.</string>
+    <string name="vault_internal">Pact could not complete the operation. Try again.</string>
     <string name="vault_outcome_unknown">The change may be saved. Unlock the vault again to see the current state.</string>
     <string name="support_check">Check device support</string>
     <string name="support_hide">Hide device support</string>
-    <string name="support_loading">Checking Android security features…</string>
     <string name="support_unknown">Pact could not check this device. Try again later.</string>
     <string name="support_set_lock">Set a PIN, pattern or password in Android settings before you create a vault.</string>
     <string name="support_strong">Screen lock is set. Strong biometric authentication is available.</string>

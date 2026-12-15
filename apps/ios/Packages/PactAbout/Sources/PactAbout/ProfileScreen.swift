@@ -7,12 +7,13 @@ struct ProfileScreen: View {
     let profileID: ProfileID
     let core: any PactCore
 
+    @State private var attempt = 0
     @State private var model: ProfileModel?
 
     var body: some View {
-        ProfileContent(state: model?.state ?? .loading)
+        ProfileContent(state: model?.state ?? .loading, onRetry: { attempt += 1 })
             .navigationTitle(title)
-            .task {
+            .task(id: attempt) {
                 let model = model ?? ProfileModel(profileID: profileID, core: core)
                 self.model = model
                 if case .loaded = model.state {
@@ -36,6 +37,7 @@ struct ProfileScreen: View {
 /// The content of the profile screen for one state.
 struct ProfileContent: View {
     let state: ProfileModel.State
+    var onRetry: () -> Void = {}
 
     var body: some View {
         switch state {
@@ -43,11 +45,13 @@ struct ProfileContent: View {
             ProgressView("Loading")
         case .loaded(let profile):
             List {
-                LabeledContent("Purpose") { Text(profile.purpose.label) }
+                LabeledContent("Purpose") { Text(profile.purpose.label).foregroundStyle(.primary) }
                 Section {
-                    LabeledContent("Status") { Text(profile.status.label) }
+                    LabeledContent("Status") {
+                        Text(profile.status.label).foregroundStyle(.primary)
+                    }
                 } footer: {
-                    Text(profile.status.explanation)
+                    Text(profile.status.explanation).foregroundStyle(Color.primary).font(.callout)
                 }
             }
         case .unknownProfile:
@@ -61,6 +65,8 @@ struct ProfileContent: View {
                 Label("Pact cannot show this data", systemImage: "exclamationmark.triangle")
             } description: {
                 Text(error.message)
+            } actions: {
+                Button("Try again", action: onRetry)
             }
         }
     }

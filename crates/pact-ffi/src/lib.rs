@@ -31,7 +31,7 @@ mod review;
 mod storage;
 mod vault;
 pub use vault::{
-    VaultBootTime, VaultClockProvider, VaultController, VaultFilesProvider, VaultStatus,
+    VaultBootTime, VaultClockProvider, VaultController, VaultEntry, VaultFilesProvider, VaultStatus,
 };
 
 pub use error::PactError;

@@ -16,15 +16,15 @@ enum RootTab: Hashable {
 /// The app stores no navigation path and no private view state between launches.
 struct RootView: View {
     let vault: VaultModel
-    @State private var tab = RootTab.about
+    @State private var tab = RootTab.vault
 
     var body: some View {
         let selection = Binding(get: { tab }, set: { tab.select($0, vault: vault) })
         TabView(selection: selection) {
-            Tab("About", systemImage: "info.circle", value: RootTab.about) { AboutFlow() }
             Tab("Vault", systemImage: "lock", value: RootTab.vault) {
                 NavigationStack { VaultScreen(model: vault) }
             }
+            Tab("About", systemImage: "info.circle", value: RootTab.about) { AboutFlow() }
         }
     }
 }

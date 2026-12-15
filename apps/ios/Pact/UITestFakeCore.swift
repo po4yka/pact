@@ -43,7 +43,7 @@
                     CryptoProfile(
                         id: ProfileID(rawValue: "Pact-Vault-1"),
                         purpose: .localStorageEncryption,
-                        status: .candidate
+                        status: .implementedCandidate
                     ),
                 ]
             )

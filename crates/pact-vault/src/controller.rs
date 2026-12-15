@@ -461,6 +461,7 @@ impl Operation<'_> {
 }
 
 mod setup;
+pub use setup::VaultEntry;
 
 #[cfg(test)]
 mod tests;

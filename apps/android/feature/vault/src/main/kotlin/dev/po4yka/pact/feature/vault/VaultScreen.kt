@@ -24,7 +24,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
@@ -32,19 +34,75 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.PactErrorCategory
+import dev.po4yka.pact.core.ffi.VaultEntry
 import dev.po4yka.pact.core.ffi.VaultStatus
+import dev.po4yka.pact.core.platform.AuthenticationSupport
+import dev.po4yka.pact.core.platform.DeviceSupport
 
 @Composable
 fun VaultScreen(model: VaultViewModel, onAbout: () -> Unit, modifier: Modifier = Modifier) {
     val state by model.uiState.collectAsStateWithLifecycle(minActiveState = Lifecycle.State.CREATED)
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    if (state.status == null && !state.busy && state.error == null && state.entry == null) {
+        LaunchedEffect(model, lifecycle) {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                model.checkEntry()
+            }
+        }
+    }
+    var attempt by remember { mutableIntStateOf(0) }
+    val support = if (state.status == null && !state.busy) deviceSupport(attempt) else null
+    VaultContent(
+        state,
+        support,
+        onAccess = { action ->
+            when (action) {
+                VaultEntry.CREATE,
+                VaultEntry.RESUME -> model.create()
+                VaultEntry.UNLOCK -> model.unlock()
+                null -> {
+                    attempt++
+                    model.checkEntry()
+                }
+            }
+        },
+        onLock = model::lock,
+        onAbout = onAbout,
+        modifier = modifier,
+    ) { status ->
+        VaultSettings(
+            status,
+            state.busy,
+            model::save,
+            model::rotate,
+            model::verifySeed,
+            { model.rotateRecipient(status) },
+        )
+    }
+}
+
+@Composable
+internal fun VaultContent(
+    state: VaultUiState,
+    support: SupportCheck?,
+    onAccess: (VaultEntry?) -> Unit,
+    onLock: () -> Unit,
+    onAbout: () -> Unit,
+    modifier: Modifier = Modifier,
+    settings: @Composable (VaultStatus) -> Unit,
+) {
     CompositionLocalProvider(LocalSaveableStateRegistry provides null) {
         Scaffold(modifier = modifier, contentWindowInsets = WindowInsets.safeDrawing) { insets ->
             Column(
@@ -62,22 +120,26 @@ fun VaultScreen(model: VaultViewModel, onAbout: () -> Unit, modifier: Modifier =
                 )
                 val status = state.status
                 if (status == null) {
-                    LockedVaultActions(state.busy, model::unlock, model::create)
-                } else {
-                    VaultSettings(
-                        status,
-                        state.busy,
-                        model::save,
-                        model::rotate,
-                        model::verifySeed,
-                        { model.rotateRecipient(status) },
+                    Text(
+                        stringResource(R.string.vault_intro),
+                        style = MaterialTheme.typography.bodyLarge,
                     )
+                    VaultMessages(state, onLock)
+                    if (!state.busy) {
+                        if (support == null) {
+                            Text(stringResource(R.string.vault_checking))
+                        } else {
+                            LockedVaultActions(state, support.report, onAccess)
+                            DeviceSupportPanel(state.error, support.report)
+                        }
+                    }
+                } else {
+                    settings(status)
                 }
-                VaultMessages(state, onLock = model::lock)
-                if (status == null && !state.busy) DeviceSupportPanel(state.error)
+                if (status != null) VaultMessages(state, onLock)
                 TextButton(
                     onClick = {
-                        model.lock()
+                        onLock()
                         onAbout()
                     },
                 ) {
@@ -89,24 +151,52 @@ fun VaultScreen(model: VaultViewModel, onAbout: () -> Unit, modifier: Modifier =
 }
 
 @Composable
-private fun LockedVaultActions(busy: Boolean, onUnlock: () -> Unit, onCreate: () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Button(onClick = onUnlock, enabled = !busy) { Text(stringResource(R.string.vault_unlock)) }
-        TextButton(onClick = onCreate, enabled = !busy) {
-            Text(stringResource(R.string.vault_create))
+private fun LockedVaultActions(
+    state: VaultUiState,
+    support: DeviceSupport?,
+    onAccess: (VaultEntry?) -> Unit,
+) {
+    if (
+        state.checking || (state.entry == null && state.error == null && !state.needsReconciliation)
+    ) {
+        Text(stringResource(R.string.vault_checking))
+        return
+    }
+    val action =
+        when {
+            support?.authentication == AuthenticationSupport.SET_LOCK -> null
+            state.needsReconciliation && state.entry != VaultEntry.UNLOCK -> null
+            else -> state.entry
         }
+    val label =
+        when (action) {
+            VaultEntry.CREATE -> R.string.vault_create
+            VaultEntry.RESUME -> R.string.vault_resume
+            VaultEntry.UNLOCK -> R.string.vault_unlock
+            null -> R.string.vault_retry
+        }
+    Button(
+        onClick = { onAccess(action) },
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Text(stringResource(label))
     }
 }
 
 @Composable
 private fun VaultMessages(state: VaultUiState, onLock: () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(
+        Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
         if (state.busy) CircularProgressIndicator()
         if (state.seedVerified) Text(stringResource(R.string.vault_seed_checked))
         if (state.needsReconciliation && state.error != PactErrorCategory.OUTCOME_UNKNOWN) {
             Text(stringResource(R.string.vault_outcome_unknown))
         }
-        state.error?.let { Text(stringResource(it.message())) }
+        state.error?.let {
+            Text(stringResource(it.message()), style = MaterialTheme.typography.titleMedium)
+        }
         if (state.status != null || state.busy) {
             TextButton(onClick = onLock) { Text(stringResource(R.string.vault_lock)) }
         }
@@ -134,17 +224,30 @@ internal fun VaultSettings(
             ConfirmRecipientRotation(status, busy, rotateRecipient) { confirming = false }
             return@Column
         }
-        Text(
-            stringResource(R.string.vault_generation, status.keyGeneration.toString()),
-            Modifier.sensitiveData(),
-        )
         VaultNames(status.label, draft, busy) { draft = it }
         Button(onClick = { save(draft) }, enabled = !busy && draft != status.label) {
             Text(stringResource(R.string.vault_save))
         }
+        if (draft != status.label) Text(stringResource(R.string.vault_unsaved))
+        Text(
+            stringResource(R.string.vault_data),
+            Modifier.semantics { heading() },
+            style = MaterialTheme.typography.titleMedium,
+        )
+        Text(stringResource(R.string.vault_data_help))
+        Text(
+            stringResource(R.string.vault_generation, status.keyGeneration.toString()),
+            Modifier.sensitiveData(),
+        )
         TextButton(onClick = rotate, enabled = !busy) {
             Text(stringResource(R.string.vault_rotate))
         }
+        Text(
+            stringResource(R.string.vault_incoming),
+            Modifier.semantics { heading() },
+            style = MaterialTheme.typography.titleMedium,
+        )
+        Text(stringResource(R.string.vault_incoming_help))
         RecipientGenerations(status)
         TextButton(onClick = verify, enabled = !busy) {
             Text(stringResource(R.string.vault_verify_seed))
@@ -158,7 +261,11 @@ internal fun VaultSettings(
 @Composable
 private fun VaultNames(label: String, draft: String, busy: Boolean, select: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(stringResource(R.string.vault_label))
+        Text(
+            stringResource(R.string.vault_label),
+            Modifier.semantics { heading() },
+            style = MaterialTheme.typography.titleMedium,
+        )
         val names =
             listOf(
                 "Personal" to R.string.vault_personal,

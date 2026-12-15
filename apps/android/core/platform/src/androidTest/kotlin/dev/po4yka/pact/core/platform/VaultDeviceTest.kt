@@ -9,6 +9,7 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.po4yka.pact.core.ffi.AccessPolicy
+import dev.po4yka.pact.core.ffi.VaultEntry
 import dev.po4yka.pact.core.ffi.VaultSession
 import dev.po4yka.pact.core.ffi.rustVaultSession
 import java.io.File
@@ -66,6 +67,7 @@ class VaultDeviceTest {
                 val first = newSession()
                 try {
                     runBlocking {
+                        assertEquals(VaultEntry.CREATE, first.entry())
                         assertEquals(1uL, first.createVault().keyGeneration)
                         assertEquals("Device test", first.setVaultLabel("Device test").label)
                         assertEquals(2uL, first.rotateDek().keyGeneration)
@@ -79,6 +81,7 @@ class VaultDeviceTest {
                 val next = newSession()
                 try {
                     runBlocking {
+                        assertEquals(VaultEntry.UNLOCK, next.entry())
                         val status = next.unlockVault()
                         assertEquals(2uL, status.keyGeneration)
                         assertEquals(2uL, status.recipientGeneration)

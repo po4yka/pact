@@ -10,6 +10,10 @@ private actor DelayedVault: PactVault {
     private var response: CheckedContinuation<Result<VaultStatus, PactCoreError>, Never>?
     private var started: CheckedContinuation<Void, Never>?
 
+    private let next: VaultEntry
+    init(_ next: VaultEntry = .unlock) { self.next = next }
+    func entry() async throws(PactCoreError) -> VaultEntry { next }
+
     func perform(_ action: VaultAction) async throws(PactCoreError) -> VaultStatus {
         let result = await withCheckedContinuation { continuation in
             response = continuation
@@ -48,6 +52,57 @@ private actor DelayedVault: PactVault {
 }
 
 @Suite struct VaultModelTests {
+    @Test(arguments: [VaultEntry.create, .resume, .unlock])
+    func entryIsAvailableOnlyWhileTheScreenIsVisible(next: VaultEntry) async {
+        let handle = DelayedVault(next)
+        let model = VaultModel(cancelProbes: {}) { handle }
+        await model.checkEntry()
+        #expect(model.entry == nil)
+        model.setScreenVisible(true)
+        await model.checkEntry()
+        #expect(model.entry == next)
+        #expect(model.status == nil)
+        model.setScreenVisible(false)
+        #expect(model.entry == nil)
+        #expect(!model.checking)
+    }
+
+    @Test func aLateUncertainCommitRevokesAnEarlierOfferToCreate() async throws {
+        let first = DelayedVault()
+        var next = first
+        let model = VaultModel(cancelProbes: {}) { next }
+        model.setScreenVisible(true)
+        let request = try #require(model.start(.create))
+        await first.waitForRequest()
+        model.lock()
+        next = DelayedVault(.create)
+        await model.checkEntry()
+        #expect(model.entry == .create)
+        await first.fail()
+        await request.value
+        #expect(model.entry == nil)
+        #expect(model.error == .outcomeUnknown)
+        #expect(model.start(.create) == nil)
+        await model.checkEntry()
+        #expect(model.entry == nil)
+    }
+
+    @Test func aFailedCheckOffersNoCreationAndCanBeRepeated() async {
+        var attempts = 0
+        let model = VaultModel(cancelProbes: {}) { () throws(PactCoreError) -> any PactVault in
+            attempts += 1
+            if attempts == 1 { throw .storageFailure }
+            return DelayedVault()
+        }
+        model.setScreenVisible(true)
+        await model.checkEntry()
+        #expect(model.error == .storageFailure)
+        #expect(model.entry == nil)
+        await model.checkEntry()
+        #expect(model.entry == .unlock)
+        #expect(model.error == nil)
+    }
+
     @Test func captureBlocksNewActionsAndClosesTheActiveHandle() async throws {
         let handle = DelayedVault()
         var cancelled = false

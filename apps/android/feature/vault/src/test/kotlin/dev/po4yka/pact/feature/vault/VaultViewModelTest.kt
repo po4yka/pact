@@ -4,6 +4,7 @@ package dev.po4yka.pact.feature.vault
 
 import dev.po4yka.pact.core.ffi.PactCoreException
 import dev.po4yka.pact.core.ffi.PactErrorCategory
+import dev.po4yka.pact.core.ffi.VaultEntry
 import dev.po4yka.pact.core.ffi.VaultSession
 import dev.po4yka.pact.core.ffi.VaultStatus
 import kotlinx.coroutines.CompletableDeferred
@@ -146,6 +147,9 @@ class VaultViewModelTest {
 
             val rejected = RecordingVault()
             model.enterForeground { rejected }
+            model.create()
+            testScheduler.runCurrent()
+            assertEquals(VaultUiState(needsReconciliation = true), model.uiState.value)
             model.unlock()
             rejected.answer.completeExceptionally(PactCoreException(PactErrorCategory.CANCELLED))
             testScheduler.runCurrent()
@@ -218,8 +222,33 @@ class VaultViewModelTest {
         }
     }
 
+    @Test
+    fun aPromptFreeCheckNeverOpensTheVaultAndRetiresWithTheSession() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(dispatcher)
+        try {
+            val model = VaultViewModel(dispatcher)
+            val vault = RecordingVault()
+            model.enterForeground { vault }
+            model.checkEntry()
+            assertTrue(model.uiState.value.checking)
+            testScheduler.runCurrent()
+            assertEquals(VaultEntry.UNLOCK, model.uiState.value.entry)
+            assertFalse(vault.called)
+            assertNull(model.uiState.value.status)
+            model.leaveForeground()
+            assertTrue(vault.locked)
+            assertEquals(VaultUiState(), model.uiState.value)
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
     private class RecordingVault : VaultSession {
         val answer = CompletableDeferred<VaultStatus>()
+
+        override suspend fun entry() = VaultEntry.UNLOCK
+
         var called = false
         var locked = false
         var rotations = 0

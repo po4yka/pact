@@ -6,6 +6,11 @@ public import PactCoreFFI
 /// The session shared by the scenes of the application.
 @Observable
 public final class VaultModel {
+    /// A prompt-free action, invalidated on lock or a failed operation.
+    public private(set) var entry: VaultEntry?
+    /// Indicates that the local metadata check is in progress.
+    public private(set) var checking = false
+
     /// The data from the last accepted call.
     public private(set) var status: VaultStatus?
     /// The category of the last rejected action.
@@ -42,19 +47,50 @@ public final class VaultModel {
         if !visible { lock() }
     }
 
+    private func session() throws(PactCoreError) -> any PactVault {
+        if let vault { return vault }
+        let handle = try makeVault()
+        vault = handle
+        return handle
+    }
+
+    /// Reads the next action without opening the vault or prompting the user.
+    public func checkEntry() async {
+        guard screenVisible, !checking, !isBusy, status == nil else { return }
+        checking = true
+        entry = nil
+        record(nil)
+        do {
+            let handle = try session()
+            do throws(PactCoreError) {
+                let next = try await handle.entry()
+                guard vault === handle else { return }
+                checking = false
+                if error == .outcomeUnknown && next != .unlock {
+                    lock()
+                    return
+                }
+                entry = next
+            } catch {
+                guard vault === handle else { return }
+                lock()
+                record(error)
+            }
+        } catch {
+            checking = false
+            record(error)
+        }
+    }
+
     /// Captures the handle before dispatch. A later lock also invalidates queued calls.
     @discardableResult
     public func start(_ action: VaultAction) -> Task<Void, Never>? {
-        guard screenVisible, !isBusy else { return nil }
+        guard screenVisible, !isBusy, !checking else { return nil }
+        if case .create = action, error == .outcomeUnknown { return nil }
         let pending = verification
         do {
-            let handle: any PactVault
-            if let vault {
-                handle = vault
-            } else {
-                handle = try makeVault()
-                vault = handle
-            }
+            let handle = try session()
+            entry = nil
             isBusy = true
             record(nil)
             return Task {
@@ -93,6 +129,7 @@ public final class VaultModel {
 
     private func record(_ failure: PactCoreError?) {
         if error != .outcomeUnknown { error = failure }
+        if error == .outcomeUnknown && entry != .unlock { entry = nil }
     }
 
     /// Drops all private view data and permanently invalidates the old handle.
@@ -100,6 +137,8 @@ public final class VaultModel {
         cancelProbes()
         let previous = vault
         vault = nil
+        entry = nil
+        checking = false
         status = nil
         verifiedSeed = false
         isBusy = false

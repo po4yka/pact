@@ -6,29 +6,34 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.dropUnlessResumed
 import dev.po4yka.pact.core.ffi.CryptoProfile
 
 @Composable
 internal fun ProfileScreen(
     key: ProfileKey,
+    onBack: () -> Unit,
     viewModel: ProfileViewModel =
         hiltViewModel<ProfileViewModel, ProfileViewModel.Factory>(
             creationCallback = { factory -> factory.create(key) },
         ),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    ProfileContent(uiState = uiState)
+    ProfileContent(uiState = uiState, onRetry = viewModel::retry, onBack = onBack)
 }
 
 /**
@@ -36,7 +41,12 @@ internal fun ProfileScreen(
  * when the core reported the profile.
  */
 @Composable
-internal fun ProfileContent(uiState: ProfileUiState, modifier: Modifier = Modifier) {
+internal fun ProfileContent(
+    uiState: ProfileUiState,
+    onRetry: () -> Unit,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Scaffold(modifier = modifier, contentWindowInsets = WindowInsets.safeDrawing) { innerPadding ->
         val contentModifier = Modifier.fillMaxSize().consumeWindowInsets(innerPadding)
         when (uiState) {
@@ -54,17 +64,25 @@ internal fun ProfileContent(uiState: ProfileUiState, modifier: Modifier = Modifi
                     modifier = contentModifier,
                 )
             ProfileUiState.UnknownProfile ->
-                MessageContent(
-                    title = stringResource(R.string.profile_title),
-                    message = stringResource(R.string.profile_unknown),
-                    contentPadding = innerPadding,
-                    modifier = contentModifier,
-                )
+                LazyColumn(modifier = contentModifier, contentPadding = innerPadding) {
+                    item { ScreenTitle(stringResource(R.string.profile_title)) }
+                    item {
+                        Text(
+                            stringResource(R.string.profile_unknown),
+                            Modifier.padding(horizontal = 16.dp),
+                        )
+                    }
+                    item {
+                        TextButton(onClick = dropUnlessResumed { onBack() }) {
+                            Text(stringResource(R.string.profile_back))
+                        }
+                    }
+                }
             is ProfileUiState.Failed ->
                 ErrorContent(
                     title = stringResource(R.string.profile_title),
                     category = uiState.category,
-                    onRetry = null,
+                    onRetry = onRetry,
                     contentPadding = innerPadding,
                     modifier = contentModifier,
                 )

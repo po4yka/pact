@@ -27,9 +27,12 @@ fun PolymorphicModuleBuilder<NavKey>.aboutNavKeys() {
 }
 
 /** Adds the entries of this feature to the navigation display of the application. */
-fun EntryProviderScope<NavKey>.aboutEntries(onOpenProfile: (ProfileKey) -> Unit) {
+fun EntryProviderScope<NavKey>.aboutEntries(
+    onOpenProfile: (ProfileKey) -> Unit,
+    onBack: () -> Unit,
+) {
     entry<AboutKey> {
         AboutScreen(onOpenProfile = { id: ProfileId -> onOpenProfile(ProfileKey(id.value)) })
     }
-    entry<ProfileKey> { key -> ProfileScreen(key) }
+    entry<ProfileKey> { key -> ProfileScreen(key, onBack) }
 }

@@ -154,6 +154,7 @@ private final class TestSlots: SecureStorage {
             )
         }
         let initial = try controller(at: 100)
+        #expect(try await initial.entry() == .create)
         _ = try await initial.perform(.create)
         let rotated = try await initial.perform(.rotateRecipientSeed)
         #expect(rotated.keyGeneration == 1)
@@ -161,6 +162,7 @@ private final class TestSlots: SecureStorage {
         #expect(rotated.retiringGeneration == 1)
         try initial.lock()
         let reopened = try controller(at: 120)
+        #expect(try await reopened.entry() == .unlock)
         #expect(try await reopened.perform(.unlock) == rotated)
         let again = try await reopened.perform(.rotateRecipientSeed)
         #expect(again.recipientGeneration == 3)
