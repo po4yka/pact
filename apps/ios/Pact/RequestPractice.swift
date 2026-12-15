@@ -92,16 +92,23 @@ struct RequestPractice: View {
                 if let choice {
                     feedback(choice)
                 } else {
-                    Section("What can you conclude?") {
+                    Section {
+                        Text("What can you conclude?")
+                            .font(.headline)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityAddTraits(.isHeader)
                         ForEach(
                             [ReplyLesson.approve, .decline, .invalid, .expired, .unknown],
                             id: \.self
                         ) { answer in
-                            Button(answer.answer) {
+                            Button {
                                 choice = answer
                                 focus = .feedback
+                            } label: {
+                                Text(answer.answer)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .frame(minHeight: 44)
                             }
-                            .frame(minHeight: 44)
                         }
                     }
                 }
