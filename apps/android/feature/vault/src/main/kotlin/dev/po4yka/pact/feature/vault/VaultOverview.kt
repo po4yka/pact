@@ -37,6 +37,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -369,6 +370,7 @@ private fun OverviewLink(
 }
 
 @Composable
+@ReadOnlyComposable
 private fun displayName(label: String): String =
     when (label) {
         "" -> stringResource(R.string.vault_default_name)
