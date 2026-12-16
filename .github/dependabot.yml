@@ -10,7 +10,11 @@ updates:
     open-pull-requests-limit: 5
 
   - package-ecosystem: cargo
-    directory: /
+    directories:
+      - /
+      - /fuzz
+      - /tools/compatibility/approval-exchange
+      - /tools/compatibility/signature-backends
     schedule:
       interval: weekly
     cooldown:
@@ -26,7 +30,11 @@ updates:
     open-pull-requests-limit: 5
 
   - package-ecosystem: swift
-    directory: /apps/ios/Tools
+    directories:
+      - /apps/ios/Tools
+      - /apps/ios/Packages/PactAbout
+      - /apps/ios/Packages/PactDesign
+      - /apps/ios/Packages/PactVault
     schedule:
       interval: weekly
     cooldown:
