@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.PactTheme
 import dev.po4yka.pact.core.designsystem.TokenDisc
 import kotlin.math.abs
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
@@ -49,13 +50,10 @@ internal fun AboutToken(motion: Boolean = PactTheme.motionEnabled) {
 @Composable
 private fun TokenInteraction(motion: Boolean) {
     val scope = rememberCoroutineScope()
-    val separation = remember { Animatable(0f) }
-    var play by remember { mutableStateOf<Job?>(null) }
-    var dragging by remember { mutableStateOf(false) }
-    var distance by remember { mutableFloatStateOf(0f) }
+    val token = remember(motion, scope) { TokenMotion(scope, motion) }
     val travel = with(LocalDensity.current) { 44.dp.toPx() }
-    val gesture = rememberDraggableState { delta -> distance += delta / travel }
-    val open = !motion && separation.value > 0f
+    val gesture = rememberDraggableState { delta -> token.drag(delta / travel) }
+    val open = token.open
     val description = stringResource(R.string.about_token_label)
     val action = stringResource(if (open) R.string.about_token_close else R.string.about_token_open)
     val position =
@@ -66,7 +64,7 @@ private fun TokenInteraction(motion: Boolean) {
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         TokenDisc(
-            separation = { if (dragging) abs(distance) else separation.value },
+            separation = { token.separation },
             modifier =
                 Modifier.size(144.dp)
                     .clip(CircleShape)
@@ -74,29 +72,13 @@ private fun TokenInteraction(motion: Boolean) {
                         contentDescription = description
                         if (!motion) stateDescription = position
                     }
-                    .clickable(role = Role.Button, onClickLabel = action) {
-                        play?.cancel()
-                        play = scope.launch {
-                            if (motion) {
-                                separation.animateTo(1f, tween(180))
-                                separation.animateTo(0f, tween(260))
-                            } else separation.snapTo(if (open) 0f else 1f)
-                        }
-                    }
+                    .clickable(role = Role.Button, onClickLabel = action) { token.tap(open) }
                     .draggable(
                         state = gesture,
                         orientation = Orientation.Horizontal,
                         enabled = motion,
-                        onDragStarted = {
-                            play?.cancel()
-                            distance = separation.value
-                            dragging = true
-                        },
-                        onDragStopped = {
-                            separation.snapTo(abs(distance).coerceIn(0f, 1f))
-                            dragging = false
-                            if (motion) separation.animateTo(0f, tween(260))
-                        },
+                        onDragStarted = { token.startDrag() },
+                        onDragStopped = { token.finishDrag() },
                     ),
         )
         Text(
@@ -110,5 +92,47 @@ private fun TokenInteraction(motion: Boolean) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
+    }
+}
+
+private const val OPEN_DURATION_MILLIS = 180
+private const val RETURN_DURATION_MILLIS = 260
+
+private class TokenMotion(private val scope: CoroutineScope, private val motion: Boolean) {
+    private val animation = Animatable(0f)
+    private var play: Job? = null
+    private var dragging by mutableStateOf(false)
+    private var distance by mutableFloatStateOf(0f)
+
+    val open: Boolean
+        get() = !motion && animation.value > 0f
+
+    val separation: Float
+        get() = if (dragging) abs(distance) else animation.value
+
+    fun tap(wasOpen: Boolean) {
+        play?.cancel()
+        play = scope.launch {
+            if (motion) {
+                animation.animateTo(1f, tween(OPEN_DURATION_MILLIS))
+                animation.animateTo(0f, tween(RETURN_DURATION_MILLIS))
+            } else animation.snapTo(if (wasOpen) 0f else 1f)
+        }
+    }
+
+    fun startDrag() {
+        play?.cancel()
+        distance = animation.value
+        dragging = true
+    }
+
+    fun drag(delta: Float) {
+        distance += delta
+    }
+
+    suspend fun finishDrag() {
+        animation.snapTo(abs(distance).coerceIn(0f, 1f))
+        dragging = false
+        if (motion) animation.animateTo(0f, tween(RETURN_DURATION_MILLIS))
     }
 }
