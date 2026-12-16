@@ -4,6 +4,7 @@ package dev.po4yka.pact.feature.about
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
@@ -50,7 +51,14 @@ class AboutTokenTest {
 
     @Test
     fun theTokenRespondsToTapAndDragAndReturnsToItsOriginalShape() {
-        composeRule.setContent { PactTheme { AboutToken(motion = true) } }
+        composeRule.setContent {
+            PactTheme(darkTheme = false) {
+                // The platform ripple runs outside the Compose clock and changes edge pixels.
+                CompositionLocalProvider(LocalRippleConfiguration provides null) {
+                    AboutToken(motion = true)
+                }
+            }
+        }
         val token = composeRule.onNodeWithContentDescription("Split Pact token")
         fun gap(): Int {
             val pixels = token.captureToImage().toPixelMap()
