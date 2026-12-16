@@ -58,12 +58,13 @@ import androidx.lifecycle.repeatOnLifecycle
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.VaultEntry
 import dev.po4yka.pact.core.ffi.VaultStatus
+import kotlinx.coroutines.flow.SharedFlow
 
 @Composable
 fun VaultScreen(model: VaultViewModel, modifier: Modifier = Modifier) {
     val state by model.uiState.collectAsStateWithLifecycle(minActiveState = Lifecycle.State.CREATED)
     val hapticsEnabled by model.hapticsEnabled.collectAsStateWithLifecycle()
-    VaultLifecycle(model, state)
+    VaultLifecycle(model.feedbackEvents, state, model::checkEntry)
     var attempt by remember { mutableIntStateOf(0) }
     val support = if (state.status == null) deviceSupport(attempt) else null
     val compression = rememberVaultCompression(state.operation)
@@ -107,12 +108,16 @@ fun VaultScreen(model: VaultViewModel, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun VaultLifecycle(model: VaultViewModel, state: VaultUiState) {
+private fun VaultLifecycle(
+    events: SharedFlow<VaultFeedback>,
+    state: VaultUiState,
+    checkEntry: () -> Unit,
+) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val view = LocalView.current
-    LaunchedEffect(model, lifecycle, view) {
+    LaunchedEffect(events, lifecycle, view) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            model.feedbackEvents.collect { event ->
+            events.collect { event ->
                 view.performHapticFeedback(
                     when (event) {
                         VaultFeedback.CONFIRM -> HapticFeedbackConstants.CONFIRM
@@ -124,9 +129,9 @@ private fun VaultLifecycle(model: VaultViewModel, state: VaultUiState) {
     }
     val awaitingEntry = state.entry == null && state.error == null
     if (state.status == null && !state.busy && awaitingEntry) {
-        LaunchedEffect(model, lifecycle) {
+        LaunchedEffect(checkEntry, lifecycle) {
             lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                model.checkEntry()
+                checkEntry()
             }
         }
     }
