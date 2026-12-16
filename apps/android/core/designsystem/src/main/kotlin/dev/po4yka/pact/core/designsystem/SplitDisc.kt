@@ -3,6 +3,7 @@
 package dev.po4yka.pact.core.designsystem
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
@@ -19,8 +20,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.rotate
@@ -35,6 +38,9 @@ internal const val DISC_HALF_PATH =
     "M 47 5.1 Q 49.4 5 49 7.5 L 43.1 45.25 Q 42.7 47.25 44.5 48.2 L 48.5 51.8 Q 50.3 52.75 49.9 54.75 L 44 92.5 Q 43.6 94.7 41.4 94.17 C 20.66 90.15 5 71.92 5 50 C 5 26.16 23.55 6.65 47 5.1 Z"
 
 private val discCenter = Offset(50f, 50f)
+private const val GAP_DURATION_MILLIS = 260
+private const val ENGRAVING_DURATION_MILLIS = 310
+private const val HALF_TURN_DEGREES = 180f
 
 /** One cached engraving path per size. Both halves use the same orientation at rest. */
 private fun engraving(count: Int): Path =
@@ -43,7 +49,7 @@ private fun engraving(count: Int): Path =
             val oval =
                 Path().apply {
                     addOval(Rect(-38f, -16f, 38f, 16f))
-                    transform(Matrix().apply { rotateZ(index * 180f / count) })
+                    transform(Matrix().apply { rotateZ(index * HALF_TURN_DEGREES / count) })
                 }
             addPath(oval, discCenter)
         }
@@ -68,15 +74,8 @@ internal fun SettlingDisc(
     modifier: Modifier = Modifier,
 ) {
     val enabled = environment.motion
-    val initial = if (settle && enabled) 1f else 0f
-    val gap = remember { Animatable(initial) }
-    val lines = remember { Animatable(initial) }
-    LaunchedEffect(enabled) {
-        if (enabled && gap.value > 0f) gap.animateTo(0f, tween(260)) else gap.snapTo(0f)
-    }
-    LaunchedEffect(enabled) {
-        if (enabled && lines.value > 0f) lines.animateTo(0f, tween(310)) else lines.snapTo(0f)
-    }
+    val gap = rememberSettlement(settle, enabled, GAP_DURATION_MILLIS)
+    val lines = rememberSettlement(settle, enabled, ENGRAVING_DURATION_MILLIS)
     DiscFace(
         stage = 0,
         modifier = modifier,
@@ -84,6 +83,20 @@ internal fun SettlingDisc(
         spread = { if (enabled) gap.value.coerceIn(0f, 1f) * 3.6f else 0f },
         engravingTurn = { if (enabled) lines.value.coerceIn(0f, 1f) * 6f else 0f },
     )
+}
+
+@Composable
+private fun rememberSettlement(
+    settle: Boolean,
+    enabled: Boolean,
+    durationMillis: Int,
+): Animatable<Float, AnimationVector1D> {
+    val animation = remember { Animatable(if (settle && enabled) 1f else 0f) }
+    LaunchedEffect(enabled) {
+        if (enabled && animation.value > 0f) animation.animateTo(0f, tween(durationMillis))
+        else animation.snapTo(0f)
+    }
+    return animation
 }
 
 /** Direct manipulation in About. The caller supplies a fraction of the available travel. */
@@ -121,9 +134,7 @@ internal fun DiscFace(
     Box(
         modifier.aspectRatio(1f).drawWithCache {
             val compact = size.minDimension <= 68.dp.toPx() + 0.5f
-            val lines = engraving(if (compact) 8 else 12)
-            val stroke = Stroke(if (compact) 1.2f else 0.88f)
-            val strength = if (environment.highContrast) 0.94f else 0.68f
+            val artwork = DiscArtwork(half, face, ink, compact, environment.highContrast)
             val factor = size.minDimension / (100f + margin * 2f)
             onDrawBehind {
                 val accent = if (environment.motion) tone else emphasis
@@ -131,33 +142,47 @@ internal fun DiscFace(
                 val angle = engravingTurn()
                 scale(factor, pivot = Offset.Zero) {
                     translate(left = margin, top = margin) {
-                        for (side in 0..1) {
-                            val muted = if (side == 0) accent else -accent
-                            val opacity = 1f - muted.coerceIn(0f, 1f) * 0.64f
-                            rotate(side * 180f, pivot = discCenter) {
-                                translate(left = -distance) {
-                                    drawPath(half, face, alpha = opacity)
-                                    clipPath(half) {
-                                        rotate(
-                                            if (side == 0) angle else -angle,
-                                            pivot = discCenter,
-                                        ) {
-                                            drawPath(
-                                                lines,
-                                                ink,
-                                                alpha = opacity * strength,
-                                                style = stroke,
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                        }
+                        drawDisc(artwork, accent, distance, angle)
                     }
                 }
             }
         },
     )
+}
+
+private class DiscArtwork(
+    val half: Path,
+    val face: Color,
+    val ink: Color,
+    compact: Boolean,
+    highContrast: Boolean,
+) {
+    val lines = engraving(if (compact) 8 else 12)
+    val stroke = Stroke(if (compact) 1.2f else 0.88f)
+    val strength = if (highContrast) 0.94f else 0.68f
+}
+
+private fun DrawScope.drawDisc(artwork: DiscArtwork, accent: Float, distance: Float, angle: Float) {
+    for (side in 0..1) {
+        val muted = if (side == 0) accent else -accent
+        val opacity = 1f - muted.coerceIn(0f, 1f) * 0.64f
+        val turn = if (side == 0) angle else -angle
+        rotate(side * HALF_TURN_DEGREES, pivot = discCenter) {
+            translate(left = -distance) {
+                drawPath(artwork.half, artwork.face, alpha = opacity)
+                clipPath(artwork.half) {
+                    rotate(turn, pivot = discCenter) {
+                        drawPath(
+                            artwork.lines,
+                            artwork.ink,
+                            alpha = opacity * artwork.strength,
+                            style = artwork.stroke,
+                        )
+                    }
+                }
+            }
+        }
+    }
 }
 
 /** Only the current code's accepted, zero-based part indices can advance the indicator. */
