@@ -5,42 +5,24 @@
       <verify-signatures>true</verify-signatures>
       <keyring-format>armored</keyring-format>
       <ignored-keys>
-         <ignored-key id="0AA3E5C3D232E79B" reason="Key couldn't be downloaded from any key server" />
-         <ignored-key id="15C71C0A4E0B8EDD" reason="Key couldn't be downloaded from any key server" />
-         <ignored-key id="17A27CE7A60FF5F0" reason="Key couldn't be downloaded from any key server" />
          <ignored-key id="280D66A55F5316C5" reason="Key couldn't be downloaded from any key server" />
          <ignored-key id="2A742740E08E7F8D" reason="Key couldn't be downloaded from any key server" />
-         <ignored-key id="32EE5355A6BC6E42" reason="Key couldn't be downloaded from any key server" />
-         <ignored-key id="340B090F727518D8" reason="Key couldn't be downloaded from any key server" />
-         <ignored-key id="3D5839A2262CBBFB" reason="Key couldn't be downloaded from any key server" />
          <ignored-key id="4DB7BC57DFDBCEA4" reason="Key couldn't be downloaded from any key server" />
-         <ignored-key id="4EB27DB2A3B88B8B" reason="Key couldn't be downloaded from any key server" />
          <ignored-key id="51FBF517CE6D6B80" reason="Key couldn't be downloaded from any key server" />
          <ignored-key id="571A5291E827E1C7" reason="Key couldn't be downloaded from any key server" />
-         <ignored-key id="5E1F79A7C298661E" reason="Key couldn't be downloaded from any key server" />
          <ignored-key id="5ED22F661BBF0ACC" reason="Key couldn't be downloaded from any key server" />
          <ignored-key id="5F7786DF73E61F56" reason="Key couldn't be downloaded from any key server" />
-         <ignored-key id="6A0975F8B1127B83" reason="Key couldn't be downloaded from any key server" />
          <ignored-key id="6A65176A0FB1CD0B" reason="Key couldn't be downloaded from any key server" />
-         <ignored-key id="74C748A90802F104" reason="Key couldn't be downloaded from any key server" />
          <ignored-key id="793FD5751A0F0780" reason="Key couldn't be downloaded from any key server" />
-         <ignored-key id="873A8E86B4372146" reason="Key couldn't be downloaded from any key server" />
          <ignored-key id="991EFB94DB91127D" reason="Key couldn't be downloaded from any key server" />
          <ignored-key id="A40E24B5B408DBD5" reason="Key couldn't be downloaded from any key server" />
-         <ignored-key id="A6ADFC93EF34893E" reason="Key couldn't be downloaded from any key server" />
          <ignored-key id="AB2DA4527F6FFC0B" reason="Key couldn't be downloaded from any key server" />
          <ignored-key id="ABE9F3126BB741C1" reason="Key couldn't be downloaded from any key server" />
          <ignored-key id="AE1B9D6007DDFA7C" reason="Key couldn't be downloaded from any key server" />
          <ignored-key id="B0F3710FA64900E7" reason="Key couldn't be downloaded from any key server" />
          <ignored-key id="BCF4173966770193" reason="Key couldn't be downloaded from any key server" />
-         <ignored-key id="C2148900BCD3C2AF" reason="Key couldn't be downloaded from any key server" />
-         <ignored-key id="CB43338E060CF9FA" reason="Not trusted: the checksum verifies the pom of jsr305 2.0.2" />
-         <ignored-key id="D364ABAA39A47320" reason="Key couldn't be downloaded from any key server" />
-         <ignored-key id="D46C5610D06E7001" reason="Key couldn't be downloaded from any key server" />
-         <ignored-key id="E57A697A70CFE5F9" reason="Key couldn't be downloaded from any key server" />
          <ignored-key id="EB095DA7D2F6AC0E" reason="Key couldn't be downloaded from any key server" />
          <ignored-key id="F6D4A1D411E9D1AE" reason="Key couldn't be downloaded from any key server" />
-         <ignored-key id="FD533C07C264648F" reason="Key couldn't be downloaded from any key server" />
       </ignored-keys>
       <trusted-keys>
          <trusted-key id="03C123038C20AAE9E286C857479D601F3A7B5C1A" group="com.github.ajalt.clikt" />
@@ -93,7 +75,11 @@
             <trusting group="org.yaml" name="snakeyaml" version="2.7" />
          </trusted-key>
          <trusted-key id="31BAE2E51D95E0F8AD9B7BCC40A3C4432BD7308C" group="com.googlecode.juniversalchardet" name="juniversalchardet" version="1.0.3" />
+         <trusted-key id="33FD4BFD33554634053D73C0C2148900BCD3C2AF" group="org.jetbrains" name="annotations" />
+         <trusted-key id="341C2AE47D5FF3A7EDFB5989E57A697A70CFE5F9" group="org.webjars" name="materializecss" version="1.0.0" />
          <trusted-key id="3EC80CAD1A3D50AFBBEFC136C2B98E64C61147AC" group="org.conscrypt" name="conscrypt-openjdk-uber" version="2.8.0" />
+         <trusted-key id="3F05DDA9F317301E927136D417A27CE7A60FF5F0" group="io.opentelemetry" />
+         <trusted-key id="4021EEEAFF5DE8404DCD0A270AA3E5C3D232E79B" group="jakarta.inject" name="jakarta.inject-api" version="2.0.1" />
          <trusted-key id="41207814A1D90D8724416744902E15693BB8846B" group="com.dropbox.differ" />
          <trusted-key id="41CD49B4EF5876F9E9F691DABAC30622339994C4">
             <trusting group="org.jspecify" name="jspecify" />
@@ -104,11 +90,16 @@
          <trusted-key id="475F3B8E59E6E63AA78067482C7B12F2A511E325" group="org.slf4j" />
          <trusted-key id="4791825BDEA86EB9286A2ACE88BB19A33A18445F" group="net.ltgt.gradle.incap" name="incap" version="0.2" />
          <trusted-key id="4BF79B8259007B566D2FCE82296CD27F60EED12C" group="com.google.crypto.tink" name="tink" version="1.7.0" />
+         <trusted-key id="4DB1A49729B053CAF015CEE9A6ADFC93EF34893E" group="org.hamcrest" />
          <trusted-key id="4F7E32D440EF90A83011A8FC6425559C47CC79C4" group="javax.annotation" name="javax.annotation-api" version="1.3.2" />
          <trusted-key id="4F8FEC6785F611D9A712EA2734918B7D3969D2F5" group="com.google.dagger" name="dagger" version="2.28.3" />
          <trusted-key id="517B94F8D0A46317A28D8AB30DA8A5EC02D11EAD" group="net.sf.jopt-simple" name="jopt-simple" version="4.9" />
          <trusted-key id="55EC199CAA5FFDB20C4D825E1F318213E56E467A" group="org.lz4" name="lz4-java" version="1.7.1" />
          <trusted-key id="5897253BEA3046AEEA95A067E93671C7272B7B3F" group="org.jdom" name="jdom2" version="2.0.6" />
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042">
+            <trusting group="dev.detekt" />
+            <trusting group="io.github.detekt.sarif4k" />
+         </trusted-key>
          <trusted-key id="6214760097DC5CFAD0175AC2C9FBAA83A8753994">
             <trusting group="com.fasterxml" name="oss-parent" version="38" />
             <trusting group="org.codehaus.woodstox" name="stax2-api" version="4.2.1" />
@@ -116,6 +107,7 @@
          <trusted-key id="635EE627345F3C1DD422B2E207D3516820BCF6B1" group="com.github.ben-manes.caffeine" name="caffeine" version="2.9.3" />
          <trusted-key id="648190996EC0930A6D7D49A978178478013521D0" group="com.facebook" name="ktfmt" version="0.64" />
          <trusted-key id="6DD3B8C64EF75253BEB2C53AD908A43FB7EC07AC" group="jakarta.activation" />
+         <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="^org[.]jetbrains[.]kotlin($|([.].*))" regex="true" />
          <trusted-key id="719F7C29985A8E95F58F47194D8159D6A1159B69" group="com.slack.lint.compose" name="compose-lint-checks" version="1.6.1" />
          <trusted-key id="7616EB882DAF57A11477AAF559A252FB1199D873" group="com.google.code.findbugs" name="jsr305" version="3.0.2" />
          <trusted-key id="7B121B76A7ED6CE6E60AD51784E913A8E3A748C0" group="org.bouncycastle" />
@@ -123,6 +115,7 @@
          <trusted-key id="8461EFA0E74ABAE010DE66994EB27DB2A3B88B8B">
             <trusting group="androidx.activity" />
             <trusting group="androidx.annotation" />
+            <trusting group="androidx.lifecycle" />
             <trusting group="androidx.tracing" />
          </trusted-key>
          <trusted-key id="84789D24DF77A32433CE1F079EB80E92EB2135B1" group="org.apache" name="apache" />
@@ -139,6 +132,9 @@
             <trusting group="com.google.dagger" name="hilt-android-gradle-plugin" version="2.60.1" />
             <trusting group="^com[.]google[.]dagger($|([.].*))" regex="true" />
          </trusted-key>
+         <trusted-key id="97C1ED6ABAA8AADC75F49FAFF8AA8FC31B5A274B" group="^com[.]google[.]dagger($|([.].*))" regex="true" />
+         <trusted-key id="9A34CAE3273983DDCFBB54AE74C748A90802F104" group="io.github.takahirom.roborazzi" />
+         <trusted-key id="A413F67D71BEEC23ADD0CE0ACB43338E060CF9FA" group="com.google.code.findbugs" name="jsr305" version="2.0.2" />
          <trusted-key id="A5BD02B93E7A40482EB1D66A5F69AD087600B22C" group="org.ow2.asm" />
          <trusted-key id="A5F483CD733A4EBAEA378B2AE88979FB9B30ACF2">
             <trusting group="androidx.annotation" />
@@ -148,21 +144,22 @@
          </trusted-key>
          <trusted-key id="AA70C7C433D501636392EC02153E7A3C2B4E5118" group="org.eclipse.ee4j" name="project" />
          <trusted-key id="BCC135FC7ED8214F823D73E97FE9900F412D622E" group="com.google.flatbuffers" name="flatbuffers-java" version="1.12.0" />
+         <trusted-key id="C3259D20DAEC4ACE6D57CC83340B090F727518D8" group="com.google.j2objc" name="j2objc-annotations" version="3.1" />
          <trusted-key id="D477D51812E692011DB11E66A6EA2E2BF22E0543" group="io.github.java-diff-utils" />
          <trusted-key id="DC98224C6421A7A5BB87F346ED2378CD09A08CDE" group="org.fusesource.jansi" name="jansi" version="2.4.0" />
          <trusted-key id="DCC3D5116C91653E8A01EE1624C4E4EE1AC60DFB" group="one.util" name="streamex" version="0.7.2" />
+         <trusted-key id="E52F07877A5805F9AF4AB0ACD46C5610D06E7001" group="com.ibm.icu" name="icu4j" version="79.1" />
          <trusted-key id="E77417AC194160A3FABD04969A259C7EE636C5ED" group="com.google.errorprone" />
+         <trusted-key id="E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB" group="org.jetbrains.kotlinx" />
+         <trusted-key id="EE0CA873074092F806F59B65D364ABAA39A47320" group="^com[.]google($|([.].*))" regex="true" />
          <trusted-key id="FA1703B1D287CAEA3A60F931E0130A3ED5A2079E" group="org.webjars" />
+         <trusted-key id="FA7929F83AD44C4590F6CC6815C71C0A4E0B8EDD" group="net.java.dev.jna" />
          <trusted-key id="FC411CD3CB7DCB0ABC9801058118B3BCDB1A5000" group="jakarta.xml.bind" />
          <trusted-key id="FF6E2C001948C5F2F38B0CC385911F425EC61B51">
             <trusting group="junit" />
             <trusting group="org.junit" />
             <trusting group="org.junit.platform" />
             <trusting group="org.opentest4j" />
-         </trusted-key>
-         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042">
-            <trusting group="dev.detekt" />
-            <trusting group="io.github.detekt.sarif4k" />
          </trusted-key>
       </trusted-keys>
    </configuration>
@@ -189,6 +186,14 @@
          </artifact>
          <artifact name="activity-1.5.1.module">
             <sha256 value="c4317fb95ce2716b88f1f4a5334795efda084097a3f2447ffccb10a412c85be4" origin="Generated by Gradle" reason="Artifact is not signed" />
+         </artifact>
+      </component>
+      <component group="androidx.activity" name="activity" version="1.7.0">
+         <artifact name="activity-1.7.0.aar">
+            <sha256 value="e44b2032273387156982912c591ef7e2dd485ba0b2e689b528b5a42f271a4f27" origin="Generated by Gradle" reason="Artifact is not signed" />
+         </artifact>
+         <artifact name="activity-1.7.0.module">
+            <sha256 value="2a746b0126a8ab2f576e7167f1a785b452ef7ee997abd979ee0c5a29c36f6ea6" origin="Generated by Gradle" reason="Artifact is not signed" />
          </artifact>
       </component>
       <component group="androidx.activity" name="activity" version="1.8.2">
@@ -745,6 +750,7 @@
       </component>
       <component group="androidx.core" name="core-ktx" version="1.12.0">
          <artifact name="core-ktx-1.12.0.module">
+            <pgp value="8461EFA0E74ABAE010DE66994EB27DB2A3B88B8B" />
             <sha256 value="e4ccc3c4aa0345b02bf293fb8b9ffcc42c03909017ca0d561a2c4313c638037d" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
          </artifact>
       </component>
@@ -846,6 +852,14 @@
          </artifact>
          <artifact name="fragment-1.5.1.module">
             <sha256 value="2a665e166553b99bb789cef517e64131059df2a9ee60c1fd76b53cba7f0b4131" origin="Generated by Gradle" reason="Artifact is not signed" />
+         </artifact>
+      </component>
+      <component group="androidx.fragment" name="fragment" version="1.5.4">
+         <artifact name="fragment-1.5.4.aar">
+            <sha256 value="bc3c2431dda42e94bb9511c587eae890d276e4aafe393a8da7b00169186dafde" origin="Generated by Gradle" reason="Artifact is not signed" />
+         </artifact>
+         <artifact name="fragment-1.5.4.module">
+            <sha256 value="af3260808dceb6532efc2d7215be45872c24a699dada7d77bff738ce3b85a7f0" origin="Generated by Gradle" reason="Artifact is not signed" />
          </artifact>
       </component>
       <component group="androidx.graphics" name="graphics-path" version="1.1.0">
@@ -1043,11 +1057,11 @@
          </artifact>
       </component>
       <component group="androidx.lifecycle" name="lifecycle-runtime" version="2.10.0">
-         <artifact name="lifecycle-runtime-2.10.0.module">
-            <sha256 value="da805fa017a4acce13f501469a75a3f306248eebc58f5bcc28019b0015dfba65" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
-         </artifact>
          <artifact name="lifecycle-runtime-2.10.0.aar">
             <sha256 value="9c6ca66c29dff2da8dd60556de19614f9734020394ff994e5acbecddfa89bd85" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
+         </artifact>
+         <artifact name="lifecycle-runtime-2.10.0.module">
+            <sha256 value="da805fa017a4acce13f501469a75a3f306248eebc58f5bcc28019b0015dfba65" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
          </artifact>
       </component>
       <component group="androidx.lifecycle" name="lifecycle-runtime" version="2.11.1">
@@ -1175,6 +1189,11 @@
          </artifact>
          <artifact name="lifecycle-viewmodel-2.5.1.module">
             <sha256 value="01e413b73cbe38cb714dc5bdb21bd860931124c8e5f2369803f4aacc49081c9f" origin="Generated by Gradle" reason="Artifact is not signed" />
+         </artifact>
+      </component>
+      <component group="androidx.lifecycle" name="lifecycle-viewmodel" version="2.6.2">
+         <artifact name="lifecycle-viewmodel-2.6.2.aar">
+            <sha256 value="e4ff4338999e1c6c9c724719f5d4aa7dd61bf6f545d5256a27a9d375df9f2330" origin="Generated by Gradle" />
          </artifact>
       </component>
       <component group="androidx.lifecycle" name="lifecycle-viewmodel" version="2.9.4">
@@ -1377,6 +1396,14 @@
             <sha256 value="4c978461881d0506dd8d38deb25f84f56ea28756a14e583f2561c0ee98dff2d6" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
          </artifact>
       </component>
+      <component group="androidx.profileinstaller" name="profileinstaller" version="1.3.0">
+         <artifact name="profileinstaller-1.3.0.aar">
+            <sha256 value="34e8b2bfc74e23c1525e3da903ae449b7f1b440aef45e18159ee470e91997f48" origin="Generated by Gradle" reason="Artifact is not signed" />
+         </artifact>
+         <artifact name="profileinstaller-1.3.0.module">
+            <sha256 value="a16fe511e599c2042da122be09569aecd3f4f90cad37ef08bd0bbc39118c92c8" origin="Generated by Gradle" reason="Artifact is not signed" />
+         </artifact>
+      </component>
       <component group="androidx.savedstate" name="savedstate" version="1.1.0">
          <artifact name="savedstate-1.1.0.module">
             <sha256 value="6eea2bc150828c8fcba777e93037038e2ee3ec441c43d6acecf2c5cd9ddc5374" origin="Generated by Gradle" reason="Artifact is not signed" />
@@ -1391,6 +1418,9 @@
          </artifact>
       </component>
       <component group="androidx.savedstate" name="savedstate" version="1.2.1">
+         <artifact name="savedstate-1.2.1.aar">
+            <sha256 value="21a7d4bcf6bdb94ad7b9283801529300b4fbb8808ca4f191e0cdce6fd8e4705a" origin="Generated by Gradle" reason="Artifact is not signed" />
+         </artifact>
          <artifact name="savedstate-1.2.1.module">
             <sha256 value="5bb656fc760d9e3996b535160cbb4106033c9f736e9089e6ef4eb0c669785066" origin="Generated by Gradle" reason="Artifact is not signed" />
          </artifact>
@@ -2086,6 +2116,7 @@
       </component>
       <component group="com.google.auto" name="auto-parent" version="6">
          <artifact name="auto-parent-6.pom">
+            <pgp value="6F7E5ACBCD02DB60DFD232E45E1F79A7C298661E" />
             <sha256 value="05f740c6648165db00cf618dd56c200c4725e358e6d54f5853e0bec15734ea0a" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
          </artifact>
       </component>
@@ -2147,11 +2178,11 @@
          </artifact>
       </component>
       <component group="com.google.code.findbugs" name="jsr305" version="2.0.2">
-         <artifact name="jsr305-2.0.2.pom">
-            <sha256 value="8bc2c4f67a6396a7333dece2d1f991ca7d0aea48b29592265e2239be91972579" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
-         </artifact>
          <artifact name="jsr305-2.0.2.jar">
             <sha256 value="1e7f53fa5b8b5c807e986ba335665da03f18d660802d8bf061823089d1bee468" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
+         </artifact>
+         <artifact name="jsr305-2.0.2.pom">
+            <sha256 value="8bc2c4f67a6396a7333dece2d1f991ca7d0aea48b29592265e2239be91972579" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
          </artifact>
       </component>
       <component group="com.google.code.findbugs" name="jsr305" version="3.0.2">
@@ -2187,6 +2218,11 @@
             <sha256 value="f6c28aa1df91ff3e91e6e81630936fedbe8cacb6a681f4e89b2d05be6c30dd24" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
          </artifact>
       </component>
+      <component group="com.google.devtools.ksp" name="com.google.devtools.ksp.gradle.plugin" version="2.3.15">
+         <artifact name="com.google.devtools.ksp.gradle.plugin-2.3.15.pom">
+            <sha256 value="add69f5e7cbb5462929deb5d72da4d6f1bbd80ba931b59a72ae9243953f36de7" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
+         </artifact>
+      </component>
       <component group="com.google.devtools.ksp" name="symbol-processing-aa-embeddable" version="2.3.14">
          <artifact name="symbol-processing-aa-embeddable-2.3.14.jar">
             <sha256 value="cf70c1202981f60ea3ce395b22eb86e04df48582fe9facc6fb2b0446855c4015" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
@@ -2195,12 +2231,36 @@
             <sha256 value="9315c624c6e7cd70f1f0b94c6eb3ed7ae447d83cd24f5465fcc1dadad13e645a" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
          </artifact>
       </component>
+      <component group="com.google.devtools.ksp" name="symbol-processing-aa-embeddable" version="2.3.15">
+         <artifact name="symbol-processing-aa-embeddable-2.3.15.jar">
+            <sha256 value="3136b474bce369e8ce582850ba1564f4bb69be7e484f84f6edf22f93c9fe6b6c" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
+         </artifact>
+         <artifact name="symbol-processing-aa-embeddable-2.3.15.pom">
+            <sha256 value="881616b6a8dbf2aca8cd942885a13f5e3e67bdaa42cea8e186bd427553a53164" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
+         </artifact>
+      </component>
+      <component group="com.google.devtools.ksp" name="symbol-processing-api" version="2.3.12">
+         <artifact name="symbol-processing-api-2.3.12.jar">
+            <sha256 value="fc7d11cea3bcd873589c8914ad6320bdc877bce14cc7c2f717394646af56bd37" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
+         </artifact>
+         <artifact name="symbol-processing-api-2.3.12.module">
+            <sha256 value="99feed31146a0e8e6dae58281c26abcd266aaa4a98e98a74b4b3b1f6a8071290" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
+         </artifact>
+      </component>
       <component group="com.google.devtools.ksp" name="symbol-processing-api" version="2.3.14">
          <artifact name="symbol-processing-api-2.3.14.jar">
             <sha256 value="3f9d43cc3c9770125a046d14717804ea01ce2a30085a119b4c01132a37355049" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
          </artifact>
          <artifact name="symbol-processing-api-2.3.14.module">
             <sha256 value="43b713498d56f80245a5ea88cad37929d1a28efd954da568ef4acd4da2cc91c8" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
+         </artifact>
+      </component>
+      <component group="com.google.devtools.ksp" name="symbol-processing-api" version="2.3.15">
+         <artifact name="symbol-processing-api-2.3.15.jar">
+            <sha256 value="e163d606d942a37347c1dd9a9ccc65e6aeedbbc3de52c19e2cd93a394b94ca02" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
+         </artifact>
+         <artifact name="symbol-processing-api-2.3.15.module">
+            <sha256 value="620fe123a952beae09c59b5c8c02ee6a74062ea15a41434af17ece8a67181cc9" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
          </artifact>
       </component>
       <component group="com.google.devtools.ksp" name="symbol-processing-api" version="2.3.7">
@@ -2219,12 +2279,28 @@
             <sha256 value="09c6f19b7cc09496ff62aeced6f802d2c96ea356dd243fe7e8ee1be9d4f2bc5d" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
          </artifact>
       </component>
+      <component group="com.google.devtools.ksp" name="symbol-processing-common-deps" version="2.3.15">
+         <artifact name="symbol-processing-common-deps-2.3.15.jar">
+            <sha256 value="ed4cdfa6a9f0f4bbcc83e9c2e1156472118ad2caee095464fab3b2fbdf351f87" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
+         </artifact>
+         <artifact name="symbol-processing-common-deps-2.3.15.module">
+            <sha256 value="54c758e9ba430e95bb3f46aa539c6cf9c07a0645d97acb10d5edee423cf87300" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
+         </artifact>
+      </component>
       <component group="com.google.devtools.ksp" name="symbol-processing-gradle-plugin" version="2.3.14">
          <artifact name="symbol-processing-gradle-plugin-2.3.14.jar">
             <sha256 value="fd6baea5940ef214e7713c368a8cb0bbc97eb2176b547777e79d4b5ad52eae80" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
          </artifact>
          <artifact name="symbol-processing-gradle-plugin-2.3.14.module">
             <sha256 value="ff9fd9bbfd449a7f2278a56a1c0c7391b3aefc10b32dc9b25475dbb532d4dc44" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
+         </artifact>
+      </component>
+      <component group="com.google.devtools.ksp" name="symbol-processing-gradle-plugin" version="2.3.15">
+         <artifact name="symbol-processing-gradle-plugin-2.3.15.jar">
+            <sha256 value="fc9d877506c960f0290b34c94f0875af4d4903f75677358631fdeda51fb94817" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
+         </artifact>
+         <artifact name="symbol-processing-gradle-plugin-2.3.15.module">
+            <sha256 value="87cd332e2991445966f59f63aed3ffb2cc96bbc62c45828f6910a0a466e37dac" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
          </artifact>
       </component>
       <component group="com.google.errorprone" name="error_prone_annotations" version="2.18.0">
@@ -2481,6 +2557,7 @@
             <sha256 value="84d3a150518485f8140ea99b8a985656749629f6433c92b80c75b36aba3b099b" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
          </artifact>
          <artifact name="j2objc-annotations-3.1.pom">
+            <pgp value="C3259D20DAEC4ACE6D57CC83340B090F727518D8" />
             <sha256 value="14570838500034fc1b47c8205ce1c9d6b255c1ccdd2d1afdcdcbf75e89b24a33" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
          </artifact>
       </component>
@@ -2749,6 +2826,7 @@
       </component>
       <component group="org.apache" name="apache" version="13">
          <artifact name="apache-13.pom">
+            <pgp value="F254B35617DC255D9344BCFA873A8E86B4372146" />
             <sha256 value="ff513db0361fd41237bef4784968bc15aae478d4ec0a9496f811072ccaf3841d" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
          </artifact>
       </component>
@@ -3900,11 +3978,11 @@
          </artifact>
       </component>
       <component group="org.jetbrains.kotlinx" name="kotlinx-serialization-json-jvm" version="1.7.3">
-         <artifact name="kotlinx-serialization-json-jvm-1.7.3.module">
-            <sha256 value="0ff70e2131f2a6575822f7611c05e283c4ae08173303f410494cb41289bd3ef6" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
-         </artifact>
          <artifact name="kotlinx-serialization-json-jvm-1.7.3.jar">
             <sha256 value="b1e9138499ed8d20375edda3f2b1c95f3103a258eff6af9edc5ea07100f2b29c" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
+         </artifact>
+         <artifact name="kotlinx-serialization-json-jvm-1.7.3.module">
+            <sha256 value="0ff70e2131f2a6575822f7611c05e283c4ae08173303f410494cb41289bd3ef6" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
          </artifact>
       </component>
       <component group="org.jetbrains.kotlinx" name="kotlinx-serialization-json-jvm" version="1.9.0">
@@ -4068,6 +4146,7 @@
             <sha256 value="a47b54ab1bc4873d53c36fcb76f874d787b33d430809870827fc0733febe8ab3" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
          </artifact>
          <artifact name="materializecss-1.0.0.pom">
+            <pgp value="341C2AE47D5FF3A7EDFB5989E57A697A70CFE5F9" />
             <sha256 value="52e3979bd583e5028b79e47afc0c8cea9980abc9c04ea93b53efacb47b49e1a9" origin="Generated by Gradle" reason="A key couldn't be downloaded" />
          </artifact>
       </component>
