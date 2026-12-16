@@ -152,22 +152,28 @@ CHECKS: tuple[Check, ...] = (
     Check("ios", "SwiftLint analyzer", "apps/ios/analyze.sh", slow=True, ci=_same("apps/ios/analyze.sh")),
     Check("ios", "Enhanced Security", "apps/ios/check-enhanced-security.sh", slow=True,
           ci=_same("apps/ios/check-enhanced-security.sh")),
-    Check("ios", "tests", "apps/ios/test.sh", slow=True, ci=_same("apps/ios/test.sh")),
+    Check("ios", "application and package tests", "apps/ios/test.sh", slow=True, ci=_same("apps/ios/test.sh")),
     Check(
         "ios", "Stage B application",
         "apps/ios/Exchange/build.sh && xcodebuild -quiet -project apps/ios/Exchange/Exchange.xcodeproj "
-        f"-scheme Stage -destination {IOS_DESTINATION} -parallel-testing-enabled NO test",
+        f"-scheme Stage -destination {IOS_DESTINATION} -parallel-testing-enabled NO build-for-testing && "
+        "xcodebuild -quiet -project apps/ios/Exchange/Exchange.xcodeproj "
+        f"-scheme Stage -destination {IOS_DESTINATION} -parallel-testing-enabled NO test-without-building",
         slow=True,
         ci=(
             "apps/ios/Exchange/build.sh",
             "xcodebuild -quiet -project apps/ios/Exchange/Exchange.xcodeproj -scheme Stage "
-            '-destination "$PACT_IOS_DESTINATION" -parallel-testing-enabled NO test',
+            '-destination "$PACT_IOS_DESTINATION" -parallel-testing-enabled NO build-for-testing',
+            "xcodebuild -quiet -project apps/ios/Exchange/Exchange.xcodeproj -scheme Stage "
+            '-destination "$PACT_IOS_DESTINATION" -parallel-testing-enabled NO test-without-building',
         ),
     ),
     Check("ios", "Address Sanitizer", "apps/ios/sanitize.sh address", slow=True,
           ci=_same("apps/ios/sanitize.sh address")),
     Check("ios", "Thread Sanitizer", "apps/ios/sanitize.sh thread", slow=True,
           ci=_same("apps/ios/sanitize.sh thread")),
+    Check("ios", "test inventories", "python3 tools/ios_results.py compare", slow=True,
+          ci=_same("python3 tools/ios_results.py compare")),
     Check("repo", "licenses", "reuse lint",
           fallback="uvx --from 'reuse[charset-normalizer]==6.3.0' reuse lint"),
     Check("repo", "spelling", "typos", ci=_same("typos")),
@@ -193,7 +199,7 @@ AREA_PREFIXES: dict[str, tuple[str, ...]] = {
     "rust": ("crates/", "fuzz/", "protocol/", "Cargo.", "rust-toolchain.toml", "rustfmt.toml", "clippy.toml",
              "deny.toml", "supply-chain/", "tools/packaging/", "tools/compatibility/", "tools/fuzz.sh"),
     "android": ("apps/android/", "crates/pact-ffi/"),
-    "ios": ("apps/ios/", "crates/pact-ffi/", "tools/packaging/"),
+    "ios": ("apps/ios/", "crates/pact-ffi/", "tools/packaging/", "tools/ios_results.py", ".github/workflows/ios.yml"),
 }
 
 

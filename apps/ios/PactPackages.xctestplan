@@ -1,0 +1,69 @@
+{
+  "configurations" : [
+    {
+      "id" : "8D5A2C3E-1F4B-4E6A-9C70-0A1B2C3D4E01",
+      "name" : "Default",
+      "options" : {}
+    },
+    {
+      "id" : "8D5A2C3E-1F4B-4E6A-9C70-0A1B2C3D4E02",
+      "name" : "Address Sanitizer",
+      "options" : {
+        "addressSanitizer" : {
+          "enabled" : true
+        }
+      }
+    },
+    {
+      "id" : "8D5A2C3E-1F4B-4E6A-9C70-0A1B2C3D4E03",
+      "name" : "Thread Sanitizer",
+      "options" : {
+        "threadSanitizerEnabled" : true
+      }
+    }
+  ],
+  "defaultOptions" : {},
+  "testTargets" : [
+    {
+      "parallelizable" : false,
+      "target" : {
+        "containerPath" : "container:Packages/PactCoreFFI",
+        "identifier" : "PactCoreFFITests",
+        "name" : "PactCoreFFITests"
+      }
+    },
+    {
+      "parallelizable" : false,
+      "target" : {
+        "containerPath" : "container:Packages/PactDesign",
+        "identifier" : "PactDesignTests",
+        "name" : "PactDesignTests"
+      }
+    },
+    {
+      "parallelizable" : false,
+      "target" : {
+        "containerPath" : "container:Packages/PactAbout",
+        "identifier" : "PactAboutTests",
+        "name" : "PactAboutTests"
+      }
+    },
+    {
+      "parallelizable" : false,
+      "target" : {
+        "containerPath" : "container:Packages/PactPlatform",
+        "identifier" : "PactPlatformTests",
+        "name" : "PactPlatformTests"
+      }
+    },
+    {
+      "parallelizable" : false,
+      "target" : {
+        "containerPath" : "container:Packages/PactVault",
+        "identifier" : "PactVaultTests",
+        "name" : "PactVaultTests"
+      }
+    }
+  ],
+  "version" : 1
+}
