@@ -248,6 +248,7 @@ const fn step(position: u8, total: u8) -> AuthorizationStep {
 }
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn signs_the_response_with_both_keys_and_verifies_it() {
     let mut case = Case::new(false);
     let mut native = case.native(Fault::None);
@@ -291,6 +292,7 @@ fn signs_the_response_with_both_keys_and_verifies_it() {
 }
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn a_decline_is_signed_as_a_decline() {
     let mut case = Case::new(false);
     let mut native = case.native(Fault::None);
@@ -300,6 +302,7 @@ fn a_decline_is_signed_as_a_decline() {
 }
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn asks_for_protected_confirmation_before_the_signatures() {
     let mut case = Case::new(true);
     let mut native = case.native(Fault::None);
@@ -311,6 +314,7 @@ fn asks_for_protected_confirmation_before_the_signatures() {
 }
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn one_prompt_gives_the_step_1_of_1_to_both_signatures() {
     let mut case = Case::with(false, false, 1);
     let mut native = case.native(Fault::None);
@@ -320,6 +324,7 @@ fn one_prompt_gives_the_step_1_of_1_to_both_signatures() {
 }
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn a_decline_with_protected_confirmation_is_signed_as_a_decline() {
     let mut case = Case::new(true);
     let mut native = case.native(Fault::None);
@@ -330,6 +335,7 @@ fn a_decline_with_protected_confirmation_is_signed_as_a_decline() {
 }
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn an_enrolled_key_gives_a_proof_also_when_the_policy_does_not_require_it() {
     let mut case = Case::with(false, true, 2);
     let mut native = case.native(Fault::None);
@@ -339,6 +345,7 @@ fn an_enrolled_key_gives_a_proof_also_when_the_policy_does_not_require_it() {
 }
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn a_required_confirmation_without_a_key_stops_before_any_prompt() {
     let mut case = Case::with(true, false, 2);
     let mut native = case.native(Fault::None);
@@ -351,6 +358,7 @@ fn a_required_confirmation_without_a_key_stops_before_any_prompt() {
 }
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn stops_after_a_change_during_the_confirmation() {
     for fault in [
         Fault::LockAfterConfirm,
@@ -367,6 +375,7 @@ fn stops_after_a_change_during_the_confirmation() {
 }
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn rejects_system_bytes_of_a_different_text() {
     let mut case = Case::new(true);
     let mut native = case.native(Fault::BadSystemBytes);
@@ -378,6 +387,7 @@ fn rejects_system_bytes_of_a_different_text() {
 }
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn stops_after_a_lock_after_the_last_signature() {
     let mut case = Case::new(false);
     let mut native = case.native(Fault::LockAfterQuantum);
@@ -389,6 +399,7 @@ fn stops_after_a_lock_after_the_last_signature() {
 }
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn a_cancelled_confirmation_signs_nothing() {
     let mut case = Case::new(true);
     let mut native = case.native(Fault::CancelPrompt);
@@ -400,6 +411,7 @@ fn a_cancelled_confirmation_signs_nothing() {
 }
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn rejects_a_different_operation_before_any_prompt() {
     let mut case = Case::new(false);
     let mut native = case.native(Fault::None);
@@ -412,6 +424,7 @@ fn rejects_a_different_operation_before_any_prompt() {
 }
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn rejects_a_model_of_a_different_request() {
     let mut case = Case::new(false);
     let mut other = Case::new(false);
@@ -431,6 +444,7 @@ fn rejects_a_model_of_a_different_request() {
 }
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn stops_after_a_lock_a_cancel_or_the_deadline_between_the_prompts() {
     for fault in [
         Fault::LockAfterClassic,
@@ -450,6 +464,7 @@ fn stops_after_a_lock_a_cancel_or_the_deadline_between_the_prompts() {
 }
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn rejects_a_signature_that_does_not_verify() {
     let mut case = Case::new(false);
     let mut native = case.native(Fault::BadQuantum);
