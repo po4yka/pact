@@ -1582,10 +1582,11 @@ The crate `pact-protocol` has a candidate of this model. Its rules:
 - A bank account has 1 to 34 ASCII letters and digits. Rust gives it in groups of four characters, separated by a space.
 - An amount has the text of the formatting rules of version 1 ([DESIGN.md §6.1](DESIGN.md#61-languages-and-formats)) with ISO 4217 List One of 2026-09-17.
 - The token stays in Rust. The FFI record has the operation ID, the formatted terms, the deadline, and the facts of the review.
-- The model does not have the required policy yet, and it has no separate party on whose behalf a claim is made: in a `claim_confirmation` of this model, the requester is the payer. The policy comes with the request parser.
+- The model states one fact of the required policy: whether the pinned policy requires a trusted confirmation proof ([§14.4](#144-protected-confirmation)). The model has no separate party on whose behalf a claim is made: in a `claim_confirmation` of this model, the requester is the payer. Rust rejects a claim whose payer is not the member reference of the requester.
+- `PreparedApproval::for_request` makes the model from a request whose signatures, route, responder, and policy Rust checked. It checks the deadline first. The terms, the freshness profile, the deadline, and the permitted decisions come from the signed request. The token gets the request hash, the version of the pinned policy, and the epoch of the responder device. The caller gives the local facts: the name and the member reference of the requester, the key data status, the number of prompts, and the fact of an earlier approval ([ADR-037](adr/0037-core-api-for-review-and-result.md)).
 - The `Debug` output of the Rust types does not contain the terms. The generated Swift and Kotlin records print each field, so the applications do not log them ([§15.6](#156-errors-and-panic-boundaries)).
 
-These rules are candidates until Stage A freezes the protocol ([§18.1](#181-stage-a-freeze-the-protocol)). No exported call returns the model yet, because the request parser does not exist.
+These rules are candidates until Stage A freezes the protocol ([§18.1](#181-stage-a-freeze-the-protocol)). No exported call returns the model yet, because the contact store and the operation store are not specified ([ADR-037](adr/0037-core-api-for-review-and-result.md)).
 
 ### 15.6. Errors and panic boundaries
 
@@ -1702,6 +1703,8 @@ The interface shows several separate facts:
 | Trusted display | "An additional UI proof was verified", only if it really was verified |
 
 The interface SHOULD NOT reduce all of this to one green mark "the person is safe".
+
+The candidate model of these facts is `ResponseResult` in `pact-protocol` ([ADR-037](adr/0037-core-api-for-review-and-result.md)). It has the link to the contact, the ownership, the meaning, the freshness, the key data, and the trusted display, in this order. A response that is too large or that does not have two valid signatures of the pinned bundle gives one general error and no facts. The model has no authorization fact yet: the policy field that states the authorization type is not specified.
 
 ### 16.6. Assurance profiles
 
@@ -2001,6 +2004,7 @@ A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage
 | [ADR-034](adr/0034-xcframework-and-bindings-packaging.md) | Module naming and symbol checks in the packaging scripts | Unique Clang module name, module map layout, shared iOS minimum, and slot transfer export check. |
 | [ADR-035](adr/0035-ci-check-scripts-details.md) | Details of the repository and CI check scripts | REUSE safe directory, provider export check, entitlement type check, and size check skip list. |
 | [ADR-036](adr/0036-cbor-depth-array-and-evidence-limits.md) | CBOR nesting depth, array limit, and evidence check | Depth counted from the root item, 64 elements for an array without a schema, and the evidence check without a schema. |
+| [ADR-037](adr/0037-core-api-for-review-and-result.md) | Core models for the review and the result of an approval | The review model comes from a checked request with a bound token; the result is a list of separate facts; the flows that need open decisions wait. |
 
 ## 21. Glossary
 

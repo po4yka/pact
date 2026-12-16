@@ -15,7 +15,7 @@ use pact_codec::Writer;
 use pact_crypto::signature::P256PublicKey;
 use pact_types::{KeyPurpose, MemberReference, PolicyVersion};
 
-fn proof(request: &AddressedRequest) -> (P256PublicKey, Vec<u8>) {
+pub(super) fn proof(request: &AddressedRequest) -> (P256PublicKey, Vec<u8>) {
     let signer = SigningKey::from_slice(&[0x47; 32]).unwrap();
     let key =
         P256PublicKey::from_bytes(signer.verifying_key().to_sec1_point(false).as_bytes()).unwrap();

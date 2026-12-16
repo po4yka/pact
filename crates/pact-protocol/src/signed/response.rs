@@ -11,6 +11,7 @@ use crate::binding::{
     AddressedRequest, CONFIRMATION_DOMAIN, CapsuleBinding, ConfirmationBinding, LocalTime,
     ResponseBinding, Route,
 };
+use crate::outcome::{Check, ResponseResult, ResultContext};
 use crate::{Decision, confirmation::Prompt};
 
 type Result<T> = core::result::Result<T, ErrorCategory>;
@@ -39,6 +40,17 @@ pub struct Payload<'a> {
     pub quantum: &'a [u8],
     /// Canonical encoded proof, if present.
     pub evidence: Option<&'a [u8]>,
+}
+
+/// A response as it arrived: the authenticated capsule header, the route
+/// of the header, and the signed payload.
+pub struct Received<'a> {
+    /// The authenticated capsule header.
+    pub header: CapsuleBinding,
+    /// The route that the header selected.
+    pub route: &'a Route,
+    /// The signed payload of the capsule.
+    pub payload: &'a Payload<'a>,
 }
 
 /// Encodes the proof without changing the signed system bytes.
@@ -112,25 +124,78 @@ impl ReplyPins<'_> {
         route: &Route,
         payload: &Payload<'_>,
     ) -> Result<ResponseBinding<'static>> {
-        request.check_deadline(now)?;
+        self.checks(request, now, header, route, payload)
+            .map_err(|(_, error)| error)
+    }
+
+    /// Runs the checks of [`ReplyPins::verify`] in the same order and gives
+    /// the result as separate facts (`docs/ARCHITECTURE.md` §16.5). The
+    /// result accepts a decision only when [`ReplyPins::verify`] accepts the
+    /// same input.
+    ///
+    /// # Errors
+    ///
+    /// A response that is too large or that does not have two valid
+    /// signatures of the pinned bundle gives
+    /// [`ErrorCategory::InvalidEvidence`] and no facts: nothing authenticated
+    /// it (`docs/ARCHITECTURE.md` §8.1).
+    pub fn verify_result(
+        &self,
+        request: &mut AddressedRequest,
+        now: LocalTime,
+        received: &Received<'_>,
+        context: ResultContext,
+    ) -> Result<ResponseResult> {
+        let outcome = self.checks(
+            request,
+            now,
+            received.header,
+            received.route,
+            received.payload,
+        );
+        match outcome {
+            Err((Check::Signatures, _)) => Err(ErrorCategory::InvalidEvidence),
+            Err((check, _)) => Ok(ResponseResult::new(request, now, context, Err(check))),
+            Ok(binding) => Ok(ResponseResult::new(request, now, context, Ok(&binding))),
+        }
+    }
+
+    fn checks(
+        &self,
+        request: &mut AddressedRequest,
+        now: LocalTime,
+        header: CapsuleBinding,
+        route: &Route,
+        payload: &Payload<'_>,
+    ) -> core::result::Result<ResponseBinding<'static>, (Check, ErrorCategory)> {
         if payload.message.len() > super::SignedRequest::MAX_LEN
             || payload.evidence.is_some_and(|proof| proof.len() > 4174)
         {
-            return Err(ErrorCategory::MalformedInput);
+            return Err((Check::Signatures, ErrorCategory::MalformedInput));
         }
         self.signer
             .key
-            .verify(payload.message, payload.classic, payload.quantum)?;
+            .verify(payload.message, payload.classic, payload.quantum)
+            .map_err(|error| (Check::Signatures, error))?;
+        request
+            .check_deadline(now)
+            .map_err(|error| (Check::Deadline, error))?;
+        let binding = |error| (Check::Binding, error);
         for decision in [Decision::Approve, Decision::Decline] {
-            let Ok(binding) = self.binding(request, route, decision, payload.evidence) else {
+            let Ok(candidate) = self.binding(request, route, decision, payload.evidence) else {
                 continue;
             };
-            if self.encode(&binding, payload.evidence)? == payload.message {
-                request.check_response(now, &binding, header, route)?;
-                return Ok(binding);
+            if self.encode(&candidate, payload.evidence).map_err(binding)? == payload.message {
+                request
+                    .check_response(now, &candidate, header, route)
+                    .map_err(|error| match error {
+                        ErrorCategory::StaleState => (Check::Deadline, error),
+                        other => binding(other),
+                    })?;
+                return Ok(candidate);
             }
         }
-        Err(ErrorCategory::InvalidEvidence)
+        Err(binding(ErrorCategory::InvalidEvidence))
     }
 
     fn binding(

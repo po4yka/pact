@@ -188,6 +188,19 @@ impl AddressedRequest {
         self.verified.hash
     }
 
+    /// Returns the policy that Rust pinned for the request. Its version
+    /// equals the policy version of the request.
+    #[must_use]
+    pub const fn policy(&self) -> ApprovalPolicy {
+        self.policy
+    }
+
+    /// Returns the responder device of the checked route: this device.
+    #[must_use]
+    pub const fn responder(&self) -> Endpoint {
+        self.responder
+    }
+
     /// Checks response bindings before trust updates or duplicate handling.
     ///
     /// # Errors

@@ -8,8 +8,9 @@
 //! without a change (`docs/DESIGN.md` §6.1). The operation token stays in
 //! Rust: the UI passes back only the operation ID and the decision.
 //!
-//! No exported call returns these records yet: the request parser is not
-//! implemented. The applications build them directly for previews and tests.
+//! No exported call returns these records yet: the contact store and the
+//! operation store are open (`docs/adr/0037-core-api-for-review-and-result.md`).
+//! The applications build them directly for previews and tests.
 //! A later call that takes an operation ID back from the UI checks it again
 //! in Rust: an ID that is not exactly 32 bytes, or that is not the ID of a
 //! prepared operation, is a rejection.
@@ -48,6 +49,9 @@ pub struct PreparedApproval {
     /// True if the user committed an approval before. It selects the full or
     /// the short transferability text (`docs/DESIGN.md` §5.2.1).
     pub first_approval_committed: bool,
+    /// True if the pinned policy requires a trusted confirmation proof
+    /// before the response (`docs/ARCHITECTURE.md` §14.4).
+    pub trusted_confirmation_required: bool,
 }
 
 /// The identifier of a prepared operation: 32 bytes.
@@ -179,6 +183,7 @@ impl TryFrom<&pact_protocol::PreparedApproval> for PreparedApproval {
             permitted_decisions: review.decisions.iter().map(Decision::from).collect(),
             authorization_prompts: review.authorization_prompts.get(),
             first_approval_committed: review.first_approval_committed,
+            trusted_confirmation_required: review.trusted_confirmation_required,
         })
     }
 }

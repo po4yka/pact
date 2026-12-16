@@ -1002,6 +1002,91 @@ public func FfiConverterTypeVaultController_lift(_ handle: UInt64) throws -> Vau
 
 
 /**
+ * The result of a response.
+ */
+public struct ApprovalResult: Equatable, Hashable {
+    /**
+     * The facts in the order of `docs/ARCHITECTURE.md` §16.5.
+     */
+    public let facts: [ResultFact]
+    /**
+     * The position in `facts` of the fact that the screen repeats before
+     * the list: the failed fact, or else the first fact that needs
+     * attention. It is absent when each fact is confirmed.
+     */
+    public let headline: UInt32?
+    /**
+     * The signed decision if Rust accepted the response. It is absent when
+     * a check rejected the response.
+     */
+    public let decision: Decision?
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * The facts in the order of `docs/ARCHITECTURE.md` §16.5.
+         */facts: [ResultFact],
+        /**
+         * The position in `facts` of the fact that the screen repeats before
+         * the list: the failed fact, or else the first fact that needs
+         * attention. It is absent when each fact is confirmed.
+         */headline: UInt32?,
+        /**
+         * The signed decision if Rust accepted the response. It is absent when
+         * a check rejected the response.
+         */decision: Decision?) {
+        self.facts = facts
+        self.headline = headline
+        self.decision = decision
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension ApprovalResult: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeApprovalResult: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ApprovalResult {
+        return
+            try ApprovalResult(
+                facts: FfiConverterSequenceTypeResultFact.read(from: &buf),
+                headline: FfiConverterOptionUInt32.read(from: &buf),
+                decision: FfiConverterOptionTypeDecision.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ApprovalResult, into buf: inout [UInt8]) {
+        FfiConverterSequenceTypeResultFact.write(value.facts, into: &buf)
+        FfiConverterOptionUInt32.write(value.headline, into: &buf)
+        FfiConverterOptionTypeDecision.write(value.decision, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeApprovalResult_lift(_ buf: RustBuffer) throws -> ApprovalResult {
+    return try FfiConverterTypeApprovalResult.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeApprovalResult_lower(_ value: ApprovalResult) -> RustBuffer {
+    return FfiConverterTypeApprovalResult.lower(value)
+}
+
+
+/**
  * The description of the core.
  */
 public struct CoreInfo: Equatable, Hashable {
@@ -1213,6 +1298,11 @@ public struct PreparedApproval: Equatable, Hashable {
      * the short transferability text (`docs/DESIGN.md` §5.2.1).
      */
     public let firstApprovalCommitted: Bool
+    /**
+     * True if the pinned policy requires a trusted confirmation proof
+     * before the response (`docs/ARCHITECTURE.md` §14.4).
+     */
+    public let trustedConfirmationRequired: Bool
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
@@ -1245,7 +1335,11 @@ public struct PreparedApproval: Equatable, Hashable {
         /**
          * True if the user committed an approval before. It selects the full or
          * the short transferability text (`docs/DESIGN.md` §5.2.1).
-         */firstApprovalCommitted: Bool) {
+         */firstApprovalCommitted: Bool,
+        /**
+         * True if the pinned policy requires a trusted confirmation proof
+         * before the response (`docs/ARCHITECTURE.md` §14.4).
+         */trustedConfirmationRequired: Bool) {
         self.operationId = operationId
         self.requester = requester
         self.terms = terms
@@ -1255,6 +1349,7 @@ public struct PreparedApproval: Equatable, Hashable {
         self.permittedDecisions = permittedDecisions
         self.authorizationPrompts = authorizationPrompts
         self.firstApprovalCommitted = firstApprovalCommitted
+        self.trustedConfirmationRequired = trustedConfirmationRequired
     }
 
 
@@ -1281,7 +1376,8 @@ public struct FfiConverterTypePreparedApproval: FfiConverterRustBuffer {
                 keyData: FfiConverterTypeKeyDataStatus.read(from: &buf),
                 permittedDecisions: FfiConverterSequenceTypeDecision.read(from: &buf),
                 authorizationPrompts: FfiConverterUInt8.read(from: &buf),
-                firstApprovalCommitted: FfiConverterBool.read(from: &buf)
+                firstApprovalCommitted: FfiConverterBool.read(from: &buf),
+                trustedConfirmationRequired: FfiConverterBool.read(from: &buf)
         )
     }
 
@@ -1295,6 +1391,7 @@ public struct FfiConverterTypePreparedApproval: FfiConverterRustBuffer {
         FfiConverterSequenceTypeDecision.write(value.permittedDecisions, into: &buf)
         FfiConverterUInt8.write(value.authorizationPrompts, into: &buf)
         FfiConverterBool.write(value.firstApprovalCommitted, into: &buf)
+        FfiConverterBool.write(value.trustedConfirmationRequired, into: &buf)
     }
 }
 
@@ -1453,6 +1550,75 @@ public func FfiConverterTypeProfileDescriptor_lift(_ buf: RustBuffer) throws -> 
 #endif
 @Sendable public func FfiConverterTypeProfileDescriptor_lower(_ value: ProfileDescriptor) -> RustBuffer {
     return FfiConverterTypeProfileDescriptor.lower(value)
+}
+
+
+/**
+ * One fact of a result and its status.
+ */
+public struct ResultFact: Equatable, Hashable {
+    /**
+     * What the fact is about.
+     */
+    public let subject: FactSubject
+    /**
+     * The status of the fact.
+     */
+    public let status: FactStatus
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * What the fact is about.
+         */subject: FactSubject,
+        /**
+         * The status of the fact.
+         */status: FactStatus) {
+        self.subject = subject
+        self.status = status
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension ResultFact: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeResultFact: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ResultFact {
+        return
+            try ResultFact(
+                subject: FfiConverterTypeFactSubject.read(from: &buf),
+                status: FfiConverterTypeFactStatus.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ResultFact, into buf: inout [UInt8]) {
+        FfiConverterTypeFactSubject.write(value.subject, into: &buf)
+        FfiConverterTypeFactStatus.write(value.status, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeResultFact_lift(_ buf: RustBuffer) throws -> ResultFact {
+    return try FfiConverterTypeResultFact.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeResultFact_lower(_ value: ResultFact) -> RustBuffer {
+    return FfiConverterTypeResultFact.lower(value)
 }
 
 
@@ -1774,6 +1940,81 @@ public func FfiConverterTypeAccessPolicy_lift(_ buf: RustBuffer) throws -> Acces
 
 
 /**
+ * How this device verified the link to the contact.
+ */
+
+public enum ContactLink: Equatable, Hashable {
+
+    /**
+     * The keys were verified in person.
+     */
+    case verifiedInPerson
+    /**
+     * The link is not verified in person.
+     */
+    case notVerified
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension ContactLink: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeContactLink: FfiConverterRustBuffer {
+    typealias SwiftType = ContactLink
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ContactLink {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .verifiedInPerson
+
+        case 2: return .notVerified
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: ContactLink, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case .verifiedInPerson:
+            writeInt(&buf, Int32(1))
+
+
+        case .notVerified:
+            writeInt(&buf, Int32(2))
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeContactLink_lift(_ buf: RustBuffer) throws -> ContactLink {
+    return try FfiConverterTypeContactLink.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeContactLink_lower(_ value: ContactLink) -> RustBuffer {
+    return FfiConverterTypeContactLink.lower(value)
+}
+
+
+
+/**
  * A decision of the addressee.
  */
 
@@ -1849,6 +2090,253 @@ public func FfiConverterTypeDecision_lift(_ buf: RustBuffer) throws -> Decision 
 
 
 /**
+ * The status of one fact of a result.
+ */
+
+public enum FactStatus: Equatable, Hashable {
+
+    /**
+     * Rust checked the fact, and the check passed.
+     */
+    case confirmed
+    /**
+     * The fact is true. The user must know it before the user trusts the
+     * result.
+     */
+    case needsAttention
+    /**
+     * Rust checked the fact, and the check rejected the response.
+     */
+    case failed
+    /**
+     * Rust did not check the fact, because an earlier check failed.
+     */
+    case notChecked
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension FactStatus: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeFactStatus: FfiConverterRustBuffer {
+    typealias SwiftType = FactStatus
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> FactStatus {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .confirmed
+
+        case 2: return .needsAttention
+
+        case 3: return .failed
+
+        case 4: return .notChecked
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: FactStatus, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case .confirmed:
+            writeInt(&buf, Int32(1))
+
+
+        case .needsAttention:
+            writeInt(&buf, Int32(2))
+
+
+        case .failed:
+            writeInt(&buf, Int32(3))
+
+
+        case .notChecked:
+            writeInt(&buf, Int32(4))
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeFactStatus_lift(_ buf: RustBuffer) throws -> FactStatus {
+    return try FfiConverterTypeFactStatus.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeFactStatus_lower(_ value: FactStatus) -> RustBuffer {
+    return FfiConverterTypeFactStatus.lower(value)
+}
+
+
+
+/**
+ * What a fact of a result is about.
+ */
+
+public enum FactSubject: Equatable, Hashable {
+
+    /**
+     * The link to the contact.
+     */
+    case contactLink(
+        /**
+         * How this device verified the link.
+         */link: ContactLink
+    )
+    /**
+     * The response is from the permitted device of the contact.
+     */
+    case responseOwner
+    /**
+     * The decision for the intent of the request.
+     */
+    case meaning(
+        /**
+         * The intent type of the request.
+         */intent: IntentKind,
+        /**
+         * The signed decision. It is absent when Rust did not accept the
+         * binding of the response.
+         */decision: Decision?
+    )
+    /**
+     * The freshness of the response.
+     */
+    case freshness(
+        /**
+         * The freshness profile of the request.
+         */profile: FreshnessProfile,
+        /**
+         * The delay between the request and the response in whole seconds.
+         * Only the deferred profile has it: its freshness depends on the
+         * clock of this device.
+         */delaySeconds: UInt64?
+    )
+    /**
+     * How current the key data of the contact is.
+     */
+    case keyData(
+        /**
+         * The status of the key data.
+         */status: KeyDataStatus
+    )
+    /**
+     * An additional proof of a trusted display was verified. A result has
+     * this fact only after that verification.
+     */
+    case trustedDisplay
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension FactSubject: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeFactSubject: FfiConverterRustBuffer {
+    typealias SwiftType = FactSubject
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> FactSubject {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .contactLink(link: try FfiConverterTypeContactLink.read(from: &buf)
+        )
+
+        case 2: return .responseOwner
+
+        case 3: return .meaning(intent: try FfiConverterTypeIntentKind.read(from: &buf), decision: try FfiConverterOptionTypeDecision.read(from: &buf)
+        )
+
+        case 4: return .freshness(profile: try FfiConverterTypeFreshnessProfile.read(from: &buf), delaySeconds: try FfiConverterOptionUInt64.read(from: &buf)
+        )
+
+        case 5: return .keyData(status: try FfiConverterTypeKeyDataStatus.read(from: &buf)
+        )
+
+        case 6: return .trustedDisplay
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: FactSubject, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case let .contactLink(link):
+            writeInt(&buf, Int32(1))
+            FfiConverterTypeContactLink.write(link, into: &buf)
+
+
+        case .responseOwner:
+            writeInt(&buf, Int32(2))
+
+
+        case let .meaning(intent,decision):
+            writeInt(&buf, Int32(3))
+            FfiConverterTypeIntentKind.write(intent, into: &buf)
+            FfiConverterOptionTypeDecision.write(decision, into: &buf)
+
+
+        case let .freshness(profile,delaySeconds):
+            writeInt(&buf, Int32(4))
+            FfiConverterTypeFreshnessProfile.write(profile, into: &buf)
+            FfiConverterOptionUInt64.write(delaySeconds, into: &buf)
+
+
+        case let .keyData(status):
+            writeInt(&buf, Int32(5))
+            FfiConverterTypeKeyDataStatus.write(status, into: &buf)
+
+
+        case .trustedDisplay:
+            writeInt(&buf, Int32(6))
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeFactSubject_lift(_ buf: RustBuffer) throws -> FactSubject {
+    return try FfiConverterTypeFactSubject.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeFactSubject_lower(_ value: FactSubject) -> RustBuffer {
+    return FfiConverterTypeFactSubject.lower(value)
+}
+
+
+
+/**
  * The freshness profile of a request (`docs/ARCHITECTURE.md` §9.3).
  */
 
@@ -1919,6 +2407,81 @@ public func FfiConverterTypeFreshnessProfile_lift(_ buf: RustBuffer) throws -> F
 #endif
 @Sendable public func FfiConverterTypeFreshnessProfile_lower(_ value: FreshnessProfile) -> RustBuffer {
     return FfiConverterTypeFreshnessProfile.lower(value)
+}
+
+
+
+/**
+ * The intent type of a request (`docs/ARCHITECTURE.md` §7.1).
+ */
+
+public enum IntentKind: Equatable, Hashable {
+
+    /**
+     * A check that a trusted device answers.
+     */
+    case contactCheck
+    /**
+     * A confirmation that the requester asked for a payment.
+     */
+    case claimConfirmation
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension IntentKind: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeIntentKind: FfiConverterRustBuffer {
+    typealias SwiftType = IntentKind
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> IntentKind {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .contactCheck
+
+        case 2: return .claimConfirmation
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: IntentKind, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case .contactCheck:
+            writeInt(&buf, Int32(1))
+
+
+        case .claimConfirmation:
+            writeInt(&buf, Int32(2))
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeIntentKind_lift(_ buf: RustBuffer) throws -> IntentKind {
+    return try FfiConverterTypeIntentKind.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeIntentKind_lower(_ value: IntentKind) -> RustBuffer {
+    return FfiConverterTypeIntentKind.lower(value)
 }
 
 
@@ -3343,6 +3906,30 @@ public func FfiConverterCallbackInterfaceVaultFilesProvider_lift(_ handle: UInt6
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterOptionUInt32: FfiConverterRustBuffer {
+    typealias SwiftType = UInt32?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterUInt32.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterUInt32.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterOptionUInt64: FfiConverterRustBuffer {
     typealias SwiftType = UInt64?
 
@@ -3391,6 +3978,30 @@ fileprivate struct FfiConverterOptionTypeVaultBootTime: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterOptionTypeDecision: FfiConverterRustBuffer {
+    typealias SwiftType = Decision?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypeDecision.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypeDecision.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypeProfileDescriptor: FfiConverterRustBuffer {
     typealias SwiftType = [ProfileDescriptor]
 
@@ -3408,6 +4019,31 @@ fileprivate struct FfiConverterSequenceTypeProfileDescriptor: FfiConverterRustBu
         seq.reserveCapacity(Int(len))
         for _ in 0 ..< len {
             seq.append(try FfiConverterTypeProfileDescriptor.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeResultFact: FfiConverterRustBuffer {
+    typealias SwiftType = [ResultFact]
+
+    public static func write(_ value: [ResultFact], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeResultFact.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [ResultFact] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [ResultFact]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeResultFact.read(from: &buf))
         }
         return seq
     }

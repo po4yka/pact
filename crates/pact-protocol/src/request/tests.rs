@@ -60,7 +60,7 @@ pub(crate) fn hex(text: &str) -> Vec<u8> {
         .collect()
 }
 
-fn claim_intent() -> ClaimIntent {
+pub(crate) fn claim_intent() -> ClaimIntent {
     ClaimIntent {
         payer: MemberReference::from_bytes([0x88; 32]),
         claim: PaymentClaim {

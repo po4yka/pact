@@ -22,7 +22,7 @@ fn now() -> crate::binding::LocalTime {
     }
 }
 
-fn policy() -> ApprovalPolicy {
+pub(super) fn policy() -> ApprovalPolicy {
     ApprovalPolicy {
         version: pact_types::PolicyVersion::new(3),
         hash: pact_types::PolicyHash::from_bytes([0x77; 64]),
@@ -30,7 +30,7 @@ fn policy() -> ApprovalPolicy {
     }
 }
 
-fn routes() -> (Route, Responder, Route) {
+pub(super) fn routes() -> (Route, Responder, Route) {
     let incoming = Route {
         capsule: CapsuleBinding {
             reference: RoutingReference::from_bytes([1; 32]),
@@ -398,3 +398,5 @@ fn expiry_blocks_acceptance_and_cached_handoff_and_never_reopens() {
 }
 
 mod response;
+mod result;
+mod review;

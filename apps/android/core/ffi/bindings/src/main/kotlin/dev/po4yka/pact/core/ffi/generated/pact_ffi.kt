@@ -2002,6 +2002,64 @@ public object FfiConverterTypeVaultController: FfiConverter<VaultController, Lon
 
 
 /**
+ * The result of a response.
+ */
+data class ApprovalResult (
+    /**
+     * The facts in the order of `docs/ARCHITECTURE.md` §16.5.
+     */
+    val `facts`: List<ResultFact>
+    ,
+    /**
+     * The position in `facts` of the fact that the screen repeats before
+     * the list: the failed fact, or else the first fact that needs
+     * attention. It is absent when each fact is confirmed.
+     */
+    val `headline`: kotlin.UInt?
+    ,
+    /**
+     * The signed decision if Rust accepted the response. It is absent when
+     * a check rejected the response.
+     */
+    val `decision`: Decision?
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeApprovalResult: FfiConverterRustBuffer<ApprovalResult> {
+    override fun read(buf: ByteBuffer): ApprovalResult {
+        return ApprovalResult(
+            FfiConverterSequenceTypeResultFact.read(buf),
+            FfiConverterOptionalUInt.read(buf),
+            FfiConverterOptionalTypeDecision.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: ApprovalResult) = (
+            FfiConverterSequenceTypeResultFact.allocationSize(value.`facts`) +
+            FfiConverterOptionalUInt.allocationSize(value.`headline`) +
+            FfiConverterOptionalTypeDecision.allocationSize(value.`decision`)
+    )
+
+    override fun write(value: ApprovalResult, buf: ByteBuffer) {
+            FfiConverterSequenceTypeResultFact.write(value.`facts`, buf)
+            FfiConverterOptionalUInt.write(value.`headline`, buf)
+            FfiConverterOptionalTypeDecision.write(value.`decision`, buf)
+    }
+}
+
+
+
+/**
  * The description of the core.
  */
 data class CoreInfo (
@@ -2170,6 +2228,12 @@ data class PreparedApproval (
      * the short transferability text (`docs/DESIGN.md` §5.2.1).
      */
     val `firstApprovalCommitted`: kotlin.Boolean
+    ,
+    /**
+     * True if the pinned policy requires a trusted confirmation proof
+     * before the response (`docs/ARCHITECTURE.md` §14.4).
+     */
+    val `trustedConfirmationRequired`: kotlin.Boolean
 
 ){
 
@@ -2195,6 +2259,7 @@ public object FfiConverterTypePreparedApproval: FfiConverterRustBuffer<PreparedA
             FfiConverterSequenceTypeDecision.read(buf),
             FfiConverterUByte.read(buf),
             FfiConverterBoolean.read(buf),
+            FfiConverterBoolean.read(buf),
         )
     }
 
@@ -2207,7 +2272,8 @@ public object FfiConverterTypePreparedApproval: FfiConverterRustBuffer<PreparedA
             FfiConverterTypeKeyDataStatus.allocationSize(value.`keyData`) +
             FfiConverterSequenceTypeDecision.allocationSize(value.`permittedDecisions`) +
             FfiConverterUByte.allocationSize(value.`authorizationPrompts`) +
-            FfiConverterBoolean.allocationSize(value.`firstApprovalCommitted`)
+            FfiConverterBoolean.allocationSize(value.`firstApprovalCommitted`) +
+            FfiConverterBoolean.allocationSize(value.`trustedConfirmationRequired`)
     )
 
     override fun write(value: PreparedApproval, buf: ByteBuffer) {
@@ -2220,6 +2286,7 @@ public object FfiConverterTypePreparedApproval: FfiConverterRustBuffer<PreparedA
             FfiConverterSequenceTypeDecision.write(value.`permittedDecisions`, buf)
             FfiConverterUByte.write(value.`authorizationPrompts`, buf)
             FfiConverterBoolean.write(value.`firstApprovalCommitted`, buf)
+            FfiConverterBoolean.write(value.`trustedConfirmationRequired`, buf)
     }
 }
 
@@ -2316,6 +2383,53 @@ public object FfiConverterTypeProfileDescriptor: FfiConverterRustBuffer<ProfileD
             FfiConverterString.write(value.`name`, buf)
             FfiConverterTypeProfilePurpose.write(value.`purpose`, buf)
             FfiConverterTypeProfileStatus.write(value.`status`, buf)
+    }
+}
+
+
+
+/**
+ * One fact of a result and its status.
+ */
+data class ResultFact (
+    /**
+     * What the fact is about.
+     */
+    val `subject`: FactSubject
+    ,
+    /**
+     * The status of the fact.
+     */
+    val `status`: FactStatus
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeResultFact: FfiConverterRustBuffer<ResultFact> {
+    override fun read(buf: ByteBuffer): ResultFact {
+        return ResultFact(
+            FfiConverterTypeFactSubject.read(buf),
+            FfiConverterTypeFactStatus.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: ResultFact) = (
+            FfiConverterTypeFactSubject.allocationSize(value.`subject`) +
+            FfiConverterTypeFactStatus.allocationSize(value.`status`)
+    )
+
+    override fun write(value: ResultFact, buf: ByteBuffer) {
+            FfiConverterTypeFactSubject.write(value.`subject`, buf)
+            FfiConverterTypeFactStatus.write(value.`status`, buf)
     }
 }
 
@@ -2531,6 +2645,49 @@ public object FfiConverterTypeAccessPolicy: FfiConverterRustBuffer<AccessPolicy>
 
 
 /**
+ * How this device verified the link to the contact.
+ */
+
+enum class ContactLink {
+
+    /**
+     * The keys were verified in person.
+     */
+    VERIFIED_IN_PERSON,
+    /**
+     * The link is not verified in person.
+     */
+    NOT_VERIFIED;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeContactLink: FfiConverterRustBuffer<ContactLink> {
+    override fun read(buf: ByteBuffer) = try {
+        ContactLink.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: ContactLink) = 4UL
+
+    override fun write(value: ContactLink, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
  * A decision of the addressee.
  */
 
@@ -2574,6 +2731,268 @@ public object FfiConverterTypeDecision: FfiConverterRustBuffer<Decision> {
 
 
 /**
+ * The status of one fact of a result.
+ */
+
+enum class FactStatus {
+
+    /**
+     * Rust checked the fact, and the check passed.
+     */
+    CONFIRMED,
+    /**
+     * The fact is true. The user must know it before the user trusts the
+     * result.
+     */
+    NEEDS_ATTENTION,
+    /**
+     * Rust checked the fact, and the check rejected the response.
+     */
+    FAILED,
+    /**
+     * Rust did not check the fact, because an earlier check failed.
+     */
+    NOT_CHECKED;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeFactStatus: FfiConverterRustBuffer<FactStatus> {
+    override fun read(buf: ByteBuffer) = try {
+        FactStatus.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: FactStatus) = 4UL
+
+    override fun write(value: FactStatus, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
+ * What a fact of a result is about.
+ */
+sealed class FactSubject {
+
+    /**
+     * The link to the contact.
+     */
+    data class ContactLink(
+        /**
+         * How this device verified the link.
+         */
+        val `link`: dev.po4yka.pact.core.ffi.generated.ContactLink) : FactSubject()
+
+    {
+
+
+        companion object
+    }
+
+    /**
+     * The response is from the permitted device of the contact.
+     */
+    object ResponseOwner : FactSubject()
+
+
+    /**
+     * The decision for the intent of the request.
+     */
+    data class Meaning(
+        /**
+         * The intent type of the request.
+         */
+        val `intent`: dev.po4yka.pact.core.ffi.generated.IntentKind,
+        /**
+         * The signed decision. It is absent when Rust did not accept the
+         * binding of the response.
+         */
+        val `decision`: dev.po4yka.pact.core.ffi.generated.Decision?) : FactSubject()
+
+    {
+
+
+        companion object
+    }
+
+    /**
+     * The freshness of the response.
+     */
+    data class Freshness(
+        /**
+         * The freshness profile of the request.
+         */
+        val `profile`: dev.po4yka.pact.core.ffi.generated.FreshnessProfile,
+        /**
+         * The delay between the request and the response in whole seconds.
+         * Only the deferred profile has it: its freshness depends on the
+         * clock of this device.
+         */
+        val `delaySeconds`: kotlin.ULong?) : FactSubject()
+
+    {
+
+
+        companion object
+    }
+
+    /**
+     * How current the key data of the contact is.
+     */
+    data class KeyData(
+        /**
+         * The status of the key data.
+         */
+        val `status`: dev.po4yka.pact.core.ffi.generated.KeyDataStatus) : FactSubject()
+
+    {
+
+
+        companion object
+    }
+
+    /**
+     * An additional proof of a trusted display was verified. A result has
+     * this fact only after that verification.
+     */
+    object TrustedDisplay : FactSubject()
+
+
+
+
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeFactSubject : FfiConverterRustBuffer<FactSubject>{
+    override fun read(buf: ByteBuffer): FactSubject {
+        return when(buf.getInt()) {
+            1 -> FactSubject.ContactLink(
+                FfiConverterTypeContactLink.read(buf),
+                )
+            2 -> FactSubject.ResponseOwner
+            3 -> FactSubject.Meaning(
+                FfiConverterTypeIntentKind.read(buf),
+                FfiConverterOptionalTypeDecision.read(buf),
+                )
+            4 -> FactSubject.Freshness(
+                FfiConverterTypeFreshnessProfile.read(buf),
+                FfiConverterOptionalULong.read(buf),
+                )
+            5 -> FactSubject.KeyData(
+                FfiConverterTypeKeyDataStatus.read(buf),
+                )
+            6 -> FactSubject.TrustedDisplay
+            else -> throw RuntimeException("invalid enum value, something is very wrong!!")
+        }
+    }
+
+    override fun allocationSize(value: FactSubject): ULong = when(value) {
+        is FactSubject.ContactLink -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterTypeContactLink.allocationSize(value.`link`)
+            )
+        }
+        is FactSubject.ResponseOwner -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+            )
+        }
+        is FactSubject.Meaning -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterTypeIntentKind.allocationSize(value.`intent`)
+                + FfiConverterOptionalTypeDecision.allocationSize(value.`decision`)
+            )
+        }
+        is FactSubject.Freshness -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterTypeFreshnessProfile.allocationSize(value.`profile`)
+                + FfiConverterOptionalULong.allocationSize(value.`delaySeconds`)
+            )
+        }
+        is FactSubject.KeyData -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterTypeKeyDataStatus.allocationSize(value.`status`)
+            )
+        }
+        is FactSubject.TrustedDisplay -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+            )
+        }
+    }
+
+    override fun write(value: FactSubject, buf: ByteBuffer) {
+        when(value) {
+            is FactSubject.ContactLink -> {
+                buf.putInt(1)
+                FfiConverterTypeContactLink.write(value.`link`, buf)
+                Unit
+            }
+            is FactSubject.ResponseOwner -> {
+                buf.putInt(2)
+                Unit
+            }
+            is FactSubject.Meaning -> {
+                buf.putInt(3)
+                FfiConverterTypeIntentKind.write(value.`intent`, buf)
+                FfiConverterOptionalTypeDecision.write(value.`decision`, buf)
+                Unit
+            }
+            is FactSubject.Freshness -> {
+                buf.putInt(4)
+                FfiConverterTypeFreshnessProfile.write(value.`profile`, buf)
+                FfiConverterOptionalULong.write(value.`delaySeconds`, buf)
+                Unit
+            }
+            is FactSubject.KeyData -> {
+                buf.putInt(5)
+                FfiConverterTypeKeyDataStatus.write(value.`status`, buf)
+                Unit
+            }
+            is FactSubject.TrustedDisplay -> {
+                buf.putInt(6)
+                Unit
+            }
+        }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
+    }
+}
+
+
+
+
+
+/**
  * The freshness profile of a request (`docs/ARCHITECTURE.md` §9.3).
  */
 
@@ -2608,6 +3027,49 @@ public object FfiConverterTypeFreshnessProfile: FfiConverterRustBuffer<Freshness
     override fun allocationSize(value: FreshnessProfile) = 4UL
 
     override fun write(value: FreshnessProfile, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
+ * The intent type of a request (`docs/ARCHITECTURE.md` §7.1).
+ */
+
+enum class IntentKind {
+
+    /**
+     * A check that a trusted device answers.
+     */
+    CONTACT_CHECK,
+    /**
+     * A confirmation that the requester asked for a payment.
+     */
+    CLAIM_CONFIRMATION;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeIntentKind: FfiConverterRustBuffer<IntentKind> {
+    override fun read(buf: ByteBuffer) = try {
+        IntentKind.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: IntentKind) = 4UL
+
+    override fun write(value: IntentKind, buf: ByteBuffer) {
         buf.putInt(value.ordinal + 1)
     }
 }
@@ -3602,6 +4064,38 @@ public object FfiConverterTypeVaultFilesProvider: FfiConverterCallbackInterface<
 /**
  * @suppress
  */
+public object FfiConverterOptionalUInt: FfiConverterRustBuffer<kotlin.UInt?> {
+    override fun read(buf: ByteBuffer): kotlin.UInt? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterUInt.read(buf)
+    }
+
+    override fun allocationSize(value: kotlin.UInt?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterUInt.allocationSize(value)
+        }
+    }
+
+    override fun write(value: kotlin.UInt?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterUInt.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterOptionalULong: FfiConverterRustBuffer<kotlin.ULong?> {
     override fun read(buf: ByteBuffer): kotlin.ULong? {
         if (buf.get().toInt() == 0) {
@@ -3666,6 +4160,38 @@ public object FfiConverterOptionalTypeVaultBootTime: FfiConverterRustBuffer<Vaul
 /**
  * @suppress
  */
+public object FfiConverterOptionalTypeDecision: FfiConverterRustBuffer<Decision?> {
+    override fun read(buf: ByteBuffer): Decision? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeDecision.read(buf)
+    }
+
+    override fun allocationSize(value: Decision?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeDecision.allocationSize(value)
+        }
+    }
+
+    override fun write(value: Decision?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeDecision.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterSequenceTypeProfileDescriptor: FfiConverterRustBuffer<List<ProfileDescriptor>> {
     override fun read(buf: ByteBuffer): List<ProfileDescriptor> {
         val len = buf.getInt()
@@ -3684,6 +4210,34 @@ public object FfiConverterSequenceTypeProfileDescriptor: FfiConverterRustBuffer<
         buf.putInt(value.size)
         value.iterator().forEach {
             FfiConverterTypeProfileDescriptor.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeResultFact: FfiConverterRustBuffer<List<ResultFact>> {
+    override fun read(buf: ByteBuffer): List<ResultFact> {
+        val len = buf.getInt()
+        return List<ResultFact>(len) {
+            FfiConverterTypeResultFact.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<ResultFact>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeResultFact.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<ResultFact>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeResultFact.write(it, buf)
         }
     }
 }

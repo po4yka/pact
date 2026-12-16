@@ -47,6 +47,7 @@ fn core(
             decisions: PermittedDecisions::new(decisions).unwrap(),
             authorization_prompts: AuthorizationPrompts::new(2).unwrap(),
             first_approval_committed: true,
+            trusted_confirmation_required: false,
         },
     )
 }
@@ -90,6 +91,7 @@ fn converts_a_claim_confirmation_with_formatted_terms() {
         permitted_decisions: vec![Decision::Approve, Decision::Decline],
         authorization_prompts: 2,
         first_approval_committed: true,
+        trusted_confirmation_required: false,
     };
     assert_eq!(approval, expected);
 }
