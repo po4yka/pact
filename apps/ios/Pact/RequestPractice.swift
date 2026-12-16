@@ -45,7 +45,12 @@ struct PracticeHeader: View {
                 ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
                 : AnyLayout(HStackLayout(spacing: 12))
             layout {
-                SplitDisc(stage: 0).frame(width: 52, height: 52)
+                SplitDisc(stage: 0)
+                    .frame(width: 52, height: 52)
+                    .transaction { transaction in
+                        transaction.animation = nil
+                        transaction.disablesAnimations = true
+                    }
                 VStack(alignment: .leading) {
                     Text("Practice").font(.subheadline)
                     Text(title).font(.title2.bold()).fixedSize(horizontal: false, vertical: true)
