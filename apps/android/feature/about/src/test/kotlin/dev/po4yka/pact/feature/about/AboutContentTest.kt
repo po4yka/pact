@@ -7,11 +7,16 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -19,6 +24,9 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -29,6 +37,7 @@ import dev.po4yka.pact.core.ffi.PactErrorCategory
 import dev.po4yka.pact.core.ffi.ProfileId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -39,6 +48,92 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class AboutContentTest {
     @get:Rule val composeRule = createComposeRule()
+
+    @Test
+    fun theTokenRespondsToTapAndDragAndReturnsToItsOriginalShape() {
+        composeRule.setContent { PactTheme { AboutToken(motion = true) } }
+        val token = composeRule.onNodeWithContentDescription("Split Pact token")
+        fun gap(): Int {
+            val pixels = token.captureToImage().toPixelMap()
+            val center = pixels.width / 2
+            fun inside(x: Int) = pixels[x, pixels.height / 2].red < 0.5f
+            val left = (center downTo 0).first(::inside)
+            val right = (center until pixels.width).first(::inside)
+            return right - left - 1
+        }
+        composeRule.mainClock.autoAdvance = false
+        val before = gap()
+        assertTrue(before > 0)
+        token.performSemanticsAction(SemanticsActions.OnClick)
+        composeRule.mainClock.advanceTimeBy(144)
+        assertTrue(gap() > before)
+        composeRule.mainClock.advanceTimeBy(560)
+        assertEquals(before, gap())
+        token.performTouchInput { swipeRight() }
+        composeRule.mainClock.advanceTimeBy(48)
+        assertTrue(gap() > before)
+        composeRule.mainClock.advanceTimeBy(480)
+        assertEquals(before, gap())
+        composeRule.mainClock.autoAdvance = true
+    }
+
+    @Test
+    fun removingMotionClosesAnActiveGestureOrAnInterruptedTap() {
+        val motion = mutableStateOf(true)
+        composeRule.setContent { PactTheme { AboutToken(motion = motion.value) } }
+        val token = composeRule.onNodeWithContentDescription("Split Pact token")
+        composeRule.mainClock.autoAdvance = false
+        fun expectClosed() {
+            composeRule.runOnIdle {
+                motion.value = false
+                Snapshot.sendApplyNotifications()
+            }
+            composeRule.mainClock.advanceTimeBy(64)
+            assertEquals(
+                "Aligned",
+                token.fetchSemanticsNode().config[SemanticsProperties.StateDescription],
+            )
+        }
+        token.performSemanticsAction(SemanticsActions.OnClick)
+        composeRule.mainClock.advanceTimeBy(144)
+        expectClosed()
+        composeRule.runOnIdle {
+            motion.value = true
+            Snapshot.sendApplyNotifications()
+        }
+        composeRule.mainClock.advanceTimeBy(64)
+        token.performTouchInput {
+            down(center)
+            moveTo(center + Offset(52f, 0f))
+        }
+        composeRule.mainClock.advanceTimeBy(32)
+        expectClosed()
+        token.performTouchInput { up() }
+        composeRule.mainClock.advanceTimeBy(384)
+        assertEquals(
+            "Aligned",
+            token.fetchSemanticsNode().config[SemanticsProperties.StateDescription],
+        )
+        composeRule.mainClock.autoAdvance = true
+    }
+
+    @Test
+    @Config(qualifiers = "ru-rRU-w390dp-h800dp")
+    fun theTokenHasAnAccessibleAlternativeToDraggingWithMotionDisabled() {
+        composeRule.setContent { PactTheme { AboutToken(motion = false) } }
+        val token = composeRule.onNodeWithContentDescription("Разделённый жетон Pact")
+        token.performSemanticsAction(SemanticsActions.OnClick)
+        composeRule.onNodeWithText("Знак Pact", substring = true).assertIsDisplayed()
+        assertEquals(
+            "Половинки раздвинуты",
+            token.fetchSemanticsNode().config[SemanticsProperties.StateDescription],
+        )
+        token.performSemanticsAction(SemanticsActions.OnClick)
+        assertEquals(
+            "Половинки совмещены",
+            token.fetchSemanticsNode().config[SemanticsProperties.StateDescription],
+        )
+    }
 
     @Test
     fun theScreenShowsTheVersionAndEachProfileFromTheCore() {
@@ -52,33 +147,47 @@ class AboutContentTest {
         }
     }
 
+    private fun captureLoadedScreen(variant: String) {
+        val token = composeRule.onNodeWithContentDescription("Split Pact token")
+        token.assertIsDisplayed()
+        composeRule.waitUntil(timeoutMillis = 2_000) {
+            val pixels = token.captureToImage().toPixelMap()
+            val middle = pixels.height / 2
+            val background = pixels[0, middle]
+            (1 until pixels.width).any { pixels[it, middle] != background }
+        }
+        composeRule.onRoot().captureRoboImage("src/test/screenshots/about_loaded_$variant.png")
+    }
+
     @Test
     fun theLightScreenAgreesWithItsRecordedScreenshot() {
         composeRule.setContent { LoadedContent(darkTheme = false) }
 
-        composeRule.onRoot().captureRoboImage("src/test/screenshots/about_loaded_light.png")
+        captureLoadedScreen("light")
     }
 
     @Test
     fun theDarkScreenAgreesWithItsRecordedScreenshot() {
         composeRule.setContent { LoadedContent(darkTheme = true) }
 
-        composeRule.onRoot().captureRoboImage("src/test/screenshots/about_loaded_dark.png")
+        captureLoadedScreen("dark")
     }
 
     @Test
     fun theScreenWithLargeTextAgreesWithItsRecordedScreenshot() {
+        val fontScale = mutableStateOf(1f)
         composeRule.setContent {
             val density = LocalDensity.current
             CompositionLocalProvider(
                 LocalDensity provides
-                    Density(density = density.density, fontScale = LARGE_FONT_SCALE),
+                    Density(density = density.density, fontScale = fontScale.value),
             ) {
                 LoadedContent(darkTheme = false)
             }
         }
 
-        composeRule.onRoot().captureRoboImage("src/test/screenshots/about_loaded_large_text.png")
+        composeRule.runOnIdle { fontScale.value = LARGE_FONT_SCALE }
+        captureLoadedScreen("large_text")
         checkLastRow("320")
     }
 
@@ -220,7 +329,7 @@ class AboutContentTest {
         }
         composeRule.onNodeWithText("About Pact").assertIsDisplayed()
         composeRule.onNodeWithText("Implemented candidate").assertIsDisplayed()
-        composeRule.onRoot().captureRoboImage("src/test/screenshots/about_loaded_expanded.png")
+        captureLoadedScreen("expanded")
         composeRule.onNodeWithContentDescription("Back to profiles").performClick()
         composeRule.onNodeWithText("Select a profile").assertIsDisplayed()
         composeRule.onNodeWithText("Pact-Vault-1").performClick()

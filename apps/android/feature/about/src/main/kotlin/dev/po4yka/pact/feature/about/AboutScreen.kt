@@ -114,7 +114,10 @@ private fun CoreInfoContent(
     bounds: @Composable (String) -> Modifier,
 ) {
     LazyColumn(modifier = modifier, contentPadding = contentPadding) {
-        item(key = "title") { ScreenTitle(stringResource(R.string.about_title)) }
+        item(key = "title") {
+            ScreenTitle(stringResource(R.string.about_title))
+            AboutToken()
+        }
         item(key = "profiles") {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
