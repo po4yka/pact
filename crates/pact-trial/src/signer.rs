@@ -8,6 +8,7 @@ use crate::{
     error::{Result, TrialError},
     exchange::TrialExchange,
     native::TrialStep,
+    pair::POLICY_VERSION,
 };
 use pact_protocol::{
     binding::LocalTime,
@@ -15,7 +16,7 @@ use pact_protocol::{
 };
 use pact_types::{
     CancellationGeneration, DeviceEpoch, ErrorCategory, MonotonicTime, OperationToken,
-    PolicyVersion, SessionGeneration, UtcTime,
+    SessionGeneration, UtcTime,
 };
 use std::{sync::atomic::Ordering, time::Duration};
 
@@ -56,20 +57,11 @@ impl From<AuthorizationStep> for TrialStep {
 pub(crate) struct NativeSigner<'a> {
     exchange: &'a TrialExchange,
     epoch: DeviceEpoch,
-    policy: PolicyVersion,
 }
 
 impl<'a> NativeSigner<'a> {
-    pub(crate) const fn new(
-        exchange: &'a TrialExchange,
-        epoch: DeviceEpoch,
-        policy: PolicyVersion,
-    ) -> Self {
-        Self {
-            exchange,
-            epoch,
-            policy,
-        }
+    pub(crate) const fn new(exchange: &'a TrialExchange, epoch: DeviceEpoch) -> Self {
+        Self { exchange, epoch }
     }
 }
 
@@ -84,7 +76,7 @@ impl ResponseSigner for NativeSigner<'_> {
                 self.exchange.generation.load(Ordering::Acquire),
             ),
             device_epoch: self.epoch,
-            policy_version: self.policy,
+            policy_version: POLICY_VERSION,
             cancellation_generation: CancellationGeneration::new(
                 self.exchange.cancellation.load(Ordering::Acquire),
             ),

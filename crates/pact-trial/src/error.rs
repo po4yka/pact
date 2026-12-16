@@ -5,7 +5,8 @@
 use pact_types::ErrorCategory;
 
 /// Candidate of ADR-038, for debug and trial builds only. The error of a
-/// trial call. An error other than `Unavailable` closes the exchange.
+/// trial call. Each error inside a call closes the exchange. A call that
+/// fails before it reaches the session does not close it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Error)]
 pub enum TrialError {
     /// The input or a check failed.

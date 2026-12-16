@@ -5,11 +5,11 @@
 use crate::{
     error::{
         Result,
-        TrialError::{Cancelled, InternalFailure, OutcomeUnknown, Stale, Unavailable},
+        TrialError::{Cancelled, InternalFailure, Stale, Unavailable},
     },
     model::{TrialDecision, TrialResult, TrialReview},
     native::TrialNative,
-    session::Session,
+    session::{Session, operation_id},
 };
 use pact_crypto::vault::SystemEntropy;
 use pact_protocol::{
@@ -73,13 +73,17 @@ pub struct TrialContact {
 }
 
 /// Candidate of ADR-038, for debug and trial builds only. The pairing
-/// session of two devices. An error other than a callback failure closes the
-/// exchange, and the platform makes a new one.
+/// session of two devices. Each error inside a call closes the exchange, and
+/// the platform makes a new one. A call that fails before it reaches the
+/// session closes nothing: an intent that the trial path does not run, and a
+/// decision that differs from a committed one. `lock` closes the exchange and
+/// drops the session and the contact.
 #[derive(uniffi::Object)]
 pub struct TrialExchange {
     native: Box<dyn TrialNative>,
     closed: AtomicBool,
     session: Mutex<Option<Box<Session>>>,
+    contact: Mutex<Option<TrialContact>>,
     pub(crate) prompts: AuthorizationPrompts,
     pub(crate) boot: [u8; 32],
     pub(crate) generation: AtomicU64,
@@ -118,6 +122,16 @@ impl TrialExchange {
         }
     }
 
+    /// Closes the exchange and drops the contact.
+    fn close(&self) {
+        self.closed.store(true, Ordering::Release);
+        if let Ok(mut contact) = self.contact.lock() {
+            *contact = None;
+        }
+    }
+
+    /// Runs one operation on the session. Each error closes the exchange. A
+    /// lock during the operation drops the session and gives `Cancelled`.
     pub(crate) fn run<T>(&self, operation: impl FnOnce(&mut Session) -> Result<T>) -> Result<T> {
         guard(|| {
             self.check()?;
@@ -129,18 +143,27 @@ impl TrialExchange {
                 .ok_or(Stale)?;
             let result = operation(&mut session);
             let mut state = self.session.lock().map_err(|_| InternalFailure)?;
-            if matches!(result, Err(OutcomeUnknown)) {
-                self.closed.store(true, Ordering::Release);
+            if result.is_err() {
+                self.close();
                 return result;
             }
             self.check()?;
-            if result.is_ok() {
-                *state = Some(session);
-            } else {
-                self.closed.store(true, Ordering::Release);
-            }
+            *self.contact.lock().map_err(|_| InternalFailure)? = session.contact();
+            *state = Some(session);
             result
         })
+    }
+
+    /// True when a committed decision differs from this call. The call is
+    /// stale, and it does not touch the session.
+    fn conflicts(&self, id: &[u8], decision: TrialDecision) -> Result<bool> {
+        let Ok(id) = operation_id(id) else {
+            return Ok(false);
+        };
+        let state = self.session.lock().map_err(|_| InternalFailure)?;
+        Ok(state
+            .as_ref()
+            .is_some_and(|session| session.conflicts(id, decision.into())))
     }
 }
 
@@ -160,6 +183,7 @@ impl TrialExchange {
             native,
             closed: AtomicBool::new(false),
             session: Mutex::new(Some(Box::default())),
+            contact: Mutex::new(None),
             prompts: AuthorizationPrompts::new(authorization_prompts)?,
             boot: SystemEntropy::public_bytes()?,
             generation: AtomicU64::new(1),
@@ -167,18 +191,27 @@ impl TrialExchange {
         })
     }
 
-    /// Locks the session. Each prepared operation of the old session is
-    /// stale. The exchange stays open.
+    /// Locks the app: the session ends. The exchange closes, and it drops
+    /// the session and the contact. A call after the lock gives `Cancelled`,
+    /// and so does a native return after the lock.
     pub fn lock(&self) {
         self.generation.fetch_add(1, Ordering::AcqRel);
+        self.closed.store(true, Ordering::Release);
+        let _ = guard(|| {
+            let mut state = self.session.lock().map_err(|_| InternalFailure)?;
+            state.take();
+            *self.contact.lock().map_err(|_| InternalFailure)? = None;
+            Ok(())
+        });
     }
 
     /// Signs a request for the peer.
     ///
     /// # Errors
     ///
-    /// `Unavailable` for an intent that the trial path does not run. `Stale`
-    /// when an operation exists or the pair is not confirmed.
+    /// `Unavailable` for an intent that the trial path does not run: this
+    /// error does not close the exchange. `Stale` when an operation is open
+    /// or the pair is not confirmed.
     pub fn request(&self, intent: TrialIntent) -> Result<Vec<u8>> {
         match intent {
             TrialIntent::ContactCheck => self.run(|s| s.request(self)),
@@ -206,14 +239,19 @@ impl TrialExchange {
     ///
     /// # Errors
     ///
-    /// `Rejected` for an identifier that is not 32 bytes. `Stale` for another
-    /// operation or decision, a lock, or a passed deadline. `Cancelled` when
-    /// the user cancels.
+    /// `Stale` for a decision that differs from the committed one: this
+    /// error does not close the exchange, and the same call as before still
+    /// returns the committed reply. `Rejected` for an identifier that is not
+    /// 32 bytes. `Stale` for another operation or a passed deadline.
+    /// `Cancelled` when the user cancels or the app locks.
     #[expect(
         clippy::needless_pass_by_value,
         reason = "UniFFI passes an owned value"
     )]
     pub fn decide(&self, operation_id: Vec<u8>, decision: TrialDecision) -> Result<Vec<u8>> {
+        if self.conflicts(&operation_id, decision)? {
+            return Err(Stale);
+        }
         self.run(|s| s.decide(self, &operation_id, decision))
     }
 
@@ -284,15 +322,13 @@ impl TrialExchange {
         self.run(Session::pair)
     }
 
-    /// Returns the paired contact, or nothing before `pair` succeeded.
+    /// Returns the paired contact, or nothing before `pair` succeeded and
+    /// after the exchange closed. It stays correct while an operation runs.
     ///
     /// # Errors
     ///
     /// `InternalFailure` when the state is not usable.
     pub fn contact(&self) -> Result<Option<TrialContact>> {
-        guard(|| {
-            let state = self.session.lock().map_err(|_| InternalFailure)?;
-            Ok(state.as_ref().and_then(|s| s.contact()))
-        })
+        guard(|| Ok(self.contact.lock().map_err(|_| InternalFailure)?.clone()))
     }
 }

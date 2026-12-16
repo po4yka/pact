@@ -3,13 +3,22 @@
 //! The capsule of the trial path: HPKE with X-Wing, HKDF-SHA-256, and
 //! AES-256-GCM. This is a candidate of ADR-038.
 
+use hpke::rand_core::{TryCryptoRng, TryRng};
 use hpke::{
     Deserializable, Kem, OpModeR, OpModeS, Serializable, aead::AesGcm256, kdf::HkdfSha256,
     kem::XWing,
 };
 use pact_codec::{Reader, Writer};
-use pact_crypto::vault::{SystemEntropy, digest};
-use pact_protocol::{SignedRequest, binding::Route, response::Payload};
+use pact_crypto::{
+    provider::EntropyProvider,
+    vault::{SystemEntropy, digest},
+};
+use pact_protocol::{
+    SignedRequest,
+    binding::{CapsuleBinding, Route},
+    response::Payload,
+};
+use std::convert::Infallible;
 use zeroize::Zeroizing;
 
 use crate::error::{Result, TrialError::Rejected};
@@ -18,9 +27,65 @@ pub(crate) type Private = <XWing as Kem>::PrivateKey;
 pub(crate) type Public = <XWing as Kem>::PublicKey;
 type Enc = <XWing as Kem>::EncappedKey;
 
-/// Makes a new key pair for the receive side of the session.
-pub(crate) fn generate() -> (Private, Public) {
-    XWing::gen_keypair()
+/// The number of random bytes that one encapsulation can use.
+const POOL: usize = 512;
+
+/// A random source that holds bytes of the entropy provider. It never
+/// panics: when the bytes end, it gives zeros and sets a flag, and the caller
+/// rejects the operation.
+struct Pool {
+    bytes: Zeroizing<Vec<u8>>,
+    used: usize,
+    exhausted: bool,
+}
+
+impl Pool {
+    fn new() -> Result<Self> {
+        let mut bytes = Zeroizing::new(vec![0; POOL]);
+        SystemEntropy.fill(&mut bytes)?;
+        Ok(Self {
+            bytes,
+            used: 0,
+            exhausted: false,
+        })
+    }
+}
+
+impl TryRng for Pool {
+    type Error = Infallible;
+
+    fn try_next_u32(&mut self) -> std::result::Result<u32, Infallible> {
+        let mut word = [0; 4];
+        self.try_fill_bytes(&mut word)?;
+        Ok(u32::from_le_bytes(word))
+    }
+
+    fn try_next_u64(&mut self) -> std::result::Result<u64, Infallible> {
+        let mut word = [0; 8];
+        self.try_fill_bytes(&mut word)?;
+        Ok(u64::from_le_bytes(word))
+    }
+
+    fn try_fill_bytes(&mut self, dst: &mut [u8]) -> std::result::Result<(), Infallible> {
+        dst.fill(0);
+        let end = self.used.saturating_add(dst.len());
+        match self.bytes.get(self.used..end) {
+            Some(source) => dst.copy_from_slice(source),
+            None => self.exhausted = true,
+        }
+        self.used = end;
+        Ok(())
+    }
+}
+
+impl TryCryptoRng for Pool {}
+
+/// Makes a new key pair for the receive side of the session. The seed comes
+/// from the entropy provider.
+pub(crate) fn generate() -> Result<(Private, Public)> {
+    let mut seed = Zeroizing::new([0_u8; 32]);
+    SystemEntropy.fill(seed.as_mut_slice())?;
+    Ok(XWing::derive_keypair(seed.as_slice()))
 }
 
 pub(crate) fn encrypt(
@@ -29,14 +94,19 @@ pub(crate) fn encrypt(
     aad: &[u8],
     body: &[u8],
 ) -> Result<(Vec<u8>, Vec<u8>)> {
-    let (enc, ct) = hpke::single_shot_seal::<AesGcm256, HkdfSha256, XWing>(
+    let mut pool = Pool::new()?;
+    let (enc, ct) = hpke::single_shot_seal_with_rng::<AesGcm256, HkdfSha256, XWing>(
         &OpModeS::Base,
         key,
         info,
         body,
         aad,
+        &mut pool,
     )
     .map_err(|_| Rejected)?;
+    if pool.exhausted {
+        return Err(Rejected);
+    }
     Ok((enc.to_bytes().to_vec(), ct))
 }
 
@@ -94,20 +164,25 @@ pub(crate) fn seal(key: &Public, route: &Route, content: &[u8]) -> Result<Vec<u8
 }
 
 /// Opens a capsule that is addressed to the route.
-pub(crate) fn open(key: &Private, route: &Route, bytes: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
+pub(crate) fn open(
+    key: &Private,
+    route: &Route,
+    bytes: &[u8],
+) -> Result<(Zeroizing<Vec<u8>>, CapsuleBinding)> {
     let capsule = pact_codec::Capsule::read(bytes)?;
     if capsule.binding != route.capsule
         || capsule.ciphertext.len() > SignedRequest::MAX_PAYLOAD_LEN + 2 + 16
     {
         return Err(Rejected);
     }
-    decrypt(
+    let clear = decrypt(
         key,
         &info(route)?,
         capsule.header,
         capsule.enc,
         capsule.ciphertext,
-    )
+    )?;
+    Ok((clear, capsule.binding))
 }
 
 /// Converts a DER ECDSA signature to the raw low-S form of the protocol.

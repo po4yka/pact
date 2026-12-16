@@ -33,7 +33,7 @@ const fn step(position: u8, total: u8) -> TrialStep {
 impl Session {
     /// Signs a contact check for the peer and keeps it as pending.
     pub(crate) fn request(&mut self, e: &TrialExchange) -> Result<Vec<u8>> {
-        if !matches!(self.operation, Operation::None) {
+        if !matches!(self.operation, Operation::None | Operation::Done) {
             return Err(Stale);
         }
         let start = local_time(e)?;
@@ -58,12 +58,12 @@ impl Session {
 
     /// Opens a request of the peer and prepares the review.
     pub(crate) fn review(&mut self, e: &TrialExchange, packet: &[u8]) -> Result<TrialReview> {
-        if !matches!(self.operation, Operation::None) {
+        if !matches!(self.operation, Operation::None | Operation::Decided(_)) {
             return Err(Stale);
         }
         let now = local_time(e)?;
         let route = self.pairing.ready()?.route(Direction::Request, false);
-        let content = self.pairing.open(&route, packet)?;
+        let (content, _) = self.pairing.open(&route, packet)?;
         let pair = self.pairing.ready()?;
         let mut request = pair.bind(&content, false, now)?;
         let local = LocalReview {
@@ -107,11 +107,7 @@ impl Session {
             return Err(Stale);
         };
         let Reviewing { request, approval } = &mut **reviewing;
-        let mut signer = NativeSigner::new(
-            e,
-            pair.local.endpoint.epoch,
-            approval.token().policy_version,
-        );
+        let mut signer = NativeSigner::new(e, pair.local.endpoint.epoch);
         let response =
             approval.sign_response(request, &pins, &route, (id, decision), &mut signer)?;
         let content = capsule::signed(
@@ -135,10 +131,10 @@ impl Session {
         }
         let now = local_time(e)?;
         let route = self.pairing.ready()?.route(Direction::Response, false);
-        let content = self.pairing.open(&route, packet)?;
+        let (content, header) = self.pairing.open(&route, packet)?;
         let payload = capsule::parse(&content)?;
         let received = Received {
-            header: route.capsule,
+            header,
             route: &route,
             payload: &payload,
         };

@@ -23,6 +23,9 @@ use pact_types::{
 };
 use std::time::Duration;
 
+/// The version of the request policy that a pair pins.
+pub(crate) const POLICY_VERSION: PolicyVersion = PolicyVersion::new(1);
+
 /// The pinned data of one device of a pair.
 pub(crate) struct Identity {
     pub(crate) member: MemberReference,
@@ -91,7 +94,7 @@ impl Pair {
                 start.checked_add(Duration::from_mins(5)).ok_or(Rejected)?,
             ),
             freshness: FreshnessProfile::Interactive,
-            request_policy_version: PolicyVersion::new(1),
+            request_policy_version: POLICY_VERSION,
             request_policy_hash: self.policy,
             required_profiles: RequiredProfiles::V1,
         };
@@ -131,7 +134,7 @@ impl Pair {
             set: ResponderSetHash::from_bytes(*receiver.bundle.as_bytes()),
         };
         let policy = ApprovalPolicy {
-            version: PolicyVersion::new(1),
+            version: POLICY_VERSION,
             hash: self.policy,
             confirmation_required: false,
         };
@@ -159,7 +162,7 @@ impl Pair {
             recipient: receiver.member,
             signer: &sender.signer,
             head: sender.head,
-            policy: PolicyVersion::new(1),
+            policy: POLICY_VERSION,
             confirmation: None,
         }
     }

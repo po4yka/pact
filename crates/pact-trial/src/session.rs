@@ -104,6 +104,11 @@ impl Session {
         self.pairing.pair()
     }
 
+    /// True when the operation is committed and this call differs from it.
+    pub(crate) fn conflicts(&self, id: OperationId, decision: Decision) -> bool {
+        matches!(&self.operation, Operation::Decided(done) if done.replay(id, decision).is_err())
+    }
+
     /// Returns the contact of the pair, or nothing before the pair is
     /// confirmed.
     pub(crate) fn contact(&self) -> Option<TrialContact> {

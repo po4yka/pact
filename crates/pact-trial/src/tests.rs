@@ -10,9 +10,17 @@ use ml_dsa::{MlDsa87, SigningKey};
 use p256::ecdsa::{Signature, signature::Signer};
 use pact_protocol::binding::Direction;
 use std::sync::{
-    Arc, Mutex,
-    atomic::{AtomicU64, Ordering},
+    Arc, Mutex, OnceLock,
+    atomic::{AtomicBool, AtomicU64, Ordering},
 };
+
+/// The switches of a fake device and the exchange that it can lock.
+#[derive(Default)]
+struct Hooks {
+    lock_on_sign: AtomicBool,
+    fail_clock: AtomicBool,
+    exchange: OnceLock<Arc<TrialExchange>>,
+}
 
 /// The shared clock: the milliseconds after the start.
 type Clock = Arc<AtomicU64>;
@@ -26,6 +34,7 @@ struct FakeNative {
     pq: SigningKey<MlDsa87>,
     clock: Clock,
     log: SignLog,
+    hooks: Arc<Hooks>,
 }
 
 fn public(classic: &p256::ecdsa::SigningKey, quantum: &SigningKey<MlDsa87>) -> TrialPublicKeys {
@@ -51,6 +60,11 @@ impl TrialNative for FakeNative {
             .lock()
             .unwrap()
             .push(('c', step.position, step.total));
+        if let Some(exchange) = self.hooks.exchange.get()
+            && self.hooks.lock_on_sign.load(Ordering::SeqCst)
+        {
+            exchange.lock();
+        }
         let signature: Signature = self.key.sign(&message);
         Ok(signature.to_der().as_bytes().to_vec())
     }
@@ -67,6 +81,9 @@ impl TrialNative for FakeNative {
         Ok(signature.encode().to_vec())
     }
     fn clock(&self) -> Result<TrialClock> {
+        if self.hooks.fail_clock.load(Ordering::SeqCst) {
+            return Err(TrialError::Unavailable);
+        }
         let offset = self.clock.load(Ordering::SeqCst);
         Ok(TrialClock {
             elapsed_millis: 3000_u64.saturating_add(offset),
@@ -75,8 +92,9 @@ impl TrialNative for FakeNative {
     }
 }
 
-fn device_with(i: u8, prompts: u8, clock: &Clock) -> (TrialExchange, SignLog) {
+fn device_with(i: u8, prompts: u8, clock: &Clock) -> (Arc<TrialExchange>, SignLog, Arc<Hooks>) {
     let log = SignLog::default();
+    let hooks = Arc::new(Hooks::default());
     let exchange = TrialExchange::new(
         Box::new(FakeNative {
             management: p256::ecdsa::SigningKey::from_slice(&[i.wrapping_add(16); 32]).unwrap(),
@@ -85,18 +103,21 @@ fn device_with(i: u8, prompts: u8, clock: &Clock) -> (TrialExchange, SignLog) {
             pq: SigningKey::<MlDsa87>::from_seed(&[i; 32].into()),
             clock: Arc::clone(clock),
             log: Arc::clone(&log),
+            hooks: Arc::clone(&hooks),
         }),
         prompts,
     )
     .unwrap();
-    (exchange, log)
+    let exchange = Arc::new(exchange);
+    hooks.exchange.set(Arc::clone(&exchange)).ok();
+    (exchange, log, hooks)
 }
 
-fn device(i: u8) -> TrialExchange {
+fn device(i: u8) -> Arc<TrialExchange> {
     device_with(i, 1, &Clock::default()).0
 }
 
-fn compared() -> (TrialExchange, TrialExchange) {
+fn compared() -> (Arc<TrialExchange>, Arc<TrialExchange>) {
     let a = device(1);
     let b = device(2);
     let ac = a.offer().unwrap();
@@ -105,7 +126,7 @@ fn compared() -> (TrialExchange, TrialExchange) {
     (a, b)
 }
 
-fn inspected() -> (TrialExchange, TrialExchange) {
+fn inspected() -> (Arc<TrialExchange>, Arc<TrialExchange>) {
     let (a, b) = compared();
     let ai = a.introduce().unwrap();
     let bi = b.introduce().unwrap();
@@ -113,7 +134,7 @@ fn inspected() -> (TrialExchange, TrialExchange) {
     (a, b)
 }
 
-fn paired() -> (TrialExchange, TrialExchange) {
+fn paired() -> (Arc<TrialExchange>, Arc<TrialExchange>) {
     let (a, b) = inspected();
     a.pair().unwrap();
     b.pair().unwrap();
@@ -195,7 +216,9 @@ fn open_as(
 ) -> Result<Vec<u8>> {
     exchange.run(|s| {
         let route = s.pairing.ready()?.route(direction, outbound);
-        s.pairing.open(&route, packet).map(|clear| clear.to_vec())
+        s.pairing
+            .open(&route, packet)
+            .map(|(clear, _)| clear.to_vec())
     })
 }
 
@@ -269,8 +292,9 @@ fn a_capsule_does_not_open_on_the_wrong_route_or_device() {
 }
 
 struct Flow {
-    a: TrialExchange,
-    b: TrialExchange,
+    a: Arc<TrialExchange>,
+    b: Arc<TrialExchange>,
+    a_hooks: Arc<Hooks>,
     a_log: SignLog,
     b_log: SignLog,
     clock: Clock,
@@ -278,8 +302,8 @@ struct Flow {
 
 fn flow(prompts: u8) -> Flow {
     let clock = Clock::default();
-    let (a, a_log) = device_with(1, prompts, &clock);
-    let (b, b_log) = device_with(2, prompts, &clock);
+    let (a, a_log, a_hooks) = device_with(1, prompts, &clock);
+    let (b, b_log, _) = device_with(2, prompts, &clock);
     let ac = a.offer().unwrap();
     let bc = b.offer().unwrap();
     assert_eq!(a.compare(bc).unwrap(), b.compare(ac).unwrap());
@@ -291,6 +315,7 @@ fn flow(prompts: u8) -> Flow {
     Flow {
         a,
         b,
+        a_hooks,
         a_log,
         b_log,
         clock,
@@ -357,7 +382,7 @@ fn a_lock_between_review_and_decide_is_stale() {
     assert_eq!(
         f.b.decide(review.operation_id, TrialDecision::Approve)
             .unwrap_err(),
-        TrialError::Stale
+        TrialError::Cancelled
     );
     assert_eq!(log_of(&f.b_log), vec![]);
 }
@@ -476,9 +501,87 @@ fn a_prompt_count_other_than_one_or_two_is_rejected() {
                 pq: SigningKey::<MlDsa87>::from_seed(&[8; 32].into()),
                 clock: Clock::default(),
                 log: SignLog::default(),
+                hooks: Arc::default(),
             }),
             count,
         );
         assert_eq!(result.err(), Some(TrialError::Rejected));
     }
+}
+
+#[test]
+fn a_lock_ends_the_session_and_drops_the_contact() {
+    let f = flow(1);
+    assert!(f.a.contact().unwrap().is_some());
+    let packet = f.a.request(TrialIntent::ContactCheck).unwrap();
+    assert!(f.a.contact().unwrap().is_some());
+    f.a.lock();
+    assert!(f.a.contact().unwrap().is_none());
+    assert_eq!(
+        f.a.request(TrialIntent::ContactCheck).unwrap_err(),
+        TrialError::Cancelled
+    );
+    assert_eq!(f.a.accept(packet).unwrap_err(), TrialError::Cancelled);
+}
+
+#[test]
+fn a_lock_inside_a_native_prompt_fails_the_request() {
+    let f = flow(1);
+    f.a_hooks.lock_on_sign.store(true, Ordering::SeqCst);
+    assert_eq!(
+        f.a.request(TrialIntent::ContactCheck).unwrap_err(),
+        TrialError::Cancelled
+    );
+    assert_eq!(log_of(&f.a_log), vec![('c', 1, 1)]);
+    assert!(f.a.contact().unwrap().is_none());
+}
+
+#[test]
+fn a_callback_failure_closes_the_exchange() {
+    let f = flow(1);
+    f.a_hooks.fail_clock.store(true, Ordering::SeqCst);
+    assert_eq!(
+        f.a.request(TrialIntent::ContactCheck).unwrap_err(),
+        TrialError::Unavailable
+    );
+    f.a_hooks.fail_clock.store(false, Ordering::SeqCst);
+    assert_eq!(
+        f.a.request(TrialIntent::ContactCheck).unwrap_err(),
+        TrialError::Cancelled
+    );
+}
+
+#[test]
+fn a_pairing_runs_two_contact_checks() {
+    let f = flow(1);
+    let packet = f.a.request(TrialIntent::ContactCheck).unwrap();
+    let first = f.b.review(packet).unwrap();
+    assert!(!first.first_approval_committed);
+    let reply =
+        f.b.decide(first.operation_id, TrialDecision::Approve)
+            .unwrap();
+    f.a.accept(reply).unwrap();
+    let packet = f.a.request(TrialIntent::ContactCheck).unwrap();
+    let second = f.b.review(packet).unwrap();
+    assert!(second.first_approval_committed);
+    let reply =
+        f.b.decide(second.operation_id, TrialDecision::Decline)
+            .unwrap();
+    let result = f.a.accept(reply).unwrap();
+    assert_eq!(result.decision, Some(TrialDecision::Decline));
+}
+
+#[test]
+fn another_decision_after_a_commit_keeps_the_committed_reply() {
+    let f = flow(1);
+    let packet = f.a.request(TrialIntent::ContactCheck).unwrap();
+    let review = f.b.review(packet).unwrap();
+    let id = review.operation_id;
+    let reply = f.b.decide(id.clone(), TrialDecision::Approve).unwrap();
+    assert_eq!(
+        f.b.decide(id.clone(), TrialDecision::Decline).unwrap_err(),
+        TrialError::Stale
+    );
+    assert_eq!(f.b.decide(id, TrialDecision::Approve).unwrap(), reply);
+    assert!(f.b.contact().unwrap().is_some());
 }

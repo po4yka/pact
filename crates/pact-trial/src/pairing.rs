@@ -15,7 +15,7 @@ use crate::{
 };
 use pact_codec::{Reader, Writer};
 use pact_crypto::vault::digest;
-use pact_protocol::binding::Route;
+use pact_protocol::binding::{CapsuleBinding, Route};
 use pact_types::{PolicyHash, RelationshipId};
 use std::collections::BTreeSet;
 use zeroize::Zeroizing;
@@ -58,7 +58,7 @@ impl Pairing {
         }
         let keys = e.callback(|n| n.keys())?;
         let management = e.callback(|n| n.management_keys())?;
-        let (private, public) = capsule::generate();
+        let (private, public) = capsule::generate()?;
         let bytes = Card::make(&keys, &management, &public)?;
         self.local = Some(Card::read(&bytes)?);
         self.key = Some(private);
@@ -187,12 +187,16 @@ impl Pairing {
     }
 
     /// Opens a capsule of the peer. A capsule opens one time only.
-    pub(crate) fn open(&mut self, route: &Route, packet: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
+    pub(crate) fn open(
+        &mut self,
+        route: &Route,
+        packet: &[u8],
+    ) -> Result<(Zeroizing<Vec<u8>>, CapsuleBinding)> {
         let key = self.key.as_ref().ok_or(Stale)?;
-        let clear = capsule::open(key, route, packet)?;
+        let opened = capsule::open(key, route, packet)?;
         if !self.opened.insert(digest(packet)) {
             return Err(Rejected);
         }
-        Ok(clear)
+        Ok(opened)
     }
 }
