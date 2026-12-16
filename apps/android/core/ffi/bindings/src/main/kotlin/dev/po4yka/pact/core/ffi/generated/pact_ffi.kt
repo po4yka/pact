@@ -2248,6 +2248,18 @@ data class PreparedApproval (
     val `requester`: kotlin.String
     ,
     /**
+     * The local name of the device of the contact who asks. The contact
+     * header shows it (`docs/DESIGN.md` §4).
+     */
+    val `requesterDevice`: kotlin.String
+    ,
+    /**
+     * The trust state of the contact who asks. The contact header shows it
+     * (`docs/DESIGN.md` §3.2, §4).
+     */
+    val `requesterTrust`: TrustState
+    ,
+    /**
      * The terms of the intent.
      */
     val `terms`: ReviewTerms
@@ -2307,6 +2319,8 @@ public object FfiConverterTypePreparedApproval: FfiConverterRustBuffer<PreparedA
         return PreparedApproval(
             FfiConverterTypePreparedOperationId.read(buf),
             FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterTypeTrustState.read(buf),
             FfiConverterTypeReviewTerms.read(buf),
             FfiConverterTypeFreshnessProfile.read(buf),
             FfiConverterTimestamp.read(buf),
@@ -2321,6 +2335,8 @@ public object FfiConverterTypePreparedApproval: FfiConverterRustBuffer<PreparedA
     override fun allocationSize(value: PreparedApproval) = (
             FfiConverterTypePreparedOperationId.allocationSize(value.`operationId`) +
             FfiConverterString.allocationSize(value.`requester`) +
+            FfiConverterString.allocationSize(value.`requesterDevice`) +
+            FfiConverterTypeTrustState.allocationSize(value.`requesterTrust`) +
             FfiConverterTypeReviewTerms.allocationSize(value.`terms`) +
             FfiConverterTypeFreshnessProfile.allocationSize(value.`freshness`) +
             FfiConverterTimestamp.allocationSize(value.`expiresAt`) +
@@ -2334,6 +2350,8 @@ public object FfiConverterTypePreparedApproval: FfiConverterRustBuffer<PreparedA
     override fun write(value: PreparedApproval, buf: ByteBuffer) {
             FfiConverterTypePreparedOperationId.write(value.`operationId`, buf)
             FfiConverterString.write(value.`requester`, buf)
+            FfiConverterString.write(value.`requesterDevice`, buf)
+            FfiConverterTypeTrustState.write(value.`requesterTrust`, buf)
             FfiConverterTypeReviewTerms.write(value.`terms`, buf)
             FfiConverterTypeFreshnessProfile.write(value.`freshness`, buf)
             FfiConverterTimestamp.write(value.`expiresAt`, buf)
@@ -3744,6 +3762,71 @@ public object FfiConverterTypeSecretItem: FfiConverterRustBuffer<SecretItem> {
     override fun allocationSize(value: SecretItem) = 4UL
 
     override fun write(value: SecretItem, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
+ * The trust state of a contact (`docs/ARCHITECTURE.md` §5.5). The UI maps
+ * each state to the role, the label, and the symbol of `docs/DESIGN.md`
+ * §3.2. It takes no decision from the state.
+ */
+
+enum class TrustState {
+
+    /**
+     * The binding of the contact to a person is not verified.
+     */
+    UNVERIFIED,
+    /**
+     * The selected pairing procedure is complete.
+     */
+    VERIFIED,
+    /**
+     * New keys or permissions are proposed.
+     */
+    CHANGE_PENDING,
+    /**
+     * It is not confirmed that the available state is current.
+     */
+    STALE,
+    /**
+     * The local policy temporarily prohibits use.
+     */
+    SUSPENDED,
+    /**
+     * A valid revocation event is known.
+     */
+    REVOKED,
+    /**
+     * New keys are in verification after loss of access.
+     */
+    RECOVERY_PENDING;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrustState: FfiConverterRustBuffer<TrustState> {
+    override fun read(buf: ByteBuffer) = try {
+        TrustState.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: TrustState) = 4UL
+
+    override fun write(value: TrustState, buf: ByteBuffer) {
         buf.putInt(value.ordinal + 1)
     }
 }

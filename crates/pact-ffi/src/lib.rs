@@ -42,7 +42,7 @@ pub use pairing::ComparisonCode;
 pub use result::{ApprovalResult, ContactLink, FactStatus, FactSubject, IntentKind, ResultFact};
 pub use review::{
     Decision, FreshnessProfile, KeyDataStatus, PaymentClaim, PaymentDetails, PreparedApproval,
-    PreparedOperationId, ReviewTerms,
+    PreparedOperationId, ReviewTerms, TrustState,
 };
 pub use storage::{
     AccessPolicy, ProtectionLevel, SecretItem, SecretItemLength, SecureStorageProvider,

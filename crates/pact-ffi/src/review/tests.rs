@@ -15,7 +15,7 @@ use pact_types::{
 
 use super::{
     Decision, FreshnessProfile, KeyDataStatus, PaymentClaim, PaymentDetails, PreparedApproval,
-    PreparedOperationId, ReviewTerms,
+    PreparedOperationId, ReviewTerms, TrustState,
 };
 
 const EXPIRES: Duration = Duration::from_secs(1_796_000_000);
@@ -40,6 +40,8 @@ fn core(
         token,
         Review {
             requester: text("Mother"),
+            requester_device: text("Mother phone"),
+            requester_trust: pact_protocol::TrustState::ChangePending,
             terms,
             freshness: pact_protocol::FreshnessProfile::Deferred,
             expires_at: UtcTime::from_unix_epoch(EXPIRES),
@@ -74,6 +76,8 @@ fn converts_a_claim_confirmation_with_formatted_terms() {
     let expected = PreparedApproval {
         operation_id: PreparedOperationId { bytes: vec![7; 32] },
         requester: "Mother".to_owned(),
+        requester_device: "Mother phone".to_owned(),
+        requester_trust: TrustState::ChangePending,
         terms: ReviewTerms::ClaimConfirmation {
             claim: PaymentClaim {
                 amount: "25\u{202F}000.00\u{00A0}GEL".to_owned(),
@@ -129,4 +133,29 @@ fn debug_output_has_no_terms() {
     ))
     .unwrap();
     assert_eq!(format!("{approval:?}"), "PreparedApproval(..)");
+}
+
+#[test]
+fn keeps_each_trust_state() {
+    let states = [
+        (
+            pact_protocol::TrustState::Unverified,
+            TrustState::Unverified,
+        ),
+        (pact_protocol::TrustState::Verified, TrustState::Verified),
+        (
+            pact_protocol::TrustState::ChangePending,
+            TrustState::ChangePending,
+        ),
+        (pact_protocol::TrustState::Stale, TrustState::Stale),
+        (pact_protocol::TrustState::Suspended, TrustState::Suspended),
+        (pact_protocol::TrustState::Revoked, TrustState::Revoked),
+        (
+            pact_protocol::TrustState::RecoveryPending,
+            TrustState::RecoveryPending,
+        ),
+    ];
+    for (core, ffi) in states {
+        assert_eq!(TrustState::from(core), ffi);
+    }
 }

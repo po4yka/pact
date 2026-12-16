@@ -1561,7 +1561,7 @@ A cancel means that further acceptance and release of the result are prohibited.
 
 Example fields of the model:
 
-- who requested the approval;
+- who requested the approval, from which device, and the trust state of that contact ([DESIGN.md §3.2](DESIGN.md#32-trust-states));
 - on whose behalf the request is claimed;
 - what exactly is confirmed;
 - the amount, the currency, and the full payment details;

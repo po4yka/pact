@@ -1348,6 +1348,16 @@ public struct PreparedApproval: Equatable, Hashable {
      */
     public let requester: String
     /**
+     * The local name of the device of the contact who asks. The contact
+     * header shows it (`docs/DESIGN.md` §4).
+     */
+    public let requesterDevice: String
+    /**
+     * The trust state of the contact who asks. The contact header shows it
+     * (`docs/DESIGN.md` §3.2, §4).
+     */
+    public let requesterTrust: TrustState
+    /**
      * The terms of the intent.
      */
     public let terms: ReviewTerms
@@ -1393,6 +1403,14 @@ public struct PreparedApproval: Equatable, Hashable {
          * The local name of the contact who asks.
          */requester: String,
         /**
+         * The local name of the device of the contact who asks. The contact
+         * header shows it (`docs/DESIGN.md` §4).
+         */requesterDevice: String,
+        /**
+         * The trust state of the contact who asks. The contact header shows it
+         * (`docs/DESIGN.md` §3.2, §4).
+         */requesterTrust: TrustState,
+        /**
          * The terms of the intent.
          */terms: ReviewTerms,
         /**
@@ -1421,6 +1439,8 @@ public struct PreparedApproval: Equatable, Hashable {
          */trustedConfirmationRequired: Bool) {
         self.operationId = operationId
         self.requester = requester
+        self.requesterDevice = requesterDevice
+        self.requesterTrust = requesterTrust
         self.terms = terms
         self.freshness = freshness
         self.expiresAt = expiresAt
@@ -1449,6 +1469,8 @@ public struct FfiConverterTypePreparedApproval: FfiConverterRustBuffer {
             try PreparedApproval(
                 operationId: FfiConverterTypePreparedOperationId.read(from: &buf),
                 requester: FfiConverterString.read(from: &buf),
+                requesterDevice: FfiConverterString.read(from: &buf),
+                requesterTrust: FfiConverterTypeTrustState.read(from: &buf),
                 terms: FfiConverterTypeReviewTerms.read(from: &buf),
                 freshness: FfiConverterTypeFreshnessProfile.read(from: &buf),
                 expiresAt: FfiConverterTimestamp.read(from: &buf),
@@ -1463,6 +1485,8 @@ public struct FfiConverterTypePreparedApproval: FfiConverterRustBuffer {
     public static func write(_ value: PreparedApproval, into buf: inout [UInt8]) {
         FfiConverterTypePreparedOperationId.write(value.operationId, into: &buf)
         FfiConverterString.write(value.requester, into: &buf)
+        FfiConverterString.write(value.requesterDevice, into: &buf)
+        FfiConverterTypeTrustState.write(value.requesterTrust, into: &buf)
         FfiConverterTypeReviewTerms.write(value.terms, into: &buf)
         FfiConverterTypeFreshnessProfile.write(value.freshness, into: &buf)
         FfiConverterTimestamp.write(value.expiresAt, into: &buf)
@@ -3330,6 +3354,133 @@ public func FfiConverterTypeSecretItem_lift(_ buf: RustBuffer) throws -> SecretI
 #endif
 @Sendable public func FfiConverterTypeSecretItem_lower(_ value: SecretItem) -> RustBuffer {
     return FfiConverterTypeSecretItem.lower(value)
+}
+
+
+
+/**
+ * The trust state of a contact (`docs/ARCHITECTURE.md` §5.5). The UI maps
+ * each state to the role, the label, and the symbol of `docs/DESIGN.md`
+ * §3.2. It takes no decision from the state.
+ */
+
+public enum TrustState: Equatable, Hashable {
+
+    /**
+     * The binding of the contact to a person is not verified.
+     */
+    case unverified
+    /**
+     * The selected pairing procedure is complete.
+     */
+    case verified
+    /**
+     * New keys or permissions are proposed.
+     */
+    case changePending
+    /**
+     * It is not confirmed that the available state is current.
+     */
+    case stale
+    /**
+     * The local policy temporarily prohibits use.
+     */
+    case suspended
+    /**
+     * A valid revocation event is known.
+     */
+    case revoked
+    /**
+     * New keys are in verification after loss of access.
+     */
+    case recoveryPending
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrustState: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrustState: FfiConverterRustBuffer {
+    typealias SwiftType = TrustState
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrustState {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .unverified
+
+        case 2: return .verified
+
+        case 3: return .changePending
+
+        case 4: return .stale
+
+        case 5: return .suspended
+
+        case 6: return .revoked
+
+        case 7: return .recoveryPending
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: TrustState, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case .unverified:
+            writeInt(&buf, Int32(1))
+
+
+        case .verified:
+            writeInt(&buf, Int32(2))
+
+
+        case .changePending:
+            writeInt(&buf, Int32(3))
+
+
+        case .stale:
+            writeInt(&buf, Int32(4))
+
+
+        case .suspended:
+            writeInt(&buf, Int32(5))
+
+
+        case .revoked:
+            writeInt(&buf, Int32(6))
+
+
+        case .recoveryPending:
+            writeInt(&buf, Int32(7))
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrustState_lift(_ buf: RustBuffer) throws -> TrustState {
+    return try FfiConverterTypeTrustState.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrustState_lower(_ value: TrustState) -> RustBuffer {
+    return FfiConverterTypeTrustState.lower(value)
 }
 
 
