@@ -11,6 +11,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModelProvider
 import dagger.hilt.android.AndroidEntryPoint
 import dev.po4yka.pact.core.designsystem.PactTheme
@@ -26,12 +29,19 @@ import dev.po4yka.pact.feature.vault.VaultViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 
+/** The action of the "Lock vault" shortcut in `res/xml/shortcuts.xml`. */
+internal const val ACTION_LOCK_VAULT = "dev.po4yka.pact.action.LOCK_VAULT"
+
 /** The single activity of the application (docs/PLATFORM-STACK.md §3.7). */
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     @Inject @FfiDispatcher lateinit var dispatcher: CoroutineDispatcher
     private val vault by lazy { ViewModelProvider(this)[VaultViewModel::class.java] }
     @Volatile private var foreground = false
+    private var vaultRequests by mutableIntStateOf(0)
+
+    /** The action of the shortcut calls this function on the main thread. */
+    internal var lockVault: () -> Unit = { vault.lock() }
 
     /** The activity is the host of the system prompt only while it is resumed. */
     internal val promptHost = PromptHost { takeIf { foreground } }
@@ -47,8 +57,31 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         window.applyScreenProtection()
         setContent {
-            PactTheme { PactNavDisplay(onLeaveVault = vault::lock) { VaultScreen(vault) } }
+            PactTheme {
+                PactNavDisplay(onLeaveVault = vault::lock, vaultRequests = vaultRequests) {
+                    VaultScreen(vault)
+                }
+            }
         }
+        if (savedInstanceState == null) handleShortcut(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleShortcut(intent)
+    }
+
+    /**
+     * The "Lock vault" shortcut locks the vault and shows the Vault destination. The code reads
+     * only the action: an extra or a data URI cannot change the result, and no shortcut approves or
+     * declines a request (docs/ARCHITECTURE.md §16.3). After a configuration change, for example a
+     * fold, a rotation, or a new window size, the activity keeps the intent of its launch. Thus
+     * `onCreate` handles the shortcut only at the first creation, and an open vault stays open.
+     */
+    private fun handleShortcut(intent: Intent?) {
+        if (intent?.action != ACTION_LOCK_VAULT) return
+        lockVault()
+        vaultRequests++
     }
 
     override fun onStart() {
