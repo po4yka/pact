@@ -97,7 +97,5 @@ Thumbs.db
 .claude/logs/
 # Python caches of the agent hook tests.
 __pycache__/
-.omc/*
-!.omc/skills/
 # Serena MCP server state (the zeroize-audit plugin starts Serena).
 .serena/
