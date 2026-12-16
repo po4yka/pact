@@ -22,6 +22,9 @@ SETUP = re.compile(
     r'|rustup toolchain install(?: "\$\{PACT_NIGHTLY\}" --profile minimal(?: --component [\w,-]+)?)?'
     r"""|'?"\$\{ANDROID_HOME\}/cmdline-tools/latest/bin/sdkmanager" --install(?: "[\w;.-]+")+'?"""
     r"|xcodebuild -version|set -euo pipefail|\}|install_tool\(\) \{"
+    r'|apps/ios/boot-simulator\.sh "iPhone 18 Pro Max" 27\.2'
+    r'|xcrun simctl bootstatus "\$PACT_SIMULATOR_ID"'
+    r'|test "\$ALL_PASSED" = true'
     r"|sudo xcode-select --switch /Applications/Xcode_[\d.]+\.app"
     rf"|curl --fail --silent --show-error --location --proto '=https' --output {QUOTED} (?:https://[\w./-]+|{QUOTED})"
     rf"|echo {QUOTED} \| sha256sum --check --strict -"
@@ -37,7 +40,8 @@ MAPPING = re.compile(r"^[\w-]+:(?:\s|$)")
 USES = re.compile(r"""^\s*(?:-\s+)?["']?uses["']?\s*:\s*["']?([^@\s"']*)""")
 USES_ANYWHERE = re.compile(r"""\buses["']?\s*:""")
 SETUP_ACTIONS = frozenset(
-    {"actions/checkout", "actions/setup-java", "gradle/actions/setup-gradle", "github/codeql-action/upload-sarif"}
+    {"actions/checkout", "actions/setup-java", "gradle/actions/setup-gradle", "github/codeql-action/upload-sarif",
+     "actions/cache", "actions/upload-artifact", "actions/download-artifact"}
 )
 ACTION_CHECKS: dict[str, str] = {"docker://fsfe/reuse": "reuse lint"}
 RUN = re.compile(r"^(\s*)(?:- )?run:\s*(.*)$")
@@ -233,7 +237,8 @@ class SelectionTest(unittest.TestCase):
 
     def test_app_change(self) -> None:
         self.assertEqual(check.areas_for(["apps/android/app/build.gradle.kts"]), ["android", "repo"])
-        self.assertEqual(check.areas_for(["apps/ios/test.sh"]), ["ios", "repo"])
+        for path in ("apps/ios/test.sh", ".github/workflows/ios.yml", "tools/ios_results.py"):
+            self.assertEqual(check.areas_for([path]), ["ios", "repo"])
 
     def test_missing_tool_is_named(self) -> None:
         absent = check.Check("repo", "x", "pact-no-such-tool --flag")

@@ -152,7 +152,8 @@ CHECKS: tuple[Check, ...] = (
     Check("ios", "SwiftLint analyzer", "apps/ios/analyze.sh", slow=True, ci=_same("apps/ios/analyze.sh")),
     Check("ios", "Enhanced Security", "apps/ios/check-enhanced-security.sh", slow=True,
           ci=_same("apps/ios/check-enhanced-security.sh")),
-    Check("ios", "tests", "apps/ios/test.sh", slow=True, ci=_same("apps/ios/test.sh")),
+    Check("ios", "application tests", "apps/ios/test.sh app", slow=True, ci=_same("apps/ios/test.sh app")),
+    Check("ios", "package tests", "apps/ios/test.sh packages", slow=True, ci=_same("apps/ios/test.sh packages")),
     Check(
         "ios", "Stage B application",
         "apps/ios/Exchange/build.sh && xcodebuild -quiet -project apps/ios/Exchange/Exchange.xcodeproj "
@@ -168,6 +169,8 @@ CHECKS: tuple[Check, ...] = (
           ci=_same("apps/ios/sanitize.sh address")),
     Check("ios", "Thread Sanitizer", "apps/ios/sanitize.sh thread", slow=True,
           ci=_same("apps/ios/sanitize.sh thread")),
+    Check("ios", "test inventories", "python3 tools/ios_results.py compare", slow=True,
+          ci=_same("python3 tools/ios_results.py compare")),
     Check("repo", "licenses", "reuse lint",
           fallback="uvx --from 'reuse[charset-normalizer]==6.3.0' reuse lint"),
     Check("repo", "spelling", "typos", ci=_same("typos")),
@@ -193,7 +196,7 @@ AREA_PREFIXES: dict[str, tuple[str, ...]] = {
     "rust": ("crates/", "fuzz/", "protocol/", "Cargo.", "rust-toolchain.toml", "rustfmt.toml", "clippy.toml",
              "deny.toml", "supply-chain/", "tools/packaging/", "tools/compatibility/", "tools/fuzz.sh"),
     "android": ("apps/android/", "crates/pact-ffi/"),
-    "ios": ("apps/ios/", "crates/pact-ffi/", "tools/packaging/"),
+    "ios": ("apps/ios/", "crates/pact-ffi/", "tools/packaging/", "tools/ios_results.py", ".github/workflows/ios.yml"),
 }
 
 
