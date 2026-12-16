@@ -83,7 +83,7 @@ internal class FakeAuthorizer(var rejection: PactErrorCategory? = null) : Cipher
     }
 }
 
-internal abstract class KeystoreFixture {
+internal open class KeystoreFixture {
     protected val directory: File = Files.createTempDirectory("secure-storage").toFile()
     protected val keys = FakeKeys()
     protected val authorizer = FakeAuthorizer()
