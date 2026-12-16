@@ -33,6 +33,12 @@ pub struct PreparedApproval {
     pub operation_id: PreparedOperationId,
     /// The local name of the contact who asks.
     pub requester: String,
+    /// The local name of the device of the contact who asks. The contact
+    /// header shows it (`docs/DESIGN.md` §4).
+    pub requester_device: String,
+    /// The trust state of the contact who asks. The contact header shows it
+    /// (`docs/DESIGN.md` §3.2, §4).
+    pub requester_trust: TrustState,
     /// The terms of the intent.
     pub terms: ReviewTerms,
     /// The freshness profile of the request.
@@ -128,6 +134,41 @@ pub enum KeyDataStatus {
     NotCurrent,
 }
 
+/// The trust state of a contact (`docs/ARCHITECTURE.md` §5.5). The UI maps
+/// each state to the role, the label, and the symbol of `docs/DESIGN.md`
+/// §3.2. It takes no decision from the state.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, uniffi::Enum)]
+pub enum TrustState {
+    /// The binding of the contact to a person is not verified.
+    Unverified,
+    /// The selected pairing procedure is complete.
+    Verified,
+    /// New keys or permissions are proposed.
+    ChangePending,
+    /// It is not confirmed that the available state is current.
+    Stale,
+    /// The local policy temporarily prohibits use.
+    Suspended,
+    /// A valid revocation event is known.
+    Revoked,
+    /// New keys are in verification after loss of access.
+    RecoveryPending,
+}
+
+impl From<pact_protocol::TrustState> for TrustState {
+    fn from(state: pact_protocol::TrustState) -> Self {
+        match state {
+            pact_protocol::TrustState::Unverified => Self::Unverified,
+            pact_protocol::TrustState::Verified => Self::Verified,
+            pact_protocol::TrustState::ChangePending => Self::ChangePending,
+            pact_protocol::TrustState::Stale => Self::Stale,
+            pact_protocol::TrustState::Suspended => Self::Suspended,
+            pact_protocol::TrustState::Revoked => Self::Revoked,
+            pact_protocol::TrustState::RecoveryPending => Self::RecoveryPending,
+        }
+    }
+}
+
 impl fmt::Debug for PreparedApproval {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str("PreparedApproval(..)")
@@ -170,6 +211,8 @@ impl TryFrom<&pact_protocol::PreparedApproval> for PreparedApproval {
                 bytes: approval.operation_id().as_bytes().to_vec(),
             },
             requester: review.requester.as_str().to_owned(),
+            requester_device: review.requester_device.as_str().to_owned(),
+            requester_trust: review.requester_trust.into(),
             terms: terms(&review.terms),
             freshness: match review.freshness {
                 pact_protocol::FreshnessProfile::Interactive => FreshnessProfile::Interactive,

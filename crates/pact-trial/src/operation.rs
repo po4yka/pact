@@ -19,7 +19,7 @@ use crate::{
 use pact_crypto::vault::SystemEntropy;
 use pact_protocol::{
     ContactLink, CriticalText, Decision, KeyDataStatus, LocalReview, PreparedApproval,
-    ResultContext, SessionBinding,
+    ResultContext, SessionBinding, TrustState,
     binding::{Deadline, Direction},
     response::Received,
 };
@@ -66,8 +66,11 @@ impl Session {
         let (content, _) = self.pairing.open(&route, packet)?;
         let pair = self.pairing.ready()?;
         let mut request = pair.bind(&content, false, now)?;
+        let device = CriticalText::new(fingerprint(route.sender.device.as_bytes()))?;
         let local = LocalReview {
-            requester: CriticalText::new(fingerprint(route.sender.device.as_bytes()))?,
+            requester: device.clone(),
+            requester_device: device,
+            requester_trust: TrustState::Verified,
             requester_member: pair.peer.member,
             key_data: KeyDataStatus::Current,
             authorization_prompts: e.prompts,

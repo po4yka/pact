@@ -20,7 +20,7 @@ use crate::response::{Payload, ReplyPins};
 use crate::text::CriticalText;
 use crate::{
     AuthorizationPrompts, Decision, KeyDataStatus, LocalReview, PinnedSigningBundle,
-    PreparedApproval, SessionBinding,
+    PreparedApproval, SessionBinding, TrustState,
 };
 
 const OPERATION: [u8; 32] = [0x5a; 32];
@@ -190,6 +190,8 @@ impl Case {
             .unwrap();
         let local = LocalReview {
             requester: CriticalText::new("Boris".to_owned()).unwrap(),
+            requester_device: CriticalText::new("Boris phone".to_owned()).unwrap(),
+            requester_trust: TrustState::Verified,
             requester_member: claim_intent().payer,
             key_data: KeyDataStatus::Current,
             authorization_prompts: AuthorizationPrompts::new(prompts).unwrap(),
