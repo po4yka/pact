@@ -1,0 +1,134 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.feature.request
+
+import android.content.Context
+import android.content.Intent
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+
+/** Opens the system share sheet with [text] as plain text. Pact does not record the chosen app. */
+fun shareText(context: Context, text: String) {
+    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+    context.startActivity(Intent.createChooser(send, null))
+}
+
+/**
+ * The send screen of a capsule (docs/DESIGN.md §5.5): the short line about the carrier, the line
+ * about the message format, and the "Send" action. When [firstSend] returns true, "Send" first
+ * shows the full explanation, and the share starts only after "Continue". [send] starts the share.
+ * [explanationShown] is the first state of the explanation: a screenshot test opens it without a
+ * tap.
+ */
+@Composable
+fun SendScreen(
+    kind: SendKind,
+    firstSend: () -> Boolean,
+    send: () -> Unit,
+    close: () -> Unit,
+    modifier: Modifier = Modifier,
+    explanationShown: Boolean = false,
+) {
+    var explaining by remember { mutableStateOf(explanationShown) }
+    Scaffold(
+        modifier = modifier,
+        contentWindowInsets = WindowInsets.safeDrawing,
+        topBar = { SendTopBar(kind, close) },
+    ) { padding ->
+        Column(
+            Modifier.fillMaxSize()
+                .padding(padding)
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Text(
+                stringResource(R.string.send_short_line),
+                style = MaterialTheme.typography.bodyLarge,
+            )
+            Text(
+                stringResource(R.string.send_candidate_line),
+                style = MaterialTheme.typography.bodyLarge,
+            )
+            Button(
+                onClick = { if (firstSend()) explaining = true else send() },
+                Modifier.fillMaxWidth(),
+            ) {
+                Text(stringResource(R.string.send_action))
+            }
+        }
+        if (explaining) {
+            CarrierExplanation(
+                onContinue = {
+                    explaining = false
+                    send()
+                },
+                onCancel = { explaining = false },
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SendTopBar(kind: SendKind, close: () -> Unit) {
+    val title =
+        when (kind) {
+            SendKind.Request -> R.string.send_title_request
+            SendKind.Answer -> R.string.send_title_answer
+        }
+    TopAppBar(
+        title = { Text(stringResource(title)) },
+        navigationIcon = {
+            IconButton(onClick = close) {
+                Icon(
+                    painterResource(R.drawable.request_close),
+                    contentDescription = stringResource(R.string.review_close),
+                )
+            }
+        },
+    )
+}
+
+@Composable
+private fun CarrierExplanation(onContinue: () -> Unit, onCancel: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onCancel,
+        title = { Text(stringResource(R.string.send_explain_title)) },
+        text = { Text(stringResource(R.string.send_explain_text)) },
+        confirmButton = {
+            TextButton(onClick = onContinue) {
+                Text(stringResource(R.string.send_explain_continue))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onCancel) { Text(stringResource(R.string.confirm_cancel)) }
+        },
+    )
+}

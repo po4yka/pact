@@ -1,0 +1,124 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.feature.request
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
+import com.github.takahirom.roborazzi.captureRoboImage
+import com.github.takahirom.roborazzi.captureScreenRoboImage
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+private const val SHOTS = "src/test/screenshots"
+private const val RU = "ru-rRU-w390dp-h1200dp-xxhdpi"
+
+@OptIn(ExperimentalRoborazziApi::class)
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w390dp-h1200dp-xxhdpi")
+class SendScreenTest {
+    @get:Rule val compose = createComposeRule()
+    @get:Rule val overlays = GrantHideOverlayWindowsRule()
+
+    private var sent = 0
+
+    private fun show(
+        kind: SendKind,
+        first: Boolean,
+        dark: Boolean = false,
+        explained: Boolean = false,
+    ) {
+        compose.setContent {
+            Themed(dark) {
+                SendScreen(kind, { first }, { sent++ }, {}, explanationShown = explained)
+            }
+        }
+    }
+
+    @Test
+    fun aLaterSendShowsTheShortLineAndSendsAtOnce() {
+        show(SendKind.Request, first = false)
+        compose.onNodeWithText("Send the request").assertIsDisplayed()
+        compose
+            .onNodeWithText(
+                "The app that you send with can see that you send Pact data, and to whom.",
+            )
+            .assertIsDisplayed()
+        compose.onNodeWithText("The message format is a candidate.").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/send_request.png")
+        compose.onNodeWithText("Send").performClick()
+        assertEquals(1, sent)
+    }
+
+    @Test
+    @Config(qualifiers = RU)
+    fun theRussianAnswerSendScreenInTheDarkTheme() {
+        show(SendKind.Answer, first = false, dark = true)
+        compose.onNodeWithText("Отправка ответа").assertIsDisplayed()
+        compose.onNodeWithText("Формат сообщения — кандидат.").assertIsDisplayed()
+        compose.onNodeWithText("Отправить").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/send_answer_ru_dark.png")
+    }
+
+    @Test
+    @Config(qualifiers = "w390dp-h2400dp-xxhdpi")
+    fun theSendScreenAtLargeText() {
+        RuntimeEnvironment.setFontScale(2f)
+        show(SendKind.Answer, first = false)
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/send_answer_large.png")
+    }
+
+    @Test
+    fun theFirstSendAsksBeforeTheShareSheetAndCancelSendsNothing() {
+        show(SendKind.Request, first = true)
+        compose.onNodeWithText("Send").performClick()
+        assertEquals(0, sent)
+        compose.onNodeWithText("Before you send").assertIsDisplayed()
+        compose.onNodeWithText("Cancel").performClick()
+        assertEquals(0, sent)
+        compose.onNodeWithText("Send").performClick()
+        compose.onNodeWithText("Continue").performClick()
+        assertEquals(1, sent)
+    }
+
+    @Test
+    fun theFullExplanation() {
+        show(SendKind.Request, first = true, explained = true)
+        compose.onNodeWithText("Before you send").assertIsDisplayed()
+        compose.onNode(isDialog()).assertAccessible()
+        captureScreenRoboImage("$SHOTS/send_explanation.png")
+    }
+
+    @Test
+    @Config(qualifiers = RU)
+    fun theRussianExplanationInTheDarkTheme() {
+        show(SendKind.Request, first = true, dark = true, explained = true)
+        compose.onNodeWithText("Перед отправкой").assertIsDisplayed()
+        compose.onNodeWithText("Продолжить").assertIsDisplayed()
+        compose.onNode(isDialog()).assertAccessible()
+        captureScreenRoboImage("$SHOTS/send_explanation_ru_dark.png")
+    }
+
+    @Test
+    @Config(qualifiers = "w390dp-h2400dp-xxhdpi")
+    fun theExplanationAtLargeText() {
+        RuntimeEnvironment.setFontScale(2f)
+        show(SendKind.Request, first = true, explained = true)
+        compose.onNode(isDialog()).assertAccessible()
+        captureScreenRoboImage("$SHOTS/send_explanation_large.png")
+    }
+}

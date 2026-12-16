@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -109,6 +110,7 @@ internal fun FailureContent(
 internal fun SignedContent(
     model: ReviewModel,
     state: DecisionState.Signed,
+    send: () -> Unit,
     done: () -> Unit,
     padding: PaddingValues,
 ) {
@@ -127,6 +129,9 @@ internal fun SignedContent(
             Modifier.sensitiveData(),
             style = MaterialTheme.typography.bodyLarge,
         )
+        Button(send, Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.signed_send_answer))
+        }
         OutlinedButton(done, Modifier.fillMaxWidth()) { Text(stringResource(R.string.signed_done)) }
     }
 }

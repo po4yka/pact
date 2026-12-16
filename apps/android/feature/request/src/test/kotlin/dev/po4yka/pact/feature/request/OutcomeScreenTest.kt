@@ -13,9 +13,14 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import dev.po4yka.pact.core.ffi.AuthorizationStep
 import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.DecisionFailure
+import dev.po4yka.pact.core.ffi.FactStatus
+import dev.po4yka.pact.core.ffi.FactSubject
+import dev.po4yka.pact.core.ffi.KeyData
 import dev.po4yka.pact.core.ffi.ResponseResult
+import dev.po4yka.pact.core.ffi.ResultFact
 import dev.po4yka.pact.core.ffi.SignedAnswer
 import java.time.Duration
+import kotlinx.collections.immutable.persistentListOf
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -114,6 +119,25 @@ class OutcomeScreenTest {
         }
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/result_rejected.png")
+    }
+
+    @Test
+    fun failedKeyDataAndDisplayChecksHaveTheirOwnTexts() {
+        showResult(
+            ResponseResult(
+                facts =
+                    persistentListOf(
+                        ResultFact(FactSubject.Keys(KeyData.Current), FactStatus.Failed),
+                        ResultFact(FactSubject.TrustedDisplay, FactStatus.Failed),
+                    ),
+                headline = 0,
+                decision = null,
+            ),
+        )
+        compose.onAllNodes(hasText("The key data is not current")).fetchSemanticsNodes().let {
+            assertEquals(2, it.size)
+        }
+        compose.onNodeWithText("The display proof could not be verified").assertIsDisplayed()
     }
 
     @Test

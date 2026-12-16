@@ -1,0 +1,188 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.feature.request
+
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.captureRoboImage
+import dev.po4yka.pact.core.ffi.Decision
+import dev.po4yka.pact.core.ffi.SignedAnswer
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+private const val SHOTS = "src/test/screenshots"
+private const val RU = "ru-rRU-w390dp-h1200dp-xxhdpi"
+private val CONTACT = InboxState(hasContact = true)
+private val FULL =
+    InboxState(hasContact = true, incoming = request(), outgoing = true, answer = true)
+
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w390dp-h1200dp-xxhdpi")
+class InboxScreenTest {
+    @get:Rule val compose = createComposeRule()
+
+    private var pasted: List<String?> = emptyList()
+    private var contactChecks = 0
+
+    private fun show(state: InboxState, label: String, dark: Boolean = false) {
+        val actions = InboxActions({}, {}, {}, { contactChecks++ }, { pasted = pasted + it })
+        compose.setContent { Themed(dark) { InboxScreen(state, label, actions) } }
+    }
+
+    @Composable
+    private fun signed(dark: Boolean = false) {
+        Themed(dark) {
+            RequestScreen(
+                model(),
+                DecisionState.Signed(SignedAnswer(byteArrayOf(1), Decision.Approve)),
+                NO_ACTIONS,
+            )
+        }
+    }
+
+    @Test
+    fun withoutAContactTheInboxHasOneSentenceAndNoAction() {
+        show(InboxState(), "Paired device")
+        compose.onNodeWithText("Requests").assertIsDisplayed()
+        compose
+            .onNodeWithText("Pair with a contact in person to send and receive requests.")
+            .assertIsDisplayed()
+        assertEquals(0, compose.onAllNodesWithTextCount("Paste from a message"))
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/inbox_no_contact.png")
+    }
+
+    @Test
+    @Config(qualifiers = RU)
+    fun theRussianInboxWithoutAContact() {
+        show(InboxState(), "Устройство из пары", dark = true)
+        compose.onNodeWithText("Запросы").assertIsDisplayed()
+        compose.onNodeWithText("Создайте пару", substring = true).assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/inbox_no_contact_ru_dark.png")
+    }
+
+    @Test
+    fun anEmptyInboxWithAContactOffersTheTwoActions() {
+        show(CONTACT, "Paired device")
+        compose.onNodeWithText("No requests.").assertIsDisplayed()
+        compose.onNodeWithText("Paste from a message").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/inbox_empty.png")
+        compose.onNodeWithText("Send a contact check").performClick()
+        assertEquals(1, contactChecks)
+    }
+
+    @Test
+    @Config(qualifiers = RU)
+    fun theRussianEmptyInbox() {
+        show(CONTACT, "Устройство из пары")
+        compose.onNodeWithText("Запросов нет.").assertIsDisplayed()
+        compose.onNodeWithText("Отправить проверку связи").assertIsDisplayed()
+        compose.onNodeWithText("Вставить из сообщения").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/inbox_empty_ru.png")
+    }
+
+    @Test
+    fun theRowsKeepTheOrderIncomingOutgoingAnswer() {
+        show(FULL, "Paired device")
+        compose.onNodeWithText("Contact check from Paired device").assertIsDisplayed()
+        compose.onNodeWithText("The request ends in 4 minutes").assertIsDisplayed()
+        compose.onNodeWithText("Contact check for Paired device").assertIsDisplayed()
+        compose.onNodeWithText("Waiting for an answer").assertIsDisplayed()
+        compose.onNodeWithText("Your answer to Paired device").assertIsDisplayed()
+        assertEquals(0, compose.onAllNodesWithTextCount("Send a contact check"))
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/inbox_rows.png")
+    }
+
+    @Test
+    @Config(qualifiers = RU)
+    fun theRussianRowsInTheDarkTheme() {
+        show(FULL, "Устройство из пары", dark = true)
+        compose.onNodeWithText("Проверка связи от: Устройство из пары").assertIsDisplayed()
+        compose.onNodeWithText("Ожидание ответа").assertIsDisplayed()
+        compose.onNodeWithText("Ваш ответ для: Устройство из пары").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/inbox_rows_ru_dark.png")
+    }
+
+    @Test
+    @Config(qualifiers = "w390dp-h2400dp-xxhdpi")
+    fun theRowsAtLargeText() {
+        RuntimeEnvironment.setFontScale(2f)
+        show(FULL, "Paired device")
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/inbox_rows_large.png")
+    }
+
+    @Test
+    fun aPasteErrorShowsTheMessageAboveTheRows() {
+        show(CONTACT.copy(message = InboxMessage.NothingUsable), "Paired device")
+        compose.onNodeWithText("The clipboard has no Pact request or answer.").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/inbox_paste_error.png")
+    }
+
+    @Test
+    @Config(qualifiers = RU)
+    fun theRussianRejectedMessageNamesTheContact() {
+        show(CONTACT.copy(message = InboxMessage.CouldNotOpen), "Устройство из пары")
+        compose
+            .onNodeWithText(
+                "Pact не удалось открыть это сообщение. Сеанс с контактом Устройство из пары завершён.",
+            )
+            .assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/inbox_paste_rejected_ru.png")
+    }
+
+    @Test
+    fun theClipboardIsReadOnlyWhenTheUserTapsPaste() {
+        val context = RuntimeEnvironment.getApplication()
+        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        clipboard.setPrimaryClip(ClipData.newPlainText("text", "pact1:AQID"))
+        show(CONTACT, "Paired device")
+        assertEquals(emptyList<String?>(), pasted)
+        compose.onNodeWithText("Paste from a message").performClick()
+        assertEquals(listOf<String?>("pact1:AQID"), pasted)
+    }
+
+    @Test
+    fun theSignedAnswerOffersToSendItBeforeDone() {
+        compose.setContent { signed() }
+        compose.onNodeWithText("Send the answer").assertIsDisplayed()
+        compose.onNodeWithText("Done").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/signed_send.png")
+    }
+
+    @Test
+    @Config(qualifiers = RU)
+    fun theRussianSignedAnswerInTheDarkTheme() {
+        compose.setContent { signed(dark = true) }
+        compose.onNodeWithText("Отправить ответ").assertIsDisplayed()
+        compose.onNodeWithText("Готово").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/signed_send_ru_dark.png")
+    }
+}
+
+private fun androidx.compose.ui.test.junit4.ComposeContentTestRule.onAllNodesWithTextCount(
+    text: String,
+): Int = onAllNodes(androidx.compose.ui.test.hasText(text)).fetchSemanticsNodes().size

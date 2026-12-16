@@ -11,19 +11,26 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import dagger.hilt.android.AndroidEntryPoint
 import dev.po4yka.pact.core.designsystem.PactTheme
 import dev.po4yka.pact.core.ffi.FfiDispatcher
 import dev.po4yka.pact.core.ffi.VaultFileAccess
+import dev.po4yka.pact.core.ffi.requestSession
 import dev.po4yka.pact.core.ffi.rustVaultSession
+import dev.po4yka.pact.core.platform.ApprovalKeyStore
 import dev.po4yka.pact.core.platform.KeystoreSecureStorage
 import dev.po4yka.pact.core.platform.PromptHost
 import dev.po4yka.pact.core.platform.VaultDirectory
 import dev.po4yka.pact.core.platform.readVaultBootTime
+import dev.po4yka.pact.feature.request.InboxModel
+import dev.po4yka.pact.feature.request.PromptApprovalSigner
+import dev.po4yka.pact.feature.request.RequestsHost
 import dev.po4yka.pact.feature.vault.VaultScreen
 import dev.po4yka.pact.feature.vault.VaultViewModel
 import javax.inject.Inject
@@ -45,6 +52,15 @@ class MainActivity : ComponentActivity() {
 
     /** The activity is the host of the system prompt only while it is resumed. */
     internal val promptHost = PromptHost { takeIf { foreground } }
+
+    /**
+     * The request flow of the trial path. It is null in a release build. Nothing of it is saved.
+     */
+    private val requestModel: InboxModel? by lazy {
+        requestSession(PromptApprovalSigner(ApprovalKeyStore(), promptHost), dispatcher)?.let {
+            InboxModel(it, lifecycleScope)
+        }
+    }
     private val screenOff =
         object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
@@ -56,9 +72,17 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         window.applyScreenProtection()
+        val requests: (@Composable (onTask: (Boolean) -> Unit) -> Unit)? =
+            requestModel?.let { model ->
+                { onTask -> RequestsHost(model, onTask = onTask) }
+            }
         setContent {
             PactTheme {
-                PactNavDisplay(onLeaveVault = vault::lock, vaultRequests = vaultRequests) {
+                PactNavDisplay(
+                    onLeaveVault = vault::lock,
+                    vaultRequests = vaultRequests,
+                    requests = requests,
+                ) {
                     VaultScreen(vault)
                 }
             }
@@ -132,6 +156,7 @@ class MainActivity : ComponentActivity() {
 
     internal fun lockForBackground() {
         foreground = false
+        requestModel?.lock()
         vault.leaveForeground()
     }
 }

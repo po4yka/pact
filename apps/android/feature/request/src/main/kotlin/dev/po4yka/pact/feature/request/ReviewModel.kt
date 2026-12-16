@@ -37,7 +37,7 @@ data class ReviewContact(
 /**
  * The actions of the decision screens. [close] ends the review without a decision. [reviewAgain]
  * belongs to the host: after a failure the Rust core ended the operation, so the host prepares the
- * request again (docs/DESIGN.md §5.2.3, item 5).
+ * request again (docs/DESIGN.md §5.2.3, item 5). [send] opens the send screen of the signed answer.
  */
 @Immutable
 data class DecisionActions(
@@ -46,21 +46,31 @@ data class DecisionActions(
     val cancelConfirmation: () -> Unit,
     val reviewAgain: () -> Unit,
     val close: () -> Unit,
+    val send: () -> Unit = {},
 ) {
     companion object {
-        /** The actions that drive [flow], with the [reviewAgain] and [close] of the host. */
-        fun of(flow: DecisionFlow, reviewAgain: () -> Unit, close: () -> Unit): DecisionActions =
+        /**
+         * The actions that drive [flow], with the [reviewAgain], [close], and [send] of the host.
+         */
+        fun of(
+            flow: DecisionFlow,
+            reviewAgain: () -> Unit,
+            close: () -> Unit,
+            send: () -> Unit = {},
+        ): DecisionActions =
             DecisionActions(
                 flow::select,
                 flow::confirm,
                 flow::cancelConfirmation,
                 reviewAgain,
                 close,
+                send,
             )
     }
 }
 
 /** The clock of the deadline text. Tests give a fixed clock. */
+@Suppress("ComposeCompositionLocalUsage")
 val LocalReviewClock: ProvidableCompositionLocal<Clock> = staticCompositionLocalOf {
     Clock.systemDefaultZone()
 }

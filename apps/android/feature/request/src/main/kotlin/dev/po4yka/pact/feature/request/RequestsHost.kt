@@ -1,0 +1,109 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.feature.request
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import dev.po4yka.pact.core.designsystem.PaneBackHandler
+import dev.po4yka.pact.core.designsystem.TrustStatePresentation
+import dev.po4yka.pact.core.designsystem.backPreview
+import dev.po4yka.pact.core.designsystem.rememberBackProgress
+
+/**
+ * The Requests destination on the trial path: the inbox, the review of a request, the result, and
+ * the send screen. The route is local state of [model], not a navigation key, so no capsule bytes
+ * go to the saved back stack. The back gesture ends the review or the send and returns to the inbox
+ * (docs/DESIGN.md §5.2); it does nothing while the system prompts run.
+ *
+ * [onTask] reports true while a screen of one task shows (the review or the result). The
+ * application hides its navigation bar then, so it does not cover the terms.
+ */
+@Composable
+fun RequestsHost(
+    model: InboxModel,
+    modifier: Modifier = Modifier,
+    onTask: (Boolean) -> Unit = {},
+) {
+    val route by model.route.collectAsState()
+    val backProgress = rememberBackProgress()
+    val report by rememberUpdatedState(onTask)
+    val task = route is RequestRoute.Review || route is RequestRoute.Result
+    LaunchedEffect(Unit) { model.refresh() }
+    LaunchedEffect(task) { report(task) }
+    DisposableEffect(Unit) { onDispose { report(false) } }
+    when (val current = route) {
+        RequestRoute.Inbox -> InboxRoute(model, modifier)
+        is RequestRoute.Review -> ReviewRoute(model, current, modifier.backPreview(backProgress))
+        is RequestRoute.Result ->
+            ResultScreen(current.result, model::back, modifier.backPreview(backProgress))
+        is RequestRoute.Send -> SendRoute(model, current.kind, modifier.backPreview(backProgress))
+    }
+    PaneBackHandler(enabled = route != RequestRoute.Inbox, backProgress, model::back)
+}
+
+@Composable
+private fun InboxRoute(model: InboxModel, modifier: Modifier = Modifier) {
+    val state by model.state.collectAsState()
+    InboxScreen(
+        state,
+        stringResource(R.string.inbox_contact_label),
+        InboxActions(
+            openIncoming = model::openIncoming,
+            sendRequestAgain = { model.send(SendKind.Request) },
+            sendAnswerAgain = { model.send(SendKind.Answer) },
+            sendContactCheck = model::sendContactCheck,
+            paste = model::paste,
+        ),
+        modifier,
+    )
+}
+
+@Composable
+private fun ReviewRoute(
+    model: InboxModel,
+    route: RequestRoute.Review,
+    modifier: Modifier = Modifier,
+) {
+    val decision by route.flow.state.collectAsState()
+    val label = stringResource(R.string.inbox_contact_label)
+    val review =
+        remember(route.request, label) {
+            ReviewModel(route.request, ReviewContact(label, TrustStatePresentation.Verified))
+        }
+    RequestScreen(
+        review,
+        decision,
+        DecisionActions.of(
+            route.flow,
+            reviewAgain = model::reviewAgain,
+            close = model::back,
+            send = { model.send(SendKind.Answer) },
+        ),
+        modifier,
+    )
+}
+
+@Composable
+private fun SendRoute(model: InboxModel, kind: SendKind, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    SendScreen(
+        kind = kind,
+        firstSend = { model.carrierExplanationPending },
+        send = {
+            model.textToSend(kind)?.let {
+                model.markCarrierExplained()
+                shareText(context, it)
+            }
+        },
+        close = model::back,
+        modifier = modifier,
+    )
+}

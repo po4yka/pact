@@ -27,6 +27,8 @@ import dev.po4yka.pact.core.designsystem.StatusContent
 import dev.po4yka.pact.core.designsystem.StatusRole
 import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.ResponseResult
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 
 /**
  * The result of a response (docs/DESIGN.md §5.3): the fact that the Rust core names as the
@@ -44,7 +46,7 @@ fun ResultScreen(
     modifier: Modifier = Modifier,
     haptics: Boolean = true,
 ) {
-    val facts = result.facts.map { it.content() }
+    val facts = result.facts.map { it.content() }.toImmutableList()
     val headline = result.headline?.let { facts.getOrNull(it) }
     ResultFeedback(result, facts, haptics)
     Scaffold(
@@ -80,7 +82,11 @@ fun ResultScreen(
  * custom pattern, and the vault preference can turn the feedback off.
  */
 @Composable
-private fun ResultFeedback(result: ResponseResult, facts: List<StatusContent>, enabled: Boolean) {
+private fun ResultFeedback(
+    result: ResponseResult,
+    facts: ImmutableList<StatusContent>,
+    enabled: Boolean,
+) {
     val view = LocalView.current
     val success =
         result.decision == Decision.Approve &&

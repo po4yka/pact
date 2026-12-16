@@ -22,9 +22,10 @@ import androidx.compose.ui.unit.dp
  *
  * The name is the name that the user gave during pairing. A name inside a request does not replace
  * it (docs/DESIGN.md §4). The header shows the name and the device name exactly as the caller gives
- * them. The name has the heading semantics. The list item merges the name and the device name into
- * its node. That node and the two text nodes are sensitive data: only an accessibility tool gets
- * them (docs/ARCHITECTURE.md §14.9).
+ * them. The device name has the primary text color, because the secondary color does not have a
+ * contrast of 4.5:1 on each background. The name has the heading semantics. The list item merges
+ * the name and the device name into its node. That node and the two text nodes are sensitive data:
+ * only an accessibility tool gets them (docs/ARCHITECTURE.md §14.9).
  */
 @Composable
 public fun ContactHeader(
@@ -40,7 +41,11 @@ public fun ContactHeader(
         },
         supportingContent = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(text = deviceName, modifier = Modifier.sensitiveData())
+                Text(
+                    text = deviceName,
+                    modifier = Modifier.sensitiveData(),
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
                 StatusView(status, Modifier.fillMaxWidth())
             }
         },

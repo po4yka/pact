@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="review_title">Review request</string>
     <string name="review_close">Close the request</string>
     <string name="review_question_contact_check">%1$s asks this device to answer a contact check.</string>
@@ -17,7 +17,7 @@
     </plurals>
     <string name="deadline_under_minute">The request ends in less than 1 minute</string>
     <string name="deadline_answer_by">Answer by %1$s</string>
-    <string name="deadline_expired">The request expired</string>
+    <string name="deadline_expired" tools:ignore="DuplicateStrings">The request expired</string>
     <string name="freshness_interactive">Live request</string>
     <string name="freshness_deferred">Deferred request. Its freshness depends on the clock of this device.</string>
     <string name="key_data_not_current">Key data may be out of date</string>
@@ -50,7 +50,7 @@
     <string name="failure_lockout">Too many attempts. Unlock the device with its PIN, pattern, or password, then review the request again.</string>
     <string name="failure_unavailable_title">Authorization is not available</string>
     <string name="failure_unavailable">This device cannot confirm your identity now.</string>
-    <string name="failure_expired_title">The request expired</string>
+    <string name="failure_expired_title" tools:ignore="DuplicateStrings">The request expired</string>
     <string name="failure_expired">The deadline passed before the answer was ready.</string>
     <string name="failure_unknown_title">Result unknown</string>
     <string name="failure_unknown">Pact cannot confirm whether the answer was saved. Do not decide again until Pact checks it.</string>
@@ -64,6 +64,7 @@
     <string name="signed_approved">You approved this request</string>
     <string name="signed_declined">You declined this request</string>
     <string name="signed_send">Send the answer to %1$s to complete the check.</string>
+    <string name="signed_send_answer" tools:ignore="DuplicateStrings">Send the answer</string>
     <string name="signed_done">Done</string>
 
     <string name="result_title">Result</string>
@@ -92,4 +93,28 @@
     <string name="subject_fresh">Freshness</string>
     <string name="subject_keys">Key data</string>
     <string name="subject_display">Display proof</string>
+
+    <string name="inbox_title">Requests</string>
+    <string name="inbox_no_contact">Pair with a contact in person to send and receive requests.</string>
+    <string name="inbox_empty">No requests.</string>
+    <string name="inbox_contact_label">Paired device</string>
+    <string name="inbox_action_request">Send a contact check</string>
+    <string name="inbox_action_paste">Paste from a message</string>
+    <string name="inbox_incoming">Contact check from %1$s</string>
+    <string name="inbox_outgoing">Contact check for %1$s</string>
+    <string name="inbox_outgoing_waiting">Waiting for an answer</string>
+    <string name="inbox_answer">Your answer to %1$s</string>
+    <string name="inbox_send_again">Send again</string>
+    <string name="inbox_paste_nothing">The clipboard has no Pact request or answer.</string>
+    <string name="inbox_paste_rejected">Pact could not open this message. The session with %1$s ended.</string>
+    <string name="inbox_request_failed">Pact could not make the request. The session with %1$s ended.</string>
+
+    <string name="send_title_request">Send the request</string>
+    <string name="send_title_answer" tools:ignore="DuplicateStrings">Send the answer</string>
+    <string name="send_short_line">The app that you send with can see that you send Pact data, and to whom.</string>
+    <string name="send_candidate_line">The message format is a candidate.</string>
+    <string name="send_action">Send</string>
+    <string name="send_explain_title">Before you send</string>
+    <string name="send_explain_text">The app that you send with can see that you send Pact data, and to whom. It cannot read the message. The company that runs the app can keep this information and give it to others.</string>
+    <string name="send_explain_continue">Continue</string>
 </resources>

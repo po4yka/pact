@@ -47,7 +47,8 @@ fun RequestScreen(
             }
             is DecisionState.Authorizing -> AuthorizingContent(state, padding)
             is DecisionState.Failed -> FailureContent(model, state.failure, actions, padding)
-            is DecisionState.Signed -> SignedContent(model, state, actions.close, padding)
+            is DecisionState.Signed ->
+                SignedContent(model, state, actions.send, actions.close, padding)
         }
     }
 }
@@ -61,7 +62,7 @@ private val DecisionState.closable: Boolean
 private fun RequestScaffold(
     title: String,
     close: (() -> Unit)?,
-    modifier: Modifier,
+    modifier: Modifier = Modifier,
     content: @Composable (PaddingValues) -> Unit,
 ) {
     Scaffold(

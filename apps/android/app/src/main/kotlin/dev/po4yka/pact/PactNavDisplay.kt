@@ -24,7 +24,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -96,18 +99,21 @@ private fun MutableList<NavKey>.popDestination() {
     if (size > 1) removeLastOrNull()
 }
 
+@Suppress("LongMethod")
 @Composable
 fun PactNavDisplay(
     onLeaveVault: () -> Unit,
     modifier: Modifier = Modifier,
     vaultRequests: Int = 0,
+    requests: (@Composable (onTask: (Boolean) -> Unit) -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
+    var taskScreen by remember { mutableStateOf(false) }
     val backStack = rememberNavBackStack(navigationStateConfiguration, VaultKey)
     val select: (NavKey) -> Unit = { openDestination(backStack, it, onLeaveVault) }
     VaultRequestEffect(vaultRequests) { openDestination(backStack, VaultKey, onLeaveVault) }
     val current = if (backStack.last() is ProfileKey) AboutKey else backStack.last()
-    PactDestinations(current, select, modifier) { split ->
+    PactDestinations(current, select, modifier, showNavigation = !taskScreen) { split ->
         val pane = (backStack.last() as? ProfileKey)?.takeIf { split }
         val backProgress = rememberBackProgress()
         val transitions = rememberNavTransitions()
@@ -143,6 +149,7 @@ fun PactNavDisplay(
                                 paneModifier = Modifier.backPreview(backProgress),
                                 onOpenProfile = select,
                                 onBack = backStack::closeProfile,
+                                requests = requests?.let { host -> { host { taskScreen = it } } },
                             )
                         },
                 )
@@ -164,6 +171,7 @@ private fun PactDestinations(
     current: NavKey,
     select: (NavKey) -> Unit,
     modifier: Modifier = Modifier,
+    showNavigation: Boolean = true,
     content: @Composable (Boolean) -> Unit,
 ) {
     BoxWithConstraints(modifier.fillMaxSize()) {
@@ -171,7 +179,7 @@ private fun PactDestinations(
         val wide = maxWidth >= 600.dp
         val coveredEdge = if (wide) WindowInsetsSides.Start else WindowInsetsSides.Bottom
         Row(Modifier.fillMaxSize()) {
-            if (wide) {
+            if (wide && showNavigation) {
                 NavigationRail(
                     windowInsets =
                         barInsets.only(
@@ -194,7 +202,7 @@ private fun PactDestinations(
                 ) {
                     content(maxWidth >= profilePaneWidth)
                 }
-                if (!wide) {
+                if (!wide && showNavigation) {
                     NavigationBar(
                         windowInsets =
                             barInsets.only(
