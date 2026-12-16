@@ -54,9 +54,6 @@ private fun TokenInteraction(motion: Boolean) {
     val scope = rememberCoroutineScope()
     val scheme = MaterialTheme.motionScheme
     val token = remember(motion, scope, scheme) { TokenMotion(scope, motion, scheme) }
-    val travel = with(LocalDensity.current) { 44.dp.toPx() }
-    val gesture = rememberDraggableState { delta -> token.drag(delta / travel) }
-    val press = ripple(color = MaterialTheme.colorScheme.surface)
     val open = token.isOpen
     val description = stringResource(R.string.about_token_label)
     val action = stringResource(if (open) R.string.about_token_close else R.string.about_token_open)
@@ -76,21 +73,7 @@ private fun TokenInteraction(motion: Boolean) {
                         contentDescription = description
                         if (!motion) stateDescription = position
                     }
-                    .clickable(
-                        interactionSource = null,
-                        indication = press,
-                        role = Role.Button,
-                        onClickLabel = action,
-                    ) {
-                        token.tap(open)
-                    }
-                    .draggable(
-                        state = gesture,
-                        orientation = Orientation.Horizontal,
-                        enabled = motion,
-                        onDragStarted = { token.startDrag() },
-                        onDragStopped = { velocity -> token.finishDrag(velocity / travel) },
-                    ),
+                    .tokenGestures(token, motion, action),
         )
         Text(
             stringResource(R.string.about_token_story),
@@ -104,6 +87,32 @@ private fun TokenInteraction(motion: Boolean) {
             textAlign = TextAlign.Center,
         )
     }
+}
+
+/**
+ * A tap shows a ripple in the surface color, which is visible on the disc face. A horizontal drag
+ * moves the halves when motion is on.
+ */
+@Composable
+private fun Modifier.tokenGestures(token: TokenMotion, motion: Boolean, action: String): Modifier {
+    val travel = with(LocalDensity.current) { 44.dp.toPx() }
+    val gesture = rememberDraggableState { delta -> token.drag(delta / travel) }
+    val open = token.isOpen
+    return clickable(
+            interactionSource = null,
+            indication = ripple(color = MaterialTheme.colorScheme.surface),
+            role = Role.Button,
+            onClickLabel = action,
+        ) {
+            token.tap(open)
+        }
+        .draggable(
+            state = gesture,
+            orientation = Orientation.Horizontal,
+            enabled = motion,
+            onDragStarted = { token.startDrag() },
+            onDragStopped = { velocity -> token.finishDrag(velocity / travel) },
+        )
 }
 
 /** The largest release speed, in separations for each second. */
@@ -167,10 +176,12 @@ private class TokenMotion(
  * opens the halves. Beyond the full travel, an outward movement does not open them more.
  */
 internal fun releaseSpeed(distance: Float, speed: Float): Float {
-    if (abs(distance) < MIN_SEPARATION) return 0f
     val outward = if (distance < 0f) -speed else speed
-    if (abs(distance) >= 1f && outward > 0f) return 0f
-    return outward.coerceIn(-MAX_RELEASE_SPEED, MAX_RELEASE_SPEED)
+    return when {
+        abs(distance) < MIN_SEPARATION -> 0f
+        abs(distance) >= 1f && outward > 0f -> 0f
+        else -> outward.coerceIn(-MAX_RELEASE_SPEED, MAX_RELEASE_SPEED)
+    }
 }
 
 private const val MIN_SEPARATION = 0.01f
