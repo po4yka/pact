@@ -37,23 +37,9 @@ import androidx.compose.ui.unit.dp
 internal const val DISC_HALF_PATH =
     "M 47 5.1 Q 49.4 5 49 7.5 L 43.1 45.25 Q 42.7 47.25 44.5 48.2 L 48.5 51.8 Q 50.3 52.75 49.9 54.75 L 44 92.5 Q 43.6 94.7 41.4 94.17 C 20.66 90.15 5 71.92 5 50 C 5 26.16 23.55 6.65 47 5.1 Z"
 
-private val discCenter = Offset(50f, 50f)
 private const val GAP_DURATION_MILLIS = 260
 private const val ENGRAVING_DURATION_MILLIS = 310
 private const val HALF_TURN_DEGREES = 180f
-
-/** One cached engraving path per size. Both halves use the same orientation at rest. */
-private fun engraving(count: Int): Path =
-    Path().apply {
-        repeat(count) { index ->
-            val oval =
-                Path().apply {
-                    addOval(Rect(-38f, -16f, 38f, 16f))
-                    transform(Matrix().apply { rotateZ(index * HALF_TURN_DEGREES / count) })
-                }
-            addPath(oval, discCenter)
-        }
-    }
 
 /** Stage 0 is neutral. Only the comparison step changes tone. The cut stays open. */
 @Composable
@@ -157,6 +143,20 @@ private class DiscArtwork(
     compact: Boolean,
     highContrast: Boolean,
 ) {
+    /** One cached engraving path per size. Both halves use the same orientation at rest. */
+    private fun engraving(count: Int): Path =
+        Path().apply {
+            repeat(count) { index ->
+                val oval =
+                    Path().apply {
+                        addOval(Rect(-38f, -16f, 38f, 16f))
+                        transform(Matrix().apply { rotateZ(index * HALF_TURN_DEGREES / count) })
+                    }
+                addPath(oval, center)
+            }
+        }
+
+    val center = Offset(50f, 50f)
     val lines = engraving(if (compact) 8 else 12)
     val stroke = Stroke(if (compact) 1.2f else 0.88f)
     val strength = if (highContrast) 0.94f else 0.68f
@@ -167,11 +167,11 @@ private fun DrawScope.drawDisc(artwork: DiscArtwork, accent: Float, distance: Fl
         val muted = if (side == 0) accent else -accent
         val opacity = 1f - muted.coerceIn(0f, 1f) * 0.64f
         val turn = if (side == 0) angle else -angle
-        rotate(side * HALF_TURN_DEGREES, pivot = discCenter) {
+        rotate(side * HALF_TURN_DEGREES, pivot = artwork.center) {
             translate(left = -distance) {
                 drawPath(artwork.half, artwork.face, alpha = opacity)
                 clipPath(artwork.half) {
-                    rotate(turn, pivot = discCenter) {
+                    rotate(turn, pivot = artwork.center) {
                         drawPath(
                             artwork.lines,
                             artwork.ink,
