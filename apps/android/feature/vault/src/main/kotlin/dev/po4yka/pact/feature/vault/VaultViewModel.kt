@@ -59,6 +59,8 @@ internal data class VaultUiState(
 class VaultViewModel
 @Inject
 constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : ViewModel() {
+    internal val discEntrance = DiscEntrance()
+
     private var factory: (() -> VaultSession)? = null
     private var session: VaultSession? = null
     private var generation = Any()

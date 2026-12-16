@@ -6,6 +6,9 @@ import android.Manifest
 import android.view.WindowManager
 import androidx.activity.ComponentDialog
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
@@ -15,6 +18,7 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -46,6 +50,57 @@ import org.robolectric.shadows.ShadowDialog
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class VaultSettingsTest {
     @get:Rule val compose = createComposeRule()
+
+    @Test
+    fun aReturnToVaultDoesNotReplayEntryOrLeavePrivateTextDuringLock() {
+        val entrance = DiscEntrance()
+        val visible = mutableStateOf(true)
+        val state = mutableStateOf(VaultUiState(entry = VaultEntry.UNLOCK))
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            PactTheme(darkTheme = false) {
+                if (visible.value) {
+                    val compression = rememberVaultCompression(state.value.operation)
+                    VaultContent(
+                        state.value,
+                        SupportCheck(supported),
+                        {},
+                        {},
+                        entrance = entrance,
+                        compression = compression,
+                    ) {
+                        VaultSettings(it, null, null, {}, {}, {}, {}, compression = compression)
+                    }
+                }
+            }
+        }
+        fun frame(): List<Int> {
+            val pixels = compose.onRoot().captureToImage().toPixelMap()
+            return (0 until pixels.height).map { pixels[pixels.width / 2 - 18, it].toArgb() }
+        }
+        compose.mainClock.advanceTimeBy(480)
+        val ready = frame()
+        compose.runOnIdle { visible.value = false }
+        compose.mainClock.advanceTimeBy(32)
+        compose.runOnIdle { visible.value = true }
+        compose.mainClock.advanceTimeBy(48)
+        assertEquals(ready, frame())
+        compose.runOnIdle { state.value = VaultUiState(operation = VaultOperation.UNLOCK) }
+        compose.mainClock.advanceTimeBy(96)
+        compose.runOnIdle {
+            state.value = VaultUiState(status = VaultStatus(4uL, "Hidden label", 1uL, null))
+        }
+        compose.mainClock.advanceTimeBy(48)
+        compose.onNodeWithText("Hidden label").assertIsDisplayed()
+        compose.runOnIdle {
+            state.value = VaultUiState(entry = VaultEntry.UNLOCK)
+            Snapshot.sendApplyNotifications()
+        }
+        compose.mainClock.advanceTimeByFrame()
+        compose.onNodeWithText("Hidden label", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithText("Unlock vault").assertIsDisplayed()
+        compose.mainClock.autoAdvance = true
+    }
 
     @Test
     fun theLockedVaultInLightAppearanceAgreesWithItsScreenshot() {
@@ -97,13 +152,15 @@ class VaultSettingsTest {
 
     @Test
     fun cancellationOffersAReadOnlyRetryAndNeverClaimsAnOutage() {
-        val state = mutableStateOf(VaultUiState(error = PactErrorCategory.CANCELLED))
+        val state = mutableStateOf(VaultUiState(operation = VaultOperation.UNLOCK))
         val requests = mutableListOf<VaultEntry?>()
         compose.setContent {
             PactTheme {
                 VaultContent(state.value, SupportCheck(supported), { requests += it }, {}) {}
             }
         }
+        compose.onNodeWithText("Unlocking vault…").assertIsDisplayed()
+        compose.runOnIdle { state.value = VaultUiState(error = PactErrorCategory.CANCELLED) }
         compose.onNodeWithText("Sign-in canceled").assertIsDisplayed()
         compose.onRoot().captureRoboImage("src/test/screenshots/vault_canceled.png")
         compose.onNodeWithText("Vault unavailable").assertDoesNotExist()
@@ -120,16 +177,14 @@ class VaultSettingsTest {
 
     @Test
     fun aStorageFailureOnlyOffersARepeatCheck() {
+        val state = mutableStateOf(VaultUiState(operation = VaultOperation.CHECK))
         compose.setContent {
             PactTheme(darkTheme = false) {
-                VaultContent(
-                    VaultUiState(error = PactErrorCategory.STORAGE_FAILURE),
-                    SupportCheck(supported),
-                    {},
-                    {},
-                ) {}
+                VaultContent(state.value, SupportCheck(supported), {}, {}) {}
             }
         }
+        compose.onNodeWithText("Checking vault…").assertIsDisplayed()
+        compose.runOnIdle { state.value = VaultUiState(error = PactErrorCategory.STORAGE_FAILURE) }
         compose.onNodeWithText("Check again").assertIsDisplayed()
         compose.onRoot().captureRoboImage("src/test/screenshots/vault_failure.png")
     }

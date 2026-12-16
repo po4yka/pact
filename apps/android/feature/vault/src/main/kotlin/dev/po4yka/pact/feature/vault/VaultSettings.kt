@@ -24,6 +24,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -61,6 +62,7 @@ internal fun VaultSettings(
     rotateRecipient: () -> Unit,
     modifier: Modifier = Modifier,
     reconciled: Boolean = false,
+    compression: State<Float>? = null,
     hapticsEnabled: Boolean = true,
     onHapticsChange: (Boolean) -> Unit = {},
 ) {
@@ -72,7 +74,15 @@ internal fun VaultSettings(
     LaunchedEffect(status.label) {
         if (draft?.selection == status.label) draft = null
     }
-    VaultLayout(status, reconciled, changed, hapticsEnabled, onHapticsChange, modifier) { section ->
+    VaultLayout(
+        status,
+        reconciled,
+        changed,
+        hapticsEnabled,
+        onHapticsChange,
+        modifier,
+        compression,
+    ) { section ->
         when (section) {
             VaultSection.NAME -> {
                 VaultNames(status.label, current?.selection ?: status.label, busy) {

@@ -2,9 +2,7 @@
 
 package dev.po4yka.pact.feature.vault
 
-import android.animation.ValueAnimator
 import android.view.HapticFeedbackConstants
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -34,6 +32,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -42,7 +41,6 @@ import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
@@ -57,7 +55,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
-import dev.po4yka.pact.core.designsystem.SplitDisc
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.PactErrorCategory
 import dev.po4yka.pact.core.ffi.VaultEntry
@@ -91,6 +88,7 @@ fun VaultScreen(model: VaultViewModel, modifier: Modifier = Modifier) {
     }
     var attempt by remember { mutableIntStateOf(0) }
     val support = if (state.status == null) deviceSupport(attempt) else null
+    val compression = rememberVaultCompression(state.operation)
     VaultContent(
         state,
         support,
@@ -106,6 +104,8 @@ fun VaultScreen(model: VaultViewModel, modifier: Modifier = Modifier) {
             }
         },
         onLock = model::lock,
+        entrance = model.discEntrance,
+        compression = compression,
         modifier = modifier,
     ) { status ->
         key(model.sessionKey) {
@@ -118,6 +118,7 @@ fun VaultScreen(model: VaultViewModel, modifier: Modifier = Modifier) {
                 model::verifySeed,
                 { model.rotateRecipient(status) },
                 reconciled = state.reconciled,
+                compression = compression,
                 hapticsEnabled = hapticsEnabled,
                 onHapticsChange = model::setHapticsEnabled,
             )
@@ -132,6 +133,8 @@ internal fun VaultContent(
     onAccess: (VaultEntry?) -> Unit,
     onLock: () -> Unit,
     modifier: Modifier = Modifier,
+    entrance: DiscEntrance = remember { DiscEntrance() },
+    compression: State<Float>? = null,
     settings: @Composable (VaultStatus) -> Unit,
 ) {
     CompositionLocalProvider(LocalSaveableStateRegistry provides null) {
@@ -139,7 +142,7 @@ internal fun VaultContent(
             Box(Modifier.fillMaxSize().padding(insets), contentAlignment = Alignment.TopCenter) {
                 val status = state.status
                 if (status == null) {
-                    VaultAccess(state, support, onAccess, onLock)
+                    VaultAccess(state, support, onAccess, onLock, entrance, compression)
                 } else {
                     Column(Modifier.widthIn(max = 1100.dp).fillMaxWidth()) {
                         VaultHeader(onLock)
@@ -198,6 +201,8 @@ private fun VaultAccess(
     support: SupportCheck?,
     onAccess: (VaultEntry?) -> Unit,
     onLock: () -> Unit,
+    entrance: DiscEntrance,
+    compression: State<Float>?,
 ) {
     val report = support?.report
     val needsLock = report?.authentication == AuthenticationSupport.SET_LOCK
@@ -235,23 +240,8 @@ private fun VaultAccess(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
     ) {
-        if (action == VaultEntry.CREATE || action == VaultEntry.UNLOCK) {
-            val opening = state.operation == VaultOperation.UNLOCK
-            val scale by
-                animateFloatAsState(
-                    targetValue =
-                        if (opening && ValueAnimator.areAnimatorsEnabled()) 0.965f else 1f,
-                    animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
-                    label = "Opening vault",
-                )
-            SplitDisc(
-                stage = 0,
-                modifier =
-                    Modifier.size(100.dp).graphicsLayer {
-                        scaleX = scale
-                        scaleY = scale
-                    },
-            )
+        if (!checking && (action == VaultEntry.CREATE || action == VaultEntry.UNLOCK)) {
+            VaultAccessDisc(entrance, compression)
         } else {
             Surface(shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
                 Icon(

@@ -37,6 +37,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -74,6 +75,7 @@ internal fun VaultLayout(
     hapticsEnabled: Boolean,
     onHapticsChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    compression: State<Float>? = null,
     detail: @Composable (VaultSection) -> Unit,
 ) {
     var selection by remember { mutableStateOf<VaultSection?>(null) }
@@ -93,7 +95,16 @@ internal fun VaultLayout(
         }
     }
     val overview: @Composable (VaultSection?) -> Unit = { active ->
-        Overview(status, active, scroll, reconciled, hasDraft, hapticsEnabled, onHapticsChange) {
+        Overview(
+            status,
+            active,
+            scroll,
+            reconciled,
+            hasDraft,
+            hapticsEnabled,
+            onHapticsChange,
+            compression,
+        ) {
             selection = it
         }
     }
@@ -193,6 +204,7 @@ private fun Overview(
     hasDraft: Boolean,
     hapticsEnabled: Boolean,
     onHapticsChange: (Boolean) -> Unit,
+    compression: State<Float>?,
     open: (VaultSection) -> Unit,
 ) {
     Column(
@@ -211,9 +223,14 @@ private fun Overview(
         }
         OverviewLink(active, VaultSection.NAME, open) {
             val largeText = LocalDensity.current.fontScale > 1.3f
-            if (!largeText) SplitDisc(stage = 0, modifier = Modifier.size(68.dp))
+            if (!largeText)
+                SplitDisc(stage = 0, modifier = Modifier.size(68.dp).vaultCompression(compression))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                if (largeText) SplitDisc(stage = 0, modifier = Modifier.size(54.dp))
+                if (largeText)
+                    SplitDisc(
+                        stage = 0,
+                        modifier = Modifier.size(54.dp).vaultCompression(compression),
+                    )
                 Text(
                     stringResource(R.string.vault_label),
                     style = MaterialTheme.typography.labelMedium,
