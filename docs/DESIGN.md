@@ -81,7 +81,9 @@ Icons are SF Symbols on iOS and Material Symbols on Android ([PLATFORM-STACK.md 
 
 ### 2.5. Motion and haptics
 
-- Use system transitions for navigation and dialogs. The split disc settles once on entry. During vault access it scales down slightly. It returns to rest when access ends. Its halves stay separate. In a comparison, a change of tone identifies the active step. It has no success state.
+- Use system transitions for navigation and dialogs. When a tab changes, replace the text in one frame. Keep the disc in a fixed drawing area. The small disc in a practice heading stays still.
+- When the vault first offers access, the two halves settle into position. The engraving aligns last. During access the disc scales down slightly. The overview keeps the same symbol. Locking the vault removes private content immediately.
+- In About, tap the disc or drag it horizontally to separate the halves. Release it to let them return. With motion off, a tap switches between the two positions immediately. The vertical gesture still scrolls the page.
 - Keep the heading and the action area in place during vault access. Show an indicator and the current operation. A disclosure can reverse direction. Replace codes and amounts immediately. Hide private content immediately on lock.
 - A result appears without an animation that suggests success, for example a check mark that draws itself or confetti.
 - When the system setting Reduce Motion (iOS) or Remove animations (Android) is on, Pact uses no custom motion.
@@ -103,8 +105,10 @@ The application icon shows one disc that a cut divides into two halves. An engra
 | Edge of the disc | `#7C7B77` | `#6F6F72` |
 | Engraved lines | `#BEBBB1` | `#B9B6AC` |
 
-- On iOS, the icon is the Icon Composer document `apps/ios/Pact/AppIcon.icon`. It has three layers: the engraved lines, the disc, and the edge of the disc. The background is the fill of the document. The Clear and the Tinted appearances use the colors of the dark appearance.
+- The two halves share a 100 × 100 grid. Rotate the left half by 180 degrees around the center to get the right half. Leave the cut open in every frame. Use eight ellipses for the icon and for discs up to 68 points or dp. Use twelve for larger discs in the app.
+- On iOS, the Icon Composer document `apps/ios/Pact/AppIcon.icon` has separate layers for the engraved lines, the face and the edge. The face uses the system glass effect. The monochrome variant uses darker lines so that the engraving remains visible in Clear and Tinted. The launch screen uses the system grouped background color.
 - On Android, the icon is an adaptive icon. The foreground layer has the same three parts. It uses the colors of the light appearance in each system theme: a launcher draws the icon when the application is installed or updated, and it does not draw the icon again when the system theme changes. The monochrome layer has the disc only. A launcher that shows themed icons colors this layer, and the themed icon follows the system theme.
+- The Android disc is 54 dp wide on the 108 dp grid. The system launch screen uses a separate vector with a dark face on a light background and a light face on a dark background.
 
 ## 3. Status presentation
 
@@ -258,6 +262,8 @@ The result screen shows the fact list in the order of [ARCHITECTURE.md §16.5](A
 In the USB test, put the device decision before the device identifier. A valid signature can cover a refusal. Keep the verification facts separate from the decision.
 
 In the USB test, label the offer as comparison 1 of 2 and the introduction as comparison 2 of 2. Show the mismatch action with each code. Number each full group in the same order on both platforms. Users can mark a row while they compare it. This action has no effect on verification. The split disc is a visual aid. The text gives the same information.
+
+Use equal tones for the two halves during transfer and while an operation runs. Highlight the left half only for the first code and the right half only for the second code. Keep the step label with the code. The disc cannot indicate success.
 
 For multipart QR input, count unique accepted parts for the current code only. Show an indeterminate indicator if the total is unknown. A complete scan does not establish trust.
 
