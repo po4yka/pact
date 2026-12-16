@@ -8,3 +8,5 @@ plugins {
 }
 
 android { namespace = "dev.po4yka.pact.core.designsystem" }
+
+dependencies { implementation(libs.androidx.activity.compose) }

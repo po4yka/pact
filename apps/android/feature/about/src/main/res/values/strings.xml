@@ -12,10 +12,8 @@
     <string name="profile_used">Used in this version</string>
     <string name="profile_unused">Not used in this version</string>
     <string name="profile_select">Select a profile</string>
-    <string name="profile_usage">Use in Pact</string>
     <string name="profile_back">Back to profiles</string>
     <string name="profile_title">Profile</string>
-    <string name="profile_purpose_label">Purpose</string>
     <string name="profile_status_label">Status</string>
     <string name="profile_unknown">This version of Pact does not know this profile.</string>
 

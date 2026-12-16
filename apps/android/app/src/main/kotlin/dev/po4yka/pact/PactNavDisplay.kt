@@ -2,7 +2,6 @@
 
 package dev.po4yka.pact
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -33,6 +32,9 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.serialization.SavedStateConfiguration
+import dev.po4yka.pact.core.designsystem.PaneBackHandler
+import dev.po4yka.pact.core.designsystem.backPreview
+import dev.po4yka.pact.core.designsystem.rememberBackProgress
 import dev.po4yka.pact.feature.about.AboutKey
 import dev.po4yka.pact.feature.about.ContactsKey
 import dev.po4yka.pact.feature.about.ProfileKey
@@ -100,6 +102,8 @@ fun PactNavDisplay(
     val current = if (backStack.last() is ProfileKey) AboutKey else backStack.last()
     PactDestinations(current, select, modifier) { split ->
         val pane = (backStack.last() as? ProfileKey)?.takeIf { split }
+        val backProgress = rememberBackProgress()
+        val transitions = rememberNavTransitions()
         val decorators =
             listOf(
                 rememberSaveableStateHolderNavEntryDecorator<NavKey>(),
@@ -119,6 +123,9 @@ fun PactNavDisplay(
                     backStack = if (pane == null) backStack else backStack.dropLast(1),
                     modifier = Modifier.fillMaxSize(),
                     onBack = backStack::popDestination,
+                    transitionSpec = { transitions.push },
+                    popTransitionSpec = { transitions.pop },
+                    predictivePopTransitionSpec = { transitions.pop },
                     entryDecorators = decorators,
                     entryProvider =
                         entryProvider {
@@ -126,6 +133,7 @@ fun PactNavDisplay(
                             aboutEntries(
                                 paneSelection = pane,
                                 bounds = bounds,
+                                paneModifier = Modifier.backPreview(backProgress),
                                 onOpenProfile = select,
                                 onBack = backStack::closeProfile,
                             )
@@ -133,7 +141,7 @@ fun PactNavDisplay(
                 )
             }
         }
-        BackHandler(enabled = pane != null, onBack = backStack::closeProfile)
+        PaneBackHandler(enabled = pane != null, backProgress, backStack::closeProfile)
     }
 }
 
