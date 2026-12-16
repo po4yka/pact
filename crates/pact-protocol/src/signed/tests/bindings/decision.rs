@@ -35,7 +35,7 @@ enum Fault {
     PolicyAfterClassic,
     LockAfterQuantum,
     LockAfterConfirm,
-    LockAfterConfirmationSignature,
+    CancelAfterConfirmationSignature,
     BadSystemBytes,
     BadQuantum,
     CancelPrompt,
@@ -104,7 +104,7 @@ impl ResponseSigner for Native {
     }
 
     fn sign_confirmation(&mut self) -> Result<Vec<u8>, ErrorCategory> {
-        if self.fault == Fault::LockAfterConfirmationSignature {
+        if self.fault == Fault::CancelAfterConfirmationSignature {
             self.session.cancellation_generation = CancellationGeneration::new(1);
         }
         let signature: Signature = confirmation_key().sign(&self.system);
@@ -330,12 +330,12 @@ fn a_decline_with_protected_confirmation_is_signed_as_a_decline() {
 }
 
 #[test]
-fn the_policy_and_not_the_key_selects_the_confirmation() {
+fn an_enrolled_key_gives_a_proof_also_when_the_policy_does_not_require_it() {
     let mut case = Case::with(false, true, 2);
     let mut native = case.native(Fault::None);
     let response = case.sign(approve(), &mut native).unwrap();
-    assert_eq!(response.evidence, None);
-    assert_eq!(native.confirmations.len(), 0);
+    assert!(response.evidence.is_some());
+    assert_eq!(native.confirmations.len(), 1);
 }
 
 #[test]
@@ -354,7 +354,7 @@ fn a_required_confirmation_without_a_key_stops_before_any_prompt() {
 fn stops_after_a_change_during_the_confirmation() {
     for fault in [
         Fault::LockAfterConfirm,
-        Fault::LockAfterConfirmationSignature,
+        Fault::CancelAfterConfirmationSignature,
     ] {
         let mut case = Case::new(true);
         let mut native = case.native(fault);

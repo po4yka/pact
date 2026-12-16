@@ -146,10 +146,12 @@ impl PreparedApproval {
     ///
     /// Returns [`ErrorCategory::StaleState`] for a different operation, a
     /// request that is not the request of the model, a value of the token
-    /// that changed, or a passed
-    /// deadline. Returns [`ErrorCategory::UnsupportedCapability`] before any
-    /// native call when the policy requires Protected Confirmation and this
-    /// device has no confirmation key. Returns
+    /// that changed, or a passed deadline. Returns
+    /// [`ErrorCategory::UnsupportedCapability`] before any native call when
+    /// the policy requires Protected Confirmation and this device has no
+    /// confirmation key. When this device has an enrolled confirmation key,
+    /// the response always has the proof (`docs/ARCHITECTURE.md` §14.4).
+    /// Returns
     /// [`ErrorCategory::MalformedInput`] for a decision that the request does
     /// not permit. Returns the error of a native callback, and
     /// [`ErrorCategory::InvalidEvidence`] when a signature or the evidence
@@ -168,12 +170,11 @@ impl PreparedApproval {
         if token.immutable_payload_hash != PayloadHash::from_bytes(*request.hash().as_bytes()) {
             return Err(ErrorCategory::StaleState);
         }
-        let key = match (request.policy().confirmation_required, pins.confirmation) {
-            (false, _) => None,
-            (true, Some(key)) => Some(key),
-            (true, None) => return Err(ErrorCategory::UnsupportedCapability),
-        };
-        let (evidence, now) = self.confirmation(request, key.is_some(), decision, signer)?;
+        let enrolled = pins.confirmation.is_some();
+        if request.policy().confirmation_required && !enrolled {
+            return Err(ErrorCategory::UnsupportedCapability);
+        }
+        let (evidence, now) = self.confirmation(request, enrolled, decision, signer)?;
         let total = self.review().authorization_prompts.get();
         let message = pins.prepare(request, now, route, decision, evidence.as_deref())?;
         let signing = OperationToken {
