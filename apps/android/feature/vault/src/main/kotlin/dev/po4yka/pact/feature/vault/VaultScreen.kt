@@ -7,11 +7,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -29,6 +30,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -149,54 +151,50 @@ internal fun VaultContent(
     settings: @Composable (VaultStatus) -> Unit,
 ) {
     CompositionLocalProvider(LocalSaveableStateRegistry provides null) {
-        Scaffold(modifier = modifier, contentWindowInsets = WindowInsets.safeDrawing) { insets ->
+        val status = state.status
+        Scaffold(
+            modifier = modifier,
+            topBar = { VaultTopBar(showLock = status != null || state.busy, onLock = onLock) },
+            contentWindowInsets = WindowInsets.safeDrawing,
+        ) { insets ->
             Box(Modifier.fillMaxSize().padding(insets), contentAlignment = Alignment.TopCenter) {
-                val status = state.status
                 if (status == null) {
-                    VaultAccess(
-                        VaultAccessState(state, support),
-                        onAccess,
-                        onLock,
-                        entrance,
-                        compression,
-                    )
+                    VaultAccess(VaultAccessState(state, support), onAccess, entrance, compression)
                 } else {
-                    Column(Modifier.widthIn(max = 1100.dp).fillMaxWidth()) {
-                        VaultHeader(onLock)
-                        settings(status)
-                    }
+                    Column(Modifier.widthIn(max = 1100.dp).fillMaxWidth()) { settings(status) }
                 }
             }
         }
     }
 }
 
+/**
+ * The top app bar of each vault state. It has the screen title, as on iOS. The lock action is in
+ * the bar while the vault is open or while an operation runs (DESIGN.md §5.1).
+ */
 @Composable
-private fun VaultHeader(onLock: () -> Unit) {
+private fun VaultTopBar(showLock: Boolean, onLock: () -> Unit) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val compact =
             LocalDensity.current.fontScale > 1.2f &&
                 maxWidth.value / LocalDensity.current.fontScale < 340f
-        Row(
-            Modifier.fillMaxWidth().padding(start = 20.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                stringResource(R.string.vault_title),
-                Modifier.weight(1f).semantics { heading() },
-                style =
-                    if (compact) MaterialTheme.typography.titleLarge
-                    else MaterialTheme.typography.headlineMedium,
-            )
-            if (compact) {
-                IconButton(onClick = onLock) {
-                    Icon(
-                        painterResource(R.drawable.vault_lock),
-                        contentDescription = stringResource(R.string.vault_lock),
-                    )
-                }
-            } else LockButton(onLock)
-        }
+        TopAppBar(
+            title = {
+                Text(stringResource(R.string.vault_title), Modifier.semantics { heading() })
+            },
+            actions = {
+                if (showLock && compact) {
+                    IconButton(onClick = onLock) {
+                        Icon(
+                            painterResource(R.drawable.vault_lock),
+                            contentDescription = stringResource(R.string.vault_lock),
+                        )
+                    }
+                } else if (showLock) LockButton(onLock)
+            },
+            windowInsets =
+                WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
+        )
     }
 }
 
@@ -216,7 +214,6 @@ private fun LockButton(onLock: () -> Unit) {
 private fun VaultAccess(
     access: VaultAccessState,
     onAccess: (VaultEntry?) -> Unit,
-    onLock: () -> Unit,
     entrance: DiscEntrance,
     compression: State<Float>?,
 ) {
@@ -232,11 +229,7 @@ private fun VaultAccess(
         VaultMessages(access.state)
         AccessGuidance(access)
         AccessButton(access, onAccess)
-        if (access.state.busy) {
-            Box(Modifier.heightIn(min = 56.dp), contentAlignment = Alignment.Center) {
-                LockButton(onLock)
-            }
-        } else if (access.support != null) {
+        if (!access.state.busy && access.support != null) {
             DeviceSupportPanel(access.state.error, access.report, access.showGuidance)
         }
     }

@@ -34,4 +34,8 @@
     <string name="invalid">Не удалось проверить ответ</string>
     <string name="expired">Срок истёк</string>
     <string name="unknown">Результат неизвестен</string>
+    <string name="requests_title">Запросы</string>
+    <string name="contacts_title">Контакты</string>
+    <string name="lesson_your_answer">Ваш ответ: %1$s</string>
+    <string name="lesson_correct_answer">Правильный ответ: %1$s</string>
 </resources>

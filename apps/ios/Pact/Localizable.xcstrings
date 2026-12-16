@@ -188,6 +188,23 @@
         }
       }
     },
+    "Correct answer: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correct answer: %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Правильный ответ: %@"
+          }
+        }
+      }
+    },
     "Deadline passed" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -302,7 +319,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Контакт не сохраняется."
+            "value" : "Учебные коды. Контакт не сохраняется."
           }
         }
       }
@@ -319,7 +336,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запросы не отправляются."
+            "value" : "Это тренировка. Запросы не отправляются."
           }
         }
       }
@@ -426,23 +443,6 @@
         }
       }
     },
-    "Row %lld differs. Stop the comparison." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Row %lld differs. Stop the comparison."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В строке %1$lld есть отличие. Остановите сверку."
-          }
-        }
-      }
-    },
     "Start again" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -473,6 +473,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Приложение закрылось до проверки результата отправки ответа."
+          }
+        }
+      }
+    },
+    "The codes differ in row %lld. Stop the comparison." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The codes differ in row %lld. Stop the comparison."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В строке %1$lld есть отличие. Остановите сверку."
           }
         }
       }
@@ -643,6 +660,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "На этот ответ нельзя полагаться. Сверьте ключи при личной встрече."
+          }
+        }
+      }
+    },
+    "Your answer: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your answer: %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш ответ: %@"
           }
         }
       }

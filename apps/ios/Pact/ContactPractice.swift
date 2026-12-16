@@ -39,7 +39,8 @@ struct CodeExercise {
 struct ContactPractice: View {
     @Environment(\.dynamicTypeSize) private var size
     @State private var exercise = CodeExercise()
-    private enum Answer { case pending, correct, incorrect }
+    /// The answer of the user: a row number, or `nil` for "All rows match".
+    private enum Answer: Equatable { case pending, chosen(Int?) }
     @State private var answer = Answer.pending
     @AccessibilityFocusState private var resultFocused: Bool
     @AccessibilityFocusState private var startFocused: Bool
@@ -63,9 +64,9 @@ struct ContactPractice: View {
                         .accessibilityFocused($startFocused)
                     }
                 }
-                if answer != .pending {
+                if case .chosen(let chosen) = answer {
                     PracticeGroup {
-                        feedback(answer == .correct)
+                        feedback(chosen)
                         Button {
                             exercise = CodeExercise()
                             answer = .pending
@@ -98,9 +99,9 @@ struct ContactPractice: View {
                     choose(nil)
                 } label: {
                     Text("All rows match")
-                        .font(.headline)
+                        .font(.body)
                         .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                         .contentShape(Rectangle())
                 }
             }
@@ -108,52 +109,75 @@ struct ContactPractice: View {
     }
 
     private func choose(_ index: Int?) {
-        answer = index == exercise.difference ? .correct : .incorrect
+        answer = .chosen(index)
         resultFocused = true
     }
 
+    /// A code row is a button until the user answers. After the answer, it only shows the codes,
+    /// at full contrast, and the row that differs has a neutral background.
+    @ViewBuilder
     private func comparison(_ number: Int, row: CodeExercise.Row) -> some View {
-        Button {
-            choose(number)
-        } label: {
-            let vertical = size >= .xxLarge
-            let layout =
-                vertical
-                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
-                : AnyLayout(HStackLayout(spacing: 14))
-            layout {
-                Text("Row \(number)")
-                    .font(.body)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text(verbatim: row.first).monospaced()
-                Text(verbatim: row.second).monospaced()
+        if answer == .pending {
+            Button {
+                choose(number)
+            } label: {
+                comparisonContent(number, row: row)
             }
-            .font(.body)
-            .padding(.vertical, 4)
-            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-            .contentShape(Rectangle())
+            .accessibilityLabel(Text("Row \(number)"))
+            .accessibilityValue(Text(verbatim: row.reading))
+            .foregroundStyle(.primary)
+        } else {
+            comparisonContent(number, row: row)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text("Row \(number)"))
+                .accessibilityValue(Text(verbatim: row.reading))
+                .background(
+                    exercise.difference == number
+                        ? Color.primary.opacity(0.10)
+                        : Color(uiColor: .secondarySystemGroupedBackground)
+                )
         }
-        .accessibilityLabel(Text("Row \(number)"))
-        .accessibilityValue(Text(verbatim: row.reading))
-        .foregroundStyle(.primary)
-        .disabled(answer != .pending)
-        .background(
-            answer != .pending && exercise.difference == number
-                ? Color.primary.opacity(0.10) : Color(uiColor: .secondarySystemGroupedBackground)
-        )
     }
 
-    private func feedback(_ correct: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(correct ? "Correct" : "Check the explanation").font(.headline)
+    private func comparisonContent(_ number: Int, row: CodeExercise.Row) -> some View {
+        let vertical = size >= .xxLarge
+        let layout =
+            vertical
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(HStackLayout(spacing: 14))
+        return layout {
+            Text("Row \(number)")
+                .font(.body)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(verbatim: row.first).monospaced()
+            Text(verbatim: row.second).monospaced()
+        }
+        .font(.body)
+        .padding(.vertical, 4)
+        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        .contentShape(Rectangle())
+    }
+
+    private func label(_ answer: Int?) -> Text {
+        if let answer { Text("Row \(answer)") } else { Text("All rows match") }
+    }
+
+    private func feedback(_ chosen: Int?) -> some View {
+        PracticeFeedback(
+            chosen: label(chosen),
+            correctAnswer: label(exercise.difference),
+            correct: chosen == exercise.difference
+        ) {
             if let number = exercise.difference {
-                Text("Row \(number) differs. Stop the comparison.")
-                Text(
+                PracticeText("The codes differ in row \(number). Stop the comparison.")
+                PracticeText(
                     "When you meet, compare the full codes on both phones. If any character differs, stop."
                 )
             } else {
-                Text("All rows match. A real check also requires you to confirm who is with you.")
+                PracticeText(
+                    "All rows match. A real check also requires you to confirm who is with you."
+                )
             }
         }
         .accessibilityElement(children: .combine)

@@ -34,4 +34,8 @@
     <string name="invalid">Reply could not be verified</string>
     <string name="expired">Deadline passed</string>
     <string name="unknown">Outcome unknown</string>
+    <string name="requests_title">Requests</string>
+    <string name="contacts_title">Contacts</string>
+    <string name="lesson_your_answer">Your answer: %1$s</string>
+    <string name="lesson_correct_answer">Correct answer: %1$s</string>
 </resources>

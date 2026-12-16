@@ -215,6 +215,9 @@ class VaultAccessTest {
         compose.onNodeWithText("Unlock vault").assertIsDisplayed()
         compose.onNodeWithText("Create vault").assertDoesNotExist()
         compose.onNodeWithText("Show device details").assertIsDisplayed()
+        compose.onNodeWithText("Vault").assertIsDisplayed()
+        compose.onNodeWithText("Lock vault").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Lock vault").assertDoesNotExist()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/$file")
     }
