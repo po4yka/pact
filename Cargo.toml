@@ -18,6 +18,7 @@ pact-crypto = { path = "crates/pact-crypto" }
 pact-codec = { path = "crates/pact-codec" }
 pact-vault = { path = "crates/pact-vault" }
 pact-protocol = { path = "crates/pact-protocol" }
+pact-trial = { path = "crates/pact-trial" }
 uniffi = { version = "=0.33.0" }
 zeroize = { version = "=1.9.2" }
 
