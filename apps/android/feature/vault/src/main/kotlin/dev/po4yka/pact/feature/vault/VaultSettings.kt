@@ -15,7 +15,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
@@ -96,6 +95,13 @@ internal fun VaultSettings(
 }
 
 @Composable
+private fun SettingsColumn(content: @Composable () -> Unit) {
+    Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        content()
+    }
+}
+
+@Composable
 private fun NameSettings(
     details: VaultDetails,
     current: NameDraft?,
@@ -105,76 +111,85 @@ private fun NameSettings(
     val label = details.status.label
     val changed = current != null
     val conflict = changed && current.original != label
-    VaultNames(label, current?.selection ?: label, details.busy) {
-        setDraft(if (it == label) null else NameDraft(label, it))
-    }
-    if (changed) Notice(if (conflict) R.string.vault_changed else R.string.vault_unsaved)
-    if (conflict) {
-        TextButton(onClick = { setDraft(null) }, enabled = !details.busy) {
-            Text(stringResource(R.string.vault_use_saved))
+    SettingsColumn {
+        VaultNames(label, current?.selection ?: label, details.busy) {
+            setDraft(if (it == label) null else NameDraft(label, it))
         }
+        when {
+            conflict -> Notice(R.string.vault_changed)
+            changed -> Notice(R.string.vault_unsaved)
+        }
+        if (conflict) {
+            TextButton(onClick = { setDraft(null) }, enabled = !details.busy) {
+                Text(stringResource(R.string.vault_use_saved))
+            }
+        }
+        SaveNameButton(details, current, conflict, save)
+        if (details.completed == VaultOperation.SAVE && !changed) Notice(R.string.vault_saved)
     }
+}
+
+@Composable
+private fun SaveNameButton(
+    details: VaultDetails,
+    current: NameDraft?,
+    conflict: Boolean,
+    save: (String) -> Unit,
+) {
     Button(
-        onClick = { if (current != null) save(current.selection) },
-        enabled = !details.busy && changed && !conflict,
+        onClick = { current?.let { save(it.selection) } },
+        enabled = !details.busy && current != null && !conflict,
     ) {
-        ActionLabel(
+        VaultActionLabel(
             details.operation == VaultOperation.SAVE,
             R.string.vault_saving,
             R.string.vault_save,
         )
     }
-    if (details.completed == VaultOperation.SAVE && !changed) Notice(R.string.vault_saved)
 }
 
 @Composable
 private fun DataSettings(details: VaultDetails, rotate: () -> Unit) {
-    Text(
-        stringResource(R.string.vault_data_help),
-        style = MaterialTheme.typography.bodyMedium,
-    )
-    Text(
-        stringResource(R.string.vault_generation, details.status.keyGeneration.toString()),
-        Modifier.sensitiveData(),
-    )
-    TextButton(onClick = rotate, enabled = !details.busy) {
-        ActionLabel(
-            details.operation == VaultOperation.ROTATE_DATA,
-            R.string.vault_rotating_data,
-            R.string.vault_rotate,
+    SettingsColumn {
+        Text(
+            stringResource(R.string.vault_data_help),
+            style = MaterialTheme.typography.bodyMedium,
         )
+        Text(
+            stringResource(R.string.vault_generation, details.status.keyGeneration.toString()),
+            Modifier.sensitiveData(),
+        )
+        TextButton(onClick = rotate, enabled = !details.busy) {
+            VaultActionLabel(
+                details.operation == VaultOperation.ROTATE_DATA,
+                R.string.vault_rotating_data,
+                R.string.vault_rotate,
+            )
+        }
+        if (details.completed == VaultOperation.ROTATE_DATA) Notice(R.string.vault_rotated_data)
     }
-    if (details.completed == VaultOperation.ROTATE_DATA) Notice(R.string.vault_rotated_data)
 }
 
 @Composable
 private fun IncomingSettings(details: VaultDetails, actions: VaultActions) {
-    Text(
-        stringResource(R.string.vault_incoming_help),
-        style = MaterialTheme.typography.bodyMedium,
-    )
-    RecipientGenerations(details.status)
-    TextButton(onClick = actions.verify, enabled = !details.busy) {
-        ActionLabel(
-            details.operation == VaultOperation.VERIFY,
-            R.string.vault_checking_seed,
-            R.string.vault_verify_seed,
+    SettingsColumn {
+        Text(
+            stringResource(R.string.vault_incoming_help),
+            style = MaterialTheme.typography.bodyMedium,
         )
+        RecipientGenerations(details.status)
+        TextButton(onClick = actions.verify, enabled = !details.busy) {
+            VaultActionLabel(
+                details.operation == VaultOperation.VERIFY,
+                R.string.vault_checking_seed,
+                R.string.vault_verify_seed,
+            )
+        }
+        if (details.completed == VaultOperation.VERIFY) Notice(R.string.vault_seed_checked)
+        RotateRecipient(details.status, details.operation, actions.rotateRecipient)
+        if (details.completed == VaultOperation.ROTATE_RECIPIENT)
+            Notice(R.string.vault_rotated_recipient)
     }
-    if (details.completed == VaultOperation.VERIFY) Notice(R.string.vault_seed_checked)
-    RotateRecipient(details.status, details.operation, actions.rotateRecipient)
-    if (details.completed == VaultOperation.ROTATE_RECIPIENT)
-        Notice(R.string.vault_rotated_recipient)
-}
-
-@Composable
-private fun ActionLabel(running: Boolean, progress: Int, title: Int) {
-    if (running) ProgressIcon()
-    Text(
-        stringResource(if (running) progress else title),
-        Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        color = if (running) MaterialTheme.colorScheme.onSurface else LocalContentColor.current,
-    )
 }
 
 @Composable
@@ -235,7 +250,7 @@ private fun RotateRecipient(
         enabled = operation == null,
         modifier = Modifier.focusRequester(source),
     ) {
-        ActionLabel(
+        VaultActionLabel(
             operation == VaultOperation.ROTATE_RECIPIENT,
             R.string.vault_rotating_recipient,
             R.string.vault_rotate_recipient,

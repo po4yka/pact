@@ -201,9 +201,7 @@ private fun DetailPane(
                 shape = MaterialTheme.shapes.extraLarge,
                 color = MaterialTheme.colorScheme.surfaceContainer,
             ) {
-                Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    detail(section)
-                }
+                detail(section)
             }
         }
     }
@@ -276,37 +274,39 @@ private fun RowScope.ProfileSummary(state: VaultOverview) {
 
 @Composable
 private fun HapticPreferences(hapticsEnabled: Boolean, onHapticsChange: (Boolean) -> Unit) {
-    Text(
-        stringResource(R.string.vault_preferences),
-        Modifier.padding(start = 4.dp, top = 4.dp).semantics { heading() },
-        style = MaterialTheme.typography.titleSmall,
-    )
-    Surface(
-        shape = MaterialTheme.shapes.extraLarge,
-        color = MaterialTheme.colorScheme.surfaceContainer,
-    ) {
-        Row(
-            Modifier.fillMaxWidth()
-                .toggleable(
-                    value = hapticsEnabled,
-                    role = Role.Switch,
-                    onValueChange = onHapticsChange,
-                )
-                .padding(horizontal = 18.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(
+            stringResource(R.string.vault_preferences),
+            Modifier.padding(start = 4.dp, top = 4.dp).semantics { heading() },
+            style = MaterialTheme.typography.titleSmall,
+        )
+        Surface(
+            shape = MaterialTheme.shapes.extraLarge,
+            color = MaterialTheme.colorScheme.surfaceContainer,
         ) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    stringResource(R.string.vault_haptics),
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                Text(
-                    stringResource(R.string.vault_haptics_help),
-                    style = MaterialTheme.typography.bodySmall,
-                )
+            Row(
+                Modifier.fillMaxWidth()
+                    .toggleable(
+                        value = hapticsEnabled,
+                        role = Role.Switch,
+                        onValueChange = onHapticsChange,
+                    )
+                    .padding(horizontal = 18.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        stringResource(R.string.vault_haptics),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                    Text(
+                        stringResource(R.string.vault_haptics_help),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                }
+                Switch(checked = hapticsEnabled, onCheckedChange = null)
             }
-            Switch(checked = hapticsEnabled, onCheckedChange = null)
         }
     }
 }
