@@ -23,12 +23,13 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../PactCoreFFI"),
+        .package(path: "../PactDesign"),
         .package(url: "https://github.com/pointfreeco/swift-snapshot-testing", exact: "1.19.7"),
     ],
     targets: [
         .target(
             name: "PactAbout",
-            dependencies: ["PactCoreFFI"],
+            dependencies: ["PactCoreFFI", "PactDesign"],
             resources: [.process("Localizable.xcstrings")],
             swiftSettings: settings
         ),

@@ -107,3 +107,22 @@ enum SnapshotVariant: String, CaseIterable, Sendable {
         return .image(perceptualPrecision: 0.98, layout: .device(config: iPhone), traits: traits)
     }
 }
+
+@Suite struct AboutDiscTests {
+    @Test func onlyHorizontalDragsMoveTheHalvesAndStopAtFullSeparation() {
+        #expect(AboutDisc.separation(for: CGSize(width: 8, height: 40)) == nil)
+        #expect(AboutDisc.separation(for: CGSize(width: 28, height: 8)) == 0.5)
+        #expect(AboutDisc.separation(for: CGSize(width: -28, height: 8)) == 0.5)
+        #expect(AboutDisc.separation(for: CGSize(width: 240, height: 0)) == 1)
+    }
+
+    @Test func theRussianExplanationFitsANarrowColumn() {
+        let screen = AboutDisc()
+            .frame(width: 280)
+            .padding()
+            .background(.white)
+            .environment(\.colorScheme, .light)
+            .environment(\.locale, Locale(identifier: "ru"))
+        assertSnapshot(of: screen, as: .image(layout: .sizeThatFits))
+    }
+}

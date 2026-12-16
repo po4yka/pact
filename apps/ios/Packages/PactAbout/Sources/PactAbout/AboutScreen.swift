@@ -48,6 +48,7 @@ struct AboutContent: View {
         case .loaded(let info):
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
+                    AboutDisc()
                     VStack(alignment: .leading, spacing: 0) {
                         VStack(alignment: .leading, spacing: 4) {
                             Text("Cryptographic profiles", bundle: .module)

@@ -69,6 +69,23 @@
         }
       }
     },
+    "Bring the halves back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bring the halves back"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вернуть половинки"
+          }
+        }
+      }
+    },
     "Candidate" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -137,6 +154,40 @@
         }
       }
     },
+    "Halves apart" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halves apart"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Половинки раздвинуты"
+          }
+        }
+      }
+    },
+    "Halves side by side" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halves side by side"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Половинки рядом"
+          }
+        }
+      }
+    },
     "Implemented candidate" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -167,6 +218,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Загрузка"
+          }
+        }
+      }
+    },
+    "Move the halves apart" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move the halves apart"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Раздвинуть половинки"
+          }
+        }
+      }
+    },
+    "Moves the halves apart and back." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moves the halves apart and back."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Раздвигает половинки и возвращает их на место."
           }
         }
       }
@@ -358,6 +443,23 @@
         }
       }
     },
+    "Split disc" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Split disc"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разделённый диск"
+          }
+        }
+      }
+    },
     "Status" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -375,6 +477,57 @@
         }
       }
     },
+    "Tap or drag the disc sideways." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap or drag the disc sideways."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коснитесь диска или потяните его в сторону."
+          }
+        }
+      }
+    },
+    "Tap to bring the halves back." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap to bring the halves back."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коснитесь диска, чтобы вернуть половинки."
+          }
+        }
+      }
+    },
+    "Tap to move the halves apart." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap to move the halves apart."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коснитесь диска, чтобы раздвинуть половинки."
+          }
+        }
+      }
+    },
     "Technical details" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -388,6 +541,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Технические сведения"
+          }
+        }
+      }
+    },
+    "The Pact symbol is a split token. Each person keeps one half. The lines match when the halves are side by side." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Pact symbol is a split token. Each person keeps one half. The lines match when the halves are side by side."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Знак Pact — разделённый жетон. Каждый хранит свою половину. Линии совпадают, когда половинки рядом."
           }
         }
       }

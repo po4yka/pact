@@ -77,6 +77,25 @@ nonisolated final class AboutFlowUITests: XCTestCase {
     }
 
     @MainActor
+    func testTheDiscKeepsItsPlaceDuringInteraction() {
+        let app = launchWithFakeCore()
+        let disc = app.buttons["Split disc"]
+        XCTAssertTrue(disc.waitForExistence(timeout: Self.timeout))
+        XCTAssertTrue(disc.isHittable)
+        let title = app.staticTexts["Cryptographic profiles"]
+        let originalTitle = title.frame
+        let originalDisc = disc.frame
+        disc.tap()
+        XCTAssertEqual(title.frame, originalTitle)
+        let start = disc.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        let end = disc.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5))
+        start.press(forDuration: 0.1, thenDragTo: end)
+        XCTAssertEqual(disc.frame, originalDisc)
+        XCTAssertEqual(title.frame, originalTitle)
+        XCTAssertTrue(app.navigationBars["About Pact"].exists)
+    }
+
+    @MainActor
     func testTheAboutScreenOpensAProfileAndReturns() {
         let app = launchWithFakeCore()
 
