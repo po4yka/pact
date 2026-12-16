@@ -53,6 +53,33 @@ public enum class KeyData {
     NotCurrent,
 }
 
+/**
+ * The trust state of a contact, as the Rust core reports it (docs/ARCHITECTURE.md §5.5). The caller
+ * does not choose it.
+ */
+public enum class TrustState {
+    /** The binding of the contact to a person is not verified. */
+    Unverified,
+
+    /** The selected pairing procedure is complete. */
+    Verified,
+
+    /** New keys or permissions are proposed. */
+    ChangePending,
+
+    /** It is not confirmed that the available state is current. */
+    Stale,
+
+    /** The local policy temporarily prohibits use. */
+    Suspended,
+
+    /** A valid revocation event is known. */
+    Revoked,
+
+    /** New keys are in verification after loss of access. */
+    RecoveryPending,
+}
+
 /** The terms of a request, by intent type (docs/ARCHITECTURE.md §7.1). */
 public sealed interface RequestTerms {
     /** A response of a trusted device to a fresh request. It has no terms. */
@@ -97,13 +124,17 @@ public sealed interface RequestTerms {
  *
  * The Rust core makes each decision in this model. The review screen and the confirmation step show
  * the same instance, and they do not parse the request again (docs/DESIGN.md §5.2). [toString] does
- * not show the terms or the name.
+ * not show the terms, the names, or the trust state.
  */
 public data class PreparedRequest(
     /** The identifier of the prepared operation. */
     public val operationId: OperationId,
     /** The local name of the contact who asks. */
     public val requester: String,
+    /** The name of the device of the requester, as the core gives it. */
+    public val requesterDevice: String,
+    /** The trust state of the requester, as the core reports it. */
+    public val requesterTrust: TrustState,
     /** The terms of the intent. */
     public val terms: RequestTerms,
     /** The freshness profile. */

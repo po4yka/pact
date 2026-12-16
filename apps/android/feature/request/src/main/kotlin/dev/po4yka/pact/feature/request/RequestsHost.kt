@@ -16,6 +16,7 @@ import dev.po4yka.pact.core.designsystem.PaneBackHandler
 import dev.po4yka.pact.core.designsystem.TrustStatePresentation
 import dev.po4yka.pact.core.designsystem.backPreview
 import dev.po4yka.pact.core.designsystem.rememberBackProgress
+import dev.po4yka.pact.core.ffi.TrustState
 
 /**
  * The Requests destination on the trial path: the inbox, the review of a request, the result, and
@@ -24,13 +25,15 @@ import dev.po4yka.pact.core.designsystem.rememberBackProgress
  * (docs/DESIGN.md §5.2); it does nothing while the system prompts run.
  *
  * [onTask] reports true while a screen of one task shows (the review or the result). The
- * application hides its navigation bar then, so it does not cover the terms.
+ * application hides its navigation bar then, so it does not cover the terms. [onEndSession] is the
+ * "End session" action of the inbox. It is null when the build has no such action.
  */
 @Composable
 fun RequestsHost(
     model: InboxModel,
     modifier: Modifier = Modifier,
     onTask: (Boolean) -> Unit = {},
+    onEndSession: (() -> Unit)? = null,
 ) {
     val route by model.route.collectAsState()
     val backProgress = rememberBackProgress()
@@ -40,7 +43,7 @@ fun RequestsHost(
     LaunchedEffect(task) { report(task) }
     DisposableEffect(Unit) { onDispose { report(false) } }
     when (val current = route) {
-        RequestRoute.Inbox -> InboxRoute(model, modifier)
+        RequestRoute.Inbox -> InboxRoute(model, onEndSession, modifier)
         is RequestRoute.Review -> ReviewRoute(model, current, modifier.backPreview(backProgress))
         is RequestRoute.Result ->
             ResultScreen(current.result, model::back, modifier.backPreview(backProgress))
@@ -50,7 +53,11 @@ fun RequestsHost(
 }
 
 @Composable
-private fun InboxRoute(model: InboxModel, modifier: Modifier = Modifier) {
+private fun InboxRoute(
+    model: InboxModel,
+    onEndSession: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+) {
     val state by model.state.collectAsState()
     InboxScreen(
         state,
@@ -61,6 +68,7 @@ private fun InboxRoute(model: InboxModel, modifier: Modifier = Modifier) {
             sendAnswerAgain = { model.send(SendKind.Answer) },
             sendContactCheck = model::sendContactCheck,
             paste = model::paste,
+            endSession = onEndSession,
         ),
         modifier,
     )
@@ -77,7 +85,10 @@ private fun ReviewRoute(
     val label = stringResource(R.string.inbox_contact_label)
     val review =
         remember(route.request, label) {
-            ReviewModel(route.request, ReviewContact(label, TrustStatePresentation.Verified))
+            ReviewModel(
+                route.request,
+                ReviewContact(label, route.request.requesterTrust.presentation()),
+            )
         }
     RequestScreen(
         review,
@@ -109,3 +120,15 @@ private fun SendRoute(model: InboxModel, kind: SendKind, modifier: Modifier = Mo
         modifier = modifier,
     )
 }
+
+/** The presentation of the trust state that the core reports. The mapping takes no decision. */
+internal fun TrustState.presentation(): TrustStatePresentation =
+    when (this) {
+        TrustState.Unverified -> TrustStatePresentation.Unverified
+        TrustState.Verified -> TrustStatePresentation.Verified
+        TrustState.ChangePending -> TrustStatePresentation.ChangePending
+        TrustState.Stale -> TrustStatePresentation.Stale
+        TrustState.Suspended -> TrustStatePresentation.Suspended
+        TrustState.Revoked -> TrustStatePresentation.Revoked
+        TrustState.RecoveryPending -> TrustStatePresentation.RecoveryPending
+    }

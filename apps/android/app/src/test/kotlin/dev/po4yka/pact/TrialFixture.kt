@@ -19,9 +19,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 
-/** A request session that has a contact until [lock]. It counts the calls of [lock]. */
-internal class FakeTrialSession : RequestSession {
-    var contact: String? = "device"
+/** A request session that starts with [contact] until [lock]. It counts the calls of [lock]. */
+internal class FakeTrialSession(var contact: String? = "device") : RequestSession {
     var locks = 0
 
     override suspend fun contact(): String? = contact
@@ -51,8 +50,12 @@ internal class FakeTrialSession : RequestSession {
  * [prepare] gives the inbox a contact and an outgoing request.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
-internal class TrialFixture(limit: Duration) {
-    val session = FakeTrialSession()
+internal class TrialFixture(
+    limit: Duration,
+    contact: String? = "device",
+    watchScreenOff: (() -> Unit) -> () -> Unit = { {} },
+) {
+    val session = FakeTrialSession(contact)
     var now = 0L
     var retires = 0
     var opens = 0
@@ -72,6 +75,7 @@ internal class TrialFixture(limit: Duration) {
                 opens++
                 TrialSession(InboxModel(session, scope)) { retires++ }
             },
+            watchScreenOff = watchScreenOff,
         )
 
     val model: InboxModel

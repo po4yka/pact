@@ -337,7 +337,10 @@ class InboxModel(
     }
 }
 
-/** The actions of the inbox. [paste] gets the text of the primary clip, or null. */
+/**
+ * The actions of the inbox. [paste] gets the text of the primary clip, or null. [endSession] ends
+ * the trial session of the process. It is null in a build that has no such action (ADR-038).
+ */
 @Immutable
 data class InboxActions(
     val openIncoming: () -> Unit,
@@ -345,4 +348,5 @@ data class InboxActions(
     val sendAnswerAgain: () -> Unit,
     val sendContactCheck: () -> Unit,
     val paste: (String?) -> Unit,
+    val endSession: (() -> Unit)? = null,
 )

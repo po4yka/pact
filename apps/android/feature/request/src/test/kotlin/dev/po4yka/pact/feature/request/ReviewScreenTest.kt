@@ -194,6 +194,33 @@ class ReviewScreenTest {
         compose.onNodeWithText("Waiting for device authorization").assertIsDisplayed()
     }
 
+    /** The contact of the review comes from the trust state of the core, not from the caller. */
+    @Test
+    fun aReviewWhoseCoreTrustIsUnverifiedShowsNotVerifiedAndTheUserCanDecline() {
+        val decisions = mutableListOf<Decision>()
+        val review =
+            ReviewModel(
+                SPOOFED_REQUEST,
+                ReviewContact(
+                    SPOOFED_REQUEST.requesterDevice,
+                    SPOOFED_REQUEST.requesterTrust.presentation(),
+                ),
+            )
+        compose.setContent {
+            Themed {
+                RequestScreen(
+                    review,
+                    DecisionState.Reviewing,
+                    NO_ACTIONS.copy(select = { decisions += it }),
+                )
+            }
+        }
+        compose.onNodeWithText("Not verified").assertIsDisplayed()
+        compose.onNodeWithText("Unknown device").assertIsDisplayed()
+        compose.onNodeWithText("Decline request").performScrollTo().performClick()
+        assertEquals(listOf(Decision.Decline), decisions)
+    }
+
     /**
      * Gives the window of the dialog the focus, or takes it away, as the window manager does when
      * the step becomes visible or hidden. Robolectric gives no focus to a dialog window by itself.

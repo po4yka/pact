@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ListItem
@@ -24,6 +25,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -38,7 +43,9 @@ import androidx.compose.ui.unit.dp
  * The inbox of the Requests destination (ADR-038): the requests and answers of the paired device in
  * the order incoming, outgoing, answer, and the two actions. The bar does not collapse
  * (docs/DESIGN.md §9.3), and the destination has no badge (docs/DESIGN.md §5.1). Without a contact
- * the screen shows one sentence and no action.
+ * the screen shows one sentence and no action. The last action, "End session", shows only when
+ * [InboxActions.endSession] is set and the inbox holds a contact or a request state. It asks for a
+ * confirmation first.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -67,6 +74,10 @@ fun InboxScreen(
                 item {
                     Actions(state, actions) { actions.paste(readClipboardText(context)) }
                 }
+            }
+            val endSession = actions.endSession
+            if (endSession != null && state.holdsSession()) {
+                item { EndSessionAction(endSession) }
             }
         }
     }
@@ -118,6 +129,40 @@ private fun LazyListScope.inboxRows(
             }
         }
     }
+}
+
+private fun InboxState.holdsSession(): Boolean =
+    hasContact || incoming != null || outgoing || answer
+
+@Composable
+private fun EndSessionAction(endSession: () -> Unit) {
+    var confirming by remember { mutableStateOf(false) }
+    TextButton({ confirming = true }, Modifier.padding(horizontal = 16.dp)) {
+        Text(stringResource(R.string.inbox_end_session))
+    }
+    if (confirming) {
+        EndSessionDialog(
+            confirm = {
+                confirming = false
+                endSession()
+            },
+            cancel = { confirming = false },
+        )
+    }
+}
+
+/** The confirmation of the "End session" action: [confirm] ends the session, [cancel] keeps it. */
+@Composable
+internal fun EndSessionDialog(confirm: () -> Unit, cancel: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = cancel,
+        title = { Text(stringResource(R.string.inbox_end_session_title)) },
+        text = { Text(stringResource(R.string.inbox_end_session_text)) },
+        confirmButton = {
+            TextButton(confirm) { Text(stringResource(R.string.inbox_end_session)) }
+        },
+        dismissButton = { TextButton(cancel) { Text(stringResource(R.string.confirm_cancel)) } },
+    )
 }
 
 @Composable

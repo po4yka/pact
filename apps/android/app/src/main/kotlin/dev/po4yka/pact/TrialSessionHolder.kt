@@ -19,32 +19,75 @@ internal class TrialSession(val model: InboxModel, val retire: () -> Unit)
  * shorter than [limit] (ADR-038, debug and trial builds only). A [limit] of zero ends the session
  * at each background entry. All calls run on the main thread.
  *
+ * The holder counts the started activities. The process goes to the background only when the count
+ * goes to zero, so a second activity that starts before the first one stops is not a background
+ * entry.
+ *
+ * [watchScreenOff] starts a watch of the screen-off event of the process and returns the function
+ * that stops it. The watch runs while the session lives, also in the background, and a screen-off
+ * event ends the session. While the screen recording is on, the holder opens no session and ends a
+ * session that lives.
+ *
  * [clock] gives the time in milliseconds, with the time of deep sleep. [schedule] runs a task after
  * a delay in milliseconds and returns the function that cancels the task. [open] makes the session
  * at the first use. It returns null when the build has no session.
  */
+@Suppress("TooManyFunctions")
 internal class TrialSessionHolder(
     private val limit: Duration,
     private val clock: () -> Long,
     private val schedule: (Long, () -> Unit) -> () -> Unit,
     private val open: () -> TrialSession?,
+    private val watchScreenOff: (() -> Unit) -> () -> Unit = { {} },
 ) {
     private var session: TrialSession? = null
     private var opened = false
     private var backgroundSince: Long? = null
     private var cancelTimer: (() -> Unit)? = null
+    private var stopScreenOffWatch: (() -> Unit)? = null
+    private var started = 0
+    private var recording = false
 
     /**
-     * The session, or null when the build has none. The call first ends a session that stayed in
-     * the background for the limit or longer.
+     * The session, or null when the build has none or the screen recording is on. The call first
+     * ends a session that stayed in the background for the limit or longer. While the screen
+     * recording is on, the call ends the session and does not open one.
      */
     fun session(): TrialSession? {
         endWhenDue()
+        if (recording) {
+            end()
+            return null
+        }
         if (!opened) {
             opened = true
             session = open()
         }
+        watchScreenOffWhileOpen()
         return session
+    }
+
+    /**
+     * Records the state of the screen recording from the system callback. The session ends when the
+     * recording is on, and no session opens until the state changes.
+     */
+    fun setRecording(on: Boolean) {
+        recording = on
+        if (on) end()
+    }
+
+    /**
+     * Records the start of an activity. The first started activity is the return to the foreground.
+     */
+    fun activityStarted() {
+        started++
+        if (started == 1) enterForeground()
+    }
+
+    /** Records the stop of an activity. The last stopped activity is the background entry. */
+    fun activityStopped() {
+        if (started > 0) started--
+        if (started == 0) enterBackground()
     }
 
     /**
@@ -69,15 +112,23 @@ internal class TrialSessionHolder(
     fun enterForeground() {
         endWhenDue()
         stopTimer()
+        watchScreenOffWhileOpen()
     }
 
     /** Ends the session: cancels the prompt, ends the native session, and clears the inbox. */
     fun end() {
         stopTimer()
+        stopScreenOffWatch?.invoke()
+        stopScreenOffWatch = null
         session?.let {
             it.retire()
             it.model.lock()
         }
+    }
+
+    private fun watchScreenOffWhileOpen() {
+        if (session == null || stopScreenOffWatch != null) return
+        stopScreenOffWatch = watchScreenOff { end() }
     }
 
     private fun stopTimer() {

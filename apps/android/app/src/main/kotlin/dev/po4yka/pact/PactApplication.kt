@@ -4,6 +4,10 @@ package dev.po4yka.pact
 
 import android.app.Activity
 import android.app.Application
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -41,11 +45,28 @@ class PactApplication : Application() {
             clock = SystemClock::elapsedRealtime,
             schedule = ::postOnMainThread,
             open = ::openTrialSession,
+            watchScreenOff = ::watchScreenOff,
         )
 
     /** The start of the capture detection. A test can replace it. */
-    internal var captureWatcher: (Activity, () -> Unit) -> () -> Unit = { activity, onCapture ->
-        activity.watchScreenCapture(onCapture)
+    internal var captureWatcher: (Activity, () -> Unit, (Boolean) -> Unit) -> () -> Unit =
+        { activity, onCapture, onRecording ->
+            activity.watchScreenCapture(onCapture, onRecording)
+        }
+
+    /**
+     * Starts a watch of the screen-off event for the process, also in the background. [onOff] runs
+     * on the main thread. The call returns the function that stops the watch.
+     */
+    internal fun watchScreenOff(onOff: () -> Unit): () -> Unit {
+        val receiver =
+            object : BroadcastReceiver() {
+                override fun onReceive(context: Context, intent: Intent) {
+                    if (intent.action == Intent.ACTION_SCREEN_OFF) onOff()
+                }
+            }
+        registerReceiver(receiver, IntentFilter(Intent.ACTION_SCREEN_OFF), RECEIVER_NOT_EXPORTED)
+        return { unregisterReceiver(receiver) }
     }
 
     internal fun attach(activity: MainActivity) {

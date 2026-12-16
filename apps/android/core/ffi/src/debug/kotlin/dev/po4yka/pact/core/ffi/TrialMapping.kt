@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
+@file:Suppress("TooManyFunctions")
+
 package dev.po4yka.pact.core.ffi
 
 import dev.po4yka.pact.core.ffi.generated.trial.TrialContactLink
@@ -14,6 +16,7 @@ import dev.po4yka.pact.core.ffi.generated.trial.TrialPublicKeys
 import dev.po4yka.pact.core.ffi.generated.trial.TrialResult
 import dev.po4yka.pact.core.ffi.generated.trial.TrialReview
 import dev.po4yka.pact.core.ffi.generated.trial.TrialReviewTerms
+import dev.po4yka.pact.core.ffi.generated.trial.TrialTrustState
 import kotlinx.collections.immutable.toImmutableList
 
 /**
@@ -24,6 +27,8 @@ internal fun TrialReview.toModel(): PreparedRequest =
     PreparedRequest(
         operationId = OperationId(operationId),
         requester = requester,
+        requesterDevice = requesterDevice,
+        requesterTrust = requesterTrust.toModel(),
         terms =
             when (terms) {
                 TrialReviewTerms.CONTACT_CHECK -> RequestTerms.ContactCheck
@@ -115,4 +120,15 @@ private fun TrialFactStatus.toModel(): FactStatus =
         TrialFactStatus.NEEDS_ATTENTION -> FactStatus.NeedsAttention
         TrialFactStatus.FAILED -> FactStatus.Failed
         TrialFactStatus.NOT_CHECKED -> FactStatus.NotChecked
+    }
+
+private fun TrialTrustState.toModel(): TrustState =
+    when (this) {
+        TrialTrustState.UNVERIFIED -> TrustState.Unverified
+        TrialTrustState.VERIFIED -> TrustState.Verified
+        TrialTrustState.CHANGE_PENDING -> TrustState.ChangePending
+        TrialTrustState.STALE -> TrustState.Stale
+        TrialTrustState.SUSPENDED -> TrustState.Suspended
+        TrialTrustState.REVOKED -> TrustState.Revoked
+        TrialTrustState.RECOVERY_PENDING -> TrustState.RecoveryPending
     }

@@ -53,6 +53,8 @@ class ApprovalMappingTest {
         val model = record.toModel()
         assertEquals(OperationId(id), model.operationId)
         assertEquals("Anna", model.requester)
+        assertEquals("Anna phone", model.requesterDevice)
+        assertEquals(TrustState.Verified, model.requesterTrust)
         assertEquals(
             RequestTerms.ClaimConfirmation(
                 "25 000.00 GEL",
@@ -69,7 +71,32 @@ class ApprovalMappingTest {
         assertEquals(2, model.authorizationPrompts)
         assertEquals(true, model.firstApprovalCommitted)
         assertFalse(model.toString().contains("Anna"))
+        assertFalse(model.toString().contains("Verified"))
         assertFalse(model.terms.toString().contains("GEL"))
+    }
+
+    @Test
+    fun eachTrustStateOfTheCoreHasItsOwnModelValue() {
+        val mapped =
+            FfiTrustState.entries.map { state ->
+                FfiPreparedApproval(
+                        operationId = FfiOperationId(id),
+                        requester = "Anna",
+                        requesterDevice = "Anna phone",
+                        requesterTrust = state,
+                        terms = FfiReviewTerms.ContactCheck,
+                        freshness = FfiFreshness.INTERACTIVE,
+                        expiresAt = Instant.parse("2026-12-17T10:00:00Z"),
+                        keyData = FfiKeyData.CURRENT,
+                        permittedDecisions = listOf(FfiDecision.DECLINE),
+                        authorizationPrompts = 1u,
+                        firstApprovalCommitted = false,
+                        trustedConfirmationRequired = false,
+                    )
+                    .toModel()
+                    .requesterTrust
+            }
+        assertEquals(TrustState.entries, mapped)
     }
 
     @Test

@@ -70,7 +70,7 @@ class MainActivity : ComponentActivity() {
         pactApplication.attach(this)
         val requests: (@Composable (onTask: (Boolean) -> Unit) -> Unit)? =
             trial.session()?.model?.let { model ->
-                { onTask -> RequestsHost(model, onTask = onTask) }
+                { onTask -> RequestsHost(model, onTask = onTask, onEndSession = { trial.end() }) }
             }
         setContent {
             PactTheme {
@@ -110,9 +110,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        trial.enterForeground()
+        trial.activityStarted()
         registerReceiver(screenOff, IntentFilter(Intent.ACTION_SCREEN_OFF), RECEIVER_NOT_EXPORTED)
-        stopWatchingCapture = pactApplication.captureWatcher(this) { trial.end() }
+        stopWatchingCapture =
+            pactApplication.captureWatcher(this, { trial.end() }, trial::setRecording)
     }
 
     override fun onResume() {
@@ -151,7 +152,7 @@ class MainActivity : ComponentActivity() {
         stopWatchingCapture?.invoke()
         stopWatchingCapture = null
         lockForBackground()
-        trial.enterBackground()
+        trial.activityStopped()
         unregisterReceiver(screenOff)
         super.onStop()
     }

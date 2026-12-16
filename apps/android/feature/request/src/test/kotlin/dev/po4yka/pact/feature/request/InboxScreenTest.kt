@@ -7,15 +7,20 @@ import android.content.ClipboardManager
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
 import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.SignedAnswer
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -29,6 +34,7 @@ private val CONTACT = InboxState(hasContact = true)
 private val FULL =
     InboxState(hasContact = true, incoming = request(), outgoing = true, answer = true)
 
+@OptIn(ExperimentalRoborazziApi::class)
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w390dp-h1200dp-xxhdpi")
@@ -38,8 +44,23 @@ class InboxScreenTest {
     private var pasted: List<String?> = emptyList()
     private var contactChecks = 0
 
-    private fun show(state: InboxState, label: String, dark: Boolean = false) {
-        val actions = InboxActions({}, {}, {}, { contactChecks++ }, { pasted = pasted + it })
+    private var endings = 0
+
+    private fun show(
+        state: InboxState,
+        label: String,
+        dark: Boolean = false,
+        canEnd: Boolean = false,
+    ) {
+        val actions =
+            InboxActions(
+                {},
+                {},
+                {},
+                { contactChecks++ },
+                { pasted = pasted + it },
+                if (canEnd) ({ endings++ }) else null,
+            )
         compose.setContent { Themed(dark) { InboxScreen(state, label, actions) } }
     }
 
@@ -148,6 +169,70 @@ class InboxScreenTest {
             .assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/inbox_paste_rejected_ru.png")
+    }
+
+    @Test
+    fun theEndSessionActionIsHiddenWithoutTheActionOrWithoutAContactOrState() {
+        show(CONTACT, "Paired device")
+        assertEquals(0, compose.onAllNodesWithTextCount("End session"))
+    }
+
+    @Test
+    fun theEndSessionActionIsHiddenForAnInboxWithoutAContact() {
+        show(InboxState(), "Paired device", canEnd = true)
+        assertEquals(0, compose.onAllNodesWithTextCount("End session"))
+    }
+
+    @Test
+    fun theEndSessionActionShowsLastBelowPaste() {
+        show(FULL, "Paired device", canEnd = true)
+        val paste = compose.onNodeWithText("Paste from a message").fetchSemanticsNode()
+        val end = compose.onNodeWithText("End session").fetchSemanticsNode()
+        assertTrue(end.boundsInRoot.top >= paste.boundsInRoot.bottom)
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/inbox_end_session.png")
+    }
+
+    @Test
+    fun confirmingTheDialogEndsTheSession() {
+        show(CONTACT, "Paired device", canEnd = true)
+        compose.onNodeWithText("End session").performClick()
+        assertEquals(0, endings)
+        compose.onNodeWithText("End the session?").assertIsDisplayed()
+        compose.onNode(hasText("End session") and hasAnyAncestor(isDialog())).performClick()
+        assertEquals(1, endings)
+        assertEquals(0, compose.onAllNodes(isDialog()).fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun cancellingTheDialogKeepsTheSession() {
+        show(CONTACT, "Paired device", canEnd = true)
+        compose.onNodeWithText("End session").performClick()
+        compose.onNodeWithText("Cancel").performClick()
+        assertEquals(0, endings)
+        assertEquals(0, compose.onAllNodes(isDialog()).fetchSemanticsNodes().size)
+    }
+
+    @Test
+    @Config(qualifiers = RU)
+    fun theRussianConfirmationOfTheEndInTheDarkTheme() {
+        val actions = InboxActions({}, {}, {}, {}, {}, {})
+        compose.setContent {
+            Themed(dark = true) {
+                InboxScreen(CONTACT, "Устройство из пары", actions)
+                EndSessionDialog(confirm = {}, cancel = {})
+            }
+        }
+        compose.onNodeWithText("Завершить сеанс?").assertIsDisplayed()
+        compose
+            .onNodeWithText(
+                "Pact забудет устройство из пары и открытые запросы. Чтобы продолжить, снова создайте пару.",
+            )
+            .assertIsDisplayed()
+        compose.onNodeWithText("Отмена").assertIsDisplayed()
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.onNode(isDialog()).assertAccessible()
+        captureDialog("$SHOTS/inbox_end_session_dialog_ru_dark.png")
     }
 
     @Test

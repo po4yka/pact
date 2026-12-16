@@ -15,6 +15,7 @@ import dev.po4yka.pact.core.ffi.generated.trial.TrialResult
 import dev.po4yka.pact.core.ffi.generated.trial.TrialResultFact
 import dev.po4yka.pact.core.ffi.generated.trial.TrialReview
 import dev.po4yka.pact.core.ffi.generated.trial.TrialReviewTerms
+import dev.po4yka.pact.core.ffi.generated.trial.TrialTrustState
 import java.time.Instant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -31,6 +32,8 @@ class TrialMappingTest {
             TrialReview(
                 operationId = id,
                 requester = "A1B2 C3D4",
+                requesterDevice = "Phone",
+                requesterTrust = TrialTrustState.CHANGE_PENDING,
                 terms = TrialReviewTerms.CONTACT_CHECK,
                 freshness = TrialFreshnessProfile.DEFERRED,
                 expiresAt = DEADLINE,
@@ -45,6 +48,8 @@ class TrialMappingTest {
 
         assertEquals(OperationId(id), model.operationId)
         assertEquals("A1B2 C3D4", model.requester)
+        assertEquals("Phone", model.requesterDevice)
+        assertEquals(TrustState.ChangePending, model.requesterTrust)
         assertEquals(RequestTerms.ContactCheck, model.terms)
         assertEquals(Freshness.Deferred, model.freshness)
         assertEquals(DEADLINE, model.expiresAt)
@@ -52,6 +57,30 @@ class TrialMappingTest {
         assertEquals(listOf(Decision.Approve, Decision.Decline), model.permittedDecisions)
         assertEquals(2, model.authorizationPrompts)
         assertEquals(true, model.firstApprovalCommitted)
+    }
+
+    @Test
+    fun eachTrustStateOfTheCoreHasItsOwnModelValue() {
+        val mapped =
+            TrialTrustState.entries.map { state ->
+                TrialReview(
+                        operationId = id,
+                        requester = "A",
+                        requesterDevice = "D",
+                        requesterTrust = state,
+                        terms = TrialReviewTerms.CONTACT_CHECK,
+                        freshness = TrialFreshnessProfile.INTERACTIVE,
+                        expiresAt = DEADLINE,
+                        keyData = TrialKeyDataStatus.CURRENT,
+                        permittedDecisions = listOf(TrialDecision.DECLINE),
+                        authorizationPrompts = 1u,
+                        firstApprovalCommitted = false,
+                        trustedConfirmationRequired = false,
+                    )
+                    .toModel()
+                    .requesterTrust
+            }
+        assertEquals(TrustState.entries, mapped)
     }
 
     @Test

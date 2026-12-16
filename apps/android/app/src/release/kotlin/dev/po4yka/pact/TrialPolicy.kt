@@ -14,4 +14,7 @@ internal fun trialBackgroundLimit(): Duration = Duration.ZERO
 
 /** A release build has no trial session, so it detects no capture for it. */
 @Suppress("UnusedReceiverParameter", "UnusedParameter")
-internal fun Activity.watchScreenCapture(onCapture: () -> Unit): () -> Unit = {}
+internal fun Activity.watchScreenCapture(
+    onCapture: () -> Unit,
+    onRecording: (Boolean) -> Unit,
+): () -> Unit = {}

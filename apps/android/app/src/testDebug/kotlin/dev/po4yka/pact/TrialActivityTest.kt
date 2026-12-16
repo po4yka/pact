@@ -24,21 +24,26 @@ import org.robolectric.android.controller.ActivityController
 
 /** The end conditions of the trial session in `MainActivity` (ADR-038, debug and trial builds). */
 @RunWith(AndroidJUnit4::class)
+@Suppress("TooManyFunctions")
 class TrialActivityTest {
     @get:Rule val hideOverlayWindows = GrantHideOverlayWindowsRule()
 
     private val application: PactApplication = ApplicationProvider.getApplicationContext()
-    private val fixture = TrialFixture(TRIAL_BACKGROUND_IDLE_LIMIT)
+    private val fixture =
+        TrialFixture(TRIAL_BACKGROUND_IDLE_LIMIT, watchScreenOff = application::watchScreenOff)
     private var capture: (() -> Unit)? = null
+    private var recording: ((Boolean) -> Unit)? = null
 
     @Before
     fun install() {
         application.trial = fixture.holder
-        application.captureWatcher = { _: Activity, onCapture: () -> Unit ->
-            capture = onCapture
-            val stop: () -> Unit = { capture = null }
-            stop
-        }
+        application.captureWatcher =
+            { _: Activity, onCapture: () -> Unit, onRecording: (Boolean) -> Unit ->
+                capture = onCapture
+                recording = onRecording
+                val stop: () -> Unit = { capture = null }
+                stop
+            }
         fixture.prepare()
     }
 
@@ -62,7 +67,39 @@ class TrialActivityTest {
         resumed()
         application.sendBroadcast(Intent(Intent.ACTION_SCREEN_OFF))
         shadowOf(Looper.getMainLooper()).idle()
+        assertTrue(fixture.session.locks >= 1)
+        assertFalse(fixture.model.state.value.hasContact)
+    }
+
+    @Test
+    fun screenOffEndsTheSessionAfterTheActivityStopped() {
+        val controller = resumed()
+        controller.pause().stop()
+        assertEquals(0, fixture.session.locks)
+        application.sendBroadcast(Intent(Intent.ACTION_SCREEN_OFF))
+        shadowOf(Looper.getMainLooper()).idle()
         assertEnded()
+    }
+
+    @Test
+    fun aSecondActivityThatStartsBeforeTheFirstStopsIsNotABackgroundEntry() {
+        val first = resumed()
+        val second = Robolectric.buildActivity(MainActivity::class.java).create().start()
+        first.pause().stop()
+        assertEquals(0, fixture.pendingTimers)
+        assertEquals(0, fixture.retires)
+        second.resume().pause().stop()
+        assertEquals(1, fixture.pendingTimers)
+        assertEquals(1, fixture.retires)
+    }
+
+    @Test
+    fun aRecordingInProgressAtTheStartEndsTheSession() {
+        resumed()
+        val model = fixture.model
+        recording?.invoke(true)
+        assertEquals(1, fixture.session.locks)
+        assertFalse(model.state.value.hasContact)
     }
 
     @Test
