@@ -26,7 +26,7 @@ import Testing
     }
 
     @MainActor
-    @Test func theLockIntentLocksTheSharedVaultAndOpensNothing() async throws {
+    @Test func theLockIntentCallsTheLockHookAndOpensNothing() async throws {
         let appLock = VaultLocker.lock
         defer { VaultLocker.lock = appLock }
         var locks = 0

@@ -34,6 +34,8 @@ struct VaultOverview: View {
     @State private var selection: VaultPanel?
     /// Both columns start visible, so that a regular-width window shows the overview list.
     @State private var columns = NavigationSplitViewVisibility.all
+    /// A split view that collapses at runtime shows the overview list, not a panel.
+    @State private var compactColumn = NavigationSplitViewColumn.sidebar
 
     static let recoveryMessage = vaultText(
         "Vault checked. Review the current values. Pact did not repeat the change."
@@ -57,7 +59,7 @@ struct VaultOverview: View {
     }
 
     private var split: some View {
-        NavigationSplitView(columnVisibility: $columns) {
+        NavigationSplitView(columnVisibility: $columns, preferredCompactColumn: $compactColumn) {
             List(selection: $selection) {
                 profile
                 if model.checkedLastChange {
