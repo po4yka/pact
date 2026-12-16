@@ -20,4 +20,21 @@ class ExportedSymbolsTest {
             ExportedSymbols.missing(output, REQUIRED_EXPORTS),
         )
     }
+
+    @Test
+    fun aTrialSymbolIsForbidden() {
+        val output = "pact_slot_read_v1\nuniffi_pact_ffi_fn_func_x\nuniffi_pact_trial_fn_method_y\n"
+
+        assertEquals(
+            listOf("uniffi_pact_trial_fn_method_y"),
+            ExportedSymbols.forbidden(output, listOf(TRIAL_EXPORT_PREFIX)),
+        )
+    }
+
+    @Test
+    fun noForbiddenPrefixAcceptsEachSymbol() {
+        val output = "uniffi_pact_trial_fn_method_y\n"
+
+        assertEquals(emptyList<String>(), ExportedSymbols.forbidden(output, emptyList()))
+    }
 }

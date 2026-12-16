@@ -219,6 +219,17 @@ class SelectTest(unittest.TestCase):
                 "apps/ios/Packages/PactCoreFFI/Sources/PactCoreBindings/pact_ffi.swift"
             )
         )
+        self.assertTrue(
+            cs.is_excluded(
+                "apps/android/core/ffi/bindings/src/debug/kotlin/dev/po4yka/pact/core/ffi/"
+                "generated/trial/pact_trial.kt"
+            )
+        )
+        self.assertTrue(
+            cs.is_excluded(
+                "apps/ios/Packages/PactCoreFFI/Sources/PactTrialBindings/PactTrialBindings.swift"
+            )
+        )
         self.assertFalse(
             cs.is_excluded(
                 "apps/android/core/ffi/src/main/kotlin/dev/po4yka/pact/core/ffi/Core.kt"

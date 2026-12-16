@@ -52,6 +52,9 @@ SKIP_PREFIXES: tuple[str, ...] = (
     "apps/android/core/ffi/bindings/src/main/kotlin/dev/po4yka/pact/core/ffi/generated/",
     "apps/ios/Packages/PactCoreFFI/Sources/PactCoreBindings/",
     "apps/ios/Packages/PactCoreFFI/Headers/PactCoreRustFFI/",
+    "apps/android/core/ffi/bindings/src/debug/kotlin/dev/po4yka/pact/core/ffi/generated/",
+    "apps/ios/Packages/PactCoreFFI/Sources/PactTrialBindings/",
+    "apps/ios/Packages/PactCoreFFI/Headers/PactTrialRustFFI/",
     "supply-chain/",
     "apps/android/gradle/wrapper/",
 )
