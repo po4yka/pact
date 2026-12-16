@@ -45,7 +45,7 @@ import org.robolectric.annotation.GraphicsMode
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-class AboutContentTest {
+class AboutTokenTest {
     @get:Rule val composeRule = createComposeRule()
 
     @Test
@@ -137,6 +137,12 @@ class AboutContentTest {
             token.fetchSemanticsNode().config[SemanticsProperties.StateDescription],
         )
     }
+}
+
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class AboutContentTest {
+    @get:Rule val composeRule = createComposeRule()
 
     @Test
     fun theScreenShowsTheVersionAndEachProfileFromTheCore() {
