@@ -8,7 +8,7 @@
 //! `tools/check_release_features.py` fails when the release graph has this
 //! crate or `hpke`.
 //!
-//! The crate moves the contact check of the Stage B crate
+//! The crate copies the contact check of the Stage B crate
 //! (`tools/compatibility/approval-exchange`): the candidate pairing and the
 //! capsules. It does not move the quorum, the second-device admission, the
 //! attestation, or the recipient key rotation. Contacts are in the memory of

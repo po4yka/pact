@@ -11,16 +11,15 @@ it with its default features. The script asks `cargo tree` for each package
 in the normal dependency graph of `pact-ffi` on each target, with the
 features that Cargo enables, and fails when a feature name starts with
 `test-`. Build and development dependencies are not part of the artifact.
+Cargo resolves features without regard to the profile, so the result is the
+same for the release profile.
 
 The trial path of ADR-038 MUST NOT be in a release build either
 (ARCHITECTURE.md §18.2). The script also fails when the graph contains the
 package `pact-trial` or `hpke`, or a package with the feature `trial`.
-Cargo resolves features without regard to the profile, so the result is the
-same for the release profile.
 
 Exit status: 0 when no test feature and no trial part is enabled, 1 when one
-is enabled, 2 when
-`cargo tree` fails or its output cannot be read. Standard library only
+is enabled, 2 when `cargo tree` fails or its output cannot be read. Standard library only
 (Python 3.9 or later).
 """
 
