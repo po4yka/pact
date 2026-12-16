@@ -51,7 +51,7 @@ struct ProfileContent: View {
                             .font(.title3.weight(.semibold))
                             .accessibilityAddTraits(.isHeader)
                         Text(profile.status.usage, bundle: .module)
-                            .foregroundStyle(.secondary)
+                            .font(.callout)
                     }
                     .fixedSize(horizontal: false, vertical: true)
                 }
@@ -63,6 +63,7 @@ struct ProfileContent: View {
                     .fixedSize(horizontal: false, vertical: true)
                 } header: {
                     Text("Status", bundle: .module)
+                        .foregroundStyle(Color(uiColor: .label))
                 }
             }
         case .unknownProfile:
