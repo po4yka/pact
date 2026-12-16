@@ -53,7 +53,6 @@ class AboutTokenTest {
     fun theTokenRespondsToTapAndDragAndReturnsToItsOriginalShape() {
         composeRule.setContent {
             PactTheme(darkTheme = false) {
-                // The platform ripple runs outside the Compose clock and changes edge pixels.
                 CompositionLocalProvider(LocalRippleConfiguration provides null) {
                     AboutToken(motion = true)
                 }
