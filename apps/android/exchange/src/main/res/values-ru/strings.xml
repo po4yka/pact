@@ -144,6 +144,10 @@
     <string name="admission_classic">Подписать шаг добавления с помощью P-256</string>
     <string name="admission_quantum">Подписать шаг добавления с помощью ML-DSA-87</string>
     <string name="pairing_steps">Сверьте два кода при личной встрече. Сначала предложение, затем данные знакомства.</string>
+    <string name="transfer_files">Обменяйтесь файлами по USB</string>
+    <string name="waiting_for_file">Ожидание файла</string>
+    <string name="show_current_code">Показать текущий код</string>
+    <string name="code_unavailable">Код недоступен. Завершите тест.</string>
     <string name="first_code">Сверка 1 из 2 · Открытые данные</string>
     <string name="second_code">Сверка 2 из 2 · Зашифрованные данные</string>
     <string name="contact_approved">Сопряжённое устройство подтвердило тестовую проверку контакта</string>

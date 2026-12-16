@@ -142,6 +142,10 @@
     <string name="admission_classic">Sign the device admission step with P-256</string>
     <string name="admission_quantum">Sign the device admission step with ML-DSA-87</string>
     <string name="pairing_steps">Compare two codes in person, first for the offer and then for the introduction.</string>
+    <string name="transfer_files">Exchange files by USB</string>
+    <string name="waiting_for_file">Waiting for a file</string>
+    <string name="show_current_code">Show the current code</string>
+    <string name="code_unavailable">The code is unavailable. End this test.</string>
     <string name="first_code">Comparison 1 of 2 · Public data</string>
     <string name="second_code">Comparison 2 of 2 · Encrypted data</string>
     <string name="contact_approved">The paired device confirmed the test contact check</string>

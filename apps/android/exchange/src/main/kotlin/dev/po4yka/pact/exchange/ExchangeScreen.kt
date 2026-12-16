@@ -43,7 +43,6 @@ import dev.po4yka.pact.core.designsystem.StatusRole
 import dev.po4yka.pact.core.designsystem.StatusSymbol
 import dev.po4yka.pact.core.designsystem.StatusView
 import dev.po4yka.pact.core.designsystem.sensitiveData
-import uniffi.approval_exchange.AdmissionAction
 import uniffi.approval_exchange.ContactDecision
 import uniffi.approval_exchange.ContactResult
 
@@ -60,6 +59,7 @@ internal fun ExchangeScreen(
     proofSupported: Boolean,
     perform: (Operation, Boolean) -> Unit,
     stop: () -> Unit,
+    showCurrentCode: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Surface(modifier.fillMaxSize()) {
@@ -86,8 +86,12 @@ internal fun ExchangeScreen(
                     style = MaterialTheme.typography.headlineSmall,
                 )
                 val phase = screen.comparisonPhase()
-                if (phase != null && (screen.stage != Stage.START || setup == Setup.CONTACT)) {
-                    PairingStep(phase)
+                if (
+                    phase != null &&
+                        (phase != ComparisonPhase.READY ||
+                            (setup == Setup.CONTACT && signingSupported))
+                ) {
+                    PairingStep(phase, screen.progress)
                 }
                 screen.message?.let {
                     Text(stringResource(it), style = MaterialTheme.typography.titleMedium)
@@ -100,7 +104,9 @@ internal fun ExchangeScreen(
                     screen.quorum?.step,
                     screen.quorum?.destination,
                 ) {
-                    if (screen.stage == Stage.START) {
+                    if (phase == ComparisonPhase.PAUSED) {
+                        Choice(R.string.show_current_code, showCurrentCode)
+                    } else if (screen.stage == Stage.START) {
                         if (!signingSupported) Text(stringResource(R.string.no_signing))
                         else if (!screen.busy) {
                             when (setup) {
@@ -119,10 +125,10 @@ internal fun ExchangeScreen(
                     } else if (!screen.busy && screen.update != null) {
                         Deadline(screen.deadline)
                         KeyUpdate(screen.update) { perform(it, false) }
-                    } else if (!screen.busy) {
+                    } else if (!screen.busy && phase != ComparisonPhase.UNAVAILABLE) {
                         Step(screen) { perform(it, false) }
                     }
-                    if (screen.busy) {
+                    if (screen.busy && phase != ComparisonPhase.WORKING) {
                         Row(
                             horizontalArrangement = Arrangement.spacedBy(12.dp),
                             verticalAlignment = Alignment.CenterVertically,
@@ -138,8 +144,8 @@ internal fun ExchangeScreen(
                                     if (screen.stage == Stage.ADMISSION || setup == Setup.ADMISSION)
                                         R.string.admission_lock
                                     else if (
-                                        screen.stage == Stage.FIRST_MATCH ||
-                                            screen.stage == Stage.SECOND_MATCH
+                                        phase == ComparisonPhase.FIRST ||
+                                            phase == ComparisonPhase.SECOND
                                     )
                                         R.string.mismatch
                                     else R.string.end_session,
@@ -238,51 +244,17 @@ private fun Step(screen: ScreenState, choose: (Operation) -> Unit) {
     }
 }
 
-internal fun ScreenState.comparisonPhase(): Int? =
-    when (stage) {
-        Stage.START,
-        Stage.OFFER,
-        Stage.INTRODUCTION -> 0
-        Stage.FIRST_MATCH -> if (busy || details.isEmpty()) 0 else 1
-        Stage.SECOND_MATCH -> if (busy || details.isEmpty()) 0 else 2
-        Stage.QUORUM ->
-            when (quorum?.step) {
-                QuorumStep.CARDS,
-                QuorumStep.INTRODUCTIONS -> 0
-                QuorumStep.FIRST_MATCH -> if (busy || details.isEmpty()) 0 else 1
-                QuorumStep.SECOND_MATCH -> if (busy || details.isEmpty()) 0 else 2
-                else -> null
-            }
-        Stage.ADMISSION ->
-            admission?.let {
-                when {
-                    AdmissionAction.READ_CARD in it.actions ||
-                        AdmissionAction.READ_SETUP in it.actions -> 0
-                    it.fingerprint == null -> null
-                    busy -> 0
-                    AdmissionAction.CONFIRM_PEER in it.actions -> 1
-                    AdmissionAction.CONFIRM_LINK in it.actions -> 2
-                    else -> null
-                }
-            }
-        else -> null
-    }
-
 @Composable
-private fun PairingStep(stage: Int) {
+private fun PairingStep(phase: ComparisonPhase, progress: String?) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        SplitDisc(stage, Modifier.size(64.dp))
-        val title =
-            when (stage) {
-                1 -> R.string.first_code
-                2 -> R.string.second_code
-                else -> R.string.pairing_steps
-            }
+        SplitDisc(phase.disc, Modifier.size(64.dp))
+        if (phase == ComparisonPhase.WORKING) CircularProgressIndicator(Modifier.size(24.dp))
         Text(
-            stringResource(title),
+            if (phase == ComparisonPhase.WORKING && progress != null) progress
+            else stringResource(phase.title),
             Modifier.semantics { heading() },
             style = MaterialTheme.typography.titleMedium,
         )

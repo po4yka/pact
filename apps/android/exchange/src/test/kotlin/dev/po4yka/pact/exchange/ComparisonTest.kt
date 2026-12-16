@@ -20,39 +20,98 @@ class ComparisonTest {
         assertEquals(code, fingerprintGroups(code).joinToString(" "))
     }
 
-    @Test
-    fun transfersDuringAdmissionKeepBothHalvesNeutral() {
-        fun phase(action: AdmissionAction, code: String? = null): Int? {
-            val view =
-                AdmissionView(AdmissionRole.DEVICE, "", code, listOf(action), false, null, null)
-            return ScreenState(Stage.ADMISSION, admission = view).comparisonPhase()
-        }
-        assertEquals(0, phase(AdmissionAction.READ_CARD))
-        assertEquals(1, phase(AdmissionAction.CONFIRM_PEER, "00abcdef"))
-        assertEquals(0, phase(AdmissionAction.READ_SETUP))
-        assertEquals(2, phase(AdmissionAction.CONFIRM_LINK, "fedcba00"))
-        assertNull(phase(AdmissionAction.VERIFY))
+    private fun admission(action: AdmissionAction, code: String? = null): ScreenState {
+        val view =
+            AdmissionView(
+                AdmissionRole.DEVICE,
+                "",
+                code,
+                listOf(action, AdmissionAction.RETRY),
+                true,
+                null,
+                null,
+            )
+        return ScreenState(Stage.ADMISSION, admission = view)
+    }
+
+    private fun quorum(step: QuorumStep, code: String = ""): ScreenState {
+        val trial = QuorumTrial(QuorumRole.COLLECTOR, QuorumScope.IDENTITY, false)
+        return ScreenState(Stage.QUORUM, details = code, quorum = QuorumState(trial, step))
     }
 
     @Test
-    fun onlyTheDisplayedCodeHighlightsADiscHalf() {
-        assertEquals(0, ScreenState().comparisonPhase())
-        assertEquals(0, ScreenState(Stage.OFFER).comparisonPhase())
-        assertEquals(0, ScreenState(Stage.FIRST_MATCH).comparisonPhase())
-        val first = ScreenState(Stage.FIRST_MATCH, details = "00abcdef")
-        assertEquals(1, first.comparisonPhase())
-        assertEquals(0, first.copy(busy = true).comparisonPhase())
-        assertEquals(0, ScreenState(Stage.INTRODUCTION).comparisonPhase())
-        assertEquals(2, ScreenState(Stage.SECOND_MATCH, details = "fedcba00").comparisonPhase())
-        val trial = QuorumTrial(QuorumRole.COLLECTOR, QuorumScope.IDENTITY, false)
-        fun phase(step: QuorumStep, code: String = "") =
-            ScreenState(Stage.QUORUM, details = code, quorum = QuorumState(trial, step))
-                .comparisonPhase()
-        assertEquals(0, phase(QuorumStep.CARDS))
-        assertEquals(1, phase(QuorumStep.FIRST_MATCH, "00abcdef"))
-        assertEquals(0, phase(QuorumStep.INTRODUCTIONS))
-        assertEquals(2, phase(QuorumStep.SECOND_MATCH, "fedcba00"))
-        assertNull(ScreenState(Stage.PAIRED).comparisonPhase())
-        assertNull(ScreenState(Stage.RESULT).comparisonPhase())
+    fun transferAndRetryStayNeutralInEveryMode() {
+        val transfers =
+            listOf(
+                ScreenState(Stage.OFFER),
+                ScreenState(Stage.INTRODUCTION),
+                quorum(QuorumStep.CARDS),
+                quorum(QuorumStep.INTRODUCTIONS),
+                admission(AdmissionAction.READ_CARD),
+                admission(AdmissionAction.READ_SETUP),
+            )
+        for (screen in transfers) {
+            assertEquals(ComparisonPhase.TRANSFER, screen.comparisonPhase())
+            assertEquals(ComparisonPhase.WORKING, screen.copy(busy = true).comparisonPhase())
+            assertEquals(
+                ComparisonPhase.MISSING,
+                screen.copy(message = R.string.no_input).comparisonPhase(),
+            )
+        }
+        for (phase in
+            ComparisonPhase.entries - setOf(ComparisonPhase.FIRST, ComparisonPhase.SECOND)) {
+            assertEquals(0, phase.disc)
+        }
+    }
+
+    @Test
+    fun onlyAVisibleCodeHighlightsItsHalf() {
+        val checks =
+            listOf(
+                ScreenState(Stage.FIRST_MATCH, "00abcdef") to ComparisonPhase.FIRST,
+                ScreenState(Stage.SECOND_MATCH, "fedcba00") to ComparisonPhase.SECOND,
+                quorum(QuorumStep.FIRST_MATCH, "00abcdef") to ComparisonPhase.FIRST,
+                quorum(QuorumStep.SECOND_MATCH, "fedcba00") to ComparisonPhase.SECOND,
+                admission(AdmissionAction.CONFIRM_PEER, "00abcdef") to ComparisonPhase.FIRST,
+                admission(AdmissionAction.CONFIRM_LINK, "fedcba00") to ComparisonPhase.SECOND,
+            )
+        for ((screen, phase) in checks) {
+            assertEquals(phase, screen.comparisonPhase())
+            assertEquals(ComparisonPhase.WORKING, screen.copy(busy = true).comparisonPhase())
+            assertEquals(
+                ComparisonPhase.PAUSED,
+                screen.copy(message = R.string.no_input).comparisonPhase(),
+            )
+        }
+        assertEquals(1, ComparisonPhase.FIRST.disc)
+        assertEquals(R.string.first_code, ComparisonPhase.FIRST.title)
+        assertEquals(2, ComparisonPhase.SECOND.disc)
+        assertEquals(R.string.second_code, ComparisonPhase.SECOND.title)
+        for (screen in
+            listOf(
+                ScreenState(Stage.FIRST_MATCH),
+                quorum(QuorumStep.SECOND_MATCH, " "),
+                admission(AdmissionAction.CONFIRM_LINK),
+            )) {
+            assertEquals(ComparisonPhase.UNAVAILABLE, screen.comparisonPhase())
+        }
+    }
+
+    @Test
+    fun closedSessionsAndResultsDoNotShowAComparison() {
+        assertEquals(ComparisonPhase.READY, ScreenState().comparisonPhase())
+        assertEquals(ComparisonPhase.WORKING, ScreenState(busy = true).comparisonPhase())
+        assertNull(ScreenState(message = R.string.rejected).comparisonPhase())
+        for (screen in
+            listOf(
+                ScreenState(Stage.PAIRED),
+                ScreenState(Stage.WAITING),
+                ScreenState(Stage.RESULT),
+                quorum(QuorumStep.RESULT),
+                admission(AdmissionAction.VERIFY),
+            )) {
+            assertNull(screen.comparisonPhase())
+            assertNull(screen.copy(busy = true).comparisonPhase())
+        }
     }
 }

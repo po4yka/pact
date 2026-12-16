@@ -40,6 +40,14 @@ public class ExchangeActivity : ComponentActivity() {
                     confirmation,
                     { action, proof -> if (current === screen) perform(action, proof) },
                     ::lockSession,
+                    showCurrentCode = {
+                        if (
+                            current === screen &&
+                                current.comparisonPhase() == ComparisonPhase.PAUSED
+                        ) {
+                            screen = current.copy(message = null)
+                        }
+                    },
                 )
             }
         }
