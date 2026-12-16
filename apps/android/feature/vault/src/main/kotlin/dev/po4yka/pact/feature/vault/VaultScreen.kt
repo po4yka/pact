@@ -43,6 +43,8 @@ import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
@@ -278,13 +280,21 @@ private fun AccessGuidance(access: VaultAccessState) {
     }
 }
 
+/**
+ * The button is disabled only during progress. Then it has no filled container, so a filled primary
+ * container always shows an available action, also in the dark scheme.
+ */
 @Composable
 private fun AccessButton(access: VaultAccessState, onAccess: (VaultEntry?) -> Unit) {
+    val context = LocalContext.current
     Button(
-        onClick = { onAccess(access.action) },
+        onClick = {
+            if (!access.opensSettings || !openSecuritySettings(context)) onAccess(access.action)
+        },
         enabled = !access.showProgress,
         colors =
             ButtonDefaults.buttonColors(
+                disabledContainerColor = Color.Transparent,
                 disabledContentColor = MaterialTheme.colorScheme.onSurface,
             ),
         modifier =

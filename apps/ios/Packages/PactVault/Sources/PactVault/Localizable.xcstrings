@@ -154,19 +154,19 @@
         }
       }
     },
-    "Check your passcode in Settings. Pact needs a protected Keychain on this device." : {
+    "Check your passcode in Settings. Pact needs a passcode to protect the vault on this device." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Check your passcode in Settings. Pact needs a protected Keychain on this device."
+            "value" : "Check your passcode in Settings. Pact needs a passcode to protect the vault on this device."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Проверьте код-пароль в Настройках. Для Pact нужна защищённая Связка ключей на этом устройстве."
+            "value" : "Проверьте код-пароль в Настройках. Для защиты хранилища на этом устройстве нужен код-пароль."
           }
         }
       }
@@ -290,19 +290,19 @@
         }
       }
     },
-    "Device authentication is unavailable. Unlock your device and try again." : {
+    "Device authentication is temporarily unavailable. Check again later." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Device authentication is unavailable. Unlock your device and try again."
+            "value" : "Device authentication is temporarily unavailable. Check again later."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Проверка личности недоступна. Разблокируйте устройство и повторите попытку."
+            "value" : "Проверка личности временно недоступна. Повторите проверку позже."
           }
         }
       }
@@ -749,53 +749,121 @@
         }
       }
     },
-    "Secure Enclave is available. Signing needs a separate key check." : {
+    "This device has protected hardware for keys. Signing keys need a separate check." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Secure Enclave is available. Signing needs a separate key check."
+            "value" : "This device has protected hardware for keys. Signing keys need a separate check."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Secure Enclave доступен. Для подписи нужно отдельно проверить ключ."
+            "value" : "На этом устройстве есть защищённое оборудование для ключей. Ключи подписи нужно проверять отдельно."
           }
         }
       }
     },
-    "Secure Enclave signing is unavailable. The local vault uses the Keychain." : {
+    "This device has no protected hardware for keys. The vault keeps its keys in the system keychain." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Secure Enclave signing is unavailable. The local vault uses the Keychain."
+            "value" : "This device has no protected hardware for keys. The vault keeps its keys in the system keychain."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подпись с помощью Secure Enclave недоступна. Локальное хранилище использует Связку ключей."
+            "value" : "На этом устройстве нет защищённого оборудования для ключей. Ключи хранилища находятся в системной Связке ключей."
           }
         }
       }
     },
-    "Set a device passcode in Settings. Then return to Pact." : {
+    "In Settings, turn on a device passcode." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Set a device passcode in Settings. Then return to Pact."
+            "value" : "In Settings, turn on a device passcode."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Задайте код-пароль устройства в Настройках и вернитесь в Pact."
+            "value" : "Включите код-пароль устройства в Настройках."
+          }
+        }
+      }
+    },
+    "In Settings, open Face ID & Passcode and turn on a passcode." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Settings, open Face ID & Passcode and turn on a passcode."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В Настройках откройте «Face ID и код-пароль» и включите код-пароль."
+          }
+        }
+      }
+    },
+    "In Settings, open Touch ID & Passcode and turn on a passcode." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Settings, open Touch ID & Passcode and turn on a passcode."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В Настройках откройте «Touch ID и код-пароль» и включите код-пароль."
+          }
+        }
+      }
+    },
+    "Pact checks again when you return." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact checks again when you return."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact проверит снова, когда вы вернётесь."
+          }
+        }
+      }
+    },
+    "Set a device passcode" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set a device passcode"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включите код-пароль"
           }
         }
       }

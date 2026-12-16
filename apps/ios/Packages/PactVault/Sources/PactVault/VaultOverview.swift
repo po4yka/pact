@@ -71,7 +71,6 @@ struct VaultOverview: View {
                 }
         }
         .navigationSplitViewStyle(.balanced)
-        .tint(.primary)
     }
 
     private var sidebarInset: CGFloat? { sizeClass == .regular ? 16 : nil }
@@ -134,7 +133,7 @@ struct VaultOverview: View {
                     Image(systemName: "waveform")
                 }
             }
-            .tint(.primary)
+            .tint(.accentColor)
             .frame(minHeight: 44)
             .listRowInsets(.horizontal, sidebarInset)
         } header: {

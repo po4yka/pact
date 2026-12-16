@@ -49,7 +49,9 @@ struct VaultDetail: View {
                         VaultName.display(name.rawValue)
                         Spacer()
                         if selected {
-                            Image(systemName: "checkmark").accessibilityHidden(true)
+                            Image(systemName: "checkmark")
+                                .foregroundStyle(.tint)
+                                .accessibilityHidden(true)
                         }
                     }
                     .frame(minHeight: 44)
