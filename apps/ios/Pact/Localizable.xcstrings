@@ -239,6 +239,40 @@
         }
       }
     },
+    "Lock vault" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lock vault"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заблокировать хранилище"
+          }
+        }
+      }
+    },
+    "Locks the vault of Pact." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Locks the vault of Pact."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Блокирует хранилище Pact."
+          }
+        }
+      }
+    },
     "New codes" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -269,6 +303,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Следующий пример"
+          }
+        }
+      }
+    },
+    "Open Pact" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Pact"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть Pact"
+          }
+        }
+      }
+    },
+    "Opens Pact." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens Pact."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открывает Pact."
           }
         }
       }
@@ -575,6 +643,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Подписи подтверждают, кто подписал ответ. Устройство отклонило запрос."
+          }
+        }
+      }
+    },
+    "The vault is locked." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The vault is locked."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Хранилище заблокировано."
           }
         }
       }

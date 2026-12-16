@@ -31,6 +31,8 @@ final class PactAppDelegate: NSObject, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
+        let vault = composition.vault
+        VaultLocker.lock = { vault.lock() }
         NotificationCenter.default.addObserver(
             self,
             selector: #selector(sceneDidEnterBackground),
