@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MPL-2.0
+
+[bindings.kotlin]
+package_name = "dev.po4yka.pact.core.ffi.generated.trial"
+cdylib_name = "pact_ffi"
+android = true
+generate_immutable_records = true
+
+[bindings.swift]
+module_name = "PactTrialBindings"
+ffi_module_name = "PactTrialRustFFI"
+ffi_module_filename = "PactTrialRustFFI"
+generate_immutable_records = true

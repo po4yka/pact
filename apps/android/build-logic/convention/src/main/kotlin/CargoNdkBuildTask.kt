@@ -60,6 +60,17 @@ abstract class CargoNdkBuildTask : DefaultTask() {
     /** The C symbols that each library MUST export ([REQUIRED_EXPORTS]). */
     @get:Input abstract val requiredExports: ListProperty<String>
 
+    /** The Cargo features of the package. The default is no feature. */
+    @get:Input abstract val cargoFeatures: ListProperty<String>
+
+    /** The prefixes that no exported symbol can have ([TRIAL_EXPORT_PREFIX]). */
+    @get:Input abstract val forbiddenExportPrefixes: ListProperty<String>
+
+    init {
+        cargoFeatures.convention(emptyList())
+        forbiddenExportPrefixes.convention(emptyList())
+    }
+
     @TaskAction
     fun build() {
         requirePinnedCargoNdk()
@@ -74,6 +85,9 @@ abstract class CargoNdkBuildTask : DefaultTask() {
         command += listOf("--output-dir", output.absolutePath)
         command += listOf("build", "--locked", "--package", cargoPackage.get())
         command += listOf("--profile", cargoProfile.get())
+        if (cargoFeatures.get().isNotEmpty()) {
+            command += listOf("--features", cargoFeatures.get().joinToString(","))
+        }
 
         execOperations.exec {
             workingDir = workspaceDirectory.get().asFile
@@ -110,10 +124,17 @@ abstract class CargoNdkBuildTask : DefaultTask() {
             )
             standardOutput = stdout
         }
-        val missing =
-            ExportedSymbols.missing(stdout.toString(Charsets.UTF_8), requiredExports.get())
+        val symbols = stdout.toString(Charsets.UTF_8)
+        val missing = ExportedSymbols.missing(symbols, requiredExports.get())
         if (missing.isNotEmpty()) {
             throw GradleException("$library does not export $missing (SlotTransfer.kt)")
+        }
+        val forbidden = ExportedSymbols.forbidden(symbols, forbiddenExportPrefixes.get())
+        if (forbidden.isNotEmpty()) {
+            throw GradleException(
+                "$library exports ${forbidden.size} symbols of the trial path, for example " +
+                    "${forbidden.first()} (ADR-038)",
+            )
         }
     }
 

@@ -32,7 +32,7 @@ BANNED = re.compile(
 )
 SWIFT_LITERAL = re.compile(r'"""((?:[^\\]|\\.)*?)"""|"((?:[^"\\\n]|\\.)*)"', re.DOTALL)
 KOTLIN_LITERAL = re.compile(r'"""(.*?)"""|"((?:[^"\\\n]|\\.)*)"', re.DOTALL)
-NOT_UI_PARTS = ("/test/", "/androidTest/", "/generated/", "Tests/", "/PactCoreBindings/")
+NOT_UI_PARTS = ("/test/", "/androidTest/", "/generated/", "Tests/", "/PactCoreBindings/", "/PactTrialBindings/")
 
 
 def is_resource(path: str) -> bool:

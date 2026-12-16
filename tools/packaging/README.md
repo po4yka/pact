@@ -7,10 +7,10 @@ These tools give the Rust core to the two applications (`docs/ARCHITECTURE.md` Â
 | Tool | Purpose |
 | --- | --- |
 | `uniffi-bindgen/` | The UniFFI binding generator as a workspace binary. It has the `uniffi` version of the committed `Cargo.lock`, the same as `pact-ffi`. Do not install a global `uniffi-bindgen` |
-| `generate-bindings.sh` | Generates the Kotlin file, the Swift file, the C header, and the module map from the host library of `pact-ffi`. `--check` (the default) fails if a committed file is not current. `--write` replaces the committed files |
+| `generate-bindings.sh` | Generates the Kotlin file, the Swift file, the C header, and the module map from the host library of `pact-ffi`. It also generates the separate bindings of the trial path (namespace `pact_trial`, [ADR-038](../../docs/adr/0038-candidate-decisions-and-trial-path.md)) from a second host library with the feature `trial`. `--check` (the default) fails if a committed file is not current. `--write` replaces the committed files |
 | `build-xcframework.sh` | Builds `PactCoreRust.xcframework` from the device slice and the simulator slice. It first checks that the committed bindings are current and that the name of the Clang module is unique |
 
-The Android application does not use a script of this directory to build the native libraries. The Gradle task `:core:ffi:bindings:cargoNdkBuild` calls `cargo ndk` and fills the generated `jniLibs` directory.
+The Android application does not use a script of this directory to build the native libraries. The Gradle tasks `:core:ffi:bindings:cargoNdkBuildDebug` and `:core:ffi:bindings:cargoNdkBuildRelease` call `cargo ndk` and fill the generated `jniLibs` directory of each build type. The debug build adds the feature `trial`. The release build has no feature, and it fails when the library exports a symbol with the prefix `uniffi_pact_trial_`.
 
 ## Generated files
 
@@ -21,6 +21,9 @@ The Android application does not use a script of this directory to build the nat
 | `apps/android/core/ffi/bindings/src/main/kotlin/dev/po4yka/pact/core/ffi/generated/pact_ffi.kt` | `:core:ffi:bindings` |
 | `apps/ios/Packages/PactCoreFFI/Sources/PactCoreBindings/PactCoreBindings.swift` | The `PactCoreBindings` target |
 | `apps/ios/Packages/PactCoreFFI/Headers/PactCoreRustFFI/PactCoreRustFFI.h` and `module.modulemap` | `build-xcframework.sh` |
+| `apps/android/core/ffi/bindings/src/debug/kotlin/dev/po4yka/pact/core/ffi/generated/trial/pact_trial.kt` | The debug build of `:core:ffi:bindings` |
+| `apps/ios/Packages/PactCoreFFI/Sources/PactTrialBindings/PactTrialBindings.swift` | The `PactTrialBindings` target of the debug and trial builds |
+| `apps/ios/Packages/PactCoreFFI/Headers/PactTrialRustFFI/PactTrialRustFFI.h` and `module.modulemap` | The trial build of the XCFramework |
 
 ## Build outputs
 
@@ -29,7 +32,7 @@ These files are not in the repository. The build creates them from the current r
 | File | Created by |
 | --- | --- |
 | `apps/ios/Packages/PactCoreFFI/Artifacts/PactCoreRust.xcframework` | `build-xcframework.sh` |
-| `apps/android/core/ffi/bindings/build/generated/jniLibs/<abi>/libpact_ffi.so` | `:core:ffi:bindings:cargoNdkBuild` |
+| `apps/android/core/ffi/bindings/build/generated/jniLibs/<build type>/<abi>/libpact_ffi.so` | `:core:ffi:bindings:cargoNdkBuildDebug` and `cargoNdkBuildRelease` |
 
 ## Rule for a change of the FFI
 
