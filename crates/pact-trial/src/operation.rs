@@ -1,0 +1,153 @@
+// SPDX-License-Identifier: MPL-2.0
+
+//! The contact check of the trial path: the request, the review, the
+//! decision, and the result. This is a candidate of ADR-038.
+
+use crate::{
+    capsule::{self, raw_signature},
+    error::{
+        Result,
+        TrialError::{Rejected, Stale},
+    },
+    exchange::TrialExchange,
+    model::{TrialDecision, TrialResult, TrialReview},
+    native::TrialStep,
+    pairing::fingerprint,
+    session::{Decided, Operation, Reviewing, Session, operation_id},
+    signer::{NativeSigner, local_time},
+};
+use pact_crypto::vault::SystemEntropy;
+use pact_protocol::{
+    ContactLink, CriticalText, Decision, KeyDataStatus, LocalReview, PreparedApproval,
+    ResultContext, SessionBinding,
+    binding::{Deadline, Direction},
+    response::Received,
+};
+use pact_types::{CancellationGeneration, OperationId, SessionGeneration};
+use std::sync::atomic::Ordering;
+
+const fn step(position: u8, total: u8) -> TrialStep {
+    TrialStep { position, total }
+}
+
+impl Session {
+    /// Signs a contact check for the peer and keeps it as pending.
+    pub(crate) fn request(&mut self, e: &TrialExchange) -> Result<Vec<u8>> {
+        if !self.operation.is_idle() {
+            return Err(Stale);
+        }
+        let start = local_time(e)?;
+        let pair = self.pairing.ready()?;
+        let request = pair.request(start)?;
+        let mut deadline = Deadline::start(&request.request, start)?;
+        let message = request.to_be_signed()?;
+        let total = e.prompts.get();
+        let classic = e.callback(|n| n.sign_classic(message.clone(), step(1, total)))?;
+        deadline.check(local_time(e)?)?;
+        let quantum = e.callback(|n| n.sign_quantum(message.clone(), step(total, total)))?;
+        deadline.check(local_time(e)?)?;
+        let content = capsule::signed(&message, &raw_signature(&classic)?, &quantum, None)?;
+        let mut bound = pair.bind(&content, true, start)?;
+        let route = pair.route(Direction::Request, true);
+        bound.finish_signing(deadline, local_time(e)?)?;
+        let packet = self.pairing.seal(&route, &content)?;
+        bound.check_deadline(local_time(e)?)?;
+        self.operation = Operation::Pending(Box::new(bound));
+        Ok(packet)
+    }
+
+    /// Opens a request of the peer and prepares the review.
+    pub(crate) fn review(&mut self, e: &TrialExchange, packet: &[u8]) -> Result<TrialReview> {
+        if !self.operation.is_idle() {
+            return Err(Stale);
+        }
+        let now = local_time(e)?;
+        let route = self.pairing.ready()?.route(Direction::Request, false);
+        let (content, _) = self.pairing.open(&route, packet)?;
+        let pair = self.pairing.ready()?;
+        let mut request = pair.bind(&content, false, now)?;
+        let local = LocalReview {
+            requester: CriticalText::new(fingerprint(route.sender.device.as_bytes()))?,
+            requester_member: pair.peer.member,
+            key_data: KeyDataStatus::Current,
+            authorization_prompts: e.prompts,
+            first_approval_committed: self.first_approval,
+        };
+        let binding = SessionBinding {
+            operation_id: OperationId::from_bytes(SystemEntropy::public_bytes()?),
+            session_generation: SessionGeneration::new(e.generation.load(Ordering::Acquire)),
+            cancellation_generation: CancellationGeneration::new(
+                e.cancellation.load(Ordering::Acquire),
+            ),
+        };
+        let approval = PreparedApproval::for_request(&mut request, now, local, binding)?;
+        let review = TrialReview::try_from(&approval)?;
+        self.operation = Operation::Reviewing(Box::new(Reviewing { request, approval }));
+        Ok(review)
+    }
+
+    /// Signs the decision and commits the reply before it returns the bytes.
+    pub(crate) fn decide(
+        &mut self,
+        e: &TrialExchange,
+        id: &[u8],
+        decision: TrialDecision,
+    ) -> Result<Vec<u8>> {
+        let id = operation_id(id)?;
+        let decision = Decision::from(decision);
+        match &self.operation {
+            Operation::Decided(done) => return done.replay(id, decision),
+            Operation::Reviewing(_) => {}
+            _ => return Err(Stale),
+        }
+        let pair = self.pairing.ready()?;
+        let route = pair.route(Direction::Response, true);
+        let pins = pair.reply_pins(true);
+        let Operation::Reviewing(reviewing) = &mut self.operation else {
+            return Err(Stale);
+        };
+        let Reviewing { request, approval } = &mut **reviewing;
+        let mut signer = NativeSigner::new(e, pair.local.endpoint.epoch);
+        let response =
+            approval.sign_response(request, &pins, &route, (id, decision), &mut signer)?;
+        let content = capsule::signed(
+            &response.message,
+            &response.classic,
+            &response.quantum,
+            response.evidence.as_deref(),
+        )?;
+        let reply = self.pairing.seal(&route, &content)?;
+        self.operation = Operation::Decided(Box::new(Decided::new(id, decision, reply.clone())));
+        self.first_approval |= decision == Decision::Approve;
+        Ok(reply)
+    }
+
+    /// Opens the reply of the peer and makes the result.
+    pub(crate) fn accept(&mut self, e: &TrialExchange, packet: &[u8]) -> Result<TrialResult> {
+        match self.operation {
+            Operation::Pending(_) => {}
+            Operation::Done => return Err(Rejected),
+            _ => return Err(Stale),
+        }
+        let now = local_time(e)?;
+        let route = self.pairing.ready()?.route(Direction::Response, false);
+        let (content, header) = self.pairing.open(&route, packet)?;
+        let payload = capsule::parse(&content)?;
+        let received = Received {
+            header,
+            route: &route,
+            payload: &payload,
+        };
+        let facts = ResultContext {
+            contact: ContactLink::VerifiedInPerson,
+            key_data: KeyDataStatus::Current,
+        };
+        let pins = self.pairing.ready()?.reply_pins(false);
+        let Operation::Pending(request) = &mut self.operation else {
+            return Err(Stale);
+        };
+        let result = pins.verify_result(request, now, &received, facts)?;
+        self.operation = Operation::Done;
+        Ok(TrialResult::from(&result))
+    }
+}

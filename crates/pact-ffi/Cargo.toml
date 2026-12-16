@@ -17,8 +17,12 @@ crate-type = ["lib", "staticlib", "cdylib"]
 pact-crypto.workspace = true
 pact-protocol.workspace = true
 pact-vault.workspace = true
+pact-trial = { workspace = true, optional = true }
 pact-types.workspace = true
 uniffi.workspace = true
+
+[features]
+trial = ["dep:pact-trial"]
 
 [lints]
 workspace = true

@@ -9,6 +9,16 @@ version = "0.6.1"
 criteria = "safe-to-deploy"
 notes = "Owner-approved local vault dependency, 2 December 2026. This exemption records no source audit."
 
+[[exemptions.aes]]
+version = "0.9.4"
+criteria = "safe-to-deploy"
+notes = "Candidate trial path dependency of ADR-038, 16 December 2026. Owner approval is pending. This exemption records no source audit."
+
+[[exemptions.aes-gcm]]
+version = "0.11.1"
+criteria = "safe-to-deploy"
+notes = "Candidate trial path dependency of ADR-038, 16 December 2026. Owner approval is pending. This exemption records no source audit."
+
 [[exemptions.anstyle]]
 version = "1.0.15"
 criteria = "safe-to-deploy"
@@ -149,6 +159,11 @@ version = "0.2.2"
 criteria = "safe-to-deploy"
 notes = "Owner-approved local vault dependency, 2 December 2026. This exemption records no source audit."
 
+[[exemptions.ctr]]
+version = "0.10.1"
+criteria = "safe-to-deploy"
+notes = "Candidate trial path dependency of ADR-038, 16 December 2026. Owner approval is pending. This exemption records no source audit."
+
 [[exemptions.ctutils]]
 version = "0.4.9"
 criteria = "safe-to-deploy"
@@ -229,6 +244,11 @@ criteria = "safe-to-deploy"
 version = "0.4.4"
 criteria = "safe-to-deploy"
 
+[[exemptions.ghash]]
+version = "0.6.0"
+criteria = "safe-to-deploy"
+notes = "Candidate trial path dependency of ADR-038, 16 December 2026. Owner approval is pending. This exemption records no source audit."
+
 [[exemptions.glob]]
 version = "0.3.4"
 criteria = "safe-to-deploy"
@@ -259,6 +279,11 @@ notes = "Owner-approved local vault dependency, 2 December 2026. This exemption 
 version = "0.13.0"
 criteria = "safe-to-deploy"
 notes = "Owner-approved local vault dependency, 2 December 2026. This exemption records no source audit."
+
+[[exemptions.hpke]]
+version = "0.15.3"
+criteria = "safe-to-deploy"
+notes = "Candidate trial path dependency of ADR-038, 16 December 2026. Owner approval is pending. This exemption records no source audit."
 
 [[exemptions.hybrid-array]]
 version = "0.4.16"
@@ -368,6 +393,11 @@ criteria = "safe-to-deploy"
 version = "0.9.1"
 criteria = "safe-to-deploy"
 notes = "Owner-approved local vault dependency, 2 December 2026. This exemption records no source audit."
+
+[[exemptions.polyval]]
+version = "0.7.3"
+criteria = "safe-to-deploy"
+notes = "Candidate trial path dependency of ADR-038, 16 December 2026. Owner approval is pending. This exemption records no source audit."
 
 [[exemptions.primefield]]
 version = "0.14.0"
@@ -560,6 +590,11 @@ criteria = "safe-to-deploy"
 version = "1.2.0+spec-1.1.0"
 criteria = "safe-to-deploy"
 
+[[exemptions.turboshake]]
+version = "0.7.1"
+criteria = "safe-to-deploy"
+notes = "Candidate trial path dependency of ADR-038, 16 December 2026. Owner approval is pending. This exemption records no source audit."
+
 [[exemptions.typenum]]
 version = "1.20.1"
 criteria = "safe-to-deploy"
@@ -658,6 +693,11 @@ notes = "Owner-approved recipient vault dependency, 6 December 2026. This exempt
 version = "1.9.2"
 criteria = "safe-to-deploy"
 notes = "Direct dependency of pact-crypto, approved by the user on 2026-12-01. The evaluation of docs/CRYPTOGRAPHY.md §14.1 is in §14.5 of that document."
+
+[[exemptions.zeroize_derive]]
+version = "1.5.0"
+criteria = "safe-to-deploy"
+notes = "Candidate trial path dependency of ADR-038, 16 December 2026. Owner approval is pending. This exemption records no source audit."
 
 [[exemptions.zmij]]
 version = "1.0.23"

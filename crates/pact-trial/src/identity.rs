@@ -1,0 +1,201 @@
+// SPDX-License-Identifier: MPL-2.0
+
+//! The pinned cards and the enrollments of a pairing. This is a candidate of
+//! ADR-038. The trial path has no attestation, so an enrollment has no
+//! certificate chain and an identity has no confirmation key.
+
+use crate::{
+    capsule::Public,
+    error::{Result, TrialError::Rejected},
+    native::TrialPublicKeys,
+    pair::Identity,
+};
+use hpke::{Deserializable, Serializable};
+use pact_codec::{Reader, Writer};
+use pact_crypto::{
+    signature::{CompositeVerifyingKey, MlDsa87PublicKey, P256PublicKey},
+    vault::{SystemEntropy, digest},
+};
+use pact_protocol::{PinnedSigningBundle, TrustHead, binding::Endpoint};
+use pact_types::{
+    DeviceEpoch, DeviceId, KeyBundleHash, KeyPurpose, MemberReference, RoutingReference,
+    TrustStateHash, TrustStateVersion,
+};
+use zeroize::Zeroizing;
+
+const MAX_CARD: usize = 8192;
+
+/// The card of a device: its keys and its receive key. The first offer
+/// carries it.
+pub(crate) struct Card {
+    pub(crate) device: DeviceId,
+    pub(crate) nonce: [u8; 32],
+    pub(crate) encryption: Public,
+    pub(crate) hash: [u8; 64],
+    signing: CompositeVerifyingKey,
+    keys: TrialPublicKeys,
+    pub(crate) management: TrialPublicKeys,
+}
+
+impl Card {
+    pub(crate) fn make(
+        keys: &TrialPublicKeys,
+        management: &TrialPublicKeys,
+        encryption: &Public,
+    ) -> Result<Vec<u8>> {
+        let mut w = Writer::default();
+        w.array(7)?;
+        w.bytes(&SystemEntropy::public_bytes::<32>()?)?;
+        w.bytes(&SystemEntropy::public_bytes::<32>()?)?;
+        w.bytes(&keys.classic)?;
+        w.bytes(&keys.quantum)?;
+        w.bytes(&encryption.to_bytes())?;
+        w.bytes(&management.classic)?;
+        w.bytes(&management.quantum)?;
+        Ok(w.finish())
+    }
+
+    pub(crate) fn shares_signing_key(&self, peer: &Self) -> bool {
+        [&self.keys, &self.management].iter().any(|a| {
+            [&peer.keys, &peer.management]
+                .iter()
+                .any(|b| a.classic == b.classic || a.quantum == b.quantum)
+        })
+    }
+
+    pub(crate) fn read(input: &[u8]) -> Result<Self> {
+        if input.len() > MAX_CARD {
+            return Err(Rejected);
+        }
+        let mut r = Reader::new(input);
+        r.array(7)?;
+        let device = DeviceId::from_bytes(r.fixed()?);
+        let nonce = r.fixed()?;
+        let classic = r.bytes(65)?;
+        let quantum = r.bytes(2592)?;
+        let signing = CompositeVerifyingKey::new(
+            P256PublicKey::from_bytes(classic)?,
+            MlDsa87PublicKey::from_bytes(quantum)?,
+        );
+        let encryption = Public::from_bytes(r.bytes(1216)?).map_err(|_| Rejected)?;
+        let management = TrialPublicKeys {
+            classic: r.bytes(65)?.to_vec(),
+            quantum: r.bytes(2592)?.to_vec(),
+        };
+        if classic == management.classic || quantum == management.quantum {
+            return Err(Rejected);
+        }
+        P256PublicKey::from_bytes(&management.classic)?;
+        MlDsa87PublicKey::from_bytes(&management.quantum)?;
+        r.finish()?;
+        Ok(Self {
+            management,
+            device,
+            nonce,
+            encryption,
+            signing,
+            keys: TrialPublicKeys {
+                classic: classic.to_vec(),
+                quantum: quantum.to_vec(),
+            },
+            hash: digest(input),
+        })
+    }
+
+    fn bundle(&self) -> Result<KeyBundleHash> {
+        let mut w = Writer::default();
+        w.array(2)?;
+        w.text("Pact/DeviceKeyBundle/1")?;
+        w.array(2)?;
+        w.bytes(&self.hash)?;
+        w.null()?;
+        Ok(KeyBundleHash::from_bytes(digest(&w.finish())))
+    }
+
+    pub(crate) fn pin(&self, enrollment: &Enrollment, head: [u8; 64]) -> Result<Identity> {
+        let bundle = self.bundle()?;
+        let signer_hash = signing_hash(&self.keys, bundle, 2)?;
+        Ok(Identity {
+            endpoint: Endpoint {
+                device: self.device,
+                epoch: DeviceEpoch::new(1),
+            },
+            member: MemberReference::from_bytes(self.nonce),
+            bundle,
+            signer_hash,
+            signer: PinnedSigningBundle::new(
+                self.device,
+                signer_hash,
+                KeyPurpose::ApprovalSigning,
+                self.signing.clone(),
+            ),
+            generation: enrollment.generation,
+            reference: enrollment.route,
+            response: enrollment.response,
+            head: TrustHead {
+                version: TrustStateVersion::new(1).ok_or(Rejected)?,
+                state_hash: TrustStateHash::from_bytes(head),
+            },
+        })
+    }
+}
+
+/// The routing references that a device gives to its peer.
+pub(crate) struct Enrollment {
+    pub(crate) generation: u64,
+    pub(crate) response: RoutingReference,
+    pub(crate) route: RoutingReference,
+    pub(crate) hash: Zeroizing<[u8; 64]>,
+}
+
+impl Enrollment {
+    pub(crate) fn make(generation: u64) -> Result<Zeroizing<Vec<u8>>> {
+        let mut w = Writer::with_cleanup(zeroize::Zeroize::zeroize);
+        w.array(4)?;
+        w.bytes(&SystemEntropy::public_bytes::<32>()?)?;
+        w.bytes(&SystemEntropy::public_bytes::<32>()?)?;
+        w.uint(generation)?;
+        w.bytes(&SystemEntropy::public_bytes::<32>()?)?;
+        Ok(Zeroizing::new(w.finish()))
+    }
+
+    pub(crate) fn read(input: &[u8]) -> Result<Self> {
+        let mut r = Reader::new(input);
+        r.array(4)?;
+        let route = RoutingReference::from_bytes(r.fixed()?);
+        let response = RoutingReference::from_bytes(r.fixed()?);
+        let generation = r.uint()?;
+        if generation == 0 || route == response {
+            return Err(Rejected);
+        }
+        if r.bytes(32)?.len() != 32 {
+            return Err(Rejected);
+        }
+        r.finish()?;
+        Ok(Self {
+            route,
+            response,
+            generation,
+            hash: Zeroizing::new(digest(input)),
+        })
+    }
+}
+
+fn signing_hash(
+    keys: &TrialPublicKeys,
+    bundle: KeyBundleHash,
+    usage: u64,
+) -> Result<KeyBundleHash> {
+    let mut w = Writer::default();
+    w.array(4)?;
+    w.text("Pact/SigningBundle/1")?;
+    w.bytes(bundle.as_bytes())?;
+    w.uint(usage)?;
+    w.array(5)?;
+    w.uint(1)?;
+    w.bytes(&keys.classic)?;
+    w.bytes(&keys.quantum)?;
+    w.uint(usage)?;
+    w.uint(1)?;
+    Ok(KeyBundleHash::from_bytes(digest(&w.finish())))
+}

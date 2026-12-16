@@ -49,4 +49,9 @@ pub use storage::{
     probe_secure_storage, secret_item_lengths,
 };
 
+/// The candidate trial path of ADR-038, for debug and trial builds only. The
+/// re-export keeps its `UniFFI` scaffolding in the library of this crate.
+#[cfg(feature = "trial")]
+pub use pact_trial;
+
 uniffi::setup_scaffolding!();

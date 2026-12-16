@@ -1,0 +1,202 @@
+// SPDX-License-Identifier: MPL-2.0
+
+//! The candidate pairing of two contacts (ADR-038): an offer, an
+//! introduction, and two comparisons. The state is in memory only.
+
+use crate::{
+    capsule::{self, Private},
+    error::{
+        Result,
+        TrialError::{Rejected, Stale},
+    },
+    exchange::TrialExchange,
+    identity::{Card, Enrollment},
+    pair::Pair,
+};
+use pact_codec::{Reader, Writer};
+use pact_crypto::vault::digest;
+use pact_protocol::binding::{CapsuleBinding, Route};
+use pact_types::{PolicyHash, RelationshipId};
+use std::collections::BTreeSet;
+use zeroize::Zeroizing;
+
+/// The generation of the receive key. A session makes one key.
+const GENERATION: u64 = 1;
+const MAX_ENC: usize = 1120;
+const MAX_INTRODUCTION: usize = 512;
+
+/// Returns the text form of a fingerprint: groups of four bytes.
+pub(crate) fn fingerprint(bytes: &[u8]) -> String {
+    use core::fmt::Write;
+    let mut text = String::new();
+    for (i, b) in bytes.iter().enumerate() {
+        if i > 0 && i % 4 == 0 {
+            text.push(' ');
+        }
+        let _ = write!(&mut text, "{b:02x}");
+    }
+    text
+}
+
+/// The state of the pairing of one session.
+#[derive(Default)]
+pub(crate) struct Pairing {
+    local: Option<Card>,
+    key: Option<Private>,
+    peer: Option<Card>,
+    outgoing: Option<Enrollment>,
+    incoming: Option<Enrollment>,
+    pins: Option<Pair>,
+    opened: BTreeSet<[u8; 64]>,
+    confirmed: bool,
+}
+
+impl Pairing {
+    pub(crate) fn offer(&mut self, e: &TrialExchange) -> Result<Vec<u8>> {
+        if self.local.is_some() {
+            return Err(Stale);
+        }
+        let keys = e.callback(|n| n.keys())?;
+        let management = e.callback(|n| n.management_keys())?;
+        let (private, public) = capsule::generate()?;
+        let bytes = Card::make(&keys, &management, &public)?;
+        self.local = Some(Card::read(&bytes)?);
+        self.key = Some(private);
+        Ok(bytes)
+    }
+
+    fn cards(&self) -> Result<(&Card, &Card)> {
+        Ok((
+            self.local.as_ref().ok_or(Stale)?,
+            self.peer.as_ref().ok_or(Stale)?,
+        ))
+    }
+
+    fn transcript(&self, second: bool) -> Result<[u8; 64]> {
+        let (a, b) = self.cards()?;
+        let mut w = Writer::default();
+        w.array(if second { 4 } else { 2 })?;
+        let mut parties = [(a, &self.outgoing), (b, &self.incoming)];
+        parties.sort_by_key(|(card, _)| card.hash);
+        for (card, enrollment) in parties {
+            w.bytes(&card.hash)?;
+            if second {
+                w.bytes(enrollment.as_ref().ok_or(Stale)?.hash.as_ref())?;
+            }
+        }
+        Ok(digest(&Zeroizing::new(w.finish())))
+    }
+
+    /// Reads the offer of the peer. Returns the digest of comparison 1.
+    pub(crate) fn compare(&mut self, bytes: &[u8]) -> Result<[u8; 64]> {
+        if self.peer.is_some() {
+            return Err(Stale);
+        }
+        let local = self.local.as_ref().ok_or(Stale)?;
+        let peer = Card::read(bytes)?;
+        if peer.nonce == local.nonce
+            || peer.shares_signing_key(local)
+            || peer.device == local.device
+            || peer.encryption == local.encryption
+        {
+            return Err(Rejected);
+        }
+        self.peer = Some(peer);
+        self.transcript(false)
+    }
+
+    pub(crate) fn introduce(&mut self) -> Result<Vec<u8>> {
+        if self.outgoing.is_some() {
+            return Err(Stale);
+        }
+        let (local, peer) = self.cards()?;
+        let clear = Enrollment::make(GENERATION)?;
+        let (enc, ct) = capsule::encrypt(
+            &peer.encryption,
+            &self.transcript(false)?,
+            &local.hash,
+            &clear,
+        )?;
+        self.outgoing = Some(Enrollment::read(&clear)?);
+        let mut w = Writer::default();
+        w.array(2)?;
+        w.bytes(&enc)?;
+        w.bytes(&ct)?;
+        Ok(w.finish())
+    }
+
+    /// Reads the introduction of the peer. Returns the digest of
+    /// comparison 2.
+    pub(crate) fn inspect(&mut self, packet: &[u8]) -> Result<[u8; 64]> {
+        if self.incoming.is_some() || self.outgoing.is_none() {
+            return Err(Stale);
+        }
+        let (_, peer) = self.cards()?;
+        let mut r = Reader::new(packet);
+        r.array(2)?;
+        let enc = r.bytes(MAX_ENC)?;
+        let ct = r.bytes(MAX_INTRODUCTION)?;
+        r.finish()?;
+        let key = self.key.as_ref().ok_or(Stale)?;
+        let decoded = capsule::decrypt(key, &self.transcript(false)?, &peer.hash, enc, ct)?;
+        self.incoming = Some(Enrollment::read(&decoded)?);
+        let head = self.transcript(true)?;
+        self.pins = Some(self.pin(head)?);
+        Ok(head)
+    }
+
+    fn pin(&self, head: [u8; 64]) -> Result<Pair> {
+        let (local, peer) = self.cards()?;
+        let local = local.pin(self.outgoing.as_ref().ok_or(Stale)?, head)?;
+        let peer = peer.pin(self.incoming.as_ref().ok_or(Stale)?, head)?;
+        if [local.reference, local.response]
+            .iter()
+            .any(|r| *r == peer.reference || *r == peer.response)
+        {
+            return Err(Rejected);
+        }
+        let relationship = head.first_chunk::<32>().ok_or(Rejected)?;
+        Ok(Pair {
+            local,
+            peer,
+            relationship: RelationshipId::from_bytes(*relationship),
+            policy: PolicyHash::from_bytes(head),
+        })
+    }
+
+    /// Confirms the pair after the user accepted both comparisons.
+    pub(crate) fn pair(&mut self) -> Result<()> {
+        if self.confirmed || self.pins.is_none() {
+            return Err(Stale);
+        }
+        self.confirmed = true;
+        Ok(())
+    }
+
+    /// Returns the pair when the user confirmed it.
+    pub(crate) fn ready(&self) -> Result<&Pair> {
+        if !self.confirmed {
+            return Err(Stale);
+        }
+        self.pins.as_ref().ok_or(Stale)
+    }
+
+    /// Seals the content for the peer.
+    pub(crate) fn seal(&self, route: &Route, content: &[u8]) -> Result<Vec<u8>> {
+        capsule::seal(&self.cards()?.1.encryption, route, content)
+    }
+
+    /// Opens a capsule of the peer. A capsule opens one time only.
+    pub(crate) fn open(
+        &mut self,
+        route: &Route,
+        packet: &[u8],
+    ) -> Result<(Zeroizing<Vec<u8>>, CapsuleBinding)> {
+        let key = self.key.as_ref().ok_or(Stale)?;
+        let opened = capsule::open(key, route, packet)?;
+        if !self.opened.insert(digest(packet)) {
+            return Err(Rejected);
+        }
+        Ok(opened)
+    }
+}

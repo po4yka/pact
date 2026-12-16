@@ -1,0 +1,303 @@
+// SPDX-License-Identifier: MPL-2.0
+
+//! The review and the result records of the trial path. They copy the shape
+//! of the records of `pact-ffi` (ADR-037) and have the prefix `Trial`. The
+//! trial path has the contact check only, so the terms have no payment claim.
+
+use crate::error::{Result, TrialError, TrialError::Rejected};
+use pact_protocol as protocol;
+use std::{fmt, time::SystemTime};
+
+/// Candidate of ADR-038, for debug and trial builds only. A request that is
+/// ready for the review of the user.
+#[derive(Clone, PartialEq, Eq, uniffi::Record)]
+pub struct TrialReview {
+    /// The identifier of the prepared operation (32 bytes).
+    pub operation_id: Vec<u8>,
+    /// The name of the contact who asks: the fingerprint of its device.
+    pub requester: String,
+    /// The terms of the intent.
+    pub terms: TrialReviewTerms,
+    /// The freshness profile of the request.
+    pub freshness: TrialFreshnessProfile,
+    /// The deadline of the request on the wall clock.
+    pub expires_at: SystemTime,
+    /// How current the key data of the requester is.
+    pub key_data: TrialKeyDataStatus,
+    /// The permitted decisions, in the order of the decision bar.
+    pub permitted_decisions: Vec<TrialDecision>,
+    /// The number of system authorization prompts of a decision: 1 or 2.
+    pub authorization_prompts: u8,
+    /// True if the user committed an approval before.
+    pub first_approval_committed: bool,
+    /// True if the pinned policy requires a trusted confirmation proof.
+    pub trusted_confirmation_required: bool,
+}
+
+impl fmt::Debug for TrialReview {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("TrialReview(..)")
+    }
+}
+
+/// Candidate of ADR-038, for debug and trial builds only. The terms of the
+/// intent. The trial path has the contact check only.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
+pub enum TrialReviewTerms {
+    /// A response of a trusted device to a fresh request. It has no terms.
+    ContactCheck,
+}
+
+/// Candidate of ADR-038, for debug and trial builds only. A decision of the
+/// addressee.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, uniffi::Enum)]
+pub enum TrialDecision {
+    /// The addressee approves the exact terms.
+    Approve,
+    /// The addressee declines the request.
+    Decline,
+}
+
+/// Candidate of ADR-038, for debug and trial builds only. The freshness
+/// profile of a request.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, uniffi::Enum)]
+pub enum TrialFreshnessProfile {
+    /// The users are in contact at the same time.
+    Interactive,
+    /// The response can take hours.
+    Deferred,
+}
+
+/// Candidate of ADR-038, for debug and trial builds only. How current the key
+/// data of the contact is.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, uniffi::Enum)]
+pub enum TrialKeyDataStatus {
+    /// The key data is current.
+    Current,
+    /// The key data is not fully current.
+    NotCurrent,
+}
+
+/// Candidate of ADR-038, for debug and trial builds only. The result of a
+/// response.
+#[derive(Clone, Debug, PartialEq, Eq, uniffi::Record)]
+pub struct TrialResult {
+    /// The facts in the order of ADR-037.
+    pub facts: Vec<TrialResultFact>,
+    /// The position in `facts` of the fact that the screen repeats first. It
+    /// is absent when each fact is confirmed.
+    pub headline: Option<u32>,
+    /// The signed decision if Rust accepted the response.
+    pub decision: Option<TrialDecision>,
+}
+
+/// Candidate of ADR-038, for debug and trial builds only. One fact of a
+/// result and its status.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, uniffi::Record)]
+pub struct TrialResultFact {
+    /// What the fact is about.
+    pub subject: TrialFactSubject,
+    /// The status of the fact.
+    pub status: TrialFactStatus,
+}
+
+/// Candidate of ADR-038, for debug and trial builds only. What a fact of a
+/// result is about.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, uniffi::Enum)]
+pub enum TrialFactSubject {
+    /// The link to the contact.
+    ContactLink {
+        /// How this device verified the link.
+        link: TrialContactLink,
+    },
+    /// The response is from the permitted device of the contact.
+    ResponseOwner,
+    /// The decision for the intent of the request.
+    Meaning {
+        /// The intent type of the request.
+        intent: TrialIntentKind,
+        /// The signed decision. It is absent when Rust did not accept the
+        /// binding of the response.
+        decision: Option<TrialDecision>,
+    },
+    /// The freshness of the response.
+    Freshness {
+        /// The freshness profile of the request.
+        profile: TrialFreshnessProfile,
+        /// The delay in whole seconds. Only the deferred profile has it.
+        delay_seconds: Option<u64>,
+    },
+    /// How current the key data of the contact is.
+    KeyData {
+        /// The status of the key data.
+        status: TrialKeyDataStatus,
+    },
+    /// A proof of a trusted display was verified.
+    TrustedDisplay,
+}
+
+/// Candidate of ADR-038, for debug and trial builds only. The status of one
+/// fact of a result.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, uniffi::Enum)]
+pub enum TrialFactStatus {
+    /// Rust checked the fact, and the check passed.
+    Confirmed,
+    /// The fact is true. The user must know it before the user trusts it.
+    NeedsAttention,
+    /// Rust checked the fact, and the check rejected the response.
+    Failed,
+    /// Rust did not check the fact, because an earlier check failed.
+    NotChecked,
+}
+
+/// Candidate of ADR-038, for debug and trial builds only. How this device
+/// verified the link to the contact.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, uniffi::Enum)]
+pub enum TrialContactLink {
+    /// The keys were verified in person.
+    VerifiedInPerson,
+    /// The link is not verified in person.
+    NotVerified,
+}
+
+/// Candidate of ADR-038, for debug and trial builds only. The intent type of
+/// a request.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, uniffi::Enum)]
+pub enum TrialIntentKind {
+    /// A check that a trusted device answers.
+    ContactCheck,
+    /// A confirmation that the requester asked for a payment.
+    ClaimConfirmation,
+}
+
+impl From<protocol::Decision> for TrialDecision {
+    fn from(decision: protocol::Decision) -> Self {
+        match decision {
+            protocol::Decision::Approve => Self::Approve,
+            protocol::Decision::Decline => Self::Decline,
+        }
+    }
+}
+
+impl From<TrialDecision> for protocol::Decision {
+    fn from(decision: TrialDecision) -> Self {
+        match decision {
+            TrialDecision::Approve => Self::Approve,
+            TrialDecision::Decline => Self::Decline,
+        }
+    }
+}
+
+impl From<protocol::FreshnessProfile> for TrialFreshnessProfile {
+    fn from(profile: protocol::FreshnessProfile) -> Self {
+        match profile {
+            protocol::FreshnessProfile::Interactive => Self::Interactive,
+            protocol::FreshnessProfile::Deferred => Self::Deferred,
+        }
+    }
+}
+
+impl From<protocol::KeyDataStatus> for TrialKeyDataStatus {
+    fn from(status: protocol::KeyDataStatus) -> Self {
+        match status {
+            protocol::KeyDataStatus::Current => Self::Current,
+            protocol::KeyDataStatus::NotCurrent => Self::NotCurrent,
+        }
+    }
+}
+
+impl From<protocol::FactStatus> for TrialFactStatus {
+    fn from(status: protocol::FactStatus) -> Self {
+        match status {
+            protocol::FactStatus::Confirmed => Self::Confirmed,
+            protocol::FactStatus::NeedsAttention => Self::NeedsAttention,
+            protocol::FactStatus::Failed => Self::Failed,
+            protocol::FactStatus::NotChecked => Self::NotChecked,
+        }
+    }
+}
+
+impl From<protocol::ContactLink> for TrialContactLink {
+    fn from(link: protocol::ContactLink) -> Self {
+        match link {
+            protocol::ContactLink::VerifiedInPerson => Self::VerifiedInPerson,
+            protocol::ContactLink::NotVerified => Self::NotVerified,
+        }
+    }
+}
+
+impl From<protocol::IntentKind> for TrialIntentKind {
+    fn from(kind: protocol::IntentKind) -> Self {
+        match kind {
+            protocol::IntentKind::ContactCheck => Self::ContactCheck,
+            protocol::IntentKind::ClaimConfirmation => Self::ClaimConfirmation,
+        }
+    }
+}
+
+impl From<protocol::Fact> for TrialFactSubject {
+    fn from(fact: protocol::Fact) -> Self {
+        match fact {
+            protocol::Fact::ContactLink(link) => Self::ContactLink { link: link.into() },
+            protocol::Fact::ResponseOwner => Self::ResponseOwner,
+            protocol::Fact::Meaning { intent, decision } => Self::Meaning {
+                intent: intent.into(),
+                decision: decision.map(Into::into),
+            },
+            protocol::Fact::Freshness { profile, delay } => Self::Freshness {
+                profile: profile.into(),
+                delay_seconds: delay.map(|d| d.as_secs()),
+            },
+            protocol::Fact::KeyData(status) => Self::KeyData {
+                status: status.into(),
+            },
+            protocol::Fact::TrustedDisplay => Self::TrustedDisplay,
+        }
+    }
+}
+
+impl From<&protocol::ResultFact> for TrialResultFact {
+    fn from(fact: &protocol::ResultFact) -> Self {
+        Self {
+            subject: fact.fact.into(),
+            status: fact.status.into(),
+        }
+    }
+}
+
+impl From<&protocol::ResponseResult> for TrialResult {
+    fn from(result: &protocol::ResponseResult) -> Self {
+        Self {
+            facts: result.facts().iter().map(Into::into).collect(),
+            headline: result.headline().and_then(|i| u32::try_from(i).ok()),
+            decision: result.accepted().map(Into::into),
+        }
+    }
+}
+
+impl TryFrom<&protocol::PreparedApproval> for TrialReview {
+    type Error = TrialError;
+
+    fn try_from(approval: &protocol::PreparedApproval) -> Result<Self> {
+        let review = approval.review();
+        let expires_at = SystemTime::UNIX_EPOCH
+            .checked_add(review.expires_at.since_unix_epoch())
+            .ok_or(Rejected)?;
+        let terms = match &review.terms {
+            protocol::ReviewTerms::ContactCheck => TrialReviewTerms::ContactCheck,
+            protocol::ReviewTerms::ClaimConfirmation(_) => return Err(Rejected),
+        };
+        Ok(Self {
+            operation_id: approval.operation_id().as_bytes().to_vec(),
+            requester: review.requester.as_str().to_owned(),
+            terms,
+            freshness: review.freshness.into(),
+            expires_at,
+            key_data: review.key_data.into(),
+            permitted_decisions: review.decisions.iter().map(Into::into).collect(),
+            authorization_prompts: review.authorization_prompts.get(),
+            first_approval_committed: review.first_approval_committed,
+            trusted_confirmation_required: review.trusted_confirmation_required,
+        })
+    }
+}

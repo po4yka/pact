@@ -1,0 +1,46 @@
+// SPDX-License-Identifier: MPL-2.0
+
+//! Candidate trial path of ADR-038 for the main flows.
+//!
+//! This crate is a candidate of ADR-038 and is for debug and trial builds
+//! only. A release build of `pact-ffi` does not contain it: the Cargo feature
+//! `trial` of `pact-ffi` is not a default feature, and
+//! `tools/check_release_features.py` fails when the release graph has this
+//! crate or `hpke`.
+//!
+//! The crate copies the contact check of the Stage B crate
+//! (`tools/compatibility/approval-exchange`): the candidate pairing and the
+//! capsules. It does not move the quorum, the second-device admission, the
+//! attestation, or the recipient key rotation. Contacts are in the memory of
+//! the session only, so the crate stores nothing that a release build reads.
+//!
+//! The `UniFFI` namespace is `pact_trial`. Each exported name has the prefix
+//! `Trial`.
+
+#![deny(missing_docs)]
+
+mod capsule;
+mod error;
+mod exchange;
+mod identity;
+mod model;
+mod native;
+mod operation;
+mod pair;
+mod pairing;
+mod session;
+mod signer;
+
+pub use error::TrialError;
+pub use exchange::{TrialComparison, TrialContact, TrialExchange, TrialIntent};
+pub use model::{
+    TrialContactLink, TrialDecision, TrialFactStatus, TrialFactSubject, TrialFreshnessProfile,
+    TrialIntentKind, TrialKeyDataStatus, TrialResult, TrialResultFact, TrialReview,
+    TrialReviewTerms,
+};
+pub use native::{TrialClock, TrialNative, TrialPublicKeys, TrialStep};
+
+uniffi::setup_scaffolding!("pact_trial");
+
+#[cfg(test)]
+mod tests;
