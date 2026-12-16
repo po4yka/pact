@@ -157,6 +157,7 @@ fn deferred() -> SignedRequest {
 use FactStatus::{Confirmed, Failed, NeedsAttention, NotChecked};
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn an_accepted_response_confirms_each_fact_in_order() {
     let mut exchange = Exchange::new(object(), Decision::Approve);
     let result = exchange.result(now(), 1, TRUSTED).unwrap();
@@ -183,6 +184,7 @@ fn an_accepted_response_confirms_each_fact_in_order() {
 }
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn a_decline_is_a_confirmed_meaning_and_never_an_approval() {
     let claim = SignedRequest {
         request: request(Intent::ClaimConfirmation(claim_intent())),
@@ -201,6 +203,7 @@ fn a_decline_is_a_confirmed_meaning_and_never_an_approval() {
 }
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn a_response_without_two_valid_signatures_gives_no_facts() {
     for half in [0, 1] {
         let mut exchange = Exchange::new(object(), Decision::Approve);
@@ -215,6 +218,7 @@ fn a_response_without_two_valid_signatures_gives_no_facts() {
 }
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn a_verified_proof_adds_the_trusted_display_fact() {
     let mut exchange = Exchange::bound(object(), Decision::Approve, true);
     let result = exchange.result(now(), 1, TRUSTED).unwrap();
@@ -230,6 +234,7 @@ fn a_verified_proof_adds_the_trusted_display_fact() {
 }
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn a_wrong_binding_fails_the_meaning() {
     let mut exchange = Exchange::new(object(), Decision::Approve);
     let result = exchange.result(now(), 2, TRUSTED).unwrap();
@@ -242,6 +247,7 @@ fn a_wrong_binding_fails_the_meaning() {
 }
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn an_expired_request_fails_the_freshness_and_skips_the_meaning() {
     let mut exchange = Exchange::new(object(), Decision::Approve);
     let result = exchange.result(later(301), 1, TRUSTED).unwrap();
@@ -254,6 +260,7 @@ fn an_expired_request_fails_the_freshness_and_skips_the_meaning() {
 }
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn a_deferred_response_shows_its_delay_and_needs_attention() {
     let mut exchange = Exchange::new(deferred(), Decision::Approve);
     let result = exchange.result(later(120), 1, TRUSTED).unwrap();
@@ -272,6 +279,7 @@ fn a_deferred_response_shows_its_delay_and_needs_attention() {
 }
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn a_failed_check_comes_before_each_fact_that_needs_attention() {
     let context = ResultContext {
         contact: ContactLink::NotVerified,
@@ -303,6 +311,7 @@ fn signer_key() -> P256PublicKey {
 }
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn an_oversized_response_gives_no_facts() {
     let mut exchange = Exchange::new(object(), Decision::Approve);
     exchange
@@ -315,6 +324,7 @@ fn an_oversized_response_gives_no_facts() {
 }
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn a_missing_required_proof_fails_the_meaning() {
     let mut exchange = Exchange::bound(object(), Decision::Approve, true);
     exchange.send_evidence = false;
@@ -327,6 +337,7 @@ fn a_missing_required_proof_fails_the_meaning() {
 }
 
 #[test]
+#[cfg_attr(miri, ignore = "Miri runs ML-DSA-87 too slowly")]
 fn a_late_deferred_response_keeps_its_delay_and_fails() {
     let mut exchange = Exchange::new(deferred(), Decision::Approve);
     let result = exchange.result(later(301), 1, TRUSTED).unwrap();
