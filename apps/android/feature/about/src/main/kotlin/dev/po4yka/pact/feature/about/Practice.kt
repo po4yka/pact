@@ -245,14 +245,16 @@ internal fun ContactPractice() {
 
 @Composable
 private fun ContactFeedback(correct: Boolean, difference: Int?, onRetry: () -> Unit) {
-    Feedback(
-        correct,
-        if (difference == null) stringResource(R.string.contact_equal)
-        else stringResource(R.string.contact_difference, difference),
-        if (difference == null) "" else stringResource(R.string.contact_explain),
-    )
-    Button(onClick = onRetry, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-        Text(stringResource(R.string.contact_retry))
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Feedback(
+            correct,
+            if (difference == null) stringResource(R.string.contact_equal)
+            else stringResource(R.string.contact_difference, difference),
+            if (difference == null) "" else stringResource(R.string.contact_explain),
+        )
+        Button(onClick = onRetry, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            Text(stringResource(R.string.contact_retry))
+        }
     }
 }
 
