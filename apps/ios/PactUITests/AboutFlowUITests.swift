@@ -50,7 +50,7 @@ nonisolated final class AboutFlowUITests: XCTestCase {
         let title = action.firstMatch.label
         XCTAssertTrue(action.firstMatch.isEnabled)
         let signing = app.staticTexts.matching(
-            NSPredicate(format: "label CONTAINS %@", "Secure Enclave")
+            NSPredicate(format: "label CONTAINS %@", "protected hardware for keys")
         )
         let support = app.buttons.matching(
             NSPredicate(format: "label CONTAINS %@", "Device support")

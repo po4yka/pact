@@ -22,6 +22,9 @@ internal class VaultAccessState(val state: VaultUiState, val support: SupportChe
         state.checking ||
             support == null ||
             (action == null && state.error == null && !state.needsReconciliation && !needsLock)
+    /** The device has no screen lock: the action opens the security settings. */
+    val opensSettings =
+        needsLock && action == null && state.error == null && !state.needsReconciliation
     val title =
         when {
             state.needsReconciliation -> R.string.vault_uncertain_title
@@ -48,6 +51,7 @@ internal class VaultAccessState(val state: VaultUiState, val support: SupportChe
             action == VaultEntry.CREATE -> R.string.vault_create
             action == VaultEntry.RESUME -> R.string.vault_resume
             action == VaultEntry.UNLOCK -> R.string.vault_unlock
+            opensSettings -> R.string.vault_open_security_settings
             state.error == PactErrorCategory.CANCELLED && !state.needsReconciliation ->
                 R.string.vault_try_again
             else -> R.string.vault_retry

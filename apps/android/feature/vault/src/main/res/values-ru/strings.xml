@@ -37,6 +37,7 @@
     <string name="vault_intro">Pact хранит зашифрованные данные на этом устройстве.</string>
     <string name="vault_checking">Проверяем хранилище…</string>
     <string name="vault_retry">Проверить снова</string>
+    <string name="vault_open_security_settings">Открыть настройки безопасности</string>
     <string name="vault_resume">Продолжить настройку</string>
     <string name="vault_unsaved">При выходе из хранилища несохранённое имя будет потеряно.</string>
     <string name="vault_data">Хранилище данных</string>
@@ -72,19 +73,19 @@
     <string name="support_check">Показать сведения об устройстве</string>
     <string name="support_hide">Скрыть сведения об устройстве</string>
     <string name="support_unknown">Не удалось проверить устройство. Попробуйте позже.</string>
-    <string name="support_set_lock">Задайте PIN-код, графический ключ или пароль в настройках Android и вернитесь в Pact.</string>
+    <string name="support_set_lock">Задайте PIN-код, графический ключ или пароль в настройках Android. Pact проверит снова, когда вы вернётесь.</string>
     <string name="support_strong">Используйте биометрию или способ разблокировки экрана.</string>
     <string name="support_credential">Введите PIN-код, графический ключ или пароль.</string>
     <string name="support_update">Для входа по биометрии установите обновление безопасности Android.</string>
     <string name="support_retry">Вход временно недоступен. Разблокируйте устройство и попробуйте позже.</string>
     <string name="support_auth_unavailable">Проверьте настройки блокировки экрана и биометрии на устройстве.</string>
-    <string name="support_hardware">По данным Android, ключи AES и P-256 можно хранить в защищённом оборудовании.</string>
-    <string name="support_no_hardware">Android не подтверждает аппаратную защиту ключей AES и P-256.</string>
-    <string name="support_strongbox">Android поддерживает StrongBox — отдельный чип для защиты ключей.</string>
-    <string name="support_no_strongbox">Отдельный чип StrongBox недоступен. Для защиты ключей Pact требуется изолированная среда выполнения.</string>
-    <string name="support_mldsa">Для подписи ML-DSA-87 доступен системный модуль управления ключами KeyMint версии 5 или новее.</string>
-    <string name="support_no_mldsa">Для подписи ML-DSA-87 нужен модуль управления ключами KeyMint версии 5 или новее. Поддержка шифрования AES для хранилища проверяется отдельно.</string>
-    <string name="support_confirmation">Android поддерживает защищённое подтверждение действий на системном экране.</string>
-    <string name="support_no_confirmation">Защищённое подтверждение действий на системном экране Android недоступно.</string>
+    <string name="support_hardware">Устройство сообщает о защищённом оборудовании для ключей.</string>
+    <string name="support_no_hardware">Устройство не сообщает о защищённом оборудовании для ключей.</string>
+    <string name="support_strongbox">Устройство сообщает об отдельном чипе безопасности для ключей.</string>
+    <string name="support_no_strongbox">Устройство не сообщает об отдельном чипе безопасности. В этом случае Pact нужно защищённое оборудование в основном процессоре.</string>
+    <string name="support_mldsa">Защищённое оборудование устройства поддерживает ключи подписи Pact.</string>
+    <string name="support_no_mldsa">Защищённое оборудование устройства не поддерживает ключи подписи Pact. Ключ шифрования хранилища проверяется отдельно.</string>
+    <string name="support_confirmation">Android может показать подтверждение на защищённом системном экране.</string>
+    <string name="support_no_confirmation">Android не может показать подтверждение на защищённом системном экране.</string>
     <string name="support_limits">Здесь указаны возможности системы. Pact проверяет каждый ключ перед использованием. Если защитить ключ не удалось, используйте совместимое устройство.</string>
 </resources>
