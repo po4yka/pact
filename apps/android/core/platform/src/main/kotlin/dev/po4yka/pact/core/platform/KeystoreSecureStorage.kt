@@ -96,9 +96,7 @@ internal constructor(
             requireSupported(policy)
             if (secret.size != item.byteCount)
                 throw PactCoreException(PactErrorCategory.MALFORMED_INPUT)
-            if (!deviceIsSecure()) {
-                throw PactCoreException(PactErrorCategory.UNSUPPORTED_CAPABILITY)
-            }
+            requireSecureDevice()
             val alias = alias(item)
             if (files.exists(item) || keys.contains(alias)) {
                 throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
@@ -129,9 +127,7 @@ internal constructor(
         requireSupported(policy)
         val wrapped = files.read(item)?.let { WrappedSecret.decode(it, item) } ?: return null
         if (wrapped.policy != policy) throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
-        if (policy == AccessPolicy.UNLOCKED_DEVICE && !deviceIsSecure()) {
-            throw PactCoreException(PactErrorCategory.UNSUPPORTED_CAPABILITY)
-        }
+        if (policy == AccessPolicy.UNLOCKED_DEVICE) requireSecureDevice()
         val key =
             keys.get(alias(item)) ?: throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
         keys.protectionOf(key).require(policy)
@@ -146,6 +142,10 @@ internal constructor(
         val authorized = authorize(cipher, policy)
         authorized.updateAAD(WrappedSecret.associatedData(item, policy))
         return authorized.doFinal(wrapped.ciphertext)
+    }
+
+    private fun requireSecureDevice() {
+        if (!deviceIsSecure()) throw PactCoreException(PactErrorCategory.UNSUPPORTED_CAPABILITY)
     }
 
     /** Only a key with user authentication needs the prompt and its `CryptoObject`. */
