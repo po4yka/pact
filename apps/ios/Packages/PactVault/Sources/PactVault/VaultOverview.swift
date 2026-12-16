@@ -46,6 +46,7 @@ struct VaultOverview: View {
                 Section {
                     ForEach(VaultPanel.allCases, id: \.self) { panel in
                         NavigationLink(value: panel) { row(panel) }
+                            .listRowInsets(.horizontal, sidebarInset)
                     }
                 }
                 preferences
@@ -72,6 +73,8 @@ struct VaultOverview: View {
         .navigationSplitViewStyle(.balanced)
         .tint(.primary)
     }
+
+    private var sidebarInset: CGFloat? { sizeClass == .regular ? 16 : nil }
 
     private var profile: some View {
         VStack(spacing: 8) {
@@ -133,11 +136,15 @@ struct VaultOverview: View {
             }
             .tint(.primary)
             .frame(minHeight: 44)
+            .listRowInsets(.horizontal, sidebarInset)
         } header: {
-            Text(vaultText("Preferences")).foregroundStyle(Color(uiColor: .label))
+            Text(vaultText("Preferences"))
+                .foregroundStyle(Color(uiColor: .label))
+                .listRowInsets(.horizontal, sidebarInset)
         } footer: {
             Text(vaultText("This setting applies until you restart Pact."))
                 .foregroundStyle(Color(uiColor: .label))
+                .listRowInsets(.horizontal, sidebarInset)
         }
     }
 }
