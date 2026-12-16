@@ -15,7 +15,7 @@ matches = [device for device in devices if device["name"] == name]
 if len(matches) != 1:
     sys.exit(f"Expected one {name} with iOS {version}, found {len(matches)}.")
 device = matches[0]
-print(uuid.UUID(device["udid"]), device["state"])
+print(str(uuid.UUID(device["udid"])).upper(), device["state"])
 ' "$1" "$2")"
 read -r device_id state <<< "$device"
 if [[ "$state" == Shutdown ]]; then
