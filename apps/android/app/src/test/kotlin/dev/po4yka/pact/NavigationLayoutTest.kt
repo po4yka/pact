@@ -4,6 +4,7 @@ package dev.po4yka.pact
 
 import android.content.ComponentName
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
@@ -11,7 +12,6 @@ import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -20,11 +20,7 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import dev.po4yka.pact.core.designsystem.PactTheme
-import dev.po4yka.pact.core.ffi.PactCoreException
-import dev.po4yka.pact.core.ffi.PactErrorCategory
-import dev.po4yka.pact.feature.vault.VaultScreen
-import dev.po4yka.pact.feature.vault.VaultViewModel
-import kotlinx.coroutines.test.StandardTestDispatcher
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -105,23 +101,26 @@ class NavigationLayoutTest {
         compose.onRoot().assertAccessible()
     }
 
-    private fun checkLayout(file: String) {
-        val dispatcher = StandardTestDispatcher()
-        val vault = VaultViewModel(dispatcher)
-        vault.enterForeground { throw PactCoreException(PactErrorCategory.STORAGE_FAILURE) }
+    @Test
+    @Config(qualifiers = "w360dp-h800dp")
+    fun theLockShortcutOpensTheVaultFromAnotherDestination() {
+        val requests = mutableIntStateOf(0)
+        var leaves = 0
         compose.setContent {
-            PactTheme(darkTheme = false) {
-                PactNavDisplay(onLeaveVault = vault::lock) { VaultScreen(vault) }
+            PactTheme {
+                PactNavDisplay(onLeaveVault = { leaves++ }, vaultRequests = requests.intValue) {}
             }
         }
+        compose.onNodeWithText("Requests").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNode(hasText("Requests") and hasClickAction()).assertIsSelected()
+        assertEquals(1, leaves)
+
+        requests.intValue++
+        compose.waitForIdle()
+
         compose.onNode(hasText("Vault") and hasClickAction()).assertIsSelected()
-        compose.onNodeWithText("About").assertIsDisplayed()
-        compose.waitUntil(timeoutMillis = 5000) {
-            dispatcher.scheduler.runCurrent()
-            compose.onAllNodesWithText("Check again").fetchSemanticsNodes().size == 1
-        }
-        compose.onNodeWithText("Check again").assertIsDisplayed()
-        compose.onRoot().assertAccessible()
-        compose.onRoot().captureRoboImage("src/test/screenshots/navigation_$file.png")
+        assertEquals(1, leaves)
     }
+
+    private fun checkLayout(file: String) = checkLayout(compose, file)
 }

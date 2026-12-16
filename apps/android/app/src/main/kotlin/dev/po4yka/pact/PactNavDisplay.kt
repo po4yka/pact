@@ -9,9 +9,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -19,7 +21,10 @@ import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -95,10 +100,12 @@ private fun MutableList<NavKey>.popDestination() {
 fun PactNavDisplay(
     onLeaveVault: () -> Unit,
     modifier: Modifier = Modifier,
+    vaultRequests: Int = 0,
     content: @Composable () -> Unit,
 ) {
     val backStack = rememberNavBackStack(navigationStateConfiguration, VaultKey)
     val select: (NavKey) -> Unit = { openDestination(backStack, it, onLeaveVault) }
+    VaultRequestEffect(vaultRequests) { openDestination(backStack, VaultKey, onLeaveVault) }
     val current = if (backStack.last() is ProfileKey) AboutKey else backStack.last()
     PactDestinations(current, select, modifier) { split ->
         val pane = (backStack.last() as? ProfileKey)?.takeIf { split }
@@ -145,6 +152,13 @@ fun PactNavDisplay(
     }
 }
 
+/** Opens the Vault destination each time the "Lock vault" shortcut increments [requests]. */
+@Composable
+private fun VaultRequestEffect(requests: Int, open: () -> Unit) {
+    val latestOpen by rememberUpdatedState(open)
+    LaunchedEffect(requests) { if (requests > 0) latestOpen() }
+}
+
 @Composable
 private fun PactDestinations(
     current: NavKey,
@@ -153,11 +167,17 @@ private fun PactDestinations(
     content: @Composable (Boolean) -> Unit,
 ) {
     BoxWithConstraints(modifier.fillMaxSize()) {
+        val barInsets = WindowInsets.systemBars.union(WindowInsets.displayCutout)
         val wide = maxWidth >= 600.dp
         val coveredEdge = if (wide) WindowInsetsSides.Start else WindowInsetsSides.Bottom
         Row(Modifier.fillMaxSize()) {
             if (wide) {
-                NavigationRail {
+                NavigationRail(
+                    windowInsets =
+                        barInsets.only(
+                            WindowInsetsSides.Vertical + WindowInsetsSides.Start,
+                        ),
+                ) {
                     destinations.forEach { item ->
                         NavigationRailItem(
                             selected = current == item.key,
@@ -170,13 +190,17 @@ private fun PactDestinations(
             }
             Column(Modifier.weight(1f)) {
                 BoxWithConstraints(
-                    Modifier.weight(1f)
-                        .consumeWindowInsets(WindowInsets.safeDrawing.only(coveredEdge)),
+                    Modifier.weight(1f).consumeWindowInsets(barInsets.only(coveredEdge)),
                 ) {
                     content(maxWidth >= profilePaneWidth)
                 }
                 if (!wide) {
-                    NavigationBar {
+                    NavigationBar(
+                        windowInsets =
+                            barInsets.only(
+                                WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom,
+                            ),
+                    ) {
                         destinations.forEach { item ->
                             NavigationBarItem(
                                 selected = current == item.key,

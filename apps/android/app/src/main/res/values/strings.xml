@@ -6,4 +6,7 @@
     <string name="vault_prompt_subtitle">Use your biometric or device credential for this key operation.</string>
     <string name="tab_vault">Vault</string>
     <string name="tab_about">About</string>
+    <string name="shortcut_open">Open Pact</string>
+    <string name="shortcut_lock_short">Lock vault</string>
+    <string name="shortcut_lock_long">Lock the vault</string>
 </resources>
