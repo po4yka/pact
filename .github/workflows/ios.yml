@@ -39,11 +39,12 @@ jobs:
             ~/.cargo/registry/index
             ~/.cargo/registry/cache
             ~/.cargo/git/db
-            target/debug/build
-            target/ios-release/build
-            target/aarch64-apple-ios/ios-release/build
-            target/aarch64-apple-ios-sim/ios-release/build
+            target/debug/build/*
+            target/ios-release/build/*
+            target/aarch64-apple-ios/ios-release/build/*
+            target/aarch64-apple-ios-sim/ios-release/build/*
             !target/**/build/pact-*
+            !target/debug/build/uniffi-bindgen
           key: ios-core-27.2-${{ runner.arch }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock', 'Cargo.toml', 'crates/**/Cargo.toml', 'tools/packaging/*.sh') }}
 
       - name: Build and check the Rust XCFramework
@@ -123,7 +124,9 @@ jobs:
             ~/.cargo/registry/index
             ~/.cargo/registry/cache
             ~/.cargo/git/db
-            target/exchange/*/debug/build
+            target/exchange/debug/build/*
+            target/exchange/*/debug/build/*
+            !target/**/build/pact-*
             !target/**/build/approval-exchange
           key: ios-stage-27.2-${{ runner.arch }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock', 'tools/compatibility/approval-exchange/Cargo.lock', 'apps/ios/Exchange/build.sh') }}
 
