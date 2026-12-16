@@ -114,6 +114,10 @@ nonisolated final class AboutFlowUITests: XCTestCase {
     @MainActor
     func testTheAboutAndProfileScreensPassTheAccessibilityAudit() throws {
         let app = launchWithFakeCore()
+        let version = app.staticTexts[Self.versionLabel]
+        let tabBar = app.tabBars.firstMatch
+        XCTAssertTrue(tabBar.waitForExistence(timeout: Self.timeout))
+        XCTAssertLessThanOrEqual(version.frame.maxY, tabBar.frame.minY)
         try app.performAccessibilityAudit()
 
         profileRow("Pact-Sign-1", in: app).tap()
