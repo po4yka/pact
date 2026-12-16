@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="review_title">Проверка запроса</string>
     <string name="review_close">Закрыть запрос</string>
     <string name="review_question_contact_check">%1$s просит это устройство ответить на проверку связи.</string>
@@ -19,7 +19,7 @@
     </plurals>
     <string name="deadline_under_minute">До конца запроса меньше 1 мин.</string>
     <string name="deadline_answer_by">Ответьте до %1$s</string>
-    <string name="deadline_expired">Срок запроса истёк</string>
+    <string name="deadline_expired" tools:ignore="DuplicateStrings">Срок запроса истёк</string>
     <string name="freshness_interactive">Запрос в реальном времени</string>
     <string name="freshness_deferred">Отложенный запрос. Его свежесть зависит от часов этого устройства.</string>
     <string name="key_data_not_current">Данные ключей могут быть устаревшими</string>
@@ -52,7 +52,7 @@
     <string name="failure_lockout">Слишком много попыток. Разблокируйте устройство PIN-кодом, графическим ключом или паролем и снова откройте запрос.</string>
     <string name="failure_unavailable_title">Подтверждение недоступно</string>
     <string name="failure_unavailable">Это устройство сейчас не может подтвердить вашу личность.</string>
-    <string name="failure_expired_title">Срок запроса истёк</string>
+    <string name="failure_expired_title" tools:ignore="DuplicateStrings">Срок запроса истёк</string>
     <string name="failure_expired">Срок истёк до того, как ответ был готов.</string>
     <string name="failure_unknown_title">Результат неизвестен</string>
     <string name="failure_unknown">Pact не может подтвердить, сохранён ли ответ. Не принимайте решение повторно, пока Pact это не проверит.</string>
@@ -66,6 +66,7 @@
     <string name="signed_approved">Вы подтвердили запрос</string>
     <string name="signed_declined">Вы отклонили запрос</string>
     <string name="signed_send">Отправьте ответ контакту %1$s, чтобы завершить проверку.</string>
+    <string name="signed_send_answer">Отправить ответ</string>
     <string name="signed_done">Готово</string>
 
     <string name="result_title">Результат</string>
@@ -94,4 +95,32 @@
     <string name="subject_fresh">Свежесть</string>
     <string name="subject_keys">Данные ключей</string>
     <string name="subject_display">Подтверждение экрана</string>
+
+    <string name="inbox_title">Запросы</string>
+    <string name="inbox_no_contact">Создайте пару с контактом при личной встрече, чтобы отправлять и получать запросы.</string>
+    <string name="inbox_empty">Запросов нет.</string>
+    <string name="inbox_contact_label">Устройство из пары</string>
+    <string name="inbox_action_request">Отправить проверку связи</string>
+    <string name="inbox_action_paste">Вставить из сообщения</string>
+    <string name="inbox_incoming">Проверка связи от: %1$s</string>
+    <string name="inbox_outgoing">Проверка связи для: %1$s</string>
+    <string name="inbox_outgoing_waiting">Ожидание ответа</string>
+    <string name="inbox_answer">Ваш ответ для: %1$s</string>
+    <string name="inbox_review_request">Проверить запрос</string>
+    <string name="inbox_send_again">Отправить снова</string>
+    <string name="inbox_end_session">Завершить сеанс</string>
+    <string name="inbox_end_session_title">Завершить сеанс?</string>
+    <string name="inbox_end_session_text">Pact забудет устройство из пары и открытые запросы. Чтобы продолжить, снова создайте пару.</string>
+    <string name="inbox_paste_nothing">В буфере обмена нет запроса или ответа Pact.</string>
+    <string name="inbox_paste_rejected">Pact не удалось открыть это сообщение. Сеанс с контактом %1$s завершён.</string>
+    <string name="inbox_request_failed">Pact не удалось создать запрос. Сеанс с контактом %1$s завершён.</string>
+
+    <string name="send_title_request">Отправка запроса</string>
+    <string name="send_title_answer">Отправка ответа</string>
+    <string name="send_short_line">Приложение, через которое вы отправляете, видит, что вы отправляете данные Pact и кому.</string>
+    <string name="send_candidate_line">Формат сообщения — кандидат.</string>
+    <string name="send_action">Отправить</string>
+    <string name="send_explain_title">Перед отправкой</string>
+    <string name="send_explain_text">Приложение, через которое вы отправляете, видит, что вы отправляете данные Pact и кому. Прочитать сообщение оно не может. Компания, которая управляет приложением, может хранить эти сведения и передавать их другим.</string>
+    <string name="send_explain_continue">Продолжить</string>
 </resources>

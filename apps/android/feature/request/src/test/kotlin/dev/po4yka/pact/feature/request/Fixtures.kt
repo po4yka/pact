@@ -6,7 +6,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import dev.po4yka.pact.core.designsystem.PactTheme
-import dev.po4yka.pact.core.designsystem.TrustStatePresentation
 import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.FactStatus
 import dev.po4yka.pact.core.ffi.FactSubject
@@ -17,6 +16,7 @@ import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestTerms
 import dev.po4yka.pact.core.ffi.ResponseResult
 import dev.po4yka.pact.core.ffi.ResultFact
+import dev.po4yka.pact.core.ffi.TrustState
 import java.time.Clock
 import java.time.Duration
 import java.time.Instant
@@ -49,10 +49,14 @@ internal fun request(
     prompts: Int = 1,
     firstApprovalCommitted: Boolean = false,
     decisions: List<Decision> = listOf(Decision.Approve, Decision.Decline),
+    requesterDevice: String = "Pixel 10",
+    requesterTrust: TrustState = TrustState.Verified,
 ): PreparedRequest =
     PreparedRequest(
         operationId = OPERATION,
         requester = "Anna",
+        requesterDevice = requesterDevice,
+        requesterTrust = requesterTrust,
         terms = terms,
         freshness = freshness,
         expiresAt = NOW.plus(expiresIn),
@@ -62,10 +66,15 @@ internal fun request(
         firstApprovalCommitted = firstApprovalCommitted,
     )
 
-internal val VERIFIED_CONTACT = ReviewContact("Pixel 10", TrustStatePresentation.Verified)
+internal val VERIFIED_CONTACT = ReviewContact("Pixel 10", TrustState.Verified.presentation())
 
 /** The shared "spoofed" fixture of both apps: a request that names Anna from an unknown device. */
-internal val SPOOFED_CONTACT = ReviewContact("Unknown device", TrustStatePresentation.Unverified)
+internal val SPOOFED_REQUEST =
+    request(requesterDevice = "Unknown device", requesterTrust = TrustState.Unverified)
+
+/** The contact of [SPOOFED_REQUEST], as the review route builds it. */
+internal val SPOOFED_CONTACT =
+    ReviewContact(SPOOFED_REQUEST.requesterDevice, SPOOFED_REQUEST.requesterTrust.presentation())
 
 internal fun model(
     request: PreparedRequest = request(),

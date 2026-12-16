@@ -9,6 +9,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.isSensitiveData
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -21,6 +22,9 @@ import androidx.compose.ui.text.TextStyle
  * shows the value exactly as the caller gives it. The caller formats it with the rules of the
  * intent, for example `500.00 GEL` with the ISO 4217 code of the currency.
  *
+ * [spokenValue] replaces the value for an accessibility service only, for example to read the
+ * currency name in place of its ISO 4217 code. The screen always shows [value].
+ *
  * The title and the value are one semantics node, so TalkBack reads them together and in the order
  * of the screen (docs/DESIGN.md §7). The node and its text nodes are sensitive data: only an
  * accessibility tool gets them (docs/ARCHITECTURE.md §14.9).
@@ -31,6 +35,7 @@ public fun TermsRow(
     value: String,
     modifier: Modifier = Modifier,
     style: TermsValueStyle = TermsValueStyle.Text,
+    spokenValue: String? = null,
 ) {
     ListItem(
         modifier = modifier.semantics(mergeDescendants = true) { isSensitiveData = true },
@@ -38,7 +43,12 @@ public fun TermsRow(
     ) {
         Text(
             text = value,
-            modifier = Modifier.sensitiveData(),
+            modifier =
+                Modifier.sensitiveData()
+                    .then(
+                        if (spokenValue == null) Modifier
+                        else Modifier.semantics { contentDescription = spokenValue },
+                    ),
             style = valueTextStyle(style),
             softWrap = true,
             maxLines = Int.MAX_VALUE,

@@ -13,9 +13,14 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import dev.po4yka.pact.core.ffi.AuthorizationStep
 import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.DecisionFailure
+import dev.po4yka.pact.core.ffi.FactStatus
+import dev.po4yka.pact.core.ffi.FactSubject
+import dev.po4yka.pact.core.ffi.KeyData
 import dev.po4yka.pact.core.ffi.ResponseResult
+import dev.po4yka.pact.core.ffi.ResultFact
 import dev.po4yka.pact.core.ffi.SignedAnswer
 import java.time.Duration
+import kotlinx.collections.immutable.persistentListOf
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -32,8 +37,13 @@ private const val SHOTS = "src/test/screenshots"
 class OutcomeScreenTest {
     @get:Rule val compose = createComposeRule()
 
-    private fun show(state: DecisionState, dark: Boolean = false, model: ReviewModel = model()) {
-        compose.setContent { Themed(dark) { RequestScreen(model, state, NO_ACTIONS) } }
+    private fun show(
+        state: DecisionState,
+        dark: Boolean = false,
+        model: ReviewModel = model(),
+        actions: DecisionActions = NO_ACTIONS,
+    ) {
+        compose.setContent { Themed(dark) { RequestScreen(model, state, actions) } }
     }
 
     private fun showResult(result: ResponseResult, dark: Boolean = false) {
@@ -56,6 +66,20 @@ class OutcomeScreenTest {
         compose.onNodeWithText("Review again").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/failure_cancelled.png")
+    }
+
+    @Test
+    fun aFailureWithoutARequestToPrepareHidesTheReviewAgain() {
+        show(
+            DecisionState.Failed(DecisionFailure.Cancelled),
+            actions = NO_ACTIONS.copy(reviewable = false),
+        )
+        compose.onNodeWithText("Authorization cancelled").assertIsDisplayed()
+        assertEquals(
+            0,
+            compose.onAllNodes(hasTextExactly("Review again")).fetchSemanticsNodes().size,
+        )
+        compose.onRoot().assertAccessible()
     }
 
     @Test
@@ -114,6 +138,25 @@ class OutcomeScreenTest {
         }
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/result_rejected.png")
+    }
+
+    @Test
+    fun failedKeyDataAndDisplayChecksHaveTheirOwnTexts() {
+        showResult(
+            ResponseResult(
+                facts =
+                    persistentListOf(
+                        ResultFact(FactSubject.Keys(KeyData.Current), FactStatus.Failed),
+                        ResultFact(FactSubject.TrustedDisplay, FactStatus.Failed),
+                    ),
+                headline = 0,
+                decision = null,
+            ),
+        )
+        compose.onAllNodes(hasText("The key data is not current")).fetchSemanticsNodes().let {
+            assertEquals(2, it.size)
+        }
+        compose.onNodeWithText("The display proof could not be verified").assertIsDisplayed()
     }
 
     @Test

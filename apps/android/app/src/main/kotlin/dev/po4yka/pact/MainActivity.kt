@@ -11,6 +11,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
@@ -24,6 +25,7 @@ import dev.po4yka.pact.core.platform.KeystoreSecureStorage
 import dev.po4yka.pact.core.platform.PromptHost
 import dev.po4yka.pact.core.platform.VaultDirectory
 import dev.po4yka.pact.core.platform.readVaultBootTime
+import dev.po4yka.pact.feature.request.RequestsHost
 import dev.po4yka.pact.feature.vault.VaultScreen
 import dev.po4yka.pact.feature.vault.VaultViewModel
 import javax.inject.Inject
@@ -45,10 +47,19 @@ class MainActivity : ComponentActivity() {
 
     /** The activity is the host of the system prompt only while it is resumed. */
     internal val promptHost = PromptHost { takeIf { foreground } }
+
+    private val pactApplication: PactApplication
+        get() = application as PactApplication
+
+    private val trial: TrialSessionHolder
+        get() = pactApplication.trial
+
+    private var stopWatchingCapture: (() -> Unit)? = null
+
     private val screenOff =
         object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
-                if (intent.action == Intent.ACTION_SCREEN_OFF) lockForBackground()
+                if (intent.action == Intent.ACTION_SCREEN_OFF) lockAll()
             }
         }
 
@@ -56,10 +67,19 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         window.applyScreenProtection()
+        pactApplication.attach(this)
+        val requests: (@Composable (onTask: (Boolean) -> Unit) -> Unit)? =
+            trial.session()?.model?.let { model ->
+                { onTask -> RequestsHost(model, onTask = onTask, onEndSession = { trial.end() }) }
+            }
         setContent {
             PactTheme {
-                PactNavDisplay(onLeaveVault = vault::lock, vaultRequests = vaultRequests) {
-                    VaultScreen(vault)
+                PactNavDisplay(
+                    onLeaveVault = vault::lock,
+                    vaultRequests = vaultRequests,
+                    requests = requests,
+                ) {
+                    VaultScreen(vault, onManualLock = { trial.end() })
                 }
             }
         }
@@ -84,18 +104,22 @@ class MainActivity : ComponentActivity() {
     private fun handleShortcut(intent: Intent?) {
         if (intent?.action != ACTION_LOCK_VAULT) return
         lockVault()
+        trial.end()
         vaultRequests++
     }
 
     override fun onStart() {
         super.onStart()
+        trial.activityStarted()
         registerReceiver(screenOff, IntentFilter(Intent.ACTION_SCREEN_OFF), RECEIVER_NOT_EXPORTED)
+        stopWatchingCapture =
+            pactApplication.captureWatcher(this, { trial.end() }, trial::setRecording)
     }
 
     override fun onResume() {
         super.onResume()
         if (getSystemService(KeyguardManager::class.java).isKeyguardLocked) {
-            lockForBackground()
+            lockAll()
             return
         }
         foreground = true
@@ -125,13 +149,30 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onStop() {
+        stopWatchingCapture?.invoke()
+        stopWatchingCapture = null
         lockForBackground()
+        trial.activityStopped()
         unregisterReceiver(screenOff)
         super.onStop()
     }
 
+    override fun onDestroy() {
+        pactApplication.detach(this)
+        super.onDestroy()
+    }
+
+    /**
+     * Locks the vault. The trial session is not changed: it can survive a short background stay.
+     */
     internal fun lockForBackground() {
         foreground = false
         vault.leaveForeground()
+    }
+
+    /** Locks the vault and ends the trial session. */
+    internal fun lockAll() {
+        lockForBackground()
+        trial.end()
     }
 }

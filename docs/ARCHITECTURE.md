@@ -1910,6 +1910,8 @@ This stage verifies the joints with the most risk: Rust/native bytes, ML-DSA par
 
 The separate [test applications](../tools/compatibility/approval-exchange/README.md) implement one interactive contact check. Both users compare two full fingerprints in person. There is no persistent trust. Locking the app retires the session. The mobile applications MUST NOT use these temporary introductions or key descriptors for production approvals. Only the tester who verifies Android evidence can start the optional Google status download on iOS.
 
+The main applications run the same contact check on the trial path of [ADR-038](adr/0038-candidate-decisions-and-trial-path.md), in debug and trial builds only. In these builds the trial session survives background entry for at most 5 minutes, so that a capsule can go through a messenger and back. The vault still locks at background entry. This exception is a candidate, owner review pending ([ADR-038](adr/0038-candidate-decisions-and-trial-path.md#candidate-exception-background-entry-of-the-trial-session)). Release builds do not contain it.
+
 ### 18.3. Stage C: limited first version
 
 Add the Bluetooth LE channel, the capsule representations (file, QR image, text), encrypted state, clear revocation with the trust head, multiple devices, and data export. Critical recovery transitions stay explicit.

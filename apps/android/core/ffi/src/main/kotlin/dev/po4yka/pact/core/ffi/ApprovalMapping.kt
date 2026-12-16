@@ -13,6 +13,7 @@ import dev.po4yka.pact.core.ffi.generated.KeyDataStatus as FfiKeyData
 import dev.po4yka.pact.core.ffi.generated.PaymentDetails as FfiPaymentDetails
 import dev.po4yka.pact.core.ffi.generated.PreparedApproval as FfiPreparedApproval
 import dev.po4yka.pact.core.ffi.generated.ReviewTerms as FfiReviewTerms
+import dev.po4yka.pact.core.ffi.generated.TrustState as FfiTrustState
 import kotlinx.collections.immutable.toImmutableList
 
 /**
@@ -23,6 +24,8 @@ internal fun FfiPreparedApproval.toModel(): PreparedRequest =
     PreparedRequest(
         operationId = OperationId(operationId.bytes),
         requester = requester,
+        requesterDevice = requesterDevice,
+        requesterTrust = requesterTrust.toModel(),
         terms = terms.toModel(),
         freshness = freshness.toModel(),
         expiresAt = expiresAt,
@@ -93,4 +96,15 @@ private fun FfiFactStatus.toModel(): FactStatus =
         FfiFactStatus.NEEDS_ATTENTION -> FactStatus.NeedsAttention
         FfiFactStatus.FAILED -> FactStatus.Failed
         FfiFactStatus.NOT_CHECKED -> FactStatus.NotChecked
+    }
+
+private fun FfiTrustState.toModel(): TrustState =
+    when (this) {
+        FfiTrustState.UNVERIFIED -> TrustState.Unverified
+        FfiTrustState.VERIFIED -> TrustState.Verified
+        FfiTrustState.CHANGE_PENDING -> TrustState.ChangePending
+        FfiTrustState.STALE -> TrustState.Stale
+        FfiTrustState.SUSPENDED -> TrustState.Suspended
+        FfiTrustState.REVOKED -> TrustState.Revoked
+        FfiTrustState.RECOVERY_PENDING -> TrustState.RecoveryPending
     }

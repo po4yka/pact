@@ -48,6 +48,7 @@ val copyCoreSources =
         }
         from(root.dir("apps/android/core/platform/src/main/kotlin/$platform")) {
             include("*.kt")
+            exclude("ApprovalKeyStore.kt")
             into(platform)
         }
         sources.set(layout.buildDirectory.dir("generated/coreSources"))

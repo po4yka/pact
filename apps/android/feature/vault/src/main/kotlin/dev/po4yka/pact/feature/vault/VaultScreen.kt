@@ -69,8 +69,16 @@ import dev.po4yka.pact.core.ffi.VaultEntry
 import dev.po4yka.pact.core.ffi.VaultStatus
 import kotlinx.coroutines.flow.SharedFlow
 
+/**
+ * The vault screen. [onManualLock] runs after the user chooses the lock action of the top bar. It
+ * does not run for a lock that the app does, for example at the background entry.
+ */
 @Composable
-fun VaultScreen(model: VaultViewModel, modifier: Modifier = Modifier) {
+fun VaultScreen(
+    model: VaultViewModel,
+    modifier: Modifier = Modifier,
+    onManualLock: () -> Unit = {},
+) {
     val state by model.uiState.collectAsStateWithLifecycle(minActiveState = Lifecycle.State.CREATED)
     val hapticsEnabled by model.hapticsEnabled.collectAsStateWithLifecycle()
     VaultLifecycle(model.feedbackEvents, state, model::checkEntry)
@@ -91,7 +99,10 @@ fun VaultScreen(model: VaultViewModel, modifier: Modifier = Modifier) {
                 }
             }
         },
-        onLock = model::lock,
+        onLock = {
+            model.lock()
+            onManualLock()
+        },
         entrance = model.discEntrance,
         compression = compression,
         modifier = modifier,

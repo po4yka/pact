@@ -13,6 +13,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -102,6 +103,10 @@ class ReviewScreenTest {
             .onNodeWithText("The person who asked can show your signed approval to others.")
             .assertIsDisplayed()
         compose.onNodeWithText("Your device asks you to confirm 2 times.").assertIsDisplayed()
+        compose
+            .onAllNodes(hasContentDescription("Georgian", substring = true, ignoreCase = true))
+            .fetchSemanticsNodes()
+            .let { assertEquals(1, it.size) }
         compose.onNodeWithText(APPROVE_CLAIM).performScrollTo().assertIsEnabled()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/review_claim.png")
@@ -187,6 +192,33 @@ class ReviewScreenTest {
         assertEquals(listOf(Decision.Decline), decisions)
         assertFalse(compose.onAllNodes(isDialog()).fetchSemanticsNodes().isNotEmpty())
         compose.onNodeWithText("Waiting for device authorization").assertIsDisplayed()
+    }
+
+    /** The contact of the review comes from the trust state of the core, not from the caller. */
+    @Test
+    fun aReviewWhoseCoreTrustIsUnverifiedShowsNotVerifiedAndTheUserCanDecline() {
+        val decisions = mutableListOf<Decision>()
+        val review =
+            ReviewModel(
+                SPOOFED_REQUEST,
+                ReviewContact(
+                    SPOOFED_REQUEST.requesterDevice,
+                    SPOOFED_REQUEST.requesterTrust.presentation(),
+                ),
+            )
+        compose.setContent {
+            Themed {
+                RequestScreen(
+                    review,
+                    DecisionState.Reviewing,
+                    NO_ACTIONS.copy(select = { decisions += it }),
+                )
+            }
+        }
+        compose.onNodeWithText("Not verified").assertIsDisplayed()
+        compose.onNodeWithText("Unknown device").assertIsDisplayed()
+        compose.onNodeWithText("Decline request").performScrollTo().performClick()
+        assertEquals(listOf(Decision.Decline), decisions)
     }
 
     /**

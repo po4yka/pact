@@ -69,13 +69,15 @@ private fun ResultFact.label(): String {
         is FactSubject.Fresh -> freshLabel(subject, status)
         is FactSubject.Keys ->
             stringResource(
-                if (subject.status == KeyData.Current && status == FactStatus.Confirmed) {
-                    R.string.fact_keys_current
-                } else {
-                    R.string.fact_fresh_check
+                when {
+                    failed -> R.string.fact_keys_failed
+                    subject.status == KeyData.Current && status == FactStatus.Confirmed ->
+                        R.string.fact_keys_current
+                    else -> R.string.fact_fresh_check
                 },
             )
-        FactSubject.TrustedDisplay -> stringResource(R.string.fact_display)
+        FactSubject.TrustedDisplay ->
+            stringResource(if (failed) R.string.fact_display_failed else R.string.fact_display)
     }
 }
 

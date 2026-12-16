@@ -84,6 +84,7 @@ private fun LazyListScope.terms(terms: RequestTerms) {
             stringResource(R.string.terms_amount),
             terms.amount,
             style = TermsValueStyle.Amount,
+            spokenValue = spokenAmount(terms.amount, terms.currencyCode, currentLocale()),
         )
     }
     item {

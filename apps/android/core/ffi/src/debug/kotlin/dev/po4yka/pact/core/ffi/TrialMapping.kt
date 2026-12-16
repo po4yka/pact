@@ -1,0 +1,134 @@
+// SPDX-License-Identifier: MPL-2.0
+
+@file:Suppress("TooManyFunctions")
+
+package dev.po4yka.pact.core.ffi
+
+import dev.po4yka.pact.core.ffi.generated.trial.TrialContactLink
+import dev.po4yka.pact.core.ffi.generated.trial.TrialDecision
+import dev.po4yka.pact.core.ffi.generated.trial.TrialException
+import dev.po4yka.pact.core.ffi.generated.trial.TrialFactStatus
+import dev.po4yka.pact.core.ffi.generated.trial.TrialFactSubject
+import dev.po4yka.pact.core.ffi.generated.trial.TrialFreshnessProfile
+import dev.po4yka.pact.core.ffi.generated.trial.TrialIntentKind
+import dev.po4yka.pact.core.ffi.generated.trial.TrialKeyDataStatus
+import dev.po4yka.pact.core.ffi.generated.trial.TrialPublicKeys
+import dev.po4yka.pact.core.ffi.generated.trial.TrialResult
+import dev.po4yka.pact.core.ffi.generated.trial.TrialReview
+import dev.po4yka.pact.core.ffi.generated.trial.TrialReviewTerms
+import dev.po4yka.pact.core.ffi.generated.trial.TrialTrustState
+import kotlinx.collections.immutable.toImmutableList
+
+/**
+ * Copies the `TrialReview` record of the trial path (ADR-038) into the model of the screens. The
+ * copy changes no value and takes no decision.
+ */
+internal fun TrialReview.toModel(): PreparedRequest =
+    PreparedRequest(
+        operationId = OperationId(operationId),
+        requester = requester,
+        requesterDevice = requesterDevice,
+        requesterTrust = requesterTrust.toModel(),
+        terms =
+            when (terms) {
+                TrialReviewTerms.CONTACT_CHECK -> RequestTerms.ContactCheck
+            },
+        freshness = freshness.toModel(),
+        expiresAt = expiresAt,
+        keyData = keyData.toModel(),
+        permittedDecisions = permittedDecisions.map { it.toModel() }.toImmutableList(),
+        authorizationPrompts = authorizationPrompts.toInt(),
+        firstApprovalCommitted = firstApprovalCommitted,
+    )
+
+/** Copies the `TrialResult` record of the trial path into the model of the result screen. */
+internal fun TrialResult.toModel(): ResponseResult =
+    ResponseResult(
+        facts =
+            facts.map { ResultFact(it.subject.toModel(), it.status.toModel()) }.toImmutableList(),
+        headline = headline?.toInt(),
+        decision = decision?.toModel(),
+    )
+
+internal fun TrialDecision.toModel(): Decision =
+    when (this) {
+        TrialDecision.APPROVE -> Decision.Approve
+        TrialDecision.DECLINE -> Decision.Decline
+    }
+
+internal fun Decision.toTrial(): TrialDecision =
+    when (this) {
+        Decision.Approve -> TrialDecision.APPROVE
+        Decision.Decline -> TrialDecision.DECLINE
+    }
+
+internal fun ApprovalPublicKeys.toTrial(): TrialPublicKeys = TrialPublicKeys(classic, quantum)
+
+/**
+ * The failure of a decision. A failure that the signer reported ([signerFailure]) wins, because the
+ * Rust core sees only a cancel or an unavailable key.
+ */
+internal fun TrialException.toDecisionFailure(signerFailure: DecisionFailure?): DecisionFailure =
+    signerFailure
+        ?: when (this) {
+            is TrialException.Cancelled -> DecisionFailure.Cancelled
+            is TrialException.Stale -> DecisionFailure.Expired
+            is TrialException.Unavailable -> DecisionFailure.Unavailable
+            is TrialException.Rejected -> DecisionFailure.Failed
+            is TrialException.OutcomeUnknown -> DecisionFailure.OutcomeUnknown
+            is TrialException.InternalFailure -> DecisionFailure.Internal
+        }
+
+internal fun TrialException.toRequestFailure(): RequestFailure =
+    when (this) {
+        is TrialException.Rejected -> RequestFailure.Rejected
+        is TrialException.Stale -> RequestFailure.Stale
+        is TrialException.Unavailable -> RequestFailure.Unavailable
+        is TrialException.Cancelled -> RequestFailure.Cancelled
+        is TrialException.OutcomeUnknown -> RequestFailure.OutcomeUnknown
+        is TrialException.InternalFailure -> RequestFailure.Internal
+    }
+
+private fun TrialFreshnessProfile.toModel(): Freshness =
+    when (this) {
+        TrialFreshnessProfile.INTERACTIVE -> Freshness.Interactive
+        TrialFreshnessProfile.DEFERRED -> Freshness.Deferred
+    }
+
+private fun TrialKeyDataStatus.toModel(): KeyData =
+    when (this) {
+        TrialKeyDataStatus.CURRENT -> KeyData.Current
+        TrialKeyDataStatus.NOT_CURRENT -> KeyData.NotCurrent
+    }
+
+private fun TrialFactSubject.toModel(): FactSubject =
+    when (this) {
+        is TrialFactSubject.ContactLink ->
+            FactSubject.ContactLink(link == TrialContactLink.VERIFIED_IN_PERSON)
+        TrialFactSubject.ResponseOwner -> FactSubject.ResponseOwner
+        is TrialFactSubject.Meaning ->
+            FactSubject.Meaning(intent == TrialIntentKind.CLAIM_CONFIRMATION, decision?.toModel())
+        is TrialFactSubject.Freshness ->
+            FactSubject.Fresh(profile.toModel(), delaySeconds?.toLong())
+        is TrialFactSubject.KeyData -> FactSubject.Keys(status.toModel())
+        TrialFactSubject.TrustedDisplay -> FactSubject.TrustedDisplay
+    }
+
+private fun TrialFactStatus.toModel(): FactStatus =
+    when (this) {
+        TrialFactStatus.CONFIRMED -> FactStatus.Confirmed
+        TrialFactStatus.NEEDS_ATTENTION -> FactStatus.NeedsAttention
+        TrialFactStatus.FAILED -> FactStatus.Failed
+        TrialFactStatus.NOT_CHECKED -> FactStatus.NotChecked
+    }
+
+private fun TrialTrustState.toModel(): TrustState =
+    when (this) {
+        TrialTrustState.UNVERIFIED -> TrustState.Unverified
+        TrialTrustState.VERIFIED -> TrustState.Verified
+        TrialTrustState.CHANGE_PENDING -> TrustState.ChangePending
+        TrialTrustState.STALE -> TrustState.Stale
+        TrialTrustState.SUSPENDED -> TrustState.Suspended
+        TrialTrustState.REVOKED -> TrustState.Revoked
+        TrialTrustState.RECOVERY_PENDING -> TrustState.RecoveryPending
+    }

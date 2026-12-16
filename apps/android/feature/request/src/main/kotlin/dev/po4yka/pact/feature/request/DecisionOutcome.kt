@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -75,7 +76,8 @@ internal fun FailureContent(
     val open =
         now.isBefore(model.request.expiresAt) &&
             failure != DecisionFailure.Expired &&
-            failure != DecisionFailure.OutcomeUnknown
+            failure != DecisionFailure.OutcomeUnknown &&
+            actions.reviewable
     OutcomeColumn(padding) {
         Text(
             stringResource(failure.title),
@@ -109,6 +111,7 @@ internal fun FailureContent(
 internal fun SignedContent(
     model: ReviewModel,
     state: DecisionState.Signed,
+    send: () -> Unit,
     done: () -> Unit,
     padding: PaddingValues,
 ) {
@@ -127,6 +130,9 @@ internal fun SignedContent(
             Modifier.sensitiveData(),
             style = MaterialTheme.typography.bodyLarge,
         )
+        Button(send, Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.signed_send_answer))
+        }
         OutlinedButton(done, Modifier.fillMaxWidth()) { Text(stringResource(R.string.signed_done)) }
     }
 }
