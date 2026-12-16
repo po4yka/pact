@@ -61,6 +61,7 @@ class ComponentsTest {
             }
         }
         composeRule.onNodeWithText("Code parts read: 2 of 4").assertIsDisplayed()
+        composeRule.onRoot().assertAccessible()
         composeRule.onRoot().captureRoboImage("src/test/screenshots/pairing.png")
     }
 
@@ -218,9 +219,28 @@ class ComponentsTest {
             val sameNode = SemanticsMatcher("has the ID $id") { node -> node.id == id }
             composeRule.onNode(sameNode and sensitive, useUnmergedTree = true).assertExists()
         }
+        val detail = checkNotNull(fact.detail)
+        composeRule.onNode(hasText(fact.label) and hasText(detail) and sensitive).assertExists()
+        composeRule.onAllNodes(hasText(fact.label)).assertCountEquals(1)
         val anyText = SemanticsMatcher.keyIsDefined(SemanticsProperties.Text)
         composeRule.onAllNodes(anyText and !sensitive, useUnmergedTree = true).assertCountEquals(1)
         composeRule.onNode(hasText("Result") and !sensitive, useUnmergedTree = true).assertExists()
+    }
+
+    /**
+     * A fact row is one TalkBack element. The [FactListItem] merges its children, and the status
+     * view in it does not merge them a second time. A second merging node makes two TalkBack stops
+     * for one fact, and the first stop has no text.
+     */
+    @Test
+    fun aFactRowIsOneNodeThatMergesItsChildren() {
+        composeRule.setContent { Themed { FactListItem(sampleResultFacts.last()) } }
+
+        val merging =
+            SemanticsMatcher("merges its children") { node ->
+                node.config.isMergingSemanticsOfDescendants
+            }
+        composeRule.onAllNodes(merging, useUnmergedTree = true).assertCountEquals(1)
     }
 
     @Test
@@ -228,6 +248,7 @@ class ComponentsTest {
     fun theLightGalleryAgreesWithItsRecordedScreenshot() {
         composeRule.setContent { ComponentGallery(darkTheme = false) }
 
+        composeRule.onRoot().assertAccessible()
         composeRule.onRoot().captureRoboImage("src/test/screenshots/components_light.png")
     }
 
@@ -236,6 +257,7 @@ class ComponentsTest {
     fun theDarkGalleryAgreesWithItsRecordedScreenshot() {
         composeRule.setContent { ComponentGallery(darkTheme = true) }
 
+        composeRule.onRoot().assertAccessible()
         composeRule.onRoot().captureRoboImage("src/test/screenshots/components_dark.png")
     }
 
@@ -252,6 +274,7 @@ class ComponentsTest {
             }
         }
 
+        composeRule.onRoot().assertAccessible()
         composeRule.onRoot().captureRoboImage("src/test/screenshots/components_large_text.png")
     }
 
@@ -260,6 +283,7 @@ class ComponentsTest {
     fun theGalleryInAnExpandedWindowAgreesWithItsRecordedScreenshot() {
         composeRule.setContent { ComponentGallery(darkTheme = false) }
 
+        composeRule.onRoot().assertAccessible()
         composeRule.onRoot().captureRoboImage("src/test/screenshots/components_expanded.png")
     }
 
