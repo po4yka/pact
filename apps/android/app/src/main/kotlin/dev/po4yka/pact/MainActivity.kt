@@ -74,9 +74,12 @@ class MainActivity : ComponentActivity() {
     /**
      * The "Lock vault" shortcut locks the vault and shows the Vault destination. The code reads
      * only the action: an extra or a data URI cannot change the result, and no shortcut approves or
-     * declines a request (docs/ARCHITECTURE.md §16.3). After a configuration change, for example a
-     * fold, a rotation, or a new window size, the activity keeps the intent of its launch. Thus
-     * `onCreate` handles the shortcut only at the first creation, and an open vault stays open.
+     * declines a request (docs/ARCHITECTURE.md §16.3). A launcher starts a static shortcut in a new
+     * task. The old activity then stops, and `onStop` locks the vault before this code runs. This
+     * code is the guard for a delivery to a running activity, for example with `SINGLE_TOP`. After
+     * a configuration change, for example a fold, a rotation, or a new window size, the activity
+     * keeps the intent of its launch. Thus `onCreate` handles the shortcut only at the first
+     * creation, and an open vault stays open.
      */
     private fun handleShortcut(intent: Intent?) {
         if (intent?.action != ACTION_LOCK_VAULT) return

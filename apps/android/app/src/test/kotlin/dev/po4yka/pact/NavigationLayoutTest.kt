@@ -20,6 +20,7 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import dev.po4yka.pact.core.designsystem.PactTheme
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -104,16 +105,21 @@ class NavigationLayoutTest {
     @Config(qualifiers = "w360dp-h800dp")
     fun theLockShortcutOpensTheVaultFromAnotherDestination() {
         val requests = mutableIntStateOf(0)
+        var leaves = 0
         compose.setContent {
-            PactTheme { PactNavDisplay(onLeaveVault = {}, vaultRequests = requests.intValue) {} }
+            PactTheme {
+                PactNavDisplay(onLeaveVault = { leaves++ }, vaultRequests = requests.intValue) {}
+            }
         }
         compose.onNodeWithText("Requests").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNode(hasText("Requests") and hasClickAction()).assertIsSelected()
+        assertEquals(1, leaves)
 
         requests.intValue++
         compose.waitForIdle()
 
         compose.onNode(hasText("Vault") and hasClickAction()).assertIsSelected()
+        assertEquals(1, leaves)
     }
 
     private fun checkLayout(file: String) = checkLayout(compose, file)
