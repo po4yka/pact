@@ -59,7 +59,18 @@ struct VaultOverview: View {
     }
 
     private var split: some View {
-        NavigationSplitView(columnVisibility: $columns, preferredCompactColumn: $compactColumn) {
+        NavigationSplitView(
+            columnVisibility: Binding {
+                columns
+            } set: {
+                columns = $0
+            },
+            preferredCompactColumn: Binding {
+                compactColumn
+            } set: {
+                compactColumn = $0
+            }
+        ) {
             List(selection: $selection) {
                 profile
                 if model.checkedLastChange {

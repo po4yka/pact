@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
-public import CoreGraphics
+public import Foundation
 
 /// Layout limits that the screens share.
 public enum PactLayout {

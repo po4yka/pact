@@ -35,11 +35,20 @@ public struct AboutFlow: View {
         sizeClass == .regular && (width ?? .infinity) >= PactLayout.splitMinimumWidth
     }
 
+    private var modelBinding: Binding<AboutModel?> {
+        Binding {
+            model
+        } set: {
+            model = $0
+        }
+    }
+
     @ViewBuilder private var layout: some View {
         @Bindable var router = router
         if split {
             AboutSplitView {
-                AboutScreen(core: core, model: $model, selection: router.selectedProfile) { profileID in
+                AboutScreen(core: core, model: modelBinding, selection: router.selectedProfile) {
+                    profileID in
                     withAnimation(PactMotion.spatial.animation(reduceMotion: reduceMotion)) {
                         router.select(profileID)
                     }
@@ -58,7 +67,8 @@ public struct AboutFlow: View {
             }
         } else {
             NavigationStack(path: $router.path) {
-                AboutScreen(core: core, model: $model, zoom: reduceMotion ? nil : profileZoom) { profileID in
+                AboutScreen(core: core, model: modelBinding, zoom: reduceMotion ? nil : profileZoom)
+                { profileID in
                     router.open(.profile(profileID))
                 }
                 .navigationDestination(for: AboutRoute.self) { route in
@@ -90,7 +100,13 @@ struct AboutSplitView<Sidebar: View, Detail: View>: View {
     @State private var columns = NavigationSplitViewVisibility.all
 
     var body: some View {
-        NavigationSplitView(columnVisibility: $columns) {
+        NavigationSplitView(
+            columnVisibility: Binding {
+                columns
+            } set: {
+                columns = $0
+            }
+        ) {
             sidebar()
                 .environment(\.isAboutSidebar, true)
                 .navigationSplitViewColumnWidth(min: 300, ideal: 360)
