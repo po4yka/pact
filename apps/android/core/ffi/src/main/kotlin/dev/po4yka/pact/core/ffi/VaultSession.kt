@@ -54,28 +54,31 @@ public interface VaultSession {
     public fun lockVault()
 }
 
+/** The directory and protection callback for the same vault. */
+public class VaultFileAccess(
+    public val directory: () -> String,
+    public val protectFiles: () -> Unit,
+)
+
 /**
  * Creates a session with trusted platform providers. The private directory is resolved off the UI
  * thread.
  */
 public fun rustVaultSession(
     dispatcher: CoroutineDispatcher,
-    directory: () -> String,
+    files: VaultFileAccess,
     storage: SecureStorage,
-    protectFiles: () -> Unit,
     bootTime: () -> VaultBootTime?,
     cancelPrompt: () -> Unit,
-): VaultSession =
-    RustVaultSession(dispatcher, directory, storage, protectFiles, bootTime, cancelPrompt)
+): VaultSession = RustVaultSession(VaultHandle(dispatcher, files, storage, bootTime, cancelPrompt))
 
-private class RustVaultSession(
+private class VaultHandle(
     private val dispatcher: CoroutineDispatcher,
-    private val directory: () -> String,
+    private val access: VaultFileAccess,
     private val storage: SecureStorage,
-    private val protectFiles: () -> Unit,
     private val bootTime: () -> VaultBootTime?,
     private val cancelPrompt: () -> Unit,
-) : VaultSession {
+) {
     private val monitor = Any()
     private var controller: VaultController? = null
     private var retired = false
@@ -89,7 +92,7 @@ private class RustVaultSession(
         if (existing != null) return existing
         val files =
             object : VaultFilesProvider {
-                override fun protectFiles(): Unit = bridged { this@RustVaultSession.protectFiles() }
+                override fun protectFiles(): Unit = bridged { access.protectFiles() }
             }
         val clock =
             object : VaultClockProvider {
@@ -97,7 +100,7 @@ private class RustVaultSession(
                     bootTime()?.let { GeneratedVaultBootTime(it.bootId, it.elapsedMillis) }
                 }
             }
-        val path = directory()
+        val path = access.directory()
         val fresh = callCore { VaultController(path, SecureStorageBridge(storage), files, clock) }
         return synchronized(monitor) {
             if (!retired && controller == null) {
@@ -110,7 +113,7 @@ private class RustVaultSession(
         }
     }
 
-    override fun lockVault() {
+    fun lockVault() {
         val current =
             synchronized(monitor) {
                 retired = true
@@ -124,7 +127,7 @@ private class RustVaultSession(
         }
     }
 
-    private suspend fun <T> dispatch(action: (VaultController) -> T): T =
+    suspend fun <T> dispatch(action: (VaultController) -> T): T =
         suspendCancellableCoroutine { result ->
             result.invokeOnCancellation {
                 try {
@@ -169,8 +172,12 @@ private class RustVaultSession(
         }
         if (failure is Error) throw failure
     }
+}
 
-    override suspend fun entry(): VaultEntry = dispatch {
+private class RustVaultSession(private val handle: VaultHandle) : VaultSession {
+    override fun lockVault(): Unit = handle.lockVault()
+
+    override suspend fun entry(): VaultEntry = handle.dispatch {
         when (it.vaultEntry()) {
             GeneratedVaultEntry.CREATE -> VaultEntry.CREATE
             GeneratedVaultEntry.RESUME -> VaultEntry.RESUME
@@ -179,7 +186,7 @@ private class RustVaultSession(
     }
 
     private suspend fun execute(action: (VaultController) -> GeneratedVaultStatus): VaultStatus =
-        dispatch { controller ->
+        handle.dispatch { controller ->
             val status = action(controller)
             VaultStatus(
                 status.keyGeneration,

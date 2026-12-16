@@ -75,6 +75,114 @@ class VaultViewModelTest {
     }
 
     @Test
+    fun anOldConfirmationCannotRotateTheNewRecipientKey() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(dispatcher)
+        try {
+            val model = VaultViewModel(dispatcher)
+            val vault = RecordingVault()
+            model.enterForeground { vault }
+            val first = VaultStatus(1uL, "Private name", 1uL, null)
+            vault.answer.complete(first)
+            model.unlock()
+            testScheduler.runCurrent()
+            model.rotateRecipient(first)
+            model.rotateRecipient(first)
+            testScheduler.runCurrent()
+            assertEquals(2uL, model.uiState.value.status?.recipientGeneration)
+            assertEquals(1uL, model.uiState.value.status?.retiringGeneration)
+            model.rotateRecipient(first)
+            testScheduler.runCurrent()
+            assertEquals(1, vault.rotations)
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
+    @Test
+    fun aPromptFreeCheckNeverOpensTheVaultAndRetiresWithTheSession() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(dispatcher)
+        try {
+            val model = VaultViewModel(dispatcher)
+            val vault = RecordingVault()
+            model.enterForeground { vault }
+            model.checkEntry()
+            assertTrue(model.uiState.value.checking)
+            testScheduler.runCurrent()
+            assertEquals(VaultEntry.UNLOCK, model.uiState.value.entry)
+            assertFalse(vault.called)
+            assertNull(model.uiState.value.status)
+            model.leaveForeground()
+            assertTrue(vault.locked)
+            assertEquals(VaultUiState(), model.uiState.value)
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
+    @Test
+    fun onlyTheCurrentOperationGivesFeedbackAndTheNextLockClearsItsResult() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(dispatcher)
+        try {
+            val model = VaultViewModel(dispatcher)
+            val signals = mutableListOf<VaultFeedback>()
+            backgroundScope.launch { model.feedbackEvents.collect { signals += it } }
+            val vault = RecordingVault()
+            model.enterForeground { vault }
+            model.unlock()
+            assertEquals(VaultOperation.UNLOCK, model.uiState.value.operation)
+            vault.answer.complete(VaultStatus(1uL, "Personal", 1uL, null))
+            testScheduler.runCurrent()
+            assertTrue(signals.isEmpty())
+            model.verifySeed()
+            assertEquals(VaultOperation.VERIFY, model.uiState.value.operation)
+            testScheduler.runCurrent()
+            assertEquals(VaultOperation.VERIFY, model.uiState.value.completed)
+            assertEquals(listOf(VaultFeedback.CONFIRM), signals)
+            model.rotate()
+            assertNull(model.uiState.value.completed)
+            testScheduler.runCurrent()
+            assertEquals(listOf(VaultFeedback.CONFIRM, VaultFeedback.REJECT), signals)
+            assertNull(model.uiState.value.status)
+            assertTrue(model.feedbackEvents.replayCache.isEmpty())
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
+    @Test
+    fun disablingFeedbackAffectsSuccessAndFailureAndDoesNotSurviveANewModel() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(dispatcher)
+        try {
+            val model = VaultViewModel(dispatcher)
+            val signals = mutableListOf<VaultFeedback>()
+            backgroundScope.launch { model.feedbackEvents.collect { signals += it } }
+            model.setHapticsEnabled(false)
+            val vault = RecordingVault()
+            model.enterForeground { vault }
+            model.unlock()
+            vault.answer.complete(VaultStatus(1uL, "Personal", 1uL, null))
+            testScheduler.runCurrent()
+            model.verifySeed()
+            testScheduler.runCurrent()
+            model.rotate()
+            testScheduler.runCurrent()
+            assertTrue(signals.isEmpty())
+            model.leaveForeground()
+            assertFalse(model.hapticsEnabled.value)
+            assertTrue(VaultViewModel(dispatcher).hapticsEnabled.value)
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+}
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class VaultRecoveryTest {
+    @Test
     fun aFailedRotationClearsThePrivateModelAndReportsTheRustError() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         Dispatchers.setMain(dispatcher)
@@ -199,84 +307,6 @@ class VaultViewModelTest {
     }
 
     @Test
-    fun anOldConfirmationCannotRotateTheNewRecipientKey() = runTest {
-        val dispatcher = StandardTestDispatcher(testScheduler)
-        Dispatchers.setMain(dispatcher)
-        try {
-            val model = VaultViewModel(dispatcher)
-            val vault = RecordingVault()
-            model.enterForeground { vault }
-            val first = VaultStatus(1uL, "Private name", 1uL, null)
-            vault.answer.complete(first)
-            model.unlock()
-            testScheduler.runCurrent()
-            model.rotateRecipient(first)
-            model.rotateRecipient(first)
-            testScheduler.runCurrent()
-            assertEquals(2uL, model.uiState.value.status?.recipientGeneration)
-            assertEquals(1uL, model.uiState.value.status?.retiringGeneration)
-            model.rotateRecipient(first)
-            testScheduler.runCurrent()
-            assertEquals(1, vault.rotations)
-        } finally {
-            Dispatchers.resetMain()
-        }
-    }
-
-    @Test
-    fun aPromptFreeCheckNeverOpensTheVaultAndRetiresWithTheSession() = runTest {
-        val dispatcher = StandardTestDispatcher(testScheduler)
-        Dispatchers.setMain(dispatcher)
-        try {
-            val model = VaultViewModel(dispatcher)
-            val vault = RecordingVault()
-            model.enterForeground { vault }
-            model.checkEntry()
-            assertTrue(model.uiState.value.checking)
-            testScheduler.runCurrent()
-            assertEquals(VaultEntry.UNLOCK, model.uiState.value.entry)
-            assertFalse(vault.called)
-            assertNull(model.uiState.value.status)
-            model.leaveForeground()
-            assertTrue(vault.locked)
-            assertEquals(VaultUiState(), model.uiState.value)
-        } finally {
-            Dispatchers.resetMain()
-        }
-    }
-
-    @Test
-    fun onlyTheCurrentOperationGivesFeedbackAndTheNextLockClearsItsResult() = runTest {
-        val dispatcher = StandardTestDispatcher(testScheduler)
-        Dispatchers.setMain(dispatcher)
-        try {
-            val model = VaultViewModel(dispatcher)
-            val signals = mutableListOf<VaultFeedback>()
-            backgroundScope.launch { model.feedbackEvents.collect { signals += it } }
-            val vault = RecordingVault()
-            model.enterForeground { vault }
-            model.unlock()
-            assertEquals(VaultOperation.UNLOCK, model.uiState.value.operation)
-            vault.answer.complete(VaultStatus(1uL, "Personal", 1uL, null))
-            testScheduler.runCurrent()
-            assertTrue(signals.isEmpty())
-            model.verifySeed()
-            assertEquals(VaultOperation.VERIFY, model.uiState.value.operation)
-            testScheduler.runCurrent()
-            assertEquals(VaultOperation.VERIFY, model.uiState.value.completed)
-            assertEquals(listOf(VaultFeedback.CONFIRM), signals)
-            model.rotate()
-            assertNull(model.uiState.value.completed)
-            testScheduler.runCurrent()
-            assertEquals(listOf(VaultFeedback.CONFIRM, VaultFeedback.REJECT), signals)
-            assertNull(model.uiState.value.status)
-            assertTrue(model.feedbackEvents.replayCache.isEmpty())
-        } finally {
-            Dispatchers.resetMain()
-        }
-    }
-
-    @Test
     fun anUnknownOutcomeAllowsOnlyAReadAndAnUnlock() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         Dispatchers.setMain(dispatcher)
@@ -321,66 +351,39 @@ class VaultViewModelTest {
             Dispatchers.resetMain()
         }
     }
+}
 
-    @Test
-    fun disablingFeedbackAffectsSuccessAndFailureAndDoesNotSurviveANewModel() = runTest {
-        val dispatcher = StandardTestDispatcher(testScheduler)
-        Dispatchers.setMain(dispatcher)
-        try {
-            val model = VaultViewModel(dispatcher)
-            val signals = mutableListOf<VaultFeedback>()
-            backgroundScope.launch { model.feedbackEvents.collect { signals += it } }
-            model.setHapticsEnabled(false)
-            val vault = RecordingVault()
-            model.enterForeground { vault }
-            model.unlock()
-            vault.answer.complete(VaultStatus(1uL, "Personal", 1uL, null))
-            testScheduler.runCurrent()
-            model.verifySeed()
-            testScheduler.runCurrent()
-            model.rotate()
-            testScheduler.runCurrent()
-            assertTrue(signals.isEmpty())
-            model.leaveForeground()
-            assertFalse(model.hapticsEnabled.value)
-            assertTrue(VaultViewModel(dispatcher).hapticsEnabled.value)
-        } finally {
-            Dispatchers.resetMain()
-        }
+private class RecordingVault : VaultSession {
+    val answer = CompletableDeferred<VaultStatus>()
+
+    var entryResult = VaultEntry.UNLOCK
+
+    override suspend fun entry() = entryResult
+
+    var called = false
+    var locked = false
+    var rotations = 0
+
+    override suspend fun unlockVault(): VaultStatus {
+        called = true
+        return answer.await()
     }
 
-    private class RecordingVault : VaultSession {
-        val answer = CompletableDeferred<VaultStatus>()
+    override suspend fun createVault() = unlockVault()
 
-        var entryResult = VaultEntry.UNLOCK
+    override suspend fun verifyRecipientSeed() = unlockVault()
 
-        override suspend fun entry() = entryResult
+    override suspend fun rotateRecipientSeed(): VaultStatus {
+        rotations++
+        return VaultStatus(1uL, "Private name", 2uL, 1uL)
+    }
 
-        var called = false
-        var locked = false
-        var rotations = 0
+    override suspend fun setVaultLabel(label: String) = unlockVault()
 
-        override suspend fun unlockVault(): VaultStatus {
-            called = true
-            return answer.await()
-        }
+    override suspend fun rotateDek(): VaultStatus =
+        throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
 
-        override suspend fun createVault() = unlockVault()
-
-        override suspend fun verifyRecipientSeed() = unlockVault()
-
-        override suspend fun rotateRecipientSeed(): VaultStatus {
-            rotations++
-            return VaultStatus(1uL, "Private name", 2uL, 1uL)
-        }
-
-        override suspend fun setVaultLabel(label: String) = unlockVault()
-
-        override suspend fun rotateDek(): VaultStatus =
-            throw PactCoreException(PactErrorCategory.STORAGE_FAILURE)
-
-        override fun lockVault() {
-            locked = true
-        }
+    override fun lockVault() {
+        locked = true
     }
 }

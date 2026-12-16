@@ -54,7 +54,7 @@ class VaultOverviewTest {
             PactTheme {
                 Box(Modifier.width(width.value)) {
                     VaultContent(VaultUiState(status = current), null, {}, {}) {
-                        VaultSettings(it, null, null, {}, {}, {}, {})
+                        VaultSettings(it, null, null, VaultActions({}, {}, {}, {}))
                     }
                 }
             }
@@ -82,10 +82,7 @@ class VaultOverviewTest {
                         it,
                         null,
                         null,
-                        {},
-                        {},
-                        {},
-                        {},
+                        VaultActions({}, {}, {}, {}),
                         reconciled = true,
                         hapticsEnabled = feedback.value,
                         onHapticsChange = { enabled -> feedback.value = enabled },

@@ -41,7 +41,12 @@ class VaultRussianTest {
                     {},
                     {},
                 ) {
-                    VaultSettings(it, null, null, { label -> saves += label }, {}, {}, {})
+                    VaultSettings(
+                        it,
+                        null,
+                        null,
+                        VaultActions({ label -> saves += label }, {}, {}, {}),
+                    )
                 }
             }
         }
@@ -68,7 +73,7 @@ class VaultRussianTest {
                     {},
                     {},
                 ) {
-                    VaultSettings(it, null, null, {}, {}, {}, {})
+                    VaultSettings(it, null, null, VaultActions({}, {}, {}, {}))
                 }
             }
         }

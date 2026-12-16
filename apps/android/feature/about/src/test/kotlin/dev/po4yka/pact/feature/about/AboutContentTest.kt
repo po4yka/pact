@@ -4,6 +4,7 @@ package dev.po4yka.pact.feature.about
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
@@ -26,7 +27,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -46,12 +46,18 @@ import org.robolectric.annotation.GraphicsMode
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-class AboutContentTest {
+class AboutTokenTest {
     @get:Rule val composeRule = createComposeRule()
 
     @Test
     fun theTokenRespondsToTapAndDragAndReturnsToItsOriginalShape() {
-        composeRule.setContent { PactTheme { AboutToken(motion = true) } }
+        composeRule.setContent {
+            PactTheme(darkTheme = false) {
+                CompositionLocalProvider(LocalRippleConfiguration provides null) {
+                    AboutToken(motion = true)
+                }
+            }
+        }
         val token = composeRule.onNodeWithContentDescription("Split Pact token")
         fun gap(): Int {
             val pixels = token.captureToImage().toPixelMap()
@@ -69,9 +75,13 @@ class AboutContentTest {
         assertTrue(gap() > before)
         composeRule.mainClock.advanceTimeBy(560)
         assertEquals(before, gap())
-        token.performTouchInput { swipeRight() }
+        token.performTouchInput {
+            down(center)
+            moveTo(centerRight)
+        }
         composeRule.mainClock.advanceTimeBy(48)
         assertTrue(gap() > before)
+        token.performTouchInput { up() }
         composeRule.mainClock.advanceTimeBy(480)
         assertEquals(before, gap())
         composeRule.mainClock.autoAdvance = true
@@ -134,6 +144,12 @@ class AboutContentTest {
             token.fetchSemanticsNode().config[SemanticsProperties.StateDescription],
         )
     }
+}
+
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class AboutContentTest {
+    @get:Rule val composeRule = createComposeRule()
 
     @Test
     fun theScreenShowsTheVersionAndEachProfileFromTheCore() {

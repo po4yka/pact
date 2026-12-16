@@ -17,7 +17,6 @@ struct VaultAccess: View {
     var signInCancelled = false
     var presentedDisc = true
     var onDiscAppearance: () -> Void = {}
-    @State private var expanded = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -116,7 +115,7 @@ struct VaultAccess: View {
     }
 
     private func support(_ readiness: VaultReadiness) -> some View {
-        DisclosureGroup(isExpanded: $expanded) {
+        DisclosureGroup {
             VStack(alignment: .leading, spacing: 12) {
                 Divider()
                 if !readiness.authentication.requiresAction {

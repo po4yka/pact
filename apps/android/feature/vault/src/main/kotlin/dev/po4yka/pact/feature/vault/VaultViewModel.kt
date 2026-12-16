@@ -13,12 +13,18 @@ import dev.po4yka.pact.core.ffi.VaultSession
 import dev.po4yka.pact.core.ffi.VaultStatus
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+
+/** Kept by the activity's model, without retaining a screen, a session or vault data. */
+internal class DiscEntrance {
+    var presented: Boolean = false
+}
 
 internal enum class VaultOperation {
     CHECK,
@@ -56,31 +62,73 @@ internal data class VaultUiState(
 
 /** The activity calls the lifecycle methods synchronously on its main thread. */
 @HiltViewModel
-class VaultViewModel
-@Inject
-constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : ViewModel() {
+class VaultViewModel @Inject constructor(@FfiDispatcher dispatcher: CoroutineDispatcher) :
+    ViewModel() {
     internal val discEntrance = DiscEntrance()
+    private val operations = VaultOperations(viewModelScope, dispatcher)
+    internal val uiState = operations.uiState
+    val hapticsEnabled = operations.haptics.asStateFlow()
+    internal val feedbackEvents = operations.feedbackEvents
 
-    private var factory: (() -> VaultSession)? = null
-    private var session: VaultSession? = null
-    private var generation = Any()
-    /** Only a successful read of the current snapshot settles an earlier commit. */
-    private var lastVerified = Any()
-    private val state = MutableStateFlow(VaultUiState())
-    internal val uiState = state.asStateFlow()
-    private val haptics = MutableStateFlow(true)
-    val hapticsEnabled = haptics.asStateFlow()
-
-    internal fun setHapticsEnabled(enabled: Boolean) {
-        haptics.value = enabled
+    init {
+        addCloseable(AutoCloseable { leaveForeground() })
     }
-
-    private val feedback = MutableSharedFlow<VaultFeedback>(extraBufferCapacity = 1)
-    internal val feedbackEvents = feedback.asSharedFlow()
 
     /** Scope drafts to an open session, even if two snapshots have the same label. */
     internal val sessionKey: Any
-        get() = generation
+        get() = operations.generation
+
+    internal fun setHapticsEnabled(enabled: Boolean) {
+        operations.haptics.value = enabled
+    }
+
+    fun enterForeground(createSession: () -> VaultSession) =
+        operations.enterForeground(createSession)
+
+    fun leaveForeground() = operations.leaveForeground()
+
+    fun lock() = operations.lock()
+
+    internal fun checkEntry() = operations.checkEntry()
+
+    internal fun create() {
+        if (uiState.value.needsReconciliation) return
+        val next =
+            if (uiState.value.entry == VaultEntry.RESUME) VaultOperation.RESUME
+            else VaultOperation.CREATE
+        operations.run(next) { createVault() }
+    }
+
+    internal fun unlock() = operations.run(VaultOperation.UNLOCK) { unlockVault() }
+
+    internal fun save(label: String) = operations.run(VaultOperation.SAVE) { setVaultLabel(label) }
+
+    internal fun rotate() = operations.run(VaultOperation.ROTATE_DATA) { rotateDek() }
+
+    internal fun rotateRecipient(reviewed: VaultStatus) {
+        if (uiState.value.status === reviewed)
+            operations.run(VaultOperation.ROTATE_RECIPIENT) { rotateRecipientSeed() }
+    }
+
+    internal fun verifySeed() = operations.run(VaultOperation.VERIFY) { verifyRecipientSeed() }
+}
+
+private class VaultOperations(
+    private val scope: CoroutineScope,
+    private val dispatcher: CoroutineDispatcher,
+) {
+    private var factory: (() -> VaultSession)? = null
+    private var session: VaultSession? = null
+    var generation = Any()
+        private set
+
+    /** Only a successful read of the current snapshot settles an earlier commit. */
+    private var lastVerified = Any()
+    private val state = MutableStateFlow(VaultUiState())
+    val uiState = state.asStateFlow()
+    val haptics = MutableStateFlow(true)
+    private val feedback = MutableSharedFlow<VaultFeedback>(extraBufferCapacity = 1)
+    val feedbackEvents = feedback.asSharedFlow()
 
     fun enterForeground(createSession: () -> VaultSession) {
         factory = createSession
@@ -119,7 +167,7 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
             )
     }
 
-    internal fun checkEntry() {
+    fun checkEntry() {
         val current = state.value
         if (current.checking || current.busy || current.status != null) return
         launchOperation(VaultOperation.CHECK) { handle ->
@@ -131,28 +179,7 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
         }
     }
 
-    internal fun create() {
-        if (state.value.needsReconciliation) return
-        val next =
-            if (state.value.entry == VaultEntry.RESUME) VaultOperation.RESUME
-            else VaultOperation.CREATE
-        run(next) { createVault() }
-    }
-
-    internal fun unlock() = run(VaultOperation.UNLOCK) { unlockVault() }
-
-    internal fun save(label: String) = run(VaultOperation.SAVE) { setVaultLabel(label) }
-
-    internal fun rotate() = run(VaultOperation.ROTATE_DATA) { rotateDek() }
-
-    internal fun rotateRecipient(reviewed: VaultStatus) {
-        if (state.value.status === reviewed)
-            run(VaultOperation.ROTATE_RECIPIENT) { rotateRecipientSeed() }
-    }
-
-    internal fun verifySeed() = run(VaultOperation.VERIFY) { verifyRecipientSeed() }
-
-    private fun run(kind: VaultOperation, operation: suspend VaultSession.() -> VaultStatus) {
+    fun run(kind: VaultOperation, operation: suspend VaultSession.() -> VaultStatus) {
         val stateBefore = state.value
         if (stateBefore.needsReconciliation && kind != VaultOperation.UNLOCK) return
         if (stateBefore.status == null && kind !in accessOperations) return
@@ -171,9 +198,7 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
     ) {
         val create = factory ?: return
         if (state.value.busy || state.value.checking) return
-        val expected = generation
-        val observed = lastVerified
-        val wasOpen = state.value.status != null
+        val pending = PendingOperation(kind, generation, lastVerified, state.value.status != null)
         state.value =
             state.value.copy(
                 operation = kind,
@@ -183,49 +208,68 @@ constructor(@param:FfiDispatcher private val dispatcher: CoroutineDispatcher) : 
                 cancelledWhileOpen = false,
                 reconciled = false,
             )
-        viewModelScope.launch {
+        scope.launch {
             try {
-                if (generation !== expected) return@launch
-                val current = session ?: withContext(dispatcher) { create() }
-                if (generation !== expected) {
-                    current.lockVault()
-                    return@launch
-                }
-                session = current
+                val current = acquireSession(pending, create) ?: return@launch
                 val updated = operation(current)
-                if (generation === expected) {
-                    if (kind != VaultOperation.CHECK) lastVerified = Any()
-                    state.value = updated
-                    if (haptics.value && updated.completed != null)
-                        feedback.tryEmit(VaultFeedback.CONFIRM)
-                }
+                if (generation === pending.generation) complete(kind, updated)
             } catch (failure: PactCoreException) {
-                if (generation === expected) {
-                    lock()
-                    report(failure.category, wasOpen)
-                    if (
-                        haptics.value &&
-                            kind != VaultOperation.CHECK &&
-                            failure.category != PactErrorCategory.CANCELLED
-                    ) {
-                        feedback.tryEmit(VaultFeedback.REJECT)
-                    }
-                } else if (
-                    failure.category == PactErrorCategory.OUTCOME_UNKNOWN &&
-                        lastVerified === observed
-                ) {
-                    state.value = state.value.copy(needsReconciliation = true)
-                }
+                fail(pending, failure.category)
             }
+        }
+    }
+
+    private class PendingOperation(
+        val kind: VaultOperation,
+        val generation: Any,
+        val lastVerified: Any,
+        val wasOpen: Boolean,
+    )
+
+    private suspend fun acquireSession(
+        pending: PendingOperation,
+        create: () -> VaultSession,
+    ): VaultSession? {
+        if (generation !== pending.generation) return null
+        val current = session ?: withContext(dispatcher) { create() }
+        return if (generation === pending.generation) {
+            session = current
+            current
+        } else {
+            current.lockVault()
+            null
+        }
+    }
+
+    private fun complete(kind: VaultOperation, updated: VaultUiState) {
+        if (kind != VaultOperation.CHECK) lastVerified = Any()
+        state.value = updated
+        if (haptics.value && updated.completed != null) feedback.tryEmit(VaultFeedback.CONFIRM)
+    }
+
+    private fun fail(pending: PendingOperation, category: PactErrorCategory) {
+        if (generation !== pending.generation) {
+            if (
+                category == PactErrorCategory.OUTCOME_UNKNOWN &&
+                    lastVerified === pending.lastVerified
+            ) {
+                state.value = state.value.copy(needsReconciliation = true)
+            }
+            return
+        }
+        lock()
+        report(category, pending.wasOpen)
+        if (
+            haptics.value &&
+                pending.kind != VaultOperation.CHECK &&
+                category != PactErrorCategory.CANCELLED
+        ) {
+            feedback.tryEmit(VaultFeedback.REJECT)
         }
     }
 
     private companion object {
         val accessOperations =
             setOf(VaultOperation.CREATE, VaultOperation.RESUME, VaultOperation.UNLOCK)
-    }
-
-    override fun onCleared() {
-        leaveForeground()
     }
 }

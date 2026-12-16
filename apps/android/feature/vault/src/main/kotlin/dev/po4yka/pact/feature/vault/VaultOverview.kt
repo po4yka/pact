@@ -66,54 +66,68 @@ internal enum class VaultSection(val title: Int) {
     INCOMING(R.string.vault_incoming),
 }
 
+private const val OVERVIEW_WIDTH_FRACTION = 0.46f
+private const val SLIDE_DISTANCE_DIVISOR = 12
+
+internal class VaultOverview(
+    val status: VaultStatus,
+    val reconciled: Boolean,
+    val hasDraft: Boolean,
+    val hapticsEnabled: Boolean,
+    val onHapticsChange: (Boolean) -> Unit,
+    val compression: State<Float>?,
+)
+
 /** Keep selection and scroll position in this unlocked composition only. */
 @Composable
 internal fun VaultLayout(
-    status: VaultStatus,
-    reconciled: Boolean,
-    hasDraft: Boolean,
-    hapticsEnabled: Boolean,
-    onHapticsChange: (Boolean) -> Unit,
+    state: VaultOverview,
     modifier: Modifier = Modifier,
-    compression: State<Float>? = null,
     detail: @Composable (VaultSection) -> Unit,
 ) {
     var selection by remember { mutableStateOf<VaultSection?>(null) }
     val scroll = rememberScrollState()
-    val motion = MaterialTheme.motionScheme
     val close = { selection = null }
-    if (selection != null) {
-        val view = LocalView.current
-        DisposableEffect(view) {
-            val owner = checkNotNull(view.findViewTreeOnBackPressedDispatcherOwner())
-            val callback =
-                object : OnBackPressedCallback(true) {
-                    override fun handleOnBackPressed() = close()
-                }
-            owner.onBackPressedDispatcher.addCallback(owner, callback)
-            onDispose { callback.remove() }
-        }
-    }
+    if (selection != null) DetailBackHandler(close)
     val overview: @Composable (VaultSection?) -> Unit = { active ->
-        Overview(
-            status,
-            active,
-            scroll,
-            reconciled,
-            hasDraft,
-            hapticsEnabled,
-            onHapticsChange,
-            compression,
-        ) {
-            selection = it
-        }
+        Overview(state, active, scroll) { selection = it }
     }
+    VaultPanes(selection, close, overview, detail, modifier)
+}
+
+@Composable
+private fun DetailBackHandler(close: () -> Unit) {
+    val view = LocalView.current
+    DisposableEffect(view, close) {
+        val owner = checkNotNull(view.findViewTreeOnBackPressedDispatcherOwner())
+        val callback =
+            object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() = close()
+            }
+        owner.onBackPressedDispatcher.addCallback(owner, callback)
+        onDispose { callback.remove() }
+    }
+}
+
+@Composable
+private fun VaultPanes(
+    selection: VaultSection?,
+    close: () -> Unit,
+    overview: @Composable (VaultSection?) -> Unit,
+    detail: @Composable (VaultSection) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val motion = MaterialTheme.motionScheme
     BoxWithConstraints(modifier.fillMaxSize()) {
         if (maxWidth >= 720.dp) {
             val selected = selection ?: VaultSection.NAME
             Row(Modifier.fillMaxSize()) {
                 Box(
-                    Modifier.width((this@BoxWithConstraints.maxWidth * 0.46f).coerceAtMost(440.dp)),
+                    Modifier.width(
+                        (this@BoxWithConstraints.maxWidth * OVERVIEW_WIDTH_FRACTION).coerceAtMost(
+                            440.dp,
+                        ),
+                    ),
                 ) {
                     overview(selected)
                 }
@@ -136,7 +150,7 @@ internal fun VaultLayout(
                     val direction = if (targetState == null) -1 else 1
                     (fadeIn(motion.defaultEffectsSpec()) +
                             slideInHorizontally(motion.defaultSpatialSpec()) {
-                                direction * it / 12
+                                direction * it / SLIDE_DISTANCE_DIVISOR
                             })
                         .togetherWith(fadeOut(motion.fastEffectsSpec()))
                 },
@@ -187,9 +201,7 @@ private fun DetailPane(
                 shape = MaterialTheme.shapes.extraLarge,
                 color = MaterialTheme.colorScheme.surfaceContainer,
             ) {
-                Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    detail(section)
-                }
+                detail(section)
             }
         }
     }
@@ -197,14 +209,9 @@ private fun DetailPane(
 
 @Composable
 private fun Overview(
-    status: VaultStatus,
+    state: VaultOverview,
     active: VaultSection?,
     scroll: ScrollState,
-    reconciled: Boolean,
-    hasDraft: Boolean,
-    hapticsEnabled: Boolean,
-    onHapticsChange: (Boolean) -> Unit,
-    compression: State<Float>?,
     open: (VaultSection) -> Unit,
 ) {
     Column(
@@ -214,50 +221,60 @@ private fun Overview(
             .padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        if (reconciled) {
+        if (state.reconciled) {
             Text(
                 stringResource(R.string.vault_reconciled),
                 Modifier.semantics { liveRegion = LiveRegionMode.Polite }.sensitiveData(),
                 style = MaterialTheme.typography.bodyMedium,
             )
         }
-        OverviewLink(active, VaultSection.NAME, open) {
-            val largeText = LocalDensity.current.fontScale > 1.3f
-            if (!largeText)
-                SplitDisc(stage = 0, modifier = Modifier.size(68.dp).vaultCompression(compression))
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                if (largeText)
-                    SplitDisc(
-                        stage = 0,
-                        modifier = Modifier.size(54.dp).vaultCompression(compression),
-                    )
-                Text(
-                    stringResource(R.string.vault_label),
-                    style = MaterialTheme.typography.labelMedium,
-                )
-                Text(
-                    displayName(status.label),
-                    Modifier.sensitiveData(),
-                    style = MaterialTheme.typography.headlineSmall,
-                )
-                Text(
-                    stringResource(R.string.vault_open),
-                    Modifier.sensitiveData(),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                if (hasDraft) {
-                    Text(
-                        stringResource(R.string.vault_draft),
-                        Modifier.sensitiveData(),
-                        style = MaterialTheme.typography.labelMedium,
-                    )
-                }
-            }
-        }
+        OverviewLink(active, VaultSection.NAME, open) { ProfileSummary(state) }
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            KeyLink(active, VaultSection.DATA, status.keyGeneration, open)
-            KeyLink(active, VaultSection.INCOMING, status.recipientGeneration, open)
+            KeyLink(active, VaultSection.DATA, state.status.keyGeneration, open)
+            KeyLink(active, VaultSection.INCOMING, state.status.recipientGeneration, open)
         }
+        HapticPreferences(state.hapticsEnabled, state.onHapticsChange)
+    }
+}
+
+@Composable
+private fun RowScope.ProfileSummary(state: VaultOverview) {
+    val largeText = LocalDensity.current.fontScale > 1.3f
+    if (!largeText)
+        SplitDisc(stage = 0, modifier = Modifier.size(68.dp).vaultCompression(state.compression))
+    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        if (largeText)
+            SplitDisc(
+                stage = 0,
+                modifier = Modifier.size(54.dp).vaultCompression(state.compression),
+            )
+        Text(
+            stringResource(R.string.vault_label),
+            style = MaterialTheme.typography.labelMedium,
+        )
+        Text(
+            displayName(state.status.label),
+            Modifier.sensitiveData(),
+            style = MaterialTheme.typography.headlineSmall,
+        )
+        Text(
+            stringResource(R.string.vault_open),
+            Modifier.sensitiveData(),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        if (state.hasDraft) {
+            Text(
+                stringResource(R.string.vault_draft),
+                Modifier.sensitiveData(),
+                style = MaterialTheme.typography.labelMedium,
+            )
+        }
+    }
+}
+
+@Composable
+private fun HapticPreferences(hapticsEnabled: Boolean, onHapticsChange: (Boolean) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
             stringResource(R.string.vault_preferences),
             Modifier.padding(start = 4.dp, top = 4.dp).semantics { heading() },
