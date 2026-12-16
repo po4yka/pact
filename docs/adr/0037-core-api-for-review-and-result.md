@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 
-# ADR-037: Core models for the review and the result of an approval
+# ADR-037: Core models for the review, the decision, and the result of an approval
 
 - Status: Accepted for the parts in "Decision". The parts in "Open" wait for the project owner.
 - Date: 2026-12-16
@@ -30,7 +30,7 @@ These items block the missing parts:
 
 ## Decision
 
-The core gets two models now. They need no open decision. They add no dependency and change no stored format.
+The core gets these models now. They need no open decision. They add no dependency and change no stored format.
 
 ### Review
 
@@ -45,6 +45,22 @@ The core gets two models now. They need no open decision. They add no dependency
 - The caller gives the local facts that the request does not contain: the name and the member reference of the requester, the key data status, the number of prompts, the fact of an earlier approval, and the identifiers of the session.
 
 `PreparedApproval::new` stays public for previews and tests. Only `for_request` binds a token to a request.
+
+### Decision
+
+`PreparedApproval::sign_response` makes the signed response to the decision of the user. The UI passes back only the operation ID and the decision ([§15.5](../ARCHITECTURE.md#155-ui-model)).
+
+1. Rust checks the operation ID and the decision against the model, and the model against the request hash.
+2. When the pins of this device have a Protected Confirmation key, Rust asks for the confirmation first ([§14.4](../ARCHITECTURE.md#144-protected-confirmation)). It checks the returned bytes against the prompt.
+3. Rust puts the decision into the response `ToBeSigned`. Then it asks for the P-256 signature and the ML-DSA-87 signature. Each callback gets a token whose `immutable_payload_hash` is the hash of the exact `ToBeSigned`, and the bytes ([§15.2](../ARCHITECTURE.md#152-native-interfaces)).
+4. After each native return, Rust checks the session generation, the cancellation generation, and the deadline again ([§15.4](../ARCHITECTURE.md#154-asynchrony-and-cancellation)).
+5. Rust verifies the finished response with the pinned bundle of this device. On each error it drops the signatures that it has ([DESIGN.md §5.2.3](../DESIGN.md#523-system-authorization-prompts), rule 5).
+
+The native side is the Rust trait `ResponseSigner`. The function does not commit the response: the caller commits it before the UI shows it or the transport sends it. `pact-ffi` gets no callback interface for it now, because no exported call uses it yet.
+
+### Comparison codes
+
+`ComparisonCode` gives a full 64-byte transcript digest as 16 groups of eight lowercase hexadecimal digits, with the position of the code: 1 of 2 for the offer, 2 of 2 for the introduction ([DESIGN.md §5.4](../DESIGN.md#54-pairing)). The model has only full codes ([§6.3](../ARCHITECTURE.md#63-short-codes)). The digest comes from the pairing transcript, which stays open. `pact-ffi` exports the record `ComparisonCode`.
 
 ### Result
 
@@ -69,7 +85,7 @@ A fact after a failed check, in the order of the checks, is not checked. The hea
 
 ### FFI
 
-`pact-ffi` exports the records `ApprovalResult`, `ResultFact`, `FactSubject`, `FactStatus`, `ContactLink`, and `IntentKind`. `PreparedApproval` gets `trusted_confirmation_required`. The UI can build its review, confirmation, and result screens and their previews on these records.
+`pact-ffi` exports the records `ApprovalResult`, `ResultFact`, `FactSubject`, `FactStatus`, `ContactLink`, `IntentKind`, and `ComparisonCode`. `PreparedApproval` gets `trusted_confirmation_required`. The UI can build its review, confirmation, and result screens and their previews on these records.
 
 No exported call returns a review or a result yet. Such a call needs the contact pins and the operation store. It shows a result only after its durable commit ([§9.2](../ARCHITECTURE.md#92-local-invariants), item 5). Thus `pact-ffi` has no conversion from `ResponseResult` now. The later call converts only a committed result.
 
@@ -81,10 +97,10 @@ These parts wait for a decision of the project owner. The table gives the target
 | --- | --- | --- |
 | Inbox | `inspect_capsule(bytes) -> IncomingResult`, `inbox() -> [InboxItem]` | Capsule backend, operation store, contact store |
 | Review | `prepare_approval(item) -> PreparedApproval` | Contact store, record of the first approval |
-| Decision | `approve(prepared_operation_id, decision) -> CommittedResult`. Rust calls the `PlatformKeyProvider` of [§15.2](../ARCHITECTURE.md#152-native-interfaces). Each signing callback gets a token whose `immutable_payload_hash` is the hash of the response `ToBeSigned`, and the exact `ToBeSigned` bytes | Operation store, capsule seal |
+| Decision | `approve(prepared_operation_id, decision) -> CommittedResult` on top of `sign_response`, with the `PlatformKeyProvider` of [§15.2](../ARCHITECTURE.md#152-native-interfaces) as a callback interface | Operation store, capsule seal |
 | Result | `accept_response(bytes) -> ApprovalResult` | Pending request store, capsule open |
 | Authorization fact of [§16.5](../ARCHITECTURE.md#165-clear-results) | A fact of `ApprovalResult` | The policy field that states the authorization type ([§7.2](../ARCHITECTURE.md#72-request)) |
-| Pairing | `PairingSession` with the comparison codes of [DESIGN.md §5.4](../DESIGN.md#54-pairing). Rust formats the codes | Pairing transcript and key confirmation |
+| Pairing | `PairingSession` that returns the `ComparisonCode` of each step | Pairing transcript and key confirmation |
 | Send | `CapsuleRepresentation` (file, QR frames, text) of stored bytes | Capsule backend, representation header |
 
 ## Consequences
@@ -100,4 +116,7 @@ These parts wait for a decision of the project owner. The table gives the target
 - `crates/pact-protocol/src/review.rs`: `LocalReview`, `SessionBinding`, `PreparedApproval::for_request`.
 - `crates/pact-protocol/src/outcome.rs`: `ResponseResult`, `ResultFact`, `Fact`, `FactStatus`, `ResultContext`.
 - `crates/pact-protocol/src/signed/response.rs`: `Received`, `ReplyPins::verify_result`, the shared sequence of checks.
+- `crates/pact-protocol/src/decision.rs`: `ResponseSigner`, `SignedResponse`, `PreparedApproval::sign_response`.
+- `crates/pact-protocol/src/comparison.rs`: `ComparisonCode`, `ComparisonStep`.
 - `crates/pact-ffi/src/result.rs`: the FFI records of the result.
+- `crates/pact-ffi/src/pairing.rs`: the FFI record of a comparison code.

@@ -2060,6 +2060,61 @@ public object FfiConverterTypeApprovalResult: FfiConverterRustBuffer<ApprovalRes
 
 
 /**
+ * A full comparison code as groups of eight hexadecimal digits.
+ */
+data class ComparisonCode (
+    /**
+     * The position of the code: 1 for the offer, 2 for the introduction.
+     */
+    val `position`: kotlin.UByte
+    ,
+    /**
+     * The number of codes of a pairing: 2.
+     */
+    val `total`: kotlin.UByte
+    ,
+    /**
+     * The groups in their order. The first group has the number 1.
+     */
+    val `groups`: List<kotlin.String>
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeComparisonCode: FfiConverterRustBuffer<ComparisonCode> {
+    override fun read(buf: ByteBuffer): ComparisonCode {
+        return ComparisonCode(
+            FfiConverterUByte.read(buf),
+            FfiConverterUByte.read(buf),
+            FfiConverterSequenceString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: ComparisonCode) = (
+            FfiConverterUByte.allocationSize(value.`position`) +
+            FfiConverterUByte.allocationSize(value.`total`) +
+            FfiConverterSequenceString.allocationSize(value.`groups`)
+    )
+
+    override fun write(value: ComparisonCode, buf: ByteBuffer) {
+            FfiConverterUByte.write(value.`position`, buf)
+            FfiConverterUByte.write(value.`total`, buf)
+            FfiConverterSequenceString.write(value.`groups`, buf)
+    }
+}
+
+
+
+/**
  * The description of the core.
  */
 data class CoreInfo (
@@ -4182,6 +4237,34 @@ public object FfiConverterOptionalTypeDecision: FfiConverterRustBuffer<Decision?
         } else {
             buf.put(1)
             FfiConverterTypeDecision.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceString: FfiConverterRustBuffer<List<kotlin.String>> {
+    override fun read(buf: ByteBuffer): List<kotlin.String> {
+        val len = buf.getInt()
+        return List<kotlin.String>(len) {
+            FfiConverterString.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<kotlin.String>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterString.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<kotlin.String>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterString.write(it, buf)
         }
     }
 }

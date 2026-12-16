@@ -1,0 +1,346 @@
+// SPDX-License-Identifier: MPL-2.0
+
+use core::time::Duration;
+
+use p256::ecdsa::{Signature, SigningKey, signature::Signer};
+use pact_codec::Writer;
+use pact_crypto::signature::P256PublicKey;
+use pact_crypto::vault::digest;
+use pact_types::{
+    CancellationGeneration, ErrorCategory, KeyPurpose, MemberReference, MonotonicTime, OperationId,
+    OperationToken, PayloadHash, PolicyVersion, SessionGeneration, UtcTime,
+};
+
+use super::super::{bundle, object, signatures};
+use super::{now, policy, routes, signed_fields};
+use crate::binding::{AddressedRequest, ApprovalPolicy, LocalTime};
+use crate::decision::{AuthorizationStep, ResponseSigner, SessionState, SignatureKey};
+use crate::request::tests::claim_intent;
+use crate::response::{Payload, ReplyPins};
+use crate::text::CriticalText;
+use crate::{
+    AuthorizationPrompts, Decision, KeyDataStatus, LocalReview, PinnedSigningBundle,
+    PreparedApproval, SessionBinding,
+};
+
+const OPERATION: [u8; 32] = [0x5a; 32];
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Fault {
+    None,
+    LockAfterClassic,
+    CancelAfterClassic,
+    DeadlineAfterClassic,
+    BadQuantum,
+    CancelPrompt,
+}
+
+struct Native {
+    now: LocalTime,
+    session: SessionState,
+    fault: Fault,
+    system: Vec<u8>,
+    calls: Vec<(SignatureKey, OperationToken, AuthorizationStep)>,
+    confirmations: Vec<AuthorizationStep>,
+}
+
+impl Native {
+    fn new(fault: Fault) -> Self {
+        Self {
+            now: now(),
+            session: SessionState {
+                session_generation: SessionGeneration::new(7),
+                cancellation_generation: CancellationGeneration::new(0),
+            },
+            fault,
+            system: Vec::new(),
+            calls: Vec::new(),
+            confirmations: Vec::new(),
+        }
+    }
+}
+
+fn confirmation_key() -> SigningKey {
+    SigningKey::from_slice(&[0x47; 32]).unwrap()
+}
+
+impl ResponseSigner for Native {
+    fn now(&mut self) -> Result<LocalTime, ErrorCategory> {
+        Ok(self.now)
+    }
+
+    fn session(&mut self) -> Result<SessionState, ErrorCategory> {
+        Ok(self.session)
+    }
+
+    fn confirm(
+        &mut self,
+        text: &str,
+        extra: &[u8],
+        step: AuthorizationStep,
+    ) -> Result<Vec<u8>, ErrorCategory> {
+        self.confirmations.push(step);
+        if self.fault == Fault::CancelPrompt {
+            return Err(ErrorCategory::Cancelled);
+        }
+        let mut w = Writer::default();
+        w.map(2).unwrap();
+        w.text("prompt").unwrap();
+        w.text(text).unwrap();
+        w.text("extra").unwrap();
+        w.bytes(extra).unwrap();
+        self.system = w.finish();
+        Ok(self.system.clone())
+    }
+
+    fn sign_confirmation(&mut self) -> Result<Vec<u8>, ErrorCategory> {
+        let signature: Signature = confirmation_key().sign(&self.system);
+        Ok(signature.to_der().as_bytes().to_vec())
+    }
+
+    fn sign(
+        &mut self,
+        key: SignatureKey,
+        token: &OperationToken,
+        message: &[u8],
+        step: AuthorizationStep,
+    ) -> Result<Vec<u8>, ErrorCategory> {
+        self.calls.push((key, *token, step));
+        let (classic, mut quantum) = signatures(message);
+        match key {
+            SignatureKey::Classic => {
+                match self.fault {
+                    Fault::LockAfterClassic => {
+                        self.session.session_generation = SessionGeneration::new(8);
+                    }
+                    Fault::CancelAfterClassic => {
+                        self.session.cancellation_generation = CancellationGeneration::new(1);
+                    }
+                    Fault::DeadlineAfterClassic => self.now = later(301),
+                    _ => {}
+                }
+                Ok(classic)
+            }
+            SignatureKey::Quantum => {
+                if self.fault == Fault::BadQuantum {
+                    quantum[5] ^= 1;
+                }
+                Ok(quantum)
+            }
+        }
+    }
+}
+
+fn later(seconds: u64) -> LocalTime {
+    let start = now();
+    let step = Duration::from_secs(seconds);
+    LocalTime {
+        utc: UtcTime::from_unix_epoch(start.utc.since_unix_epoch().checked_add(step).unwrap()),
+        elapsed: MonotonicTime::from_origin(
+            start.elapsed.since_origin().checked_add(step).unwrap(),
+        ),
+        boot: start.boot,
+    }
+}
+
+struct Case {
+    request: AddressedRequest,
+    prepared: PreparedApproval,
+    signer: PinnedSigningBundle,
+    confirmation: Option<P256PublicKey>,
+}
+
+impl Case {
+    fn new(confirmation: bool) -> Self {
+        let (route, permitted, reply) = routes();
+        let pinned = ApprovalPolicy {
+            confirmation_required: confirmation,
+            ..policy()
+        };
+        let mut request = signed_fields(object())
+            .bind(route.capsule, &route, &permitted, pinned, now())
+            .unwrap();
+        let local = LocalReview {
+            requester: CriticalText::new("Boris".to_owned()).unwrap(),
+            requester_member: claim_intent().payer,
+            key_data: KeyDataStatus::Current,
+            authorization_prompts: AuthorizationPrompts::new(2).unwrap(),
+            first_approval_committed: true,
+        };
+        let session = SessionBinding {
+            operation_id: OperationId::from_bytes(OPERATION),
+            session_generation: SessionGeneration::new(7),
+            cancellation_generation: CancellationGeneration::new(0),
+        };
+        let prepared = PreparedApproval::for_request(&mut request, now(), local, session).unwrap();
+        let key = confirmation_key();
+        Self {
+            request,
+            prepared,
+            signer: bundle(
+                *reply.sender.device.as_bytes(),
+                KeyPurpose::ApprovalSigning,
+                [7; 64],
+            ),
+            confirmation: confirmation.then(|| {
+                P256PublicKey::from_bytes(key.verifying_key().to_sec1_point(false).as_bytes())
+                    .unwrap()
+            }),
+        }
+    }
+
+    fn sign(
+        &mut self,
+        selection: (OperationId, Decision),
+        native: &mut Native,
+    ) -> Result<crate::decision::SignedResponse, ErrorCategory> {
+        let (_, _, reply) = routes();
+        let pins = ReplyPins {
+            recipient: MemberReference::from_bytes([3; 32]),
+            signer: &self.signer,
+            head: self.request.get().sender_trust_head,
+            policy: PolicyVersion::new(1),
+            confirmation: self.confirmation.as_ref(),
+        };
+        self.prepared
+            .sign_response(&mut self.request, &pins, &reply, selection, native)
+    }
+}
+
+fn approve() -> (OperationId, Decision) {
+    (OperationId::from_bytes(OPERATION), Decision::Approve)
+}
+
+const fn step(position: u8, total: u8) -> AuthorizationStep {
+    AuthorizationStep { position, total }
+}
+
+#[test]
+fn signs_the_response_with_both_keys_and_verifies_it() {
+    let mut case = Case::new(false);
+    let mut native = Native::new(Fault::None);
+    let response = case.sign(approve(), &mut native).unwrap();
+    assert_eq!(response.decision, Decision::Approve);
+    assert_eq!(response.evidence, None);
+    let keys: Vec<_> = native.calls.iter().map(|call| (call.0, call.2)).collect();
+    assert_eq!(
+        keys,
+        [
+            (SignatureKey::Classic, step(1, 2)),
+            (SignatureKey::Quantum, step(2, 2)),
+        ]
+    );
+    for (_, token, _) in &native.calls {
+        assert_eq!(
+            token.immutable_payload_hash,
+            PayloadHash::from_bytes(digest(&response.message))
+        );
+        assert_eq!(token.operation_id, OperationId::from_bytes(OPERATION));
+        assert_ne!(token, case.prepared.token());
+    }
+    let (_, _, reply) = routes();
+    let pins = ReplyPins {
+        recipient: MemberReference::from_bytes([3; 32]),
+        signer: &case.signer,
+        head: case.request.get().sender_trust_head,
+        policy: PolicyVersion::new(1),
+        confirmation: None,
+    };
+    let payload = Payload {
+        message: &response.message,
+        classic: &response.classic,
+        quantum: &response.quantum,
+        evidence: None,
+    };
+    let binding = pins
+        .verify(&mut case.request, now(), reply.capsule, &reply, &payload)
+        .unwrap();
+    assert_eq!(binding.decision, Decision::Approve);
+}
+
+#[test]
+fn a_decline_is_signed_as_a_decline() {
+    let mut case = Case::new(false);
+    let mut native = Native::new(Fault::None);
+    let selection = (OperationId::from_bytes(OPERATION), Decision::Decline);
+    let response = case.sign(selection, &mut native).unwrap();
+    assert_eq!(response.decision, Decision::Decline);
+}
+
+#[test]
+fn asks_for_protected_confirmation_before_the_signatures() {
+    let mut case = Case::new(true);
+    let mut native = Native::new(Fault::None);
+    let response = case.sign(approve(), &mut native).unwrap();
+    assert!(response.evidence.is_some());
+    assert_eq!(native.confirmations, [step(1, 3)]);
+    let steps: Vec<_> = native.calls.iter().map(|call| call.2).collect();
+    assert_eq!(steps, [step(2, 3), step(3, 3)]);
+}
+
+#[test]
+fn a_cancelled_confirmation_signs_nothing() {
+    let mut case = Case::new(true);
+    let mut native = Native::new(Fault::CancelPrompt);
+    assert_eq!(
+        case.sign(approve(), &mut native),
+        Err(ErrorCategory::Cancelled)
+    );
+    assert_eq!(native.calls.len(), 0);
+}
+
+#[test]
+fn rejects_a_different_operation_before_any_prompt() {
+    let mut case = Case::new(false);
+    let mut native = Native::new(Fault::None);
+    let other = (OperationId::from_bytes([0x5b; 32]), Decision::Approve);
+    assert_eq!(
+        case.sign(other, &mut native),
+        Err(ErrorCategory::StaleState)
+    );
+    assert_eq!(native.calls.len(), 0);
+}
+
+#[test]
+fn rejects_a_model_of_a_different_request() {
+    let mut case = Case::new(false);
+    let mut other = Case::new(false);
+    let mut changed = object();
+    changed.request.request_id = pact_types::RequestId::from_bytes([0x12; 32]);
+    let (route, permitted, _) = routes();
+    other.request = signed_fields(changed)
+        .bind(route.capsule, &route, &permitted, policy(), now())
+        .unwrap();
+    case.request = other.request;
+    let mut native = Native::new(Fault::None);
+    assert_eq!(
+        case.sign(approve(), &mut native),
+        Err(ErrorCategory::StaleState)
+    );
+    assert_eq!(native.calls.len(), 0);
+}
+
+#[test]
+fn stops_after_a_lock_a_cancel_or_the_deadline_between_the_prompts() {
+    for fault in [
+        Fault::LockAfterClassic,
+        Fault::CancelAfterClassic,
+        Fault::DeadlineAfterClassic,
+    ] {
+        let mut case = Case::new(false);
+        let mut native = Native::new(fault);
+        assert_eq!(
+            case.sign(approve(), &mut native),
+            Err(ErrorCategory::StaleState)
+        );
+        assert_eq!(native.calls.len(), 1);
+    }
+}
+
+#[test]
+fn rejects_a_signature_that_does_not_verify() {
+    let mut case = Case::new(false);
+    let mut native = Native::new(Fault::BadQuantum);
+    assert!(case.sign(approve(), &mut native).is_err());
+    assert_eq!(native.calls.len(), 2);
+}
