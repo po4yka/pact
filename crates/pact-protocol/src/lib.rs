@@ -19,7 +19,9 @@
 #![forbid(unsafe_code)]
 #![deny(missing_docs)]
 
+pub mod comparison;
 pub mod confirmation;
+pub mod decision;
 mod money;
 mod outcome;
 mod payment;

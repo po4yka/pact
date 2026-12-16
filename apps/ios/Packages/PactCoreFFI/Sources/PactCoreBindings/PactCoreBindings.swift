@@ -1087,6 +1087,85 @@ public func FfiConverterTypeApprovalResult_lift(_ buf: RustBuffer) throws -> App
 
 
 /**
+ * A full comparison code as groups of eight hexadecimal digits.
+ */
+public struct ComparisonCode: Equatable, Hashable {
+    /**
+     * The position of the code: 1 for the offer, 2 for the introduction.
+     */
+    public let position: UInt8
+    /**
+     * The number of codes of a pairing: 2.
+     */
+    public let total: UInt8
+    /**
+     * The groups in their order. The first group has the number 1.
+     */
+    public let groups: [String]
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * The position of the code: 1 for the offer, 2 for the introduction.
+         */position: UInt8,
+        /**
+         * The number of codes of a pairing: 2.
+         */total: UInt8,
+        /**
+         * The groups in their order. The first group has the number 1.
+         */groups: [String]) {
+        self.position = position
+        self.total = total
+        self.groups = groups
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension ComparisonCode: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeComparisonCode: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ComparisonCode {
+        return
+            try ComparisonCode(
+                position: FfiConverterUInt8.read(from: &buf),
+                total: FfiConverterUInt8.read(from: &buf),
+                groups: FfiConverterSequenceString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ComparisonCode, into buf: inout [UInt8]) {
+        FfiConverterUInt8.write(value.position, into: &buf)
+        FfiConverterUInt8.write(value.total, into: &buf)
+        FfiConverterSequenceString.write(value.groups, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeComparisonCode_lift(_ buf: RustBuffer) throws -> ComparisonCode {
+    return try FfiConverterTypeComparisonCode.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeComparisonCode_lower(_ value: ComparisonCode) -> RustBuffer {
+    return FfiConverterTypeComparisonCode.lower(value)
+}
+
+
+/**
  * The description of the core.
  */
 public struct CoreInfo: Equatable, Hashable {
@@ -3996,6 +4075,31 @@ fileprivate struct FfiConverterOptionTypeDecision: FfiConverterRustBuffer {
         case 1: return try FfiConverterTypeDecision.read(from: &buf)
         default: throw UniffiInternalError.unexpectedOptionalTag
         }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceString: FfiConverterRustBuffer {
+    typealias SwiftType = [String]
+
+    public static func write(_ value: [String], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterString.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [String] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [String]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterString.read(from: &buf))
+        }
+        return seq
     }
 }
 

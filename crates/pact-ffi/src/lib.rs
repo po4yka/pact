@@ -27,6 +27,7 @@
 mod boundary;
 mod error;
 mod info;
+mod pairing;
 mod result;
 mod review;
 mod storage;
@@ -37,6 +38,7 @@ pub use vault::{
 
 pub use error::PactError;
 pub use info::{CoreInfo, ProfileDescriptor, ProfilePurpose, ProfileStatus, core_info};
+pub use pairing::ComparisonCode;
 pub use result::{ApprovalResult, ContactLink, FactStatus, FactSubject, IntentKind, ResultFact};
 pub use review::{
     Decision, FreshnessProfile, KeyDataStatus, PaymentClaim, PaymentDetails, PreparedApproval,

@@ -397,6 +397,7 @@ fn expiry_blocks_acceptance_and_cached_handoff_and_never_reopens() {
     }
 }
 
+mod decision;
 mod response;
 mod result;
 mod review;
