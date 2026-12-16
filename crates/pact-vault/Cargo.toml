@@ -19,7 +19,7 @@ pact-types.workspace = true
 pact-codec.workspace = true
 pact-crypto.workspace = true
 zeroize.workspace = true
-rusqlite = { version = "=0.43.0", default-features = false, features = ["bundled", "limits"] }
+rusqlite = { version = "=0.44.0", default-features = false, features = ["bundled", "limits"] }
 
 [lints]
 workspace = true
