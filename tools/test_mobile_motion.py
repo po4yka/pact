@@ -52,7 +52,7 @@ def swift_sources() -> list[Path]:
         path
         for root in roots
         for path in root.rglob("*.swift")
-        if "PactCoreBindings" not in path.parts
+        if not {"PactCoreBindings", "PactTrialBindings"} & set(path.parts)
     )
 
 

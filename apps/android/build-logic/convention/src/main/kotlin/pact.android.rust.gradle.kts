@@ -9,10 +9,17 @@ check(path == UNIFFI_BINDINGS_MODULE) {
 
 val workspace: Directory = rootProject.layout.projectDirectory.dir("../..")
 
-val cargoNdkBuild =
-    tasks.register<CargoNdkBuildTask>("cargoNdkBuild") {
+/**
+ * Registers the build of `libpact_ffi.so` for one build type. The debug build adds the Cargo
+ * feature `trial` (ADR-038). The release build has no feature, and it fails when the library
+ * exports a symbol of the trial path (ARCHITECTURE.md §18.2).
+ */
+fun registerCargoNdkBuild(buildType: String, trial: Boolean): TaskProvider<CargoNdkBuildTask> =
+    tasks.register<CargoNdkBuildTask>(
+        "cargoNdkBuild${buildType.replaceFirstChar(Char::uppercaseChar)}",
+    ) {
         group = "build"
-        description = "Builds libpact_ffi.so for each ABI with cargo ndk."
+        description = "Builds libpact_ffi.so of the $buildType build for each ABI with cargo ndk."
         cargoExecutable.set(providers.gradleProperty("pact.cargo").orElse("cargo"))
         cargoNdkVersion.set(pactVersion("cargo-ndk"))
         abis.set(pactAbis)
@@ -27,16 +34,32 @@ val cargoNdkBuild =
             workspace.file("rust-toolchain.toml"),
             workspace.dir("crates").asFileTree.matching { exclude("**/target/**") },
         )
-        cargoTargetDirectory.set(layout.buildDirectory.dir("cargo-target"))
-        jniLibsDirectory.set(layout.buildDirectory.dir("generated/jniLibs"))
+        cargoTargetDirectory.set(layout.buildDirectory.dir("cargo-target/$buildType"))
+        jniLibsDirectory.set(layout.buildDirectory.dir("generated/jniLibs/$buildType"))
         requiredExports.set(REQUIRED_EXPORTS)
+        if (trial) {
+            cargoFeatures.set(listOf("trial"))
+        } else {
+            forbiddenExportPrefixes.set(listOf(TRIAL_EXPORT_PREFIX))
+        }
     }
 
+val cargoNdkBuilds: Map<String, TaskProvider<CargoNdkBuildTask>> =
+    mapOf(
+        "debug" to registerCargoNdkBuild("debug", trial = true),
+        "release" to registerCargoNdkBuild("release", trial = false),
+    )
+
 extensions.configure<LibraryAndroidComponentsExtension> {
-    cargoNdkBuild.configure { ndkDirectory.set(sdkComponents.ndkDirectory) }
+    cargoNdkBuilds.values.forEach { build ->
+        build.configure { ndkDirectory.set(sdkComponents.ndkDirectory) }
+    }
     onVariants { variant ->
+        val build =
+            cargoNdkBuilds[variant.buildType]
+                ?: throw GradleException("No Rust build for the build type ${variant.buildType}")
         variant.sources.jniLibs?.addGeneratedSourceDirectory(
-            cargoNdkBuild,
+            build,
             CargoNdkBuildTask::jniLibsDirectory,
         )
     }

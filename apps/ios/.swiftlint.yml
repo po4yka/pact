@@ -20,6 +20,7 @@ analyzer_rules:
 
 excluded:
   - Packages/PactCoreFFI/Sources/PactCoreBindings
+  - Packages/PactCoreFFI/Sources/PactTrialBindings
   - build
   - Packages/*/.build
   - Tools
