@@ -230,9 +230,10 @@ class VaultSettingsTest {
     fun editingTheVaultNameOnlySavesAfterTheUserConfirms() {
         val status = VaultStatus(4uL, "Personal", 1uL, null)
         val saved = mutableListOf<String>()
+        val state = mutableStateOf(VaultUiState(entry = VaultEntry.UNLOCK))
         compose.setContent {
             PactTheme {
-                VaultContent(VaultUiState(status = status), null, {}, {}) { current ->
+                VaultContent(state.value, SupportCheck(supported), {}, {}) { current ->
                     VaultSettings(
                         current,
                         operation = null,
@@ -245,6 +246,9 @@ class VaultSettingsTest {
                 }
             }
         }
+        compose.onNodeWithText("Unlock vault").assertIsDisplayed()
+        compose.onNodeWithText("Personal").assertDoesNotExist()
+        compose.runOnIdle { state.value = VaultUiState(status = status) }
         compose.onNodeWithText("Key generation 4").assertIsDisplayed()
         compose.onRoot().captureRoboImage("src/test/screenshots/vault_overview.png")
         open("Vault name")
