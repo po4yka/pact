@@ -38,7 +38,23 @@ The project uses no project generator. `Pact.xcodeproj` is a plain Xcode project
 
 ## Tests
 
-`apps/ios/test.sh` runs each test. `docs/PLATFORM-STACK.md` §4.9 selects the tools.
+`apps/ios/test.sh` runs the application plan and then the package plan. `docs/PLATFORM-STACK.md` §4.9 selects the tools.
+
+The `PactPackages.xcworkspace` workspace has one shared scheme for the five local packages. Each package keeps its own test bundle and its snapshot files. When you add a test target, include it in the workspace scheme and `PactPackages.xctestplan`. Update the workspace lock file with the package lock files when a dependency changes.
+
+To reproduce all three configurations, run these commands from the repository root after you build the XCFramework.
+
+```bash
+export PACT_IOS_DESTINATION='platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.2'
+apps/ios/test.sh
+apps/ios/sanitize.sh address
+apps/ios/sanitize.sh thread
+python3 tools/ios_results.py compare
+```
+
+Each configuration has a separate build directory. `test-workspace.py` copies the shared scheme and the selected configuration of the plan into that directory. It keeps the original test targets, options, and package versions. This prevents Xcode from compiling other sanitizer variants in the same job.
+
+CI selects one simulator by ID. It downloads the dependencies and calls `build-for-testing` for both plans before it boots that simulator. Each `test-without-building` command uses the corresponding new `.xctestrun` file. The job summary shows build time, simulator startup time, test time and counts. For XCUITest it also shows the total and maximum time from application launch to the next test action. This interval includes automation setup.
 
 - **UI tests.** The vault navigation test uses the normal composition. The About tests launch the application with `-PactUITestFakeCore` and open the About tab. The composition root (`Pact/AppComposition.swift`) then uses `UITestFakeCore`, which returns one fixed description. Only a debug build compiles the fake core, so a release build ignores the argument (`docs/INVARIANTS.md`, invariant 10). The tests check the navigation from About to a profile and back, the accessibility audit of Xcode (`performAccessibilityAudit()`), and the text that VoiceOver reads (`XCUIVoiceOverService`). CI does not run the VoiceOver test: on the GitHub runner, VoiceOver refuses each navigation command. `Pact.xctestplan` skips it, and `apps/ios/voiceover.sh` runs it with `PactVoiceOver.xctestplan`. Run the script on a Mac after a change of the UI. The automatic accessibility audit checks the vault, the list and a profile without exceptions.
 - **Snapshot tests.** `Packages/PactAbout/Tests/PactAboutTests/ScreenSnapshotTests.swift` compares the About and Profile screens with the images in `__Snapshots__/ScreenSnapshotTests/`: the light and dark appearances and the accessibility text size AX2, on the iPhone 18 Pro Max screen. The images are correct only on the simulator of CI: the iPhone 18 Pro Max with iOS 27.2. `test.sh` names no iOS version, so set the simulator before a local run: `PACT_IOS_DESTINATION='platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.2' apps/ios/test.sh`. Each image shows one screen at the specified text size. `Packages/PactDesign/Tests/PactDesignTests/ComponentSnapshotTests.swift` does the same for the shared components (the status views, the fact list, the terms rows, and the contact header) with the trust states of `TrustStatePresentation` and the sample data of `PreviewSamples.swift`. `PactVaultTests/VaultAccessTests.swift` checks the actions to create a vault, continue setup and unlock a vault. The package `swift-snapshot-testing` is in the test targets only.
@@ -56,8 +72,9 @@ The project uses no project generator. `Pact.xcodeproj` is a plain Xcode project
 
 Run `tools/packaging/build-xcframework.sh` before each script that builds or tests the application. All scripts take the simulator from `PACT_IOS_DESTINATION` when they need one.
 
-- `test.sh` runs the tests of the application target (the configuration `Default` of `Pact.xctestplan`) and the tests of each Swift package that has tests. It writes a result bundle for each run to `build/TestResults`. When a run fails, it prints the failure texts of the bundle, because `-quiet` does not print them.
-- `sanitize.sh address|thread` runs the same tests with the configuration `Address Sanitizer` or `Thread Sanitizer` and the same sanitizer for the Swift packages. The Rust static library is not instrumented.
+- `test.sh app` runs the application and UI tests. `test.sh packages` runs all package tests in one plan. Without an argument, the script runs both. It writes the result bundles under `build/TestResults/default` and prints the failure texts from each failed bundle.
+- `sanitize.sh address|thread` runs both plans under the selected sanitizer. The Rust static library is not instrumented. Results go to `build/TestResults/address` or `build/TestResults/thread`.
+- `tools/ios_results.py` checks the configuration and the test bundles in each result. Its `compare` command requires the same test identifiers and skip results in all configurations.
 - `format.sh --check` (the default) fails when a source is not formatted. `format.sh --write` formats the sources. The generated UniFFI file is not formatted.
 - `lint.sh` runs SwiftLint 0.65.1 with the command plugin of the package `Tools/`. `analyze.sh` runs the analyzer rules of SwiftLint on the compiler log of a clean build for the simulator.
 - `check-enhanced-security.sh` runs `tools/check_enhanced_security.py` (the entitlements and the build settings of Debug and Release: enforced memory tagging, no soft mode). Then it builds Release for a generic iOS device without signing, to show that the application links with the Rust XCFramework, and it checks that the executable has only the arm64 slice.

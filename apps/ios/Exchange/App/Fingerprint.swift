@@ -27,9 +27,8 @@ struct Fingerprint: View {
                     let group = groups[index]
                     let active = current == index
                     Button {
-                        withAnimation(reduceMotion ? nil : .smooth(duration: 0.18)) {
-                            current = active ? nil : index
-                        }
+                        let highlight = PactMotion.fastEffects.animation(reduceMotion: reduceMotion)
+                        withAnimation(highlight) { current = active ? nil : index }
                     } label: {
                         HStack(spacing: 10) {
                             Text(verbatim: String(index + 1)).font(.caption.bold())

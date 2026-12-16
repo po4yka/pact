@@ -5,10 +5,15 @@ set -euo pipefail
 
 ios="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 destination="${PACT_IOS_DESTINATION:-platform=iOS Simulator,name=iPhone 18 Pro Max}"
-derived_data="$ios/build/DerivedData"
-results="$ios/build/TestResults"
-
-rm -rf "$results"
+case "${1:-all}" in
+    all|app|packages) mode=default; configuration=Default ;;
+    address) mode=address; configuration="Address Sanitizer" ;;
+    thread) mode=thread; configuration="Thread Sanitizer" ;;
+    *) echo "usage: test.sh [app|packages|address|thread]" >&2; exit 2 ;;
+esac
+if (( $# > 1 )); then exit 2; fi
+derived_data="$ios/build/DerivedData-$mode"
+results="$ios/build/TestResults/$mode"
 mkdir -p "$results"
 
 print_failures() {
@@ -27,27 +32,61 @@ if not failures:
 ' || echo "The result bundle has no readable summary."
 }
 
-run_tests() {
-    local bundle="$1"
+timed() {
+    local action="$1" start=$SECONDS rc=0
     shift
-    if ! xcodebuild test "$@" -resultBundlePath "$bundle" -quiet; then
+    "$@" || rc=$?
+    local line="- $action ($configuration) took $((SECONDS - start)) s."
+    echo "$line"
+    if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+        echo "$line" >> "$GITHUB_STEP_SUMMARY" || return 1
+    fi
+    return "$rc"
+}
+
+build_tests() {
+    local scheme="$1"
+    local products="$derived_data/$scheme/Build/Products"
+    shift
+    rm -rf "$results/$scheme.xcresult" || return 1
+    rm -f "$ios/build/TestResults/inventory/$mode-$scheme.json" "$products"/"$scheme"CI_*.xctestrun || return 1
+    python3 "$ios/test-workspace.py" "$scheme" "$configuration" "$derived_data/Plans" || return 1
+    timed "$scheme build-for-testing" xcodebuild build-for-testing -quiet "$@" -workspace "$derived_data/Plans/${scheme}CI.xcworkspace" \
+        -scheme "${scheme}CI" -testPlan "$scheme" -destination "$destination" \
+        -derivedDataPath "$derived_data/$scheme"
+}
+
+run_tests() {
+    local scheme="$1"
+    local bundle="$results/$scheme.xcresult"
+    local runs=("$derived_data/$scheme/Build/Products"/"$scheme"CI_*.xctestrun)
+    if [[ "${#runs[@]}" != 1 || ! -f "${runs[0]}" ]]; then
+        echo "Expected one test run for $scheme ($configuration)" >&2
+        return 1
+    fi
+    if ! timed "$scheme test-without-building" xcodebuild test-without-building -quiet \
+        -xctestrun "${runs[0]}" -destination "$destination" \
+        -parallel-testing-enabled NO -resultBundlePath "$bundle"; then
         print_failures "$bundle"
         return 1
     fi
+    python3 "$ios/../../tools/ios_results.py" "$mode" "$scheme"
 }
 
-echo "== Pact (application target)"
-run_tests "$results/Pact.xcresult" -project "$ios/Pact.xcodeproj" -scheme Pact \
-    -testPlan Pact -only-test-configuration Default \
-    -destination "$destination" -derivedDataPath "$derived_data"
-
-for package in PactCoreFFI PactDesign PactAbout PactPlatform PactVault; do
-    echo "== $package (Swift package)"
-    (
-        cd "$ios/Packages/$package"
-        run_tests "$results/$package.xcresult" -scheme "$package" \
-            -destination "$destination" -derivedDataPath "$derived_data/Packages/$package"
-    )
+status=0
+built=()
+if [[ "${1:-all}" != packages ]]; then
+    build_tests Pact && built+=(Pact) || status=1
+fi
+if [[ "${1:-all}" != app ]]; then
+    build_tests PactPackages -onlyUsePackageVersionsFromResolvedFile \
+        -clonedSourcePackagesDirPath "$ios/build/SourcePackages" && built+=(PactPackages) || status=1
+fi
+if (( ${#built[@]} == 0 )); then exit 1; fi
+if [[ -n "${PACT_SIMULATOR_ID:-}" ]]; then
+    timed "Simulator startup" xcrun simctl bootstatus "$PACT_SIMULATOR_ID" -b
+fi
+for scheme in "${built[@]}"; do
+    run_tests "$scheme" || status=1
 done
-
-echo "Each iOS test passed."
+exit "$status"

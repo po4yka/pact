@@ -3,6 +3,7 @@
 package dev.po4yka.pact.feature.vault
 
 import android.Manifest
+import android.provider.Settings
 import android.view.WindowManager
 import androidx.activity.ComponentDialog
 import androidx.compose.runtime.mutableStateOf
@@ -135,10 +136,16 @@ class VaultAccessTest {
         compose.onNodeWithText("Create vault").performSemanticsAction(SemanticsActions.OnClick)
         support.value = supported.copy(authentication = AuthenticationSupport.SET_LOCK)
         compose.onNodeWithText("Create vault").assertDoesNotExist()
-        compose.onNodeWithText("Check again").assertIsDisplayed()
+        compose.onNodeWithText("Set a screen lock").assertIsDisplayed()
+        compose.onNodeWithText("Check again").assertDoesNotExist()
         compose.onNodeWithText("Set a PIN", substring = true).assertIsDisplayed()
         compose.onRoot().assertAccessible()
-        compose.onNodeWithText("Check again").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onRoot().captureRoboImage("src/test/screenshots/vault_set_lock.png")
+        compose
+            .onNodeWithText("Open security settings")
+            .performSemanticsAction(SemanticsActions.OnClick)
+        val started = shadowOf(RuntimeEnvironment.getApplication()).nextStartedActivity
+        assertEquals(Settings.ACTION_SECURITY_SETTINGS, started.action)
         support.value = supported
         state.value = VaultUiState(entry = VaultEntry.RESUME)
         compose.onNodeWithText("Continue setup").assertIsDisplayed()
@@ -146,7 +153,7 @@ class VaultAccessTest {
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/vault_resume.png")
         compose.onNodeWithText("Continue setup").performClick()
-        assertEquals(listOf(VaultEntry.CREATE, null, VaultEntry.RESUME), actions)
+        assertEquals(listOf(VaultEntry.CREATE, VaultEntry.RESUME), actions)
         state.value = VaultUiState(error = PactErrorCategory.STORAGE_FAILURE)
         compose.onNodeWithText("Check again").assertIsDisplayed()
         compose.onNodeWithText("Create vault").assertDoesNotExist()
@@ -235,7 +242,11 @@ class VaultAccessTest {
         compose.setContent { PactTheme { DeviceSupportDetails(support) } }
         val sensitive = SemanticsMatcher.expectValue(SemanticsProperties.IsSensitiveData, true)
         for (text in
-            listOf("Set a PIN", "requires KeyMint 5", "Protected Confirmation is unavailable")) {
+            listOf(
+                "Set a PIN",
+                "does not support the signing keys",
+                "cannot show a confirmation",
+            )) {
             compose
                 .onNode(hasText(text, substring = true) and sensitive, useUnmergedTree = true)
                 .assertExists()
@@ -272,7 +283,7 @@ class VaultAccessTest {
                 ) {}
             }
         }
-        val details = compose.onNodeWithText("requires KeyMint 5", substring = true)
+        val details = compose.onNodeWithText("does not support the signing keys", substring = true)
         details.assertDoesNotExist()
         compose
             .onNodeWithText("Show device details")

@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.feature.about
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -12,6 +13,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -20,6 +22,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -113,6 +117,11 @@ private fun ProfileAppBar(onBack: () -> Unit) {
     )
 }
 
+/**
+ * The profile summary, then the status with its explanation (docs/DESIGN.md §1). The content and
+ * the order are the same as on iOS. The purpose and the usage are two nodes, so TalkBack reads the
+ * purpose as a heading.
+ */
 @Composable
 private fun ProfileDetails(
     profile: CryptoProfile,
@@ -121,25 +130,35 @@ private fun ProfileDetails(
 ) {
     LazyColumn(modifier = modifier, contentPadding = contentPadding) {
         item(key = "title") { ScreenTitle(profile.id.value) }
-        item(key = "purpose") {
-            ListItem(supportingContent = { Text(stringResource(profile.purpose.labelRes())) }) {
-                Text(stringResource(R.string.profile_purpose_label))
+        item(key = "summary") {
+            Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+                Text(
+                    stringResource(profile.purpose.labelRes()),
+                    modifier = Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                Text(
+                    stringResource(profile.status.usageRes()),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
+        }
+        item(key = "status_header") {
+            Text(
+                stringResource(R.string.profile_status_label),
+                modifier =
+                    Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp).semantics {
+                        heading()
+                    },
+                style = MaterialTheme.typography.titleMedium,
+            )
         }
         item(key = "status") {
             ListItem(
-                supportingContent = {
-                    Text(stringResource(profile.status.labelRes()))
-                },
-            ) {
-                Text(stringResource(R.string.profile_status_label))
-            }
-        }
-        item(key = "usage") {
-            ListItem(
                 supportingContent = { Text(stringResource(profile.status.descriptionRes())) },
             ) {
-                Text(stringResource(R.string.profile_usage))
+                Text(stringResource(profile.status.labelRes()))
             }
         }
     }

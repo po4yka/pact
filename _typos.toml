@@ -40,3 +40,5 @@ extend-ignore-re = [
 COSE = "COSE"
 # The hax toolchain that translates Rust for verification.
 hax = "hax"
+# The device identifier field in the JSON output of Xcode simctl.
+udid = "udid"

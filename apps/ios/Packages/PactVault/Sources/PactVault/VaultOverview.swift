@@ -71,7 +71,6 @@ struct VaultOverview: View {
                 }
         }
         .navigationSplitViewStyle(.balanced)
-        .tint(.primary)
     }
 
     private var sidebarInset: CGFloat? { sizeClass == .regular ? 16 : nil }
@@ -121,8 +120,7 @@ struct VaultOverview: View {
         Text(vaultText("Key generation \(number.formatted())"))
             .font(.subheadline)
             .monospacedDigit()
-            .contentTransition(reduceMotion ? .identity : .numericText())
-            .animation(reduceMotion ? nil : .smooth(duration: 0.22), value: number)
+            .countTransition(number, reduceMotion: reduceMotion)
     }
 
     private var preferences: some View {
@@ -134,7 +132,7 @@ struct VaultOverview: View {
                     Image(systemName: "waveform")
                 }
             }
-            .tint(.primary)
+            .tint(.accentColor)
             .frame(minHeight: 44)
             .listRowInsets(.horizontal, sidebarInset)
         } header: {
