@@ -9,7 +9,7 @@ use pact_types::{
 
 use super::{
     AuthorizationPrompts, Decision, FreshnessProfile, KeyDataStatus, PaymentClaim,
-    PermittedDecisions, PreparedApproval, Review, ReviewTerms,
+    PermittedDecisions, PreparedApproval, Review, ReviewTerms, TrustState,
 };
 use crate::money::{Amount, Currency, FormattingRules};
 use crate::payment::{BankAccount, PaymentDetails};
@@ -44,6 +44,8 @@ fn prepared(decisions: &[Decision]) -> PreparedApproval {
         token(),
         Review {
             requester: CriticalText::new("Mother".to_owned()).unwrap(),
+            requester_device: CriticalText::new("Mother phone".to_owned()).unwrap(),
+            requester_trust: TrustState::Verified,
             terms: ReviewTerms::ClaimConfirmation(claim()),
             freshness: FreshnessProfile::Interactive,
             expires_at: UtcTime::from_unix_epoch(Duration::from_secs(1_796_000_000)),

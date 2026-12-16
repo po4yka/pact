@@ -13,12 +13,14 @@ use crate::signed::tests::object;
 use crate::text::CriticalText;
 use crate::{
     AuthorizationPrompts, Decision, KeyDataStatus, LocalReview, PreparedApproval, ReviewTerms,
-    SessionBinding, SignedRequest,
+    SessionBinding, SignedRequest, TrustState,
 };
 
 fn local() -> LocalReview {
     LocalReview {
         requester: CriticalText::new("Boris".to_owned()).unwrap(),
+        requester_device: CriticalText::new("Boris phone".to_owned()).unwrap(),
+        requester_trust: TrustState::Unverified,
         requester_member: claim_intent().payer,
         key_data: KeyDataStatus::NotCurrent,
         authorization_prompts: AuthorizationPrompts::new(2).unwrap(),
@@ -76,6 +78,8 @@ fn takes_the_terms_and_the_facts_from_the_signed_request() {
     assert_eq!(review.expires_at, signed.expires_at);
     assert_eq!(review.decisions, signed.allowed_decisions);
     assert_eq!(review.requester, local().requester);
+    assert_eq!(review.requester_device, local().requester_device);
+    assert_eq!(review.requester_trust, TrustState::Unverified);
     assert_eq!(review.key_data, KeyDataStatus::NotCurrent);
     assert_eq!(review.authorization_prompts.get(), 2);
     assert!(!review.first_approval_committed);

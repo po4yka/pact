@@ -16,6 +16,12 @@ pub struct TrialReview {
     pub operation_id: Vec<u8>,
     /// The name of the contact who asks: the fingerprint of its device.
     pub requester: String,
+    /// The name of the device of the contact who asks: the same fingerprint,
+    /// because the trial path has no names.
+    pub requester_device: String,
+    /// The trust state of the contact who asks. A review exists only after a
+    /// pairing in person in this session, so it is `Verified`.
+    pub requester_trust: TrialTrustState,
     /// The terms of the intent.
     pub terms: TrialReviewTerms,
     /// The freshness profile of the request.
@@ -37,6 +43,41 @@ pub struct TrialReview {
 impl fmt::Debug for TrialReview {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str("TrialReview(..)")
+    }
+}
+
+/// Candidate of ADR-038, for debug and trial builds only. The trust state of
+/// a contact (`docs/ARCHITECTURE.md` §5.5). The UI maps it as
+/// `docs/DESIGN.md` §3.2 says.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, uniffi::Enum)]
+pub enum TrialTrustState {
+    /// The binding of the contact to a person is not verified.
+    Unverified,
+    /// The selected pairing procedure is complete.
+    Verified,
+    /// New keys or permissions are proposed.
+    ChangePending,
+    /// It is not confirmed that the available state is current.
+    Stale,
+    /// The local policy temporarily prohibits use.
+    Suspended,
+    /// A valid revocation event is known.
+    Revoked,
+    /// New keys are in verification after loss of access.
+    RecoveryPending,
+}
+
+impl From<protocol::TrustState> for TrialTrustState {
+    fn from(state: protocol::TrustState) -> Self {
+        match state {
+            protocol::TrustState::Unverified => Self::Unverified,
+            protocol::TrustState::Verified => Self::Verified,
+            protocol::TrustState::ChangePending => Self::ChangePending,
+            protocol::TrustState::Stale => Self::Stale,
+            protocol::TrustState::Suspended => Self::Suspended,
+            protocol::TrustState::Revoked => Self::Revoked,
+            protocol::TrustState::RecoveryPending => Self::RecoveryPending,
+        }
     }
 }
 
@@ -290,6 +331,8 @@ impl TryFrom<&protocol::PreparedApproval> for TrialReview {
         Ok(Self {
             operation_id: approval.operation_id().as_bytes().to_vec(),
             requester: review.requester.as_str().to_owned(),
+            requester_device: review.requester_device.as_str().to_owned(),
+            requester_trust: review.requester_trust.into(),
             terms,
             freshness: review.freshness.into(),
             expires_at,

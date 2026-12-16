@@ -2414,6 +2414,18 @@ data class TrialReview (
     val `requester`: kotlin.String
     ,
     /**
+     * The name of the device of the contact who asks: the same fingerprint,
+     * because the trial path has no names.
+     */
+    val `requesterDevice`: kotlin.String
+    ,
+    /**
+     * The trust state of the contact who asks. A review exists only after a
+     * pairing in person in this session, so it is `Verified`.
+     */
+    val `requesterTrust`: TrialTrustState
+    ,
+    /**
      * The terms of the intent.
      */
     val `terms`: TrialReviewTerms
@@ -2470,6 +2482,8 @@ public object FfiConverterTypeTrialReview: FfiConverterRustBuffer<TrialReview> {
         return TrialReview(
             FfiConverterByteArray.read(buf),
             FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterTypeTrialTrustState.read(buf),
             FfiConverterTypeTrialReviewTerms.read(buf),
             FfiConverterTypeTrialFreshnessProfile.read(buf),
             FfiConverterTimestamp.read(buf),
@@ -2484,6 +2498,8 @@ public object FfiConverterTypeTrialReview: FfiConverterRustBuffer<TrialReview> {
     override fun allocationSize(value: TrialReview) = (
             FfiConverterByteArray.allocationSize(value.`operationId`) +
             FfiConverterString.allocationSize(value.`requester`) +
+            FfiConverterString.allocationSize(value.`requesterDevice`) +
+            FfiConverterTypeTrialTrustState.allocationSize(value.`requesterTrust`) +
             FfiConverterTypeTrialReviewTerms.allocationSize(value.`terms`) +
             FfiConverterTypeTrialFreshnessProfile.allocationSize(value.`freshness`) +
             FfiConverterTimestamp.allocationSize(value.`expiresAt`) +
@@ -2497,6 +2513,8 @@ public object FfiConverterTypeTrialReview: FfiConverterRustBuffer<TrialReview> {
     override fun write(value: TrialReview, buf: ByteBuffer) {
             FfiConverterByteArray.write(value.`operationId`, buf)
             FfiConverterString.write(value.`requester`, buf)
+            FfiConverterString.write(value.`requesterDevice`, buf)
+            FfiConverterTypeTrialTrustState.write(value.`requesterTrust`, buf)
             FfiConverterTypeTrialReviewTerms.write(value.`terms`, buf)
             FfiConverterTypeTrialFreshnessProfile.write(value.`freshness`, buf)
             FfiConverterTimestamp.write(value.`expiresAt`, buf)
@@ -3270,6 +3288,71 @@ public object FfiConverterTypeTrialReviewTerms: FfiConverterRustBuffer<TrialRevi
     override fun allocationSize(value: TrialReviewTerms) = 4UL
 
     override fun write(value: TrialReviewTerms, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
+ * Candidate of ADR-038, for debug and trial builds only. The trust state of
+ * a contact (`docs/ARCHITECTURE.md` §5.5). The UI maps it as
+ * `docs/DESIGN.md` §3.2 says.
+ */
+
+enum class TrialTrustState {
+
+    /**
+     * The binding of the contact to a person is not verified.
+     */
+    UNVERIFIED,
+    /**
+     * The selected pairing procedure is complete.
+     */
+    VERIFIED,
+    /**
+     * New keys or permissions are proposed.
+     */
+    CHANGE_PENDING,
+    /**
+     * It is not confirmed that the available state is current.
+     */
+    STALE,
+    /**
+     * The local policy temporarily prohibits use.
+     */
+    SUSPENDED,
+    /**
+     * A valid revocation event is known.
+     */
+    REVOKED,
+    /**
+     * New keys are in verification after loss of access.
+     */
+    RECOVERY_PENDING;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialTrustState: FfiConverterRustBuffer<TrialTrustState> {
+    override fun read(buf: ByteBuffer) = try {
+        TrialTrustState.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: TrialTrustState) = 4UL
+
+    override fun write(value: TrialTrustState, buf: ByteBuffer) {
         buf.putInt(value.ordinal + 1)
     }
 }

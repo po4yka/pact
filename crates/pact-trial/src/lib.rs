@@ -36,7 +36,7 @@ pub use exchange::{TrialComparison, TrialContact, TrialExchange, TrialIntent};
 pub use model::{
     TrialContactLink, TrialDecision, TrialFactStatus, TrialFactSubject, TrialFreshnessProfile,
     TrialIntentKind, TrialKeyDataStatus, TrialResult, TrialResultFact, TrialReview,
-    TrialReviewTerms,
+    TrialReviewTerms, TrialTrustState,
 };
 pub use native::{TrialClock, TrialNative, TrialPublicKeys, TrialStep};
 

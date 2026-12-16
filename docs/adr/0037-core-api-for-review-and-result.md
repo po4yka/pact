@@ -42,7 +42,7 @@ The core gets these models now. They need no open decision. They add no dependen
 - The model states whether the pinned policy requires a trusted confirmation proof.
 - A claim names a payer. The payer MUST be the member reference of the requester ([§15.5](../ARCHITECTURE.md#155-ui-model)). Rust rejects a different payer.
 - The token gets three values from the checked request: the request hash as `immutable_payload_hash`, the version of the pinned policy, and the epoch of the responder device of the route. The pinned policy has the version of the request, because the bind check requires it.
-- The caller gives the local facts that the request does not contain: the name and the member reference of the requester, the key data status, the number of prompts, the fact of an earlier approval, and the identifiers of the session.
+- The caller gives the local facts that the request does not contain: the name, the device name, the trust state, and the member reference of the requester, the key data status, the number of prompts, the fact of an earlier approval, and the identifiers of the session.
 
 `PreparedApproval::new` stays public for previews and tests. Only `for_request` binds a token to a request.
 
@@ -108,7 +108,7 @@ These parts wait for a decision of the project owner. The table gives the target
 ## Consequences
 
 - The platform UI of the review, the confirmation step, and the result can use the FFI records now, with sample data in previews and tests.
-- The name of the contact, its member reference, the key data status, and the first-approval fact are inputs until their records exist. The model does not guess them.
+- The name of the contact, the name of its device, its trust state, its member reference, the key data status, and the first-approval fact are inputs until their records exist. The model does not guess them. The model only carries the trust state for the contact header ([DESIGN.md §4](../DESIGN.md#4-components)). Rust takes no review decision from it.
 - `ReplyPins::verify` now checks the signatures before the deadline, as [§7.7](../ARCHITECTURE.md#77-response-acceptance-algorithm) orders. A response that fails both checks now gives the signature error.
 - A response that fails the size or signature check does not read or consume the deadline. Thus unauthenticated input cannot make a pending request stale.
 - The flows of the "Open" table stay in the Stage B crate until the owner decides.

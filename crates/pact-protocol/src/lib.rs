@@ -38,7 +38,7 @@ pub use payment::{BankAccount, PaymentDetails};
 pub use request::{ApprovalRequest, ClaimIntent, Intent, RequiredProfiles};
 pub use review::{
     AuthorizationPrompts, Decision, FreshnessProfile, KeyDataStatus, LocalReview, PaymentClaim,
-    PermittedDecisions, PreparedApproval, Review, ReviewTerms, SessionBinding,
+    PermittedDecisions, PreparedApproval, Review, ReviewTerms, SessionBinding, TrustState,
 };
 pub use signed::{PinnedSigningBundle, SignedRequest, TrustHead, VerifiedRequest};
 pub use signed::{binding, response};

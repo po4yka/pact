@@ -102,6 +102,30 @@ pub enum KeyDataStatus {
     NotCurrent,
 }
 
+/// The trust state of a contact (`docs/ARCHITECTURE.md` §5.5,
+/// `docs/DESIGN.md` §3.2).
+///
+/// The contact header of the review shows it (`docs/DESIGN.md` §4). The
+/// review model only carries the state: the trust store sets it, and the
+/// core takes no decision from it in the review.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum TrustState {
+    /// The contact is received, but its binding to a person is not verified.
+    Unverified,
+    /// The selected pairing procedure is complete.
+    Verified,
+    /// New keys or permissions are proposed.
+    ChangePending,
+    /// It is not confirmed that the available state is current.
+    Stale,
+    /// The local policy temporarily prohibits use.
+    Suspended,
+    /// A valid revocation event is known.
+    Revoked,
+    /// New keys are in verification after loss of access.
+    RecoveryPending,
+}
+
 /// The number of system authorization prompts of a decision
 /// (`docs/DESIGN.md` §5.2.3, rule 1).
 ///
@@ -175,6 +199,10 @@ pub enum ReviewTerms {
 pub struct Review {
     /// The local name of the contact who asks.
     pub requester: CriticalText,
+    /// The local name of the device of the contact who asks.
+    pub requester_device: CriticalText,
+    /// The trust state of the contact who asks.
+    pub requester_trust: TrustState,
     /// The terms of the intent.
     pub terms: ReviewTerms,
     /// The freshness profile of the request.
@@ -198,14 +226,19 @@ pub struct Review {
 /// The facts of a review that the signed request does not contain
 /// (`docs/ARCHITECTURE.md` §15.5).
 ///
-/// The local state of this device gives them. The name comes from the
-/// contact store, and the fact of an earlier approval comes from the vault
-/// (`docs/DESIGN.md` §5.2.1). Both records are open decisions
+/// The local state of this device gives them. The names and the trust state
+/// come from the contact store, and the fact of an earlier approval comes
+/// from the vault (`docs/DESIGN.md` §5.2.1). Both records are open decisions
 /// (`docs/DESIGN.md` §10.1), so the caller gives the values.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct LocalReview {
     /// The local name of the contact who asks.
     pub requester: CriticalText,
+    /// The local name of the device of the contact who asks: the name that
+    /// the user gave during pairing.
+    pub requester_device: CriticalText,
+    /// The trust state of the contact who asks.
+    pub requester_trust: TrustState,
     /// The member reference of the contact who asks, from the pinned
     /// relationship. A claim names it as the payer.
     pub requester_member: MemberReference,
@@ -292,6 +325,8 @@ impl PreparedApproval {
             token,
             Review {
                 requester: local.requester,
+                requester_device: local.requester_device,
+                requester_trust: local.requester_trust,
                 terms,
                 freshness: signed.freshness,
                 expires_at: signed.expires_at,
