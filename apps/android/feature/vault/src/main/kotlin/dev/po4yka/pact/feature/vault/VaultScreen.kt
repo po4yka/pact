@@ -56,36 +56,14 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import dev.po4yka.pact.core.designsystem.sensitiveData
-import dev.po4yka.pact.core.ffi.PactErrorCategory
 import dev.po4yka.pact.core.ffi.VaultEntry
 import dev.po4yka.pact.core.ffi.VaultStatus
-import dev.po4yka.pact.core.platform.AuthenticationSupport
 
 @Composable
 fun VaultScreen(model: VaultViewModel, modifier: Modifier = Modifier) {
     val state by model.uiState.collectAsStateWithLifecycle(minActiveState = Lifecycle.State.CREATED)
     val hapticsEnabled by model.hapticsEnabled.collectAsStateWithLifecycle()
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
-    val view = LocalView.current
-    LaunchedEffect(model, lifecycle, view) {
-        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            model.feedbackEvents.collect { event ->
-                view.performHapticFeedback(
-                    when (event) {
-                        VaultFeedback.CONFIRM -> HapticFeedbackConstants.CONFIRM
-                        VaultFeedback.REJECT -> HapticFeedbackConstants.REJECT
-                    },
-                )
-            }
-        }
-    }
-    if (state.status == null && !state.busy && state.error == null && state.entry == null) {
-        LaunchedEffect(model, lifecycle) {
-            lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                model.checkEntry()
-            }
-        }
-    }
+    VaultLifecycle(model, state)
     var attempt by remember { mutableIntStateOf(0) }
     val support = if (state.status == null) deviceSupport(attempt) else null
     val compression = rememberVaultCompression(state.operation)
@@ -113,15 +91,43 @@ fun VaultScreen(model: VaultViewModel, modifier: Modifier = Modifier) {
                 status,
                 state.operation,
                 state.completed,
-                model::save,
-                model::rotate,
-                model::verifySeed,
-                { model.rotateRecipient(status) },
+                VaultActions(
+                    save = model::save,
+                    rotate = model::rotate,
+                    verify = model::verifySeed,
+                    rotateRecipient = { model.rotateRecipient(status) },
+                ),
                 reconciled = state.reconciled,
                 compression = compression,
                 hapticsEnabled = hapticsEnabled,
                 onHapticsChange = model::setHapticsEnabled,
             )
+        }
+    }
+}
+
+@Composable
+private fun VaultLifecycle(model: VaultViewModel, state: VaultUiState) {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val view = LocalView.current
+    LaunchedEffect(model, lifecycle, view) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            model.feedbackEvents.collect { event ->
+                view.performHapticFeedback(
+                    when (event) {
+                        VaultFeedback.CONFIRM -> HapticFeedbackConstants.CONFIRM
+                        VaultFeedback.REJECT -> HapticFeedbackConstants.REJECT
+                    },
+                )
+            }
+        }
+    }
+    val awaitingEntry = state.entry == null && state.error == null
+    if (state.status == null && !state.busy && awaitingEntry) {
+        LaunchedEffect(model, lifecycle) {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                model.checkEntry()
+            }
         }
     }
 }
@@ -142,7 +148,13 @@ internal fun VaultContent(
             Box(Modifier.fillMaxSize().padding(insets), contentAlignment = Alignment.TopCenter) {
                 val status = state.status
                 if (status == null) {
-                    VaultAccess(state, support, onAccess, onLock, entrance, compression)
+                    VaultAccess(
+                        VaultAccessState(state, support),
+                        onAccess,
+                        onLock,
+                        entrance,
+                        compression,
+                    )
                 } else {
                     Column(Modifier.widthIn(max = 1100.dp).fillMaxWidth()) {
                         VaultHeader(onLock)
@@ -197,41 +209,12 @@ private fun LockButton(onLock: () -> Unit) {
 
 @Composable
 private fun VaultAccess(
-    state: VaultUiState,
-    support: SupportCheck?,
+    access: VaultAccessState,
     onAccess: (VaultEntry?) -> Unit,
     onLock: () -> Unit,
     entrance: DiscEntrance,
     compression: State<Float>?,
 ) {
-    val report = support?.report
-    val needsLock = report?.authentication == AuthenticationSupport.SET_LOCK
-    val action =
-        when {
-            state.operation == VaultOperation.CREATE -> VaultEntry.CREATE
-            state.operation == VaultOperation.RESUME -> VaultEntry.RESUME
-            state.operation == VaultOperation.UNLOCK -> VaultEntry.UNLOCK
-            needsLock -> null
-            state.needsReconciliation && state.entry != VaultEntry.UNLOCK -> null
-            else -> state.entry
-        }
-    val checking =
-        state.checking ||
-            support == null ||
-            (action == null && state.error == null && !state.needsReconciliation && !needsLock)
-    val title =
-        when {
-            state.needsReconciliation -> R.string.vault_uncertain_title
-            state.error == PactErrorCategory.CANCELLED ->
-                if (state.cancelledWhileOpen) R.string.vault_action_cancelled
-                else R.string.vault_sign_in_cancelled
-            state.error != null -> R.string.vault_failure_title
-            needsLock -> R.string.vault_set_lock_title
-            checking -> R.string.vault_title
-            action == VaultEntry.CREATE -> R.string.vault_new_title
-            action == VaultEntry.RESUME -> R.string.vault_resume_title
-            else -> R.string.vault_locked_title
-        }
     Column(
         Modifier.widthIn(max = 480.dp)
             .fillMaxSize()
@@ -240,80 +223,83 @@ private fun VaultAccess(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
     ) {
-        if (!checking && (action == VaultEntry.CREATE || action == VaultEntry.UNLOCK)) {
-            VaultAccessDisc(entrance, compression)
-        } else {
-            Surface(shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
-                Icon(
-                    painterResource(R.drawable.vault_lock),
-                    contentDescription = null,
-                    modifier = Modifier.padding(20.dp).size(36.dp),
-                )
-            }
-        }
-        Text(
-            stringResource(title),
-            Modifier.semantics { heading() }.sensitiveData(),
-            style = MaterialTheme.typography.headlineMedium,
-            textAlign = TextAlign.Center,
-        )
-        VaultMessages(state)
-        if (action == VaultEntry.CREATE || action == VaultEntry.RESUME) {
-            Text(
-                stringResource(
-                    if (action == VaultEntry.CREATE) R.string.vault_intro
-                    else R.string.vault_resume_help,
-                ),
-                textAlign = TextAlign.Center,
-                style = MaterialTheme.typography.bodyLarge,
-            )
-        }
-        val showGuidance =
-            action == VaultEntry.UNLOCK ||
-                (report?.authentication != AuthenticationSupport.STRONG_BIOMETRIC &&
-                    report?.authentication != AuthenticationSupport.DEVICE_CREDENTIAL)
-        if (report != null && showGuidance) {
-            AuthenticationGuidance(report)
-        }
-        val label =
-            when {
-                checking -> R.string.vault_checking
-                state.operation == VaultOperation.CREATE -> R.string.vault_creating
-                state.operation == VaultOperation.RESUME -> R.string.vault_resuming
-                state.operation == VaultOperation.UNLOCK -> R.string.vault_unlocking
-                action == VaultEntry.CREATE -> R.string.vault_create
-                action == VaultEntry.RESUME -> R.string.vault_resume
-                action == VaultEntry.UNLOCK -> R.string.vault_unlock
-                state.error == PactErrorCategory.CANCELLED && !state.needsReconciliation ->
-                    R.string.vault_try_again
-                else -> R.string.vault_retry
-            }
-        Button(
-            onClick = { onAccess(action) },
-            enabled = !checking && !state.busy,
-            colors =
-                ButtonDefaults.buttonColors(
-                    disabledContentColor = MaterialTheme.colorScheme.onSurface,
-                ),
-            modifier =
-                Modifier.fillMaxWidth().heightIn(min = 56.dp).semantics {
-                    liveRegion = LiveRegionMode.Polite
-                },
-        ) {
-            if (checking || state.busy) ProgressIcon()
-            Text(
-                stringResource(label),
-                style = MaterialTheme.typography.titleMedium,
-                textAlign = TextAlign.Center,
-            )
-        }
-        if (state.busy) {
+        AccessHeader(access, entrance, compression)
+        VaultMessages(access.state)
+        AccessGuidance(access)
+        AccessButton(access, onAccess)
+        if (access.state.busy) {
             Box(Modifier.heightIn(min = 56.dp), contentAlignment = Alignment.Center) {
                 LockButton(onLock)
             }
-        } else if (support != null) {
-            DeviceSupportPanel(state.error, report, showGuidance)
+        } else if (access.support != null) {
+            DeviceSupportPanel(access.state.error, access.report, access.showGuidance)
         }
+    }
+}
+
+@Composable
+private fun AccessHeader(
+    access: VaultAccessState,
+    entrance: DiscEntrance,
+    compression: State<Float>?,
+) {
+    if (access.showDisc) {
+        VaultAccessDisc(entrance, compression)
+    } else {
+        Surface(shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+            Icon(
+                painterResource(R.drawable.vault_lock),
+                contentDescription = null,
+                modifier = Modifier.padding(20.dp).size(36.dp),
+            )
+        }
+    }
+    Text(
+        stringResource(access.title),
+        Modifier.semantics { heading() }.sensitiveData(),
+        style = MaterialTheme.typography.headlineMedium,
+        textAlign = TextAlign.Center,
+    )
+}
+
+@Composable
+private fun AccessGuidance(access: VaultAccessState) {
+    val action = access.action
+    if (action == VaultEntry.CREATE || action == VaultEntry.RESUME) {
+        Text(
+            stringResource(
+                if (action == VaultEntry.CREATE) R.string.vault_intro
+                else R.string.vault_resume_help,
+            ),
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.bodyLarge,
+        )
+    }
+    if (access.report != null && access.showGuidance) {
+        AuthenticationGuidance(access.report)
+    }
+}
+
+@Composable
+private fun AccessButton(access: VaultAccessState, onAccess: (VaultEntry?) -> Unit) {
+    Button(
+        onClick = { onAccess(access.action) },
+        enabled = !access.showProgress,
+        colors =
+            ButtonDefaults.buttonColors(
+                disabledContentColor = MaterialTheme.colorScheme.onSurface,
+            ),
+        modifier =
+            Modifier.fillMaxWidth().heightIn(min = 56.dp).semantics {
+                liveRegion = LiveRegionMode.Polite
+            },
+    ) {
+        if (access.showProgress) ProgressIcon()
+        Text(
+            stringResource(access.label),
+            style = MaterialTheme.typography.titleMedium,
+            textAlign = TextAlign.Center,
+        )
     }
 }
 
@@ -325,36 +311,3 @@ internal fun ProgressIcon() {
         color = MaterialTheme.colorScheme.onSurface,
     )
 }
-
-@Composable
-private fun VaultMessages(state: VaultUiState) {
-    if (state.error == null && !state.needsReconciliation) return
-    Column(
-        Modifier.semantics { liveRegion = LiveRegionMode.Polite }.sensitiveData(),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        if (state.needsReconciliation && state.error != PactErrorCategory.OUTCOME_UNKNOWN) {
-            Text(stringResource(R.string.vault_outcome_unknown), Modifier.sensitiveData())
-        }
-        state.error?.let {
-            Text(
-                stringResource(it.message()),
-                Modifier.sensitiveData(),
-                style = MaterialTheme.typography.bodyLarge,
-            )
-        }
-    }
-}
-
-private fun PactErrorCategory.message(): Int =
-    when (this) {
-        PactErrorCategory.UNSUPPORTED_CAPABILITY -> R.string.vault_unsupported
-        PactErrorCategory.LOCKED -> R.string.vault_locked
-        PactErrorCategory.CANCELLED -> R.string.vault_cancelled
-        PactErrorCategory.INVALID_EVIDENCE -> R.string.vault_invalid
-        PactErrorCategory.STALE_STATE -> R.string.vault_stale
-        PactErrorCategory.STORAGE_FAILURE -> R.string.vault_storage
-        PactErrorCategory.MALFORMED_INPUT -> R.string.vault_malformed
-        PactErrorCategory.INTERNAL_FAILURE -> R.string.vault_internal
-        PactErrorCategory.OUTCOME_UNKNOWN -> R.string.vault_outcome_unknown
-    }

@@ -50,101 +50,121 @@ import dev.po4yka.pact.core.ffi.VaultStatus
 
 private class NameDraft(val original: String, val selection: String)
 
+private class VaultDetails(
+    val status: VaultStatus,
+    val operation: VaultOperation?,
+    val completed: VaultOperation?,
+) {
+    val busy = operation != null
+}
+
 /** A draft belongs to a session. Confirmation belongs to one exact snapshot in that session. */
 @Composable
 internal fun VaultSettings(
     status: VaultStatus,
     operation: VaultOperation?,
     completed: VaultOperation?,
-    save: (String) -> Unit,
-    rotate: () -> Unit,
-    verify: () -> Unit,
-    rotateRecipient: () -> Unit,
+    actions: VaultActions,
     modifier: Modifier = Modifier,
     reconciled: Boolean = false,
     compression: State<Float>? = null,
     hapticsEnabled: Boolean = true,
     onHapticsChange: (Boolean) -> Unit = {},
 ) {
-    val busy = operation != null
     var draft by remember { mutableStateOf<NameDraft?>(null) }
-    val current = draft
-    val changed = current != null && current.selection != status.label
-    val conflict = changed && current.original != status.label
+    val current = draft?.takeUnless { it.selection == status.label }
     LaunchedEffect(status.label) {
         if (draft?.selection == status.label) draft = null
     }
-    VaultLayout(
-        status,
-        reconciled,
-        changed,
-        hapticsEnabled,
-        onHapticsChange,
-        modifier,
-        compression,
-    ) { section ->
+    val details = VaultDetails(status, operation, completed)
+    val overview =
+        VaultOverview(
+            status,
+            reconciled,
+            current != null,
+            hapticsEnabled,
+            onHapticsChange,
+            compression,
+        )
+    VaultLayout(overview, modifier) { section ->
         when (section) {
-            VaultSection.NAME -> {
-                VaultNames(status.label, current?.selection ?: status.label, busy) {
-                    draft = if (it == status.label) null else NameDraft(status.label, it)
-                }
-                if (changed)
-                    Notice(if (conflict) R.string.vault_changed else R.string.vault_unsaved)
-                if (conflict) {
-                    TextButton(onClick = { draft = null }, enabled = !busy) {
-                        Text(stringResource(R.string.vault_use_saved))
-                    }
-                }
-                Button(
-                    onClick = { if (current != null) save(current.selection) },
-                    enabled = !busy && changed && !conflict,
-                ) {
-                    ActionLabel(
-                        operation == VaultOperation.SAVE,
-                        R.string.vault_saving,
-                        R.string.vault_save,
-                    )
-                }
-                if (completed == VaultOperation.SAVE && !changed) Notice(R.string.vault_saved)
-            }
-            VaultSection.DATA -> {
-                Text(
-                    stringResource(R.string.vault_data_help),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                Text(
-                    stringResource(R.string.vault_generation, status.keyGeneration.toString()),
-                    Modifier.sensitiveData(),
-                )
-                TextButton(onClick = rotate, enabled = !busy) {
-                    ActionLabel(
-                        operation == VaultOperation.ROTATE_DATA,
-                        R.string.vault_rotating_data,
-                        R.string.vault_rotate,
-                    )
-                }
-                if (completed == VaultOperation.ROTATE_DATA) Notice(R.string.vault_rotated_data)
-            }
-            VaultSection.INCOMING -> {
-                Text(
-                    stringResource(R.string.vault_incoming_help),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                RecipientGenerations(status)
-                TextButton(onClick = verify, enabled = !busy) {
-                    ActionLabel(
-                        operation == VaultOperation.VERIFY,
-                        R.string.vault_checking_seed,
-                        R.string.vault_verify_seed,
-                    )
-                }
-                if (completed == VaultOperation.VERIFY) Notice(R.string.vault_seed_checked)
-                RotateRecipient(status, operation, rotateRecipient)
-                if (completed == VaultOperation.ROTATE_RECIPIENT)
-                    Notice(R.string.vault_rotated_recipient)
-            }
+            VaultSection.NAME -> NameSettings(details, current, actions.save) { draft = it }
+            VaultSection.DATA -> DataSettings(details, actions.rotate)
+            VaultSection.INCOMING -> IncomingSettings(details, actions)
         }
     }
+}
+
+@Composable
+private fun NameSettings(
+    details: VaultDetails,
+    current: NameDraft?,
+    save: (String) -> Unit,
+    setDraft: (NameDraft?) -> Unit,
+) {
+    val label = details.status.label
+    val changed = current != null
+    val conflict = changed && current.original != label
+    VaultNames(label, current?.selection ?: label, details.busy) {
+        setDraft(if (it == label) null else NameDraft(label, it))
+    }
+    if (changed) Notice(if (conflict) R.string.vault_changed else R.string.vault_unsaved)
+    if (conflict) {
+        TextButton(onClick = { setDraft(null) }, enabled = !details.busy) {
+            Text(stringResource(R.string.vault_use_saved))
+        }
+    }
+    Button(
+        onClick = { if (current != null) save(current.selection) },
+        enabled = !details.busy && changed && !conflict,
+    ) {
+        ActionLabel(
+            details.operation == VaultOperation.SAVE,
+            R.string.vault_saving,
+            R.string.vault_save,
+        )
+    }
+    if (details.completed == VaultOperation.SAVE && !changed) Notice(R.string.vault_saved)
+}
+
+@Composable
+private fun DataSettings(details: VaultDetails, rotate: () -> Unit) {
+    Text(
+        stringResource(R.string.vault_data_help),
+        style = MaterialTheme.typography.bodyMedium,
+    )
+    Text(
+        stringResource(R.string.vault_generation, details.status.keyGeneration.toString()),
+        Modifier.sensitiveData(),
+    )
+    TextButton(onClick = rotate, enabled = !details.busy) {
+        ActionLabel(
+            details.operation == VaultOperation.ROTATE_DATA,
+            R.string.vault_rotating_data,
+            R.string.vault_rotate,
+        )
+    }
+    if (details.completed == VaultOperation.ROTATE_DATA) Notice(R.string.vault_rotated_data)
+}
+
+@Composable
+private fun IncomingSettings(details: VaultDetails, actions: VaultActions) {
+    Text(
+        stringResource(R.string.vault_incoming_help),
+        style = MaterialTheme.typography.bodyMedium,
+    )
+    RecipientGenerations(details.status)
+    TextButton(onClick = actions.verify, enabled = !details.busy) {
+        ActionLabel(
+            details.operation == VaultOperation.VERIFY,
+            R.string.vault_checking_seed,
+            R.string.vault_verify_seed,
+        )
+    }
+    if (details.completed == VaultOperation.VERIFY) Notice(R.string.vault_seed_checked)
+    RotateRecipient(details.status, details.operation, actions.rotateRecipient)
+    if (details.completed == VaultOperation.ROTATE_RECIPIENT)
+        Notice(R.string.vault_rotated_recipient)
 }
 
 @Composable
