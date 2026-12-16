@@ -12,15 +12,14 @@ if [[ "${PACT_CI_BINDGEN:-}" == 1 ]]; then
     bindgen="$target/ci/uniffi-bindgen"
     chmod u+x "$bindgen"
 else
-    cargo build --locked -j 2 -p uniffi-bindgen --target-dir "$target"
+    export CARGO_BUILD_JOBS=2
+    cargo build --locked -p uniffi-bindgen --target-dir "$target"
     bindgen="$target/debug/uniffi-bindgen"
 fi
 cd tools/compatibility/approval-exchange
 device=aarch64-apple-ios
 sim=aarch64-apple-ios-sim
-for chip in "$device" "$sim"; do
-    cargo build --locked -j 2 --target "$chip" --target-dir "$target/exchange"
-done
+cargo build --locked --target "$device" --target "$sim" --target-dir "$target/exchange"
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 headers="$stage/headers/ExchangeRustFFI"
