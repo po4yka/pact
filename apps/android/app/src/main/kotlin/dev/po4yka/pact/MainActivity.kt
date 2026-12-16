@@ -15,6 +15,7 @@ import androidx.lifecycle.ViewModelProvider
 import dagger.hilt.android.AndroidEntryPoint
 import dev.po4yka.pact.core.designsystem.PactTheme
 import dev.po4yka.pact.core.ffi.FfiDispatcher
+import dev.po4yka.pact.core.ffi.VaultFileAccess
 import dev.po4yka.pact.core.ffi.rustVaultSession
 import dev.po4yka.pact.core.platform.KeystoreSecureStorage
 import dev.po4yka.pact.core.platform.PromptHost
@@ -74,9 +75,8 @@ class MainActivity : ComponentActivity() {
                 )
             rustVaultSession(
                 dispatcher,
-                { files.prepare().absolutePath },
+                VaultFileAccess({ files.prepare().absolutePath }, files::protectFiles),
                 storage,
-                files::protectFiles,
                 { readVaultBootTime(context) },
                 storage::retire,
             )

@@ -10,6 +10,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.po4yka.pact.core.ffi.AccessPolicy
 import dev.po4yka.pact.core.ffi.VaultEntry
+import dev.po4yka.pact.core.ffi.VaultFileAccess
 import dev.po4yka.pact.core.ffi.VaultSession
 import dev.po4yka.pact.core.ffi.rustVaultSession
 import java.io.File
@@ -57,9 +58,8 @@ class VaultDeviceTest {
                         }
                     return rustVaultSession(
                         dispatcher,
-                        { files.prepare().absolutePath },
+                        VaultFileAccess({ files.prepare().absolutePath }, files::protectFiles),
                         storage,
-                        files::protectFiles,
                         { readVaultBootTime(host) },
                         storage::retire,
                     )
