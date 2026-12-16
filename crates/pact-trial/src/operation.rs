@@ -33,7 +33,7 @@ const fn step(position: u8, total: u8) -> TrialStep {
 impl Session {
     /// Signs a contact check for the peer and keeps it as pending.
     pub(crate) fn request(&mut self, e: &TrialExchange) -> Result<Vec<u8>> {
-        if !matches!(self.operation, Operation::None | Operation::Done) {
+        if !self.operation.is_idle() {
             return Err(Stale);
         }
         let start = local_time(e)?;
@@ -58,7 +58,7 @@ impl Session {
 
     /// Opens a request of the peer and prepares the review.
     pub(crate) fn review(&mut self, e: &TrialExchange, packet: &[u8]) -> Result<TrialReview> {
-        if !matches!(self.operation, Operation::None | Operation::Decided(_)) {
+        if !self.operation.is_idle() {
             return Err(Stale);
         }
         let now = local_time(e)?;

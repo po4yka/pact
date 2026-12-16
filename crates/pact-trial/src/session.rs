@@ -66,6 +66,15 @@ pub(crate) enum Operation {
     Done,
 }
 
+impl Operation {
+    /// Whether a new request or a new review can start. A committed reply
+    /// and an accepted result are idle: either device can start the next
+    /// contact check, in either role.
+    pub(crate) const fn is_idle(&self) -> bool {
+        matches!(self, Self::None | Self::Decided(_) | Self::Done)
+    }
+}
+
 /// The state of a session. It lives in memory and ends with the exchange.
 #[derive(Default)]
 pub(crate) struct Session {

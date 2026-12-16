@@ -572,6 +572,25 @@ fn a_pairing_runs_two_contact_checks() {
 }
 
 #[test]
+fn the_devices_can_change_roles_after_a_contact_check() {
+    let f = flow(1);
+    let packet = f.a.request(TrialIntent::ContactCheck).unwrap();
+    let review = f.b.review(packet).unwrap();
+    let reply =
+        f.b.decide(review.operation_id, TrialDecision::Approve)
+            .unwrap();
+    f.a.accept(reply).unwrap();
+    let packet = f.b.request(TrialIntent::ContactCheck).unwrap();
+    let review = f.a.review(packet).unwrap();
+    assert!(!review.first_approval_committed);
+    let reply =
+        f.a.decide(review.operation_id, TrialDecision::Approve)
+            .unwrap();
+    let result = f.b.accept(reply).unwrap();
+    assert_eq!(result.decision, Some(TrialDecision::Approve));
+}
+
+#[test]
 fn another_decision_after_a_commit_keeps_the_committed_reply() {
     let f = flow(1);
     let packet = f.a.request(TrialIntent::ContactCheck).unwrap();
