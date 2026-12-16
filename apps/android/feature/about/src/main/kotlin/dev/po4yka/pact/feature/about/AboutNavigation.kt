@@ -47,10 +47,16 @@ fun PolymorphicModuleBuilder<NavKey>.aboutNavKeys() {
 /** Minimum content width after the navigation rail. */
 val profilePaneWidth = 720.dp
 
-/** Adds the entries of this feature to the navigation display of the application. */
+/**
+ * Adds the entries of this feature to the navigation display of the application.
+ *
+ * [paneModifier] applies to the detail pane of the wide layout only. The predictive back gesture
+ * uses it for the preview.
+ */
 fun EntryProviderScope<NavKey>.aboutEntries(
     paneSelection: ProfileKey? = null,
     bounds: @Composable (String) -> Modifier = { Modifier },
+    paneModifier: Modifier = Modifier,
     onOpenProfile: (ProfileKey) -> Unit,
     onBack: () -> Unit,
 ) {
@@ -60,6 +66,7 @@ fun EntryProviderScope<NavKey>.aboutEntries(
     entry<AboutKey> {
         AboutLayout(
             selection = paneSelection,
+            paneModifier = paneModifier,
             list = {
                 AboutScreen(
                     onOpenProfile = open,
@@ -75,6 +82,7 @@ fun EntryProviderScope<NavKey>.aboutEntries(
     entry<ProfileKey> { key ->
         AboutLayout(
             selection = key,
+            paneModifier = paneModifier,
             list = { AboutScreen(onOpenProfile = open, selection = ProfileId(key.profileId)) },
             detail = { profile ->
                 ProfileScreen(profile, onBack, modifier = bounds(profile.profileId))
@@ -90,6 +98,7 @@ internal fun AboutLayout(
     list: @Composable () -> Unit,
     detail: @Composable (ProfileKey) -> Unit,
     modifier: Modifier = Modifier,
+    paneModifier: Modifier = Modifier,
 ) {
     BoxWithConstraints(modifier.fillMaxSize()) {
         if (maxWidth >= profilePaneWidth) {
@@ -97,7 +106,7 @@ internal fun AboutLayout(
             Row(Modifier.fillMaxSize()) {
                 Box(Modifier.width(listWidth)) { list() }
                 VerticalDivider()
-                Surface(Modifier.weight(1f).fillMaxSize()) {
+                Surface(Modifier.weight(1f).fillMaxSize().then(paneModifier)) {
                     Crossfade(
                         targetState = selection,
                         animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),

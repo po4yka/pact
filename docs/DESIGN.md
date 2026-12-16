@@ -107,7 +107,9 @@ Each token is a spring. The values are those of the standard motion scheme of Ma
 | Effects | Opacity or color of screen content; a count | 1600 | 1 | `defaultEffectsSpec()` | `.effects` |
 | Slow effects | Opacity of a large area | 800 | 1 | `slowEffectsSpec()` | `.slowEffects` |
 
-With Reduce Motion (iOS) or Remove animations (Android) on, Pact uses no custom motion. On iOS, `PactMotion.animation(reduceMotion:)` returns `nil`. On Android, `PactTheme.motionEnabled` is `false`, and each caller snaps to the end value. [PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design) and [§4.4](PLATFORM-STACK.md#44-ui-and-design) give the use in code.
+With Reduce Motion (iOS) or Remove animations (Android) on, Pact uses no custom motion. On iOS, `PactMotion.animation(reduceMotion:)` returns `nil`. On Android, `PactTheme.motionEnabled` is `false`, and each caller snaps to the end value.
+
+Screen transitions use the platform pattern. On iOS, `NavigationStack` uses the system push, and the About disc opens with the zoom transition. On Android, `NavDisplay` uses a shared axis on the X axis with the specs of the motion scheme. The predictive back gesture shows the previous screen, or shrinks the pane that it closes. A decision or pairing screen uses only the system transition. [PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design) and [§4.4](PLATFORM-STACK.md#44-ui-and-design) give the use in code.
 
 ### 2.6. Application icon
 

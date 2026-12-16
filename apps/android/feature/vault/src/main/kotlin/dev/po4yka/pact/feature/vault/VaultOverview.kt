@@ -2,10 +2,12 @@
 
 package dev.po4yka.pact.feature.vault
 
-import androidx.activity.OnBackPressedCallback
-import androidx.activity.findViewTreeOnBackPressedDispatcherOwner
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.SeekableTransitionState
+import androidx.compose.animation.core.rememberTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -36,7 +38,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
@@ -46,7 +48,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -56,8 +57,14 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.designsystem.PactBackHandler
+import dev.po4yka.pact.core.designsystem.PactTheme
+import dev.po4yka.pact.core.designsystem.PaneBackHandler
 import dev.po4yka.pact.core.designsystem.SplitDisc
+import dev.po4yka.pact.core.designsystem.backPreview
+import dev.po4yka.pact.core.designsystem.rememberBackProgress
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.VaultStatus
 
@@ -89,25 +96,10 @@ internal fun VaultLayout(
     var selection by remember { mutableStateOf<VaultSection?>(null) }
     val scroll = rememberScrollState()
     val close = { selection = null }
-    if (selection != null) DetailBackHandler(close)
     val overview: @Composable (VaultSection?) -> Unit = { active ->
         Overview(state, active, scroll) { selection = it }
     }
     VaultPanes(selection, close, overview, detail, modifier)
-}
-
-@Composable
-private fun DetailBackHandler(close: () -> Unit) {
-    val view = LocalView.current
-    DisposableEffect(view, close) {
-        val owner = checkNotNull(view.findViewTreeOnBackPressedDispatcherOwner())
-        val callback =
-            object : OnBackPressedCallback(true) {
-                override fun handleOnBackPressed() = close()
-            }
-        owner.onBackPressedDispatcher.addCallback(owner, callback)
-        onDispose { callback.remove() }
-    }
 }
 
 @Composable
@@ -118,48 +110,83 @@ private fun VaultPanes(
     detail: @Composable (VaultSection) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val motion = MaterialTheme.motionScheme
     BoxWithConstraints(modifier.fillMaxSize()) {
         if (maxWidth >= 720.dp) {
-            val selected = selection ?: VaultSection.NAME
-            Row(Modifier.fillMaxSize()) {
-                Box(
-                    Modifier.width(
-                        (this@BoxWithConstraints.maxWidth * OVERVIEW_WIDTH_FRACTION).coerceAtMost(
-                            440.dp,
-                        ),
-                    ),
-                ) {
-                    overview(selected)
-                }
-                VerticalDivider()
-                Crossfade(
-                    targetState = selected,
-                    modifier = Modifier.weight(1f),
-                    animationSpec = motion.fastEffectsSpec(),
-                    label = "Vault detail",
-                ) { section ->
-                    DetailPane(section, null, detail)
-                }
-            }
+            val overviewWidth = (maxWidth * OVERVIEW_WIDTH_FRACTION).coerceAtMost(440.dp)
+            WidePanes(selection, close, overviewWidth, overview, detail)
         } else {
-            AnimatedContent(
-                targetState = selection,
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.TopCenter,
-                transitionSpec = {
-                    val direction = if (targetState == null) -1 else 1
-                    (fadeIn(motion.defaultEffectsSpec()) +
-                            slideInHorizontally(motion.defaultSpatialSpec()) {
-                                direction * it / SLIDE_DISTANCE_DIVISOR
-                            })
-                        .togetherWith(fadeOut(motion.fastEffectsSpec()))
-                },
-                label = "Vault section",
-            ) { section ->
-                if (section == null) overview(null) else DetailPane(section, close, detail)
-            }
+            CompactPanes(selection, close, overview, detail)
         }
+    }
+}
+
+/**
+ * The wide layout. The back gesture shrinks the detail pane, and a completed gesture closes the
+ * selection.
+ */
+@Composable
+private fun WidePanes(
+    selection: VaultSection?,
+    close: () -> Unit,
+    overviewWidth: Dp,
+    overview: @Composable (VaultSection?) -> Unit,
+    detail: @Composable (VaultSection) -> Unit,
+) {
+    val backProgress = rememberBackProgress()
+    PaneBackHandler(enabled = selection != null, progress = backProgress, onBack = close)
+    val selected = selection ?: VaultSection.NAME
+    Row(Modifier.fillMaxSize()) {
+        Box(Modifier.width(overviewWidth)) { overview(selected) }
+        VerticalDivider()
+        Crossfade(
+            targetState = selected,
+            modifier = Modifier.weight(1f).backPreview(backProgress),
+            animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+            label = "Vault detail",
+        ) { section ->
+            DetailPane(section, null, detail)
+        }
+    }
+}
+
+/**
+ * The compact layout. The back gesture seeks the transition from a detail section to the overview.
+ * It calls `seekTo` only here, where the transition is in the composition.
+ */
+@Composable
+private fun CompactPanes(
+    selection: VaultSection?,
+    close: () -> Unit,
+    overview: @Composable (VaultSection?) -> Unit,
+    detail: @Composable (VaultSection) -> Unit,
+) {
+    val motion = MaterialTheme.motionScheme
+    val motionEnabled = PactTheme.motionEnabled
+    val transitionState = remember { SeekableTransitionState(selection) }
+    LaunchedEffect(selection) { transitionState.animateTo(selection) }
+    PactBackHandler(
+        enabled = selection != null,
+        onProgress = { transitionState.seekTo(it, targetState = null) },
+        onCancel = { transitionState.animateTo(transitionState.currentState) },
+        onBack = close,
+    )
+    rememberTransition(transitionState, label = "Vault section").AnimatedContent(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.TopCenter,
+        transitionSpec = {
+            val direction = if (targetState == null) -1 else 1
+            if (motionEnabled) {
+                (fadeIn(motion.defaultEffectsSpec()) +
+                        slideInHorizontally(motion.defaultSpatialSpec()) {
+                            direction * it / SLIDE_DISTANCE_DIVISOR
+                        })
+                    .togetherWith(fadeOut(motion.fastEffectsSpec()))
+            } else {
+                EnterTransition.None togetherWith ExitTransition.None
+            }
+        },
+    ) { section ->
+        if (section == null) overview(null) else DetailPane(section, close, detail)
     }
 }
 
