@@ -16,6 +16,7 @@ import dev.po4yka.pact.core.ffi.generated.PreparedApproval as FfiPreparedApprova
 import dev.po4yka.pact.core.ffi.generated.PreparedOperationId as FfiOperationId
 import dev.po4yka.pact.core.ffi.generated.ResultFact as FfiResultFact
 import dev.po4yka.pact.core.ffi.generated.ReviewTerms as FfiReviewTerms
+import dev.po4yka.pact.core.ffi.generated.TrustState as FfiTrustState
 import java.time.Instant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -38,6 +39,8 @@ class ApprovalMappingTest {
             FfiPreparedApproval(
                 operationId = FfiOperationId(id),
                 requester = "Anna",
+                requesterDevice = "Anna phone",
+                requesterTrust = FfiTrustState.VERIFIED,
                 terms = FfiReviewTerms.ClaimConfirmation(claim),
                 freshness = FfiFreshness.DEFERRED,
                 expiresAt = Instant.parse("2026-12-17T10:00:00Z"),
