@@ -28,16 +28,36 @@ enum VaultPanel: Hashable, CaseIterable {
 struct VaultOverview: View {
     @Bindable var model: VaultModel
     let status: VaultStatus
-    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.horizontalSizeClass) private var windowClass
+    @State private var width: CGFloat?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var selection: VaultPanel?
+    /// Both columns start visible, so that a regular-width window shows the overview list.
+    @State private var columns = NavigationSplitViewVisibility.all
 
     static let recoveryMessage = vaultText(
         "Vault checked. Review the current values. Pact did not repeat the change."
     )
 
+    /// The size class of the layout. A regular-width window that is too narrow for two columns
+    /// uses the compact stack (``PactLayout/splitMinimumWidth``).
+    private var sizeClass: UserInterfaceSizeClass? {
+        guard windowClass == .regular else { return windowClass }
+        return (width ?? .infinity) >= PactLayout.splitMinimumWidth ? .regular : .compact
+    }
+
     var body: some View {
-        NavigationSplitView {
+        split
+            .environment(\.horizontalSizeClass, sizeClass)
+            .onGeometryChange(for: CGFloat.self) {
+                $0.size.width
+            } action: {
+                width = $0
+            }
+    }
+
+    private var split: some View {
+        NavigationSplitView(columnVisibility: $columns) {
             List(selection: $selection) {
                 profile
                 if model.checkedLastChange {

@@ -16,14 +16,27 @@ public struct AboutFlow: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Namespace private var profileZoom
     @State private var router = AboutRouter()
+    @State private var width: CGFloat?
 
     /// Creates the flow. It reads the Rust core from the environment.
     public init() {}
 
     /// The layout adapts to the current width without changing the selected profile.
     public var body: some View {
+        layout.onGeometryChange(for: CGFloat.self) {
+            $0.size.width
+        } action: {
+            width = $0
+        }
+    }
+
+    private var split: Bool {
+        sizeClass == .regular && (width ?? .infinity) >= PactLayout.splitMinimumWidth
+    }
+
+    @ViewBuilder private var layout: some View {
         @Bindable var router = router
-        if sizeClass == .regular {
+        if split {
             AboutSplitView {
                 AboutScreen(core: core, selection: router.selectedProfile) { profileID in
                     withAnimation(PactMotion.spatial.animation(reduceMotion: reduceMotion)) {
@@ -67,13 +80,16 @@ extension EnvironmentValues {
     @Entry var isAboutSidebar = false
 }
 
-/// Keep the selected row beside its details when the window has space for both.
+/// Keep the selected row beside its details when the window has space for both. The split view
+/// starts with both columns visible: with the automatic visibility, a regular-width window such
+/// as an iPhone in landscape opened on the empty detail and hid the About screen.
 struct AboutSplitView<Sidebar: View, Detail: View>: View {
     @ViewBuilder let sidebar: () -> Sidebar
     @ViewBuilder let detail: () -> Detail
+    @State private var columns = NavigationSplitViewVisibility.all
 
     var body: some View {
-        NavigationSplitView {
+        NavigationSplitView(columnVisibility: $columns) {
             sidebar()
                 .environment(\.isAboutSidebar, true)
                 .navigationSplitViewColumnWidth(min: 300, ideal: 360)
