@@ -57,12 +57,32 @@ class FindTestFeaturesTest(unittest.TestCase):
     def test_no_findings(self) -> None:
         self.assertEqual(crf.find_test_features([("a v1", ["std"])]), [])
 
+    def test_trial_parts(self) -> None:
+        findings = crf.find_test_features(
+            [
+                ("pact-ffi v0.1.0 (/repo/crates/pact-ffi)", ["default", "trial"]),
+                ("pact-trial v0.1.0 (/repo/crates/pact-trial)", []),
+                ("hpke v0.15.3", ["alloc"]),
+                ("hpke-like v1", ["trials"]),
+            ]
+        )
+        self.assertEqual(
+            [str(item) for item in findings],
+            [
+                "hpke v0.15.3: trial package is in the release graph",
+                "pact-ffi v0.1.0 (/repo/crates/pact-ffi): trial feature `trial` is enabled",
+                "pact-trial v0.1.0 (/repo/crates/pact-trial): trial package is in the release graph",
+            ],
+        )
+
 
 class MainTest(unittest.TestCase):
     def test_exit_status(self) -> None:
         cases = [
             ("a v1|std\n", 0),
             ("a v1|test-rng\n", 1),
+            ("pact-ffi v0.1.0|trial\n", 1),
+            ("hpke v0.15.3|\n", 1),
             ("garbage\n", 2),
         ]
         for output, expected in cases:

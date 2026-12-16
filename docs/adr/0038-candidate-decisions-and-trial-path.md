@@ -1,0 +1,41 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+# ADR-038: Candidate decisions and the trial path of the main flows
+
+- Status: Candidate. Each decision below waits for the review of the project owner. None is final.
+- Date: 2026-12-16
+- Register: [ARCHITECTURE.md §20](../ARCHITECTURE.md#20-architecture-decision-register)
+
+## Context
+
+[ADR-037](0037-core-api-for-review-and-result.md) added the release models of the review, the result, the decision, and the comparison codes. The inbox, the pairing, the send of a capsule, and the stores still need open decisions. On 16 December 2026 the project owner asked for two things: release-grade models where no decision is open, and a trial path for the main applications with a candidate choice for each open item. The main applications use the trial path only in debug and trial builds ([§18.2](../ARCHITECTURE.md#182-stage-b-one-vertical-scenario)).
+
+## Candidate decisions
+
+Each row names the option, the reason, and what a release decision still needs. [ARCHITECTURE.md §19](../ARCHITECTURE.md#19-decisions-to-finalize-before-production) marks each row "candidate, owner review pending".
+
+| Item | Candidate option | Reason | Before release |
+| --- | --- | --- | --- |
+| Capsule backend | RustCrypto `hpke` 0.15.3 with X-Wing (`0x647a`), HKDF-SHA-256, and AES-256-GCM, the pin of the Stage B crate | The reference capsule of [CAPSULE-FORMAT.md](../CAPSULE-FORMAT.md) uses it. The owner selected RustCrypto for Pact-Vault-1 and for the verification of Pact-Sign-1. The pin needs no new crate family | The comparison of [CRYPTOGRAPHY.md §14.1](../CRYPTOGRAPHY.md#141-selection-criteria) on the device targets with the official vectors; the interop test against CryptoKit; owner approval of the pin in a release crate |
+| Pairing transcript and key confirmation | The Stage B transcript: an offer (comparison 1 of 2), an introduction (comparison 2 of 2), and management signatures over both pairing references | It is the only transcript that runs on devices today. Both users compare two full 64-byte codes | The Tamarin model ([§17.2](../ARCHITECTURE.md#172-protocol-attacks)); the encrypted key confirmation of [§6.2](../ARCHITECTURE.md#62-transcript-binding); the proofs of possession of [CRYPTOGRAPHY.md §4.5](../CRYPTOGRAPHY.md#45-proof-of-possession-by-key-purpose) |
+| Trust head | The field format of the [signed object](../../protocol/schemas/signed-object.md). A trial contact has version 1 and the hash of its pinned card | The candidate format exists, and the signed request already carries it | The reaction rules, the message that asks for missing events, and the form of an event that is not addressed to one contact |
+| Capsule representations | File: the capsule bytes, extension `.pact`. Text: `pact1:` and the unpadded base64url of the capsule bytes. QR: Multipart UR fountain frames of the type `pact-capsule` | Each form decodes to the same bytes ([§8.3](../ARCHITECTURE.md#83-capsule-representations)). The prefix states the version | The header review, the limits, the registration of the file type and of the URL scheme. The trial path implements only the bytes |
+| Contact and operation records | Two new record types of a local schema 3: a contact (pinned card, relationship, routes, trust state) and an operation (the `OperationRecord` of [§5.2](../ARCHITECTURE.md#52-minimal-entities)). The trial path keeps both in the memory of the session | A schema change needs a review ([§19](../ARCHITECTURE.md#19-decisions-to-finalize-before-production), state format). A session-only store changes no stored format | The schema 3 review, the migration from schema 2, and the rollback rules of the new records |
+| Record of the first approval ([DESIGN.md §10.1](../DESIGN.md#101-open-items)) | A record of a local schema 3 whose value is the manifest version of the commit that stored the first approve response. The same transaction writes it. Nothing deletes it, except a new vault | The history keeps full terms for 90 days only ([§16.4](../ARCHITECTURE.md#164-history-and-transferability-of-proofs)), so the fact cannot come from the history. The fact selects only a text | The schema 3 review. The trial path keeps the fact in the memory of the session, so a new session shows the full text again |
+
+## Trial path
+
+- **Feature.** `pact-ffi` gets the Cargo feature `trial`. It is not a default feature. The feature adds the optional dependency `pact-trial`. Debug and trial builds of the main applications enable it. Release builds do not ([§18.2](../ARCHITECTURE.md#182-stage-b-one-vertical-scenario)).
+- **Crate.** The code of the trial path is in the crate `crates/pact-trial`, with its own UniFFI namespace `pact_trial`. Thus a build without the feature has the same release bindings, the same callback list that CI checks, and no `hpke`. The trial bindings are separate files.
+- **Content.** The crate moves the contact check of the Stage B crate: the candidate pairing, the capsules, the request, the review, the decision, and the result. It does not move the quorum, the second-device admission, the attestation, or the recipient key rotation. The Stage B crate keeps them for its device tests. Contacts and operations are in the memory of the session only.
+- **Release models.** The trial path builds the release models of ADR-037: `PreparedApproval`, `ApprovalResult`, and `ComparisonCode`. The decision goes through `PreparedApproval::sign_response`.
+- **Names.** Each exported name has the prefix `Trial`, and each doc comment says "candidate".
+- **Release check.** `tools/check_release_features.py` fails when the normal dependency graph of `pact-ffi` with its default features contains `pact-trial`, `hpke`, the feature `trial`, or a feature with the prefix `test-`. `tools/check.py` and CI run it.
+
+## Consequences
+
+- The platform UI can drive pairing, request, review, decision, and result in debug and trial builds.
+- Each candidate above can change. A change of a candidate needs no migration, because the trial path stores nothing that a release build reads.
+- The Stage B crate and the trial crate have the same contact check for a time. A later change can make the Stage B crate use the trial crate.
+- The root lock file gets `hpke` and its dependencies. `cargo vet` needs an entry for each new crate. The project owner approves these entries.
+- The platform build of a debug or trial application must pass `--features trial` to the build of `pact-ffi`. A later platform change does this.

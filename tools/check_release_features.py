@@ -11,10 +11,15 @@ it with its default features. The script asks `cargo tree` for each package
 in the normal dependency graph of `pact-ffi` on each target, with the
 features that Cargo enables, and fails when a feature name starts with
 `test-`. Build and development dependencies are not part of the artifact.
+
+The trial path of ADR-038 MUST NOT be in a release build either
+(ARCHITECTURE.md §18.2). The script also fails when the graph contains the
+package `pact-trial` or `hpke`, or a package with the feature `trial`.
 Cargo resolves features without regard to the profile, so the result is the
 same for the release profile.
 
-Exit status: 0 when no test feature is enabled, 1 when one is enabled, 2 when
+Exit status: 0 when no test feature and no trial part is enabled, 1 when one
+is enabled, 2 when
 `cargo tree` fails or its output cannot be read. Standard library only
 (Python 3.9 or later).
 """
@@ -28,6 +33,8 @@ from dataclasses import dataclass
 
 RELEASE_PACKAGE: str = "pact-ffi"
 TEST_FEATURE_PREFIX: str = "test-"
+TRIAL_FEATURE: str = "trial"
+TRIAL_PACKAGES: frozenset[str] = frozenset({"pact-trial", "hpke"})
 SEPARATOR: str = "|"
 
 CARGO_TREE: tuple[str, ...] = (
@@ -57,6 +64,10 @@ class Finding:
     feature: str
 
     def __str__(self) -> str:
+        if not self.feature:
+            return f"{self.package}: trial package is in the release graph"
+        if self.feature == TRIAL_FEATURE:
+            return f"{self.package}: trial feature `{self.feature}` is enabled"
         return f"{self.package}: test feature `{self.feature}` is enabled"
 
 
@@ -77,11 +88,18 @@ def parse_tree(text: str) -> list[tuple[str, list[str]]]:
 
 
 def find_test_features(entries: Iterable[tuple[str, Sequence[str]]]) -> list[Finding]:
-    """Return each enabled feature whose name starts with `test-`, once."""
+    """Return each enabled test feature and each trial part, once.
+
+    A test feature has a name that starts with `test-`. A trial part is the
+    feature `trial` or a package of `TRIAL_PACKAGES`. A trial package gives a
+    finding with an empty feature.
+    """
     findings: set[Finding] = set()
     for package, features in entries:
+        if package.split(" ", 1)[0] in TRIAL_PACKAGES:
+            findings.add(Finding(package, ""))
         for feature in features:
-            if feature.startswith(TEST_FEATURE_PREFIX):
+            if feature.startswith(TEST_FEATURE_PREFIX) or feature == TRIAL_FEATURE:
                 findings.add(Finding(package, feature))
     return sorted(findings, key=lambda item: (item.package, item.feature))
 
@@ -112,7 +130,7 @@ def main(argv: Sequence[str]) -> int:
         print(finding)
     if findings:
         return 1
-    print(f"{len(entries)} packages of {RELEASE_PACKAGE}: no test feature")
+    print(f"{len(entries)} packages of {RELEASE_PACKAGE}: no test feature, no trial part")
     return 0
 
 

@@ -101,7 +101,7 @@ CHECKS: tuple[Check, ...] = (
     Check("rust", "cargo vet", "cargo vet --locked", ci=_same("cargo vet --locked")),
     Check("rust", "cargo shear", "cargo shear", ci=_same("cargo shear")),
     Check(
-        "rust", "no test feature in release", "python3 tools/check_release_features.py",
+        "rust", "no test feature or trial path in release", "python3 tools/check_release_features.py",
         ci=_same("python3 tools/check_release_features.py"),
     ),
     Check(
