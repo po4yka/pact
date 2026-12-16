@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.feature.request
 
+import android.os.Looper
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -17,6 +18,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -32,6 +34,14 @@ class SendScreenTest {
     @get:Rule val overlays = GrantHideOverlayWindowsRule()
 
     private var sent = 0
+
+    /** Draws both windows before a capture of the screen: the screen behind the dialog too. */
+    private fun settle() {
+        compose.mainClock.advanceTimeBy(SETTLE_MILLIS)
+        compose.waitForIdle()
+        shadowOf(Looper.getMainLooper()).idle()
+        compose.waitForIdle()
+    }
 
     private fun show(
         kind: SendKind,
@@ -100,6 +110,7 @@ class SendScreenTest {
         show(SendKind.Request, first = true, explained = true)
         compose.onNodeWithText("Before you send").assertIsDisplayed()
         compose.onNode(isDialog()).assertAccessible()
+        settle()
         captureScreenRoboImage("$SHOTS/send_explanation.png")
     }
 
@@ -110,6 +121,7 @@ class SendScreenTest {
         compose.onNodeWithText("Перед отправкой").assertIsDisplayed()
         compose.onNodeWithText("Продолжить").assertIsDisplayed()
         compose.onNode(isDialog()).assertAccessible()
+        settle()
         captureScreenRoboImage("$SHOTS/send_explanation_ru_dark.png")
     }
 
@@ -119,6 +131,9 @@ class SendScreenTest {
         RuntimeEnvironment.setFontScale(2f)
         show(SendKind.Request, first = true, explained = true)
         compose.onNode(isDialog()).assertAccessible()
+        settle()
         captureScreenRoboImage("$SHOTS/send_explanation_large.png")
     }
 }
+
+private const val SETTLE_MILLIS = 1_000L

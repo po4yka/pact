@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -87,7 +88,11 @@ private fun LazyListScope.inboxRows(
                 supportingContent = {
                     Text(deadlineText(incoming.freshness, incoming.expiresAt, now))
                 },
-                modifier = Modifier.clickable(onClick = actions.openIncoming),
+                modifier =
+                    Modifier.clickable(
+                        onClickLabel = stringResource(R.string.inbox_review_request),
+                        onClick = actions.openIncoming,
+                    ),
             ) {
                 Text(stringResource(R.string.inbox_incoming, contactLabel))
             }
@@ -120,8 +125,8 @@ private fun SendAgain(status: Int?, headline: String, onClick: () -> Unit) {
     val label = stringResource(R.string.inbox_send_again)
     Column {
         if (status != null) Text(stringResource(status))
-        TextButton(onClick, Modifier.semantics { contentDescription = "$label. $headline" }) {
-            Text(label)
+        TextButton(onClick) {
+            Text(label, Modifier.clearAndSetSemantics { contentDescription = "$label. $headline" })
         }
     }
 }
@@ -132,7 +137,7 @@ private fun Actions(state: InboxState, actions: InboxActions, paste: () -> Unit)
         Modifier.fillMaxWidth().padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        if (!state.outgoing) {
+        if (!state.outgoing && state.incoming == null) {
             Button(actions.sendContactCheck, Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.inbox_action_request))
             }
@@ -170,8 +175,12 @@ private fun MessageText(message: InboxMessage, contactLabel: String) {
     )
 }
 
-/** The text of the primary clip. The call reads the clipboard, so it runs only on a user tap. */
+/**
+ * The text of the primary clip, or null when it has no text or the text is too long. The call reads
+ * the clipboard, so it runs only on a user tap. It reads the text of the first item only: it does
+ * not resolve a content URI, and it does not copy a text over [CapsuleText.MAX_LENGTH].
+ */
 private fun readClipboardText(context: Context): String? {
     val clip = context.getSystemService(ClipboardManager::class.java)?.primaryClip
-    return clip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(context)?.toString()
+    return CapsuleText.bounded(clip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.text)
 }

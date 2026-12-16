@@ -8,6 +8,7 @@ import dev.po4yka.pact.core.ffi.generated.trial.TrialException
 import dev.po4yka.pact.core.ffi.generated.trial.TrialFactStatus
 import dev.po4yka.pact.core.ffi.generated.trial.TrialFactSubject
 import dev.po4yka.pact.core.ffi.generated.trial.TrialFreshnessProfile
+import dev.po4yka.pact.core.ffi.generated.trial.TrialIntent
 import dev.po4yka.pact.core.ffi.generated.trial.TrialIntentKind
 import dev.po4yka.pact.core.ffi.generated.trial.TrialKeyDataStatus
 import dev.po4yka.pact.core.ffi.generated.trial.TrialResult
@@ -16,7 +17,9 @@ import dev.po4yka.pact.core.ffi.generated.trial.TrialReview
 import dev.po4yka.pact.core.ffi.generated.trial.TrialReviewTerms
 import java.time.Instant
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TrialMappingTest {
@@ -145,6 +148,15 @@ class TrialMappingTest {
             TrialException.OutcomeUnknown().toRequestFailure(),
         )
         assertEquals(RequestFailure.Internal, TrialException.InternalFailure().toRequestFailure())
+    }
+
+    @Test
+    fun onlyAnIntentThatTheTrialPathDoesNotRunKeepsTheExchange() {
+        assertTrue(keepsExchange(TrialIntent.CLAIM_CONFIRMATION, TrialException.Unavailable()))
+        assertFalse(keepsExchange(TrialIntent.CONTACT_CHECK, TrialException.Unavailable()))
+        assertFalse(keepsExchange(TrialIntent.CONTACT_CHECK, TrialException.Stale()))
+        assertFalse(keepsExchange(TrialIntent.CLAIM_CONFIRMATION, TrialException.Stale()))
+        assertFalse(keepsExchange(TrialIntent.CONTACT_CHECK, TrialException.Cancelled()))
     }
 
     private fun fact(subject: TrialFactSubject, status: TrialFactStatus): TrialResultFact =

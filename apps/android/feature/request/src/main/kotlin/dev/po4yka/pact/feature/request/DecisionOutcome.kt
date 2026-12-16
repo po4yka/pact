@@ -76,7 +76,8 @@ internal fun FailureContent(
     val open =
         now.isBefore(model.request.expiresAt) &&
             failure != DecisionFailure.Expired &&
-            failure != DecisionFailure.OutcomeUnknown
+            failure != DecisionFailure.OutcomeUnknown &&
+            actions.reviewable
     OutcomeColumn(padding) {
         Text(
             stringResource(failure.title),

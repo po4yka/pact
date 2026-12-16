@@ -20,16 +20,20 @@ object CapsuleText {
         PREFIX + Base64.getUrlEncoder().withoutPadding().encodeToString(capsule)
 
     /**
+     * The text of [clip] as a [String], or null when [clip] is null or longer than [MAX_LENGTH].
+     * The function checks the length before it copies the text, so a large clip never becomes a
+     * string.
+     */
+    fun bounded(clip: CharSequence?): String? = clip?.takeIf { it.length <= MAX_LENGTH }?.toString()
+
+    /**
      * The bytes of the capsule in [text], or null when [text] is not the text of a capsule. The
-     * function removes the white space at both ends, checks the length before it decodes it, and
-     * accepts no other text.
+     * function checks the length of the whole text first, with its white space, then removes the
+     * white space at both ends and decodes the rest. It accepts no other text.
      */
     fun decode(text: String): ByteArray? {
-        val trimmed = text.trim()
-        val body =
-            trimmed
-                .takeIf { it.length <= MAX_LENGTH && it.startsWith(PREFIX) }
-                ?.removePrefix(PREFIX)
+        if (text.length > MAX_LENGTH) return null
+        val body = text.trim().takeIf { it.startsWith(PREFIX) }?.removePrefix(PREFIX)
         return body?.takeIf { it.isNotEmpty() }?.let(::decodeBody)
     }
 

@@ -105,6 +105,7 @@
     <string name="inbox_outgoing_waiting">Waiting for an answer</string>
     <string name="inbox_answer">Your answer to %1$s</string>
     <string name="inbox_send_again">Send again</string>
+    <string name="inbox_review_request">Review the request</string>
     <string name="inbox_paste_nothing">The clipboard has no Pact request or answer.</string>
     <string name="inbox_paste_rejected">Pact could not open this message. The session with %1$s ended.</string>
     <string name="inbox_request_failed">Pact could not make the request. The session with %1$s ended.</string>

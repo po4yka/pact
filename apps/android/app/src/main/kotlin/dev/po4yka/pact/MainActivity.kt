@@ -54,12 +54,24 @@ class MainActivity : ComponentActivity() {
     internal val promptHost = PromptHost { takeIf { foreground } }
 
     /**
+     * The signer of the request session. The session makes it at its first use, never in a release
+     * build.
+     */
+    @Volatile private var requestSigner: PromptApprovalSigner? = null
+
+    /**
      * The request flow of the trial path. It is null in a release build. Nothing of it is saved.
      */
     private val requestModel: InboxModel? by lazy {
-        requestSession(PromptApprovalSigner(ApprovalKeyStore(), promptHost), dispatcher)?.let {
-            InboxModel(it, lifecycleScope)
-        }
+        requestSession(
+                {
+                    PromptApprovalSigner(ApprovalKeyStore(), promptHost).also {
+                        requestSigner = it
+                    }
+                },
+                dispatcher,
+            )
+            ?.let { InboxModel(it, lifecycleScope) }
     }
     private val screenOff =
         object : BroadcastReceiver() {
@@ -156,6 +168,7 @@ class MainActivity : ComponentActivity() {
 
     internal fun lockForBackground() {
         foreground = false
+        requestSigner?.retire()
         requestModel?.lock()
         vault.leaveForeground()
     }

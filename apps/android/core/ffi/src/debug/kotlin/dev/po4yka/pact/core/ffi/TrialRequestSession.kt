@@ -21,25 +21,28 @@ private const val AUTHORIZATION_PROMPTS: UByte = 2u
 
 /**
  * Makes the request session of the trial path (ADR-038). The session loads the native library at
- * its first call, not here.
+ * its first call, not here. [signer] makes the native signer. The session calls it once, at its
+ * first use, so a build without a session never makes a signer.
  */
 public fun requestSession(
-    signer: ApprovalSigner,
+    signer: () -> ApprovalSigner,
     dispatcher: CoroutineDispatcher,
 ): RequestSession? = TrialRequestSession(signer, dispatcher)
 
 /**
  * The request session on the trial exchange of `pact-trial`. Each call runs on [dispatcher], and
  * the calls run one after the other, because the exchange holds one operation. An error closes the
- * exchange (ADR-038): the session drops it and makes a new one at the next call.
+ * exchange (ADR-038): the session drops it and makes a new one at the next call. The only error
+ * that keeps the exchange is the one that [keepsExchange] names.
  */
 internal class TrialRequestSession(
-    private val signer: ApprovalSigner,
+    signerFactory: () -> ApprovalSigner,
     private val dispatcher: CoroutineDispatcher,
     private val exchangeFactory: (TrialNative) -> TrialExchange = {
         TrialExchange(it, AUTHORIZATION_PROMPTS)
     },
 ) : RequestSession {
+    private val signer: ApprovalSigner by lazy(signerFactory)
     private val mutex = Mutex()
     private val current = AtomicReference<TrialExchange?>(null)
     private val signerFailure = AtomicReference<DecisionFailure?>(null)
@@ -49,11 +52,14 @@ internal class TrialRequestSession(
 
     override suspend fun contact(): String? = mutex.withLock {
         withContext(dispatcher) {
-            current.get()?.let { open -> guard(open) { it.contact()?.deviceId } }
+            current.get()?.let { open -> guard(open, null) { it.contact()?.deviceId } }
         }
     }
 
-    override suspend fun request(): ByteArray = call { it.request(TrialIntent.CONTACT_CHECK) }
+    override suspend fun request(): ByteArray =
+        call(TrialIntent.CONTACT_CHECK) {
+            it.request(TrialIntent.CONTACT_CHECK)
+        }
 
     override suspend fun review(capsule: ByteArray): PreparedRequest = call {
         it.review(capsule).toModel()
@@ -74,7 +80,8 @@ internal class TrialRequestSession(
             activeDecision.set(decision)
             stepListener.set(onStep)
             try {
-                val bytes = guard(exchange()) { it.decide(operationId.bytes, decision.toTrial()) }
+                val bytes =
+                    guard(exchange(), null) { it.decide(operationId.bytes, decision.toTrial()) }
                 SignedAnswer(bytes, decision)
             } catch (error: TrialException) {
                 throw DecisionException(error.toDecisionFailure(signerFailure.get()))
@@ -93,15 +100,16 @@ internal class TrialRequestSession(
     }
 
     @Suppress("SwallowedException")
-    private suspend fun <T> call(block: (TrialExchange) -> T): T = mutex.withLock {
-        withContext(dispatcher) {
-            try {
-                guard(exchange(), block)
-            } catch (error: TrialException) {
-                throw RequestException(error.toRequestFailure())
+    private suspend fun <T> call(intent: TrialIntent? = null, block: (TrialExchange) -> T): T =
+        mutex.withLock {
+            withContext(dispatcher) {
+                try {
+                    guard(exchange(), intent, block)
+                } catch (error: TrialException) {
+                    throw RequestException(error.toRequestFailure())
+                }
             }
         }
-    }
 
     private fun exchange(): TrialExchange {
         current.get()?.let {
@@ -112,11 +120,16 @@ internal class TrialRequestSession(
         return created
     }
 
-    private fun <T> guard(exchange: TrialExchange, block: (TrialExchange) -> T): T =
+    private fun <T> guard(
+        exchange: TrialExchange,
+        intent: TrialIntent?,
+        block: (TrialExchange) -> T,
+    ): T =
         try {
             block(exchange)
         } catch (error: TrialException) {
-            if (current.compareAndSet(exchange, null)) exchange.close()
+            val keep = intent != null && keepsExchange(intent, error)
+            if (!keep && current.compareAndSet(exchange, null)) exchange.close()
             throw error
         }
 
@@ -167,3 +180,12 @@ internal class TrialRequestSession(
             }
     }
 }
+
+/**
+ * True when the Rust core keeps the exchange open after [error] of a `request` call of [intent]
+ * (`exchange.rs`). The core runs each other operation through `run`, and `run` closes the exchange
+ * on each error. Only `Unavailable` for an intent that the trial path does not run returns before
+ * `run`. A `Stale` error of `request` comes from inside `run`, so it closes the exchange.
+ */
+internal fun keepsExchange(intent: TrialIntent, error: TrialException): Boolean =
+    intent == TrialIntent.CLAIM_CONFIRMATION && error is TrialException.Unavailable

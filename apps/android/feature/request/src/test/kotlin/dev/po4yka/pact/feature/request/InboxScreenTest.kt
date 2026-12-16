@@ -99,6 +99,15 @@ class InboxScreenTest {
     }
 
     @Test
+    fun anOpenRequestOfThePeerHidesTheContactCheck() {
+        show(CONTACT.copy(incoming = request()), "Paired device")
+        compose.onNodeWithText("Contact check from Paired device").assertIsDisplayed()
+        assertEquals(0, compose.onAllNodesWithTextCount("Send a contact check"))
+        compose.onNodeWithText("Paste from a message").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+    }
+
+    @Test
     fun theRowsKeepTheOrderIncomingOutgoingAnswer() {
         show(FULL, "Paired device")
         compose.onNodeWithText("Contact check from Paired device").assertIsDisplayed()

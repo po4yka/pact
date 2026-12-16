@@ -37,7 +37,9 @@ data class ReviewContact(
 /**
  * The actions of the decision screens. [close] ends the review without a decision. [reviewAgain]
  * belongs to the host: after a failure the Rust core ended the operation, so the host prepares the
- * request again (docs/DESIGN.md §5.2.3, item 5). [send] opens the send screen of the signed answer.
+ * request again (docs/DESIGN.md §5.2.3, item 5). [reviewable] is false when the host has no request
+ * to prepare again, for example when the session ended: the failure screen then hides "Review
+ * again". [send] opens the send screen of the signed answer.
  */
 @Immutable
 data class DecisionActions(
@@ -47,6 +49,7 @@ data class DecisionActions(
     val reviewAgain: () -> Unit,
     val close: () -> Unit,
     val send: () -> Unit = {},
+    val reviewable: Boolean = true,
 ) {
     companion object {
         /**
@@ -57,6 +60,7 @@ data class DecisionActions(
             reviewAgain: () -> Unit,
             close: () -> Unit,
             send: () -> Unit = {},
+            reviewable: Boolean = true,
         ): DecisionActions =
             DecisionActions(
                 flow::select,
@@ -65,6 +69,7 @@ data class DecisionActions(
                 reviewAgain,
                 close,
                 send,
+                reviewable,
             )
     }
 }

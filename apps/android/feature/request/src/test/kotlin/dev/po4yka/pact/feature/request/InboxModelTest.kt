@@ -37,6 +37,7 @@ private class FakeSession : RequestSession {
     var contact: String? = "device"
     var rejectNext = false
     var decisionFailure: DecisionFailure? = null
+    var closesOnError = false
     var locked = 0
     val calls = mutableListOf<String>()
 
@@ -71,7 +72,10 @@ private class FakeSession : RequestSession {
         onStep: (AuthorizationStep) -> Unit,
     ): SignedAnswer {
         calls += "decide"
-        decisionFailure?.let { throw DecisionException(it) }
+        decisionFailure?.let {
+            if (closesOnError) contact = null
+            throw DecisionException(it)
+        }
         return SignedAnswer(ANSWER_BYTES, decision)
     }
 }
@@ -80,7 +84,8 @@ private class FakeSession : RequestSession {
 class InboxModelTest {
     private lateinit var scope: CoroutineScope
 
-    private fun model(session: FakeSession) = InboxModel(session, scope)
+    private fun model(session: FakeSession, carrier: CarrierExplanation = CarrierExplanation()) =
+        InboxModel(session, scope, carrier)
 
     private fun runModelTest(body: suspend TestScope.() -> Unit) = runTest {
         scope = CoroutineScope(StandardTestDispatcher(testScheduler) + Job())
@@ -242,5 +247,81 @@ class InboxModelTest {
         model.markCarrierExplained()
         model.lock()
         assertFalse(model.carrierExplanationPending)
+    }
+
+    @Test
+    fun aNewModelOfTheSameProcessKeepsTheCarrierMark() = runModelTest {
+        val carrier = CarrierExplanation()
+        model(FakeSession(), carrier).markCarrierExplained()
+        assertFalse(model(FakeSession(), carrier).carrierExplanationPending)
+    }
+
+    @Test
+    fun aFailureOnAClosedSessionDropsTheRequestAndHidesReviewAgain() = runModelTest {
+        val session =
+            FakeSession().apply {
+                decisionFailure = DecisionFailure.Cancelled
+                closesOnError = true
+            }
+        val model = model(session)
+        model.paste(CapsuleText.encode(REQUEST_BYTES))
+        advanceUntilIdle()
+        (model.route.value as RequestRoute.Review).flow.select(Decision.Decline)
+        advanceUntilIdle()
+        assertNull(model.state.value.incoming)
+        assertFalse(model.state.value.hasContact)
+        assertTrue(model.route.value is RequestRoute.Review)
+        model.reviewAgain()
+        advanceUntilIdle()
+        assertEquals(RequestRoute.Inbox, model.route.value)
+        assertEquals(listOf("review", "decide"), session.calls)
+    }
+
+    @Test
+    fun aFailureOnAnOpenSessionKeepsTheRequestForReviewAgain() = runModelTest {
+        val session = FakeSession().apply { decisionFailure = DecisionFailure.Cancelled }
+        val model = model(session)
+        model.paste(CapsuleText.encode(REQUEST_BYTES))
+        advanceUntilIdle()
+        (model.route.value as RequestRoute.Review).flow.select(Decision.Decline)
+        advanceUntilIdle()
+        assertTrue(model.state.value.incoming != null)
+        assertTrue(model.state.value.hasContact)
+    }
+
+    @Test
+    fun aContactCheckIsNotMadeWhileARequestOfThePeerIsOpen() = runModelTest {
+        val session = FakeSession()
+        val model = model(session)
+        model.paste(CapsuleText.encode(REQUEST_BYTES))
+        advanceUntilIdle()
+        model.back()
+        model.sendContactCheck()
+        advanceUntilIdle()
+        assertEquals(listOf("review"), session.calls)
+        assertFalse(model.state.value.outgoing)
+        assertEquals(RequestRoute.Inbox, model.route.value)
+    }
+
+    @Test
+    fun eachUserActionRemovesTheMessage() = runModelTest {
+        val model = model(FakeSession())
+        model.refresh()
+        advanceUntilIdle()
+        val actions =
+            listOf<() -> Unit>(
+                { model.sendContactCheck() },
+                { model.paste(CapsuleText.encode(REQUEST_BYTES)) },
+                { model.openIncoming() },
+                { model.send(SendKind.Request) },
+                { model.reviewAgain() },
+            )
+        actions.forEach { action ->
+            model.paste("hello")
+            assertEquals(InboxMessage.NothingUsable, model.state.value.message)
+            action()
+            assertNull(model.state.value.message)
+            advanceUntilIdle()
+        }
     }
 }

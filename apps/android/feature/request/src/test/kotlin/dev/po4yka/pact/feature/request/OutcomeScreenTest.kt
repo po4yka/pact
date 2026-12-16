@@ -37,8 +37,13 @@ private const val SHOTS = "src/test/screenshots"
 class OutcomeScreenTest {
     @get:Rule val compose = createComposeRule()
 
-    private fun show(state: DecisionState, dark: Boolean = false, model: ReviewModel = model()) {
-        compose.setContent { Themed(dark) { RequestScreen(model, state, NO_ACTIONS) } }
+    private fun show(
+        state: DecisionState,
+        dark: Boolean = false,
+        model: ReviewModel = model(),
+        actions: DecisionActions = NO_ACTIONS,
+    ) {
+        compose.setContent { Themed(dark) { RequestScreen(model, state, actions) } }
     }
 
     private fun showResult(result: ResponseResult, dark: Boolean = false) {
@@ -61,6 +66,20 @@ class OutcomeScreenTest {
         compose.onNodeWithText("Review again").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/failure_cancelled.png")
+    }
+
+    @Test
+    fun aFailureWithoutARequestToPrepareHidesTheReviewAgain() {
+        show(
+            DecisionState.Failed(DecisionFailure.Cancelled),
+            actions = NO_ACTIONS.copy(reviewable = false),
+        )
+        compose.onNodeWithText("Authorization cancelled").assertIsDisplayed()
+        assertEquals(
+            0,
+            compose.onAllNodes(hasTextExactly("Review again")).fetchSemanticsNodes().size,
+        )
+        compose.onRoot().assertAccessible()
     }
 
     @Test

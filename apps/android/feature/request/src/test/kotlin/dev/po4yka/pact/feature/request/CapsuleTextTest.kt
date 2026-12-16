@@ -49,4 +49,33 @@ class CapsuleTextTest {
             CapsuleText.PREFIX + "A".repeat(CapsuleText.MAX_LENGTH - CapsuleText.PREFIX.length)
         assertEquals(true, CapsuleText.decode(fits) != null)
     }
+
+    @Test
+    fun theLimitIncludesTheWhiteSpaceAroundTheText() {
+        val fits =
+            CapsuleText.PREFIX + "A".repeat(CapsuleText.MAX_LENGTH - CapsuleText.PREFIX.length)
+        assertNull(CapsuleText.decode(" $fits"))
+        assertNull(CapsuleText.decode("$fits\n"))
+        assertNull(CapsuleText.decode(" ".repeat(CapsuleText.MAX_LENGTH + 1)))
+    }
+
+    @Test
+    fun aClipThatIsNullOrTooLongGivesNoText() {
+        assertNull(CapsuleText.bounded(null))
+        assertNull(CapsuleText.bounded(LongClip(CapsuleText.MAX_LENGTH + 1)))
+        assertEquals("pact1:AQID", CapsuleText.bounded("pact1:AQID"))
+        assertEquals(
+            CapsuleText.MAX_LENGTH,
+            CapsuleText.bounded(" ".repeat(CapsuleText.MAX_LENGTH))?.length,
+        )
+    }
+
+    private class LongClip(override val length: Int) : CharSequence {
+        override fun get(index: Int): Char = error("The text must not be read.")
+
+        override fun subSequence(startIndex: Int, endIndex: Int): CharSequence =
+            error("The text must not be read.")
+
+        override fun toString(): String = error("The text must not be copied.")
+    }
 }

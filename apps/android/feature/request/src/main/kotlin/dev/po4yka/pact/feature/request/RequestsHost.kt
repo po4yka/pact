@@ -73,6 +73,7 @@ private fun ReviewRoute(
     modifier: Modifier = Modifier,
 ) {
     val decision by route.flow.state.collectAsState()
+    val inbox by model.state.collectAsState()
     val label = stringResource(R.string.inbox_contact_label)
     val review =
         remember(route.request, label) {
@@ -86,6 +87,7 @@ private fun ReviewRoute(
             reviewAgain = model::reviewAgain,
             close = model::back,
             send = { model.send(SendKind.Answer) },
+            reviewable = inbox.incoming != null,
         ),
         modifier,
     )

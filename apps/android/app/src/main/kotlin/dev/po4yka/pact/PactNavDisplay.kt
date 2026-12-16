@@ -159,6 +159,13 @@ fun PactNavDisplay(
     }
 }
 
+/**
+ * Consumes [insets] when [consume] is true. The content then does not pad for the bar that covers
+ * them. Without a bar the content keeps the insets and pads for the system bars itself.
+ */
+private fun Modifier.consumeIf(consume: Boolean, insets: WindowInsets): Modifier =
+    if (consume) consumeWindowInsets(insets) else this
+
 /** Opens the Vault destination each time the "Lock vault" shortcut increments [requests]. */
 @Composable
 private fun VaultRequestEffect(requests: Int, open: () -> Unit) {
@@ -198,7 +205,7 @@ private fun PactDestinations(
             }
             Column(Modifier.weight(1f)) {
                 BoxWithConstraints(
-                    Modifier.weight(1f).consumeWindowInsets(barInsets.only(coveredEdge)),
+                    Modifier.weight(1f).consumeIf(showNavigation, barInsets.only(coveredEdge)),
                 ) {
                     content(maxWidth >= profilePaneWidth)
                 }

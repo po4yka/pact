@@ -82,7 +82,11 @@ sealed interface RequestRoute {
  * error ends the operation. It takes no protocol decision: the Rust core checks each capsule.
  */
 @Suppress("TooManyFunctions")
-class InboxModel(private val session: RequestSession, private val scope: CoroutineScope) {
+class InboxModel(
+    private val session: RequestSession,
+    private val scope: CoroutineScope,
+    private val carrier: CarrierExplanation = CarrierExplanation.process,
+) {
     private val mutableState = MutableStateFlow(InboxState())
     private val mutableRoute = MutableStateFlow<RequestRoute>(RequestRoute.Inbox)
     private var busy = false
@@ -91,7 +95,6 @@ class InboxModel(private val session: RequestSession, private val scope: Corouti
     private var incomingCapsule: ByteArray? = null
     private var incomingOpen = false
     private var reviewScope: CoroutineScope? = null
-    private var carrierExplained = false
 
     /** The state of the inbox. */
     val state: StateFlow<InboxState> = mutableState.asStateFlow()
@@ -104,9 +107,15 @@ class InboxModel(private val session: RequestSession, private val scope: Corouti
         launchExclusive { sync() }
     }
 
-    /** Makes a contact check request and opens the send screen for it. */
+    /**
+     * Makes a contact check request and opens the send screen for it. The call does nothing without
+     * a contact, while a request of this device waits, or while a request of the peer is open: the
+     * Rust core allows one operation, and it ends the session when a second one starts.
+     */
     fun sendContactCheck() {
-        if (!mutableState.value.hasContact || outgoingCapsule != null) return
+        dismissMessage()
+        val current = mutableState.value
+        if (!current.hasContact || outgoingCapsule != null || current.incoming != null) return
         launchExclusive {
             try {
                 val capsule = session.request()
@@ -124,6 +133,7 @@ class InboxModel(private val session: RequestSession, private val scope: Corouti
      * of this device that waits makes the text an answer; else it is a request to review.
      */
     fun paste(text: String?) {
+        dismissMessage()
         val capsule = text?.let(CapsuleText::decode)
         if (capsule == null) {
             mutableState.update { it.copy(message = InboxMessage.NothingUsable) }
@@ -147,15 +157,19 @@ class InboxModel(private val session: RequestSession, private val scope: Corouti
 
     /**
      * Opens the request in the inbox. The request keeps its operation until a decision fails. After
-     * a failure the model prepares it again.
+     * a failure the model reads the contact again. When the session ended, the model drops the
+     * request and the kept capsule, and the failure screen offers no "Review again". Else the model
+     * prepares the kept capsule again.
      */
     fun openIncoming() {
+        dismissMessage()
         val request = mutableState.value.incoming ?: return
         if (incomingOpen) openReview(request) else reviewAgain()
     }
 
     /** The "Review again" action of the host: prepares the kept capsule again, if there is one. */
     fun reviewAgain() {
+        dismissMessage()
         val capsule = incomingCapsule
         if (capsule == null) {
             mutableRoute.value = RequestRoute.Inbox
@@ -172,6 +186,7 @@ class InboxModel(private val session: RequestSession, private val scope: Corouti
 
     /** Opens the send screen for the capsule of [kind], if the model keeps one. */
     fun send(kind: SendKind) {
+        dismissMessage()
         if (capsule(kind) != null) mutableRoute.value = RequestRoute.Send(kind)
     }
 
@@ -180,14 +195,15 @@ class InboxModel(private val session: RequestSession, private val scope: Corouti
 
     /**
      * True until the first share of this app session. Then the send screen shows the full carrier
-     * explanation. The flag lives in memory only: [lock] does not reset it, and nothing saves it.
+     * explanation. The flag is in [CarrierExplanation], in memory only: [lock] and a new model
+     * after a rotation do not reset it, and nothing saves it.
      */
     val carrierExplanationPending: Boolean
-        get() = !carrierExplained
+        get() = carrier.pending
 
     /** Records that the user passed the full carrier explanation in this app session. */
     fun markCarrierExplained() {
-        carrierExplained = true
+        carrier.markExplained()
     }
 
     /** Removes the message of the inbox. */
@@ -225,10 +241,10 @@ class InboxModel(private val session: RequestSession, private val scope: Corouti
             SendKind.Answer -> answerCapsule
         }
 
-    private suspend fun sync() {
+    private suspend fun sync(leaveRoute: Boolean = true) {
         if (session.contact() == null) {
             clear()
-            mutableRoute.value = RequestRoute.Inbox
+            if (leaveRoute) mutableRoute.value = RequestRoute.Inbox
         } else {
             mutableState.update { it.copy(hasContact = true) }
         }
@@ -273,7 +289,10 @@ class InboxModel(private val session: RequestSession, private val scope: Corouti
                 incomingOpen = false
                 mutableState.update { it.copy(incoming = null, answer = true) }
             }
-            is DecisionState.Failed -> incomingOpen = false
+            is DecisionState.Failed -> {
+                incomingOpen = false
+                scope.launch { sync(leaveRoute = false) }
+            }
             else -> Unit
         }
     }
