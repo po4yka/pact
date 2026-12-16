@@ -33,14 +33,25 @@ import androidx.compose.ui.unit.sp
  * the font scale.
  *
  * The view is as wide as its content. A row that shows it uses the full width, for example
- * [FactListItem].
+ * [ContactHeader].
  */
 @Composable
 public fun StatusView(status: StatusContent, modifier: Modifier = Modifier) {
+    StatusSurface(status, modifier.semantics(mergeDescendants = true) { isSensitiveData = true })
+}
+
+/**
+ * The [StatusView] without its own semantics node. Its text nodes are sensitive data.
+ *
+ * Use it only in a container that merges its children into one sensitive node, for example
+ * [FactListItem]. A second merged node in such a container makes an empty TalkBack stop.
+ */
+@Composable
+internal fun StatusSurface(status: StatusContent, modifier: Modifier = Modifier) {
     val colors = PactTheme.statusColors.colorOf(status.role)
     val symbolSize = with(LocalDensity.current) { SYMBOL_SIZE.toDp() }
     Surface(
-        modifier = modifier.semantics(mergeDescendants = true) { isSensitiveData = true },
+        modifier = modifier,
         shape = MaterialTheme.shapes.medium,
         color = colors.container,
         contentColor = colors.content,

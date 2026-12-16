@@ -134,6 +134,7 @@ class AboutTokenTest {
         val token = composeRule.onNodeWithContentDescription("Разделённый жетон Pact")
         token.performSemanticsAction(SemanticsActions.OnClick)
         composeRule.onNodeWithText("Знак Pact", substring = true).assertIsDisplayed()
+        composeRule.onRoot().assertAccessible()
         assertEquals(
             "Половинки раздвинуты",
             token.fetchSemanticsNode().config[SemanticsProperties.StateDescription],
@@ -172,6 +173,7 @@ class AboutContentTest {
             val background = pixels[0, middle]
             (1 until pixels.width).any { pixels[it, middle] != background }
         }
+        composeRule.onRoot().assertAccessible()
         composeRule.onRoot().captureRoboImage("src/test/screenshots/about_loaded_$variant.png")
     }
 
@@ -232,6 +234,7 @@ class AboutContentTest {
             }
         }
         composeRule.onNodeWithText("Try again").assertDoesNotExist()
+        composeRule.onRoot().assertAccessible()
         composeRule.onNodeWithContentDescription("Back to profiles").performClick()
         assertEquals(1, returns)
     }
@@ -270,6 +273,7 @@ class AboutContentTest {
             name.fetchSemanticsNode().boundsInRoot.top >=
                 status.fetchSemanticsNode().boundsInRoot.bottom,
         )
+        composeRule.onRoot().assertAccessible()
         composeRule.onRoot().captureRoboImage("src/test/screenshots/about_last_$width.png")
     }
 
@@ -286,10 +290,12 @@ class AboutContentTest {
                 )
             }
         }
+        composeRule.onRoot().assertAccessible()
         composeRule.onNodeWithContentDescription("Back to profiles").performClick()
         composeRule.runOnIdle {
             state.value = ProfileUiState.Failed(PactErrorCategory.STORAGE_FAILURE)
         }
+        composeRule.onRoot().assertAccessible()
         composeRule.onNodeWithContentDescription("Back to profiles").performClick()
         assertEquals(2, returns)
     }
@@ -306,6 +312,7 @@ class AboutContentTest {
                 )
             }
         }
+        composeRule.onRoot().assertAccessible()
         composeRule.onNodeWithText("Try again").performClick()
         assertEquals(1, retries)
     }
@@ -348,11 +355,13 @@ class AboutContentTest {
         captureLoadedScreen("expanded")
         composeRule.onNodeWithContentDescription("Back to profiles").performClick()
         composeRule.onNodeWithText("Select a profile").assertIsDisplayed()
+        composeRule.onRoot().assertAccessible()
         composeRule.onNodeWithText("Pact-Vault-1").performClick()
         composeRule.onNodeWithText("Implemented candidate").assertIsDisplayed()
         composeRule.runOnIdle { width.value = 320.dp }
         composeRule.onNodeWithText("About Pact").assertDoesNotExist()
         composeRule.onNodeWithText("Pact-Vault-1").assertIsDisplayed()
+        composeRule.onRoot().assertAccessible()
         composeRule.onNodeWithContentDescription("Back to profiles").performClick()
         composeRule.onNodeWithText("About Pact").assertIsDisplayed()
         composeRule.onNodeWithText("Implemented candidate").assertDoesNotExist()
@@ -388,6 +397,7 @@ class AboutContentTest {
             .onNodeWithText("Pact had an internal error. The operation has no result.")
             .assertIsDisplayed()
         composeRule.onNodeWithText("0.1.0").assertDoesNotExist()
+        composeRule.onRoot().assertAccessible()
         composeRule.onNodeWithText("Try again").performClick()
 
         assertEquals(1, retries)

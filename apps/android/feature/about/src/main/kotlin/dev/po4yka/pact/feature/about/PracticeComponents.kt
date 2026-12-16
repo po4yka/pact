@@ -1,0 +1,216 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.feature.about
+
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.designsystem.SplitDisc
+
+/**
+ * The frame of a practice tab: a top app bar with the tab name, the practice heading, and the
+ * notice. It scrolls to the top when [step] changes.
+ */
+@Composable
+internal fun Practice(
+    @StringRes screen: Int,
+    @StringRes title: Int,
+    @StringRes notice: Int,
+    step: Any?,
+    content: @Composable () -> Unit,
+) {
+    val scroll = rememberScrollState()
+    LaunchedEffect(step) { scroll.scrollTo(0) }
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(screen), Modifier.semantics { heading() }) },
+                windowInsets =
+                    WindowInsets.safeDrawing.only(
+                        WindowInsetsSides.Top + WindowInsetsSides.Horizontal,
+                    ),
+            )
+        },
+        contentWindowInsets = WindowInsets.safeDrawing,
+    ) { padding ->
+        Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
+            Column(
+                Modifier.widthIn(max = 600.dp)
+                    .fillMaxWidth()
+                    .verticalScroll(scroll)
+                    .padding(horizontal = 20.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    SplitDisc(0, Modifier.size(56.dp))
+                    Column {
+                        Text(
+                            stringResource(R.string.practice),
+                            style = MaterialTheme.typography.labelLarge,
+                        )
+                        Text(
+                            stringResource(title),
+                            Modifier.semantics { heading() },
+                            style = MaterialTheme.typography.headlineSmall,
+                        )
+                    }
+                }
+                Text(stringResource(notice), style = MaterialTheme.typography.bodyMedium)
+                content()
+            }
+        }
+    }
+}
+
+/** A rounded group on the content surface. The two exercises put each block in one group. */
+@Composable
+internal fun PracticeGroup(content: @Composable ColumnScope.() -> Unit) {
+    Surface(
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surfaceContainer,
+    ) {
+        Column(Modifier.fillMaxWidth(), content = content)
+    }
+}
+
+/**
+ * One row of an answer list. The row is a button while [onClick] is not null. After the answer, the
+ * row only shows its content, and [highlighted] gives it a neutral background.
+ */
+@Composable
+internal fun ChoiceRow(
+    onClick: (() -> Unit)?,
+    highlighted: Boolean = false,
+    content: @Composable () -> Unit,
+) {
+    ListItem(
+        modifier =
+            if (onClick == null) Modifier
+            else Modifier.clickable(role = Role.Button, onClick = onClick),
+        colors =
+            ListItemDefaults.colors(
+                containerColor =
+                    if (highlighted) MaterialTheme.colorScheme.secondaryContainer
+                    else Color.Transparent,
+            ),
+        content = content,
+    )
+}
+
+@Composable
+internal fun ChoiceDivider() {
+    HorizontalDivider(Modifier.padding(horizontal = 16.dp))
+}
+
+/** The chosen answer, the correct answer, and whether they are the same answer. */
+internal data class AnswerResult(val chosen: String, val right: String, val correct: Boolean)
+
+/**
+ * The result of one answer: the chosen answer and the correct answer, each with a symbol and text.
+ * It uses neutral colors only. A status color is only for a status view (DESIGN.md §2.1).
+ */
+@Composable
+internal fun FeedbackGroup(
+    result: AnswerResult,
+    @StringRes action: Int,
+    onAction: () -> Unit,
+    content: @Composable () -> Unit,
+) {
+    PracticeGroup {
+        Column(
+            Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            FeedbackSummary(result, content)
+            Button(onClick = onAction, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Text(stringResource(action))
+            }
+        }
+    }
+}
+
+@Composable
+internal fun FeedbackSummary(result: AnswerResult, content: @Composable () -> Unit) {
+    val correct = result.correct
+    Column(
+        Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(
+            stringResource(if (correct) R.string.lesson_correct else R.string.lesson_review),
+            style = MaterialTheme.typography.titleMedium,
+        )
+        AnswerLine(
+            if (correct) R.drawable.practice_correct else R.drawable.practice_incorrect,
+            stringResource(R.string.lesson_your_answer, result.chosen),
+        )
+        if (!correct) {
+            AnswerLine(
+                R.drawable.practice_correct,
+                stringResource(R.string.lesson_correct_answer, result.right),
+            )
+        }
+        content()
+    }
+}
+
+@Composable
+internal fun AnswerLine(@DrawableRes symbol: Int, text: String) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Icon(painterResource(symbol), contentDescription = null, Modifier.size(20.dp))
+        Text(text, style = MaterialTheme.typography.bodyLarge)
+    }
+}
+
+/** One line of explanation in the feedback. */
+@Composable
+internal fun FeedbackText(text: String) {
+    Text(text, style = MaterialTheme.typography.bodyLarge)
+}

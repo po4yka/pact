@@ -16,14 +16,19 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 
 /**
- * One fact of a result: a [ListItem] row with a [StatusView] (docs/DESIGN.md §4, §9.4).
+ * One fact of a result: a [ListItem] row with the view of a [StatusView] (docs/DESIGN.md §4, §9.4).
  *
  * A fact that Pact did not verify does not use [StatusRole.Verified], for example "A fresh check is
  * necessary" uses [StatusRole.Attention] (docs/DESIGN.md §4). The caller selects the role.
+ *
+ * The [ListItem] merges its children, so the row is one sensitive semantics node and TalkBack reads
+ * the fact as one element. The status view in the row does not make a second node.
  */
 @Composable
 public fun FactListItem(fact: StatusContent, modifier: Modifier = Modifier) {
-    ListItem(modifier = modifier) { StatusView(fact, Modifier.fillMaxWidth()) }
+    ListItem(modifier = modifier.sensitiveData()) {
+        StatusSurface(fact, Modifier.fillMaxWidth())
+    }
 }
 
 /**

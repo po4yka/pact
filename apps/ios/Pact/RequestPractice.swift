@@ -67,6 +67,48 @@ struct PracticeHeader: View {
     }
 }
 
+/// Body text of a practice block. It wraps and uses the full width, so that it is never clipped.
+struct PracticeText: View {
+    let text: Text
+    init(_ key: LocalizedStringKey) { text = Text(key) }
+    init(_ text: Text) { self.text = text }
+
+    var body: some View {
+        text.frame(maxWidth: .infinity, alignment: .leading)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+/// The result of one practice answer: the chosen answer and the correct answer, each with a
+/// symbol and text. It uses neutral colors only, because a status color is only for a status
+/// view (DESIGN.md §2.1). It has no animation (DESIGN.md §2.5).
+struct PracticeFeedback<Details: View>: View {
+    let chosen: Text
+    let correctAnswer: Text
+    let correct: Bool
+    @ViewBuilder let details: () -> Details
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            PracticeText(correct ? "Correct" : "Check the explanation").font(.headline)
+            line(correct ? "checkmark.circle" : "xmark.circle", Text("Your answer: \(chosen)"))
+            if !correct {
+                line("checkmark.circle", Text("Correct answer: \(correctAnswer)"))
+            }
+            details()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func line(_ symbol: String, _ text: Text) -> some View {
+        Label {
+            PracticeText(text)
+        } icon: {
+            Image(systemName: symbol).accessibilityHidden(true)
+        }
+    }
+}
+
 enum ReplyLesson: CaseIterable {
     case decline, expired, invalid, unknown, approve
 
@@ -173,10 +215,12 @@ struct RequestPractice: View {
 
     private func feedback(_ choice: ReplyLesson) -> some View {
         PracticeGroup {
-            VStack(alignment: .leading, spacing: 8) {
-                Text(choice == current ? "Correct" : "Check the explanation").font(.subheadline)
-                Text(current.answer).font(.headline)
-                Text(current.explanation)
+            PracticeFeedback(
+                chosen: Text(choice.answer),
+                correctAnswer: Text(current.answer),
+                correct: choice == current
+            ) {
+                PracticeText(current.explanation)
             }
             .accessibilityElement(children: .combine)
             .accessibilityFocused($focus, equals: .feedback)
