@@ -120,8 +120,7 @@ struct VaultOverview: View {
         Text(vaultText("Key generation \(number.formatted())"))
             .font(.subheadline)
             .monospacedDigit()
-            .contentTransition(reduceMotion ? .identity : .numericText())
-            .animation(reduceMotion ? nil : .smooth(duration: 0.22), value: number)
+            .countTransition(number, reduceMotion: reduceMotion)
     }
 
     private var preferences: some View {

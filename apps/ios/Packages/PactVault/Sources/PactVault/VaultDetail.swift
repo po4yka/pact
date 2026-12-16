@@ -2,6 +2,7 @@
 
 import Foundation
 import PactCoreFFI
+import PactDesign
 import SwiftUI
 
 struct VaultDetail: View {
@@ -25,7 +26,7 @@ struct VaultDetail: View {
         .navigationTitle(Text(panel.title))
         .navigationBarTitleDisplayMode(.inline)
         .disabled(model.isBusy || !visible)
-        .animation(reduceMotion ? nil : .smooth(duration: 0.18), value: model.completed)
+        .animation(PactMotion.effects.animation(reduceMotion: reduceMotion), value: model.completed)
         .onChange(of: visible) { confirmingRotation = false }
         .onChange(of: panel) { confirmingRotation = false }
         .onChange(of: model.status) { confirmingRotation = false }
@@ -132,7 +133,7 @@ struct VaultDetail: View {
             Text(vaultText("Key generation \(generation.formatted())"))
                 .font(.headline)
                 .monospacedDigit()
-                .contentTransition(reduceMotion ? .identity : .numericText())
+                .countTransition(generation, reduceMotion: reduceMotion)
                 .accessibilityAddTraits(.isHeader)
             Text(explanation)
         } footer: {

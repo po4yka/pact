@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import PactCoreFFI
+import PactDesign
 public import SwiftUI
 
 /// The About flow uses one typed path for the stack and the split view
@@ -25,7 +26,7 @@ public struct AboutFlow: View {
         if sizeClass == .regular {
             AboutSplitView {
                 AboutScreen(core: core, selection: router.selectedProfile) { profileID in
-                    withAnimation(reduceMotion ? nil : .smooth) {
+                    withAnimation(PactMotion.spatial.animation(reduceMotion: reduceMotion)) {
                         router.select(profileID)
                     }
                 }

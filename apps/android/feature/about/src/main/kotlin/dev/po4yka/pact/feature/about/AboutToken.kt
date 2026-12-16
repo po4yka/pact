@@ -3,7 +3,7 @@
 package dev.po4yka.pact.feature.about
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
@@ -15,7 +15,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -50,10 +52,12 @@ internal fun AboutToken(motion: Boolean = PactTheme.motionEnabled) {
 @Composable
 private fun TokenInteraction(motion: Boolean) {
     val scope = rememberCoroutineScope()
-    val token = remember(motion, scope) { TokenMotion(scope, motion) }
+    val scheme = MaterialTheme.motionScheme
+    val token = remember(motion, scope, scheme) { TokenMotion(scope, motion, scheme) }
     val travel = with(LocalDensity.current) { 44.dp.toPx() }
     val gesture = rememberDraggableState { delta -> token.drag(delta / travel) }
-    val open = token.open
+    val press = ripple(color = MaterialTheme.colorScheme.surface)
+    val open = token.isOpen
     val description = stringResource(R.string.about_token_label)
     val action = stringResource(if (open) R.string.about_token_close else R.string.about_token_open)
     val position =
@@ -72,13 +76,20 @@ private fun TokenInteraction(motion: Boolean) {
                         contentDescription = description
                         if (!motion) stateDescription = position
                     }
-                    .clickable(role = Role.Button, onClickLabel = action) { token.tap(open) }
+                    .clickable(
+                        interactionSource = null,
+                        indication = press,
+                        role = Role.Button,
+                        onClickLabel = action,
+                    ) {
+                        token.tap(open)
+                    }
                     .draggable(
                         state = gesture,
                         orientation = Orientation.Horizontal,
                         enabled = motion,
                         onDragStarted = { token.startDrag() },
-                        onDragStopped = { token.finishDrag() },
+                        onDragStopped = { velocity -> token.finishDrag(velocity / travel) },
                     ),
         )
         Text(
@@ -95,16 +106,26 @@ private fun TokenInteraction(motion: Boolean) {
     }
 }
 
-private const val OPEN_DURATION_MILLIS = 180
-private const val RETURN_DURATION_MILLIS = 260
+/** The largest release speed, in separations for each second. */
+private const val MAX_RELEASE_SPEED = 30f
 
-private class TokenMotion(private val scope: CoroutineScope, private val motion: Boolean) {
+/**
+ * The halves follow the finger. A release continues the speed of the finger with a spring of the
+ * motion scheme (docs/DESIGN.md §2.5).
+ */
+private class TokenMotion(
+    private val scope: CoroutineScope,
+    private val motion: Boolean,
+    scheme: MotionScheme,
+) {
+    private val open: FiniteAnimationSpec<Float> = scheme.fastSpatialSpec()
+    private val settle: FiniteAnimationSpec<Float> = scheme.defaultSpatialSpec()
     private val animation = Animatable(0f)
     private var play: Job? = null
     private var dragging by mutableStateOf(false)
     private var distance by mutableFloatStateOf(0f)
 
-    val open: Boolean
+    val isOpen: Boolean
         get() = !motion && animation.value > 0f
 
     val separation: Float
@@ -114,8 +135,8 @@ private class TokenMotion(private val scope: CoroutineScope, private val motion:
         play?.cancel()
         play = scope.launch {
             if (motion) {
-                animation.animateTo(1f, tween(OPEN_DURATION_MILLIS))
-                animation.animateTo(0f, tween(RETURN_DURATION_MILLIS))
+                animation.animateTo(1f, open)
+                animation.animateTo(0f, settle)
             } else animation.snapTo(if (wasOpen) 0f else 1f)
         }
     }
@@ -130,9 +151,26 @@ private class TokenMotion(private val scope: CoroutineScope, private val motion:
         distance += delta
     }
 
-    suspend fun finishDrag() {
-        animation.snapTo(abs(distance).coerceIn(0f, 1f))
+    /** [speed] is the horizontal speed of the finger, in travels for each second. */
+    suspend fun finishDrag(speed: Float) {
+        val start = abs(distance).coerceIn(0f, 1f)
+        animation.snapTo(start)
         dragging = false
-        if (motion) animation.animateTo(0f, tween(RETURN_DURATION_MILLIS))
+        if (motion) {
+            animation.animateTo(0f, settle, initialVelocity = releaseSpeed(distance, speed))
+        }
     }
 }
+
+/**
+ * The speed of the separation at the release, in separations for each second. A positive value
+ * opens the halves. Beyond the full travel, an outward movement does not open them more.
+ */
+internal fun releaseSpeed(distance: Float, speed: Float): Float {
+    if (abs(distance) < MIN_SEPARATION) return 0f
+    val outward = if (distance < 0f) -speed else speed
+    if (abs(distance) >= 1f && outward > 0f) return 0f
+    return outward.coerceIn(-MAX_RELEASE_SPEED, MAX_RELEASE_SPEED)
+}
+
+private const val MIN_SEPARATION = 0.01f

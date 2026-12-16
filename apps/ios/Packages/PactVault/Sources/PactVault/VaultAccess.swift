@@ -95,8 +95,11 @@ struct VaultAccess: View {
 
     private var accessDisc: some View {
         SplitDisc(stage: 0, separation: presentedDisc || reduceMotion ? 0 : 0.72)
-            .animation(reduceMotion ? nil : .smooth(duration: 0.26), value: presentedDisc)
-            .animation(reduceMotion ? nil : .smooth(duration: 0.18)) { disc in
+            .animation(
+                PactMotion.slowSpatial.animation(reduceMotion: reduceMotion),
+                value: presentedDisc
+            )
+            .animation(PactMotion.fastSpatial.animation(reduceMotion: reduceMotion)) { disc in
                 disc.scaleEffect(opening && !reduceMotion ? 0.96 : 1)
             }
             .frame(width: 104, height: 104)

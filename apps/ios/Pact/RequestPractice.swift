@@ -168,8 +168,7 @@ struct RequestPractice: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Example \(index + 1) of \(examples.count)")
                             .font(.subheadline.monospacedDigit())
-                            .contentTransition(reduceMotion ? .identity : .numericText())
-                            .animation(reduceMotion ? nil : .smooth(duration: 0.18), value: index)
+                            .countTransition(index, reduceMotion: reduceMotion)
                         Text(current.example)
                             .font(.headline)
                             .fixedSize(horizontal: false, vertical: true)
