@@ -60,40 +60,109 @@ struct ComparisonTests {
         #expect(review.contains("Платежи не разрешаются"))
     }
 
-    @Test
-    func transfersDuringAdmissionKeepBothHalvesNeutral() {
-        func phase(_ action: AdmissionAction, _ code: String? = nil) -> Int? {
-            Step.admission(
-                AdmissionView(
-                    role: .device,
-                    step: "",
-                    fingerprint: code,
-                    actions: [action],
-                    hasPacket: false,
-                    decisionVaultChecks: nil,
-                    deadlineSeconds: nil
-                )
-            ).comparisonPhase
-        }
-        #expect(phase(.readCard) == 0)
-        #expect(phase(.confirmPeer, "00abcdef") == 1)
-        #expect(phase(.readSetup) == 0)
-        #expect(phase(.confirmLink, "fedcba00") == 2)
-        #expect(phase(.verify) == nil)
+    private func admission(_ action: AdmissionAction, _ code: String? = nil) -> Step {
+        .admission(
+            AdmissionView(
+                role: .device,
+                step: "",
+                fingerprint: code,
+                actions: [action, .retry],
+                hasPacket: true,
+                decisionVaultChecks: nil,
+                deadlineSeconds: nil
+            )
+        )
     }
 
     @Test
-    func onlyTheDisplayedCodeHighlightsADiscHalf() {
-        #expect(Step.idle.comparisonPhase == 0)
-        #expect(Step.offer.comparisonPhase == 0)
-        #expect(Step.firstCode("00abcdef").comparisonPhase == 1)
-        #expect(Step.introduction.comparisonPhase == 0)
-        #expect(Step.secondCode("fedcba00").comparisonPhase == 2)
-        #expect(Step.paired.comparisonPhase == nil)
+    func transfersAndRetriesStayNeutralInEveryMode() {
         let trial = QuorumTrial()
-        #expect(Step.quorum(trial, .receive(.card, 0)).comparisonPhase == 0)
-        #expect(Step.quorum(trial, .compare(.card, "00abcdef")).comparisonPhase == 1)
-        #expect(Step.quorum(trial, .receive(.introduction, 2)).comparisonPhase == 0)
-        #expect(Step.quorum(trial, .compare(.introduction, "fedcba00")).comparisonPhase == 2)
+        let transfers: [Step] = [
+            .offer, .introduction, .quorum(trial, .receive(.card, 0)),
+            .quorum(trial, .receive(.introduction, 2)), admission(.readCard), admission(.readSetup),
+        ]
+        for step in transfers {
+            #expect(step.comparisonPhase(busy: false, hasProblem: false) == .transfer)
+            #expect(step.comparisonPhase(busy: true, hasProblem: false) == .working)
+            #expect(step.comparisonPhase(busy: false, hasProblem: true) == .missing)
+        }
+        for phase in [ComparisonPhase.ready, .transfer, .working, .missing, .paused, .unavailable] {
+            #expect(phase.disc == 0)
+        }
+    }
+
+    @Test
+    func onlyAVisibleCodeHighlightsItsHalf() {
+        let trial = QuorumTrial()
+        let checks: [(Step, ComparisonPhase)] = [
+            (.firstCode("00abcdef"), .first), (.secondCode("fedcba00"), .second),
+            (.quorum(trial, .compare(.card, "00abcdef")), .first),
+            (.quorum(trial, .compare(.introduction, "fedcba00")), .second),
+            (admission(.confirmPeer, "00abcdef"), .first),
+            (admission(.confirmLink, "fedcba00"), .second),
+        ]
+        for (step, phase) in checks {
+            #expect(step.comparisonPhase(busy: false, hasProblem: false) == phase)
+            #expect(step.comparisonPhase(busy: true, hasProblem: false) == .working)
+            #expect(step.comparisonPhase(busy: false, hasProblem: true) == .paused)
+        }
+        #expect(ComparisonPhase.first.disc == 1)
+        #expect(ComparisonPhase.second.disc == 2)
+        for step in [
+            Step.firstCode(""), .quorum(trial, .compare(.introduction, " ")),
+            admission(.confirmLink),
+        ] {
+            #expect(step.comparisonPhase(busy: false, hasProblem: false) == .unavailable)
+        }
+    }
+
+    @Test
+    func closedSessionsAndResultsDoNotShowAComparison() {
+        #expect(Step.idle.comparisonPhase(busy: false, hasProblem: false) == .ready)
+        #expect(Step.idle.comparisonPhase(busy: true, hasProblem: false) == .working)
+        #expect(Step.idle.comparisonPhase(busy: false, hasProblem: true) == nil)
+        for step in [
+            Step.paired, .waiting(100, updated: false), .sent(false),
+            .quorum(QuorumTrial(), .applied), admission(.verify),
+        ] {
+            #expect(step.comparisonPhase(busy: false, hasProblem: false) == nil)
+            #expect(step.comparisonPhase(busy: true, hasProblem: false) == nil)
+        }
+    }
+
+    @MainActor
+    @Test
+    func theComparisonHeaderFitsRussianLabelsAtCompactWidth() throws {
+        let phases: [ComparisonPhase] = [.transfer, .first, .working, .missing, .second]
+        let headers = VStack(alignment: .leading, spacing: 16) {
+            ForEach(phases, id: \.self) { phase in
+                ComparisonHeader(phase: phase, progress: nil)
+            }
+        }
+        .padding()
+        .frame(width: 360)
+        .environment(\.locale, Locale(identifier: "ru"))
+        .background(Color(uiColor: .systemBackground))
+        let host = UIHostingController(rootView: headers)
+        let size = host.sizeThatFits(
+            in: CGSize(width: 360, height: CGFloat.greatestFiniteMagnitude)
+        )
+        let scene = try #require(
+            UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
+        )
+        let window = UIWindow(windowScene: scene)
+        window.frame = CGRect(origin: .zero, size: size)
+        host.safeAreaRegions = []
+        window.rootViewController = host
+        window.isHidden = false
+        defer { window.isHidden = true }
+        let view = try #require(host.view)
+        view.layoutIfNeeded()
+        let image = UIGraphicsImageRenderer(size: size).image { _ in
+            let rendered = view.drawHierarchy(in: view.bounds, afterScreenUpdates: true)
+            #expect(rendered)
+        }
+        #expect(image.size.height >= 64 * CGFloat(phases.count))
+        Attachment.record(try #require(image.pngData()), named: "disc-ru.png")
     }
 }

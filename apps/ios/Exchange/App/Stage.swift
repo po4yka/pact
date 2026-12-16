@@ -69,6 +69,16 @@ final class StageModel {
         step = .idle
     }
 
+    var comparisonPhase: ComparisonPhase? {
+        step.comparisonPhase(busy: busy, hasProblem: problem != nil)
+    }
+
+    func showCurrentCode(generation expected: UUID) {
+        guard generation == expected, comparisonPhase == .paused else { return }
+        problem = nil
+        generation = UUID()
+    }
+
     func didCopyProof(generation expected: UUID) {
         guard !busy, generation == expected, case .proof(let expiry) = step else { return }
         step = expiry.map { .waiting($0, updated: true) } ?? .paired
@@ -100,6 +110,7 @@ final class StageModel {
                 task = nil
             } catch is MissingInput {
                 guard generation == expected else { return }
+                generation = UUID()
                 progress = nil
                 problem = String(
                     localized: "Copy the required file to this device by USB, then try again."

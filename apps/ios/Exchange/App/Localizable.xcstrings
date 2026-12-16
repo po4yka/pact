@@ -601,6 +601,16 @@
         }
       }
     },
+    "Exchange files by USB": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обменяйтесь файлами по USB"
+          }
+        }
+      }
+    },
     "Exchange the %@ by USB. On each device, copy out to the other device’s in.": {
       "localizations": {
         "ru": {
@@ -1171,6 +1181,16 @@
         }
       }
     },
+    "Show the current code": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показать текущий код"
+          }
+        }
+      }
+    },
     "Sign a decline for D2": {
       "localizations": {
         "ru": {
@@ -1307,6 +1327,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Изменение могло сохраниться. Сеанс завершён. Завершите тест на всех устройствах и повторите сопряжение."
+          }
+        }
+      }
+    },
+    "The code is unavailable. End this test.": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Код недоступен. Завершите тест."
           }
         }
       }
@@ -1637,6 +1667,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Голосующий"
+          }
+        }
+      }
+    },
+    "Waiting for a file": {
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ожидание файла"
           }
         }
       }

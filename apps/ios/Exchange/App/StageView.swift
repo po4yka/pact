@@ -18,22 +18,22 @@ struct StageView: View {
                         "Development test. Compare devices in person. This test cannot approve a payment."
                     )
                 }
-                if let phase = model.step.comparisonPhase, model.step != .idle || mode == .contact {
-                    pairingStep(phase)
-                }
-                Section {
-                    content
-                }
-                .disabled(model.busy)
-                if model.busy {
-                    if let progress = model.progress {
-                        ProgressView { Text(verbatim: progress) }
-                    } else {
-                        ProgressView("Waiting for the operation")
-                    }
+                let phase = model.comparisonPhase
+                if let phase, phase != .ready || mode == .contact {
+                    ComparisonHeader(phase: phase, progress: model.progress)
                 }
                 if let problem = model.problem {
-                    Text(problem)
+                    Text(verbatim: problem)
+                }
+                if model.busy {
+                    if phase != .working {
+                        OperationProgress(progress: model.progress)
+                    }
+                } else if phase == .paused {
+                    let current = model.generation
+                    Button("Show the current code") { model.showCurrentCode(generation: current) }
+                } else if phase != .unavailable {
+                    Section { content }
                 }
                 if case .admission = model.step {
                     Button("Lock admission on this device") { model.end() }
@@ -41,9 +41,10 @@ struct StageView: View {
                     Button(role: .destructive) {
                         model.end()
                     } label: {
-                        switch model.step {
-                        case .firstCode, .secondCode: Text("Codes differ. End test")
-                        default: Text("End test")
+                        if phase == .first || phase == .second {
+                            Text("Codes differ. End test")
+                        } else {
+                            Text("End test")
                         }
                     }
                 }
@@ -207,23 +208,6 @@ struct StageView: View {
     }
 
     @ViewBuilder
-    private func pairingStep(_ stage: Int) -> some View {
-        HStack(spacing: 16) {
-            SplitDisc(stage: stage).frame(width: 64, height: 64)
-            Group {
-                switch stage {
-                case 1: Text("Comparison 1 of 2 · Public data")
-                case 2: Text("Comparison 2 of 2 · Encrypted data")
-                default:
-                    Text(
-                        "Compare two codes in person, first for the offer and then for the introduction."
-                    )
-                }
-            }.font(.headline).accessibilityAddTraits(.isHeader)
-        }
-    }
-
-    @ViewBuilder
     private func comparison(_ code: String, match: Action) -> some View {
         Text("Compare every character on both screens in person. End the test if anything differs.")
         Fingerprint(code: code)
@@ -269,21 +253,82 @@ struct ContactApproval: View {
     }
 }
 
-extension Step {
-    nonisolated var comparisonPhase: Int? {
+struct ComparisonHeader: View {
+    let phase: ComparisonPhase
+    let progress: String?
+
+    var body: some View {
+        HStack(spacing: 16) {
+            SplitDisc(stage: phase.disc).frame(width: 64, height: 64)
+            Group {
+                switch phase {
+                case .first: Text("Comparison 1 of 2 · Public data")
+                case .second: Text("Comparison 2 of 2 · Encrypted data")
+                case .working: OperationProgress(progress: progress)
+                case .transfer: Text("Exchange files by USB")
+                case .missing, .paused: Text("Waiting for a file")
+                case .unavailable: Text("The code is unavailable. End this test.")
+                case .ready:
+                    Text(
+                        "Compare two codes in person, first for the offer and then for the introduction."
+                    )
+                }
+            }.font(.headline).accessibilityAddTraits(.isHeader)
+        }
+    }
+}
+
+private struct OperationProgress: View {
+    let progress: String?
+
+    var body: some View {
+        if let progress {
+            ProgressView { Text(verbatim: progress) }
+        } else {
+            ProgressView("Waiting for the operation")
+        }
+    }
+}
+
+nonisolated enum ComparisonPhase {
+    case ready, transfer, working, missing, paused, unavailable, first, second
+
+    var disc: Int {
         switch self {
-        case .idle, .offer, .introduction, .quorum(_, .receive): return 0
-        case .firstCode: return 1
-        case .secondCode: return 2
-        case .quorum(_, .compare(let round, _)):
-            return round == .card ? 1 : 2
+        case .first: 1
+        case .second: 2
+        default: 0
+        }
+    }
+}
+
+extension Step {
+    nonisolated func comparisonPhase(busy: Bool, hasProblem: Bool) -> ComparisonPhase? {
+        func comparison(_ phase: ComparisonPhase, _ code: String?) -> ComparisonPhase {
+            if busy { return .working }
+            guard let code, !code.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                return .unavailable
+            }
+            return hasProblem ? .paused : phase
+        }
+        switch self {
+        case .idle:
+            if hasProblem { return nil }
+            return busy ? .working : .ready
+        case .offer, .introduction, .quorum(_, .receive): break
+        case .firstCode(let code): return comparison(.first, code)
+        case .secondCode(let code): return comparison(.second, code)
+        case .quorum(_, .compare(let round, let code)):
+            return comparison(round == .card ? .first : .second, code)
         case .admission(let view):
-            if view.actions.contains(.readCard) || view.actions.contains(.readSetup) { return 0 }
-            guard view.fingerprint != nil else { return nil }
-            if view.actions.contains(.confirmPeer) { return 1 }
-            if view.actions.contains(.confirmLink) { return 2 }
-            return nil
+            if view.actions.contains(.confirmPeer) { return comparison(.first, view.fingerprint) }
+            if view.actions.contains(.confirmLink) { return comparison(.second, view.fingerprint) }
+            guard view.actions.contains(.readCard) || view.actions.contains(.readSetup) else {
+                return nil
+            }
         default: return nil
         }
+        if busy { return .working }
+        return hasProblem ? .missing : .transfer
     }
 }
