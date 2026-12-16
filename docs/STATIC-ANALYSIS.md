@@ -195,7 +195,7 @@ The user selected SwiftLint. It adds rules that `swift format` and the compiler 
 
 ### 5.5. Sanitizers
 
-- The test plan `apps/ios/Pact.xctestplan` has one configuration for each sanitizer. `apps/ios/sanitize.sh` runs them. A Swift package has no test plan, so the script runs the tests of each package with the sanitizer flag.
+- The plans `Pact.xctestplan` and `PactPackages.xctestplan` in `apps/ios/` each have a default configuration and one configuration per sanitizer. `apps/ios/sanitize.sh` runs both plans with the selected sanitizer.
 - The Rust static library is not instrumented. The sanitizers check the Swift code and the calls into the generated bindings. Miri checks the Rust code without FFI and the Rust tests of the slot ABI ([§3.6](#36-dynamic-analysis-in-ci)).
 - The Clang static analyzer (`xcodebuild analyze`) is not used. It checks C and Objective-C code, and Pact has no such code in the application.
 
@@ -301,7 +301,9 @@ The CI facts that no workflow line explains:
 - Clippy runs for the Linux host target only. The workspace has no code under `cfg(target_os = …)`; the change that adds such code also lints it for its target.
 - A step of a test job runs also when an earlier test step failed, so one run reports each result.
 - Maven Central can answer HTTP 429 (too many requests) for a Robolectric JAR file, so that no test runs. In that case, rerun the failed job.
-- `ios-lint` and `ios-test` run on the GitHub-hosted image `xcode-27`, which the user selected.
+- The iOS builds use the GitHub-hosted image `xcode-27`. The Stage B job builds its own bridge in parallel with `ios-xcframework`. The latter builds and checks both Rust slices once. Each matrix job downloads the artifact from the same workflow run and checks its digest.
+- The matrix runs `ios-default`, `ios-packages`, `ios-asan`, `ios-tsan`, and `ios-lint` independently. A failure does not cancel the other jobs. The caches cover Cargo dependencies, Swift package sources, and SwiftLint dependencies. The jobs do not cache simulator state, DerivedData, or test results.
+- The Linux job `ios-test` requires the framework, Stage B, and the matrix to succeed. It compares the six test inventories from the current run. A missing inventory, a missing test bundle, or a different test or skip result fails the check. The framework and inventory artifacts expire after three days. To repeat a check after they expire, rerun the full workflow.
 
 The change that adds a test suite adds its command to a test job. The release conditions of [ARCHITECTURE.md §17](ARCHITECTURE.md#17-security-verification-and-release-conditions) are separate from these gates.
 
