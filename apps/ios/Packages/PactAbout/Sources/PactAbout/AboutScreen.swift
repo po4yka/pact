@@ -5,11 +5,12 @@ import SwiftUI
 
 struct AboutScreen: View {
     let core: any PactCore
+    /// The flow owns the model, so the loaded profiles stay when the layout changes.
+    @Binding var model: AboutModel?
     var selection: ProfileID?
     var zoom: Namespace.ID?
     let onOpenProfile: (ProfileID) -> Void
 
-    @State private var model: AboutModel?
     @State private var attempt = 0
 
     var body: some View {

@@ -16,16 +16,39 @@ public struct AboutFlow: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Namespace private var profileZoom
     @State private var router = AboutRouter()
+    @State private var width: CGFloat?
+    @State private var model: AboutModel?
 
     /// Creates the flow. It reads the Rust core from the environment.
     public init() {}
 
     /// The layout adapts to the current width without changing the selected profile.
     public var body: some View {
+        layout.onGeometryChange(for: CGFloat.self) {
+            $0.size.width
+        } action: {
+            width = $0
+        }
+    }
+
+    private var split: Bool {
+        sizeClass == .regular && (width ?? .infinity) >= PactLayout.splitMinimumWidth
+    }
+
+    private var modelBinding: Binding<AboutModel?> {
+        Binding {
+            model
+        } set: {
+            model = $0
+        }
+    }
+
+    @ViewBuilder private var layout: some View {
         @Bindable var router = router
-        if sizeClass == .regular {
+        if split {
             AboutSplitView {
-                AboutScreen(core: core, selection: router.selectedProfile) { profileID in
+                AboutScreen(core: core, model: modelBinding, selection: router.selectedProfile) {
+                    profileID in
                     withAnimation(PactMotion.spatial.animation(reduceMotion: reduceMotion)) {
                         router.select(profileID)
                     }
@@ -44,7 +67,8 @@ public struct AboutFlow: View {
             }
         } else {
             NavigationStack(path: $router.path) {
-                AboutScreen(core: core, zoom: reduceMotion ? nil : profileZoom) { profileID in
+                AboutScreen(core: core, model: modelBinding, zoom: reduceMotion ? nil : profileZoom)
+                { profileID in
                     router.open(.profile(profileID))
                 }
                 .navigationDestination(for: AboutRoute.self) { route in
@@ -68,12 +92,21 @@ extension EnvironmentValues {
 }
 
 /// Keep the selected row beside its details when the window has space for both.
+/// The split view starts with both columns visible, so that a regular-width window shows the
+/// About screen.
 struct AboutSplitView<Sidebar: View, Detail: View>: View {
     @ViewBuilder let sidebar: () -> Sidebar
     @ViewBuilder let detail: () -> Detail
+    @State private var columns = NavigationSplitViewVisibility.all
 
     var body: some View {
-        NavigationSplitView {
+        NavigationSplitView(
+            columnVisibility: Binding {
+                columns
+            } set: {
+                columns = $0
+            }
+        ) {
             sidebar()
                 .environment(\.isAboutSidebar, true)
                 .navigationSplitViewColumnWidth(min: 300, ideal: 360)
