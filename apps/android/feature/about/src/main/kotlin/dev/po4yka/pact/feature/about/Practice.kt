@@ -111,21 +111,7 @@ internal fun RequestPractice() {
     var choice by rememberSaveable { mutableStateOf<Lesson?>(null) }
     val current = Lesson.entries[index]
     Practice(R.string.request_lesson, R.string.request_notice, index to choice) {
-        Surface(
-            shape = MaterialTheme.shapes.large,
-            color = MaterialTheme.colorScheme.surfaceContainer,
-        ) {
-            Column(
-                Modifier.fillMaxWidth().padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Text(
-                    stringResource(R.string.lesson_count, index + 1, Lesson.entries.size),
-                    style = MaterialTheme.typography.labelLarge,
-                )
-                Text(stringResource(current.example), style = MaterialTheme.typography.titleMedium)
-            }
-        }
+        RequestExample(index, current)
         if (choice == null) {
             Text(stringResource(R.string.request_question), Modifier.semantics { heading() })
             for (answer in
@@ -164,6 +150,25 @@ internal fun RequestPractice() {
 }
 
 @Composable
+private fun RequestExample(index: Int, current: Lesson) {
+    Surface(
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surfaceContainer,
+    ) {
+        Column(
+            Modifier.fillMaxWidth().padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                stringResource(R.string.lesson_count, index + 1, Lesson.entries.size),
+                style = MaterialTheme.typography.labelLarge,
+            )
+            Text(stringResource(current.example), style = MaterialTheme.typography.titleMedium)
+        }
+    }
+}
+
+@Composable
 private fun Feedback(correct: Boolean, conclusion: String, details: String) {
     Column(
         Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
@@ -175,19 +180,26 @@ private fun Feedback(correct: Boolean, conclusion: String, details: String) {
     }
 }
 
+private const val CODE_ROWS = 4
+private const val GROUP_DIGITS = 4
+private const val BITS_PER_DIGIT = 4
+private const val HEX_RADIX = 1 shl BITS_PER_DIGIT
+
 /** Short random samples for reading practice. No code is used for pairing. */
 internal class CodeExercise(
-    val difference: Int? = if (Random.nextBoolean()) Random.nextInt(1, 5) else null,
+    val difference: Int? = if (Random.nextBoolean()) Random.nextInt(1, CODE_ROWS + 1) else null,
 ) {
     val rows =
-        (1..4).map { number ->
-            val value = Random.nextInt(65536)
+        (1..CODE_ROWS).map { number ->
+            val value = Random.nextInt(1 shl (GROUP_DIGITS * BITS_PER_DIGIT))
             val second =
-                if (number == difference) value xor (1 shl (4 * Random.nextInt(4))) else value
+                if (number == difference)
+                    value xor (1 shl (BITS_PER_DIGIT * Random.nextInt(GROUP_DIGITS)))
+                else value
             value.hexGroup() to second.hexGroup()
         }
 
-    private fun Int.hexGroup() = toString(16).uppercase().padStart(4, '0')
+    private fun Int.hexGroup() = toString(HEX_RADIX).uppercase().padStart(GROUP_DIGITS, '0')
 }
 
 @Composable
@@ -202,20 +214,9 @@ internal fun ContactPractice() {
                 style = MaterialTheme.typography.titleMedium,
             )
         } else {
-            Feedback(
-                correct == true,
-                if (difference == null) stringResource(R.string.contact_equal)
-                else stringResource(R.string.contact_difference, difference),
-                if (difference == null) "" else stringResource(R.string.contact_explain),
-            )
-            Button(
-                onClick = {
-                    exercise = CodeExercise()
-                    correct = null
-                },
-                Modifier.fillMaxWidth().heightIn(min = 48.dp),
-            ) {
-                Text(stringResource(R.string.contact_retry))
+            ContactFeedback(correct == true, difference) {
+                exercise = CodeExercise()
+                correct = null
             }
         }
         exercise.rows.forEachIndexed { index, row ->
@@ -228,12 +229,7 @@ internal fun ContactPractice() {
                     CodeRow(number, row)
                 }
             } else {
-                val color =
-                    if (number == difference) MaterialTheme.colorScheme.secondaryContainer
-                    else MaterialTheme.colorScheme.surfaceContainer
-                Surface(shape = MaterialTheme.shapes.medium, color = color) {
-                    Box(Modifier.padding(16.dp)) { CodeRow(number, row) }
-                }
+                RevealedCodeRow(number, row, changed = number == difference)
             }
         }
         if (correct == null) {
@@ -244,6 +240,29 @@ internal fun ContactPractice() {
                 Text(stringResource(R.string.contact_same))
             }
         }
+    }
+}
+
+@Composable
+private fun ContactFeedback(correct: Boolean, difference: Int?, onRetry: () -> Unit) {
+    Feedback(
+        correct,
+        if (difference == null) stringResource(R.string.contact_equal)
+        else stringResource(R.string.contact_difference, difference),
+        if (difference == null) "" else stringResource(R.string.contact_explain),
+    )
+    Button(onClick = onRetry, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+        Text(stringResource(R.string.contact_retry))
+    }
+}
+
+@Composable
+private fun RevealedCodeRow(number: Int, row: Pair<String, String>, changed: Boolean) {
+    val color =
+        if (changed) MaterialTheme.colorScheme.secondaryContainer
+        else MaterialTheme.colorScheme.surfaceContainer
+    Surface(shape = MaterialTheme.shapes.medium, color = color) {
+        Box(Modifier.padding(16.dp)) { CodeRow(number, row) }
     }
 }
 
