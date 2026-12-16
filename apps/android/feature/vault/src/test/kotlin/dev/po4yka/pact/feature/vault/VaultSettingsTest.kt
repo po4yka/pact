@@ -43,6 +43,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowDialog
 
@@ -129,17 +130,20 @@ class VaultAccessTest {
         }
         compose.onNodeWithText("Create vault").assertIsDisplayed()
         compose.onNodeWithText("Unlock vault").assertDoesNotExist()
+        compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/vault_create.png")
         compose.onNodeWithText("Create vault").performSemanticsAction(SemanticsActions.OnClick)
         support.value = supported.copy(authentication = AuthenticationSupport.SET_LOCK)
         compose.onNodeWithText("Create vault").assertDoesNotExist()
         compose.onNodeWithText("Check again").assertIsDisplayed()
         compose.onNodeWithText("Set a PIN", substring = true).assertIsDisplayed()
+        compose.onRoot().assertAccessible()
         compose.onNodeWithText("Check again").performSemanticsAction(SemanticsActions.OnClick)
         support.value = supported
         state.value = VaultUiState(entry = VaultEntry.RESUME)
         compose.onNodeWithText("Continue setup").assertIsDisplayed()
         compose.onNodeWithText("Create vault").assertDoesNotExist()
+        compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/vault_resume.png")
         compose.onNodeWithText("Continue setup").performClick()
         assertEquals(listOf(VaultEntry.CREATE, null, VaultEntry.RESUME), actions)
@@ -147,9 +151,11 @@ class VaultAccessTest {
         compose.onNodeWithText("Check again").assertIsDisplayed()
         compose.onNodeWithText("Create vault").assertDoesNotExist()
         compose.onNodeWithText("Unlock vault").assertDoesNotExist()
+        compose.onRoot().assertAccessible()
         state.value = VaultUiState(needsReconciliation = true, entry = VaultEntry.CREATE)
         compose.onNodeWithText("Create vault").assertDoesNotExist()
         compose.onNodeWithText("The change may be saved", substring = true).assertIsDisplayed()
+        compose.onRoot().assertAccessible()
     }
 
     @Test
@@ -164,15 +170,18 @@ class VaultAccessTest {
         compose.onNodeWithText("Unlocking vault…").assertIsDisplayed()
         compose.runOnIdle { state.value = VaultUiState(error = PactErrorCategory.CANCELLED) }
         compose.onNodeWithText("Sign-in canceled").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/vault_canceled.png")
         compose.onNodeWithText("Vault unavailable").assertDoesNotExist()
         compose.onNodeWithText("Try again").performClick()
         assertEquals(listOf<VaultEntry?>(null), requests)
         state.value = state.value.copy(cancelledWhileOpen = true)
         compose.onNodeWithText("Action canceled").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
         state.value = state.value.copy(needsReconciliation = true)
         compose.onNodeWithText("Check the last change").assertIsDisplayed()
         compose.onNodeWithText("Try again").assertDoesNotExist()
+        compose.onRoot().assertAccessible()
         compose.onNodeWithText("Check again").performScrollTo().performClick()
         assertEquals(listOf<VaultEntry?>(null, null), requests)
     }
@@ -188,6 +197,7 @@ class VaultAccessTest {
         compose.onNodeWithText("Checking vault…").assertIsDisplayed()
         compose.runOnIdle { state.value = VaultUiState(error = PactErrorCategory.STORAGE_FAILURE) }
         compose.onNodeWithText("Check again").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/vault_failure.png")
     }
 
@@ -205,6 +215,7 @@ class VaultAccessTest {
         compose.onNodeWithText("Unlock vault").assertIsDisplayed()
         compose.onNodeWithText("Create vault").assertDoesNotExist()
         compose.onNodeWithText("Show device details").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/$file")
     }
 
@@ -243,6 +254,7 @@ class VaultAccessTest {
         compose.onNodeWithText("Vault locked").assertIsDisplayed()
         compose.onNodeWithText("Unlocking vault…").assertIsDisplayed().assertIsNotEnabled()
         compose.onNodeWithText("Lock vault").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
     }
 
     @Test
@@ -263,6 +275,7 @@ class VaultAccessTest {
             .onNodeWithText("Show device details")
             .performSemanticsAction(SemanticsActions.OnClick)
         details.performScrollTo().assertIsDisplayed()
+        compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/vault_details.png")
         compose.onNodeWithText("Hide device details").performScrollTo().performClick()
         details.assertDoesNotExist()
@@ -275,6 +288,7 @@ class VaultSettingsTest {
     @get:Rule val compose = createComposeRule()
 
     @Test
+    @Config(qualifiers = "xxhdpi")
     fun editingTheVaultNameOnlySavesAfterTheUserConfirms() {
         val status = VaultStatus(4uL, "Personal", 1uL, null)
         val saved = mutableListOf<String>()
@@ -295,12 +309,15 @@ class VaultSettingsTest {
         compose.onNodeWithText("Personal").assertDoesNotExist()
         compose.runOnIdle { state.value = VaultUiState(status = status) }
         compose.onNodeWithText("Key generation 4").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/vault_overview.png")
         open("Vault name")
+        compose.onRoot().assertAccessible(exemptDisabledText = true)
         compose.onRoot().captureRoboImage("src/test/screenshots/vault_name.png")
         compose.onNodeWithText("Save name").assertIsNotEnabled()
         compose.onNodeWithText("Work").performScrollTo().performClick()
         compose.onNodeWithText("Leaving the vault", substring = true).assertExists()
+        compose.onRoot().assertAccessible()
         assertEquals(emptyList<String>(), saved)
         compose.onNodeWithText("Save name").performScrollTo().performClick()
         assertEquals(listOf("Work"), saved)
@@ -327,10 +344,12 @@ class VaultSettingsTest {
         assertSensitive("Key generation 3")
         open("Stored data")
         assertSensitive("Encryption key generation 4")
+        compose.onRoot().assertAccessible()
         goBack()
         open("Incoming requests")
         assertSensitive("Recipient key generation 3")
         assertSensitive("At the last check, Pact retained recipient key generation 2.")
+        compose.onRoot().assertAccessible()
         goBack()
         open("Vault name")
         assertSensitive("Savings")
@@ -374,6 +393,7 @@ class VaultSettingsTest {
         }
         open("Incoming requests")
         val rotate = compose.onNodeWithText("Rotate recipient key")
+        compose.onRoot().assertAccessible()
         val confirm = compose.onNodeWithText("Confirm recipient key rotation")
         rotate.performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("up to 24 hours", substring = true).assertIsDisplayed()
@@ -384,6 +404,7 @@ class VaultSettingsTest {
         assertTrue(window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE != 0)
         assertTrue(window.decorView.isAccessibilityDataSensitive)
         assertTrue(window.decorView.filterTouchesWhenObscured)
+        compose.onNode(isDialog()).assertAccessible()
         compose.onNode(isDialog()).captureRoboImage("src/test/screenshots/$file.png")
         compose.runOnIdle { dialog.onBackPressedDispatcher.onBackPressed() }
         confirm.assertDoesNotExist()
@@ -400,6 +421,7 @@ class VaultSettingsTest {
     }
 
     @Test
+    @Config(qualifiers = "xxhdpi")
     fun refreshingKeysPreservesAnEditUntilTheVaultLocks() {
         val status = mutableStateOf<VaultStatus?>(VaultStatus(4uL, "Personal", 1uL, null))
         compose.setContent {
@@ -433,6 +455,7 @@ class VaultSettingsTest {
         }
         compose.runOnIdle { status.value = VaultStatus(5uL, "Family", 2uL, 1uL) }
         compose.onNodeWithText("The saved name changed", substring = true).assertExists()
+        compose.onRoot().assertAccessible(exemptDisabledText = true)
         save.assertIsNotEnabled()
         compose.onNodeWithText("Use saved name").performScrollTo().performClick()
         compose.onNodeWithText("Family").assertIsSelected()

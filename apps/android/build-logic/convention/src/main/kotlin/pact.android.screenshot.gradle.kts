@@ -11,4 +11,5 @@ dependencies {
     "debugImplementation"(pactLibrary("compose-ui-test-manifest"))
     "testImplementation"(pactLibrary("roborazzi"))
     "testImplementation"(pactLibrary("roborazzi-compose"))
+    "testImplementation"(pactLibrary("roborazzi-accessibility-check"))
 }

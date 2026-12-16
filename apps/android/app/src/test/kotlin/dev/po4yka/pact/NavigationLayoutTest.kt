@@ -60,16 +60,20 @@ class NavigationLayoutTest {
         }
         compose.onNodeWithText("Запросы").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("Запрос отклонён").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/navigation_requests_ru.png")
         compose.onNodeWithText("Запрос подтверждён").performClick()
         compose.onNodeWithText("Посмотрите пояснение").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
         compose.onNodeWithText("Следующий пример").performScrollTo().performClick()
         compose.onNodeWithText("Срок истёк").performScrollTo().performClick()
         compose.onNodeWithText("Верно").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
         compose.onNodeWithText("Контакты").performClick()
         compose.onNodeWithText("Все строки совпадают").performScrollTo().performClick()
         compose.onNodeWithText("Новые коды").performScrollTo().performClick()
         compose.onNodeWithText("Все строки совпадают").performScrollTo().assertIsDisplayed()
+        compose.onRoot().assertAccessible()
     }
 
     @Test
@@ -78,6 +82,7 @@ class NavigationLayoutTest {
         compose.setContent { PactTheme { PactNavDisplay(onLeaveVault = {}) {} } }
         compose.onNodeWithText("Requests").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("Read a reply").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
         compose.mainClock.autoAdvance = false
         for ((tab, title, previous) in
             listOf(
@@ -96,6 +101,8 @@ class NavigationLayoutTest {
             compose.onNodeWithText(title).assertIsDisplayed()
         }
         compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+        compose.onRoot().assertAccessible()
     }
 
     private fun checkLayout(file: String) {
@@ -114,6 +121,7 @@ class NavigationLayoutTest {
             compose.onAllNodesWithText("Check again").fetchSemanticsNodes().size == 1
         }
         compose.onNodeWithText("Check again").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/navigation_$file.png")
     }
 }

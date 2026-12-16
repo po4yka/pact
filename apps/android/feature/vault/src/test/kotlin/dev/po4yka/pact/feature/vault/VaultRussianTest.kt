@@ -53,6 +53,7 @@ class VaultRussianTest {
         compose.onNodeWithText("Личное").assertIsDisplayed()
         compose.onNodeWithText("Заблокировать").assertIsDisplayed()
         compose.onNodeWithText("Ключ поколения 2").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/vault_overview_ru.png")
         compose.onNodeWithText("Имя хранилища").performClick()
         compose.onNodeWithText("Личное").assertIsSelected()
@@ -78,6 +79,7 @@ class VaultRussianTest {
             }
         }
         compose.onNodeWithContentDescription("Заблокировать").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/vault_overview_ru_large.png")
         compose
             .onNodeWithText("Входящие запросы")
