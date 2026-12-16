@@ -4,8 +4,8 @@ package dev.po4yka.pact.core.designsystem
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
+import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
@@ -38,8 +38,6 @@ import androidx.compose.ui.unit.dp
 internal const val DISC_HALF_PATH =
     "M 47 5.1 Q 49.4 5 49 7.5 L 43.1 45.25 Q 42.7 47.25 44.5 48.2 L 48.5 51.8 Q 50.3 52.75 49.9 54.75 L 44 92.5 Q 43.6 94.7 41.4 94.17 C 20.66 90.15 5 71.92 5 50 C 5 26.16 23.55 6.65 47 5.1 Z"
 
-private const val GAP_DURATION_MILLIS = 260
-private const val ENGRAVING_DURATION_MILLIS = 310
 private const val HALF_TURN_DEGREES = 180f
 
 /** Stage 0 is neutral. Only the comparison step changes tone. The cut stays open. */
@@ -62,8 +60,9 @@ internal fun SettlingDisc(
     modifier: Modifier = Modifier,
 ) {
     val enabled = environment.motion
-    val gap = rememberSettlement(settle, enabled, GAP_DURATION_MILLIS)
-    val lines = rememberSettlement(settle, enabled, ENGRAVING_DURATION_MILLIS)
+    val motion = MaterialTheme.motionScheme
+    val gap = rememberSettlement(settle, enabled, motion.defaultSpatialSpec())
+    val lines = rememberSettlement(settle, enabled, motion.slowSpatialSpec())
     DiscFace(
         stage = 0,
         modifier = modifier,
@@ -77,12 +76,11 @@ internal fun SettlingDisc(
 private fun rememberSettlement(
     settle: Boolean,
     enabled: Boolean,
-    durationMillis: Int,
+    spec: FiniteAnimationSpec<Float>,
 ): Animatable<Float, AnimationVector1D> {
     val animation = remember { Animatable(if (settle && enabled) 1f else 0f) }
     LaunchedEffect(enabled) {
-        if (enabled && animation.value > 0f) animation.animateTo(0f, tween(durationMillis))
-        else animation.snapTo(0f)
+        if (enabled && animation.value > 0f) animation.animateTo(0f, spec) else animation.snapTo(0f)
     }
     return animation
 }

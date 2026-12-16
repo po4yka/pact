@@ -8,6 +8,8 @@ import LocalAuthentication
 nonisolated struct VaultReadiness: Sendable {
     let authentication: VaultAuthentication
     let secureEnclaveAvailable: Bool
+    /// Names the Settings item for the passcode. iOS has no link to that item.
+    var biometry: LABiometryType = .none
 
     @concurrent
     static func check() async -> Self {
@@ -25,15 +27,32 @@ nonisolated struct VaultReadiness: Sendable {
         )
         return Self(
             authentication: authentication,
-            secureEnclaveAvailable: SecureEnclave.isAvailable
+            secureEnclaveAvailable: SecureEnclave.isAvailable,
+            biometry: context.biometryType
         )
     }
 
     var signingGuidance: LocalizedStringResource {
         if secureEnclaveAvailable {
-            vaultText("Secure Enclave is available. Signing needs a separate key check.")
+            vaultText(
+                "This device has protected hardware for keys. Signing keys need a separate check."
+            )
         } else {
-            vaultText("Secure Enclave signing is unavailable. The local vault uses the Keychain.")
+            vaultText(
+                """
+                This device has no protected hardware for keys. \
+                The vault keeps its keys in the system keychain.
+                """
+            )
+        }
+    }
+
+    var authenticationGuidance: LocalizedStringResource {
+        guard authentication == .needsPasscode else { return authentication.guidance }
+        return switch biometry {
+        case .faceID: vaultText("In Settings, open Face ID & Passcode and turn on a passcode.")
+        case .touchID: vaultText("In Settings, open Touch ID & Passcode and turn on a passcode.")
+        default: vaultText("In Settings, turn on a device passcode.")
         }
     }
 }
@@ -55,9 +74,11 @@ nonisolated enum VaultAuthentication: Equatable, Sendable {
     var guidance: LocalizedStringResource {
         switch self {
         case .needsPasscode:
-            vaultText("Set a device passcode in Settings. Then return to Pact.")
+            vaultText("In Settings, turn on a device passcode.")
         case .authenticationUnavailable:
-            vaultText("Device authentication is unavailable. Unlock your device and try again.")
+            vaultText(
+                "Device authentication is temporarily unavailable. Check again later."
+            )
         case .passcode:
             vaultText("Use your device passcode.")
         case .biometrics:

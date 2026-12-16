@@ -73,11 +73,10 @@ struct ContactPractice: View {
                             startFocused = true
                         } label: {
                             Text("New codes")
-                                .foregroundStyle(Color(uiColor: .systemBackground))
+                                .font(.title3.bold())
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         .buttonStyle(.borderedProminent)
-                        .tint(Color(uiColor: .label))
                         .controlSize(.large)
                     }
                 }

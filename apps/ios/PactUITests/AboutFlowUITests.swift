@@ -50,7 +50,7 @@ nonisolated final class AboutFlowUITests: XCTestCase {
         let title = action.firstMatch.label
         XCTAssertTrue(action.firstMatch.isEnabled)
         let signing = app.staticTexts.matching(
-            NSPredicate(format: "label CONTAINS %@", "Secure Enclave")
+            NSPredicate(format: "label CONTAINS %@", "protected hardware for keys")
         )
         let support = app.buttons.matching(
             NSPredicate(format: "label CONTAINS %@", "Device support")
@@ -102,8 +102,9 @@ nonisolated final class AboutFlowUITests: XCTestCase {
         profileRow("Pact-Seal-2", in: app).tap()
 
         XCTAssertTrue(app.navigationBars["Pact-Seal-2"].waitForExistence(timeout: Self.timeout))
-        XCTAssertTrue(app.staticTexts["Purpose, Encryption of capsules"].exists)
-        XCTAssertTrue(app.staticTexts["Status, Candidate"].exists)
+        XCTAssertTrue(app.staticTexts["Encryption of capsules"].exists)
+        XCTAssertTrue(app.staticTexts["Not used in this version"].exists)
+        XCTAssertTrue(app.staticTexts["Candidate"].exists)
 
         app.navigationBars["Pact-Seal-2"].buttons.firstMatch.tap()
 

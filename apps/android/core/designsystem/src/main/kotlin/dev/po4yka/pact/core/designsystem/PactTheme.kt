@@ -3,7 +3,8 @@
 package dev.po4yka.pact.core.designsystem
 
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MaterialExpressiveTheme
+import androidx.compose.material3.MotionScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
@@ -13,13 +14,22 @@ import androidx.compose.runtime.ReadOnlyComposable
  *
  * A fixed neutral color scheme sets the base colors. Pact does not use dynamic color, so the
  * wallpaper does not change the scheme. The status colors are fixed too.
+ *
+ * The motion scheme is [MotionScheme.standard], not the expressive scheme: its springs do not
+ * bounce, so screen content moves calmly (docs/DESIGN.md §2.5). Each animation of Pact takes its
+ * spec from `MaterialTheme.motionScheme`. The iOS tokens in `PactMotion.swift` have the same
+ * stiffness and damping ratio.
  */
 @Composable
 public fun PactTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     val colorScheme = if (darkTheme) PactDarkColorScheme else PactLightColorScheme
     val statusColors = if (darkTheme) DarkStatusColors else LightStatusColors
     CompositionLocalProvider(LocalStatusColors provides statusColors) {
-        MaterialTheme(colorScheme = colorScheme, content = content)
+        MaterialExpressiveTheme(
+            colorScheme = colorScheme,
+            motionScheme = MotionScheme.standard(),
+            content = content,
+        )
     }
 }
 

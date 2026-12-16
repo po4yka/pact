@@ -2,6 +2,7 @@
 
 internal import Foundation
 internal import PactCoreFFI
+internal import PactDesign
 public import SwiftUI
 
 /// The controls for the local encrypted vault.
@@ -43,7 +44,7 @@ public struct VaultScreen: View {
             }
         }
         .animation(
-            reduceMotion || model.status == nil ? nil : .smooth(duration: 0.2),
+            model.status == nil ? nil : PactMotion.effects.animation(reduceMotion: reduceMotion),
             value: model.status != nil
         )
         .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())

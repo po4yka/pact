@@ -15,7 +15,6 @@ struct PracticePage<Content: View>: View {
         }
         .background(Color(uiColor: .systemGroupedBackground))
         .buttonStyle(.plain)
-        .foregroundStyle(Color(uiColor: .label))
     }
 }
 
@@ -169,8 +168,7 @@ struct RequestPractice: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Example \(index + 1) of \(examples.count)")
                             .font(.subheadline.monospacedDigit())
-                            .contentTransition(reduceMotion ? .identity : .numericText())
-                            .animation(reduceMotion ? nil : .smooth(duration: 0.18), value: index)
+                            .countTransition(index, reduceMotion: reduceMotion)
                         Text(current.example)
                             .font(.headline)
                             .fixedSize(horizontal: false, vertical: true)
@@ -230,11 +228,10 @@ struct RequestPractice: View {
                 focus = .prompt
             } label: {
                 Text(index + 1 == examples.count ? "Start again" : "Next example")
-                    .foregroundStyle(Color(uiColor: .systemBackground))
+                    .font(.title3.bold())
                     .fixedSize(horizontal: false, vertical: true)
             }
             .buttonStyle(.borderedProminent)
-            .tint(Color(uiColor: .label))
             .controlSize(.large)
         }
     }

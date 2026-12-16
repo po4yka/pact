@@ -25,6 +25,8 @@ path = [
   "apps/ios/.swift-format",
   "apps/ios/Pact.xcodeproj/project.pbxproj",
   "apps/ios/Pact.xcodeproj/xcshareddata/xcschemes/*.xcscheme",
+  "apps/ios/PactPackages.xcworkspace/contents.xcworkspacedata",
+  "apps/ios/PactPackages.xcworkspace/xcshareddata/xcschemes/*.xcscheme",
   "apps/ios/*.xctestplan",
   "apps/android/gradle/wrapper/gradle-wrapper.properties",
   "apps/android/gradle/verification-metadata.xml",

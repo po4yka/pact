@@ -26,7 +26,8 @@ public struct SplitDisc: View {
                     increased: contrast == .increased
                 )
                 DiscHalf(left: side == 1, separation: separation)
-                    .animation(reduceMotion ? nil : .smooth(duration: 0.18)) { content in
+                    .animation(PactMotion.fastEffects.animation(reduceMotion: reduceMotion)) {
+                        content in
                         content.opacity(tone)
                     }
             }

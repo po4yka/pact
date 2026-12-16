@@ -81,7 +81,7 @@ Icons are SF Symbols on iOS and Material Symbols on Android ([PLATFORM-STACK.md 
 
 ### 2.5. Motion and haptics
 
-- Use system transitions for navigation and dialogs. When a tab changes, replace the text in one frame. Keep the disc in a fixed drawing area. The small disc in a practice heading stays still.
+- Use the platform transitions for navigation and dialogs ([§2.5.1](#251-motion-tokens)). When a tab changes, replace the text in one frame. Keep the disc in a fixed drawing area. The small disc in a practice heading stays still.
 - When the vault first offers access, the two halves settle into position. The engraving aligns last. During access the disc scales down slightly. The overview keeps the same symbol. Locking the vault removes private content immediately.
 - In About, tap the disc or drag it horizontally to separate the halves. Release it to let them return. With motion off, a tap switches between the two positions immediately. The vertical gesture still scrolls the page.
 - Keep the heading and the action area in place during vault access. Show an indicator and the current operation. A disclosure can reverse direction. Replace codes and amounts immediately. Hide private content immediately on lock.
@@ -89,6 +89,27 @@ Icons are SF Symbols on iOS and Material Symbols on Android ([PLATFORM-STACK.md 
 - When the system setting Reduce Motion (iOS) or Remove animations (Android) is on, Pact uses no custom motion.
 - A result can play a system notification feedback pattern. The pattern follows the status role of the result: `success` only for a `Completed` operation whose facts have no `attention` or `rejected` role, `warning` for `Uncertain`, `Expired`, `Cancelled`, and a result with an `attention` fact, and `error` for a result with a `rejected` fact and for an error ([§5.6](#56-errors)). An `Uncertain` result never plays `success` ([ARCHITECTURE.md §9.2](ARCHITECTURE.md#92-local-invariants), local invariant 8). On iOS, the pattern is `sensoryFeedback(_:trigger:)` with `.success`, `.warning`, or `.error`. On Android, use `HapticFeedbackConstants.CONFIRM` for `success` and `REJECT` for `warning` and `error`.
 - The vault preference can turn feedback off until the application restarts. Pact adds no custom haptic pattern (Core Haptics or a custom vibration waveform). The system setting for haptics controls each pattern.
+- Custom motion uses only the motion tokens below. A screen does not define a duration, a curve, or a spring of its own. A review, a confirmation, or a result screen uses only the standard tokens, or no motion.
+- A code, an amount, an account number, or another critical value changes in one frame. It never uses `numericText` or another animated replacement. Only a count, for example "Example 2 of 3" or a key generation, can use the numeric transition of the system, through the `countTransition` modifier of `PactDesign`. The test `tools/test_mobile_motion.py` enforces the two rules above. It also permits `countTransition` only in a list of reviewed files.
+- A drag that the user releases continues with the speed of the finger. The spring of the release is a spatial token.
+- A control that the user presses shows a press response. A system control has the response of its platform. On Android, a custom control shows the ripple, in a color that is visible on the control. On iOS, a custom control scales down slightly while the user presses it. With Reduce Motion on, it dims instead.
+
+#### 2.5.1. Motion tokens
+
+Each token is a spring. The values are those of the standard motion scheme of Material 3 (`MotionScheme.standard()`). The two applications use the same values, so they move with the same speed. From rest, no token overshoots by more than 0.2 %. A release with a high speed can overshoot, and the view clamps the value. The expressive motion scheme of Material 3 is not used, because its springs overshoot.
+
+| Token | Use | Stiffness | Damping ratio | Android (`MaterialTheme.motionScheme`) | iOS (`PactMotion`) |
+| --- | --- | --- | --- | --- | --- |
+| Fast spatial | Position, size, or scale of a small element; a press response | 1400 | 0.9 | `fastSpatialSpec()` | `.fastSpatial` |
+| Spatial | Position, size, or scale of screen content; a screen transition; a release | 700 | 0.9 | `defaultSpatialSpec()` | `.spatial` |
+| Slow spatial | Only the entrance of the vault disc | 300 | 0.9 | `slowSpatialSpec()` | `.slowSpatial` |
+| Fast effects | Opacity or color of a small element | 3800 | 1 | `fastEffectsSpec()` | `.fastEffects` |
+| Effects | Opacity or color of screen content; a count | 1600 | 1 | `defaultEffectsSpec()` | `.effects` |
+| Slow effects | Opacity of a large area | 800 | 1 | `slowEffectsSpec()` | `.slowEffects` |
+
+With Reduce Motion (iOS) or Remove animations (Android) on, Pact uses no custom motion. On iOS, `PactMotion.animation(reduceMotion:)` returns `nil`. On Android, `PactTheme.motionEnabled` is `false`, and each caller snaps to the end value.
+
+Screen transitions use the platform pattern. On iOS, `NavigationStack` uses the system push, and the About disc opens with the zoom transition. On Android, `NavDisplay` uses a shared axis on the X axis with the specs of the motion scheme. The predictive back gesture shows the previous screen, or shrinks the pane that it closes. A decision or pairing screen adds no transition of its own. [PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design) and [§4.4](PLATFORM-STACK.md#44-ui-and-design) give the use in code.
 
 ### 2.6. Application icon
 
@@ -402,7 +423,7 @@ Platform facts:
 
 Pact rules:
 
-- The theme is `MaterialTheme` with a fixed neutral light scheme and a fixed neutral dark scheme. It does not use dynamic color. The values are in `PactColorScheme.kt` of `:core:designsystem`. The owner approved them ([§10.3](#103-decisions-of-the-owner)). `PactTheme.statusColors` gives the status colors ([PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design)). `MaterialExpressiveTheme` waits for a stable release ([PLATFORM-STACK.md §6](PLATFORM-STACK.md#6-open-items)). The window theme `Theme.Pact` and the system splash screen use the same fixed neutral background, so the window does not take colors from the wallpaper before Compose draws.
+- The theme is `MaterialExpressiveTheme` with a fixed neutral light scheme and a fixed neutral dark scheme. It does not use dynamic color. The values are in `PactColorScheme.kt` of `:core:designsystem`. The owner approved them ([§10.3](#103-decisions-of-the-owner)). `PactTheme.statusColors` gives the status colors ([PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design)). Its motion scheme is `MotionScheme.standard()` ([§2.5.1](#251-motion-tokens)). The window theme `Theme.Pact` and the system splash screen use the same fixed neutral background, so the window does not take colors from the wallpaper before Compose draws.
 - Each role of the scheme, except the four error roles, is a gray without chroma. Each role uses the Material 3 tone of that role. The primary, secondary, and tertiary roles are the same gray, so Pact has no accent color. The error roles are the Material 3 baseline red of the Compose library. They are not status colors, and a status view does not use them. The unit tests check the error roles against the baseline. They also check that each text role has a contrast ratio of at least 4.5:1 with each background that the tests list for it (WCAG 2.2 level AA).
 - Content uses the `surface` and `surfaceContainer` roles. A status view is a `Surface` with the container color of its role and the content color of its role.
 - Type roles: `headlineMedium` for a screen title, `titleMedium` for a section title, `bodyLarge` for body text, `bodyMedium` for supporting text, and the default `labelLarge` of the buttons. An amount uses `headlineSmall` with the font feature `tnum`.
@@ -447,7 +468,11 @@ The mapping names the standard component that each shared component uses.
 
 ### 10.2. Candidate rules
 
-A rule that this document adds later, and that ARCHITECTURE.md and PLATFORM-STACK.md do not state, stays a candidate until the project owner approves it. This section lists such rules. At this time the list is empty: the owner decided each earlier candidate rule on 3 December 2026 ([§10.3](#103-decisions-of-the-owner)).
+A rule that this document adds later, and that ARCHITECTURE.md and PLATFORM-STACK.md do not state, stays a candidate until the project owner approves it. This section lists such rules. The owner decided each earlier candidate rule on 3 December 2026 ([§10.3](#103-decisions-of-the-owner)).
+
+| Candidate rule | Added | Sections |
+| --- | --- | --- |
+| The shared motion tokens; no duration, curve, or spring of a screen; only the standard tokens on a review, a confirmation, or a result screen; a release that continues the speed of the finger; a visible press response on a custom control | 16 December 2026 | [§2.5](#25-motion-and-haptics), [§2.5.1](#251-motion-tokens) |
 
 ### 10.3. Decisions of the owner
 

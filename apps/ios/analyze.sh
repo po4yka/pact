@@ -8,10 +8,11 @@ destination="${PACT_IOS_DESTINATION:-platform=iOS Simulator,name=iPhone 18 Pro M
 derived_data="$ios/build/DerivedData-analyze"
 log="$ios/build/swiftlint-analyze-xcodebuild.log"
 
-mkdir -p "$ios/build"
+plans="$ios/build/AnalyzePlans"
+python3 "$ios/test-workspace.py" Pact Default "$plans"
 echo "== Clean build for testing; compiler log: $log"
-if ! xcodebuild clean build-for-testing -project "$ios/Pact.xcodeproj" -scheme Pact \
-    -testPlan Pact -only-test-configuration Default \
+if ! xcodebuild clean build-for-testing -workspace "$plans/PactCI.xcworkspace" -scheme PactCI \
+    -testPlan Pact \
     -destination "$destination" -derivedDataPath "$derived_data" \
     >"$log" 2>&1; then
     tail -n 40 "$log" >&2

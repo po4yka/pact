@@ -392,23 +392,6 @@
         }
       }
     },
-    "Purpose" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Purpose"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Назначение"
-          }
-        }
-      }
-    },
     "Select a profile" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -711,23 +694,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Неизвестный профиль"
-          }
-        }
-      }
-    },
-    "Use in Pact" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Use in Pact"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Применение в Pact"
           }
         }
       }

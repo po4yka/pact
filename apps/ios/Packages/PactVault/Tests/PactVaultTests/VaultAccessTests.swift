@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
+import LocalAuthentication
 import PactCoreFFI
 import SnapshotTesting
 import SwiftUI
@@ -31,6 +32,26 @@ import UIKit
             dark: entry == .unlock,
             large: entry == .resume
         )
+    }
+
+    @Test func aMissingPasscodeNamesTheSettingsItem() {
+        let screen = NavigationStack {
+            VaultAccess(
+                entry: .unlock,
+                checking: false,
+                failure: nil,
+                readiness: VaultReadiness(
+                    authentication: .needsPasscode,
+                    secureEnclaveAvailable: true,
+                    biometry: .faceID
+                ),
+                perform: { _ in },
+                retry: {}
+            )
+            .navigationTitle(Text(vaultText("Vault")))
+        }
+        verify(screen, name: "light")
+        verify(screen, name: "russian", dark: true, russian: true)
     }
 
     @Test(arguments: [PactCoreError.cancelled, .outcomeUnknown, .storageFailure])
@@ -71,7 +92,6 @@ import UIKit
                 }
         }
         .environment(\.scenePhase, .active)
-        .tint(.primary)
         verify(detail, name: "incoming", dark: true, russian: true)
     }
 

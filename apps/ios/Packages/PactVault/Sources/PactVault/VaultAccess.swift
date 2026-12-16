@@ -49,6 +49,17 @@ struct VaultAccess: View {
                 Text(failure.vaultMessage)
             }
             .multilineTextAlignment(.center)
+        } else if !checking, readiness?.authentication == .needsPasscode {
+            VStack(spacing: 12) {
+                Image(systemName: "lock")
+                    .font(.system(size: 50))
+                    .frame(height: 90)
+                    .accessibilityHidden(true)
+                Text(vaultText("Set a device passcode"))
+                    .font(.title2.bold())
+                    .accessibilityAddTraits(.isHeader)
+            }
+            .multilineTextAlignment(.center)
         } else if let entry {
             VStack(spacing: 12) {
                 if entry == .create || entry == .unlock {
@@ -72,7 +83,11 @@ struct VaultAccess: View {
         }
         if let readiness, !checking {
             if readiness.authentication.requiresAction || (entry == .unlock && failure == nil) {
-                Text(readiness.authentication.guidance)
+                Text(readiness.authenticationGuidance)
+                    .multilineTextAlignment(.center)
+            }
+            if readiness.authentication == .needsPasscode, failure == nil {
+                Text(vaultText("Pact checks again when you return."))
                     .multilineTextAlignment(.center)
             }
         }
@@ -80,8 +95,11 @@ struct VaultAccess: View {
 
     private var accessDisc: some View {
         SplitDisc(stage: 0, separation: presentedDisc || reduceMotion ? 0 : 0.72)
-            .animation(reduceMotion ? nil : .smooth(duration: 0.26), value: presentedDisc)
-            .animation(reduceMotion ? nil : .smooth(duration: 0.18)) { disc in
+            .animation(
+                PactMotion.slowSpatial.animation(reduceMotion: reduceMotion),
+                value: presentedDisc
+            )
+            .animation(PactMotion.fastSpatial.animation(reduceMotion: reduceMotion)) { disc in
                 disc.scaleEffect(opening && !reduceMotion ? 0.96 : 1)
             }
             .frame(width: 104, height: 104)
@@ -105,12 +123,10 @@ struct VaultAccess: View {
                 }
             } label: {
                 Text(actionTitle)
-                    .font(.headline)
-                    .foregroundStyle(Color(uiColor: .systemBackground))
+                    .font(.title3.bold())
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
             .buttonStyle(.borderedProminent)
-            .tint(Color(uiColor: .label))
         }
     }
 
@@ -133,9 +149,9 @@ struct VaultAccess: View {
                 Image(systemName: "iphone")
             }
             .font(.headline)
+            .foregroundStyle(Color(uiColor: .label))
             .frame(minHeight: 44)
         }
-        .tint(.primary)
         .padding(.horizontal, 18)
         .padding(.vertical, 6)
         .background(Color(uiColor: .secondarySystemGroupedBackground), in: .rect(cornerRadius: 20))
@@ -202,7 +218,7 @@ extension PactCoreError {
         switch self {
         case .unsupportedCapability:
             vaultText(
-                "Check your passcode in Settings. Pact needs a protected Keychain on this device."
+                "Check your passcode in Settings. Pact needs a passcode to protect the vault on this device."
             )
         case .locked: vaultText("The vault is locked. Check it again to unlock it.")
         case .cancelled: vaultText("Your vault is locked. You can try again when you are ready.")

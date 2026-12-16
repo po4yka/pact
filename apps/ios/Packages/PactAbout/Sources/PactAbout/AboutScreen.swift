@@ -169,7 +169,7 @@ private struct ProfileRow: View {
             .padding(.vertical, compact ? 8 : 12)
             .contentShape(Rectangle())
         }
-        .tint(.primary)
+        .buttonStyle(.plain)
         .background(selected ? Color.primary.opacity(0.1) : Color.clear)
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityLabel(spokenLabel)

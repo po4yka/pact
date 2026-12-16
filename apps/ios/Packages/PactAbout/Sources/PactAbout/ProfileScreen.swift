@@ -46,21 +46,24 @@ struct ProfileContent: View {
         case .loaded(let profile):
             List {
                 Section {
-                    LabeledContent(String(localized: "Purpose", bundle: .module)) {
-                        Text(profile.purpose.label, bundle: .module).foregroundStyle(.primary)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(profile.purpose.label, bundle: .module)
+                            .font(.title3.weight(.semibold))
+                            .accessibilityAddTraits(.isHeader)
+                        Text(profile.status.usage, bundle: .module)
+                            .font(.callout)
                     }
-                    LabeledContent(String(localized: "Status", bundle: .module)) {
-                        Text(profile.status.label, bundle: .module).foregroundStyle(.primary)
-                    }
+                    .fixedSize(horizontal: false, vertical: true)
                 }
                 Section {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Use in Pact", bundle: .module)
-                            .font(.headline)
-                            .accessibilityAddTraits(.isHeader)
+                        Text(profile.status.label, bundle: .module).font(.headline)
                         Text(profile.status.explanation, bundle: .module)
                     }
                     .fixedSize(horizontal: false, vertical: true)
+                } header: {
+                    Text("Status", bundle: .module)
+                        .foregroundStyle(Color(uiColor: .label))
                 }
             }
         case .unknownProfile:

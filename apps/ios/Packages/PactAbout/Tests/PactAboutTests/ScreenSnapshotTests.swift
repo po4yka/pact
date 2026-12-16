@@ -116,6 +116,48 @@ enum SnapshotVariant: String, CaseIterable, Sendable {
         #expect(AboutDisc.separation(for: CGSize(width: 240, height: 0)) == 1)
     }
 
+    @Test func theReleaseContinuesTheSpeedOfTheFinger() {
+        let inward = AboutDisc.releaseVelocity(
+            translation: CGSize(width: 28, height: 0),
+            velocity: CGSize(width: -112, height: 0),
+            separation: 0.5
+        )
+        #expect(inward == 4)
+        let mirrored = AboutDisc.releaseVelocity(
+            translation: CGSize(width: -28, height: 0),
+            velocity: CGSize(width: 112, height: 0),
+            separation: 0.5
+        )
+        #expect(mirrored == 4)
+        let outward = AboutDisc.releaseVelocity(
+            translation: CGSize(width: 28, height: 0),
+            velocity: CGSize(width: 112, height: 0),
+            separation: 0.5
+        )
+        #expect(outward == -4)
+    }
+
+    @Test func aReleaseWithoutHorizontalTravelStartsFromRest() {
+        let beyondTravel = AboutDisc.releaseVelocity(
+            translation: CGSize(width: 90, height: 0),
+            velocity: CGSize(width: 400, height: 0),
+            separation: 1
+        )
+        #expect(beyondTravel == 0)
+        let atRest = AboutDisc.releaseVelocity(
+            translation: CGSize(width: 0.2, height: 0),
+            velocity: CGSize(width: -9000, height: 0),
+            separation: 0
+        )
+        #expect(atRest == 0)
+        let flick = AboutDisc.releaseVelocity(
+            translation: CGSize(width: 2, height: 0),
+            velocity: CGSize(width: -9000, height: 0),
+            separation: 0.04
+        )
+        #expect(flick == 750)
+    }
+
     @Test func theRussianExplanationFitsANarrowColumn() {
         let screen = AboutDisc()
             .frame(width: 280)
@@ -123,6 +165,7 @@ enum SnapshotVariant: String, CaseIterable, Sendable {
             .background(.white)
             .environment(\.colorScheme, .light)
             .environment(\.locale, Locale(identifier: "ru"))
+            .dynamicTypeSize(.large)
         assertSnapshot(of: screen, as: .image(layout: .sizeThatFits))
     }
 }
