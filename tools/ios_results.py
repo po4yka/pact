@@ -41,9 +41,9 @@ def inventory(nodes: list[dict], expected: set[str]) -> dict[str, list[list[str]
     return tests
 
 
-def xcresult(bundle: Path, section: str) -> dict:
+def xcresult(bundle: Path, section: str, *options: str) -> dict:
     return json.loads(subprocess.check_output([
-        "xcrun", "xcresulttool", "get", "test-results", section, "--path", str(bundle), "--compact"
+        "xcrun", "xcresulttool", "get", "test-results", section, "--path", str(bundle), "--compact", *options
     ]))
 
 
@@ -52,6 +52,21 @@ def report(line: str) -> None:
     if "GITHUB_STEP_SUMMARY" in os.environ:
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as stream:
             print(line, file=stream)
+
+
+def ui_launch_times(bundle: Path, tests: list[list[str]]) -> list[float]:
+    """Measure the interval from an XCUITest Open action to the next action."""
+    times = []
+    for identifier, result in tests:
+        if result != "Passed":
+            continue
+        tree = xcresult(bundle, "activities", "--test-id", identifier)
+        for run in tree["testRuns"]:
+            actions = run["activities"]
+            for action, following in zip(actions, actions[1:]):
+                if any(child["title"].startswith("Launch ") for child in action.get("childActivities", [])):
+                    times.append(following["startTime"] - action["startTime"])
+    return times
 
 
 def record(mode: str, plan: str) -> None:
@@ -71,6 +86,13 @@ def record(mode: str, plan: str) -> None:
     elapsed = summary["finishTime"] - summary["startTime"]
     report(f"- {plan} ({MODES[mode]}) in {elapsed:.0f} s. "
            f"{summary['passedTests']} passed, {summary['skippedTests']} skipped.")
+    if "PactUITests" in tests:
+        times = ui_launch_times(bundle, tests["PactUITests"])
+        if times:
+            report(f"- XCUITest app launch to next action ({MODES[mode]}). "
+                   f"{len(times)} launches, {sum(times):.1f} s total, {max(times):.1f} s longest.")
+        else:
+            report("- Xcode did not record the launch intervals.")
 
 
 def compare(directory: Path) -> None:

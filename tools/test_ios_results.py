@@ -52,6 +52,19 @@ class ResultsTest(unittest.TestCase):
         ]}]
         self.assertEqual(results.inventory(nodes, {"Tests"}), {"Tests": [["A", "Passed"], ["B", "Skipped"]]})
 
+    @patch("ios_results.xcresult")
+    def test_ui_launch_time_excludes_setup_and_the_next_action(self, read) -> None:
+        read.return_value = {"testRuns": [{"activities": [
+            {"startTime": 1, "title": "Set Up"},
+            {"startTime": 2, "childActivities": [{"title": "Launch Pact"}]},
+            {"startTime": 5.5, "title": "Tap"},
+            {"startTime": 10, "title": "Tear Down"},
+        ]}]}
+        bundle = Path("Pact.xcresult")
+        times = results.ui_launch_times(bundle, [["A", "Passed"], ["B", "Skipped"]])
+        self.assertEqual(times, [3.5])
+        read.assert_called_once_with(bundle, "activities", "--test-id", "A")
+
     @patch("ios_results.report")
     def test_missing_inventory_or_a_different_test_or_skip_fails(self, report) -> None:
         with TemporaryDirectory() as folder:
