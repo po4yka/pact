@@ -81,6 +81,14 @@ internal fun openDestination(stack: MutableList<NavKey>, key: NavKey, onLeaveVau
     }
 }
 
+private fun MutableList<NavKey>.closeProfile() {
+    if (lastOrNull() is ProfileKey) removeLastOrNull()
+}
+
+private fun MutableList<NavKey>.popDestination() {
+    if (size > 1) removeLastOrNull()
+}
+
 @Composable
 fun PactNavDisplay(
     onLeaveVault: () -> Unit,
@@ -110,7 +118,7 @@ fun PactNavDisplay(
                 NavDisplay(
                     backStack = if (pane == null) backStack else backStack.dropLast(1),
                     modifier = Modifier.fillMaxSize(),
-                    onBack = { if (backStack.size > 1) backStack.removeLastOrNull() },
+                    onBack = backStack::popDestination,
                     entryDecorators = decorators,
                     entryProvider =
                         entryProvider {
@@ -119,18 +127,13 @@ fun PactNavDisplay(
                                 paneSelection = pane,
                                 bounds = bounds,
                                 onOpenProfile = select,
-                                onBack = {
-                                    if (backStack.lastOrNull() is ProfileKey)
-                                        backStack.removeLastOrNull()
-                                },
+                                onBack = backStack::closeProfile,
                             )
                         },
                 )
             }
         }
-        BackHandler(enabled = pane != null) {
-            if (backStack.lastOrNull() is ProfileKey) backStack.removeLastOrNull()
-        }
+        BackHandler(enabled = pane != null, onBack = backStack::closeProfile)
     }
 }
 
