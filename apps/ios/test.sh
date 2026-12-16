@@ -32,17 +32,41 @@ if not failures:
 ' || echo "The result bundle has no readable summary."
 }
 
+timed() {
+    local action="$1" start=$SECONDS rc=0
+    shift
+    "$@" || rc=$?
+    local line="- $action ($configuration) took $((SECONDS - start)) s."
+    echo "$line"
+    if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+        echo "$line" >> "$GITHUB_STEP_SUMMARY" || return 1
+    fi
+    return "$rc"
+}
+
+build_tests() {
+    local scheme="$1"
+    local products="$derived_data/$scheme/Build/Products"
+    shift
+    rm -rf "$results/$scheme.xcresult" || return 1
+    rm -f "$ios/build/TestResults/inventory/$mode-$scheme.json" "$products"/"$scheme"CI_*.xctestrun || return 1
+    python3 "$ios/test-workspace.py" "$scheme" "$configuration" "$derived_data/Plans" || return 1
+    timed "$scheme build-for-testing" xcodebuild build-for-testing -quiet "$@" -workspace "$derived_data/Plans/${scheme}CI.xcworkspace" \
+        -scheme "${scheme}CI" -testPlan "$scheme" -destination "$destination" \
+        -derivedDataPath "$derived_data/$scheme"
+}
+
 run_tests() {
     local scheme="$1"
     local bundle="$results/$scheme.xcresult"
-    shift
-    echo "== $scheme ($configuration)"
-    rm -rf "$bundle" || return 1
-    rm -f "$ios/build/TestResults/inventory/$mode-$scheme.json" || return 1
-    if ! xcodebuild test "$@" -scheme "$scheme" -testPlan "$scheme" \
-        -only-test-configuration "$configuration" -destination "$destination" \
-        -parallel-testing-enabled NO -derivedDataPath "$derived_data/$scheme" \
-        -resultBundlePath "$bundle" -quiet; then
+    local runs=("$derived_data/$scheme/Build/Products"/"$scheme"CI_*.xctestrun)
+    if [[ "${#runs[@]}" != 1 || ! -f "${runs[0]}" ]]; then
+        echo "Expected one test run for $scheme ($configuration)" >&2
+        return 1
+    fi
+    if ! timed "$scheme test-without-building" xcodebuild test-without-building -quiet \
+        -xctestrun "${runs[0]}" -destination "$destination" \
+        -parallel-testing-enabled NO -resultBundlePath "$bundle"; then
         print_failures "$bundle"
         return 1
     fi
@@ -50,12 +74,19 @@ run_tests() {
 }
 
 status=0
+built=()
 if [[ "${1:-all}" != packages ]]; then
-    run_tests Pact -project "$ios/Pact.xcodeproj" || status=1
+    build_tests Pact && built+=(Pact) || status=1
 fi
 if [[ "${1:-all}" != app ]]; then
-    run_tests PactPackages -workspace "$ios/PactPackages.xcworkspace" \
-        -onlyUsePackageVersionsFromResolvedFile \
-        -clonedSourcePackagesDirPath "$ios/build/SourcePackages" || status=1
+    build_tests PactPackages -onlyUsePackageVersionsFromResolvedFile \
+        -clonedSourcePackagesDirPath "$ios/build/SourcePackages" && built+=(PactPackages) || status=1
 fi
+if (( ${#built[@]} == 0 )); then exit 1; fi
+if [[ -n "${PACT_SIMULATOR_ID:-}" ]]; then
+    timed "Simulator startup" xcrun simctl bootstatus "$PACT_SIMULATOR_ID" -b
+fi
+for scheme in "${built[@]}"; do
+    run_tests "$scheme" || status=1
+done
 exit "$status"

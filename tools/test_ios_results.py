@@ -3,6 +3,8 @@
 
 import json
 from pathlib import Path
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -28,6 +30,36 @@ class PlanTest(unittest.TestCase):
             for package, target in packages.items()
         ]
         self.assertCountEqual(plan["testTargets"], expected)
+
+    def test_generated_plans_keep_all_targets_and_only_the_requested_configuration(self) -> None:
+        for plan in results.PLANS:
+            original = json.loads((results.IOS / f"{plan}.xctestplan").read_text())
+            for configuration in results.MODES.values():
+                with self.subTest(plan=plan, configuration=configuration), TemporaryDirectory() as folder:
+                    root = Path(folder)
+                    subprocess.run([
+                        sys.executable, results.IOS / "test-workspace.py", plan, configuration, root
+                    ], check=True)
+                    workspace = root / f"{plan}CI.xcworkspace"
+                    scheme = ElementTree.parse(workspace / f"xcshareddata/xcschemes/{plan}CI.xcscheme")
+                    references = scheme.findall(".//TestPlanReference")
+                    self.assertEqual([r.attrib["reference"] for r in references], [f"container:{plan}.xctestplan"])
+                    generated = json.loads((root / f"{plan}.xctestplan").read_text())
+                    expected = [c for c in original["configurations"] if c["name"] == configuration]
+                    self.assertEqual(len(expected), 1)
+                    self.assertEqual(generated["configurations"], expected)
+                    for item in generated["testTargets"]:
+                        target = item["target"]
+                        prefix, path = target["containerPath"].split(":", 1)
+                        self.assertEqual(prefix, "container")
+                        target["containerPath"] = "container:" + str(
+                            (root / path).resolve().relative_to(results.IOS.resolve())
+                        )
+                    self.assertEqual(generated, {**original, "configurations": expected})
+                    if plan == "PactPackages":
+                        lock = Path("xcshareddata/swiftpm/Package.resolved")
+                        source = results.IOS / "PactPackages.xcworkspace" / lock
+                        self.assertEqual((workspace / lock).read_bytes(), source.read_bytes())
 
     def test_sanitizers_are_enabled_in_both_plans(self) -> None:
         for plan in results.PLANS:
