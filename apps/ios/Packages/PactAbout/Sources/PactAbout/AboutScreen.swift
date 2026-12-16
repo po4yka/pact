@@ -35,6 +35,8 @@ struct AboutScreen: View {
 /// The content of the About screen for one state. It has no model, so tests
 /// and previews can show each state.
 struct AboutContent: View {
+    @Environment(\.isAboutSidebar) private var isSidebar
+
     let state: AboutModel.State
     var selection: ProfileID?
     var zoom: Namespace.ID?
@@ -46,43 +48,15 @@ struct AboutContent: View {
         case .loading:
             ProgressView(String(localized: "Loading", bundle: .module))
         case .loaded(let info):
-            ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
-                    AboutDisc()
-                    VStack(alignment: .leading, spacing: 0) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Cryptographic profiles", bundle: .module)
-                                .font(.headline)
-                                .accessibilityAddTraits(.isHeader)
-                            Text("These profile formats are under review.", bundle: .module)
-                                .font(.callout)
-                        }
-                        .padding()
-                        ForEach(info.profiles) { profile in
-                            Divider().padding(.leading)
-                            let row = ProfileRow(
-                                profile: profile,
-                                selected: profile.id == selection
-                            ) {
-                                onOpenProfile(profile.id)
-                            }
-                            if let zoom {
-                                row.matchedTransitionSource(id: profile.id, in: zoom)
-                            } else {
-                                row
-                            }
-                        }
-                    }
-                    .background(Color(uiColor: .secondarySystemGroupedBackground))
-                    .clipShape(.rect(cornerRadius: 24))
-                    technicalDetails(info.coreVersion)
+            if isSidebar {
+                loaded(info, compact: false, narrow: false)
+            } else {
+                GeometryReader { viewport in
+                    let narrow = viewport.size.width < 420
+                    loaded(info, compact: narrow || viewport.size.height < 740, narrow: narrow)
+                        .navigationBarTitleDisplayMode(narrow ? .inline : .automatic)
                 }
-                .frame(maxWidth: 640, alignment: .leading)
-                .padding(.horizontal, 20)
-                .padding(.vertical, 16)
-                .frame(maxWidth: .infinity)
             }
-            .background(Color(uiColor: .systemGroupedBackground))
         case .failed(let error):
             ContentUnavailableView {
                 Label(
@@ -97,7 +71,49 @@ struct AboutContent: View {
         }
     }
 
-    private func technicalDetails(_ version: String) -> some View {
+    private func loaded(_ info: CoreInfo, compact: Bool, narrow: Bool) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: compact ? 12 : 24) {
+                AboutDisc(size: narrow ? 112 : 144)
+                VStack(alignment: .leading, spacing: 0) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Cryptographic profiles", bundle: .module)
+                            .font(.headline)
+                            .accessibilityAddTraits(.isHeader)
+                        Text("These profile formats are under review.", bundle: .module)
+                            .font(.callout)
+                    }
+                    .padding(.horizontal)
+                    .padding(.vertical, compact ? 8 : nil)
+                    ForEach(info.profiles) { profile in
+                        Divider().padding(.leading)
+                        let row = ProfileRow(
+                            profile: profile,
+                            selected: profile.id == selection,
+                            compact: compact
+                        ) {
+                            onOpenProfile(profile.id)
+                        }
+                        if let zoom {
+                            row.matchedTransitionSource(id: profile.id, in: zoom)
+                        } else {
+                            row
+                        }
+                    }
+                }
+                .background(Color(uiColor: .secondarySystemGroupedBackground))
+                .clipShape(.rect(cornerRadius: 24))
+                technicalDetails(info.coreVersion, compact: compact)
+            }
+            .frame(maxWidth: 640, alignment: .leading)
+            .padding(.horizontal, 20)
+            .padding(.vertical, compact ? 8 : 16)
+            .frame(maxWidth: .infinity)
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+    }
+
+    private func technicalDetails(_ version: String, compact: Bool) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Technical details", bundle: .module)
                 .font(.headline)
@@ -113,7 +129,8 @@ struct AboutContent: View {
             )
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding()
+        .padding(.horizontal)
+        .padding(.vertical, compact ? 8 : nil)
         .background(
             Color(uiColor: .secondarySystemGroupedBackground),
             in: .rect(cornerRadius: 24)
@@ -124,6 +141,7 @@ struct AboutContent: View {
 private struct ProfileRow: View {
     let profile: CryptoProfile
     let selected: Bool
+    let compact: Bool
     let onOpen: () -> Void
 
     var body: some View {
@@ -148,7 +166,7 @@ private struct ProfileRow: View {
                     .accessibilityHidden(true)
             }
             .padding(.horizontal)
-            .padding(.vertical, 12)
+            .padding(.vertical, compact ? 8 : 12)
             .contentShape(Rectangle())
         }
         .tint(.primary)

@@ -60,19 +60,7 @@ internal fun ProfileContent(
     Scaffold(
         modifier = modifier,
         contentWindowInsets = WindowInsets.safeDrawing,
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.profile_title)) },
-                navigationIcon = {
-                    IconButton(onClick = dropUnlessResumed { onBack() }) {
-                        Icon(
-                            painterResource(R.drawable.profile_back),
-                            contentDescription = stringResource(R.string.profile_back),
-                        )
-                    }
-                },
-            )
-        },
+        topBar = { ProfileAppBar(onBack) },
     ) { innerPadding ->
         val contentModifier = Modifier.fillMaxSize().consumeWindowInsets(innerPadding)
         when (uiState) {
@@ -108,6 +96,21 @@ internal fun ProfileContent(
                 )
         }
     }
+}
+
+@Composable
+private fun ProfileAppBar(onBack: () -> Unit) {
+    TopAppBar(
+        title = { Text(stringResource(R.string.profile_title)) },
+        navigationIcon = {
+            IconButton(onClick = dropUnlessResumed { onBack() }) {
+                Icon(
+                    painterResource(R.drawable.profile_back),
+                    contentDescription = stringResource(R.string.profile_back),
+                )
+            }
+        },
+    )
 }
 
 @Composable

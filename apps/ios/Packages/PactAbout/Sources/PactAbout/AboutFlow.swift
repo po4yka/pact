@@ -62,6 +62,10 @@ public struct AboutFlow: View {
     }
 }
 
+extension EnvironmentValues {
+    @Entry var isAboutSidebar = false
+}
+
 /// Keep the selected row beside its details when the window has space for both.
 struct AboutSplitView<Sidebar: View, Detail: View>: View {
     @ViewBuilder let sidebar: () -> Sidebar
@@ -70,6 +74,7 @@ struct AboutSplitView<Sidebar: View, Detail: View>: View {
     var body: some View {
         NavigationSplitView {
             sidebar()
+                .environment(\.isAboutSidebar, true)
                 .navigationSplitViewColumnWidth(min: 300, ideal: 360)
                 .toolbar {
                     ToolbarItem(placement: .principal) {

@@ -17,7 +17,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -25,38 +24,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.lifecycle.repeatOnLifecycle
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.PactErrorCategory
 import dev.po4yka.pact.core.platform.AuthenticationSupport
 import dev.po4yka.pact.core.platform.DeviceSupport
-import dev.po4yka.pact.core.platform.readDeviceSupport
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-
-internal data class SupportCheck(val report: DeviceSupport?)
-
-@Composable
-internal fun deviceSupport(attempt: Int): SupportCheck? {
-    val context = LocalContext.current.applicationContext
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
-    var report by remember(attempt) { mutableStateOf<SupportCheck?>(null) }
-    LaunchedEffect(lifecycle, context, attempt) {
-        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            report = withContext(Dispatchers.IO) { SupportCheck(readDeviceSupport(context)) }
-        }
-    }
-    return report
-}
 
 @Composable
 internal fun DeviceSupportPanel(
@@ -67,50 +44,12 @@ internal fun DeviceSupportPanel(
     var open by
         remember(error) { mutableStateOf(error == PactErrorCategory.UNSUPPORTED_CAPABILITY) }
     val motion = MaterialTheme.motionScheme
-    val rotation by
-        animateFloatAsState(
-            if (open) 180f else 0f,
-            motion.fastSpatialSpec(),
-            label = "Device details",
-        )
     Surface(
         shape = MaterialTheme.shapes.extraLarge,
         color = MaterialTheme.colorScheme.surfaceContainer,
     ) {
         Column {
-            Surface(
-                onClick = { open = !open },
-                modifier =
-                    Modifier.fillMaxWidth().semantics {
-                        if (open)
-                            collapse {
-                                open = false
-                                true
-                            }
-                        else
-                            expand {
-                                open = true
-                                true
-                            }
-                    },
-                color = MaterialTheme.colorScheme.surfaceContainer,
-            ) {
-                Row(
-                    Modifier.heightIn(min = 56.dp).padding(horizontal = 20.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        stringResource(if (open) R.string.support_hide else R.string.support_check),
-                        Modifier.weight(1f),
-                        style = MaterialTheme.typography.titleSmall,
-                    )
-                    Icon(
-                        painterResource(R.drawable.vault_expand),
-                        contentDescription = null,
-                        modifier = Modifier.graphicsLayer { rotationZ = rotation },
-                    )
-                }
-            }
+            SupportHeader(open) { open = it }
             AnimatedVisibility(
                 visible = open,
                 enter = expandVertically(motion.defaultSpatialSpec(), expandFrom = Alignment.Top),
@@ -121,6 +60,49 @@ internal fun DeviceSupportPanel(
                     else DeviceSupportDetails(report, includeGuidance = !hasGuidance)
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun SupportHeader(open: Boolean, onOpenChange: (Boolean) -> Unit) {
+    val rotation by
+        animateFloatAsState(
+            if (open) 180f else 0f,
+            MaterialTheme.motionScheme.fastSpatialSpec(),
+            label = "Device details",
+        )
+    Surface(
+        onClick = { onOpenChange(!open) },
+        modifier =
+            Modifier.fillMaxWidth().semantics {
+                if (open)
+                    collapse {
+                        onOpenChange(false)
+                        true
+                    }
+                else
+                    expand {
+                        onOpenChange(true)
+                        true
+                    }
+            },
+        color = MaterialTheme.colorScheme.surfaceContainer,
+    ) {
+        Row(
+            Modifier.heightIn(min = 56.dp).padding(horizontal = 20.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                stringResource(if (open) R.string.support_hide else R.string.support_check),
+                Modifier.weight(1f),
+                style = MaterialTheme.typography.titleSmall,
+            )
+            Icon(
+                painterResource(R.drawable.vault_expand),
+                contentDescription = null,
+                modifier = Modifier.graphicsLayer { rotationZ = rotation },
+            )
         }
     }
 }

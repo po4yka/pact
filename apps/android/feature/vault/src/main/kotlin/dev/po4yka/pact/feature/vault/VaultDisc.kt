@@ -15,11 +15,6 @@ import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.AccessDisc
 import dev.po4yka.pact.core.designsystem.PactTheme
 
-/** Kept by the activity's model, without retaining a screen, a session or vault data. */
-internal class DiscEntrance {
-    var presented: Boolean = false
-}
-
 @Composable
 internal fun VaultAccessDisc(entrance: DiscEntrance, compression: State<Float>?) {
     val settle = remember(entrance) { !entrance.presented }

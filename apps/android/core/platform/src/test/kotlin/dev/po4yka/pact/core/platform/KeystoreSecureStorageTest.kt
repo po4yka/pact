@@ -26,7 +26,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /** In-memory wrapping keys with injectable KeyInfo properties. */
-private class FakeKeys : WrappingKeys {
+internal class FakeKeys : WrappingKeys {
     override fun contains(alias: String): Boolean = alias in keys
 
     val keys = mutableMapOf<String, SecretKey>()
@@ -73,7 +73,7 @@ private class FakeKeys : WrappingKeys {
 }
 
 /** Authorizes each cipher, or rejects each one with [rejection]. */
-private class FakeAuthorizer(var rejection: PactErrorCategory? = null) : CipherAuthorizer {
+internal class FakeAuthorizer(var rejection: PactErrorCategory? = null) : CipherAuthorizer {
     var calls = 0
 
     override fun authorize(cipher: Cipher): Cipher {
@@ -83,28 +83,30 @@ private class FakeAuthorizer(var rejection: PactErrorCategory? = null) : CipherA
     }
 }
 
-@RunWith(AndroidJUnit4::class)
-class KeystoreSecureStorageTest {
-    private val directory: File = Files.createTempDirectory("secure-storage").toFile()
-    private val keys = FakeKeys()
-    private val authorizer = FakeAuthorizer()
-    private var deviceIsSecure = true
-    private val synced = mutableListOf<File>()
-    private val storage =
+internal open class KeystoreFixture {
+    protected val directory: File = Files.createTempDirectory("secure-storage").toFile()
+    protected val keys = FakeKeys()
+    protected val authorizer = FakeAuthorizer()
+    protected var deviceIsSecure = true
+    protected val synced = mutableListOf<File>()
+    protected val storage =
         KeystoreSecureStorage(SecretFileStore(directory) { synced += it }, keys, authorizer) {
             deviceIsSecure
         }
-    private val secret = ByteArray(32) { it.toByte() }
-    private val policy = AccessPolicy.USER_PRESENCE
+    protected val secret = ByteArray(32) { it.toByte() }
+    protected val policy = AccessPolicy.USER_PRESENCE
 
-    private fun rejection(call: () -> Unit): PactErrorCategory =
+    protected fun rejection(call: () -> Unit): PactErrorCategory =
         try {
             call()
             throw AssertionError("the call did not throw")
         } catch (exception: PactCoreException) {
             exception.category
         }
+}
 
+@RunWith(AndroidJUnit4::class)
+internal class KeystoreSecureStorageTest : KeystoreFixture() {
     @Test
     fun presenceReadsOnlyMetadataAndRejectsAnIncompleteSlot() {
         val item = SecretItem.RECIPIENT_SEED_A
@@ -331,7 +333,10 @@ class KeystoreSecureStorageTest {
         )
         assertArrayEquals(secret, storage.open(SecretItem.VAULT_DEK_A, policy))
     }
+}
 
+@RunWith(AndroidJUnit4::class)
+internal class KeystoreRecoveryTest : KeystoreFixture() {
     @Test
     fun aWriteSyncsTheDirectoryAndLeavesNoTemporaryFile() {
         storage.protect(SecretItem.VAULT_DEK_A, policy, secret)

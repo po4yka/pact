@@ -76,9 +76,11 @@ class SecureStorageBridgeTest {
         val vault =
             rustVaultSession(
                 dispatcher,
-                { throw AssertionError("cancelled work opened files") },
+                VaultFileAccess(
+                    { throw AssertionError("cancelled work opened files") },
+                    { throw AssertionError("cancelled work touched files") },
+                ),
                 MemoryStorage(),
-                { throw AssertionError("cancelled work touched files") },
                 { throw AssertionError("cancelled work accessed the clock") },
                 { promptRetired = true },
             )
@@ -103,9 +105,11 @@ class SecureStorageBridgeTest {
         val vault =
             rustVaultSession(
                 dispatcher,
-                { throw IOException("native detail") },
+                VaultFileAccess(
+                    { throw IOException("native detail") },
+                    { throw AssertionError("files were touched without a controller") },
+                ),
                 MemoryStorage(),
-                { throw AssertionError("files were touched without a controller") },
                 { throw AssertionError("clock was read without a controller") },
                 { promptRetired = true },
             )

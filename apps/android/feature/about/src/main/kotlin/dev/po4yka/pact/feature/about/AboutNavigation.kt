@@ -64,17 +64,21 @@ fun EntryProviderScope<NavKey>.aboutEntries(
                 AboutScreen(
                     onOpenProfile = open,
                     bounds = bounds,
-                    selection = paneSelection?.let { ProfileId(it.profileId) },
+                    selection = paneSelection?.let { profile -> ProfileId(profile.profileId) },
                 )
             },
-            detail = { ProfileScreen(it, onBack, modifier = bounds(it.profileId)) },
+            detail = { profile ->
+                ProfileScreen(profile, onBack, modifier = bounds(profile.profileId))
+            },
         )
     }
     entry<ProfileKey> { key ->
         AboutLayout(
             selection = key,
             list = { AboutScreen(onOpenProfile = open, selection = ProfileId(key.profileId)) },
-            detail = { ProfileScreen(it, onBack, modifier = bounds(it.profileId)) },
+            detail = { profile ->
+                ProfileScreen(profile, onBack, modifier = bounds(profile.profileId))
+            },
         )
     }
 }

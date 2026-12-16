@@ -46,14 +46,18 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowDialog
 
+private val supported =
+    DeviceSupport(AuthenticationSupport.DEVICE_CREDENTIAL, true, false, false, false)
+
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-class VaultSettingsTest {
+class VaultAccessTest {
     @get:Rule val compose = createComposeRule()
 
     @Test
     fun aReturnToVaultDoesNotReplayEntryOrLeavePrivateTextDuringLock() {
         val entrance = DiscEntrance()
+        val actions = VaultActions({}, {}, {}, {})
         val visible = mutableStateOf(true)
         val state = mutableStateOf(VaultUiState(entry = VaultEntry.UNLOCK))
         compose.mainClock.autoAdvance = false
@@ -69,22 +73,18 @@ class VaultSettingsTest {
                         entrance = entrance,
                         compression = compression,
                     ) {
-                        VaultSettings(it, null, null, {}, {}, {}, {}, compression = compression)
+                        VaultSettings(it, null, null, actions, compression = compression)
                     }
                 }
             }
         }
-        fun frame(): List<Int> {
-            val pixels = compose.onRoot().captureToImage().toPixelMap()
-            return (0 until pixels.height).map { pixels[pixels.width / 2 - 18, it].toArgb() }
-        }
         compose.mainClock.advanceTimeBy(480)
-        val ready = frame()
+        val ready = discColumn()
         compose.runOnIdle { visible.value = false }
         compose.mainClock.advanceTimeBy(32)
         compose.runOnIdle { visible.value = true }
         compose.mainClock.advanceTimeBy(48)
-        assertEquals(ready, frame())
+        assertEquals(ready, discColumn())
         compose.runOnIdle { state.value = VaultUiState(operation = VaultOperation.UNLOCK) }
         compose.mainClock.advanceTimeBy(96)
         compose.runOnIdle {
@@ -102,6 +102,11 @@ class VaultSettingsTest {
         compose.mainClock.autoAdvance = true
     }
 
+    private fun discColumn(): List<Int> {
+        val pixels = compose.onRoot().captureToImage().toPixelMap()
+        return (0 until pixels.height).map { pixels[pixels.width / 2 - 18, it].toArgb() }
+    }
+
     @Test
     fun theLockedVaultInLightAppearanceAgreesWithItsScreenshot() {
         checkLockedScreen(dark = false, file = "vault_locked_light.png")
@@ -111,9 +116,6 @@ class VaultSettingsTest {
     fun theLockedVaultInDarkAppearanceAgreesWithItsScreenshot() {
         checkLockedScreen(dark = true, file = "vault_locked_dark.png")
     }
-
-    private val supported =
-        DeviceSupport(AuthenticationSupport.DEVICE_CREDENTIAL, true, false, false, false)
 
     @Test
     fun entryNeverOffersCreationForAResumeAnErrorOrAnUncertainCommit() {
@@ -227,24 +229,71 @@ class VaultSettingsTest {
     }
 
     @Test
+    fun unlockingHasOneLabeledProgressIndicatorAndALockAction() {
+        compose.setContent {
+            PactTheme {
+                VaultContent(
+                    VaultUiState(operation = VaultOperation.UNLOCK),
+                    SupportCheck(supported),
+                    {},
+                    {},
+                ) {}
+            }
+        }
+        compose.onNodeWithText("Vault locked").assertIsDisplayed()
+        compose.onNodeWithText("Unlocking vault…").assertIsDisplayed().assertIsNotEnabled()
+        compose.onNodeWithText("Lock vault").assertIsDisplayed()
+    }
+
+    @Test
+    fun deviceDetailsOpenAndCloseWithoutStartingAnOperation() {
+        compose.setContent {
+            PactTheme {
+                VaultContent(
+                    VaultUiState(entry = VaultEntry.UNLOCK),
+                    SupportCheck(supported),
+                    { error("Unexpected access") },
+                    {},
+                ) {}
+            }
+        }
+        val details = compose.onNodeWithText("requires KeyMint 5", substring = true)
+        details.assertDoesNotExist()
+        compose
+            .onNodeWithText("Show device details")
+            .performSemanticsAction(SemanticsActions.OnClick)
+        details.performScrollTo().assertIsDisplayed()
+        compose.onRoot().captureRoboImage("src/test/screenshots/vault_details.png")
+        compose.onNodeWithText("Hide device details").performScrollTo().performClick()
+        details.assertDoesNotExist()
+    }
+}
+
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class VaultSettingsTest {
+    @get:Rule val compose = createComposeRule()
+
+    @Test
     fun editingTheVaultNameOnlySavesAfterTheUserConfirms() {
         val status = VaultStatus(4uL, "Personal", 1uL, null)
         val saved = mutableListOf<String>()
+        val state = mutableStateOf(VaultUiState(entry = VaultEntry.UNLOCK))
         compose.setContent {
             PactTheme {
-                VaultContent(VaultUiState(status = status), null, {}, {}) { current ->
+                VaultContent(state.value, SupportCheck(supported), {}, {}) { current ->
                     VaultSettings(
                         current,
                         operation = null,
                         completed = null,
-                        save = { saved += it },
-                        rotate = {},
-                        verify = {},
-                        rotateRecipient = {},
+                        actions = VaultActions({ saved += it }, {}, {}, {}),
                     )
                 }
             }
         }
+        compose.onNodeWithText("Unlock vault").assertIsDisplayed()
+        compose.onNodeWithText("Personal").assertDoesNotExist()
+        compose.runOnIdle { state.value = VaultUiState(status = status) }
         compose.onNodeWithText("Key generation 4").assertIsDisplayed()
         compose.onRoot().captureRoboImage("src/test/screenshots/vault_overview.png")
         open("Vault name")
@@ -266,7 +315,7 @@ class VaultSettingsTest {
         val status = VaultStatus(4uL, "Savings", 3uL, 2uL)
         compose.setContent {
             PactTheme {
-                VaultSettings(status, null, null, {}, {}, {}, {})
+                VaultSettings(status, null, null, VaultActions({}, {}, {}, {}))
             }
         }
         val sensitive = SemanticsMatcher.expectValue(SemanticsProperties.IsSensitiveData, true)
@@ -319,7 +368,7 @@ class VaultSettingsTest {
         compose.setContent {
             PactTheme {
                 VaultContent(VaultUiState(status = status.value), null, {}, {}) { snapshot ->
-                    VaultSettings(snapshot, null, null, {}, {}, {}, { rotations++ })
+                    VaultSettings(snapshot, null, null, VaultActions({}, {}, {}, { rotations++ }))
                 }
             }
         }
@@ -361,7 +410,7 @@ class VaultSettingsTest {
                     {},
                     { status.value = null },
                 ) { current ->
-                    VaultSettings(current, null, null, {}, {}, {}, {})
+                    VaultSettings(current, null, null, VaultActions({}, {}, {}, {}))
                 }
             }
         }
@@ -396,45 +445,5 @@ class VaultSettingsTest {
         open("Vault name")
         compose.onNodeWithText("Personal").assertIsSelected()
         save.assertIsNotEnabled()
-    }
-
-    @Test
-    fun unlockingHasOneLabeledProgressIndicatorAndALockAction() {
-        compose.setContent {
-            PactTheme {
-                VaultContent(
-                    VaultUiState(operation = VaultOperation.UNLOCK),
-                    SupportCheck(supported),
-                    {},
-                    {},
-                ) {}
-            }
-        }
-        compose.onNodeWithText("Vault locked").assertIsDisplayed()
-        compose.onNodeWithText("Unlocking vault…").assertIsDisplayed().assertIsNotEnabled()
-        compose.onNodeWithText("Lock vault").assertIsDisplayed()
-    }
-
-    @Test
-    fun deviceDetailsOpenAndCloseWithoutStartingAnOperation() {
-        compose.setContent {
-            PactTheme {
-                VaultContent(
-                    VaultUiState(entry = VaultEntry.UNLOCK),
-                    SupportCheck(supported),
-                    { error("Unexpected access") },
-                    {},
-                ) {}
-            }
-        }
-        val details = compose.onNodeWithText("requires KeyMint 5", substring = true)
-        details.assertDoesNotExist()
-        compose
-            .onNodeWithText("Show device details")
-            .performSemanticsAction(SemanticsActions.OnClick)
-        details.performScrollTo().assertIsDisplayed()
-        compose.onRoot().captureRoboImage("src/test/screenshots/vault_details.png")
-        compose.onNodeWithText("Hide device details").performScrollTo().performClick()
-        details.assertDoesNotExist()
     }
 }

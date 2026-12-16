@@ -9,6 +9,8 @@ struct AboutDisc: View {
     @GestureState private var drag: CGFloat?
     @State private var expanded = false
 
+    var size: CGFloat = 144
+
     var body: some View {
         VStack(spacing: 12) {
             Button(action: activate) {
@@ -17,7 +19,7 @@ struct AboutDisc: View {
                         reduceMotion || drag != nil ? nil : .smooth(duration: 0.26),
                         value: drag
                     )
-                    .frame(width: 144, height: 144)
+                    .frame(width: size, height: size)
                     .contentShape(.rect)
             }
             .buttonStyle(.plain)
