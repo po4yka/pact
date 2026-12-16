@@ -25,6 +25,18 @@ import Testing
         #expect(LockVaultIntent.supportedModes == .background)
     }
 
+    /// Each intent gives its description to the system. A description of a
+    /// type other than `IntentDescription?` does not satisfy `AppIntent`, and the
+    /// system then shows none.
+    @Test func eachIntentGivesItsDescriptionToTheSystem() {
+        #expect(systemDescription(of: OpenPactIntent.self) != nil)
+        #expect(systemDescription(of: LockVaultIntent.self) != nil)
+    }
+
+    private func systemDescription<Intent: AppIntent>(of _: Intent.Type) -> IntentDescription? {
+        Intent.description
+    }
+
     @MainActor
     @Test func theLockIntentCallsTheLockHookAndOpensNothing() async throws {
         let appLock = VaultLocker.lock
