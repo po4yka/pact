@@ -48,8 +48,14 @@ public fun readDeviceSupport(context: Context): DeviceSupport? =
 internal fun authenticationSupport(secure: Boolean, check: (Int) -> Int): AuthenticationSupport {
     if (!secure) return AuthenticationSupport.SET_LOCK
     val strong = check(Authenticators.BIOMETRIC_STRONG)
-    if (strong == BiometricManager.BIOMETRIC_SUCCESS) return AuthenticationSupport.STRONG_BIOMETRIC
-    return when (check(Authenticators.DEVICE_CREDENTIAL)) {
+    return when (strong) {
+        BiometricManager.BIOMETRIC_SUCCESS -> AuthenticationSupport.STRONG_BIOMETRIC
+        else -> credentialSupport(strong, check(Authenticators.DEVICE_CREDENTIAL))
+    }
+}
+
+private fun credentialSupport(strong: Int, credential: Int): AuthenticationSupport =
+    when (credential) {
         BiometricManager.BIOMETRIC_SUCCESS -> AuthenticationSupport.DEVICE_CREDENTIAL
         BiometricManager.BIOMETRIC_ERROR_HW_UNAVAILABLE ->
             AuthenticationSupport.TEMPORARILY_UNAVAILABLE
@@ -62,7 +68,6 @@ internal fun authenticationSupport(secure: Boolean, check: (Int) -> Int): Authen
                 else -> AuthenticationSupport.UNAVAILABLE
             }
     }
-}
 
 private const val KEYMASTER_4 = 40
 private const val KEYMINT_5 = 500
