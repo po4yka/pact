@@ -89,17 +89,18 @@ abstract class VerifyBundlePageAlignmentTask : DefaultTask() {
 
     private fun extractApks(apkSet: File, directory: File): List<File> {
         directory.mkdirs()
+        val root = directory.toPath().toRealPath()
         return ZipFile(apkSet).use { zip ->
             zip.entries()
                 .asSequence()
                 .filter { !it.isDirectory && it.name.endsWith(".apk") }
                 .map { entry ->
-                    val target = File(directory, entry.name.replace('/', '_'))
-                    if (target.canonicalFile.parentFile != directory.canonicalFile) {
+                    val target = root.resolve(entry.name.replace('/', '_')).normalize()
+                    if (!target.startsWith(root) || target.parent != root) {
                         throw GradleException("The APK set has the entry name ${entry.name}")
                     }
-                    zip.getInputStream(entry).use { Files.copy(it, target.toPath()) }
-                    target
+                    zip.getInputStream(entry).use { Files.copy(it, target) }
+                    target.toFile()
                 }
                 .sortedBy { it.name }
                 .toList()

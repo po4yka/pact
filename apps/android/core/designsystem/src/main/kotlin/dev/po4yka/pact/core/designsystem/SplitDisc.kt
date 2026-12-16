@@ -14,6 +14,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.NonRestartableComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -43,6 +44,7 @@ private const val HALF_TURN_DEGREES = 180f
 
 /** Stage 0 is neutral. Only the comparison step changes tone. The cut stays open. */
 @Composable
+@NonRestartableComposable
 public fun SplitDisc(stage: Int, modifier: Modifier = Modifier) {
     DiscFace(stage, modifier)
 }

@@ -102,8 +102,8 @@ jobs:
       - name: Install the pinned Cargo tools
         run: |
           set -euo pipefail
-          cargo install --locked cargo-deny --version 0.22.2
-          cargo install --locked cargo-vet --version 0.10.3
+          cargo install --locked cargo-deny --version 0.22.3
+          cargo install --locked cargo-vet --version 0.10.5
           cargo install --locked cargo-shear --version 1.14.1
 
       - name: Advisories, licenses, bans, and sources (cargo deny)
