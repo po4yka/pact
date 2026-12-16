@@ -57,6 +57,7 @@ class VaultAccessTest {
     @Test
     fun aReturnToVaultDoesNotReplayEntryOrLeavePrivateTextDuringLock() {
         val entrance = DiscEntrance()
+        val actions = VaultActions({}, {}, {}, {})
         val visible = mutableStateOf(true)
         val state = mutableStateOf(VaultUiState(entry = VaultEntry.UNLOCK))
         compose.mainClock.autoAdvance = false
@@ -72,13 +73,7 @@ class VaultAccessTest {
                         entrance = entrance,
                         compression = compression,
                     ) {
-                        VaultSettings(
-                            it,
-                            null,
-                            null,
-                            VaultActions({}, {}, {}, {}),
-                            compression = compression,
-                        )
+                        VaultSettings(it, null, null, actions, compression = compression)
                     }
                 }
             }
