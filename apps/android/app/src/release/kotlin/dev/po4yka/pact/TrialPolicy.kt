@@ -12,6 +12,9 @@ import kotlin.time.Duration
  */
 internal fun trialBackgroundLimit(): Duration = Duration.ZERO
 
+/** A release build has no trial session, so it has no Requests destination and needs no lock. */
+internal const val TRIAL_AVAILABLE: Boolean = false
+
 /** A release build has no trial session, so it detects no capture for it. */
 @Suppress("UnusedReceiverParameter", "UnusedParameter")
 internal fun Activity.watchScreenCapture(

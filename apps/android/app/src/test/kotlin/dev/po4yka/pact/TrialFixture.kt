@@ -59,6 +59,9 @@ internal class TrialFixture(
     var now = 0L
     var retires = 0
     var opens = 0
+
+    /** Whether the fake device has a secure screen lock. */
+    var secure = true
     private val timers = mutableListOf<Pair<Long, () -> Unit>>()
     private val cancelled = mutableSetOf<Int>()
     val scope = CoroutineScope(UnconfinedTestDispatcher())
@@ -76,6 +79,7 @@ internal class TrialFixture(
                 TrialSession(InboxModel(session, scope)) { retires++ }
             },
             watchScreenOff = watchScreenOff,
+            deviceSecure = { secure },
         )
 
     val model: InboxModel

@@ -147,4 +147,25 @@ class TrialActivityTest {
         assertTrue(fixture.model.state.value.outgoing)
         assertEquals(1, fixture.opens)
     }
+
+    @Test
+    fun aDeviceWithoutASecureLockOpensNoSessionAndEndsTheOpenOne() {
+        fixture.secure = false
+        val controller = resumed()
+        assertEquals(1, fixture.opens)
+        assertEquals(1, fixture.session.locks)
+        controller.pause().stop()
+        assertEquals(1, fixture.opens)
+    }
+
+    @Test
+    fun aLockThatTheUserSetsOpensTheSessionAtTheReturn() {
+        fixture.secure = false
+        val controller = resumed()
+        controller.pause().stop()
+        fixture.secure = true
+        controller.start().resume()
+        assertEquals(2, fixture.opens)
+        assertEquals(1, fixture.session.locks)
+    }
 }

@@ -30,7 +30,9 @@ internal class TrialSession(val model: InboxModel, val retire: () -> Unit)
  *
  * [clock] gives the time in milliseconds, with the time of deep sleep. [schedule] runs a task after
  * a delay in milliseconds and returns the function that cancels the task. [open] makes the session
- * at the first use. It returns null when the build has no session.
+ * at the first use. It returns null when the build has no session. [deviceSecure] tells whether the
+ * device has a secure screen lock. The approval keys need one, so the holder opens no session and
+ * ends a session that lives while the device is not secure.
  */
 @Suppress("TooManyFunctions")
 internal class TrialSessionHolder(
@@ -39,6 +41,7 @@ internal class TrialSessionHolder(
     private val schedule: (Long, () -> Unit) -> () -> Unit,
     private val open: () -> TrialSession?,
     private val watchScreenOff: (() -> Unit) -> () -> Unit = { {} },
+    private val deviceSecure: () -> Boolean = { true },
 ) {
     private var session: TrialSession? = null
     private var opened = false
@@ -53,12 +56,21 @@ internal class TrialSessionHolder(
      * ends a session that stayed in the background for the limit or longer. While the screen
      * recording is on, the call ends the session and does not open one.
      */
-    fun session(): TrialSession? {
+    fun session(): TrialSession? = sessionFor(isDeviceSecure())
+
+    /**
+     * Reads the lock state once and gives it with the session that goes with it: the session is
+     * null when the device is not secure, when the build has none, or while the screen recording is
+     * on.
+     */
+    fun secureSession(): Pair<Boolean, TrialSession?> {
+        val secure = isDeviceSecure()
+        return secure to sessionFor(secure)
+    }
+
+    private fun sessionFor(secure: Boolean): TrialSession? {
         endWhenDue()
-        if (recording) {
-            end()
-            return null
-        }
+        if (recording || !secure) return null
         if (!opened) {
             opened = true
             session = open()
@@ -68,12 +80,30 @@ internal class TrialSessionHolder(
     }
 
     /**
-     * Records the state of the screen recording from the system callback. The session ends when the
-     * recording is on, and no session opens until the state changes.
+     * Tells whether the device has a secure screen lock. When it has none, the call ends and drops
+     * the session, because it cannot sign. The next call of [session] after a lock is set opens a
+     * new session.
      */
-    fun setRecording(on: Boolean) {
+    fun isDeviceSecure(): Boolean {
+        val secure = deviceSecure()
+        if (!secure && opened) {
+            end()
+            session = null
+            opened = false
+        }
+        return secure
+    }
+
+    /**
+     * Records the state of the screen recording from the system callback. The session ends when the
+     * recording is on, and no session opens until the state changes. Returns true when the state
+     * changed.
+     */
+    fun setRecording(on: Boolean): Boolean {
+        if (recording == on) return false
         recording = on
         if (on) end()
+        return true
     }
 
     /**

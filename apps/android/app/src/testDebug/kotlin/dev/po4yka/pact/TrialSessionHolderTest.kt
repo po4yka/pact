@@ -172,4 +172,22 @@ class TrialSessionHolderTest {
         assertEquals(1, stops)
         assertFalse(watched.model.state.value.hasContact)
     }
+
+    @Test
+    fun aDeviceWithoutASecureLockOpensNoSession() {
+        val locked = TrialFixture(TRIAL_BACKGROUND_IDLE_LIMIT).also { it.secure = false }
+        assertNull(locked.holder.session())
+        assertEquals(0, locked.opens)
+        assertFalse(locked.holder.isDeviceSecure())
+    }
+
+    @Test
+    fun aDeviceThatLosesItsLockEndsTheSessionAndOpensANewOneAfterTheLockReturns() {
+        fixture.secure = false
+        assertNull(fixture.holder.session())
+        assertEquals(1, fixture.session.locks)
+        fixture.secure = true
+        assertNotNull(fixture.holder.session())
+        assertEquals(2, fixture.opens)
+    }
 }

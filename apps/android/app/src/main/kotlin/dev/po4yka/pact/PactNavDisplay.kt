@@ -109,6 +109,7 @@ fun PactNavDisplay(
     content: @Composable () -> Unit,
 ) {
     var taskScreen by remember { mutableStateOf(false) }
+    val requestsHost by rememberUpdatedState(requests)
     val backStack = rememberNavBackStack(navigationStateConfiguration, VaultKey)
     val select: (NavKey) -> Unit = { openDestination(backStack, it, onLeaveVault) }
     VaultRequestEffect(vaultRequests) { openDestination(backStack, VaultKey, onLeaveVault) }
@@ -149,7 +150,9 @@ fun PactNavDisplay(
                                 paneModifier = Modifier.backPreview(backProgress),
                                 onOpenProfile = select,
                                 onBack = backStack::closeProfile,
-                                requests = requests?.let { host -> { host { taskScreen = it } } },
+                                requests = {
+                                    requestsHost?.let { host -> { host { taskScreen = it } } }
+                                },
                             )
                         },
                 )

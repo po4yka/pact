@@ -77,7 +77,10 @@ private fun ResultFact.label(): String {
                 },
             )
         FactSubject.TrustedDisplay ->
-            stringResource(if (failed) R.string.fact_display_failed else R.string.fact_display)
+            stringResource(
+                if (status == FactStatus.Confirmed) R.string.fact_display
+                else R.string.fact_display_failed,
+            )
     }
 }
 
