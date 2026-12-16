@@ -24,7 +24,7 @@ import dev.po4yka.pact.core.ffi.PactCoreException
 import dev.po4yka.pact.core.ffi.PactErrorCategory
 import dev.po4yka.pact.feature.vault.VaultScreen
 import dev.po4yka.pact.feature.vault.VaultViewModel
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.test.StandardTestDispatcher
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -99,7 +99,8 @@ class NavigationLayoutTest {
     }
 
     private fun checkLayout(file: String) {
-        val vault = VaultViewModel(Dispatchers.Unconfined)
+        val dispatcher = StandardTestDispatcher()
+        val vault = VaultViewModel(dispatcher)
         vault.enterForeground { throw PactCoreException(PactErrorCategory.STORAGE_FAILURE) }
         compose.setContent {
             PactTheme(darkTheme = false) {
@@ -109,6 +110,7 @@ class NavigationLayoutTest {
         compose.onNode(hasText("Vault") and hasClickAction()).assertIsSelected()
         compose.onNodeWithText("About").assertIsDisplayed()
         compose.waitUntil(timeoutMillis = 5000) {
+            dispatcher.scheduler.runCurrent()
             compose.onAllNodesWithText("Check again").fetchSemanticsNodes().size == 1
         }
         compose.onNodeWithText("Check again").assertIsDisplayed()
