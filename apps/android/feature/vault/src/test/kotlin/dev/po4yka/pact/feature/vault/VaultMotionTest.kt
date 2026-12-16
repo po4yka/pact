@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.feature.vault
 
+import androidx.activity.BackEventCompat
 import androidx.activity.OnBackPressedDispatcher
 import androidx.activity.findViewTreeOnBackPressedDispatcherOwner
 import androidx.compose.runtime.SideEffect
@@ -27,8 +28,7 @@ class VaultMotionTest {
     @get:Rule val compose = createComposeRule()
     private val current = VaultStatus(4uL, "Personal", 2uL, 1uL)
 
-    @Test
-    fun aBackPressInTheCompactLayoutReturnsToTheOverview() {
+    private fun openIncomingRequests(): OnBackPressedDispatcher {
         lateinit var systemBack: OnBackPressedDispatcher
         compose.setContent {
             val view = LocalView.current
@@ -46,10 +46,48 @@ class VaultMotionTest {
         compose.onNodeWithText("Recipient key generation 2").assertDoesNotExist()
         compose.onNodeWithText("Incoming requests").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("Recipient key generation 2").assertExists()
+        compose.onNodeWithText("Stored data").assertDoesNotExist()
+        return systemBack
+    }
+
+    private fun backEvent(progress: Float) =
+        BackEventCompat(0f, 0f, progress, BackEventCompat.EDGE_LEFT)
+
+    @Test
+    fun aBackPressInTheCompactLayoutReturnsToTheOverview() {
+        val systemBack = openIncomingRequests()
         compose.runOnUiThread { systemBack.onBackPressed() }
         compose.waitForIdle()
         compose.onNodeWithText("Recipient key generation 2").assertDoesNotExist()
-        compose.onNodeWithText("Incoming requests").assertExists()
+        compose.onNodeWithText("Stored data").assertExists()
+    }
+
+    @Test
+    fun aCancelledBackGestureKeepsTheDetail() {
+        val systemBack = openIncomingRequests()
+        compose.runOnUiThread {
+            systemBack.dispatchOnBackStarted(backEvent(0f))
+            systemBack.dispatchOnBackProgressed(backEvent(0.5f))
+        }
+        compose.waitForIdle()
+        compose.onNodeWithText("Stored data").assertExists()
+        compose.runOnUiThread { systemBack.dispatchOnBackCancelled() }
+        compose.waitForIdle()
+        compose.onNodeWithText("Recipient key generation 2").assertExists()
+        compose.onNodeWithText("Stored data").assertDoesNotExist()
+    }
+
+    @Test
+    fun aCompletedBackGestureReturnsToTheOverview() {
+        val systemBack = openIncomingRequests()
+        compose.runOnUiThread {
+            systemBack.dispatchOnBackStarted(backEvent(0f))
+            systemBack.dispatchOnBackProgressed(backEvent(0.8f))
+            systemBack.onBackPressed()
+        }
+        compose.waitForIdle()
+        compose.onNodeWithText("Recipient key generation 2").assertDoesNotExist()
+        compose.onNodeWithText("Stored data").assertExists()
     }
 
     @Test

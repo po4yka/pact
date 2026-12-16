@@ -44,8 +44,6 @@ struct ProfileContent: View {
         case .loading:
             ProgressView(String(localized: "Loading", bundle: .module))
         case .loaded(let profile):
-            // One summary, then the status with its explanation (docs/DESIGN.md §1):
-            // the same content and order as on Android.
             List {
                 Section {
                     VStack(alignment: .leading, spacing: 4) {

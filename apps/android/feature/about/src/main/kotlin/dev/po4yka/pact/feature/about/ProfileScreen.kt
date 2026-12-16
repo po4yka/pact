@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.feature.about
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
@@ -116,22 +117,30 @@ private fun ProfileAppBar(onBack: () -> Unit) {
     )
 }
 
+/**
+ * The profile summary, then the status with its explanation (docs/DESIGN.md §1). The content and
+ * the order are the same as on iOS. The purpose and the usage are two nodes, so TalkBack reads the
+ * purpose as a heading.
+ */
 @Composable
 private fun ProfileDetails(
     profile: CryptoProfile,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
 ) {
-    // One summary, then the status with its explanation (docs/DESIGN.md §1): the same content and
-    // order as on iOS.
     LazyColumn(modifier = modifier, contentPadding = contentPadding) {
         item(key = "title") { ScreenTitle(profile.id.value) }
         item(key = "summary") {
-            ListItem(supportingContent = { Text(stringResource(profile.status.usageRes())) }) {
+            Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                 Text(
                     stringResource(profile.purpose.labelRes()),
                     modifier = Modifier.semantics { heading() },
                     style = MaterialTheme.typography.titleMedium,
+                )
+                Text(
+                    stringResource(profile.status.usageRes()),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
@@ -139,10 +148,10 @@ private fun ProfileDetails(
             Text(
                 stringResource(R.string.profile_status_label),
                 modifier =
-                    Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp)
-                        .semantics { heading() },
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp).semantics {
+                        heading()
+                    },
+                style = MaterialTheme.typography.titleMedium,
             )
         }
         item(key = "status") {

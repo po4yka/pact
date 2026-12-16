@@ -81,7 +81,7 @@ Icons are SF Symbols on iOS and Material Symbols on Android ([PLATFORM-STACK.md 
 
 ### 2.5. Motion and haptics
 
-- Use system transitions for navigation and dialogs. When a tab changes, replace the text in one frame. Keep the disc in a fixed drawing area. The small disc in a practice heading stays still.
+- Use the platform transitions for navigation and dialogs ([§2.5.1](#251-motion-tokens)). When a tab changes, replace the text in one frame. Keep the disc in a fixed drawing area. The small disc in a practice heading stays still.
 - When the vault first offers access, the two halves settle into position. The engraving aligns last. During access the disc scales down slightly. The overview keeps the same symbol. Locking the vault removes private content immediately.
 - In About, tap the disc or drag it horizontally to separate the halves. Release it to let them return. With motion off, a tap switches between the two positions immediately. The vertical gesture still scrolls the page.
 - Keep the heading and the action area in place during vault access. Show an indicator and the current operation. A disclosure can reverse direction. Replace codes and amounts immediately. Hide private content immediately on lock.
@@ -109,7 +109,7 @@ Each token is a spring. The values are those of the standard motion scheme of Ma
 
 With Reduce Motion (iOS) or Remove animations (Android) on, Pact uses no custom motion. On iOS, `PactMotion.animation(reduceMotion:)` returns `nil`. On Android, `PactTheme.motionEnabled` is `false`, and each caller snaps to the end value.
 
-Screen transitions use the platform pattern. On iOS, `NavigationStack` uses the system push, and the About disc opens with the zoom transition. On Android, `NavDisplay` uses a shared axis on the X axis with the specs of the motion scheme. The predictive back gesture shows the previous screen, or shrinks the pane that it closes. A decision or pairing screen uses only the system transition. [PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design) and [§4.4](PLATFORM-STACK.md#44-ui-and-design) give the use in code.
+Screen transitions use the platform pattern. On iOS, `NavigationStack` uses the system push, and the About disc opens with the zoom transition. On Android, `NavDisplay` uses a shared axis on the X axis with the specs of the motion scheme. The predictive back gesture shows the previous screen, or shrinks the pane that it closes. A decision or pairing screen adds no transition of its own. [PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design) and [§4.4](PLATFORM-STACK.md#44-ui-and-design) give the use in code.
 
 ### 2.6. Application icon
 

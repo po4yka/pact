@@ -44,6 +44,7 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -67,6 +68,7 @@ import dev.po4yka.pact.core.designsystem.backPreview
 import dev.po4yka.pact.core.designsystem.rememberBackProgress
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.VaultStatus
+import kotlinx.coroutines.launch
 
 internal enum class VaultSection(val title: Int) {
     NAME(R.string.vault_label),
@@ -163,11 +165,12 @@ private fun CompactPanes(
     val motion = MaterialTheme.motionScheme
     val motionEnabled = PactTheme.motionEnabled
     val transitionState = remember { SeekableTransitionState(selection) }
+    val scope = rememberCoroutineScope()
     LaunchedEffect(selection) { transitionState.animateTo(selection) }
     PactBackHandler(
         enabled = selection != null,
         onProgress = { transitionState.seekTo(it, targetState = null) },
-        onCancel = { transitionState.animateTo(transitionState.currentState) },
+        onCancel = { scope.launch { transitionState.animateTo(transitionState.currentState) } },
         onBack = close,
     )
     rememberTransition(transitionState, label = "Vault section").AnimatedContent(

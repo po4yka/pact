@@ -14,7 +14,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import kotlin.coroutines.cancellation.CancellationException
-import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch
 
 /** The scale of a pane at the end of the predictive back gesture. */
@@ -24,15 +23,16 @@ private const val BACK_PREVIEW_END_SCALE = 0.9f
  * A back handler with the progress of the predictive back gesture (docs/DESIGN.md §9.3).
  *
  * [onProgress] gets the progress from 0 to 1 while the user swipes. [onCancel] runs when the user
- * cancels the gesture. [onBack] runs when the gesture completes, or at once for a back press
- * without a gesture. When [PactTheme.motionEnabled] is false, the handler does not report the
- * progress, so no preview moves.
+ * cancels the gesture. [onCancel] does not suspend: the gesture coroutine is already cancelled when
+ * it runs, so a caller starts its return animation in its own scope. [onBack] runs when the gesture
+ * completes, or at once for a back press without a gesture. When [PactTheme.motionEnabled] is
+ * false, the handler does not report the progress, so no preview moves.
  */
 @Composable
 public fun PactBackHandler(
     enabled: Boolean,
     onProgress: suspend (Float) -> Unit,
-    onCancel: suspend () -> Unit,
+    onCancel: () -> Unit,
     onBack: () -> Unit,
 ) {
     val motionEnabled = PactTheme.motionEnabled
@@ -63,20 +63,21 @@ public class BackProgress internal constructor() {
  * A back handler for a pane that the gesture closes.
  *
  * While the user swipes, [progress] follows the gesture. When the user cancels, [progress] returns
- * to 0 with the fast spatial spec of the motion scheme. After [onBack], [progress] is 0 again, so
- * the next pane starts at full size.
+ * to 0 with the fast spatial spec of the motion scheme. After [onBack], [progress] also returns to
+ * 0 with that spec, so the pane does not jump, and the next pane starts at full size.
  */
 @Composable
 public fun PaneBackHandler(enabled: Boolean, progress: BackProgress, onBack: () -> Unit) {
     val motion = MaterialTheme.motionScheme
     val scope = rememberCoroutineScope()
+    val reset = { scope.launch { progress.value.animateTo(0f, motion.fastSpatialSpec()) } }
     PactBackHandler(
         enabled = enabled,
         onProgress = { progress.value.snapTo(it) },
-        onCancel = { progress.value.animateTo(0f, motion.fastSpatialSpec()) },
+        onCancel = { reset() },
         onBack = {
             onBack()
-            scope.launch(start = CoroutineStart.UNDISPATCHED) { progress.value.snapTo(0f) }
+            reset()
         },
     )
 }
