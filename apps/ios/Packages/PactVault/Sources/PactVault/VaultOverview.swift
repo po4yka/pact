@@ -76,7 +76,8 @@ struct VaultOverview: View {
     private var profile: some View {
         VStack(spacing: 8) {
             SplitDisc(stage: 0)
-                .frame(width: 92, height: 92)
+                .frame(width: 100, height: 100)
+                .transaction { $0.animation = nil }
             VaultName.display(status.label)
                 .font(.title2.bold())
                 .privacySensitive()
@@ -84,6 +85,7 @@ struct VaultOverview: View {
             Text(vaultText("Open on this device")).font(.subheadline)
         }
         .multilineTextAlignment(.center)
+        .padding(.top, sizeClass == .compact ? 15 : 0)
         .frame(maxWidth: .infinity)
         .listRowBackground(Color.clear)
         .listRowSeparator(.hidden)

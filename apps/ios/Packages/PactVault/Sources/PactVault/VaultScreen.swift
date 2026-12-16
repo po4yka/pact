@@ -39,12 +39,14 @@ public struct VaultScreen: View {
                             }
                         }
                 }
+                .transition(.identity)
             }
         }
         .animation(
             reduceMotion || model.status == nil ? nil : .smooth(duration: 0.2),
             value: model.status != nil
         )
+        .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
         .task(id: visible && model.status == nil && !model.isBusy) {
             guard model.status == nil, !model.isBusy else { return }
             await refresh(retry: false)
@@ -98,7 +100,9 @@ public struct VaultScreen: View {
             },
             retry: { Task { await refresh() } },
             opening: model.isBusy,
-            signInCancelled: model.signInCancelled
+            signInCancelled: model.signInCancelled,
+            presentedDisc: model.presentedDisc,
+            onDiscAppearance: model.markDiscPresented
         )
     }
 

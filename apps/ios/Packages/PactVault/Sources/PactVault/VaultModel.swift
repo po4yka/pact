@@ -42,6 +42,14 @@ public final class VaultModel {
     private(set) var checkedLastChange = false
     private(set) var signInCancelled = false
 
+    /// Only the first ready access screen in this process gets an entrance animation.
+    private(set) var presentedDisc = false
+
+    func markDiscPresented() {
+        guard screenVisible, entry == .create || entry == .unlock else { return }
+        presentedDisc = true
+    }
+
     /// A key change does not discard an edit. A lock clears it synchronously.
     private(set) var draft: String?
     private(set) var nameConflict = false

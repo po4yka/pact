@@ -15,6 +15,8 @@ struct VaultAccess: View {
     let retry: () -> Void
     var opening = false
     var signInCancelled = false
+    var presentedDisc = true
+    var onDiscAppearance: () -> Void = {}
     @State private var expanded = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -51,11 +53,7 @@ struct VaultAccess: View {
         } else if let entry {
             VStack(spacing: 12) {
                 if entry == .create || entry == .unlock {
-                    SplitDisc(stage: 0)
-                        .frame(width: 104, height: 104)
-                        .scaleEffect(opening && !reduceMotion ? 0.96 : 1)
-                        .animation(reduceMotion ? nil : .smooth(duration: 0.18), value: opening)
-                        .accessibilityHidden(true)
+                    accessDisc
                 } else {
                     Image(systemName: "arrow.clockwise.circle")
                         .font(.system(size: 50, weight: .regular))
@@ -79,6 +77,17 @@ struct VaultAccess: View {
                     .multilineTextAlignment(.center)
             }
         }
+    }
+
+    private var accessDisc: some View {
+        SplitDisc(stage: 0, separation: presentedDisc || reduceMotion ? 0 : 0.72)
+            .animation(reduceMotion ? nil : .smooth(duration: 0.26), value: presentedDisc)
+            .animation(reduceMotion ? nil : .smooth(duration: 0.18)) { disc in
+                disc.scaleEffect(opening && !reduceMotion ? 0.96 : 1)
+            }
+            .frame(width: 104, height: 104)
+            .transaction { $0.animation = nil }
+            .onAppear(perform: onDiscAppearance)
     }
 
     @ViewBuilder private var action: some View {

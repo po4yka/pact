@@ -371,3 +371,29 @@ actor DelayedVault: PactVault {
         #expect(model.status == nil)
     }
 }
+
+@Suite struct VaultPresentationTests {
+    @Test(arguments: [VaultEntry.create, .unlock])
+    func entrancePlaysOnlyOnceAcrossCancellationLockAndCapture(entry: VaultEntry) async throws {
+        let handle = DelayedVault(entry)
+        let model = VaultModel(cancelProbes: {}) { handle }
+        model.markDiscPresented()
+        #expect(!model.presentedDisc)
+        model.setScreenVisible(true)
+        await model.checkEntry()
+        #expect(!model.presentedDisc)
+        model.markDiscPresented()
+        #expect(model.presentedDisc)
+        let attempt = try #require(model.start(entry == .create ? .create : .unlock))
+        await handle.waitForRequest()
+        await handle.fail(.cancelled)
+        await attempt.value
+        #expect(model.presentedDisc)
+        model.lock()
+        model.setScreenVisible(false)
+        model.setScreenVisible(true)
+        await model.checkEntry()
+        #expect(model.presentedDisc)
+        #expect(model.status == nil)
+    }
+}
