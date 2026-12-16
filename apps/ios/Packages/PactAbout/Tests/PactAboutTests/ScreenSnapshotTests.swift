@@ -123,6 +123,7 @@ enum SnapshotVariant: String, CaseIterable, Sendable {
             .background(.white)
             .environment(\.colorScheme, .light)
             .environment(\.locale, Locale(identifier: "ru"))
+            .dynamicTypeSize(.large)
         assertSnapshot(of: screen, as: .image(layout: .sizeThatFits))
     }
 }
