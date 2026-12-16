@@ -5,6 +5,7 @@ package dev.po4yka.pact
 import android.content.ComponentName
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
@@ -69,6 +70,32 @@ class NavigationLayoutTest {
         compose.onNodeWithText("Все строки совпадают").performScrollTo().performClick()
         compose.onNodeWithText("Новые коды").performScrollTo().performClick()
         compose.onNodeWithText("Все строки совпадают").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h800dp")
+    fun switchingAndInterruptingTabsNeverComposesTwoExercisesAtOnce() {
+        compose.setContent { PactTheme { PactNavDisplay(onLeaveVault = {}) {} } }
+        compose.onNodeWithText("Requests").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("Read a reply").assertIsDisplayed()
+        compose.mainClock.autoAdvance = false
+        for ((tab, title, previous) in
+            listOf(
+                Triple("Contacts", "Compare two codes", "Read a reply"),
+                Triple("Requests", "Read a reply", "Compare two codes"),
+                Triple("Contacts", "Compare two codes", "Read a reply"),
+            )) {
+            compose.onNodeWithText(tab).performSemanticsAction(SemanticsActions.OnClick)
+            repeat(4) {
+                compose.mainClock.advanceTimeByFrame()
+                compose
+                    .onAllNodes(hasText(previous) or hasText(title), useUnmergedTree = true)
+                    .assertCountEquals(1)
+            }
+            compose.onNodeWithText(previous, useUnmergedTree = true).assertDoesNotExist()
+            compose.onNodeWithText(title).assertIsDisplayed()
+        }
+        compose.mainClock.autoAdvance = true
     }
 
     private fun checkLayout(file: String) {

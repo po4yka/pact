@@ -20,6 +20,7 @@ import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -91,38 +92,41 @@ fun PactNavDisplay(
     val current = if (backStack.last() is ProfileKey) AboutKey else backStack.last()
     PactDestinations(current, select, modifier) { split ->
         val pane = (backStack.last() as? ProfileKey)?.takeIf { split }
-        SharedTransitionLayout {
-            val bounds: @Composable (String) -> Modifier = { id ->
-                if (split) Modifier
-                else
-                    Modifier.sharedBounds(
-                        sharedContentState = rememberSharedContentState(id),
-                        animatedVisibilityScope = LocalNavAnimatedContentScope.current,
-                    )
-            }
-            NavDisplay(
-                backStack = if (pane == null) backStack else backStack.dropLast(1),
-                modifier = Modifier.fillMaxSize(),
-                onBack = { if (backStack.size > 1) backStack.removeLastOrNull() },
-                entryDecorators =
-                    listOf(
-                        rememberSaveableStateHolderNavEntryDecorator(),
-                        rememberViewModelStoreNavEntryDecorator(),
-                    ),
-                entryProvider =
-                    entryProvider {
-                        entry<VaultKey> { content() }
-                        aboutEntries(
-                            paneSelection = pane,
-                            bounds = bounds,
-                            onOpenProfile = select,
-                            onBack = {
-                                if (backStack.lastOrNull() is ProfileKey)
-                                    backStack.removeLastOrNull()
-                            },
-                        )
-                    },
+        val decorators =
+            listOf(
+                rememberSaveableStateHolderNavEntryDecorator<NavKey>(),
+                rememberViewModelStoreNavEntryDecorator<NavKey>(),
             )
+        key(current) {
+            SharedTransitionLayout {
+                val bounds: @Composable (String) -> Modifier = { id ->
+                    if (split) Modifier
+                    else
+                        Modifier.sharedBounds(
+                            sharedContentState = rememberSharedContentState(id),
+                            animatedVisibilityScope = LocalNavAnimatedContentScope.current,
+                        )
+                }
+                NavDisplay(
+                    backStack = if (pane == null) backStack else backStack.dropLast(1),
+                    modifier = Modifier.fillMaxSize(),
+                    onBack = { if (backStack.size > 1) backStack.removeLastOrNull() },
+                    entryDecorators = decorators,
+                    entryProvider =
+                        entryProvider {
+                            entry<VaultKey> { content() }
+                            aboutEntries(
+                                paneSelection = pane,
+                                bounds = bounds,
+                                onOpenProfile = select,
+                                onBack = {
+                                    if (backStack.lastOrNull() is ProfileKey)
+                                        backStack.removeLastOrNull()
+                                },
+                            )
+                        },
+                )
+            }
         }
         BackHandler(enabled = pane != null) {
             if (backStack.lastOrNull() is ProfileKey) backStack.removeLastOrNull()

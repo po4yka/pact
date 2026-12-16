@@ -3,7 +3,6 @@
 package dev.po4yka.pact.feature.about
 
 import androidx.annotation.StringRes
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -120,12 +119,10 @@ internal fun RequestPractice() {
                 Modifier.fillMaxWidth().padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                AnimatedContent(index, label = "Example number") {
-                    Text(
-                        stringResource(R.string.lesson_count, it + 1, Lesson.entries.size),
-                        style = MaterialTheme.typography.labelLarge,
-                    )
-                }
+                Text(
+                    stringResource(R.string.lesson_count, index + 1, Lesson.entries.size),
+                    style = MaterialTheme.typography.labelLarge,
+                )
                 Text(stringResource(current.example), style = MaterialTheme.typography.titleMedium)
             }
         }
