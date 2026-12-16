@@ -4,6 +4,7 @@ package dev.po4yka.pact
 
 import android.app.Activity
 import android.app.Application
+import android.app.KeyguardManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -46,6 +47,7 @@ class PactApplication : Application() {
             schedule = ::postOnMainThread,
             open = ::openTrialSession,
             watchScreenOff = ::watchScreenOff,
+            deviceSecure = { getSystemService(KeyguardManager::class.java).isDeviceSecure },
         )
 
     /** The start of the capture detection. A test can replace it. */

@@ -17,6 +17,9 @@ internal val TRIAL_BACKGROUND_IDLE_LIMIT: Duration = 5.minutes
 /** The debug policy: the trial session survives a short background stay. */
 internal fun trialBackgroundLimit(): Duration = TRIAL_BACKGROUND_IDLE_LIMIT
 
+/** The debug build has a trial session, so it needs a secure screen lock for the session. */
+internal const val TRIAL_AVAILABLE: Boolean = true
+
 /**
  * Starts the detection of a screenshot and of a screen recording of this activity. [onCapture] runs
  * on the main thread for each screenshot. [onRecording] runs on the main thread with the state of

@@ -1,0 +1,46 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact
+
+import android.app.Application
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.test.core.app.ActivityScenario
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/** A release build has no trial session, so the Requests destination shows the practice. */
+@RunWith(AndroidJUnit4::class)
+class ReleaseRequestsAreaTest {
+    @get:Rule val hideOverlayWindows = GrantHideOverlayWindowsRule()
+    @get:Rule val compose = createEmptyComposeRule()
+
+    private val application: Application = ApplicationProvider.getApplicationContext()
+
+    private fun assertPracticeOnly(secure: Boolean) {
+        application.setDeviceSecure(secure)
+        ActivityScenario.launch(MainActivity::class.java).use {
+            compose.onAllNodesWithText("Requests").onFirst().performClick()
+            compose
+                .onNodeWithText("Practice only. This exercise sends no requests.")
+                .assertIsDisplayed()
+            assertEquals(
+                0,
+                compose.onAllNodes(hasText("Set a screen lock")).fetchSemanticsNodes().size,
+            )
+        }
+    }
+
+    @Test fun aDeviceWithoutASecureLockStillShowsThePractice() = assertPracticeOnly(secure = false)
+
+    @Test fun aDeviceWithASecureLockShowsThePractice() = assertPracticeOnly(secure = true)
+}

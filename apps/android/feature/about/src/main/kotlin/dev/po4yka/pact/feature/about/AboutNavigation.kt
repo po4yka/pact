@@ -51,8 +51,9 @@ val profilePaneWidth = 720.dp
  * Adds the entries of this feature to the navigation display of the application.
  *
  * [paneModifier] applies to the detail pane of the wide layout only. The predictive back gesture
- * uses it for the preview. [requests] replaces the practice screen of the Requests destination when
- * the build has the request flow.
+ * uses it for the preview. [requests] gives the screen that replaces the practice screen of the
+ * Requests destination when the build has the request flow. The entry reads it each time it
+ * composes, because the display keeps the content of an entry that it made before.
  */
 fun EntryProviderScope<NavKey>.aboutEntries(
     paneSelection: ProfileKey? = null,
@@ -60,11 +61,11 @@ fun EntryProviderScope<NavKey>.aboutEntries(
     paneModifier: Modifier = Modifier,
     onOpenProfile: (ProfileKey) -> Unit,
     onBack: () -> Unit,
-    requests: (@Composable () -> Unit)? = null,
+    requests: () -> (@Composable () -> Unit)? = { null },
 ) {
     val open: (ProfileId) -> Unit = { onOpenProfile(ProfileKey(it.value)) }
     entry<ContactsKey> { ContactPractice() }
-    entry<RequestsKey> { requests?.invoke() ?: RequestPractice() }
+    entry<RequestsKey> { requests()?.invoke() ?: RequestPractice() }
     entry<AboutKey> {
         AboutLayout(
             selection = paneSelection,

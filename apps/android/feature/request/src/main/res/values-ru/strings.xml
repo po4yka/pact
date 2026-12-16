@@ -123,4 +123,6 @@
     <string name="send_explain_title">Перед отправкой</string>
     <string name="send_explain_text">Приложение, через которое вы отправляете, видит, что вы отправляете данные Pact и кому. Прочитать сообщение оно не может. Компания, которая управляет приложением, может хранить эти сведения и передавать их другим.</string>
     <string name="send_explain_continue">Продолжить</string>
+    <string name="requests_set_lock_title">Настройте блокировку экрана</string>
+    <string name="requests_set_lock">Задайте PIN-код, графический ключ или пароль в настройках Android. Pact проверит снова, когда вы вернётесь.</string>
 </resources>

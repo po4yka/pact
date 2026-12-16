@@ -1,0 +1,98 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact
+
+import android.app.Activity
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.lifecycle.Lifecycle
+import androidx.test.core.app.ActivityScenario
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Assert.assertEquals
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+private const val SET_LOCK = "Set a screen lock"
+private const val NO_CONTACT = "Pair with a contact in person to send and receive requests."
+private const val PRACTICE = "Practice only. This exercise sends no requests."
+
+/** What the Requests destination of `MainActivity` shows (ADR-038, debug and trial builds). */
+@RunWith(AndroidJUnit4::class)
+class RequestsAreaTest {
+    @get:Rule val hideOverlayWindows = GrantHideOverlayWindowsRule()
+    @get:Rule val compose = createEmptyComposeRule()
+
+    private val application: PactApplication = ApplicationProvider.getApplicationContext()
+    private val fixture = TrialFixture(TRIAL_BACKGROUND_IDLE_LIMIT, contact = null)
+    private var recording = false
+    private var report: ((Boolean) -> Unit)? = null
+
+    @Before
+    fun install() {
+        application.trial = fixture.holder
+        application.captureWatcher = { _: Activity, _: () -> Unit, onRecording: (Boolean) -> Unit ->
+            report = onRecording
+            onRecording(recording)
+            val stop: () -> Unit = {}
+            stop
+        }
+    }
+
+    private fun openRequests() {
+        compose.onAllNodesWithText("Requests").onFirst().performClick()
+    }
+
+    @Test
+    fun aDeviceWithoutASecureLockShowsTheSetLockTextsAndOpensNoSession() {
+        fixture.secure = false
+        ActivityScenario.launch(MainActivity::class.java).use {
+            openRequests()
+            compose.onNodeWithText(SET_LOCK).assertIsDisplayed()
+            assertEquals(0, compose.onAllNodes(hasText(NO_CONTACT)).fetchSemanticsNodes().size)
+            assertEquals(0, fixture.opens)
+        }
+    }
+
+    @Test
+    fun aDeviceWithASecureLockShowsTheInbox() {
+        ActivityScenario.launch(MainActivity::class.java).use {
+            openRequests()
+            compose.onNodeWithText(NO_CONTACT).assertIsDisplayed()
+            assertEquals(0, compose.onAllNodes(hasText(SET_LOCK)).fetchSemanticsNodes().size)
+        }
+    }
+
+    @Test
+    fun aLockThatTheUserSetsShowsTheInboxAtTheReturn() {
+        fixture.secure = false
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            openRequests()
+            compose.onNodeWithText(SET_LOCK).assertIsDisplayed()
+            scenario.moveToState(Lifecycle.State.CREATED)
+            fixture.secure = true
+            scenario.moveToState(Lifecycle.State.RESUMED)
+            compose.onNodeWithText(NO_CONTACT).assertIsDisplayed()
+        }
+    }
+
+    @Test
+    fun aRecordingThatEndedWhilePactWasAwayShowsTheInboxAtTheReturn() {
+        recording = true
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            openRequests()
+            compose.onNodeWithText(PRACTICE).assertIsDisplayed()
+            scenario.moveToState(Lifecycle.State.CREATED)
+            recording = false
+            scenario.moveToState(Lifecycle.State.RESUMED)
+            compose.onNodeWithText(NO_CONTACT).assertIsDisplayed()
+        }
+    }
+}

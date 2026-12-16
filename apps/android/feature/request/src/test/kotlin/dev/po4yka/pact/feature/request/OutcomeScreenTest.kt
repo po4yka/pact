@@ -6,8 +6,10 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.hasTextExactly
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import dev.po4yka.pact.core.ffi.AuthorizationStep
@@ -64,8 +66,31 @@ class OutcomeScreenTest {
         compose.onNodeWithText("Authorization cancelled").assertIsDisplayed()
         compose.onNodeWithText("Pact sent no answer.").assertIsDisplayed()
         compose.onNodeWithText("Review again").assertIsDisplayed()
+        compose.onNodeWithText("Done").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/failure_cancelled.png")
+    }
+
+    @Test
+    fun doneOfAFailureRunsTheCloseAction() {
+        var closed = 0
+        show(
+            DecisionState.Failed(DecisionFailure.Cancelled),
+            actions = NO_ACTIONS.copy(close = { closed += 1 }),
+        )
+        compose.onNodeWithText("Done").performClick()
+        assertEquals(1, closed)
+    }
+
+    @Test
+    @Config(qualifiers = "w390dp-h2400dp-xxhdpi")
+    fun aFailureAtLargeTextKeepsBothActions() {
+        RuntimeEnvironment.setFontScale(2f)
+        show(DecisionState.Failed(DecisionFailure.Cancelled))
+        compose.onNodeWithText("Review again").assertIsDisplayed()
+        compose.onNodeWithText("Done").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/failure_cancelled_large.png")
     }
 
     @Test
@@ -75,6 +100,7 @@ class OutcomeScreenTest {
             actions = NO_ACTIONS.copy(reviewable = false),
         )
         compose.onNodeWithText("Authorization cancelled").assertIsDisplayed()
+        compose.onNodeWithText("Done").assertIsDisplayed()
         assertEquals(
             0,
             compose.onAllNodes(hasTextExactly("Review again")).fetchSemanticsNodes().size,
@@ -83,7 +109,7 @@ class OutcomeScreenTest {
     }
 
     @Test
-    fun anExpiredRequestHasNoActionForTheAddressee() {
+    fun anExpiredRequestOffersOnlyDone() {
         show(
             DecisionState.Failed(DecisionFailure.Expired),
             model = model(request(expiresIn = Duration.ofMinutes(-1))),
@@ -91,11 +117,13 @@ class OutcomeScreenTest {
         compose
             .onNodeWithText("The deadline passed before the answer was ready.")
             .assertIsDisplayed()
+        compose.onNodeWithText("Done").assertIsDisplayed()
         assertEquals(
             0,
             compose.onAllNodes(hasTextExactly("Review again")).fetchSemanticsNodes().size,
         )
         compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/failure_expired.png")
     }
 
     @Test
@@ -104,6 +132,7 @@ class OutcomeScreenTest {
         show(DecisionState.Failed(DecisionFailure.Lockout), dark = true)
         compose.onNodeWithText("Подтверждение заблокировано").assertIsDisplayed()
         compose.onNodeWithText("Pact не отправил ответ.").assertIsDisplayed()
+        compose.onNodeWithText("Готово").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/failure_lockout_ru_dark.png")
     }
@@ -157,6 +186,31 @@ class OutcomeScreenTest {
             assertEquals(2, it.size)
         }
         compose.onNodeWithText("The display proof could not be verified").assertIsDisplayed()
+    }
+
+    @Test
+    fun onlyAConfirmedDisplayProofIsShownAsVerified() {
+        showResult(
+            ResponseResult(
+                facts =
+                    persistentListOf(
+                        ResultFact(FactSubject.TrustedDisplay, FactStatus.NeedsAttention),
+                    ),
+                headline = 0,
+                decision = null,
+            ),
+        )
+        compose
+            .onAllNodes(hasText("The display proof could not be verified"))
+            .onFirst()
+            .assertIsDisplayed()
+        assertEquals(
+            0,
+            compose
+                .onAllNodes(hasText("An additional display proof was verified"))
+                .fetchSemanticsNodes()
+                .size,
+        )
     }
 
     @Test

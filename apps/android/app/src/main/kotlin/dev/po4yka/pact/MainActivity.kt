@@ -14,6 +14,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModelProvider
 import dagger.hilt.android.AndroidEntryPoint
@@ -26,6 +27,7 @@ import dev.po4yka.pact.core.platform.PromptHost
 import dev.po4yka.pact.core.platform.VaultDirectory
 import dev.po4yka.pact.core.platform.readVaultBootTime
 import dev.po4yka.pact.feature.request.RequestsHost
+import dev.po4yka.pact.feature.request.SetLockRequests
 import dev.po4yka.pact.feature.vault.VaultScreen
 import dev.po4yka.pact.feature.vault.VaultViewModel
 import javax.inject.Inject
@@ -41,6 +43,8 @@ class MainActivity : ComponentActivity() {
     private val vault by lazy { ViewModelProvider(this)[VaultViewModel::class.java] }
     @Volatile private var foreground = false
     private var vaultRequests by mutableIntStateOf(0)
+    private var requests: (@Composable (onTask: (Boolean) -> Unit) -> Unit)? by mutableStateOf(null)
+    private var requestsKey: Pair<Boolean, TrialSession?>? = null
 
     /** The action of the shortcut calls this function on the main thread. */
     internal var lockVault: () -> Unit = { vault.lock() }
@@ -68,10 +72,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         window.applyScreenProtection()
         pactApplication.attach(this)
-        val requests: (@Composable (onTask: (Boolean) -> Unit) -> Unit)? =
-            trial.session()?.model?.let { model ->
-                { onTask -> RequestsHost(model, onTask = onTask, onEndSession = { trial.end() }) }
-            }
+        refreshRequests()
         setContent {
             PactTheme {
                 PactNavDisplay(
@@ -84,6 +85,31 @@ class MainActivity : ComponentActivity() {
             }
         }
         if (savedInstanceState == null) handleShortcut(intent)
+    }
+
+    /**
+     * Sets the content of the Requests destination. Without a secure screen lock, the holder opens
+     * no session and ends the open one, and the destination asks for a lock. Else it shows the
+     * inbox of the session. The activity checks at the creation and at each start, so a lock that
+     * the user sets in the settings shows the inbox at the return. A build without a trial session
+     * has no destination.
+     */
+    private fun refreshRequests() {
+        val (secure, session) = trial.secureSession()
+        val key = secure to session
+        if (key == requestsKey) return
+        requestsKey = key
+        requests =
+            when {
+                !TRIAL_AVAILABLE -> null
+                !secure -> { _ ->
+                    SetLockRequests()
+                }
+                session == null -> null
+                else -> { onTask ->
+                    RequestsHost(session.model, onTask = onTask, onEndSession = { trial.end() })
+                }
+            }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -113,7 +139,12 @@ class MainActivity : ComponentActivity() {
         trial.activityStarted()
         registerReceiver(screenOff, IntentFilter(Intent.ACTION_SCREEN_OFF), RECEIVER_NOT_EXPORTED)
         stopWatchingCapture =
-            pactApplication.captureWatcher(this, { trial.end() }, trial::setRecording)
+            pactApplication.captureWatcher(
+                this,
+                { trial.end() },
+                { if (trial.setRecording(it)) refreshRequests() },
+            )
+        refreshRequests()
     }
 
     override fun onResume() {
