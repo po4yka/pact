@@ -1,0 +1,179 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.core.ffi
+
+import java.time.Instant
+import kotlinx.collections.immutable.ImmutableList
+
+/**
+ * The identifier of a prepared operation: 32 bytes that the Rust core gave.
+ *
+ * The screen passes it back with the selected decision only (docs/ARCHITECTURE.md §15.5). The class
+ * keeps its own copy of the bytes, and [toString] does not show them.
+ */
+public class OperationId(bytes: ByteArray) {
+    private val value: ByteArray = bytes.copyOf()
+
+    /** A copy of the bytes of the identifier. */
+    public val bytes: ByteArray
+        get() = value.copyOf()
+
+    override fun equals(other: Any?): Boolean =
+        other is OperationId && value.contentEquals(other.value)
+
+    override fun hashCode(): Int = value.contentHashCode()
+
+    override fun toString(): String = "OperationId(..)"
+}
+
+/** A decision of the addressee of a request. */
+public enum class Decision {
+    /** The addressee approves the exact terms. */
+    Approve,
+
+    /** The addressee declines the request. */
+    Decline,
+}
+
+/** The freshness profile of a request (docs/ARCHITECTURE.md §9.3). */
+public enum class Freshness {
+    /** The users are in contact at the same time. */
+    Interactive,
+
+    /** The response can take hours. */
+    Deferred,
+}
+
+/** How current the key data of a contact is. */
+public enum class KeyData {
+    /** The key data is current. */
+    Current,
+
+    /** The key data is not fully current: the review shows a warning. */
+    NotCurrent,
+}
+
+/** The terms of a request, by intent type (docs/ARCHITECTURE.md §7.1). */
+public sealed interface RequestTerms {
+    /** A response of a trusted device to a fresh request. It has no terms. */
+    public data object ContactCheck : RequestTerms
+
+    /**
+     * A confirmation that the addressee asked for this payment. It is not a payment.
+     *
+     * Each value is text that the Rust core formatted (docs/DESIGN.md §6.1). The screen shows it
+     * without a change. [toString] does not show the values.
+     */
+    public class ClaimConfirmation(
+        /** The amount with its currency code, for example `500.00 GEL`. */
+        public val amount: String,
+        /** The ISO 4217 code of the currency. */
+        public val currencyCode: String,
+        /** The name of the payee. */
+        public val payeeName: String,
+        /** The bank account number or the IBAN in groups of four characters. */
+        public val account: String,
+        /** The exact purpose of the payment. */
+        public val purpose: String,
+    ) : RequestTerms {
+        override fun equals(other: Any?): Boolean =
+            other is ClaimConfirmation &&
+                amount == other.amount &&
+                currencyCode == other.currencyCode &&
+                payeeName == other.payeeName &&
+                account == other.account &&
+                purpose == other.purpose
+
+        override fun hashCode(): Int =
+            listOf(amount, currencyCode, payeeName, account, purpose).hashCode()
+
+        override fun toString(): String = "ClaimConfirmation(..)"
+    }
+}
+
+/**
+ * A request that is ready for the review of the user: the `PreparedApproval` of
+ * docs/ARCHITECTURE.md §15.5.
+ *
+ * The Rust core makes each decision in this model. The review screen and the confirmation step show
+ * the same instance, and they do not parse the request again (docs/DESIGN.md §5.2). [toString] does
+ * not show the terms or the name.
+ */
+public data class PreparedRequest(
+    /** The identifier of the prepared operation. */
+    public val operationId: OperationId,
+    /** The local name of the contact who asks. */
+    public val requester: String,
+    /** The terms of the intent. */
+    public val terms: RequestTerms,
+    /** The freshness profile. */
+    public val freshness: Freshness,
+    /** The deadline on the wall clock. */
+    public val expiresAt: Instant,
+    /** How current the key data of the requester is. */
+    public val keyData: KeyData,
+    /** The permitted decisions, in the order of the decision bar. Not empty. */
+    public val permittedDecisions: ImmutableList<Decision>,
+    /** The number of system authorization prompts of a decision: 1 or 2. */
+    public val authorizationPrompts: Int,
+    /** True if the user committed an approval before (docs/DESIGN.md §5.2.1). */
+    public val firstApprovalCommitted: Boolean,
+) {
+    override fun toString(): String = "PreparedRequest(..)"
+}
+
+/** The result of a response as separate facts (docs/ARCHITECTURE.md §16.5, DESIGN.md §5.3). */
+public data class ResponseResult(
+    /** The facts in the order of docs/ARCHITECTURE.md §16.5. */
+    public val facts: ImmutableList<ResultFact>,
+    /**
+     * The position in [facts] of the fact that the screen repeats before the list, or null when
+     * each fact is confirmed.
+     */
+    public val headline: Int?,
+    /** The signed decision if Rust accepted the response. */
+    public val decision: Decision?,
+)
+
+/** One fact of a result and its status. */
+public data class ResultFact(public val subject: FactSubject, public val status: FactStatus)
+
+/** What a fact of a result is about. */
+public sealed interface FactSubject {
+    /**
+     * The link to the contact. [verifiedInPerson] is true when the keys were verified in person.
+     */
+    public data class ContactLink(public val verifiedInPerson: Boolean) : FactSubject
+
+    /** The response is from the permitted device of the contact. */
+    public data object ResponseOwner : FactSubject
+
+    /** The decision for the intent. [decision] is null when Rust did not accept the binding. */
+    public data class Meaning(public val claim: Boolean, public val decision: Decision?) :
+        FactSubject
+
+    /** The freshness. Only the deferred profile has [delaySeconds]. */
+    public data class Fresh(public val profile: Freshness, public val delaySeconds: Long?) :
+        FactSubject
+
+    /** How current the key data of the contact is. */
+    public data class Keys(public val status: KeyData) : FactSubject
+
+    /** An additional proof of a trusted display was verified. */
+    public data object TrustedDisplay : FactSubject
+}
+
+/** The status of one fact of a result. */
+public enum class FactStatus {
+    /** Rust checked the fact, and the check passed. */
+    Confirmed,
+
+    /** The fact is true, and the user must know it before the user trusts the result. */
+    NeedsAttention,
+
+    /** Rust checked the fact, and the check rejected the response. */
+    Failed,
+
+    /** Rust did not check the fact, because an earlier check failed. */
+    NotChecked,
+}

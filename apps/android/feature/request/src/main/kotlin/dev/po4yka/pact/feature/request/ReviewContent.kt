@@ -1,0 +1,161 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.feature.request
+
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.designsystem.ContactHeader
+import dev.po4yka.pact.core.designsystem.FactListItem
+import dev.po4yka.pact.core.designsystem.SectionTitle
+import dev.po4yka.pact.core.designsystem.StatusContent
+import dev.po4yka.pact.core.designsystem.StatusRole
+import dev.po4yka.pact.core.designsystem.StatusSymbol
+import dev.po4yka.pact.core.designsystem.TermsRow
+import dev.po4yka.pact.core.designsystem.TermsValueStyle
+import dev.po4yka.pact.core.designsystem.content
+import dev.po4yka.pact.core.designsystem.sensitiveData
+import dev.po4yka.pact.core.ffi.Decision
+import dev.po4yka.pact.core.ffi.Freshness
+import dev.po4yka.pact.core.ffi.KeyData
+import dev.po4yka.pact.core.ffi.PreparedRequest
+import dev.po4yka.pact.core.ffi.RequestTerms
+
+/**
+ * The review screen of docs/DESIGN.md §5.2, in its order: the contact header, the question, the
+ * terms, the facts before the decision, the transferability explanation, and the decision bar.
+ */
+@Composable
+internal fun ReviewContent(model: ReviewModel, select: (Decision) -> Unit, padding: PaddingValues) {
+    val request = model.request
+    val now = rememberMinuteNow(request.expiresAt)
+    val deadline = deadlineText(request.freshness, request.expiresAt, now)
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {
+        item {
+            ContactHeader(
+                localName = request.requester,
+                deviceName = model.contact.deviceName,
+                status = model.contact.trust.content(),
+            )
+        }
+        item { Paragraph(question(request), Modifier.sensitiveData()) }
+        terms(request.terms)
+        item { SectionTitle(stringResource(R.string.review_facts_title)) }
+        item { ListItem(modifier = Modifier.sensitiveData()) { Text(deadline, style = tabular()) } }
+        item { ListItem { Text(freshnessText(request.freshness)) } }
+        if (request.keyData == KeyData.NotCurrent) {
+            item { FactListItem(keyDataWarning()) }
+        }
+        if (Decision.Approve in request.permittedDecisions) {
+            item { Transferability(request.firstApprovalCommitted) }
+        }
+        if (request.authorizationPrompts > 1) {
+            item { Paragraph(stringResource(R.string.prompts_two)) }
+        }
+        item { DecisionBar(request, select, Modifier.padding(16.dp)) }
+    }
+}
+
+@Composable
+private fun question(request: PreparedRequest): String =
+    when (request.terms) {
+        RequestTerms.ContactCheck ->
+            stringResource(R.string.review_question_contact_check, request.requester)
+        is RequestTerms.ClaimConfirmation ->
+            stringResource(R.string.review_question_claim, request.requester)
+    }
+
+private fun LazyListScope.terms(terms: RequestTerms) {
+    if (terms !is RequestTerms.ClaimConfirmation) return
+    item { SectionTitle(stringResource(R.string.review_terms_title)) }
+    item {
+        TermsRow(
+            stringResource(R.string.terms_amount),
+            terms.amount,
+            style = TermsValueStyle.Amount,
+        )
+    }
+    item {
+        TermsRow(
+            stringResource(R.string.terms_payee),
+            terms.payeeName,
+            style = TermsValueStyle.Payee,
+        )
+    }
+    item {
+        TermsRow(
+            stringResource(R.string.terms_account),
+            terms.account,
+            style = TermsValueStyle.TabularFigures,
+        )
+    }
+    item { TermsRow(stringResource(R.string.terms_purpose), terms.purpose) }
+}
+
+@Composable
+private fun freshnessText(freshness: Freshness): String =
+    when (freshness) {
+        Freshness.Interactive -> stringResource(R.string.freshness_interactive)
+        Freshness.Deferred -> stringResource(R.string.freshness_deferred)
+    }
+
+@Composable
+private fun keyDataWarning(): StatusContent =
+    StatusContent(
+        role = StatusRole.Attention,
+        symbol = StatusSymbol.History,
+        label = stringResource(R.string.key_data_not_current),
+        detail = stringResource(R.string.key_data_not_current_detail),
+    )
+
+/**
+ * The explanation that a signed approval is transferable (docs/DESIGN.md §5.2.1): the full text
+ * before the first committed approval, then one short line. It has no button of its own.
+ */
+@Composable
+private fun Transferability(firstApprovalCommitted: Boolean) {
+    if (firstApprovalCommitted) {
+        Paragraph(stringResource(R.string.transfer_short))
+    } else {
+        ListItem(
+            supportingContent = {
+                Text(
+                    stringResource(R.string.transfer_full_body),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            },
+        ) {
+            Text(
+                stringResource(R.string.transfer_full_title),
+                Modifier.semantics { heading() },
+                style = MaterialTheme.typography.titleMedium,
+            )
+        }
+    }
+}
+
+@Composable
+internal fun Paragraph(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text,
+        modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+        style = MaterialTheme.typography.bodyLarge,
+    )
+}
+
+@Composable
+internal fun tabular() =
+    MaterialTheme.typography.bodyLarge.copy(fontFeatureSettings = TABULAR_FIGURES)
+
+internal const val TABULAR_FIGURES: String = "tnum"

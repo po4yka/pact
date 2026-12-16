@@ -41,7 +41,15 @@ class MobileLocalizationTest(unittest.TestCase):
                     self.assertEqual(arguments(source), arguments(target["value"]))
 
     def test_android_labels_and_arguments_match(self) -> None:
-        for module in ("app", "exchange", "feature/about", "feature/vault", "core/designsystem"):
+        modules = (
+            "app",
+            "exchange",
+            "feature/about",
+            "feature/request",
+            "feature/vault",
+            "core/designsystem",
+        )
+        for module in modules:
             resources = APPS / "android" / module / "src/main/res"
             english = self.strings(resources / "values")
             russian = self.strings(resources / "values-ru")

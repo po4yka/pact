@@ -60,23 +60,28 @@ public fun LazyListScope.factList(facts: List<StatusContent>, title: String? = n
         facts.firstOrNull { it.role == StatusRole.Rejected }
             ?: facts.firstOrNull { it.role == StatusRole.Attention }
     if (issue != null) {
-        item {
-            ListItem(
-                modifier =
-                    Modifier.semantics(mergeDescendants = true) { heading() }.sensitiveData(),
-                leadingContent = {
-                    Icon(painterResource(issue.symbol.drawable), contentDescription = null)
-                },
-            ) {
-                Text(
-                    issue.detail ?: issue.label,
-                    modifier = Modifier.sensitiveData(),
-                    style = MaterialTheme.typography.titleMedium,
-                )
-            }
-        }
+        item { FactHeadline(issue) }
     }
     items(facts, contentType = { FACT_CONTENT_TYPE }) { fact -> FactListItem(fact) }
+}
+
+/**
+ * The fact that a result repeats before its fact list: the first rejected check, or else the first
+ * fact that needs attention (docs/DESIGN.md §5.3). It shows the symbol and the specific reason of
+ * that fact, with the heading semantics.
+ */
+@Composable
+public fun FactHeadline(fact: StatusContent, modifier: Modifier = Modifier) {
+    ListItem(
+        modifier = modifier.semantics(mergeDescendants = true) { heading() }.sensitiveData(),
+        leadingContent = { Icon(painterResource(fact.symbol.drawable), contentDescription = null) },
+    ) {
+        Text(
+            fact.detail ?: fact.label,
+            modifier = Modifier.sensitiveData(),
+            style = MaterialTheme.typography.titleMedium,
+        )
+    }
 }
 
 private const val SECTION_TITLE_CONTENT_TYPE = "SectionTitle"

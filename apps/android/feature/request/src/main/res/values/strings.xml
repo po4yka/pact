@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="review_title">Review request</string>
+    <string name="review_close">Close the request</string>
+    <string name="review_question_contact_check">%1$s asks this device to answer a contact check.</string>
+    <string name="review_question_claim">%1$s asks whether you asked for this payment.</string>
+    <string name="review_terms_title">Terms</string>
+    <string name="terms_amount">Amount</string>
+    <string name="terms_payee">Payee</string>
+    <string name="terms_account">Account</string>
+    <string name="terms_purpose">Purpose</string>
+    <string name="review_facts_title">Before you decide</string>
+    <plurals name="deadline_minutes">
+        <item quantity="one">The request ends in %d minute</item>
+        <item quantity="other">The request ends in %d minutes</item>
+    </plurals>
+    <string name="deadline_under_minute">The request ends in less than 1 minute</string>
+    <string name="deadline_answer_by">Answer by %1$s</string>
+    <string name="deadline_expired">The request expired</string>
+    <string name="freshness_interactive">Live request</string>
+    <string name="freshness_deferred">Deferred request. Its freshness depends on the clock of this device.</string>
+    <string name="key_data_not_current">Key data may be out of date</string>
+    <string name="key_data_not_current_detail">Pact could not get the current key data of this contact.</string>
+    <string name="transfer_full_title">The person who asked can show your approval to others</string>
+    <string name="transfer_full_body">When you approve, this device signs your answer. The person who asked keeps the signed answer. They can show it to other people, and those people can check that this device signed it. Pact cannot take back a signed answer. Pact does not decide whether a signed answer has a legal effect.</string>
+    <string name="transfer_short">The person who asked can show your signed approval to others.</string>
+    <string name="prompts_two">Your device asks you to confirm 2 times.</string>
+    <string name="decision_approve_contact_check">Answer the contact check</string>
+    <string name="decision_approve_claim">Confirm that I asked for %1$s</string>
+    <string name="decision_decline">Decline request</string>
+
+    <string name="confirm_title">Confirm your approval</string>
+    <string name="confirm_contact_check">You answer the contact check of %1$s.</string>
+    <string name="confirm_claim">You confirm that you asked %1$s for this payment. This is not a payment.</string>
+    <string name="confirm_cancel">Cancel</string>
+
+    <string name="prompt_approve">Approve the request</string>
+    <string name="prompt_decline">Decline the request</string>
+    <string name="prompt_step">Step %1$d of %2$d</string>
+    <string name="progress_waiting">Waiting for device authorization</string>
+
+    <string name="failure_cancelled_title">Authorization cancelled</string>
+    <string name="failure_cancelled">The system prompt was cancelled.</string>
+    <string name="failure_failed_title">Authorization failed</string>
+    <string name="failure_failed">The device could not confirm your identity.</string>
+    <string name="failure_timeout_title">Authorization timed out</string>
+    <string name="failure_timeout">The system prompt closed after its time limit.</string>
+    <string name="failure_lockout_title">Authorization is locked</string>
+    <string name="failure_lockout">Too many attempts. Unlock the device with its PIN, pattern, or password, then review the request again.</string>
+    <string name="failure_unavailable_title">Authorization is not available</string>
+    <string name="failure_unavailable">This device cannot confirm your identity now.</string>
+    <string name="failure_expired_title">The request expired</string>
+    <string name="failure_expired">The deadline passed before the answer was ready.</string>
+    <string name="failure_unknown_title">Result unknown</string>
+    <string name="failure_unknown">Pact cannot confirm whether the answer was saved. Do not decide again until Pact checks it.</string>
+    <string name="failure_internal_title">Pact could not sign the answer</string>
+    <string name="failure_internal">Pact had an internal error.</string>
+    <string name="failure_no_answer">Pact sent no answer.</string>
+    <string name="failure_review_again">Review again</string>
+    <string name="failure_review_again_note">You can review the request again while it is open.</string>
+
+    <string name="signed_title">Answer signed</string>
+    <string name="signed_approved">You approved this request</string>
+    <string name="signed_declined">You declined this request</string>
+    <string name="signed_send">Send the answer to %1$s to complete the check.</string>
+    <string name="signed_done">Done</string>
+
+    <string name="result_title">Result</string>
+    <string name="result_close">Close the result</string>
+    <string name="result_facts_title">Facts</string>
+    <string name="fact_link_verified">The keys were verified in person</string>
+    <string name="fact_link_not_verified">The keys were not verified in person</string>
+    <string name="fact_owner_confirmed">The response is from the permitted device of this contact</string>
+    <string name="fact_owner_failed">The response is not from the permitted device</string>
+    <string name="fact_meaning_check">The device answered the contact check</string>
+    <string name="fact_meaning_claim">The device confirmed the payment request. This is not a payment.</string>
+    <string name="fact_meaning_declined">The device declined the request</string>
+    <string name="fact_meaning_unknown">Pact could not read the decision of the response</string>
+    <string name="fact_fresh_current">The response is to your current request</string>
+    <string name="fact_fresh_delay">The response came %1$s after the request. Freshness depends on the clock of this device.</string>
+    <string name="fact_fresh_check">A fresh check is necessary</string>
+    <string name="fact_fresh_failed">The response is not to your current request</string>
+    <string name="fact_keys_current">The key data is current</string>
+    <string name="fact_keys_failed">The key data is not current</string>
+    <string name="fact_display_failed">The display proof could not be verified</string>
+    <string name="fact_display">An additional display proof was verified</string>
+    <string name="fact_not_checked">Pact did not check this</string>
+    <string name="subject_contact_link">Link to the contact</string>
+    <string name="subject_owner">Device of the response</string>
+    <string name="subject_meaning">Decision</string>
+    <string name="subject_fresh">Freshness</string>
+    <string name="subject_keys">Key data</string>
+    <string name="subject_display">Display proof</string>
+</resources>

@@ -1,0 +1,142 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.feature.request
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasTextExactly
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.captureRoboImage
+import dev.po4yka.pact.core.ffi.AuthorizationStep
+import dev.po4yka.pact.core.ffi.Decision
+import dev.po4yka.pact.core.ffi.DecisionFailure
+import dev.po4yka.pact.core.ffi.ResponseResult
+import dev.po4yka.pact.core.ffi.SignedAnswer
+import java.time.Duration
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+private const val SHOTS = "src/test/screenshots"
+
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w390dp-h1200dp-xxhdpi")
+class OutcomeScreenTest {
+    @get:Rule val compose = createComposeRule()
+
+    private fun show(state: DecisionState, dark: Boolean = false, model: ReviewModel = model()) {
+        compose.setContent { Themed(dark) { RequestScreen(model, state, NO_ACTIONS) } }
+    }
+
+    private fun showResult(result: ResponseResult, dark: Boolean = false) {
+        compose.setContent { Themed(dark) { ResultScreen(result, {}) } }
+    }
+
+    @Test
+    fun theScreenUnderTheSecondPromptNamesTheStep() {
+        show(DecisionState.Authorizing(Decision.Approve, AuthorizationStep(2, 2)))
+        compose.onNodeWithText("Step 2 of 2").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/authorizing_step.png")
+    }
+
+    @Test
+    fun aCancelledPromptSaysThatPactSentNoAnswerAndOffersTheReviewAgain() {
+        show(DecisionState.Failed(DecisionFailure.Cancelled))
+        compose.onNodeWithText("Authorization cancelled").assertIsDisplayed()
+        compose.onNodeWithText("Pact sent no answer.").assertIsDisplayed()
+        compose.onNodeWithText("Review again").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/failure_cancelled.png")
+    }
+
+    @Test
+    fun anExpiredRequestHasNoActionForTheAddressee() {
+        show(
+            DecisionState.Failed(DecisionFailure.Expired),
+            model = model(request(expiresIn = Duration.ofMinutes(-1))),
+        )
+        compose
+            .onNodeWithText("The deadline passed before the answer was ready.")
+            .assertIsDisplayed()
+        assertEquals(
+            0,
+            compose.onAllNodes(hasTextExactly("Review again")).fetchSemanticsNodes().size,
+        )
+        compose.onRoot().assertAccessible()
+    }
+
+    @Test
+    @Config(qualifiers = "ru-rRU-w390dp-h1200dp-xxhdpi")
+    fun theRussianLockoutFailure() {
+        show(DecisionState.Failed(DecisionFailure.Lockout), dark = true)
+        compose.onNodeWithText("Подтверждение заблокировано").assertIsDisplayed()
+        compose.onNodeWithText("Pact не отправил ответ.").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/failure_lockout_ru_dark.png")
+    }
+
+    @Test
+    fun aSignedDeclineIsNeutralAndAsksToSendTheAnswer() {
+        show(DecisionState.Signed(SignedAnswer(byteArrayOf(1), Decision.Decline)))
+        compose.onNodeWithText("You declined this request").assertIsDisplayed()
+        compose.onNodeWithText("Send the answer to Anna to complete the check.").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/signed_decline.png")
+    }
+
+    @Test
+    fun aConfirmedResultHasNoHeadlineAndKeepsTheFactOrder() {
+        showResult(confirmedResult())
+        compose.onNodeWithText("The keys were verified in person").assertIsDisplayed()
+        compose.onNodeWithText("The device answered the contact check").assertIsDisplayed()
+        compose.onNodeWithText("The key data is current").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/result_confirmed.png")
+    }
+
+    @Test
+    fun aRejectedResultRepeatsTheFailedCheckFirst() {
+        showResult(REJECTED_RESULT)
+        val headline =
+            compose.onAllNodes(hasTextExactly("The response is not from the permitted device"))
+        assertEquals(2, headline.fetchSemanticsNodes().size)
+        compose.onAllNodes(hasText("Pact did not check this")).fetchSemanticsNodes().let {
+            assertEquals(3, it.size)
+        }
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/result_rejected.png")
+    }
+
+    @Test
+    @Config(qualifiers = "ru-rRU-w390dp-h1200dp-xxhdpi")
+    fun theRussianDeferredDeclinedResult() {
+        showResult(DEFERRED_DECLINED_RESULT, dark = true)
+        compose.onNodeWithText("Устройство отклонило запрос").assertIsDisplayed()
+        compose
+            .onNodeWithText(
+                "Ответ пришёл через 3 часа 5 минут после запроса. Свежесть зависит от часов этого устройства.",
+                substring = true,
+            )
+            .assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/result_deferred_ru_dark.png")
+    }
+
+    @Test
+    @Config(qualifiers = "w390dp-h2400dp-xxhdpi")
+    fun theResultAtLargeText() {
+        RuntimeEnvironment.setFontScale(2f)
+        showResult(DEFERRED_DECLINED_RESULT)
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/result_deferred_large.png")
+    }
+}
