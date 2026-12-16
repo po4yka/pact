@@ -81,7 +81,7 @@ private object InDisabledElement : TypeSafeMatcher<ViewHierarchyElement>() {
  */
 @Implements(AccessibilityManager::class)
 class AccessibilityToolShadow : ShadowAccessibilityManager() {
-    @Implementation protected fun isRequestFromAccessibilityTool(): Boolean = toolRequest
+    @Implementation fun isRequestFromAccessibilityTool(): Boolean = toolRequest
 
     companion object {
         /** True only while [assertAccessible] runs. */
