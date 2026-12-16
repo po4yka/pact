@@ -9,9 +9,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.material3.Icon
@@ -167,7 +167,6 @@ private fun PactDestinations(
     content: @Composable (Boolean) -> Unit,
 ) {
     BoxWithConstraints(modifier.fillMaxSize()) {
-        // The bars pad for the system bars and the display cutout, but not for the keyboard.
         val barInsets = WindowInsets.systemBars.union(WindowInsets.displayCutout)
         val wide = maxWidth >= 600.dp
         val coveredEdge = if (wide) WindowInsetsSides.Start else WindowInsetsSides.Bottom
@@ -191,8 +190,7 @@ private fun PactDestinations(
             }
             Column(Modifier.weight(1f)) {
                 BoxWithConstraints(
-                    Modifier.weight(1f)
-                        .consumeWindowInsets(barInsets.only(coveredEdge)),
+                    Modifier.weight(1f).consumeWindowInsets(barInsets.only(coveredEdge)),
                 ) {
                     content(maxWidth >= profilePaneWidth)
                 }
