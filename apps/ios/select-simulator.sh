@@ -3,7 +3,7 @@
 
 set -euo pipefail
 
-device="$(xcrun simctl list devices available --json | python3 -c '
+device_id="$(xcrun simctl list devices available --json | python3 -c '
 import json
 import sys
 import uuid
@@ -15,12 +15,8 @@ matches = [device for device in devices if device["name"] == name]
 if len(matches) != 1:
     sys.exit(f"Expected one {name} with iOS {version}, found {len(matches)}.")
 device = matches[0]
-print(str(uuid.UUID(device["udid"])).upper(), device["state"])
+print(str(uuid.UUID(device["udid"])).upper())
 ' "$1" "$2")"
-read -r device_id state <<< "$device"
-if [[ "$state" == Shutdown ]]; then
-    xcrun simctl boot "$device_id"
-fi
 {
     echo "PACT_SIMULATOR_ID=$device_id"
     echo "PACT_IOS_DESTINATION=platform=iOS Simulator,id=$device_id"

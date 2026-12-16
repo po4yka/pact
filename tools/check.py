@@ -152,17 +152,20 @@ CHECKS: tuple[Check, ...] = (
     Check("ios", "SwiftLint analyzer", "apps/ios/analyze.sh", slow=True, ci=_same("apps/ios/analyze.sh")),
     Check("ios", "Enhanced Security", "apps/ios/check-enhanced-security.sh", slow=True,
           ci=_same("apps/ios/check-enhanced-security.sh")),
-    Check("ios", "application tests", "apps/ios/test.sh app", slow=True, ci=_same("apps/ios/test.sh app")),
-    Check("ios", "package tests", "apps/ios/test.sh packages", slow=True, ci=_same("apps/ios/test.sh packages")),
+    Check("ios", "application and package tests", "apps/ios/test.sh", slow=True, ci=_same("apps/ios/test.sh")),
     Check(
         "ios", "Stage B application",
         "apps/ios/Exchange/build.sh && xcodebuild -quiet -project apps/ios/Exchange/Exchange.xcodeproj "
-        f"-scheme Stage -destination {IOS_DESTINATION} -parallel-testing-enabled NO test",
+        f"-scheme Stage -destination {IOS_DESTINATION} -parallel-testing-enabled NO build-for-testing && "
+        "xcodebuild -quiet -project apps/ios/Exchange/Exchange.xcodeproj "
+        f"-scheme Stage -destination {IOS_DESTINATION} -parallel-testing-enabled NO test-without-building",
         slow=True,
         ci=(
             "apps/ios/Exchange/build.sh",
             "xcodebuild -quiet -project apps/ios/Exchange/Exchange.xcodeproj -scheme Stage "
-            '-destination "$PACT_IOS_DESTINATION" -parallel-testing-enabled NO test',
+            '-destination "$PACT_IOS_DESTINATION" -parallel-testing-enabled NO build-for-testing',
+            "xcodebuild -quiet -project apps/ios/Exchange/Exchange.xcodeproj -scheme Stage "
+            '-destination "$PACT_IOS_DESTINATION" -parallel-testing-enabled NO test-without-building',
         ),
     ),
     Check("ios", "Address Sanitizer", "apps/ios/sanitize.sh address", slow=True,

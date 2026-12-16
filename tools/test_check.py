@@ -22,8 +22,8 @@ SETUP = re.compile(
     r'|rustup toolchain install(?: "\$\{PACT_NIGHTLY\}" --profile minimal(?: --component [\w,-]+)?)?'
     r"""|'?"\$\{ANDROID_HOME\}/cmdline-tools/latest/bin/sdkmanager" --install(?: "[\w;.-]+")+'?"""
     r"|xcodebuild -version|set -euo pipefail|\}|install_tool\(\) \{"
-    r'|apps/ios/boot-simulator\.sh "iPhone 18 Pro Max" 27\.2'
-    r'|xcrun simctl bootstatus "\$PACT_SIMULATOR_ID"'
+    r'|apps/ios/select-simulator\.sh "iPhone 18 Pro Max" 27\.2'
+    r'|xcrun simctl bootstatus "\$PACT_SIMULATOR_ID" -b'
     r'|test "\$ALL_PASSED" = true'
     r"|sudo xcode-select --switch /Applications/Xcode_[\d.]+\.app"
     rf"|curl --fail --silent --show-error --location --proto '=https' --output {QUOTED} (?:https://[\w./-]+|{QUOTED})"
