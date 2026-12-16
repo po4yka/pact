@@ -21,6 +21,7 @@
 
 pub mod confirmation;
 mod money;
+mod outcome;
 mod payment;
 mod request;
 mod review;
@@ -28,11 +29,14 @@ mod signed;
 mod text;
 
 pub use money::{Amount, Currency, FormattingRules};
+pub use outcome::{
+    ContactLink, Fact, FactStatus, IntentKind, ResponseResult, ResultContext, ResultFact,
+};
 pub use payment::{BankAccount, PaymentDetails};
 pub use request::{ApprovalRequest, ClaimIntent, Intent, RequiredProfiles};
 pub use review::{
-    AuthorizationPrompts, Decision, FreshnessProfile, KeyDataStatus, PaymentClaim,
-    PermittedDecisions, PreparedApproval, Review, ReviewTerms,
+    AuthorizationPrompts, Decision, FreshnessProfile, KeyDataStatus, LocalReview, PaymentClaim,
+    PermittedDecisions, PreparedApproval, Review, ReviewTerms, SessionBinding,
 };
 pub use signed::{PinnedSigningBundle, SignedRequest, TrustHead, VerifiedRequest};
 pub use signed::{binding, response};

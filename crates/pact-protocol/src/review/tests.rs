@@ -51,6 +51,7 @@ fn prepared(decisions: &[Decision]) -> PreparedApproval {
             decisions: PermittedDecisions::new(decisions).unwrap(),
             authorization_prompts: AuthorizationPrompts::new(2).unwrap(),
             first_approval_committed: false,
+            trusted_confirmation_required: false,
         },
     )
 }

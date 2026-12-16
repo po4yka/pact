@@ -3,10 +3,15 @@
 //! The immutable review model of an incoming request
 //! (`docs/ARCHITECTURE.md` §7.6, §15.5; `docs/DESIGN.md` §5.2).
 
-use pact_types::{ErrorCategory, OperationId, OperationToken, UtcTime};
+use pact_types::{
+    CancellationGeneration, ErrorCategory, MemberReference, OperationId, OperationToken,
+    PayloadHash, SessionGeneration, UtcTime,
+};
 
+use crate::binding::{AddressedRequest, LocalTime};
 use crate::money::{Amount, FormattingRules};
 use crate::payment::PaymentDetails;
+use crate::request::Intent;
 use crate::text::CriticalText;
 
 /// A decision of the addressee (`docs/ARCHITECTURE.md` §7.2, §7.8).
@@ -185,6 +190,43 @@ pub struct Review {
     /// True if the user committed an approval before. It selects the full or
     /// the short transferability text (`docs/DESIGN.md` §5.2.1).
     pub first_approval_committed: bool,
+    /// True if the pinned policy requires a trusted confirmation proof
+    /// before the response (`docs/ARCHITECTURE.md` §7.6, §14.4).
+    pub trusted_confirmation_required: bool,
+}
+
+/// The facts of a review that the signed request does not contain
+/// (`docs/ARCHITECTURE.md` §15.5).
+///
+/// The local state of this device gives them. The name comes from the
+/// contact store, and the fact of an earlier approval comes from the vault
+/// (`docs/DESIGN.md` §5.2.1). Both records are open decisions
+/// (`docs/DESIGN.md` §10.1), so the caller gives the values.
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+pub struct LocalReview {
+    /// The local name of the contact who asks.
+    pub requester: CriticalText,
+    /// The member reference of the contact who asks, from the pinned
+    /// relationship. A claim names it as the payer.
+    pub requester_member: MemberReference,
+    /// How current the key data of the requester is.
+    pub key_data: KeyDataStatus,
+    /// The number of system prompts of a decision.
+    pub authorization_prompts: AuthorizationPrompts,
+    /// True if the user committed an approval before.
+    pub first_approval_committed: bool,
+}
+
+/// The identifiers of the unlocked session that prepares an operation
+/// (`docs/ARCHITECTURE.md` §15.4).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct SessionBinding {
+    /// The new random identifier of the operation.
+    pub operation_id: OperationId,
+    /// The generation of the unlocked session.
+    pub session_generation: SessionGeneration,
+    /// The cancellation generation of the operation.
+    pub cancellation_generation: CancellationGeneration,
 }
 
 /// A request that is ready for the review of the user
@@ -205,6 +247,61 @@ impl PreparedApproval {
     #[must_use]
     pub const fn new(token: OperationToken, review: Review) -> Self {
         Self { token, review }
+    }
+
+    /// Makes the review model of a request whose signatures, route,
+    /// responder, and policy Rust checked (`docs/ARCHITECTURE.md` §7.6).
+    ///
+    /// The caller first looks up the local operation of the request, so that
+    /// a duplicate gets no second review. The terms, the freshness profile,
+    /// the deadline, and the permitted decisions come from the signed
+    /// request. The token gets the request hash as its
+    /// `immutable_payload_hash`, the version of the policy that Rust pinned
+    /// for the request, and the epoch of the responder device of the route.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`ErrorCategory::StaleState`] when the deadline passed, and
+    /// [`ErrorCategory::InvalidEvidence`] when a claim names a payer that is
+    /// not the requester (`docs/ARCHITECTURE.md` §15.5).
+    pub fn for_request(
+        request: &mut AddressedRequest,
+        now: LocalTime,
+        local: LocalReview,
+        session: SessionBinding,
+    ) -> Result<Self, ErrorCategory> {
+        request.check_deadline(now)?;
+        let signed = &request.get().request;
+        let terms = match &signed.intent {
+            Intent::ContactCheck => ReviewTerms::ContactCheck,
+            Intent::ClaimConfirmation(intent) if intent.payer == local.requester_member => {
+                ReviewTerms::ClaimConfirmation(intent.claim.clone())
+            }
+            Intent::ClaimConfirmation(_) => return Err(ErrorCategory::InvalidEvidence),
+        };
+        let policy = request.policy();
+        let token = OperationToken {
+            operation_id: session.operation_id,
+            session_generation: session.session_generation,
+            device_epoch: request.responder().epoch,
+            policy_version: policy.version,
+            immutable_payload_hash: PayloadHash::from_bytes(*request.hash().as_bytes()),
+            cancellation_generation: session.cancellation_generation,
+        };
+        Ok(Self::new(
+            token,
+            Review {
+                requester: local.requester,
+                terms,
+                freshness: signed.freshness,
+                expires_at: signed.expires_at,
+                key_data: local.key_data,
+                decisions: signed.allowed_decisions,
+                authorization_prompts: local.authorization_prompts,
+                first_approval_committed: local.first_approval_committed,
+                trusted_confirmation_required: policy.confirmation_required,
+            },
+        ))
     }
 
     /// Returns the identifier of the prepared operation.
