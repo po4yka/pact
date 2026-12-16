@@ -17,11 +17,11 @@ if len(matches) != 1:
 device = matches[0]
 print(uuid.UUID(device["udid"]), device["state"])
 ' "$1" "$2")"
-read -r udid state <<< "$device"
+read -r device_id state <<< "$device"
 if [[ "$state" == Shutdown ]]; then
-    xcrun simctl boot "$udid"
+    xcrun simctl boot "$device_id"
 fi
 {
-    echo "PACT_SIMULATOR_ID=$udid"
-    echo "PACT_IOS_DESTINATION=platform=iOS Simulator,id=$udid"
+    echo "PACT_SIMULATOR_ID=$device_id"
+    echo "PACT_IOS_DESTINATION=platform=iOS Simulator,id=$device_id"
 } >> "${GITHUB_ENV:?}"
