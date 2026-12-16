@@ -7,7 +7,9 @@
 //! decision that the UI passes back. It checks them against the prepared
 //! model, puts the decision into the response, and only then asks the
 //! native signer for the two signatures. After each native callback it
-//! checks the session, the cancellation generation, and the deadline again.
+//! checks the operation token and the deadline again: the session
+//! generation, the device epoch, the policy version, and the cancellation
+//! generation must be the values of the token.
 //! It verifies both signatures of the finished response with the pinned
 //! bundle of this device before it returns the response.
 //!
@@ -17,8 +19,8 @@
 
 use pact_crypto::vault::digest;
 use pact_types::{
-    CancellationGeneration, ErrorCategory, OperationId, OperationToken, PayloadHash,
-    SessionGeneration,
+    CancellationGeneration, DeviceEpoch, ErrorCategory, OperationId, OperationToken, PayloadHash,
+    PolicyVersion, SessionGeneration,
 };
 
 use crate::binding::{AddressedRequest, LocalTime, Route};
@@ -36,8 +38,9 @@ pub enum SignatureKey {
     Quantum,
 }
 
-/// The position of a native authorization in the operation of a decision
-/// (`docs/DESIGN.md` §5.2.3).
+/// The position of a system authorization prompt in the operation of a
+/// decision (`docs/DESIGN.md` §5.2.3). The total is the prompt count of the
+/// review model. With one prompt, both signatures have the step 1 of 1.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct AuthorizationStep {
     /// The position, from 1.
@@ -46,11 +49,17 @@ pub struct AuthorizationStep {
     pub total: u8,
 }
 
-/// The state of the unlocked session at a native return.
+/// The state of the unlocked session at a native return. Each value must
+/// be the value of the operation token (`docs/ARCHITECTURE.md` §15.4).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct SessionState {
     /// The generation of the unlocked session.
     pub session_generation: SessionGeneration,
+    /// The current epoch of this device.
+    pub device_epoch: DeviceEpoch,
+    /// The current version of the request policy that the relationship
+    /// pins. It is not the `responder_policy_version` of the response.
+    pub policy_version: PolicyVersion,
     /// The cancellation generation of the operation.
     pub cancellation_generation: CancellationGeneration,
 }
@@ -59,9 +68,10 @@ pub struct SessionState {
 /// Confirmation, and the two keys of the approval bundle
 /// (`docs/ARCHITECTURE.md` §15.2).
 ///
-/// Each method can wait for a system prompt. A method returns an error when
-/// the user cancels, when the prompt fails, or when the platform cannot
-/// complete it.
+/// [`ResponseSigner::confirm`], [`ResponseSigner::sign_confirmation`], and
+/// [`ResponseSigner::sign`] can wait for a system prompt. They return an
+/// error when the user cancels, when the prompt fails, or when the platform
+/// cannot complete it.
 pub trait ResponseSigner {
     /// Returns the current local time.
     ///
@@ -78,17 +88,13 @@ pub trait ResponseSigner {
     fn session(&mut self) -> Result<SessionState, ErrorCategory>;
 
     /// Shows the text of Protected Confirmation and returns the exact
-    /// confirmation bytes that the system signed.
+    /// confirmation bytes that the system signed. The text is the complete
+    /// prompt text, so it has no step number (`docs/DESIGN.md` §5.2.2).
     ///
     /// # Errors
     ///
     /// Returns an error when the user cancels or the system fails.
-    fn confirm(
-        &mut self,
-        text: &str,
-        extra: &[u8],
-        step: AuthorizationStep,
-    ) -> Result<Vec<u8>, ErrorCategory>;
+    fn confirm(&mut self, text: &str, extra: &[u8]) -> Result<Vec<u8>, ErrorCategory>;
 
     /// Returns the signature of the Protected Confirmation key over the last
     /// confirmation bytes.
@@ -139,8 +145,11 @@ impl PreparedApproval {
     /// # Errors
     ///
     /// Returns [`ErrorCategory::StaleState`] for a different operation, a
-    /// request that is not the request of the model, a changed session or
-    /// cancellation generation, or a passed deadline. Returns
+    /// request that is not the request of the model, a value of the token
+    /// that changed, or a passed
+    /// deadline. Returns [`ErrorCategory::UnsupportedCapability`] before any
+    /// native call when the policy requires Protected Confirmation and this
+    /// device has no confirmation key. Returns
     /// [`ErrorCategory::MalformedInput`] for a decision that the request does
     /// not permit. Returns the error of a native callback, and
     /// [`ErrorCategory::InvalidEvidence`] when a signature or the evidence
@@ -155,22 +164,30 @@ impl PreparedApproval {
         signer: &mut dyn ResponseSigner,
     ) -> Result<SignedResponse, ErrorCategory> {
         let decision = self.select(selection.0, selection.1)?;
-        if self.token().immutable_payload_hash
-            != PayloadHash::from_bytes(*request.hash().as_bytes())
-        {
+        let token = self.token();
+        if token.immutable_payload_hash != PayloadHash::from_bytes(*request.hash().as_bytes()) {
             return Err(ErrorCategory::StaleState);
         }
-        let (evidence, now) = self.confirmation(request, pins, decision, signer)?;
-        let total: u8 = if evidence.is_some() { 3 } else { 2 };
-        let message = pins.prepare(request, now, route, decision, evidence.as_deref())?;
-        let token = OperationToken {
-            immutable_payload_hash: PayloadHash::from_bytes(digest(&message)),
-            ..*self.token()
+        let key = match (request.policy().confirmation_required, pins.confirmation) {
+            (false, _) => None,
+            (true, Some(key)) => Some(key),
+            (true, None) => return Err(ErrorCategory::UnsupportedCapability),
         };
-        let first = total.saturating_sub(1);
-        let classic = signer.sign(SignatureKey::Classic, &token, &message, step(first, total))?;
+        let (evidence, now) = self.confirmation(request, key.is_some(), decision, signer)?;
+        let total = self.review().authorization_prompts.get();
+        let message = pins.prepare(request, now, route, decision, evidence.as_deref())?;
+        let signing = OperationToken {
+            immutable_payload_hash: PayloadHash::from_bytes(digest(&message)),
+            ..*token
+        };
+        let classic = signer.sign(SignatureKey::Classic, &signing, &message, step(1, total))?;
         self.recheck(signer, request)?;
-        let quantum = signer.sign(SignatureKey::Quantum, &token, &message, step(total, total))?;
+        let quantum = signer.sign(
+            SignatureKey::Quantum,
+            &signing,
+            &message,
+            step(total, total),
+        )?;
         let now = self.recheck(signer, request)?;
         let payload = Payload {
             message: &message,
@@ -194,16 +211,16 @@ impl PreparedApproval {
     fn confirmation(
         &self,
         request: &mut AddressedRequest,
-        pins: &ReplyPins<'_>,
+        required: bool,
         decision: Decision,
         signer: &mut dyn ResponseSigner,
     ) -> Result<(Option<Vec<u8>>, LocalTime), ErrorCategory> {
         let now = self.recheck(signer, request)?;
-        if pins.confirmation.is_none() {
+        if !required {
             return Ok((None, now));
         }
         let prompt = Prompt::contact_check(request, decision)?;
-        let system = signer.confirm(&prompt.text, &prompt.extra, step(1, 3))?;
+        let system = signer.confirm(&prompt.text, &prompt.extra)?;
         self.recheck(signer, request)?;
         prompt.match_system(&system)?;
         let signature = signer.sign_confirmation()?;
@@ -216,15 +233,17 @@ impl PreparedApproval {
         signer: &mut dyn ResponseSigner,
         request: &mut AddressedRequest,
     ) -> Result<LocalTime, ErrorCategory> {
+        let now = signer.now()?;
+        request.check_deadline(now)?;
         let session = signer.session()?;
         let token = self.token();
         if session.session_generation != token.session_generation
+            || session.device_epoch != token.device_epoch
+            || session.policy_version != token.policy_version
             || session.cancellation_generation != token.cancellation_generation
         {
             return Err(ErrorCategory::StaleState);
         }
-        let now = signer.now()?;
-        request.check_deadline(now)?;
         Ok(now)
     }
 }
