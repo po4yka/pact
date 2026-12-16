@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="review_title">Проверка запроса</string>
+    <string name="review_close">Закрыть запрос</string>
+    <string name="review_question_contact_check">%1$s просит это устройство ответить на проверку связи.</string>
+    <string name="review_question_claim">%1$s спрашивает, просили ли вы об этом платеже.</string>
+    <string name="review_terms_title">Условия</string>
+    <string name="terms_amount">Сумма</string>
+    <string name="terms_payee">Получатель</string>
+    <string name="terms_account">Счёт</string>
+    <string name="terms_purpose">Назначение</string>
+    <string name="review_facts_title">Перед решением</string>
+    <plurals name="deadline_minutes">
+        <item quantity="one">До конца запроса: %d мин.</item>
+        <item quantity="few">До конца запроса: %d мин.</item>
+        <item quantity="many">До конца запроса: %d мин.</item>
+        <item quantity="other">До конца запроса: %d мин.</item>
+    </plurals>
+    <string name="deadline_under_minute">До конца запроса меньше 1 мин.</string>
+    <string name="deadline_answer_by">Ответьте до %1$s</string>
+    <string name="deadline_expired">Срок запроса истёк</string>
+    <string name="freshness_interactive">Запрос в реальном времени</string>
+    <string name="freshness_deferred">Отложенный запрос. Его свежесть зависит от часов этого устройства.</string>
+    <string name="key_data_not_current">Данные ключей могут быть устаревшими</string>
+    <string name="key_data_not_current_detail">Pact не получил актуальные данные ключей этого контакта.</string>
+    <string name="transfer_full_title">Тот, кто спросил, может показать ваше согласие другим</string>
+    <string name="transfer_full_body">Когда вы соглашаетесь, это устройство подписывает ваш ответ. Тот, кто спросил, сохраняет подписанный ответ. Он может показать его другим людям, и они могут проверить, что ответ подписало это устройство. Pact не может отозвать подписанный ответ. Pact не решает, имеет ли подписанный ответ юридическую силу.</string>
+    <string name="transfer_short">Тот, кто спросил, может показать другим ваше подписанное согласие.</string>
+    <string name="prompts_two">Устройство попросит подтвердить 2 раза.</string>
+    <string name="decision_approve_contact_check">Ответить на проверку связи</string>
+    <string name="decision_approve_claim">Подтвердить мой запрос на %1$s</string>
+    <string name="decision_decline">Отклонить запрос</string>
+
+    <string name="confirm_title">Подтвердите согласие</string>
+    <string name="confirm_contact_check">Вы отвечаете на проверку связи от %1$s.</string>
+    <string name="confirm_claim">Вы подтверждаете, что просили %1$s об этом платеже. Это не платёж.</string>
+    <string name="confirm_cancel">Отмена</string>
+
+    <string name="prompt_approve">Подтверждение запроса</string>
+    <string name="prompt_decline">Отклонение запроса</string>
+    <string name="prompt_step">Шаг %1$d из %2$d</string>
+    <string name="progress_waiting">Ожидание подтверждения на устройстве</string>
+
+    <string name="failure_cancelled_title">Подтверждение отменено</string>
+    <string name="failure_cancelled">Системный запрос был отменён.</string>
+    <string name="failure_failed_title">Подтверждение не удалось</string>
+    <string name="failure_failed">Устройство не смогло подтвердить вашу личность.</string>
+    <string name="failure_timeout_title">Время подтверждения истекло</string>
+    <string name="failure_timeout">Системный запрос закрылся по истечении времени.</string>
+    <string name="failure_lockout_title">Подтверждение заблокировано</string>
+    <string name="failure_lockout">Слишком много попыток. Разблокируйте устройство PIN-кодом, графическим ключом или паролем и снова откройте запрос.</string>
+    <string name="failure_unavailable_title">Подтверждение недоступно</string>
+    <string name="failure_unavailable">Это устройство сейчас не может подтвердить вашу личность.</string>
+    <string name="failure_expired_title">Срок запроса истёк</string>
+    <string name="failure_expired">Срок истёк до того, как ответ был готов.</string>
+    <string name="failure_unknown_title">Результат неизвестен</string>
+    <string name="failure_unknown">Pact не может подтвердить, сохранён ли ответ. Не принимайте решение повторно, пока Pact это не проверит.</string>
+    <string name="failure_internal_title">Pact не смог подписать ответ</string>
+    <string name="failure_internal">В Pact произошла внутренняя ошибка.</string>
+    <string name="failure_no_answer">Pact не отправил ответ.</string>
+    <string name="failure_review_again">Проверить снова</string>
+    <string name="failure_review_again_note">Вы можете снова проверить запрос, пока он действует.</string>
+
+    <string name="signed_title">Ответ подписан</string>
+    <string name="signed_approved">Вы подтвердили запрос</string>
+    <string name="signed_declined">Вы отклонили запрос</string>
+    <string name="signed_send">Отправьте ответ контакту %1$s, чтобы завершить проверку.</string>
+    <string name="signed_done">Готово</string>
+
+    <string name="result_title">Результат</string>
+    <string name="result_close">Закрыть результат</string>
+    <string name="result_facts_title">Факты</string>
+    <string name="fact_link_verified">Ключи сверены при личной встрече</string>
+    <string name="fact_link_not_verified">Ключи не сверены при личной встрече</string>
+    <string name="fact_owner_confirmed">Ответ пришёл с разрешённого устройства этого контакта</string>
+    <string name="fact_owner_failed">Ответ пришёл не с разрешённого устройства</string>
+    <string name="fact_meaning_check">Устройство ответило на проверку связи</string>
+    <string name="fact_meaning_claim">Устройство подтвердило запрос на платёж. Это не платёж.</string>
+    <string name="fact_meaning_declined">Устройство отклонило запрос</string>
+    <string name="fact_meaning_unknown">Pact не смог прочитать решение в ответе</string>
+    <string name="fact_fresh_current">Ответ относится к вашему текущему запросу</string>
+    <string name="fact_fresh_delay">Ответ пришёл через %1$s после запроса. Свежесть зависит от часов этого устройства.</string>
+    <string name="fact_fresh_check">Нужна новая проверка</string>
+    <string name="fact_fresh_failed">Ответ не относится к вашему текущему запросу</string>
+    <string name="fact_keys_current">Данные ключей актуальны</string>
+    <string name="fact_keys_failed">Данные ключей неактуальны</string>
+    <string name="fact_display_failed">Подтверждение экрана не прошло проверку</string>
+    <string name="fact_display">Дополнительное подтверждение экрана проверено</string>
+    <string name="fact_not_checked">Pact это не проверял</string>
+    <string name="subject_contact_link">Связь с контактом</string>
+    <string name="subject_owner">Устройство ответа</string>
+    <string name="subject_meaning">Решение</string>
+    <string name="subject_fresh">Свежесть</string>
+    <string name="subject_keys">Данные ключей</string>
+    <string name="subject_display">Подтверждение экрана</string>
+</resources>

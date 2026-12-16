@@ -1,0 +1,299 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.feature.request
+
+import android.os.Looper
+import android.view.WindowManager
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.test.assertHasClickAction
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.requestFocus
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
+import com.github.takahirom.roborazzi.captureRoboImage
+import com.github.takahirom.roborazzi.captureScreenRoboImage
+import dev.po4yka.pact.core.ffi.Decision
+import dev.po4yka.pact.core.ffi.Freshness
+import dev.po4yka.pact.core.ffi.KeyData
+import java.time.Duration
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowDialog
+
+private const val SHOTS = "src/test/screenshots"
+/** Two frames: time for a state change and for the recomposition that reads it. */
+private const val FRAMES = 32L
+private const val APPROVE_CLAIM = "Confirm that I asked for 25\u202F000.00\u00A0GEL"
+
+@OptIn(ExperimentalRoborazziApi::class)
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w390dp-h1800dp-xxhdpi")
+class ReviewScreenTest {
+    @get:Rule val compose = createComposeRule()
+    @get:Rule val overlays = GrantHideOverlayWindowsRule()
+
+    private fun show(model: ReviewModel, state: DecisionState, dark: Boolean = false) {
+        compose.setContent {
+            Themed(dark) { RequestScreen(model, state, NO_ACTIONS) }
+        }
+    }
+
+    @Test
+    fun aContactCheckShowsItsPartsInTheOrderOfTheReview() {
+        show(model(), DecisionState.Reviewing)
+        compose.onNodeWithText("Anna").assertIsDisplayed()
+        compose.onNodeWithText("Verified in person").assertIsDisplayed()
+        compose
+            .onNodeWithText("Anna asks this device to answer a contact check.")
+            .assertIsDisplayed()
+        compose.onNodeWithText("The request ends in 4 minutes").assertIsDisplayed()
+        compose.onNodeWithText("Live request").assertIsDisplayed()
+        compose
+            .onNodeWithText("The person who asked can show your approval to others")
+            .assertIsDisplayed()
+        compose.onNodeWithText("Answer the contact check").assertIsEnabled()
+        compose.onNodeWithText("Decline request").assertIsEnabled()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/review_contact_check.png")
+    }
+
+    @Test
+    fun aClaimShowsTheFullTermsAsTheCoreFormattedThem() {
+        show(
+            model(
+                request(
+                    terms = CLAIM,
+                    freshness = Freshness.Deferred,
+                    expiresIn = Duration.ofDays(1),
+                    prompts = 2,
+                    firstApprovalCommitted = true,
+                ),
+            ),
+            DecisionState.Reviewing,
+        )
+        compose.onNodeWithText("25\u202F000.00\u00A0GEL").assertIsDisplayed()
+        compose.onNodeWithText("GE29 NB00 0000 0101 9049 17").assertIsDisplayed()
+        compose.onNodeWithText("Answer by Dec 17, 2026", substring = true).assertIsDisplayed()
+        compose
+            .onNodeWithText("The person who asked can show your signed approval to others.")
+            .assertIsDisplayed()
+        compose.onNodeWithText("Your device asks you to confirm 2 times.").assertIsDisplayed()
+        compose.onNodeWithText(APPROVE_CLAIM).performScrollTo().assertIsEnabled()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/review_claim.png")
+    }
+
+    @Test
+    @Config(qualifiers = "ru-rRU-w390dp-h1800dp-xxhdpi")
+    fun theRussianClaimUsesTheSameCriticalValues() {
+        show(model(request(terms = CLAIM, prompts = 2)), DecisionState.Reviewing)
+        compose
+            .onNodeWithText("Anna спрашивает, просили ли вы об этом платеже.")
+            .assertIsDisplayed()
+        compose.onNodeWithText("До конца запроса: 4 мин.").assertIsDisplayed()
+        compose
+            .onNodeWithText("Подтвердить мой запрос на 25\u202F000.00\u00A0GEL")
+            .performScrollTo()
+            .assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/review_claim_ru.png")
+    }
+
+    @Test
+    fun theDarkClaimKeepsTheSameContent() {
+        show(model(request(terms = CLAIM)), DecisionState.Reviewing, dark = true)
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/review_claim_dark.png")
+    }
+
+    @Test
+    @Config(qualifiers = "w390dp-h2600dp-xxhdpi")
+    fun largeTextStacksTheDecisionsWithTheSameWidth() {
+        RuntimeEnvironment.setFontScale(2f)
+        show(model(request(terms = CLAIM)), DecisionState.Reviewing)
+        val approve =
+            compose
+                .onNodeWithText(APPROVE_CLAIM)
+                .performScrollTo()
+                .fetchSemanticsNode()
+                .boundsInRoot
+        val decline = compose.onNodeWithText("Decline request").fetchSemanticsNode().boundsInRoot
+        assertTrue(decline.top >= approve.bottom)
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/review_claim_large.png")
+    }
+
+    /**
+     * A spoofed request: the request names Anna, but it comes from an unknown device that is not
+     * verified, and its key data is not current. The header shows the trust state, the warning
+     * shows before the decisions, and the user can decline at once, with no confirmation step.
+     */
+    @Test
+    fun aSpoofedRequestShowsTheTrustStateAndTheUserCanDeclineAtOnce() {
+        val decisions = mutableListOf<Decision>()
+        var state: DecisionState by mutableStateOf(DecisionState.Reviewing)
+        val spoofed =
+            model(
+                request(terms = CLAIM, keyData = KeyData.NotCurrent),
+                SPOOFED_CONTACT,
+            )
+        compose.setContent {
+            Themed {
+                RequestScreen(
+                    spoofed,
+                    state,
+                    NO_ACTIONS.copy(
+                        select = {
+                            decisions += it
+                            if (it == Decision.Decline) {
+                                state = DecisionState.Authorizing(it, null)
+                            }
+                        },
+                    ),
+                )
+            }
+        }
+        compose.onNodeWithText("Not verified").assertIsDisplayed()
+        compose.onNodeWithText("Unknown device").assertIsDisplayed()
+        compose.onNodeWithText("Key data may be out of date").performScrollTo().assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/review_spoofed.png")
+        compose.onNodeWithText("Decline request").performScrollTo().assertHasClickAction()
+        compose.onNodeWithText("Decline request").performClick()
+        assertEquals(listOf(Decision.Decline), decisions)
+        assertFalse(compose.onAllNodes(isDialog()).fetchSemanticsNodes().isNotEmpty())
+        compose.onNodeWithText("Waiting for device authorization").assertIsDisplayed()
+    }
+
+    /**
+     * Gives the window of the dialog the focus, or takes it away, as the window manager does when
+     * the step becomes visible or hidden. Robolectric gives no focus to a dialog window by itself.
+     */
+    private fun focusDialog(focused: Boolean) {
+        val root = checkNotNull(ShadowDialog.getLatestDialog().window).decorView.parent
+        compose.runOnUiThread {
+            root.javaClass
+                .getMethod("windowFocusChanged", Boolean::class.javaPrimitiveType)
+                .invoke(root, focused)
+        }
+        shadowOf(Looper.getMainLooper()).idle()
+        compose.mainClock.advanceTimeBy(FRAMES)
+    }
+
+    @Test
+    fun theConfirmationStepIgnoresInputForOneSecondEachTimeItBecomesVisible() {
+        compose.mainClock.autoAdvance = false
+        var approved = 0
+        compose.setContent {
+            Themed {
+                RequestScreen(
+                    model(request(terms = CLAIM, prompts = 2)),
+                    DecisionState.Confirming,
+                    NO_ACTIONS.copy(confirm = { approved++ }),
+                )
+            }
+        }
+        compose.mainClock.advanceTimeBy(FRAMES)
+        focusDialog(true)
+        val approve = compose.onNode(hasText(APPROVE_CLAIM) and hasAnyAncestor(isDialog()))
+        approve.assertIsNotEnabled()
+        compose.onNodeWithText("Cancel").assertIsEnabled()
+        compose.onNodeWithText("Confirm your approval").assertIsDisplayed()
+        compose.onNode(isDialog()).assertAccessible(exemptDisabledText = true)
+        captureScreenRoboImage("$SHOTS/confirmation_claim_protected.png")
+        compose.mainClock.advanceTimeBy(INPUT_PROTECTION_MILLIS - 2 * FRAMES)
+        approve.assertIsNotEnabled()
+        compose.mainClock.advanceTimeBy(2 * FRAMES)
+        approve.assertIsEnabled()
+        compose.onNode(isDialog()).assertAccessible()
+        captureScreenRoboImage("$SHOTS/confirmation_claim.png")
+        focusDialog(false)
+        approve.assertIsNotEnabled()
+        focusDialog(true)
+        compose.mainClock.advanceTimeBy(INPUT_PROTECTION_MILLIS - 2 * FRAMES)
+        approve.assertIsNotEnabled()
+        compose.mainClock.advanceTimeBy(2 * FRAMES)
+        approve.performClick()
+        compose.mainClock.advanceTimeBy(FRAMES)
+        assertEquals(1, approved)
+    }
+
+    @Test
+    @Config(qualifiers = "ru-rRU-w390dp-h1800dp-xxhdpi")
+    fun theRussianConfirmationStep() {
+        compose.mainClock.autoAdvance = false
+        show(model(), DecisionState.Confirming)
+        compose.mainClock.advanceTimeBy(FRAMES)
+        focusDialog(true)
+        compose.mainClock.advanceTimeBy(INPUT_PROTECTION_MILLIS + FRAMES)
+        compose.onNodeWithText("Вы отвечаете на проверку связи от Anna.").assertIsDisplayed()
+        compose.onNode(isDialog()).assertAccessible()
+        captureScreenRoboImage("$SHOTS/confirmation_contact_check_ru.png")
+    }
+
+    @Test
+    fun atTheDefaultTextSizeTheDecisionsShareOneRowWithTheSameWidth() {
+        show(model(), DecisionState.Reviewing)
+        val approve =
+            compose
+                .onNodeWithText("Answer the contact check")
+                .performScrollTo()
+                .fetchSemanticsNode()
+                .boundsInRoot
+        val decline = compose.onNodeWithText("Decline request").fetchSemanticsNode().boundsInRoot
+        assertEquals(approve.top, decline.top)
+    }
+
+    @Test
+    fun theReturnKeySelectsNoDecision() {
+        val decisions = mutableListOf<Decision>()
+        compose.setContent {
+            Themed {
+                RequestScreen(
+                    model(),
+                    DecisionState.Reviewing,
+                    NO_ACTIONS.copy(select = { decisions += it }),
+                )
+            }
+        }
+        listOf("Answer the contact check", "Decline request").forEach { label ->
+            compose.onNodeWithText(label).performScrollTo().requestFocus().performKeyInput {
+                pressKey(Key.Enter)
+                pressKey(Key.NumPadEnter)
+            }
+        }
+        assertTrue(decisions.isEmpty())
+    }
+
+    @Test
+    fun theWindowOfTheConfirmationStepIsSecure() {
+        show(model(), DecisionState.Confirming)
+        compose.waitForIdle()
+        val flags = checkNotNull(ShadowDialog.getLatestDialog().window).attributes.flags
+        assertTrue(flags and WindowManager.LayoutParams.FLAG_SECURE != 0)
+    }
+}
