@@ -2,64 +2,94 @@
 
 public import SwiftUI
 
-/// The two halves show the comparison step. They do not indicate trust.
+/// A disc with two separate halves. A change in tone identifies a comparison step only.
 public struct SplitDisc: View {
     private let stage: Int
+    private let separation: CGFloat
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var appeared = false
+    @Environment(\.colorSchemeContrast) private var contrast
 
-    /// Use zero at setup and one or two when comparing codes.
-    public init(stage: Int) {
+    /// Use zero for a neutral disc or one and two for comparison steps.
+    /// Separation ranges from zero at rest to one at the widest opening.
+    public init(stage: Int, separation: CGFloat = 0) {
         self.stage = stage
+        self.separation = separation
     }
 
-    /// The disc with the current half highlighted. The step label is outside this view.
+    /// A fixed drawing area. Only the paths inside it move.
     public var body: some View {
         ZStack {
             ForEach(1...2, id: \.self) { side in
-                let direction: CGFloat = side == 1 ? -1 : 1
-                let active = stage == 0 || stage == side
-                DiscHalf(left: side == 1)
-                    .opacity(active ? 1 : 0.36)
-                    .offset(x: direction * (reduceMotion || appeared ? 0 : 5))
+                let tone = DiscPose.opacity(
+                    stage: stage,
+                    side: side,
+                    increased: contrast == .increased
+                )
+                DiscHalf(left: side == 1, separation: separation)
+                    .animation(reduceMotion ? nil : .smooth(duration: 0.18)) { content in
+                        content.opacity(tone)
+                    }
             }
         }
         .aspectRatio(1, contentMode: .fit)
+        .clipped()
         .accessibilityHidden(true)
-        .animation(reduceMotion ? nil : .smooth(duration: 0.24), value: appeared)
-        .animation(reduceMotion ? nil : .smooth(duration: 0.18), value: stage)
-        .onAppear { appeared = true }
+        .transaction { transaction in
+            if reduceMotion { transaction.disablesAnimations = true }
+        }
     }
 }
 
-private struct DiscHalf: View {
+/// The cut stops moving before the engraving. The shared pattern aligns at rest.
+nonisolated struct DiscPose {
+    let offset: CGFloat
+    let engravingOffset: CGFloat
+
+    init(separation: CGFloat) {
+        let fraction = min(max(separation, 0), 1)
+        offset = max(0, (fraction - 0.16) / 0.84) * 5.4
+        engravingOffset = fraction * 5.4
+    }
+
+    static func opacity(stage: Int, side: Int, increased: Bool) -> Double {
+        guard stage == 1 || stage == 2, side != stage else { return 1 }
+        return increased ? 0.5 : 0.36
+    }
+}
+
+private struct DiscHalf: View, Animatable {
     let left: Bool
+    var separation: CGFloat
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    nonisolated var animatableData: CGFloat {
+        get { separation }
+        set { separation = newValue }
+    }
 
     var body: some View {
         let face = scheme == .dark ? Color.white : Color.black
         let ink = scheme == .dark ? Color.black : Color.white
+        let increased = contrast == .increased
+        let pose = DiscPose(separation: separation)
+        let direction: CGFloat = left ? -1 : 1
+        let outline = left ? DiscGeometry.left : DiscGeometry.right
         Canvas { context, size in
-            let scale = min(size.width, size.height) / 100
+            let width = min(size.width, size.height)
+            let compact = width <= 68
+            let scale = width / 102
+            context.translateBy(x: size.width / 2, y: size.height / 2)
             context.scaleBy(x: scale, y: scale)
-            var cut = Path()
-            cut.move(to: CGPoint(x: 54, y: 0))
-            cut.addLine(to: CGPoint(x: 48, y: 48))
-            cut.addLine(to: CGPoint(x: 55, y: 52))
-            cut.addLine(to: CGPoint(x: 49, y: 100))
-            let edge: CGFloat = left ? 0 : 100
-            cut.addLine(to: CGPoint(x: edge, y: 100))
-            cut.addLine(to: CGPoint(x: edge, y: 0))
-            cut.closeSubpath()
-            context.clip(to: cut.offsetBy(dx: left ? -3 : 3, dy: 0))
-            let disc = Path(ellipseIn: CGRect(x: 5, y: 5, width: 90, height: 90))
-            context.fill(disc, with: .color(face.opacity(left ? 0.87 : 0.73)))
-            context.translateBy(x: 50, y: 50)
-            let ellipse = Path(ellipseIn: CGRect(x: -39, y: -17, width: 78, height: 34))
-            for _ in 0..<16 {
-                context.stroke(ellipse, with: .color(ink.opacity(0.68)), lineWidth: 0.7)
-                context.rotate(by: .degrees(11.25))
-            }
+            context.translateBy(x: direction * pose.offset - 50, y: -50)
+            context.fill(outline, with: .color(face.opacity(increased ? 1 : 0.88)))
+            context.clip(to: outline)
+            context.translateBy(x: direction * (pose.engravingOffset - pose.offset), y: 0)
+            context.stroke(
+                compact ? DiscGeometry.compact : DiscGeometry.large,
+                with: .color(ink.opacity(increased ? 0.94 : 0.68)),
+                lineWidth: compact ? 1 : 0.72
+            )
         }
     }
 }
