@@ -114,7 +114,7 @@ jobs:
 
       - name: Unit tests
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
-        run: ./gradlew --warning-mode=fail testDebugUnitTest
+        run: ./gradlew --warning-mode=fail testDebugUnitTest :app:testReleaseUnitTest
 
       - name: Screenshot tests
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}

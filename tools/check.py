@@ -135,8 +135,8 @@ CHECKS: tuple[Check, ...] = (
     ),
     Check("android", "build logic tests", "./gradlew -p build-logic --warning-mode=fail test", cwd="apps/android",
           ci=_same("./gradlew -p build-logic --refresh-dependencies --warning-mode=fail test")),
-    Check("android", "unit tests", "./gradlew --warning-mode=fail testDebugUnitTest", cwd="apps/android",
-          ci=_same("./gradlew --warning-mode=fail testDebugUnitTest")),
+    Check("android", "unit tests", "./gradlew --warning-mode=fail testDebugUnitTest :app:testReleaseUnitTest", cwd="apps/android",
+          ci=_same("./gradlew --warning-mode=fail testDebugUnitTest :app:testReleaseUnitTest")),
     Check("android", "screenshot tests", "./gradlew --warning-mode=fail verifyRoborazziDebug", cwd="apps/android",
           ci=_same("./gradlew --warning-mode=fail verifyRoborazziDebug")),
     Check(

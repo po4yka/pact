@@ -43,17 +43,6 @@ class InboxScreenTest {
         compose.setContent { Themed(dark) { InboxScreen(state, label, actions) } }
     }
 
-    @Composable
-    private fun signed(dark: Boolean = false) {
-        Themed(dark) {
-            RequestScreen(
-                model(),
-                DecisionState.Signed(SignedAnswer(byteArrayOf(1), Decision.Approve)),
-                NO_ACTIONS,
-            )
-        }
-    }
-
     @Test
     fun withoutAContactTheInboxHasOneSentenceAndNoAction() {
         show(InboxState(), "Paired device")
@@ -174,7 +163,7 @@ class InboxScreenTest {
 
     @Test
     fun theSignedAnswerOffersToSendItBeforeDone() {
-        compose.setContent { signed() }
+        compose.setContent { SignedScreen() }
         compose.onNodeWithText("Send the answer").assertIsDisplayed()
         compose.onNodeWithText("Done").assertIsDisplayed()
         compose.onRoot().assertAccessible()
@@ -184,7 +173,7 @@ class InboxScreenTest {
     @Test
     @Config(qualifiers = RU)
     fun theRussianSignedAnswerInTheDarkTheme() {
-        compose.setContent { signed(dark = true) }
+        compose.setContent { SignedScreen(dark = true) }
         compose.onNodeWithText("Отправить ответ").assertIsDisplayed()
         compose.onNodeWithText("Готово").assertIsDisplayed()
         compose.onRoot().assertAccessible()
@@ -195,3 +184,14 @@ class InboxScreenTest {
 private fun androidx.compose.ui.test.junit4.ComposeContentTestRule.onAllNodesWithTextCount(
     text: String,
 ): Int = onAllNodes(androidx.compose.ui.test.hasText(text)).fetchSemanticsNodes().size
+
+@Composable
+private fun SignedScreen(dark: Boolean = false) {
+    Themed(dark) {
+        RequestScreen(
+            model(),
+            DecisionState.Signed(SignedAnswer(byteArrayOf(1), Decision.Approve)),
+            NO_ACTIONS,
+        )
+    }
+}
