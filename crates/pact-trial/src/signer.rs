@@ -1,0 +1,126 @@
+// SPDX-License-Identifier: MPL-2.0
+
+//! The native signer of a decision: the adapter between the native callback
+//! of the trial path and `pact_protocol::decision::ResponseSigner`.
+
+use crate::{
+    capsule::raw_signature,
+    error::{Result, TrialError},
+    exchange::TrialExchange,
+    native::TrialStep,
+};
+use pact_protocol::{
+    binding::LocalTime,
+    decision::{AuthorizationStep, ResponseSigner, SessionState, SignatureKey},
+};
+use pact_types::{
+    CancellationGeneration, DeviceEpoch, ErrorCategory, MonotonicTime, OperationToken,
+    PolicyVersion, SessionGeneration, UtcTime,
+};
+use std::{sync::atomic::Ordering, time::Duration};
+
+/// Reads the clock of the device and adds the boot value of the session.
+pub(crate) fn local_time(e: &TrialExchange) -> Result<LocalTime> {
+    let clock = e.callback(|n| n.clock())?;
+    Ok(LocalTime {
+        elapsed: MonotonicTime::from_origin(Duration::from_millis(clock.elapsed_millis)),
+        utc: UtcTime::from_unix_epoch(Duration::from_millis(clock.utc_millis)),
+        boot: Some(e.boot),
+    })
+}
+
+impl From<TrialError> for ErrorCategory {
+    fn from(error: TrialError) -> Self {
+        match error {
+            TrialError::Rejected => Self::MalformedInput,
+            TrialError::Stale => Self::StaleState,
+            TrialError::Unavailable => Self::UnsupportedCapability,
+            TrialError::Cancelled => Self::Cancelled,
+            TrialError::InternalFailure => Self::InternalFailure,
+            TrialError::OutcomeUnknown => Self::OutcomeUnknown,
+        }
+    }
+}
+
+impl From<AuthorizationStep> for TrialStep {
+    fn from(step: AuthorizationStep) -> Self {
+        Self {
+            position: step.position,
+            total: step.total,
+        }
+    }
+}
+
+/// The signer of one decision. It holds the values of the session that the
+/// token of the operation must have.
+pub(crate) struct NativeSigner<'a> {
+    exchange: &'a TrialExchange,
+    epoch: DeviceEpoch,
+    policy: PolicyVersion,
+}
+
+impl<'a> NativeSigner<'a> {
+    pub(crate) const fn new(
+        exchange: &'a TrialExchange,
+        epoch: DeviceEpoch,
+        policy: PolicyVersion,
+    ) -> Self {
+        Self {
+            exchange,
+            epoch,
+            policy,
+        }
+    }
+}
+
+impl ResponseSigner for NativeSigner<'_> {
+    fn now(&mut self) -> std::result::Result<LocalTime, ErrorCategory> {
+        Ok(local_time(self.exchange)?)
+    }
+
+    fn session(&mut self) -> std::result::Result<SessionState, ErrorCategory> {
+        Ok(SessionState {
+            session_generation: SessionGeneration::new(
+                self.exchange.generation.load(Ordering::Acquire),
+            ),
+            device_epoch: self.epoch,
+            policy_version: self.policy,
+            cancellation_generation: CancellationGeneration::new(
+                self.exchange.cancellation.load(Ordering::Acquire),
+            ),
+        })
+    }
+
+    fn confirm(
+        &mut self,
+        _text: &str,
+        _extra: &[u8],
+    ) -> std::result::Result<Vec<u8>, ErrorCategory> {
+        Err(ErrorCategory::UnsupportedCapability)
+    }
+
+    fn sign_confirmation(&mut self) -> std::result::Result<Vec<u8>, ErrorCategory> {
+        Err(ErrorCategory::UnsupportedCapability)
+    }
+
+    fn sign(
+        &mut self,
+        key: SignatureKey,
+        _token: &OperationToken,
+        message: &[u8],
+        step: AuthorizationStep,
+    ) -> std::result::Result<Vec<u8>, ErrorCategory> {
+        let step = TrialStep::from(step);
+        match key {
+            SignatureKey::Classic => {
+                let der = self
+                    .exchange
+                    .callback(|n| n.sign_classic(message.to_vec(), step))?;
+                Ok(raw_signature(&der)?.to_vec())
+            }
+            SignatureKey::Quantum => Ok(self
+                .exchange
+                .callback(|n| n.sign_quantum(message.to_vec(), step))?),
+        }
+    }
+}

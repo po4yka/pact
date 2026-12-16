@@ -21,11 +21,11 @@ pact-protocol.workspace = true
 uniffi.workspace = true
 zeroize.workspace = true
 
+p256 = { version = "=0.14.0", default-features = false, features = ["ecdsa"] }
 hpke = { version = "=0.15.3", default-features = false, features = ["getrandom", "aes", "alloc", "mlkem", "x25519", "hkdfsha2"] }
 
 [dev-dependencies]
 ml-dsa = { version = "=0.1.3", default-features = false }
-p256 = { version = "=0.14.0", default-features = false, features = ["ecdsa"] }
 
 [lints]
 workspace = true

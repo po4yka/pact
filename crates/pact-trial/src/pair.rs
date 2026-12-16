@@ -1,13 +1,27 @@
 // SPDX-License-Identifier: MPL-2.0
 
-//! The pinned identities of a paired contact. This is a candidate of
-//! ADR-038. Step 2 of the trial path adds the request and the reply pins.
+//! The pinned identities of a paired contact, and the request and the reply
+//! pins of the pair. This is a candidate of ADR-038.
 
-use pact_protocol::{
-    PinnedSigningBundle, TrustHead,
-    binding::{CapsuleBinding, Direction, Endpoint, Route},
+use crate::{
+    capsule,
+    error::{Result, TrialError::Rejected},
 };
-use pact_types::{KeyBundleHash, MemberReference, PolicyHash, RelationshipId, RoutingReference};
+use pact_crypto::vault::SystemEntropy;
+use pact_protocol::{
+    ApprovalRequest, Decision, FreshnessProfile, Intent, PermittedDecisions, PinnedSigningBundle,
+    RequiredProfiles, SignedRequest, TrustHead,
+    binding::{
+        AddressedRequest, ApprovalPolicy, CapsuleBinding, Direction, Endpoint, LocalTime,
+        Responder, Route,
+    },
+    response::ReplyPins,
+};
+use pact_types::{
+    Challenge, KeyBundleHash, MemberReference, PolicyHash, PolicyVersion, RelationshipId,
+    RequestId, ResponderSetHash, RoutingReference, UtcTime,
+};
+use std::time::Duration;
 
 /// The pinned data of one device of a pair.
 pub(crate) struct Identity {
@@ -19,7 +33,6 @@ pub(crate) struct Identity {
     pub(crate) reference: RoutingReference,
     pub(crate) response: RoutingReference,
     pub(crate) generation: u64,
-    pub(crate) management_hash: KeyBundleHash,
     pub(crate) head: TrustHead,
 }
 
@@ -55,6 +68,99 @@ impl Pair {
             recipient: receiver.endpoint,
             bundle: receiver.bundle,
             generation: receiver.generation,
+        }
+    }
+
+    /// Makes the signed request of a contact check for the peer.
+    pub(crate) fn request(&self, now: LocalTime) -> Result<SignedRequest> {
+        let start = Duration::from_secs(now.utc.since_unix_epoch().as_secs());
+        let request = ApprovalRequest {
+            request_id: RequestId::from_bytes(SystemEntropy::public_bytes()?),
+            challenge: Challenge::from_bytes(SystemEntropy::public_bytes()?),
+            initiator_device_id: self.local.endpoint.device,
+            initiator_device_epoch: self.local.endpoint.epoch,
+            intended_responder: self.peer.member,
+            permitted_responder_set_hash: ResponderSetHash::from_bytes(
+                *self.peer.bundle.as_bytes(),
+            ),
+            relationship_id: self.relationship,
+            intent: Intent::ContactCheck,
+            allowed_decisions: PermittedDecisions::new(&[Decision::Approve, Decision::Decline])?,
+            issued_at: UtcTime::from_unix_epoch(start),
+            expires_at: UtcTime::from_unix_epoch(
+                start.checked_add(Duration::from_mins(5)).ok_or(Rejected)?,
+            ),
+            freshness: FreshnessProfile::Interactive,
+            request_policy_version: PolicyVersion::new(1),
+            request_policy_hash: self.policy,
+            required_profiles: RequiredProfiles::V1,
+        };
+        Ok(SignedRequest {
+            request,
+            signing_bundle_hash: self.local.signer_hash,
+            sender_trust_head: self.local.head,
+        })
+    }
+
+    /// Checks the signed content of a request and binds it to this pair.
+    pub(crate) fn bind(
+        &self,
+        content: &[u8],
+        outbound: bool,
+        now: LocalTime,
+    ) -> Result<AddressedRequest> {
+        let (sender, receiver) = if outbound {
+            (&self.local, &self.peer)
+        } else {
+            (&self.peer, &self.local)
+        };
+        let route = self.route(Direction::Request, outbound);
+        let payload = capsule::parse(content)?;
+        if payload.evidence.is_some() {
+            return Err(Rejected);
+        }
+        let verified = SignedRequest::verify(
+            payload.message,
+            payload.classic,
+            payload.quantum,
+            &sender.signer,
+        )?;
+        let responder = Responder {
+            member: receiver.member,
+            endpoint: receiver.endpoint,
+            set: ResponderSetHash::from_bytes(*receiver.bundle.as_bytes()),
+        };
+        let policy = ApprovalPolicy {
+            version: PolicyVersion::new(1),
+            hash: self.policy,
+            confirmation_required: false,
+        };
+        let bound = verified.bind(route.capsule, &route, &responder, policy, now)?;
+        let req = &bound.get().request;
+        if bound.get().sender_trust_head != sender.head
+            || req.intent != Intent::ContactCheck
+            || req.freshness != FreshnessProfile::Interactive
+            || !req.allowed_decisions.contains(Decision::Approve)
+            || !req.allowed_decisions.contains(Decision::Decline)
+        {
+            return Err(Rejected);
+        }
+        Ok(bound)
+    }
+
+    /// Returns the pins of a reply. The trial path has no confirmation key.
+    pub(crate) fn reply_pins(&self, outbound: bool) -> ReplyPins<'_> {
+        let (sender, receiver) = if outbound {
+            (&self.local, &self.peer)
+        } else {
+            (&self.peer, &self.local)
+        };
+        ReplyPins {
+            recipient: receiver.member,
+            signer: &sender.signer,
+            head: sender.head,
+            policy: PolicyVersion::new(1),
+            confirmation: None,
         }
     }
 }

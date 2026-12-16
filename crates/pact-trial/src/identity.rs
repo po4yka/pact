@@ -102,19 +102,18 @@ impl Card {
         })
     }
 
-    fn bundle(&self) -> Result<(KeyBundleHash, KeyBundleHash)> {
+    fn bundle(&self) -> Result<KeyBundleHash> {
         let mut w = Writer::default();
         w.array(2)?;
         w.text("Pact/DeviceKeyBundle/1")?;
         w.array(2)?;
         w.bytes(&self.hash)?;
         w.null()?;
-        let bundle = KeyBundleHash::from_bytes(digest(&w.finish()));
-        Ok((bundle, signing_hash(&self.management, bundle, 1)?))
+        Ok(KeyBundleHash::from_bytes(digest(&w.finish())))
     }
 
     pub(crate) fn pin(&self, enrollment: &Enrollment, head: [u8; 64]) -> Result<Identity> {
-        let (bundle, management_hash) = self.bundle()?;
+        let bundle = self.bundle()?;
         let signer_hash = signing_hash(&self.keys, bundle, 2)?;
         Ok(Identity {
             endpoint: Endpoint {
@@ -130,7 +129,6 @@ impl Card {
                 KeyPurpose::ApprovalSigning,
                 self.signing.clone(),
             ),
-            management_hash,
             generation: enrollment.generation,
             reference: enrollment.route,
             response: enrollment.response,

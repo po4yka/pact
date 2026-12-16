@@ -47,7 +47,6 @@ pub(crate) struct Pairing {
     outgoing: Option<Enrollment>,
     incoming: Option<Enrollment>,
     pins: Option<Pair>,
-    #[allow(dead_code, reason = "Step 2 of the trial path opens requests with it")]
     opened: BTreeSet<[u8; 64]>,
     confirmed: bool,
 }
@@ -182,13 +181,11 @@ impl Pairing {
         self.pins.as_ref().ok_or(Stale)
     }
 
-    #[allow(dead_code, reason = "Step 2 of the trial path seals requests with it")]
     /// Seals the content for the peer.
     pub(crate) fn seal(&self, route: &Route, content: &[u8]) -> Result<Vec<u8>> {
         capsule::seal(&self.cards()?.1.encryption, route, content)
     }
 
-    #[allow(dead_code, reason = "Step 2 of the trial path opens requests with it")]
     /// Opens a capsule of the peer. A capsule opens one time only.
     pub(crate) fn open(&mut self, route: &Route, packet: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
         let key = self.key.as_ref().ok_or(Stale)?;

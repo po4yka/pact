@@ -3,18 +3,29 @@
 //! Tests of the candidate pairing and capsule of the trial path.
 
 use crate::{
-    TrialClock, TrialComparison, TrialError, TrialExchange, TrialNative, TrialPublicKeys,
-    error::Result,
+    TrialClock, TrialComparison, TrialDecision, TrialError, TrialExchange, TrialFactStatus,
+    TrialFactSubject, TrialIntent, TrialNative, TrialPublicKeys, TrialStep, error::Result,
 };
 use ml_dsa::{MlDsa87, SigningKey};
 use p256::ecdsa::{Signature, signature::Signer};
 use pact_protocol::binding::Direction;
+use std::sync::{
+    Arc, Mutex,
+    atomic::{AtomicU64, Ordering},
+};
+
+/// The shared clock: the milliseconds after the start.
+type Clock = Arc<AtomicU64>;
+/// The sign log of a device: the key and the step of each call.
+type SignLog = Arc<Mutex<Vec<(char, u8, u8)>>>;
 
 struct FakeNative {
     management: p256::ecdsa::SigningKey,
     management_pq: SigningKey<MlDsa87>,
     key: p256::ecdsa::SigningKey,
     pq: SigningKey<MlDsa87>,
+    clock: Clock,
+    log: SignLog,
 }
 
 fn public(classic: &p256::ecdsa::SigningKey, quantum: &SigningKey<MlDsa87>) -> TrialPublicKeys {
@@ -35,11 +46,19 @@ impl TrialNative for FakeNative {
     fn management_keys(&self) -> Result<TrialPublicKeys> {
         Ok(public(&self.management, &self.management_pq))
     }
-    fn sign_classic(&self, message: Vec<u8>) -> Result<Vec<u8>> {
+    fn sign_classic(&self, message: Vec<u8>, step: TrialStep) -> Result<Vec<u8>> {
+        self.log
+            .lock()
+            .unwrap()
+            .push(('c', step.position, step.total));
         let signature: Signature = self.key.sign(&message);
         Ok(signature.to_der().as_bytes().to_vec())
     }
-    fn sign_quantum(&self, message: Vec<u8>) -> Result<Vec<u8>> {
+    fn sign_quantum(&self, message: Vec<u8>, step: TrialStep) -> Result<Vec<u8>> {
+        self.log
+            .lock()
+            .unwrap()
+            .push(('q', step.position, step.total));
         let signature = self
             .pq
             .expanded_key()
@@ -48,20 +67,33 @@ impl TrialNative for FakeNative {
         Ok(signature.encode().to_vec())
     }
     fn clock(&self) -> Result<TrialClock> {
+        let offset = self.clock.load(Ordering::SeqCst);
         Ok(TrialClock {
-            elapsed_millis: 3000,
-            utc_millis: 1_800_000_000_000,
+            elapsed_millis: 3000_u64.saturating_add(offset),
+            utc_millis: 1_800_000_000_000_u64.saturating_add(offset),
         })
     }
 }
 
+fn device_with(i: u8, prompts: u8, clock: &Clock) -> (TrialExchange, SignLog) {
+    let log = SignLog::default();
+    let exchange = TrialExchange::new(
+        Box::new(FakeNative {
+            management: p256::ecdsa::SigningKey::from_slice(&[i.wrapping_add(16); 32]).unwrap(),
+            management_pq: SigningKey::<MlDsa87>::from_seed(&[i.wrapping_add(16); 32].into()),
+            key: p256::ecdsa::SigningKey::from_slice(&[i; 32]).unwrap(),
+            pq: SigningKey::<MlDsa87>::from_seed(&[i; 32].into()),
+            clock: Arc::clone(clock),
+            log: Arc::clone(&log),
+        }),
+        prompts,
+    )
+    .unwrap();
+    (exchange, log)
+}
+
 fn device(i: u8) -> TrialExchange {
-    TrialExchange::new(Box::new(FakeNative {
-        management: p256::ecdsa::SigningKey::from_slice(&[i.wrapping_add(16); 32]).unwrap(),
-        management_pq: SigningKey::<MlDsa87>::from_seed(&[i.wrapping_add(16); 32].into()),
-        key: p256::ecdsa::SigningKey::from_slice(&[i; 32]).unwrap(),
-        pq: SigningKey::<MlDsa87>::from_seed(&[i; 32].into()),
-    }))
+    device_with(i, 1, &Clock::default()).0
 }
 
 fn compared() -> (TrialExchange, TrialExchange) {
@@ -234,4 +266,219 @@ fn a_capsule_does_not_open_on_the_wrong_route_or_device() {
     let (a, _) = paired();
     let packet = seal_from(&a, Direction::Request, b"one").unwrap();
     assert!(open_as(&a, Direction::Request, false, &packet).is_err());
+}
+
+struct Flow {
+    a: TrialExchange,
+    b: TrialExchange,
+    a_log: SignLog,
+    b_log: SignLog,
+    clock: Clock,
+}
+
+fn flow(prompts: u8) -> Flow {
+    let clock = Clock::default();
+    let (a, a_log) = device_with(1, prompts, &clock);
+    let (b, b_log) = device_with(2, prompts, &clock);
+    let ac = a.offer().unwrap();
+    let bc = b.offer().unwrap();
+    assert_eq!(a.compare(bc).unwrap(), b.compare(ac).unwrap());
+    let ai = a.introduce().unwrap();
+    let bi = b.introduce().unwrap();
+    assert_eq!(a.inspect(bi).unwrap(), b.inspect(ai).unwrap());
+    a.pair().unwrap();
+    b.pair().unwrap();
+    Flow {
+        a,
+        b,
+        a_log,
+        b_log,
+        clock,
+    }
+}
+
+fn log_of(log: &SignLog) -> Vec<(char, u8, u8)> {
+    log.lock().unwrap().clone()
+}
+
+#[test]
+fn the_full_flow_gives_an_accepted_result() {
+    let f = flow(1);
+    let packet = f.a.request(TrialIntent::ContactCheck).unwrap();
+    let review = f.b.review(packet).unwrap();
+    assert_eq!(review.operation_id.len(), 32);
+    assert_eq!(review.permitted_decisions.len(), 2);
+    assert_eq!(review.authorization_prompts, 1);
+    assert!(!review.first_approval_committed);
+    assert!(!review.trusted_confirmation_required);
+    let reply =
+        f.b.decide(review.operation_id, TrialDecision::Approve)
+            .unwrap();
+    let result = f.a.accept(reply).unwrap();
+    assert_eq!(result.decision, Some(TrialDecision::Approve));
+    assert_eq!(result.headline, None);
+    let subjects: Vec<_> = result.facts.iter().map(|fact| fact.subject).collect();
+    assert!(matches!(
+        subjects.as_slice(),
+        [
+            TrialFactSubject::ContactLink { .. },
+            TrialFactSubject::ResponseOwner,
+            TrialFactSubject::Meaning { .. },
+            TrialFactSubject::Freshness { .. },
+            TrialFactSubject::KeyData { .. },
+        ]
+    ));
+    assert!(
+        result
+            .facts
+            .iter()
+            .all(|fact| fact.status == TrialFactStatus::Confirmed)
+    );
+}
+
+#[test]
+fn a_decline_gives_a_declined_result() {
+    let f = flow(1);
+    let packet = f.a.request(TrialIntent::ContactCheck).unwrap();
+    let review = f.b.review(packet).unwrap();
+    let reply =
+        f.b.decide(review.operation_id, TrialDecision::Decline)
+            .unwrap();
+    let result = f.a.accept(reply).unwrap();
+    assert_eq!(result.decision, Some(TrialDecision::Decline));
+}
+
+#[test]
+fn a_lock_between_review_and_decide_is_stale() {
+    let f = flow(1);
+    let packet = f.a.request(TrialIntent::ContactCheck).unwrap();
+    let review = f.b.review(packet).unwrap();
+    f.b.lock();
+    assert_eq!(
+        f.b.decide(review.operation_id, TrialDecision::Approve)
+            .unwrap_err(),
+        TrialError::Stale
+    );
+    assert_eq!(log_of(&f.b_log), vec![]);
+}
+
+#[test]
+fn a_passed_deadline_before_decide_is_stale() {
+    let f = flow(1);
+    let packet = f.a.request(TrialIntent::ContactCheck).unwrap();
+    let review = f.b.review(packet).unwrap();
+    f.clock.store(301_000, Ordering::SeqCst);
+    assert_eq!(
+        f.b.decide(review.operation_id, TrialDecision::Approve)
+            .unwrap_err(),
+        TrialError::Stale
+    );
+    assert_eq!(log_of(&f.b_log), vec![]);
+}
+
+#[test]
+fn a_changed_reply_is_rejected_and_has_no_facts() {
+    let f = flow(1);
+    let packet = f.a.request(TrialIntent::ContactCheck).unwrap();
+    let review = f.b.review(packet).unwrap();
+    let mut reply =
+        f.b.decide(review.operation_id, TrialDecision::Approve)
+            .unwrap();
+    let middle = reply.len() / 2;
+    reply[middle] ^= 1;
+    assert_eq!(f.a.accept(reply).unwrap_err(), TrialError::Rejected);
+}
+
+#[test]
+fn a_replayed_reply_is_rejected() {
+    let f = flow(1);
+    let packet = f.a.request(TrialIntent::ContactCheck).unwrap();
+    let review = f.b.review(packet).unwrap();
+    let reply =
+        f.b.decide(review.operation_id, TrialDecision::Approve)
+            .unwrap();
+    f.a.accept(reply.clone()).unwrap();
+    assert_eq!(f.a.accept(reply).unwrap_err(), TrialError::Rejected);
+}
+
+#[test]
+fn a_second_decide_does_not_sign_again() {
+    let f = flow(1);
+    let packet = f.a.request(TrialIntent::ContactCheck).unwrap();
+    let review = f.b.review(packet).unwrap();
+    let id = review.operation_id;
+    let first = f.b.decide(id.clone(), TrialDecision::Approve).unwrap();
+    let signed = log_of(&f.b_log).len();
+    assert_eq!(signed, 2);
+    let second = f.b.decide(id.clone(), TrialDecision::Approve).unwrap();
+    assert_eq!(first, second);
+    assert_eq!(log_of(&f.b_log).len(), signed);
+    assert_eq!(
+        f.b.decide(id, TrialDecision::Decline).unwrap_err(),
+        TrialError::Stale
+    );
+}
+
+#[test]
+fn an_operation_id_of_the_wrong_size_is_rejected() {
+    let f = flow(1);
+    let packet = f.a.request(TrialIntent::ContactCheck).unwrap();
+    f.b.review(packet).unwrap();
+    assert_eq!(
+        f.b.decide(vec![0; 31], TrialDecision::Approve).unwrap_err(),
+        TrialError::Rejected
+    );
+}
+
+#[test]
+fn one_prompt_gives_the_steps_one_of_one_twice() {
+    let f = flow(1);
+    let packet = f.a.request(TrialIntent::ContactCheck).unwrap();
+    let review = f.b.review(packet).unwrap();
+    f.b.decide(review.operation_id, TrialDecision::Approve)
+        .unwrap();
+    let expected = vec![('c', 1, 1), ('q', 1, 1)];
+    assert_eq!(log_of(&f.a_log), expected);
+    assert_eq!(log_of(&f.b_log), expected);
+}
+
+#[test]
+fn two_prompts_give_the_steps_one_and_two_of_two() {
+    let f = flow(2);
+    let packet = f.a.request(TrialIntent::ContactCheck).unwrap();
+    let review = f.b.review(packet).unwrap();
+    assert_eq!(review.authorization_prompts, 2);
+    f.b.decide(review.operation_id, TrialDecision::Approve)
+        .unwrap();
+    let expected = vec![('c', 1, 2), ('q', 2, 2)];
+    assert_eq!(log_of(&f.a_log), expected);
+    assert_eq!(log_of(&f.b_log), expected);
+}
+
+#[test]
+fn a_claim_confirmation_is_unavailable_and_keeps_the_exchange_open() {
+    let f = flow(1);
+    assert_eq!(
+        f.a.request(TrialIntent::ClaimConfirmation).unwrap_err(),
+        TrialError::Unavailable
+    );
+    assert!(f.a.request(TrialIntent::ContactCheck).is_ok());
+}
+
+#[test]
+fn a_prompt_count_other_than_one_or_two_is_rejected() {
+    for count in [0, 3] {
+        let result = TrialExchange::new(
+            Box::new(FakeNative {
+                management: p256::ecdsa::SigningKey::from_slice(&[9; 32]).unwrap(),
+                management_pq: SigningKey::<MlDsa87>::from_seed(&[9; 32].into()),
+                key: p256::ecdsa::SigningKey::from_slice(&[8; 32]).unwrap(),
+                pq: SigningKey::<MlDsa87>::from_seed(&[8; 32].into()),
+                clock: Clock::default(),
+                log: SignLog::default(),
+            }),
+            count,
+        );
+        assert_eq!(result.err(), Some(TrialError::Rejected));
+    }
 }

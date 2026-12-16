@@ -19,26 +19,26 @@
 
 #![deny(missing_docs)]
 
-#[allow(
-    dead_code,
-    reason = "Step 2 of the trial path sends and receives requests with it"
-)]
 mod capsule;
 mod error;
 mod exchange;
 mod identity;
+mod model;
 mod native;
-#[allow(
-    dead_code,
-    reason = "Step 2 of the trial path sends and receives requests with it"
-)]
+mod operation;
 mod pair;
 mod pairing;
 mod session;
+mod signer;
 
 pub use error::TrialError;
-pub use exchange::{TrialComparison, TrialContact, TrialExchange};
-pub use native::{TrialClock, TrialNative, TrialPublicKeys};
+pub use exchange::{TrialComparison, TrialContact, TrialExchange, TrialIntent};
+pub use model::{
+    TrialContactLink, TrialDecision, TrialFactStatus, TrialFactSubject, TrialFreshnessProfile,
+    TrialIntentKind, TrialKeyDataStatus, TrialResult, TrialResultFact, TrialReview,
+    TrialReviewTerms,
+};
+pub use native::{TrialClock, TrialNative, TrialPublicKeys, TrialStep};
 
 uniffi::setup_scaffolding!("pact_trial");
 

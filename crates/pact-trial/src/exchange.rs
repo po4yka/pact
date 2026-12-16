@@ -5,19 +5,35 @@
 use crate::{
     error::{
         Result,
-        TrialError::{Cancelled, InternalFailure, OutcomeUnknown, Stale},
+        TrialError::{Cancelled, InternalFailure, OutcomeUnknown, Stale, Unavailable},
     },
+    model::{TrialDecision, TrialResult, TrialReview},
     native::TrialNative,
     session::Session,
 };
-use pact_protocol::comparison::{ComparisonCode, ComparisonStep};
+use pact_crypto::vault::SystemEntropy;
+use pact_protocol::{
+    AuthorizationPrompts,
+    comparison::{ComparisonCode, ComparisonStep},
+};
 use std::{
     panic::{AssertUnwindSafe, catch_unwind},
     sync::{
         Mutex,
-        atomic::{AtomicBool, Ordering},
+        atomic::{AtomicBool, AtomicU64, Ordering},
     },
 };
+
+/// Candidate of ADR-038, for debug and trial builds only. The intent of a
+/// request. The trial path runs the contact check only.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, uniffi::Enum)]
+pub enum TrialIntent {
+    /// A check that a trusted device answers.
+    ContactCheck,
+    /// A confirmation that the requester asked for a payment. The trial path
+    /// does not run it.
+    ClaimConfirmation,
+}
 
 /// Candidate of ADR-038, for debug and trial builds only. A full comparison
 /// code of a pairing as groups of eight hexadecimal digits. The platform
@@ -64,6 +80,10 @@ pub struct TrialExchange {
     native: Box<dyn TrialNative>,
     closed: AtomicBool,
     session: Mutex<Option<Box<Session>>>,
+    pub(crate) prompts: AuthorizationPrompts,
+    pub(crate) boot: [u8; 32],
+    pub(crate) generation: AtomicU64,
+    pub(crate) cancellation: AtomicU64,
 }
 
 /// Runs the operation and converts a panic to an error. A panic never
@@ -127,23 +147,88 @@ impl TrialExchange {
 #[uniffi::export]
 impl TrialExchange {
     /// Makes a session with the native side of the device.
+    /// `authorization_prompts` is the number of system prompts of a
+    /// decision: 1 or 2.
+    ///
+    /// # Errors
+    ///
+    /// `Rejected` for a count other than 1 or 2. `InternalFailure` when the
+    /// system gives no random bytes.
     #[uniffi::constructor]
-    #[must_use]
-    pub fn new(native: Box<dyn TrialNative>) -> Self {
-        Self {
+    pub fn new(native: Box<dyn TrialNative>, authorization_prompts: u8) -> Result<Self> {
+        Ok(Self {
             native,
             closed: AtomicBool::new(false),
             session: Mutex::new(Some(Box::default())),
+            prompts: AuthorizationPrompts::new(authorization_prompts)?,
+            boot: SystemEntropy::public_bytes()?,
+            generation: AtomicU64::new(1),
+            cancellation: AtomicU64::new(0),
+        })
+    }
+
+    /// Locks the session. Each prepared operation of the old session is
+    /// stale. The exchange stays open.
+    pub fn lock(&self) {
+        self.generation.fetch_add(1, Ordering::AcqRel);
+    }
+
+    /// Signs a request for the peer.
+    ///
+    /// # Errors
+    ///
+    /// `Unavailable` for an intent that the trial path does not run. `Stale`
+    /// when an operation exists or the pair is not confirmed.
+    pub fn request(&self, intent: TrialIntent) -> Result<Vec<u8>> {
+        match intent {
+            TrialIntent::ContactCheck => self.run(|s| s.request(self)),
+            TrialIntent::ClaimConfirmation => Err(Unavailable),
         }
     }
 
-    /// Closes the exchange and drops the session state.
-    pub fn lock(&self) {
-        self.closed.store(true, Ordering::Release);
-        let _ = guard(|| {
-            self.session.lock().map_err(|_| InternalFailure)?.take();
-            Ok(())
-        });
+    /// Opens a request of the peer and returns the review.
+    ///
+    /// # Errors
+    ///
+    /// `Rejected` for a capsule that does not open or a request that does
+    /// not fit. `Stale` out of order or after the deadline.
+    #[expect(
+        clippy::needless_pass_by_value,
+        reason = "UniFFI passes an owned value"
+    )]
+    pub fn review(&self, capsule: Vec<u8>) -> Result<TrialReview> {
+        self.run(|s| s.review(self, &capsule))
+    }
+
+    /// Signs the decision of the user and returns the reply for the peer.
+    /// The call commits the reply before it returns it. The same call again
+    /// returns the same reply.
+    ///
+    /// # Errors
+    ///
+    /// `Rejected` for an identifier that is not 32 bytes. `Stale` for another
+    /// operation or decision, a lock, or a passed deadline. `Cancelled` when
+    /// the user cancels.
+    #[expect(
+        clippy::needless_pass_by_value,
+        reason = "UniFFI passes an owned value"
+    )]
+    pub fn decide(&self, operation_id: Vec<u8>, decision: TrialDecision) -> Result<Vec<u8>> {
+        self.run(|s| s.decide(self, &operation_id, decision))
+    }
+
+    /// Opens the reply of the peer and returns the result.
+    ///
+    /// # Errors
+    ///
+    /// `Rejected` for a reply that does not open, that is a replay, or that
+    /// has no valid signature. `Stale` out of order.
+    #[expect(
+        clippy::needless_pass_by_value,
+        reason = "UniFFI passes an owned value"
+    )]
+    pub fn accept(&self, reply: Vec<u8>) -> Result<TrialResult> {
+        self.run(|s| s.accept(self, &reply))
     }
 
     /// Makes the offer of this device: the bytes that the peer reads.

@@ -7,9 +7,9 @@ use hpke::{
     Deserializable, Kem, OpModeR, OpModeS, Serializable, aead::AesGcm256, kdf::HkdfSha256,
     kem::XWing,
 };
-use pact_codec::Writer;
+use pact_codec::{Reader, Writer};
 use pact_crypto::vault::{SystemEntropy, digest};
-use pact_protocol::{SignedRequest, binding::Route};
+use pact_protocol::{SignedRequest, binding::Route, response::Payload};
 use zeroize::Zeroizing;
 
 use crate::error::{Result, TrialError::Rejected};
@@ -108,4 +108,65 @@ pub(crate) fn open(key: &Private, route: &Route, bytes: &[u8]) -> Result<Zeroizi
         capsule.enc,
         capsule.ciphertext,
     )
+}
+
+/// Converts a DER ECDSA signature to the raw low-S form of the protocol.
+pub(crate) fn raw_signature(der: &[u8]) -> Result<[u8; 64]> {
+    let signature = p256::ecdsa::Signature::from_der(der).map_err(|_| Rejected)?;
+    Ok(signature.normalize_s().to_bytes().into())
+}
+
+/// Encodes the signed content of a request or a reply.
+pub(crate) fn signed(
+    message: &[u8],
+    classic: &[u8],
+    quantum: &[u8],
+    proof: Option<&[u8]>,
+) -> Result<Vec<u8>> {
+    let mut w = Writer::with_cleanup(zeroize::Zeroize::zeroize);
+    w.array(2)?;
+    w.uint(0)?;
+    w.map(if proof.is_some() { 4 } else { 3 })?;
+    w.uint(0)?;
+    w.bytes(message)?;
+    w.uint(1)?;
+    w.bytes(classic)?;
+    w.uint(2)?;
+    w.bytes(quantum)?;
+    if let Some(proof) = proof {
+        w.uint(3)?;
+        w.bytes(proof)?;
+    }
+    Ok(w.finish())
+}
+
+/// Reads the signed content of a request or a reply.
+pub(crate) fn parse(bytes: &[u8]) -> Result<Payload<'_>> {
+    if bytes.len() > SignedRequest::MAX_PAYLOAD_LEN + 2 {
+        return Err(Rejected);
+    }
+    let mut r = Reader::new(bytes);
+    r.array(2)?;
+    r.require(0)?;
+    let proof = bytes.get(2) == Some(&0xa4);
+    r.map(if proof { 4 } else { 3 })?;
+    r.require(0)?;
+    let message = r.bytes(SignedRequest::MAX_LEN)?;
+    r.require(1)?;
+    let classic = r.bytes(64)?;
+    r.require(2)?;
+    let quantum = r.bytes(4627)?;
+    let evidence = if proof {
+        r.require(3)?;
+        Some(r.bytes(4174)?)
+    } else {
+        None
+    };
+    r.finish()?;
+    Ok(Payload {
+        message,
+        classic,
+        quantum,
+        evidence,
+    })
 }

@@ -25,6 +25,17 @@ pub struct TrialClock {
     pub utc_millis: u64,
 }
 
+/// Candidate of ADR-038, for debug and trial builds only. The position of a
+/// signature in the authorization prompts of an operation. With one prompt,
+/// both signatures have the step 1 of 1.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, uniffi::Record)]
+pub struct TrialStep {
+    /// The position, from 1.
+    pub position: u8,
+    /// The number of authorizations of the operation.
+    pub total: u8,
+}
+
 /// Candidate of ADR-038, for debug and trial builds only. The native side of
 /// the trial path. The native side holds the signing keys. The Rust side
 /// never sees a private signing key.
@@ -49,13 +60,13 @@ pub trait TrialNative: Send + Sync {
     /// # Errors
     ///
     /// `Cancelled` when the user cancels. `Unavailable` when the key fails.
-    fn sign_classic(&self, message: Vec<u8>) -> Result<Vec<u8>>;
+    fn sign_classic(&self, message: Vec<u8>, step: TrialStep) -> Result<Vec<u8>>;
     /// Signs a message with the quantum approval key.
     ///
     /// # Errors
     ///
     /// `Cancelled` when the user cancels. `Unavailable` when the key fails.
-    fn sign_quantum(&self, message: Vec<u8>) -> Result<Vec<u8>>;
+    fn sign_quantum(&self, message: Vec<u8>, step: TrialStep) -> Result<Vec<u8>>;
     /// Returns the clock readings of the device.
     ///
     /// # Errors
