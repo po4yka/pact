@@ -74,6 +74,39 @@ class VaultOverviewTest {
     }
 
     @Test
+    @Config(qualifiers = "w673dp-h841dp-xxhdpi")
+    fun foldableInnerPortraitOverview() = checkOverview("vault_fold_inner_portrait")
+
+    @Test
+    @Config(qualifiers = "w841dp-h673dp-xxhdpi")
+    fun foldableInnerLandscapeOverview() = checkOverview("vault_fold_inner_landscape")
+
+    @Test
+    @Config(qualifiers = "w360dp-h748dp-xxhdpi")
+    fun foldableCoverOverview() = checkOverview("vault_fold_cover")
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-xxhdpi")
+    fun tabletLandscapeOverview() = checkOverview("vault_tablet_landscape")
+
+    @Test
+    @Config(qualifiers = "w800dp-h1280dp-xxhdpi")
+    fun tabletPortraitOverview() = checkOverview("vault_tablet_portrait")
+
+    private fun checkOverview(file: String) {
+        compose.setContent {
+            PactTheme(darkTheme = false) {
+                VaultContent(VaultUiState(status = current), null, {}, {}) {
+                    VaultSettings(it, null, null, VaultActions({}, {}, {}, {}))
+                }
+            }
+        }
+        compose.onNodeWithText("Incoming requests").assertIsDisplayed()
+        compose.onRoot().assertAccessible(exemptDisabledText = true)
+        compose.onRoot().captureRoboImage("src/test/screenshots/$file.png")
+    }
+
+    @Test
     @Config(qualifiers = "w390dp-h780dp")
     fun theOverviewUsesTheLastSnapshotAndOffersAFeedbackPreference() {
         val feedback = mutableStateOf(true)
