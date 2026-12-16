@@ -90,9 +90,26 @@ nonisolated final class AboutFlowUITests: XCTestCase {
         let start = disc.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         let end = disc.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5))
         start.press(forDuration: 0.1, thenDragTo: end)
-        XCTAssertEqual(disc.frame, originalDisc)
-        XCTAssertEqual(title.frame, originalTitle)
+        assertPlace(disc.frame, originalDisc)
+        assertPlace(title.frame, originalTitle)
         XCTAssertTrue(app.navigationBars["About Pact"].exists)
+    }
+
+    /// The press response of the disc is a spring. In a slow run, for example with the Address
+    /// Sanitizer, the spring can be less than 0.01 pt from rest when the test reads the frame. A
+    /// change of layout moves a frame by much more than the 0.5 pt tolerance.
+    private func assertPlace(
+        _ frame: CGRect,
+        _ expected: CGRect,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        for (value, target) in [
+            (frame.minX, expected.minX), (frame.minY, expected.minY),
+            (frame.width, expected.width), (frame.height, expected.height),
+        ] {
+            XCTAssertEqual(value, target, accuracy: 0.5, file: file, line: line)
+        }
     }
 
     @MainActor
