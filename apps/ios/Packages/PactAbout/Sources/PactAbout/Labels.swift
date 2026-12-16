@@ -6,14 +6,21 @@ import SwiftUI
 extension ProfilePurpose {
     var label: LocalizedStringKey {
         switch self {
-        case .signature: "Signatures of signed objects"
+        case .signature: "Digital signatures"
         case .capsuleEncryption: "Encryption of capsules"
-        case .localStorageEncryption: "Encryption of local storage"
+        case .localStorageEncryption: "Vault encryption"
         }
     }
 }
 
 extension ProfileStatus {
+    var usage: LocalizedStringKey {
+        switch self {
+        case .candidate: "Not used in this version"
+        case .implementedCandidate: "Used in this version"
+        }
+    }
+
     var label: LocalizedStringKey {
         switch self {
         case .candidate: "Candidate"
@@ -24,12 +31,9 @@ extension ProfileStatus {
     var explanation: LocalizedStringKey {
         switch self {
         case .candidate:
-            """
-            The specification describes this profile as a candidate. Its format is not final, \
-            and this version of Pact does not implement it.
-            """
+            "This profile is under review. This version of Pact does not use it."
         case .implementedCandidate:
-            "Pact implements this candidate profile. Its format can change."
+            "Pact uses this candidate to encrypt local vault data. Its format is under review."
         }
     }
 }

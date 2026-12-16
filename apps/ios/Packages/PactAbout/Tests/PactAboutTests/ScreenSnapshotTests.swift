@@ -19,8 +19,6 @@ import UIKit
 /// tells how to run the tests on that simulator and how to record the images
 /// again after an intended change of the UI.
 ///
-/// The images have the height of the screen. At the text size AX2, the end of
-/// the About screen is below the image, so the snapshot does not cover it.
 @Suite struct ScreenSnapshotTests {
     @Test(arguments: SnapshotVariant.allCases)
     func theAboutScreenAgreesWithItsRecordedSnapshot(variant: SnapshotVariant) {
@@ -34,6 +32,39 @@ import UIKit
         }
 
         assertSnapshot(of: screen, as: variant.strategy(), named: variant.rawValue)
+    }
+
+    @Test func theWideLayoutShowsTheSelectedProfileAndItsDetails() {
+        let profile = sampleCoreInfo.profiles[2]
+        let screen = AboutSplitView {
+            AboutContent(
+                state: .loaded(sampleCoreInfo),
+                selection: profile.id,
+                onOpenProfile: { _ in },
+                onRetry: {}
+            )
+            .navigationTitle("About Pact")
+        } detail: {
+            ProfileContent(state: .loaded(profile))
+                .navigationTitle(Text(verbatim: profile.id.rawValue))
+        }
+        let traits = UITraitCollection { traits in
+            traits.userInterfaceIdiom = .pad
+            traits.displayScale = 2
+            traits.horizontalSizeClass = .regular
+            traits.verticalSizeClass = .regular
+            traits.userInterfaceStyle = .light
+            traits.preferredContentSizeCategory = .large
+        }
+        let tablet = ViewImageConfig(
+            safeArea: UIEdgeInsets(top: 24, left: 0, bottom: 20, right: 0),
+            size: CGSize(width: 1194, height: 834),
+            traits: traits
+        )
+        assertSnapshot(
+            of: screen,
+            as: .image(perceptualPrecision: 0.98, layout: .device(config: tablet), traits: traits)
+        )
     }
 
     @Test(arguments: SnapshotVariant.allCases)
@@ -74,5 +105,24 @@ enum SnapshotVariant: String, CaseIterable, Sendable {
             traits: traits
         )
         return .image(perceptualPrecision: 0.98, layout: .device(config: iPhone), traits: traits)
+    }
+}
+
+@Suite struct AboutDiscTests {
+    @Test func onlyHorizontalDragsMoveTheHalvesAndStopAtFullSeparation() {
+        #expect(AboutDisc.separation(for: CGSize(width: 8, height: 40)) == nil)
+        #expect(AboutDisc.separation(for: CGSize(width: 28, height: 8)) == 0.5)
+        #expect(AboutDisc.separation(for: CGSize(width: -28, height: 8)) == 0.5)
+        #expect(AboutDisc.separation(for: CGSize(width: 240, height: 0)) == 1)
+    }
+
+    @Test func theRussianExplanationFitsANarrowColumn() {
+        let screen = AboutDisc()
+            .frame(width: 280)
+            .padding()
+            .background(.white)
+            .environment(\.colorScheme, .light)
+            .environment(\.locale, Locale(identifier: "ru"))
+        assertSnapshot(of: screen, as: .image(layout: .sizeThatFits))
     }
 }

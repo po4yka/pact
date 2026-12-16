@@ -18,6 +18,7 @@ import uniffi.approval_exchange.AdmissionAction
 import uniffi.approval_exchange.AdmissionRole
 import uniffi.approval_exchange.Exchange
 import uniffi.approval_exchange.ExchangeException
+import uniffi.approval_exchange.ExchangeLanguage
 
 @RunWith(AndroidJUnit4::class)
 class AdmissionDeviceTest {
@@ -139,7 +140,9 @@ private class AdmissionParticipant(root: Path, role: AdmissionRole) : AutoClosea
         get() = view.actions
 
     private fun controller(signer: TestKeys): Exchange =
-        testVault(vault, slots).use { Exchange(signer, files.directory.toString(), it) }
+        testVault(vault, slots).use {
+            Exchange(signer, files.directory.toString(), it, ExchangeLanguage.ENGLISH)
+        }
 
     private fun screen() =
         AdmissionSession(core, files) { packet, handoff ->

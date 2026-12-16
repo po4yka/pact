@@ -47,7 +47,9 @@ fn one_admission_key_open_per_command_including_signature_checks() {
     let ad = step(&d, Action::Receive, &z);
     let ac = step(&c, Action::Receive, &a);
     step(&c, Action::Receive, &ad);
-    step(&d, Action::Receive, &ac);
+    let active = apply(&d, Action::Receive, &ac);
+    let decision_checks = active.decision_vault_checks.unwrap();
+    take(active, &d);
     let count = |w: &Device| w.slots.presence.load(Ordering::SeqCst);
     let before = count(&d);
     let ask = step(&d, Action::Verify, &[]);
@@ -61,8 +63,15 @@ fn one_admission_key_open_per_command_including_signature_checks() {
         done.step,
         "Carol confirmed the test contact check. Both signatures verified."
     );
+    let steps = d.authorizations.lock().unwrap();
+    let four = [1, 2, 3, 4].map(|i| crate::Authorization::new(i, 4));
+    assert_eq!(steps.windows(4).filter(|s| *s == four).count(), 2);
     let totals = [count(&b), count(&d), count(&c)];
-    assert_eq!((send, respond), (3, 3), "{totals:?}");
+    assert_eq!(
+        (send, respond),
+        (u64::from(decision_checks), u64::from(decision_checks)),
+        "{totals:?}"
+    );
     assert_eq!(totals, [43, 46, 47]);
 }
 

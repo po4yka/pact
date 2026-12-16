@@ -136,7 +136,7 @@ impl Exchange {
             let mut state = State::new(role, generation, card);
             state.output = state.card_file()?;
             self.write_admission(&state, None, &[])?;
-            let view = self.admission_state()?.0.view()?;
+            let view = self.admission_state()?.0.view(self.language)?;
             *self.admission_card.lock().map_err(|_| Rejected)? =
                 Some(digest(&state.cards[state.role as usize]));
             Ok(view)
@@ -166,7 +166,7 @@ impl Exchange {
                 return Err(Stale);
             }
             flight.revalidate(&mut s)?;
-            let view = s.view()?;
+            let view = s.view(self.language)?;
             *self.admission_card.lock().map_err(|_| Rejected)? = Some(local.hash);
             Ok(view)
         })

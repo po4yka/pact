@@ -26,7 +26,8 @@ private nonisolated struct AdmissionDevice {
         return try Exchange(
             native: signer,
             directory: journal.path,
-            vault: trialVault(vault, slots: slots).trialController
+            vault: trialVault(vault, slots: slots).trialController,
+            language: .english
         )
     }
 }

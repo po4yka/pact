@@ -1,0 +1,158 @@
+// SPDX-License-Identifier: MPL-2.0
+
+import Foundation
+import PactCoreFFI
+import PactDesign
+import SwiftUI
+
+enum VaultPanel: Hashable, CaseIterable {
+    case name, data, incoming
+
+    var title: LocalizedStringResource {
+        switch self {
+        case .name: vaultText("Vault name")
+        case .data: vaultText("Stored data")
+        case .incoming: vaultText("Incoming requests")
+        }
+    }
+
+    var icon: String {
+        switch self {
+        case .name: "tag"
+        case .data: "externaldrive"
+        case .incoming: "envelope"
+        }
+    }
+}
+
+struct VaultOverview: View {
+    @Bindable var model: VaultModel
+    let status: VaultStatus
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var selection: VaultPanel?
+
+    static let recoveryMessage = vaultText(
+        "Vault checked. Review the current values. Pact did not repeat the change."
+    )
+
+    var body: some View {
+        NavigationSplitView {
+            List(selection: $selection) {
+                profile
+                if model.checkedLastChange {
+                    Text(Self.recoveryMessage).font(.callout)
+                }
+                Section {
+                    ForEach(VaultPanel.allCases, id: \.self) { panel in
+                        NavigationLink(value: panel) { row(panel) }
+                    }
+                }
+                preferences
+            }
+            .listStyle(.insetGrouped)
+            .navigationTitle(Text(vaultText("Vault")))
+            .toolbar {
+                if sizeClass == .regular {
+                    ToolbarItem(placement: .principal) {
+                        Text(vaultText("Vault")).font(.headline)
+                            .foregroundStyle(Color(uiColor: .label))
+                    }
+                } else {
+                    ToolbarItem(placement: .topBarTrailing) { LockVaultButton(model: model) }
+                }
+            }
+            .navigationSplitViewColumnWidth(min: 300, ideal: 360, max: 440)
+        } detail: {
+            VaultDetail(model: model, status: status, panel: selection ?? .name)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) { LockVaultButton(model: model) }
+                }
+        }
+        .navigationSplitViewStyle(.balanced)
+        .tint(.primary)
+    }
+
+    private var profile: some View {
+        VStack(spacing: 8) {
+            SplitDisc(stage: 0)
+                .frame(width: 100, height: 100)
+                .transaction { $0.animation = nil }
+            VaultName.display(status.label)
+                .font(.title2.bold())
+                .privacySensitive()
+                .accessibilityAddTraits(.isHeader)
+            Text(vaultText("Open on this device")).font(.subheadline)
+        }
+        .multilineTextAlignment(.center)
+        .padding(.top, sizeClass == .compact ? 15 : 0)
+        .frame(maxWidth: .infinity)
+        .listRowBackground(Color.clear)
+        .listRowSeparator(.hidden)
+    }
+
+    private func row(_ panel: VaultPanel) -> some View {
+        HStack(spacing: 14) {
+            Image(systemName: panel.icon)
+                .frame(width: 24)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(panel.title).font(.headline)
+                switch panel {
+                case .name:
+                    if model.draft != nil {
+                        Text(vaultText("Unsaved change")).font(.subheadline)
+                    }
+                case .data: generation(status.keyGeneration)
+                case .incoming: generation(status.recipientGeneration)
+                }
+            }
+            .padding(.vertical, 4)
+            .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(minHeight: 44)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func generation(_ number: UInt64) -> some View {
+        Text(vaultText("Key generation \(number.formatted())"))
+            .font(.subheadline)
+            .monospacedDigit()
+            .contentTransition(reduceMotion ? .identity : .numericText())
+            .animation(reduceMotion ? nil : .smooth(duration: 0.22), value: number)
+    }
+
+    private var preferences: some View {
+        Section {
+            Toggle(isOn: $model.hapticsEnabled) {
+                Label {
+                    Text(vaultText("Haptic feedback"))
+                } icon: {
+                    Image(systemName: "waveform")
+                }
+            }
+            .tint(.primary)
+            .frame(minHeight: 44)
+        } header: {
+            Text(vaultText("Preferences")).foregroundStyle(Color(uiColor: .label))
+        } footer: {
+            Text(vaultText("This setting applies until you restart Pact."))
+                .foregroundStyle(Color(uiColor: .label))
+        }
+    }
+}
+
+enum VaultName: String, CaseIterable {
+    case personal = "Personal"
+    case work = "Work"
+    case family = "Family"
+
+    static func display(_ name: String) -> Text {
+        switch VaultName(rawValue: name) {
+        case .personal: Text(vaultText("Personal"))
+        case .work: Text(vaultText("Work"))
+        case .family: Text(vaultText("Family"))
+        case nil: name.isEmpty ? Text(vaultText("My vault")) : Text(verbatim: name)
+        }
+    }
+}

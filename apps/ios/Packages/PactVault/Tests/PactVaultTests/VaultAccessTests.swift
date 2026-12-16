@@ -1,0 +1,112 @@
+// SPDX-License-Identifier: MPL-2.0
+
+import PactCoreFFI
+import SnapshotTesting
+import SwiftUI
+import Testing
+import UIKit
+
+@testable import PactVault
+
+@Suite struct VaultAccessTests {
+    @Test(arguments: [VaultEntry.create, .resume, .unlock])
+    func theNextActionAgreesWithItsSnapshot(entry: VaultEntry) {
+        let screen = NavigationStack {
+            VaultAccess(
+                entry: entry,
+                checking: false,
+                failure: nil,
+                readiness: VaultReadiness(
+                    authentication: .passcode,
+                    secureEnclaveAvailable: true
+                ),
+                perform: { _ in },
+                retry: {}
+            )
+            .navigationTitle(Text(vaultText("Vault")))
+        }
+        verify(
+            screen,
+            name: String(describing: entry),
+            dark: entry == .unlock,
+            large: entry == .resume
+        )
+    }
+
+    @Test(arguments: [PactCoreError.cancelled, .outcomeUnknown, .storageFailure])
+    func anInterruptedActionShowsTheNextStep(failure: PactCoreError) {
+        let screen = NavigationStack {
+            VaultAccess(
+                entry: nil,
+                checking: false,
+                failure: failure,
+                readiness: VaultReadiness(authentication: .passcode, secureEnclaveAvailable: true),
+                perform: { _ in },
+                retry: {},
+                signInCancelled: true
+            )
+            .navigationTitle(Text(vaultText("Vault")))
+        }
+        verify(screen, name: String(describing: failure), russian: failure != .storageFailure)
+    }
+
+    @Test func settingsShowThePendingChoiceAndLockAction() async throws {
+        let handle = DelayedVault()
+        let model = VaultModel(cancelProbes: {}) { handle }
+        model.setScreenVisible(true)
+        let open = try #require(model.start(.unlock))
+        await handle.waitForRequest()
+        await handle.finish(label: "Personal")
+        await open.value
+        model.selectName("Work")
+        let screen = VaultScreen(model: model).environment(\.scenePhase, .active)
+        verify(screen, name: "settings")
+        verify(screen, name: "split", tablet: true, russian: true)
+        verify(screen, name: "dynamic", large: true, russian: true)
+        let status = try #require(model.status)
+        let detail = NavigationStack {
+            VaultDetail(model: model, status: status, panel: .incoming)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) { LockVaultButton(model: model) }
+                }
+        }
+        .environment(\.scenePhase, .active)
+        .tint(.primary)
+        verify(detail, name: "incoming", dark: true, russian: true)
+    }
+
+    private func verify<Screen: View>(
+        _ screen: Screen,
+        name: String,
+        dark: Bool = false,
+        large: Bool = false,
+        tablet: Bool = false,
+        russian: Bool = false,
+        testName: String = #function
+    ) {
+        let traits = UITraitCollection { traits in
+            traits.userInterfaceIdiom = tablet ? .pad : .phone
+            traits.displayScale = tablet ? 2 : 3
+            traits.horizontalSizeClass = tablet ? .regular : .compact
+            traits.verticalSizeClass = .regular
+            traits.userInterfaceStyle = dark ? .dark : .light
+            traits.preferredContentSizeCategory = large ? .accessibilityLarge : .large
+        }
+        let device = ViewImageConfig(
+            safeArea: UIEdgeInsets(
+                top: tablet ? 24 : 62,
+                left: 0,
+                bottom: tablet ? 20 : 34,
+                right: 0
+            ),
+            size: tablet ? CGSize(width: 1194, height: 834) : CGSize(width: 440, height: 956),
+            traits: traits
+        )
+        assertSnapshot(
+            of: screen.environment(\.locale, Locale(identifier: russian ? "ru" : "en")),
+            as: .image(perceptualPrecision: 0.98, layout: .device(config: device), traits: traits),
+            named: name,
+            testName: testName
+        )
+    }
+}

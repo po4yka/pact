@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="trust_state_verified">Проверено при встрече</string>
+    <string name="trust_state_unverified">Не проверено</string>
+    <string name="trust_state_change_pending">Предложено изменение</string>
+    <string name="trust_state_stale">Данные ключей могли устареть</string>
+    <string name="trust_state_suspended">Приостановлено на этом устройстве</string>
+    <string name="trust_state_revoked">Доверие отозвано</string>
+    <string name="trust_state_recovery_pending">Новые ключи ждут проверки</string>
+    <string name="scan_progress">Считано частей кода: %1$d из %2$d</string>
+    <string name="scan_reading">Считывание кода</string>
+</resources>

@@ -2,7 +2,7 @@
 
 import XCTest
 
-/// UI tests of the About flow. Each test launches the application with the
+/// The vault test uses the normal application. The About tests use the
 /// fake core of the UI tests (`UITestFakeCore` in the application target), so
 /// the result does not depend on the version of the Rust core. Only a debug
 /// build has the fake core.
@@ -21,12 +21,12 @@ nonisolated final class AboutFlowUITests: XCTestCase {
     private static let timeout: TimeInterval = 10
     /// The profiles of the fake core and the label of each purpose.
     private static let profiles = [
-        ("Pact-Sign-1", "Signatures of signed objects"),
+        ("Pact-Sign-1", "Digital signatures"),
         ("Pact-Seal-2", "Encryption of capsules"),
-        ("Pact-Vault-1", "Encryption of local storage"),
+        ("Pact-Vault-1", "Vault encryption"),
     ]
     /// The largest count of VoiceOver steps from the top of the About screen
-    /// to the last profile row. The screen has fewer elements.
+    /// to the version after the last profile. The screen has fewer elements.
     private static let voiceOverStepLimit = 20
 
     @MainActor
@@ -35,18 +35,64 @@ nonisolated final class AboutFlowUITests: XCTestCase {
         app.launch()
         let tab = app.tabBars.buttons["Vault"]
         XCTAssertTrue(tab.waitForExistence(timeout: Self.timeout))
-        tab.tap()
+        XCTAssertTrue(tab.isSelected)
         XCTAssertTrue(app.navigationBars["Vault"].waitForExistence(timeout: Self.timeout))
-        XCTAssertTrue(app.buttons["Unlock vault"].exists)
-        XCTAssertTrue(app.buttons["Create vault"].exists)
-        XCTAssertTrue(app.buttons["Unlock vault"].isEnabled)
-        XCTAssertTrue(app.buttons["Create vault"].isEnabled)
-        XCTAssertFalse(app.buttons["Rotate data encryption key"].exists)
-        try app.performAccessibilityAudit { issue in Self.isAcceptedAuditIssue(issue) }
+        let action = app.buttons.matching(
+            NSPredicate(
+                format: "label IN %@",
+                [
+                    "Create vault", "Continue setup", "Unlock vault", "Check again",
+                ]
+            )
+        )
+        XCTAssertTrue(action.firstMatch.waitForExistence(timeout: Self.timeout))
+        XCTAssertEqual(action.count, 1)
+        let title = action.firstMatch.label
+        XCTAssertTrue(action.firstMatch.isEnabled)
+        let signing = app.staticTexts.matching(
+            NSPredicate(format: "label CONTAINS %@", "Secure Enclave")
+        )
+        let support = app.buttons.matching(
+            NSPredicate(format: "label CONTAINS %@", "Device support")
+        ).firstMatch
+        XCTAssertTrue(support.waitForExistence(timeout: Self.timeout))
+        if !signing.firstMatch.exists { support.tap() }
+        XCTAssertTrue(signing.firstMatch.waitForExistence(timeout: Self.timeout))
+        try app.performAccessibilityAudit()
+        if title == "Check again" {
+            XCTAssertTrue(
+                app.staticTexts.matching(
+                    NSPredicate(format: "label CONTAINS %@", "Pact cannot access the vault")
+                ).firstMatch.exists
+            )
+            action.firstMatch.tap()
+            XCTAssertTrue(app.buttons[title].waitForExistence(timeout: Self.timeout))
+            XCTAssertFalse(app.buttons["Create vault"].exists)
+        }
+        XCTAssertFalse(app.buttons["Rotate encryption key"].exists)
         app.tabBars.buttons["About"].tap()
         XCTAssertTrue(app.navigationBars["About Pact"].waitForExistence(timeout: Self.timeout))
         tab.tap()
-        XCTAssertTrue(app.buttons["Unlock vault"].waitForExistence(timeout: Self.timeout))
+        XCTAssertTrue(app.buttons[title].waitForExistence(timeout: Self.timeout))
+    }
+
+    @MainActor
+    func testTheDiscKeepsItsPlaceDuringInteraction() {
+        let app = launchWithFakeCore()
+        let disc = app.buttons["Split disc"]
+        XCTAssertTrue(disc.waitForExistence(timeout: Self.timeout))
+        XCTAssertTrue(disc.isHittable)
+        let title = app.staticTexts["Cryptographic profiles"]
+        let originalTitle = title.frame
+        let originalDisc = disc.frame
+        disc.tap()
+        XCTAssertEqual(title.frame, originalTitle)
+        let start = disc.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        let end = disc.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5))
+        start.press(forDuration: 0.1, thenDragTo: end)
+        XCTAssertEqual(disc.frame, originalDisc)
+        XCTAssertEqual(title.frame, originalTitle)
+        XCTAssertTrue(app.navigationBars["About Pact"].exists)
     }
 
     @MainActor
@@ -68,11 +114,11 @@ nonisolated final class AboutFlowUITests: XCTestCase {
     @MainActor
     func testTheAboutAndProfileScreensPassTheAccessibilityAudit() throws {
         let app = launchWithFakeCore()
-        try app.performAccessibilityAudit { issue in Self.isAcceptedAuditIssue(issue) }
+        try app.performAccessibilityAudit()
 
         profileRow("Pact-Sign-1", in: app).tap()
         XCTAssertTrue(app.navigationBars["Pact-Sign-1"].waitForExistence(timeout: Self.timeout))
-        try app.performAccessibilityAudit { issue in Self.isAcceptedAuditIssue(issue) }
+        try app.performAccessibilityAudit()
     }
 
     @MainActor
@@ -86,7 +132,7 @@ nonisolated final class AboutFlowUITests: XCTestCase {
 
         var utterances = [(try? voiceOver.currentSpeech())?.utterance].compactMap { $0 }
         while utterances.count < Self.voiceOverStepLimit,
-            !(utterances.last ?? "").contains("Pact-Vault-1")
+            !(utterances.last ?? "").contains(Self.fakeCoreVersion)
         {
             utterances.append(try voiceOver.moveForward().utterance)
         }
@@ -99,46 +145,14 @@ nonisolated final class AboutFlowUITests: XCTestCase {
             XCTAssertTrue(
                 utterances.contains { utterance in
                     utterance.contains(identifier) && utterance.contains(purpose)
-                        && utterance.contains("Candidate")
+                        && utterance.contains(
+                            identifier == "Pact-Vault-1"
+                                ? "Used here" : "Not used here"
+                        )
                         && utterance.localizedCaseInsensitiveContains("button")
                 },
                 "VoiceOver did not read the row of \(identifier) as one button: \(utterances)"
             )
-        }
-    }
-
-    /// The label of the footer of the profile list on the About screen.
-    private static let profileFooterLabel = """
-        Each profile is a candidate. Its format is not final, and this version of Pact does \
-        no cryptographic operation with it.
-        """
-
-    /// Tells if the audit issue `issue` is accepted. Each other issue fails
-    /// the audit.
-    ///
-    /// 1. A contrast issue with the description "Contrast nearly passed". The
-    ///    audit gives it for the section headers and footers of a list. They
-    ///    use the secondary label color of the system on the grouped
-    ///    background of the system, as docs/PLATFORM-STACK.md §4.4 requires,
-    ///    and the application sets no color of its own. A contrast issue that
-    ///    did not nearly pass fails the audit.
-    /// 2. The audit reports that the footer of the profile list does not support
-    ///    Dynamic Type. The footer does change its size: the snapshot
-    ///    `largeText` of `PactAbout` shows it, and a change of the text size
-    ///    while the application runs makes the footer larger (checked on
-    ///    1 December 2026 with the iOS 27.0 simulator). The probable cause is
-    ///    that the footer is the last element of the list and goes below the
-    ///    visible area at the largest text sizes. The match uses the full label,
-    ///    so a change of the footer makes the audit fail again.
-    @MainActor
-    private static func isAcceptedAuditIssue(_ issue: XCUIAccessibilityAuditIssue) -> Bool {
-        switch issue.auditType {
-        case .contrast:
-            issue.compactDescription == "Contrast nearly passed"
-        case .dynamicType:
-            issue.element?.label == profileFooterLabel
-        default:
-            false
         }
     }
 
@@ -151,6 +165,9 @@ nonisolated final class AboutFlowUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = [Self.fakeCoreArgument]
         app.launch()
+        let about = app.tabBars.buttons["About"]
+        XCTAssertTrue(about.waitForExistence(timeout: Self.timeout))
+        about.tap()
         XCTAssertTrue(app.navigationBars["About Pact"].waitForExistence(timeout: Self.timeout))
         XCTAssertTrue(app.staticTexts[Self.versionLabel].waitForExistence(timeout: Self.timeout))
         return app
@@ -166,10 +183,10 @@ nonisolated final class AboutFlowUITests: XCTestCase {
     }
 
     /// The button of the profile `identifier` on the About screen. VoiceOver
-    /// reads the label of the row with the identifier first.
+    /// reads the purpose and usage before the identifier.
     @MainActor
     private func profileRow(_ identifier: String, in app: XCUIApplication) -> XCUIElement {
-        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", identifier))
+        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", identifier))
             .firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: Self.timeout))
         return row

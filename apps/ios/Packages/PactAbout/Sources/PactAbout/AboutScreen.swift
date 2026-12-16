@@ -5,6 +5,8 @@ import SwiftUI
 
 struct AboutScreen: View {
     let core: any PactCore
+    var selection: ProfileID?
+    var zoom: Namespace.ID?
     let onOpenProfile: (ProfileID) -> Void
 
     @State private var model: AboutModel?
@@ -13,10 +15,12 @@ struct AboutScreen: View {
     var body: some View {
         AboutContent(
             state: model?.state ?? .loading,
+            selection: selection,
+            zoom: zoom,
             onOpenProfile: onOpenProfile,
             onRetry: { attempt += 1 }
         )
-        .navigationTitle("About Pact")
+        .navigationTitle(String(localized: "About Pact", bundle: .module))
         .task(id: attempt) {
             let model = model ?? AboutModel(core: core)
             self.model = model
@@ -32,68 +36,136 @@ struct AboutScreen: View {
 /// and previews can show each state.
 struct AboutContent: View {
     let state: AboutModel.State
+    var selection: ProfileID?
+    var zoom: Namespace.ID?
     let onOpenProfile: (ProfileID) -> Void
     let onRetry: () -> Void
 
     var body: some View {
         switch state {
         case .loading:
-            ProgressView("Loading")
+            ProgressView(String(localized: "Loading", bundle: .module))
         case .loaded(let info):
-            List {
-                Section {
-                    LabeledContent("Version of the Rust core", value: info.coreVersion)
-                }
-                Section {
-                    ForEach(info.profiles) { profile in
-                        ProfileRow(profile: profile) { onOpenProfile(profile.id) }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 24) {
+                    AboutDisc()
+                    VStack(alignment: .leading, spacing: 0) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Cryptographic profiles", bundle: .module)
+                                .font(.headline)
+                                .accessibilityAddTraits(.isHeader)
+                            Text("These profile formats are under review.", bundle: .module)
+                                .font(.callout)
+                        }
+                        .padding()
+                        ForEach(info.profiles) { profile in
+                            Divider().padding(.leading)
+                            let row = ProfileRow(
+                                profile: profile,
+                                selected: profile.id == selection
+                            ) {
+                                onOpenProfile(profile.id)
+                            }
+                            if let zoom {
+                                row.matchedTransitionSource(id: profile.id, in: zoom)
+                            } else {
+                                row
+                            }
+                        }
                     }
-                } header: {
-                    Text("Cryptographic profiles")
-                } footer: {
-                    if info.profiles.allSatisfy({ $0.status == .candidate }) {
-                        Text(
-                            """
-                            Each profile is a candidate. Its format is not final, and this \
-                            version of Pact does no cryptographic operation with it.
-                            """
-                        )
-                    }
+                    .background(Color(uiColor: .secondarySystemGroupedBackground))
+                    .clipShape(.rect(cornerRadius: 24))
+                    technicalDetails(info.coreVersion)
                 }
+                .frame(maxWidth: 640, alignment: .leading)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 16)
+                .frame(maxWidth: .infinity)
             }
+            .background(Color(uiColor: .systemGroupedBackground))
         case .failed(let error):
             ContentUnavailableView {
-                Label("Pact cannot show this data", systemImage: "exclamationmark.triangle")
+                Label(
+                    String(localized: "Pact cannot show this data", bundle: .module),
+                    systemImage: "exclamationmark.triangle"
+                )
             } description: {
-                Text(error.message)
+                Text(error.message, bundle: .module)
             } actions: {
-                Button("Try again", action: onRetry)
+                Button(String(localized: "Try again", bundle: .module), action: onRetry)
             }
         }
+    }
+
+    private func technicalDetails(_ version: String) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Technical details", bundle: .module)
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Version of the Rust core", bundle: .module)
+                Text(verbatim: version).font(.callout.monospaced())
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel(
+                String(localized: "Version of the Rust core, \(version)", bundle: .module)
+            )
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+        .background(
+            Color(uiColor: .secondarySystemGroupedBackground),
+            in: .rect(cornerRadius: 24)
+        )
     }
 }
 
 private struct ProfileRow: View {
     let profile: CryptoProfile
+    let selected: Bool
     let onOpen: () -> Void
 
     var body: some View {
         Button(action: onOpen) {
-            LabeledContent {
-                HStack(spacing: 6) {
-                    Text(profile.status.label)
-                    Image(systemName: "chevron.forward")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.tertiary)
-                        .accessibilityHidden(true)
+            HStack {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(profile.purpose.label, bundle: .module)
+                        .font(.headline)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(profile.status.usage, bundle: .module)
+                        .font(.callout)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(verbatim: profile.id.rawValue)
+                        .font(.subheadline.monospaced())
+                        .foregroundStyle(Color.primary.opacity(0.75))
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-            } label: {
-                Text(verbatim: profile.id.rawValue)
-                Text(profile.purpose.label)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .multilineTextAlignment(.leading)
+                Image(systemName: "chevron.forward")
+                    .foregroundStyle(Color.primary)
+                    .accessibilityHidden(true)
             }
+            .padding(.horizontal)
+            .padding(.vertical, 12)
+            .contentShape(Rectangle())
         }
         .tint(.primary)
-        .accessibilityHint("Shows the profile")
+        .background(selected ? Color.primary.opacity(0.1) : Color.clear)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityLabel(spokenLabel)
+        .accessibilityHint(String(localized: "Shows the profile", bundle: .module))
+    }
+
+    private var spokenLabel: Text {
+        let purpose = Text(profile.purpose.label, bundle: .module)
+        let identifier = Text(verbatim: profile.id.rawValue)
+        switch profile.status {
+        case .candidate: return Text("\(purpose), Not used here, \(identifier)", bundle: .module)
+        case .implementedCandidate:
+            return Text("\(purpose), Used here, \(identifier)", bundle: .module)
+        }
     }
 }
 
@@ -115,7 +187,7 @@ private struct ProfileRow: View {
             onOpenProfile: { _ in },
             onRetry: {}
         )
-        .navigationTitle("About Pact")
+        .navigationTitle(String(localized: "About Pact", bundle: .module))
     }
 }
 

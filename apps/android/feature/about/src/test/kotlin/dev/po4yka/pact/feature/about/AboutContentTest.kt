@@ -2,21 +2,42 @@
 
 package dev.po4yka.pact.feature.about
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeRight
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import dev.po4yka.pact.core.designsystem.PactTheme
 import dev.po4yka.pact.core.ffi.PactErrorCategory
 import dev.po4yka.pact.core.ffi.ProfileId
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -29,50 +50,296 @@ class AboutContentTest {
     @get:Rule val composeRule = createComposeRule()
 
     @Test
+    fun theTokenRespondsToTapAndDragAndReturnsToItsOriginalShape() {
+        composeRule.setContent { PactTheme { AboutToken(motion = true) } }
+        val token = composeRule.onNodeWithContentDescription("Split Pact token")
+        fun gap(): Int {
+            val pixels = token.captureToImage().toPixelMap()
+            val center = pixels.width / 2
+            fun inside(x: Int) = pixels[x, pixels.height / 2].red < 0.5f
+            val left = (center downTo 0).first(::inside)
+            val right = (center until pixels.width).first(::inside)
+            return right - left - 1
+        }
+        composeRule.mainClock.autoAdvance = false
+        val before = gap()
+        assertTrue(before > 0)
+        token.performSemanticsAction(SemanticsActions.OnClick)
+        composeRule.mainClock.advanceTimeBy(144)
+        assertTrue(gap() > before)
+        composeRule.mainClock.advanceTimeBy(560)
+        assertEquals(before, gap())
+        token.performTouchInput { swipeRight() }
+        composeRule.mainClock.advanceTimeBy(48)
+        assertTrue(gap() > before)
+        composeRule.mainClock.advanceTimeBy(480)
+        assertEquals(before, gap())
+        composeRule.mainClock.autoAdvance = true
+    }
+
+    @Test
+    fun removingMotionClosesAnActiveGestureOrAnInterruptedTap() {
+        val motion = mutableStateOf(true)
+        composeRule.setContent { PactTheme { AboutToken(motion = motion.value) } }
+        val token = composeRule.onNodeWithContentDescription("Split Pact token")
+        composeRule.mainClock.autoAdvance = false
+        fun expectClosed() {
+            composeRule.runOnIdle {
+                motion.value = false
+                Snapshot.sendApplyNotifications()
+            }
+            composeRule.mainClock.advanceTimeBy(64)
+            assertEquals(
+                "Aligned",
+                token.fetchSemanticsNode().config[SemanticsProperties.StateDescription],
+            )
+        }
+        token.performSemanticsAction(SemanticsActions.OnClick)
+        composeRule.mainClock.advanceTimeBy(144)
+        expectClosed()
+        composeRule.runOnIdle {
+            motion.value = true
+            Snapshot.sendApplyNotifications()
+        }
+        composeRule.mainClock.advanceTimeBy(64)
+        token.performTouchInput {
+            down(center)
+            moveTo(center + Offset(52f, 0f))
+        }
+        composeRule.mainClock.advanceTimeBy(32)
+        expectClosed()
+        token.performTouchInput { up() }
+        composeRule.mainClock.advanceTimeBy(384)
+        assertEquals(
+            "Aligned",
+            token.fetchSemanticsNode().config[SemanticsProperties.StateDescription],
+        )
+        composeRule.mainClock.autoAdvance = true
+    }
+
+    @Test
+    @Config(qualifiers = "ru-rRU-w390dp-h800dp")
+    fun theTokenHasAnAccessibleAlternativeToDraggingWithMotionDisabled() {
+        composeRule.setContent { PactTheme { AboutToken(motion = false) } }
+        val token = composeRule.onNodeWithContentDescription("Разделённый жетон Pact")
+        token.performSemanticsAction(SemanticsActions.OnClick)
+        composeRule.onNodeWithText("Знак Pact", substring = true).assertIsDisplayed()
+        assertEquals(
+            "Половинки раздвинуты",
+            token.fetchSemanticsNode().config[SemanticsProperties.StateDescription],
+        )
+        token.performSemanticsAction(SemanticsActions.OnClick)
+        assertEquals(
+            "Половинки совмещены",
+            token.fetchSemanticsNode().config[SemanticsProperties.StateDescription],
+        )
+    }
+
+    @Test
     fun theScreenShowsTheVersionAndEachProfileFromTheCore() {
         composeRule.setContent { LoadedContent(darkTheme = false) }
 
+        composeRule.onNode(hasScrollToIndexAction()).performScrollToIndex(5)
         composeRule.onNodeWithText("0.1.0").assertIsDisplayed()
-        for (profile in sampleCoreInfo.profiles) {
+        for ((index, profile) in sampleCoreInfo.profiles.withIndex()) {
+            composeRule.onNode(hasScrollToIndexAction()).performScrollToIndex(index + 2)
             composeRule.onNodeWithText(profile.id.value).assertIsDisplayed()
         }
+    }
+
+    private fun captureLoadedScreen(variant: String) {
+        val token = composeRule.onNodeWithContentDescription("Split Pact token")
+        token.assertIsDisplayed()
+        composeRule.waitUntil(timeoutMillis = 2_000) {
+            val pixels = token.captureToImage().toPixelMap()
+            val middle = pixels.height / 2
+            val background = pixels[0, middle]
+            (1 until pixels.width).any { pixels[it, middle] != background }
+        }
+        composeRule.onRoot().captureRoboImage("src/test/screenshots/about_loaded_$variant.png")
     }
 
     @Test
     fun theLightScreenAgreesWithItsRecordedScreenshot() {
         composeRule.setContent { LoadedContent(darkTheme = false) }
 
-        composeRule.onRoot().captureRoboImage("src/test/screenshots/about_loaded_light.png")
+        captureLoadedScreen("light")
     }
 
     @Test
     fun theDarkScreenAgreesWithItsRecordedScreenshot() {
         composeRule.setContent { LoadedContent(darkTheme = true) }
 
-        composeRule.onRoot().captureRoboImage("src/test/screenshots/about_loaded_dark.png")
+        captureLoadedScreen("dark")
     }
 
     @Test
     fun theScreenWithLargeTextAgreesWithItsRecordedScreenshot() {
+        val fontScale = mutableStateOf(1f)
         composeRule.setContent {
             val density = LocalDensity.current
             CompositionLocalProvider(
                 LocalDensity provides
-                    Density(density = density.density, fontScale = LARGE_FONT_SCALE),
+                    Density(density = density.density, fontScale = fontScale.value),
             ) {
                 LoadedContent(darkTheme = false)
             }
         }
 
-        composeRule.onRoot().captureRoboImage("src/test/screenshots/about_loaded_large_text.png")
+        composeRule.runOnIdle { fontScale.value = LARGE_FONT_SCALE }
+        captureLoadedScreen("large_text")
+        checkLastRow("320")
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h800dp")
+    fun theLastProfileFitsAt360dp() = checkLargeScreen("360")
+
+    @Test
+    @Config(qualifiers = "w411dp-h800dp")
+    fun theLastProfileFitsAt411dp() = checkLargeScreen("411")
+
+    @Test
+    @Config(qualifiers = "w840dp-h900dp")
+    fun theLastProfileFitsAt840dp() = checkLargeScreen("840")
+
+    @Test
+    fun anUnknownProfileOffersTheListInsteadOfAnotherLoad() {
+        var returns = 0
+        composeRule.setContent {
+            PactTheme {
+                ProfileContent(
+                    ProfileUiState.UnknownProfile,
+                    { error("Unexpected retry") },
+                    { returns++ },
+                )
+            }
+        }
+        composeRule.onNodeWithText("Try again").assertDoesNotExist()
+        composeRule.onNodeWithContentDescription("Back to profiles").performClick()
+        assertEquals(1, returns)
+    }
+
+    private fun checkLargeScreen(width: String) {
+        composeRule.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(density.density, LARGE_FONT_SCALE),
+            ) {
+                LoadedContent(darkTheme = false)
+            }
+        }
+        checkLastRow(width)
+    }
+
+    private fun checkLastRow(width: String) {
+        composeRule.onNode(hasScrollToIndexAction()).performScrollToIndex(4)
+        val name =
+            composeRule.onNodeWithText("Pact-Vault-1", useUnmergedTree = true).assertIsDisplayed()
+        val status =
+            composeRule
+                .onNodeWithText("Used in this version", useUnmergedTree = true)
+                .assertIsDisplayed()
+        val layouts = mutableListOf<TextLayoutResult>()
+        val action =
+            name.fetchSemanticsNode().config.getOrNull(SemanticsActions.GetTextLayoutResult)
+        checkNotNull(action?.action).invoke(layouts)
+        assertEquals(1, layouts.single().lineCount)
+        val layout = layouts.single()
+        assertFalse(
+            "Layout ${layout.size}, content ${layout.multiParagraph.width} x ${layout.multiParagraph.height}",
+            layout.hasVisualOverflow,
+        )
+        check(
+            name.fetchSemanticsNode().boundsInRoot.top >=
+                status.fetchSemanticsNode().boundsInRoot.bottom,
+        )
+        composeRule.onRoot().captureRoboImage("src/test/screenshots/about_last_$width.png")
+    }
+
+    @Test
+    fun backIsAvailableDuringLoadingAndAfterAnError() {
+        val state = mutableStateOf<ProfileUiState>(ProfileUiState.Loading)
+        var returns = 0
+        composeRule.setContent {
+            PactTheme {
+                ProfileContent(
+                    state.value,
+                    onRetry = { error("Unexpected retry") },
+                    onBack = { returns++ },
+                )
+            }
+        }
+        composeRule.onNodeWithContentDescription("Back to profiles").performClick()
+        composeRule.runOnIdle {
+            state.value = ProfileUiState.Failed(PactErrorCategory.STORAGE_FAILURE)
+        }
+        composeRule.onNodeWithContentDescription("Back to profiles").performClick()
+        assertEquals(2, returns)
+    }
+
+    @Test
+    fun theProfileErrorOffersAnExplicitRetry() {
+        var retries = 0
+        composeRule.setContent {
+            PactTheme {
+                ProfileContent(
+                    ProfileUiState.Failed(PactErrorCategory.STORAGE_FAILURE),
+                    onRetry = { retries++ },
+                    onBack = { error("Unexpected navigation") },
+                )
+            }
+        }
+        composeRule.onNodeWithText("Try again").performClick()
+        assertEquals(1, retries)
     }
 
     @Test
     @Config(qualifiers = "w840dp-h900dp")
     fun theScreenInAnExpandedWindowAgreesWithItsRecordedScreenshot() {
-        composeRule.setContent { LoadedContent(darkTheme = false) }
-
-        composeRule.onRoot().captureRoboImage("src/test/screenshots/about_loaded_expanded.png")
+        val width = mutableStateOf(840.dp)
+        val selection = mutableStateOf<ProfileKey?>(ProfileKey("Pact-Vault-1"))
+        composeRule.setContent {
+            PactTheme(darkTheme = false) {
+                Box(Modifier.width(width.value)) {
+                    AboutLayout(
+                        selection = selection.value,
+                        list = {
+                            AboutContent(
+                                uiState = AboutUiState.Loaded(sampleCoreInfo),
+                                selection = selection.value?.let { ProfileId(it.profileId) },
+                                onOpenProfile = { selection.value = ProfileKey(it.value) },
+                                onRetry = {},
+                            )
+                        },
+                        detail = { selected ->
+                            ProfileContent(
+                                ProfileUiState.Loaded(
+                                    sampleCoreInfo.profiles.single {
+                                        it.id.value == selected.profileId
+                                    },
+                                ),
+                                onRetry = {},
+                                onBack = { selection.value = null },
+                            )
+                        },
+                    )
+                }
+            }
+        }
+        composeRule.onNodeWithText("About Pact").assertIsDisplayed()
+        composeRule.onNodeWithText("Implemented candidate").assertIsDisplayed()
+        captureLoadedScreen("expanded")
+        composeRule.onNodeWithContentDescription("Back to profiles").performClick()
+        composeRule.onNodeWithText("Select a profile").assertIsDisplayed()
+        composeRule.onNodeWithText("Pact-Vault-1").performClick()
+        composeRule.onNodeWithText("Implemented candidate").assertIsDisplayed()
+        composeRule.runOnIdle { width.value = 320.dp }
+        composeRule.onNodeWithText("About Pact").assertDoesNotExist()
+        composeRule.onNodeWithText("Pact-Vault-1").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Back to profiles").performClick()
+        composeRule.onNodeWithText("About Pact").assertIsDisplayed()
+        composeRule.onNodeWithText("Implemented candidate").assertDoesNotExist()
     }
 
     @Test
@@ -82,6 +349,7 @@ class AboutContentTest {
             LoadedContent(darkTheme = false, onOpenProfile = { opened += it })
         }
 
+        composeRule.onNode(hasScrollToIndexAction()).performScrollToIndex(4)
         composeRule.onNodeWithText("Pact-Vault-1").performClick()
 
         assertEquals(listOf(ProfileId("Pact-Vault-1")), opened)
@@ -109,19 +377,19 @@ class AboutContentTest {
         assertEquals(1, retries)
     }
 
-    @Composable
-    private fun LoadedContent(darkTheme: Boolean, onOpenProfile: (ProfileId) -> Unit = {}) {
-        PactTheme(darkTheme = darkTheme) {
-            AboutContent(
-                uiState = AboutUiState.Loaded(sampleCoreInfo),
-                onOpenProfile = onOpenProfile,
-                onRetry = {},
-            )
-        }
-    }
-
     private companion object {
         /** The largest font scale of the system settings. */
         const val LARGE_FONT_SCALE = 2f
+    }
+}
+
+@Composable
+private fun LoadedContent(darkTheme: Boolean, onOpenProfile: (ProfileId) -> Unit = {}) {
+    PactTheme(darkTheme = darkTheme) {
+        AboutContent(
+            uiState = AboutUiState.Loaded(sampleCoreInfo),
+            onOpenProfile = onOpenProfile,
+            onRetry = {},
+        )
     }
 }

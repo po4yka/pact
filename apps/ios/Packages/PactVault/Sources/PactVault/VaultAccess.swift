@@ -1,0 +1,223 @@
+// SPDX-License-Identifier: MPL-2.0
+
+import Foundation
+import PactCoreFFI
+import PactDesign
+import SwiftUI
+
+/// The entry action and its progress share a position. Technical details stay below it.
+struct VaultAccess: View {
+    let entry: VaultEntry?
+    let checking: Bool
+    let failure: PactCoreError?
+    let readiness: VaultReadiness?
+    let perform: (VaultEntry) -> Void
+    let retry: () -> Void
+    var opening = false
+    var signInCancelled = false
+    var presentedDisc = true
+    var onDiscAppearance: () -> Void = {}
+    @State private var expanded = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 24) {
+                introduction
+                action
+                if let readiness {
+                    support(readiness)
+                }
+            }
+            .frame(maxWidth: 500)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 28)
+            .frame(maxWidth: .infinity)
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+    }
+
+    @ViewBuilder private var introduction: some View {
+        if let failure {
+            VStack(spacing: 12) {
+                Image(systemName: failure == .cancelled ? "lock" : "exclamationmark.triangle")
+                    .font(.system(size: 50))
+                    .frame(height: 90)
+                    .accessibilityHidden(true)
+                Text(failure.heading(signInCancelled: signInCancelled))
+                    .font(.title2.bold())
+                    .accessibilityAddTraits(.isHeader)
+                Text(failure.vaultMessage)
+            }
+            .multilineTextAlignment(.center)
+        } else if let entry {
+            VStack(spacing: 12) {
+                if entry == .create || entry == .unlock {
+                    accessDisc
+                } else {
+                    Image(systemName: "arrow.clockwise.circle")
+                        .font(.system(size: 50, weight: .regular))
+                        .frame(height: 90)
+                        .accessibilityHidden(true)
+                }
+                Text(entry.heading)
+                    .font(.title2.bold())
+                    .accessibilityAddTraits(.isHeader)
+                if entry == .create {
+                    Text(vaultText("Pact stores your encrypted data on this device."))
+                } else if entry == .resume {
+                    Text(vaultText("Continue setup on this device."))
+                }
+            }
+            .multilineTextAlignment(.center)
+        }
+        if let readiness, !checking {
+            if readiness.authentication.requiresAction || (entry == .unlock && failure == nil) {
+                Text(readiness.authentication.guidance)
+                    .multilineTextAlignment(.center)
+            }
+        }
+    }
+
+    private var accessDisc: some View {
+        SplitDisc(stage: 0, separation: presentedDisc || reduceMotion ? 0 : 0.72)
+            .animation(reduceMotion ? nil : .smooth(duration: 0.26), value: presentedDisc)
+            .animation(reduceMotion ? nil : .smooth(duration: 0.18)) { disc in
+                disc.scaleEffect(opening && !reduceMotion ? 0.96 : 1)
+            }
+            .frame(width: 104, height: 104)
+            .transaction { $0.animation = nil }
+            .onAppear(perform: onDiscAppearance)
+    }
+
+    @ViewBuilder private var action: some View {
+        if checking || (entry == nil && failure == nil) {
+            ProgressView { Text(vaultText("Checking vault")) }
+                .frame(minHeight: 60)
+        } else if opening, let entry {
+            ProgressView { Text(entry.progress) }
+                .frame(minHeight: 60)
+        } else {
+            Button {
+                if let next {
+                    perform(next)
+                } else {
+                    retry()
+                }
+            } label: {
+                Text(actionTitle)
+                    .font(.headline)
+                    .foregroundStyle(Color(uiColor: .systemBackground))
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(Color(uiColor: .label))
+        }
+    }
+
+    private func support(_ readiness: VaultReadiness) -> some View {
+        DisclosureGroup(isExpanded: $expanded) {
+            VStack(alignment: .leading, spacing: 12) {
+                Divider()
+                if !readiness.authentication.requiresAction {
+                    Text(readiness.authentication.guidance)
+                }
+                Text(readiness.signingGuidance)
+                Text(vaultText("These checks do not test access to the vault."))
+            }
+            .font(.callout)
+            .padding(.vertical, 8)
+        } label: {
+            Label {
+                Text(vaultText("Device support"))
+            } icon: {
+                Image(systemName: "iphone")
+            }
+            .font(.headline)
+            .frame(minHeight: 44)
+        }
+        .tint(.primary)
+        .padding(.horizontal, 18)
+        .padding(.vertical, 6)
+        .background(Color(uiColor: .secondarySystemGroupedBackground), in: .rect(cornerRadius: 20))
+        .transaction { transaction in
+            if reduceMotion { transaction.disablesAnimations = true }
+        }
+    }
+
+    private var actionTitle: LocalizedStringResource {
+        if failure == .cancelled { return vaultText("Try again") }
+        if failure == .outcomeUnknown { return vaultText("Check the last change") }
+        return next?.title ?? vaultText("Check again")
+    }
+
+    private var next: VaultEntry? {
+        guard let readiness, !readiness.authentication.requiresAction else { return nil }
+        return entry
+    }
+}
+
+extension VaultAuthentication {
+    var requiresAction: Bool {
+        self == .needsPasscode || self == .authenticationUnavailable
+    }
+}
+
+extension VaultEntry {
+    fileprivate var heading: LocalizedStringResource {
+        switch self {
+        case .create: vaultText("Your local vault")
+        case .resume: vaultText("Setup is incomplete")
+        case .unlock: vaultText("Vault locked")
+        }
+    }
+
+    var title: LocalizedStringResource {
+        switch self {
+        case .create: vaultText("Create vault")
+        case .resume: vaultText("Continue setup")
+        case .unlock: vaultText("Unlock vault")
+        }
+    }
+
+    fileprivate var progress: LocalizedStringResource {
+        switch self {
+        case .create: vaultText("Creating vault")
+        case .resume: vaultText("Continuing setup")
+        case .unlock: vaultText("Unlocking vault")
+        }
+    }
+}
+
+extension PactCoreError {
+    func heading(signInCancelled: Bool) -> LocalizedStringResource {
+        switch self {
+        case .cancelled:
+            signInCancelled ? vaultText("Sign-in canceled") : vaultText("Action canceled")
+        case .outcomeUnknown: vaultText("Change not confirmed")
+        default: vaultText("Vault unavailable")
+        }
+    }
+
+    var vaultMessage: LocalizedStringResource {
+        switch self {
+        case .unsupportedCapability:
+            vaultText(
+                "Check your passcode in Settings. Pact needs a protected Keychain on this device."
+            )
+        case .locked: vaultText("The vault is locked. Check it again to unlock it.")
+        case .cancelled: vaultText("Your vault is locked. You can try again when you are ready.")
+        case .invalidEvidence:
+            vaultText("Pact cannot verify the vault. Keep the data and check the device again.")
+        case .staleState: vaultText("The vault changed. Unlock it again.")
+        case .storageFailure:
+            vaultText("Pact cannot access the vault. Unlock your device and check again.")
+        case .malformedInput: vaultText("Pact cannot read this format. Check the vault again.")
+        case .internalFailure: vaultText("Pact could not complete the operation. Try again.")
+        case .outcomeUnknown:
+            vaultText(
+                "The change may be saved. Unlock the vault to check it. Pact will not repeat the change."
+            )
+        }
+    }
+}

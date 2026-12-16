@@ -4,6 +4,14 @@
 
 The native Android application: Kotlin, Jetpack Compose, and the Rust core through UniFFI. `docs/PLATFORM-STACK.md` §3 selects each library, tool, and version. `python3 tools/check.py --area android --list` prints the commands to build, test, and lint.
 
+The app opens the Vault screen. It checks the local store without an authentication prompt. If the check fails, select **Check again**. The app offers **Create vault** only for an empty store.
+
+The navigation bar moves to a side rail in a wide window. When you leave **Vault**, Pact locks it and clears the draft name. In the vault, select a row to see its details. The list stays next to the details in a wide window. A key check or a key change keeps the draft. You can turn off haptic feedback until you restart Pact.
+
+**Requests** and **Contacts** contain local practice exercises in English and Russian. Try to distinguish a signed refusal from an invalid reply. Compare pairs of short codes and find the different row. These exercises do not send data, sign decisions, or create a trusted contact. The separate Exchange application runs the two-device test.
+
+Select **About** to see how Pact uses each profile.
+
 ## Modules
 
 | Module | Content |
@@ -14,7 +22,7 @@ The native Android application: Kotlin, Jetpack Compose, and the Rust core throu
 | `:core:platform` | The native adapters: `KeystoreSecureStorage` (Keystore key, system biometric prompt, files in `noBackupFilesDir`) |
 | `:core:designsystem` | The theme, the fixed status colors, the Material Symbols that it uses, the shared components of `docs/DESIGN.md` §4 (status view, fact list, terms row, contact header), and the presentation of the trust states with its string resources |
 | `:feature:vault` | The local vault screen and its foreground session |
-| `:feature:about` | The screens that show the version of the Rust core and its cryptographic profiles |
+| `:feature:about` | The practice exercises, the version of the Rust core, and the cryptographic profiles |
 
 A feature module depends on `:core:*` modules only.
 
@@ -58,6 +66,8 @@ adb install "$apk"
 
 For Android Protected Confirmation, the iPhone tester MUST run `apksigner verify --print-certs` on an independently trusted copy of the Stage B APK. Use its SHA-256 signing certificate digest. Reject a digest supplied by the peer. Select registration on Android before you start. Registration or confirmation failure ends the test. Use Android as the responder to test this proof.
 
+The left half of the disc marks the first comparison. The right half marks the second. Only a full manual comparison can establish a match. The result shows the decision, the signature checks, the time check and the presence or absence of trusted display evidence separately.
+
 Keep both test screens open. Transfer the offers in both directions. Compare every character of the first code on both screens. If the codes match, transfer the introductions and compare the second code. End the session on either mismatch. Choose which device sends the request. Transfer the request, review it, then transfer and verify the signed answer before the deadline.
 
 Use the following commands in a private host directory. After the app says that a packet is ready, copy it to the peer. Rename the file from the peer to `incoming.packet` and publish it before you tap the button to read it. Repeat these steps for each packet.
@@ -85,7 +95,7 @@ Select **Add a second test device** on three devices. Choose D1 (existing device
 Before the request, either device can rotate its X-Wing key. Use the same USB commands for all three encrypted packets. Each update step removes the previous `out` packet. Each device uses its separate management signing keys.
 
 1. On the device that owns the key, select **Rotate my test recipient key** and confirm. Copy its offer to the peer.
-2. On the peer, check the offer and sign a challenge. A verified offer blocks exports to the previous key immediately. Copy the challenge to the owner.
+2. On the peer, expand **Contact key update** during a review. Check the offer and sign a challenge. A verified offer blocks exports to the previous key immediately. Copy the challenge to the owner.
 3. On the owner, check the challenge and sign the proof. Copy the proof to the peer. Select **I copied the proof** on the owner.
 4. On the peer, verify the proof and accept the new key. The owner cannot confirm that the peer completed this step. Wait for the peer to finish before sending a new request.
 

@@ -94,6 +94,7 @@ private fun TermsPreview() {
                 TermsRow(
                     title = stringResource(R.string.preview_term_payee),
                     value = stringResource(R.string.preview_value_payee),
+                    style = TermsValueStyle.Payee,
                 )
                 TermsRow(
                     title = stringResource(R.string.preview_term_account),

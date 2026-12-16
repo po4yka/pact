@@ -10,6 +10,29 @@
             "state" : "translated",
             "value" : "Change proposed"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Предложено изменение"
+          }
+        }
+      }
+    },
+    "Code parts read: %lld of %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code parts read: %lld of %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Считано частей кода: %1$lld из %2$lld"
+          }
         }
       }
     },
@@ -21,6 +44,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Key data may be out of date"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Данные ключей могли устареть"
           }
         }
       }
@@ -34,6 +63,12 @@
             "state" : "translated",
             "value" : "New keys waiting for verification"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новые ключи ждут проверки"
+          }
         }
       }
     },
@@ -45,6 +80,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not verified"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не проверено"
+          }
+        }
+      }
+    },
+    "Pact hides its content while the screen is recorded, mirrored, or shared." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact hides its content while the screen is recorded, mirrored, or shared."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact скрывает содержимое во время записи, дублирования или трансляции экрана."
           }
         }
       }
@@ -58,6 +116,29 @@
             "state" : "translated",
             "value" : "Paused on this device"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приостановлено на этом устройстве"
+          }
+        }
+      }
+    },
+    "Reading code" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading code"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Считывание кода"
+          }
         }
       }
     },
@@ -70,6 +151,12 @@
             "state" : "translated",
             "value" : "Revoked"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доверие отозвано"
+          }
         }
       }
     },
@@ -81,6 +168,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verified in person"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверено при встрече"
           }
         }
       }

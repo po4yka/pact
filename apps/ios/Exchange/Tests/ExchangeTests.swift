@@ -28,11 +28,11 @@ nonisolated final class TestSigner: ExchangeNative {
         )
     }
 
-    func signManagementClassic(message: Data) throws -> Data {
+    func signManagementClassic(message: Data, progress: Authorization) throws -> Data {
         try manager.signature(for: message).derRepresentation
     }
 
-    func signManagementQuantum(message: Data) throws -> Data {
+    func signManagementQuantum(message: Data, progress: Authorization) throws -> Data {
         try managerPQ.signature(for: message)
     }
 
@@ -43,11 +43,11 @@ nonisolated final class TestSigner: ExchangeNative {
         )
     }
 
-    func signClassic(message: Data) throws -> Data {
+    func signClassic(message: Data, progress: Authorization) throws -> Data {
         try classic.signature(for: message).derRepresentation
     }
 
-    func signQuantum(message: Data) throws -> Data {
+    func signQuantum(message: Data, progress: Authorization) throws -> Data {
         try quantum.signature(for: message)
     }
 
@@ -57,7 +57,7 @@ nonisolated final class TestSigner: ExchangeNative {
 
     func enroll(challenge: Data) throws -> [Data] { [] }
 
-    func confirm(prompt: String, extra: Data) throws -> Data {
+    func confirm(prompt: String, extra: Data, progress: Authorization) throws -> Data {
         throw ExchangeError.Unavailable
     }
 
@@ -89,8 +89,9 @@ nonisolated struct ExchangeTests {
         #expect(try second.reply(approve: approve) == packet)
         try second.handoff(packet: packet)
         let result = try first.accept(capsule: packet)
-        #expect(result.contains(approve ? "confirmed" : "declined"))
-        #expect(result.contains("No trusted display proof"))
+        #expect(result.decision == (approve ? .approved : .declined))
+        #expect(result.deviceId.filter { $0 != " " }.count == 64)
+        #expect(!result.trustedDisplay)
         #expect(throws: ExchangeError.Stale) { try first.accept(capsule: packet) }
     }
 
@@ -123,8 +124,8 @@ nonisolated struct ExchangeTests {
             #expect(throws: ExchangeError.Stale) { try contact.resendReply() }
         }
         let result = try owner.accept(capsule: reply)
-        #expect(result.contains("confirmed"))
-        #expect(result.contains("No trusted display proof"))
+        #expect(result.decision == .approved)
+        #expect(!result.trustedDisplay)
         #expect(throws: ExchangeError.Stale) { try owner.accept(capsule: reply) }
     }
 
@@ -170,13 +171,16 @@ nonisolated struct ExchangeTests {
         try contact.acceptKey(packet: proof)
     }
 
-    func create(in folder: URL, name: String) throws -> Exchange {
+    func create(in folder: URL, name: String, language: ExchangeLanguage = .english) throws
+        -> Exchange
+    {
         let directory = folder.appending(path: name)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         return try Exchange(
             native: TestSigner(),
             directory: directory.path,
-            vault: trialVault(directory).trialController
+            vault: trialVault(directory).trialController,
+            language: language
         )
     }
 }

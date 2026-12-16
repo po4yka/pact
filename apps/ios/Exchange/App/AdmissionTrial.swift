@@ -1,14 +1,15 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import ExchangeBindings
+import Foundation
 import SwiftUI
 
 extension AdmissionRole {
     fileprivate nonisolated var name: String {
         switch self {
-        case .broker: "D1 · Existing device"
-        case .device: "D2 · New device"
-        case .contact: "Carol · Contact"
+        case .broker: String(localized: "D1 · Existing device")
+        case .device: String(localized: "D2 · New device")
+        case .contact: String(localized: "Carol · Contact")
         }
     }
 }
@@ -16,18 +17,18 @@ extension AdmissionRole {
 extension AdmissionAction {
     fileprivate nonisolated var label: String {
         switch self {
-        case .readCard: "Read peer’s public card"
-        case .confirmPeer: "I compared the full card code with my peer"
-        case .readSetup: "Read peer’s encrypted setup"
-        case .confirmLink: "I compared the full setup code with my peer"
-        case .admit: "Admit D2 for test contact checks"
-        case .consent: "Allow D1 to share my contact details with D2"
-        case .receive: "Verify incoming packet"
-        case .retry: "Reissue the saved reply to this input file"
-        case .resend: "Resend the saved test contact check"
-        case .challenge: "Send direct X-Wing challenge"
-        case .verify: "Sign a test contact check for Carol"
-        case .decline: "Sign a decline for D2"
+        case .readCard: String(localized: "Read peer’s public card")
+        case .confirmPeer: String(localized: "I compared the full card code with my peer")
+        case .readSetup: String(localized: "Read peer’s encrypted setup")
+        case .confirmLink: String(localized: "I compared the full setup code with my peer")
+        case .admit: String(localized: "Admit D2 for test contact checks")
+        case .consent: String(localized: "Allow D1 to share my contact details with D2")
+        case .receive: String(localized: "Verify incoming packet")
+        case .retry: String(localized: "Reissue the saved reply to this input file")
+        case .resend: String(localized: "Resend the saved test contact check")
+        case .challenge: String(localized: "Send direct X-Wing challenge")
+        case .verify: String(localized: "Sign a test contact check for Carol")
+        case .decline: String(localized: "Sign a decline for D2")
         }
     }
 }
@@ -69,14 +70,14 @@ struct AdmissionControls: View {
             Text(
                 "Compare every character on both screens in person. Cancel the admission if anything differs."
             )
-            Text(verbatim: fingerprint).font(.body.monospaced())
+            Fingerprint(code: fingerprint)
         }
         if let expiry = snapshot.deadlineSeconds {
             Deadline(expiry: expiry)
         }
-        if snapshot.actions.contains(.verify) {
+        if let checks = snapshot.decisionVaultChecks {
             Text(
-                "Pact checks the vault three times to sign, prepare the file and confirm export. The two signing keys can also require separate approval."
+                "Vault checks for this decision: \(Int(checks)). Pact checks the command, prepares the file and checks the export. You also authorize both signing keys."
             )
         }
         actions
@@ -109,8 +110,14 @@ struct AdmissionControls: View {
             } else if action == .consent || action == .admit {
                 let terms =
                     action == .consent
-                    ? "D1 will introduce your device and its verified keys to D2. D2 and this device must then confirm their own keys directly."
-                    : "D2 can exchange test contact checks with the selected contact after direct key confirmation. D2 receives no management authority."
+                    ? String(
+                        localized:
+                            "D1 will introduce your device and its verified keys to D2. D2 and this device must then confirm their own keys directly."
+                    )
+                    : String(
+                        localized:
+                            "D2 can exchange test contact checks with the selected contact after direct key confirmation. D2 receives no management authority."
+                    )
                 ConfirmDecision(label: action.label, text: "\(snapshot.step)\n\n\(terms)") {
                     model.run(.admissionSubmit(action), generation: current)
                 }

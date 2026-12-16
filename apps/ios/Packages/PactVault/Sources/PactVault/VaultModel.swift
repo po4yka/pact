@@ -3,15 +3,64 @@
 public import Observation
 public import PactCoreFFI
 
+/// Progress contains no private label and lasts only for the current call.
+enum VaultOperation: Equatable {
+    case access(VaultEntry)
+    case saveName, rotateData, rotateRecipient, verifyRecipient
+
+    init(_ action: VaultAction, entry: VaultEntry?) {
+        switch action {
+        case .create: self = .access(entry == .resume ? .resume : .create)
+        case .unlock: self = .access(.unlock)
+        case .setLabel: self = .saveName
+        case .rotateDataKey: self = .rotateData
+        case .rotateRecipientSeed: self = .rotateRecipient
+        case .verifyRecipientSeed: self = .verifyRecipient
+        }
+    }
+}
+
 /// The session shared by the scenes of the application.
 @Observable
 public final class VaultModel {
+    /// A prompt-free action, invalidated on lock or a failed operation.
+    public private(set) var entry: VaultEntry?
+    /// Indicates that the local metadata check is in progress.
+    public private(set) var checking = false
+
     /// The data from the last accepted call.
     public private(set) var status: VaultStatus?
     /// The category of the last rejected action.
     public private(set) var error: PactCoreError?
     /// Indicates that an operation is outstanding.
-    public private(set) var isBusy = false
+    public var isBusy: Bool { operation != nil }
+    private(set) var operation: VaultOperation?
+    private(set) var completed: VaultOperation?
+
+    /// This switch applies to all scenes until the application exits.
+    public var hapticsEnabled = true
+    private(set) var checkedLastChange = false
+    private(set) var signInCancelled = false
+
+    /// Only the first ready access screen in this process gets an entrance animation.
+    private(set) var presentedDisc = false
+
+    func markDiscPresented() {
+        guard screenVisible, entry == .create || entry == .unlock else { return }
+        presentedDisc = true
+    }
+
+    /// A key change does not discard an edit. A lock clears it synchronously.
+    private(set) var draft: String?
+    private(set) var nameConflict = false
+
+    func selectName(_ name: String) {
+        guard let status, !isBusy else { return }
+        draft = name == status.label ? nil : name
+        nameConflict = false
+        if completed == .saveName { completed = nil }
+    }
+
     /// Indicates that the core verified the recipient seed in this session.
     public private(set) var verifiedSeed = false
 
@@ -42,38 +91,69 @@ public final class VaultModel {
         if !visible { lock() }
     }
 
+    private func session() throws(PactCoreError) -> any PactVault {
+        if let vault { return vault }
+        let handle = try makeVault()
+        vault = handle
+        return handle
+    }
+
+    /// Reads the next action without opening the vault or prompting the user.
+    public func checkEntry() async {
+        guard screenVisible, !checking, !isBusy, status == nil else { return }
+        checking = true
+        entry = nil
+        record(nil)
+        do {
+            let handle = try session()
+            do throws(PactCoreError) {
+                let next = try await handle.entry()
+                guard vault === handle else { return }
+                checking = false
+                if error == .outcomeUnknown && next != .unlock {
+                    lock()
+                    return
+                }
+                entry = next
+            } catch {
+                guard vault === handle else { return }
+                lock()
+                record(error)
+            }
+        } catch {
+            checking = false
+            record(error)
+        }
+    }
+
     /// Captures the handle before dispatch. A later lock also invalidates queued calls.
     @discardableResult
     public func start(_ action: VaultAction) -> Task<Void, Never>? {
-        guard screenVisible, !isBusy else { return nil }
+        guard screenVisible, !isBusy, !checking, permits(action) else { return nil }
         let pending = verification
         do {
-            let handle: any PactVault
-            if let vault {
-                handle = vault
-            } else {
-                handle = try makeVault()
-                vault = handle
-            }
-            isBusy = true
+            let handle = try session()
+            operation = VaultOperation(action, entry: entry)
+            completed = nil
+            checkedLastChange = false
+            signInCancelled = false
+            entry = nil
             record(nil)
             return Task {
                 do throws(PactCoreError) {
                     let result = try await handle.perform(action)
                     guard vault === handle else { return }
                     if Task.isCancelled {
-                        lock()
-                        record(.cancelled)
+                        reject(.cancelled)
                         return
                     }
                     if status?.recipientGeneration != result.recipientGeneration {
                         verifiedSeed = false
                     }
                     verification = Verification()
+                    checkedLastChange = error == .outcomeUnknown
                     error = nil
-                    status = result
-                    if case .verifyRecipientSeed = action { verifiedSeed = true }
-                    isBusy = false
+                    accept(result)
                 } catch let failure {
                     guard vault === handle else {
                         if pending === verification, failure == .outcomeUnknown {
@@ -81,8 +161,7 @@ public final class VaultModel {
                         }
                         return
                     }
-                    lock()
-                    record(failure)
+                    reject(failure)
                 }
             }
         } catch let failure {
@@ -91,8 +170,37 @@ public final class VaultModel {
         }
     }
 
+    private func permits(_ action: VaultAction) -> Bool {
+        if error == .outcomeUnknown {
+            guard case .unlock = action else { return false }
+        }
+        if case .setLabel = action, nameConflict { return false }
+        return true
+    }
+
+    private func reject(_ failure: PactCoreError) {
+        let signingIn = status == nil
+        lock()
+        record(failure)
+        signInCancelled = signingIn && error == .cancelled
+    }
+
+    private func accept(_ result: VaultStatus) {
+        if operation == .saveName || result.label == draft {
+            draft = nil
+            nameConflict = false
+        } else if draft != nil, result.label != status?.label {
+            nameConflict = true
+        }
+        if operation == .verifyRecipient { verifiedSeed = true }
+        status = result
+        completed = operation
+        operation = nil
+    }
+
     private func record(_ failure: PactCoreError?) {
         if error != .outcomeUnknown { error = failure }
+        if error == .outcomeUnknown && entry != .unlock { entry = nil }
     }
 
     /// Drops all private view data and permanently invalidates the old handle.
@@ -100,9 +208,16 @@ public final class VaultModel {
         cancelProbes()
         let previous = vault
         vault = nil
+        entry = nil
+        checking = false
         status = nil
         verifiedSeed = false
-        isBusy = false
+        operation = nil
+        completed = nil
+        checkedLastChange = false
+        signInCancelled = false
+        draft = nil
+        nameConflict = false
         record(nil)
         do {
             try previous?.lock()

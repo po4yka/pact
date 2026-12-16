@@ -16,8 +16,10 @@ import dev.po4yka.pact.core.platform.VaultDirectory
 import dev.po4yka.pact.core.platform.VaultDomain
 import dev.po4yka.pact.core.platform.readVaultBootTime
 import java.util.concurrent.atomic.AtomicReference
+import uniffi.approval_exchange.Authorization
 import uniffi.approval_exchange.ExchangeClock
 import uniffi.approval_exchange.ExchangeException
+import uniffi.approval_exchange.ExchangeLanguage
 import uniffi.approval_exchange.ExchangeNative
 import uniffi.approval_exchange.PublicKeys
 
@@ -33,11 +35,28 @@ internal class AndroidNative(
     private val enableConfirmation: Boolean,
     private val initial: Operation = Action.START,
 ) : ExchangeNative {
+    val language =
+        if (activity.resources.configuration.locales[0].language == "ru") ExchangeLanguage.RUSSIAN
+        else ExchangeLanguage.ENGLISH
     val admission: Boolean = initial is AdmissionCommand
     private val resume = initial == AdmissionCommand.Resume || initial == AdmissionCommand.Cancel
     private val store = SigningKeys(activity.packageManager, admission)
     private val confirmed = AtomicReference<ByteArray?>()
     val prompts = Prompts(activity)
+    var report: (String) -> Unit = {}
+
+    fun phase(label: Int) = report(activity.getString(label))
+
+    private fun authorization(title: Int, progress: Authorization): String {
+        val step =
+            activity.getString(
+                R.string.authorization_progress,
+                progress.position.toInt(),
+                progress.total.toInt(),
+            )
+        report("$step · ${activity.getString(title)}")
+        return step
+    }
 
     private val domain = if (admission) VaultDomain.ADMISSION else VaultDomain.DEFAULT
 
@@ -89,9 +108,10 @@ internal class AndroidNative(
 
     override fun managementKeys(): PublicKeys = guarded { store.createManagement(resume) }
 
-    override fun signManagementClassic(message: ByteArray): ByteArray =
+    override fun signManagementClassic(message: ByteArray, progress: Authorization): ByteArray =
         authorizedSignature(
             message,
+            progress,
             SigningKey.MANAGEMENT_CLASSIC,
             when (initial) {
                 is AdmissionCommand -> R.string.admission_classic
@@ -100,9 +120,10 @@ internal class AndroidNative(
             },
         )
 
-    override fun signManagementQuantum(message: ByteArray): ByteArray =
+    override fun signManagementQuantum(message: ByteArray, progress: Authorization): ByteArray =
         authorizedSignature(
             message,
+            progress,
             SigningKey.MANAGEMENT_QUANTUM,
             when (initial) {
                 is AdmissionCommand -> R.string.admission_quantum
@@ -119,16 +140,18 @@ internal class AndroidNative(
         }
     }
 
-    override fun confirm(prompt: String, extra: ByteArray): ByteArray = guarded {
-        if (!enableConfirmation || confirmed.get() != null) throw ExchangeException.Rejected()
-        val system = prompts.confirm(prompt, extra)
-        if (system.size !in 1..4096) {
-            system.fill(0)
-            throw ExchangeException.Rejected()
+    override fun confirm(prompt: String, extra: ByteArray, progress: Authorization): ByteArray =
+        guarded {
+            if (!enableConfirmation || confirmed.get() != null) throw ExchangeException.Rejected()
+            authorization(R.string.protected_display, progress)
+            val system = prompts.confirm(prompt, extra)
+            if (system.size !in 1..4096) {
+                system.fill(0)
+                throw ExchangeException.Rejected()
+            }
+            confirmed.set(system)
+            system.copyOf()
         }
-        confirmed.set(system)
-        system.copyOf()
-    }
 
     override fun signConfirmation(): ByteArray = guarded {
         val system = confirmed.getAndSet(null) ?: throw ExchangeException.Rejected()
@@ -142,18 +165,23 @@ internal class AndroidNative(
         }
     }
 
-    override fun signClassic(message: ByteArray): ByteArray =
-        authorizedSignature(message, SigningKey.CLASSIC, R.string.authorize_classic)
+    override fun signClassic(message: ByteArray, progress: Authorization): ByteArray =
+        authorizedSignature(message, progress, SigningKey.CLASSIC, R.string.authorize_classic)
 
-    override fun signQuantum(message: ByteArray): ByteArray =
-        authorizedSignature(message, SigningKey.QUANTUM, R.string.authorize_quantum)
+    override fun signQuantum(message: ByteArray, progress: Authorization): ByteArray =
+        authorizedSignature(message, progress, SigningKey.QUANTUM, R.string.authorize_quantum)
 
-    private fun authorizedSignature(data: ByteArray, kind: SigningKey, title: Int): ByteArray =
+    private fun authorizedSignature(
+        data: ByteArray,
+        progress: Authorization,
+        kind: SigningKey,
+        title: Int,
+    ): ByteArray =
         try {
             guarded {
                 require(data.size in 1..65_536)
                 val operation = store.operation(kind)
-                prompts.authorize(operation, title)
+                prompts.authorize(operation, title, authorization(title, progress))
                 operation.update(data)
                 operation.sign()
             }

@@ -2,11 +2,17 @@
 
 import PactCoreFFI
 
-/// A ``PactCore`` for tests. It returns one fixed result.
-struct FakePactCore: PactCore {
-    func cancelStorageProbes() {}
+/// The first call can fail before the core returns its fixed result.
+actor FakePactCore: PactCore {
+    nonisolated func cancelStorageProbes() {}
 
-    let result: Result<CoreInfo, PactCoreError>
+    private let result: Result<CoreInfo, PactCoreError>
+    private var firstFailure: PactCoreError?
+
+    init(result: Result<CoreInfo, PactCoreError>, firstFailure: PactCoreError? = nil) {
+        self.result = result
+        self.firstFailure = firstFailure
+    }
 
     func probeSecureStorage(
         _ storage: any SecureStorage,
@@ -16,11 +22,15 @@ struct FakePactCore: PactCore {
     }
 
     func coreInfo() async throws(PactCoreError) -> CoreInfo {
-        try result.get()
+        if let firstFailure {
+            self.firstFailure = nil
+            throw firstFailure
+        }
+        return try result.get()
     }
 }
 
-/// The description of a core with the three candidate profiles.
+/// The description of a core with the three profiles.
 let sampleCoreInfo = CoreInfo(
     coreVersion: "0.1.0",
     profiles: [
@@ -37,7 +47,7 @@ let sampleCoreInfo = CoreInfo(
         CryptoProfile(
             id: ProfileID(rawValue: "Pact-Vault-1"),
             purpose: .localStorageEncryption,
-            status: .candidate
+            status: .implementedCandidate
         ),
     ]
 )

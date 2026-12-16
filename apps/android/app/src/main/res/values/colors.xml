@@ -5,6 +5,8 @@
     <color name="launcher_face">#FFF7F6F2</color>
     <color name="launcher_edge">#FF7C7B77</color>
     <color name="launcher_engraving">#FFBEBBB1</color>
+    <color name="splash_face">#FF272727</color>
+    <color name="splash_engraving">#FFBDBCB6</color>
     <color name="window_background">#FFF9F9F9</color>
     <color name="window_accent">#FF5E5E5E</color>
 </resources>

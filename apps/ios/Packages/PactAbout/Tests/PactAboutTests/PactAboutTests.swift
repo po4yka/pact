@@ -51,6 +51,17 @@ import Testing
         #expect(model.state == .unknownProfile)
     }
 
+    @Test func retryAfterAReadFailureKeepsTheSelectedProfile() async {
+        let model = ProfileModel(
+            profileID: ProfileID(rawValue: "Pact-Vault-1"),
+            core: FakePactCore(result: .success(sampleCoreInfo), firstFailure: .storageFailure)
+        )
+        await model.load()
+        #expect(model.state == .failed(.storageFailure))
+        await model.load()
+        #expect(model.state == .loaded(sampleCoreInfo.profiles[2]))
+    }
+
     @Test func aRejectionOfTheCoreShowsNoProfile() async {
         let model = ProfileModel(
             profileID: ProfileID(rawValue: "Pact-Sign-1"),
@@ -62,6 +73,19 @@ import Testing
 }
 
 @Suite struct AboutRouterTests {
+    @Test func theSplitViewReplacesTheSelectionAndPreservesItInTheStack() {
+        let router = AboutRouter()
+        let first = ProfileID(rawValue: "Pact-Sign-1")
+        let second = ProfileID(rawValue: "Pact-Vault-1")
+        #expect(router.selectedProfile == nil)
+        router.open(.profile(first))
+        #expect(router.selectedProfile == first)
+        router.select(second)
+        #expect(router.path == [.profile(second)])
+        router.path.removeLast()
+        #expect(router.selectedProfile == nil)
+    }
+
     @Test func theRouterAppendsARouteToThePath() {
         let router = AboutRouter()
         #expect(router.path.isEmpty)

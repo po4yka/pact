@@ -6,6 +6,62 @@ use super::{
 };
 use crate::snapshot::create_schema;
 
+/// The next local action. This does not establish authenticity or open a session.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum VaultEntry {
+    /// No database or protected slot exists.
+    Create,
+    /// A setup file exists. Creation must verify it before recovery.
+    Resume,
+    /// The published database must be authenticated.
+    Unlock,
+}
+
+impl super::Vault {
+    /// Checks only the local file and slot metadata, without a prompt.
+    ///
+    /// # Errors
+    ///
+    /// Rejects a retired handle, an unavailable lease or ambiguous state.
+    pub fn entry(&self) -> Result<VaultEntry> {
+        let check = || {
+            if self.closed.load(std::sync::atomic::Ordering::Acquire) {
+                Err(ErrorCategory::Locked)
+            } else {
+                Ok(())
+            }
+        };
+        check()?;
+        let lease = VaultLease::acquire(&self.directory)?;
+        (self.protect_files)()?;
+        let entry = if lease.exists(false)? {
+            VaultEntry::Unlock
+        } else {
+            lease.require_empty_destination()?;
+            if lease.exists(true)? {
+                VaultEntry::Resume
+            } else {
+                lease.require_empty_setup()?;
+                for item in [
+                    SecretItem::VaultDekA,
+                    SecretItem::VaultDekB,
+                    SecretItem::RecipientSeedA,
+                    SecretItem::RecipientSeedB,
+                    SecretItem::VaultAnchorA,
+                    SecretItem::VaultAnchorB,
+                ] {
+                    if self.storage.contains(item)? {
+                        return Err(STORAGE);
+                    }
+                }
+                VaultEntry::Create
+            }
+        };
+        check()?;
+        Ok(entry)
+    }
+}
+
 impl Operation<'_> {
     fn resume_setup(&self, db: &Connection, previous_seed: bool) -> Result<()> {
         self.files()?;

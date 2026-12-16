@@ -7,12 +7,13 @@ struct ProfileScreen: View {
     let profileID: ProfileID
     let core: any PactCore
 
+    @State private var attempt = 0
     @State private var model: ProfileModel?
 
     var body: some View {
-        ProfileContent(state: model?.state ?? .loading)
+        ProfileContent(state: model?.state ?? .loading, onRetry: { attempt += 1 })
             .navigationTitle(title)
-            .task {
+            .task(id: attempt) {
                 let model = model ?? ProfileModel(profileID: profileID, core: core)
                 self.model = model
                 if case .loaded = model.state {
@@ -28,7 +29,7 @@ struct ProfileScreen: View {
         if case .loaded(let profile) = model?.state {
             Text(verbatim: profile.id.rawValue)
         } else {
-            Text("Profile")
+            Text("Profile", bundle: .module)
         }
     }
 }
@@ -36,31 +37,51 @@ struct ProfileScreen: View {
 /// The content of the profile screen for one state.
 struct ProfileContent: View {
     let state: ProfileModel.State
+    var onRetry: () -> Void = {}
 
     var body: some View {
         switch state {
         case .loading:
-            ProgressView("Loading")
+            ProgressView(String(localized: "Loading", bundle: .module))
         case .loaded(let profile):
             List {
-                LabeledContent("Purpose") { Text(profile.purpose.label) }
                 Section {
-                    LabeledContent("Status") { Text(profile.status.label) }
-                } footer: {
-                    Text(profile.status.explanation)
+                    LabeledContent(String(localized: "Purpose", bundle: .module)) {
+                        Text(profile.purpose.label, bundle: .module).foregroundStyle(.primary)
+                    }
+                    LabeledContent(String(localized: "Status", bundle: .module)) {
+                        Text(profile.status.label, bundle: .module).foregroundStyle(.primary)
+                    }
+                }
+                Section {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Use in Pact", bundle: .module)
+                            .font(.headline)
+                            .accessibilityAddTraits(.isHeader)
+                        Text(profile.status.explanation, bundle: .module)
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
                 }
             }
         case .unknownProfile:
             ContentUnavailableView {
-                Label("Unknown profile", systemImage: "questionmark.circle")
+                Label(
+                    String(localized: "Unknown profile", bundle: .module),
+                    systemImage: "questionmark.circle"
+                )
             } description: {
-                Text("This version of Pact does not know this profile.")
+                Text("This version of Pact does not know this profile.", bundle: .module)
             }
         case .failed(let error):
             ContentUnavailableView {
-                Label("Pact cannot show this data", systemImage: "exclamationmark.triangle")
+                Label(
+                    String(localized: "Pact cannot show this data", bundle: .module),
+                    systemImage: "exclamationmark.triangle"
+                )
             } description: {
-                Text(error.message)
+                Text(error.message, bundle: .module)
+            } actions: {
+                Button(String(localized: "Try again", bundle: .module), action: onRetry)
             }
         }
     }

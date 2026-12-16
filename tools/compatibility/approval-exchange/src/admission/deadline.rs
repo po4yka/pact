@@ -100,7 +100,7 @@ impl Flight<'_> {
         self.revalidate(s)?;
         self.commit(s, pins)?;
         self.revalidate(s)?;
-        s.view()
+        s.view(self.exchange.language)
     }
 
     pub(super) fn check_deadline(&mut self, s: &mut State) -> Result<()> {

@@ -32,12 +32,13 @@ internal class Prompts(private val activity: ExchangeActivity) {
         cancel?.invoke()
     }
 
-    fun authorize(operation: Signature, title: Int) {
+    fun authorize(operation: Signature, title: Int, step: String) {
         await<Unit> { result ->
             val signal = CancellationSignal()
             val prompt =
                 BiometricPrompt.Builder(activity)
                     .setTitle(activity.getString(title))
+                    .setSubtitle(step)
                     .setAllowedAuthenticators(
                         Authenticators.BIOMETRIC_STRONG or Authenticators.DEVICE_CREDENTIAL,
                     )
@@ -52,7 +53,16 @@ internal class Prompts(private val activity: ExchangeActivity) {
                     }
 
                     override fun onAuthenticationError(code: Int, message: CharSequence) {
-                        result.completeExceptionally(ExchangeException.Cancelled())
+                        val failure =
+                            when (code) {
+                                BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED,
+                                BiometricPrompt.BIOMETRIC_ERROR_CANCELED ->
+                                    ExchangeException.Cancelled()
+                                BiometricPrompt.BIOMETRIC_ERROR_TIMEOUT ->
+                                    ExchangeException.AuthorizationTimeout()
+                                else -> ExchangeException.Unavailable()
+                            }
+                        result.completeExceptionally(failure)
                     }
                 }
             prompt.authenticate(
@@ -121,7 +131,7 @@ internal class Prompts(private val activity: ExchangeActivity) {
         } catch (failure: ExecutionException) {
             throw failure.cause as? ExchangeException ?: ExchangeException.Unavailable()
         } catch (_: TimeoutException) {
-            throw ExchangeException.Cancelled()
+            throw ExchangeException.AuthorizationTimeout()
         } catch (_: InterruptedException) {
             Thread.currentThread().interrupt()
             throw ExchangeException.Cancelled()

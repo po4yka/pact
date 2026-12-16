@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="about_title">О Pact</string>
+    <string name="about_core_version_label">Версия ядра Rust</string>
+    <string name="about_profiles_title">Криптографические профили</string>
+    <string name="about_profiles_note">Форматы этих профилей проходят проверку.</string>
+    <string name="about_loading">Загрузка</string>
+    <string name="about_retry">Повторить</string>
+
+    <string name="about_technical">Технические сведения</string>
+    <string name="profile_used">Используется в этой версии</string>
+    <string name="profile_unused">В этой версии не используется</string>
+    <string name="profile_select">Выберите профиль</string>
+    <string name="profile_usage">Применение в Pact</string>
+    <string name="profile_back">К списку профилей</string>
+    <string name="profile_title">Профиль</string>
+    <string name="profile_purpose_label">Назначение</string>
+    <string name="profile_status_label">Статус</string>
+    <string name="profile_unknown">Эта версия Pact не распознаёт профиль.</string>
+
+    <string name="profile_purpose_signature">Цифровые подписи</string>
+    <string name="profile_purpose_capsule_encryption">Шифрование капсул</string>
+    <string name="profile_purpose_local_storage_encryption">Шифрование хранилища</string>
+
+    <string name="profile_status_implemented_candidate">Кандидат в использовании</string>
+    <string name="profile_status_implemented_candidate_description">Pact шифрует данные хранилища на устройстве с помощью этого профиля. Его формат проходит проверку.</string>
+    <string name="profile_status_candidate">Кандидат</string>
+    <string name="profile_status_candidate_description">Профиль проходит проверку. Эта версия Pact его не использует.</string>
+
+    <string name="error_unsupported_capability">Устройство или эта версия Pact не поддерживает нужную функцию.</string>
+    <string name="error_locked">Pact заблокирован.</string>
+    <string name="error_cancelled">Операция отменена.</string>
+    <string name="error_invalid_evidence">Доказательство недействительно. Pact отклонил операцию.</string>
+    <string name="error_stale_state">Данные устарели. Pact отклонил операцию.</string>
+    <string name="error_storage_failure">Pact не удалось прочитать или записать данные.</string>
+    <string name="error_malformed_input">Неверный формат данных. Pact их отклонил.</string>
+    <string name="error_internal_failure">Внутренняя ошибка Pact. У операции нет результата.</string>
+    <string name="error_outcome_unknown">Pact не удалось подтвердить результат. Снова откройте данные и проверьте их состояние.</string>
+    <string name="about_token_label">Разделённый жетон Pact</string>
+    <string name="about_token_open">Раздвинуть половинки</string>
+    <string name="about_token_close">Сдвинуть половинки</string>
+    <string name="about_token_apart">Половинки раздвинуты</string>
+    <string name="about_token_aligned">Половинки совмещены</string>
+    <string name="about_token_story">Знак Pact — разделённый жетон. Каждый хранит свою половину. Линии совпадают, когда половинки рядом.</string>
+    <string name="about_token_hint">Коснитесь жетона или потяните его в сторону.</string>
+    <string name="about_token_tap">Коснитесь жетона, чтобы раздвинуть или совместить половинки.</string>
+</resources>

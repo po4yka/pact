@@ -12,7 +12,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import uniffi.approval_exchange.AdmissionAction
@@ -66,13 +65,13 @@ internal fun AdmissionScreen(view: AdmissionView, choose: (AdmissionCommand) -> 
             AdmissionAction.CONSENT in view.actions || AdmissionAction.ADMIT in view.actions
         view.fingerprint?.let {
             Text(stringResource(R.string.compare_codes))
-            Text(it, Modifier.sensitiveData(), fontFamily = FontFamily.Monospace)
+            Fingerprint(it)
         }
         val deadline = view.deadlineSeconds?.toLong()
         Deadline(deadline)
         if (admissionDecision) Text(stringResource(R.string.admission_terms))
-        if (AdmissionAction.VERIFY in view.actions) {
-            Text(stringResource(R.string.admission_authorizations))
+        view.decisionVaultChecks?.let {
+            Text(stringResource(R.string.admission_authorizations, it.toInt()))
         }
         val reviewing = view.role == AdmissionRole.CONTACT && AdmissionAction.VERIFY in view.actions
         val actions: @Composable () -> Unit = {

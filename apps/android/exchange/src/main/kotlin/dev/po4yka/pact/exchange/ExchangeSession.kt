@@ -3,6 +3,7 @@
 package dev.po4yka.pact.exchange
 
 import uniffi.approval_exchange.AdmissionView
+import uniffi.approval_exchange.ContactResult
 import uniffi.approval_exchange.Exchange
 
 internal sealed interface Operation
@@ -55,10 +56,12 @@ internal data class ScreenState(
     val details: String = "",
     val message: Int? = null,
     val busy: Boolean = false,
+    val progress: String? = null,
     val deadline: Long? = null,
     val update: UpdateStep? = null,
     val quorum: QuorumState? = null,
     val admission: AdmissionView? = null,
+    val result: ContactResult? = null,
 ) {
     override fun toString(): String = stage.name
 }
@@ -97,17 +100,21 @@ internal class ExchangeSession(
         }
     }
 
-    fun run(action: Operation, previous: ScreenState): ScreenState {
+    fun run(action: Operation, previous: ScreenState, report: (String) -> Unit): ScreenState {
+        native.report = report
         native.prompts.requireActive()
         if (action.opensSession(previous)) {
             if (admission) files.clear() else clear()
-            exchange = native.vault().use { Exchange(native, files.directory.toString(), it) }
+            exchange =
+                native.vault().use {
+                    Exchange(native, files.directory.toString(), it, native.language)
+                }
         }
         val core = checkNotNull(exchange)
         native.prompts.requireActive()
         return when (action) {
             is AdmissionCommand -> {
-                AdmissionSession(core, files, ::publish).run(action, previous).also {
+                AdmissionSession(core, files, native::phase, ::publish).run(action, previous).also {
                     if (action == AdmissionCommand.Cancel) native.clearKeys()
                 }
             }
@@ -155,7 +162,11 @@ internal class ExchangeSession(
                     files.discardOutgoing()
                     send(core.resendReply(), Stage.RESPONSE)
                 }
-                Action.READ_RESPONSE -> receive(Stage.RESULT, core::accept)
+                Action.READ_RESPONSE -> {
+                    val packet =
+                        files.receive() ?: return previous.copy(message = R.string.no_input)
+                    ScreenState(Stage.RESULT, result = core.accept(packet))
+                }
                 Action.ROTATE -> {
                     files.discardOutgoing()
                     update(core.rotateKey(), UpdateStep.OFFER)

@@ -5,11 +5,13 @@ package dev.po4yka.pact.core.designsystem
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 
@@ -48,6 +50,26 @@ public fun SectionTitle(title: String, modifier: Modifier = Modifier) {
 public fun LazyListScope.factList(facts: List<StatusContent>, title: String? = null) {
     if (title != null) {
         item(contentType = SECTION_TITLE_CONTENT_TYPE) { SectionTitle(title) }
+    }
+    val issue =
+        facts.firstOrNull { it.role == StatusRole.Rejected }
+            ?: facts.firstOrNull { it.role == StatusRole.Attention }
+    if (issue != null) {
+        item {
+            ListItem(
+                modifier =
+                    Modifier.semantics(mergeDescendants = true) { heading() }.sensitiveData(),
+                leadingContent = {
+                    Icon(painterResource(issue.symbol.drawable), contentDescription = null)
+                },
+            ) {
+                Text(
+                    issue.detail ?: issue.label,
+                    modifier = Modifier.sensitiveData(),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            }
+        }
     }
     items(facts, contentType = { FACT_CONTENT_TYPE }) { fact -> FactListItem(fact) }
 }

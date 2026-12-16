@@ -13,7 +13,10 @@ mod quorum;
 mod session;
 pub use quorum::{QuorumResult, QuorumRole, QuorumScope};
 
-pub use api::{Exchange, ExchangeClock, ExchangeError, ExchangeNative, PublicKeys};
+pub use api::{
+    Authorization, ContactDecision, ContactResult, Exchange, ExchangeClock, ExchangeError,
+    ExchangeLanguage, ExchangeNative, PublicKeys,
+};
 
 uniffi::setup_scaffolding!();
 

@@ -22,9 +22,23 @@ public struct FactList: View {
         self.facts = facts
     }
 
+    /// Repeat the most severe issue before the full, ordered list.
+    static func priorityIssue(in facts: [StatusContent]) -> StatusContent? {
+        facts.first { $0.role == .rejected } ?? facts.first { $0.role == .attention }
+    }
+
     /// The section with one status view for each fact.
     public var body: some View {
         Section {
+            if let issue = Self.priorityIssue(in: facts) {
+                Label {
+                    Text(issue.detail ?? issue.label).font(.headline)
+                } icon: {
+                    Image(systemName: issue.symbolName).accessibilityHidden(true)
+                }
+                .foregroundStyle(.primary)
+                .accessibilityAddTraits(.isHeader)
+            }
             ForEach(facts.indices, id: \.self) { index in
                 StatusView(facts[index])
             }

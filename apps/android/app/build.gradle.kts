@@ -5,6 +5,7 @@ plugins {
     id("pact.android.compose")
     id("pact.android.hilt")
     id("pact.android.test")
+    id("pact.android.screenshot")
 }
 
 android {
@@ -17,7 +18,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    androidResources { localeFilters += "en" }
+    androidResources { localeFilters += listOf("en", "ru") }
 }
 
 dependencies {

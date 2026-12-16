@@ -14,6 +14,7 @@ pub enum ExchangeError {
     Stale,
     Unavailable,
     Cancelled,
+    AuthorizationTimeout,
     Storage,
     InternalFailure,
     OutcomeUnknown,
@@ -47,7 +48,37 @@ impl From<ErrorCategory> for ExchangeError {
     }
 }
 
+/// A presentation preference for the local review. It never changes signed bytes.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
+pub enum ExchangeLanguage {
+    English,
+    Russian,
+}
+
+impl ExchangeLanguage {
+    pub(crate) fn choose<'a>(self, english: &'a str, russian: &'a str) -> &'a str {
+        match self {
+            Self::English => english,
+            Self::Russian => russian,
+        }
+    }
+}
+
 pub(crate) type Result<T> = std::result::Result<T, ExchangeError>;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
+pub enum ContactDecision {
+    Approved,
+    Declined,
+}
+
+/// Separate local facts. Only a verified, committed reply produces this record.
+#[derive(Debug, PartialEq, Eq, uniffi::Record)]
+pub struct ContactResult {
+    pub decision: ContactDecision,
+    pub device_id: String,
+    pub trusted_display: bool,
+}
 
 #[derive(uniffi::Record)]
 pub struct PublicKeys {
@@ -66,17 +97,32 @@ pub(crate) struct Signatures {
     pub quantum: Vec<u8>,
 }
 
+/// Counts authorizations for this signing operation, not OS dialogs or vault access.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Record)]
+pub struct Authorization {
+    pub position: u8,
+    pub total: u8,
+}
+
+impl Authorization {
+    pub(crate) const fn new(position: u8, total: u8) -> Self {
+        Self { position, total }
+    }
+}
+
 #[uniffi::export(callback_interface)]
 pub trait ExchangeNative: Send + Sync {
     fn keys(&self) -> Result<PublicKeys>;
     fn management_keys(&self) -> Result<PublicKeys>;
-    fn sign_management_classic(&self, message: Vec<u8>) -> Result<Vec<u8>>;
-    fn sign_management_quantum(&self, message: Vec<u8>) -> Result<Vec<u8>>;
-    fn sign_classic(&self, message: Vec<u8>) -> Result<Vec<u8>>;
-    fn sign_quantum(&self, message: Vec<u8>) -> Result<Vec<u8>>;
+    fn sign_management_classic(&self, message: Vec<u8>, progress: Authorization)
+    -> Result<Vec<u8>>;
+    fn sign_management_quantum(&self, message: Vec<u8>, progress: Authorization)
+    -> Result<Vec<u8>>;
+    fn sign_classic(&self, message: Vec<u8>, progress: Authorization) -> Result<Vec<u8>>;
+    fn sign_quantum(&self, message: Vec<u8>, progress: Authorization) -> Result<Vec<u8>>;
     fn clock(&self) -> Result<ExchangeClock>;
     fn enroll(&self, challenge: Vec<u8>) -> Result<Vec<Vec<u8>>>;
-    fn confirm(&self, prompt: String, extra: Vec<u8>) -> Result<Vec<u8>>;
+    fn confirm(&self, prompt: String, extra: Vec<u8>, progress: Authorization) -> Result<Vec<u8>>;
     fn sign_confirmation(&self) -> Result<Vec<u8>>;
 }
 
@@ -84,6 +130,7 @@ pub trait ExchangeNative: Send + Sync {
 pub struct Exchange {
     native: Box<dyn ExchangeNative>,
     pub(crate) vault: Arc<pact_vault::Vault>,
+    pub(crate) language: ExchangeLanguage,
     closed: AtomicBool,
     pub(crate) admission_serial: AtomicU64,
     pub(crate) admission_flight: Mutex<Option<([u8; 64], u64)>>,
@@ -121,6 +168,7 @@ impl Exchange {
             session: Mutex::new(Some(Box::new(Session::new(directory)?))),
             native,
             vault,
+            language: ExchangeLanguage::English,
             closed: AtomicBool::new(false),
             admission_card: Mutex::new(None),
             admission_serial: AtomicU64::new(0),
@@ -218,8 +266,13 @@ impl Exchange {
         native: Box<dyn ExchangeNative>,
         directory: String,
         vault: Arc<pact_ffi::VaultController>,
+        language: ExchangeLanguage,
     ) -> Result<Self> {
-        guard(|| Self::foreground(native, directory, vault.foreground()))
+        guard(|| {
+            let mut session = Self::foreground(native, directory, vault.foreground())?;
+            session.language = language;
+            Ok(session)
+        })
     }
 
     pub fn lock(&self) {
@@ -291,7 +344,7 @@ impl Exchange {
     pub fn resend_reply(&self) -> Result<Vec<u8>> {
         self.run(|s| s.resend_reply(self))
     }
-    pub fn accept(&self, capsule: Vec<u8>) -> Result<String> {
+    pub fn accept(&self, capsule: Vec<u8>) -> Result<ContactResult> {
         self.run(|s| s.accept(self, &capsule))
     }
 }

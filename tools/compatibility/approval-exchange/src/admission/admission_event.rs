@@ -230,8 +230,10 @@ impl State {
         let statement = possession_body(&broker, &device, &head, generation)?;
         let tbs = approval_statement(&broker, &device, &head, &statement)?;
         let sig = Signatures {
-            classic: e.callback(|n| n.sign_classic(tbs.clone()))?,
-            quantum: e.callback(|n| n.sign_quantum(tbs.clone()))?,
+            classic: e
+                .callback(|n| n.sign_classic(tbs.clone(), crate::Authorization::new(1, 4)))?,
+            quantum: e
+                .callback(|n| n.sign_quantum(tbs.clone(), crate::Authorization::new(2, 4)))?,
         };
         let nested = capsule::signed(&tbs, &sig, None)?;
         let proof = self.signed(e, Role::Broker, 13, &head, &pack(&[&statement, &nested])?)?;

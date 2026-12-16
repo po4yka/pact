@@ -173,9 +173,11 @@ impl State {
     fn sign_check(&mut self, flight: &mut Flight, msg: &[u8]) -> Result<Vec<u8>> {
         let e = flight.exchange;
         flight.check_deadline(self)?;
-        let classic = e.callback(|n| n.sign_classic(msg.to_vec()))?;
+        let classic =
+            e.callback(|n| n.sign_classic(msg.to_vec(), crate::Authorization::new(1, 2)))?;
         flight.check_deadline(self)?;
-        let quantum = e.callback(|n| n.sign_quantum(msg.to_vec()))?;
+        let quantum =
+            e.callback(|n| n.sign_quantum(msg.to_vec(), crate::Authorization::new(2, 2)))?;
         flight.check_deadline(self)?;
         capsule::signed(msg, &Signatures { classic, quantum }, None)
     }

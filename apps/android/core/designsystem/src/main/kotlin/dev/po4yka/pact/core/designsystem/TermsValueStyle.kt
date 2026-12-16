@@ -7,6 +7,9 @@ public enum class TermsValueStyle {
     /** Text, for example a payee or a purpose. */
     Text,
 
+    /** The full name of the recipient. */
+    Payee,
+
     /** Tabular figures, for an account number, a code, or a date (docs/DESIGN.md §2.2). */
     TabularFigures,
 

@@ -837,6 +837,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_ffi_checksum_method_vaultcontroller_unlock_vault(
     ): Int
+    external fun uniffi_pact_ffi_checksum_method_vaultcontroller_vault_entry(
+    ): Int
     external fun uniffi_pact_ffi_checksum_method_vaultcontroller_verify_recipient_seed(
     ): Int
     external fun uniffi_pact_ffi_checksum_constructor_vaultcontroller_new(
@@ -894,6 +896,8 @@ internal object UniffiLib {
     external fun uniffi_pact_ffi_fn_method_vaultcontroller_set_vault_label(`ptr`: Long,`label`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_ffi_fn_method_vaultcontroller_unlock_vault(`ptr`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_ffi_fn_method_vaultcontroller_vault_entry(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_ffi_fn_method_vaultcontroller_verify_recipient_seed(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
@@ -1053,6 +1057,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_unlock_vault() and 0xFFFF) != 57717) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_vault_entry() and 0xFFFF) != 40764) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_verify_recipient_seed() and 0xFFFF) != 10750) {
@@ -1638,6 +1645,15 @@ public interface VaultControllerInterface {
     fun `unlockVault`(): VaultStatus
 
     /**
+     * Checks local metadata without requesting user presence.
+     *
+     * # Errors
+     *
+     * Refuses inaccessible or ambiguous state.
+     */
+    fun `vaultEntry`(): VaultEntry
+
+    /**
      * Confirms possession of the protected seed without exporting it.
      *
      * # Errors
@@ -1895,6 +1911,27 @@ open class VaultController: Disposable, AutoCloseable, VaultControllerInterface
     callWithHandle {
     uniffiRustCallWithError(PactException) { _status ->
     UniffiLib.uniffi_pact_ffi_fn_method_vaultcontroller_unlock_vault(
+        it,
+        _status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Checks local metadata without requesting user presence.
+     *
+     * # Errors
+     *
+     * Refuses inaccessible or ambiguous state.
+     */
+    @Throws(PactException::class)override fun `vaultEntry`(): VaultEntry {
+            return FfiConverterTypeVaultEntry.lift(
+    callWithHandle {
+    uniffiRustCallWithError(PactException) { _status ->
+    UniffiLib.uniffi_pact_ffi_fn_method_vaultcontroller_vault_entry(
         it,
         _status)
 }
@@ -3190,6 +3227,53 @@ public object FfiConverterTypeSecretItem: FfiConverterRustBuffer<SecretItem> {
     override fun allocationSize(value: SecretItem) = 4UL
 
     override fun write(value: SecretItem, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
+ * The available action before authentication.
+ */
+
+enum class VaultEntry {
+
+    /**
+     * Start initial setup.
+     */
+    CREATE,
+    /**
+     * Continue interrupted setup.
+     */
+    RESUME,
+    /**
+     * Authenticate the existing vault.
+     */
+    UNLOCK;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeVaultEntry: FfiConverterRustBuffer<VaultEntry> {
+    override fun read(buf: ByteBuffer) = try {
+        VaultEntry.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: VaultEntry) = 4UL
+
+    override fun write(value: VaultEntry, buf: ByteBuffer) {
         buf.putInt(value.ordinal + 1)
     }
 }

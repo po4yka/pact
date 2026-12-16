@@ -8,6 +8,14 @@ The native iOS application: SwiftUI and the Rust core through UniFFI. `docs/PLAT
 
 Run `tools/packaging/build-xcframework.sh` before the first build. The package `PactCoreFFI` needs the XCFramework that this script creates.
 
+The app opens the Vault screen. It checks the local store without an authentication prompt. If the check fails, select **Check again**. The app offers **Create vault** only for an empty store.
+
+The system tab bar and toolbar use Liquid Glass. When you leave **Vault**, Pact locks it and clears the draft name. In the vault, select a row to see its details. The list stays next to the details in a wide window. A key check or a key change keeps the draft. You can turn off haptic feedback until you restart Pact.
+
+**Requests** and **Contacts** contain local practice exercises in English and Russian. Try to distinguish a signed refusal from an invalid reply. Compare pairs of short codes and find the different row. These exercises do not send data, sign decisions, or create a trusted contact. The separate Exchange application runs the two-device test.
+
+Select **About** to see how Pact uses each profile.
+
 ## Structure
 
 | Package or target | Content |
@@ -18,7 +26,7 @@ Run `tools/packaging/build-xcframework.sh` before the first build. The package `
 | `Packages/PactCoreFFI` | The binary target `PactCoreRust` (the XCFramework), the target `PactCoreBindings` (the generated UniFFI Swift file), and the product `PactCoreFFI` (the hand-written `Sendable` wrapper) |
 | `Packages/PactPlatform` | The native adapters: `KeychainSecureStorage`. Its Keychain tests are in `PactTests`, because the Keychain needs a host application |
 | `Packages/PactVault` | The local vault screen and its session model. Vault actions use the Rust controller and the device Keychain |
-| `Packages/PactDesign` | The fixed status colors, the shared components, the presentation of the trust states with its String Catalog (`Localizable.xcstrings`, English only), the privacy cover, which hides the content when the scene is not active or when the screen is captured, and the modifier of a sensitive text field, which closes the keyboard under the same conditions |
+| `Packages/PactDesign` | The fixed status colors, the shared components, the presentation of the trust states with its String Catalog (`Localizable.xcstrings`, English and Russian), the privacy cover, which hides the content when the scene is not active or when the screen is captured, and the modifier of a sensitive text field, which closes the keyboard under the same conditions |
 | `Packages/PactAbout` | The views and the models that show the version of the Rust core and its cryptographic profiles |
 
 The project uses no project generator. `Pact.xcodeproj` is a plain Xcode project.
@@ -32,8 +40,8 @@ The project uses no project generator. `Pact.xcodeproj` is a plain Xcode project
 
 `apps/ios/test.sh` runs each test. `docs/PLATFORM-STACK.md` §4.9 selects the tools.
 
-- **UI tests.** The vault navigation test uses the normal composition. The About tests launch the application with the launch argument `-PactUITestFakeCore`. The composition root (`Pact/AppComposition.swift`) then uses `UITestFakeCore`, which returns one fixed description. Only a debug build compiles the fake core, so a release build ignores the argument (`docs/INVARIANTS.md`, invariant 10). The tests check the navigation from About to a profile and back, the accessibility audit of Xcode (`performAccessibilityAudit()`), and the text that VoiceOver reads (`XCUIVoiceOverService`). CI does not run the VoiceOver test: on the GitHub runner, VoiceOver refuses each navigation command. `Pact.xctestplan` skips it, and `apps/ios/voiceover.sh` runs it with `PactVoiceOver.xctestplan`. Run the script on a Mac after a change of the UI. The audit accepts two kinds of issues, "Contrast nearly passed" and one Dynamic Type issue of the footer of the profile list. `AboutFlowUITests.isAcceptedAuditIssue` gives the reasons. Each other issue fails the test.
-- **Snapshot tests.** `Packages/PactAbout/Tests/PactAboutTests/ScreenSnapshotTests.swift` compares the About and Profile screens with the images in `__Snapshots__/ScreenSnapshotTests/`: the light and dark appearances and the accessibility text size AX2, on the iPhone 18 Pro Max screen. The images are correct only on the simulator of CI: the iPhone 18 Pro Max with iOS 27.2. `test.sh` names no iOS version, so set the simulator before a local run: `PACT_IOS_DESTINATION='platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.2' apps/ios/test.sh`. The images have the height of the screen, so at the text size AX2 they do not show the end of the About screen. `Packages/PactDesign/Tests/PactDesignTests/ComponentSnapshotTests.swift` does the same for the shared components (the status views, the fact list, the terms rows, and the contact header) with the trust states of `TrustStatePresentation` and the sample data of `PreviewSamples.swift`. The package `swift-snapshot-testing` is in the test targets only.
+- **UI tests.** The vault navigation test uses the normal composition. The About tests launch the application with `-PactUITestFakeCore` and open the About tab. The composition root (`Pact/AppComposition.swift`) then uses `UITestFakeCore`, which returns one fixed description. Only a debug build compiles the fake core, so a release build ignores the argument (`docs/INVARIANTS.md`, invariant 10). The tests check the navigation from About to a profile and back, the accessibility audit of Xcode (`performAccessibilityAudit()`), and the text that VoiceOver reads (`XCUIVoiceOverService`). CI does not run the VoiceOver test: on the GitHub runner, VoiceOver refuses each navigation command. `Pact.xctestplan` skips it, and `apps/ios/voiceover.sh` runs it with `PactVoiceOver.xctestplan`. Run the script on a Mac after a change of the UI. The automatic accessibility audit checks the vault, the list and a profile without exceptions.
+- **Snapshot tests.** `Packages/PactAbout/Tests/PactAboutTests/ScreenSnapshotTests.swift` compares the About and Profile screens with the images in `__Snapshots__/ScreenSnapshotTests/`: the light and dark appearances and the accessibility text size AX2, on the iPhone 18 Pro Max screen. The images are correct only on the simulator of CI: the iPhone 18 Pro Max with iOS 27.2. `test.sh` names no iOS version, so set the simulator before a local run: `PACT_IOS_DESTINATION='platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.2' apps/ios/test.sh`. Each image shows one screen at the specified text size. `Packages/PactDesign/Tests/PactDesignTests/ComponentSnapshotTests.swift` does the same for the shared components (the status views, the fact list, the terms rows, and the contact header) with the trust states of `TrustStatePresentation` and the sample data of `PreviewSamples.swift`. `PactVaultTests/VaultAccessTests.swift` checks the actions to create a vault, continue setup and unlock a vault. The package `swift-snapshot-testing` is in the test targets only.
 - **Record the snapshots again** after an intended change of the UI. Run the tests of the package with the record mode `all`, which writes each image again. The tests that record an image fail; run them again without the record mode, and review each new image before you commit it:
 
   ```bash
@@ -42,7 +50,7 @@ The project uses no project generator. `Pact.xcodeproj` is a plain Xcode project
       -destination 'platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.2'
   ```
 
-  For the components, run the same command in `apps/ios/Packages/PactDesign` with `-scheme PactDesign`. `xcodebuild` gives a variable with the prefix `TEST_RUNNER_` to the test process without the prefix.
+  For the components, run the same command in `apps/ios/Packages/PactDesign` with `-scheme PactDesign`. For the vault, use `apps/ios/Packages/PactVault` with `-scheme PactVault`. `xcodebuild` gives a variable with the prefix `TEST_RUNNER_` to the test process without the prefix.
 
 ## Scripts
 

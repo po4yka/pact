@@ -37,7 +37,10 @@ fn remote_rotations_in_both_directions_keep_the_contact_usable() {
     rotate(&b, &a);
     rotate(&a, &b);
     let reply = reply(&a, &b);
-    assert!(a.session.accept(reply).unwrap().contains("confirmed"));
+    assert_eq!(
+        a.session.accept(reply).unwrap().decision,
+        crate::ContactDecision::Approved
+    );
     assert_eq!(a.session.vault.recipient_public().unwrap().0, 3);
 }
 
@@ -59,7 +62,10 @@ fn peer_cutover_forbids_every_path_to_the_outbox_but_cannot_recall_an_export() {
             .query_row("SELECT capsule FROM messages WHERE id=2", [], |r| r.get(0))
             .unwrap();
         assert_eq!(packet, saved);
-        assert!(a.session.accept(packet).unwrap().contains("confirmed"));
+        assert_eq!(
+            a.session.accept(packet).unwrap().decision,
+            crate::ContactDecision::Approved
+        );
     }
 }
 
@@ -124,9 +130,9 @@ fn valid_hpke_with_either_wrong_management_signature_is_insufficient() {
                     .session
                     .callback(|n| {
                         if classic {
-                            n.sign_classic(msg.to_vec())
+                            n.sign_classic(msg.to_vec(), crate::Authorization::new(1, 2))
                         } else {
-                            n.sign_management_classic(msg.to_vec())
+                            n.sign_management_classic(msg.to_vec(), crate::Authorization::new(1, 2))
                         }
                     })
                     .unwrap(),
@@ -134,9 +140,9 @@ fn valid_hpke_with_either_wrong_management_signature_is_insufficient() {
                     .session
                     .callback(|n| {
                         if classic {
-                            n.sign_management_quantum(msg.to_vec())
+                            n.sign_management_quantum(msg.to_vec(), crate::Authorization::new(2, 2))
                         } else {
-                            n.sign_quantum(msg.to_vec())
+                            n.sign_quantum(msg.to_vec(), crate::Authorization::new(2, 2))
                         }
                     })
                     .unwrap(),
@@ -162,11 +168,15 @@ fn both_real_signatures_cannot_substitute_for_possession() {
         let sig = crate::api::Signatures {
             classic: a
                 .session
-                .callback(|n| n.sign_management_classic(tbs.clone()))
+                .callback(|n| {
+                    n.sign_management_classic(tbs.clone(), crate::Authorization::new(1, 2))
+                })
                 .unwrap(),
             quantum: a
                 .session
-                .callback(|n| n.sign_management_quantum(tbs.clone()))
+                .callback(|n| {
+                    n.sign_management_quantum(tbs.clone(), crate::Authorization::new(2, 2))
+                })
                 .unwrap(),
         };
         capsule::signed(&tbs, &sig, None).unwrap()
@@ -251,11 +261,15 @@ fn signed_header_pins_type_three_and_management_usage() {
             let sig = crate::api::Signatures {
                 classic: a
                     .session
-                    .callback(|n| n.sign_management_classic(tbs.clone()))
+                    .callback(|n| {
+                        n.sign_management_classic(tbs.clone(), crate::Authorization::new(1, 2))
+                    })
                     .unwrap(),
                 quantum: a
                     .session
-                    .callback(|n| n.sign_management_quantum(tbs.clone()))
+                    .callback(|n| {
+                        n.sign_management_quantum(tbs.clone(), crate::Authorization::new(2, 2))
+                    })
                     .unwrap(),
             };
             capsule::signed(&tbs, &sig, None).unwrap()

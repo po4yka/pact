@@ -2,13 +2,17 @@
 
 package dev.po4yka.pact.core.designsystem
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 
 /**
  * Sample facts of a result in the order of docs/ARCHITECTURE.md §16.5, for the tests only. The last
@@ -51,7 +55,7 @@ internal data class SampleTerm(val title: String, val value: String, val style: 
 internal val sampleTerms: List<SampleTerm> =
     listOf(
         SampleTerm("Amount", "500.00 GEL", TermsValueStyle.Amount),
-        SampleTerm("Payee", "Boris Ivanov", TermsValueStyle.Text),
+        SampleTerm("Payee", "Boris Ivanov", TermsValueStyle.Payee),
         SampleTerm("Account", "GE29 NB00 0000 0101 9049 17", TermsValueStyle.TabularFigures),
         SampleTerm(
             "Purpose",
@@ -67,20 +71,23 @@ internal fun ComponentGallery(darkTheme: Boolean) {
     PactTheme(darkTheme = darkTheme) {
         val trustStates = TrustStatePresentation.entries.map { it.content() }
         Surface(color = MaterialTheme.colorScheme.surface) {
-            LazyColumn(modifier = Modifier.fillMaxSize()) {
-                item {
-                    ContactHeader(
-                        localName = "Boris",
-                        deviceName = "Pixel of Boris",
-                        status = TrustStatePresentation.Verified.content(),
-                    )
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                LazyColumn(modifier = Modifier.widthIn(max = 600.dp).fillMaxSize()) {
+                    item {
+                        ContactHeader(
+                            localName = "Boris",
+                            deviceName = "Pixel of Boris",
+                            status = TrustStatePresentation.Verified.content(),
+                        )
+                    }
+                    item { SectionTitle("Terms") }
+                    items(sampleTerms) { term ->
+                        TermsRow(title = term.title, value = term.value, style = term.style)
+                    }
+                    factList(sampleResultFacts, title = "Result")
+                    item { SectionTitle("Trust states") }
+                    items(trustStates) { FactListItem(it) }
                 }
-                item { SectionTitle("Terms") }
-                items(sampleTerms) { term ->
-                    TermsRow(title = term.title, value = term.value, style = term.style)
-                }
-                factList(sampleResultFacts, title = "Result")
-                factList(trustStates, title = "Trust states")
             }
         }
     }

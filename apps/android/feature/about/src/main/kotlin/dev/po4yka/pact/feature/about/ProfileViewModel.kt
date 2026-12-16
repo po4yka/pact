@@ -49,6 +49,15 @@ constructor(@Assisted private val key: ProfileKey, private val core: PactCore) :
     val uiState: StateFlow<ProfileUiState> = mutableUiState.asStateFlow()
 
     init {
+        load()
+    }
+
+    fun retry() {
+        if (mutableUiState.value is ProfileUiState.Failed) load()
+    }
+
+    private fun load() {
+        mutableUiState.value = ProfileUiState.Loading
         viewModelScope.launch {
             mutableUiState.value =
                 try {

@@ -227,3 +227,42 @@ fn interrupted_trial_reset_has_no_overlap_and_reports_the_commit() -> TestResult
     check.verify_seed()?;
     Ok(())
 }
+
+#[test]
+fn entry_does_not_create_open_or_overwrite_a_vault() -> TestResult {
+    use crate::VaultEntry;
+    let dir = Directory::new()?;
+    let core = vault(&dir.0, "")?;
+    assert_eq!(core.entry()?, VaultEntry::Create);
+    assert!(!dir.0.join("setup.sqlite3").try_exists()?);
+    assert!(!dir.0.join("vault.sqlite3").try_exists()?);
+    fs::write(dir.0.join("setup.sqlite3"), [])?;
+    assert_eq!(core.entry()?, VaultEntry::Resume);
+    core.create()?;
+    let next = vault(&dir.0, "")?;
+    assert_eq!(next.entry()?, VaultEntry::Unlock);
+    assert_eq!(next.rotate().err(), Some(ErrorCategory::Locked));
+    next.lock()?;
+    assert_eq!(next.entry(), Err(ErrorCategory::Locked));
+    assert_vault_opens(&dir.0)
+}
+
+#[test]
+fn ambiguous_or_inaccessible_storage_never_offers_initial_setup() -> TestResult {
+    for name in [
+        "vault.sqlite3-wal",
+        "setup.sqlite3-shm",
+        "test-key-a",
+        "test-seed-b",
+        "test-anchor-a",
+    ] {
+        let dir = Directory::new()?;
+        fs::write(dir.0.join(name), [1])?;
+        assert!(vault(&dir.0, "")?.entry().is_err());
+        assert_eq!(fs::read(dir.0.join(name))?, [1]);
+    }
+    let dir = Directory::new()?;
+    let core = with_file_hook(&dir.0, || Err(ErrorCategory::StorageFailure))?;
+    assert_eq!(core.entry(), Err(ErrorCategory::StorageFailure));
+    Ok(())
+}

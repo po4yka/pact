@@ -64,6 +64,7 @@ fn reopen(d: &Device, path: &std::path::Path, key: u8) -> Arc<Exchange> {
         cancel_on_clock: d.cancel_on_clock.clone(),
         latency: d.latency.clone(),
         prompts: d.prompts.clone(),
+        authorizations: d.authorizations.clone(),
     };
     let vault = rotation::trial_vault(path.to_owned(), d.clock.clone(), &d.slots);
     Arc::new(

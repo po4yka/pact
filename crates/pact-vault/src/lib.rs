@@ -14,7 +14,7 @@ mod snapshot;
 #[cfg(feature = "test-exchange")]
 pub use quorum::{TrialPolicy, TrialResult};
 
-pub use controller::{Vault, VaultStatus};
+pub use controller::{Vault, VaultEntry, VaultStatus};
 
 /// Checks canonical round trips for the local generation index in the fuzz target.
 ///

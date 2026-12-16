@@ -25,6 +25,9 @@ public fun PactTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Compo
 
 /** Access to the theme values that Material 3 does not have. */
 public object PactTheme {
+    public val motionEnabled: Boolean
+        @Composable get() = systemDiscEnvironment().motion
+
     public val statusColors: StatusColors
         @Composable @ReadOnlyComposable get() = LocalStatusColors.current
 }

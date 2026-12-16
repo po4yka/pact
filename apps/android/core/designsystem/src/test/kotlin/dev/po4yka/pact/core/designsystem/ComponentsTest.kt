@@ -2,6 +2,9 @@
 
 package dev.po4yka.pact.core.designsystem
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.MaterialTheme
@@ -44,6 +47,24 @@ class ComponentsTest {
     @get:Rule val composeRule = createComposeRule()
 
     @Test
+    fun eachAcceptedCodePartCountsOnce() {
+        assertEquals(0, ScanParts(setOf(1), total = null).count)
+        assertEquals(0, ScanParts(setOf(0), total = -1).count)
+        composeRule.setContent {
+            Themed {
+                Column {
+                    Row {
+                        for (stage in 0..2) SplitDisc(stage, Modifier.size(96.dp))
+                    }
+                    ScanProgress(ScanParts(setOf(-1, 0, 0, 2, 4), total = 4))
+                }
+            }
+        }
+        composeRule.onNodeWithText("Code parts read: 2 of 4").assertIsDisplayed()
+        composeRule.onRoot().captureRoboImage("src/test/screenshots/pairing.png")
+    }
+
+    @Test
     fun aStatusViewIsOneNodeWithItsLabelAndItsDetail() {
         val fact = sampleResultFacts.last()
         composeRule.setContent { Themed { StatusView(fact) } }
@@ -55,15 +76,41 @@ class ComponentsTest {
     }
 
     @Test
+    @Config(qualifiers = "w411dp-h1000dp")
     fun theFactListKeepsTheOrderOfTheFacts() {
         composeRule.setContent {
             Themed { LazyColumn { factList(sampleResultFacts, title = "Result") } }
         }
 
         val tops = sampleResultFacts.map { fact -> composeRule.onNodeWithText(fact.label).top() }
+        val notice =
+            composeRule.onNode(
+                hasText(checkNotNull(sampleResultFacts.last().detail)) and isHeading(),
+            )
+        assertTrue(notice.top() < tops.first())
         assertEquals(tops.sorted(), tops)
         assertTrue(composeRule.onNodeWithText("Result").top() < tops.first())
         composeRule.onNode(hasText("Result") and isHeading()).assertIsDisplayed()
+    }
+
+    @Test
+    fun theSummaryPrefersARejectionToAnEarlierWarning() {
+        val rejected = StatusContent(StatusRole.Rejected, StatusSymbol.Block, "Revoked")
+        composeRule.setContent {
+            Themed { LazyColumn { factList(listOf(sampleResultFacts.last(), rejected)) } }
+        }
+        composeRule.onNode(hasText(rejected.label) and isHeading()).assertIsDisplayed()
+        composeRule.onAllNodesWithText(rejected.label).assertCountEquals(2)
+    }
+
+    @Test
+    fun verifiedFactsHaveNoWarning() {
+        composeRule.setContent {
+            Themed {
+                LazyColumn { factList(sampleResultFacts.filter { it.role == StatusRole.Verified }) }
+            }
+        }
+        composeRule.onNode(isHeading()).assertDoesNotExist()
     }
 
     @Test
@@ -80,9 +127,11 @@ class ComponentsTest {
 
     @Test
     fun eachValueStyleUsesItsTypeRoleAndTabularFiguresOnlyForFigures() {
+        var titleMedium: TextStyle? = null
         var headlineSmall: TextStyle? = null
         composeRule.setContent {
             Themed {
+                titleMedium = MaterialTheme.typography.titleMedium
                 headlineSmall = MaterialTheme.typography.headlineSmall
                 LazyColumn {
                     item { TermsRow("Amount", "500.00 GEL", style = TermsValueStyle.Amount) }
@@ -93,7 +142,7 @@ class ComponentsTest {
                             style = TermsValueStyle.TabularFigures,
                         )
                     }
-                    item { TermsRow("Payee", "Boris Ivanov") }
+                    item { TermsRow("Payee", "Boris Ivanov", style = TermsValueStyle.Payee) }
                 }
             }
         }
@@ -107,6 +156,7 @@ class ComponentsTest {
         assertEquals("tnum", amount.layoutInput.style.fontFeatureSettings)
         assertEquals(checkNotNull(headlineSmall).fontSize, amount.layoutInput.style.fontSize)
         assertEquals("tnum", date.layoutInput.style.fontFeatureSettings)
+        assertEquals(checkNotNull(titleMedium).fontWeight, payee.layoutInput.style.fontWeight)
         assertEquals(payee.layoutInput.style.fontSize, date.layoutInput.style.fontSize)
         assertNull(payee.layoutInput.style.fontFeatureSettings)
     }

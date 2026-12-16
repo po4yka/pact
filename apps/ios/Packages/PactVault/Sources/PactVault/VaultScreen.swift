@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
+internal import Foundation
 internal import PactCoreFFI
 public import SwiftUI
 
@@ -7,7 +8,7 @@ public import SwiftUI
 public struct VaultScreen: View {
     private let model: VaultModel
     @Environment(\.scenePhase) private var phase
-    @State private var confirmingRotation = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var readiness: VaultReadiness?
 
     /// Shows the vault session from the composition root.
@@ -17,117 +18,131 @@ public struct VaultScreen: View {
 
     /// Shows only actions that apply to the current view state.
     public var body: some View {
-        Form {
+        Group {
             if let status = model.status {
-                Section("Local vault") {
-                    LabeledContent("Data key generation") { Text(status.keyGeneration.formatted()) }
-                    if !status.label.isEmpty {
-                        LabeledContent("Saved label") { Text(verbatim: status.label) }
-                    }
-                    Menu("Set vault label") {
-                        Button("Personal") { perform(.setLabel("Personal")) }
-                        Button("Work") { perform(.setLabel("Work")) }
-                        Button("Family") { perform(.setLabel("Family")) }
-                    }
-                    Button("Rotate data encryption key") { perform(.rotateDataKey) }
+                VaultOverview(model: model, status: status)
+                    .transition(
+                        AsymmetricTransition(
+                            insertion: OpacityTransition(),
+                            removal: IdentityTransition()
+                        )
+                    )
+            } else {
+                NavigationStack {
+                    access
+                        .navigationTitle(Text(vaultText("Vault")))
+                        .toolbar {
+                            if model.isBusy {
+                                ToolbarItem(placement: .topBarTrailing) {
+                                    LockVaultButton(model: model)
+                                }
+                            }
+                        }
                 }
-                .disabled(model.isBusy)
-                recipientControls(status)
-                    .disabled(model.isBusy)
-            } else if !model.isBusy {
-                accessControls
-            }
-            if model.isBusy { ProgressView("Working") }
-            if model.status != nil || model.isBusy {
-                Button("Lock vault") {
-                    model.lock()
-                }
-            }
-            if let error = model.error {
-                Text(error.vaultMessage)
-                    .accessibilityAddTraits(.isStaticText)
+                .transition(.identity)
             }
         }
-        .navigationTitle("Vault")
-        .disabled(!model.screenVisible || phase != .active)
-        .onChange(of: model.screenVisible) { confirmingRotation = false }
-        .onChange(of: model.status) { confirmingRotation = false }
-        .onChange(of: phase) { confirmingRotation = false }
-    }
-
-    private var accessControls: some View {
-        Section {
-            Button("Unlock vault") { perform(.unlock) }
-            Button("Create vault") { perform(.create) }
-        } footer: {
-            if let readiness {
-                Text(readiness.authentication.guidance)
-                Text(readiness.signingGuidance)
+        .animation(
+            reduceMotion || model.status == nil ? nil : .smooth(duration: 0.2),
+            value: model.status != nil
+        )
+        .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
+        .task(id: visible && model.status == nil && !model.isBusy) {
+            guard model.status == nil, !model.isBusy else { return }
+            await refresh(retry: false)
+        }
+        .disabled(!visible)
+        .onChange(of: model.error) {
+            if let error = model.error, visible { announce(error.vaultMessage) }
+        }
+        .onChange(of: model.completed) {
+            if model.checkedLastChange, visible {
+                announce(VaultOverview.recoveryMessage)
+            } else if let result = model.completed?.message, visible {
+                announce(result)
             }
         }
-        .task(id: phase == .active && model.screenVisible) {
-            readiness = nil
-            guard phase == .active, model.screenVisible else { return }
-            let result = await VaultReadiness.check()
-            if !Task.isCancelled { readiness = result }
+        .sensoryFeedback(trigger: model.completed) {
+            guard visible, model.hapticsEnabled, !model.checkedLastChange, model.completed != nil,
+                model.error == nil
+            else { return nil }
+            return .success
         }
-    }
-
-    private func recipientControls(_ status: VaultStatus) -> some View {
-        Section("X-Wing recipient key") {
-            LabeledContent("Recipient key generation") {
-                Text(status.recipientGeneration.formatted())
+        .sensoryFeedback(trigger: model.error) {
+            guard visible, model.hapticsEnabled, let error = model.error, error != .cancelled else {
+                return nil
             }
-            if let previous = status.retiringGeneration {
-                Text(
-                    "At the last check, Pact retained recipient key generation \(previous.formatted())."
-                )
-            }
-            Button("Verify recipient seed") { perform(.verifyRecipientSeed) }
-            if model.verifiedSeed { Text("Recipient seed verified") }
-            Button("Rotate recipient key") {
-                guard phase == .active, model.screenVisible else { return }
-                confirmingRotation = true
-            }
-            .alert("Rotate recipient key?", isPresented: $confirmingRotation) {
-                Button("Cancel", role: .cancel) {}
-                Button("Confirm recipient key rotation", role: .destructive) {
-                    guard model.status == status else { return }
-                    perform(.rotateRecipientSeed)
-                }
-            } message: {
-                Text(
-                    """
-                    This replaces the local X-Wing key. Pact can use the previous key \
-                    only to receive, for up to 24 hours. A device restart, an uncertain \
-                    clock or another rotation ends this period immediately. After that \
-                    Pact cannot open messages for the previous key.
-                    """
-                )
-            }
+            return error == .outcomeUnknown ? .warning : .error
         }
     }
 
-    private func perform(_ action: VaultAction) {
-        guard phase == .active, model.screenVisible else { return }
-        model.start(action)
+    private var visible: Bool { phase == .active && model.screenVisible }
+
+    private func announce(_ message: LocalizedStringResource) {
+        AccessibilityNotification.Announcement(String(localized: message)).post()
+    }
+
+    private var access: some View {
+        let entry: VaultEntry?
+        if case .access(let opening) = model.operation {
+            entry = opening
+        } else {
+            entry = model.entry
+        }
+        return VaultAccess(
+            entry: entry,
+            checking: model.checking,
+            failure: model.error,
+            readiness: readiness,
+            perform: { next in
+                guard visible, next == model.entry else { return }
+                model.start(next == .unlock ? .unlock : .create)
+            },
+            retry: { Task { await refresh() } },
+            opening: model.isBusy,
+            signInCancelled: model.signInCancelled,
+            presentedDisc: model.presentedDisc,
+            onDiscAppearance: model.markDiscPresented
+        )
+    }
+
+    private func refresh(retry: Bool = true) async {
+        guard visible else { return }
+        let result = await VaultReadiness.check()
+        guard !Task.isCancelled, visible else { return }
+        readiness = result
+        let tryUnlock = retry && (model.error == .outcomeUnknown || model.error == .cancelled)
+        if retry || model.error == nil { await model.checkEntry() }
+        if tryUnlock, visible, !Task.isCancelled, model.entry == .unlock,
+            !result.authentication.requiresAction
+        {
+            model.start(.unlock)
+        }
     }
 }
 
-extension PactCoreError {
-    fileprivate var vaultMessage: LocalizedStringKey {
+struct LockVaultButton: View {
+    let model: VaultModel
+    var body: some View {
+        Button {
+            model.lock()
+        } label: {
+            Image(systemName: "lock")
+                .symbolRenderingMode(.monochrome)
+                .foregroundStyle(Color(uiColor: .label))
+        }
+        .accessibilityLabel(Text(vaultText("Lock vault")))
+    }
+}
+
+extension VaultOperation {
+    var message: LocalizedStringResource? {
         switch self {
-        case .unsupportedCapability:
-            "Check your device passcode in Settings. Pact needs a protected Keychain on this iPhone."
-        case .locked: "The vault is locked."
-        case .cancelled: "The operation was cancelled."
-        case .invalidEvidence: "The vault data failed verification."
-        case .staleState: "The vault changed. Unlock it again."
-        case .storageFailure: "Pact could not read or write the vault."
-        case .malformedInput: "The vault data or label has an incorrect format."
-        case .internalFailure: "Pact could not complete the operation."
-        case .outcomeUnknown:
-            "The change may be saved. Unlock the vault again to see the current state."
+        case .access: nil
+        case .saveName: vaultText("Vault name saved.")
+        case .rotateData: vaultText("Encryption key changed.")
+        case .rotateRecipient: vaultText("Recipient key changed.")
+        case .verifyRecipient: vaultText("The stored recipient key matches this vault.")
         }
     }
 }

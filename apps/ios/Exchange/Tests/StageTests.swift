@@ -36,7 +36,8 @@ struct StageTests {
             let core = try Exchange(
                 native: Signer(),
                 directory: directory.path,
-                vault: trialVault(directory).trialController
+                vault: trialVault(directory).trialController,
+                language: .english
             )
             #expect(throws: ExchangeError.Unavailable) { try core.offer() }
         }

@@ -1,0 +1,124 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.core.designsystem
+
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.unit.dp
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.GraphicsMode
+
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class SplitDiscMotionTest {
+    @get:Rule val compose = createComposeRule()
+
+    private fun frame(): List<Int> {
+        val pixels = compose.onRoot().captureToImage().toPixelMap()
+        val y = pixels.height / 2
+        assertTrue("The cut closed", pixels[pixels.width / 2, y].red > 0.9f)
+        assertEquals(
+            pixels[pixels.width * 2 / 5, y].red,
+            pixels[pixels.width * 3 / 5, y].red,
+            0.01f,
+        )
+        return (0 until pixels.width).map { pixels[it, y].toArgb() }
+    }
+
+    @Test
+    fun theCompactHeaderNeverMovesAndHigherContrastChangesOnlyTheEngraving() {
+        val contrast = mutableStateOf(false)
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            PactTheme(darkTheme = false) {
+                Surface { DiscFace(0, Modifier.size(64.dp), DiscEnvironment(true, contrast.value)) }
+            }
+        }
+        val initial = frame()
+        compose.mainClock.advanceTimeBy(128)
+        assertEquals(initial, frame())
+        compose.mainClock.advanceTimeBy(384)
+        assertEquals(initial, frame())
+        compose.runOnIdle {
+            contrast.value = true
+            Snapshot.sendApplyNotifications()
+        }
+        compose.mainClock.advanceTimeBy(32)
+        val strong = frame()
+        assertNotEquals(initial, strong)
+        assertEquals(initial[5], strong[5])
+    }
+
+    @Test
+    fun theEntranceKeepsTheCutOpenAndDisablingMotionSettlesImmediately() {
+        val enabled = mutableStateOf(true)
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            PactTheme(darkTheme = false) {
+                Surface {
+                    SettlingDisc(true, DiscEnvironment(enabled.value, false), Modifier.size(240.dp))
+                }
+            }
+        }
+        val initial = frame()
+        compose.mainClock.advanceTimeBy(112)
+        val middle = frame()
+        assertNotEquals(initial, middle)
+        compose.runOnIdle { enabled.value = false }
+        compose.mainClock.advanceTimeBy(32)
+        val settled = frame()
+        assertNotEquals(middle, settled)
+        compose.runOnIdle { enabled.value = true }
+        compose.mainClock.advanceTimeBy(400)
+        assertEquals(settled, frame())
+    }
+
+    @Test
+    fun theEmphasisMovesFromTheFirstHalfToTheSecond() {
+        val stage = mutableIntStateOf(1)
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            PactTheme(darkTheme = false) {
+                Surface {
+                    SplitDisc(stage.intValue, Modifier.size(256.dp))
+                }
+            }
+        }
+        val disc = compose.onRoot()
+        fun tone(): Float {
+            val pixels = disc.captureToImage().toPixelMap()
+            val center = pixels.height / 2
+            return pixels[pixels.width * 2 / 5, center].red -
+                pixels[pixels.width * 3 / 5, center].red
+        }
+        fun advanceFrame(): Float {
+            compose.mainClock.advanceTimeBy(32)
+            return tone()
+        }
+        repeat(20) { advanceFrame() }
+        val first = tone()
+        compose.runOnIdle { stage.intValue = 2 }
+        val transition = List(20) { advanceFrame() }
+        val last = transition.last()
+        assertTrue("Expected opposite emphasis, got $first and $last", first < 0 && last > 0)
+        assertTrue(
+            "Expected an intermediate tone, got $transition",
+            transition.any { it > first && it < last },
+        )
+    }
+}

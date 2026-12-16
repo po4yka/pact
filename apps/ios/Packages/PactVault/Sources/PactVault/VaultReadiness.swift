@@ -3,7 +3,6 @@
 import CryptoKit
 import Foundation
 import LocalAuthentication
-import SwiftUI
 
 /// A prompt-free check. The Keychain still enforces the policy for each item.
 nonisolated struct VaultReadiness: Sendable {
@@ -30,11 +29,11 @@ nonisolated struct VaultReadiness: Sendable {
         )
     }
 
-    var signingGuidance: LocalizedStringKey {
+    var signingGuidance: LocalizedStringResource {
         if secureEnclaveAvailable {
-            "Secure Enclave is available. P-256 and ML-DSA-87 signing need separate key checks."
+            vaultText("Secure Enclave is available. Signing needs a separate key check.")
         } else {
-            "Secure Enclave signing is unavailable. The local vault uses the Keychain."
+            vaultText("Secure Enclave signing is unavailable. The local vault uses the Keychain.")
         }
     }
 }
@@ -53,16 +52,16 @@ nonisolated enum VaultAuthentication: Equatable, Sendable {
         }
     }
 
-    var guidance: LocalizedStringKey {
+    var guidance: LocalizedStringResource {
         switch self {
         case .needsPasscode:
-            "Set a device passcode in Settings. Then return to Pact."
+            vaultText("Set a device passcode in Settings. Then return to Pact.")
         case .authenticationUnavailable:
-            "Device authentication is unavailable. Unlock this iPhone and try again."
+            vaultText("Device authentication is unavailable. Unlock your device and try again.")
         case .passcode:
-            "Use your device passcode. Biometric authentication is unavailable."
+            vaultText("Use your device passcode.")
         case .biometrics:
-            "Use biometric authentication or your device passcode."
+            vaultText("Use biometric authentication or your device passcode.")
         }
     }
 }

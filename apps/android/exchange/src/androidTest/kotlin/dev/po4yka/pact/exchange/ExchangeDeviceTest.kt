@@ -26,8 +26,11 @@ import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import uniffi.approval_exchange.Authorization
+import uniffi.approval_exchange.ContactDecision
 import uniffi.approval_exchange.Exchange
 import uniffi.approval_exchange.ExchangeException
+import uniffi.approval_exchange.ExchangeLanguage
 import uniffi.approval_exchange.ExchangeNative
 import uniffi.approval_exchange.PublicKeys
 
@@ -44,8 +47,9 @@ class ExchangeDeviceTest {
         assertArrayEquals(reply, answer.reply(true))
         answer.handoff(reply)
         val result = ask.accept(reply)
-        assertTrue(result.contains("confirmed the test contact check"))
-        assertTrue(result.contains("No trusted display proof"))
+        assertEquals(ContactDecision.APPROVED, result.decision)
+        assertEquals(64, result.deviceId.replace(" ", "").length)
+        assertTrue(!result.trustedDisplay)
         assertThrows(ExchangeException.Stale::class.java) { ask.accept(reply) }
     }
 
@@ -63,7 +67,7 @@ class ExchangeDeviceTest {
         rotate(owner = ask, peer = answer)
         assertEquals(deadline, ask.deadlineSeconds())
         assertThrows(ExchangeException.Stale::class.java) { answer.resendReply() }
-        assertTrue(ask.accept(offline).contains("declined the test contact check"))
+        assertEquals(ContactDecision.DECLINED, ask.accept(offline).decision)
     }
 
     @Test
@@ -125,19 +129,23 @@ internal class TestKeys : ExchangeNative {
 
     override fun managementKeys() = management.keys()
 
-    override fun signClassic(message: ByteArray) = approval.signClassic(message)
+    override fun signClassic(message: ByteArray, progress: Authorization) =
+        approval.signClassic(message)
 
-    override fun signQuantum(message: ByteArray) = approval.signQuantum(message)
+    override fun signQuantum(message: ByteArray, progress: Authorization) =
+        approval.signQuantum(message)
 
-    override fun signManagementClassic(message: ByteArray) = management.signClassic(message)
+    override fun signManagementClassic(message: ByteArray, progress: Authorization) =
+        management.signClassic(message)
 
-    override fun signManagementQuantum(message: ByteArray) = management.signQuantum(message)
+    override fun signManagementQuantum(message: ByteArray, progress: Authorization) =
+        management.signQuantum(message)
 
     override fun clock() = readClock()
 
     override fun enroll(challenge: ByteArray): List<ByteArray> = emptyList()
 
-    override fun confirm(prompt: String, extra: ByteArray): ByteArray =
+    override fun confirm(prompt: String, extra: ByteArray, progress: Authorization): ByteArray =
         throw ExchangeException.Unavailable()
 
     override fun signConfirmation(): ByteArray = throw ExchangeException.Unavailable()
@@ -175,7 +183,7 @@ private class SigningPair {
 }
 
 internal fun testExchange(path: String): Exchange =
-    testVault(path).use { Exchange(TestKeys(), path, it) }
+    testVault(path).use { Exchange(TestKeys(), path, it, ExchangeLanguage.ENGLISH) }
 
 internal class TestSlots : SecureStorage {
     private val slots = mutableMapOf<SecretItem, Pair<AccessPolicy, ByteArray>>()

@@ -87,6 +87,17 @@ impl From<pact_vault::VaultStatus> for VaultStatus {
     }
 }
 
+/// The available action before authentication.
+#[derive(uniffi::Enum)]
+pub enum VaultEntry {
+    /// Start initial setup.
+    Create,
+    /// Continue interrupted setup.
+    Resume,
+    /// Authenticate the existing vault.
+    Unlock,
+}
+
 /// A controller for one foreground application session.
 #[derive(uniffi::Object)]
 pub struct VaultController(Arc<pact_vault::Vault>);
@@ -114,6 +125,21 @@ impl VaultController {
             )?))))
         }))
     }
+    /// Checks local metadata without requesting user presence.
+    ///
+    /// # Errors
+    ///
+    /// Refuses inaccessible or ambiguous state.
+    pub fn vault_entry(&self) -> Result<VaultEntry, PactError> {
+        guard(AssertUnwindSafe(|| {
+            Ok(match self.0.entry()? {
+                pact_vault::VaultEntry::Create => VaultEntry::Create,
+                pact_vault::VaultEntry::Resume => VaultEntry::Resume,
+                pact_vault::VaultEntry::Unlock => VaultEntry::Unlock,
+            })
+        }))
+    }
+
     /// Creates the first vault or completes authenticated initial setup after interruption.
     ///
     /// # Errors

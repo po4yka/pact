@@ -5,6 +5,7 @@ package dev.po4yka.pact.core.ffi
 import dev.po4yka.pact.core.ffi.generated.VaultBootTime as GeneratedVaultBootTime
 import dev.po4yka.pact.core.ffi.generated.VaultClockProvider
 import dev.po4yka.pact.core.ffi.generated.VaultController
+import dev.po4yka.pact.core.ffi.generated.VaultEntry as GeneratedVaultEntry
 import dev.po4yka.pact.core.ffi.generated.VaultFilesProvider
 import dev.po4yka.pact.core.ffi.generated.VaultStatus as GeneratedVaultStatus
 import kotlin.coroutines.resume
@@ -25,8 +26,16 @@ public class VaultStatus(
 /** Device boot identity and milliseconds since that boot, including sleep. */
 public class VaultBootTime(public val bootId: String, public val elapsedMillis: ULong)
 
+public enum class VaultEntry {
+    CREATE,
+    RESUME,
+    UNLOCK,
+}
+
 /** A foreground-only connection. Lock discards this connection permanently. */
 public interface VaultSession {
+    public suspend fun entry(): VaultEntry
+
     public suspend fun createVault(): VaultStatus
 
     public suspend fun unlockVault(): VaultStatus
@@ -115,7 +124,7 @@ private class RustVaultSession(
         }
     }
 
-    private suspend fun execute(action: (VaultController) -> GeneratedVaultStatus): VaultStatus =
+    private suspend fun <T> dispatch(action: (VaultController) -> T): T =
         suspendCancellableCoroutine { result ->
             result.invokeOnCancellation {
                 try {
@@ -129,20 +138,12 @@ private class RustVaultSession(
     // The last catch is generic on purpose: failClosed ends the call for each throwable that
     // callCore does not map, so that no caller waits.
     @Suppress("detekt:TooGenericExceptionCaught")
-    private fun complete(
-        result: CancellableContinuation<VaultStatus>,
-        action: (VaultController) -> GeneratedVaultStatus,
+    private fun <T> complete(
+        result: CancellableContinuation<T>,
+        action: (VaultController) -> T,
     ) {
         try {
-            val status = callCore { action(controller()) }
-            result.resume(
-                VaultStatus(
-                    status.keyGeneration,
-                    status.label,
-                    status.recipientGeneration,
-                    status.retiringGeneration,
-                ),
-            )
+            result.resume(callCore { action(controller()) })
         } catch (failure: PactCoreException) {
             result.resumeWithException(failure)
         } catch (failure: CancellationException) {
@@ -158,7 +159,7 @@ private class RustVaultSession(
      * controller. The caller never waits. An [Error] is rethrown after the resume, so that the
      * process still stops (docs/ARCHITECTURE.md §15.6).
      */
-    private fun failClosed(result: CancellableContinuation<VaultStatus>, failure: Throwable) {
+    private fun <T> failClosed(result: CancellableContinuation<T>, failure: Throwable) {
         try {
             lockVault()
         } catch (_: PactCoreException) {} finally {
@@ -168,6 +169,25 @@ private class RustVaultSession(
         }
         if (failure is Error) throw failure
     }
+
+    override suspend fun entry(): VaultEntry = dispatch {
+        when (it.vaultEntry()) {
+            GeneratedVaultEntry.CREATE -> VaultEntry.CREATE
+            GeneratedVaultEntry.RESUME -> VaultEntry.RESUME
+            GeneratedVaultEntry.UNLOCK -> VaultEntry.UNLOCK
+        }
+    }
+
+    private suspend fun execute(action: (VaultController) -> GeneratedVaultStatus): VaultStatus =
+        dispatch { controller ->
+            val status = action(controller)
+            VaultStatus(
+                status.keyGeneration,
+                status.label,
+                status.recipientGeneration,
+                status.retiringGeneration,
+            )
+        }
 
     override suspend fun createVault(): VaultStatus = execute { it.createVault() }
 

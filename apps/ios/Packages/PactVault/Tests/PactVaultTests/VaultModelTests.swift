@@ -6,9 +6,13 @@ import Testing
 @testable import PactVault
 
 /// Lets a test deliver a native result after the application locks.
-private actor DelayedVault: PactVault {
+actor DelayedVault: PactVault {
     private var response: CheckedContinuation<Result<VaultStatus, PactCoreError>, Never>?
     private var started: CheckedContinuation<Void, Never>?
+
+    private let next: VaultEntry
+    init(_ next: VaultEntry = .unlock) { self.next = next }
+    func entry() async throws(PactCoreError) -> VaultEntry { next }
 
     func perform(_ action: VaultAction) async throws(PactCoreError) -> VaultStatus {
         let result = await withCheckedContinuation { continuation in
@@ -30,12 +34,12 @@ private actor DelayedVault: PactVault {
         }
     }
 
-    func finish(generation: UInt64 = 1) {
+    func finish(generation: UInt64 = 1, label: String = "Private label") {
         response?.resume(
             returning: .success(
                 VaultStatus(
                     keyGeneration: 7,
-                    label: "Private label",
+                    label: label,
                     recipientGeneration: generation,
                     retiringGeneration: nil
                 )
@@ -48,6 +52,127 @@ private actor DelayedVault: PactVault {
 }
 
 @Suite struct VaultModelTests {
+    @Test(arguments: [VaultEntry.create, .resume, .unlock])
+    func entryIsAvailableOnlyWhileTheScreenIsVisible(next: VaultEntry) async {
+        let handle = DelayedVault(next)
+        let model = VaultModel(cancelProbes: {}) { handle }
+        await model.checkEntry()
+        #expect(model.entry == nil)
+        model.setScreenVisible(true)
+        await model.checkEntry()
+        #expect(model.entry == next)
+        #expect(model.status == nil)
+        model.setScreenVisible(false)
+        #expect(model.entry == nil)
+        #expect(!model.checking)
+    }
+
+    @Test func continuingSetupKeepsItsOwnProgressUntilCompletion() async throws {
+        let handle = DelayedVault(.resume)
+        let model = VaultModel(cancelProbes: {}) { handle }
+        model.setScreenVisible(true)
+        await model.checkEntry()
+        let task = try #require(model.start(.create))
+        await handle.waitForRequest()
+        #expect(model.entry == nil)
+        #expect(model.operation == .access(.resume))
+        #expect(model.completed == nil)
+        await handle.finish()
+        await task.value
+        #expect(model.operation == nil)
+        #expect(model.completed == .access(.resume))
+    }
+
+    @Test func aKeyChangeKeepsTheDraftUntilSaveOrLock() async throws {
+        let handle = DelayedVault()
+        let model = VaultModel(cancelProbes: {}) { handle }
+        model.setScreenVisible(true)
+        let open = try #require(model.start(.unlock))
+        await handle.waitForRequest()
+        await handle.finish()
+        await open.value
+        model.selectName("Work")
+        let rotate = try #require(model.start(.rotateRecipientSeed))
+        await handle.waitForRequest()
+        #expect(model.operation == .rotateRecipient)
+        #expect(model.completed == nil)
+        model.selectName("Family")
+        await handle.finish(generation: 2)
+        await rotate.value
+        #expect(model.draft == "Work")
+        #expect(!model.nameConflict)
+        #expect(model.completed == .rotateRecipient)
+        let save = try #require(model.start(.setLabel("Work")))
+        await handle.waitForRequest()
+        await handle.finish(generation: 2, label: "Work")
+        await save.value
+        #expect(model.draft == nil)
+        #expect(model.completed == .saveName)
+        model.selectName("Family")
+        model.lock()
+        #expect(model.draft == nil)
+        #expect(model.completed == nil)
+        model.selectName("Work")
+        #expect(model.draft == nil)
+    }
+
+    @Test func anotherStoredNameRequiresAnExplicitChoice() async throws {
+        let handle = DelayedVault()
+        let model = VaultModel(cancelProbes: {}) { handle }
+        model.setScreenVisible(true)
+        let open = try #require(model.start(.unlock))
+        await handle.waitForRequest()
+        await handle.finish(label: "Personal")
+        await open.value
+        model.selectName("Work")
+        let verify = try #require(model.start(.verifyRecipientSeed))
+        await handle.waitForRequest()
+        await handle.finish(label: "Family")
+        await verify.value
+        #expect(model.draft == "Work")
+        #expect(model.nameConflict)
+        #expect(model.start(.setLabel("Work")) == nil)
+        model.selectName("Family")
+        #expect(model.draft == nil)
+        #expect(!model.nameConflict)
+    }
+
+    @Test func aLateUncertainCommitRevokesAnEarlierOfferToCreate() async throws {
+        let first = DelayedVault()
+        var next = first
+        let model = VaultModel(cancelProbes: {}) { next }
+        model.setScreenVisible(true)
+        let request = try #require(model.start(.create))
+        await first.waitForRequest()
+        model.lock()
+        next = DelayedVault(.create)
+        await model.checkEntry()
+        #expect(model.entry == .create)
+        await first.fail()
+        await request.value
+        #expect(model.entry == nil)
+        #expect(model.error == .outcomeUnknown)
+        #expect(model.start(.create) == nil)
+        await model.checkEntry()
+        #expect(model.entry == nil)
+    }
+
+    @Test func aFailedCheckOffersNoCreationAndCanBeRepeated() async {
+        var attempts = 0
+        let model = VaultModel(cancelProbes: {}) { () throws(PactCoreError) -> any PactVault in
+            attempts += 1
+            if attempts == 1 { throw .storageFailure }
+            return DelayedVault()
+        }
+        model.setScreenVisible(true)
+        await model.checkEntry()
+        #expect(model.error == .storageFailure)
+        #expect(model.entry == nil)
+        await model.checkEntry()
+        #expect(model.entry == .unlock)
+        #expect(model.error == nil)
+    }
+
     @Test func captureBlocksNewActionsAndClosesTheActiveHandle() async throws {
         let handle = DelayedVault()
         var cancelled = false
@@ -167,6 +292,10 @@ private actor DelayedVault: PactVault {
         #expect(model.error == .outcomeUnknown)
         #expect(model.status == nil)
 
+        #expect(model.start(.rotateDataKey) == nil)
+        #expect(model.start(.rotateRecipientSeed) == nil)
+        #expect(model.start(.setLabel("Family")) == nil)
+        #expect(model.start(.verifyRecipientSeed) == nil)
         next = final
         let unlock = try #require(model.start(.unlock))
         await final.waitForRequest()
@@ -175,6 +304,34 @@ private actor DelayedVault: PactVault {
         await unlock.value
         #expect(model.error == nil)
         #expect(model.status != nil)
+        #expect(model.checkedLastChange)
+        model.lock()
+        #expect(!model.checkedLastChange)
+    }
+
+    @Test func hapticsAreLocalAndSurviveLock() {
+        let model = VaultModel(cancelProbes: {}) { DelayedVault() }
+        #expect(model.hapticsEnabled)
+        model.hapticsEnabled = false
+        model.lock()
+        #expect(!model.hapticsEnabled)
+    }
+
+    @Test func cancellingAnEditDoesNotReportAFailedSignIn() async throws {
+        let handle = DelayedVault()
+        let model = VaultModel(cancelProbes: {}) { handle }
+        model.setScreenVisible(true)
+        let open = try #require(model.start(.unlock))
+        await handle.waitForRequest()
+        await handle.finish()
+        await open.value
+        let rotate = try #require(model.start(.rotateDataKey))
+        await handle.waitForRequest()
+        await handle.fail(.cancelled)
+        await rotate.value
+        #expect(model.error == .cancelled)
+        #expect(!model.signInCancelled)
+        #expect(model.status == nil)
     }
 
     @Test func cancellationRejectsALateNativeResult() async throws {
@@ -187,6 +344,7 @@ private actor DelayedVault: PactVault {
         await handle.finish()
         await request.value
         #expect(model.error == .cancelled)
+        #expect(model.signInCancelled)
         #expect(model.status == nil)
         #expect(!model.isBusy)
     }
@@ -210,6 +368,32 @@ private actor DelayedVault: PactVault {
                 )
         )
         model.lock()
+        #expect(model.status == nil)
+    }
+}
+
+@Suite struct VaultPresentationTests {
+    @Test(arguments: [VaultEntry.create, .unlock])
+    func entrancePlaysOnlyOnceAcrossCancellationLockAndCapture(entry: VaultEntry) async throws {
+        let handle = DelayedVault(entry)
+        let model = VaultModel(cancelProbes: {}) { handle }
+        model.markDiscPresented()
+        #expect(!model.presentedDisc)
+        model.setScreenVisible(true)
+        await model.checkEntry()
+        #expect(!model.presentedDisc)
+        model.markDiscPresented()
+        #expect(model.presentedDisc)
+        let attempt = try #require(model.start(entry == .create ? .create : .unlock))
+        await handle.waitForRequest()
+        await handle.fail(.cancelled)
+        await attempt.value
+        #expect(model.presentedDisc)
+        model.lock()
+        model.setScreenVisible(false)
+        model.setScreenVisible(true)
+        await model.checkEntry()
+        #expect(model.presentedDisc)
         #expect(model.status == nil)
     }
 }

@@ -325,6 +325,20 @@ public final class RustPactVault: PactVault {
         }
     }
 
+    /// Reads only the next action, without opening the vault.
+    public func entry() async throws(PactCoreError) -> VaultEntry {
+        try await BlockingCall<VaultEntry>().run(on: CoreQueues.information) {
+            () throws(PactCoreError) in
+            try callCore {
+                switch try self.controller.vaultEntry() {
+                case .create: VaultEntry.create
+                case .resume: VaultEntry.resume
+                case .unlock: VaultEntry.unlock
+                }
+            }
+        }
+    }
+
     /// Runs one action outside the main actor.
     public func perform(_ action: VaultAction) async throws(PactCoreError) -> VaultStatus {
         try await actions.run(retire: lock) {
