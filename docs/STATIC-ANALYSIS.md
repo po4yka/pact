@@ -301,9 +301,9 @@ The CI facts that no workflow line explains:
 - Clippy runs for the Linux host target only. The workspace has no code under `cfg(target_os = …)`; the change that adds such code also lints it for its target.
 - A step of a test job runs also when an earlier test step failed, so one run reports each result.
 - Maven Central can answer HTTP 429 (too many requests) for a Robolectric JAR file, so that no test runs. In that case, rerun the failed job.
-- The iOS builds use the GitHub-hosted image `xcode-27`. The Stage B job builds its own bridge in parallel with `ios-xcframework`. The latter builds and checks both Rust slices once. Each matrix job downloads the artifact from the same workflow run and checks its digest.
+- The iOS builds use the GitHub-hosted image `xcode-27`. `ios-xcframework` builds and checks both Rust slices once. The package job uses the same host generator to build the separate Stage B bridge. Each matrix job downloads the artifact from the same workflow run and checks its digest.
 - The matrix runs `ios-default`, `ios-packages`, `ios-asan`, `ios-tsan`, and `ios-lint` independently. A failure does not cancel the other jobs. The caches cover Cargo dependencies, Swift package sources, and SwiftLint dependencies. The jobs do not cache simulator state, DerivedData, or test results.
-- The Linux job `ios-test` requires the framework, Stage B, and the matrix to succeed. It compares the six test inventories from the current run. A missing inventory, a missing test bundle, or a different test or skip result fails the check. The framework and inventory artifacts expire after three days. To repeat a check after they expire, rerun the full workflow.
+- The Linux job `ios-test` requires the framework and all matrix jobs, including the Stage B step, to succeed. It compares the six test inventories from the current run. A missing inventory, a missing test bundle, or a different test or skip result fails the check. The framework and inventory artifacts expire after three days. To repeat a check after they expire, rerun the full workflow.
 
 The change that adds a test suite adds its command to a test job. The release conditions of [ARCHITECTURE.md §17](ARCHITECTURE.md#17-security-verification-and-release-conditions) are separate from these gates.
 

@@ -62,50 +62,15 @@ jobs:
           compression-level: 1
           overwrite: true
 
-  stage:
-    name: ios-stage-b
-    runs-on: xcode-27
-    timeout-minutes: 35
-    permissions:
-      contents: read
-    steps:
-      - name: Check out the repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Share the host generator built during the bindings check
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          persist-credentials: false
-
-      - name: Select Xcode 27.2 and start the simulator
-        run: |
-          set -euo pipefail
-          sudo xcode-select --switch /Applications/Xcode_27.2.app
-          xcodebuild -version
-          apps/ios/boot-simulator.sh "iPhone 18 Pro Max" 27.2
-
-      - name: Cache the separate Stage B dependencies
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/.cargo/registry/index
-            ~/.cargo/registry/cache
-            ~/.cargo/git/db
-            target/debug/build
-            target/exchange/*/debug/build
-            !target/**/build/pact-*
-            !target/**/build/approval-exchange
-          key: ios-stage-27.2-${{ runner.arch }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock', 'tools/compatibility/approval-exchange/Cargo.lock', 'apps/ios/Exchange/build.sh') }}
-
-      - name: Build the Stage B bridge
-        run: |
-          set -euo pipefail
-          rustup toolchain install
-          apps/ios/Exchange/build.sh
-
-      - name: Test the separate Stage B application
-        run: |
-          set -euo pipefail
-          xcrun simctl bootstatus "$PACT_SIMULATOR_ID"
-          xcodebuild -quiet -project apps/ios/Exchange/Exchange.xcodeproj -scheme Stage \
-            -destination "$PACT_IOS_DESTINATION" -parallel-testing-enabled NO test
+          name: uniffi-bindgen-${{ github.sha }}
+          path: target/debug/uniffi-bindgen
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 1
+          overwrite: true
 
   checks:
     name: ios-${{ matrix.check }}
@@ -150,6 +115,26 @@ jobs:
           path: apps/ios/build/SourcePackages
           key: ios-packages-27.2-${{ runner.arch }}-${{ hashFiles('apps/ios/PactPackages.xcworkspace/xcshareddata/swiftpm/Package.resolved', 'apps/ios/Packages/*/Package.swift') }}
 
+      - name: Cache the separate Stage B dependencies
+        if: matrix.check == 'packages'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target/exchange/*/debug/build
+            !target/**/build/approval-exchange
+          key: ios-stage-27.2-${{ runner.arch }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock', 'tools/compatibility/approval-exchange/Cargo.lock', 'apps/ios/Exchange/build.sh') }}
+
+      - name: Get the host generator for the independent Stage B bridge
+        if: matrix.check == 'packages'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: uniffi-bindgen-${{ github.sha }}
+          path: target/ci
+          digest-mismatch: error
+
       - name: Cache SwiftLint dependencies
         if: matrix.check == 'lint'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -170,6 +155,7 @@ jobs:
           apps/ios/check-enhanced-security.sh
 
       - name: Wait for the selected simulator
+        id: simulator
         if: matrix.check != 'lint'
         run: xcrun simctl bootstatus "$PACT_SIMULATOR_ID"
 
@@ -199,9 +185,20 @@ jobs:
           retention-days: 3
           overwrite: true
 
+      - name: Build the Stage B bridge and test its application
+        if: ${{ !cancelled() && matrix.check == 'packages' && steps.simulator.outcome == 'success' }}
+        env:
+          PACT_CI_BINDGEN: "1"
+        run: |
+          set -euo pipefail
+          rustup toolchain install
+          apps/ios/Exchange/build.sh
+          xcodebuild -quiet -project apps/ios/Exchange/Exchange.xcodeproj -scheme Stage \
+            -destination "$PACT_IOS_DESTINATION" -parallel-testing-enabled NO test
+
   ios-test:
     name: ios-test
-    needs: [framework, stage, checks]
+    needs: [framework, checks]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -210,7 +207,7 @@ jobs:
     steps:
       - name: Require each iOS job to pass
         env:
-          ALL_PASSED: ${{ needs.framework.result == 'success' && needs.stage.result == 'success' && needs.checks.result == 'success' }}
+          ALL_PASSED: ${{ needs.framework.result == 'success' && needs.checks.result == 'success' }}
         run: test "$ALL_PASSED" = true
 
       - name: Check out the repository
