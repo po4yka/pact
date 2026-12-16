@@ -1,0 +1,169 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.core.ffi
+
+import android.os.SystemClock
+import dev.po4yka.pact.core.ffi.generated.trial.TrialClock
+import dev.po4yka.pact.core.ffi.generated.trial.TrialException
+import dev.po4yka.pact.core.ffi.generated.trial.TrialExchange
+import dev.po4yka.pact.core.ffi.generated.trial.TrialIntent
+import dev.po4yka.pact.core.ffi.generated.trial.TrialNative
+import dev.po4yka.pact.core.ffi.generated.trial.TrialPublicKeys
+import dev.po4yka.pact.core.ffi.generated.trial.TrialStep
+import java.util.concurrent.atomic.AtomicReference
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+
+/** The number of system prompts of a decision: one for each Keystore key. */
+private const val AUTHORIZATION_PROMPTS: UByte = 2u
+
+/**
+ * Makes the request session of the trial path (ADR-038). The session loads the native library at
+ * its first call, not here.
+ */
+public fun requestSession(
+    signer: ApprovalSigner,
+    dispatcher: CoroutineDispatcher,
+): RequestSession? = TrialRequestSession(signer, dispatcher)
+
+/**
+ * The request session on the trial exchange of `pact-trial`. Each call runs on [dispatcher], and
+ * the calls run one after the other, because the exchange holds one operation. An error closes the
+ * exchange (ADR-038): the session drops it and makes a new one at the next call.
+ */
+internal class TrialRequestSession(
+    private val signer: ApprovalSigner,
+    private val dispatcher: CoroutineDispatcher,
+    private val exchangeFactory: (TrialNative) -> TrialExchange = {
+        TrialExchange(it, AUTHORIZATION_PROMPTS)
+    },
+) : RequestSession {
+    private val mutex = Mutex()
+    private val current = AtomicReference<TrialExchange?>(null)
+    private val signerFailure = AtomicReference<DecisionFailure?>(null)
+    private val activeDecision = AtomicReference<Decision?>(null)
+    private val stepListener = AtomicReference<((AuthorizationStep) -> Unit)?>(null)
+    private val native: TrialNative = SignerNative()
+
+    override suspend fun contact(): String? = mutex.withLock {
+        withContext(dispatcher) {
+            current.get()?.let { open -> guard(open) { it.contact()?.deviceId } }
+        }
+    }
+
+    override suspend fun request(): ByteArray = call { it.request(TrialIntent.CONTACT_CHECK) }
+
+    override suspend fun review(capsule: ByteArray): PreparedRequest = call {
+        it.review(capsule).toModel()
+    }
+
+    override suspend fun accept(reply: ByteArray): ResponseResult = call {
+        it.accept(reply).toModel()
+    }
+
+    @Suppress("SwallowedException")
+    override suspend fun decide(
+        operationId: OperationId,
+        decision: Decision,
+        onStep: (AuthorizationStep) -> Unit,
+    ): SignedAnswer = mutex.withLock {
+        withContext(dispatcher) {
+            signerFailure.set(null)
+            activeDecision.set(decision)
+            stepListener.set(onStep)
+            try {
+                val bytes = guard(exchange()) { it.decide(operationId.bytes, decision.toTrial()) }
+                SignedAnswer(bytes, decision)
+            } catch (error: TrialException) {
+                throw DecisionException(error.toDecisionFailure(signerFailure.get()))
+            } finally {
+                stepListener.set(null)
+                activeDecision.set(null)
+            }
+        }
+    }
+
+    override fun lock() {
+        current.getAndSet(null)?.let {
+            it.lock()
+            it.close()
+        }
+    }
+
+    @Suppress("SwallowedException")
+    private suspend fun <T> call(block: (TrialExchange) -> T): T = mutex.withLock {
+        withContext(dispatcher) {
+            try {
+                guard(exchange(), block)
+            } catch (error: TrialException) {
+                throw RequestException(error.toRequestFailure())
+            }
+        }
+    }
+
+    private fun exchange(): TrialExchange {
+        current.get()?.let {
+            return it
+        }
+        val created = exchangeFactory(native)
+        current.set(created)
+        return created
+    }
+
+    private fun <T> guard(exchange: TrialExchange, block: (TrialExchange) -> T): T =
+        try {
+            block(exchange)
+        } catch (error: TrialException) {
+            if (current.compareAndSet(exchange, null)) exchange.close()
+            throw error
+        }
+
+    private inner class SignerNative : TrialNative {
+        override fun keys(): TrialPublicKeys = fromSigner { signer.approvalKeys().toTrial() }
+
+        override fun managementKeys(): TrialPublicKeys = fromSigner {
+            signer.managementKeys().toTrial()
+        }
+
+        override fun signClassic(message: ByteArray, step: TrialStep): ByteArray =
+            sign(ApprovalKeyKind.Classic, message, step)
+
+        override fun signQuantum(message: ByteArray, step: TrialStep): ByteArray =
+            sign(ApprovalKeyKind.Quantum, message, step)
+
+        override fun clock(): TrialClock =
+            TrialClock(
+                SystemClock.elapsedRealtime().toULong(),
+                System.currentTimeMillis().toULong(),
+            )
+
+        private fun sign(kind: ApprovalKeyKind, message: ByteArray, step: TrialStep): ByteArray =
+            fromSigner {
+                val decision =
+                    activeDecision.get() ?: throw DecisionException(DecisionFailure.Unavailable)
+                val prompt = AuthorizationStep(step.position.toInt(), step.total.toInt())
+                stepListener.get()?.invoke(prompt)
+                signer.sign(kind, message, decision, prompt)
+            }
+
+        @Suppress("TooGenericExceptionCaught", "SwallowedException")
+        private fun <T> fromSigner(block: () -> T): T =
+            try {
+                block()
+            } catch (error: DecisionException) {
+                signerFailure.set(error.failure)
+                throw if (error.failure == DecisionFailure.Cancelled) {
+                    TrialException.Cancelled()
+                } else {
+                    TrialException.Unavailable()
+                }
+            } catch (error: TrialException) {
+                throw error
+            } catch (_: Exception) {
+                signerFailure.compareAndSet(null, DecisionFailure.Unavailable)
+                throw TrialException.Unavailable()
+            }
+    }
+}

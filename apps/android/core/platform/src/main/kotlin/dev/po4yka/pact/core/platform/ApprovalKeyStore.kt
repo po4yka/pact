@@ -1,0 +1,133 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.core.platform
+
+import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyProperties
+import dev.po4yka.pact.core.ffi.ApprovalKeyKind
+import dev.po4yka.pact.core.ffi.ApprovalPublicKeys
+import dev.po4yka.pact.core.ffi.DecisionException
+import dev.po4yka.pact.core.ffi.DecisionFailure
+import java.security.GeneralSecurityException
+import java.security.KeyPairGenerator
+import java.security.KeyStore
+import java.security.PrivateKey
+import java.security.ProviderException
+import java.security.Signature
+import java.security.spec.ECGenParameterSpec
+
+private const val KEYSTORE = "AndroidKeyStore"
+private const val AUTHENTICATORS =
+    KeyProperties.AUTH_BIOMETRIC_STRONG or KeyProperties.AUTH_DEVICE_CREDENTIAL
+private const val CLASSIC_ALGORITHM = "SHA256withECDSA"
+private const val CLASSIC_KEY_SIZE = 65
+private const val QUANTUM_KEY_SIZE = 2592
+private const val CLASSIC_SPKI_PREFIX = "3059301306072a8648ce3d020106082a8648ce3d030107034200"
+private const val QUANTUM_SPKI_PREFIX = "30820a32300b060960864801650304031303820a2100"
+private const val UNCOMPRESSED_POINT_TAG: Byte = 4
+
+/**
+ * Removes the SubjectPublicKeyInfo header of a Keystore public key and returns the raw key: a
+ * 65-byte SEC1 point for [quantum] false, a 2592-byte ML-DSA-87 key for [quantum] true.
+ *
+ * @throws IllegalArgumentException if [encoded] has another header or another length.
+ */
+internal fun rawApprovalPublicKey(quantum: Boolean, encoded: ByteArray): ByteArray {
+    val prefix = (if (quantum) QUANTUM_SPKI_PREFIX else CLASSIC_SPKI_PREFIX).hexToByteArray()
+    val length = if (quantum) QUANTUM_KEY_SIZE else CLASSIC_KEY_SIZE
+    require(
+        encoded.size == prefix.size + length && prefix.indices.all { encoded[it] == prefix[it] },
+    )
+    require(quantum || encoded[prefix.size] == UNCOMPRESSED_POINT_TAG)
+    return encoded.copyOfRange(prefix.size, encoded.size)
+}
+
+/**
+ * The four Keystore keys of the approval path of the trial build (ADR-038): a classic and a quantum
+ * key for approvals, and a classic and a quantum key for management. The store makes each key at
+ * its first use. Each key needs one user authorization for each signature, with a strong biometric
+ * or the device credential, and works only while the device is unlocked. The store does not require
+ * StrongBox or the trusted execution environment, so emulators can run the trial.
+ *
+ * A Keystore failure becomes a [DecisionException] with [DecisionFailure.Unavailable].
+ */
+public class ApprovalKeyStore {
+    private val store: KeyStore by lazy { KeyStore.getInstance(KEYSTORE).apply { load(null) } }
+
+    /** The public approval keys. */
+    public fun approvalKeys(): ApprovalPublicKeys =
+        publicKeys(APPROVAL_CLASSIC_ALIAS, APPROVAL_QUANTUM_ALIAS)
+
+    /** The public management keys. They differ from the approval keys. */
+    public fun managementKeys(): ApprovalPublicKeys =
+        publicKeys(MANAGEMENT_CLASSIC_ALIAS, MANAGEMENT_QUANTUM_ALIAS)
+
+    /**
+     * A signature, ready for one signing with the approval key [kind]. The caller wraps it in the
+     * `CryptoObject` of the system prompt, and the key works after the user authorization.
+     */
+    public fun signature(kind: ApprovalKeyKind): Signature = keystoreCall {
+        val quantum = kind == ApprovalKeyKind.Quantum
+        val alias = if (quantum) APPROVAL_QUANTUM_ALIAS else APPROVAL_CLASSIC_ALIAS
+        ensure(alias, quantum)
+        val key = store.getKey(alias, null) as? PrivateKey ?: throw ProviderException()
+        val algorithm = if (quantum) KeyProperties.KEY_ALGORITHM_ML_DSA_87 else CLASSIC_ALGORITHM
+        Signature.getInstance(algorithm).apply { initSign(key) }
+    }
+
+    private fun publicKeys(classicAlias: String, quantumAlias: String): ApprovalPublicKeys =
+        keystoreCall {
+            ApprovalPublicKeys(
+                classic = rawKey(classicAlias, quantum = false),
+                quantum = rawKey(quantumAlias, quantum = true),
+            )
+        }
+
+    private fun rawKey(alias: String, quantum: Boolean): ByteArray {
+        ensure(alias, quantum)
+        val certificate = store.getCertificate(alias) ?: throw ProviderException()
+        return rawApprovalPublicKey(quantum, certificate.publicKey.encoded)
+    }
+
+    @Synchronized
+    private fun ensure(alias: String, quantum: Boolean) {
+        if (store.containsAlias(alias)) return
+        val spec =
+            KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_SIGN)
+                .setUnlockedDeviceRequired(true)
+                .setUserAuthenticationRequired(true)
+                .setUserAuthenticationParameters(0, AUTHENTICATORS)
+                .setInvalidatedByBiometricEnrollment(false)
+        val algorithm =
+            if (quantum) {
+                spec.setDigests(KeyProperties.DIGEST_NONE)
+                KeyProperties.KEY_ALGORITHM_ML_DSA_87
+            } else {
+                spec.setAlgorithmParameterSpec(ECGenParameterSpec("secp256r1"))
+                spec.setDigests(KeyProperties.DIGEST_SHA256)
+                KeyProperties.KEY_ALGORITHM_EC
+            }
+        KeyPairGenerator.getInstance(algorithm, KEYSTORE).run {
+            initialize(spec.build())
+            generateKeyPair()
+        }
+    }
+
+    private fun <T> keystoreCall(block: () -> T): T =
+        try {
+            block()
+        } catch (_: GeneralSecurityException) {
+            throw DecisionException(DecisionFailure.Unavailable)
+        } catch (_: ProviderException) {
+            throw DecisionException(DecisionFailure.Unavailable)
+        } catch (_: IllegalArgumentException) {
+            throw DecisionException(DecisionFailure.Unavailable)
+        }
+
+    private companion object {
+        const val APPROVAL_CLASSIC_ALIAS = "pact.approval.classic"
+        const val APPROVAL_QUANTUM_ALIAS = "pact.approval.quantum"
+        const val MANAGEMENT_CLASSIC_ALIAS = "pact.management.classic"
+        const val MANAGEMENT_QUANTUM_ALIAS = "pact.management.quantum"
+    }
+}
