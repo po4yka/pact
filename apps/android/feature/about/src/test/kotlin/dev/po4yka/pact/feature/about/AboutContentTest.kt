@@ -26,7 +26,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -69,9 +68,13 @@ class AboutContentTest {
         assertTrue(gap() > before)
         composeRule.mainClock.advanceTimeBy(560)
         assertEquals(before, gap())
-        token.performTouchInput { swipeRight() }
+        token.performTouchInput {
+            down(center)
+            moveTo(centerRight)
+        }
         composeRule.mainClock.advanceTimeBy(48)
         assertTrue(gap() > before)
+        token.performTouchInput { up() }
         composeRule.mainClock.advanceTimeBy(480)
         assertEquals(before, gap())
         composeRule.mainClock.autoAdvance = true
