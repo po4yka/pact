@@ -109,7 +109,7 @@ jobs:
       - name: Advisories, licenses, bans, and sources (cargo deny)
         run: cargo deny --locked check
 
-      - name: Check advisories, licenses, bans, and sources for Stage B
+      - name: Advisories, licenses, bans, sources, and audit records for Stage B
         run: python3 tools/compatibility/approval-exchange/check_dependencies.py
 
       - name: Audit records (cargo vet)
