@@ -63,21 +63,25 @@ internal data class VaultUiState(
         get() = operation != null && !checking
 }
 
-/** The activity calls the lifecycle methods synchronously on its main thread. */
-@HiltViewModel
-class VaultViewModel @Inject constructor(@FfiDispatcher dispatcher: CoroutineDispatcher) :
-    ViewModel() {
-    internal val discEntrance = DiscEntrance()
+internal class WelcomeGuide {
     private val lesson = MutableStateFlow<WelcomeLesson?>(WelcomeLesson(WelcomeStep.Meet))
-    internal val welcomeLesson = lesson.asStateFlow()
+    internal val current = lesson.asStateFlow()
 
     internal fun openHelp() {
         lesson.value = WelcomeLesson(WelcomeStep.Meet, fromHelp = true)
     }
 
-    internal fun selectWelcomeStep(next: WelcomeStep?) {
+    internal fun select(next: WelcomeStep?) {
         lesson.value = next?.let { lesson.value?.move(it) }
     }
+}
+
+/** The activity calls the lifecycle methods synchronously on its main thread. */
+@HiltViewModel
+class VaultViewModel @Inject constructor(@FfiDispatcher dispatcher: CoroutineDispatcher) :
+    ViewModel() {
+    internal val discEntrance = DiscEntrance()
+    internal val welcome = WelcomeGuide()
 
     private val operations = VaultOperations(viewModelScope, dispatcher)
     internal val uiState = operations.uiState

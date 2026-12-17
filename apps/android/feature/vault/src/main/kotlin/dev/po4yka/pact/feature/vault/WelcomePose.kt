@@ -2,6 +2,10 @@
 
 package dev.po4yka.pact.feature.vault
 
+internal const val STAGE_X = 90f
+internal const val STAGE_Y = 42f
+private const val PHONE_OFFSET = 58f
+
 /** The same outline can be a head, a phone, a sheet or a clock. */
 internal data class WelcomeOutline(
     val x: Float,
@@ -30,7 +34,7 @@ internal fun mix(a: Float, b: Float, t: Float) = a + (b - a) * t
 
 internal data class WelcomePose(
     val page: WelcomeStep,
-    val cue: Float = if (page == WelcomeStep.Ready) page.cues().size.toFloat() else 0f,
+    val cue: Float = if (page == WelcomeStep.Ready) page.cues.size.toFloat() else 0f,
 ) {
     fun beat(index: Int) = (cue - (index - 1)).coerceIn(0f, 1f)
 
@@ -40,32 +44,45 @@ internal data class WelcomePose(
     fun device(right: Boolean): WelcomeOutline {
         val side = if (right) 1 else -1
         return when (page) {
-            WelcomeStep.Meet -> WelcomeOutline(58 + side * (36 - 14 * beat(1)), 34f, 20f, 20f, 10f)
-            WelcomeStep.Compare ->
-                phone(56 + side * (38 - 4 * beat(1)), side * 15 * (1 - beat(1)), 0.75f)
+            WelcomeStep.Meet -> {
+                val x = 58 + side * (36 - 14 * beat(1))
+                WelcomeOutline(x, y = 34f, width = 20f, height = 20f, radius = 10f)
+            }
+            WelcomeStep.Compare -> {
+                val x = 56 + side * (38 - 4 * beat(1))
+                phone(x, turn = side * 15 * (1 - beat(1)), scale = 0.75f)
+            }
             WelcomeStep.Decide,
             WelcomeStep.Ready -> {
                 val turn = 12 * (beat(1) - 1)
-                if (right) WelcomeOutline(49f, 60f, 32f, 32f, 16f)
-                else WelcomeOutline(30f, 42f, 46f, 60f, 7f, turn = turn)
+                if (right) decisionSeal else decisionSheet.copy(turn = turn)
             }
-            WelcomeStep.Call ->
-                if (right) WelcomeOutline(95f, 23f, 37f, 32f, 10f, beat(6))
-                else phone(45f, 6 * ring - 3 * (beat(2) - beat(3)))
-            WelcomeStep.Pair -> phone(90 + side * (67 - 9 * beat(1)), side * 9 * (1 - beat(1)))
+            WelcomeStep.Call -> {
+                val question = beat(6)
+                val tilt = 6 * ring - 3 * (beat(2) - beat(3))
+                if (right) questionBubble.copy(scale = question) else phone(x = 45f, turn = tilt)
+            }
+            WelcomeStep.Pair -> {
+                val x = STAGE_X + side * (67 - 9 * beat(1))
+                phone(x, turn = side * 9 * (1 - beat(1)))
+            }
             WelcomeStep.Request,
-            WelcomeStep.Reply -> phone(90f + side * 58)
-            WelcomeStep.Expiry ->
-                if (right) WelcomeOutline(70f, 52f, 44f, 44f, 22f)
-                else WelcomeOutline(26f, 40f, 46f, 60f, 7f)
-            WelcomeStep.Practice ->
-                if (right) WelcomeOutline(90f, 42f, 43f, 43f, 21.5f)
-                else WelcomeOutline(32f, 42f, 45f, 34f, 7f)
+            WelcomeStep.Reply -> phone(STAGE_X + side * PHONE_OFFSET)
+            WelcomeStep.Expiry -> if (right) clock else expirySheet
+            WelcomeStep.Practice -> if (right) mark else practiceCode
         }
     }
 
     private fun phone(x: Float, turn: Float = 0f, scale: Float = 1f) =
-        WelcomeOutline(x, 42f, 44f, 68f, 9f, scale, turn)
+        WelcomeOutline(
+            x,
+            STAGE_Y,
+            width = 44f,
+            height = 68f,
+            radius = 9f,
+            scale = scale,
+            turn = turn,
+        )
 
     fun hasPhone(right: Boolean) =
         when (page) {
@@ -89,19 +106,42 @@ internal data class WelcomePose(
             }
 
     /** The match seal travels into the first phone. Its check becomes the flap. */
-    fun packet(): WelcomeOutline? {
-        if (page == WelcomeStep.Pair) return WelcomeOutline(90f, 42f, 32f, 32f, 16f, beat(5))
-        if (page != WelcomeStep.Request && page != WelcomeStep.Reply) return null
+    fun packet(): WelcomeOutline? =
+        when (page) {
+            WelcomeStep.Pair -> matchSeal.copy(scale = beat(index = 5))
+            WelcomeStep.Request,
+            WelcomeStep.Reply -> transfer()
+            else -> null
+        }
+
+    private fun transfer(): WelcomeOutline {
         val direction = if (page == WelcomeStep.Reply) -1 else 1
         val flight = beat(3) - beat(4)
         val scale = 1 + 0.44f * flight
-        val x = 90 + direction * 58 * (beat(3) + beat(4) - 1)
-        val y = 42 - 6 * flight
+        val x = STAGE_X + direction * PHONE_OFFSET * (beat(3) + beat(4) - 1)
+        val y = STAGE_Y - 6 * flight
         return if (page == WelcomeStep.Request)
-            WelcomeOutline(x - 2 * scale, y - 5 * beat(1) * scale, 28f, 20f, 4f, scale, pen = 2.5f)
-        else WelcomeOutline(x, y, 25f, 31f, 4f, scale, pen = 2.4f)
+            WelcomeOutline(
+                x = x - 2 * scale,
+                y = y - 5 * beat(1) * scale,
+                width = 28f,
+                height = 20f,
+                radius = 4f,
+                scale = scale,
+                pen = 2.5f,
+            )
+        else WelcomeOutline(x, y, width = 25f, height = 31f, radius = 4f, scale = scale, pen = 2.4f)
     }
 }
+
+private val decisionSeal = WelcomeOutline(49f, 60f, 32f, 32f, 16f)
+private val decisionSheet = WelcomeOutline(30f, STAGE_Y, 46f, 60f, 7f)
+private val questionBubble = WelcomeOutline(95f, 23f, 37f, 32f, 10f)
+private val clock = WelcomeOutline(70f, 52f, 44f, 44f, 22f)
+private val expirySheet = decisionSheet.copy(x = 26f, y = 40f)
+private val mark = WelcomeOutline(STAGE_X, STAGE_Y, 43f, 43f, 21.5f)
+private val practiceCode = WelcomeOutline(32f, STAGE_Y, 45f, 34f, 7f)
+private val matchSeal = decisionSeal.copy(x = STAGE_X, y = STAGE_Y)
 
 internal data class WelcomeFrame(
     val start: WelcomePose,

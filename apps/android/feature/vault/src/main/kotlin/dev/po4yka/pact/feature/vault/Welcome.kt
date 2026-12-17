@@ -8,6 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -36,6 +37,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.currentStateAsState
 import dev.po4yka.pact.core.designsystem.PactTheme
 import dev.po4yka.pact.core.designsystem.PaneBackHandler
@@ -45,6 +47,10 @@ import dev.po4yka.pact.core.ffi.VaultEntry
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+private const val WAIT_SLICE_MS = 20L
+private const val EXIT_SCALE = 0.985f
+private const val EXIT_SCALE_CHANGE = 0.015f
+
 enum class WelcomePractice {
     Codes,
     Replies,
@@ -52,17 +58,27 @@ enum class WelcomePractice {
 
 class WelcomeActions(val practice: (WelcomePractice) -> Unit, val visible: (Boolean) -> Unit)
 
-internal enum class WelcomeStep(val beat: Long? = null) {
-    Meet(1080),
-    Compare(940),
-    Decide(760),
-    Ready,
-    Call,
-    Pair,
-    Request,
-    Reply,
-    Expiry,
-    Practice;
+private val greetingCues = listOf(60L, 330L)
+private val decisionCues = listOf(50L, 260L)
+private val callCues = listOf(120L, 260L, 270L, 260L, 350L, 320L)
+private val pairCues = listOf(200L, 430L, 330L, 330L, 480L)
+private val requestCues = listOf(240L, 490L, 490L, 470L, 370L)
+private val replyCues = listOf(210L, 430L, 490L, 420L, 400L)
+private val expiryCues = listOf(180L, 410L, 440L, 440L, 440L)
+private val practiceCues = listOf(180L, 340L)
+
+/** Each cue gives the time in milliseconds to read a pose before the spring moves. */
+internal enum class WelcomeStep(val cues: List<Long>, val beat: Long? = null) {
+    Meet(greetingCues, beat = 1080),
+    Compare(greetingCues, beat = 940),
+    Decide(decisionCues, beat = 760),
+    Ready(decisionCues),
+    Call(callCues),
+    Pair(pairCues),
+    Request(requestCues),
+    Reply(replyCues),
+    Expiry(expiryCues),
+    Practice(practiceCues);
 
     val previous
         get() = if (ordinal > Ready.ordinal) entries[ordinal - 1] else null
@@ -89,7 +105,7 @@ internal class WelcomePlayback(paused: Boolean = false) {
     var elapsed = 0L
         private set
 
-    fun remaining(interval: Long) = minOf(20L, interval - elapsed)
+    fun remaining(interval: Long) = minOf(WAIT_SLICE_MS, interval - elapsed)
 
     fun didWait(duration: Long, interval: Long): Boolean {
         elapsed += duration
@@ -131,6 +147,26 @@ private fun touchExploration(): Boolean {
 }
 
 @Composable
+internal fun WelcomeGuide.WelcomeOrVault(
+    state: VaultUiState,
+    actions: WelcomeActions,
+    modifier: Modifier,
+    vault: @Composable () -> Unit,
+) {
+    val lesson = current.collectAsStateWithLifecycle().value
+    val page = lesson?.visibleIn(state)
+    if (page == null || state.status != null || state.busy) {
+        vault()
+        return
+    }
+    DisposableEffect(Unit) {
+        actions.visible(true)
+        onDispose { actions.visible(false) }
+    }
+    Welcome(page, lesson.playback, ::select, actions.practice, modifier)
+}
+
+@Composable
 internal fun Welcome(
     step: WelcomeStep,
     playback: WelcomePlayback,
@@ -141,15 +177,7 @@ internal fun Welcome(
     val manual = !PactTheme.motionEnabled || touchExploration()
     val page = if (manual && step.beat != null) WelcomeStep.Ready else step
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
-    LaunchedEffect(step, manual, lifecycle) {
-        val beat = step.beat ?: return@LaunchedEffect
-        if (lifecycle != Lifecycle.State.RESUMED) return@LaunchedEffect
-        if (manual) select(WelcomeStep.Ready)
-        else {
-            delay(beat)
-            select(step.next)
-        }
-    }
+    OpeningEffect(step, manual, lifecycle, select)
     val scope = rememberCoroutineScope()
     val exit = remember { Animatable(1f) }
     var leaving by remember { mutableStateOf(false) }
@@ -177,12 +205,56 @@ internal fun Welcome(
             playback,
         )
     val type by remember(frame) { derivedStateOf { WelcomeTypography(frame.value) } }
-    BoxWithConstraints(
+    WelcomeColumn(
+        page,
         modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .safeDrawingPadding()
             .backPreview(progress),
+        { exit.value },
+    ) {
+        WelcomeControls(page, frame.value) { go(it) }
+        Spacer(Modifier.weight(1f).heightIn(min = 28.dp))
+        WelcomeDrawing(page) { frame.value }
+        WelcomeText(type)
+        Spacer(Modifier.weight(1f).heightIn(min = 32.dp))
+        Box(
+            Modifier.fillMaxWidth().heightIn(min = 122.dp),
+            contentAlignment = Alignment.BottomCenter,
+        ) {
+            WelcomeFooter(WelcomeNavigation(page, manual, !leaving, playback), frame.value, ::go)
+        }
+    }
+}
+
+@Composable
+private fun OpeningEffect(
+    step: WelcomeStep,
+    manual: Boolean,
+    lifecycle: Lifecycle.State,
+    select: (WelcomeStep?) -> Unit,
+) {
+    LaunchedEffect(step, manual, lifecycle) {
+        val beat = step.beat ?: return@LaunchedEffect
+        if (lifecycle != Lifecycle.State.RESUMED) return@LaunchedEffect
+        if (manual) select(WelcomeStep.Ready)
+        else {
+            delay(beat)
+            select(step.next)
+        }
+    }
+}
+
+@Composable
+private fun WelcomeColumn(
+    page: WelcomeStep,
+    modifier: Modifier,
+    opacity: () -> Float,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    BoxWithConstraints(
+        modifier,
         contentAlignment = Alignment.TopCenter,
     ) {
         val scroll = key(page) { rememberScrollState() }
@@ -190,26 +262,15 @@ internal fun Welcome(
             Modifier.widthIn(max = 500.dp)
                 .fillMaxWidth()
                 .graphicsLayer {
-                    alpha = exit.value.coerceIn(0f, 1f)
-                    scaleX = 0.985f + 0.015f * alpha
+                    alpha = opacity().coerceIn(0f, 1f)
+                    scaleX = EXIT_SCALE + EXIT_SCALE_CHANGE * alpha
                     scaleY = scaleX
                 }
                 .verticalScroll(scroll)
                 .heightIn(min = maxHeight)
                 .padding(horizontal = 26.dp)
                 .padding(top = 8.dp, bottom = 22.dp),
-        ) {
-            WelcomeControls(page, frame.value) { go(it) }
-            Spacer(Modifier.weight(1f).heightIn(min = 28.dp))
-            WelcomeDrawing(page) { frame.value }
-            WelcomeText(type)
-            Spacer(Modifier.weight(1f).heightIn(min = 32.dp))
-            Box(
-                Modifier.fillMaxWidth().heightIn(min = 122.dp),
-                contentAlignment = Alignment.BottomCenter,
-            ) {
-                WelcomeFooter(page, frame.value, manual, ::go, playback, !leaving)
-            }
-        }
+            content = content,
+        )
     }
 }

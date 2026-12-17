@@ -27,14 +27,14 @@ import kotlin.math.roundToInt
 
 /** Shared controls stay in place. A replacement enters after the old control clears. */
 internal enum class WelcomeControl(val enter: Float, val finish: Float, val leave: Float) {
-    Brand(0.42f, 0.94f, 0.42f),
-    Back(0.42f, 0.94f, 0.42f),
-    Skip(0.44f, 0.94f, 0.42f),
-    Meter(0.46f, 0.9f, 0.44f),
-    Playback(0.56f, 0.97f, 0.38f),
-    Arrows(0.64f, 1f, 0.44f),
-    Primary(0.46f, 0.94f, 0.44f),
-    Secondary(0.68f, 1f, 0.36f);
+    Brand(enter = 0.42f, finish = 0.94f, leave = 0.42f),
+    Back(enter = 0.42f, finish = 0.94f, leave = 0.42f),
+    Skip(enter = 0.44f, finish = 0.94f, leave = 0.42f),
+    Meter(enter = 0.46f, finish = 0.9f, leave = 0.44f),
+    Playback(enter = 0.56f, finish = 0.97f, leave = 0.38f),
+    Arrows(enter = 0.64f, finish = 1f, leave = 0.44f),
+    Primary(enter = 0.46f, finish = 0.94f, leave = 0.44f),
+    Secondary(enter = 0.68f, finish = 1f, leave = 0.36f);
 
     private fun amount(pose: WelcomePose): Float {
         val page = pose.page
@@ -59,13 +59,20 @@ internal enum class WelcomeControl(val enter: Float, val finish: Float, val leav
     fun visibility(frame: WelcomeFrame): Float {
         val a = amount(frame.start)
         val b = amount(frame.end)
-        if (a == b) return a
-        if (a > b) return a * (1f - frame.t / leave).coerceAtLeast(0f)
         val opening = frame.start.page == WelcomeStep.Decide
         val start = if (!opening) enter else if (this == Primary) 0f else 0.48f
-        return b * ((frame.t - start) / (finish - start)).coerceIn(0f, 1f)
+        return when {
+            a == b -> a
+            a > b -> a * (1f - frame.t / leave).coerceAtLeast(0f)
+            else -> b * ((frame.t - start) / (finish - start)).coerceIn(0f, 1f)
+        }
     }
 }
+
+internal const val CONTROL_THRESHOLD = 0.5f
+private const val CONTROL_SCALE = 0.97f
+private const val CONTROL_GROWTH = 0.03f
+private const val MUTED_WORD_ALPHA = 0.58f
 
 internal fun Modifier.controlMotion(
     amount: Float,
@@ -73,21 +80,21 @@ internal fun Modifier.controlMotion(
     active: Boolean = true,
 ): Modifier {
     val available =
-        if (active && amount > 0.5f) this
+        if (active && amount > CONTROL_THRESHOLD) this
         else semantics(mergeDescendants = true) {}.clearAndSetSemantics {}
     return available.graphicsLayer {
         alpha = amount
         translationY = (1f - amount) * offset.dp.toPx()
-        scaleX = 0.97f + 0.03f * amount
+        scaleX = CONTROL_SCALE + CONTROL_GROWTH * amount
         scaleY = scaleX
     }
 }
 
 /** The old phrase clears as a unit. The new lines enter in reading order. */
 internal enum class WelcomeLine(val enter: Float, val finish: Float, val travel: Float) {
-    Lead(0.46f, 0.84f, 8f),
-    Focus(0.52f, 0.94f, 10f),
-    Body(0.60f, 1f, 12f),
+    Lead(enter = 0.46f, finish = 0.84f, travel = 8f),
+    Focus(enter = 0.52f, finish = 0.94f, travel = 10f),
+    Body(enter = 0.60f, finish = 1f, travel = 12f),
 }
 
 internal data class WelcomeTypography(
@@ -182,54 +189,56 @@ private fun Word(word: String, distance: Float, modifier: Modifier = Modifier) {
         modifier = modifier,
         style = MaterialTheme.typography.displaySmall,
         fontWeight = FontWeight.Bold,
-        color = ink.copy(alpha = mix(1f, 0.58f, abs(distance).coerceAtMost(1f))),
+        color = ink.copy(alpha = mix(1f, MUTED_WORD_ALPHA, abs(distance).coerceAtMost(1f))),
     )
 }
 
 private data class SceneText(val lead: Int, val focus: Int, val body: Int)
 
+private fun WelcomeStep.sceneText(): SceneText? =
+    when (this) {
+        WelcomeStep.Call ->
+            SceneText(
+                R.string.welcome_call_title,
+                R.string.welcome_call_focus,
+                R.string.welcome_call_text,
+            )
+        WelcomeStep.Pair ->
+            SceneText(
+                R.string.welcome_pair_title,
+                R.string.welcome_pair_focus,
+                R.string.welcome_pair_text,
+            )
+        WelcomeStep.Request ->
+            SceneText(
+                R.string.welcome_request_title,
+                R.string.welcome_request_focus,
+                R.string.welcome_request_text,
+            )
+        WelcomeStep.Reply ->
+            SceneText(
+                R.string.welcome_reply_title,
+                R.string.welcome_reply_focus,
+                R.string.welcome_reply_text,
+            )
+        WelcomeStep.Expiry ->
+            SceneText(
+                R.string.welcome_expiry_title,
+                R.string.welcome_expiry_focus,
+                R.string.welcome_expiry_text,
+            )
+        WelcomeStep.Practice ->
+            SceneText(
+                R.string.welcome_practice_title,
+                R.string.welcome_practice_focus,
+                R.string.welcome_practice_text,
+            )
+        else -> null
+    }
+
 @Composable
 private fun WelcomeScene(page: WelcomeStep, type: WelcomeTypography, old: Boolean) {
-    val scene =
-        when (page) {
-            WelcomeStep.Call ->
-                SceneText(
-                    R.string.welcome_call_title,
-                    R.string.welcome_call_focus,
-                    R.string.welcome_call_text,
-                )
-            WelcomeStep.Pair ->
-                SceneText(
-                    R.string.welcome_pair_title,
-                    R.string.welcome_pair_focus,
-                    R.string.welcome_pair_text,
-                )
-            WelcomeStep.Request ->
-                SceneText(
-                    R.string.welcome_request_title,
-                    R.string.welcome_request_focus,
-                    R.string.welcome_request_text,
-                )
-            WelcomeStep.Reply ->
-                SceneText(
-                    R.string.welcome_reply_title,
-                    R.string.welcome_reply_focus,
-                    R.string.welcome_reply_text,
-                )
-            WelcomeStep.Expiry ->
-                SceneText(
-                    R.string.welcome_expiry_title,
-                    R.string.welcome_expiry_focus,
-                    R.string.welcome_expiry_text,
-                )
-            WelcomeStep.Practice ->
-                SceneText(
-                    R.string.welcome_practice_title,
-                    R.string.welcome_practice_focus,
-                    R.string.welcome_practice_text,
-                )
-            else -> return
-        }
+    val scene = page.sceneText() ?: return
     val ink = MaterialTheme.colorScheme.onBackground
     val title = MaterialTheme.typography.displaySmall
     Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }) {

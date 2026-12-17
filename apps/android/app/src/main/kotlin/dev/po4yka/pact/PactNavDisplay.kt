@@ -103,6 +103,21 @@ private fun MutableList<NavKey>.popDestination() {
     if (size > 1) removeLastOrNull()
 }
 
+private val WelcomePractice.destination: NavKey
+    get() =
+        when (this) {
+            WelcomePractice.Codes -> ContactsKey
+            WelcomePractice.Replies -> ReplyPracticeKey
+        }
+
+private val NavKey.destination: NavKey
+    get() =
+        when (this) {
+            is ProfileKey -> AboutKey
+            ReplyPracticeKey -> RequestsKey
+            else -> this
+        }
+
 @Suppress("LongMethod")
 @Composable
 fun PactNavDisplay(
@@ -117,13 +132,13 @@ fun PactNavDisplay(
     val requestsHost by rememberUpdatedState(requests)
     val backStack = rememberNavBackStack(navigationStateConfiguration, VaultKey)
     val select: (NavKey) -> Unit = { openDestination(backStack, it, onLeaveVault) }
+    val welcome =
+        WelcomeActions(
+            practice = { exercise -> select(exercise.destination) },
+            visible = { visible -> welcomeVisible = visible },
+        )
     VaultRequestEffect(vaultRequests) { openDestination(backStack, VaultKey, onLeaveVault) }
-    val current =
-        when (val top = backStack.last()) {
-            is ProfileKey -> AboutKey
-            ReplyPracticeKey -> RequestsKey
-            else -> top
-        }
+    val current = backStack.last().destination
     PactDestinations(
         current,
         select,
@@ -158,19 +173,7 @@ fun PactNavDisplay(
                     entryDecorators = decorators,
                     entryProvider =
                         entryProvider {
-                            entry<VaultKey> {
-                                content(
-                                    WelcomeActions(
-                                        practice = {
-                                            select(
-                                                if (it == WelcomePractice.Codes) ContactsKey
-                                                else ReplyPracticeKey,
-                                            )
-                                        },
-                                        visible = { welcomeVisible = it },
-                                    ),
-                                )
-                            }
+                            entry<VaultKey> { content(welcome) }
                             aboutEntries(
                                 paneSelection = pane,
                                 bounds = bounds,

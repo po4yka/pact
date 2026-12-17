@@ -2,138 +2,176 @@
 
 package dev.po4yka.pact.feature.vault
 
-internal fun WelcomeInk.draw(frame: WelcomeFrame) {
-    val (a, b) = frame
-    for (right in listOf(false, true)) {
-        val shape = frame.device(right)
-        at(shape.x, shape.y, shape.scale, shape.turn) {
-            val outline = if (right) 1 - frame.mark else 1f
-            if (outline > 0f) tint(outline).box(shape.width, shape.height, shape.radius, shape.pen)
-            val bars =
-                when {
-                    a.hasPhone(right) && b.hasPhone(right) -> 1f
-                    a.hasPhone(right) -> frame.outgoing
-                    b.hasPhone(right) -> frame.incoming
-                    else -> 0f
-                }
-            if (bars > 0f) {
-                val y = shape.height / 2 - 7
-                tint(bars).line(-5f, -y, 5f, -y, width = 2.5f)
-                tint(bars).line(-6f, y, 6f, y, width = 2.5f)
-            }
-            if (frame.outgoing > 0f) tint(frame.outgoing).details(a, right)
-            if (frame.incoming > 0f) tint(frame.incoming).details(b, right)
-        }
+import androidx.compose.ui.graphics.Path
+
+private fun strokePath(vararg coordinates: Float) =
+    Path().apply {
+        moveTo(coordinates[0], coordinates[1])
+        for (i in 2 until coordinates.size step 2) lineTo(coordinates[i], coordinates[i + 1])
     }
-    if (frame.outgoing > 0f) tint(frame.outgoing).accents(a)
-    if (frame.incoming > 0f) tint(frame.incoming).accents(b)
+
+private val checkMark = strokePath(-7f, 0f, -2f, 5f, 8f, -6f)
+private val paper = listOf(strokePath(-13f, -17f, 12f, -17f), strokePath(-13f, -7f, 3f, -7f))
+private val hourHand = strokePath(0f, 0f, -7f, -4f)
+private val minuteHand = strokePath(0f, 0f, 0f, -14f)
+private val questionTail = strokePath(-7f, 16f, -14f, 21f, -14f, 15f)
+private val questionStem = strokePath(1.3f, 0.8f, 0f, 3f)
+private val codeStrokes =
+    listOf(
+        strokePath(-13f, -5f, -7f, -5f, -7f, 0f, -13f, 0f, -13f, 5f, -7f, 5f),
+        strokePath(-3f, -5f, -3f, 0f, 3f, 0f),
+        strokePath(3f, -5f, 3f, 5f),
+        strokePath(7f, -5f, 13f, -5f, 9f, 5f),
+    )
+private val greeting =
+    listOf(
+        strokePath(0f, 0f, 0f, -8f),
+        strokePath(-7f, 3f, -12f, -2f),
+        strokePath(7f, 3f, 12f, -2f),
+    )
+private val equalSign = listOf(strokePath(-8f, -4f, 8f, -4f), strokePath(-8f, 4f, 8f, 4f))
+private val arrowShaft = strokePath(-8f, 0f, 9f, 0f)
+private val arrowHead = strokePath(2f, -7f, 9f, 0f, 2f, 7f)
+private val replyTail = strokePath(-6f, 15f, -15f, 22f, -15f, 10f)
+private val signature = strokePath(-2f, 4f, 2f, -3f, 3f, 2f, 7f, -1f)
+private val crossDown = strokePath(-3.5f, -3.5f, 3.5f, 3.5f)
+private val crossUp = strokePath(-3.5f, 3.5f, 3.5f, -3.5f)
+private val waveHeights = floatArrayOf(5f, 10f, 16f, 8f, 4f)
+private val trail = -25..-3 step 11
+
+internal fun WelcomeInk.draw(frame: WelcomeFrame) {
+    device(frame, right = false)
+    device(frame, right = true)
+    if (frame.outgoing > 0f) tint(frame.outgoing).accents(frame.start)
+    if (frame.incoming > 0f) tint(frame.incoming).accents(frame.end)
     packet(frame)
+}
+
+private fun WelcomeInk.device(frame: WelcomeFrame, right: Boolean) {
+    val (a, b) = frame
+    val shape = frame.device(right)
+    val bars =
+        when {
+            a.hasPhone(right) && b.hasPhone(right) -> 1f
+            a.hasPhone(right) -> frame.outgoing
+            b.hasPhone(right) -> frame.incoming
+            else -> 0f
+        }
+    at(shape.x, shape.y, shape.scale, shape.turn) {
+        val outline = if (right) 1 - frame.mark else 1f
+        if (outline > 0f) tint(outline).box(shape.width, shape.height, shape.radius, shape.pen)
+        if (bars > 0f) {
+            val y = shape.height / 2 - 7
+            val speaker = strokePath(-5f, -y, 5f, -y)
+            val home = strokePath(-6f, y, 6f, y)
+            val phoneInk = tint(bars)
+            phoneInk.line(speaker, width = 2.5f)
+            phoneInk.line(home, width = 2.5f)
+        }
+        if (frame.outgoing > 0f) tint(frame.outgoing).details(a, right)
+        if (frame.incoming > 0f) tint(frame.incoming).details(b, right)
+    }
 }
 
 private fun WelcomeInk.details(pose: WelcomePose, right: Boolean) {
     when (pose.page) {
-        WelcomeStep.Meet -> at(0f, 30f) { arc(17f, 180f, 360f) }
+        WelcomeStep.Meet -> at(x = 0f, y = 30f) { arc(radius = 17f, from = 180f, to = 360f) }
         WelcomeStep.Compare,
         WelcomeStep.Request,
         WelcomeStep.Reply -> Unit
         WelcomeStep.Decide,
         WelcomeStep.Ready ->
             if (right) {
-                at(0f, 0f, pose.beat(2)) { checkMark() }
-            } else paper()
+                at(0f, 0f, pose.beat(2)) { line(checkMark) }
+            } else lines(paper)
         WelcomeStep.Call -> if (right) question() else voice(pose)
         WelcomeStep.Pair -> {
-            code()
+            lines(codeStrokes, width = 2f)
             val half = 3 * pose.beat(2) + 10 * pose.beat(5)
             val x = 10 * (pose.beat(3) + pose.beat(4) - 1) * (1 - pose.beat(5))
-            if (half > 0) line(x - half, 12f, x + half, 12f, width = 2f)
+            if (half > 0) {
+                val highlight = strokePath(x - half, 12f, x + half, 12f)
+                line(highlight, width = 2f)
+            }
         }
         WelcomeStep.Expiry ->
             if (right) {
                 at(0f, 0f, pose.beat(2)) {
-                    line(0f, 0f, -7f, -4f)
+                    line(hourHand)
                     val turn = 90 * (pose.beat(3) + pose.beat(4) + pose.beat(5) - 3)
-                    at(0f, 0f, turn = turn) { line(0f, 0f, 0f, -14f) }
+                    at(0f, 0f, turn = turn) { line(minuteHand) }
                     dot(0f, 0f, radius = 2.4f)
                 }
             } else {
-                paper()
-                at(-5f, 10f, pose.beat(1)) { checkMark() }
+                lines(paper)
+                at(x = -5f, y = 10f, scale = pose.beat(1)) { line(checkMark) }
             }
-        WelcomeStep.Practice -> if (!right) at(0f, 0f, pose.beat(1)) { code() }
+        WelcomeStep.Practice ->
+            if (!right) at(0f, 0f, pose.beat(1)) { lines(codeStrokes, width = 2f) }
     }
 }
 
-private fun WelcomeInk.checkMark() = line(-7f, 0f, -2f, 5f, 8f, -6f)
-
-private fun WelcomeInk.paper() {
-    line(-13f, -17f, 12f, -17f)
-    line(-13f, -7f, 3f, -7f)
-}
-
 private fun WelcomeInk.voice(pose: WelcomePose) {
-    val heights = floatArrayOf(5f, 10f, 16f, 8f, 4f)
-    for (i in -2..2) {
-        val height = heights[i + 2] + pose.ring * (if (i % 2 == 0) -3 else 5)
-        val extent = height * (1 - pose.beat(5))
-        line(i * 6f, -extent, i * 6f, extent.coerceAtLeast(0.1f))
+    for ((index, height) in waveHeights.withIndex()) {
+        val x = (index - 2) * 6f
+        val amplitude = height + pose.ring * (if (index % 2 == 0) -3 else 5)
+        val extent = amplitude * (1 - pose.beat(5))
+        val bar = strokePath(x, -extent, x, extent.coerceAtLeast(0.1f))
+        line(bar)
     }
 }
 
 private fun WelcomeInk.question() {
-    line(-7f, 16f, -14f, 21f, -14f, 15f)
-    at(0f, -4f) { arc(5f, 190f, 435f, pen = 2.6f) }
-    line(1.3f, 0.8f, 0f, 3f, width = 2.6f)
-    dot(0f, 9f, radius = 1.6f)
-}
-
-private fun WelcomeInk.code() {
-    line(-13f, -5f, -7f, -5f, -7f, 0f, -13f, 0f, -13f, 5f, -7f, 5f, width = 2f)
-    line(-3f, -5f, -3f, 0f, 3f, 0f, width = 2f)
-    line(3f, -5f, 3f, 5f, width = 2f)
-    line(7f, -5f, 13f, -5f, 9f, 5f, width = 2f)
+    line(questionTail)
+    at(x = 0f, y = -4f) { arc(radius = 5f, from = 190f, to = 435f, pen = 2.6f) }
+    line(questionStem, width = 2.6f)
+    dot(x = 0f, y = 9f, radius = 1.6f)
 }
 
 private fun WelcomeInk.accents(pose: WelcomePose) {
     when (pose.page) {
         WelcomeStep.Meet ->
-            at(58f, 17f, pose.beat(2)) {
-                line(0f, 0f, 0f, -8f)
-                line(-7f, 3f, -12f, -2f)
-                line(7f, 3f, 12f, -2f)
+            at(x = 58f, y = 17f, scale = pose.beat(2)) {
+                lines(greeting)
             }
         WelcomeStep.Compare ->
-            at(56f, 42f, pose.beat(2)) {
-                line(-8f, -4f, 8f, -4f)
-                line(-8f, 4f, 8f, 4f)
+            at(x = 56f, y = STAGE_Y, scale = pose.beat(2)) {
+                lines(equalSign)
             }
-        WelcomeStep.Call ->
-            if (pose.ring > 0) {
-                for (side in -1..1 step 2) {
-                    at(45f, 42f, turn = if (side > 0) 0f else 180f) {
-                        arc(32f, -22 * pose.ring, 22 * pose.ring)
-                        arc(40f, -22 * pose.ring, 22 * pose.ring)
-                    }
-                }
-            }
+        WelcomeStep.Call -> ring(pose.ring)
         WelcomeStep.Request,
-        WelcomeStep.Reply ->
-            if (pose.beat(4) > 0) {
-                at(90f, 42f, turn = if (pose.page == WelcomeStep.Reply) 180f else 0f) {
-                    for (x in -25..-3 step 11) dot(x.toFloat(), 0f, radius = 2 * pose.beat(4))
-                    at(16f, 0f, pose.beat(5)) {
-                        line(-8f, 0f, 9f, 0f)
-                        line(2f, -7f, 9f, 0f, 2f, 7f)
-                    }
-                }
-            }
+        WelcomeStep.Reply -> transferTrail(pose)
         WelcomeStep.Practice ->
-            at(131 + 17 * pose.beat(2), 42f, pose.beat(2)) {
-                line(-6f, 15f, -15f, 22f, -15f, 10f)
-                box(44f, 34f, radius = 9f)
-                checkMark()
+            at(x = 131 + 17 * pose.beat(2), y = STAGE_Y, scale = pose.beat(2)) {
+                line(replyTail)
+                box(width = 44f, height = 34f, radius = 9f)
+                line(checkMark)
             }
         else -> Unit
+    }
+}
+
+private fun WelcomeInk.ring(amount: Float) {
+    if (amount <= 0f) return
+    val sweep = 22 * amount
+    for (side in -1..1 step 2) {
+        at(x = 45f, y = STAGE_Y, turn = if (side > 0) 0f else 180f) {
+            arc(radius = 32f, from = -sweep, to = sweep)
+            arc(radius = 40f, from = -sweep, to = sweep)
+        }
+    }
+}
+
+private fun WelcomeInk.transferTrail(pose: WelcomePose) {
+    val dots = pose.beat(4)
+    if (dots <= 0f) return
+    val arrow = pose.beat(5)
+    at(STAGE_X, STAGE_Y, turn = if (pose.page == WelcomeStep.Reply) 180f else 0f) {
+        for (x in trail) dot(x.toFloat(), 0f, radius = 2 * dots)
+        at(x = 16f, y = 0f, scale = arrow) {
+            line(arrowShaft)
+            line(arrowHead)
+        }
     }
 }
 
@@ -159,15 +197,16 @@ private fun WelcomeInk.packet(frame: WelcomeFrame) {
             }
         val match = (-fold).coerceAtLeast(0f)
         val reply = fold.coerceAtLeast(0f)
-        line(
-            -12 + 5 * match + 5 * reply,
-            -7 + 7 * match - 2 * reply,
-            -2 * match,
-            1 + 4 * match - 10 * reply,
-            12 - 4 * match - 6 * reply,
-            -7 + match - 2 * reply,
-            width = 2.3f + 0.7f * match - 0.3f * reply,
-        )
+        val flap =
+            strokePath(
+                -12 + 5 * match + 5 * reply,
+                -7 + 7 * match - 2 * reply,
+                -2 * match,
+                1 + 4 * match - 10 * reply,
+                12 - 4 * match - 6 * reply,
+                -7 + match - 2 * reply,
+            )
+        line(flap, width = 2.3f + 0.7f * match - 0.3f * reply)
         if (frame.outgoing > 0f) tint(frame.outgoing).stamp(a)
         if (frame.incoming > 0f) tint(frame.incoming).stamp(b)
     }
@@ -176,21 +215,25 @@ private fun WelcomeInk.packet(frame: WelcomeFrame) {
 private fun WelcomeInk.stamp(pose: WelcomePose) {
     when (pose.page) {
         WelcomeStep.Request ->
-            at(9f, 11 + 5 * pose.beat(1), pose.beat(1)) {
+            at(x = 9f, y = 11 + 5 * pose.beat(1), scale = pose.beat(1)) {
                 val lift = 5 * (1 - pose.beat(2))
                 clearShackle(lift)
-                at(0f, -8 - lift) { arc(4.5f, 180f, 360f, pen = 2.4f) }
-                line(-4.5f, -8 - lift, -4.5f, -4f, width = 2.4f)
-                line(4.5f, -8 - lift, 4.5f, -5 - lift, width = 2.4f)
-                box(16f, 12f, radius = 3f, pen = 2.4f)
+                val top = -8 - lift
+                val shackleRadius = 4.5f
+                val hinge = strokePath(-shackleRadius, top, -shackleRadius, -4f)
+                val latch = strokePath(shackleRadius, top, shackleRadius, -5 - lift)
+                at(0f, top) { arc(shackleRadius, from = 180f, to = 360f, pen = 2.4f) }
+                line(hinge, width = 2.4f)
+                line(latch, width = 2.4f)
+                box(width = 16f, height = 12f, radius = 3f, pen = 2.4f)
                 dot(0f, 0f, radius = 1.5f)
             }
         WelcomeStep.Reply -> {
-            at(-6f, -1f, pose.beat(1)) { line(-2f, 4f, 2f, -3f, 3f, 2f, 7f, -1f, width = 2f) }
-            at(7f, 9f, pose.beat(2)) {
-                box(20f, 20f, radius = 10f, pen = 2.5f)
-                line(-3.5f, -3.5f, 3.5f, 3.5f, width = 2.3f)
-                line(-3.5f, 3.5f, 3.5f, -3.5f, width = 2.3f)
+            at(x = -6f, y = -1f, scale = pose.beat(1)) { line(signature, width = 2f) }
+            at(x = 7f, y = 9f, scale = pose.beat(2)) {
+                box(width = 20f, height = 20f, radius = 10f, pen = 2.5f)
+                line(crossDown, width = 2.3f)
+                line(crossUp, width = 2.3f)
             }
         }
         else -> Unit

@@ -37,7 +37,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
@@ -85,65 +84,49 @@ fun VaultScreen(
     val state by model.uiState.collectAsStateWithLifecycle(minActiveState = Lifecycle.State.CREATED)
     val hapticsEnabled by model.hapticsEnabled.collectAsStateWithLifecycle()
     VaultLifecycle(model.feedbackEvents, state, model::checkEntry)
-    val lesson by model.welcomeLesson.collectAsStateWithLifecycle()
-    val currentLesson = lesson
-    val welcome = currentLesson?.visibleIn(state)
-    if (welcome != null && state.status == null && !state.busy) {
-        DisposableEffect(Unit) {
-            welcomeActions.visible(true)
-            onDispose { welcomeActions.visible(false) }
-        }
-        Welcome(
-            welcome,
-            currentLesson.playback,
-            model::selectWelcomeStep,
-            welcomeActions.practice,
-            modifier,
-        )
-        return
-    }
-    var attempt by remember { mutableIntStateOf(0) }
-    val support = if (state.status == null) deviceSupport(attempt) else null
-    val compression = rememberVaultCompression(state.operation)
-    VaultContent(
-        state,
-        support,
-        onAccess = { action ->
-            when (action) {
-                VaultEntry.CREATE,
-                VaultEntry.RESUME -> model.create()
-                VaultEntry.UNLOCK -> model.unlock()
-                null -> {
-                    attempt++
-                    model.checkEntry()
+    model.welcome.WelcomeOrVault(state, welcomeActions, modifier) {
+        var attempt by remember { mutableIntStateOf(0) }
+        val compression = rememberVaultCompression(state.operation)
+        VaultContent(
+            state,
+            support = if (state.status == null) deviceSupport(attempt) else null,
+            onAccess = { action ->
+                when (action) {
+                    VaultEntry.CREATE,
+                    VaultEntry.RESUME -> model.create()
+                    VaultEntry.UNLOCK -> model.unlock()
+                    null -> {
+                        attempt++
+                        model.checkEntry()
+                    }
                 }
+            },
+            onLock = {
+                model.lock()
+                onManualLock()
+            },
+            entrance = model.discEntrance,
+            onHelp = model.welcome::openHelp,
+            compression = compression,
+            modifier = modifier,
+        ) { status ->
+            key(model.sessionKey) {
+                VaultSettings(
+                    status,
+                    state.operation,
+                    state.completed,
+                    VaultActions(
+                        save = model::save,
+                        rotate = model::rotate,
+                        verify = model::verifySeed,
+                        rotateRecipient = { model.rotateRecipient(status) },
+                    ),
+                    reconciled = state.reconciled,
+                    compression = compression,
+                    hapticsEnabled = hapticsEnabled,
+                    onHapticsChange = model::setHapticsEnabled,
+                )
             }
-        },
-        onLock = {
-            model.lock()
-            onManualLock()
-        },
-        entrance = model.discEntrance,
-        onHelp = model::openHelp,
-        compression = compression,
-        modifier = modifier,
-    ) { status ->
-        key(model.sessionKey) {
-            VaultSettings(
-                status,
-                state.operation,
-                state.completed,
-                VaultActions(
-                    save = model::save,
-                    rotate = model::rotate,
-                    verify = model::verifySeed,
-                    rotateRecipient = { model.rotateRecipient(status) },
-                ),
-                reconciled = state.reconciled,
-                compression = compression,
-                hapticsEnabled = hapticsEnabled,
-                onHapticsChange = model::setHapticsEnabled,
-            )
         }
     }
 }

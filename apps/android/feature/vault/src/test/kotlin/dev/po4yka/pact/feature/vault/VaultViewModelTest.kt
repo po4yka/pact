@@ -27,15 +27,15 @@ class VaultViewModelTest {
     fun reopenedLessonSurvivesActivityReplacementUntilClosed() = runTest {
         val model = VaultViewModel(StandardTestDispatcher(testScheduler))
         val setup = VaultUiState(entry = VaultEntry.RESUME)
-        model.selectWelcomeStep(null)
-        model.openHelp()
-        model.selectWelcomeStep(WelcomeStep.Pair)
+        model.welcome.select(null)
+        model.welcome.openHelp()
+        model.welcome.select(WelcomeStep.Pair)
         model.leaveForeground()
         model.enterForeground { RecordingVault() }
-        val restored = model.welcomeLesson.value
+        val restored = model.welcome.current.value
         assertEquals(WelcomeStep.Pair, restored?.visibleIn(setup))
-        model.selectWelcomeStep(null)
-        assertNull(model.welcomeLesson.value)
+        model.welcome.select(null)
+        assertNull(model.welcome.current.value)
     }
 
     @Test

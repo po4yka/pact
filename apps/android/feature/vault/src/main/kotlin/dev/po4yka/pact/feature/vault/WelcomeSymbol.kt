@@ -36,20 +36,9 @@ import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.PactMark
 import kotlinx.coroutines.delay
 
-/** Time to read each pose in milliseconds. Only the shared springs move the paths. */
-internal fun WelcomeStep.cues(): LongArray =
-    when (this) {
-        WelcomeStep.Meet,
-        WelcomeStep.Compare -> longArrayOf(60, 330)
-        WelcomeStep.Decide,
-        WelcomeStep.Ready -> longArrayOf(50, 260)
-        WelcomeStep.Call -> longArrayOf(120, 260, 270, 260, 350, 320)
-        WelcomeStep.Pair -> longArrayOf(200, 430, 330, 330, 480)
-        WelcomeStep.Request -> longArrayOf(240, 490, 490, 470, 370)
-        WelcomeStep.Reply -> longArrayOf(210, 430, 490, 420, 400)
-        WelcomeStep.Expiry -> longArrayOf(180, 410, 440, 440, 440)
-        WelcomeStep.Practice -> longArrayOf(180, 340)
-    }
+private const val VIEWPORT_WIDTH = 208
+private const val VIEWPORT_HEIGHT = 84
+private const val MARK_SIZE = 52
 
 /** Keep the last poses so a new tap can redirect a spring that is still moving. */
 internal data class WelcomeTrack(
@@ -81,6 +70,14 @@ internal data class WelcomeTrack(
         )
     }
 
+    fun enter(end: WelcomePose, manual: Boolean, paused: Boolean): WelcomeTrack =
+        when {
+            manual -> WelcomeTrack(end)
+            current.page == end.page -> this
+            paused || end.page < current.page -> advance(end)
+            else -> advance(WelcomePose(end.page))
+        }
+
     fun frame(position: Float): WelcomeFrame {
         val index =
             (poses.lastIndex + stride * (position - cursor)).coerceIn(0f, poses.lastIndex.toFloat())
@@ -91,6 +88,22 @@ internal data class WelcomeTrack(
     }
 }
 
+private fun WelcomePlayback.initialTrack(
+    end: WelcomePose,
+    manual: Boolean,
+    paused: Boolean,
+): WelcomeTrack {
+    val saved = cue
+    val start =
+        when {
+            manual -> end
+            saved != null -> WelcomePose(end.page, saved)
+            paused -> end
+            else -> WelcomePose(end.page)
+        }
+    return WelcomeTrack(start)
+}
+
 @Composable
 internal fun rememberWelcomeFrame(
     page: WelcomeStep,
@@ -99,32 +112,13 @@ internal fun rememberWelcomeFrame(
     playback: WelcomePlayback,
 ): State<WelcomeFrame> {
     val paused = playback.paused && page.isScene
-    val waits = remember(page) { page.cues() }
+    val waits = page.cues
     val end = WelcomePose(page, waits.size.toFloat())
-    var track by remember {
-        mutableStateOf(
-            WelcomeTrack(
-                when {
-                    manual -> end
-                    playback.cue != null -> WelcomePose(page, checkNotNull(playback.cue))
-                    paused -> end
-                    else -> WelcomePose(page)
-                },
-            ),
-        )
-    }
+    var track by remember { mutableStateOf(playback.initialTrack(end, manual, paused)) }
     LaunchedEffect(page, active, manual, paused) {
-        if (manual) {
-            playback.cue = end.cue
-            track = WelcomeTrack(end)
-            return@LaunchedEffect
-        }
-        if (track.current.page != page) {
-            val settle = paused || page < track.current.page
-            track = track.advance(if (settle) end else WelcomePose(page))
-        }
+        track = track.enter(end, manual, paused)
         playback.cue = track.current.cue
-        if (paused || !active) return@LaunchedEffect
+        if (manual || paused || !active) return@LaunchedEffect
         while (track.current.cue < waits.size) {
             val interval = waits[track.current.cue.toInt()]
             val duration = playback.remaining(interval)
@@ -154,22 +148,24 @@ internal fun WelcomeDrawing(page: WelcomeStep, frame: () -> WelcomeFrame) {
             val code = stringResource(R.string.welcome_pair_code)
             Modifier.semantics { contentDescription = code }
         } else Modifier
-    Box(Modifier.size(208.dp, 84.dp).then(description)) {
+    Box(Modifier.size(VIEWPORT_WIDTH.dp, VIEWPORT_HEIGHT.dp).then(description)) {
         Canvas(Modifier.matchParentSize()) {
-            scale(size.width / 208f, size.height / 84f, pivot = Offset.Zero) {
+            scale(size.width / VIEWPORT_WIDTH, size.height / VIEWPORT_HEIGHT, pivot = Offset.Zero) {
                 WelcomeInk(this, ink, paper).draw(frame())
             }
         }
         PactMark(
-            Modifier.offset(x = 64.dp, y = 16.dp).size(52.dp).graphicsLayer {
-                val pose = frame()
-                alpha = pose.mark
-                if (alpha > 0f) {
-                    val circle = pose.device(true)
-                    translationX = (circle.x - 90).dp.toPx()
-                    translationY = (circle.y - 42).dp.toPx()
-                }
-            },
+            Modifier.offset(x = (STAGE_X - MARK_SIZE / 2).dp, y = (STAGE_Y - MARK_SIZE / 2).dp)
+                .size(MARK_SIZE.dp)
+                .graphicsLayer {
+                    val pose = frame()
+                    alpha = pose.mark
+                    if (alpha > 0f) {
+                        val circle = pose.device(true)
+                        translationX = (circle.x - STAGE_X).dp.toPx()
+                        translationY = (circle.y - STAGE_Y).dp.toPx()
+                    }
+                },
         )
     }
 }
@@ -196,11 +192,12 @@ internal class WelcomeInk(
 
     private fun pen(width: Float) = Stroke(width, cap = StrokeCap.Round, join = StrokeJoin.Round)
 
-    fun line(vararg coordinates: Float, width: Float = 3f) {
-        val path = Path()
-        path.moveTo(coordinates[0], coordinates[1])
-        for (i in 2 until coordinates.size step 2) path.lineTo(coordinates[i], coordinates[i + 1])
+    fun line(path: Path, width: Float = 3f) {
         canvas.drawPath(path, ink, style = pen(width))
+    }
+
+    fun lines(paths: List<Path>, width: Float = 3f) {
+        for (path in paths) line(path, width)
     }
 
     fun box(width: Float, height: Float, radius: Float, pen: Float = 3f) {
@@ -228,11 +225,13 @@ internal class WelcomeInk(
     }
 
     fun clearShackle(lift: Float) {
+        val radius = 8f
+        val top = -2 * radius - lift
         canvas.drawRoundRect(
             background,
-            Offset(-8f, -16 - lift),
-            Size(16f, 17 + lift),
-            CornerRadius(8f),
+            Offset(-radius, top),
+            Size(2 * radius, 1 - top),
+            CornerRadius(radius),
         )
     }
 }

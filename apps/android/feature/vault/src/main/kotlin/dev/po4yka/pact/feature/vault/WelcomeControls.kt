@@ -43,6 +43,13 @@ import dev.po4yka.pact.core.designsystem.PactMark
 import kotlin.math.abs
 import kotlinx.coroutines.delay
 
+private const val PLAYBACK_FADE = 0.36f
+private const val PLAYBACK_SHRINK = 0.035f
+private const val BACK_ROTATION = 180f
+private const val SCENE_DURATION_MS = 8_000L
+private const val TICK_MS = 50L
+private const val SCENE_TICKS = SCENE_DURATION_MS / TICK_MS
+
 /** Keep the native button's colors while retiring both its action and its accessibility node. */
 @Composable
 private fun ControlLayer(
@@ -53,7 +60,7 @@ private fun ControlLayer(
     button: @Composable (() -> Unit) -> Unit,
 ) {
     Box(Modifier.controlMotion(amount, offset, current)) {
-        button { if (current && amount > 0.5f) onClick() }
+        button { if (current && amount > CONTROL_THRESHOLD) onClick() }
     }
 }
 
@@ -73,7 +80,7 @@ internal fun WelcomeControls(
     ) {
         if (back > 0f) {
             val current = page == WelcomeStep.Practice
-            ControlLayer(back, -6f, current, { select(page.previous) }) { click ->
+            ControlLayer(back, offset = -6f, current, { select(page.previous) }) { click ->
                 IconButton(onClick = click) {
                     Icon(
                         painterResource(R.drawable.vault_back),
@@ -84,7 +91,7 @@ internal fun WelcomeControls(
             }
         } else if (brand > 0f) {
             Row(
-                Modifier.controlMotion(brand, -6f),
+                Modifier.controlMotion(brand, offset = -6f),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -100,23 +107,27 @@ internal fun WelcomeControls(
         Spacer(Modifier.weight(1f))
         if (skip > 0f) {
             val current = page.previous != null
-            ControlLayer(skip, -8f, current, { select(null) }) { click ->
+            ControlLayer(skip, offset = -8f, current, { select(null) }) { click ->
                 TextButton(onClick = click) { Text(stringResource(R.string.welcome_skip)) }
             }
         }
     }
 }
 
+internal data class WelcomeNavigation(
+    val page: WelcomeStep,
+    val manual: Boolean,
+    val active: Boolean,
+    val playback: WelcomePlayback,
+)
+
 @Composable
 internal fun WelcomeFooter(
-    page: WelcomeStep,
+    navigation: WelcomeNavigation,
     frame: WelcomeFrame,
-    manual: Boolean,
     go: (WelcomeStep?, WelcomePractice?) -> Unit,
-    playback: WelcomePlayback,
-    active: Boolean,
 ) {
-    val paused = playback.paused
+    val page = navigation.page
     val scene =
         when {
             page.isScene -> page
@@ -124,65 +135,82 @@ internal fun WelcomeFooter(
             frame.end.page.isScene -> frame.end.page
             else -> null
         }
-    if (scene != null) {
-        val current = page.isScene && active
-        val arrows = WelcomeControl.Arrows.visibility(frame)
-        val play = WelcomeControl.Playback.visibility(frame)
-        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Box(Modifier.controlMotion(WelcomeControl.Meter.visibility(frame), 8f, current)) {
-                SceneMeter(
-                    scene.index,
-                    playback,
-                    playing = current && !manual && !paused,
-                    manual = manual,
-                ) {
-                    go(page.next, null)
-                }
-            }
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                ControlLayer(arrows, 14f, current, { go(page.previous, null) }) {
-                    SceneArrow(true, it)
-                }
-                if (manual) {
-                    Text(
-                        stringResource(
-                            R.string.welcome_step,
-                            scene.index + 1,
-                            WelcomeStep.sceneCount,
-                        ),
-                        modifier = Modifier.weight(1f),
-                        textAlign = TextAlign.Center,
-                        color = MaterialTheme.colorScheme.onBackground,
-                    )
-                } else {
-                    ControlLayer(play, 10f, current, { playback.paused = !paused }) {
-                        PlaybackButton(paused, it)
-                    }
-                }
-                ControlLayer(arrows, 14f, current, { go(page.next, null) }) {
-                    SceneArrow(false, it)
-                }
-            }
-        }
-    }
+    if (scene != null) SceneNavigation(navigation, frame, scene) { go(it, null) }
     val last = frame.start.page == WelcomeStep.Practice || frame.end.page == WelcomeStep.Practice
     val target = if (last) WelcomeStep.Practice else WelcomeStep.Ready
-    if (frame.start.page == target || frame.end.page == target) {
-        val primary = WelcomeControl.Primary.visibility(frame)
-        val secondary = WelcomeControl.Secondary.visibility(frame)
-        val current = active && page == target
-        if (current || primary > 0f || secondary > 0f) {
-            WelcomeChoices(last, primary, secondary, current) { first ->
-                if (last) {
-                    go(null, if (first) WelcomePractice.Codes else WelcomePractice.Replies)
-                } else {
-                    playback.paused = false
-                    go(if (first) WelcomeStep.Call else null, null)
+    if (frame.start.page != target && frame.end.page != target) return
+    val primary = WelcomeControl.Primary.visibility(frame)
+    val secondary = WelcomeControl.Secondary.visibility(frame)
+    val current = navigation.active && page == target
+    if (current || primary > 0f || secondary > 0f) {
+        WelcomeChoices(last, primary, secondary, current) { first ->
+            navigation.choose(last, first, go)
+        }
+    }
+}
+
+private fun WelcomeNavigation.choose(
+    last: Boolean,
+    first: Boolean,
+    go: (WelcomeStep?, WelcomePractice?) -> Unit,
+) {
+    if (last) {
+        go(null, if (first) WelcomePractice.Codes else WelcomePractice.Replies)
+    } else {
+        playback.paused = false
+        go(if (first) WelcomeStep.Call else null, null)
+    }
+}
+
+@Composable
+private fun SceneNavigation(
+    navigation: WelcomeNavigation,
+    frame: WelcomeFrame,
+    scene: WelcomeStep,
+    select: (WelcomeStep?) -> Unit,
+) {
+    val (page, manual, active, playback) = navigation
+    val paused = playback.paused
+    val current = page.isScene && active
+    val arrows = WelcomeControl.Arrows.visibility(frame)
+    val play = WelcomeControl.Playback.visibility(frame)
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Box(Modifier.controlMotion(WelcomeControl.Meter.visibility(frame), offset = 8f, current)) {
+            SceneMeter(
+                scene.index,
+                playback,
+                playing = current && !manual && !paused,
+                manual = manual,
+            ) {
+                select(page.next)
+            }
+        }
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            ControlLayer(arrows, offset = 14f, current, { select(page.previous) }) {
+                SceneArrow(true, it)
+            }
+            if (manual) {
+                Text(
+                    stringResource(
+                        R.string.welcome_step,
+                        scene.index + 1,
+                        WelcomeStep.sceneCount,
+                    ),
+                    modifier = Modifier.weight(1f),
+                    textAlign = TextAlign.Center,
+                    color = MaterialTheme.colorScheme.onBackground,
+                )
+            } else {
+                ControlLayer(play, offset = 10f, current, { playback.paused = !paused }) {
+                    PlaybackButton(paused, it)
                 }
+            }
+            ControlLayer(arrows, offset = 14f, current, { select(page.next) }) {
+                SceneArrow(false, it)
             }
         }
     }
@@ -202,8 +230,8 @@ private fun PlaybackButton(paused: Boolean, onClick: () -> Unit) {
             modifier =
                 Modifier.graphicsLayer {
                     val press = 1f - abs(2f * state - 1f).coerceAtMost(1f)
-                    alpha = 1f - 0.36f * press
-                    scaleX = 1f - 0.035f * press
+                    alpha = 1f - PLAYBACK_FADE * press
+                    scaleX = 1f - PLAYBACK_SHRINK * press
                     scaleY = scaleX
                 },
             style = MaterialTheme.typography.titleMedium,
@@ -220,7 +248,7 @@ private fun SceneArrow(back: Boolean, onClick: () -> Unit) {
         Icon(
             painterResource(R.drawable.vault_arrow),
             stringResource(if (back) R.string.welcome_back else R.string.welcome_forward),
-            Modifier.rotate(if (back) 180f else 0f).size(24.dp),
+            Modifier.rotate(if (back) BACK_ROTATION else 0f).size(24.dp),
             tint = MaterialTheme.colorScheme.onSurface,
         )
     }
@@ -237,7 +265,7 @@ private fun WelcomeChoices(
     val action = Modifier.fillMaxWidth().heightIn(min = 56.dp)
     val colors = MaterialTheme.colorScheme
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        ControlLayer(primary, 14f, current, { choose(true) }) { click ->
+        ControlLayer(primary, offset = 14f, current, { choose(true) }) { click ->
             Button(
                 onClick = click,
                 modifier = action,
@@ -254,7 +282,7 @@ private fun WelcomeChoices(
                 )
             }
         }
-        ControlLayer(secondary, 18f, current, { choose(false) }) { click ->
+        ControlLayer(secondary, offset = 18f, current, { choose(false) }) { click ->
             FilledTonalButton(
                 onClick = click,
                 modifier = action,
@@ -281,8 +309,8 @@ private fun SceneMeter(
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     LaunchedEffect(index, playback, playing, lifecycle) {
         if (!playing || lifecycle != Lifecycle.State.RESUMED) return@LaunchedEffect
-        while (playback.ticks < 160) {
-            delay(50)
+        while (playback.ticks < SCENE_TICKS) {
+            delay(TICK_MS)
             playback.ticks++
         }
         finish()
@@ -297,7 +325,7 @@ private fun SceneMeter(
             val fraction =
                 when {
                     item < index -> 1f
-                    item == index -> (playback.ticks / 160f).coerceAtLeast(0.06f)
+                    item == index -> (playback.ticks / SCENE_TICKS.toFloat()).coerceAtLeast(0.06f)
                     else -> 0f
                 }
             val fill =
