@@ -4,16 +4,41 @@ import XCTest
 
 nonisolated final class PracticeUITests: XCTestCase {
     @MainActor
-    func testWelcomeLeadsToPracticeAndDoesNotReopenOnReturn() throws {
+    private func guide(_ entry: String, extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
+        app.launchArguments = ["-PactUITestFakeCore", "-PactUITestVault", entry] + extra
         app.launch()
-        let entry = app.buttons.matching(
-            NSPredicate(format: "label IN %@", ["Go to vault", "How Pact works"])
+        return app
+    }
+
+    @MainActor
+    func testGuideOpensFromSetupAndErrorButNotFromUnlock() {
+        for entry in ["resume", "failure"] {
+            let app = guide(entry)
+            let help = app.buttons["How Pact works"]
+            XCTAssertTrue(help.waitForExistence(timeout: 15))
+            XCTAssertFalse(app.buttons["See an example"].exists)
+            if entry == "failure" {
+                XCTAssertTrue(app.staticTexts["Vault unavailable"].exists)
+            }
+            help.tap()
+            XCTAssertTrue(app.buttons["See an example"].waitForExistence(timeout: 8))
+            app.terminate()
+        }
+        let app = guide("unlock")
+        let actions = app.buttons.matching(
+            NSPredicate(format: "label IN %@", ["Unlock vault", "Check again"])
         )
-        XCTAssertTrue(entry.firstMatch.waitForExistence(timeout: 15))
-        if app.buttons["How Pact works"].exists { app.buttons["How Pact works"].tap() }
+        XCTAssertTrue(actions.firstMatch.waitForExistence(timeout: 15))
+        XCTAssertFalse(app.buttons["How Pact works"].exists)
+        XCTAssertFalse(app.buttons["See an example"].exists)
+    }
+
+    @MainActor
+    func testWelcomeLeadsToPracticeAndDoesNotReopenOnReturn() throws {
+        let app = guide("create")
         let start = app.buttons["See an example"]
-        XCTAssertTrue(start.waitForExistence(timeout: 8))
+        XCTAssertTrue(start.waitForExistence(timeout: 15))
         XCTAssertFalse(app.tabBars.firstMatch.exists)
         capture(app, name: "welcome")
         try app.performAccessibilityAudit()
