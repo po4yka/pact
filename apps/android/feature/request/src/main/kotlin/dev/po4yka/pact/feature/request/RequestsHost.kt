@@ -27,6 +27,11 @@ import dev.po4yka.pact.core.ffi.TrustState
  * [onTask] reports true while a screen of one task shows (the review or the result). The
  * application hides its navigation bar then, so it does not cover the terms. [onEndSession] is the
  * "End session" action of the inbox. It is null when the build has no such action.
+ *
+ * The pairing flow needs the camera and a QR image. [qrMatrix] makes the grid of a QR part, and
+ * [scanner] is the camera slot. Without one of them the inbox has no pairing action, as in a
+ * release build. [onOpenCameraSettings] opens the system settings of the app when the camera is not
+ * allowed. It is null when the app cannot open them.
  */
 @Composable
 fun RequestsHost(
@@ -34,20 +39,38 @@ fun RequestsHost(
     modifier: Modifier = Modifier,
     onTask: (Boolean) -> Unit = {},
     onEndSession: (() -> Unit)? = null,
+    qrMatrix: ((String) -> QrMatrix)? = null,
+    scanner: PairingScanner? = null,
+    onOpenCameraSettings: (() -> Unit)? = null,
 ) {
     val route by model.route.collectAsState()
     val backProgress = rememberBackProgress()
     val report by rememberUpdatedState(onTask)
-    val task = route is RequestRoute.Review || route is RequestRoute.Result
+    val task =
+        route is RequestRoute.Review ||
+            route is RequestRoute.Result ||
+            route is RequestRoute.Pairing
+    val pairing = if (qrMatrix != null && scanner != null) PairingSlots(qrMatrix, scanner) else null
     LaunchedEffect(Unit) { model.refresh() }
     LaunchedEffect(task) { report(task) }
     DisposableEffect(Unit) { onDispose { report(false) } }
     when (val current = route) {
-        RequestRoute.Inbox -> InboxRoute(model, onEndSession, modifier)
+        RequestRoute.Inbox -> InboxRoute(model, onEndSession, pairing != null, modifier)
         is RequestRoute.Review -> ReviewRoute(model, current, modifier.backPreview(backProgress))
         is RequestRoute.Result ->
             ResultScreen(current.result, model::back, modifier.backPreview(backProgress))
         is RequestRoute.Send -> SendRoute(model, current.kind, modifier.backPreview(backProgress))
+        is RequestRoute.Pairing ->
+            if (pairing != null) {
+                PairingRoute(
+                    current.model,
+                    pairing,
+                    onOpenCameraSettings,
+                    modifier.backPreview(backProgress),
+                )
+            } else {
+                InboxRoute(model, onEndSession, false, modifier)
+            }
     }
     PaneBackHandler(enabled = route != RequestRoute.Inbox, backProgress, model::back)
 }
@@ -56,6 +79,7 @@ fun RequestsHost(
 private fun InboxRoute(
     model: InboxModel,
     onEndSession: (() -> Unit)?,
+    canPair: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val state by model.state.collectAsState()
@@ -69,7 +93,29 @@ private fun InboxRoute(
             sendContactCheck = model::sendContactCheck,
             paste = model::paste,
             endSession = onEndSession,
+            pair = if (canPair) model::startPairing else null,
         ),
+        modifier,
+    )
+}
+
+/** The two debug-only slots of the pairing flow. */
+private class PairingSlots(val qrMatrix: (String) -> QrMatrix, val scanner: PairingScanner)
+
+@Composable
+private fun PairingRoute(
+    model: PairingModel,
+    slots: PairingSlots,
+    onOpenCameraSettings: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+) {
+    val state by model.state.collectAsState()
+    PairingScreen(
+        state,
+        stringResource(R.string.inbox_contact_label),
+        PairingActions.of(model, onOpenCameraSettings),
+        slots.qrMatrix,
+        slots.scanner,
         modifier,
     )
 }

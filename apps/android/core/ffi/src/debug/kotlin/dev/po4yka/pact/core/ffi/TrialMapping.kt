@@ -4,6 +4,7 @@
 
 package dev.po4yka.pact.core.ffi
 
+import dev.po4yka.pact.core.ffi.generated.trial.TrialComparison
 import dev.po4yka.pact.core.ffi.generated.trial.TrialContactLink
 import dev.po4yka.pact.core.ffi.generated.trial.TrialDecision
 import dev.po4yka.pact.core.ffi.generated.trial.TrialException
@@ -13,6 +14,8 @@ import dev.po4yka.pact.core.ffi.generated.trial.TrialFreshnessProfile
 import dev.po4yka.pact.core.ffi.generated.trial.TrialIntentKind
 import dev.po4yka.pact.core.ffi.generated.trial.TrialKeyDataStatus
 import dev.po4yka.pact.core.ffi.generated.trial.TrialPublicKeys
+import dev.po4yka.pact.core.ffi.generated.trial.TrialQrKind
+import dev.po4yka.pact.core.ffi.generated.trial.TrialQrProgress
 import dev.po4yka.pact.core.ffi.generated.trial.TrialResult
 import dev.po4yka.pact.core.ffi.generated.trial.TrialReview
 import dev.po4yka.pact.core.ffi.generated.trial.TrialReviewTerms
@@ -87,6 +90,22 @@ internal fun TrialException.toRequestFailure(): RequestFailure =
         is TrialException.Cancelled -> RequestFailure.Cancelled
         is TrialException.OutcomeUnknown -> RequestFailure.OutcomeUnknown
         is TrialException.InternalFailure -> RequestFailure.Internal
+    }
+
+/** Copies the comparison of a pairing exchange. The copy changes no group. */
+internal fun TrialComparison.toModel(): PairingCode =
+    PairingCode(position.toInt(), total.toInt(), groups.toImmutableList())
+
+/** Copies the progress of a QR transfer. */
+internal fun TrialQrProgress.toModel(): QrProgress =
+    QrProgress(read.toInt(), total.toInt(), complete)
+
+internal fun QrKind.toTrial(): TrialQrKind =
+    when (this) {
+        QrKind.Offer -> TrialQrKind.OFFER
+        QrKind.Introduction -> TrialQrKind.INTRODUCTION
+        QrKind.Capsule -> TrialQrKind.CAPSULE
+        QrKind.Reply -> TrialQrKind.REPLY
     }
 
 private fun TrialFreshnessProfile.toModel(): Freshness =

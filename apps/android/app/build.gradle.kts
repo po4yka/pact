@@ -36,6 +36,13 @@ dependencies {
     implementation(libs.androidx.navigation3.ui)
     implementation(libs.kotlinx.serialization.core)
 
+    debugImplementation(libs.androidx.camera.core)
+    debugImplementation(libs.androidx.camera.camera2)
+    debugImplementation(libs.androidx.camera.lifecycle)
+    debugImplementation(libs.androidx.camera.compose)
+    debugImplementation(libs.zxing.core)
+    debugImplementation(libs.androidx.lifecycle.runtime.compose)
+
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.core)

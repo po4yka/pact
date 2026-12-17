@@ -2,12 +2,15 @@
 
 package dev.po4yka.pact
 
+import android.app.Activity
 import android.app.KeyguardManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.net.Uri
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -107,7 +110,14 @@ class MainActivity : ComponentActivity() {
                 }
                 session == null -> null
                 else -> { onTask ->
-                    RequestsHost(session.model, onTask = onTask, onEndSession = { trial.end() })
+                    RequestsHost(
+                        session.model,
+                        onTask = onTask,
+                        onEndSession = { trial.end() },
+                        qrMatrix = trialQrMatrix,
+                        scanner = trialScanner,
+                        onOpenCameraSettings = { openAppSettings() },
+                    )
                 }
             }
     }
@@ -206,4 +216,14 @@ class MainActivity : ComponentActivity() {
         lockForBackground()
         trial.end()
     }
+}
+
+/** Opens the system settings of this app, where the user can allow the camera. */
+internal fun Activity.openAppSettings() {
+    startActivity(
+        Intent(
+            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+            Uri.fromParts("package", packageName, null),
+        ),
+    )
 }

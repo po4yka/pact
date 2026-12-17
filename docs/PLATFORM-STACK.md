@@ -160,6 +160,8 @@ A feature module depends on `:core:*` modules only. It does not depend on anothe
 
 The preview uses `CameraXViewfinder` from `camera-compose`. An `ImageAnalysis` use case with `MlKitAnalyzer` gives the frames to the ML Kit barcode scanner. The scanner accepts only the QR format.
 
+The trial path of [ADR-038](adr/0038-candidate-decisions-and-trial-path.md) does not use ML Kit. Its scanner, in debug builds only, is CameraX 1.7.0 (`camera-core`, `camera-camera2`, `camera-lifecycle`, `camera-compose`) and ZXing core 3.5.4 (`com.google.zxing:core`, Java, Apache-2.0). ZXing also makes the QR image of a part (level M); the pairing screen draws it with a quiet zone of 4 modules, dark on light in each theme. A release build has neither library and no `CAMERA` permission. No build has the `INTERNET` permission: the build checks the merged manifest of each variant.
+
 **Decision of the user:** Pact uses the bundled ML Kit model. The other candidates were the Rust crates rxing 0.9.4 and rqrr 0.11.0, ZXing core 3.5.4 (Java), and zxing-cpp 3.2.0 (C++). The unbundled model and Google Code Scanner are not used, because they need Google Play Services on the device.
 
 Facts about the bundled model:

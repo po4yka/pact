@@ -7,7 +7,11 @@ import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.DecisionException
 import dev.po4yka.pact.core.ffi.DecisionFailure
 import dev.po4yka.pact.core.ffi.OperationId
+import dev.po4yka.pact.core.ffi.PairingCode
 import dev.po4yka.pact.core.ffi.PreparedRequest
+import dev.po4yka.pact.core.ffi.QrKind
+import dev.po4yka.pact.core.ffi.QrParts
+import dev.po4yka.pact.core.ffi.QrReader
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RequestSession
@@ -60,6 +64,24 @@ private class FakeSession : RequestSession {
 
     override suspend fun accept(reply: ByteArray): ResponseResult =
         guarded("accept") { confirmedResult() }
+
+    override suspend fun offer(): ByteArray = throw RequestException(RequestFailure.Unavailable)
+
+    override suspend fun compare(peer: ByteArray): PairingCode =
+        throw RequestException(RequestFailure.Unavailable)
+
+    override suspend fun introduce(): ByteArray = throw RequestException(RequestFailure.Unavailable)
+
+    override suspend fun inspect(introduction: ByteArray): PairingCode =
+        throw RequestException(RequestFailure.Unavailable)
+
+    override suspend fun pair(): Unit = throw RequestException(RequestFailure.Unavailable)
+
+    override fun qrParts(kind: QrKind, bytes: ByteArray): QrParts =
+        throw RequestException(RequestFailure.Unavailable)
+
+    override fun qrReader(kind: QrKind): QrReader =
+        throw RequestException(RequestFailure.Unavailable)
 
     override fun lock() {
         locked++

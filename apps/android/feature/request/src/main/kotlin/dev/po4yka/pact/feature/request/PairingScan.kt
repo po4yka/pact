@@ -1,0 +1,147 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.feature.request
+
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import dev.po4yka.pact.core.designsystem.ScanParts
+import dev.po4yka.pact.core.designsystem.ScanProgress
+import kotlin.math.floor
+
+/** The width of the quiet zone around a QR code, in modules. */
+private const val QUIET_ZONE_MODULES = 4
+
+/** The side of the QR image. The size is fixed, so a phone screen shows the same image. */
+internal val QR_SIDE = 304.dp
+
+/**
+ * The square grid of the modules of a QR code, without the quiet zone: [size] modules on each side.
+ * [get] is true for a dark module. The factory of the app makes it from the text of a part.
+ */
+@Immutable
+class QrMatrix(val size: Int, modules: BooleanArray) {
+    private val modules: BooleanArray = modules.copyOf()
+
+    init {
+        require(size > 0 && modules.size == size * size) { "The grid must be square." }
+    }
+
+    /** True when the module in column [x] and row [y] is dark. */
+    operator fun get(x: Int, y: Int): Boolean = modules[y * size + x]
+}
+
+/**
+ * The scanner slot of the scan step: it shows the camera and calls [onText] for each QR text that
+ * it reads. It calls [onDenied] when the user does not allow the camera. It draws no overlay of its
+ * own, and the pairing screen draws none over it.
+ */
+typealias PairingScanner =
+    @Composable (onText: (String) -> Unit, onDenied: () -> Unit, modifier: Modifier) -> Unit
+
+/**
+ * The QR image: dark modules on a light ground, also in the dark theme, with a quiet zone of
+ * [QUIET_ZONE_MODULES] modules. The image has no semantics: a screen reader cannot use it.
+ */
+@Composable
+internal fun QrImage(matrix: QrMatrix, modifier: Modifier = Modifier) {
+    Canvas(modifier.size(QR_SIDE).clearAndSetSemantics {}) {
+        drawRect(Color.White)
+        val modules = matrix.size + 2 * QUIET_ZONE_MODULES
+        val cell = floor(size.minDimension / modules).coerceAtLeast(1f)
+        val origin = (size.minDimension - cell * modules) / 2f + cell * QUIET_ZONE_MODULES
+        for (y in 0 until matrix.size) {
+            var x = 0
+            while (x < matrix.size) {
+                if (!matrix[x, y]) {
+                    x++
+                    continue
+                }
+                val start = x
+                while (x < matrix.size && matrix[x, y]) x++
+                drawRect(
+                    Color.Black,
+                    Offset(origin + start * cell, origin + y * cell),
+                    Size((x - start) * cell, cell),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+internal fun ColumnScope.ScanStep(
+    state: PairingState,
+    scanner: PairingScanner,
+    actions: PairingActions,
+) {
+    StepTitle(stringResource(R.string.pairing_scan_title))
+    StepText(stringResource(R.string.pairing_scan_text))
+    if (state.cameraDenied) {
+        CameraRecheck(actions.cameraAllowed)
+        StepText(stringResource(R.string.pairing_camera_denied))
+        actions.openSettings?.let { open ->
+            OutlinedButton(open, Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.pairing_camera_settings))
+            }
+        }
+        ShowCodeButton(actions.showCode)
+        return
+    }
+    scanner(actions.scanned, actions.cameraDenied, Modifier.size(QR_SIDE))
+    StepText(stringResource(R.string.pairing_scan_keep))
+    val progress = state.progress
+    ScanProgress(
+        ScanParts(
+            accepted = (0 until (progress?.read ?: 0)).toSet(),
+            total = progress?.total,
+        ),
+        Modifier.fillMaxWidth(),
+    )
+    ShowCodeButton(actions.showCode)
+}
+
+/** Goes back to the code of this phone, so the other phone can scan it first. */
+@Composable
+private fun ShowCodeButton(onClick: () -> Unit) {
+    OutlinedButton(onClick, Modifier.fillMaxWidth()) {
+        Text(stringResource(R.string.pairing_scan_show))
+    }
+}
+
+/**
+ * Checks the camera permission each time the screen resumes after a denial, for example after the
+ * return from the settings. When the user allowed the camera, [onAllowed] shows the scanner again.
+ */
+@Composable
+private fun CameraRecheck(onAllowed: () -> Unit) {
+    val context = LocalContext.current
+    val allowed by rememberUpdatedState(onAllowed)
+    LifecycleResumeEffect(context) {
+        if (
+            context.checkSelfPermission(Manifest.permission.CAMERA) ==
+                PackageManager.PERMISSION_GRANTED
+        ) {
+            allowed()
+        }
+        onPauseOrDispose {}
+    }
+}
