@@ -17,6 +17,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
 import dev.po4yka.pact.core.ffi.QrProgress
+import kotlin.coroutines.EmptyCoroutineContext
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.persistentSetOf
 import org.junit.Assert.assertEquals
@@ -81,6 +82,7 @@ class PairingScreenTest {
                     ::fakeQrMatrix,
                     PLACEHOLDER_SCANNER,
                     initialMarks = marks,
+                    qrContext = EmptyCoroutineContext,
                 )
             }
         }

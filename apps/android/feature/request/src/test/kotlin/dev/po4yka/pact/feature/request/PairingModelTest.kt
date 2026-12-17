@@ -181,14 +181,14 @@ internal class PairingModelTest : PairingModelHarness() {
     }
 
     @Test
-    fun startAgainLocksAndBeginsWithANewExchange() = runModelTest {
+    fun theStopLocksAtOnceAndStartAgainBeginsWithANewExchange() = runModelTest {
         val a = started(phone("A"))
         val b = started(phone("B"))
         exchange(a, b, 1)
         a.model.codesDiffer()
         assertEquals(1, a.session.locks)
         a.model.startAgain()
-        assertEquals(2, a.session.locks)
+        assertEquals(1, a.session.locks)
         assertEquals(PairingStep.Start, a.step)
         assertNull(a.model.state.value.part)
         started(a)

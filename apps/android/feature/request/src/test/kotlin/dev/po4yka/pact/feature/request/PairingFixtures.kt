@@ -26,6 +26,9 @@ import java.util.Locale
 import kotlinx.collections.immutable.toImmutableList
 
 private const val FAKE_PARTS = 3
+
+/** A text that the fake reader takes as a part that gives a wrong message. */
+internal const val CORRUPT_PART = "corrupt"
 private const val FAKE_GROUPS = 16
 private const val FAKE_QR_SIZE = 29
 
@@ -69,15 +72,22 @@ private class FakeParts(private val kind: QrKind, private val sender: String) : 
 
 /**
  * The reader of the fake transport. It takes the sender of its first part. It ignores a text of
- * another kind or another sender, and each part after the last.
+ * another kind or another sender, and each part after the last. The text [CORRUPT_PART] acts as a
+ * part that gives a wrong message: like the core, the reader ignores it and starts again.
  */
-private class FakeReader(private val kind: QrKind) : QrReader {
+private class FakeReader(private val kind: QrKind, private val failProgress: () -> Boolean) :
+    QrReader {
     private val read = mutableSetOf<Int>()
     private var sender: String? = null
     var closed = false
     var resets = 0
 
     override fun receive(text: String): QrProgress? {
+        if (text == CORRUPT_PART) {
+            read.clear()
+            sender = null
+            return null
+        }
         val fields = text.split('|')
         val accepted =
             fields.size == 3 &&
@@ -87,8 +97,12 @@ private class FakeReader(private val kind: QrKind) : QrReader {
         if (!accepted) return null
         sender = fields[1]
         read += fields[2].toInt()
-        return QrProgress(read.size, FAKE_PARTS, read.size == FAKE_PARTS)
+        return progress()
     }
+
+    override fun progress(): QrProgress =
+        if (failProgress()) throw RequestException(RequestFailure.Internal)
+        else QrProgress(read.size, if (read.isEmpty()) 0 else FAKE_PARTS, read.size == FAKE_PARTS)
 
     override fun message(): ByteArray? =
         if (read.size == FAKE_PARTS) "$sender:$kind".toByteArray() else null
@@ -117,6 +131,7 @@ internal class PairingSession(private val id: String) : RequestSession {
     var rejectPeer = false
     var failOn: String? = null
     var readersMade = 0
+    var failReaderProgress = false
     val readerResets: Int
         get() = readers.sumOf { it.resets }
 
@@ -200,7 +215,7 @@ internal class PairingSession(private val id: String) : RequestSession {
 
     override fun qrReader(kind: QrKind): QrReader {
         readersMade++
-        return FakeReader(kind).also { readers += it }
+        return FakeReader(kind) { failReaderProgress }.also { readers += it }
     }
 
     override fun lock() {

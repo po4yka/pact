@@ -29,7 +29,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -44,8 +43,10 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.SplitDisc
 import dev.po4yka.pact.core.ffi.PairingCode
+import kotlin.coroutines.CoroutineContext
 import kotlinx.collections.immutable.ImmutableSet
 import kotlinx.collections.immutable.persistentSetOf
+import kotlinx.coroutines.Dispatchers
 
 private val MIN_TOUCH_TARGET = 48.dp
 private val DISC_SIDE = 48.dp
@@ -95,7 +96,7 @@ data class PairingActions(
  * The screens of the pairing flow (docs/DESIGN.md §5.4) in a neutral scheme. [qrMatrix] makes the
  * grid of one QR part, and [scanner] is the camera of the scan step. [contactLabel] names the
  * device in the decision to add it. [initialMarks] are the rows that a screenshot test marks at the
- * start.
+ * start. [qrContext] runs [qrMatrix] away from the main thread; a test can run it in place.
  */
 @Composable
 fun PairingScreen(
@@ -106,6 +107,7 @@ fun PairingScreen(
     scanner: PairingScanner,
     modifier: Modifier = Modifier,
     initialMarks: ImmutableSet<Int> = persistentSetOf(),
+    qrContext: CoroutineContext = Dispatchers.Default,
 ) {
     Scaffold(modifier = modifier, contentWindowInsets = WindowInsets.safeDrawing) { padding ->
         Column(
@@ -117,7 +119,7 @@ fun PairingScreen(
         ) {
             when (val step = state.step) {
                 PairingStep.Start -> StartStep(actions)
-                is PairingStep.Show -> ShowStep(step, state.part, qrMatrix, actions)
+                is PairingStep.Show -> ShowStep(step, state.part, qrMatrix, qrContext, actions)
                 is PairingStep.Scan -> ScanStep(state, scanner, actions)
                 is PairingStep.Compare,
                 is PairingStep.Confirm -> {
@@ -166,13 +168,16 @@ private fun ColumnScope.ShowStep(
     step: PairingStep.Show,
     part: String?,
     qrMatrix: (String) -> QrMatrix,
+    qrContext: CoroutineContext,
     actions: PairingActions,
 ) {
     StepTitle(stringResource(R.string.pairing_show_title))
     StepText(stringResource(R.string.pairing_show_text))
     if (part != null) {
-        val matrix = remember(part) { qrMatrix(part) }
-        QrImage(matrix, Modifier.align(Alignment.CenterHorizontally))
+        QrImage(
+            rememberQrMatrix(part, qrMatrix, qrContext),
+            Modifier.align(Alignment.CenterHorizontally),
+        )
     }
     Row(
         verticalAlignment = Alignment.CenterVertically,

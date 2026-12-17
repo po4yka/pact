@@ -146,7 +146,8 @@ public interface QrReader : AutoCloseable {
     /**
      * Reads one scanned text. Returns null when the reader ignores the text: it is not a part of
      * this kind, or it is a part of another transfer, or the reader is full. An ignored text does
-     * not change the reader.
+     * not change the reader, with one exception: when the last part gives a wrong message, the
+     * reader drops all parts and starts again. Read [progress] to see the new count.
      *
      * @throws RequestException if the reader fails for another reason.
      */
@@ -158,6 +159,13 @@ public interface QrReader : AutoCloseable {
      * @throws RequestException if the reader fails. Then call [reset] before the next text.
      */
     public fun message(): ByteArray?
+
+    /**
+     * The parts that the reader has now. After the reader starts again, [QrProgress.read] is 0.
+     *
+     * @throws RequestException if the reader fails.
+     */
+    public fun progress(): QrProgress
 
     /**
      * Drops all parts, so the reader can read a new transfer of the same kind. It also makes the
