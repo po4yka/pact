@@ -33,7 +33,7 @@ from dataclasses import dataclass
 RELEASE_PACKAGE: str = "pact-ffi"
 TEST_FEATURE_PREFIX: str = "test-"
 TRIAL_FEATURE: str = "trial"
-TRIAL_PACKAGES: frozenset[str] = frozenset({"pact-trial", "hpke"})
+TRIAL_PACKAGES: frozenset[str] = frozenset({"pact-trial", "hpke", "qrcode", "ur"})
 SEPARATOR: str = "|"
 
 CARGO_TREE: tuple[str, ...] = (

@@ -22,6 +22,8 @@ uniffi.workspace = true
 zeroize.workspace = true
 
 p256 = { version = "=0.14.0", default-features = false, features = ["ecdsa"] }
+qrcode = { version = "=0.15.0", default-features = false }
+ur = { version = "=0.5.2", default-features = false }
 hpke = { version = "=0.15.3", default-features = false, features = ["getrandom", "aes", "alloc", "mlkem", "x25519", "hkdfsha2"] }
 
 [dev-dependencies]

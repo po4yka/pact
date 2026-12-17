@@ -803,7 +803,19 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_review(
     ): Int
+    external fun uniffi_pact_trial_checksum_method_trialqrdecoder_message(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialqrdecoder_receive(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialqrencoder_next_frame(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialqrencoder_total(
+    ): Int
     external fun uniffi_pact_trial_checksum_constructor_trialexchange_new(
+    ): Int
+    external fun uniffi_pact_trial_checksum_constructor_trialqrdecoder_new(
+    ): Int
+    external fun uniffi_pact_trial_checksum_constructor_trialqrencoder_new(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialnative_keys(
     ): Int
@@ -865,6 +877,26 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_review(`ptr`: Long,`capsule`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_clone_trialqrdecoder(`handle`: Long,uniffi_out_err: Pointer,
+    ): Long
+    external fun uniffi_pact_trial_fn_free_trialqrdecoder(`handle`: Long,uniffi_out_err: Pointer,
+    ): Unit
+    external fun uniffi_pact_trial_fn_constructor_trialqrdecoder_new(`kind`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): Long
+    external fun uniffi_pact_trial_fn_method_trialqrdecoder_message(`ptr`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialqrdecoder_receive(`ptr`: Long,`text`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_clone_trialqrencoder(`handle`: Long,uniffi_out_err: Pointer,
+    ): Long
+    external fun uniffi_pact_trial_fn_free_trialqrencoder(`handle`: Long,uniffi_out_err: Pointer,
+    ): Unit
+    external fun uniffi_pact_trial_fn_constructor_trialqrencoder_new(`kind`: RustBuffer.ByValue,`bytes`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): Long
+    external fun uniffi_pact_trial_fn_method_trialqrencoder_next_frame(`ptr`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialqrencoder_total(`ptr`: Long,uniffi_out_err: Pointer,
+    ): Int
     external fun uniffi_pact_trial_fn_init_callback_vtable_trialnative(`vtable`: UniffiVTableCallbackInterfaceTrialNative,
     ): Unit
     external fun ffi_pact_trial_rustbuffer_alloc(`size`: Long,uniffi_out_err: Pointer,
@@ -1019,7 +1051,25 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_review() and 0xFFFF) != 38281) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_pact_trial_checksum_method_trialqrdecoder_message() and 0xFFFF) != 14606) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialqrdecoder_receive() and 0xFFFF) != 2071) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialqrencoder_next_frame() and 0xFFFF) != 13581) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialqrencoder_total() and 0xFFFF) != 25577) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_pact_trial_checksum_constructor_trialexchange_new() and 0xFFFF) != 27809) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_constructor_trialqrdecoder_new() and 0xFFFF) != 60493) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_constructor_trialqrencoder_new() and 0xFFFF) != 63343) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialnative_keys() and 0xFFFF) != 49817) {
@@ -2074,6 +2124,663 @@ public object FfiConverterTypeTrialExchange: FfiConverter<TrialExchange, Long> {
 }
 
 
+// This template implements a class for working with a Rust struct via a handle
+// to the live Rust struct on the other side of the FFI.
+//
+// There's some subtlety here, because we have to be careful not to operate on a Rust
+// struct after it has been dropped, and because we must expose a public API for freeing
+// theq Kotlin wrapper object in lieu of reliable finalizers. The core requirements are:
+//
+//   * Each instance holds an opaque handle to the underlying Rust struct.
+//     Method calls need to read this handle from the object's state and pass it in to
+//     the Rust FFI.
+//
+//   * When an instance is no longer needed, its handle should be passed to a
+//     special destructor function provided by the Rust FFI, which will drop the
+//     underlying Rust struct.
+//
+//   * Given an instance, calling code is expected to call the special
+//     `destroy` method in order to free it after use, either by calling it explicitly
+//     or by using a higher-level helper like the `use` method. Failing to do so risks
+//     leaking the underlying Rust struct.
+//
+//   * We can't assume that calling code will do the right thing, and must be prepared
+//     to handle Kotlin method calls executing concurrently with or even after a call to
+//     `destroy`, and to handle multiple (possibly concurrent!) calls to `destroy`.
+//
+//   * We must never allow Rust code to operate on the underlying Rust struct after
+//     the destructor has been called, and must never call the destructor more than once.
+//     Doing so may trigger memory unsafety.
+//
+//   * To mitigate many of the risks of leaking memory and use-after-free unsafety, a `Cleaner`
+//     is implemented to call the destructor when the Kotlin object becomes unreachable.
+//     This is done in a background thread. This is not a panacea, and client code should be aware that
+//      1. the thread may starve if some there are objects that have poorly performing
+//     `drop` methods or do significant work in their `drop` methods.
+//      2. the thread is shared across the whole library. This can be tuned by using `android_cleaner = true`,
+//         or `android = true` in the [`kotlin` section of the `uniffi.toml` file](https://mozilla.github.io/uniffi-rs/kotlin/configuration.html).
+//
+// If we try to implement this with mutual exclusion on access to the handle, there is the
+// possibility of a race between a method call and a concurrent call to `destroy`:
+//
+//    * Thread A starts a method call, reads the value of the handle, but is interrupted
+//      before it can pass the handle over the FFI to Rust.
+//    * Thread B calls `destroy` and frees the underlying Rust struct.
+//    * Thread A resumes, passing the already-read handle value to Rust and triggering
+//      a use-after-free.
+//
+// One possible solution would be to use a `ReadWriteLock`, with each method call taking
+// a read lock (and thus allowed to run concurrently) and the special `destroy` method
+// taking a write lock (and thus blocking on live method calls). However, we aim not to
+// generate methods with any hidden blocking semantics, and a `destroy` method that might
+// block if called incorrectly seems to meet that bar.
+//
+// So, we achieve our goals by giving each instance an associated `AtomicLong` counter to track
+// the number of in-flight method calls, and an `AtomicBoolean` flag to indicate whether `destroy`
+// has been called. These are updated according to the following rules:
+//
+//    * The initial value of the counter is 1, indicating a live object with no in-flight calls.
+//      The initial value for the flag is false.
+//
+//    * At the start of each method call, we atomically check the counter.
+//      If it is 0 then the underlying Rust struct has already been destroyed and the call is aborted.
+//      If it is nonzero them we atomically increment it by 1 and proceed with the method call.
+//
+//    * At the end of each method call, we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+//    * When `destroy` is called, we atomically flip the flag from false to true.
+//      If the flag was already true we silently fail.
+//      Otherwise we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+// Astute readers may observe that this all sounds very similar to the way that Rust's `Arc<T>` works,
+// and indeed it is, with the addition of a flag to guard against multiple calls to `destroy`.
+//
+// The overall effect is that the underlying Rust struct is destroyed only when `destroy` has been
+// called *and* all in-flight method calls have completed, avoiding violating any of the expectations
+// of the underlying Rust code.
+//
+// This makes a cleaner a better alternative to _not_ calling `destroy()` as
+// and when the object is finished with, but the abstraction is not perfect: if the Rust object's `drop`
+// method is slow, and/or there are many objects to cleanup, and it's on a low end Android device, then the cleaner
+// thread may be starved, and the app will leak memory.
+//
+// In this case, `destroy`ing manually may be a better solution.
+//
+// The cleaner can live side by side with the manual calling of `destroy`. In the order of responsiveness, uniffi objects
+// with Rust peers are reclaimed:
+//
+// 1. By calling the `destroy` method of the object, which calls `rustObject.free()`. If that doesn't happen:
+// 2. When the object becomes unreachable, AND the Cleaner thread gets to call `rustObject.free()`. If the thread is starved then:
+// 3. The memory is reclaimed when the process terminates.
+//
+// [1] https://stackoverflow.com/questions/24376768/can-java-finalize-an-object-when-it-is-still-in-scope/24380219
+//
+
+
+/**
+ * Candidate of ADR-038, for debug and trial builds only. Collects the parts
+ * of an animated QR code. A part that does not read, or that is of an other
+ * kind, fails alone: the decoder keeps the parts that it has.
+ */
+public interface TrialQrDecoderInterface {
+
+    /**
+     * Returns the bytes when the decoder has all fragments, else nothing.
+     *
+     * # Errors
+     *
+     * `Rejected` when the rebuilt bytes do not match their checksum or are
+     * larger than 64 KiB.
+     */
+    fun `message`(): kotlin.ByteArray?
+
+    /**
+     * Reads the text of one scanned part. A part that the decoder has
+     * already read changes nothing.
+     *
+     * # Errors
+     *
+     * `Rejected` for a text that is not a part of this kind or of this
+     * transfer, and after 1024 parts.
+     */
+    fun `receive`(`text`: kotlin.String): TrialQrProgress
+
+    companion object
+}
+
+/**
+ * Candidate of ADR-038, for debug and trial builds only. Collects the parts
+ * of an animated QR code. A part that does not read, or that is of an other
+ * kind, fails alone: the decoder keeps the parts that it has.
+ */
+open class TrialQrDecoder: Disposable, AutoCloseable, TrialQrDecoderInterface
+{
+
+    @Suppress("UNUSED_PARAMETER")
+    /**
+     * @suppress
+     */
+    constructor(withHandle: UniffiWithHandle, handle: Long) {
+        this.handle = handle
+        this.cleanable = UniffiLib.CLEANER.register(this, UniffiCleanAction(handle))
+    }
+
+    /**
+     * @suppress
+     *
+     * This constructor can be used to instantiate a fake object. Only used for tests. Any
+     * attempt to actually use an object constructed this way will fail as there is no
+     * connected Rust object.
+     */
+    @Suppress("UNUSED_PARAMETER")
+    constructor(noHandle: NoHandle) {
+        this.handle = 0
+        this.cleanable = null
+    }
+    /**
+     * Makes a decoder for one kind of transfer.
+     */
+    constructor(`kind`: TrialQrKind) :
+        this(UniffiWithHandle,
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_pact_trial_fn_constructor_trialqrdecoder_new(
+
+
+        FfiConverterTypeTrialQrKind.lower(`kind`),_status)
+}
+    )
+
+    protected val handle: Long
+    protected val cleanable: UniffiCleaner.Cleanable?
+
+    private val wasDestroyed = AtomicBoolean(false)
+    private val callCounter = AtomicLong(1)
+
+    /**
+     * Whether the current object has been destroyed and its reference is gone in the Rust side.
+     */
+    val uniffiIsDestroyed: Boolean get() = wasDestroyed.get()
+
+    override fun destroy() {
+        // Only allow a single call to this method.
+        // TODO: maybe we should log a warning if called more than once?
+        if (this.wasDestroyed.compareAndSet(false, true)) {
+            // This decrement always matches the initial count of 1 given at creation time.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    @Synchronized
+    override fun close() {
+        this.destroy()
+    }
+
+    internal inline fun <R> callWithHandle(block: (handle: Long) -> R): R {
+        // Check and increment the call counter, to keep the object alive.
+        // This needs a compare-and-set retry loop in case of concurrent updates.
+        do {
+            val c = this.callCounter.get()
+            if (c == 0L) {
+                throw IllegalStateException("${this.javaClass.simpleName} object has already been destroyed")
+            }
+            if (c == Long.MAX_VALUE) {
+                throw IllegalStateException("${this.javaClass.simpleName} call counter would overflow")
+            }
+        } while (! this.callCounter.compareAndSet(c, c + 1L))
+        // Now we can safely do the method call without the handle being freed concurrently.
+        try {
+            return block(this.uniffiCloneHandle())
+        } finally {
+            // This decrement always matches the increment we performed above.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    // Use a static inner class instead of a closure so as not to accidentally
+    // capture `this` as part of the cleanable's action.
+    private class UniffiCleanAction(private val handle: Long) : Runnable {
+        override fun run() {
+            if (handle == 0.toLong()) {
+                // Fake object created with `NoHandle`, don't try to free.
+                return;
+            }
+            uniffiRustCall { status ->
+                UniffiLib.uniffi_pact_trial_fn_free_trialqrdecoder(handle, status)
+            }
+        }
+    }
+
+    /**
+     * @suppress
+     */
+    fun uniffiCloneHandle(): Long {
+        if (handle == 0.toLong()) {
+            throw InternalException("uniffiCloneHandle() called on NoHandle object");
+        }
+        return uniffiRustCall() { status ->
+            UniffiLib.uniffi_pact_trial_fn_clone_trialqrdecoder(handle, status).also {
+                // Use a reachability fence to ensure this object isn't finalized while `handle` is
+                // "in-flight" to the Rust side of things.  Otherwise, it's possible that the GC could
+                // finalize this object and free the handle before Rust can clone it.
+                java.lang.ref.Reference.reachabilityFence(this)
+            }
+        }
+    }
+
+
+    /**
+     * Returns the bytes when the decoder has all fragments, else nothing.
+     *
+     * # Errors
+     *
+     * `Rejected` when the rebuilt bytes do not match their checksum or are
+     * larger than 64 KiB.
+     */
+    @Throws(TrialException::class)override fun `message`(): kotlin.ByteArray? {
+            return FfiConverterOptionalByteArray.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialqrdecoder_message(
+        it,
+        _status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Reads the text of one scanned part. A part that the decoder has
+     * already read changes nothing.
+     *
+     * # Errors
+     *
+     * `Rejected` for a text that is not a part of this kind or of this
+     * transfer, and after 1024 parts.
+     */
+    @Throws(TrialException::class)override fun `receive`(`text`: kotlin.String): TrialQrProgress {
+            return FfiConverterTypeTrialQrProgress.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialqrdecoder_receive(
+        it,
+
+        FfiConverterString.lower(`text`),_status)
+}
+    }
+    )
+    }
+
+
+
+
+
+
+
+
+
+    /**
+     * @suppress
+     */
+    companion object
+
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialQrDecoder: FfiConverter<TrialQrDecoder, Long> {
+    override fun lower(value: TrialQrDecoder): Long {
+        return value.uniffiCloneHandle()
+    }
+
+    override fun lift(value: Long): TrialQrDecoder {
+        return TrialQrDecoder(UniffiWithHandle, value)
+    }
+
+    override fun read(buf: ByteBuffer): TrialQrDecoder {
+        return lift(buf.getLong())
+    }
+
+    override fun allocationSize(value: TrialQrDecoder) = 8UL
+
+    override fun write(value: TrialQrDecoder, buf: ByteBuffer) {
+        buf.putLong(lower(value))
+    }
+}
+
+
+// This template implements a class for working with a Rust struct via a handle
+// to the live Rust struct on the other side of the FFI.
+//
+// There's some subtlety here, because we have to be careful not to operate on a Rust
+// struct after it has been dropped, and because we must expose a public API for freeing
+// theq Kotlin wrapper object in lieu of reliable finalizers. The core requirements are:
+//
+//   * Each instance holds an opaque handle to the underlying Rust struct.
+//     Method calls need to read this handle from the object's state and pass it in to
+//     the Rust FFI.
+//
+//   * When an instance is no longer needed, its handle should be passed to a
+//     special destructor function provided by the Rust FFI, which will drop the
+//     underlying Rust struct.
+//
+//   * Given an instance, calling code is expected to call the special
+//     `destroy` method in order to free it after use, either by calling it explicitly
+//     or by using a higher-level helper like the `use` method. Failing to do so risks
+//     leaking the underlying Rust struct.
+//
+//   * We can't assume that calling code will do the right thing, and must be prepared
+//     to handle Kotlin method calls executing concurrently with or even after a call to
+//     `destroy`, and to handle multiple (possibly concurrent!) calls to `destroy`.
+//
+//   * We must never allow Rust code to operate on the underlying Rust struct after
+//     the destructor has been called, and must never call the destructor more than once.
+//     Doing so may trigger memory unsafety.
+//
+//   * To mitigate many of the risks of leaking memory and use-after-free unsafety, a `Cleaner`
+//     is implemented to call the destructor when the Kotlin object becomes unreachable.
+//     This is done in a background thread. This is not a panacea, and client code should be aware that
+//      1. the thread may starve if some there are objects that have poorly performing
+//     `drop` methods or do significant work in their `drop` methods.
+//      2. the thread is shared across the whole library. This can be tuned by using `android_cleaner = true`,
+//         or `android = true` in the [`kotlin` section of the `uniffi.toml` file](https://mozilla.github.io/uniffi-rs/kotlin/configuration.html).
+//
+// If we try to implement this with mutual exclusion on access to the handle, there is the
+// possibility of a race between a method call and a concurrent call to `destroy`:
+//
+//    * Thread A starts a method call, reads the value of the handle, but is interrupted
+//      before it can pass the handle over the FFI to Rust.
+//    * Thread B calls `destroy` and frees the underlying Rust struct.
+//    * Thread A resumes, passing the already-read handle value to Rust and triggering
+//      a use-after-free.
+//
+// One possible solution would be to use a `ReadWriteLock`, with each method call taking
+// a read lock (and thus allowed to run concurrently) and the special `destroy` method
+// taking a write lock (and thus blocking on live method calls). However, we aim not to
+// generate methods with any hidden blocking semantics, and a `destroy` method that might
+// block if called incorrectly seems to meet that bar.
+//
+// So, we achieve our goals by giving each instance an associated `AtomicLong` counter to track
+// the number of in-flight method calls, and an `AtomicBoolean` flag to indicate whether `destroy`
+// has been called. These are updated according to the following rules:
+//
+//    * The initial value of the counter is 1, indicating a live object with no in-flight calls.
+//      The initial value for the flag is false.
+//
+//    * At the start of each method call, we atomically check the counter.
+//      If it is 0 then the underlying Rust struct has already been destroyed and the call is aborted.
+//      If it is nonzero them we atomically increment it by 1 and proceed with the method call.
+//
+//    * At the end of each method call, we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+//    * When `destroy` is called, we atomically flip the flag from false to true.
+//      If the flag was already true we silently fail.
+//      Otherwise we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+// Astute readers may observe that this all sounds very similar to the way that Rust's `Arc<T>` works,
+// and indeed it is, with the addition of a flag to guard against multiple calls to `destroy`.
+//
+// The overall effect is that the underlying Rust struct is destroyed only when `destroy` has been
+// called *and* all in-flight method calls have completed, avoiding violating any of the expectations
+// of the underlying Rust code.
+//
+// This makes a cleaner a better alternative to _not_ calling `destroy()` as
+// and when the object is finished with, but the abstraction is not perfect: if the Rust object's `drop`
+// method is slow, and/or there are many objects to cleanup, and it's on a low end Android device, then the cleaner
+// thread may be starved, and the app will leak memory.
+//
+// In this case, `destroy`ing manually may be a better solution.
+//
+// The cleaner can live side by side with the manual calling of `destroy`. In the order of responsiveness, uniffi objects
+// with Rust peers are reclaimed:
+//
+// 1. By calling the `destroy` method of the object, which calls `rustObject.free()`. If that doesn't happen:
+// 2. When the object becomes unreachable, AND the Cleaner thread gets to call `rustObject.free()`. If the thread is starved then:
+// 3. The memory is reclaimed when the process terminates.
+//
+// [1] https://stackoverflow.com/questions/24376768/can-java-finalize-an-object-when-it-is-still-in-scope/24380219
+//
+
+
+/**
+ * Candidate of ADR-038, for debug and trial builds only. Splits bytes into
+ * the parts of an animated QR code. The first `total` parts are the plain
+ * fragments, the parts after them are fountain parts, without end.
+ */
+public interface TrialQrEncoderInterface {
+
+    /**
+     * Makes the next part.
+     *
+     * # Errors
+     *
+     * `InternalFailure` when the part or its QR matrix cannot be made.
+     */
+    fun `nextFrame`(): TrialQrFrame
+
+    /**
+     * The number of fragments: the parts that a decoder needs at least.
+     */
+    fun `total`(): kotlin.UInt
+
+    companion object
+}
+
+/**
+ * Candidate of ADR-038, for debug and trial builds only. Splits bytes into
+ * the parts of an animated QR code. The first `total` parts are the plain
+ * fragments, the parts after them are fountain parts, without end.
+ */
+open class TrialQrEncoder: Disposable, AutoCloseable, TrialQrEncoderInterface
+{
+
+    @Suppress("UNUSED_PARAMETER")
+    /**
+     * @suppress
+     */
+    constructor(withHandle: UniffiWithHandle, handle: Long) {
+        this.handle = handle
+        this.cleanable = UniffiLib.CLEANER.register(this, UniffiCleanAction(handle))
+    }
+
+    /**
+     * @suppress
+     *
+     * This constructor can be used to instantiate a fake object. Only used for tests. Any
+     * attempt to actually use an object constructed this way will fail as there is no
+     * connected Rust object.
+     */
+    @Suppress("UNUSED_PARAMETER")
+    constructor(noHandle: NoHandle) {
+        this.handle = 0
+        this.cleanable = null
+    }
+    /**
+     * Makes an encoder for the bytes of one transfer.
+     *
+     * # Errors
+     *
+     * `Rejected` for no bytes or for more than 64 KiB.
+     */
+    constructor(`kind`: TrialQrKind, `bytes`: kotlin.ByteArray) :
+        this(UniffiWithHandle,
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_constructor_trialqrencoder_new(
+
+
+        FfiConverterTypeTrialQrKind.lower(`kind`),
+        FfiConverterByteArray.lower(`bytes`),_status)
+}
+    )
+
+    protected val handle: Long
+    protected val cleanable: UniffiCleaner.Cleanable?
+
+    private val wasDestroyed = AtomicBoolean(false)
+    private val callCounter = AtomicLong(1)
+
+    /**
+     * Whether the current object has been destroyed and its reference is gone in the Rust side.
+     */
+    val uniffiIsDestroyed: Boolean get() = wasDestroyed.get()
+
+    override fun destroy() {
+        // Only allow a single call to this method.
+        // TODO: maybe we should log a warning if called more than once?
+        if (this.wasDestroyed.compareAndSet(false, true)) {
+            // This decrement always matches the initial count of 1 given at creation time.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    @Synchronized
+    override fun close() {
+        this.destroy()
+    }
+
+    internal inline fun <R> callWithHandle(block: (handle: Long) -> R): R {
+        // Check and increment the call counter, to keep the object alive.
+        // This needs a compare-and-set retry loop in case of concurrent updates.
+        do {
+            val c = this.callCounter.get()
+            if (c == 0L) {
+                throw IllegalStateException("${this.javaClass.simpleName} object has already been destroyed")
+            }
+            if (c == Long.MAX_VALUE) {
+                throw IllegalStateException("${this.javaClass.simpleName} call counter would overflow")
+            }
+        } while (! this.callCounter.compareAndSet(c, c + 1L))
+        // Now we can safely do the method call without the handle being freed concurrently.
+        try {
+            return block(this.uniffiCloneHandle())
+        } finally {
+            // This decrement always matches the increment we performed above.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    // Use a static inner class instead of a closure so as not to accidentally
+    // capture `this` as part of the cleanable's action.
+    private class UniffiCleanAction(private val handle: Long) : Runnable {
+        override fun run() {
+            if (handle == 0.toLong()) {
+                // Fake object created with `NoHandle`, don't try to free.
+                return;
+            }
+            uniffiRustCall { status ->
+                UniffiLib.uniffi_pact_trial_fn_free_trialqrencoder(handle, status)
+            }
+        }
+    }
+
+    /**
+     * @suppress
+     */
+    fun uniffiCloneHandle(): Long {
+        if (handle == 0.toLong()) {
+            throw InternalException("uniffiCloneHandle() called on NoHandle object");
+        }
+        return uniffiRustCall() { status ->
+            UniffiLib.uniffi_pact_trial_fn_clone_trialqrencoder(handle, status).also {
+                // Use a reachability fence to ensure this object isn't finalized while `handle` is
+                // "in-flight" to the Rust side of things.  Otherwise, it's possible that the GC could
+                // finalize this object and free the handle before Rust can clone it.
+                java.lang.ref.Reference.reachabilityFence(this)
+            }
+        }
+    }
+
+
+    /**
+     * Makes the next part.
+     *
+     * # Errors
+     *
+     * `InternalFailure` when the part or its QR matrix cannot be made.
+     */
+    @Throws(TrialException::class)override fun `nextFrame`(): TrialQrFrame {
+            return FfiConverterTypeTrialQrFrame.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialqrencoder_next_frame(
+        it,
+        _status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * The number of fragments: the parts that a decoder needs at least.
+     */override fun `total`(): kotlin.UInt {
+            return FfiConverterUInt.lift(
+    callWithHandle {
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialqrencoder_total(
+        it,
+        _status)
+}
+    }
+    )
+    }
+
+
+
+
+
+
+
+
+
+    /**
+     * @suppress
+     */
+    companion object
+
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialQrEncoder: FfiConverter<TrialQrEncoder, Long> {
+    override fun lower(value: TrialQrEncoder): Long {
+        return value.uniffiCloneHandle()
+    }
+
+    override fun lift(value: Long): TrialQrEncoder {
+        return TrialQrEncoder(UniffiWithHandle, value)
+    }
+
+    override fun read(buf: ByteBuffer): TrialQrEncoder {
+        return lift(buf.getLong())
+    }
+
+    override fun allocationSize(value: TrialQrEncoder) = 8UL
+
+    override fun write(value: TrialQrEncoder, buf: ByteBuffer) {
+        buf.putLong(lower(value))
+    }
+}
+
+
 
 /**
  * Candidate of ADR-038, for debug and trial builds only. The two clock
@@ -2288,6 +2995,119 @@ public object FfiConverterTypeTrialPublicKeys: FfiConverterRustBuffer<TrialPubli
     override fun write(value: TrialPublicKeys, buf: ByteBuffer) {
             FfiConverterByteArray.write(value.`classic`, buf)
             FfiConverterByteArray.write(value.`quantum`, buf)
+    }
+}
+
+
+
+/**
+ * Candidate of ADR-038, for debug and trial builds only. One part of a
+ * transfer.
+ */
+data class TrialQrFrame (
+    /**
+     * The text of the part, in upper case for the alphanumeric QR mode.
+     */
+    val `text`: kotlin.String
+    ,
+    /**
+     * The number of modules on one side of the QR matrix, without the
+     * quiet zone. The user interface adds a quiet zone of 4 modules.
+     */
+    val `size`: kotlin.UInt
+    ,
+    /**
+     * The modules row by row, `size` × `size` values: 1 is dark, 0 is light.
+     */
+    val `modules`: kotlin.ByteArray
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialQrFrame: FfiConverterRustBuffer<TrialQrFrame> {
+    override fun read(buf: ByteBuffer): TrialQrFrame {
+        return TrialQrFrame(
+            FfiConverterString.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterByteArray.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialQrFrame) = (
+            FfiConverterString.allocationSize(value.`text`) +
+            FfiConverterUInt.allocationSize(value.`size`) +
+            FfiConverterByteArray.allocationSize(value.`modules`)
+    )
+
+    override fun write(value: TrialQrFrame, buf: ByteBuffer) {
+            FfiConverterString.write(value.`text`, buf)
+            FfiConverterUInt.write(value.`size`, buf)
+            FfiConverterByteArray.write(value.`modules`, buf)
+    }
+}
+
+
+
+/**
+ * Candidate of ADR-038, for debug and trial builds only. The progress of a
+ * decoder.
+ */
+data class TrialQrProgress (
+    /**
+     * The fragments that the decoder has, received or rebuilt.
+     */
+    val `read`: kotlin.UInt
+    ,
+    /**
+     * The number of fragments of the message. 0 before the first part.
+     */
+    val `total`: kotlin.UInt
+    ,
+    /**
+     * True when the decoder can give the message.
+     */
+    val `complete`: kotlin.Boolean
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialQrProgress: FfiConverterRustBuffer<TrialQrProgress> {
+    override fun read(buf: ByteBuffer): TrialQrProgress {
+        return TrialQrProgress(
+            FfiConverterUInt.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialQrProgress) = (
+            FfiConverterUInt.allocationSize(value.`read`) +
+            FfiConverterUInt.allocationSize(value.`total`) +
+            FfiConverterBoolean.allocationSize(value.`complete`)
+    )
+
+    override fun write(value: TrialQrProgress, buf: ByteBuffer) {
+            FfiConverterUInt.write(value.`read`, buf)
+            FfiConverterUInt.write(value.`total`, buf)
+            FfiConverterBoolean.write(value.`complete`, buf)
     }
 }
 
@@ -3257,6 +4077,55 @@ public object FfiConverterTypeTrialKeyDataStatus: FfiConverterRustBuffer<TrialKe
 
 
 /**
+ * Candidate of ADR-038, for debug and trial builds only. What the bytes of
+ * a transfer are. Each kind has its own UR type, so a scan of the wrong
+ * code fails.
+ */
+
+enum class TrialQrKind {
+
+    /**
+     * The offer of `TrialExchange::offer`.
+     */
+    OFFER,
+    /**
+     * The introduction of `TrialExchange::introduce`.
+     */
+    INTRODUCTION,
+    /**
+     * A request or a reply capsule.
+     */
+    CAPSULE;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialQrKind: FfiConverterRustBuffer<TrialQrKind> {
+    override fun read(buf: ByteBuffer) = try {
+        TrialQrKind.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: TrialQrKind) = 4UL
+
+    override fun write(value: TrialQrKind, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
  * Candidate of ADR-038, for debug and trial builds only. The terms of the
  * intent. The trial path has the contact check only.
  */
@@ -3605,6 +4474,38 @@ public object FfiConverterOptionalULong: FfiConverterRustBuffer<kotlin.ULong?> {
         } else {
             buf.put(1)
             FfiConverterULong.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalByteArray: FfiConverterRustBuffer<kotlin.ByteArray?> {
+    override fun read(buf: ByteBuffer): kotlin.ByteArray? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterByteArray.read(buf)
+    }
+
+    override fun allocationSize(value: kotlin.ByteArray?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterByteArray.allocationSize(value)
+        }
+    }
+
+    override fun write(value: kotlin.ByteArray?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterByteArray.write(value, buf)
         }
     }
 }

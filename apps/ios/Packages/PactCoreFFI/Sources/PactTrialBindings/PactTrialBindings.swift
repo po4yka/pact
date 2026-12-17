@@ -1110,6 +1110,366 @@ public func FfiConverterTypeTrialExchange_lift(_ handle: UInt64) throws -> Trial
 
 
 
+
+
+/**
+ * Candidate of ADR-038, for debug and trial builds only. Collects the parts
+ * of an animated QR code. A part that does not read, or that is of an other
+ * kind, fails alone: the decoder keeps the parts that it has.
+ */
+public protocol TrialQrDecoderProtocol: AnyObject, Sendable {
+
+    /**
+     * Returns the bytes when the decoder has all fragments, else nothing.
+     *
+     * # Errors
+     *
+     * `Rejected` when the rebuilt bytes do not match their checksum or are
+     * larger than 64 KiB.
+     */
+    func message() throws  -> Data?
+
+    /**
+     * Reads the text of one scanned part. A part that the decoder has
+     * already read changes nothing.
+     *
+     * # Errors
+     *
+     * `Rejected` for a text that is not a part of this kind or of this
+     * transfer, and after 1024 parts.
+     */
+    func receive(text: String) throws  -> TrialQrProgress
+
+}
+/**
+ * Candidate of ADR-038, for debug and trial builds only. Collects the parts
+ * of an animated QR code. A part that does not read, or that is of an other
+ * kind, fails alone: the decoder keeps the parts that it has.
+ */
+open class TrialQrDecoder: TrialQrDecoderProtocol, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_pact_trial_fn_clone_trialqrdecoder(self.handle, $0) }
+    }
+    /**
+     * Makes a decoder for one kind of transfer.
+     */
+public convenience init(kind: TrialQrKind) {
+    let handle =
+        try! rustCall() {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_constructor_trialqrdecoder_new(
+        FfiConverterTypeTrialQrKind_lower(kind),uniffiCallStatus
+    )
+}
+    self.init(unsafeFromHandle: handle)
+}
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        try! rustCall { uniffi_pact_trial_fn_free_trialqrdecoder(handle, $0) }
+    }
+
+
+
+
+    /**
+     * Returns the bytes when the decoder has all fragments, else nothing.
+     *
+     * # Errors
+     *
+     * `Rejected` when the rebuilt bytes do not match their checksum or are
+     * larger than 64 KiB.
+     */
+open func message()throws  -> Data?  {
+    return try  FfiConverterOptionData.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialqrdecoder_message(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Reads the text of one scanned part. A part that the decoder has
+     * already read changes nothing.
+     *
+     * # Errors
+     *
+     * `Rejected` for a text that is not a part of this kind or of this
+     * transfer, and after 1024 parts.
+     */
+open func receive(text: String)throws  -> TrialQrProgress  {
+    return try  FfiConverterTypeTrialQrProgress_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialqrdecoder_receive(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(text),uniffiCallStatus
+    )
+})
+}
+
+
+
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialQrDecoder: FfiConverter {
+    typealias FfiType = UInt64
+    typealias SwiftType = TrialQrDecoder
+
+    public static func lift(_ handle: UInt64) throws -> TrialQrDecoder {
+        return TrialQrDecoder(unsafeFromHandle: handle)
+    }
+
+    public static func lower(_ value: TrialQrDecoder) -> UInt64 {
+        return value.uniffiCloneHandle()
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialQrDecoder {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: TrialQrDecoder, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialQrDecoder_lift(_ handle: UInt64) throws -> TrialQrDecoder {
+    return try FfiConverterTypeTrialQrDecoder.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialQrDecoder_lower(_ value: TrialQrDecoder) -> UInt64 {
+    return FfiConverterTypeTrialQrDecoder.lower(value)
+}
+
+
+
+
+
+
+/**
+ * Candidate of ADR-038, for debug and trial builds only. Splits bytes into
+ * the parts of an animated QR code. The first `total` parts are the plain
+ * fragments, the parts after them are fountain parts, without end.
+ */
+public protocol TrialQrEncoderProtocol: AnyObject, Sendable {
+
+    /**
+     * Makes the next part.
+     *
+     * # Errors
+     *
+     * `InternalFailure` when the part or its QR matrix cannot be made.
+     */
+    func nextFrame() throws  -> TrialQrFrame
+
+    /**
+     * The number of fragments: the parts that a decoder needs at least.
+     */
+    func total()  -> UInt32
+
+}
+/**
+ * Candidate of ADR-038, for debug and trial builds only. Splits bytes into
+ * the parts of an animated QR code. The first `total` parts are the plain
+ * fragments, the parts after them are fountain parts, without end.
+ */
+open class TrialQrEncoder: TrialQrEncoderProtocol, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_pact_trial_fn_clone_trialqrencoder(self.handle, $0) }
+    }
+    /**
+     * Makes an encoder for the bytes of one transfer.
+     *
+     * # Errors
+     *
+     * `Rejected` for no bytes or for more than 64 KiB.
+     */
+public convenience init(kind: TrialQrKind, bytes: Data)throws  {
+    let handle =
+        try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_constructor_trialqrencoder_new(
+        FfiConverterTypeTrialQrKind_lower(kind),
+        FfiConverterData.lower(bytes),uniffiCallStatus
+    )
+}
+    self.init(unsafeFromHandle: handle)
+}
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        try! rustCall { uniffi_pact_trial_fn_free_trialqrencoder(handle, $0) }
+    }
+
+
+
+
+    /**
+     * Makes the next part.
+     *
+     * # Errors
+     *
+     * `InternalFailure` when the part or its QR matrix cannot be made.
+     */
+open func nextFrame()throws  -> TrialQrFrame  {
+    return try  FfiConverterTypeTrialQrFrame_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialqrencoder_next_frame(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * The number of fragments: the parts that a decoder needs at least.
+     */
+open func total() -> UInt32  {
+    return try!  FfiConverterUInt32.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialqrencoder_total(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+
+
+
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialQrEncoder: FfiConverter {
+    typealias FfiType = UInt64
+    typealias SwiftType = TrialQrEncoder
+
+    public static func lift(_ handle: UInt64) throws -> TrialQrEncoder {
+        return TrialQrEncoder(unsafeFromHandle: handle)
+    }
+
+    public static func lower(_ value: TrialQrEncoder) -> UInt64 {
+        return value.uniffiCloneHandle()
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialQrEncoder {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: TrialQrEncoder, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialQrEncoder_lift(_ handle: UInt64) throws -> TrialQrEncoder {
+    return try FfiConverterTypeTrialQrEncoder.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialQrEncoder_lower(_ value: TrialQrEncoder) -> UInt64 {
+    return FfiConverterTypeTrialQrEncoder.lower(value)
+}
+
+
+
+
 /**
  * Candidate of ADR-038, for debug and trial builds only. The two clock
  * readings of the device.
@@ -1419,6 +1779,168 @@ public func FfiConverterTypeTrialPublicKeys_lift(_ buf: RustBuffer) throws -> Tr
 #endif
 @Sendable public func FfiConverterTypeTrialPublicKeys_lower(_ value: TrialPublicKeys) -> RustBuffer {
     return FfiConverterTypeTrialPublicKeys.lower(value)
+}
+
+
+/**
+ * Candidate of ADR-038, for debug and trial builds only. One part of a
+ * transfer.
+ */
+public struct TrialQrFrame: Equatable, Hashable {
+    /**
+     * The text of the part, in upper case for the alphanumeric QR mode.
+     */
+    public let text: String
+    /**
+     * The number of modules on one side of the QR matrix, without the
+     * quiet zone. The user interface adds a quiet zone of 4 modules.
+     */
+    public let size: UInt32
+    /**
+     * The modules row by row, `size` × `size` values: 1 is dark, 0 is light.
+     */
+    public let modules: Data
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * The text of the part, in upper case for the alphanumeric QR mode.
+         */text: String,
+        /**
+         * The number of modules on one side of the QR matrix, without the
+         * quiet zone. The user interface adds a quiet zone of 4 modules.
+         */size: UInt32,
+        /**
+         * The modules row by row, `size` × `size` values: 1 is dark, 0 is light.
+         */modules: Data) {
+        self.text = text
+        self.size = size
+        self.modules = modules
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialQrFrame: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialQrFrame: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialQrFrame {
+        return
+            try TrialQrFrame(
+                text: FfiConverterString.read(from: &buf),
+                size: FfiConverterUInt32.read(from: &buf),
+                modules: FfiConverterData.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialQrFrame, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.text, into: &buf)
+        FfiConverterUInt32.write(value.size, into: &buf)
+        FfiConverterData.write(value.modules, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialQrFrame_lift(_ buf: RustBuffer) throws -> TrialQrFrame {
+    return try FfiConverterTypeTrialQrFrame.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialQrFrame_lower(_ value: TrialQrFrame) -> RustBuffer {
+    return FfiConverterTypeTrialQrFrame.lower(value)
+}
+
+
+/**
+ * Candidate of ADR-038, for debug and trial builds only. The progress of a
+ * decoder.
+ */
+public struct TrialQrProgress: Equatable, Hashable {
+    /**
+     * The fragments that the decoder has, received or rebuilt.
+     */
+    public let read: UInt32
+    /**
+     * The number of fragments of the message. 0 before the first part.
+     */
+    public let total: UInt32
+    /**
+     * True when the decoder can give the message.
+     */
+    public let complete: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * The fragments that the decoder has, received or rebuilt.
+         */read: UInt32,
+        /**
+         * The number of fragments of the message. 0 before the first part.
+         */total: UInt32,
+        /**
+         * True when the decoder can give the message.
+         */complete: Bool) {
+        self.read = read
+        self.total = total
+        self.complete = complete
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialQrProgress: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialQrProgress: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialQrProgress {
+        return
+            try TrialQrProgress(
+                read: FfiConverterUInt32.read(from: &buf),
+                total: FfiConverterUInt32.read(from: &buf),
+                complete: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialQrProgress, into buf: inout [UInt8]) {
+        FfiConverterUInt32.write(value.read, into: &buf)
+        FfiConverterUInt32.write(value.total, into: &buf)
+        FfiConverterBool.write(value.complete, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialQrProgress_lift(_ buf: RustBuffer) throws -> TrialQrProgress {
+    return try FfiConverterTypeTrialQrProgress.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialQrProgress_lower(_ value: TrialQrProgress) -> RustBuffer {
+    return FfiConverterTypeTrialQrProgress.lower(value)
 }
 
 
@@ -2646,6 +3168,93 @@ public func FfiConverterTypeTrialKeyDataStatus_lift(_ buf: RustBuffer) throws ->
 
 
 /**
+ * Candidate of ADR-038, for debug and trial builds only. What the bytes of
+ * a transfer are. Each kind has its own UR type, so a scan of the wrong
+ * code fails.
+ */
+
+public enum TrialQrKind: Equatable, Hashable {
+
+    /**
+     * The offer of `TrialExchange::offer`.
+     */
+    case offer
+    /**
+     * The introduction of `TrialExchange::introduce`.
+     */
+    case introduction
+    /**
+     * A request or a reply capsule.
+     */
+    case capsule
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialQrKind: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialQrKind: FfiConverterRustBuffer {
+    typealias SwiftType = TrialQrKind
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialQrKind {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .offer
+
+        case 2: return .introduction
+
+        case 3: return .capsule
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: TrialQrKind, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case .offer:
+            writeInt(&buf, Int32(1))
+
+
+        case .introduction:
+            writeInt(&buf, Int32(2))
+
+
+        case .capsule:
+            writeInt(&buf, Int32(3))
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialQrKind_lift(_ buf: RustBuffer) throws -> TrialQrKind {
+    return try FfiConverterTypeTrialQrKind.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialQrKind_lower(_ value: TrialQrKind) -> RustBuffer {
+    return FfiConverterTypeTrialQrKind.lower(value)
+}
+
+
+
+/**
  * Candidate of ADR-038, for debug and trial builds only. The terms of the
  * intent. The trial path has the contact check only.
  */
@@ -3181,6 +3790,30 @@ fileprivate struct FfiConverterOptionUInt64: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterOptionData: FfiConverterRustBuffer {
+    typealias SwiftType = Data?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterData.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterData.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterOptionTypeTrialContact: FfiConverterRustBuffer {
     typealias SwiftType = TrialContact?
 
@@ -3349,7 +3982,25 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_method_trialexchange_review() != 38281) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_pact_trial_checksum_method_trialqrdecoder_message() != 14606) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialqrdecoder_receive() != 2071) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialqrencoder_next_frame() != 13581) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialqrencoder_total() != 25577) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_pact_trial_checksum_constructor_trialexchange_new() != 27809) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_constructor_trialqrdecoder_new() != 60493) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_constructor_trialqrencoder_new() != 63343) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialnative_keys() != 49817) {
