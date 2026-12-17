@@ -35,6 +35,31 @@ nonisolated final class PracticeUITests: XCTestCase {
     }
 
     @MainActor
+    func testLargeTextReturnsToTheStartOfEachScene() {
+        let sizes = FlowConfiguration(name: "ru-large", russian: true, largeText: true)
+        let app = guide("create", extra: sizes.arguments)
+        let start = app.buttons["Разобрать пример"]
+        XCTAssertTrue(start.waitForExistence(timeout: 15))
+        for _ in 0..<3 where !start.isHittable { app.swipeUp() }
+        start.tap()
+        let pause = app.buttons["Пауза"]
+        XCTAssertTrue(pause.waitForExistence(timeout: 5))
+        for _ in 0..<3 where !pause.isHittable { app.swipeUp() }
+        pause.tap()
+        let play = app.buttons["Продолжить"]
+        XCTAssertTrue(play.waitForExistence(timeout: 3))
+        XCTAssertTrue(app.frame.contains(play.frame))
+        for name in ["Следующая сцена", "Назад"] {
+            let arrow = app.buttons[name]
+            for _ in 0..<3 where !arrow.isHittable { app.swipeUp() }
+            arrow.tap()
+            let skip = app.buttons["К хранилищу"]
+            XCTAssertTrue(skip.wait(for: \.isHittable, toEqual: true, timeout: 5))
+            XCTAssertTrue(app.frame.contains(skip.frame))
+        }
+    }
+
+    @MainActor
     func testWelcomeLeadsToPracticeAndDoesNotReopenOnReturn() throws {
         let app = guide("create")
         let start = app.buttons["See an example"]

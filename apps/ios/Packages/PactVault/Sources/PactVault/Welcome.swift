@@ -11,6 +11,8 @@ struct Welcome: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @Environment(\.scenePhase) private var phase
+    @Environment(\.dynamicTypeSize) private var textSize
+    @State private var scroll = ScrollPosition(edge: .top)
     @State private var paused = false
     @State private var leaving = false
 
@@ -44,6 +46,8 @@ struct Welcome: View {
                 .frame(maxWidth: 500, minHeight: bounds.size.height)
                 .frame(maxWidth: .infinity)
             }
+            .scrollPosition($scroll)
+            .onChange(of: page) { scroll.scrollTo(edge: .top) }
         }
         .toolbar(.hidden, for: .tabBar)
         .background(Color(uiColor: .systemBackground))
@@ -89,7 +93,9 @@ struct Welcome: View {
                 if brand > 0 {
                     HStack(spacing: 8) {
                         PactMark().frame(width: 28, height: 28)
-                        Text(vaultText("Pact")).font(.title2.bold())
+                        if !textSize.isAccessibilitySize || skip == 0 {
+                            Text(vaultText("Pact")).font(.title2.bold())
+                        }
                     }
                     .controlAppearance(brand, offset: -6)
                 }
@@ -153,10 +159,17 @@ struct Welcome: View {
                         paused.toggle()
                     } label: {
                         ZStack {
-                            Label {
-                                Text(paused ? vaultText("Play") : vaultText("Pause"))
-                            } icon: {
-                                Image(systemName: paused ? "play.fill" : "pause.fill")
+                            Group {
+                                let icon = Image(systemName: paused ? "play.fill" : "pause.fill")
+                                if textSize.isAccessibilitySize {
+                                    icon
+                                } else {
+                                    Label {
+                                        Text(paused ? vaultText("Play") : vaultText("Pause"))
+                                    } icon: {
+                                        icon
+                                    }
+                                }
                             }
                             .font(.headline)
                             .frame(minWidth: 90, minHeight: 44)
