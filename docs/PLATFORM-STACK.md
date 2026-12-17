@@ -26,7 +26,7 @@ The versions were checked against primary sources on the date of this document. 
 1. **Stable releases only.** A release build MUST NOT use an alpha, beta, release-candidate, or snapshot version. An API that its library marks experimental MUST NOT be used in release code. The rule also applies to each tool that builds or checks the release artifact. Two pre-release tools never build a release artifact: the advisory detekt job, with the approval of the user, and the pinned Rust nightly toolchain for Miri and fuzzing ([STATIC-ANALYSIS.md §1](STATIC-ANALYSIS.md#1-rules-for-checks), rule 6).
 2. **Exact pins.** Each dependency has an exact version. Gradle uses a version catalog and dependency verification. Swift Package Manager uses `exact:` requirements and a committed `Package.resolved`. Cargo uses a committed `Cargo.lock`.
 3. **Platform API first.** When the minimum OS level gives a platform API, Pact uses it and adds no compatibility library. The minimum levels are iOS 27 and API 37, so most compatibility layers are not necessary.
-4. **No backend and no data collection.** A dependency MUST NOT add a server that Pact operates, an account, a push service, analytics, or crash reporting ([ARCHITECTURE.md §1.4](ARCHITECTURE.md#14-autonomy-no-backend-of-its-own), [§16.1](ARCHITECTURE.md#161-no-backend-of-its-own)). One exception has the approval of the user: the ML Kit barcode scanner on Android sends diagnostics and usage data to Google ([§3.9](#39-camera-and-qr-decoding)). Google's data disclosure does not list the decoded content. Scanning without this connection is not verified ([§6](#6-open-items)).
+4. **No backend and no data collection.** A dependency MUST NOT add a server that Pact operates, an account, a paid service, analytics, or crash reporting. A free service of the Apple or Google platform is permitted only under the conditions of [ARCHITECTURE.md §1.4](ARCHITECTURE.md#14-autonomy-no-backend-of-its-own) and [§16.1](ARCHITECTURE.md#161-no-backend-of-its-own). One exception has the approval of the user: the ML Kit barcode scanner on Android sends diagnostics and usage data to Google ([§3.9](#39-camera-and-qr-decoding)). Google's data disclosure does not list the decoded content. Scanning without this connection is not verified ([§6](#6-open-items)).
 5. **Rust decides.** No application library takes a protocol or a trust decision. The Rust core owns the state, so the applications have no database library ([ARCHITECTURE.md §4.2](ARCHITECTURE.md#42-what-rust-owns), [§10](ARCHITECTURE.md#10-local-storage)).
 
 ## 2. Shared toolchain and the FFI boundary
@@ -287,6 +287,7 @@ Pact uses no DI library. The composition root in the application target creates 
 | Files and sharing | `UniformTypeIdentifiers`, `fileImporter`, `ShareLink` |
 | File protection | `FileProtectionType`. The entitlement `com.apple.developer.default-data-protection` sets the default class to Complete ([ARCHITECTURE.md §13.4](ARCHITECTURE.md#134-data-protection)) |
 | Screen capture state | `UITraitCollection.sceneCaptureState`, read by a UIKit view of the privacy cover and of the sensitive text field in `PactDesign` ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)) |
+| Remote push | CloudKit `CKQuerySubscription` on the public database of the Pact container, opt-in, between two iOS devices only; no capsule content in a record ([ARCHITECTURE.md §16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)) |
 | Attestation | DeviceCheck `DCAppAttestService` ([ARCHITECTURE.md §13.7](ARCHITECTURE.md#137-app-attest)) |
 | Logging | `os.Logger` with private interpolation; release builds log no request data |
 
@@ -322,7 +323,7 @@ Swift Testing comes with the Swift 6.4.2 toolchain. XCTest and XCUITest come wit
 
 | Technology | Reason |
 | --- | --- |
-| Firebase services, FCM, Play Integrity, the Google Play Services application as a requirement | Server dependency or push service ([ARCHITECTURE.md §14.6](ARCHITECTURE.md#146-play-integrity), [§16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)). The ML Kit client libraries are the one exception ([§3.9](#39-camera-and-qr-decoding)) |
+| Firebase services, FCM, Play Integrity, the Google Play Services application as a requirement | Each needs a server of the developer, or a function would depend on it ([ARCHITECTURE.md §14.6](ARCHITECTURE.md#146-play-integrity), [§16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)). The ML Kit client libraries are the one exception ([§3.9](#39-camera-and-qr-decoding)) |
 | ML Kit unbundled model, Google Code Scanner | They need the Google Play Services application on the device |
 | Analytics and crash reporting SDKs (Crashlytics, Sentry, and others) | Data collection; a crash log can contain request data ([ARCHITECTURE.md §15.6](ARCHITECTURE.md#156-errors-and-panic-boundaries)) |
 | Room, DataStore, SwiftData, Core Data | The Rust vault owns the state ([ARCHITECTURE.md §10](ARCHITECTURE.md#10-local-storage)) |
@@ -333,7 +334,6 @@ Swift Testing comes with the Swift 6.4.2 toolchain. XCTest and XCUITest come wit
 | `androidx.biometric` | The platform `BiometricPrompt` is sufficient at API 37 |
 | `material-icons-core`, `material-icons-extended` | Not maintained |
 | The Composable Architecture, Combine for new code | Observation and plain models are sufficient |
-| CloudKit | Third-party record store and no Android path ([ARCHITECTURE.md §16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)) |
 | UIKit application life cycle without scenes | The iOS 27 SDK does not launch it |
 
 ## 6. Open items
@@ -350,6 +350,7 @@ Swift Testing comes with the Swift 6.4.2 toolchain. XCTest and XCUITest come wit
 | Bluetooth LE profile | The platform APIs are selected. The profile is open in [ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production), "Local channel" |
 | UniFFI Swift 6 | Remove the wrapper workarounds when issue 2448 is closed |
 | Privacy manifest of the Rust library | The required-reason APIs that the Rust library calls |
+| CloudKit push | The record schema and security roles, the deletion of triggers, the rotation of notification tags, the rate limits, the quotas, and device tests of delivery ([ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production), "Infrastructure") |
 | Third-party keyboards on iOS | Whether the application rejects all third-party keyboards with `application(_:shouldAllowExtensionPointIdentifier:)`. A rejection stops a third-party keyboard from getting the keys that the user types. It also removes a keyboard that a user needs for a language or for accessibility ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)) |
 | Edit menu and inline predictions on iOS | Whether a sensitive text field removes items of the system edit menu, for example Share and Translate, and turns off inline predictions. SwiftUI has no modifier for this, so it needs a UIKit text field and a change of the UIKit rule of [§4.4](#44-ui-and-design) ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)) |
 
