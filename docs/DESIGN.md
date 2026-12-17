@@ -199,7 +199,7 @@ Keep device details in a disclosure below the entry action. Show a required chan
 
 In the current applications, **Requests** and **Contacts** are practice screens. Each screen identifies the exercise before the first choice. The exercises do not use vault data, accept real codes, sign a reply, or create trust. The reply exercise separates the decision from signature validity and the deadline. The code exercise generates fresh examples and explains when to stop. Leaving **Vault** for any other tab locks the session.
 
-The application icon shows a badge with the count of pending requests only when the user turns on this option in the settings. The option is off by default. Pact has no push service, so the application updates the count only while it runs, and the count can be out of date ([ARCHITECTURE.md §16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)). A tab or a navigation destination never shows a badge.
+The application icon shows a badge with the count of pending requests only when the user turns on this option in the settings. The option is off by default. The application updates the count only while it runs, also when the CloudKit push on iOS is on, so the count can be out of date ([ARCHITECTURE.md §16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)). A tab or a navigation destination never shows a badge.
 
 ### 5.2. Review
 
@@ -366,7 +366,7 @@ Dates and times:
 | --- | --- |
 | Scores, streaks, rewards, leaderboards | They reward use, not correct decisions. A leaderboard needs a server ([ARCHITECTURE.md §1.4](ARCHITECTURE.md#14-autonomy-no-backend-of-its-own)) |
 | A single "safe" mark or a trust percentage | It hides the separate facts ([ARCHITECTURE.md §16.5](ARCHITECTURE.md#165-clear-results)) |
-| A badge with a count of pending requests on the application icon that the user did not turn on, or a badge on a tab or a destination | It pushes the user to open Pact; Pact has no push service ([§5.1](#51-lock-and-start), [ARCHITECTURE.md §16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)) |
+| A badge with a count of pending requests on the application icon that the user did not turn on, or a badge on a tab or a destination | It pushes the user to open Pact; the count is not current ([§5.1](#51-lock-and-start), [ARCHITECTURE.md §16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)) |
 | Request details or contact data in a notification, a widget, a Live Activity, Spotlight, an App Intent, or an AppFunction | [ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background), [§16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts) |
 | Approval of a critical action on the Lock Screen, or from a widget, a shortcut, or a deep link without the review screen | [ARCHITECTURE.md §16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts) |
 | Text that shames the user into a decision, for example "No, I do not care about my family" | It pushes a decision |

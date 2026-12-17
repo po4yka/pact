@@ -18,7 +18,7 @@ This document collects the rules that each change of Pact follows. Each rule giv
 10. **Secrets stay contained.** Secrets use dedicated types that are zeroized explicitly and have no `Debug`, `Display`, or log output. Randomness comes from the system CSPRNG through the entropy provider. A test RNG and test profiles compile only into test builds. (ARCHITECTURE §15.7; CRYPTOGRAPHY §14.4)
 11. **Safe FFI.** Errors are typed. A panic stops at the boundary. No Rust lock is held during a native prompt. Rust checks the `OperationToken` again after each asynchronous return. (ARCHITECTURE §15.4, §15.6)
 12. **New device, new keys.** Private keys are not copied, exported, or backed up. Sensitive state is excluded from each backup and transfer direction. (ARCHITECTURE §11, §13.4, §14.8)
-13. **No backend.** Pact is two mobile applications. A change that adds a server, an account, a push service, or a required network endpoint needs a specification change and the approval of the project owner. (ARCHITECTURE §1.4, §16.1)
+13. **No backend.** Pact is two mobile applications and uses only local devices. A change MUST NOT add a server that Pact operates, an account, a paid service, or a required network endpoint. A free service of the Apple or Google platform is permitted only as an optional aid: no function depends on it. It needs a specification change and the approval of the project owner. (ARCHITECTURE §1.4, §16.1)
 
 ## Claims
 
