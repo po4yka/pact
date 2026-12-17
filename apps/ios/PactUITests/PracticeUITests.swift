@@ -4,10 +4,59 @@ import XCTest
 
 nonisolated final class PracticeUITests: XCTestCase {
     @MainActor
+    func testWelcomeLeadsToPracticeAndDoesNotReopenOnReturn() throws {
+        let app = XCUIApplication()
+        app.launch()
+        let entry = app.buttons.matching(
+            NSPredicate(format: "label IN %@", ["Go to vault", "How Pact works"])
+        )
+        XCTAssertTrue(entry.firstMatch.waitForExistence(timeout: 15))
+        if app.buttons["How Pact works"].exists { app.buttons["How Pact works"].tap() }
+        let start = app.buttons["See an example"]
+        XCTAssertTrue(start.waitForExistence(timeout: 8))
+        XCTAssertFalse(app.tabBars.firstMatch.exists)
+        capture(app, name: "welcome")
+        try app.performAccessibilityAudit()
+        start.tap()
+        let pause = app.buttons["Pause"]
+        if pause.waitForExistence(timeout: 2) {
+            pause.tap()
+            XCTAssertTrue(app.buttons["Play"].waitForExistence(timeout: 3))
+        }
+        try checkScenes(app)
+        let practice = app.buttons["Try sample codes"]
+        XCTAssertTrue(practice.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Read a sample reply"].exists)
+        capture(app, name: "practice")
+        try app.performAccessibilityAudit()
+        practice.tap()
+        XCTAssertTrue(app.buttons["All rows match"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.tabBars.buttons["Contacts"].isSelected)
+        app.tabBars.buttons["Vault"].tap()
+        XCTAssertTrue(app.navigationBars["Vault"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["How Pact works"].waitForExistence(timeout: 5))
+        XCTAssertFalse(start.exists)
+    }
+
+    @MainActor
+    private func checkScenes(_ app: XCUIApplication) throws {
+        let forward = app.buttons["Next scene"]
+        XCTAssertTrue(forward.waitForExistence(timeout: 5))
+        forward.tap()
+        app.buttons["Back"].tap()
+        for name in ["call", "pair", "request", "reply", "expiry"] {
+            capture(app, name: name)
+            try app.performAccessibilityAudit()
+            forward.tap()
+        }
+    }
+
+    @MainActor
     func testRussianExercisesAndProfileLabels() throws {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(ru)", "-AppleLocale", "ru_RU"]
         app.launch()
+        openVaultIfNeeded(app)
         let tabs = app.tabBars.buttons
         XCTAssertTrue(tabs["Хранилище"].waitForExistence(timeout: 15))
         tabs["Запросы"].tap()

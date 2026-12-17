@@ -46,11 +46,14 @@ import dev.po4yka.pact.core.designsystem.rememberBackProgress
 import dev.po4yka.pact.feature.about.AboutKey
 import dev.po4yka.pact.feature.about.ContactsKey
 import dev.po4yka.pact.feature.about.ProfileKey
+import dev.po4yka.pact.feature.about.ReplyPracticeKey
 import dev.po4yka.pact.feature.about.RequestsKey
 import dev.po4yka.pact.feature.about.aboutEntries
 import dev.po4yka.pact.feature.about.aboutNavKeys
 import dev.po4yka.pact.feature.about.profilePaneWidth
 import dev.po4yka.pact.feature.vault.VaultKey
+import dev.po4yka.pact.feature.vault.WelcomeActions
+import dev.po4yka.pact.feature.vault.WelcomePractice
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
 import kotlinx.serialization.modules.subclass
@@ -78,6 +81,7 @@ internal fun openDestination(stack: MutableList<NavKey>, key: NavKey, onLeaveVau
         VaultKey -> stack.subList(1, stack.size).clear()
         AboutKey,
         ContactsKey,
+        ReplyPracticeKey,
         RequestsKey -> {
             if (stack.last() == VaultKey) onLeaveVault()
             stack.subList(1, stack.size).clear()
@@ -106,15 +110,26 @@ fun PactNavDisplay(
     modifier: Modifier = Modifier,
     vaultRequests: Int = 0,
     requests: (@Composable (onTask: (Boolean) -> Unit) -> Unit)? = null,
-    content: @Composable () -> Unit,
+    content: @Composable (welcome: WelcomeActions) -> Unit,
 ) {
     var taskScreen by remember { mutableStateOf(false) }
+    var welcomeVisible by remember { mutableStateOf(false) }
     val requestsHost by rememberUpdatedState(requests)
     val backStack = rememberNavBackStack(navigationStateConfiguration, VaultKey)
     val select: (NavKey) -> Unit = { openDestination(backStack, it, onLeaveVault) }
     VaultRequestEffect(vaultRequests) { openDestination(backStack, VaultKey, onLeaveVault) }
-    val current = if (backStack.last() is ProfileKey) AboutKey else backStack.last()
-    PactDestinations(current, select, modifier, showNavigation = !taskScreen) { split ->
+    val current =
+        when (val top = backStack.last()) {
+            is ProfileKey -> AboutKey
+            ReplyPracticeKey -> RequestsKey
+            else -> top
+        }
+    PactDestinations(
+        current,
+        select,
+        modifier,
+        showNavigation = !taskScreen && !(current == VaultKey && welcomeVisible),
+    ) { split ->
         val pane = (backStack.last() as? ProfileKey)?.takeIf { split }
         val backProgress = rememberBackProgress()
         val transitions = rememberNavTransitions()
@@ -143,7 +158,19 @@ fun PactNavDisplay(
                     entryDecorators = decorators,
                     entryProvider =
                         entryProvider {
-                            entry<VaultKey> { content() }
+                            entry<VaultKey> {
+                                content(
+                                    WelcomeActions(
+                                        practice = {
+                                            select(
+                                                if (it == WelcomePractice.Codes) ContactsKey
+                                                else ReplyPracticeKey,
+                                            )
+                                        },
+                                        visible = { welcomeVisible = it },
+                                    ),
+                                )
+                            }
                             aboutEntries(
                                 paneSelection = pane,
                                 bounds = bounds,

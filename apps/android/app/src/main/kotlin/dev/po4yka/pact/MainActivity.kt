@@ -82,8 +82,8 @@ class MainActivity : ComponentActivity() {
                     onLeaveVault = vault::lock,
                     vaultRequests = vaultRequests,
                     requests = requests,
-                ) {
-                    VaultScreen(vault, onManualLock = { trial.end() })
+                ) { welcome ->
+                    VaultScreen(vault, onManualLock = { trial.end() }, welcomeActions = welcome)
                 }
             }
         }

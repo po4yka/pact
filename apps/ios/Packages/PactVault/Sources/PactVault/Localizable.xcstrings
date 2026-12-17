@@ -18,6 +18,40 @@
         }
       }
     },
+    "Anna and Boris linked their phones when they met. They compared both codes, character by character. If one differs, stop." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna and Boris linked their phones when they met. They compared both codes, character by character. If one differs, stop."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Анна и Борис заранее связали телефоны при встрече. Для этого они сверили коды на обоих экранах. Если хоть один знак отличается, остановитесь."
+          }
+        }
+      }
+    },
+    "Anna sends an encrypted request to the phone she linked with Boris. It names the recipient, the amount and the deadline for a reply." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna sends an encrypted request to the phone she linked with Boris. It names the recipient, the amount and the deadline for a reply."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Анна отправляет зашифрованный запрос на тот самый телефон Бориса. В запросе указаны получатель, сумма и срок для ответа."
+          }
+        }
+      }
+    },
     "At the last check, Pact retained recipient key generation %@." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -31,6 +65,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Во время последней проверки в Pact ещё хранился ключ получателя поколения %@."
+          }
+        }
+      }
+    },
+    "Back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Назад"
+          }
+        }
+      }
+    },
+    "Both phones show the same sample code. 2, 4, 7." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Both phones show the same sample code. 2, 4, 7."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На обоих телефонах один и тот же учебный код. 2, 4, 7."
+          }
+        }
+      }
+    },
+    "Boris says no." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boris says no."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ответ — «нет»."
           }
         }
       }
@@ -154,6 +239,23 @@
         }
       }
     },
+    "Check the terms and the deadline. Approval applies only to that request. It cannot rule out fraud." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check the terms and the deadline. Approval applies only to that request. It cannot rule out fraud."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нужно сверить условия и проверить срок. Согласие относится только к этому запросу и не гарантирует, что перевод безопасен."
+          }
+        }
+      }
+    },
     "Check your passcode in Settings. Pact needs a passcode to protect the vault on this device." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -201,6 +303,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Проверка хранилища"
+          }
+        }
+      }
+    },
+    "Compare." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compare."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сверка."
           }
         }
       }
@@ -290,6 +409,23 @@
         }
       }
     },
+    "Decide." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decide."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Решение."
+          }
+        }
+      }
+    },
     "Device authentication is temporarily unavailable. Check again later." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -341,6 +477,57 @@
         }
       }
     },
+    "Exact terms." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exact terms."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Точные условия."
+          }
+        }
+      }
+    },
+    "Example · %lld of %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Example · %lld of %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пример · %lld из %lld"
+          }
+        }
+      }
+    },
+    "Familiar voice." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Familiar voice."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Знакомый голос."
+          }
+        }
+      }
+    },
     "Family" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -354,6 +541,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Семья"
+          }
+        }
+      }
+    },
+    "Go to vault" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go to vault"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "К хранилищу"
           }
         }
       }
@@ -375,6 +579,91 @@
         }
       }
     },
+    "How Pact works" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How Pact works"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Как работает Pact"
+          }
+        }
+      }
+    },
+    "In Settings, open Face ID & Passcode and turn on a passcode." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Settings, open Face ID & Passcode and turn on a passcode."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В Настройках откройте «Face ID и код-пароль» и включите код-пароль."
+          }
+        }
+      }
+    },
+    "In Settings, open Touch ID & Passcode and turn on a passcode." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Settings, open Touch ID & Passcode and turn on a passcode."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В Настройках откройте «Touch ID и код-пароль» и включите код-пароль."
+          }
+        }
+      }
+    },
+    "In Settings, turn on a device passcode." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Settings, turn on a device passcode."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включите код-пароль устройства в Настройках."
+          }
+        }
+      }
+    },
+    "In this version, you can set up a vault on your phone. The exercises use sample data. They never link phones or send requests." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In this version, you can set up a vault on your phone. The exercises use sample data. They never link phones or send requests."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В этой версии можно создать хранилище на телефоне. В упражнениях используются учебные данные. Телефоны не связываются, запросы не отправляются."
+          }
+        }
+      }
+    },
     "Incoming requests" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -388,6 +677,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Входящие запросы"
+          }
+        }
+      }
+    },
+    "It starts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It starts"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сначала —"
           }
         }
       }
@@ -443,6 +749,23 @@
         }
       }
     },
+    "Meet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meet."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Встреча."
+          }
+        }
+      }
+    },
     "My vault" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -456,6 +779,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Моё хранилище"
+          }
+        }
+      }
+    },
+    "Next scene" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next scene"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Следующая сцена"
+          }
+        }
+      }
+    },
+    "One request." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One request."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Один запрос."
           }
         }
       }
@@ -477,19 +834,19 @@
         }
       }
     },
-    "The previous key can only receive requests for up to 24 hours. A restart, an uncertain clock or another rotation ends this period immediately. After that, Pact cannot open requests for the previous key." : {
+    "Pact" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The previous key can only receive requests for up to 24 hours. A restart, an uncertain clock or another rotation ends this period immediately. After that, Pact cannot open requests for the previous key."
+            "value" : "Pact"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Предыдущий ключ можно использовать только для приёма запросов в течение 24 часов или меньше. Перезапуск, неточное время или новая смена ключа сразу завершают этот срок. После этого Pact не сможет открыть запросы для предыдущего ключа."
+            "value" : "Pact"
           }
         }
       }
@@ -545,6 +902,23 @@
         }
       }
     },
+    "Pact checks again when you return." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact checks again when you return."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact проверит снова, когда вы вернётесь."
+          }
+        }
+      }
+    },
     "Pact could not complete the operation. Try again." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -579,6 +953,23 @@
         }
       }
     },
+    "Pause" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пауза"
+          }
+        }
+      }
+    },
     "Personal" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -596,6 +987,23 @@
         }
       }
     },
+    "Play" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить"
+          }
+        }
+      }
+    },
     "Preferences" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -609,6 +1017,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Настройки"
+          }
+        }
+      }
+    },
+    "Read a sample reply" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read a sample reply"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разобрать ответ"
+          }
+        }
+      }
+    },
+    "Real request?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Real request?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Можно верить?"
           }
         }
       }
@@ -749,104 +1191,19 @@
         }
       }
     },
-    "This device has protected hardware for keys. Signing keys need a separate check." : {
+    "See an example" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This device has protected hardware for keys. Signing keys need a separate check."
+            "value" : "See an example"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На этом устройстве есть защищённое оборудование для ключей. Ключи подписи нужно проверять отдельно."
-          }
-        }
-      }
-    },
-    "This device has no protected hardware for keys. The vault keeps its keys in the system keychain." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This device has no protected hardware for keys. The vault keeps its keys in the system keychain."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "На этом устройстве нет защищённого оборудования для ключей. Ключи хранилища находятся в системной Связке ключей."
-          }
-        }
-      }
-    },
-    "In Settings, turn on a device passcode." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In Settings, turn on a device passcode."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Включите код-пароль устройства в Настройках."
-          }
-        }
-      }
-    },
-    "In Settings, open Face ID & Passcode and turn on a passcode." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In Settings, open Face ID & Passcode and turn on a passcode."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В Настройках откройте «Face ID и код-пароль» и включите код-пароль."
-          }
-        }
-      }
-    },
-    "In Settings, open Touch ID & Passcode and turn on a passcode." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In Settings, open Touch ID & Passcode and turn on a passcode."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В Настройках откройте «Touch ID и код-пароль» и включите код-пароль."
-          }
-        }
-      }
-    },
-    "Pact checks again when you return." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact checks again when you return."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pact проверит снова, когда вы вернётесь."
+            "value" : "Разобрать пример"
           }
         }
       }
@@ -898,6 +1255,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вход отменён"
+          }
+        }
+      }
+    },
+    "Signed reply." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signed reply."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подпись верна."
+          }
+        }
+      }
+    },
+    "Someone who sounds like Boris calls Anna and asks her to transfer money. She hangs up. How can she check who made the request?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Someone who sounds like Boris calls Anna and asks her to transfer money. She hangs up. How can she check who made the request?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Анне звонят и просят перевести деньги. Голос как у её друга Бориса. Анна кладёт трубку. Как проверить, что просьба от него?"
           }
         }
       }
@@ -970,6 +1361,23 @@
         }
       }
     },
+    "The previous key can only receive requests for up to 24 hours. A restart, an uncertain clock or another rotation ends this period immediately. After that, Pact cannot open requests for the previous key." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The previous key can only receive requests for up to 24 hours. A restart, an uncertain clock or another rotation ends this period immediately. After that, Pact cannot open requests for the previous key."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Предыдущий ключ можно использовать только для приёма запросов в течение 24 часов или меньше. Перезапуск, неточное время или новая смена ключа сразу завершают этот срок. После этого Pact не сможет открыть запросы для предыдущего ключа."
+          }
+        }
+      }
+    },
     "The recipient key opens incoming requests. A separate key protects stored data." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1000,6 +1408,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сохранённое имя изменилось. Выберите имя ещё раз или используйте сохранённое."
+          }
+        }
+      }
+    },
+    "The signature ties the reply to this request and the linked phone. Boris declined, so Anna sends no money." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The signature ties the reply to this request and the linked phone. Boris declined, so Anna sends no money."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подпись связывает ответ с запросом Анны и телефоном Бориса. Борис отказал, и Анна не переводит деньги."
           }
         }
       }
@@ -1072,6 +1497,40 @@
         }
       }
     },
+    "This device has no protected hardware for keys. The vault keeps its keys in the system keychain." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This device has no protected hardware for keys. The vault keeps its keys in the system keychain."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На этом устройстве нет защищённого оборудования для ключей. Ключи хранилища находятся в системной Связке ключей."
+          }
+        }
+      }
+    },
+    "This device has protected hardware for keys. Signing keys need a separate check." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This device has protected hardware for keys. Signing keys need a separate check."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На этом устройстве есть защищённое оборудование для ключей. Ключи подписи нужно проверять отдельно."
+          }
+        }
+      }
+    },
     "This name helps you identify the vault on this device." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1119,6 +1578,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Попробовать снова"
+          }
+        }
+      }
+    },
+    "Try it" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try it"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попробуйте"
+          }
+        }
+      }
+    },
+    "Try sample codes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try sample codes"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сравнить коды"
           }
         }
       }
@@ -1327,6 +1820,23 @@
         }
       }
     },
+    "What if he" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What if he"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "А если Борис"
+          }
+        }
+      }
+    },
     "Work" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1374,6 +1884,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Хранилище заблокировано. Вы можете повторить попытку в любое время."
+          }
+        }
+      }
+    },
+    "in person." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "in person."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "личная встреча."
+          }
+        }
+      }
+    },
+    "says yes?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "says yes?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "согласен?"
+          }
+        }
+      }
+    },
+    "yourself." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yourself."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "сами."
           }
         }
       }

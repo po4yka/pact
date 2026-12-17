@@ -12,6 +12,7 @@ import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -42,7 +43,26 @@ class NavigationLayoutTest {
 
     @Test
     @Config(qualifiers = "w360dp-h800dp")
-    fun compactWindowShowsTheNavigationBar() = checkLayout("bar")
+    fun compactWindowShowsTheNavigationBar() {
+        checkLayout("bar")
+        compose.onNodeWithContentDescription("How Pact works").performClick()
+        compose.onNodeWithText("Contacts").assertDoesNotExist()
+        compose.mainClock.advanceTimeBy(3300)
+        compose.onNodeWithText("See an example").performClick()
+        repeat(5) { compose.onNodeWithContentDescription("Next scene").performClick() }
+        compose.onNodeWithText("Try sample codes").performClick()
+        compose.onNodeWithText("Compare two codes").assertIsDisplayed()
+        compose.onNode(hasText("Contacts") and hasClickAction()).assertIsSelected()
+        compose.onNodeWithText("Vault").performClick()
+        compose.onNodeWithText("See an example").assertDoesNotExist()
+        compose.onNodeWithContentDescription("How Pact works").performClick()
+        compose.mainClock.advanceTimeBy(3300)
+        compose.onNodeWithText("See an example").performClick()
+        compose.mainClock.advanceTimeBy(42000)
+        compose.onNodeWithText("Read a sample reply").performClick()
+        compose.onNodeWithText("Read a reply").assertIsDisplayed()
+        compose.onNode(hasText("Requests") and hasClickAction()).assertIsSelected()
+    }
 
     @Test
     @Config(qualifiers = "w840dp-h720dp")

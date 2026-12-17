@@ -49,6 +49,7 @@ extension RequestFlowTesting {
         arguments += extra
         app.launchArguments = arguments
         app.launch()
+        openVaultIfNeeded(app)
         let requests = app.tabBars.buttons.element(boundBy: 1)
         XCTAssertTrue(requests.waitForExistence(timeout: Self.timeout))
         requests.tap()

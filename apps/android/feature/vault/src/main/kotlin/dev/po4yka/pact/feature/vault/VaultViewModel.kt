@@ -65,6 +65,7 @@ internal data class VaultUiState(
 class VaultViewModel @Inject constructor(@FfiDispatcher dispatcher: CoroutineDispatcher) :
     ViewModel() {
     internal val discEntrance = DiscEntrance()
+    internal val welcomeStep = MutableStateFlow<WelcomeStep?>(WelcomeStep.Meet)
     private val operations = VaultOperations(viewModelScope, dispatcher)
     internal val uiState = operations.uiState
     val hapticsEnabled = operations.haptics.asStateFlow()

@@ -37,11 +37,13 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
 import androidx.compose.runtime.setValue
@@ -64,6 +66,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import dev.po4yka.pact.core.designsystem.PactTheme
+import dev.po4yka.pact.core.designsystem.R as DesignR
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.VaultEntry
 import dev.po4yka.pact.core.ffi.VaultStatus
@@ -76,12 +79,35 @@ import kotlinx.coroutines.flow.SharedFlow
 @Composable
 fun VaultScreen(
     model: VaultViewModel,
+    welcomeActions: WelcomeActions,
     modifier: Modifier = Modifier,
     onManualLock: () -> Unit = {},
 ) {
     val state by model.uiState.collectAsStateWithLifecycle(minActiveState = Lifecycle.State.CREATED)
     val hapticsEnabled by model.hapticsEnabled.collectAsStateWithLifecycle()
     VaultLifecycle(model.feedbackEvents, state, model::checkEntry)
+    val step by model.welcomeStep.collectAsStateWithLifecycle()
+    var help by remember { mutableStateOf<WelcomeStep?>(null) }
+    val welcome = help ?: state.welcome(step)
+    if (welcome != null && state.status == null && !state.busy) {
+        DisposableEffect(Unit) {
+            welcomeActions.visible(true)
+            onDispose { welcomeActions.visible(false) }
+        }
+        Welcome(
+            welcome,
+            { next ->
+                if (help != null && next != null) help = next
+                else {
+                    help = null
+                    model.welcomeStep.value = next
+                }
+            },
+            welcomeActions.practice,
+            modifier,
+        )
+        return
+    }
     var attempt by remember { mutableIntStateOf(0) }
     val support = if (state.status == null) deviceSupport(attempt) else null
     val compression = rememberVaultCompression(state.operation)
@@ -104,6 +130,7 @@ fun VaultScreen(
             onManualLock()
         },
         entrance = model.discEntrance,
+        onHelp = { help = WelcomeStep.Meet },
         compression = compression,
         modifier = modifier,
     ) { status ->
@@ -166,13 +193,21 @@ internal fun VaultContent(
     modifier: Modifier = Modifier,
     entrance: DiscEntrance = remember { DiscEntrance() },
     compression: State<Float>? = null,
+    onHelp: (() -> Unit)? = null,
     settings: @Composable (VaultStatus) -> Unit,
 ) {
     CompositionLocalProvider(LocalSaveableStateRegistry provides null) {
         val status = state.status
         Scaffold(
             modifier = modifier,
-            topBar = { VaultTopBar(showLock = status != null || state.busy, onLock = onLock) },
+            topBar = {
+                VaultTopBar(
+                    showLock = status != null || state.busy,
+                    onLock = onLock,
+                    onHelp =
+                        onHelp?.takeIf { state.entry == VaultEntry.CREATE || state.error != null },
+                )
+            },
             contentWindowInsets = WindowInsets.safeDrawing,
         ) { insets ->
             Box(Modifier.fillMaxSize().padding(insets), contentAlignment = Alignment.TopCenter) {
@@ -215,7 +250,7 @@ private fun OverviewEntrance(content: @Composable () -> Unit) {
  * the bar while the vault is open or while an operation runs (DESIGN.md §5.1).
  */
 @Composable
-private fun VaultTopBar(showLock: Boolean, onLock: () -> Unit) {
+private fun VaultTopBar(showLock: Boolean, onLock: () -> Unit, onHelp: (() -> Unit)?) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val compact =
             LocalDensity.current.fontScale > 1.2f &&
@@ -233,6 +268,14 @@ private fun VaultTopBar(showLock: Boolean, onLock: () -> Unit) {
                         )
                     }
                 } else if (showLock) LockButton(onLock)
+                else if (onHelp != null) {
+                    IconButton(onClick = onHelp) {
+                        Icon(
+                            painterResource(DesignR.drawable.symbol_help),
+                            stringResource(R.string.welcome_help),
+                        )
+                    }
+                }
             },
             windowInsets =
                 WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),

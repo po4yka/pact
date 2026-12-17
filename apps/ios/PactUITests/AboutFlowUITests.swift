@@ -33,6 +33,7 @@ nonisolated final class AboutFlowUITests: XCTestCase {
     func testTheVaultIsReachableFromANormalLaunch() throws {
         let app = XCUIApplication()
         app.launch()
+        openVaultIfNeeded(app)
         let tab = app.tabBars.buttons["Vault"]
         XCTAssertTrue(tab.waitForExistence(timeout: Self.timeout))
         XCTAssertTrue(tab.isSelected)
@@ -187,6 +188,7 @@ nonisolated final class AboutFlowUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = [Self.fakeCoreArgument]
         app.launch()
+        openVaultIfNeeded(app)
         let about = app.tabBars.buttons["About"]
         XCTAssertTrue(about.waitForExistence(timeout: Self.timeout))
         about.tap()
