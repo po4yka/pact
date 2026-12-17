@@ -77,7 +77,6 @@ jobs:
     name: ios-${{ matrix.check }}
     needs: framework
     runs-on: xcode-27
-    # The three simulator jobs run the application and package plans in sequence.
     timeout-minutes: ${{ (matrix.check == 'stage' || matrix.check == 'lint') && 45 || 75 }}
     permissions:
       contents: read
