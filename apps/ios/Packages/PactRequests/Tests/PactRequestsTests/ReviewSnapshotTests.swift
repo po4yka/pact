@@ -1,0 +1,106 @@
+// SPDX-License-Identifier: MPL-2.0
+
+import PactCoreFFI
+import SnapshotTesting
+import SwiftUI
+import Testing
+
+@testable import PactRequests
+
+/// Snapshot tests of the review and the confirmation sheet. The images are
+/// correct only on the simulator of CI (see `apps/ios/README.md`).
+@MainActor
+@Suite struct ReviewSnapshotTests {
+    private func screen(_ review: ApprovalReview) -> some View {
+        NavigationStack {
+            ReviewContent(review: review, now: snapshotNow, onApprove: {}, onDecline: {})
+        }
+    }
+
+    @Test(arguments: SnapshotVariant.all)
+    func theFirstApprovalOfAClaim(variant: SnapshotVariant) {
+        assertScreen(screen(sampleReview()), variant, named: "claim-first")
+    }
+
+    @Test(arguments: SnapshotVariant.appearances)
+    func theLaterApprovalOfAClaim(variant: SnapshotVariant) {
+        assertScreen(
+            screen(sampleReview(firstApprovalCommitted: true)),
+            variant,
+            named: "claim-later"
+        )
+    }
+
+    @Test(arguments: SnapshotVariant.appearances + [.russianLight])
+    func aContactCheck(variant: SnapshotVariant) {
+        assertScreen(
+            screen(sampleReview(terms: .contactCheck, firstApprovalCommitted: true)),
+            variant,
+            named: "contact-check"
+        )
+    }
+
+    @Test(arguments: SnapshotVariant.all)
+    func anUnverifiedRequesterOnAnUnknownDevice(variant: SnapshotVariant) {
+        let review = sampleReview(
+            requester: "Anna",
+            device: variant.russian ? "Неизвестное устройство" : "Unknown device",
+            trust: .unverified
+        )
+        assertScreen(screen(review), variant, named: "unverified")
+    }
+
+    @Test(arguments: SnapshotVariant.appearances + [.russianLight])
+    func twoAuthorizationPrompts(variant: SnapshotVariant) {
+        assertScreen(screen(sampleReview(prompts: 2)), variant, named: "two-prompts")
+    }
+
+    @Test(arguments: SnapshotVariant.appearances + [.largeText, .russianLight])
+    func keyDataThatIsNotCurrent(variant: SnapshotVariant) {
+        assertScreen(
+            screen(sampleReview(trust: .stale, keyDataCurrent: false)),
+            variant,
+            named: "key-data"
+        )
+    }
+
+    @Test(arguments: SnapshotVariant.all)
+    func aDeferredRequest(variant: SnapshotVariant) {
+        assertScreen(
+            screen(sampleReview(freshness: .deferred, expiresIn: 3 * 86_400 + 5 * 3600)),
+            variant,
+            named: "deferred"
+        )
+    }
+
+    @Test(arguments: SnapshotVariant.appearances)
+    func aDeclineOnlyReview(variant: SnapshotVariant) {
+        assertScreen(
+            screen(sampleReview(expiresIn: 30, decisions: [.decline])),
+            variant,
+            named: "decline-only"
+        )
+    }
+
+    @Test(arguments: SnapshotVariant.appearances + [.russianLight])
+    func theProtectedConfirmation(variant: SnapshotVariant) {
+        let sheet = ApprovalConfirmationContent(
+            review: sampleReview(prompts: 2),
+            inputProtection: .seconds(3600),
+            onApprove: {},
+            onCancel: {}
+        )
+        assertScreen(sheet, variant, named: "confirm-protected")
+    }
+
+    @Test(arguments: SnapshotVariant.appearances + [.russianLight])
+    func theEnabledConfirmation(variant: SnapshotVariant) {
+        let sheet = ApprovalConfirmationContent(
+            review: sampleReview(terms: .contactCheck),
+            inputProtection: .zero,
+            onApprove: {},
+            onCancel: {}
+        )
+        assertScreen(sheet, variant, named: "confirm-enabled")
+    }
+}

@@ -1,0 +1,102 @@
+// SPDX-License-Identifier: MPL-2.0
+
+public import Observation
+public import PactCoreFFI
+
+/// The state of the flow from the review of a request to the committed
+/// answer.
+public nonisolated enum DecisionFlowState: Sendable, Equatable {
+    /// The user reads the request.
+    case reviewing
+    /// The confirmation sheet for an approval is open.
+    case confirming
+    /// The service waits for a system prompt. The step is `nil` before the
+    /// first prompt.
+    case authorizing(AuthorizationStep?)
+    /// The service commits the answer.
+    case committing
+    /// The service committed the decision durably.
+    case committed(ApprovalDecision)
+    /// The decision did not commit.
+    case failed(ApprovalError)
+}
+
+/// Runs one decision about a reviewed request.
+///
+/// An approval first asks for a confirmation. A decline goes straight to the
+/// service. The service gets only the review and the decision. A timer never
+/// decides.
+@Observable
+public final class DecisionFlowModel {
+    /// The request under review.
+    public let review: ApprovalReview
+    /// The current state of the flow.
+    public private(set) var state: DecisionFlowState = .reviewing
+
+    @ObservationIgnored private let service: any ApprovalService
+
+    /// Creates the flow for `review`. The reason of each system prompt names
+    /// the decision of the user (``ApprovalPromptReason``).
+    public init(review: ApprovalReview, service: any ApprovalService) {
+        self.review = review
+        self.service = service
+    }
+
+    /// Opens the confirmation of an approval. It does nothing when the
+    /// review does not permit an approval.
+    public func requestApproval() {
+        guard state == .reviewing, review.permittedDecisions.contains(.approve) else {
+            return
+        }
+        state = .confirming
+    }
+
+    /// Closes the confirmation and goes back to the review.
+    public func cancelConfirmation() {
+        guard state == .confirming else { return }
+        state = .reviewing
+    }
+
+    /// Commits the approval after the confirmation.
+    public func confirmApproval() async {
+        guard state == .confirming else { return }
+        state = .authorizing(nil)
+        await run(.approve)
+    }
+
+    /// Commits a decline. It has no confirmation.
+    public func decline() async {
+        guard state == .reviewing, review.permittedDecisions.contains(.decline) else {
+            return
+        }
+        state = .authorizing(nil)
+        await run(.decline)
+    }
+
+    /// Goes back to the review after a failure. The service sent no answer.
+    public func dismissFailure() {
+        guard case .failed = state else { return }
+        state = .reviewing
+    }
+
+    private func run(_ decision: ApprovalDecision) async {
+        do throws(ApprovalError) {
+            try await service.decide(
+                review,
+                decision: decision,
+                reason: { ApprovalPromptReason.text(for: decision, step: $0) },
+                progress: { [weak self] step in await self?.showStep(step) }
+            )
+            state = .committed(decision)
+        } catch {
+            state = .failed(error)
+        }
+    }
+
+    private func showStep(_ step: AuthorizationStep) {
+        switch state {
+        case .authorizing, .committing: state = .authorizing(step)
+        case .reviewing, .confirming, .committed, .failed: break
+        }
+    }
+}

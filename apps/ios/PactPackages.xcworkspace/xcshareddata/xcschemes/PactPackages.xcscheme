@@ -21,6 +21,9 @@
          <BuildActionEntry buildForTesting="YES" buildForRunning="NO" buildForProfiling="NO" buildForArchiving="NO" buildForAnalyzing="NO">
             <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="PactVaultTests" BuildableName="PactVaultTests.xctest" BlueprintName="PactVaultTests" ReferencedContainer="container:Packages/PactVault"/>
          </BuildActionEntry>
+         <BuildActionEntry buildForTesting="YES" buildForRunning="NO" buildForProfiling="NO" buildForArchiving="NO" buildForAnalyzing="NO">
+            <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="PactRequestsTests" BuildableName="PactRequestsTests.xctest" BlueprintName="PactRequestsTests" ReferencedContainer="container:Packages/PactRequests"/>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction

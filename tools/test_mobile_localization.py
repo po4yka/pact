@@ -26,7 +26,7 @@ class MobileLocalizationTest(unittest.TestCase):
             for folder in ("Pact", "Exchange/App")
             for name in ("InfoPlist.xcstrings", "Localizable.xcstrings")
         ]
-        for package in ("PactAbout", "PactDesign", "PactVault"):
+        for package in ("PactAbout", "PactDesign", "PactRequests", "PactVault"):
             catalogs.append(ios / f"Packages/{package}/Sources/{package}/Localizable.xcstrings")
         for file in catalogs:
             messages = json.loads(file.read_text(encoding="utf-8"))["strings"]

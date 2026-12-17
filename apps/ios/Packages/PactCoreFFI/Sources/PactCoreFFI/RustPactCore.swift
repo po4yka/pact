@@ -11,8 +11,8 @@ internal import PactCoreRustFFI
 /// The ``PactCore`` that calls the Rust core through the generated UniFFI
 /// bindings.
 ///
-/// This file is the only hand-written source of the product that uses the
-/// generated module. Each `switch`
+/// This file and `RustApprovals.swift` are the only hand-written sources of
+/// the product that use the generated module. Each `switch`
 /// over a generated type is exhaustive and has no `default` case, so a changed
 /// binding is a compile error.
 public final class RustPactCore: PactCore {

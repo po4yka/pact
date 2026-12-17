@@ -49,4 +49,35 @@
             )
         }
     }
+
+    extension UITestFakeCore: ApprovalService {
+        /// The time that the fake waits at each system prompt, so that a UI
+        /// test can see the step.
+        nonisolated static let stepDuration: Duration = .milliseconds(300)
+
+        /// The time that the fake holds the last of two prompts. A UI test
+        /// needs it to see "Step 2 of 2" before the next screen replaces it.
+        nonisolated static let lastStepDuration: Duration = .seconds(2)
+
+        /// Shows each step of the fixture of `review`, waits at it, and throws
+        /// the error of the fixture at its step. Another review commits.
+        nonisolated func decide(
+            _ review: ApprovalReview,
+            decision: ApprovalDecision,
+            reason: @Sendable (AuthorizationStep) -> String,
+            progress: @Sendable (AuthorizationStep) async -> Void
+        ) async throws(ApprovalError) {
+            let fixture = UITestReviewFixture(operationID: review.operationID)
+            for position in 1...max(1, review.authorizationPrompts) {
+                let step = AuthorizationStep(position: position, total: review.authorizationPrompts)
+                _ = reason(step)
+                await progress(step)
+                let isHeld = step.total == 2 && position == 2
+                try? await Task.sleep(for: isHeld ? Self.lastStepDuration : Self.stepDuration)
+                if let failure = fixture?.failure, failure.step == position {
+                    throw failure.error
+                }
+            }
+        }
+    }
 #endif

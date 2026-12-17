@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 
+import Foundation
 import PactAbout
+import PactCoreFFI
 import PactVault
 import SwiftUI
 
@@ -16,6 +18,7 @@ enum RootTab: Hashable {
 /// The app stores no navigation path and no private view state between launches.
 struct RootView: View {
     let vault: VaultModel
+    let approvals: any ApprovalService
     @State private var tab = RootTab.vault
 
     var body: some View {
@@ -24,9 +27,29 @@ struct RootView: View {
             Tab("Vault", systemImage: "lock", value: RootTab.vault) {
                 VaultScreen(model: vault)
             }
-            Tab("Requests", systemImage: "tray", value: RootTab.requests) { RequestPractice() }
+            Tab("Requests", systemImage: "tray", value: RootTab.requests) { requestsRoot }
             Tab("Contacts", systemImage: "person.2", value: RootTab.contacts) { ContactPractice() }
             Tab("About", systemImage: "info.circle", value: RootTab.about) { AboutFlow() }
         }
+    }
+
+    /// The practice. A debug build with the fake core can show a request
+    /// screen instead, for the UI tests.
+    @ViewBuilder private var requestsRoot: some View {
+        #if DEBUG
+            if let layout = UITestAuditProbeLayout.layout(
+                arguments: ProcessInfo.processInfo.arguments
+            ) {
+                UITestAuditProbe(layout: layout)
+            } else if let screen = UITestRequestLaunch.screen(
+                arguments: ProcessInfo.processInfo.arguments
+            ) {
+                UITestRequestRoot(screen: screen, approvals: approvals)
+            } else {
+                RequestPractice()
+            }
+        #else
+            RequestPractice()
+        #endif
     }
 }

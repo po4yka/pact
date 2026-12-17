@@ -12,6 +12,7 @@
 		A1C0DE000000000000000012 /* PactDesign in Frameworks */ = {isa = PBXBuildFile; productRef = A1C0DE000000000000000022 /* PactDesign */; };
 		A1C0DE000000000000000013 /* PactPlatform in Frameworks */ = {isa = PBXBuildFile; productRef = A1C0DE000000000000000023 /* PactPlatform */; };
 		A1C0DE000000000000000014 /* PactVault in Frameworks */ = {isa = PBXBuildFile; productRef = A1C0DE000000000000000024 /* PactVault */; };
+		A1C0DE000000000000000015 /* PactRequests in Frameworks */ = {isa = PBXBuildFile; productRef = A1C0DE000000000000000025 /* PactRequests */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -65,6 +66,7 @@
 				A1C0DE000000000000000012 /* PactDesign in Frameworks */,
 				A1C0DE000000000000000013 /* PactPlatform in Frameworks */,
 				A1C0DE000000000000000014 /* PactVault in Frameworks */,
+				A1C0DE000000000000000015 /* PactRequests in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -130,6 +132,7 @@
 				A1C0DE000000000000000022 /* PactDesign */,
 				A1C0DE000000000000000023 /* PactPlatform */,
 				A1C0DE000000000000000024 /* PactVault */,
+				A1C0DE000000000000000025 /* PactRequests */,
 			);
 			productName = Pact;
 			productReference = A1C0DE000000000000000040 /* Pact.app */;
@@ -216,6 +219,7 @@
 				A1C0DE000000000000000032 /* XCLocalSwiftPackageReference "Packages/PactDesign" */,
 				A1C0DE000000000000000033 /* XCLocalSwiftPackageReference "Packages/PactPlatform" */,
 				A1C0DE000000000000000034 /* XCLocalSwiftPackageReference "Packages/PactVault" */,
+				A1C0DE000000000000000035 /* XCLocalSwiftPackageReference "Packages/PactRequests" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A1C0DE000000000000000071 /* Products */;
@@ -523,6 +527,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/PactVault;
 		};
+		A1C0DE000000000000000035 /* XCLocalSwiftPackageReference "Packages/PactRequests" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/PactRequests;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -545,6 +553,10 @@
 		A1C0DE000000000000000024 /* PactVault */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = PactVault;
+		};
+		A1C0DE000000000000000025 /* PactRequests */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PactRequests;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

@@ -34,7 +34,7 @@ public struct ContactHeader: View {
                     .accessibilityAddTraits(.isHeader)
                 Text(verbatim: deviceName)
                     .font(.subheadline)
-                    .foregroundStyle(Color.secondary)
+                    .foregroundStyle(Color.primary)
             }
             StatusView(status)
         }

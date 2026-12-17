@@ -1,0 +1,229 @@
+// SPDX-License-Identifier: MPL-2.0
+
+public import PactCoreFFI
+import PactDesign
+public import SwiftUI
+
+/// The haptic of a result (docs/DESIGN.md §2.5).
+enum ResultFeedback: Sendable, Equatable {
+    case success
+    case warning
+    case error
+}
+
+/// The text, the role, and the haptic of a result. The rules are in
+/// docs/DESIGN.md §5.3 and docs/ARCHITECTURE.md §16.5. The application takes
+/// no trust decision: each status comes from the Rust core.
+enum ResultPresentation {
+    /// The haptic of `outcome`. A success needs an approval and no fact that
+    /// needs attention or failed. A decline never gives a success.
+    static func feedback(for outcome: ApprovalOutcome) -> ResultFeedback {
+        if outcome.facts.contains(where: { $0.status == .failed }) { return .error }
+        if outcome.facts.contains(where: { $0.status == .needsAttention }) { return .warning }
+        return outcome.decision == .approve ? .success : .warning
+    }
+
+    /// The role of `fact`. A decline is never verified, because it must not
+    /// look like a success.
+    static func role(of fact: ResultFact) -> StatusRole {
+        switch fact.status {
+        case .confirmed:
+            if case .meaning(_, .some(.decline)) = fact.subject { .neutral } else { .verified }
+        case .needsAttention: .attention
+        case .failed: .rejected
+        case .notChecked: .neutral
+        }
+    }
+
+    /// The status view of `fact`. `locale` formats the delay of a response.
+    static func content(of fact: ResultFact, locale: Locale) -> StatusContent {
+        let role = role(of: fact)
+        if fact.status == .notChecked {
+            return StatusContent(
+                role: role,
+                symbolName: "questionmark.circle",
+                label: requestsText("Pact did not check this"),
+                detail: subjectName(of: fact)
+            )
+        }
+        return StatusContent(
+            role: role,
+            symbolName: symbolName(of: fact, role: role),
+            label: text(of: fact, locale: locale)
+        )
+    }
+
+    private static func symbolName(of fact: ResultFact, role: StatusRole) -> String {
+        switch role {
+        case .verified: "checkmark.circle.fill"
+        case .attention: "exclamationmark.triangle"
+        case .rejected: "xmark.octagon.fill"
+        case .neutral:
+            if case .meaning = fact.subject { "minus.circle" } else { "questionmark.circle" }
+        }
+    }
+
+    /// The name of what a fact is about. A fact that Pact did not check shows
+    /// it as its detail.
+    private static func subjectName(of fact: ResultFact) -> LocalizedStringResource {
+        switch fact.subject {
+        case .contactLink: requestsText("Link to the contact")
+        case .responseOwner: requestsText("Device of the response")
+        case .meaning: requestsText("Decision")
+        case .freshness: requestsText("Freshness")
+        case .keyData: requestsText("Key data")
+        case .trustedDisplay: requestsText("Display proof")
+        }
+    }
+
+    private static func text(of fact: ResultFact, locale: Locale) -> LocalizedStringResource {
+        switch fact.subject {
+        case .contactLink(.verifiedInPerson):
+            return requestsText("The keys were verified in person")
+        case .contactLink(.notVerified):
+            return requestsText("The keys were not verified in person")
+        case .responseOwner:
+            return fact.status == .confirmed || fact.status == .notChecked
+                ? requestsText("The response is from the permitted device of this contact")
+                : requestsText("The response is not from the permitted device")
+        case .meaning(let intent, let decision):
+            return meaningText(intent: intent, decision: decision, status: fact.status)
+        case .freshness(let freshness, let delaySeconds):
+            return freshnessText(
+                freshness: freshness,
+                delaySeconds: delaySeconds,
+                status: fact.status,
+                locale: locale
+            )
+        case .keyData:
+            return keyDataText(status: fact.status)
+        case .trustedDisplay:
+            return fact.status == .confirmed
+                ? requestsText("An additional display proof was verified")
+                : requestsText("The display proof could not be verified")
+        }
+    }
+
+    private static func keyDataText(status: ResultFactStatus) -> LocalizedStringResource {
+        switch status {
+        case .confirmed, .notChecked: requestsText("The key data is current")
+        case .needsAttention: requestsText("A fresh check is necessary")
+        case .failed: requestsText("The key data is not current")
+        }
+    }
+
+    private static func meaningText(
+        intent: ApprovalIntent,
+        decision: ApprovalDecision?,
+        status: ResultFactStatus
+    ) -> LocalizedStringResource {
+        guard status != .failed, let decision else {
+            return requestsText("Pact could not read the decision of the response")
+        }
+        switch (decision, intent) {
+        case (.decline, _): return requestsText("The device declined the request")
+        case (.approve, .contactCheck): return requestsText("The device answered the contact check")
+        case (.approve, .claimConfirmation):
+            return requestsText("The device confirmed the payment request. This is not a payment.")
+        }
+    }
+
+    private static func freshnessText(
+        freshness: ApprovalFreshness,
+        delaySeconds: UInt64?,
+        status: ResultFactStatus,
+        locale: Locale
+    ) -> LocalizedStringResource {
+        switch status {
+        case .needsAttention: return requestsText("A fresh check is necessary")
+        case .failed: return requestsText("The response is not to your current request")
+        case .confirmed, .notChecked:
+            guard freshness == .deferred, let delaySeconds else {
+                return requestsText("The response is to your current request")
+            }
+            let delay = Duration.seconds(Int64(clamping: delaySeconds))
+            let style = Duration.UnitsFormatStyle.units(
+                allowed: [.days, .hours, .minutes, .seconds],
+                width: .wide,
+                maximumUnitCount: 2
+            ).locale(locale)
+            return requestsText(
+                """
+                The response came \(delay.formatted(style)) after the request. \
+                Freshness depends on the clock of this device.
+                """
+            )
+        }
+    }
+}
+
+/// The result of the response to a request of the user (docs/DESIGN.md §5.3).
+///
+/// When the core names a headline fact, the screen repeats it first as a
+/// heading. Then it shows each fact, in the order of the core, as one status
+/// view. It has no banner, no green header, and no animation. One haptic plays
+/// when the screen appears. Put it in a `NavigationStack`.
+public struct ResultScreen: View {
+    private let outcome: ApprovalOutcome
+
+    @Environment(\.locale) private var locale
+    @State private var appeared = false
+
+    /// Creates the screen of `outcome`.
+    public init(outcome: ApprovalOutcome) {
+        self.outcome = outcome
+    }
+
+    private var headline: ResultFact? {
+        guard let index = outcome.headline, outcome.facts.indices.contains(index) else {
+            return nil
+        }
+        return outcome.facts[index]
+    }
+
+    /// The headline and the facts.
+    public var body: some View {
+        List {
+            if let headline {
+                Section {
+                } header: {
+                    let content = ResultPresentation.content(of: headline, locale: locale)
+                    Label {
+                        Text(content.label)
+                            .font(.headline)
+                    } icon: {
+                        Image(systemName: content.symbolName)
+                            .accessibilityHidden(true)
+                    }
+                    .foregroundStyle(Color(uiColor: .label))
+                    .textCase(nil)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("result.headline")
+                }
+            }
+            Section {
+                ForEach(Array(outcome.facts.enumerated()), id: \.offset) { index, fact in
+                    StatusView(ResultPresentation.content(of: fact, locale: locale))
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
+                        .accessibilityIdentifier("result.fact.\(index)")
+                }
+            } header: {
+                Text(requestsText("Facts"))
+                    .foregroundStyle(Color(uiColor: .label))
+            }
+        }
+        .navigationTitle(Text(requestsText("Result")))
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarVisibility(.hidden, for: .tabBar)
+        .onAppear { appeared = true }
+        .sensoryFeedback(trigger: appeared) { _, isShown in
+            guard isShown else { return nil }
+            switch ResultPresentation.feedback(for: outcome) {
+            case .success: return .success
+            case .warning: return .warning
+            case .error: return .error
+            }
+        }
+    }
+}

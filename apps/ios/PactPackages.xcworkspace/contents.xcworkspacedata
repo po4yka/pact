@@ -5,4 +5,5 @@
    <FileRef location="group:Packages/PactAbout"></FileRef>
    <FileRef location="group:Packages/PactPlatform"></FileRef>
    <FileRef location="group:Packages/PactVault"></FileRef>
+   <FileRef location="group:Packages/PactRequests"></FileRef>
 </Workspace>
