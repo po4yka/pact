@@ -628,6 +628,7 @@ fn write_platform_vectors() {
     std::fs::write(platform_vectors_path(), platform_vectors().1).unwrap();
 }
 
+/// The decoder reads the mixed parts first, so it must use them to finish.
 #[test]
 fn the_platform_vectors_are_the_encoder_output_and_the_decoder_reads_them() {
     let (parts, expected) = platform_vectors();
@@ -636,7 +637,6 @@ fn the_platform_vectors_are_the_encoder_output_and_the_decoder_reads_them() {
         expected,
         "run the ignored test write_platform_vectors to write the vectors again"
     );
-    // The mixed parts first, so the decoder must use them to finish.
     let decoder = TrialQrDecoder::new(TrialQrKind::Offer);
     let mut progress = None;
     for part in parts.into_iter().rev() {

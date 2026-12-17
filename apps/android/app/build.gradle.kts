@@ -48,7 +48,6 @@ dependencies {
     androidTestImplementation(libs.androidx.test.core)
 }
 
-// TrialQrScanTest reads the QR vectors of the core. When the file changes, the tests run again.
 tasks.withType<Test>().configureEach {
     inputs
         .file(rootProject.file("../../crates/pact-trial/vectors/trial_qr_offer_parts.json"))
