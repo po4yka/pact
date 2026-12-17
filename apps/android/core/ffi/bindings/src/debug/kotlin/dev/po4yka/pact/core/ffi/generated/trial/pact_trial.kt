@@ -1051,10 +1051,10 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_review() and 0xFFFF) != 38281) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_trial_checksum_method_trialqrdecoder_message() and 0xFFFF) != 14606) {
+    if ((lib.uniffi_pact_trial_checksum_method_trialqrdecoder_message() and 0xFFFF) != 59838) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_trial_checksum_method_trialqrdecoder_receive() and 0xFFFF) != 2071) {
+    if ((lib.uniffi_pact_trial_checksum_method_trialqrdecoder_receive() and 0xFFFF) != 9338) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialqrencoder_next_part() and 0xFFFF) != 41866) {
@@ -2221,8 +2221,11 @@ public object FfiConverterTypeTrialExchange: FfiConverter<TrialExchange, Long> {
 
 /**
  * Candidate of ADR-038, for debug and trial builds only. Collects the parts
- * of an animated QR code. A part that does not read, or that is of an other
- * kind, fails alone: the decoder keeps the parts that it has.
+ * of an animated QR code. A part that does not read, or that is of another
+ * kind or transfer, fails alone: the decoder keeps the parts that it has.
+ * The first part that the decoder accepts sets the transfer. When the
+ * decoder returns `Stale` many times in a row, or `message` returns
+ * `Rejected`, the platform makes a new decoder.
  */
 public interface TrialQrDecoderInterface {
 
@@ -2232,18 +2235,20 @@ public interface TrialQrDecoderInterface {
      * # Errors
      *
      * `Rejected` when the rebuilt bytes do not match their checksum or are
-     * larger than 64 KiB.
+     * larger than 64 KiB. The decoder then stays in this state.
      */
     fun `message`(): kotlin.ByteArray?
 
     /**
-     * Reads the text of one scanned part. A part that the decoder has
-     * already read changes nothing.
+     * Reads the text of one scanned part. A part that the decoder already
+     * has changes nothing. After the decoder is complete, it ignores more
+     * parts.
      *
      * # Errors
      *
-     * `Rejected` for a text that is not a part of this kind or of this
-     * transfer, and after 1024 parts.
+     * `Rejected` for a text that is not a part of this kind or that does not
+     * read, or for a part of more than 164 fragments. `Stale` for a part of
+     * another transfer, and when the decoder has 1,024 parts.
      */
     fun `receive`(`text`: kotlin.String): TrialQrProgress
 
@@ -2252,8 +2257,11 @@ public interface TrialQrDecoderInterface {
 
 /**
  * Candidate of ADR-038, for debug and trial builds only. Collects the parts
- * of an animated QR code. A part that does not read, or that is of an other
- * kind, fails alone: the decoder keeps the parts that it has.
+ * of an animated QR code. A part that does not read, or that is of another
+ * kind or transfer, fails alone: the decoder keeps the parts that it has.
+ * The first part that the decoder accepts sets the transfer. When the
+ * decoder returns `Stale` many times in a row, or `message` returns
+ * `Rejected`, the platform makes a new decoder.
  */
 open class TrialQrDecoder: Disposable, AutoCloseable, TrialQrDecoderInterface
 {
@@ -2380,7 +2388,7 @@ open class TrialQrDecoder: Disposable, AutoCloseable, TrialQrDecoderInterface
      * # Errors
      *
      * `Rejected` when the rebuilt bytes do not match their checksum or are
-     * larger than 64 KiB.
+     * larger than 64 KiB. The decoder then stays in this state.
      */
     @Throws(TrialException::class)override fun `message`(): kotlin.ByteArray? {
             return FfiConverterOptionalByteArray.lift(
@@ -2397,13 +2405,15 @@ open class TrialQrDecoder: Disposable, AutoCloseable, TrialQrDecoderInterface
 
 
     /**
-     * Reads the text of one scanned part. A part that the decoder has
-     * already read changes nothing.
+     * Reads the text of one scanned part. A part that the decoder already
+     * has changes nothing. After the decoder is complete, it ignores more
+     * parts.
      *
      * # Errors
      *
-     * `Rejected` for a text that is not a part of this kind or of this
-     * transfer, and after 1024 parts.
+     * `Rejected` for a text that is not a part of this kind or that does not
+     * read, or for a part of more than 164 fragments. `Stale` for a part of
+     * another transfer, and when the decoder has 1,024 parts.
      */
     @Throws(TrialException::class)override fun `receive`(`text`: kotlin.String): TrialQrProgress {
             return FfiConverterTypeTrialQrProgress.lift(

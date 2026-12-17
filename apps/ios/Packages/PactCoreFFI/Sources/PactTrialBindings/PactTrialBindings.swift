@@ -1114,8 +1114,11 @@ public func FfiConverterTypeTrialExchange_lift(_ handle: UInt64) throws -> Trial
 
 /**
  * Candidate of ADR-038, for debug and trial builds only. Collects the parts
- * of an animated QR code. A part that does not read, or that is of an other
- * kind, fails alone: the decoder keeps the parts that it has.
+ * of an animated QR code. A part that does not read, or that is of another
+ * kind or transfer, fails alone: the decoder keeps the parts that it has.
+ * The first part that the decoder accepts sets the transfer. When the
+ * decoder returns `Stale` many times in a row, or `message` returns
+ * `Rejected`, the platform makes a new decoder.
  */
 public protocol TrialQrDecoderProtocol: AnyObject, Sendable {
 
@@ -1125,26 +1128,31 @@ public protocol TrialQrDecoderProtocol: AnyObject, Sendable {
      * # Errors
      *
      * `Rejected` when the rebuilt bytes do not match their checksum or are
-     * larger than 64 KiB.
+     * larger than 64 KiB. The decoder then stays in this state.
      */
     func message() throws  -> Data?
 
     /**
-     * Reads the text of one scanned part. A part that the decoder has
-     * already read changes nothing.
+     * Reads the text of one scanned part. A part that the decoder already
+     * has changes nothing. After the decoder is complete, it ignores more
+     * parts.
      *
      * # Errors
      *
-     * `Rejected` for a text that is not a part of this kind or of this
-     * transfer, and after 1024 parts.
+     * `Rejected` for a text that is not a part of this kind or that does not
+     * read, or for a part of more than 164 fragments. `Stale` for a part of
+     * another transfer, and when the decoder has 1,024 parts.
      */
     func receive(text: String) throws  -> TrialQrProgress
 
 }
 /**
  * Candidate of ADR-038, for debug and trial builds only. Collects the parts
- * of an animated QR code. A part that does not read, or that is of an other
- * kind, fails alone: the decoder keeps the parts that it has.
+ * of an animated QR code. A part that does not read, or that is of another
+ * kind or transfer, fails alone: the decoder keeps the parts that it has.
+ * The first part that the decoder accepts sets the transfer. When the
+ * decoder returns `Stale` many times in a row, or `message` returns
+ * `Rejected`, the platform makes a new decoder.
  */
 open class TrialQrDecoder: TrialQrDecoderProtocol, @unchecked Sendable {
     fileprivate let handle: UInt64
@@ -1217,7 +1225,7 @@ public convenience init(kind: TrialQrKind) {
      * # Errors
      *
      * `Rejected` when the rebuilt bytes do not match their checksum or are
-     * larger than 64 KiB.
+     * larger than 64 KiB. The decoder then stays in this state.
      */
 open func message()throws  -> Data?  {
     return try  FfiConverterOptionData.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
@@ -1229,13 +1237,15 @@ open func message()throws  -> Data?  {
 }
 
     /**
-     * Reads the text of one scanned part. A part that the decoder has
-     * already read changes nothing.
+     * Reads the text of one scanned part. A part that the decoder already
+     * has changes nothing. After the decoder is complete, it ignores more
+     * parts.
      *
      * # Errors
      *
-     * `Rejected` for a text that is not a part of this kind or of this
-     * transfer, and after 1024 parts.
+     * `Rejected` for a text that is not a part of this kind or that does not
+     * read, or for a part of more than 164 fragments. `Stale` for a part of
+     * another transfer, and when the decoder has 1,024 parts.
      */
 open func receive(text: String)throws  -> TrialQrProgress  {
     return try  FfiConverterTypeTrialQrProgress_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
@@ -3902,10 +3912,10 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_method_trialexchange_review() != 38281) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_method_trialqrdecoder_message() != 14606) {
+    if (uniffi_pact_trial_checksum_method_trialqrdecoder_message() != 59838) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_method_trialqrdecoder_receive() != 2071) {
+    if (uniffi_pact_trial_checksum_method_trialqrdecoder_receive() != 9338) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialqrencoder_next_part() != 41866) {

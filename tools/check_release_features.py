@@ -16,7 +16,7 @@ same for the release profile.
 
 The trial path of ADR-038 MUST NOT be in a release build either
 (ARCHITECTURE.md §18.2). The script also fails when the graph contains the
-package `pact-trial` or `hpke`, or a package with the feature `trial`.
+package `pact-trial`, `hpke`, or `ur`, or a package with the feature `trial`.
 
 Exit status: 0 when no test feature and no trial part is enabled, 1 when one
 is enabled, 2 when `cargo tree` fails or its output cannot be read. Standard library only

@@ -17,6 +17,7 @@ pact-vault = { path = "../crates/pact-vault", features = ["test-index"] }
 libfuzzer-sys = "=0.4.13"
 pact-codec = { path = "../crates/pact-codec" }
 pact-protocol = { path = "../crates/pact-protocol" }
+pact-trial = { path = "../crates/pact-trial" }
 
 [[bin]]
 name = "vault_cbor"
@@ -42,6 +43,13 @@ bench = false
 [[bin]]
 name = "system_confirmation"
 path = "fuzz_targets/system_confirmation.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "trial_qr_parts"
+path = "fuzz_targets/trial_qr_parts.rs"
 test = false
 doc = false
 bench = false

@@ -612,11 +612,13 @@ fn another_decision_after_a_commit_keeps_the_committed_reply() {
 fn through_qr(kind: crate::TrialQrKind, bytes: Vec<u8>) -> Vec<u8> {
     let encoder = crate::TrialQrEncoder::new(kind, bytes).unwrap();
     let decoder = crate::TrialQrDecoder::new(kind);
-    while !decoder
-        .receive(encoder.next_part().unwrap())
-        .unwrap()
-        .complete
-    {}
+    let complete = (0..100).any(|_| {
+        decoder
+            .receive(encoder.next_part().unwrap())
+            .unwrap()
+            .complete
+    });
+    assert!(complete, "the transfer did not complete in 100 parts");
     decoder.message().unwrap().unwrap()
 }
 
