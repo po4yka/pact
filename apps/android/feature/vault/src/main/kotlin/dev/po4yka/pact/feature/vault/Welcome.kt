@@ -147,23 +147,24 @@ private fun touchExploration(): Boolean {
 }
 
 @Composable
-internal fun WelcomeGuide.WelcomeOrVault(
+internal fun WelcomeOrVault(
+    guide: WelcomeGuide,
     state: VaultUiState,
     actions: WelcomeActions,
-    modifier: Modifier,
-    vault: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable (Modifier) -> Unit,
 ) {
-    val lesson = current.collectAsStateWithLifecycle().value
+    val lesson = guide.current.collectAsStateWithLifecycle().value
     val page = lesson?.visibleIn(state)
     if (page == null || state.status != null || state.busy) {
-        vault()
-        return
+        content(modifier)
+    } else {
+        DisposableEffect(Unit) {
+            actions.visible(true)
+            onDispose { actions.visible(false) }
+        }
+        Welcome(page, lesson.playback, guide::select, actions.practice, modifier)
     }
-    DisposableEffect(Unit) {
-        actions.visible(true)
-        onDispose { actions.visible(false) }
-    }
-    Welcome(page, lesson.playback, ::select, actions.practice, modifier)
 }
 
 @Composable
@@ -207,12 +208,12 @@ internal fun Welcome(
     val type by remember(frame) { derivedStateOf { WelcomeTypography(frame.value) } }
     WelcomeColumn(
         page,
+        { exit.value },
         modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .safeDrawingPadding()
             .backPreview(progress),
-        { exit.value },
     ) {
         WelcomeControls(page, frame.value) { go(it) }
         Spacer(Modifier.weight(1f).heightIn(min = 28.dp))
@@ -249,8 +250,8 @@ private fun OpeningEffect(
 @Composable
 private fun WelcomeColumn(
     page: WelcomeStep,
-    modifier: Modifier,
     opacity: () -> Float,
+    modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     BoxWithConstraints(

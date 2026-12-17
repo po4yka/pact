@@ -84,7 +84,7 @@ fun VaultScreen(
     val state by model.uiState.collectAsStateWithLifecycle(minActiveState = Lifecycle.State.CREATED)
     val hapticsEnabled by model.hapticsEnabled.collectAsStateWithLifecycle()
     VaultLifecycle(model.feedbackEvents, state, model::checkEntry)
-    model.welcome.WelcomeOrVault(state, welcomeActions, modifier) {
+    WelcomeOrVault(model.welcome, state, welcomeActions, modifier) { vaultModifier ->
         var attempt by remember { mutableIntStateOf(0) }
         val compression = rememberVaultCompression(state.operation)
         VaultContent(
@@ -108,7 +108,7 @@ fun VaultScreen(
             entrance = model.discEntrance,
             onHelp = model.welcome::openHelp,
             compression = compression,
-            modifier = modifier,
+            modifier = vaultModifier,
         ) { status ->
             key(model.sessionKey) {
                 VaultSettings(
