@@ -32,10 +32,7 @@ updates:
   - package-ecosystem: swift
     directories:
       - /apps/ios/Tools
-      - /apps/ios/Packages/PactAbout
       - /apps/ios/Packages/PactDesign
-      - /apps/ios/Packages/PactVault
-      - /apps/ios/Packages/PactRequests
     schedule:
       interval: weekly
     cooldown:
