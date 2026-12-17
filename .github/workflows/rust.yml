@@ -115,6 +115,9 @@ jobs:
       - name: Audit records (cargo vet)
         run: cargo vet --locked
 
+      - name: Advisories, licenses, bans, sources, and audit records for the fuzz workspace
+        run: python3 fuzz/check_dependencies.py
+
       - name: Unused dependencies (cargo shear)
         run: cargo shear
 
