@@ -126,7 +126,7 @@ struct LockVaultButton: View {
     let model: VaultModel
     var body: some View {
         Button {
-            model.lock()
+            model.lockManually()
         } label: {
             Image(systemName: "lock")
                 .symbolRenderingMode(.monochrome)

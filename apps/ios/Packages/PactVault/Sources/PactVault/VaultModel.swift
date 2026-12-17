@@ -203,6 +203,16 @@ public final class VaultModel {
         if error == .outcomeUnknown && entry != .unlock { entry = nil }
     }
 
+    /// Runs after a lock that the user asked for: the lock button of the
+    /// vault. The application ends its trial session there (ADR-038).
+    @ObservationIgnored public var onManualLock: (() -> Void)?
+
+    /// The lock that the user asked for. It locks, then runs ``onManualLock``.
+    public func lockManually() {
+        lock()
+        onManualLock?()
+    }
+
     /// Drops all private view data and permanently invalidates the old handle.
     public func lock() {
         cancelProbes()

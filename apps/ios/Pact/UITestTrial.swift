@@ -1,0 +1,226 @@
+// SPDX-License-Identifier: MPL-2.0
+
+#if DEBUG
+    import CryptoKit
+    import Dispatch
+    import Foundation
+    import PactCoreFFI
+    import PactRequests
+    import Synchronization
+    import UIKit
+
+    /// The trial scenarios of the UI tests. A debug build with the fake core
+    /// reads `-PactUITestTrial <scenario>`. The simulator has no passcode
+    /// and no prompt that a test can answer, so these scenarios replace the
+    /// passcode check and the system prompt, and an in-process peer plays the
+    /// contact. A release build compiles none of it.
+    enum UITestTrial: String {
+        /// The device has no passcode.
+        case noPasscode
+        /// A session with no contact.
+        case noContact
+        /// A session paired with the in-process peer.
+        case paired
+        /// Paired, and the request of the peer is open in the inbox.
+        case incoming
+        /// Paired, and the request of the peer is on the pasteboard.
+        case pasteboard
+
+        static let argument = "-PactUITestTrial"
+
+        static func scenario(arguments: [String]) -> Self? {
+            guard arguments.contains(UITestFakeCore.launchArgument),
+                let index = arguments.firstIndex(of: argument),
+                arguments.indices.contains(index + 1)
+            else { return nil }
+            return Self(rawValue: arguments[index + 1])
+        }
+
+        /// The holder of the scenario.
+        func holder() -> TrialSessionHolder {
+            let scenario = self
+            return TrialSessionHolder(
+                open: {
+                    let requests = TrialRequestSession(signer: PromptFreeTrialSigner())
+                    let model = InboxModel(session: requests, carrier: CarrierExplanation())
+                    Task { await scenario.prepare(requests, model) }
+                    return TrialSession(model: model, requests: requests)
+                },
+                deviceSecure: { scenario != .noPasscode }
+            )
+        }
+
+        private func prepare(_ requests: TrialRequestSession, _ model: InboxModel) async {
+            guard self != .noPasscode, self != .noContact else { return }
+            do throws(TrialFailure) {
+                let peer = try TrialEngines.make(
+                    signer: PromptFreeTrialSigner(),
+                    authorizationPrompts: TrialRequestSession.authorizationPrompts
+                )
+                let local = try requests.currentEngine()
+                try await Self.pair(local, peer)
+                UITestTrialPeer.current = peer
+                switch self {
+                case .incoming:
+                    let capsule = try await peer.requestContactCheck()
+                    await model.paste(CapsuleText.encode(capsule))
+                case .pasteboard:
+                    let capsule = try await peer.requestContactCheck()
+                    UIPasteboard.general.string = CapsuleText.encode(capsule)
+                    await model.refresh()
+                case .paired, .noPasscode, .noContact:
+                    await model.refresh()
+                }
+            } catch {
+                await model.refresh()
+            }
+        }
+
+        /// Both devices compare both codes, as in person.
+        private static func pair(_ a: any TrialEngine, _ b: any TrialEngine)
+            async throws(TrialFailure)
+        {
+            let offerA = try await a.offer()
+            let offerB = try await b.offer()
+            _ = try await a.compare(peer: offerB)
+            _ = try await b.compare(peer: offerA)
+            let introA = try await a.introduce()
+            let introB = try await b.introduce()
+            _ = try await a.inspect(introduction: introB)
+            _ = try await b.inspect(introduction: introA)
+            try await a.pair()
+            try await b.pair()
+        }
+    }
+
+    /// The peer of the running scenario, kept alive for the test.
+    enum UITestTrialPeer {
+        @MainActor static var current: (any TrialEngine)?
+    }
+
+    /// A trial signer with software keys and no system prompt. Only the UI
+    /// tests and the unit tests use it.
+    nonisolated final class PromptFreeTrialSigner: TrialDecisionSigner {
+        private struct Keys {
+            let classic: P256.Signing.PrivateKey
+            let quantum: MLDSA87.PrivateKey
+        }
+
+        private struct State {
+            var keys: Keys?
+            var management: TrialKeys?
+            var decision: TrialDecisionContext?
+            var retired = false
+            var failure: ApprovalError?
+            var cancelAt: Int?
+            var holdAt: Int?
+        }
+
+        private let state = Mutex(State())
+        private let released = DispatchSemaphore(value: 0)
+
+        /// Makes the signer. `cancelAt` cancels the prompt of that step, as
+        /// a user who taps Cancel. `holdAt` keeps the prompt of that step
+        /// open until `retire`, which cancels it.
+        init(cancelAt: Int? = nil, holdAt: Int? = nil) {
+            state.withLock {
+                $0.cancelAt = cancelAt
+                $0.holdAt = holdAt
+            }
+        }
+
+        func approvalKeys() throws(TrialFailure) -> TrialKeys {
+            let keys = try keys()
+            return TrialKeys(
+                classic: keys.classic.publicKey.x963Representation,
+                quantum: keys.quantum.publicKey.rawRepresentation
+            )
+        }
+
+        func managementKeys() throws(TrialFailure) -> TrialKeys {
+            if let keys = state.withLock({ $0.management }) { return keys }
+            do {
+                let keys = TrialKeys(
+                    classic: P256.Signing.PrivateKey().publicKey.x963Representation,
+                    quantum: try MLDSA87.PrivateKey().publicKey.rawRepresentation
+                )
+                state.withLock { $0.management = keys }
+                return keys
+            } catch {
+                throw .unavailable
+            }
+        }
+
+        func signClassic(_ message: Data, step: AuthorizationStep) throws(TrialFailure) -> Data {
+            try authorize(step)
+            do {
+                return try keys().classic.signature(for: message).derRepresentation
+            } catch {
+                throw .unavailable
+            }
+        }
+
+        func signQuantum(_ message: Data, step: AuthorizationStep) throws(TrialFailure) -> Data {
+            try authorize(step)
+            do {
+                return try keys().quantum.signature(for: message)
+            } catch {
+                throw .unavailable
+            }
+        }
+
+        func begin(_ decision: TrialDecisionContext) {
+            state.withLock {
+                $0.decision = decision
+                $0.failure = nil
+            }
+        }
+
+        func finish() -> ApprovalError? {
+            state.withLock {
+                $0.decision = nil
+                return $0.failure
+            }
+        }
+
+        func retire() {
+            let held = state.withLock {
+                $0.retired = true
+                return $0.holdAt != nil
+            }
+            if held { released.signal() }
+        }
+
+        private func keys() throws(TrialFailure) -> Keys {
+            if let keys = state.withLock({ $0.keys }) { return keys }
+            do {
+                let keys = Keys(
+                    classic: P256.Signing.PrivateKey(),
+                    quantum: try MLDSA87.PrivateKey()
+                )
+                state.withLock { $0.keys = keys }
+                return keys
+            } catch {
+                throw .unavailable
+            }
+        }
+
+        private func authorize(_ step: AuthorizationStep) throws(TrialFailure) {
+            let outcome: Result<TrialDecisionContext?, TrialFailure> = state.withLock {
+                if step.position == 1 { $0.retired = false }
+                if $0.retired || ($0.decision != nil && $0.cancelAt == step.position) {
+                    if $0.failure == nil { $0.failure = .cancelled }
+                    return .failure(.cancelled)
+                }
+                return .success($0.decision)
+            }
+            let decision = try outcome.get()
+            decision?.steps.yield(step)
+            let holds = state.withLock { $0.decision != nil && $0.holdAt == step.position }
+            guard holds else { return }
+            released.wait()
+            state.withLock { if $0.failure == nil { $0.failure = .cancelled } }
+            throw .cancelled
+        }
+    }
+#endif

@@ -1,0 +1,178 @@
+// SPDX-License-Identifier: MPL-2.0
+
+#if DEBUG
+    import Foundation
+    import PactCoreFFI
+    import PactRequests
+    import Synchronization
+
+    /// What the signer needs for one decision: the prompt reason of each
+    /// step, and the stream that tells the flow the current step.
+    nonisolated struct TrialDecisionContext: Sendable {
+        let reasons: [Int: String]
+        let steps: AsyncStream<AuthorizationStep>.Continuation
+    }
+
+    /// A trial signer that takes part in decisions.
+    nonisolated protocol TrialDecisionSigner: TrialSigner {
+        /// Starts a decision.
+        func begin(_ decision: TrialDecisionContext)
+        /// Ends the decision and gives the failure that the signer saw.
+        func finish() -> ApprovalError?
+        /// Cancels the open prompt.
+        func retire()
+    }
+
+    /// The session of the inbox on the trial path (ADR-038). It makes the
+    /// engine at the first use. Each failure of the core ends the engine;
+    /// the next call makes a new one, which has no contact.
+    nonisolated final class TrialRequestSession: RequestSession {
+        /// The number of system prompts of a decision: one for each signature,
+        /// like the Android application.
+        static let authorizationPrompts = 2
+
+        let signer: any TrialDecisionSigner
+        private let engine = Mutex<(any TrialEngine)?>(nil)
+
+        init(signer: any TrialDecisionSigner, engine: (any TrialEngine)? = nil) {
+            self.signer = signer
+            self.engine.withLock { $0 = engine }
+        }
+
+        /// The engine of this session. Pairing uses it.
+        func currentEngine() throws(TrialFailure) -> any TrialEngine {
+            if let engine = engine.withLock({ $0 }) { return engine }
+            let made = try TrialEngines.make(
+                signer: signer,
+                authorizationPrompts: Self.authorizationPrompts
+            )
+            engine.withLock { $0 = made }
+            return made
+        }
+
+        func hasContact() async -> Bool {
+            guard let engine = engine.withLock({ $0 }) else { return false }
+            return await engine.hasContact()
+        }
+
+        /// The core signs the request with the approval keys, so the
+        /// request also asks for the system authorizations.
+        func request() async throws(RequestFailure) -> Data {
+            let reason = ApprovalPromptReason.contactCheck
+            let (_, continuation) = AsyncStream.makeStream(of: AuthorizationStep.self)
+            signer.begin(
+                TrialDecisionContext(reasons: [1: reason, 2: reason], steps: continuation)
+            )
+            defer {
+                _ = signer.finish()
+                continuation.finish()
+            }
+            return try await call { engine throws(TrialFailure) in
+                try await engine.requestContactCheck()
+            }
+        }
+
+        func review(capsule: Data) async throws(RequestFailure) -> ApprovalReview {
+            try await call { engine throws(TrialFailure) in
+                try await engine.review(capsule: capsule)
+            }
+        }
+
+        func accept(reply: Data) async throws(RequestFailure) -> ApprovalOutcome {
+            try await call { engine throws(TrialFailure) in try await engine.accept(reply: reply) }
+        }
+
+        func decide(
+            _ review: ApprovalReview,
+            decision: ApprovalDecision,
+            reason: @Sendable (AuthorizationStep) -> String,
+            progress: @Sendable (AuthorizationStep) async -> Void
+        ) async throws(ApprovalError) -> Data {
+            let engine: any TrialEngine
+            do {
+                engine = try currentEngine()
+            } catch {
+                throw .unavailable
+            }
+            let total = max(review.authorizationPrompts, 1)
+            var reasons: [Int: String] = [:]
+            for position in 1...total {
+                reasons[position] = reason(AuthorizationStep(position: position, total: total))
+            }
+            let (steps, continuation) = AsyncStream.makeStream(of: AuthorizationStep.self)
+            signer.begin(TrialDecisionContext(reasons: reasons, steps: continuation))
+            let operation = review.operationID
+            let call = Task { () -> Result<Data, TrialFailure> in
+                defer { continuation.finish() }
+                do throws(TrialFailure) {
+                    return .success(try await engine.decide(operation, decision: decision))
+                } catch {
+                    return .failure(error)
+                }
+            }
+            for await step in steps {
+                await progress(step)
+            }
+            let result = await call.value
+            let signerFailure = signer.finish()
+            switch result {
+            case .success(let answer):
+                return answer
+            case .failure(let failure):
+                drop(engine)
+                throw signerFailure ?? ApprovalError(failure)
+            }
+        }
+
+        /// Ends the session: the open prompt is cancelled, and the engine
+        /// forgets the contact.
+        func lock() {
+            signer.retire()
+            let current = engine.withLock { current in
+                defer { current = nil }
+                return current
+            }
+            current?.lock()
+        }
+
+        private func call<Value>(
+            _ body: (any TrialEngine) async throws(TrialFailure) -> Value
+        ) async throws(RequestFailure) -> Value {
+            let engine: any TrialEngine
+            do {
+                engine = try currentEngine()
+            } catch {
+                throw RequestFailure()
+            }
+            do {
+                return try await body(engine)
+            } catch {
+                if error != .unavailable { drop(engine) }
+                throw RequestFailure()
+            }
+        }
+
+        /// The core closed the engine after an error. The next call makes a
+        /// new one.
+        private func drop(_ failed: any TrialEngine) {
+            engine.withLock { current in
+                if current === failed { current = nil }
+            }
+            failed.lock()
+        }
+    }
+
+    nonisolated extension ApprovalError {
+        /// Maps a failure of the core when the signer saw none.
+        init(_ failure: TrialFailure) {
+            switch failure {
+            case .cancelled: self = .cancelled
+            case .stale: self = .expired
+            case .unavailable: self = .unavailable
+            case .rejected: self = .authenticationFailed
+            case .outcomeUnknown: self = .outcomeUnknown
+            case .internalFailure: self = .internalFailure
+            }
+        }
+    }
+#endif

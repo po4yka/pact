@@ -3,6 +3,7 @@
 import Foundation
 import PactCoreFFI
 import PactPlatform
+import PactRequests
 import PactVault
 import UIKit
 
@@ -22,10 +23,33 @@ struct AppComposition {
     /// The shared view model. Keychain prompts start only after an explicit vault action.
     let vault: VaultModel
 
+    #if DEBUG
+        /// The trial session of a debug build with the trial path
+        /// (ADR-038). `nil` shows the practice in the requests area.
+        let trial: TrialSessionHolder?
+    #endif
+
     init(core: any PactCore, approvals: any ApprovalService) {
-        self.core = core
-        self.approvals = approvals
-        vault = VaultModel(cancelProbes: core.cancelStorageProbes) {
+        #if DEBUG
+            self.init(core: core, approvals: approvals, trial: nil)
+        #else
+            self.core = core
+            self.approvals = approvals
+            vault = Self.makeVault(core: core)
+        #endif
+    }
+
+    #if DEBUG
+        init(core: any PactCore, approvals: any ApprovalService, trial: TrialSessionHolder?) {
+            self.core = core
+            self.approvals = approvals
+            self.trial = trial
+            vault = Self.makeVault(core: core)
+        }
+    #endif
+
+    private static func makeVault(core: any PactCore) -> VaultModel {
+        VaultModel(cancelProbes: core.cancelStorageProbes) {
             () throws(PactCoreError) -> any PactVault in
             guard UIApplication.shared.applicationState == .active,
                 UIApplication.shared.isProtectedDataAvailable
@@ -46,8 +70,24 @@ struct AppComposition {
     /// The composition of the real application.
     static let live: AppComposition = {
         let core = RustPactCore()
-        return AppComposition(core: core, approvals: core)
+        #if DEBUG
+            return AppComposition(core: core, approvals: core, trial: deviceTrial())
+        #else
+            return AppComposition(core: core, approvals: core)
+        #endif
     }()
+
+    #if DEBUG
+        /// The trial session of this device: the signer of the device and the
+        /// engine of the core. `nil` when the build has no trial path.
+        static func deviceTrial() -> TrialSessionHolder? {
+            guard TrialEngines.isCompiled else { return nil }
+            return TrialSessionHolder(open: {
+                let requests = TrialRequestSession(signer: DeviceTrialSigner())
+                return TrialSession(model: InboxModel(session: requests), requests: requests)
+            })
+        }
+    #endif
 
     /// The composition for a launch with the process arguments `arguments`.
     ///
@@ -61,7 +101,8 @@ struct AppComposition {
         #if DEBUG
             if arguments.contains(UITestFakeCore.launchArgument) {
                 let core = UITestFakeCore()
-                return AppComposition(core: core, approvals: core)
+                let trial = UITestTrial.scenario(arguments: arguments)?.holder()
+                return AppComposition(core: core, approvals: core, trial: trial)
             }
         #endif
         return live
