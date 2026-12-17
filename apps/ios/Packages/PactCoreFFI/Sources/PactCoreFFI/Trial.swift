@@ -4,8 +4,7 @@
     public import Foundation
 
     /// Candidate of ADR-038, for debug and trial builds only. Why a call of
-    /// the trial path failed. Each failure except ``unavailable`` of
-    /// ``TrialEngine/requestContactCheck()`` ends the session.
+    /// the trial path failed. Each failure of a call ends the session.
     public enum TrialFailure: Error, Sendable, Equatable {
         /// The core rejected the input.
         case rejected
@@ -86,8 +85,7 @@
         func pair() async throws(TrialFailure)
         /// True when the session has a paired contact.
         func hasContact() async -> Bool
-        /// Signs a contact check for the contact. ``TrialFailure/unavailable``
-        /// does not end the session.
+        /// Signs a contact check for the contact.
         func requestContactCheck() async throws(TrialFailure) -> Data
         /// Opens a request of the contact for the review of the user.
         func review(capsule: Data) async throws(TrialFailure) -> ApprovalReview

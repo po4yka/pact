@@ -173,6 +173,7 @@
             state.withLock {
                 $0.decision = decision
                 $0.failure = nil
+                $0.retired = false
             }
         }
 
@@ -207,7 +208,6 @@
 
         private func authorize(_ step: AuthorizationStep) throws(TrialFailure) {
             let outcome: Result<TrialDecisionContext?, TrialFailure> = state.withLock {
-                if step.position == 1 { $0.retired = false }
                 if $0.retired || ($0.decision != nil && $0.cancelAt == step.position) {
                     if $0.failure == nil { $0.failure = .cancelled }
                     return .failure(.cancelled)

@@ -107,6 +107,7 @@
             state.withLock {
                 $0.decision = decision
                 $0.failure = nil
+                $0.retired = false
             }
         }
 
@@ -118,8 +119,9 @@
             }
         }
 
-        /// Cancels the open prompt. A later step of the same decision fails
-        /// at once; the first step of a new decision clears the mark.
+        /// Cancels the open prompt. Each later step of the same decision fails
+        /// at once, also a first step that did not start yet; the `begin` of
+        /// a new decision clears the mark.
         func retire() {
             let prompt = state.withLock {
                 $0.retired = true
@@ -165,7 +167,6 @@
             let prompt = PromptHandle()
             let context = prompt.context
             let decision: TrialDecisionContext? = state.withLock {
-                if step.position == 1 { $0.retired = false }
                 guard !$0.retired else { return nil }
                 $0.prompt = prompt
                 return $0.decision

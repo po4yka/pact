@@ -40,14 +40,19 @@
         }
 
         /// The engine of this session. Pairing uses it.
+        /// The check and the creation are in one lock, so that a `lock()`
+        /// between them cannot keep a new engine, and two first calls make
+        /// one engine.
         func currentEngine() throws(TrialFailure) -> any TrialEngine {
-            if let engine = engine.withLock({ $0 }) { return engine }
-            let made = try TrialEngines.make(
-                signer: signer,
-                authorizationPrompts: Self.authorizationPrompts
-            )
-            engine.withLock { $0 = made }
-            return made
+            try engine.withLock { current throws(TrialFailure) -> any TrialEngine in
+                if let current { return current }
+                let made = try TrialEngines.make(
+                    signer: signer,
+                    authorizationPrompts: Self.authorizationPrompts
+                )
+                current = made
+                return made
+            }
         }
 
         func hasContact() async -> Bool {
@@ -147,13 +152,14 @@
             do {
                 return try await body(engine)
             } catch {
-                if error != .unavailable { drop(engine) }
+                drop(engine)
                 throw RequestFailure()
             }
         }
 
-        /// The core closed the engine after an error. The next call makes a
-        /// new one.
+        /// The core closes the exchange on each error of these calls. Only an
+        /// unavailable claim confirmation keeps it open, and iOS sends no claim.
+        /// The next call makes a new engine.
         private func drop(_ failed: any TrialEngine) {
             engine.withLock { current in
                 if current === failed { current = nil }
@@ -169,7 +175,7 @@
             case .cancelled: self = .cancelled
             case .stale: self = .expired
             case .unavailable: self = .unavailable
-            case .rejected: self = .authenticationFailed
+            case .rejected: self = .internalFailure
             case .outcomeUnknown: self = .outcomeUnknown
             case .internalFailure: self = .internalFailure
             }
