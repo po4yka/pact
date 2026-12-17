@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import Foundation
-import PactDesign
 import SwiftUI
 
 /// Shared controls stay in place. A replacement enters after the old control clears.

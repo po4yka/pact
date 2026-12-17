@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
-import Foundation
+import CoreFoundation
 
 /// The same outline can be a head, a phone, a sheet or a clock.
 struct WelcomeOutline: Equatable {
