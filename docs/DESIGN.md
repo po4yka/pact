@@ -446,7 +446,7 @@ The mapping names the standard component that each shared component uses.
 | Status view | `Label` in the content color, on a rounded rectangle in the container color | `Surface` with a `Row` of an `Icon` and a `Text` |
 | Fact list | A `Section` of a `List` | `ListItem` rows in a `LazyColumn` |
 | Terms block | `LabeledContent` rows in a `Section` | `ListItem` rows with the value in the headline |
-| Contact header | A `Section` header with the name, the device, and a status view | A `ListItem` with a leading icon and a status view |
+| Contact header | A `Section` header with the name, the device, and a status view | A `ListItem` with a leading icon, then a status view below it at the content edges |
 | Decision bar | Approve: `.borderedProminent`; others: `.bordered`; all `.controlSize(.large)` | Approve: filled `Button`; others: `OutlinedButton`; equal width |
 | Confirmation of an approval | A sheet with the privacy cover on its root | `AlertDialog` |
 | Irreversible management action | `confirmationDialog(_:item:…)` with a destructive button | `AlertDialog` |

@@ -32,7 +32,8 @@ import androidx.compose.ui.unit.sp
  * data: only an accessibility tool gets them (docs/ARCHITECTURE.md §14.9). The symbol grows with
  * the font scale.
  *
- * The view is as wide as its content. A row that shows it uses the full width, for example
+ * The view is as wide as its content. On a screen, give the view the full width of the content, so
+ * that its leading and trailing edges are the edges of the text and the rows near it, for example
  * [ContactHeader].
  */
 @Composable
