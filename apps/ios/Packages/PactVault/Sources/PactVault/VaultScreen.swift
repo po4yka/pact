@@ -42,7 +42,7 @@ public struct VaultScreen: View {
                                 ToolbarItem(placement: .topBarTrailing) {
                                     LockVaultButton(model: model)
                                 }
-                            } else if model.entry == .create || model.error != nil {
+                            } else if model.offersHelp {
                                 ToolbarItem(placement: .topBarTrailing) {
                                     Button {
                                         help = .meet

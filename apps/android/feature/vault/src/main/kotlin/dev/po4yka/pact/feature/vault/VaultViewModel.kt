@@ -53,6 +53,9 @@ internal data class VaultUiState(
     val reconciled: Boolean = false,
     val cancelledWhileOpen: Boolean = false,
 ) {
+    val offersHelp: Boolean
+        get() = entry == VaultEntry.CREATE || entry == VaultEntry.RESUME || error != null
+
     val checking: Boolean
         get() = operation == VaultOperation.CHECK
 

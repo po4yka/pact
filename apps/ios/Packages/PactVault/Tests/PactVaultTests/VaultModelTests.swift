@@ -405,6 +405,7 @@ actor DelayedVault: PactVault {
         model.setScreenVisible(true)
         await model.checkEntry()
         #expect(model.welcome == (entry == .create ? .meet : nil))
+        #expect(model.offersHelp == (entry != .unlock))
         model.setScreenVisible(false)
         #expect(model.welcome == nil)
     }

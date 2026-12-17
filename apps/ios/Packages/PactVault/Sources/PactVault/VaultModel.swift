@@ -42,6 +42,7 @@ public final class VaultModel {
 
     /// Keep the lesson across tabs and foreground checks, without a second store.
     var welcomeStep: WelcomeStep? = .meet
+    var offersHelp: Bool { entry == .create || entry == .resume || error != nil }
     var welcome: WelcomeStep? {
         entry == .create && error == nil && !isBusy && !checking ? welcomeStep : nil
     }

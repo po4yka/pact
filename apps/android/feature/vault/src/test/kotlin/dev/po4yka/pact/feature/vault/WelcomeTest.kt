@@ -48,6 +48,10 @@ class WelcomeTest {
     fun onlyAnEmptyStoreStartsTheGuide() {
         val empty = VaultUiState(entry = VaultEntry.CREATE)
         val page = WelcomeStep.Meet
+        assertTrue(empty.offersHelp)
+        assertTrue(VaultUiState(entry = VaultEntry.RESUME).offersHelp)
+        assertTrue(!VaultUiState(entry = VaultEntry.UNLOCK).offersHelp)
+        assertTrue(VaultUiState(error = PactErrorCategory.STORAGE_FAILURE).offersHelp)
         assertEquals(page, empty.welcome(page))
         assertNull(empty.welcome(null))
         assertNull(VaultUiState().welcome(page))

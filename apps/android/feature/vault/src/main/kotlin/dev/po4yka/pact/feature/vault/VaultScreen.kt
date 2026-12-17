@@ -196,8 +196,7 @@ internal fun VaultContent(
                 VaultTopBar(
                     showLock = status != null || state.busy,
                     onLock = onLock,
-                    onHelp =
-                        onHelp?.takeIf { state.entry == VaultEntry.CREATE || state.error != null },
+                    onHelp = onHelp?.takeIf { state.offersHelp },
                 )
             },
             contentWindowInsets = WindowInsets.safeDrawing,
