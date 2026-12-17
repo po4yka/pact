@@ -1,0 +1,166 @@
+// SPDX-License-Identifier: MPL-2.0
+
+public import PactCoreFFI
+import PactDesign
+public import SwiftUI
+
+/// How long the approve button of the confirmation ignores input after the
+/// step becomes visible (docs/DESIGN.md §5.2.2).
+let confirmationInputProtection: Duration = .seconds(1)
+
+/// The review of a request and the sheet that confirms an approval
+/// (docs/DESIGN.md §5.2).
+///
+/// Put the screen in a `NavigationStack`. The back gesture ends the review
+/// without a decision. The screen opens the confirmation sheet when the model
+/// is in the `confirming` state.
+public struct ReviewScreen: View {
+    private let model: DecisionFlowModel
+    private let inputProtection: Duration
+
+    /// Creates the review of the request of `model`.
+    public init(model: DecisionFlowModel) {
+        self.init(model: model, inputProtection: confirmationInputProtection)
+    }
+
+    init(model: DecisionFlowModel, inputProtection: Duration) {
+        self.model = model
+        self.inputProtection = inputProtection
+    }
+
+    /// The review and the confirmation sheet.
+    public var body: some View {
+        ReviewContent(
+            review: model.review,
+            now: nil,
+            onApprove: { model.requestApproval() },
+            onDecline: { Task { await model.decline() } }
+        )
+        .sheet(isPresented: confirming) {
+            ApprovalConfirmationSheet(
+                review: model.review,
+                inputProtection: inputProtection,
+                onApprove: { Task { await model.confirmApproval() } },
+                onCancel: { model.cancelConfirmation() }
+            )
+        }
+    }
+
+    private var confirming: Binding<Bool> {
+        Binding(
+            get: { model.state == .confirming },
+            set: { isPresented in
+                if !isPresented { model.cancelConfirmation() }
+            }
+        )
+    }
+}
+
+/// The list of the review without the model, so that a test can show it with a
+/// fixed time.
+struct ReviewContent: View {
+    let review: ApprovalReview
+    /// A fixed time for the deadline. `nil` uses the clock.
+    let now: Date?
+    let onApprove: () -> Void
+    let onDecline: () -> Void
+
+    @AccessibilityFocusState private var headerFocused: Bool
+
+    private var question: LocalizedStringResource {
+        switch review.terms {
+        case .contactCheck:
+            requestsText("\(review.requester) asks this device to answer a contact check.")
+        case .claimConfirmation:
+            requestsText("\(review.requester) asks whether you asked for this payment.")
+        }
+    }
+
+    private var approvePermitted: Bool {
+        review.permittedDecisions.contains(.approve)
+    }
+
+    var body: some View {
+        List {
+            Section {
+                Text(question)
+            } header: {
+                ContactHeader(
+                    localName: review.requester,
+                    deviceName: review.requesterDevice,
+                    status: review.requesterTrust.presentation.content
+                )
+                .accessibilityFocused($headerFocused)
+                .accessibilityIdentifier("review.header")
+            }
+            TermsSection(terms: review.terms)
+            Section {
+                DeadlineText(expiresAt: review.expiresAt, freshness: review.freshness, now: now)
+                Text(freshnessLine)
+                if !review.keyDataCurrent {
+                    StatusView(keyDataNotCurrent)
+                        .listRowBackground(Color.clear)
+                }
+                if approvePermitted {
+                    transferability
+                }
+                PromptCountLine(prompts: review.authorizationPrompts)
+            } header: {
+                Text(requestsText("Before you decide"))
+                    .foregroundStyle(Color(uiColor: .label))
+                    .accessibilityIdentifier("review.beforeYouDecide")
+            }
+            Section {
+                DecisionBar(review: review, onApprove: onApprove, onDecline: onDecline)
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
+            }
+        }
+        .navigationTitle(Text(requestsText("Review request")))
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarVisibility(.visible, for: .navigationBar)
+        .onAppear { headerFocused = true }
+    }
+
+    private var freshnessLine: LocalizedStringResource {
+        switch review.freshness {
+        case .interactive:
+            requestsText("Live request")
+        case .deferred:
+            requestsText("Deferred request. Its freshness depends on the clock of this device.")
+        }
+    }
+
+    private var keyDataNotCurrent: StatusContent {
+        StatusContent(
+            role: .attention,
+            symbolName: "clock.arrow.circlepath",
+            label: requestsText("Key data may be out of date"),
+            detail: requestsText("Pact could not get the current key data of this contact.")
+        )
+    }
+
+    @ViewBuilder private var transferability: some View {
+        if review.firstApprovalCommitted {
+            Text(requestsText("The person who asked can show your signed approval to others."))
+        } else {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(requestsText("The person who asked can show your approval to others"))
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("review.transferability.title")
+                Text(
+                    requestsText(
+                        """
+                        When you approve, this device signs your answer. The person who asked keeps \
+                        the signed answer. They can show it to other people, and those people can \
+                        check that this device signed it. Pact cannot take back a signed answer. \
+                        Pact does not decide whether a signed answer has a legal effect.
+                        """
+                    )
+                )
+                .accessibilityIdentifier("review.transferability.text")
+            }
+        }
+    }
+}

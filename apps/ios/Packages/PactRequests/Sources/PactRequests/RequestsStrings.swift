@@ -1,0 +1,60 @@
+// SPDX-License-Identifier: MPL-2.0
+
+import Foundation
+public import PactCoreFFI
+import PactDesign
+
+/// Resolves a string in the String Catalog of this package, also in previews
+/// and tests.
+nonisolated func requestsText(_ value: String.LocalizationValue) -> LocalizedStringResource {
+    LocalizedStringResource(value, bundle: .atURL(Bundle.module.bundleURL))
+}
+
+/// The reason that a system prompt shows (docs/DESIGN.md §5.2.3 item 3).
+public nonisolated enum ApprovalPromptReason {
+    /// The localized reason of the prompt for `step` of `decision`. With one
+    /// prompt the text has no step. With two prompts it names the step.
+    public static func text(for decision: ApprovalDecision, step: AuthorizationStep) -> String {
+        let resource: LocalizedStringResource
+        switch (decision, step.total > 1) {
+        case (.approve, false): resource = requestsText("Approve the request")
+        case (.decline, false): resource = requestsText("Decline the request")
+        case (.approve, true):
+            resource = requestsText(
+                "Approve the request, step \(step.position) of \(step.total)"
+            )
+        case (.decline, true):
+            resource = requestsText(
+                "Decline the request, step \(step.position) of \(step.total)"
+            )
+        }
+        return String(localized: resource)
+    }
+}
+
+extension RequesterTrust {
+    /// The presentation of the trust state of the requester. Each state has
+    /// the same presentation as the trust state of a contact
+    /// (docs/DESIGN.md §3.2).
+    var presentation: TrustStatePresentation {
+        switch self {
+        case .verified: .verified
+        case .unverified: .unverified
+        case .changePending: .changePending
+        case .stale: .stale
+        case .suspended: .suspended
+        case .revoked: .revoked
+        case .recoveryPending: .recoveryPending
+        }
+    }
+}
+
+extension ApprovalReview {
+    /// The label of the approve button, also on the confirmation sheet.
+    var approveLabel: LocalizedStringResource {
+        switch terms {
+        case .contactCheck: requestsText("Answer the contact check")
+        case .claimConfirmation(let claim): requestsText("Confirm that I asked for \(claim.amount)")
+        }
+    }
+}

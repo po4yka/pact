@@ -63,6 +63,14 @@
         "identifier" : "PactVaultTests",
         "name" : "PactVaultTests"
       }
+    },
+    {
+      "parallelizable" : false,
+      "target" : {
+        "containerPath" : "container:Packages/PactRequests",
+        "identifier" : "PactRequestsTests",
+        "name" : "PactRequestsTests"
+      }
     }
   ],
   "version" : 1

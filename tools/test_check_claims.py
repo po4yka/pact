@@ -46,6 +46,7 @@ class ClaimsTest(unittest.TestCase):
         self.assertFalse(check_claims.is_user_facing("apps/android/app/src/main/res/xml/rules.xml"))
         self.assertTrue(check_claims.is_user_facing("apps/ios/Exchange/App/StageView.swift"))
         self.assertFalse(check_claims.is_user_facing("apps/ios/Packages/PactVault/Tests/PactVaultTests/A.swift"))
+        self.assertFalse(check_claims.is_user_facing("apps/ios/Packages/PactRequests/Tests/PactRequestsTests/A.swift"))
         self.assertFalse(check_claims.is_user_facing("apps/android/app/src/test/kotlin/A.kt"))
         self.assertFalse(check_claims.is_user_facing("crates/pact-ffi/src/lib.rs"))
 
