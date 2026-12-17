@@ -316,7 +316,7 @@ struct AnswerCommittedView: View {
         List {
             Section {
                 StatusView(status)
-                    .listRowBackground(Color.clear)
+                    .statusRow()
             }
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("flow.committed")

@@ -83,33 +83,20 @@ struct ReviewContent: View {
     var body: some View {
         List {
             Section {
-                Text(question)
+                StatusView(review.requesterTrust.presentation.content)
+                    .statusRow()
+                    .accessibilityIdentifier("review.trust")
             } header: {
-                ContactHeader(
-                    localName: review.requester,
-                    deviceName: review.requesterDevice,
-                    status: review.requesterTrust.presentation.content
-                )
-                .accessibilityFocused($headerFocused)
-                .accessibilityIdentifier("review.header")
+                ContactNames(localName: review.requester, deviceName: review.requesterDevice)
+                    .accessibilityFocused($headerFocused)
+                    .accessibilityIdentifier("review.header")
+            }
+            Section {
+                Text(question)
+                    .accessibilityIdentifier("review.question")
             }
             TermsSection(terms: review.terms)
-            Section {
-                DeadlineText(expiresAt: review.expiresAt, freshness: review.freshness, now: now)
-                Text(freshnessLine)
-                if !review.keyDataCurrent {
-                    StatusView(keyDataNotCurrent)
-                        .listRowBackground(Color.clear)
-                }
-                if approvePermitted {
-                    transferability
-                }
-                PromptCountLine(prompts: review.authorizationPrompts)
-            } header: {
-                Text(requestsText("Before you decide"))
-                    .foregroundStyle(Color(uiColor: .label))
-                    .accessibilityIdentifier("review.beforeYouDecide")
-            }
+            beforeYouDecide
             Section {
                 DecisionBar(review: review, onApprove: onApprove, onDecline: onDecline)
                     .listRowBackground(Color.clear)
@@ -120,6 +107,34 @@ struct ReviewContent: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbarVisibility(.visible, for: .navigationBar)
         .onAppear { headerFocused = true }
+    }
+
+    /// The facts to read before the decision. A status view has a section of its own, so that it
+    /// has the edges of the cards and does not break a card.
+    @ViewBuilder
+    private var beforeYouDecide: some View {
+        Section {
+            DeadlineText(expiresAt: review.expiresAt, freshness: review.freshness, now: now)
+            Text(freshnessLine)
+        } header: {
+            Text(requestsText("Before you decide"))
+                .foregroundStyle(Color(uiColor: .label))
+                .accessibilityIdentifier("review.beforeYouDecide")
+        }
+        if !review.keyDataCurrent {
+            Section {
+                StatusView(keyDataNotCurrent)
+                    .statusRow()
+            }
+        }
+        if approvePermitted || review.authorizationPrompts == 2 {
+            Section {
+                if approvePermitted {
+                    transferability
+                }
+                PromptCountLine(prompts: review.authorizationPrompts)
+            }
+        }
     }
 
     private var freshnessLine: LocalizedStringResource {
