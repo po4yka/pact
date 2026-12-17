@@ -344,7 +344,7 @@ Swift Testing comes with the Swift 6.4.2 toolchain. XCTest and XCUITest come wit
 | iOS QR payload | The device test of [§4.8](#48-camera-and-qr-decoding); the Rust segment decoder (own code or a crate) and its fuzzing; not verified |
 | Revocation data download | Which native interface of [ARCHITECTURE.md §15.2](ARCHITECTURE.md#152-native-interfaces) downloads the revocation data of [§14.5](ARCHITECTURE.md#145-verification-of-hardware-attestation) |
 | Stable status of two Compose APIs | That the Compose UI test v2 rules and the Material 3 `TextFieldState` overloads are not experimental in the selected versions ([§1](#1-rules-for-dependencies), rule 1) |
-| QR generation | Generation of the module matrix in Rust or on each platform; tied to "Capsule representations" in [ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production) |
+| QR generation | Generation of the module matrix in Rust or on each platform; tied to "Capsule representations" in [ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production). For the trial path: per platform, candidate (Android ZXing core 3.5.4 in debug builds, iOS Core Image; [ADR-038](adr/0038-candidate-decisions-and-trial-path.md)). Open for release |
 | Bluetooth LE profile | The platform APIs are selected. The profile is open in [ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production), "Local channel" |
 | UniFFI Swift 6 | Remove the wrapper workarounds when issue 2448 is closed |
 | Privacy manifest of the Rust library | The required-reason APIs that the Rust library calls |

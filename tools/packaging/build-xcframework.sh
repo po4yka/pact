@@ -92,8 +92,12 @@ for slice in ios-arm64 ios-arm64-simulator; do
             exit 1
         fi
     done
+    if grep -q -E '^_uniffi_pact_trial_' <<<"$symbols"; then
+        echo "error: the slice $slice exports a symbol of the trial path (_uniffi_pact_trial_)" >&2
+        exit 1
+    fi
 done
-echo "Each slice exports the slot transfer functions."
+echo "Each slice exports the slot transfer functions and no symbol of the trial path."
 
 mkdir -p "$(dirname "$output")"
 rm -rf "$output"

@@ -607,3 +607,33 @@ fn another_decision_after_a_commit_keeps_the_committed_reply() {
     assert_eq!(f.b.decide(id, TrialDecision::Approve).unwrap(), reply);
     assert!(f.b.contact().unwrap().is_some());
 }
+
+/// Sends bytes through the animated QR transport, as a camera reads them.
+fn through_qr(kind: crate::TrialQrKind, bytes: Vec<u8>) -> Vec<u8> {
+    let encoder = crate::TrialQrEncoder::new(kind, bytes).unwrap();
+    let decoder = crate::TrialQrDecoder::new(kind);
+    let complete = (0..100).any(|_| {
+        decoder
+            .receive(encoder.next_part().unwrap())
+            .unwrap()
+            .complete
+    });
+    assert!(complete, "the transfer did not complete in 100 parts");
+    decoder.message().unwrap().unwrap()
+}
+
+#[test]
+fn two_devices_pair_through_animated_qr_codes() {
+    use crate::TrialQrKind::{Introduction, Offer};
+    let a = device(1);
+    let b = device(2);
+    let ac = through_qr(Offer, a.offer().unwrap());
+    let bc = through_qr(Offer, b.offer().unwrap());
+    assert_eq!(a.compare(bc).unwrap(), b.compare(ac).unwrap());
+    let ai = through_qr(Introduction, a.introduce().unwrap());
+    let bi = through_qr(Introduction, b.introduce().unwrap());
+    assert_eq!(a.inspect(bi).unwrap(), b.inspect(ai).unwrap());
+    a.pair().unwrap();
+    b.pair().unwrap();
+    assert!(a.contact().unwrap().is_some());
+}

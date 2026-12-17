@@ -870,6 +870,7 @@ dependencies = [
  "pact-crypto",
  "pact-protocol",
  "pact-types",
+ "sha2",
  "uniffi",
  "zeroize",
 ]

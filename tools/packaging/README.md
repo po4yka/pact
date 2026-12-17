@@ -8,7 +8,7 @@ These tools give the Rust core to the two applications (`docs/ARCHITECTURE.md` Â
 | --- | --- |
 | `uniffi-bindgen/` | The UniFFI binding generator as a workspace binary. It has the `uniffi` version of the committed `Cargo.lock`, the same as `pact-ffi`. Do not install a global `uniffi-bindgen` |
 | `generate-bindings.sh` | Generates the Kotlin file, the Swift file, the C header, and the module map from the host library of `pact-ffi`. It also generates the separate bindings of the trial path (namespace `pact_trial`, [ADR-038](../../docs/adr/0038-candidate-decisions-and-trial-path.md)) from a second host library with the feature `trial`. `--check` (the default) fails if a committed file is not current. `--write` replaces the committed files |
-| `build-xcframework.sh` | Builds `PactCoreRust.xcframework` from the device slice and the simulator slice. It first checks that the committed bindings are current and that the name of the Clang module is unique |
+| `build-xcframework.sh` | Builds `PactCoreRust.xcframework` from the device slice and the simulator slice. It first checks that the committed bindings are current and that the name of the Clang module is unique. It fails when a slice exports a symbol with the prefix `_uniffi_pact_trial_` (ADR-038) |
 
 The Android application does not use a script of this directory to build the native libraries. The Gradle tasks `:core:ffi:bindings:cargoNdkBuildDebug` and `:core:ffi:bindings:cargoNdkBuildRelease` call `cargo ndk` and fill the generated `jniLibs` directory of each build type. The debug build adds the feature `trial`. The release build has no feature, and it fails when the library exports a symbol with the prefix `uniffi_pact_trial_`.
 

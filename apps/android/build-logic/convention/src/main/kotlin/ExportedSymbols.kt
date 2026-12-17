@@ -13,6 +13,17 @@ val REQUIRED_EXPORTS: List<String> = listOf("pact_slot_read_v1", "pact_slot_writ
  */
 const val TRIAL_EXPORT_PREFIX: String = "uniffi_pact_trial_"
 
+/**
+ * The trial symbols that a debug library MUST export: the exchange and the animated QR code of the
+ * trial path (ADR-038). A debug build without the Cargo feature `trial` fails on them.
+ */
+val TRIAL_REQUIRED_EXPORTS: List<String> =
+    listOf(
+        "uniffi_pact_trial_fn_constructor_trialexchange_new",
+        "uniffi_pact_trial_fn_constructor_trialqrencoder_new",
+        "uniffi_pact_trial_fn_constructor_trialqrdecoder_new",
+    )
+
 object ExportedSymbols {
     /**
      * The symbols of [required] that [nmOutput] does not list.
