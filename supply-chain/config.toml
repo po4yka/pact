@@ -27,6 +27,11 @@ criteria = "safe-to-deploy"
 version = "1.0.105"
 criteria = "safe-to-deploy"
 
+[[exemptions.arbitrary]]
+version = "1.5.0"
+criteria = "safe-to-run"
+notes = "Fuzz-only dependency of pact-fuzz, 17 December 2026. The fuzz targets run only on development and CI hosts and never ship. This exemption records no source audit."
+
 [[exemptions.askama]]
 version = "0.16.1"
 criteria = "safe-to-deploy"
@@ -303,6 +308,11 @@ notes = "Owner-approved local vault dependency, 2 December 2026. This exemption 
 version = "1.0.19"
 criteria = "safe-to-deploy"
 
+[[exemptions.jobserver]]
+version = "0.1.36"
+criteria = "safe-to-run"
+notes = "Fuzz-only dependency of pact-fuzz, 17 December 2026. The fuzz targets run only on development and CI hosts and never ship. This exemption records no source audit."
+
 [[exemptions.keccak]]
 version = "0.2.3"
 criteria = "safe-to-deploy"
@@ -316,6 +326,11 @@ notes = "Owner-approved recipient vault dependency, 6 December 2026. This exempt
 [[exemptions.libc]]
 version = "0.2.191"
 criteria = "safe-to-deploy"
+
+[[exemptions.libfuzzer-sys]]
+version = "0.4.13"
+criteria = "safe-to-run"
+notes = "Fuzz-only dependency of pact-fuzz, 17 December 2026. The fuzz targets run only on development and CI hosts and never ship. This exemption records no source audit."
 
 [[exemptions.libsqlite3-sys]]
 version = "0.41.0"

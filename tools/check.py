@@ -99,6 +99,10 @@ CHECKS: tuple[Check, ...] = (
         ci=_same("python3 tools/compatibility/approval-exchange/check_dependencies.py"),
     ),
     Check("rust", "cargo vet", "cargo vet --locked", ci=_same("cargo vet --locked")),
+    Check(
+        "rust", "fuzz dependencies (cargo deny, cargo vet)", "python3 fuzz/check_dependencies.py",
+        ci=_same("python3 fuzz/check_dependencies.py"),
+    ),
     Check("rust", "cargo shear", "cargo shear", ci=_same("cargo shear")),
     Check(
         "rust", "no test feature or trial path in release", "python3 tools/check_release_features.py",
