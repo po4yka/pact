@@ -20,6 +20,7 @@ path = [
   "fuzz/corpus/signed_request/seed-*.cbor",
   "fuzz/corpus/system_confirmation/seed-*.cbor",
   "fuzz/corpus/trial_qr_parts/seed-*.txt",
+  "fuzz/corpus/trial_qr_fountain/seed-*.bin",
   "**/Package.resolved",
   "**/*.png",
   "**/*.xcstrings",

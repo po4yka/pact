@@ -1117,18 +1117,17 @@ public func FfiConverterTypeTrialExchange_lift(_ handle: UInt64) throws -> Trial
  * of an animated QR code. A part that does not read, or that is of another
  * kind or transfer, fails alone: the decoder keeps the parts that it has.
  * The first part that the decoder accepts sets the transfer. When the
- * decoder returns `Stale` many times in a row, or `message` returns
- * `Rejected`, the platform makes a new decoder.
+ * decoder gives `Stale` many times in a row, the platform calls `reset`,
+ * for example from a "Scan again" action.
  */
 public protocol TrialQrDecoderProtocol: AnyObject, Sendable {
 
     /**
-     * Returns the bytes when the decoder has all fragments, else nothing.
+     * Returns the bytes when the decoder is complete, else nothing.
      *
      * # Errors
      *
-     * `Rejected` when the rebuilt bytes do not match their checksum or are
-     * larger than 64 KiB. The decoder then stays in this state.
+     * `InternalFailure` when the state is not usable.
      */
     func message() throws  -> Data?
 
@@ -1139,11 +1138,22 @@ public protocol TrialQrDecoderProtocol: AnyObject, Sendable {
      *
      * # Errors
      *
-     * `Rejected` for a text that is not a part of this kind or that does not
-     * read, or for a part of more than 164 fragments. `Stale` for a part of
-     * another transfer, and when the decoder has 1,024 parts.
+     * `Rejected` for a text that is not a part of this kind, that does not
+     * read, or that is out of the limits. `Rejected` also when the decoder
+     * has all fragments but the message is wrong: the decoder then starts
+     * again. `Stale` for a part of another transfer, and when the decoder
+     * has 1,024 parts.
      */
     func receive(text: String) throws  -> TrialQrProgress
+
+    /**
+     * Drops all parts, so the decoder can read a new transfer.
+     *
+     * # Errors
+     *
+     * `InternalFailure` when the state is not usable.
+     */
+    func reset() throws
 
 }
 /**
@@ -1151,8 +1161,8 @@ public protocol TrialQrDecoderProtocol: AnyObject, Sendable {
  * of an animated QR code. A part that does not read, or that is of another
  * kind or transfer, fails alone: the decoder keeps the parts that it has.
  * The first part that the decoder accepts sets the transfer. When the
- * decoder returns `Stale` many times in a row, or `message` returns
- * `Rejected`, the platform makes a new decoder.
+ * decoder gives `Stale` many times in a row, the platform calls `reset`,
+ * for example from a "Scan again" action.
  */
 open class TrialQrDecoder: TrialQrDecoderProtocol, @unchecked Sendable {
     fileprivate let handle: UInt64
@@ -1220,12 +1230,11 @@ public convenience init(kind: TrialQrKind) {
 
 
     /**
-     * Returns the bytes when the decoder has all fragments, else nothing.
+     * Returns the bytes when the decoder is complete, else nothing.
      *
      * # Errors
      *
-     * `Rejected` when the rebuilt bytes do not match their checksum or are
-     * larger than 64 KiB. The decoder then stays in this state.
+     * `InternalFailure` when the state is not usable.
      */
 open func message()throws  -> Data?  {
     return try  FfiConverterOptionData.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
@@ -1243,9 +1252,11 @@ open func message()throws  -> Data?  {
      *
      * # Errors
      *
-     * `Rejected` for a text that is not a part of this kind or that does not
-     * read, or for a part of more than 164 fragments. `Stale` for a part of
-     * another transfer, and when the decoder has 1,024 parts.
+     * `Rejected` for a text that is not a part of this kind, that does not
+     * read, or that is out of the limits. `Rejected` also when the decoder
+     * has all fragments but the message is wrong: the decoder then starts
+     * again. `Stale` for a part of another transfer, and when the decoder
+     * has 1,024 parts.
      */
 open func receive(text: String)throws  -> TrialQrProgress  {
     return try  FfiConverterTypeTrialQrProgress_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
@@ -1255,6 +1266,21 @@ open func receive(text: String)throws  -> TrialQrProgress  {
         FfiConverterString.lower(text),uniffiCallStatus
     )
 })
+}
+
+    /**
+     * Drops all parts, so the decoder can read a new transfer.
+     *
+     * # Errors
+     *
+     * `InternalFailure` when the state is not usable.
+     */
+open func reset()throws   {try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialqrdecoder_reset(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
 }
 
 
@@ -1310,7 +1336,8 @@ public func FfiConverterTypeTrialQrDecoder_lift(_ handle: UInt64) throws -> Tria
 /**
  * Candidate of ADR-038, for debug and trial builds only. Splits bytes into
  * the parts of an animated QR code. The first `total` parts are the plain
- * fragments, the parts after them are fountain parts, without end.
+ * fragments, the parts after them are fountain parts, without end. A
+ * message of one fragment gives the same single-part text each time.
  */
 public protocol TrialQrEncoderProtocol: AnyObject, Sendable {
 
@@ -1320,7 +1347,7 @@ public protocol TrialQrEncoderProtocol: AnyObject, Sendable {
      *
      * # Errors
      *
-     * `InternalFailure` when the part cannot be made.
+     * `InternalFailure` when the state is not usable.
      */
     func nextPart() throws  -> String
 
@@ -1333,7 +1360,8 @@ public protocol TrialQrEncoderProtocol: AnyObject, Sendable {
 /**
  * Candidate of ADR-038, for debug and trial builds only. Splits bytes into
  * the parts of an animated QR code. The first `total` parts are the plain
- * fragments, the parts after them are fountain parts, without end.
+ * fragments, the parts after them are fountain parts, without end. A
+ * message of one fragment gives the same single-part text each time.
  */
 open class TrialQrEncoder: TrialQrEncoderProtocol, @unchecked Sendable {
     fileprivate let handle: UInt64
@@ -1411,7 +1439,7 @@ public convenience init(kind: TrialQrKind, bytes: Data)throws  {
      *
      * # Errors
      *
-     * `InternalFailure` when the part cannot be made.
+     * `InternalFailure` when the state is not usable.
      */
 open func nextPart()throws  -> String  {
     return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
@@ -3114,9 +3142,13 @@ public enum TrialQrKind: Equatable, Hashable {
      */
     case introduction
     /**
-     * A request or a reply capsule.
+     * A request capsule.
      */
     case capsule
+    /**
+     * A reply capsule.
+     */
+    case reply
 
 
 
@@ -3144,6 +3176,8 @@ public struct FfiConverterTypeTrialQrKind: FfiConverterRustBuffer {
 
         case 3: return .capsule
 
+        case 4: return .reply
+
         default: throw UniffiInternalError.unexpectedEnumCase
         }
     }
@@ -3162,6 +3196,10 @@ public struct FfiConverterTypeTrialQrKind: FfiConverterRustBuffer {
 
         case .capsule:
             writeInt(&buf, Int32(3))
+
+
+        case .reply:
+            writeInt(&buf, Int32(4))
 
         }
     }
@@ -3912,13 +3950,16 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_method_trialexchange_review() != 38281) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_method_trialqrdecoder_message() != 59838) {
+    if (uniffi_pact_trial_checksum_method_trialqrdecoder_message() != 14074) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_method_trialqrdecoder_receive() != 9338) {
+    if (uniffi_pact_trial_checksum_method_trialqrdecoder_receive() != 14975) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_method_trialqrencoder_next_part() != 41866) {
+    if (uniffi_pact_trial_checksum_method_trialqrdecoder_reset() != 12739) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialqrencoder_next_part() != 9286) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialqrencoder_total() != 25577) {

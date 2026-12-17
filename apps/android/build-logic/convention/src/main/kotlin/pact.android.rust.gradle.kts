@@ -36,10 +36,11 @@ fun registerCargoNdkBuild(buildType: String, trial: Boolean): TaskProvider<Cargo
         )
         cargoTargetDirectory.set(layout.buildDirectory.dir("cargo-target/$buildType"))
         jniLibsDirectory.set(layout.buildDirectory.dir("generated/jniLibs/$buildType"))
-        requiredExports.set(REQUIRED_EXPORTS)
         if (trial) {
             cargoFeatures.set(listOf("trial"))
+            requiredExports.set(REQUIRED_EXPORTS + TRIAL_REQUIRED_EXPORTS)
         } else {
+            requiredExports.set(REQUIRED_EXPORTS)
             forbiddenExportPrefixes.set(listOf(TRIAL_EXPORT_PREFIX))
         }
     }

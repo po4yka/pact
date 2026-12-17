@@ -53,3 +53,10 @@ path = "fuzz_targets/trial_qr_parts.rs"
 test = false
 doc = false
 bench = false
+
+[[bin]]
+name = "trial_qr_fountain"
+path = "fuzz_targets/trial_qr_fountain.rs"
+test = false
+doc = false
+bench = false

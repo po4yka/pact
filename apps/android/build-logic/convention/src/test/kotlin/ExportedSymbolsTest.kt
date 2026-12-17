@@ -32,6 +32,14 @@ class ExportedSymbolsTest {
     }
 
     @Test
+    fun eachTrialRequiredSymbolHasTheTrialPrefix() {
+        assertEquals(
+            emptyList<String>(),
+            TRIAL_REQUIRED_EXPORTS.filterNot { it.startsWith(TRIAL_EXPORT_PREFIX) },
+        )
+    }
+
+    @Test
     fun noForbiddenPrefixAcceptsEachSymbol() {
         val output = "uniffi_pact_trial_fn_method_y\n"
 

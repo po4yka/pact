@@ -41,6 +41,9 @@ pub use model::{
 };
 pub use native::{TrialClock, TrialNative, TrialPublicKeys, TrialStep};
 pub use qr::{TrialQrDecoder, TrialQrEncoder, TrialQrKind, TrialQrProgress};
+#[cfg(fuzzing)]
+#[doc(hidden)]
+pub use qr::fuzz_part_text;
 
 uniffi::setup_scaffolding!("pact_trial");
 

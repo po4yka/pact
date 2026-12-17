@@ -108,6 +108,7 @@ These checks are not static, but CI runs them with the static checks. The jobs a
 - **Fuzzing** runs on a schedule, not on each pull request. A short run of each target on each pull request checks that the targets build and run. The targets are in `fuzz/fuzz_targets/`, and `tools/fuzz.sh <seconds>` runs each one with its own time budget.
 - Miri and `cargo-fuzz` need a nightly toolchain. CI pins a dated nightly in these jobs only (`PACT_NIGHTLY`). The release build uses the stable toolchain of `rust-toolchain.toml`. The user selected the pin. A change of it changes `.github/workflows/rust.yml`, `.github/workflows/scheduled.yml`, `tools/fuzz.sh`, and `tools/check.py` together, and `tools/test_check.py` fails when they differ.
 - The `signed_request` target calls `SignedRequest::decode_unverified`, which only a build with `--cfg fuzzing` compiles. The release build therefore has no decoder without the signature check.
+- The `trial_qr_parts` and `trial_qr_fountain` targets give scanned text and parts with a valid checksum of the text to the decoder of the animated QR code of the trial path ([ADR-038](adr/0038-candidate-decisions-and-trial-path.md)). `trial_qr_fountain` calls `pact_trial::fuzz_part_text`, which only a build with `--cfg fuzzing` compiles. The targets check that the decoder does not panic and that a complete message obeys the size limit.
 
 ## 4. Android
 

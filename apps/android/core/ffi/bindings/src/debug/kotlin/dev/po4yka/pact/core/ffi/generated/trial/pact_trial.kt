@@ -807,6 +807,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialqrdecoder_receive(
     ): Int
+    external fun uniffi_pact_trial_checksum_method_trialqrdecoder_reset(
+    ): Int
     external fun uniffi_pact_trial_checksum_method_trialqrencoder_next_part(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialqrencoder_total(
@@ -887,6 +889,8 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialqrdecoder_receive(`ptr`: Long,`text`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialqrdecoder_reset(`ptr`: Long,uniffi_out_err: Pointer,
+    ): Unit
     external fun uniffi_pact_trial_fn_clone_trialqrencoder(`handle`: Long,uniffi_out_err: Pointer,
     ): Long
     external fun uniffi_pact_trial_fn_free_trialqrencoder(`handle`: Long,uniffi_out_err: Pointer,
@@ -1051,13 +1055,16 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_review() and 0xFFFF) != 38281) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_trial_checksum_method_trialqrdecoder_message() and 0xFFFF) != 59838) {
+    if ((lib.uniffi_pact_trial_checksum_method_trialqrdecoder_message() and 0xFFFF) != 14074) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_trial_checksum_method_trialqrdecoder_receive() and 0xFFFF) != 9338) {
+    if ((lib.uniffi_pact_trial_checksum_method_trialqrdecoder_receive() and 0xFFFF) != 14975) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_trial_checksum_method_trialqrencoder_next_part() and 0xFFFF) != 41866) {
+    if ((lib.uniffi_pact_trial_checksum_method_trialqrdecoder_reset() and 0xFFFF) != 12739) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialqrencoder_next_part() and 0xFFFF) != 9286) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialqrencoder_total() and 0xFFFF) != 25577) {
@@ -2224,18 +2231,17 @@ public object FfiConverterTypeTrialExchange: FfiConverter<TrialExchange, Long> {
  * of an animated QR code. A part that does not read, or that is of another
  * kind or transfer, fails alone: the decoder keeps the parts that it has.
  * The first part that the decoder accepts sets the transfer. When the
- * decoder returns `Stale` many times in a row, or `message` returns
- * `Rejected`, the platform makes a new decoder.
+ * decoder gives `Stale` many times in a row, the platform calls `reset`,
+ * for example from a "Scan again" action.
  */
 public interface TrialQrDecoderInterface {
 
     /**
-     * Returns the bytes when the decoder has all fragments, else nothing.
+     * Returns the bytes when the decoder is complete, else nothing.
      *
      * # Errors
      *
-     * `Rejected` when the rebuilt bytes do not match their checksum or are
-     * larger than 64 KiB. The decoder then stays in this state.
+     * `InternalFailure` when the state is not usable.
      */
     fun `message`(): kotlin.ByteArray?
 
@@ -2246,11 +2252,22 @@ public interface TrialQrDecoderInterface {
      *
      * # Errors
      *
-     * `Rejected` for a text that is not a part of this kind or that does not
-     * read, or for a part of more than 164 fragments. `Stale` for a part of
-     * another transfer, and when the decoder has 1,024 parts.
+     * `Rejected` for a text that is not a part of this kind, that does not
+     * read, or that is out of the limits. `Rejected` also when the decoder
+     * has all fragments but the message is wrong: the decoder then starts
+     * again. `Stale` for a part of another transfer, and when the decoder
+     * has 1,024 parts.
      */
     fun `receive`(`text`: kotlin.String): TrialQrProgress
+
+    /**
+     * Drops all parts, so the decoder can read a new transfer.
+     *
+     * # Errors
+     *
+     * `InternalFailure` when the state is not usable.
+     */
+    fun `reset`()
 
     companion object
 }
@@ -2260,8 +2277,8 @@ public interface TrialQrDecoderInterface {
  * of an animated QR code. A part that does not read, or that is of another
  * kind or transfer, fails alone: the decoder keeps the parts that it has.
  * The first part that the decoder accepts sets the transfer. When the
- * decoder returns `Stale` many times in a row, or `message` returns
- * `Rejected`, the platform makes a new decoder.
+ * decoder gives `Stale` many times in a row, the platform calls `reset`,
+ * for example from a "Scan again" action.
  */
 open class TrialQrDecoder: Disposable, AutoCloseable, TrialQrDecoderInterface
 {
@@ -2383,12 +2400,11 @@ open class TrialQrDecoder: Disposable, AutoCloseable, TrialQrDecoderInterface
 
 
     /**
-     * Returns the bytes when the decoder has all fragments, else nothing.
+     * Returns the bytes when the decoder is complete, else nothing.
      *
      * # Errors
      *
-     * `Rejected` when the rebuilt bytes do not match their checksum or are
-     * larger than 64 KiB. The decoder then stays in this state.
+     * `InternalFailure` when the state is not usable.
      */
     @Throws(TrialException::class)override fun `message`(): kotlin.ByteArray? {
             return FfiConverterOptionalByteArray.lift(
@@ -2411,9 +2427,11 @@ open class TrialQrDecoder: Disposable, AutoCloseable, TrialQrDecoderInterface
      *
      * # Errors
      *
-     * `Rejected` for a text that is not a part of this kind or that does not
-     * read, or for a part of more than 164 fragments. `Stale` for a part of
-     * another transfer, and when the decoder has 1,024 parts.
+     * `Rejected` for a text that is not a part of this kind, that does not
+     * read, or that is out of the limits. `Rejected` also when the decoder
+     * has all fragments but the message is wrong: the decoder then starts
+     * again. `Stale` for a part of another transfer, and when the decoder
+     * has 1,024 parts.
      */
     @Throws(TrialException::class)override fun `receive`(`text`: kotlin.String): TrialQrProgress {
             return FfiConverterTypeTrialQrProgress.lift(
@@ -2427,6 +2445,26 @@ open class TrialQrDecoder: Disposable, AutoCloseable, TrialQrDecoderInterface
     }
     )
     }
+
+
+
+    /**
+     * Drops all parts, so the decoder can read a new transfer.
+     *
+     * # Errors
+     *
+     * `InternalFailure` when the state is not usable.
+     */
+    @Throws(TrialException::class)override fun `reset`()
+        =
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialqrdecoder_reset(
+        it,
+        _status)
+}
+    }
+
 
 
 
@@ -2566,7 +2604,8 @@ public object FfiConverterTypeTrialQrDecoder: FfiConverter<TrialQrDecoder, Long>
 /**
  * Candidate of ADR-038, for debug and trial builds only. Splits bytes into
  * the parts of an animated QR code. The first `total` parts are the plain
- * fragments, the parts after them are fountain parts, without end.
+ * fragments, the parts after them are fountain parts, without end. A
+ * message of one fragment gives the same single-part text each time.
  */
 public interface TrialQrEncoderInterface {
 
@@ -2576,7 +2615,7 @@ public interface TrialQrEncoderInterface {
      *
      * # Errors
      *
-     * `InternalFailure` when the part cannot be made.
+     * `InternalFailure` when the state is not usable.
      */
     fun `nextPart`(): kotlin.String
 
@@ -2591,7 +2630,8 @@ public interface TrialQrEncoderInterface {
 /**
  * Candidate of ADR-038, for debug and trial builds only. Splits bytes into
  * the parts of an animated QR code. The first `total` parts are the plain
- * fragments, the parts after them are fountain parts, without end.
+ * fragments, the parts after them are fountain parts, without end. A
+ * message of one fragment gives the same single-part text each time.
  */
 open class TrialQrEncoder: Disposable, AutoCloseable, TrialQrEncoderInterface
 {
@@ -2723,7 +2763,7 @@ open class TrialQrEncoder: Disposable, AutoCloseable, TrialQrEncoderInterface
      *
      * # Errors
      *
-     * `InternalFailure` when the part cannot be made.
+     * `InternalFailure` when the state is not usable.
      */
     @Throws(TrialException::class)override fun `nextPart`(): kotlin.String {
             return FfiConverterString.lift(
@@ -4048,9 +4088,13 @@ enum class TrialQrKind {
      */
     INTRODUCTION,
     /**
-     * A request or a reply capsule.
+     * A request capsule.
      */
-    CAPSULE;
+    CAPSULE,
+    /**
+     * A reply capsule.
+     */
+    REPLY;
 
 
 
