@@ -65,18 +65,18 @@ enum WelcomeStep: Int, CaseIterable {
         case .reply:
             WelcomeScene(
                 lead: vaultText("Signed reply."),
-                focus: vaultText("Boris says no."),
+                focus: vaultText("The answer is no."),
                 body: vaultText(
                     """
-                    The signature ties the reply to this request and the linked phone. Boris \
-                    declined, so Anna sends no money.
+                    The phone Anna linked to Boris signed a refusal for this request. Anna \
+                    sends no money.
                     """
                 )
             )
         case .expiry:
             WelcomeScene(
-                lead: vaultText("What if he"),
-                focus: vaultText("says yes?"),
+                lead: vaultText("What if the reply"),
+                focus: vaultText("is yes?"),
                 body: vaultText(
                     """
                     Check the terms and the deadline. Approval applies only to that request. It \

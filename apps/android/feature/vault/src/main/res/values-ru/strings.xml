@@ -28,9 +28,9 @@
     <string name="welcome_request_text">Анна отправляет зашифрованный запрос на тот самый телефон Бориса. В запросе указаны получатель, сумма и срок для ответа.</string>
     <string name="welcome_reply_title">Подпись верна.</string>
     <string name="welcome_reply_focus">Ответ — «нет».</string>
-    <string name="welcome_reply_text">Подпись связывает ответ с запросом Анны и телефоном Бориса. Борис отказал, и Анна не переводит деньги.</string>
-    <string name="welcome_expiry_title">А если Борис</string>
-    <string name="welcome_expiry_focus">согласен?</string>
+    <string name="welcome_reply_text">С телефона, который Анна связала с Борисом, пришёл подписанный отказ на этот запрос. Анна не переводит деньги.</string>
+    <string name="welcome_expiry_title">А если в ответе</string>
+    <string name="welcome_expiry_focus">«да»?</string>
     <string name="welcome_expiry_text">Нужно сверить условия и проверить срок. Согласие относится только к этому запросу и не гарантирует, что перевод безопасен.</string>
     <string name="welcome_practice_title">Попробуйте</string>
     <string name="welcome_practice_focus">сами.</string>

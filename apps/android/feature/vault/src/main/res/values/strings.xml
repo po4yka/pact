@@ -27,10 +27,10 @@
     <string name="welcome_request_focus">Exact terms.</string>
     <string name="welcome_request_text">Anna sends an encrypted request to the phone she linked with Boris. It names the recipient, the amount and the deadline for a reply.</string>
     <string name="welcome_reply_title">Signed reply.</string>
-    <string name="welcome_reply_focus">Boris says no.</string>
-    <string name="welcome_reply_text">The signature ties the reply to this request and the linked phone. Boris declined, so Anna sends no money.</string>
-    <string name="welcome_expiry_title">What if he</string>
-    <string name="welcome_expiry_focus">says yes?</string>
+    <string name="welcome_reply_focus">The answer is no.</string>
+    <string name="welcome_reply_text">The phone Anna linked to Boris signed a refusal for this request. Anna sends no money.</string>
+    <string name="welcome_expiry_title">What if the reply</string>
+    <string name="welcome_expiry_focus">is yes?</string>
     <string name="welcome_expiry_text">Check the terms and the deadline. Approval applies only to that request. It cannot rule out fraud.</string>
     <string name="welcome_practice_title">Try it</string>
     <string name="welcome_practice_focus">yourself.</string>

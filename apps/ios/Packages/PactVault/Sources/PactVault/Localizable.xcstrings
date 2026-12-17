@@ -103,13 +103,13 @@
         }
       }
     },
-    "Boris says no." : {
+    "The answer is no." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Boris says no."
+            "value" : "The answer is no."
           }
         },
         "ru" : {
@@ -1412,19 +1412,19 @@
         }
       }
     },
-    "The signature ties the reply to this request and the linked phone. Boris declined, so Anna sends no money." : {
+    "The phone Anna linked to Boris signed a refusal for this request. Anna sends no money." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The signature ties the reply to this request and the linked phone. Boris declined, so Anna sends no money."
+            "value" : "The phone Anna linked to Boris signed a refusal for this request. Anna sends no money."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подпись связывает ответ с запросом Анны и телефоном Бориса. Борис отказал, и Анна не переводит деньги."
+            "value" : "С телефона, который Анна связала с Борисом, пришёл подписанный отказ на этот запрос. Анна не переводит деньги."
           }
         }
       }
@@ -1820,19 +1820,19 @@
         }
       }
     },
-    "What if he" : {
+    "What if the reply" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "What if he"
+            "value" : "What if the reply"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "А если Борис"
+            "value" : "А если в ответе"
           }
         }
       }
@@ -1905,19 +1905,19 @@
         }
       }
     },
-    "says yes?" : {
+    "is yes?" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "says yes?"
+            "value" : "is yes?"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "согласен?"
+            "value" : "«да»?"
           }
         }
       }
