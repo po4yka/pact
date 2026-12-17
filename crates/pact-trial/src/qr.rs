@@ -353,7 +353,6 @@ mod tests {
                 order.swap(index, other);
             }
             for (index, part) in order.iter().enumerate() {
-                // Drop one part of three, and read each kept part twice.
                 if index % 3 == 0 {
                     continue;
                 }
