@@ -5,7 +5,8 @@
 //! Candidate of ADR-038, for debug and trial builds only. A pairing offer,
 //! an introduction, and a capsule are larger than one QR code. The encoder
 //! splits the bytes into Multipart UR fountain parts (BCR-2020-005) and
-//! gives each part as text and as a QR matrix. The decoder collects parts in
+//! gives each part as text. Each platform makes the QR image of the text.
+//! The decoder collects parts in
 //! any order until it can rebuild the bytes. The transport only carries the
 //! bytes: the exchange checks them.
 
@@ -16,12 +17,11 @@ use crate::{
     },
     exchange::guard,
 };
-use qrcode::{EcLevel, QrCode};
 use std::sync::Mutex;
 
-/// The largest fragment of one part, in bytes. A part of this size is a QR
-/// code of about version 20 at level M, which a phone camera reads from a
-/// phone screen.
+/// The largest fragment of one part, in bytes. The text of a part of this
+/// size is a QR code of about version 20 at level M in the alphanumeric mode,
+/// which a phone camera reads from a phone screen.
 const MAX_FRAGMENT: usize = 400;
 
 /// The largest message that the transport carries, in bytes.
@@ -56,19 +56,6 @@ impl TrialQrKind {
             Self::Capsule => "pact-capsule",
         }
     }
-}
-
-/// Candidate of ADR-038, for debug and trial builds only. One part of a
-/// transfer.
-#[derive(Clone, Debug, PartialEq, Eq, uniffi::Record)]
-pub struct TrialQrFrame {
-    /// The text of the part, in upper case for the alphanumeric QR mode.
-    pub text: String,
-    /// The number of modules on one side of the QR matrix, without the
-    /// quiet zone. The user interface adds a quiet zone of 4 modules.
-    pub size: u32,
-    /// The modules row by row, `size` × `size` values: 1 is dark, 0 is light.
-    pub modules: Vec<u8>,
 }
 
 /// Candidate of ADR-038, for debug and trial builds only. The progress of a
@@ -125,33 +112,21 @@ impl TrialQrEncoder {
         self.total
     }
 
-    /// Makes the next part.
+    /// Makes the text of the next part, in upper case for the alphanumeric
+    /// QR mode.
     ///
     /// # Errors
     ///
-    /// `InternalFailure` when the part or its QR matrix cannot be made.
-    pub fn next_frame(&self) -> Result<TrialQrFrame> {
+    /// `InternalFailure` when the part cannot be made.
+    pub fn next_part(&self) -> Result<String> {
         guard(|| {
-            let text = self
+            Ok(self
                 .encoder
                 .lock()
                 .map_err(|_| InternalFailure)?
                 .next_part()
                 .map_err(|_| InternalFailure)?
-                .to_ascii_uppercase();
-            let code = QrCode::with_error_correction_level(text.as_bytes(), EcLevel::M)
-                .map_err(|_| InternalFailure)?;
-            let size = u32::try_from(code.width()).map_err(|_| InternalFailure)?;
-            let modules = code
-                .to_colors()
-                .into_iter()
-                .map(|color| u8::from(color == qrcode::Color::Dark))
-                .collect();
-            Ok(TrialQrFrame {
-                text,
-                size,
-                modules,
-            })
+                .to_ascii_uppercase())
         })
     }
 }
@@ -262,11 +237,11 @@ mod tests {
         let encoder = TrialQrEncoder::new(kind, bytes.to_vec())?;
         let decoder = TrialQrDecoder::new(kind);
         for index in 0..200_usize {
-            let frame = encoder.next_frame()?;
+            let part = encoder.next_part()?;
             if index < skip {
                 continue;
             }
-            if decoder.receive(frame.text)?.complete {
+            if decoder.receive(part)?.complete {
                 break;
             }
         }
@@ -288,15 +263,16 @@ mod tests {
     }
 
     #[test]
-    fn the_frame_is_an_upper_case_square_qr_matrix() -> Result<()> {
+    fn the_part_is_upper_case_alphanumeric_text() -> Result<()> {
         let encoder = TrialQrEncoder::new(TrialQrKind::Capsule, message(6_600))?;
         assert_eq!(encoder.total(), 17);
-        let frame = encoder.next_frame()?;
-        assert!(frame.text.starts_with("UR:PACT-CAPSULE/1-17/"));
-        let side = usize::try_from(frame.size).unwrap_or(0);
-        assert_eq!(frame.modules.len(), side.saturating_mul(side));
-        assert!(frame.size <= 101, "version 21 or lower: {}", frame.size);
-        assert!(frame.modules.iter().all(|module| *module <= 1));
+        let part = encoder.next_part()?;
+        assert!(part.starts_with("UR:PACT-CAPSULE/1-17/"));
+        assert!(part.len() < 1_000, "one part is {} characters", part.len());
+        assert!(
+            part.chars()
+                .all(|c| c.is_ascii_uppercase() || c.is_ascii_digit() || ":/-".contains(c))
+        );
         Ok(())
     }
 
@@ -305,17 +281,17 @@ mod tests {
         let offer = TrialQrEncoder::new(TrialQrKind::Offer, message(2_000))?;
         let capsule = TrialQrEncoder::new(TrialQrKind::Capsule, message(2_000))?;
         let decoder = TrialQrDecoder::new(TrialQrKind::Offer);
-        let first = decoder.receive(offer.next_frame()?.text)?;
+        let first = decoder.receive(offer.next_part()?)?;
         assert_eq!((first.read, first.total), (1, 5));
         assert_eq!(
-            decoder.receive(capsule.next_frame()?.text),
+            decoder.receive(capsule.next_part()?),
             Err(TrialError::Rejected)
         );
         assert_eq!(
             decoder.receive("not a code".into()),
             Err(TrialError::Rejected)
         );
-        assert_eq!(decoder.receive(offer.next_frame()?.text)?.read, 2);
+        assert_eq!(decoder.receive(offer.next_part()?)?.read, 2);
         assert_eq!(decoder.message()?, None);
         Ok(())
     }
@@ -325,9 +301,9 @@ mod tests {
         let first = TrialQrEncoder::new(TrialQrKind::Offer, message(2_000))?;
         let second = TrialQrEncoder::new(TrialQrKind::Offer, message(3_000))?;
         let decoder = TrialQrDecoder::new(TrialQrKind::Offer);
-        decoder.receive(first.next_frame()?.text)?;
+        decoder.receive(first.next_part()?)?;
         assert_eq!(
-            decoder.receive(second.next_frame()?.text),
+            decoder.receive(second.next_part()?),
             Err(TrialError::Rejected)
         );
         Ok(())

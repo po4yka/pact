@@ -443,11 +443,6 @@ notes = "Owner-approved signature verification dependency, 4 December 2026. This
 version = "1.0.107"
 criteria = "safe-to-deploy"
 
-[[exemptions.qrcode]]
-version = "0.15.0"
-criteria = "safe-to-deploy"
-notes = "Candidate trial path dependency of ADR-038 (animated QR transport), 17 December 2026. Owner approval is pending. This exemption records no source audit."
-
 [[exemptions.quote]]
 version = "1.0.47"
 criteria = "safe-to-deploy"

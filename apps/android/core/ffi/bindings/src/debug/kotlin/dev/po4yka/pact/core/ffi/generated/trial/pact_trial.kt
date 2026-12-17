@@ -807,7 +807,7 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialqrdecoder_receive(
     ): Int
-    external fun uniffi_pact_trial_checksum_method_trialqrencoder_next_frame(
+    external fun uniffi_pact_trial_checksum_method_trialqrencoder_next_part(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialqrencoder_total(
     ): Int
@@ -893,7 +893,7 @@ internal object UniffiLib {
     ): Unit
     external fun uniffi_pact_trial_fn_constructor_trialqrencoder_new(`kind`: RustBuffer.ByValue,`bytes`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): Long
-    external fun uniffi_pact_trial_fn_method_trialqrencoder_next_frame(`ptr`: Long,uniffi_out_err: Pointer,
+    external fun uniffi_pact_trial_fn_method_trialqrencoder_next_part(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialqrencoder_total(`ptr`: Long,uniffi_out_err: Pointer,
     ): Int
@@ -1057,7 +1057,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_method_trialqrdecoder_receive() and 0xFFFF) != 2071) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_trial_checksum_method_trialqrencoder_next_frame() and 0xFFFF) != 13581) {
+    if ((lib.uniffi_pact_trial_checksum_method_trialqrencoder_next_part() and 0xFFFF) != 41866) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialqrencoder_total() and 0xFFFF) != 25577) {
@@ -2561,13 +2561,14 @@ public object FfiConverterTypeTrialQrDecoder: FfiConverter<TrialQrDecoder, Long>
 public interface TrialQrEncoderInterface {
 
     /**
-     * Makes the next part.
+     * Makes the text of the next part, in upper case for the alphanumeric
+     * QR mode.
      *
      * # Errors
      *
-     * `InternalFailure` when the part or its QR matrix cannot be made.
+     * `InternalFailure` when the part cannot be made.
      */
-    fun `nextFrame`(): TrialQrFrame
+    fun `nextPart`(): kotlin.String
 
     /**
      * The number of fragments: the parts that a decoder needs at least.
@@ -2707,17 +2708,18 @@ open class TrialQrEncoder: Disposable, AutoCloseable, TrialQrEncoderInterface
 
 
     /**
-     * Makes the next part.
+     * Makes the text of the next part, in upper case for the alphanumeric
+     * QR mode.
      *
      * # Errors
      *
-     * `InternalFailure` when the part or its QR matrix cannot be made.
+     * `InternalFailure` when the part cannot be made.
      */
-    @Throws(TrialException::class)override fun `nextFrame`(): TrialQrFrame {
-            return FfiConverterTypeTrialQrFrame.lift(
+    @Throws(TrialException::class)override fun `nextPart`(): kotlin.String {
+            return FfiConverterString.lift(
     callWithHandle {
     uniffiRustCallWithError(TrialException) { _status ->
-    UniffiLib.uniffi_pact_trial_fn_method_trialqrencoder_next_frame(
+    UniffiLib.uniffi_pact_trial_fn_method_trialqrencoder_next_part(
         it,
         _status)
 }
@@ -2995,63 +2997,6 @@ public object FfiConverterTypeTrialPublicKeys: FfiConverterRustBuffer<TrialPubli
     override fun write(value: TrialPublicKeys, buf: ByteBuffer) {
             FfiConverterByteArray.write(value.`classic`, buf)
             FfiConverterByteArray.write(value.`quantum`, buf)
-    }
-}
-
-
-
-/**
- * Candidate of ADR-038, for debug and trial builds only. One part of a
- * transfer.
- */
-data class TrialQrFrame (
-    /**
-     * The text of the part, in upper case for the alphanumeric QR mode.
-     */
-    val `text`: kotlin.String
-    ,
-    /**
-     * The number of modules on one side of the QR matrix, without the
-     * quiet zone. The user interface adds a quiet zone of 4 modules.
-     */
-    val `size`: kotlin.UInt
-    ,
-    /**
-     * The modules row by row, `size` × `size` values: 1 is dark, 0 is light.
-     */
-    val `modules`: kotlin.ByteArray
-
-){
-
-
-
-
-
-    companion object
-}
-
-/**
- * @suppress
- */
-public object FfiConverterTypeTrialQrFrame: FfiConverterRustBuffer<TrialQrFrame> {
-    override fun read(buf: ByteBuffer): TrialQrFrame {
-        return TrialQrFrame(
-            FfiConverterString.read(buf),
-            FfiConverterUInt.read(buf),
-            FfiConverterByteArray.read(buf),
-        )
-    }
-
-    override fun allocationSize(value: TrialQrFrame) = (
-            FfiConverterString.allocationSize(value.`text`) +
-            FfiConverterUInt.allocationSize(value.`size`) +
-            FfiConverterByteArray.allocationSize(value.`modules`)
-    )
-
-    override fun write(value: TrialQrFrame, buf: ByteBuffer) {
-            FfiConverterString.write(value.`text`, buf)
-            FfiConverterUInt.write(value.`size`, buf)
-            FfiConverterByteArray.write(value.`modules`, buf)
     }
 }
 

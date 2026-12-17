@@ -613,7 +613,7 @@ fn through_qr(kind: crate::TrialQrKind, bytes: Vec<u8>) -> Vec<u8> {
     let encoder = crate::TrialQrEncoder::new(kind, bytes).unwrap();
     let decoder = crate::TrialQrDecoder::new(kind);
     while !decoder
-        .receive(encoder.next_frame().unwrap().text)
+        .receive(encoder.next_part().unwrap())
         .unwrap()
         .complete
     {}

@@ -40,7 +40,7 @@ pub use model::{
     TrialReviewTerms, TrialTrustState,
 };
 pub use native::{TrialClock, TrialNative, TrialPublicKeys, TrialStep};
-pub use qr::{TrialQrDecoder, TrialQrEncoder, TrialQrFrame, TrialQrKind, TrialQrProgress};
+pub use qr::{TrialQrDecoder, TrialQrEncoder, TrialQrKind, TrialQrProgress};
 
 uniffi::setup_scaffolding!("pact_trial");
 

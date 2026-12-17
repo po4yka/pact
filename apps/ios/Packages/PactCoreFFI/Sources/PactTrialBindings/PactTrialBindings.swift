@@ -1305,13 +1305,14 @@ public func FfiConverterTypeTrialQrDecoder_lift(_ handle: UInt64) throws -> Tria
 public protocol TrialQrEncoderProtocol: AnyObject, Sendable {
 
     /**
-     * Makes the next part.
+     * Makes the text of the next part, in upper case for the alphanumeric
+     * QR mode.
      *
      * # Errors
      *
-     * `InternalFailure` when the part or its QR matrix cannot be made.
+     * `InternalFailure` when the part cannot be made.
      */
-    func nextFrame() throws  -> TrialQrFrame
+    func nextPart() throws  -> String
 
     /**
      * The number of fragments: the parts that a decoder needs at least.
@@ -1395,16 +1396,17 @@ public convenience init(kind: TrialQrKind, bytes: Data)throws  {
 
 
     /**
-     * Makes the next part.
+     * Makes the text of the next part, in upper case for the alphanumeric
+     * QR mode.
      *
      * # Errors
      *
-     * `InternalFailure` when the part or its QR matrix cannot be made.
+     * `InternalFailure` when the part cannot be made.
      */
-open func nextFrame()throws  -> TrialQrFrame  {
-    return try  FfiConverterTypeTrialQrFrame_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+open func nextPart()throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
         uniffiCallStatus in
-    uniffi_pact_trial_fn_method_trialqrencoder_next_frame(
+    uniffi_pact_trial_fn_method_trialqrencoder_next_part(
             self.uniffiCloneHandle(),uniffiCallStatus
     )
 })
@@ -1779,88 +1781,6 @@ public func FfiConverterTypeTrialPublicKeys_lift(_ buf: RustBuffer) throws -> Tr
 #endif
 @Sendable public func FfiConverterTypeTrialPublicKeys_lower(_ value: TrialPublicKeys) -> RustBuffer {
     return FfiConverterTypeTrialPublicKeys.lower(value)
-}
-
-
-/**
- * Candidate of ADR-038, for debug and trial builds only. One part of a
- * transfer.
- */
-public struct TrialQrFrame: Equatable, Hashable {
-    /**
-     * The text of the part, in upper case for the alphanumeric QR mode.
-     */
-    public let text: String
-    /**
-     * The number of modules on one side of the QR matrix, without the
-     * quiet zone. The user interface adds a quiet zone of 4 modules.
-     */
-    public let size: UInt32
-    /**
-     * The modules row by row, `size` × `size` values: 1 is dark, 0 is light.
-     */
-    public let modules: Data
-
-    // Default memberwise initializers are never public by default, so we
-    // declare one manually.
-    public init(
-        /**
-         * The text of the part, in upper case for the alphanumeric QR mode.
-         */text: String,
-        /**
-         * The number of modules on one side of the QR matrix, without the
-         * quiet zone. The user interface adds a quiet zone of 4 modules.
-         */size: UInt32,
-        /**
-         * The modules row by row, `size` × `size` values: 1 is dark, 0 is light.
-         */modules: Data) {
-        self.text = text
-        self.size = size
-        self.modules = modules
-    }
-
-
-
-
-}
-
-#if compiler(>=6)
-extension TrialQrFrame: Sendable {}
-#endif
-
-#if swift(>=5.8)
-@_documentation(visibility: private)
-#endif
-public struct FfiConverterTypeTrialQrFrame: FfiConverterRustBuffer {
-    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialQrFrame {
-        return
-            try TrialQrFrame(
-                text: FfiConverterString.read(from: &buf),
-                size: FfiConverterUInt32.read(from: &buf),
-                modules: FfiConverterData.read(from: &buf)
-        )
-    }
-
-    public static func write(_ value: TrialQrFrame, into buf: inout [UInt8]) {
-        FfiConverterString.write(value.text, into: &buf)
-        FfiConverterUInt32.write(value.size, into: &buf)
-        FfiConverterData.write(value.modules, into: &buf)
-    }
-}
-
-
-#if swift(>=5.8)
-@_documentation(visibility: private)
-#endif
-public func FfiConverterTypeTrialQrFrame_lift(_ buf: RustBuffer) throws -> TrialQrFrame {
-    return try FfiConverterTypeTrialQrFrame.lift(buf)
-}
-
-#if swift(>=5.8)
-@_documentation(visibility: private)
-#endif
-@Sendable public func FfiConverterTypeTrialQrFrame_lower(_ value: TrialQrFrame) -> RustBuffer {
-    return FfiConverterTypeTrialQrFrame.lower(value)
 }
 
 
@@ -3988,7 +3908,7 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_method_trialqrdecoder_receive() != 2071) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_method_trialqrencoder_next_frame() != 13581) {
+    if (uniffi_pact_trial_checksum_method_trialqrencoder_next_part() != 41866) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialqrencoder_total() != 25577) {
