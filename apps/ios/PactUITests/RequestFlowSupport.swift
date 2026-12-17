@@ -43,13 +43,13 @@ extension RequestFlowTesting {
     ) -> XCUIApplication {
         XCUIDevice.shared.appearance = configuration.dark ? .dark : .light
         let app = XCUIApplication()
-        var arguments = [Self.fakeCoreArgument] + configuration.arguments
+        var arguments = [Self.fakeCoreArgument, "-PactUITestVault", "resume"]
+        arguments += configuration.arguments
         if let review { arguments += ["-PactUITestReview", review] }
         if let result { arguments += ["-PactUITestResult", result] }
         arguments += extra
         app.launchArguments = arguments
         app.launch()
-        openVaultIfNeeded(app)
         let requests = app.tabBars.buttons.element(boundBy: 1)
         XCTAssertTrue(requests.waitForExistence(timeout: Self.timeout))
         requests.tap()
