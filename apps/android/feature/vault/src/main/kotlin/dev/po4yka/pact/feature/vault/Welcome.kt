@@ -86,6 +86,17 @@ internal class WelcomePlayback(paused: Boolean = false) {
     var paused by mutableStateOf(paused)
     var ticks by mutableIntStateOf(0)
     var cue: Float? = null
+    var elapsed = 0L
+        private set
+
+    fun remaining(interval: Long) = minOf(20L, interval - elapsed)
+
+    fun didWait(duration: Long, interval: Long): Boolean {
+        elapsed += duration
+        if (elapsed < interval) return false
+        elapsed = 0
+        return true
+    }
 }
 
 internal data class WelcomeLesson(

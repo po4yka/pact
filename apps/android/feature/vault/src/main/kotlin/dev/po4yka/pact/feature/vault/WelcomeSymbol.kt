@@ -106,13 +106,14 @@ internal fun rememberWelcomeFrame(
         if (track.current.page != page) {
             val settle = paused || page < track.current.page
             track = track.advance(if (settle) end else WelcomePose(page))
-        } else if (paused && track.current.cue == 0f) {
-            track = track.advance(end)
         }
         playback.cue = track.current.cue
         if (paused || !active) return@LaunchedEffect
         while (track.current.cue < waits.size) {
-            delay(waits[track.current.cue.toInt()])
+            val interval = waits[track.current.cue.toInt()]
+            val duration = playback.remaining(interval)
+            delay(duration)
+            if (!playback.didWait(duration, interval)) continue
             track = track.advance(WelcomePose(page, track.current.cue + 1))
             playback.cue = track.current.cue
         }

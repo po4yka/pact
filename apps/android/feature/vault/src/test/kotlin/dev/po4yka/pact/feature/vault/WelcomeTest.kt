@@ -279,6 +279,39 @@ class WelcomeTest {
     }
 
     @Test
+    fun pausingBeforeTheLockClosesKeepsTheFirstPoseAndItsRemainingDelay() {
+        step.value = WelcomeStep.Request
+        compose.mainClock.autoAdvance = false
+        show()
+        compose.mainClock.advanceTimeBy(100)
+        click("Pause")
+        compose.mainClock.advanceTimeBy(600)
+        compose.waitForIdle()
+        val progress = lesson.playback
+        assertEquals(0f, progress.cue)
+        assertTrue(progress.elapsed in 60L..160L)
+        val elapsed = progress.elapsed
+        compose.mainClock.advanceTimeBy(10000)
+        assertEquals(0f, progress.cue)
+        assertEquals(elapsed, progress.elapsed)
+        click("Play")
+        repeat(3) {
+            compose.mainClock.advanceTimeByFrame()
+            compose.waitForIdle()
+        }
+        compose.onNodeWithText("Pause").assertIsDisplayed()
+        val remaining = WelcomeStep.Request.cues().first() - progress.elapsed
+        compose.mainClock.advanceTimeBy(remaining - 32)
+        assertEquals(0f, progress.cue)
+        compose.mainClock.advanceTimeBy(48)
+        assertEquals("elapsed ${progress.elapsed} after resuming at $elapsed", 1f, progress.cue)
+        for (cue in 2..5) {
+            compose.mainClock.advanceTimeBy(WelcomeStep.Request.cues()[cue - 1])
+            assertEquals(cue.toFloat(), progress.cue)
+        }
+    }
+
+    @Test
     fun aPausedLessonKeepsItsTimeAndPoseWhenTheScreenReturns() {
         step.value = WelcomeStep.Request
         show()

@@ -9,6 +9,16 @@ import SwiftUI
     var paused: Bool
     var ticks = 0
     @ObservationIgnored var cue: CGFloat?
+    @ObservationIgnored private(set) var elapsed = 0
+
+    func remaining(_ interval: Int) -> Int { min(20, interval - elapsed) }
+
+    func didWait(_ duration: Int, interval: Int) -> Bool {
+        elapsed += duration
+        if elapsed < interval { return false }
+        elapsed = 0
+        return true
+    }
 
     init(paused: Bool = false) { self.paused = paused }
 }

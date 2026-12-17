@@ -92,16 +92,17 @@ struct WelcomeComposition<Content: View>: View {
                     let settle =
                         paused || step.rawValue < track.current.step.rawValue
                     advance(settle ? end : WelcomePose(step))
-                } else if paused && track.current.cue == 0 {
-                    advance(end)
                 }
                 progress.cue = track.current.cue
                 guard active && !paused else { return }
                 let waits = step.cues
                 do {
                     while track.current.cue < end.cue {
-                        try await Task.sleep(for: .milliseconds(waits[Int(track.current.cue)]))
+                        let interval = waits[Int(track.current.cue)]
+                        let duration = progress.remaining(interval)
+                        try await Task.sleep(for: .milliseconds(duration))
                         try Task.checkCancellation()
+                        guard progress.didWait(duration, interval: interval) else { continue }
                         advance(WelcomePose(step, track.current.cue + 1))
                         progress.cue = track.current.cue
                     }

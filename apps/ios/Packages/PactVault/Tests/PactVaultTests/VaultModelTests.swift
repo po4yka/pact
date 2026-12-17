@@ -495,6 +495,21 @@ actor DelayedVault: PactVault {
         #expect(WelcomeTypography(opening.frame(at: 0.5)).reveal == 1)
     }
 
+    @Test func aPausedCueResumesWithOnlyItsRemainingDelay() {
+        let progress = WelcomePlayback()
+        let interval = WelcomeStep.request.cues[0]
+        for _ in 0..<5 {
+            #expect(!progress.didWait(progress.remaining(interval), interval: interval))
+        }
+        progress.paused = true
+        #expect(progress.elapsed == 100)
+        progress.paused = false
+        #expect(!progress.didWait(139, interval: interval))
+        #expect(progress.remaining(interval) == 1)
+        #expect(progress.didWait(1, interval: interval))
+        #expect(progress.elapsed == 0)
+    }
+
     @Test func aLockKeepsOnlyTheLessonPositionUntilTheNextEntryCheck() async {
         let model = VaultModel(cancelProbes: {}) { DelayedVault(.create) }
         model.setScreenVisible(true)
