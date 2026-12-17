@@ -4,8 +4,18 @@ import Foundation
 import PactDesign
 import SwiftUI
 
+/// Keep only lesson progress across automatic entry checks.
+@Observable final class WelcomePlayback {
+    var paused: Bool
+    var ticks = 0
+    @ObservationIgnored var cue: CGFloat?
+
+    init(paused: Bool = false) { self.paused = paused }
+}
+
 struct Welcome: View {
     let step: WelcomeStep
+    let progress: WelcomePlayback
     let select: (WelcomeStep?) -> Void
     let practice: (WelcomePractice) -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -13,7 +23,7 @@ struct Welcome: View {
     @Environment(\.scenePhase) private var phase
     @Environment(\.dynamicTypeSize) private var textSize
     @State private var scroll = ScrollPosition(edge: .top)
-    @State private var paused = false
+    private var paused: Bool { progress.paused }
     @State private var leaving = false
 
     private var manual: Bool { reduceMotion || voiceOver }
@@ -27,7 +37,7 @@ struct Welcome: View {
                     step: page,
                     active: active,
                     manual: manual,
-                    paused: paused && page.sceneIndex != nil
+                    progress: progress
                 ) { frame in
                     VStack(alignment: .leading, spacing: 0) {
                         controls(frame).frame(minHeight: 52)
@@ -141,6 +151,7 @@ struct Welcome: View {
         return VStack(spacing: 16) {
             WelcomeMeter(
                 index: index,
+                progress: progress,
                 playing: current && active && !manual && !paused,
                 manual: manual
             ) {
@@ -156,7 +167,7 @@ struct Welcome: View {
                         .font(.subheadline)
                 } else {
                     Button {
-                        paused.toggle()
+                        progress.paused.toggle()
                     } label: {
                         ZStack {
                             Group {
@@ -210,7 +221,6 @@ struct Welcome: View {
                 if last {
                     go(nil, exercise: .codes)
                 } else {
-                    paused = false
                     go(.call)
                 }
             } label: {
@@ -250,11 +260,10 @@ struct Welcome: View {
 /// Each segment measures eight seconds of reading time. A pause keeps the fraction.
 private struct WelcomeMeter: View {
     let index: Int
+    let progress: WelcomePlayback
     let playing: Bool
     let manual: Bool
     let finish: () -> Void
-    @State private var ticks = 0
-    @State private var segment: Int?
 
     private struct Clock: Equatable {
         let index: Int
@@ -280,16 +289,12 @@ private struct WelcomeMeter: View {
         }
         .accessibilityHidden(true)
         .task(id: Clock(index: index, playing: playing)) {
-            if segment != index {
-                segment = index
-                ticks = 0
-            }
             guard playing else { return }
             do {
-                while ticks < 160 {
+                while progress.ticks < 160 {
                     try await Task.sleep(for: .milliseconds(50))
                     try Task.checkCancellation()
-                    ticks += 1
+                    progress.ticks += 1
                 }
                 finish()
             } catch { return }
@@ -297,7 +302,7 @@ private struct WelcomeMeter: View {
     }
 
     private func fraction(_ item: Int) -> CGFloat {
-        if item == index { return segment == index ? max(0.06, CGFloat(ticks) / 160) : 0.06 }
+        if item == index { return max(0.06, CGFloat(progress.ticks) / 160) }
         return item < index ? 1 : 0
     }
 }

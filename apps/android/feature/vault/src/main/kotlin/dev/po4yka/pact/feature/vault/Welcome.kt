@@ -24,6 +24,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -80,8 +81,22 @@ internal enum class WelcomeStep(val beat: Long? = null) {
     }
 }
 
-internal data class WelcomeLesson(val step: WelcomeStep, val fromHelp: Boolean = false) {
+/** Only the current lesson owns this progress. No vault data or view references. */
+internal class WelcomePlayback(paused: Boolean = false) {
+    var paused by mutableStateOf(paused)
+    var ticks by mutableIntStateOf(0)
+    var cue: Float? = null
+}
+
+internal data class WelcomeLesson(
+    val step: WelcomeStep,
+    val fromHelp: Boolean = false,
+    val playback: WelcomePlayback = WelcomePlayback(),
+) {
     fun visibleIn(state: VaultUiState) = if (fromHelp) step else state.welcome(step)
+
+    fun move(next: WelcomeStep) =
+        copy(step = next, playback = WelcomePlayback(playback.paused && next.isScene))
 }
 
 internal fun VaultUiState.welcome(step: WelcomeStep?): WelcomeStep? = step?.takeIf {
@@ -107,13 +122,13 @@ private fun touchExploration(): Boolean {
 @Composable
 internal fun Welcome(
     step: WelcomeStep,
+    playback: WelcomePlayback,
     select: (WelcomeStep?) -> Unit,
     practice: (WelcomePractice) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val manual = !PactTheme.motionEnabled || touchExploration()
     val page = if (manual && step.beat != null) WelcomeStep.Ready else step
-    var paused by remember { mutableStateOf(false) }
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     LaunchedEffect(step, manual, lifecycle) {
         val beat = step.beat ?: return@LaunchedEffect
@@ -148,7 +163,7 @@ internal fun Welcome(
             page,
             lifecycle == Lifecycle.State.RESUMED && !leaving,
             manual,
-            paused && page.isScene,
+            playback,
         )
     val type by remember(frame) { derivedStateOf { WelcomeTypography(frame.value) } }
     BoxWithConstraints(
@@ -182,7 +197,7 @@ internal fun Welcome(
                 Modifier.fillMaxWidth().heightIn(min = 122.dp),
                 contentAlignment = Alignment.BottomCenter,
             ) {
-                WelcomeFooter(page, frame.value, manual, ::go, paused, !leaving) { paused = it }
+                WelcomeFooter(page, frame.value, manual, ::go, playback, !leaving)
             }
         }
     }

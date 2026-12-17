@@ -25,9 +25,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
@@ -116,10 +113,10 @@ internal fun WelcomeFooter(
     frame: WelcomeFrame,
     manual: Boolean,
     go: (WelcomeStep?, WelcomePractice?) -> Unit,
-    paused: Boolean,
+    playback: WelcomePlayback,
     active: Boolean,
-    pause: (Boolean) -> Unit,
 ) {
+    val paused = playback.paused
     val scene =
         when {
             page.isScene -> page
@@ -133,7 +130,12 @@ internal fun WelcomeFooter(
         val play = WelcomeControl.Playback.visibility(frame)
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Box(Modifier.controlMotion(WelcomeControl.Meter.visibility(frame), 8f, current)) {
-                SceneMeter(scene.index, playing = current && !manual && !paused, manual = manual) {
+                SceneMeter(
+                    scene.index,
+                    playback,
+                    playing = current && !manual && !paused,
+                    manual = manual,
+                ) {
                     go(page.next, null)
                 }
             }
@@ -157,7 +159,7 @@ internal fun WelcomeFooter(
                         color = MaterialTheme.colorScheme.onBackground,
                     )
                 } else {
-                    ControlLayer(play, 10f, current, { pause(!paused) }) {
+                    ControlLayer(play, 10f, current, { playback.paused = !paused }) {
                         PlaybackButton(paused, it)
                     }
                 }
@@ -178,7 +180,7 @@ internal fun WelcomeFooter(
                 if (last) {
                     go(null, if (first) WelcomePractice.Codes else WelcomePractice.Replies)
                 } else {
-                    pause(false)
+                    playback.paused = false
                     go(if (first) WelcomeStep.Call else null, null)
                 }
             }
@@ -269,14 +271,19 @@ private fun WelcomeChoices(
 
 /** The fill measures eight seconds of reading time. Pausing retains the current fraction. */
 @Composable
-private fun SceneMeter(index: Int, playing: Boolean, manual: Boolean, finish: () -> Unit) {
-    var ticks by remember(index) { mutableIntStateOf(0) }
+private fun SceneMeter(
+    index: Int,
+    playback: WelcomePlayback,
+    playing: Boolean,
+    manual: Boolean,
+    finish: () -> Unit,
+) {
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
-    LaunchedEffect(index, playing, lifecycle) {
+    LaunchedEffect(index, playback, playing, lifecycle) {
         if (!playing || lifecycle != Lifecycle.State.RESUMED) return@LaunchedEffect
-        while (ticks < 160) {
+        while (playback.ticks < 160) {
             delay(50)
-            ticks++
+            playback.ticks++
         }
         finish()
     }
@@ -290,7 +297,7 @@ private fun SceneMeter(index: Int, playing: Boolean, manual: Boolean, finish: ()
             val fraction =
                 when {
                     item < index -> 1f
-                    item == index -> (ticks / 160f).coerceAtLeast(0.06f)
+                    item == index -> (playback.ticks / 160f).coerceAtLeast(0.06f)
                     else -> 0f
                 }
             val fill =

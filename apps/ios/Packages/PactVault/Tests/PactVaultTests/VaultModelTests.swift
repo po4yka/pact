@@ -495,6 +495,24 @@ actor DelayedVault: PactVault {
         #expect(WelcomeTypography(opening.frame(at: 0.5)).reveal == 1)
     }
 
+    @Test func aLockKeepsOnlyTheLessonPositionUntilTheNextEntryCheck() async {
+        let model = VaultModel(cancelProbes: {}) { DelayedVault(.create) }
+        model.setScreenVisible(true)
+        await model.checkEntry()
+        model.welcomeStep = .request
+        model.welcomePlayback.paused = true
+        model.welcomePlayback.ticks = 71
+        model.welcomePlayback.cue = 2
+        model.lock()
+        #expect(model.welcome == nil)
+        await model.checkEntry()
+        #expect(model.welcome == .request)
+        #expect(model.welcomePlayback.paused)
+        #expect(model.welcomePlayback.ticks == 71)
+        #expect(model.welcomePlayback.cue == 2)
+        #expect(model.status == nil)
+    }
+
     @Test func welcomeSurvivesChecksAndStaysClosedAfterCompletion() async {
         let model = VaultModel(cancelProbes: {}) { DelayedVault(.create) }
         model.setScreenVisible(true)

@@ -76,7 +76,7 @@ class VaultViewModel @Inject constructor(@FfiDispatcher dispatcher: CoroutineDis
     }
 
     internal fun selectWelcomeStep(next: WelcomeStep?) {
-        lesson.value = next?.let { lesson.value?.copy(step = it) }
+        lesson.value = next?.let { lesson.value?.move(it) }
     }
 
     private val operations = VaultOperations(viewModelScope, dispatcher)

@@ -32,7 +32,12 @@ public struct VaultScreen: View {
                         )
                     )
             } else if let step = help ?? model.welcome, !model.isBusy {
-                Welcome(step: step, select: selectStep, practice: practice)
+                Welcome(
+                    step: step,
+                    progress: model.welcomePlayback,
+                    select: selectStep,
+                    practice: practice
+                )
             } else {
                 NavigationStack {
                     access
@@ -45,6 +50,7 @@ public struct VaultScreen: View {
                             } else if model.offersHelp {
                                 ToolbarItem(placement: .topBarTrailing) {
                                     Button {
+                                        model.welcomePlayback = WelcomePlayback()
                                         help = .meet
                                     } label: {
                                         Image(systemName: "questionmark.circle")
@@ -94,6 +100,9 @@ public struct VaultScreen: View {
     private var visible: Bool { phase == .active && model.screenVisible }
 
     private func selectStep(_ step: WelcomeStep?) {
+        model.welcomePlayback = WelcomePlayback(
+            paused: model.welcomePlayback.paused && step?.sceneIndex != nil
+        )
         if help != nil, let step {
             help = step
         } else {

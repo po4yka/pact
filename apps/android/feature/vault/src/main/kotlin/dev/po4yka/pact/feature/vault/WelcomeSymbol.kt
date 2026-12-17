@@ -80,19 +80,26 @@ internal fun rememberWelcomeFrame(
     page: WelcomeStep,
     active: Boolean,
     manual: Boolean,
-    paused: Boolean,
+    playback: WelcomePlayback,
 ): State<WelcomeFrame> {
+    val paused = playback.paused && page.isScene
     val waits = remember(page) { page.cues() }
     val end = WelcomePose(page, waits.size.toFloat())
     var track by remember {
         mutableStateOf(
             WelcomeTrack(
-                if (manual || paused) end else WelcomePose(page),
+                when {
+                    manual -> end
+                    playback.cue != null -> WelcomePose(page, checkNotNull(playback.cue))
+                    paused -> end
+                    else -> WelcomePose(page)
+                },
             ),
         )
     }
     LaunchedEffect(page, active, manual, paused) {
         if (manual) {
+            playback.cue = end.cue
             track = WelcomeTrack(end)
             return@LaunchedEffect
         }
@@ -102,10 +109,12 @@ internal fun rememberWelcomeFrame(
         } else if (paused && track.current.cue == 0f) {
             track = track.advance(end)
         }
+        playback.cue = track.current.cue
         if (paused || !active) return@LaunchedEffect
         while (track.current.cue < waits.size) {
             delay(waits[track.current.cue.toInt()])
             track = track.advance(WelcomePose(page, track.current.cue + 1))
+            playback.cue = track.current.cue
         }
     }
     val position by

@@ -86,7 +86,8 @@ fun VaultScreen(
     val hapticsEnabled by model.hapticsEnabled.collectAsStateWithLifecycle()
     VaultLifecycle(model.feedbackEvents, state, model::checkEntry)
     val lesson by model.welcomeLesson.collectAsStateWithLifecycle()
-    val welcome = lesson?.visibleIn(state)
+    val currentLesson = lesson
+    val welcome = currentLesson?.visibleIn(state)
     if (welcome != null && state.status == null && !state.busy) {
         DisposableEffect(Unit) {
             welcomeActions.visible(true)
@@ -94,6 +95,7 @@ fun VaultScreen(
         }
         Welcome(
             welcome,
+            currentLesson.playback,
             model::selectWelcomeStep,
             welcomeActions.practice,
             modifier,

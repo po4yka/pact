@@ -41,6 +41,7 @@ import org.robolectric.annotation.GraphicsMode
 class WelcomeTest {
     @get:Rule val compose = createComposeRule()
     private val step = mutableStateOf<WelcomeStep?>(WelcomeStep.Meet)
+    private var lesson = WelcomeLesson(WelcomeStep.Meet)
     private var exercise: WelcomePractice? = null
     private lateinit var back: OnBackPressedDispatcher
 
@@ -71,7 +72,17 @@ class WelcomeTest {
                         .onBackPressedDispatcher
             }
             PactTheme(darkTheme = dark) {
-                step.value?.let { Welcome(it, { value -> step.value = value }, { exercise = it }) }
+                step.value?.let {
+                    Welcome(
+                        it,
+                        lesson.playback,
+                        { value ->
+                            if (value != null) lesson = lesson.move(value)
+                            step.value = value
+                        },
+                        { exercise = it },
+                    )
+                }
             }
         }
     }
@@ -265,6 +276,37 @@ class WelcomeTest {
         compose.onNodeWithText("Real request?").assertIsDisplayed()
         compose.onNodeWithContentDescription("Back").performClick()
         compose.onNodeWithText("See an example").assertIsDisplayed()
+    }
+
+    @Test
+    fun aPausedLessonKeepsItsTimeAndPoseWhenTheScreenReturns() {
+        step.value = WelcomeStep.Request
+        show()
+        compose.mainClock.advanceTimeBy(1100)
+        click("Pause")
+        compose.waitForIdle()
+        val ticks = lesson.playback.ticks
+        val cue = checkNotNull(lesson.playback.cue)
+        assertTrue(ticks in 1..159)
+        assertTrue(cue > 0f)
+        step.value = null
+        compose.waitForIdle()
+        compose.onNodeWithText("Play").assertDoesNotExist()
+        step.value = WelcomeStep.Request
+        compose.mainClock.advanceTimeBy(10000)
+        compose.onNodeWithText("Play").assertIsDisplayed()
+        assertEquals(ticks, lesson.playback.ticks)
+        assertEquals(cue, lesson.playback.cue)
+        click("Play")
+        compose.onNodeWithText("Pause").assertIsDisplayed()
+        compose.mainClock.advanceTimeBy((160 - ticks) * 50L + 100)
+        compose.runOnIdle {
+            assertEquals(
+                "resumed at $ticks, now ${lesson.playback.ticks}",
+                WelcomeStep.Reply,
+                step.value,
+            )
+        }
     }
 
     @Test

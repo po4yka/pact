@@ -48,23 +48,25 @@ struct WelcomeComposition<Content: View>: View {
     let step: WelcomeStep
     let active: Bool
     let manual: Bool
-    let paused: Bool
+    let progress: WelcomePlayback
+    private var paused: Bool { progress.paused && step.sceneIndex != nil }
     @State private var track: WelcomeTrack
 
     init(
         step: WelcomeStep,
         active: Bool,
         manual: Bool,
-        paused: Bool,
+        progress: WelcomePlayback,
         @ViewBuilder content: @escaping (WelcomeFrame) -> Content
     ) {
         self.content = content
         self.step = step
         self.active = active
         self.manual = manual
-        self.paused = paused
-        let pose =
-            manual || paused ? WelcomePose(step, CGFloat(step.cues.count)) : WelcomePose(step)
+        self.progress = progress
+        let end = WelcomePose(step, CGFloat(step.cues.count))
+        let saved = progress.cue.map { WelcomePose(step, $0) }
+        let pose = manual ? end : saved ?? (progress.paused ? end : WelcomePose(step))
         _track = State(initialValue: WelcomeTrack(pose))
     }
 
@@ -82,6 +84,7 @@ struct WelcomeComposition<Content: View>: View {
         WelcomeContent(track: visible, position: CGFloat(visible.cursor), content: content)
             .task(id: playback) {
                 if manual {
+                    progress.cue = end.cue
                     track = WelcomeTrack(end)
                     return
                 }
@@ -92,6 +95,7 @@ struct WelcomeComposition<Content: View>: View {
                 } else if paused && track.current.cue == 0 {
                     advance(end)
                 }
+                progress.cue = track.current.cue
                 guard active && !paused else { return }
                 let waits = step.cues
                 do {
@@ -99,6 +103,7 @@ struct WelcomeComposition<Content: View>: View {
                         try await Task.sleep(for: .milliseconds(waits[Int(track.current.cue)]))
                         try Task.checkCancellation()
                         advance(WelcomePose(step, track.current.cue + 1))
+                        progress.cue = track.current.cue
                     }
                 } catch { return }
             }
