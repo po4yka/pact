@@ -120,9 +120,10 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
     func testTheSignedAnswerLeadsToTheSendScreenAndTheExplanation() throws {
         for configuration in Self.configurations {
             let app = launch("incoming", configuration)
+            XCTAssertTrue(element(app, "review.header").waitForExistence(timeout: Self.timeout))
             let decline = element(app, "review.decision.decline")
-            XCTAssertTrue(decline.waitForExistence(timeout: Self.timeout))
             scrollTo(decline, in: app)
+            XCTAssertTrue(decline.waitForExistence(timeout: Self.timeout), configuration.name)
             decline.tap()
             let send = element(app, "flow.committed.send")
             XCTAssertTrue(send.waitForExistence(timeout: Self.timeout), configuration.name)
@@ -176,7 +177,9 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
     }
 
     /// The texts that the text-clipped check reports in Russian only. Each is a
-    /// body text in a section footer, which the screenshots show in full.
+    /// text in a section footer, which the screenshots show in full. The body
+    /// font is the largest font of these texts, so the measurement is
+    /// conservative.
     static let measuredClippedTexts: Set<String> = ["inbox.noContact", "send.format"]
 
     /// The horizontal inset of the text in its footer frame, on each side.

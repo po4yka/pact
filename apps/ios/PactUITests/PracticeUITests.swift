@@ -6,7 +6,9 @@ nonisolated final class PracticeUITests: XCTestCase {
     @MainActor
     func testRussianExercisesAndProfileLabels() throws {
         let app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(ru)", "-AppleLocale", "ru_RU"]
+        app.launchArguments = [
+            "-AppleLanguages", "(ru)", "-AppleLocale", "ru_RU", "-PactUITestPractice",
+        ]
         app.launch()
         let tabs = app.tabBars.buttons
         XCTAssertTrue(tabs["Хранилище"].waitForExistence(timeout: 15))

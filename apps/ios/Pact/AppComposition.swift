@@ -89,10 +89,19 @@ struct AppComposition {
         }
     #endif
 
+    #if DEBUG
+        /// The launch argument of a UI test that needs the practice in the
+        /// requests area of a debug build: the live core without the trial
+        /// session.
+        static let practiceArgument = "-PactUITestPractice"
+    #endif
+
     /// The composition for a launch with the process arguments `arguments`.
     ///
     /// A debug build uses the fake core of the UI tests when the arguments
-    /// contain ``UITestFakeCore/launchArgument``. A release build does not
+    /// contain ``UITestFakeCore/launchArgument``, and the live core without
+    /// the trial session when they contain ``practiceArgument``. A release
+    /// build does not
     /// compile the fake core, so it always uses the live composition
     /// (INVARIANTS.md, invariant 10).
     static func forLaunch(
@@ -103,6 +112,10 @@ struct AppComposition {
                 let core = UITestFakeCore()
                 let trial = UITestTrial.scenario(arguments: arguments)?.holder()
                 return AppComposition(core: core, approvals: core, trial: trial)
+            }
+            if arguments.contains(Self.practiceArgument) {
+                let core = RustPactCore()
+                return AppComposition(core: core, approvals: core, trial: nil)
             }
         #endif
         return live
