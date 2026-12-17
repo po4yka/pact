@@ -17,7 +17,7 @@ jobs:
   framework:
     name: ios-xcframework
     runs-on: xcode-27
-    timeout-minutes: 30
+    timeout-minutes: 45
     permissions:
       contents: read
     steps:
@@ -43,6 +43,8 @@ jobs:
             target/ios-release/build/*
             target/aarch64-apple-ios/ios-release/build/*
             target/aarch64-apple-ios-sim/ios-release/build/*
+            target/ios-trial/aarch64-apple-ios/ios-release/build/*
+            target/ios-trial/aarch64-apple-ios-sim/ios-release/build/*
             !target/**/build/pact-*
             !target/debug/build/uniffi-bindgen
           key: ios-v2-core-27.2-${{ runner.arch }}-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock', 'Cargo.toml', 'crates/**/Cargo.toml', 'tools/packaging/*.sh') }}
@@ -53,10 +55,23 @@ jobs:
           rustup toolchain install
           tools/packaging/build-xcframework.sh
 
-      - name: Share both checked slices with this run
+      - name: Share both checked release slices with this run
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pact-core-${{ github.sha }}
+          path: apps/ios/Packages/PactCoreFFI/Artifacts/PactCoreRust.xcframework
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 1
+          overwrite: true
+
+      - name: Build and check the Rust XCFramework of the debug and trial builds
+        run: tools/packaging/build-xcframework.sh --trial
+
+      - name: Share both trial slices with this run
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pact-core-trial-${{ github.sha }}
           path: apps/ios/Packages/PactCoreFFI/Artifacts/PactCoreRust.xcframework
           if-no-files-found: error
           retention-days: 3
@@ -98,11 +113,11 @@ jobs:
           sudo xcode-select --switch /Applications/Xcode_27.2.app
           xcodebuild -version
 
-      - name: Get this run's verified XCFramework
+      - name: Get this run's verified XCFramework of the debug and trial builds
         if: matrix.check != 'stage'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: pact-core-${{ github.sha }}
+          name: pact-core-trial-${{ github.sha }}
           path: apps/ios/Packages/PactCoreFFI/Artifacts/PactCoreRust.xcframework
           digest-mismatch: error
 

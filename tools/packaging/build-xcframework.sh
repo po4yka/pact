@@ -4,12 +4,29 @@
 set -euo pipefail
 
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+
+trial=false
+case "${1:-}" in
+    "") ;;
+    --trial) trial=true ;;
+    *)
+        echo "usage: $0 [--trial]" >&2
+        exit 2
+        ;;
+esac
+
 target_dir="$repo/target"
+features=()
+if [[ "$trial" == true ]]; then
+    target_dir="$repo/target/ios-trial"
+    features=(--features trial)
+fi
 package_dir="$repo/apps/ios/Packages/PactCoreFFI"
 headers_dir="$package_dir/Headers"
 output="$package_dir/Artifacts/PactCoreRust.xcframework"
 
 ffi_module="PactCoreRustFFI"
+trial_module="PactTrialRustFFI"
 profile="ios-release"
 device_target="aarch64-apple-ios"
 simulator_target="aarch64-apple-ios-sim"
@@ -59,7 +76,7 @@ fi
 echo "The Clang module name '$ffi_module' is unique."
 
 for target in "$device_target" "$simulator_target"; do
-    cargo build --locked --package pact-ffi --profile "$profile" --target "$target" \
+    cargo build --locked --package pact-ffi "${features[@]}" --profile "$profile" --target "$target" \
         --target-dir "$target_dir"
 done
 
@@ -69,6 +86,11 @@ mkdir -p "$work/headers/$ffi_module"
 cp "$headers_dir/$ffi_module/PactSlot.h" "$headers_dir/$ffi_module/$ffi_module.h" "$headers_dir/$ffi_module/module.modulemap" \
     "$work/headers/$ffi_module/"
 echo '#include "PactSlot.h"' >> "$work/headers/$ffi_module/$ffi_module.h"
+if [[ "$trial" == true ]]; then
+    mkdir -p "$work/headers/$trial_module"
+    cp "$headers_dir/$trial_module/$trial_module.h" "$headers_dir/$trial_module/module.modulemap" \
+        "$work/headers/$trial_module/"
+fi
 
 xcodebuild -create-xcframework \
     -library "$target_dir/$device_target/$profile/libpact_ffi.a" -headers "$work/headers" \
@@ -92,12 +114,25 @@ for slice in ios-arm64 ios-arm64-simulator; do
             exit 1
         fi
     done
-    if grep -q -E '^_uniffi_pact_trial_' <<<"$symbols"; then
+    if [[ "$trial" == true ]]; then
+        if ! grep -q -E '^_uniffi_pact_trial_' <<<"$symbols"; then
+            echo "error: the trial slice $slice exports no symbol of the trial path" >&2
+            exit 1
+        fi
+        if [[ ! -f "$work/PactCoreRust.xcframework/$slice/Headers/$trial_module/module.modulemap" ]]; then
+            echo "error: the trial slice $slice has no module $trial_module" >&2
+            exit 1
+        fi
+    elif grep -q -E '^_uniffi_pact_trial_' <<<"$symbols"; then
         echo "error: the slice $slice exports a symbol of the trial path (_uniffi_pact_trial_)" >&2
         exit 1
     fi
 done
-echo "Each slice exports the slot transfer functions and no symbol of the trial path."
+if [[ "$trial" == true ]]; then
+    echo "Each slice exports the slot transfer functions and the trial path (debug and trial builds only)."
+else
+    echo "Each slice exports the slot transfer functions and no symbol of the trial path."
+fi
 
 mkdir -p "$(dirname "$output")"
 rm -rf "$output"

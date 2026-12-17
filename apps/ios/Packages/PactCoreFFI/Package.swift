@@ -35,14 +35,21 @@ let package = Package(
             dependencies: ["PactCoreRust"],
             swiftSettings: generatedSettings
         ),
+        /// The bindings of the trial path (ADR-038). The generated file
+        /// compiles only in a debug build with the trial XCFramework.
+        .target(
+            name: "PactTrialBindings",
+            dependencies: ["PactCoreRust"],
+            swiftSettings: generatedSettings
+        ),
         .target(
             name: "PactCoreFFI",
-            dependencies: ["PactCoreBindings"],
+            dependencies: ["PactCoreBindings", "PactTrialBindings"],
             swiftSettings: strictSettings
         ),
         .testTarget(
             name: "PactCoreFFITests",
-            dependencies: ["PactCoreFFI", "PactCoreBindings"],
+            dependencies: ["PactCoreFFI", "PactCoreBindings", "PactTrialBindings"],
             swiftSettings: strictSettings
         ),
     ],

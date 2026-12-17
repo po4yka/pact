@@ -28,3 +28,11 @@ if [[ "$archs" != "arm64" ]]; then
     exit 1
 fi
 echo "Release build for a device: linked, slices: $archs."
+
+symbols="$(xcrun nm -j "$executable")"
+if grep -q -E 'uniffi_pact_trial_|PactTrialBindings|TrialExchange|TrialSession' <<<"$symbols"; then
+    grep -E 'uniffi_pact_trial_|PactTrialBindings|TrialExchange|TrialSession' <<<"$symbols" | head -n 5 >&2
+    echo "error: the Release executable has a symbol of the trial path" >&2
+    exit 1
+fi
+echo "Release build for a device: no symbol of the trial path."
