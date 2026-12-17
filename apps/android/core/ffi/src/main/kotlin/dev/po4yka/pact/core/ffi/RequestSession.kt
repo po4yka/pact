@@ -130,7 +130,11 @@ public interface QrParts : AutoCloseable {
     /** The number of parts that carry the message. */
     public val total: Int
 
-    /** The text of the next part. Each call gives the next part. */
+    /**
+     * The text of the next part. Each call gives the next part.
+     *
+     * @throws RequestException if the parts fail.
+     */
     public fun next(): String
 }
 

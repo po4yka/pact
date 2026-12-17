@@ -5,14 +5,18 @@ package dev.po4yka.pact
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
+import android.util.Size
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.compose.CameraXViewfinder
+import androidx.camera.core.CameraInfoUnavailableException
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
 import androidx.camera.core.SurfaceRequest
+import androidx.camera.core.resolutionselector.ResolutionSelector
+import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.lifecycle.awaitInstance
 import androidx.compose.foundation.layout.Box
@@ -37,6 +41,7 @@ import com.google.zxing.qrcode.encoder.Encoder
 import dev.po4yka.pact.feature.request.PairingScanner
 import dev.po4yka.pact.feature.request.QrMatrix
 import java.util.concurrent.Executors
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.awaitCancellation
 
 /**
@@ -97,22 +102,23 @@ private fun CameraPreview(onText: (String) -> Unit, modifier: Modifier) {
         preview.setSurfaceProvider { request = it }
         val analysis =
             ImageAnalysis.Builder()
+                .setResolutionSelector(ANALYSIS_RESOLUTION)
                 .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                 .build()
         val worker = Executors.newSingleThreadExecutor()
         val main = context.mainExecutor
         analysis.setAnalyzer(worker, QrAnalyzer { found -> main.execute { text(found) } })
-        val selector =
-            if (provider.hasCamera(CameraSelector.DEFAULT_BACK_CAMERA)) {
-                CameraSelector.DEFAULT_BACK_CAMERA
-            } else {
-                CameraSelector.DEFAULT_FRONT_CAMERA
-            }
         try {
-            provider.bindToLifecycle(owner, selector, preview, analysis)
+            provider.bindToLifecycle(owner, provider.selector(), preview, analysis)
             awaitCancellation()
+        } catch (cancel: CancellationException) {
+            throw cancel
+        } catch (_: CameraInfoUnavailableException) {
+            request = null
         } catch (_: IllegalArgumentException) {
-            // The device has no usable camera. The slot stays empty.
+            request = null
+        } catch (_: IllegalStateException) {
+            request = null
         } finally {
             provider.unbind(preview, analysis)
             analysis.clearAnalyzer()
@@ -123,6 +129,31 @@ private fun CameraPreview(onText: (String) -> Unit, modifier: Modifier) {
     val current = request
     if (current != null) CameraXViewfinder(current, modifier) else Box(modifier)
 }
+
+/**
+ * A part is a QR code of about version 20 (97 modules). At 640 x 480 a module is about 3 pixels, so
+ * the analysis asks for 1280 x 720 or the closest size.
+ */
+private val ANALYSIS_RESOLUTION: ResolutionSelector =
+    ResolutionSelector.Builder()
+        .setResolutionStrategy(
+            ResolutionStrategy(
+                Size(ANALYSIS_WIDTH, ANALYSIS_HEIGHT),
+                ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER,
+            ),
+        )
+        .build()
+
+private const val ANALYSIS_WIDTH = 1280
+private const val ANALYSIS_HEIGHT = 720
+
+/** The back camera, or the front camera on a device without one. */
+private fun ProcessCameraProvider.selector(): CameraSelector =
+    if (hasCamera(CameraSelector.DEFAULT_BACK_CAMERA)) {
+        CameraSelector.DEFAULT_BACK_CAMERA
+    } else {
+        CameraSelector.DEFAULT_FRONT_CAMERA
+    }
 
 /**
  * Reads the QR codes in the luminance plane of each frame. A text that is the same as the text of

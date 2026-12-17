@@ -14,7 +14,13 @@ internal class TrialQrParts<T>(private val encoder: T) : QrParts
     where T : TrialQrEncoderInterface, T : AutoCloseable {
     override val total: Int = encoder.total().toInt()
 
-    override fun next(): String = encoder.nextPart()
+    @Suppress("SwallowedException")
+    override fun next(): String =
+        try {
+            encoder.nextPart()
+        } catch (error: TrialException) {
+            throw RequestException(error.toRequestFailure())
+        }
 
     override fun close() {
         encoder.close()

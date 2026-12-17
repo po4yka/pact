@@ -48,6 +48,7 @@ class PairingScreenTest {
             start = { taps += "start" },
             scan = { taps += "scan" },
             scanned = { taps += "scanned" },
+            showCode = { taps += "showCode" },
             cameraDenied = { taps += "denied" },
             cameraAllowed = { taps += "allowed" },
             otherScanned = { taps += "otherScanned" },
@@ -148,7 +149,8 @@ class PairingScreenTest {
             .assertIsDisplayed()
         shot("pairing_scan_denied")
         compose.onNodeWithText("Open settings").performClick()
-        assertEquals(listOf("settings"), taps)
+        compose.onNodeWithText("Show my code").performClick()
+        assertEquals(listOf("settings", "showCode"), taps)
     }
 
     @Test

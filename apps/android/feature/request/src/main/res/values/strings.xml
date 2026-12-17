@@ -133,6 +133,7 @@
     <string name="pairing_scan_title">Scan the code on the other phone</string>
     <string name="pairing_scan_text">Scan the code directly from the screen of the other phone, not from a photo or a forwarded image.</string>
     <string name="pairing_scan_keep">Keep the camera on the code.</string>
+    <string name="pairing_scan_show">Show my code</string>
     <string name="pairing_camera_denied">Pact needs the camera to scan the code. Allow camera access in Settings.</string>
     <string name="pairing_camera_settings">Open settings</string>
     <string name="pairing_compare_title">Compare code %1$d of %2$d</string>

@@ -157,4 +157,39 @@ internal class PairingScanTest : PairingModelHarness() {
         assertFalse(a.model.state.value.cameraDenied)
         assertEquals(PairingStep.Scan(1), a.step)
     }
+
+    @Test
+    fun bothPhonesScanningAtOnceCanShowTheirCodeAgainAndPair() = runModelTest {
+        val a = started(phone("A"))
+        val b = started(phone("B"))
+        a.model.scan()
+        b.model.scan()
+        runCurrent()
+        assertNull(a.model.state.value.part)
+        assertNull(b.model.state.value.part)
+        b.model.showCode()
+        runCurrent()
+        assertEquals(PairingStep.Show(1, scanned = false), b.step)
+        transfer(b, a)
+        assertEquals(PairingStep.Show(1, scanned = true), a.step)
+        transfer(a, b)
+        assertEquals(PairingStep.Show(1, scanned = true), b.step)
+        assertEquals(1, a.session.readersMade)
+    }
+
+    @Test
+    fun showingTheCodeAgainKeepsThePartsThatTheReaderRead() = runModelTest {
+        val a = started(phone("A"))
+        val b = started(phone("B"))
+        a.model.scan()
+        runCurrent()
+        a.model.onScanned(checkNotNull(b.model.state.value.part))
+        a.model.showCode()
+        runCurrent()
+        assertEquals(PairingStep.Show(1, scanned = false), a.step)
+        a.model.scan()
+        runCurrent()
+        assertEquals(1, a.session.readersMade)
+        assertEquals(0, a.session.readerResets)
+    }
 }

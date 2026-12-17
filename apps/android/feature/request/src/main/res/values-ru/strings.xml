@@ -135,6 +135,7 @@
     <string name="pairing_scan_title">Отсканируйте код на другом телефоне</string>
     <string name="pairing_scan_text">Сканируйте код прямо с экрана другого телефона, а не с фото или пересланного изображения.</string>
     <string name="pairing_scan_keep">Держите камеру над кодом.</string>
+    <string name="pairing_scan_show">Показать мой код</string>
     <string name="pairing_camera_denied">Pact нужна камера, чтобы отсканировать код. Разрешите доступ к камере в настройках.</string>
     <string name="pairing_camera_settings">Открыть настройки</string>
     <string name="pairing_compare_title">Сверка кода %1$d из %2$d</string>

@@ -103,6 +103,7 @@ internal fun ColumnScope.ScanStep(
                 Text(stringResource(R.string.pairing_camera_settings))
             }
         }
+        ShowCodeButton(actions.showCode)
         return
     }
     scanner(actions.scanned, actions.cameraDenied, Modifier.size(QR_SIDE))
@@ -115,6 +116,15 @@ internal fun ColumnScope.ScanStep(
         ),
         Modifier.fillMaxWidth(),
     )
+    ShowCodeButton(actions.showCode)
+}
+
+/** Goes back to the code of this phone, so the other phone can scan it first. */
+@Composable
+private fun ShowCodeButton(onClick: () -> Unit) {
+    OutlinedButton(onClick, Modifier.fillMaxWidth()) {
+        Text(stringResource(R.string.pairing_scan_show))
+    }
 }
 
 /**

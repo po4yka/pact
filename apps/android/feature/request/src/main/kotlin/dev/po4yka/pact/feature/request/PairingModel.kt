@@ -124,16 +124,24 @@ class PairingModel(
         if (step !is PairingStep.Show || step.scanned || busy) return
         val next =
             try {
-                session.qrReader(kind(step.exchange))
+                reader ?: session.qrReader(kind(step.exchange))
             } catch (_: RequestException) {
                 stop(StopReason.Failure)
                 return
             }
         ticker?.cancel()
-        reader?.close()
         reader = next
         ignored = 0
         mutableState.value = PairingState(PairingStep.Scan(step.exchange))
+    }
+
+    /**
+     * Shows the code of this phone again from the scan step, so the other phone can scan it first.
+     * The reader keeps the parts that it read.
+     */
+    fun showCode() {
+        val step = mutableState.value.step as? PairingStep.Scan
+        if (step != null && !busy) show(step.exchange, scanned = false)
     }
 
     /** Gives one scanned text to the reader. The scanner calls it for each text that it reads. */
@@ -284,18 +292,28 @@ class PairingModel(
 
     private fun show(exchange: Int, scanned: Boolean) {
         val current = parts ?: return
-        mutableState.value = PairingState(PairingStep.Show(exchange, scanned), current.next())
+        val first = nextPart(current) ?: return
+        mutableState.value = PairingState(PairingStep.Show(exchange, scanned), first)
         ticker?.cancel()
         ticker = scope.launch {
             while (isActive) {
                 delay(partIntervalMillis)
-                val next = current.next()
+                val next = nextPart(current) ?: break
                 mutableState.update {
                     if (it.step is PairingStep.Show) it.copy(part = next) else it
                 }
             }
         }
     }
+
+    /** The next part of [current], or null after a failure, which stops the pairing. */
+    private fun nextPart(current: QrParts): String? =
+        try {
+            current.next()
+        } catch (_: RequestException) {
+            stop(StopReason.Failure)
+            null
+        }
 
     private fun finishScan(exchange: Int) {
         launchExclusive {
