@@ -427,7 +427,6 @@ class WelcomeTest {
     @Config(qualifiers = "ru-rRU-w390dp-h780dp")
     fun pausedScenesAllowManualNavigation() {
         step.value = WelcomeStep.Call
-        // Freeze the interval between rings independently of animation settling time.
         compose.mainClock.autoAdvance = false
         show(dark = true)
         compose.mainClock.advanceTimeBy(624)

@@ -46,7 +46,6 @@ enum WelcomeControl {
         let b = amount(frame.end)
         if a == b { return a }
         if a > b { return a * max(0, 1 - frame.t / phase.leave) }
-        // At the end of the opening the footer is empty, so the first button can start at once.
         let start = frame.start.step == .decide ? (self == .primary ? 0 : 0.48) : phase.enter
         return b * min(1, max(0, (frame.t - start) / (phase.finish - start)))
     }

@@ -63,10 +63,10 @@ internal data class WelcomeTrack(
     val current
         get() = poses.last()
 
+    /** A return follows the same curve back before it completes an unfinished pose. */
     fun advance(pose: WelcomePose): WelcomeTrack {
         val previous = poses.getOrNull(poses.lastIndex - 1)
         if (previous != null && pose.page == previous.page && pose.page != current.page) {
-            // Retrace the same edge, including its easing, before settling a partial pose.
             val path =
                 if (previous == pose) listOf(current, previous) else listOf(current, previous, pose)
             val reverseEdge = !(retracing && poses.size == 2)

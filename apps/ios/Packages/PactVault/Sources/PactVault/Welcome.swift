@@ -176,38 +176,43 @@ struct Welcome: View {
                     Text(vaultText("Example · \(index + 1) of \(WelcomeStep.scenes.count)"))
                         .font(.subheadline)
                 } else {
-                    Button {
-                        progress.paused.toggle()
-                    } label: {
-                        ZStack {
-                            Group {
-                                let icon = Image(systemName: paused ? "play.fill" : "pause.fill")
-                                if textSize.isAccessibilitySize {
-                                    icon
-                                } else {
-                                    Label {
-                                        Text(paused ? vaultText("Play") : vaultText("Pause"))
-                                    } icon: {
-                                        icon
-                                    }
-                                }
-                            }
-                            .font(.headline)
-                            .frame(minWidth: 90, minHeight: 44)
-                            .id(paused)
-                            .transition(OpacityTransition())
-                        }
-                        .animation(PactMotion.effects.animation, value: paused)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(Text(paused ? vaultText("Play") : vaultText("Pause")))
-                    .controlMotion(playback, offset: 10, active: current)
+                    playbackButton
+                        .controlMotion(playback, offset: 10, active: current)
                 }
                 Spacer(minLength: 0)
                 sceneButton("chevron.forward", label: vaultText("Next scene")) { go(page.next) }
                     .controlMotion(arrows, offset: 14, active: current)
             }
         }
+    }
+
+    private var playbackButton: some View {
+        let title = Text(paused ? vaultText("Play") : vaultText("Pause"))
+        let icon = Image(systemName: paused ? "play.fill" : "pause.fill")
+        return Button {
+            progress.paused.toggle()
+        } label: {
+            ZStack {
+                Group {
+                    if textSize.isAccessibilitySize {
+                        icon
+                    } else {
+                        Label {
+                            title
+                        } icon: {
+                            icon
+                        }
+                    }
+                }
+                .font(.headline)
+                .frame(minWidth: 90, minHeight: 44)
+                .id(paused)
+                .transition(OpacityTransition())
+            }
+            .animation(PactMotion.effects.animation, value: paused)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(title)
     }
 
     private func sceneButton(

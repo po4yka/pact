@@ -61,7 +61,6 @@ internal enum class WelcomeControl(val enter: Float, val finish: Float, val leav
         val b = amount(frame.end)
         if (a == b) return a
         if (a > b) return a * (1f - frame.t / leave).coerceAtLeast(0f)
-        // At the end of the opening the footer is empty, so the first button can start at once.
         val opening = frame.start.page == WelcomeStep.Decide
         val start = if (!opening) enter else if (this == Primary) 0f else 0.48f
         return b * ((frame.t - start) / (finish - start)).coerceIn(0f, 1f)
@@ -130,7 +129,6 @@ private fun Modifier.lineMotion(type: WelcomeTypography, line: WelcomeLine, old:
 
 @Composable
 internal fun WelcomeText(type: WelcomeTypography) {
-    // Both blocks use the available width. Interpolate their measured heights on the same frame.
     Layout(
         modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
         content = {

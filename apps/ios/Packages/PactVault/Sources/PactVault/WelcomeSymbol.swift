@@ -31,9 +31,9 @@ struct WelcomeTrack {
 
     var current: WelcomePose { poses[poses.count - 1] }
 
+    /// A return follows the same curve back before it completes an unfinished pose.
     mutating func advance(_ pose: WelcomePose) {
         if poses.count > 1, pose.step != current.step, poses[poses.count - 2].step == pose.step {
-            // Retrace the same edge, including its easing, before settling a partial pose.
             let previous = poses[poses.count - 2]
             retracing = !(retracing && poses.count == 2)
             poses = previous == pose ? [current, previous] : [current, previous, pose]

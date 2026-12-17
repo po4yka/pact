@@ -113,7 +113,6 @@ internal data class WelcomeFrame(
         return if (start == end) a else a.toward(end.device(right), t)
     }
 
-    // Clear the inner strokes before the next ones appear inside the same outline.
     val outgoing
         get() = if (start.sheet && end.sheet) 1f else (1 - 2 * t).coerceAtLeast(0f)
 
