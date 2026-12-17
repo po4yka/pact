@@ -246,6 +246,11 @@ version = "3.3.2"
 criteria = "safe-to-deploy"
 
 [[exemptions.getrandom]]
+version = "0.2.17"
+criteria = "safe-to-deploy"
+notes = "Stage B-only dependency of approval-exchange, 17 December 2026. Reached through ring 0.17.14, which reads operating-system randomness with it. The root workspace uses a newer getrandom. This exemption records no source audit."
+
+[[exemptions.getrandom]]
 version = "0.4.4"
 criteria = "safe-to-deploy"
 
@@ -446,6 +451,11 @@ version = "0.6.0"
 criteria = "safe-to-deploy"
 notes = "Owner-approved signature verification dependency, 4 December 2026. This exemption records no source audit."
 
+[[exemptions.ring]]
+version = "0.17.14"
+criteria = "safe-to-deploy"
+notes = "Stage B-only dependency of approval-exchange, 17 December 2026. Direct dependency. It supplies the signature verification of rustls-webpki for the Android attestation chain. This exemption records no source audit."
+
 [[exemptions.rusqlite]]
 version = "0.44.0"
 criteria = "safe-to-deploy"
@@ -463,6 +473,16 @@ notes = "Owner-approved recipient vault dependency, 6 December 2026. This exempt
 [[exemptions.rustix]]
 version = "1.1.6"
 criteria = "safe-to-deploy"
+
+[[exemptions.rustls-pki-types]]
+version = "1.16.0"
+criteria = "safe-to-deploy"
+notes = "Stage B-only dependency of approval-exchange, 17 December 2026. Direct dependency. It supplies the certificate and time types of rustls-webpki. This exemption records no source audit."
+
+[[exemptions.rustls-webpki]]
+version = "0.103.17"
+criteria = "safe-to-deploy"
+notes = "Stage B-only dependency of approval-exchange, 17 December 2026. Direct dependency. It validates the Android attestation certificate chain. This exemption records no source audit."
 
 [[exemptions.scroll]]
 version = "0.12.0"
@@ -664,10 +684,20 @@ version = "0.6.1"
 criteria = "safe-to-deploy"
 notes = "Owner-approved local vault dependency, 2 December 2026. This exemption records no source audit."
 
+[[exemptions.untrusted]]
+version = "0.9.0"
+criteria = "safe-to-deploy"
+notes = "Stage B-only dependency of approval-exchange, 17 December 2026. Reached through ring 0.17.14 and rustls-webpki 0.103.17, which parse input with it. This exemption records no source audit."
+
 [[exemptions.vcpkg]]
 version = "0.2.15"
 criteria = "safe-to-deploy"
 notes = "Owner-approved local vault dependency, 2 December 2026. This exemption records no source audit."
+
+[[exemptions.wasi]]
+version = "0.11.1+wasi-snapshot-preview1"
+criteria = "safe-to-deploy"
+notes = "Stage B-only dependency of approval-exchange, 17 December 2026. WASI-only dependency of getrandom 0.2.17. The Stage B targets (iOS, Android, macOS and Linux hosts) do not compile it. This exemption records no source audit."
 
 [[exemptions.weedle2]]
 version = "5.0.0"
@@ -682,8 +712,58 @@ version = "0.2.1"
 criteria = "safe-to-deploy"
 
 [[exemptions.windows-sys]]
+version = "0.52.0"
+criteria = "safe-to-deploy"
+notes = "Stage B-only dependency of approval-exchange, 17 December 2026. Windows-only dependency of ring 0.17.14. The Stage B targets (iOS, Android, macOS and Linux hosts) do not compile it. This exemption records no source audit."
+
+[[exemptions.windows-sys]]
 version = "0.61.2"
 criteria = "safe-to-deploy"
+
+[[exemptions.windows-targets]]
+version = "0.52.6"
+criteria = "safe-to-deploy"
+notes = "Stage B-only dependency of approval-exchange, 17 December 2026. Reached through windows-sys 0.52.0. Windows-only dependency of ring 0.17.14. The Stage B targets (iOS, Android, macOS and Linux hosts) do not compile it. This exemption records no source audit."
+
+[[exemptions.windows_aarch64_gnullvm]]
+version = "0.52.6"
+criteria = "safe-to-deploy"
+notes = "Stage B-only dependency of approval-exchange, 17 December 2026. Reached through windows-targets 0.52.6. Windows-only dependency of ring 0.17.14. The Stage B targets (iOS, Android, macOS and Linux hosts) do not compile it. This exemption records no source audit."
+
+[[exemptions.windows_aarch64_msvc]]
+version = "0.52.6"
+criteria = "safe-to-deploy"
+notes = "Stage B-only dependency of approval-exchange, 17 December 2026. Reached through windows-targets 0.52.6. Windows-only dependency of ring 0.17.14. The Stage B targets (iOS, Android, macOS and Linux hosts) do not compile it. This exemption records no source audit."
+
+[[exemptions.windows_i686_gnu]]
+version = "0.52.6"
+criteria = "safe-to-deploy"
+notes = "Stage B-only dependency of approval-exchange, 17 December 2026. Reached through windows-targets 0.52.6. Windows-only dependency of ring 0.17.14. The Stage B targets (iOS, Android, macOS and Linux hosts) do not compile it. This exemption records no source audit."
+
+[[exemptions.windows_i686_gnullvm]]
+version = "0.52.6"
+criteria = "safe-to-deploy"
+notes = "Stage B-only dependency of approval-exchange, 17 December 2026. Reached through windows-targets 0.52.6. Windows-only dependency of ring 0.17.14. The Stage B targets (iOS, Android, macOS and Linux hosts) do not compile it. This exemption records no source audit."
+
+[[exemptions.windows_i686_msvc]]
+version = "0.52.6"
+criteria = "safe-to-deploy"
+notes = "Stage B-only dependency of approval-exchange, 17 December 2026. Reached through windows-targets 0.52.6. Windows-only dependency of ring 0.17.14. The Stage B targets (iOS, Android, macOS and Linux hosts) do not compile it. This exemption records no source audit."
+
+[[exemptions.windows_x86_64_gnu]]
+version = "0.52.6"
+criteria = "safe-to-deploy"
+notes = "Stage B-only dependency of approval-exchange, 17 December 2026. Reached through windows-targets 0.52.6. Windows-only dependency of ring 0.17.14. The Stage B targets (iOS, Android, macOS and Linux hosts) do not compile it. This exemption records no source audit."
+
+[[exemptions.windows_x86_64_gnullvm]]
+version = "0.52.6"
+criteria = "safe-to-deploy"
+notes = "Stage B-only dependency of approval-exchange, 17 December 2026. Reached through windows-targets 0.52.6. Windows-only dependency of ring 0.17.14. The Stage B targets (iOS, Android, macOS and Linux hosts) do not compile it. This exemption records no source audit."
+
+[[exemptions.windows_x86_64_msvc]]
+version = "0.52.6"
+criteria = "safe-to-deploy"
+notes = "Stage B-only dependency of approval-exchange, 17 December 2026. Reached through windows-targets 0.52.6. Windows-only dependency of ring 0.17.14. The Stage B targets (iOS, Android, macOS and Linux hosts) do not compile it. This exemption records no source audit."
 
 [[exemptions.winnow]]
 version = "1.0.5"

@@ -95,7 +95,8 @@ CHECKS: tuple[Check, ...] = (
     ),
     Check("rust", "cargo deny", "cargo deny --locked check", ci=_same("cargo deny --locked check")),
     Check(
-        "rust", "Stage B dependencies", "python3 tools/compatibility/approval-exchange/check_dependencies.py",
+        "rust", "Stage B dependencies (cargo deny, cargo vet)",
+        "python3 tools/compatibility/approval-exchange/check_dependencies.py",
         ci=_same("python3 tools/compatibility/approval-exchange/check_dependencies.py"),
     ),
     Check("rust", "cargo vet", "cargo vet --locked", ci=_same("cargo vet --locked")),
@@ -201,7 +202,8 @@ AREAS: tuple[str, ...] = ("rust", "android", "ios", "repo")
 
 AREA_PREFIXES: dict[str, tuple[str, ...]] = {
     "rust": ("crates/", "fuzz/", "protocol/", "Cargo.", "rust-toolchain.toml", "rustfmt.toml", "clippy.toml",
-             "deny.toml", "supply-chain/", "tools/packaging/", "tools/compatibility/", "tools/fuzz.sh"),
+             "deny.toml", "supply-chain/", "tools/packaging/", "tools/compatibility/", "tools/fuzz.sh",
+             "tools/workspace_dependencies.py"),
     "android": ("apps/android/", "crates/pact-ffi/"),
     "ios": ("apps/ios/", "crates/pact-ffi/", "tools/packaging/", "tools/ios_results.py", ".github/workflows/ios.yml"),
 }

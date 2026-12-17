@@ -1,39 +1,26 @@
 # SPDX-License-Identifier: MPL-2.0
+"""Run cargo deny and cargo vet on the separate Stage B workspace.
 
-import subprocess
+`tools/workspace_dependencies.py` applies the root policies to the Stage B
+dependency graph. This script adds only the ISC licenses of ring,
+rustls-webpki and untrusted. The Stage B apps run on test devices, so the
+graph keeps the default "safe-to-deploy" criteria. The exemptions of the
+Stage B-only crates are in `supply-chain/config.toml`.
+"""
+
 import sys
-import tempfile
-import tomllib
 from pathlib import Path
 
 STAGE = Path(__file__).resolve().parent
+sys.path.insert(0, str(STAGE.parents[2] / "tools"))
+
+from workspace_dependencies import check  # noqa: E402
+
 LICENSES = (
     ("ring@0.17.14", "ISC"),
     ("rustls-webpki@0.103.17", "ISC"),
     ("untrusted@0.9.0", "ISC"),
 )
 
-
-def stage_policy():
-    base = (STAGE.parents[2] / "deny.toml").read_text()
-    expected = tomllib.loads(base)
-    additions = [{"crate": name, "allow": [license_id]} for name, license_id in LICENSES]
-    expected["licenses"]["exceptions"][:0] = additions
-    entries = "".join(
-        f'  {{ crate = "{name}", allow = ["{license_id}"] }},\n'
-        for name, license_id in LICENSES
-    )
-    policy = base.replace("exceptions = [\n", "exceptions = [\n" + entries, 1)
-    if tomllib.loads(policy) != expected:
-        raise ValueError("Cannot extend the workspace license policy for Stage B")
-    return policy
-
-
 if __name__ == "__main__":
-    with tempfile.TemporaryDirectory() as tmp:
-        config = Path(tmp) / "deny.toml"
-        config.write_text(stage_policy())
-        sys.exit(subprocess.call(
-            ["cargo", "deny", "--locked", "--config", str(config), "check"],
-            cwd=STAGE,
-        ))
+    sys.exit(check(STAGE, LICENSES))
