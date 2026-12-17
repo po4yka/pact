@@ -49,7 +49,9 @@ private struct ConfirmCheck: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .disabled(!visible || !ready)
-                Button("Cancel", role: .cancel) { dismiss() }.buttonStyle(.bordered)
+                Button("Cancel", role: .cancel) { dismiss() }
+                    .buttonStyle(.bordered)
+                    .tint(Color(uiColor: .label))
             }
             .padding()
         }

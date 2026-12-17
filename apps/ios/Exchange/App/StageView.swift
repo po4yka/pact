@@ -226,6 +226,7 @@ struct StageView: View {
             model.run(.reply(false), generation: current)
         }
         .buttonStyle(.bordered)
+        .tint(Color(uiColor: .label))
     }
 }
 

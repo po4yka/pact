@@ -403,6 +403,7 @@ Pact rules:
 - A status color can tint glass only on an element that also shows the text label of the status. Such an element is a status view ([§3.1](#31-status-view)) whose container is tinted glass. The rendered color of glass depends on the content behind it and on the tint slider of the user. Thus the 7:1 contrast of [§2.1](#21-color) is not proven on glass, the unit tests do not cover it, and the label carries the status there.
 - The decision buttons are in the content, after the facts, so that the user reaches them after the terms. They use `.controlSize(.large)` and the same width.
 - The approve button uses `.buttonStyle(.borderedProminent)`. The other decision buttons use `.buttonStyle(.bordered)` ([§5.2](#52-review)).
+- A `.bordered` button uses the label color as its tint. The accent color is only on the filled primary action. The accent text on the gray fill of `.bordered` has a contrast of 2.6:1 in light mode, less than [§2.1](#21-color) permits.
 - No decision button has `keyboardShortcut(.defaultAction)`. Decline has no role: it does not cancel the screen and it does not destroy data.
 - The confirmation step of an approval ([§5.2](#52-review)) is a sheet, not `confirmationDialog`: the privacy cover covers the root of a sheet, but not a system dialog. The sheet has the privacy cover on its root, the terms, the approve action, and "Cancel". This is an exception to the dialog rule of [PLATFORM-STACK.md §4.4](PLATFORM-STACK.md#44-ui-and-design).
 - Each text field uses the `sensitiveTextEntry()` modifier of `PactDesign`. Under the conditions of the privacy cover, the field loses its focus and the keyboard closes. The field does not get the focus again by itself. Autocorrection and Writing Tools are off. Pact uses no `searchable` field and no text field in an alert. An amount or a payment detail is in a `TextField`, not in a `SecureField`, because the user must read it ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)).
@@ -447,7 +448,7 @@ The mapping names the standard component that each shared component uses.
 | Fact list | A `Section` of a `List` | `ListItem` rows in a `LazyColumn` |
 | Terms block | `LabeledContent` rows in a `Section` | `ListItem` rows with the value in the headline |
 | Contact header | A `Section` header with the name, the device, and a status view | A `ListItem` with a leading icon, then a status view below it at the content edges |
-| Decision bar | Approve: `.borderedProminent`; others: `.bordered`; all `.controlSize(.large)` | Approve: filled `Button`; others: `OutlinedButton`; equal width |
+| Decision bar | Approve: `.borderedProminent`; others: `.bordered` with the label tint; all `.controlSize(.large)` | Approve: filled `Button`; others: `OutlinedButton`; equal width |
 | Confirmation of an approval | A sheet with the privacy cover on its root | `AlertDialog` |
 | Irreversible management action | `confirmationDialog(_:item:…)` with a destructive button | `AlertDialog` |
 | Empty state, error state | `ContentUnavailableView` | A `Column` with an `Icon` or an illustration, a `Text`, and a `Button` |
