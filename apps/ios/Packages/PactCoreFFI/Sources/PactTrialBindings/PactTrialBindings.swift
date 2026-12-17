@@ -1132,6 +1132,17 @@ public protocol TrialQrDecoderProtocol: AnyObject, Sendable {
     func message() throws  -> Data?
 
     /**
+     * Returns the progress now. After a `Rejected` for a wrong message
+     * the decoder starts again, and the progress has no part read: the
+     * platform reads it here to show the new count.
+     *
+     * # Errors
+     *
+     * `InternalFailure` when the state is not usable.
+     */
+    func progress() throws  -> TrialQrProgress
+
+    /**
      * Reads the text of one scanned part. A part that the decoder already
      * has changes nothing. After the decoder is complete, it ignores more
      * parts.
@@ -1241,6 +1252,24 @@ open func message()throws  -> Data?  {
     return try  FfiConverterOptionData.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
         uniffiCallStatus in
     uniffi_pact_trial_fn_method_trialqrdecoder_message(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Returns the progress now. After a `Rejected` for a wrong message
+     * the decoder starts again, and the progress has no part read: the
+     * platform reads it here to show the new count.
+     *
+     * # Errors
+     *
+     * `InternalFailure` when the state is not usable.
+     */
+open func progress()throws  -> TrialQrProgress  {
+    return try  FfiConverterTypeTrialQrProgress_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialqrdecoder_progress(
             self.uniffiCloneHandle(),uniffiCallStatus
     )
 })
@@ -3953,6 +3982,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialqrdecoder_message() != 14074) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialqrdecoder_progress() != 25181) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialqrdecoder_receive() != 14975) {

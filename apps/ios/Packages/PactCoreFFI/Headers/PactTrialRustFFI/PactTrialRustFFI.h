@@ -381,6 +381,11 @@ uint64_t uniffi_pact_trial_fn_constructor_trialqrdecoder_new(RustBuffer kind, Ru
 RustBuffer uniffi_pact_trial_fn_method_trialqrdecoder_message(uint64_t ptr, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALQRDECODER_PROGRESS
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALQRDECODER_PROGRESS
+RustBuffer uniffi_pact_trial_fn_method_trialqrdecoder_progress(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALQRDECODER_RECEIVE
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALQRDECODER_RECEIVE
 RustBuffer uniffi_pact_trial_fn_method_trialqrdecoder_receive(uint64_t ptr, RustBuffer text, RustCallStatus *_Nonnull out_status
@@ -750,6 +755,12 @@ uint16_t uniffi_pact_trial_checksum_method_trialexchange_review(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALQRDECODER_MESSAGE
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALQRDECODER_MESSAGE
 uint16_t uniffi_pact_trial_checksum_method_trialqrdecoder_message(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALQRDECODER_PROGRESS
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALQRDECODER_PROGRESS
+uint16_t uniffi_pact_trial_checksum_method_trialqrdecoder_progress(void
 
 );
 #endif

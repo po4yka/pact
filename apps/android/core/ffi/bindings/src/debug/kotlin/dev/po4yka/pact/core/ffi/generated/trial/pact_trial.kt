@@ -805,6 +805,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialqrdecoder_message(
     ): Int
+    external fun uniffi_pact_trial_checksum_method_trialqrdecoder_progress(
+    ): Int
     external fun uniffi_pact_trial_checksum_method_trialqrdecoder_receive(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialqrdecoder_reset(
@@ -886,6 +888,8 @@ internal object UniffiLib {
     external fun uniffi_pact_trial_fn_constructor_trialqrdecoder_new(`kind`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): Long
     external fun uniffi_pact_trial_fn_method_trialqrdecoder_message(`ptr`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialqrdecoder_progress(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialqrdecoder_receive(`ptr`: Long,`text`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
@@ -1056,6 +1060,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialqrdecoder_message() and 0xFFFF) != 14074) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialqrdecoder_progress() and 0xFFFF) != 25181) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialqrdecoder_receive() and 0xFFFF) != 14975) {
@@ -2246,6 +2253,17 @@ public interface TrialQrDecoderInterface {
     fun `message`(): kotlin.ByteArray?
 
     /**
+     * Returns the progress now. After a `Rejected` for a wrong message
+     * the decoder starts again, and the progress has no part read: the
+     * platform reads it here to show the new count.
+     *
+     * # Errors
+     *
+     * `InternalFailure` when the state is not usable.
+     */
+    fun `progress`(): TrialQrProgress
+
+    /**
      * Reads the text of one scanned part. A part that the decoder already
      * has changes nothing. After the decoder is complete, it ignores more
      * parts.
@@ -2412,6 +2430,29 @@ open class TrialQrDecoder: Disposable, AutoCloseable, TrialQrDecoderInterface
     callWithHandle {
     uniffiRustCallWithError(TrialException) { _status ->
     UniffiLib.uniffi_pact_trial_fn_method_trialqrdecoder_message(
+        it,
+        _status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Returns the progress now. After a `Rejected` for a wrong message
+     * the decoder starts again, and the progress has no part read: the
+     * platform reads it here to show the new count.
+     *
+     * # Errors
+     *
+     * `InternalFailure` when the state is not usable.
+     */
+    @Throws(TrialException::class)override fun `progress`(): TrialQrProgress {
+            return FfiConverterTypeTrialQrProgress.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialqrdecoder_progress(
         it,
         _status)
 }

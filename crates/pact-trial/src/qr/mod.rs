@@ -290,6 +290,20 @@ impl TrialQrDecoder {
         })
     }
 
+    /// Returns the progress now. After a `Rejected` for a wrong message
+    /// the decoder starts again, and the progress has no part read: the
+    /// platform reads it here to show the new count.
+    ///
+    /// # Errors
+    ///
+    /// `InternalFailure` when the state is not usable.
+    pub fn progress(&self) -> Result<TrialQrProgress> {
+        guard(|| {
+            let state = self.state.lock().map_err(|_| InternalFailure)?;
+            state.progress()
+        })
+    }
+
     /// Drops all parts, so the decoder can read a new transfer. It also
     /// makes a decoder usable again after an internal failure.
     ///
