@@ -58,6 +58,11 @@ import UIKit
     func theContactHeaderAndTheTermsAgreeWithTheirRecordedSnapshot(variant: SnapshotVariant) {
         let screen = NavigationStack {
             List {
+                ContactHeader(
+                    localName: "Boris",
+                    deviceName: "iPhone of Boris",
+                    status: TrustStatePresentation.verified.content
+                )
                 Section {
                     TermsRow("Amount", value: "500.00 GEL", style: .amount)
                     TermsRow("Payee", value: "Boris Ivanov", style: .payee)
@@ -67,12 +72,6 @@ import UIKit
                         style: .tabularFigures
                     )
                     TermsRow("Purpose", value: "Rent for December, the flat on the second floor")
-                } header: {
-                    ContactHeader(
-                        localName: "Boris",
-                        deviceName: "iPhone of Boris",
-                        status: TrustStatePresentation.verified.content
-                    )
                 }
             }
             .navigationTitle("Request")

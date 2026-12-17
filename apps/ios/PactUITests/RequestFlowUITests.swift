@@ -100,6 +100,28 @@ nonisolated final class RequestFlowUITests: XCTestCase, RequestFlowTesting {
         XCTAssertFalse(app.buttons["review.decision.decline"].exists)
     }
 
+    /// A status view is a container, so it has the edges of the cards (docs/DESIGN.md §3.1).
+    /// The accessibility frame of a text in a row is the frame of the row, so the snapshots, not
+    /// this test, show that the names in the header align with the text in the cards.
+    @MainActor
+    func testTheStatusViewHasTheEdgesOfTheCards() throws {
+        let configurations = [
+            Configuration(name: "en"),
+            Configuration(name: "en-ax", largeText: true),
+        ]
+        for configuration in configurations {
+            let app = launch(review: "claim", configuration)
+            let trust = element(app, "review.trust")
+            XCTAssertTrue(trust.waitForExistence(timeout: Self.timeout))
+            let card = app.cells.containing(.any, identifier: "review.question").firstMatch
+            XCTAssertTrue(card.exists, configuration.name)
+            let label = "\(configuration.name): trust \(trust.frame), card \(card.frame)"
+            XCTAssertEqual(trust.frame.minX, card.frame.minX, accuracy: 1, "leading, \(label)")
+            XCTAssertEqual(trust.frame.maxX, card.frame.maxX, accuracy: 1, "trailing, \(label)")
+            app.terminate()
+        }
+    }
+
     @MainActor
     func testEachFailureShowsItsTitle() throws {
         let titles = [

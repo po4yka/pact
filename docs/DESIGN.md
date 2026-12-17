@@ -137,6 +137,8 @@ The application icon shows one disc that a cut divides into two halves. An engra
 
 A status view has three parts in one row: a symbol, a short label, and an optional detail line. The container color of the role is the background. Color is never the only signal ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)). A screen reader reads the label and the detail line as one element.
 
+A status view is a container. In a list it has the same leading and trailing edges as the cards of the list, and it is not inside a card. A text near it, such as the contact name in a section header, aligns with the text inside the cards. On iOS the status view is a row of its own section with no row background and no horizontal row inset.
+
 ### 3.2. Trust states
 
 The table maps the trust states of [ARCHITECTURE.md §5.5](ARCHITECTURE.md#55-trust-states) to the status roles, the English labels, and the symbols ([§10.3](#103-decisions-of-the-owner)). The Rust core decides the state. `TrustStatePresentation` in `PactDesign` and in `:core:designsystem` maps a state to this row and takes no decision ([INVARIANTS.md](INVARIANTS.md#invariants), invariant 1). The labels are string resources ([§6.1](#61-languages-and-formats)).
