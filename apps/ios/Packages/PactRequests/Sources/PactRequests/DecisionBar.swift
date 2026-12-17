@@ -30,6 +30,7 @@ struct DecisionBar: View {
                         label(Text(requestsText("Decline request")))
                     }
                     .buttonStyle(.bordered)
+                    .tint(Color(uiColor: .label))
                     .accessibilityIdentifier("review.decision.decline")
                 }
             }

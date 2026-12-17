@@ -35,7 +35,11 @@ extension XCTestCase {
         /// The labels below the tab bar (true: the page moves up) and below a navigation bar
         /// (false: the page moves down).
         var covered: [Bool: [String]] = [:]
-        try app.performAccessibilityAudit(for: types) { issue in
+        let restart = {
+            failures = []
+            covered = [:]
+        }
+        try Self.audit(app, for: types, reset: restart) { issue in
             if ignored(issue) || Self.isBarItemIssue(app, issue) { return true }
             guard let bar = Self.coveringBar(app, issue), let element = issue.element else {
                 failures.append(self.describe(issue))
@@ -49,7 +53,8 @@ extension XCTestCase {
             let others = covered[!up] ?? []
             Self.dragPage(app, up: up)
             failures += Self.labelsNotInClearView(app, mine)
-            try app.performAccessibilityAudit(for: types) { issue in
+            let count = failures.count
+            try Self.audit(app, for: types, reset: { failures.removeSubrange(count...) }) { issue in
                 if ignored(issue) || Self.isBarItemIssue(app, issue) { return true }
                 guard Self.coveringBar(app, issue) != nil, let element = issue.element,
                     !mine.contains(element.label), others.contains(element.label)
@@ -62,6 +67,32 @@ extension XCTestCase {
             Self.dragPage(app, up: !up)
         }
         return failures
+    }
+
+    /// Runs the audit, and runs it again, at most two more times, when it does not complete in
+    /// time. A slow run, as under a sanitizer, can go past the time limit of the audit. Before
+    /// each new run, `reset` removes what the handler collected in the run that timed out. Each
+    /// other error, and each issue, stays a failure on the first run.
+    @MainActor
+    static func audit(
+        _ app: XCUIApplication,
+        for types: XCUIAccessibilityAuditType,
+        reset: () -> Void = {},
+        _ handler: @escaping (XCUIAccessibilityAuditIssue) throws -> Bool
+    ) throws {
+        for attempt in 1...3 {
+            do {
+                try app.performAccessibilityAudit(for: types, handler)
+                return
+            } catch let error as NSError where Self.isAuditTimeout(error) && attempt < 3 {
+                reset()
+            }
+        }
+    }
+
+    /// True for the error of an audit that did not complete in time.
+    static func isAuditTimeout(_ error: NSError) -> Bool {
+        error.domain == "com.apple.xcode.xctest.accessibilityAudit" && error.code == -56
     }
 
     /// A failure for each label in `labels` of which an element is outside the window or below a
