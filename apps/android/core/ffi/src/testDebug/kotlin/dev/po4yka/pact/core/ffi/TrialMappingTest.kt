@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.core.ffi
 
+import dev.po4yka.pact.core.ffi.generated.trial.TrialComparison
 import dev.po4yka.pact.core.ffi.generated.trial.TrialContactLink
 import dev.po4yka.pact.core.ffi.generated.trial.TrialDecision
 import dev.po4yka.pact.core.ffi.generated.trial.TrialException
@@ -11,18 +12,22 @@ import dev.po4yka.pact.core.ffi.generated.trial.TrialFreshnessProfile
 import dev.po4yka.pact.core.ffi.generated.trial.TrialIntent
 import dev.po4yka.pact.core.ffi.generated.trial.TrialIntentKind
 import dev.po4yka.pact.core.ffi.generated.trial.TrialKeyDataStatus
+import dev.po4yka.pact.core.ffi.generated.trial.TrialQrKind
+import dev.po4yka.pact.core.ffi.generated.trial.TrialQrProgress
 import dev.po4yka.pact.core.ffi.generated.trial.TrialResult
 import dev.po4yka.pact.core.ffi.generated.trial.TrialResultFact
 import dev.po4yka.pact.core.ffi.generated.trial.TrialReview
 import dev.po4yka.pact.core.ffi.generated.trial.TrialReviewTerms
 import dev.po4yka.pact.core.ffi.generated.trial.TrialTrustState
 import java.time.Instant
+import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+@Suppress("TooManyFunctions") // One test for each mapping.
 class TrialMappingTest {
     private val id = ByteArray(OPERATION_ID_SIZE) { it.toByte() }
 
@@ -188,10 +193,46 @@ class TrialMappingTest {
         assertFalse(keepsExchange(TrialIntent.CONTACT_CHECK, TrialException.Cancelled()))
     }
 
+    @Test
+    fun comparisonCopiesThePositionAndEachGroupInOrder() {
+        val groups = List(16) { String.format(Locale.ROOT, "G%07d", it) }
+
+        val code = TrialComparison(2u, 2u, groups).toModel()
+
+        assertEquals(2, code.position)
+        assertEquals(2, code.total)
+        assertEquals(groups, code.groups)
+    }
+
+    @Test
+    fun qrProgressCopiesEachValue() {
+        val read = QR_READ
+        val total = QR_TOTAL
+        assertEquals(
+            QrProgress(read, total, false),
+            TrialQrProgress(read.toUInt(), total.toUInt(), false).toModel(),
+        )
+        assertEquals(
+            QrProgress(total, total, true),
+            TrialQrProgress(total.toUInt(), total.toUInt(), true).toModel(),
+        )
+    }
+
+    @Test
+    fun eachQrKindMapsToItsTrialKind() {
+        assertEquals(TrialQrKind.OFFER, QrKind.Offer.toTrial())
+        assertEquals(TrialQrKind.INTRODUCTION, QrKind.Introduction.toTrial())
+        assertEquals(TrialQrKind.CAPSULE, QrKind.Capsule.toTrial())
+        assertEquals(TrialQrKind.REPLY, QrKind.Reply.toTrial())
+        assertEquals(QrKind.entries.size, TrialQrKind.entries.size)
+    }
+
     private fun fact(subject: TrialFactSubject, status: TrialFactStatus): TrialResultFact =
         TrialResultFact(subject, status)
 }
 
 private const val OPERATION_ID_SIZE = 32
 private const val DELAY = 90L
+private const val QR_READ = 3
+private const val QR_TOTAL = 17
 private val DEADLINE: Instant = Instant.ofEpochSecond(1_000L)

@@ -9,6 +9,8 @@ import dev.po4yka.pact.core.ffi.generated.trial.TrialExchange
 import dev.po4yka.pact.core.ffi.generated.trial.TrialIntent
 import dev.po4yka.pact.core.ffi.generated.trial.TrialNative
 import dev.po4yka.pact.core.ffi.generated.trial.TrialPublicKeys
+import dev.po4yka.pact.core.ffi.generated.trial.TrialQrDecoder
+import dev.po4yka.pact.core.ffi.generated.trial.TrialQrEncoder
 import dev.po4yka.pact.core.ffi.generated.trial.TrialStep
 import java.util.concurrent.atomic.AtomicReference
 import kotlinx.coroutines.CoroutineDispatcher
@@ -35,6 +37,7 @@ public fun requestSession(
  * exchange (ADR-038): the session drops it and makes a new one at the next call. The only error
  * that keeps the exchange is the one that [keepsExchange] names.
  */
+@Suppress("TooManyFunctions") // One function for each call of the RequestSession API.
 internal class TrialRequestSession(
     signerFactory: () -> ApprovalSigner,
     private val dispatcher: CoroutineDispatcher,
@@ -68,6 +71,34 @@ internal class TrialRequestSession(
     override suspend fun accept(reply: ByteArray): ResponseResult = call {
         it.accept(reply).toModel()
     }
+
+    override suspend fun offer(): ByteArray = call { it.offer() }
+
+    override suspend fun compare(peer: ByteArray): PairingCode = call { it.compare(peer).toModel() }
+
+    override suspend fun introduce(): ByteArray = call { it.introduce() }
+
+    override suspend fun inspect(introduction: ByteArray): PairingCode = call {
+        it.inspect(introduction).toModel()
+    }
+
+    override suspend fun pair() = call { it.pair() }
+
+    @Suppress("SwallowedException")
+    override fun qrParts(kind: QrKind, bytes: ByteArray): QrParts =
+        try {
+            TrialQrParts(TrialQrEncoder(kind.toTrial(), bytes))
+        } catch (error: TrialException) {
+            throw RequestException(error.toRequestFailure())
+        }
+
+    @Suppress("SwallowedException")
+    override fun qrReader(kind: QrKind): QrReader =
+        try {
+            TrialQrReader(TrialQrDecoder(kind.toTrial()))
+        } catch (error: TrialException) {
+            throw RequestException(error.toRequestFailure())
+        }
 
     @Suppress("SwallowedException")
     override suspend fun decide(

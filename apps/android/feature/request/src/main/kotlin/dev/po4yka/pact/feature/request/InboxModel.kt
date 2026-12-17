@@ -70,6 +70,9 @@ sealed interface RequestRoute {
 
     /** The send screen of a capsule of [kind]. */
     data class Send(val kind: SendKind) : RequestRoute
+
+    /** The pairing flow of [model]. */
+    class Pairing(val model: PairingModel) : RequestRoute
 }
 
 /**
@@ -95,6 +98,8 @@ class InboxModel(
     private var incomingCapsule: ByteArray? = null
     private var incomingOpen = false
     private var reviewScope: CoroutineScope? = null
+    private var pairingScope: CoroutineScope? = null
+    private var pairing: PairingModel? = null
 
     /** The state of the inbox. */
     val state: StateFlow<InboxState> = mutableState.asStateFlow()
@@ -184,6 +189,21 @@ class InboxModel(
         }
     }
 
+    /**
+     * Opens the pairing flow. The call does nothing while the session has a contact, or while
+     * another screen is open: the pairing starts a new exchange of the Rust core.
+     */
+    fun startPairing() {
+        dismissMessage()
+        if (mutableState.value.hasContact || mutableRoute.value != RequestRoute.Inbox) return
+        val parent = scope.coroutineContext[Job]
+        val flowScope = CoroutineScope(scope.coroutineContext + SupervisorJob(parent))
+        val flow = PairingModel(session, flowScope, exit = ::finishPairing)
+        pairingScope = flowScope
+        pairing = flow
+        mutableRoute.value = RequestRoute.Pairing(flow)
+    }
+
     /** Opens the send screen for the capsule of [kind], if the model keeps one. */
     fun send(kind: SendKind) {
         dismissMessage()
@@ -220,6 +240,7 @@ class InboxModel(
             RequestRoute.Inbox -> Unit
             is RequestRoute.Review ->
                 if (current.flow.state.value !is DecisionState.Authorizing) closeReview()
+            is RequestRoute.Pairing -> current.model.back()
             is RequestRoute.Result,
             is RequestRoute.Send -> mutableRoute.value = RequestRoute.Inbox
         }
@@ -230,6 +251,7 @@ class InboxModel(
      */
     fun lock() {
         stopReview()
+        stopPairing()
         session.lock()
         clear()
         mutableRoute.value = RequestRoute.Inbox
@@ -302,6 +324,19 @@ class InboxModel(
         mutableRoute.value = RequestRoute.Inbox
     }
 
+    private fun finishPairing() {
+        stopPairing()
+        mutableRoute.value = RequestRoute.Inbox
+        refresh()
+    }
+
+    private fun stopPairing() {
+        pairing?.close()
+        pairing = null
+        pairingScope?.cancel()
+        pairingScope = null
+    }
+
     private fun stopReview() {
         reviewScope?.cancel()
         reviewScope = null
@@ -339,7 +374,9 @@ class InboxModel(
 
 /**
  * The actions of the inbox. [paste] gets the text of the primary clip, or null. [endSession] ends
- * the trial session of the process. It is null in a build that has no such action (ADR-038).
+ * the trial session of the process. It is null in a build that has no such action (ADR-038). [pair]
+ * opens the pairing flow. It is null in a build that has no QR scanner, and then the inbox without
+ * a contact shows no pairing action.
  */
 @Immutable
 data class InboxActions(
@@ -349,4 +386,5 @@ data class InboxActions(
     val sendContactCheck: () -> Unit,
     val paste: (String?) -> Unit,
     val endSession: (() -> Unit)? = null,
+    val pair: (() -> Unit)? = null,
 )

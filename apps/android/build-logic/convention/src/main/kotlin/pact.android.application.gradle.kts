@@ -91,10 +91,21 @@ extensions.configure<ApplicationAndroidComponentsExtension> {
                     layout.buildDirectory.file("reports/exported-activities/${variant.name}.txt"),
                 )
             }
+        val verifyPermissions =
+            tasks.register<VerifyForbiddenPermissionsTask>(
+                "verify${variantName}ForbiddenPermissions",
+            ) {
+                group = "verification"
+                description = "Checks that the merged manifest has no INTERNET permission."
+                mergedManifest.set(variant.artifacts.get(SingleArtifact.MERGED_MANIFEST))
+                report.set(
+                    layout.buildDirectory.file("reports/forbidden-permissions/${variant.name}.txt"),
+                )
+            }
         val manifestConsumers =
             setOf("package$variantName", "bundle$variantName", "assemble$variantName")
         tasks
             .matching { it.name in manifestConsumers }
-            .configureEach { dependsOn(verifyMemtag, verifyExported) }
+            .configureEach { dependsOn(verifyMemtag, verifyExported, verifyPermissions) }
     }
 }

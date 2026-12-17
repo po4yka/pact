@@ -69,6 +69,7 @@ fun InboxScreen(
             state.message?.let { item { MessageText(it, contactLabel) } }
             if (!state.hasContact) {
                 item { InfoText(stringResource(R.string.inbox_no_contact)) }
+                actions.pair?.let { pair -> item { PairAction(pair) } }
             } else {
                 inboxRows(state, contactLabel, actions)
                 item {
@@ -190,6 +191,13 @@ private fun Actions(state: InboxState, actions: InboxActions, paste: () -> Unit)
         OutlinedButton(paste, Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.inbox_action_paste))
         }
+    }
+}
+
+@Composable
+private fun PairAction(pair: () -> Unit) {
+    Button(pair, Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+        Text(stringResource(R.string.pairing_start_title))
     }
 }
 
