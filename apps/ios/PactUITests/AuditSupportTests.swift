@@ -1,0 +1,109 @@
+// SPDX-License-Identifier: MPL-2.0
+
+import XCTest
+
+/// Negative tests of the audit helper. The probe screen has elements with a
+/// real low contrast. The tests prove that each exclusion of the helper does
+/// not hide an issue of an element that the user can see.
+nonisolated final class AuditSupportTests: XCTestCase {
+    private static let timeout: TimeInterval = 15
+
+    @MainActor
+    override func setUp() async throws {
+        continueAfterFailure = false
+    }
+
+    @MainActor
+    private func launch(_ layout: String) -> XCUIApplication {
+        XCUIDevice.shared.appearance = .light
+        let app = XCUIApplication()
+        app.launchArguments = ["-PactUITestFakeCore", "-PactUITestAuditProbe", layout]
+        app.launch()
+        let requests = app.tabBars.buttons.element(boundBy: 1)
+        XCTAssertTrue(requests.waitForExistence(timeout: Self.timeout))
+        requests.tap()
+        return app
+    }
+
+    /// Audits the contrast and gives the exclusion of each issue of a probe
+    /// element, by identifier. "none" means that the issue fails the audit.
+    @MainActor
+    private func probeIssues(_ app: XCUIApplication) throws -> [String: String] {
+        var found: [String: String] = [:]
+        try app.performAccessibilityAudit(for: .contrast) { issue in
+            if let identifier = issue.element?.identifier, identifier.hasPrefix("probe.") {
+                found[identifier] = Self.exclusion(app, issue)?.rawValue ?? "none"
+            }
+            return true
+        }
+        return found
+    }
+
+    /// A pale button below the navigation bar has the label of a bar button,
+    /// and a pale text is in clear view. The bar exclusions do not apply.
+    @MainActor
+    func testAPaleElementInClearViewFailsTheAudit() throws {
+        let app = launch("list")
+        XCTAssertTrue(app.staticTexts["probe.text"].waitForExistence(timeout: Self.timeout))
+        let found = try probeIssues(app)
+        XCTAssertEqual(found["probe.button"], "none")
+        XCTAssertEqual(found["probe.text"], "none")
+    }
+
+    /// A pale text on a sheet fails the audit.
+    @MainActor
+    func testAPaleTextOnTheSheetInFrontFailsTheAudit() throws {
+        let app = launch("list")
+        let open = app.buttons["probe.open"]
+        XCTAssertTrue(open.waitForExistence(timeout: Self.timeout))
+        open.tap()
+        XCTAssertTrue(app.staticTexts["probe.sheetText"].waitForExistence(timeout: Self.timeout))
+        let found = try probeIssues(app)
+        XCTAssertEqual(found["probe.sheetText"], "none")
+    }
+
+    /// A pale text that stays below the navigation bar after the scroll fails
+    /// the second audit. A second text with the same label and a good contrast
+    /// is first in the element tree and in clear view, so neither the label
+    /// nor the first match of the label can clear the pale one.
+    @MainActor
+    func testAPaleTextThatStaysBelowABarFailsTheAudit() throws {
+        let app = launch("pinned")
+        let pinned = app.staticTexts["probe.pinned"]
+        XCTAssertTrue(pinned.waitForExistence(timeout: Self.timeout))
+        XCTAssertTrue(app.navigationBars.firstMatch.frame.intersects(pinned.frame))
+        let failures = try auditFailures(app, for: .contrast)
+        XCTAssertTrue(
+            failures.contains { $0.hasPrefix("Contrast") && $0.hasSuffix("(Pinned pale text)") },
+            "The second audit fails the covered label: \(failures)"
+        )
+    }
+
+    /// The full helper, not only its exclusion rule, fails on the pale
+    /// elements of the list probe.
+    @MainActor
+    func testTheHelperFailsOnThePaleListProbe() throws {
+        let app = launch("list")
+        XCTAssertTrue(app.staticTexts["probe.text"].waitForExistence(timeout: Self.timeout))
+        let failures = try auditFailures(app, for: .contrast)
+        XCTAssertTrue(failures.contains { $0.contains("Pale text") }, "\(failures)")
+        XCTAssertTrue(failures.contains { $0.contains("Probe") }, "\(failures)")
+    }
+
+    /// A button below the navigation bar has the label of a bar button and a
+    /// fixed font size. The bar-button exclusion does not hide its Dynamic
+    /// Type issue.
+    @MainActor
+    func testAFixedSizeButtonBelowTheBarFailsTheDynamicTypeAudit() throws {
+        let app = launch("list")
+        XCTAssertTrue(app.buttons["probe.button"].waitForExistence(timeout: Self.timeout))
+        var found: String?
+        try app.performAccessibilityAudit(for: .dynamicType) { issue in
+            if issue.element?.identifier == "probe.button" {
+                found = Self.exclusion(app, issue)?.rawValue ?? "none"
+            }
+            return true
+        }
+        XCTAssertEqual(found, "none")
+    }
+}

@@ -15,11 +15,16 @@ struct AppComposition {
     /// The Rust core.
     let core: any PactCore
 
+    /// The service that commits the decision of the user. The real core
+    /// fails closed until it has a release call.
+    let approvals: any ApprovalService
+
     /// The shared view model. Keychain prompts start only after an explicit vault action.
     let vault: VaultModel
 
-    init(core: any PactCore) {
+    init(core: any PactCore, approvals: any ApprovalService) {
         self.core = core
+        self.approvals = approvals
         vault = VaultModel(cancelProbes: core.cancelStorageProbes) {
             () throws(PactCoreError) -> any PactVault in
             guard UIApplication.shared.applicationState == .active,
@@ -39,7 +44,10 @@ struct AppComposition {
     }
 
     /// The composition of the real application.
-    static let live = AppComposition(core: RustPactCore())
+    static let live: AppComposition = {
+        let core = RustPactCore()
+        return AppComposition(core: core, approvals: core)
+    }()
 
     /// The composition for a launch with the process arguments `arguments`.
     ///
@@ -52,7 +60,8 @@ struct AppComposition {
     ) -> AppComposition {
         #if DEBUG
             if arguments.contains(UITestFakeCore.launchArgument) {
-                return AppComposition(core: UITestFakeCore())
+                let core = UITestFakeCore()
+                return AppComposition(core: core, approvals: core)
             }
         #endif
         return live

@@ -1,0 +1,182 @@
+// SPDX-License-Identifier: MPL-2.0
+
+import XCTest
+
+extension XCTestCase {
+    /// Runs the full audit at two scroll positions and fails the test for each issue that
+    /// `auditFailures` returns.
+    @MainActor
+    func auditInClearView(
+        _ app: XCUIApplication,
+        for types: XCUIAccessibilityAuditType = .all,
+        ignoring ignored: @escaping (XCUIAccessibilityAuditIssue) -> Bool = { _ in false }
+    ) throws {
+        let failures = try auditFailures(app, for: types, ignoring: ignored)
+        XCTAssertTrue(failures.isEmpty, "Audit issues: \(failures.joined(separator: "; "))")
+    }
+
+    /// Runs the full audit at two scroll positions and gives the issues that fail it. The tab bar
+    /// and the navigation bar are Liquid Glass with a scroll edge effect: they blur and fade the
+    /// content below them. The contrast of a text that is partly below a bar thus depends on the
+    /// scroll position of the page. The check ignores a contrast issue only for an element whose
+    /// frame intersects a bar. Then the test scrolls the page and audits it again, so that each
+    /// such element gets an audit in clear view. The page moves once for the elements below the
+    /// tab bar and once for the elements below a navigation bar. After each move, an element of
+    /// that move fails if it is still below a bar. The check ignores a contrast issue below a bar
+    /// only for an element of the other move, which gets its own audit. Two elements with the
+    /// same label thus fail in the safe direction. Each failure is attached with `describe`.
+    @MainActor
+    func auditFailures(
+        _ app: XCUIApplication,
+        for types: XCUIAccessibilityAuditType = .all,
+        ignoring ignored: @escaping (XCUIAccessibilityAuditIssue) -> Bool = { _ in false }
+    ) throws -> [String] {
+        var failures: [String] = []
+        /// The labels below the tab bar (true: the page moves up) and below a navigation bar
+        /// (false: the page moves down).
+        var covered: [Bool: [String]] = [:]
+        try app.performAccessibilityAudit(for: types) { issue in
+            if ignored(issue) || Self.isBarItemIssue(app, issue) { return true }
+            guard let bar = Self.coveringBar(app, issue), let element = issue.element else {
+                failures.append(self.describe(issue))
+                return true
+            }
+            covered[bar.elementType == .tabBar, default: []].append(element.label)
+            return true
+        }
+        for up in covered.keys.sorted(by: { !$0 && $1 }) {
+            let mine = covered[up] ?? []
+            let others = covered[!up] ?? []
+            Self.dragPage(app, up: up)
+            failures += Self.labelsNotInClearView(app, mine)
+            try app.performAccessibilityAudit(for: types) { issue in
+                if ignored(issue) || Self.isBarItemIssue(app, issue) { return true }
+                guard Self.coveringBar(app, issue) != nil, let element = issue.element,
+                    !mine.contains(element.label), others.contains(element.label)
+                else {
+                    failures.append(self.describe(issue))
+                    return true
+                }
+                return true
+            }
+            Self.dragPage(app, up: !up)
+        }
+        return failures
+    }
+
+    /// A failure for each label in `labels` of which an element is outside the window or below a
+    /// bar. Each element with the label counts, so a twin in clear view cannot clear a covered one.
+    @MainActor
+    static func labelsNotInClearView(_ app: XCUIApplication, _ labels: [String]) -> [String] {
+        let window = app.windows.firstMatch.frame
+        let bars =
+            (app.tabBars.allElementsBoundByIndex + app.navigationBars.allElementsBoundByIndex)
+            .filter(\.exists)
+        return Set(labels).sorted().filter { label in
+            app.descendants(matching: .any)
+                .matching(NSPredicate(format: "label == %@", label)).allElementsBoundByIndex
+                .contains { element in
+                    !window.contains(element.frame)
+                        || bars.contains { $0.frame.intersects(element.frame) }
+                }
+        }.map { "\($0) is not in clear view after the scroll" }
+    }
+
+    /// The exclusions of the audit helper. Each one applies only to a contrast issue.
+    enum AuditExclusion: String {
+        /// A button in the navigation bar, which the system draws on Liquid Glass.
+        case barItem
+        /// An element that a bar covers at this scroll position. The helper audits it again
+        /// after a scroll and fails if it is still below a bar.
+        case belowBar
+    }
+
+    /// The exclusion that applies to an issue, or nil if the issue fails the audit.
+    @MainActor
+    static func exclusion(_ app: XCUIApplication, _ issue: XCUIAccessibilityAuditIssue)
+        -> AuditExclusion?
+    {
+        if isBarItemIssue(app, issue) { return .barItem }
+        if coveringBar(app, issue) != nil { return .belowBar }
+        return nil
+    }
+
+    /// Attaches the type, the text and the frame of an issue that fails the
+    /// audit, so that the result bundle names the element. Gives the type and the label.
+    @MainActor
+    @discardableResult
+    func describe(_ issue: XCUIAccessibilityAuditIssue) -> String {
+        let element = issue.element
+        let text = XCTAttachment(
+            string: """
+                \(issue.compactDescription)
+                label: \(element?.label ?? "-")
+                identifier: \(element?.identifier ?? "-")
+                frame: \(element.map { NSCoder.string(for: $0.frame) } ?? "-")
+                exists: \(element?.exists ?? false), hittable: \(element.map { $0.exists && $0.isHittable } ?? false)
+                """
+        )
+        text.name = "Audit issue"
+        text.lifetime = .keepAlways
+        add(text)
+        return "\(issue.compactDescription) (\(element?.label ?? "-"))"
+    }
+
+    /// Scrolls the page by 200 pt without momentum. The audit after it needs a still page: during
+    /// a scroll, the contrast check measures blurred text.
+    @MainActor
+    static func dragPage(_ app: XCUIApplication, up: Bool) {
+        let start = app.windows.firstMatch.coordinate(
+            withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)
+        )
+        let end = start.withOffset(CGVector(dx: 0, dy: up ? -200 : 200))
+        start.press(
+            forDuration: 0.1,
+            thenDragTo: end,
+            withVelocity: .slow,
+            thenHoldForDuration: 0.5
+        )
+    }
+
+    /// True for a contrast or Dynamic Type issue of a button in the navigation bar, for example
+    /// the "Cancel" of a sheet. The system draws these buttons. The bar is Liquid Glass: its color
+    /// comes from the content behind it, so the contrast of its own controls is not proven
+    /// (docs/DESIGN.md §9.2). The system also limits the text size of a bar button and shows the
+    /// large text in the Large Content Viewer, so the audit reports partial Dynamic Type support.
+    @MainActor
+    static func isBarItemIssue(_ app: XCUIApplication, _ issue: XCUIAccessibilityAuditIssue)
+        -> Bool
+    {
+        guard [.contrast, .dynamicType].contains(issue.auditType), let element = issue.element,
+            element.elementType == .button
+        else { return false }
+        return app.navigationBars.allElementsBoundByIndex.contains { bar in
+            guard bar.exists, bar.frame.contains(element.frame) else { return false }
+            let match =
+                element.identifier.isEmpty
+                ? bar.buttons.matching(NSPredicate(format: "label == %@", element.label))
+                : bar.buttons.matching(identifier: element.identifier)
+            return (element.identifier.isEmpty ? !element.label.isEmpty : true)
+                && match.allElementsBoundByIndex.contains { $0.frame == element.frame }
+        }
+    }
+
+    /// The tab bar or the navigation bar that intersects the element of a contrast issue.
+    @MainActor
+    static func coveringBar(_ app: XCUIApplication, _ issue: XCUIAccessibilityAuditIssue)
+        -> XCUIElement?
+    {
+        guard issue.auditType == .contrast, let frame = issue.element?.frame else { return nil }
+        let bars = app.tabBars.allElementsBoundByIndex + app.navigationBars.allElementsBoundByIndex
+        return bars.first { bar in bar.exists && bar.frame.intersects(frame) }
+    }
+
+    /// Attaches a screenshot of the app with the name `name`, kept after the run.
+    @MainActor
+    func capture(_ app: XCUIApplication, name: String) {
+        let image = XCTAttachment(screenshot: app.screenshot())
+        image.name = name
+        image.lifetime = .keepAlways
+        add(image)
+    }
+}

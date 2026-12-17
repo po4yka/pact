@@ -13,7 +13,7 @@ struct PactApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView(vault: delegate.composition.vault)
+            RootView(vault: delegate.composition.vault, approvals: delegate.composition.approvals)
                 .environment(\.pactCore, delegate.composition.core)
                 .privacyCover { capture in
                     delegate.composition.vault.setScreenVisible(capture == .notCaptured)
