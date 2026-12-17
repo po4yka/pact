@@ -55,22 +55,38 @@ internal fun WelcomeStep.cues(): LongArray =
 internal data class WelcomeTrack(
     val poses: List<WelcomePose>,
     val cursor: Int = 0,
+    private val stride: Int = 1,
+    private val retracing: Boolean = false,
 ) {
     constructor(pose: WelcomePose) : this(listOf(pose))
 
     val current
         get() = poses.last()
 
-    fun advance(pose: WelcomePose) =
-        WelcomeTrack(
-            (poses + pose).takeLast(WelcomeStep.entries.size),
-            cursor + 1,
+    fun advance(pose: WelcomePose): WelcomeTrack {
+        val previous = poses.getOrNull(poses.lastIndex - 1)
+        if (previous != null && pose.page == previous.page && pose.page != current.page) {
+            // Retrace the same edge, including its easing, before settling a partial pose.
+            val path =
+                if (previous == pose) listOf(current, previous) else listOf(current, previous, pose)
+            val reverseEdge = !(retracing && poses.size == 2)
+            return WelcomeTrack(path, cursor - stride * path.lastIndex, -stride, reverseEdge)
+        }
+        val limit = WelcomeStep.entries.size
+        return WelcomeTrack(
+            (poses + pose).takeLast(limit),
+            cursor + stride,
+            stride,
+            retracing && poses.size < limit,
         )
+    }
 
     fun frame(position: Float): WelcomeFrame {
-        val index = (poses.lastIndex + (position - cursor)).coerceIn(0f, poses.lastIndex.toFloat())
+        val index =
+            (poses.lastIndex + stride * (position - cursor)).coerceIn(0f, poses.lastIndex.toFloat())
         val left = index.toInt()
         val right = (left + 1).coerceAtMost(poses.lastIndex)
+        if (retracing && left == 0) return WelcomeFrame.between(poses[1], poses[0], 1f - index)
         return WelcomeFrame.between(poses[left], poses[right], index - left)
     }
 }

@@ -421,11 +421,44 @@ actor DelayedVault: PactVault {
             let half = track.frame(at: 0.5)
             track.advance(a)
             #expect(track.frame(at: 0.5) == half)
+            #expect(track.cursor == 0)
+            #expect(track.frame(at: CGFloat(track.cursor)) == WelcomeFrame(a))
+            var repeated = track
+            repeated.advance(b)
+            #expect(repeated.frame(at: 0.5) == half)
+            #expect(repeated.cursor == 1)
             for right in [false, true] {
                 #expect(half.device(right) == a.device(right).toward(b.device(right), 0.5))
-                #expect(half.device(right) == track.frame(at: 1.5).device(right))
+                #expect(half.device(right) == track.frame(at: 0.5).device(right))
+                let quarter = a.device(right).toward(b.device(right), 0.25)
+                #expect(track.frame(at: 0.25).device(right) == quarter)
             }
         }
+    }
+
+    @Test func backWithdrawsTheCancelledTitleAndReturnsThePhoneWithoutAnExtraStop() {
+        let call = WelcomePose(.call, 6)
+        let pair = WelcomePose(.pair)
+        var track = WelcomeTrack(call)
+        track.advance(pair)
+        track.advance(call)
+        var x = track.frame(at: 0.5).device(true).x
+        var title = WelcomeTypography(track.frame(at: 0.5)).visibility(.lead, old: false)
+        for percent in (1...49).reversed() {
+            let frame = track.frame(at: CGFloat(percent) / 100)
+            let visible = WelcomeTypography(frame).visibility(.lead, old: false)
+            #expect(frame.device(true).x < x)
+            #expect(visible <= title)
+            x = frame.device(true).x
+            title = visible
+        }
+        #expect(title == 0)
+        var partial = WelcomeTrack(WelcomePose(.call, 2))
+        partial.advance(pair)
+        let half = partial.frame(at: 0.5)
+        partial.advance(call)
+        #expect(partial.frame(at: 0.5) == half)
+        #expect(partial.frame(at: CGFloat(partial.cursor)) == WelcomeFrame(call))
     }
 
     @Test func controlsFollowTheSameFrameInBothDirections() {
@@ -471,8 +504,10 @@ actor DelayedVault: PactVault {
         let call = WelcomePose(.call, 6)
         var track = WelcomeTrack(call)
         track.advance(WelcomePose(.pair))
-        var back = track
+        var back = WelcomeTrack(WelcomePose(.pair))
         back.advance(call)
+        var interrupted = track
+        interrupted.advance(call)
         for percent in 1...99 {
             let position = CGFloat(percent) / 100
             let type = WelcomeTypography(track.frame(at: position))
@@ -483,7 +518,12 @@ actor DelayedVault: PactVault {
                     #expect(outgoing * type.visibility(next, old: false) == 0)
                 }
             }
-            #expect(WelcomeTypography(back.frame(at: 1 + position)).direction == -1)
+            #expect(WelcomeTypography(back.frame(at: position)).direction == -1)
+            let reverse = WelcomeTypography(interrupted.frame(at: position))
+            for line in WelcomeLine.allCases {
+                let delta = type.visibility(line, old: false) - reverse.visibility(line, old: false)
+                #expect(abs(delta) < 0.0001)
+            }
         }
         let half = WelcomeTypography(track.frame(at: 0.5))
         #expect(half.visibility(.lead, old: false) > half.visibility(.focus, old: false))

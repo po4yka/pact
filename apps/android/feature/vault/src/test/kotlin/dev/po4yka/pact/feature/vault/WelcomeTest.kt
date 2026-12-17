@@ -129,11 +129,42 @@ class WelcomeTest {
             val half = track.frame(0.5f)
             val back = track.advance(a)
             assertEquals(half, back.frame(0.5f))
+            assertEquals(0, back.cursor)
+            assertEquals(WelcomeFrame(a), back.frame(back.cursor.toFloat()))
+            val repeated = back.advance(b)
+            assertEquals(half, repeated.frame(0.5f))
+            assertEquals(1, repeated.cursor)
             for (right in listOf(false, true)) {
                 assertEquals(a.device(right).toward(b.device(right), 0.5f), half.device(right))
-                assertEquals(half.device(right), back.frame(1.5f).device(right))
+                assertEquals(half.device(right), back.frame(0.5f).device(right))
+                assertEquals(
+                    a.device(right).toward(b.device(right), 0.25f),
+                    back.frame(0.25f).device(right),
+                )
             }
         }
+    }
+
+    @Test
+    fun backWithdrawsTheCancelledTitleAndReturnsThePhoneWithoutAnExtraStop() {
+        val call = WelcomePose(WelcomeStep.Call, 6f)
+        val pair = WelcomePose(WelcomeStep.Pair)
+        val track = WelcomeTrack(call).advance(pair).advance(call)
+        var x = track.frame(0.5f).device(true).x
+        var title = WelcomeTypography(track.frame(0.5f)).visibility(WelcomeLine.Lead, false)
+        for (percent in 49 downTo 1) {
+            val frame = track.frame(percent / 100f)
+            val visible = WelcomeTypography(frame).visibility(WelcomeLine.Lead, false)
+            assertTrue(frame.device(true).x < x)
+            assertTrue(visible <= title)
+            x = frame.device(true).x
+            title = visible
+        }
+        assertEquals(0f, title)
+        val partial = WelcomeTrack(WelcomePose(WelcomeStep.Call, 2f)).advance(pair)
+        val settled = partial.advance(call)
+        assertEquals(partial.frame(0.5f), settled.frame(0.5f))
+        assertEquals(WelcomeFrame(call), settled.frame(settled.cursor.toFloat()))
     }
 
     @Test
@@ -180,7 +211,8 @@ class WelcomeTest {
         val call = WelcomePose(WelcomeStep.Call, 6f)
         val pair = WelcomePose(WelcomeStep.Pair)
         val track = WelcomeTrack(call).advance(pair)
-        val back = track.advance(call)
+        val back = WelcomeTrack(pair).advance(call)
+        val interrupted = track.advance(call)
         for (percent in 1..99) {
             val position = percent / 100f
             val type = WelcomeTypography(track.frame(position))
@@ -191,7 +223,11 @@ class WelcomeTest {
                     assertEquals(0f, outgoing * type.visibility(next, false))
                 }
             }
-            assertEquals(-1, WelcomeTypography(back.frame(1 + position)).direction)
+            assertEquals(-1, WelcomeTypography(back.frame(position)).direction)
+            val reverse = WelcomeTypography(interrupted.frame(position))
+            for (line in WelcomeLine.entries) {
+                assertEquals(type.visibility(line, false), reverse.visibility(line, false), 0.0001f)
+            }
         }
         val half = WelcomeTypography(track.frame(0.5f))
         assertTrue(

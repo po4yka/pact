@@ -24,21 +24,39 @@ extension WelcomeStep {
 struct WelcomeTrack {
     private var poses: [WelcomePose]
     private(set) var cursor = 0
+    private var stride = 1
+    private var retracing = false
 
     init(_ pose: WelcomePose) { poses = [pose] }
 
     var current: WelcomePose { poses[poses.count - 1] }
 
     mutating func advance(_ pose: WelcomePose) {
+        if poses.count > 1, pose.step != current.step, poses[poses.count - 2].step == pose.step {
+            // Retrace the same edge, including its easing, before settling a partial pose.
+            let previous = poses[poses.count - 2]
+            retracing = !(retracing && poses.count == 2)
+            poses = previous == pose ? [current, previous] : [current, previous, pose]
+            stride = -stride
+            cursor += stride * (poses.count - 1)
+            return
+        }
         poses.append(pose)
-        if poses.count > WelcomeStep.allCases.count { poses.removeFirst() }
-        cursor += 1
+        if poses.count > WelcomeStep.allCases.count {
+            poses.removeFirst()
+            retracing = false
+        }
+        cursor += stride
     }
 
     func frame(at position: CGFloat) -> WelcomeFrame {
         let last = poses.count - 1
-        let index = min(CGFloat(last), max(0, CGFloat(last) + (position - CGFloat(cursor))))
+        let distance = CGFloat(stride) * (position - CGFloat(cursor))
+        let index = min(CGFloat(last), max(0, CGFloat(last) + distance))
         let left = Int(index)
+        if retracing && left == 0 {
+            return WelcomeFrame.between(poses[1], poses[0], 1 - index)
+        }
         return WelcomeFrame.between(poses[left], poses[min(last, left + 1)], index - CGFloat(left))
     }
 }
