@@ -54,6 +54,19 @@ public struct StatusView: View {
     }
 }
 
+extension View {
+    /// Shows a status view as a row of a `List` with the edges of the cards of
+    /// the list: no row background and no horizontal row inset. A status view
+    /// is a container, so it aligns with the other containers, not with the
+    /// text inside them (docs/DESIGN.md §3.1). Give the row a section of its
+    /// own, or a section with only status rows, so that it does not break a
+    /// card.
+    public func statusRow() -> some View {
+        listRowInsets(.horizontal, 0)
+            .listRowBackground(Color.clear)
+    }
+}
+
 /// The symbol next to the text column. At a large text size, a long label
 /// wraps inside the text column, not below the symbol.
 private struct StatusLabelStyle: LabelStyle {
