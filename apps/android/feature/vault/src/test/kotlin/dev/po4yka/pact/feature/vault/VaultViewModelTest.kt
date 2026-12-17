@@ -24,6 +24,21 @@ import org.junit.Test
 @OptIn(ExperimentalCoroutinesApi::class)
 class VaultViewModelTest {
     @Test
+    fun reopenedLessonSurvivesActivityReplacementUntilClosed() = runTest {
+        val model = VaultViewModel(StandardTestDispatcher(testScheduler))
+        val setup = VaultUiState(entry = VaultEntry.RESUME)
+        model.selectWelcomeStep(null)
+        model.openHelp()
+        model.selectWelcomeStep(WelcomeStep.Pair)
+        model.leaveForeground()
+        model.enterForeground { RecordingVault() }
+        val restored = model.welcomeLesson.value
+        assertEquals(WelcomeStep.Pair, restored?.visibleIn(setup))
+        model.selectWelcomeStep(null)
+        assertNull(model.welcomeLesson.value)
+    }
+
+    @Test
     fun aLatePromptCannotRestoreTheLabelAfterTheActivityStops() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         Dispatchers.setMain(dispatcher)

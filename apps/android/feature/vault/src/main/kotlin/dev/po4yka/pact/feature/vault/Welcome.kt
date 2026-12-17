@@ -80,6 +80,10 @@ internal enum class WelcomeStep(val beat: Long? = null) {
     }
 }
 
+internal data class WelcomeLesson(val step: WelcomeStep, val fromHelp: Boolean = false) {
+    fun visibleIn(state: VaultUiState) = if (fromHelp) step else state.welcome(step)
+}
+
 internal fun VaultUiState.welcome(step: WelcomeStep?): WelcomeStep? = step?.takeIf {
     entry == VaultEntry.CREATE &&
         error == null &&

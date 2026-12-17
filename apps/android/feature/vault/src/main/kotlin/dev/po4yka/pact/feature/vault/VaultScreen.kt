@@ -43,7 +43,6 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
 import androidx.compose.runtime.setValue
@@ -86,9 +85,8 @@ fun VaultScreen(
     val state by model.uiState.collectAsStateWithLifecycle(minActiveState = Lifecycle.State.CREATED)
     val hapticsEnabled by model.hapticsEnabled.collectAsStateWithLifecycle()
     VaultLifecycle(model.feedbackEvents, state, model::checkEntry)
-    val step by model.welcomeStep.collectAsStateWithLifecycle()
-    var help by remember { mutableStateOf<WelcomeStep?>(null) }
-    val welcome = help ?: state.welcome(step)
+    val lesson by model.welcomeLesson.collectAsStateWithLifecycle()
+    val welcome = lesson?.visibleIn(state)
     if (welcome != null && state.status == null && !state.busy) {
         DisposableEffect(Unit) {
             welcomeActions.visible(true)
@@ -96,13 +94,7 @@ fun VaultScreen(
         }
         Welcome(
             welcome,
-            { next ->
-                if (help != null && next != null) help = next
-                else {
-                    help = null
-                    model.welcomeStep.value = next
-                }
-            },
+            model::selectWelcomeStep,
             welcomeActions.practice,
             modifier,
         )
@@ -130,7 +122,7 @@ fun VaultScreen(
             onManualLock()
         },
         entrance = model.discEntrance,
-        onHelp = { help = WelcomeStep.Meet },
+        onHelp = model::openHelp,
         compression = compression,
         modifier = modifier,
     ) { status ->
