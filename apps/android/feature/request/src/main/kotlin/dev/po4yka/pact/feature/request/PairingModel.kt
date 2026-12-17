@@ -162,7 +162,7 @@ class PairingModel(
         when {
             progress == null -> {
                 ignored++
-                if (ignored >= IGNORED_SCAN_LIMIT) restartReader()
+                if (showReaderProgress(current) && ignored >= IGNORED_SCAN_LIMIT) restartReader()
             }
             else -> {
                 ignored = 0
@@ -170,6 +170,27 @@ class PairingModel(
                 if (progress.complete) finishScan(exchange)
             }
         }
+    }
+
+    /**
+     * Shows the count of [current] after an ignored text. The reader drops all parts after a wrong
+     * message, so the progress line must not keep the old count. Returns false after a failure,
+     * which stops the pairing.
+     */
+    private fun showReaderProgress(current: QrReader): Boolean {
+        val now =
+            try {
+                current.progress()
+            } catch (_: RequestException) {
+                stop(StopReason.Failure)
+                return false
+            }
+        val shown = now.takeIf { it.read > 0 }
+        if (shown != mutableState.value.progress) {
+            if (shown == null) ignored = 0
+            mutableState.update { it.copy(progress = shown) }
+        }
+        return true
     }
 
     /** Records that the camera is not allowed. The scan step then shows the way to the settings. */
@@ -210,7 +231,6 @@ class PairingModel(
     /** The user says that the codes are different: the pairing stops and the session ends. */
     fun codesDiffer() {
         if (mutableState.value.step !is PairingStep.Compare || busy) return
-        session.lock()
         stop(StopReason.Mismatch)
     }
 
@@ -242,11 +262,9 @@ class PairingModel(
         exit()
     }
 
-    /** Starts again from the first screen with a new exchange. */
+    /** Starts again from the first screen with a new exchange. The stop locked the session. */
     fun startAgain() {
         if (mutableState.value.step !is PairingStep.Stopped) return
-        release()
-        session.lock()
         mutableState.value = PairingState()
     }
 
@@ -356,8 +374,13 @@ class PairingModel(
         }
     }
 
+    /**
+     * Stops the pairing for [reason] and locks the session at once. The session drops the exchange,
+     * so its keys do not stay in memory while the user reads the stop screen.
+     */
     private fun stop(reason: StopReason) {
         release()
+        session.lock()
         mutableState.value = PairingState(PairingStep.Stopped(reason))
     }
 

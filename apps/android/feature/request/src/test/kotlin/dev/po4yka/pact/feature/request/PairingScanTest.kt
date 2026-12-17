@@ -75,6 +75,7 @@ internal class PairingScanTest : PairingModelHarness() {
             }
         transfer(b, a)
         assertEquals(PairingStep.Stopped(StopReason.Code), a.step)
+        assertEquals(1, a.session.locks)
         assertTrue(seen.none { it is PairingStep.Compare || it is PairingStep.Confirm })
         a.model.codesMatch()
         a.model.add()
@@ -105,6 +106,36 @@ internal class PairingScanTest : PairingModelHarness() {
         a.session.failOn = "compare"
         transfer(b, a)
         assertEquals(PairingStep.Stopped(StopReason.Failure), a.step)
+        assertEquals(1, a.session.locks)
+    }
+
+    @Test
+    fun aFailureOfTheReaderProgressStopsAndLocks() = runModelTest {
+        val a = started(phone("A"))
+        a.model.scan()
+        runCurrent()
+        a.session.failReaderProgress = true
+        a.model.onScanned("noise")
+        assertEquals(PairingStep.Stopped(StopReason.Failure), a.step)
+        assertEquals(1, a.session.locks)
+    }
+
+    @Test
+    fun aWrongMessageClearsTheProgressLine() = runModelTest {
+        val a = started(phone("A"))
+        val b = started(phone("B"))
+        a.model.scan()
+        runCurrent()
+        a.model.onScanned(checkNotNull(b.model.state.value.part))
+        assertEquals(1, a.model.state.value.progress?.read)
+        a.model.onScanned(CORRUPT_PART)
+        assertNull(a.model.state.value.progress)
+        assertEquals(PairingStep.Scan(1), a.step)
+        assertEquals(0, a.session.readerResets)
+        a.model.onScanned("noise")
+        assertNull(a.model.state.value.progress)
+        a.model.onScanned(checkNotNull(b.model.state.value.part))
+        assertEquals(1, a.model.state.value.progress?.read)
     }
 
     @Test

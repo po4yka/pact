@@ -29,8 +29,9 @@ internal class TrialQrParts<T>(private val encoder: T) : QrParts
 
 /**
  * The reader of the QR transport of `pact-trial`. The core ignores a text that is not a part of
- * this kind (`Rejected`) and a part of another transfer or a part after the end (`Stale`), and it
- * keeps its parts after both errors. The reader gives null for both. Each other error is a failure.
+ * this kind (`Rejected`) and a part of another transfer or a part after the end (`Stale`). It keeps
+ * its parts after both errors, except after a `Rejected` for a wrong message: then it drops all
+ * parts, and [progress] shows it. The reader gives null for both. Each other error is a failure.
  */
 internal class TrialQrReader<T>(private val decoder: T) : QrReader
     where T : TrialQrDecoderInterface, T : AutoCloseable {
@@ -50,6 +51,14 @@ internal class TrialQrReader<T>(private val decoder: T) : QrReader
     override fun message(): ByteArray? =
         try {
             decoder.message()
+        } catch (error: TrialException) {
+            throw RequestException(error.toRequestFailure())
+        }
+
+    @Suppress("SwallowedException")
+    override fun progress(): QrProgress =
+        try {
+            decoder.progress().toModel()
         } catch (error: TrialException) {
             throw RequestException(error.toRequestFailure())
         }

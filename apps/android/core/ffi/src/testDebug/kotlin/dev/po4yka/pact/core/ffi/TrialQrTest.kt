@@ -27,6 +27,11 @@ private class FakeDecoder : TrialQrDecoderInterface, AutoCloseable {
         return byteArrayOf(1)
     }
 
+    override fun progress(): TrialQrProgress {
+        failure?.let { throw it }
+        return TrialQrProgress(0u, 0u, false)
+    }
+
     override fun reset() {
         failure?.let { throw it }
         resets++
@@ -101,6 +106,18 @@ class TrialQrTest {
         assertEquals("PART-1", parts.next())
         parts.close()
         assertTrue(encoder.closed)
+    }
+
+    @Test
+    fun theProgressComesFromTheCoreAndAnErrorIsAFailure() {
+        val decoder = FakeDecoder()
+        val reader = TrialQrReader(decoder)
+        assertEquals(QrProgress(0, 0, false), reader.progress())
+
+        decoder.failure = TrialException.InternalFailure()
+        val error = assertThrows(RequestException::class.java) { reader.progress() }
+
+        assertEquals(RequestFailure.Internal, error.failure)
     }
 
     @Test

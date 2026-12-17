@@ -507,6 +507,7 @@ fn the_decoder_starts_again_after_a_wrong_checksum() {
         };
         let result = decoder.receive(forged(&wrong));
         if part.seq_num < 3 {
+            assert_eq!(decoder.progress().unwrap().read, part.seq_num);
             assert!(matches!(
                 result,
                 Ok(TrialQrProgress {
@@ -519,6 +520,14 @@ fn the_decoder_starts_again_after_a_wrong_checksum() {
         }
     }
     assert_eq!(decoder.message().unwrap(), None);
+    assert_eq!(
+        decoder.progress().unwrap(),
+        TrialQrProgress {
+            read: 0,
+            total: 0,
+            complete: false
+        }
+    );
     let mut fresh = Encoder::new(&message, 400).unwrap();
     let parts: Vec<String> = (0..3).map(|_| forged(&fresh.next_part())).collect();
     assert_eq!(
@@ -584,4 +593,55 @@ fn the_decoder_is_stale_after_the_part_limit() {
         }
     }
     panic!("the decoder accepted more than {MAX_PARTS} parts");
+}
+
+/// The vector file of the platform scanners: the parts of an offer of
+/// 1,100 bytes, upper case, as the screen shows them. The Android test of
+/// the QR image reads each part back from the image with `ZXing`.
+const PLATFORM_VECTORS: &str = "vectors/trial_qr_offer_parts.json";
+
+/// The pure parts, then two mixed parts.
+const PLATFORM_PARTS: usize = 5;
+
+/// The parts of the vector file, and the text of the file.
+fn platform_vectors() -> (Vec<String>, String) {
+    let encoder = TrialQrEncoder::new(TrialQrKind::Offer, make_message(1_100)).unwrap();
+    assert_eq!(encoder.total(), 3);
+    let parts: Vec<String> = (0..PLATFORM_PARTS)
+        .map(|_| encoder.next_part().unwrap())
+        .collect();
+    let lines: Vec<String> = parts.iter().map(|part| format!("    \"{part}\"")).collect();
+    let text = format!(
+        "{{\n  \"kind\": \"offer\",\n  \"message_len\": 1100,\n  \"parts\": [\n{}\n  ]\n}}\n",
+        lines.join(",\n")
+    );
+    (parts, text)
+}
+
+fn platform_vectors_path() -> std::path::PathBuf {
+    std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(PLATFORM_VECTORS)
+}
+
+#[test]
+#[ignore = "writes the vector file: cargo test -p pact-trial -- --ignored write_platform_vectors"]
+fn write_platform_vectors() {
+    std::fs::write(platform_vectors_path(), platform_vectors().1).unwrap();
+}
+
+/// The decoder reads the mixed parts first, so it must use them to finish.
+#[test]
+fn the_platform_vectors_are_the_encoder_output_and_the_decoder_reads_them() {
+    let (parts, expected) = platform_vectors();
+    assert_eq!(
+        std::fs::read_to_string(platform_vectors_path()).unwrap(),
+        expected,
+        "run the ignored test write_platform_vectors to write the vectors again"
+    );
+    let decoder = TrialQrDecoder::new(TrialQrKind::Offer);
+    let mut progress = None;
+    for part in parts.into_iter().rev() {
+        progress = Some(decoder.receive(part).unwrap());
+    }
+    assert!(progress.unwrap().complete);
+    assert_eq!(decoder.message().unwrap(), Some(make_message(1_100)));
 }

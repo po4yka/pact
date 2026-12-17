@@ -13,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -25,7 +26,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.po4yka.pact.core.designsystem.ScanParts
 import dev.po4yka.pact.core.designsystem.ScanProgress
+import kotlin.coroutines.CoroutineContext
 import kotlin.math.floor
+import kotlinx.coroutines.withContext
 
 /** The width of the quiet zone around a QR code, in modules. */
 private const val QUIET_ZONE_MODULES = 4
@@ -58,13 +61,32 @@ typealias PairingScanner =
     @Composable (onText: (String) -> Unit, onDenied: () -> Unit, modifier: Modifier) -> Unit
 
 /**
- * The QR image: dark modules on a light ground, also in the dark theme, with a quiet zone of
- * [QUIET_ZONE_MODULES] modules. The image has no semantics: a screen reader cannot use it.
+ * The grid of [part], made by [factory] in [context], so the encoding of a part does not block the
+ * main thread at each frame. Until the grid of a new part is ready, the image keeps the grid of the
+ * part before it, so the image does not flash. Null only before the first grid.
  */
 @Composable
-internal fun QrImage(matrix: QrMatrix, modifier: Modifier = Modifier) {
+internal fun rememberQrMatrix(
+    part: String,
+    factory: (String) -> QrMatrix,
+    context: CoroutineContext,
+): QrMatrix? {
+    val make by rememberUpdatedState(factory)
+    val matrix by
+        produceState<QrMatrix?>(null, part, context) { value = withContext(context) { make(part) } }
+    return matrix
+}
+
+/**
+ * The QR image: dark modules on a light ground, also in the dark theme, with a quiet zone of
+ * [QUIET_ZONE_MODULES] modules. The image has no semantics: a screen reader cannot use it. A null
+ * [matrix] draws the light ground only, at the same size.
+ */
+@Composable
+internal fun QrImage(matrix: QrMatrix?, modifier: Modifier = Modifier) {
     Canvas(modifier.size(QR_SIDE).clearAndSetSemantics {}) {
         drawRect(Color.White)
+        if (matrix == null) return@Canvas
         val modules = matrix.size + 2 * QUIET_ZONE_MODULES
         val cell = floor(size.minDimension / modules).coerceAtLeast(1f)
         val origin = (size.minDimension - cell * modules) / 2f + cell * QUIET_ZONE_MODULES

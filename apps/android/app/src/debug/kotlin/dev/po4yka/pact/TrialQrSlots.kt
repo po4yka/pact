@@ -159,7 +159,7 @@ private fun ProcessCameraProvider.selector(): CameraSelector =
  * Reads the QR codes in the luminance plane of each frame. A text that is the same as the text of
  * the frame before it is not given again.
  */
-private class QrAnalyzer(private val onText: (String) -> Unit) : ImageAnalysis.Analyzer {
+internal class QrAnalyzer(private val onText: (String) -> Unit) : ImageAnalysis.Analyzer {
     private val reader = QRCodeReader()
     private var buffer = ByteArray(0)
     private var last: String? = null
