@@ -201,6 +201,8 @@ nonisolated final class RequestFlowAuditUITests: XCTestCase, RequestFlowTesting 
 
     /// The distance that moves `element` into the clear area between the bars and inside the
     /// window, with a margin of 16 pt: positive to move the content up, negative to move it down.
+    /// With no tab bar, the clear area ends 100 pt above the window bottom: the scroll edge
+    /// effect at the bottom of the screen fades the content there as well.
     /// Nil if the element is in the clear area already.
     @MainActor
     private func distanceToClearView(of element: XCUIElement, in app: XCUIApplication)
@@ -209,7 +211,7 @@ nonisolated final class RequestFlowAuditUITests: XCTestCase, RequestFlowTesting 
         let window = app.windows.firstMatch.frame
         let tabBar = app.tabBars.firstMatch
         let navigationBars = app.navigationBars.allElementsBoundByIndex.filter(\.exists)
-        let bottom = tabBar.exists ? min(window.maxY, tabBar.frame.minY) : window.maxY
+        let bottom = tabBar.exists ? min(window.maxY, tabBar.frame.minY) : window.maxY - 100
         let top = navigationBars.map(\.frame.maxY).max() ?? window.minY
         let frame = element.frame
         if frame.maxY > bottom { return frame.maxY - bottom + 16 }
