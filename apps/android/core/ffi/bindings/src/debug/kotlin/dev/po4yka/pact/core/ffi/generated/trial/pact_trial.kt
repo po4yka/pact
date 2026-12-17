@@ -1061,7 +1061,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_method_trialqrdecoder_receive() and 0xFFFF) != 14975) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_trial_checksum_method_trialqrdecoder_reset() and 0xFFFF) != 12739) {
+    if ((lib.uniffi_pact_trial_checksum_method_trialqrdecoder_reset() and 0xFFFF) != 25382) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialqrencoder_next_part() and 0xFFFF) != 9286) {
@@ -2261,11 +2261,12 @@ public interface TrialQrDecoderInterface {
     fun `receive`(`text`: kotlin.String): TrialQrProgress
 
     /**
-     * Drops all parts, so the decoder can read a new transfer.
+     * Drops all parts, so the decoder can read a new transfer. It also
+     * makes a decoder usable again after an internal failure.
      *
      * # Errors
      *
-     * `InternalFailure` when the state is not usable.
+     * None in practice: the call always replaces the state.
      */
     fun `reset`()
 
@@ -2449,11 +2450,12 @@ open class TrialQrDecoder: Disposable, AutoCloseable, TrialQrDecoderInterface
 
 
     /**
-     * Drops all parts, so the decoder can read a new transfer.
+     * Drops all parts, so the decoder can read a new transfer. It also
+     * makes a decoder usable again after an internal failure.
      *
      * # Errors
      *
-     * `InternalFailure` when the state is not usable.
+     * None in practice: the call always replaces the state.
      */
     @Throws(TrialException::class)override fun `reset`()
         =

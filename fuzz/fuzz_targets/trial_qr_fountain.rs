@@ -2,7 +2,7 @@
 
 //! Parts with any header and data, but with a valid checksum of the text, go
 //! into the animated QR decoder of the trial path. Thus the input reaches
-//! the fountain decoder. Each record of the input is 17 bytes of header
+//! the fountain decoder. Each record of the input is 13 bytes of header
 //! fields and a data length, then the data. The decoder must not panic, and
 //! a complete message must stay within the limit of 64 KiB.
 
@@ -22,7 +22,7 @@ fuzz_target!(|input: &[u8]| {
     let decoder = TrialQrDecoder::new(TrialQrKind::Offer);
     let mut data = input;
     for _ in 0..256 {
-        let Some(seq_num) = take::<2>(&mut data) else { break };
+        let Some(seq_num) = take::<4>(&mut data) else { break };
         let Some([seq_len, message_len_high]) = take::<2>(&mut data) else { break };
         let Some(message_len) = take::<2>(&mut data) else { break };
         let Some(checksum) = take::<4>(&mut data) else { break };
@@ -32,7 +32,7 @@ fuzz_target!(|input: &[u8]| {
         data = rest;
         let text = fuzz_part_text(
             TrialQrKind::Offer,
-            u32::from(u16::from_be_bytes(seq_num)),
+            u32::from_be_bytes(seq_num),
             u32::from(seq_len),
             u32::from(message_len_high) << 16 | u32::from(u16::from_be_bytes(message_len)),
             u32::from_be_bytes(checksum),

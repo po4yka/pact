@@ -290,14 +290,18 @@ impl TrialQrDecoder {
         })
     }
 
-    /// Drops all parts, so the decoder can read a new transfer.
+    /// Drops all parts, so the decoder can read a new transfer. It also
+    /// makes a decoder usable again after an internal failure.
     ///
     /// # Errors
     ///
-    /// `InternalFailure` when the state is not usable.
+    /// None in practice: the call always replaces the state.
     pub fn reset(&self) -> Result<()> {
         guard(|| {
-            *self.state.lock().map_err(|_| InternalFailure)? = DecoderState::new();
+            *self
+                .state
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner) = DecoderState::new();
             Ok(())
         })
     }

@@ -1147,11 +1147,12 @@ public protocol TrialQrDecoderProtocol: AnyObject, Sendable {
     func receive(text: String) throws  -> TrialQrProgress
 
     /**
-     * Drops all parts, so the decoder can read a new transfer.
+     * Drops all parts, so the decoder can read a new transfer. It also
+     * makes a decoder usable again after an internal failure.
      *
      * # Errors
      *
-     * `InternalFailure` when the state is not usable.
+     * None in practice: the call always replaces the state.
      */
     func reset() throws
 
@@ -1269,11 +1270,12 @@ open func receive(text: String)throws  -> TrialQrProgress  {
 }
 
     /**
-     * Drops all parts, so the decoder can read a new transfer.
+     * Drops all parts, so the decoder can read a new transfer. It also
+     * makes a decoder usable again after an internal failure.
      *
      * # Errors
      *
-     * `InternalFailure` when the state is not usable.
+     * None in practice: the call always replaces the state.
      */
 open func reset()throws   {try rustCallWithError(FfiConverterTypeTrialError_lift) {
         uniffiCallStatus in
@@ -3956,7 +3958,7 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_method_trialqrdecoder_receive() != 14975) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_method_trialqrdecoder_reset() != 12739) {
+    if (uniffi_pact_trial_checksum_method_trialqrdecoder_reset() != 25382) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialqrencoder_next_part() != 9286) {
