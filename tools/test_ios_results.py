@@ -32,16 +32,17 @@ class PlanTest(unittest.TestCase):
         self.assertCountEqual(plan["testTargets"], expected)
 
     def test_generated_plans_keep_all_targets_and_only_the_requested_configuration(self) -> None:
-        skips = {bundle: sorted(tests) for bundle, tests in results.sanitizer_skips().items()}
-        self.assertTrue(skips)
+        variants = json.loads((results.IOS / "ui-test-variants.json").read_text())["targets"]
         for plan in results.PLANS:
             original = json.loads((results.IOS / f"{plan}.xctestplan").read_text())
-            for configuration in results.MODES.values():
-                with self.subTest(plan=plan, configuration=configuration), TemporaryDirectory() as folder:
+            for mode, configuration in results.MODES.items():
+                with self.subTest(plan=plan, mode=mode), TemporaryDirectory() as folder:
                     root = Path(folder)
-                    subprocess.run([
-                        sys.executable, results.IOS / "test-workspace.py", plan, configuration, root
-                    ], check=True)
+                    command = [sys.executable, results.IOS / "test-workspace.py", plan, configuration, root, mode]
+                    if mode == "variants" and plan != "Pact":
+                        self.assertNotEqual(subprocess.run(command, capture_output=True).returncode, 0)
+                        continue
+                    subprocess.run(command, check=True)
                     workspace = root / f"{plan}CI.xcworkspace"
                     scheme = ElementTree.parse(workspace / f"xcshareddata/xcschemes/{plan}CI.xcscheme")
                     references = scheme.findall(".//TestPlanReference")
@@ -57,14 +58,18 @@ class PlanTest(unittest.TestCase):
                         target["containerPath"] = "container:" + str(
                             (root / path).resolve().relative_to(results.IOS.resolve())
                         )
-                    targets = original["testTargets"]
-                    if configuration != "Default":
-                        targets = [
-                            {**item, "skippedTests": sorted(set(item.get("skippedTests", []))
-                                                            | set(skips.get(item["target"]["name"], [])))}
-                            if item["target"]["name"] in skips else item
-                            for item in targets
-                        ]
+                    targets = json.loads(json.dumps(original["testTargets"]))
+                    if plan == "Pact":
+                        entries = {entry["target"]["name"]: entry for entry in targets}
+                        self.assertTrue(variants.keys() <= entries.keys())
+                        for name, tests in variants.items():
+                            if mode == "variants":
+                                entries[name].pop("skippedTests", None)
+                                entries[name]["selectedTests"] = sorted(tests)
+                            else:
+                                entries[name]["skippedTests"] = sorted(set(entries[name]["skippedTests"]) | set(tests))
+                        if mode == "variants":
+                            targets = [entries[name] for name in sorted(variants)]
                     self.assertEqual(generated, {**original, "configurations": expected, "testTargets": targets})
                     if plan == "PactPackages":
                         lock = Path("xcshareddata/swiftpm/Package.resolved")
@@ -107,7 +112,7 @@ class ResultsTest(unittest.TestCase):
         self.assertEqual(times, [3.5])
         read.assert_called_once_with(bundle, "activities", "--test-id", "A")
 
-    @patch("ios_results.sanitizer_skips", return_value={})
+    @patch("ios_results.ui_test_variants", return_value={"Tests": {"V", "C"}})
     @patch("ios_results.report")
     def test_missing_inventory_or_a_different_test_or_skip_fails(self, report, _) -> None:
         with TemporaryDirectory() as folder:
@@ -115,35 +120,32 @@ class ResultsTest(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 results.compare(path)
             for plan in results.PLANS:
-                for mode in results.MODES:
+                for mode in results.CONFIGURATIONS:
                     (path / f"{mode}-{plan}.json").write_text('{"Tests":[["A","Passed"]]}')
+            variants = path / "variants-Pact.json"
+            with self.assertRaises(FileNotFoundError):
+                results.compare(path)
+            variants.write_text('{"Tests":[["C/a()","Passed"],["V","Passed"]]}')
             results.compare(path)
             self.assertEqual(report.call_count, 2)
+            self.assertIn("ran 2 more", report.call_args_list[0].args[0])
             for change in ('["B","Passed"]', '["A","Skipped"]'):
                 (path / "thread-PactPackages.json").write_text('{"Tests":[' + change + ']}')
                 with self.assertRaises(ValueError):
                     results.compare(path)
-
-    @patch("ios_results.report")
-    def test_only_the_default_configuration_runs_the_listed_tests(self, report) -> None:
-        listed = {"Tests": {"Only/testDefault()", "Class"}}
-        default = '{"Tests":[["A","Passed"],["Class/testOne()","Passed"],["Only/testDefault()","Passed"]]}'
-        with TemporaryDirectory() as folder, patch("ios_results.sanitizer_skips", return_value=listed):
-            path = Path(folder)
-            for plan in results.PLANS:
-                for mode in results.MODES:
-                    text = default if mode == "default" else '{"Tests":[["A","Passed"]]}'
-                    (path / f"{mode}-{plan}.json").write_text(text)
-            results.compare(path)
-            (path / "thread-Pact.json").write_text('{"Tests":[["A","Passed"],["Only/testDefault()","Passed"]]}')
+            (path / "thread-PactPackages.json").write_text('{"Tests":[["A","Passed"]]}')
+            wrong = (
+                '{"Tests":[["V","Passed"]]}',
+                '{"Tests":[["C/a()","Skipped"],["V","Passed"]]}',
+                '{"Tests":[["A","Passed"],["C/a()","Passed"],["V","Passed"]]}',
+                '{"Tests":[["C/a()","Passed"],["V","Passed"]],"Other":[["X","Passed"]]}',
+            )
+            for content in wrong:
+                variants.write_text(content)
+                with self.assertRaises(ValueError):
+                    results.compare(path)
+            variants.write_text('{"Tests":[["C/a()","Passed"],["V","Passed"]]}')
+            for mode in results.CONFIGURATIONS:
+                (path / f"{mode}-Pact.json").write_text('{"Tests":[["A","Passed"],["V","Passed"]]}')
             with self.assertRaises(ValueError):
                 results.compare(path)
-            (path / "thread-Pact.json").write_text('{"Tests":[["A","Passed"]]}')
-            (path / "default-Pact.json").write_text('{"Tests":[["A","Passed"],["Class/testOne()","Passed"]]}')
-            with self.assertRaisesRegex(ValueError, "did not run"):
-                results.compare(path)
-            for plan in results.PLANS:
-                (path / f"default-{plan}.json").write_text('{"Tests":[["A","Passed"]]}')
-            with patch("ios_results.sanitizer_skips", return_value={"Missing": {"Class"}}):
-                with self.assertRaisesRegex(ValueError, "No configuration has the test bundles"):
-                    results.compare(path)

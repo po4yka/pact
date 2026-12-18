@@ -98,7 +98,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        check: [default, asan, tsan, stage, lint]
+        check: [default, variants, asan, tsan, stage, lint]
     env:
       PACT_IOS_DESTINATION: platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.2
     steps:
@@ -122,7 +122,7 @@ jobs:
           digest-mismatch: error
 
       - name: Cache the locked Swift package sources
-        if: matrix.check != 'lint' && matrix.check != 'stage'
+        if: matrix.check != 'lint' && matrix.check != 'stage' && matrix.check != 'variants'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: apps/ios/build/SourcePackages
@@ -169,13 +169,17 @@ jobs:
           apps/ios/analyze.sh
           apps/ios/check-enhanced-security.sh
 
-      - name: Create a separate test device for this job without starting it
+      - name: Select the test device without starting it
         if: matrix.check != 'lint'
-        run: apps/ios/simulator.sh create "iPhone 18 Pro Max" 27.2
+        run: apps/ios/select-simulator.sh "iPhone 18 Pro Max" 27.2
 
       - name: Build and test the application and packages
         if: matrix.check == 'default'
         run: apps/ios/test.sh
+
+      - name: Run the UI test variants of the Default configuration
+        if: matrix.check == 'variants'
+        run: apps/ios/test.sh variants
 
       - name: Test with Address Sanitizer
         if: matrix.check == 'asan'
@@ -187,7 +191,7 @@ jobs:
 
       - name: Collect the crash reports of the failed test run
         if: (failure() || cancelled()) && matrix.check != 'lint' && matrix.check != 'stage'
-        run: apps/ios/simulator.sh collect
+        run: apps/ios/crash-reports.sh
 
       - name: Save the result bundles and crash reports of the failed test run
         if: (failure() || cancelled()) && matrix.check != 'lint' && matrix.check != 'stage'
@@ -229,10 +233,6 @@ jobs:
           xcrun simctl bootstatus "$PACT_SIMULATOR_ID" -b
           xcodebuild -quiet -project apps/ios/Exchange/Exchange.xcodeproj -scheme Stage \
             -destination "$PACT_IOS_DESTINATION" -parallel-testing-enabled NO test-without-building
-
-      - name: Delete the test device of this job
-        if: always() && matrix.check != 'lint'
-        run: apps/ios/simulator.sh delete
 
   ios-test:
     name: ios-test

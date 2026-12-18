@@ -91,7 +91,11 @@ extension XCTestCase {
     /// Runs the audit, and runs it again, at most two more times, when it does not complete in
     /// time. A slow run, as under a sanitizer, can go past the time limit of the audit. Before
     /// each new run, `reset` removes what the handler collected in the run that timed out. Each
-    /// other error, and each issue, stays a failure on the first run.
+    /// other error, and each issue, stays a failure on the first run. The Dynamic Type check
+    /// changes the text size of the screen and then sets it back. On a slow run the screen can
+    /// still show the other text size when the contrast check takes its screenshot, and then the
+    /// contrast check measures the pixels of another layout. Thus the Dynamic Type check runs
+    /// last, in a separate audit.
     @MainActor
     static func audit(
         _ app: XCUIApplication,
@@ -99,9 +103,14 @@ extension XCTestCase {
         reset: () -> Void = {},
         _ handler: @escaping (XCUIAccessibilityAuditIssue) throws -> Bool
     ) throws {
+        let parts = [types.subtracting(.dynamicType), types.intersection(.dynamicType)].filter {
+            !$0.isEmpty
+        }
         for attempt in 1...3 {
             do {
-                try app.performAccessibilityAudit(for: types, handler)
+                for part in parts {
+                    try app.performAccessibilityAudit(for: part, handler)
+                }
                 return
             } catch let error as NSError where Self.isAuditTimeout(error) && attempt < 3 {
                 reset()

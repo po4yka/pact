@@ -162,6 +162,7 @@ CHECKS: tuple[Check, ...] = (
     Check("ios", "Enhanced Security", "apps/ios/check-enhanced-security.sh", slow=True,
           ci=_same("apps/ios/check-enhanced-security.sh")),
     Check("ios", "application and package tests", "apps/ios/test.sh", slow=True, ci=_same("apps/ios/test.sh")),
+    Check("ios", "UI test variants", "apps/ios/test.sh variants", slow=True, ci=_same("apps/ios/test.sh variants")),
     Check(
         "ios", "Stage B application",
         "apps/ios/Exchange/build.sh && xcodebuild -quiet -project apps/ios/Exchange/Exchange.xcodeproj "

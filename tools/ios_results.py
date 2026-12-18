@@ -11,8 +11,20 @@ import sys
 IOS = Path(__file__).resolve().parents[1] / "apps" / "ios"
 RESULTS = IOS / "build" / "TestResults"
 INVENTORY = RESULTS / "inventory"
-MODES = {"default": "Default", "address": "Address Sanitizer", "thread": "Thread Sanitizer"}
+MODES = {"default": "Default", "variants": "Default", "address": "Address Sanitizer", "thread": "Thread Sanitizer"}
+CONFIGURATIONS = ("default", "address", "thread")
 PLANS = ("Pact", "PactPackages")
+
+
+def ui_test_variants() -> dict[str, set[str]]:
+    """Give the tests that only the variants mode runs, by test bundle."""
+    targets = json.loads((IOS / "ui-test-variants.json").read_text(encoding="utf-8"))["targets"]
+    return {bundle: set(tests) for bundle, tests in targets.items()}
+
+
+def is_variant(identifier: str, entries: set[str]) -> bool:
+    """True when an entry names the test, or its class."""
+    return identifier in entries or identifier.split("/", 1)[0] in entries
 
 
 def inventory(nodes: list[dict], expected: set[str]) -> dict[str, list[list[str]]]:
@@ -77,6 +89,8 @@ def record(mode: str, plan: str) -> None:
         raise ValueError(f"Invalid result or configuration for {plan} {mode}")
     spec = json.loads((IOS / f"{plan}.xctestplan").read_text(encoding="utf-8"))
     targets = {entry["target"]["name"] for entry in spec["testTargets"]}
+    if mode == "variants":
+        targets = set(ui_test_variants())
     tests = inventory(xcresult(bundle, "tests")["testNodes"], targets)
     if sum(map(len, tests.values())) != summary["totalTestCount"]:
         raise ValueError(f"Incomplete inventory for {plan} {mode}")
@@ -95,45 +109,42 @@ def record(mode: str, plan: str) -> None:
             report("- Xcode did not record the launch intervals.")
 
 
-def sanitizer_skips() -> dict[str, set[str]]:
-    """The tests that only the Default configuration runs, from apps/ios/sanitizer-skipped-tests.json."""
-    data = json.loads((IOS / "sanitizer-skipped-tests.json").read_text(encoding="utf-8"))
-    return {bundle: set(tests) for bundle, tests in data["targets"].items()}
-
-
-def skipped(identifier: str, entries: set[str]) -> bool:
-    """True if an entry names the test, or names its class (an entry without "/")."""
-    return identifier in entries or identifier.split("/", 1)[0] in entries
-
-
 def compare(directory: Path) -> None:
-    skips = sanitizer_skips()
-    bundles: set[str] = set()
     for plan in PLANS:
         inventories = {
             mode: json.loads((directory / f"{mode}-{plan}.json").read_text(encoding="utf-8"))
-            for mode in MODES
+            for mode in CONFIGURATIONS
         }
         reference = inventories["default"]
-        bundles |= reference.keys()
-        expected = {}
-        for bundle, cases in reference.items():
-            entries = skips.get(bundle, set())
-            missing = sorted(entry for entry in entries if not any(skipped(name, {entry}) for name, _ in cases))
-            if missing:
-                raise ValueError(f"The Default configuration did not run the skipped tests {missing}")
-            expected[bundle] = [case for case in cases if not skipped(case[0], entries)]
         for mode in ("address", "thread"):
             other = inventories[mode]
-            different = sorted(k for k in expected.keys() | other.keys() if expected.get(k) != other.get(k))
+            different = sorted(k for k in reference.keys() | other.keys() if reference.get(k) != other.get(k))
             if not reference or different:
                 raise ValueError(f"Test inventory differs for {plan} {mode} in {different}")
-        only_default = sum(len(reference[bundle]) - len(expected[bundle]) for bundle in reference)
-        report(f"- {plan} ran the same {sum(map(len, expected.values()))} tests in all three configurations, "
-               f"and {only_default} more in the Default configuration only.")
-    unknown = sorted(skips.keys() - bundles)
-    if unknown:
-        raise ValueError(f"No configuration has the test bundles {unknown} of sanitizer-skipped-tests.json")
+        line = f"- {plan} ran the same {sum(map(len, reference.values()))} tests in all three configurations."
+        if plan == "Pact":
+            extra = json.loads((directory / f"variants-{plan}.json").read_text(encoding="utf-8"))
+            line += f" The variants mode ran {compare_variants(reference, extra)} more in the Default configuration."
+        report(line)
+
+
+def compare_variants(reference: dict[str, list[list[str]]], extra: dict[str, list[list[str]]]) -> int:
+    """Require that the variants mode ran each variant and only the variants."""
+    variants = ui_test_variants()
+    if extra.keys() != variants.keys():
+        raise ValueError(f"Unexpected or missing variant bundles: {sorted(extra.keys() ^ variants.keys())}")
+    for bundle, entries in variants.items():
+        ran = [identifier for identifier, _ in extra[bundle]]
+        passed = [identifier for identifier, status in extra[bundle] if status == "Passed"]
+        outside = [identifier for identifier in ran if not is_variant(identifier, entries)]
+        unused = sorted(entry for entry in entries if not any(is_variant(identifier, {entry}) for identifier in passed))
+        repeated = [identifier for identifier, _ in reference.get(bundle, []) if is_variant(identifier, entries)]
+        if outside or unused or repeated:
+            raise ValueError(
+                f"Variants of {bundle}: ran outside the list {outside}, did not pass {unused}, "
+                f"ran also in the configurations {repeated}"
+            )
+    return sum(map(len, extra.values()))
 
 
 if __name__ == "__main__":
@@ -142,4 +153,4 @@ if __name__ == "__main__":
     elif len(sys.argv) == 3 and sys.argv[1] in MODES and sys.argv[2] in PLANS:
         record(sys.argv[1], sys.argv[2])
     else:
-        sys.exit("usage: ios_results.py compare | default|address|thread Pact|PactPackages")
+        sys.exit("usage: ios_results.py compare | default|variants|address|thread Pact|PactPackages")
