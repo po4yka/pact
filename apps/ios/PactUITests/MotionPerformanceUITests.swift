@@ -6,9 +6,9 @@ import XCTest
 /// The hitch measurements of the stage 2 motion (docs/PERFORMANCE.md).
 ///
 /// Each test measures one journey with `XCTHitchMetric`. The profile test also
-/// uses the system navigation signposts (`XCTOSSignpostMetric`). The acceptance
-/// criterion is zero hitches on a real device. A simulator gives no valid
-/// frame timing: use it only to make sure that the journeys run.
+/// uses the system navigation signposts (`XCTOSSignpostMetric`). The optional
+/// device benchmark targets zero hitches. Use the simulator to check the
+/// journeys. Its timing does not represent device performance.
 ///
 /// The tests are not in the `Pact` test plan, so `test.sh` and CI do not run
 /// them. Run them with the `PactPerformance` test plan (`performance.sh`). The
@@ -116,6 +116,40 @@ nonisolated final class MotionPerformanceUITests: XCTestCase {
         measure(metrics: [XCTHitchMetric(application: app)], options: Self.options()) {
             for tab in tabs {
                 tab.tap()
+                Self.waitForRest()
+            }
+        }
+    }
+
+    @MainActor
+    func testCodeComparison() {
+        let app = launchToTab("Contacts")
+        let options = Self.options()
+        options.iterationCount = 10
+        let compare = app.buttons["All rows match"]
+        XCTAssertTrue(compare.waitForExistence(timeout: Self.timeout))
+        measure(metrics: [XCTHitchMetric(application: app)], options: options) {
+            compare.tap()
+            Self.waitForRest()
+            app.buttons["New codes"].tap()
+            XCTAssertTrue(compare.waitForExistence(timeout: Self.timeout))
+            Self.waitForRest()
+        }
+    }
+
+    @MainActor
+    func testReplyPractice() {
+        let app = launchToTab("Requests")
+        let options = Self.options()
+        options.iterationCount = 10
+        let answer = app.buttons["Request declined"]
+        XCTAssertTrue(answer.waitForExistence(timeout: Self.timeout))
+        measure(metrics: [XCTHitchMetric(application: app)], options: options) {
+            for index in 1...5 {
+                answer.tap()
+                Self.waitForRest()
+                app.buttons[index == 5 ? "Start again" : "Next example"].tap()
+                XCTAssertTrue(answer.waitForExistence(timeout: Self.timeout))
                 Self.waitForRest()
             }
         }
