@@ -107,18 +107,25 @@ struct InboxScreen: View {
         Button {
             Task { await model.openIncoming() }
         } label: {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(requestsText("Contact check from \(label)"))
-                    .font(.headline)
-                DeadlineText(
-                    expiresAt: incoming.expiresAt,
-                    freshness: incoming.freshness,
-                    now: now
-                )
-                .font(.subheadline)
-                .foregroundStyle(Color(uiColor: .label))
+            HStack {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(requestsText("Contact check from \(label)"))
+                        .font(.headline)
+                    DeadlineText(
+                        expiresAt: incoming.expiresAt,
+                        freshness: incoming.freshness,
+                        now: now
+                    )
+                    .font(.subheadline)
+                    .foregroundStyle(Color(uiColor: .label))
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                // The chevron shows that the row opens a screen. The hint
+                // already tells this to VoiceOver.
+                Image(systemName: "chevron.forward")
+                    .accessibilityHidden(true)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
         }
         .foregroundStyle(Color(uiColor: .label))
         .accessibilityHint(Text(requestsText("Review the request")))

@@ -51,6 +51,9 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
                     element(app, identifier).waitForExistence(timeout: Self.timeout),
                     "\(scenario) \(configuration.name)"
                 )
+                if scenario == "incoming", configuration.name == "en" {
+                    assertIncomingRowIsOneTarget(app)
+                }
                 capture(app, name: "trial-\(scenario)-\(configuration.name)")
                 try auditInClearView(app) { issue in
                     Self.isMeasuredClippedReport(issue, app: app, configuration: configuration)
@@ -264,6 +267,17 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
         outside.origin.y = 940
         XCTAssertFalse(Self.holdsText(format, in: outside, window: window, largeText: false))
         XCTAssertFalse(Self.holdsText("", in: formatFrame, window: window, largeText: false))
+    }
+
+    /// The incoming row is one button. VoiceOver reads its texts and not the
+    /// chevron at its trailing edge.
+    @MainActor
+    private func assertIncomingRowIsOneTarget(_ app: XCUIApplication) {
+        let row: XCUIElement = app.buttons["inbox.incoming"]
+        XCTAssertTrue(row.exists, "The incoming row is not a button")
+        XCTAssertTrue(row.label.hasPrefix("Contact check from"), row.label)
+        XCTAssertFalse(row.label.localizedCaseInsensitiveContains("forward"), row.label)
+        XCTAssertEqual(row.images.count, 0, "VoiceOver can find the chevron")
     }
 
     /// Waits until the frame of `element` is the same in two reads 0.3 s apart.
