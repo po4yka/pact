@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
@@ -29,6 +30,7 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -317,10 +319,7 @@ class AboutContentTest {
         assertEquals(1, retries)
     }
 
-    @Test
-    @Config(qualifiers = "w840dp-h900dp")
-    fun theScreenInAnExpandedWindowAgreesWithItsRecordedScreenshot() {
-        val width = mutableStateOf(840.dp)
+    private fun showResizableProfiles(width: State<Dp>) {
         val selection = mutableStateOf<ProfileKey?>(ProfileKey("Pact-Vault-1"))
         composeRule.setContent {
             PactTheme(darkTheme = false) {
@@ -350,6 +349,13 @@ class AboutContentTest {
                 }
             }
         }
+    }
+
+    @Test
+    @Config(qualifiers = "w840dp-h900dp")
+    fun theScreenInAnExpandedWindowAgreesWithItsRecordedScreenshot() {
+        val width = mutableStateOf(840.dp)
+        showResizableProfiles(width)
         composeRule.onNodeWithText("About Pact").assertIsDisplayed()
         composeRule.onNodeWithText("Implemented candidate").assertIsDisplayed()
         captureLoadedScreen("expanded")

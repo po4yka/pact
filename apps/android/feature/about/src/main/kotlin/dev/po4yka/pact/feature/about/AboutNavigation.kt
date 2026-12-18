@@ -116,26 +116,7 @@ internal fun AboutLayout(
                 Box(Modifier.width(listWidth)) { list() }
                 VerticalDivider()
                 Surface(Modifier.weight(1f).fillMaxSize().then(paneModifier)) {
-                    val pane: @Composable (ProfileKey?) -> Unit = { profile ->
-                        if (profile == null) {
-                            Box(Modifier.padding(24.dp), contentAlignment = Alignment.Center) {
-                                Text(
-                                    stringResource(R.string.profile_select),
-                                    style = MaterialTheme.typography.titleMedium,
-                                )
-                            }
-                        } else {
-                            detail(profile)
-                        }
-                    }
-                    if (PactTheme.motionEnabled) {
-                        Crossfade(
-                            targetState = selection,
-                            animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
-                            label = "Profile details",
-                            content = { pane(it) },
-                        )
-                    } else pane(selection)
+                    ProfilePane(selection, detail)
                 }
             }
         } else if (selection == null) {
@@ -144,4 +125,28 @@ internal fun AboutLayout(
             detail(selection)
         }
     }
+}
+
+@Composable
+private fun ProfilePane(selection: ProfileKey?, detail: @Composable (ProfileKey) -> Unit) {
+    val pane: @Composable (ProfileKey?) -> Unit = { profile ->
+        if (profile == null) {
+            Box(Modifier.padding(24.dp), contentAlignment = Alignment.Center) {
+                Text(
+                    stringResource(R.string.profile_select),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            }
+        } else {
+            detail(profile)
+        }
+    }
+    if (PactTheme.motionEnabled) {
+        Crossfade(
+            targetState = selection,
+            animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+            label = "Profile details",
+            content = { pane(it) },
+        )
+    } else pane(selection)
 }
