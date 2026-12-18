@@ -277,7 +277,7 @@ GitHub secret scanning and push protection are on for the repository. The reposi
 - **Rust.** CodeQL supports the Rust editions 2021 and 2024. It does not support nightly features.
 - **Kotlin.** `build-mode: none` does not analyze Kotlin, so the job builds the application with `build-mode: manual`. The build runs with the in-process Kotlin compiler and with the Gradle cache off, so CodeQL sees each compilation.
 - **GitHub Actions** workflows.
-- **Swift is not analyzed yet.** CodeQL does not list the Swift version that Pact uses ([§10](#10-open-items)).
+- **Swift.** CodeQL currently covers Swift through 6.3. Pact uses Swift 6.4.2 with Xcode 27.2. [GitHub explains why CodeQL cannot trace builds with Xcode 27](https://github.blog/changelog/2026-10-19-codeql-changes-for-macos-27-xcode-27-and-swift-6-4/). Track [the Swift scanner update](https://github.com/github/codeql/issues/22742#issuecomment-5949040893) and [Pact issue #56](https://github.com/po4yka/pact/issues/56).
 
 An open CodeQL alert of high or critical severity blocks a release.
 
@@ -318,7 +318,7 @@ The blocking policy:
 - The jobs of `rust.yml`, `android.yml` (except `android-detekt`), `ios.yml`, and `repo.yml` are blocking.
 - `android-detekt` is not blocking ([§4.5](#45-detekt-advisory)).
 - `ios-lint` is blocking after the check of [§5.4](#54-swiftlint).
-- `codeql` alerts are triaged. High and critical alerts block a release ([§6.5](#65-codeql)).
+- `codeql` covers Rust, Java/Kotlin, and GitHub Actions. The results exclude Swift. Triage each alert. High and critical alerts block a release ([§6.5](#65-codeql)).
 - The scheduled jobs `fuzz` and `links-external` are not blocking.
 
 The CI facts that no workflow line explains:
@@ -415,7 +415,7 @@ A protocol state machine or a generated table can need an exception. Protocol te
 | Miri and the cryptographic crates | Whether Miri runs the selected cryptographic crates (SIMD intrinsics, CPU feature detection) in an acceptable time; tests that Miri cannot run use `#[cfg_attr(miri, ignore)]` with a reason |
 | SwiftLint analyze of the package tests | The command plugin runs `swiftlint analyze` with the compiler log of the Xcode project ([§5.4](#54-swiftlint)). The tests of the Swift packages are not in that log. Add them to the analysis with the logs of the package test builds, or accept the gap |
 | `ExistentialAny` in the generated Swift | Turn the feature on in the generated target when a UniFFI release writes `any` for the protocol of a foreign trait ([§5.2](#52-swift-compiler)) |
-| CodeQL for Swift | Add Swift when CodeQL supports the Swift version of Pact |
+| CodeQL for Swift | When [CodeQL supports the Swift version of Pact](https://codeql.github.com/docs/codeql-overview/supported-languages-and-frameworks/), select a supported runner and extraction mode. Check the analyzed files for the app and each first-party Swift package. Verify that code scanning received the Swift results for the same commit. |
 | `cargo vet` exemptions | Replace the initial exemptions with audits, first for the crates in the dependency graph of `pact-ffi` ([§3.5](#35-supply-chain)) |
 | RUSTSEC-2026-0374 | The exception for `basic-toml` in `deny.toml` has an end date. Check whether a UniFFI release no longer depends on `basic-toml` ([§3.5](#35-supply-chain)) |
 | Imported `cargo vet` audits | Which audit sets Pact imports in addition to ISRG and Mozilla ([§3.5](#35-supply-chain)); an import is a trust decision of the user |
