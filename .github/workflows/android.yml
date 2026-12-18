@@ -66,12 +66,17 @@ jobs:
           ./gradlew --warning-mode=fail -Ppact.exchange=true :exchange:assembleDebug \
             :exchange:assembleDebugAndroidTest :exchange:testDebugUnitTest :exchange:lintDebug
 
-      - name: Upload the Android Lint report to code scanning
+      - name: Set repository paths in the Android Lint report
+        id: lint-paths
         if: ${{ !cancelled() && hashFiles('apps/android/app/build/reports/lint-results-release.sarif') != '' }}
+        run: python3 ../../tools/android_sarif.py
+
+      - name: Upload the Android Lint report to code scanning
+        if: ${{ !cancelled() && steps.lint-paths.outcome == 'success' }}
         continue-on-error: true
         uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         with:
-          sarif_file: apps/android/app/build/reports/lint-results-release.sarif
+          sarif_file: apps/android/app/build/reports/lint-github.sarif
           category: android-lint
 
   android-test:
