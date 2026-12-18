@@ -120,8 +120,6 @@ struct InboxScreen: View {
                     .foregroundStyle(Color(uiColor: .label))
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                // The chevron shows that the row opens a screen. The hint
-                // already tells this to VoiceOver.
                 Image(systemName: "chevron.forward")
                     .accessibilityHidden(true)
             }
