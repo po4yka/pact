@@ -4,7 +4,7 @@
 
 - **Document version:** 0.1
 - **Date:** 17 December 2026
-- **Status:** the Android harness exists; the iOS harness is not in this version yet. No device result is recorded yet
+- **Status:** the measurement harness exists. No device result is recorded yet
 - **Scope:** the frame timing of the stage 2 motion of the Android and the iOS application
 
 This document tells the owner how to measure the stage 2 motion on a real device, how to read the result, and when the result passes. [DESIGN.md](DESIGN.md) defines the motion tokens. Each harness has two parts: the tests that do the journeys, and the metric that records the frames.
@@ -18,7 +18,7 @@ An emulator or a simulator does not give valid frame timing. Its frames come fro
 | Android | `frameDurationCpuMs`, P95, of each journey | 8.3 ms or less, on a device at 120 Hz |
 | iOS | Hitch count of each journey | 0, on a device with ProMotion (120 Hz) |
 
-8.3 ms is the time of one frame at 120 Hz (1000 ms / 120). A journey passes only when each of its values passes. A result is valid only from a real device, with the conditions of §2.1.
+8.3 ms is the time of one frame at 120 Hz (1000 ms / 120). A journey passes only when each of its values passes. An iOS test that records no hitch value does not pass. A result is valid only from a real device, with the conditions of §2.1 or §3.1.
 
 ## 2. Android: Macrobenchmark
 
@@ -76,7 +76,60 @@ Gradle prints a table for each test. The JSON file with each value is in `apps/a
 
 Record the device model, the Android version, the refresh rate, the compilation mode, and the P95 value of each test.
 
-## 3. What the harness does not measure
+## 3. iOS: XCTest performance tests
+
+The class `MotionPerformanceUITests` in `apps/ios/PactUITests` measures each journey in 5 iterations, after one iteration that XCTest does not record:
+
+| Test | Metrics | Journey |
+|---|---|---|
+| `testAboutDiscDragAndRelease` | `XCTHitchMetric` | On About, two fast drags of the disc, then two taps. |
+| `testVaultEntry` | `XCTHitchMetric` | On the Welcome lesson, tap "Go to vault". The vault entry disc plays its entrance on the screen that creates the vault. The measured interval also contains the exit of the lesson and the entrance of the tab bar. Each iteration launches the application again; the launch is not in the measured interval. |
+| `testProfileZoomAndBackSwipe` | `XCTHitchMetric`, `XCTOSSignpostMetric.navigationTransitionMetric`, `XCTOSSignpostMetric.customNavigationTransitionMetric` | On About, open the "Digital signatures" profile with the zoom transition, then close it with a swipe from the leading edge. |
+| `testTabSwitches` | `XCTHitchMetric` | Select Requests, Contacts, About, and Vault in the tab bar. |
+
+The `Pact` test plan skips the class, so `test.sh` and CI do not run it. The test plan `PactPerformance` runs only this class. The tests use the normal application, not the fake core, so they also run with the Release configuration.
+
+### 3.1 Prepare the device
+
+1. Use an iPhone with ProMotion (120 Hz) and iOS 27 or later.
+2. Turn off Low Power Mode, which limits the display to 60 Hz. Turn off Settings > Accessibility > Motion > Limit Frame Rate and Reduce Motion.
+3. Set the device language to English.
+4. Set a device passcode. `testVaultEntry` checks the passcode and fails without it, because the vault screen then shows no disc. `testVaultEntry` also needs the Welcome lesson, which shows only when there is no vault. If Pact has a vault, delete Pact, then turn the device passcode off and on again: iOS keeps the keychain items of Pact after the deletion, and the change of the passcode removes them. The other tests close the lesson when it shows.
+5. Charge the battery and let the device cool down if it is warm. Unlock the device.
+6. In Xcode, set a development team for the targets `Pact` and `PactUITests`, so that Xcode can sign them for the device.
+
+### 3.2 Run the tests
+
+From the repository root, with the UDID of the device (`xcrun xctrace list devices`):
+
+```bash
+PACT_IOS_DESTINATION="platform=iOS,id=<UDID>" apps/ios/performance.sh
+```
+
+The script uses the Release configuration. It builds only the architecture of the destination, because the XCFramework of the Rust core has no x86_64 simulator slice. Set `PACT_IOS_CONFIGURATION=Debug` only to find a problem: the pass criterion applies to Release. You can also select the test plan `PactPerformance` in the scheme `Pact` in Xcode and run the tests there.
+
+The script gives its arguments to `xcodebuild`. To run one test, add its name:
+
+```bash
+PACT_IOS_DESTINATION="platform=iOS,id=<UDID>" apps/ios/performance.sh -only-testing:PactUITests/MotionPerformanceUITests/testVaultEntry
+```
+
+### 3.3 Read the result
+
+The script prints the path of the result bundle. Open it in Xcode (Report navigator) and select each test. Each metric shows the value of each iteration and the average.
+
+- **Hitch count:** the count of frames that the display showed late. **The pass value is 0 in each iteration.**
+- **Hitch time ratio:** the total hitch time in milliseconds for each second of the measurement. With zero hitches, it is 0.
+- **Hitch total duration:** the sum of the hitch times.
+- The navigation transition metrics give the duration of the zoom transition, and the hitches in it, from the system signposts.
+
+On a simulator, `testVaultEntry` skips, because the application cannot use the vault there. Also, `XCTHitchMetric` records no value; only the navigation transition duration appears. If a device run shows no hitch values for a test, the run is not valid: record the journey in Instruments instead.
+
+If a test has a hitch, record the journey in Instruments with the Animation Hitches template, and find the slow frame.
+
+Record the device model, the iOS version, the configuration, and the hitch count of each test.
+
+## 4. What the harness does not measure
 
 - **The vault details.** The vault details screens and their predictive back need an open vault. To open the vault, a person must enter the device credential, and a test must not enter it. To measure these screens, open the vault by hand and measure one gesture at a time:
   - Android: run `adb shell dumpsys gfxinfo dev.po4yka.pact reset`, do the gesture, then run `adb shell dumpsys gfxinfo dev.po4yka.pact` and read "95th percentile". To install the release-like build for this, run `./gradlew :app:installBenchmark` from `apps/android`.
