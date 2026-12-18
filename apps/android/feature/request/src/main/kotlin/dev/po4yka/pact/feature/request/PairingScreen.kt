@@ -54,7 +54,6 @@ import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.coroutines.Dispatchers
 
 private val MIN_TOUCH_TARGET = 48.dp
-private val DISC_SIDE = 48.dp
 private val COMPARE_DISC_SIDE = 96.dp
 
 /**
@@ -197,43 +196,6 @@ private fun ColumnScope.StartStep(actions: PairingActions) {
     StepText(stringResource(R.string.pairing_start_text))
     Button(actions.start, Modifier.fillMaxWidth()) {
         Text(stringResource(R.string.pairing_start_first))
-    }
-}
-
-@Composable
-private fun ColumnScope.ShowStep(
-    step: PairingStep.Show,
-    part: String?,
-    qrMatrix: (String) -> QrMatrix,
-    qrContext: CoroutineContext,
-    actions: PairingActions,
-) {
-    StepTitle(stringResource(R.string.pairing_show_title))
-    StepText(stringResource(R.string.pairing_show_text))
-    if (part != null) {
-        QrImage(
-            rememberQrMatrix(part, qrMatrix, qrContext),
-            Modifier.align(Alignment.CenterHorizontally),
-        )
-    }
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        SplitDisc(0, Modifier.size(DISC_SIDE))
-        Text(
-            stringResource(R.string.pairing_compare_title, step.exchange, EXCHANGES),
-            style = MaterialTheme.typography.titleMedium,
-        )
-    }
-    if (step.scanned) {
-        Button(actions.otherScanned, Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.pairing_show_done))
-        }
-    } else {
-        Button(actions.scan, Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.pairing_show_scan))
-        }
     }
 }
 

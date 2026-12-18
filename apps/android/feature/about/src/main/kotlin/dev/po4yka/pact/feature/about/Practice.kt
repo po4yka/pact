@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -73,14 +74,7 @@ internal fun RequestPractice() {
         RequestExample(index, current)
         val chosen = choice
         if (chosen == null) {
-            PracticeGroup {
-                answerOrder.forEachIndexed { position, answer ->
-                    if (position > 0) ChoiceDivider()
-                    ChoiceRow(onClick = { if (choice == null) choice = answer }) {
-                        Text(stringResource(answer.answer))
-                    }
-                }
-            }
+            RequestChoices { if (choice == null) choice = it }
         } else {
             val next = (index + 1) % Lesson.entries.size
             FeedbackGroup(
@@ -96,28 +90,43 @@ internal fun RequestPractice() {
                     index = next
                 },
             ) {
-                val ink = MaterialTheme.colorScheme.outline
-                FeedbackText(
-                    stringResource(current.reason),
-                    Modifier.drawBehind {
-                            val inset = 1.5.dp.toPx()
-                            val x =
-                                if (layoutDirection == LayoutDirection.Ltr) inset
-                                else size.width - inset
-                            drawLine(
-                                ink,
-                                Offset(x, inset),
-                                Offset(x, size.height - inset),
-                                strokeWidth = 2 * inset,
-                                cap = StrokeCap.Round,
-                                alpha = accent.value,
-                            )
-                        }
-                        .padding(start = 12.dp),
-                )
+                RequestReason(current, accent)
             }
         }
     }
+}
+
+@Composable
+private fun RequestChoices(onChoose: (Lesson) -> Unit) {
+    PracticeGroup {
+        answerOrder.forEachIndexed { position, answer ->
+            if (position > 0) ChoiceDivider()
+            ChoiceRow(onClick = { onChoose(answer) }) {
+                Text(stringResource(answer.answer))
+            }
+        }
+    }
+}
+
+@Composable
+private fun RequestReason(current: Lesson, accent: State<Float>) {
+    val ink = MaterialTheme.colorScheme.outline
+    FeedbackText(
+        stringResource(current.reason),
+        Modifier.drawBehind {
+                val inset = 1.5.dp.toPx()
+                val x = if (layoutDirection == LayoutDirection.Ltr) inset else size.width - inset
+                drawLine(
+                    ink,
+                    Offset(x, inset),
+                    Offset(x, size.height - inset),
+                    strokeWidth = 2 * inset,
+                    cap = StrokeCap.Round,
+                    alpha = accent.value,
+                )
+            }
+            .padding(start = 12.dp),
+    )
 }
 
 @Composable
@@ -263,6 +272,7 @@ private fun CodeDetails(difference: Int?) {
 }
 
 @Composable
+@ReadOnlyComposable
 private fun codeAnswer(answer: Int): String =
     if (answer == ALL_MATCH) stringResource(R.string.contact_same)
     else stringResource(R.string.contact_row, answer)

@@ -94,10 +94,11 @@ private class FakeReader(private val kind: QrKind, private val failProgress: () 
                 fields[0] == kind.name &&
                 (sender == null || sender == fields[1]) &&
                 read.size < FAKE_PARTS
-        if (!accepted) return null
-        sender = fields[1]
-        read += fields[2].toInt()
-        return progress()
+        return if (accepted) {
+            sender = fields[1]
+            read += fields[2].toInt()
+            progress()
+        } else null
     }
 
     override fun progress(): QrProgress =

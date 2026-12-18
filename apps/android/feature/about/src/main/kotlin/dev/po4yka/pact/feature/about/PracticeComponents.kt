@@ -94,26 +94,31 @@ internal fun Practice(
                     .padding(horizontal = 20.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
-                ) {
-                    SplitDisc(0, Modifier.size(56.dp))
-                    Column {
-                        Text(
-                            stringResource(R.string.practice),
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                        Text(
-                            stringResource(title),
-                            Modifier.semantics { heading() },
-                            style = MaterialTheme.typography.headlineSmall,
-                        )
-                    }
-                }
+                PracticeHeading(title)
                 Text(stringResource(notice), style = MaterialTheme.typography.bodyMedium)
                 content(feedback)
             }
+        }
+    }
+}
+
+@Composable
+private fun PracticeHeading(@StringRes title: Int) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        SplitDisc(0, Modifier.size(56.dp))
+        Column {
+            Text(
+                stringResource(R.string.practice),
+                style = MaterialTheme.typography.labelLarge,
+            )
+            Text(
+                stringResource(title),
+                Modifier.semantics { heading() },
+                style = MaterialTheme.typography.headlineSmall,
+            )
         }
     }
 }

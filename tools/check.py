@@ -132,6 +132,8 @@ CHECKS: tuple[Check, ...] = (
         "./gradlew --warning-mode=fail assembleDebug :app:lintRelease checkModuleRules", cwd="apps/android",
         ci=_same("./gradlew --warning-mode=fail assembleDebug :app:lintRelease checkModuleRules"),
     ),
+    Check("android", "Lint SARIF paths", "python3 ../../tools/android_sarif.py", cwd="apps/android",
+          ci=_same("python3 ../../tools/android_sarif.py")),
     Check(
         "android", "Stage B application",
         " && ".join(EXCHANGE_GRADLE),
@@ -206,7 +208,7 @@ AREA_PREFIXES: dict[str, tuple[str, ...]] = {
     "rust": ("crates/", "fuzz/", "protocol/", "Cargo.", "rust-toolchain.toml", "rustfmt.toml", "clippy.toml",
              "deny.toml", "supply-chain/", "tools/packaging/", "tools/compatibility/", "tools/fuzz.sh",
              "tools/workspace_dependencies.py"),
-    "android": ("apps/android/", "crates/pact-ffi/"),
+    "android": ("apps/android/", "crates/pact-ffi/", "tools/android_sarif.py", ".github/workflows/android.yml"),
     "ios": ("apps/ios/", "crates/pact-ffi/", "tools/packaging/", "tools/ios_results.py", ".github/workflows/ios.yml"),
 }
 

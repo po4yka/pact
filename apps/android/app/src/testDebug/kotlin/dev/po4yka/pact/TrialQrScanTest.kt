@@ -104,7 +104,7 @@ class TrialQrScanTest {
             generateSequence(start) { it.parentFile }
                 .map { File(it, VECTORS) }
                 .firstOrNull { it.isFile } ?: error("$VECTORS is not in a parent of $start.")
-        return Regex("\"(UR:[^\"]+)\"").findAll(file.readText()).map { it.groupValues[1] }.toList()
+        return Regex(""""(UR:[^"]+)"""").findAll(file.readText()).map { it.groupValues[1] }.toList()
     }
 }
 

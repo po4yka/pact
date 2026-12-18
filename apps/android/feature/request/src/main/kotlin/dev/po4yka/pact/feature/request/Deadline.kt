@@ -8,11 +8,11 @@ import android.icu.util.MeasureUnit
 import android.text.format.DateFormat
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -21,7 +21,6 @@ import java.time.Duration
 import java.time.Instant
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
-import java.util.Locale
 import kotlinx.coroutines.delay
 
 private const val MILLIS_PER_MINUTE = 60_000L
@@ -51,6 +50,7 @@ internal fun rememberMinuteNow(deadline: Instant): Instant {
  * interactive profile, a date and a time for the deferred profile.
  */
 @Composable
+@ReadOnlyComposable
 internal fun deadlineText(freshness: Freshness, deadline: Instant, now: Instant): String {
     if (!now.isBefore(deadline)) return stringResource(R.string.deadline_expired)
     return when (freshness) {
@@ -70,9 +70,10 @@ internal fun deadlineText(freshness: Freshness, deadline: Instant, now: Instant)
  * is a word (docs/DESIGN.md §6.1).
  */
 @Composable
+@ReadOnlyComposable
 private fun formatDeadline(deadline: Instant, now: Instant): String {
     val zone = LocalReviewClock.current.zone
-    val locale = appLocale()
+    val locale = currentLocale()
     val hours = if (DateFormat.is24HourFormat(LocalContext.current)) "Hm" else "hma"
     val at = ZonedDateTime.ofInstant(deadline, zone)
     val today = at.toLocalDate() == ZonedDateTime.ofInstant(now, zone).toLocalDate()
@@ -83,11 +84,12 @@ private fun formatDeadline(deadline: Instant, now: Instant): String {
 
 /** The delay of a deferred response in whole hours and minutes, in the application language. */
 @Composable
+@ReadOnlyComposable
 internal fun delayText(seconds: Long): String {
     val minutes = maxOf(1L, seconds / SECONDS_PER_MINUTE)
     val hours = minutes / MINUTES_PER_HOUR
     val rest = minutes % MINUTES_PER_HOUR
-    val format = MeasureFormat.getInstance(appLocale(), MeasureFormat.FormatWidth.WIDE)
+    val format = MeasureFormat.getInstance(currentLocale(), MeasureFormat.FormatWidth.WIDE)
     val hourMeasure = Measure(hours, MeasureUnit.HOUR)
     val minuteMeasure = Measure(rest, MeasureUnit.MINUTE)
     return when {
@@ -96,5 +98,3 @@ internal fun delayText(seconds: Long): String {
         else -> format.formatMeasures(hourMeasure, minuteMeasure)
     }
 }
-
-@Composable private fun appLocale(): Locale = LocalConfiguration.current.locales[0]
