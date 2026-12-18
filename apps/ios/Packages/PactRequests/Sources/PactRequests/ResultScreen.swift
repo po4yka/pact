@@ -204,7 +204,7 @@ public struct ResultScreen: View {
             Section {
                 ForEach(Array(outcome.facts.enumerated()), id: \.offset) { index, fact in
                     StatusView(ResultPresentation.content(of: fact, locale: locale))
-                        .listRowBackground(Color.clear)
+                        .statusRow()
                         .listRowSeparator(.hidden)
                         .accessibilityIdentifier("result.fact.\(index)")
                 }

@@ -1,0 +1,157 @@
+// SPDX-License-Identifier: MPL-2.0
+
+#if DEBUG
+    import CryptoKit
+    import Foundation
+    import Synchronization
+    import Testing
+
+    @testable import PactCoreFFI
+
+    /// A signer with software keys and no prompt. It records each step.
+    nonisolated final class SoftwareTrialSigner: TrialSigner {
+        private let classic = P256.Signing.PrivateKey()
+        private let quantum: MLDSA87.PrivateKey
+        private let management: TrialKeys
+        private let state = Mutex<(steps: [AuthorizationStep], cancelAt: Int?)>(([], nil))
+
+        var steps: [AuthorizationStep] { state.withLock { $0.steps } }
+
+        init(cancelAt: Int? = nil) throws {
+            quantum = try MLDSA87.PrivateKey()
+            management = TrialKeys(
+                classic: P256.Signing.PrivateKey().publicKey.x963Representation,
+                quantum: try MLDSA87.PrivateKey().publicKey.rawRepresentation
+            )
+            state.withLock { $0.cancelAt = cancelAt }
+        }
+
+        func approvalKeys() throws(TrialFailure) -> TrialKeys {
+            TrialKeys(
+                classic: classic.publicKey.x963Representation,
+                quantum: quantum.publicKey.rawRepresentation
+            )
+        }
+
+        func managementKeys() throws(TrialFailure) -> TrialKeys { management }
+
+        func signClassic(_ message: Data, step: AuthorizationStep) throws(TrialFailure) -> Data {
+            try record(step)
+            do { return try classic.signature(for: message).derRepresentation } catch {
+                throw .unavailable
+            }
+        }
+
+        func signQuantum(_ message: Data, step: AuthorizationStep) throws(TrialFailure) -> Data {
+            try record(step)
+            do { return try quantum.signature(for: message) } catch { throw .unavailable }
+        }
+
+        func cancel(at position: Int?) {
+            state.withLock { $0.cancelAt = position }
+        }
+
+        private func record(_ step: AuthorizationStep) throws(TrialFailure) {
+            let cancelled = state.withLock {
+                $0.steps.append(step)
+                return $0.cancelAt == step.position
+            }
+            if cancelled { throw .cancelled }
+        }
+    }
+
+    @Suite(.enabled(if: TrialEngines.isCompiled, "Needs the trial XCFramework"))
+    struct TrialEngineTests {
+        let requesterSigner: SoftwareTrialSigner
+        let answererSigner: SoftwareTrialSigner
+        let requester: any TrialEngine
+        let answerer: any TrialEngine
+
+        init() throws {
+            requesterSigner = try SoftwareTrialSigner()
+            answererSigner = try SoftwareTrialSigner()
+            requester = try TrialEngines.make(signer: requesterSigner, authorizationPrompts: 2)
+            answerer = try TrialEngines.make(signer: answererSigner, authorizationPrompts: 2)
+        }
+
+        private func pair() async throws {
+            let offerA = try await requester.offer()
+            let offerB = try await answerer.offer()
+            let codeA = try await requester.compare(peer: offerB)
+            let codeB = try await answerer.compare(peer: offerA)
+            #expect(codeA == codeB)
+            #expect(codeA.position == 1)
+            let introA = try await requester.introduce()
+            let introB = try await answerer.introduce()
+            let secondA = try await requester.inspect(introduction: introB)
+            let secondB = try await answerer.inspect(introduction: introA)
+            #expect(secondA == secondB)
+            try await requester.pair()
+            try await answerer.pair()
+        }
+
+        @Test func aContactCheckRunsFromEndToEnd() async throws {
+            #expect(!(await requester.hasContact()))
+            try await pair()
+            #expect(await requester.hasContact())
+            let capsule = try await requester.requestContactCheck()
+            let review = try await answerer.review(capsule: capsule)
+            #expect(review.terms == .contactCheck)
+            #expect(review.authorizationPrompts == 2)
+            #expect(review.permittedDecisions.contains(.approve))
+            let reply = try await answerer.decide(review.operationID, decision: .approve)
+            #expect(
+                answererSigner.steps == [
+                    AuthorizationStep(position: 1, total: 2),
+                    AuthorizationStep(position: 2, total: 2),
+                ]
+            )
+            let outcome = try await requester.accept(reply: reply)
+            #expect(outcome.decision == .approve)
+            #expect(outcome.headline == nil)
+            #expect(outcome.facts.allSatisfy { $0.status == .confirmed })
+        }
+
+        @Test func aCancelledPromptEndsTheSession() async throws {
+            try await pair()
+            let capsule = try await requester.requestContactCheck()
+            let review = try await answerer.review(capsule: capsule)
+            answererSigner.cancel(at: 2)
+            await #expect(throws: TrialFailure.cancelled) {
+                try await answerer.decide(review.operationID, decision: .decline)
+            }
+            #expect(!(await answerer.hasContact()))
+        }
+
+        @Test func aLockEndsTheSessionAndLaterCallsAreCancelled() async throws {
+            try await pair()
+            requester.lock()
+            #expect(!(await requester.hasContact()))
+            await #expect(throws: TrialFailure.cancelled) {
+                try await requester.requestContactCheck()
+            }
+        }
+
+        @Test func aBrokenCapsuleIsRejectedAndEndsTheSession() async throws {
+            try await pair()
+            await #expect(throws: TrialFailure.self) {
+                try await answerer.review(capsule: Data([1, 2, 3]))
+            }
+            #expect(!(await answerer.hasContact()))
+        }
+
+        @Test func aContactCheckNeedsAPair() async {
+            await #expect(throws: TrialFailure.stale) {
+                try await requester.requestContactCheck()
+            }
+        }
+    }
+
+    @Suite struct TrialBuildTests {
+        /// The tests of a debug build run with the trial XCFramework, so the
+        /// trial tests above never pass by being skipped.
+        @Test func theDebugTestsHaveTheTrialPath() {
+            #expect(TrialEngines.isCompiled)
+        }
+    }
+#endif

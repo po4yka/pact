@@ -64,6 +64,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import dev.po4yka.pact.core.designsystem.PactTheme
+import dev.po4yka.pact.core.designsystem.R as DesignR
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.VaultEntry
 import dev.po4yka.pact.core.ffi.VaultStatus
@@ -76,53 +77,56 @@ import kotlinx.coroutines.flow.SharedFlow
 @Composable
 fun VaultScreen(
     model: VaultViewModel,
+    welcomeActions: WelcomeActions,
     modifier: Modifier = Modifier,
     onManualLock: () -> Unit = {},
 ) {
     val state by model.uiState.collectAsStateWithLifecycle(minActiveState = Lifecycle.State.CREATED)
     val hapticsEnabled by model.hapticsEnabled.collectAsStateWithLifecycle()
     VaultLifecycle(model.feedbackEvents, state, model::checkEntry)
-    var attempt by remember { mutableIntStateOf(0) }
-    val support = if (state.status == null) deviceSupport(attempt) else null
-    val compression = rememberVaultCompression(state.operation)
-    VaultContent(
-        state,
-        support,
-        onAccess = { action ->
-            when (action) {
-                VaultEntry.CREATE,
-                VaultEntry.RESUME -> model.create()
-                VaultEntry.UNLOCK -> model.unlock()
-                null -> {
-                    attempt++
-                    model.checkEntry()
+    WelcomeOrVault(model.welcome, state, welcomeActions, modifier) { vaultModifier ->
+        var attempt by remember { mutableIntStateOf(0) }
+        val compression = rememberVaultCompression(state.operation)
+        VaultContent(
+            state,
+            support = if (state.status == null) deviceSupport(attempt) else null,
+            onAccess = { action ->
+                when (action) {
+                    VaultEntry.CREATE,
+                    VaultEntry.RESUME -> model.create()
+                    VaultEntry.UNLOCK -> model.unlock()
+                    null -> {
+                        attempt++
+                        model.checkEntry()
+                    }
                 }
+            },
+            onLock = {
+                model.lock()
+                onManualLock()
+            },
+            entrance = model.discEntrance,
+            onHelp = model.welcome::openHelp,
+            compression = compression,
+            modifier = vaultModifier,
+        ) { status ->
+            key(model.sessionKey) {
+                VaultSettings(
+                    status,
+                    state.operation,
+                    state.completed,
+                    VaultActions(
+                        save = model::save,
+                        rotate = model::rotate,
+                        verify = model::verifySeed,
+                        rotateRecipient = { model.rotateRecipient(status) },
+                    ),
+                    reconciled = state.reconciled,
+                    compression = compression,
+                    hapticsEnabled = hapticsEnabled,
+                    onHapticsChange = model::setHapticsEnabled,
+                )
             }
-        },
-        onLock = {
-            model.lock()
-            onManualLock()
-        },
-        entrance = model.discEntrance,
-        compression = compression,
-        modifier = modifier,
-    ) { status ->
-        key(model.sessionKey) {
-            VaultSettings(
-                status,
-                state.operation,
-                state.completed,
-                VaultActions(
-                    save = model::save,
-                    rotate = model::rotate,
-                    verify = model::verifySeed,
-                    rotateRecipient = { model.rotateRecipient(status) },
-                ),
-                reconciled = state.reconciled,
-                compression = compression,
-                hapticsEnabled = hapticsEnabled,
-                onHapticsChange = model::setHapticsEnabled,
-            )
         }
     }
 }
@@ -166,13 +170,20 @@ internal fun VaultContent(
     modifier: Modifier = Modifier,
     entrance: DiscEntrance = remember { DiscEntrance() },
     compression: State<Float>? = null,
+    onHelp: (() -> Unit)? = null,
     settings: @Composable (VaultStatus) -> Unit,
 ) {
     CompositionLocalProvider(LocalSaveableStateRegistry provides null) {
         val status = state.status
         Scaffold(
             modifier = modifier,
-            topBar = { VaultTopBar(showLock = status != null || state.busy, onLock = onLock) },
+            topBar = {
+                VaultTopBar(
+                    showLock = status != null || state.busy,
+                    onLock = onLock,
+                    onHelp = onHelp?.takeIf { state.offersHelp },
+                )
+            },
             contentWindowInsets = WindowInsets.safeDrawing,
         ) { insets ->
             Box(Modifier.fillMaxSize().padding(insets), contentAlignment = Alignment.TopCenter) {
@@ -215,7 +226,7 @@ private fun OverviewEntrance(content: @Composable () -> Unit) {
  * the bar while the vault is open or while an operation runs (DESIGN.md §5.1).
  */
 @Composable
-private fun VaultTopBar(showLock: Boolean, onLock: () -> Unit) {
+private fun VaultTopBar(showLock: Boolean, onLock: () -> Unit, onHelp: (() -> Unit)?) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val compact =
             LocalDensity.current.fontScale > 1.2f &&
@@ -233,6 +244,14 @@ private fun VaultTopBar(showLock: Boolean, onLock: () -> Unit) {
                         )
                     }
                 } else if (showLock) LockButton(onLock)
+                else if (onHelp != null) {
+                    IconButton(onClick = onHelp) {
+                        Icon(
+                            painterResource(DesignR.drawable.symbol_help),
+                            stringResource(R.string.welcome_help),
+                        )
+                    }
+                }
             },
             windowInsets =
                 WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),

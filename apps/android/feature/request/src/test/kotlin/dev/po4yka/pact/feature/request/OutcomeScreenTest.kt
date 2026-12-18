@@ -24,6 +24,7 @@ import dev.po4yka.pact.core.ffi.SignedAnswer
 import java.time.Duration
 import kotlinx.collections.immutable.persistentListOf
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -58,6 +59,30 @@ class OutcomeScreenTest {
         compose.onNodeWithText("Step 2 of 2").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/authorizing_step.png")
+    }
+
+    @Test
+    fun aStepCountOtherThanTwoShowsNoStep() {
+        show(DecisionState.Authorizing(Decision.Approve, AuthorizationStep(2, 3)))
+        compose.onNodeWithText("Waiting for device authorization").assertIsDisplayed()
+        assertEquals(
+            0,
+            compose.onAllNodes(hasText("Step ", substring = true)).fetchSemanticsNodes().size,
+        )
+        compose.onRoot().assertAccessible()
+    }
+
+    @Test
+    fun theNoteAboutTheDeadlineIsBetweenReviewAgainAndDone() {
+        show(DecisionState.Failed(DecisionFailure.Cancelled))
+        fun top(text: String): Float =
+            compose.onNodeWithText(text).fetchSemanticsNode().boundsInRoot.top
+        val review = top("Review again")
+        val note = top("You can review the request again while it is open.")
+        val done = top("Done")
+        assertTrue("The note is under Review again", review < note)
+        assertTrue("The note is above Done", note < done)
+        compose.onRoot().assertAccessible()
     }
 
     @Test
@@ -235,5 +260,115 @@ class OutcomeScreenTest {
         showResult(DEFERRED_DECLINED_RESULT)
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/result_deferred_large.png")
+    }
+
+    /**
+     * The `Uncertain` operation state (docs/DESIGN.md §3.3): the screen says that Pact cannot
+     * confirm the result. It shows no success and no "Review again".
+     */
+    @Test
+    fun anUnknownOutcomeIsNotShownAsSuccess() {
+        show(DecisionState.Failed(DecisionFailure.OutcomeUnknown))
+        compose.onNodeWithText("Result unknown").assertIsDisplayed()
+        compose
+            .onNodeWithText("Pact cannot confirm whether the answer was saved.", substring = true)
+            .assertIsDisplayed()
+        assertEquals(
+            0,
+            compose.onAllNodes(hasTextExactly("Review again")).fetchSemanticsNodes().size,
+        )
+        assertEquals(
+            0,
+            compose.onAllNodes(hasTextExactly("Pact sent no answer.")).fetchSemanticsNodes().size,
+        )
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/failure_unknown.png")
+    }
+
+    @Test
+    @Config(qualifiers = "ru-rRU-w390dp-h1200dp-xxhdpi")
+    fun theRussianUnknownOutcomeInTheDark() {
+        show(DecisionState.Failed(DecisionFailure.OutcomeUnknown), dark = true)
+        compose.onNodeWithText("Результат неизвестен").assertIsDisplayed()
+        compose.onNodeWithText("Готово").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/failure_unknown_ru_dark.png")
+    }
+
+    @Test
+    @Config(qualifiers = "w390dp-h2400dp-xxhdpi")
+    fun anUnknownOutcomeAtLargeText() {
+        RuntimeEnvironment.setFontScale(2f)
+        show(DecisionState.Failed(DecisionFailure.OutcomeUnknown))
+        compose.onNodeWithText("Done").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/failure_unknown_large.png")
+    }
+
+    @Test
+    @Config(qualifiers = "ru-rRU-w390dp-h1200dp-xxhdpi")
+    fun theRussianExpiredRequestInTheDark() {
+        show(
+            DecisionState.Failed(DecisionFailure.Expired),
+            dark = true,
+            model = model(request(expiresIn = Duration.ofMinutes(-1))),
+        )
+        compose.onNodeWithText("Срок запроса истёк").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/failure_expired_ru_dark.png")
+    }
+
+    @Test
+    @Config(qualifiers = "ru-rRU-w390dp-h1200dp-xxhdpi")
+    fun theRussianStepUnderThePromptsInTheDark() {
+        show(DecisionState.Authorizing(Decision.Approve, AuthorizationStep(2, 2)), dark = true)
+        compose.onNodeWithText("Шаг 2 из 2").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/authorizing_step_ru_dark.png")
+    }
+
+    @Test
+    fun theWaitForOnePromptHasNoStep() {
+        show(DecisionState.Authorizing(Decision.Decline, null))
+        compose.onNodeWithText("Waiting for device authorization").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/authorizing_waiting.png")
+    }
+
+    @Test
+    @Config(qualifiers = "w390dp-h2400dp-xxhdpi")
+    fun theWaitAtLargeText() {
+        RuntimeEnvironment.setFontScale(2f)
+        show(DecisionState.Authorizing(Decision.Decline, null))
+        compose.onNodeWithText("Waiting for device authorization").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/authorizing_waiting_large.png")
+    }
+
+    @Test
+    @Config(qualifiers = "w390dp-h2400dp-xxhdpi")
+    fun aSignedAnswerAtLargeTextKeepsBothActions() {
+        RuntimeEnvironment.setFontScale(2f)
+        show(DecisionState.Signed(SignedAnswer(byteArrayOf(1), Decision.Approve)))
+        compose.onNodeWithText("Send the answer").assertIsDisplayed()
+        compose.onNodeWithText("Done").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/signed_send_large.png")
+    }
+
+    @Test
+    fun theDarkConfirmedResult() {
+        showResult(confirmedResult(), dark = true)
+        compose.onNodeWithText("The keys were verified in person").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/result_confirmed_dark.png")
+    }
+
+    @Test
+    @Config(qualifiers = "ru-rRU-w390dp-h1200dp-xxhdpi")
+    fun theRussianRejectedResult() {
+        showResult(REJECTED_RESULT)
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/result_rejected_ru.png")
     }
 }

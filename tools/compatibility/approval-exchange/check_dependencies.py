@@ -4,8 +4,8 @@
 `tools/workspace_dependencies.py` applies the root policies to the Stage B
 dependency graph. This script adds only the ISC licenses of ring,
 rustls-webpki and untrusted. The Stage B apps run on test devices, so the
-graph keeps the default "safe-to-deploy" criteria. The exemptions of the
-Stage B-only crates are in `supply-chain/config.toml`.
+graph keeps the default "safe-to-deploy" criteria. `cargo vet` uses the
+Stage B store, `tools/compatibility/approval-exchange/supply-chain/`.
 """
 
 import sys

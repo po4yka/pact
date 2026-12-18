@@ -39,6 +39,14 @@ public final class VaultModel {
 
     /// This switch applies to all scenes until the application exits.
     public var hapticsEnabled = true
+
+    /// Keep the lesson across tabs and foreground checks, without a second store.
+    var welcomeStep: WelcomeStep? = .meet
+    var welcomePlayback = WelcomePlayback()
+    var offersHelp: Bool { entry == .create || entry == .resume || error != nil }
+    var welcome: WelcomeStep? {
+        entry == .create && error == nil && !isBusy && !checking ? welcomeStep : nil
+    }
     private(set) var checkedLastChange = false
     private(set) var signInCancelled = false
 
@@ -201,6 +209,16 @@ public final class VaultModel {
     private func record(_ failure: PactCoreError?) {
         if error != .outcomeUnknown { error = failure }
         if error == .outcomeUnknown && entry != .unlock { entry = nil }
+    }
+
+    /// Runs after a lock that the user asked for: the lock button of the
+    /// vault. The application ends its trial session there (ADR-038).
+    @ObservationIgnored public var onManualLock: (() -> Void)?
+
+    /// The lock that the user asked for. It locks, then runs ``onManualLock``.
+    public func lockManually() {
+        lock()
+        onManualLock?()
     }
 
     /// Drops all private view data and permanently invalidates the old handle.

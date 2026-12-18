@@ -15,6 +15,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -82,8 +83,8 @@ class MainActivity : ComponentActivity() {
                     onLeaveVault = vault::lock,
                     vaultRequests = vaultRequests,
                     requests = requests,
-                ) {
-                    VaultScreen(vault, onManualLock = { trial.end() })
+                ) { welcome ->
+                    VaultScreen(vault, onManualLock = { trial.end() }, welcomeActions = welcome)
                 }
             }
         }
@@ -110,6 +111,7 @@ class MainActivity : ComponentActivity() {
                 }
                 session == null -> null
                 else -> { onTask ->
+                    val haptics by vault.hapticsEnabled.collectAsState()
                     RequestsHost(
                         session.model,
                         onTask = onTask,
@@ -117,6 +119,7 @@ class MainActivity : ComponentActivity() {
                         qrMatrix = trialQrMatrix,
                         scanner = trialScanner,
                         onOpenCameraSettings = { openAppSettings() },
+                        haptics = haptics,
                     )
                 }
             }

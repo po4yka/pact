@@ -10,6 +10,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
@@ -19,6 +22,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -189,6 +193,44 @@ class ComponentsTest {
     }
 
     /**
+     * The status view of the header has the leading and trailing edges of the rows below it, also
+     * with large text. In the list item, it started after the slot of the icon.
+     */
+    @Test
+    fun theStatusViewOfTheContactHeaderHasTheEdgesOfTheContent() {
+        var scale by mutableFloatStateOf(1f)
+        composeRule.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(density = density.density, fontScale = scale),
+            ) {
+                Themed {
+                    Column(Modifier.width(HEADER_WIDTH)) {
+                        ContactHeader(
+                            localName = "Boris",
+                            deviceName = "Pixel of Boris",
+                            status = TrustStatePresentation.Verified.content(),
+                        )
+                        SectionTitle("Facts")
+                    }
+                }
+            }
+        }
+
+        for (fontScale in listOf(1f, LARGE_FONT_SCALE)) {
+            scale = fontScale
+            composeRule.waitForIdle()
+            val status = composeRule.onNodeWithText("Verified in person").getBoundsInRoot()
+            val row = composeRule.onNode(hasText("Facts"), useUnmergedTree = true).getBoundsInRoot()
+            val message = "at the font scale $fontScale"
+            assertEquals(message, row.left.value, status.left.value, 1f)
+            assertEquals(message, CONTENT_EDGE_DP, status.left.value, 1f)
+            assertEquals(message, HEADER_WIDTH.value - CONTENT_EDGE_DP, status.right.value, 1f)
+            composeRule.onRoot().assertAccessible()
+        }
+    }
+
+    /**
      * Compose reads the property from the node itself, not from its parent and not from the nodes
      * that it merges. Thus the test reads each node in the unmerged tree: the node that merges the
      * texts, then each text node.
@@ -299,6 +341,14 @@ class ComponentsTest {
     private companion object {
         /** The largest font scale of the system settings. */
         const val LARGE_FONT_SCALE = 2f
+
+        /**
+         * The width of the column around a contact header: less than the 320 dp of the test window.
+         */
+        val HEADER_WIDTH = 300.dp
+
+        /** The leading and trailing padding of a Material 3 list item, in dp. */
+        const val CONTENT_EDGE_DP = 16f
 
         /** A narrow row, so that a long value needs more than one line. */
         val NARROW = 200.dp

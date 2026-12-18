@@ -279,7 +279,7 @@ private fun ResultFacts(result: ContactResult) {
             StatusSymbol.Smartphone,
             stringResource(R.string.paired_device, result.deviceId),
         ),
-        Modifier.sensitiveData(),
+        Modifier.fillMaxWidth().sensitiveData(),
     )
     StatusView(
         StatusContent(
@@ -287,11 +287,11 @@ private fun ResultFacts(result: ContactResult) {
             StatusSymbol.HowToReg,
             stringResource(R.string.signatures_verified),
         ),
-        Modifier.sensitiveData(),
+        Modifier.fillMaxWidth().sensitiveData(),
     )
     StatusView(
         StatusContent(StatusRole.Verified, StatusSymbol.Schedule, stringResource(R.string.in_time)),
-        Modifier.sensitiveData(),
+        Modifier.fillMaxWidth().sensitiveData(),
     )
     val display =
         if (result.trustedDisplay) {
@@ -303,7 +303,7 @@ private fun ResultFacts(result: ContactResult) {
         } else {
             StatusContent(StatusRole.Neutral, StatusSymbol.Help, stringResource(R.string.no_proof))
         }
-    StatusView(display, Modifier.sensitiveData())
+    StatusView(display, Modifier.fillMaxWidth().sensitiveData())
 }
 
 @Composable

@@ -1,0 +1,366 @@
+// SPDX-License-Identifier: MPL-2.0
+
+public import Foundation
+public import Observation
+public import PactCoreFFI
+import Synchronization
+
+/// A message above the rows of the inbox.
+public nonisolated enum InboxMessage: Sendable, Equatable {
+    /// The pasted text is not a Pact request or answer.
+    case nothingUsable
+    /// The session could not open the pasted message, and it ended.
+    case couldNotOpen
+    /// The session could not make the request, and it ended.
+    case requestFailed
+}
+
+/// What the send screen sends.
+public nonisolated enum SendKind: Sendable, Hashable {
+    /// The request of this device.
+    case request
+    /// The answer of this device to the request of the contact.
+    case answer
+}
+
+/// The screen of the requests area. The model keeps the data of each
+/// screen, so no capsule goes into a navigation path or saved state.
+public nonisolated enum InboxRoute: Sendable, Hashable {
+    case inbox
+    case review
+    case result
+    case send(SendKind)
+}
+
+/// The first send of each process shows the full carrier explanation
+/// (docs/DESIGN.md §5.5). The mark is in memory only, and it survives the
+/// end of a session.
+public nonisolated final class CarrierExplanation: Sendable {
+    /// The mark of this process.
+    public static let process = CarrierExplanation()
+
+    private let explained = Atomic(false)
+
+    /// Creates an unmarked explanation. Tests use it.
+    public init() {}
+
+    /// True until the first send.
+    public var isPending: Bool { !explained.load(ordering: .acquiring) }
+
+    /// Records the first send.
+    public func markExplained() {
+        explained.store(true, ordering: .releasing)
+    }
+}
+
+/// The inbox of the trial path (ADR-038): one contact, one operation at a
+/// time, only in memory.
+///
+/// "Paste" decides by the state, not by trial and error: with a request of
+/// this device that waits, the text is the answer; else it is a request of
+/// the contact. Each failure of the core ends the session, so the inbox
+/// then shows the "no contact" sentence under the message. While a call of
+/// the core runs, a new action that needs the core does nothing.
+@Observable
+public final class InboxModel {
+    /// True when the session has a paired contact.
+    public private(set) var hasContact = false
+    /// The open request of the contact.
+    public private(set) var incoming: ApprovalReview?
+    /// True when the request of this device waits for an answer.
+    public private(set) var outgoing = false
+    /// True when the answer of this device is ready to send again.
+    public private(set) var answer = false
+    /// The message above the rows.
+    public private(set) var message: InboxMessage?
+    /// The current screen.
+    public private(set) var route = InboxRoute.inbox
+    /// The flow of the open review.
+    public private(set) var flow: DecisionFlowModel?
+    /// The result of the last answer of the contact.
+    public private(set) var outcome: ApprovalOutcome?
+
+    @ObservationIgnored private let session: any RequestSession
+    @ObservationIgnored private let carrier: CarrierExplanation
+    @ObservationIgnored private var busy = false
+    @ObservationIgnored private var generation = 0
+    @ObservationIgnored private var outgoingCapsule: Data?
+    @ObservationIgnored private var answerCapsule: Data?
+    @ObservationIgnored private var incomingCapsule: Data?
+    @ObservationIgnored private var incomingOpen = false
+
+    /// Creates the inbox of `session`.
+    public init(session: any RequestSession, carrier: CarrierExplanation = .process) {
+        self.session = session
+        self.carrier = carrier
+    }
+
+    /// True while the full carrier explanation must come before a send.
+    public var carrierExplanationPending: Bool { carrier.isPending }
+
+    /// True when "Review again" can open the kept request.
+    public var reviewable: Bool { incoming != nil }
+
+    /// True when the inbox shows "End session".
+    public var hasSessionState: Bool { hasContact || incoming != nil || outgoing || answer }
+
+    /// Reads whether the session has a contact.
+    public func refresh() async {
+        await exclusive { await self.sync(leaveRoute: true) }
+    }
+
+    /// Makes a contact check and opens the send screen.
+    public func sendContactCheck() async {
+        message = nil
+        guard hasContact, outgoingCapsule == nil, incoming == nil else { return }
+        await exclusive {
+            let start = self.generation
+            do throws(RequestFailure) {
+                let capsule = try await self.session.request()
+                guard start == self.generation else { return }
+                self.outgoingCapsule = capsule
+                self.outgoing = true
+                self.route = .send(.request)
+            } catch {
+                guard start == self.generation else { return }
+                await self.fail(.requestFailed)
+            }
+        }
+    }
+
+    /// Reads a pasted text. With a request of this device that waits, it is
+    /// the answer; else it is a request of the contact.
+    public func paste(_ text: String?) async {
+        message = nil
+        guard let text, let capsule = CapsuleText.decode(text) else {
+            message = .nothingUsable
+            return
+        }
+        await exclusive {
+            let start = self.generation
+            do throws(RequestFailure) {
+                if self.outgoingCapsule != nil {
+                    let result = try await self.session.accept(reply: capsule)
+                    guard start == self.generation else { return }
+                    Self.erase(&self.outgoingCapsule)
+                    self.outgoing = false
+                    self.outcome = result
+                    self.route = .result
+                } else {
+                    let review = try await self.session.review(capsule: capsule)
+                    guard start == self.generation else { return }
+                    self.startReview(review, capsule: capsule)
+                }
+            } catch {
+                guard start == self.generation else { return }
+                await self.fail(.couldNotOpen)
+            }
+        }
+    }
+
+    /// Opens the request of the contact: the same review while it is
+    /// open, else a new review of the kept request.
+    public func openIncoming() async {
+        message = nil
+        guard let incoming else { return }
+        if incomingOpen {
+            openReview(incoming)
+        } else {
+            await reviewAgain()
+        }
+    }
+
+    /// Opens a new review of the kept request after a failure.
+    public func reviewAgain() async {
+        message = nil
+        guard let capsule = incomingCapsule else {
+            closeReview()
+            return
+        }
+        await exclusive {
+            let start = self.generation
+            do throws(RequestFailure) {
+                let review = try await self.session.review(capsule: capsule)
+                guard start == self.generation else { return }
+                self.startReview(review, capsule: capsule)
+            } catch {
+                guard start == self.generation else { return }
+                await self.fail(.couldNotOpen)
+            }
+        }
+    }
+
+    /// Opens the send screen of a kept message.
+    public func send(_ kind: SendKind) {
+        message = nil
+        guard textToSend(kind) != nil else { return }
+        route = .send(kind)
+    }
+
+    /// The text of a kept message, or `nil`.
+    public func textToSend(_ kind: SendKind) -> String? {
+        let capsule =
+            switch kind {
+            case .request: outgoingCapsule
+            case .answer: answerCapsule
+            }
+        return capsule.map(CapsuleText.encode)
+    }
+
+    /// Records the first send of this process.
+    public func markCarrierExplained() {
+        carrier.markExplained()
+    }
+
+    /// Removes the message.
+    public func dismissMessage() {
+        message = nil
+    }
+
+    /// Goes back to the inbox. A review stays open while a prompt runs.
+    public func back() {
+        switch route {
+        case .inbox:
+            break
+        case .review:
+            if case .authorizing = flow?.state { return }
+            if flow?.state == .committing { return }
+            closeReview()
+        case .result:
+            outcome = nil
+            route = .inbox
+        case .send:
+            route = .inbox
+        }
+    }
+
+    /// Ends the session: an open prompt is cancelled, the session forgets
+    /// the contact, and the inbox drops each request.
+    public func lock() {
+        session.lock()
+        clear()
+        route = .inbox
+        flow = nil
+        outcome = nil
+        message = nil
+    }
+
+    private func exclusive(_ body: () async -> Void) async {
+        guard !busy else { return }
+        busy = true
+        defer { busy = false }
+        await body()
+    }
+
+    private func sync(leaveRoute: Bool) async {
+        let start = generation
+        let contact = await session.hasContact()
+        guard start == generation else { return }
+        if contact {
+            hasContact = true
+        } else {
+            clear()
+            if leaveRoute {
+                route = .inbox
+                flow = nil
+            }
+        }
+    }
+
+    private func fail(_ failure: InboxMessage) async {
+        closeReview()
+        await sync(leaveRoute: true)
+        message = failure
+    }
+
+    private func startReview(_ review: ApprovalReview, capsule: Data) {
+        Self.erase(&incomingCapsule)
+        incomingCapsule = capsule
+        Self.erase(&answerCapsule)
+        answer = false
+        incomingOpen = true
+        hasContact = true
+        incoming = review
+        message = nil
+        openReview(review)
+    }
+
+    private func openReview(_ review: ApprovalReview) {
+        let start = generation
+        let service = InboxApprovalService(
+            session: session,
+            onSigned: { [weak self] answer in self?.signed(answer, generation: start) },
+            onFailed: { [weak self] in await self?.decisionFailed(generation: start) }
+        )
+        flow = DecisionFlowModel(review: review, service: service)
+        route = .review
+    }
+
+    private func closeReview() {
+        flow = nil
+        route = .inbox
+    }
+
+    private func signed(_ capsule: Data, generation start: Int) {
+        guard start == generation else { return }
+        Self.erase(&answerCapsule)
+        answerCapsule = capsule
+        Self.erase(&incomingCapsule)
+        incomingOpen = false
+        incoming = nil
+        answer = true
+    }
+
+    private func decisionFailed(generation start: Int) async {
+        guard start == generation else { return }
+        incomingOpen = false
+        await sync(leaveRoute: false)
+    }
+
+    private func clear() {
+        generation += 1
+        Self.erase(&outgoingCapsule)
+        Self.erase(&answerCapsule)
+        Self.erase(&incomingCapsule)
+        incomingOpen = false
+        hasContact = false
+        incoming = nil
+        outgoing = false
+        answer = false
+    }
+
+    /// Overwrites the bytes of a kept capsule before the model drops it.
+    private static func erase(_ capsule: inout Data?) {
+        guard var bytes = capsule else { return }
+        capsule = nil
+        bytes.resetBytes(in: 0..<bytes.count)
+    }
+}
+
+/// Passes the decision of the flow to the session and the result to the
+/// inbox.
+private nonisolated struct InboxApprovalService: ApprovalService {
+    let session: any RequestSession
+    let onSigned: @MainActor @Sendable (Data) -> Void
+    let onFailed: @MainActor @Sendable () async -> Void
+
+    func decide(
+        _ review: ApprovalReview,
+        decision: ApprovalDecision,
+        reason: @Sendable (AuthorizationStep) -> String,
+        progress: @Sendable (AuthorizationStep) async -> Void
+    ) async throws(ApprovalError) {
+        do throws(ApprovalError) {
+            let answer = try await session.decide(
+                review,
+                decision: decision,
+                reason: reason,
+                progress: progress
+            )
+            await onSigned(answer)
+        } catch {
+            await onFailed()
+            throw error
+        }
+    }
+}

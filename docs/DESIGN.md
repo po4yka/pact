@@ -71,7 +71,9 @@ The content color of each role has a contrast ratio of at least 7:1 with its con
 
 ### 2.3. Icons
 
-Icons are SF Symbols on iOS and Material Symbols on Android ([PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design), [§4.4](PLATFORM-STACK.md#44-ui-and-design)). An icon next to a status always has a text label. An icon-only button has an accessibility label.
+Controls use SF Symbols on iOS and Material Symbols on Android ([PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design), [§4.4](PLATFORM-STACK.md#44-ui-and-design)). An icon next to a status always has a text label. An icon-only button has an accessibility label.
+
+The welcome guide uses short vector sequences in the primary text color. The small Pact mark uses the outlines of the two halves of the application icon. It omits the engraving. The mark and the other symbols use round strokes.
 
 ### 2.4. Layout
 
@@ -109,7 +111,7 @@ Each token is a spring. The values are those of the standard motion scheme of Ma
 
 With Reduce Motion (iOS) or Remove animations (Android) on, Pact uses no custom motion. On iOS, `PactMotion.animation(reduceMotion:)` returns `nil`. On Android, `PactTheme.motionEnabled` is `false`, and each caller snaps to the end value.
 
-Screen transitions use the platform pattern. On iOS, `NavigationStack` uses the system push, and the About disc opens with the zoom transition. On Android, `NavDisplay` uses a shared axis on the X axis with the specs of the motion scheme. The predictive back gesture shows the previous screen, or shrinks the pane that it closes. A decision or pairing screen adds no transition of its own. [PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design) and [§4.4](PLATFORM-STACK.md#44-ui-and-design) give the use in code.
+Screen transitions use the platform pattern. On iOS, `NavigationStack` uses the system push, and the selected row in About opens the profile with the zoom transition. In a two-pane layout, only the detail pane changes. On Android, `NavDisplay` uses a shared axis on the X axis with the specs of the motion scheme. The predictive back gesture shows the previous screen, or shrinks the pane that it closes. A decision or pairing screen adds no transition of its own. [PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design) and [§4.4](PLATFORM-STACK.md#44-ui-and-design) give the use in code.
 
 ### 2.6. Application icon
 
@@ -136,6 +138,8 @@ The application icon shows one disc that a cut divides into two halves. An engra
 ### 3.1. Status view
 
 A status view has three parts in one row: a symbol, a short label, and an optional detail line. The container color of the role is the background. Color is never the only signal ([ARCHITECTURE.md §16.7](ARCHITECTURE.md#167-accessibility-and-error-prevention)). A screen reader reads the label and the detail line as one element.
+
+A status view is a container. In a list it has the same leading and trailing edges as the cards of the list, and it is not inside a card. A text near it, such as the contact name in a section header, aligns with the text inside the cards. On iOS the status view is a row of its own section with no row background and no horizontal row inset.
 
 ### 3.2. Trust states
 
@@ -195,11 +199,29 @@ The interface shows the operation states of [ARCHITECTURE.md §9.1](ARCHITECTURE
 
 After a launch, the application shows the lock screen or the root screen. It does not restore a review screen ([PLATFORM-STACK.md §3.5](PLATFORM-STACK.md#35-navigation), [§4.5](PLATFORM-STACK.md#45-navigation)). The Vault tab opens first. A check without a prompt selects one action. An empty store permits creation. A setup file permits continuation. An existing vault requires an unlock. If the check fails, the user can repeat it. The lock screen has one action to unlock the vault. It shows no count of pending requests.
 
+Only an empty store starts the full-screen guide automatically. **How Pact works** opens it again from the creation, setup continuation, or error screen. The opening plays once. It emphasizes **Meet**, **Compare** and **Decide** in turn. The symbol changes in place. After the last word, **See an example** and **Go to vault** appear. The guide keeps its position in memory only. When the user closes it, it stays closed for that session.
+
+The example follows one call about a money transfer. Five scenes explain the call, the previous meeting, the exact request, the signed refusal and the deadline. A scene gives eight seconds of reading time. The user can pause, resume, move in either direction or go to the vault. A screen reader or the system setting that removes motion makes the opening immediate and the story manual. The last screen waits for a choice. **Try sample codes** opens the code exercise. **Read a sample reply** opens the reply exercise, including in a build with a trial inbox. The guide does not create a vault, link devices or send a request.
+
+The guide keeps one drawing area. The outlines change shape between scenes. The question bubble becomes the second phone. An underline moves below the same digit on both phones. The sample digits stay fixed. The phones then keep their positions. The check mark folds into the flap of the envelope. A lock closes on the request before it leaves the first phone. The envelope opens into a reply. The signed refusal travels back. For the approval example, the phones become a document and a clock. The clock becomes the Pact mark between the two exercises.
+
+The icon and text use the same animation progress. The opening moves the emphasis between words. In the example, the first line, the emphasized line and the description move in sequence. Each line clears before its replacement appears. The text area changes height with the outlines. Only the new text is available to a screen reader during the change.
+
+The controls use the same progress as the text and the icon. The primary action appears first. At the end, the two actions appear with the code and the reply. When actions change, the old controls stop accepting input before they fade out. The progress bar, playback button and arrows enter in sequence. They stay in place across the five scenes. The Pact mark gives way to Back on the exercise screen. A screen reader or the setting that removes motion makes each change immediate.
+
+Each sequence runs once and ends in a still image. Back reverses the direction of the text and returns to the last frame of the previous scene. A new tap continues from the current position of the outlines. With motion off, each scene shows the last frame immediately.
+
+On the last screen, a press keeps the symbol for the selected exercise at full contrast and dims the other symbols. A cancelled press restores the symbols. Open the selected destination when the user activates the action. Do not wait for an exit animation. The sample reply opens the exercise even in a build with a trial inbox.
+
 Keep device details in a disclosure below the entry action. Show a required change to device settings above the action. Keep the draft name in the open session only. Show a conflict if the saved name changes. Show the name and the two key generations on the overview. Use a separate detail screen for the name, the data key, and the recipient key. After an uncertain change, check the committed values before another write. Do not repeat the change. A cancelled sign-in leaves the vault locked. Keep the lock action in the top bar. Start a recipient key change in a separate protected dialog at the first line of its warning.
 
-In the current applications, **Requests** and **Contacts** are practice screens. Each screen identifies the exercise before the first choice. The exercises do not use vault data, accept real codes, sign a reply, or create trust. The reply exercise separates the decision from signature validity and the deadline. The code exercise generates fresh examples and explains when to stop. Leaving **Vault** for any other tab locks the session.
+The guide opens practice screens in **Requests** and **Contacts**. Each screen identifies the exercise before the first choice. The exercises do not use vault data, accept real codes, sign a reply, or create trust. The reply exercise separates the decision from signature validity and the deadline. The code exercise generates fresh examples and explains when to stop. Leaving **Vault** for any other tab locks the session.
 
-The application icon shows a badge with the count of pending requests only when the user turns on this option in the settings. The option is off by default. Pact has no push service, so the application updates the count only while it runs, and the count can be out of date ([ARCHITECTURE.md §16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)). A tab or a navigation destination never shows a badge.
+Keep the question and the four code rows in place. After a choice, remove the actions from the rows. Show the explanation below them. Apply a neutral background to the row that differs, even if the user chose another row. If all rows match, leave all backgrounds unchanged. In the reply exercise, keep the example and the question in place. Replace the choices with the explanation. A short line marks the explanation.
+
+Show the answer and its text immediately. Use the fast effects token only for the row background, the line, or the background of a vault completion message. Reveal the answer if it lies outside the visible area. Only an explicit action starts the next example. Do not replay the emphasis when the screen restores an answer.
+
+The application icon shows a badge with the count of pending requests only when the user turns on this option in the settings. The option is off by default. The application updates the count only while it runs, also when the CloudKit push on iOS is on, so the count can be out of date ([ARCHITECTURE.md §16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)). A tab or a navigation destination never shows a badge.
 
 ### 5.2. Review
 
@@ -366,7 +388,7 @@ Dates and times:
 | --- | --- |
 | Scores, streaks, rewards, leaderboards | They reward use, not correct decisions. A leaderboard needs a server ([ARCHITECTURE.md §1.4](ARCHITECTURE.md#14-autonomy-no-backend-of-its-own)) |
 | A single "safe" mark or a trust percentage | It hides the separate facts ([ARCHITECTURE.md §16.5](ARCHITECTURE.md#165-clear-results)) |
-| A badge with a count of pending requests on the application icon that the user did not turn on, or a badge on a tab or a destination | It pushes the user to open Pact; Pact has no push service ([§5.1](#51-lock-and-start), [ARCHITECTURE.md §16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)) |
+| A badge with a count of pending requests on the application icon that the user did not turn on, or a badge on a tab or a destination | It pushes the user to open Pact; the count is not current ([§5.1](#51-lock-and-start), [ARCHITECTURE.md §16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)) |
 | Request details or contact data in a notification, a widget, a Live Activity, Spotlight, an App Intent, or an AppFunction | [ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background), [§16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts) |
 | Approval of a critical action on the Lock Screen, or from a widget, a shortcut, or a deep link without the review screen | [ARCHITECTURE.md §16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts) |
 | Text that shames the user into a decision, for example "No, I do not care about my family" | It pushes a decision |
@@ -403,6 +425,7 @@ Pact rules:
 - A status color can tint glass only on an element that also shows the text label of the status. Such an element is a status view ([§3.1](#31-status-view)) whose container is tinted glass. The rendered color of glass depends on the content behind it and on the tint slider of the user. Thus the 7:1 contrast of [§2.1](#21-color) is not proven on glass, the unit tests do not cover it, and the label carries the status there.
 - The decision buttons are in the content, after the facts, so that the user reaches them after the terms. They use `.controlSize(.large)` and the same width.
 - The approve button uses `.buttonStyle(.borderedProminent)`. The other decision buttons use `.buttonStyle(.bordered)` ([§5.2](#52-review)).
+- A `.bordered` button uses the label color as its tint. The accent color is only on the filled primary action. The accent text on the gray fill of `.bordered` has a contrast of 2.6:1 in light mode, less than [§2.1](#21-color) permits.
 - No decision button has `keyboardShortcut(.defaultAction)`. Decline has no role: it does not cancel the screen and it does not destroy data.
 - The confirmation step of an approval ([§5.2](#52-review)) is a sheet, not `confirmationDialog`: the privacy cover covers the root of a sheet, but not a system dialog. The sheet has the privacy cover on its root, the terms, the approve action, and "Cancel". This is an exception to the dialog rule of [PLATFORM-STACK.md §4.4](PLATFORM-STACK.md#44-ui-and-design).
 - Each text field uses the `sensitiveTextEntry()` modifier of `PactDesign`. Under the conditions of the privacy cover, the field loses its focus and the keyboard closes. The field does not get the focus again by itself. Autocorrection and Writing Tools are off. Pact uses no `searchable` field and no text field in an alert. An amount or a payment detail is in a `TextField`, not in a `SecureField`, because the user must read it ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)).
@@ -446,8 +469,8 @@ The mapping names the standard component that each shared component uses.
 | Status view | `Label` in the content color, on a rounded rectangle in the container color | `Surface` with a `Row` of an `Icon` and a `Text` |
 | Fact list | A `Section` of a `List` | `ListItem` rows in a `LazyColumn` |
 | Terms block | `LabeledContent` rows in a `Section` | `ListItem` rows with the value in the headline |
-| Contact header | A `Section` header with the name, the device, and a status view | A `ListItem` with a leading icon and a status view |
-| Decision bar | Approve: `.borderedProminent`; others: `.bordered`; all `.controlSize(.large)` | Approve: filled `Button`; others: `OutlinedButton`; equal width |
+| Contact header | A `Section` header with the name, the device, and a status view | A `ListItem` with a leading icon, then a status view below it at the content edges |
+| Decision bar | Approve: `.borderedProminent`; others: `.bordered` with the label tint; all `.controlSize(.large)` | Approve: filled `Button`; others: `OutlinedButton`; equal width |
 | Confirmation of an approval | A sheet with the privacy cover on its root | `AlertDialog` |
 | Irreversible management action | `confirmationDialog(_:item:…)` with a destructive button | `AlertDialog` |
 | Empty state, error state | `ContentUnavailableView` | A `Column` with an `Icon` or an illustration, a `Text`, and a `Button` |

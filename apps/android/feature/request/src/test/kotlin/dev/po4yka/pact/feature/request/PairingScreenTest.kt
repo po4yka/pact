@@ -3,12 +3,17 @@
 package dev.po4yka.pact.feature.request
 
 import android.Manifest
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -60,6 +65,7 @@ class PairingScreenTest {
             done = { taps += "done" },
             startAgain = { taps += "again" },
             openSettings = { taps += "settings" },
+            close = { taps += "close" },
         )
 
     private fun show(
@@ -294,5 +300,36 @@ class PairingScreenTest {
         RuntimeEnvironment.setFontScale(2f)
         show(PairingStep.Stopped(StopReason.Mismatch))
         shot("pairing_stopped_large")
+    }
+
+    /**
+     * Each step before the wait has a visible close button, so that the user can leave the pairing
+     * without the back gesture. The wait has "Done" and no close button.
+     */
+    @Test
+    fun eachStepBeforeTheWaitHasACloseButton() {
+        var step: PairingStep by mutableStateOf(PairingStep.Start)
+        compose.setContent {
+            Themed {
+                PairingScreen(
+                    PairingState(step, part = "Offer|A|0"),
+                    stringResource(R.string.inbox_contact_label),
+                    actions,
+                    ::fakeQrMatrix,
+                    PLACEHOLDER_SCANNER,
+                    qrContext = EmptyCoroutineContext,
+                )
+            }
+        }
+        compose.onNodeWithContentDescription("Close pairing").performClick()
+        assertEquals(listOf("close"), taps)
+        step = PairingStep.Stopped(StopReason.Mismatch)
+        compose.onNodeWithContentDescription("Close pairing").assertIsDisplayed()
+        step = PairingStep.Waiting
+        compose.onNodeWithText("Done").assertIsDisplayed()
+        assertEquals(
+            0,
+            compose.onAllNodes(hasContentDescription("Close pairing")).fetchSemanticsNodes().size,
+        )
     }
 }

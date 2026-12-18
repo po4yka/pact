@@ -100,12 +100,14 @@ nonisolated final class RequestFlowAuditUITests: XCTestCase, RequestFlowTesting 
         try openTheSheetAtTheTop(app)
         let confirm = app.buttons["confirm.approve"]
         capture(app, name: "\(prefix)-sheet-protected")
-        if confirm.waitForExistence(timeout: 2) { try waitUntilEnabled(confirm) }
+        if confirm.waitForExistence(timeout: 2) { waitUntilEnabled(confirm) }
         capture(app, name: "\(prefix)-sheet")
         try audit(app)
         scrollTo(confirm, in: app)
-        try waitUntilEnabled(confirm)
+        waitUntilEnabled(confirm)
         try auditOnly(["confirm.approve"], in: app)
+        /// The audit can scroll the sheet, so the button can be off the page now.
+        scrollTo(confirm, in: app)
         confirm.tap()
         XCTAssertTrue(element(app, "flow.committed").waitForExistence(timeout: Self.timeout))
         capture(app, name: "\(prefix)-committed")
@@ -174,10 +176,9 @@ nonisolated final class RequestFlowAuditUITests: XCTestCase, RequestFlowTesting 
                 distanceToClearView(of: button, in: app),
                 "\(identifier) is not in clear view: \(button.frame)"
             )
+            XCTAssertTrue(waitUntilStill(button), "\(identifier) still moves")
         }
-        try app.performAccessibilityAudit(
-            for: [.contrast, .dynamicType, .hitRegion, .textClipped]
-        ) { issue in
+        try Self.audit(app, for: [.contrast, .dynamicType, .hitRegion, .textClipped]) { issue in
             guard identifiers.contains(issue.element?.identifier ?? "") else { return true }
             self.describe(issue)
             return false
@@ -199,10 +200,23 @@ nonisolated final class RequestFlowAuditUITests: XCTestCase, RequestFlowTesting 
         )
     }
 
+    /// Waits until the frame of `element` is the same in two reads 0.5 s apart, at most 5 s.
+    /// A swipe scrolls with momentum, and the contrast check measures a moving page wrong; a
+    /// slow run, as under a sanitizer, makes the momentum last longer.
+    @MainActor
+    private func waitUntilStill(_ element: XCUIElement) -> Bool {
+        var last = element.frame
+        for _ in 0..<10 {
+            _ = XCTWaiter.wait(for: [XCTestExpectation(description: "still")], timeout: 0.5)
+            let now = element.frame
+            if now == last { return true }
+            last = now
+        }
+        return false
+    }
+
     /// The distance that moves `element` into the clear area between the bars and inside the
     /// window, with a margin of 16 pt: positive to move the content up, negative to move it down.
-    /// With no tab bar, the clear area ends 100 pt above the window bottom: the scroll edge
-    /// effect at the bottom of the screen fades the content there as well.
     /// Nil if the element is in the clear area already.
     @MainActor
     private func distanceToClearView(of element: XCUIElement, in app: XCUIApplication)
@@ -211,7 +225,7 @@ nonisolated final class RequestFlowAuditUITests: XCTestCase, RequestFlowTesting 
         let window = app.windows.firstMatch.frame
         let tabBar = app.tabBars.firstMatch
         let navigationBars = app.navigationBars.allElementsBoundByIndex.filter(\.exists)
-        let bottom = tabBar.exists ? min(window.maxY, tabBar.frame.minY) : window.maxY - 100
+        let bottom = tabBar.exists ? min(window.maxY, tabBar.frame.minY) : window.maxY
         let top = navigationBars.map(\.frame.maxY).max() ?? window.minY
         let frame = element.frame
         if frame.maxY > bottom { return frame.maxY - bottom + 16 }

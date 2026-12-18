@@ -2,12 +2,18 @@
 
 package dev.po4yka.pact.core.designsystem
 
+import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialExpressiveTheme
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.State
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 
 /**
  * The theme of Pact (docs/PLATFORM-STACK.md §3.4, docs/DESIGN.md §9.3).
@@ -40,4 +46,20 @@ public object PactTheme {
 
     public val statusColors: StatusColors
         @Composable @ReadOnlyComposable get() = LocalStatusColors.current
+}
+
+@Composable
+public fun rememberEmphasis(active: Boolean): State<Float> =
+    rememberEmphasis(active, PactTheme.motionEnabled)
+
+@Composable
+internal fun rememberEmphasis(active: Boolean, motionEnabled: Boolean): State<Float> {
+    val target = if (active) 1f else 0f
+    if (!motionEnabled) return rememberUpdatedState(target)
+    val alpha = remember { Animatable(target) }
+    val spec = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
+    LaunchedEffect(active) {
+        if (active) alpha.animateTo(target, spec) else alpha.snapTo(target)
+    }
+    return alpha.asState()
 }

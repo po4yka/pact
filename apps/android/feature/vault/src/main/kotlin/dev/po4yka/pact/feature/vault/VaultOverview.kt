@@ -140,14 +140,18 @@ private fun WidePanes(
     Row(Modifier.fillMaxSize()) {
         Box(Modifier.width(overviewWidth)) { overview(selected) }
         VerticalDivider()
-        Crossfade(
-            targetState = selected,
-            modifier = Modifier.weight(1f).backPreview(backProgress),
-            animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
-            label = "Vault detail",
-        ) { section ->
-            DetailPane(section, null, detail)
-        }
+        val pane = Modifier.weight(1f).backPreview(backProgress)
+        if (!PactTheme.motionEnabled) {
+            Box(pane) { DetailPane(selected, null, detail) }
+        } else
+            Crossfade(
+                targetState = selected,
+                modifier = pane,
+                animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+                label = "Vault detail",
+            ) { section ->
+                DetailPane(section, null, detail)
+            }
     }
 }
 
@@ -166,7 +170,10 @@ private fun CompactPanes(
     val motionEnabled = PactTheme.motionEnabled
     val transitionState = remember { SeekableTransitionState(selection) }
     val scope = rememberCoroutineScope()
-    LaunchedEffect(selection) { transitionState.animateTo(selection) }
+    LaunchedEffect(selection, motionEnabled) {
+        if (motionEnabled) transitionState.animateTo(selection)
+        else transitionState.snapTo(selection)
+    }
     PactBackHandler(
         enabled = selection != null,
         onProgress = { transitionState.seekTo(it, targetState = null) },

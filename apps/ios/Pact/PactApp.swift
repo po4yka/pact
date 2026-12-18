@@ -13,10 +13,13 @@ struct PactApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView(vault: delegate.composition.vault, approvals: delegate.composition.approvals)
+            root
                 .environment(\.pactCore, delegate.composition.core)
                 .privacyCover { capture in
                     delegate.composition.vault.setScreenVisible(capture == .notCaptured)
+                    #if DEBUG
+                        delegate.composition.trial?.setCaptured(capture != .notCaptured)
+                    #endif
                 }
         }
     }
@@ -24,6 +27,20 @@ struct PactApp: App {
 
 /// UIKit delivers these transitions on the main thread. Invalidate before returning from the
 /// notification, including while a worker waits for the Keychain prompt.
+extension PactApp {
+    @ViewBuilder private var root: some View {
+        #if DEBUG
+            RootView(
+                vault: delegate.composition.vault,
+                approvals: delegate.composition.approvals,
+                trial: delegate.composition.trial
+            )
+        #else
+            RootView(vault: delegate.composition.vault, approvals: delegate.composition.approvals)
+        #endif
+    }
+}
+
 final class PactAppDelegate: NSObject, UIApplicationDelegate {
     let composition = AppComposition.forLaunch()
 
@@ -39,14 +56,69 @@ final class PactAppDelegate: NSObject, UIApplicationDelegate {
             name: UIScene.didEnterBackgroundNotification,
             object: nil
         )
+        #if DEBUG
+            if let trial = composition.trial {
+                watch(trial)
+            }
+        #endif
         return true
     }
+
+    #if DEBUG
+        /// The end conditions of the trial session (ADR-038). Background entry
+        /// and return are per process, not per scene.
+        private func watch(_ trial: TrialSessionHolder) {
+            let vault = composition.vault
+            VaultLocker.lock = {
+                vault.lock()
+                trial.end()
+            }
+            vault.onManualLock = { trial.end() }
+            let center = NotificationCenter.default
+            center.addObserver(
+                self,
+                selector: #selector(processDidEnterBackground),
+                name: UIApplication.didEnterBackgroundNotification,
+                object: nil
+            )
+            center.addObserver(
+                self,
+                selector: #selector(processWillEnterForeground),
+                name: UIApplication.willEnterForegroundNotification,
+                object: nil
+            )
+            center.addObserver(
+                self,
+                selector: #selector(screenshotTaken),
+                name: UIApplication.userDidTakeScreenshotNotification,
+                object: nil
+            )
+            trial.prepare()
+        }
+
+        @objc private func processDidEnterBackground(_ notification: Notification) {
+            composition.trial?.enterBackground()
+        }
+
+        @objc private func processWillEnterForeground(_ notification: Notification) {
+            composition.trial?.enterForeground()
+        }
+
+        @objc private func screenshotTaken(_ notification: Notification) {
+            composition.trial?.end()
+        }
+    #endif
 
     @objc private func sceneDidEnterBackground(_ notification: Notification) {
         composition.vault.lock()
     }
 
+    /// The screen locks. It also arrives while Pact is in the background, and
+    /// it ends the trial session there too.
     func applicationProtectedDataWillBecomeUnavailable(_ application: UIApplication) {
         composition.vault.lock()
+        #if DEBUG
+            composition.trial?.end()
+        #endif
     }
 }

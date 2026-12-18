@@ -49,21 +49,25 @@ public struct AboutFlow: View {
             AboutSplitView {
                 AboutScreen(core: core, model: modelBinding, selection: router.selectedProfile) {
                     profileID in
-                    withAnimation(PactMotion.spatial.animation(reduceMotion: reduceMotion)) {
-                        router.select(profileID)
-                    }
+                    router.select(profileID)
                 }
             } detail: {
-                if let profileID = router.selectedProfile {
-                    ProfileScreen(profileID: profileID, core: core)
-                        .id(profileID)
-                        .transition(.opacity)
-                } else {
-                    ContentUnavailableView(
-                        String(localized: "Select a profile", bundle: .module),
-                        systemImage: "list.bullet"
-                    )
+                ZStack {
+                    if let profileID = router.selectedProfile {
+                        ProfileScreen(profileID: profileID, core: core)
+                            .id(profileID)
+                            .transition(.opacity)
+                    } else {
+                        ContentUnavailableView(
+                            String(localized: "Select a profile", bundle: .module),
+                            systemImage: "list.bullet"
+                        )
+                    }
                 }
+                .animation(
+                    PactMotion.fastEffects.animation(reduceMotion: reduceMotion),
+                    value: router.selectedProfile
+                )
             }
         } else {
             NavigationStack(path: $router.path) {

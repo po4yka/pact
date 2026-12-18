@@ -3,19 +3,20 @@
 
 The fuzz workspace and the Stage B workspace have their own `Cargo.lock`, so
 the root `cargo deny` and `cargo vet` do not see their dependency graphs.
-`check` runs both tools in such a workspace with the root `deny.toml` and the
-root `supply-chain/` store. The caller gives the license exceptions that only
-that workspace needs, and it can give a temporary copy of the vet store.
+`check` runs `cargo deny` in such a workspace with the root `deny.toml`, and
+`cargo vet` with the store of that workspace, `<workspace>/supply-chain/`.
+Each workspace has its own store, so a `cargo vet` command in one workspace
+cannot change the records of another. The caller gives the license
+exceptions that only that workspace needs.
 """
 
 import subprocess
 import tempfile
 import tomllib
-from collections.abc import Callable, Sequence
+from collections.abc import Sequence
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-STORE = ROOT / "supply-chain"
 
 License = tuple[str, str]
 
@@ -33,23 +34,17 @@ def deny_policy(licenses: Sequence[License], workspace: str) -> str:
     return policy
 
 
-def check(
-    workspace: Path,
-    licenses: Sequence[License],
-    vet_store: Callable[[Path], Path] = lambda directory: STORE,
-) -> int:
+def check(workspace: Path, licenses: Sequence[License]) -> int:
     """Run cargo deny and cargo vet in `workspace`. Return the first failed status, else 0.
 
-    `vet_store` gets a temporary directory and returns the store path. The
-    default is the root store, which the check does not change.
+    `cargo vet` uses the default store of the workspace, `<workspace>/supply-chain/`.
     """
     with tempfile.TemporaryDirectory() as tmp:
-        directory = Path(tmp)
-        deny = directory / "deny.toml"
+        deny = Path(tmp) / "deny.toml"
         deny.write_text(deny_policy(licenses, workspace.name))
         commands = (
             ["cargo", "deny", "--locked", "--config", str(deny), "check"],
-            ["cargo", "vet", "--locked", "--store-path", str(vet_store(directory))],
+            ["cargo", "vet", "--locked"],
         )
         status = 0
         for command in commands:

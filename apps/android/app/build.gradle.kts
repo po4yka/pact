@@ -19,6 +19,17 @@ android {
     }
 
     androidResources { localeFilters += listOf("en", "ru") }
+
+    buildTypes {
+        create("benchmark") {
+            initWith(getByName("release"))
+            matchingFallbacks += "release"
+            signingConfig = signingConfigs.getByName("debug")
+            isDebuggable = false
+            isProfileable = true
+        }
+    }
+    sourceSets { getByName("benchmark") { kotlin.directories += "src/release/kotlin" } }
 }
 
 dependencies {

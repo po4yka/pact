@@ -35,6 +35,9 @@
          <TestPlanReference
             reference = "container:PactVoiceOver.xctestplan">
          </TestPlanReference>
+         <TestPlanReference
+            reference = "container:PactPerformance.xctestplan">
+         </TestPlanReference>
       </TestPlans>
    </TestAction>
    <LaunchAction

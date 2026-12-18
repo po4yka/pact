@@ -19,13 +19,23 @@ enum RootTab: Hashable {
 struct RootView: View {
     let vault: VaultModel
     let approvals: any ApprovalService
+    #if DEBUG
+        var trial: TrialSessionHolder?
+    #endif
     @State private var tab = RootTab.vault
+    @State private var replyExercise = false
 
     var body: some View {
-        let selection = Binding(get: { tab }, set: { tab.select($0, vault: vault) })
+        let selection = Binding(get: { tab }) { next in
+            if next != .requests { replyExercise = false }
+            tab.select(next, vault: vault)
+        }
         TabView(selection: selection) {
             Tab("Vault", systemImage: "lock", value: RootTab.vault) {
-                VaultScreen(model: vault)
+                VaultScreen(model: vault) { exercise in
+                    replyExercise = exercise == .replies
+                    selection.wrappedValue = exercise == .codes ? .contacts : .requests
+                }
             }
             Tab("Requests", systemImage: "tray", value: RootTab.requests) { requestsRoot }
             Tab("Contacts", systemImage: "person.2", value: RootTab.contacts) { ContactPractice() }
@@ -37,7 +47,9 @@ struct RootView: View {
     /// screen instead, for the UI tests.
     @ViewBuilder private var requestsRoot: some View {
         #if DEBUG
-            if let layout = UITestAuditProbeLayout.layout(
+            if replyExercise {
+                RequestPractice()
+            } else if let layout = UITestAuditProbeLayout.layout(
                 arguments: ProcessInfo.processInfo.arguments
             ) {
                 UITestAuditProbe(layout: layout)
@@ -45,6 +57,8 @@ struct RootView: View {
                 arguments: ProcessInfo.processInfo.arguments
             ) {
                 UITestRequestRoot(screen: screen, approvals: approvals)
+            } else if let trial {
+                TrialRequestsArea(trial: trial)
             } else {
                 RequestPractice()
             }

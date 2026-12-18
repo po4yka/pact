@@ -24,6 +24,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
@@ -39,6 +40,29 @@ internal const val DISC_HALF_PATH =
     "M 47 5.1 Q 49.4 5 49 7.5 L 43.1 45.25 Q 42.7 47.25 44.5 48.2 L 48.5 51.8 Q 50.3 52.75 49.9 54.75 L 44 92.5 Q 43.6 94.7 41.4 94.17 C 20.66 90.15 5 71.92 5 50 C 5 26.16 23.55 6.65 47 5.1 Z"
 
 private const val HALF_TURN_DEGREES = 180f
+private const val MARK_VIEWPORT = 110f
+private const val MARK_INSET = 5f
+
+/** The small outline mark uses the same cut as the application icon. */
+@Composable
+public fun PactMark(modifier: Modifier = Modifier) {
+    val ink = MaterialTheme.colorScheme.onBackground
+    Box(
+        modifier.aspectRatio(1f).drawWithCache {
+            val half = PathParser().parsePathString(DISC_HALF_PATH).toPath()
+            val pen = Stroke(7f, join = StrokeJoin.Round)
+            val center = Offset(MARK_VIEWPORT / 2, MARK_VIEWPORT / 2)
+            onDrawBehind {
+                scale(size.minDimension / MARK_VIEWPORT, pivot = Offset.Zero) {
+                    translate(1f, MARK_INSET) { drawPath(half, ink, style = pen) }
+                    rotate(HALF_TURN_DEGREES, pivot = center) {
+                        translate(1f, MARK_INSET) { drawPath(half, ink, style = pen) }
+                    }
+                }
+            }
+        },
+    )
+}
 
 /** Stage 0 is neutral. Only the comparison step changes tone. The cut stays open. */
 @Composable

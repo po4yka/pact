@@ -72,7 +72,7 @@ This answer is more useful than a shared family password. It contains individual
 | Action signature | ECDSA P-256/SHA-256 **and** ML-DSA-87; verification of both is mandatory; external analysis before release |
 | Capsule encryption | Candidate: HPKE Base + X-Wing + HKDF-SHA-256 + AES-256-GCM |
 | Local storage | SQLite with XChaCha20-Poly1305 records and an authenticated manifest; a separate random key that opens only with user presence; explicit session lock |
-| Infrastructure | No backend of its own in the first version; capsules go through channels that Pact does not operate |
+| Infrastructure | No backend of its own, in this version and in later versions; capsules go through channels that Pact does not operate; only optional free services of the Apple and Google platforms |
 | Offline operation | Verification and transfer of capsules between devices that were paired earlier |
 | Recovery | A new identity, a restore of the data archive, and a new pairing in person; no continuity of trust is claimed ([§11.5](#115-four-different-kinds-of-recovery)) |
 | First version | Small requests and responses; no built-in messenger and no custom ratchet |
@@ -102,13 +102,20 @@ Wording that is not acceptable:
 
 ### 1.4. Autonomy: no backend of its own
 
-The first version of Pact consists only of the applications on iOS and Android. Pact operates no relay, no account service, no push service, and no directory. The reasons:
+Pact consists only of the applications on iOS and Android. This rule applies to the first version and to each later version. Pact operates no relay, no account service, no push service, and no directory. The reasons:
 
 - **A server can be blocked.** Some networks permit only a list of approved domestic services during a shutdown, for example the shutdowns in Russia and Iran in 2026. A relay outside that list does not work at the moment when a user needs it. [Human Rights Watch][s-hrw-shutdowns], [Filterwatch][s-filterwatch-iran].
 - **A server can be seized or compelled.** It also collects the metadata of all users in one place.
 - **The protocol does not need a server for trust.** The keys are pinned in person, and each capsule is signed and encrypted end to end.
 
-The consequences are explicit. Remote delivery uses channels that Pact does not operate ([§8.2](#82-carriers)). There is no push notification, so a response can take hours ([§9.3](#93-time-and-freshness)). A revocation moves more slowly ([§11.4](#114-limit-of-offline-revocation)). A carrier can see that two people exchange Pact data ([§16.2](#162-metadata)).
+**Platform services.** Pact MAY use a service that the Apple or Google platform gives, for example a notification service, only when all these conditions are true:
+
+- The service is free. It needs no paid plan and no billing account in addition to the developer accounts that store distribution needs.
+- Pact operates no server for the service. A service that needs a server of the developer to send a message does not satisfy this condition.
+- The service is optional. No protocol step and no function depends on it, because a platform service can also be blocked or can stop.
+- The service is untrusted for content and identity, the same as a carrier ([§8.2](#82-carriers)). It gets no capsule content and no request details ([§16.3](#163-notifications-widgets-and-shortcuts)).
+
+The consequences are explicit. Remote delivery uses channels that Pact does not operate ([§8.2](#82-carriers)). A remote push exists only between two iOS devices whose users turn on CloudKit notifications ([§16.3](#163-notifications-widgets-and-shortcuts)). In each other case, a response can take hours ([§9.3](#93-time-and-freshness)). A revocation moves more slowly ([§11.4](#114-limit-of-offline-revocation)). A carrier can see that two people exchange Pact data ([§16.2](#162-metadata)).
 
 ## 2. Scope of the first version
 
@@ -136,7 +143,6 @@ For the first version, it is reasonable to limit the intent types to these: cont
 - Approval of actions of third-party applications through an SDK.
 - Attachments, voice, video, and large files.
 - Automation of payments or other external actions.
-- A relay server that Pact operates, and push notifications.
 - A voice code mode for networks where only calls and SMS work: a feature for version 2, with its own specification and analysis ([CRYPTOGRAPHY.md §13](CRYPTOGRAPHY.md#13-research-voice-code-mode)).
 - A duress signal: not in the first version; version 2 gets a research section and a threat analysis.
 
@@ -753,7 +759,7 @@ The record space is at minimum `(authenticated_initiator_device_id, initiator_de
 
 The 32-byte challenge gives a practically unique request when the RNG is correct. It does not define time. A timestamp sets a deadline, but it does not prevent a replay by itself.
 
-Pact has no push notification ([§16.3](#163-notifications-widgets-and-shortcuts)). For this reason, it has two freshness profiles. The request names its profile in `freshness_policy_id`. One profile MUST NOT silently replace the other.
+A remote push is optional and exists only between two iOS devices ([§16.3](#163-notifications-widgets-and-shortcuts)). For this reason, it has two freshness profiles. The request names its profile in `freshness_policy_id`. One profile MUST NOT silently replace the other.
 
 **Interactive profile.** The two users are in contact at the same time, for example on a call, and the carrier delivers at once. The wait period is five minutes, with policy-permitted variants for accessibility. This is a product setting, not a cryptographic constant. The initiator measures the deadline with a monotonic clock that continues during sleep, and it stores a boot identifier with the pending request. A process restart in the same boot does not close the request: the user often leaves Pact to send the capsule through a different app, and the system can stop the process. After a reboot, or when Pact cannot confirm the boot identifier, it closes the request as `Expired`, and the user creates a new request. This is simpler than an attempt to restore proven freshness from a wall clock that can change. A session lock ([§10.3](#103-vault-lock)) does not close a pending request, but Pact accepts a response only in an unlocked session.
 
@@ -1289,7 +1295,7 @@ A request term, an amount, or a payment detail is data that the user must read a
 
 Pact does not put secrets on the clipboard without an explicit action. It does not publish approval details in notifications, Spotlight, or widgets. [§16.3](#163-notifications-widgets-and-shortcuts) has the full rule for the two platforms.
 
-Pact sends no push notifications, because it has no server that can call APNs ([§16.3](#163-notifications-widgets-and-shortcuts)). Background execution on iOS does not give timely delivery. Lifecycle tests verify how a Bluetooth LE transfer behaves when the application is in the background.
+Pact has no server that can call APNs. A remote push on iOS comes only from a CloudKit subscription, which the user turns on ([§16.3](#163-notifications-widgets-and-shortcuts)). Background execution on iOS does not give timely delivery. Lifecycle tests verify how a Bluetooth LE transfer behaves when the application is in the background.
 
 ## 14. Android 17: native implementation
 
@@ -1391,7 +1397,7 @@ Play Integrity is not used in the first version. In the documented flow, the bac
 
 The Android evidence about a key is hardware key attestation, which the device of the contact verifies ([§14.5](#145-verification-of-hardware-attestation)).
 
-If a later version adds a server component, Play Integrity can be an additional online signal about the state of the application and the device. It does not establish the identity of the owner and does not prove the absence of all compromise. In that case, the policy MUST tell apart a negative result, an unsupported environment, and temporary unavailability of the service.
+Pact does not add a server in a later version ([§1.4](#14-autonomy-no-backend-of-its-own)). Thus the server flow of Play Integrity stays out of scope.
 
 ### 14.7. CE, DE, and lock
 
@@ -1626,7 +1632,7 @@ These are risk reduction measures. The compiler, the native bindings, and the OS
 
 ### 16.1. No backend of its own
 
-The first version has no relay, no account service, no push service, and no directory ([§1.4](#14-autonomy-no-backend-of-its-own)). No server stores capsules, keys, or contact lists. No account exists whose control could change a trusted bundle.
+Pact has no relay, no account service, no push service, and no directory ([§1.4](#14-autonomy-no-backend-of-its-own)). No server stores capsules, keys, or contact lists. No account exists whose control could change a trusted bundle.
 
 The devices do the tasks that a server would do:
 
@@ -1638,7 +1644,7 @@ The devices do the tasks that a server would do:
 | Evidence about the environment | Attestation that the device of a contact verifies ([§13.7](#137-app-attest), [§14.5](#145-verification-of-hardware-attestation)) |
 | Protection from spam | Outside pairing, Pact drops a capsule that does not verify against a pinned bundle. Each capsule needs a decapsulation before its sender is known, so the inbox has a size limit and a processing rate limit. A quota limits the pending requests of one contact |
 
-A relay that Pact operates is a possible later function with a separate specification ([§2.2](#22-functions-that-need-a-separate-specification)). Such a relay stays untrusted for content and is not an identity authority.
+A later version does not add a relay that Pact operates ([§1.4](#14-autonomy-no-backend-of-its-own)). A free service of the Apple or Google platform can only add a signal, for example a notification. The devices still do each task in the table without it.
 
 ### 16.2. Metadata
 
@@ -1658,9 +1664,23 @@ Phone contacts are not uploaded for automatic discovery of acquaintances. The ba
 
 ### 16.3. Notifications, widgets, and shortcuts
 
-Pact sends no push notifications. A request that arrives through a third-party app produces the notification of that app, and the user opens the attachment or the text in Pact. Pact shows a local notification only for an event that it observes while it runs, for example a Bluetooth LE transfer. A local notification only says that there is a new Pact request. The details open in the protected application after a context check.
+A request that arrives through a third-party app produces the notification of that app, and the user opens the attachment or the text in Pact. Pact shows a local notification for an event that it observes while it runs, for example a Bluetooth LE transfer. Each notification of Pact, local or remote, only says that there is a new Pact request. The details open in the protected application after a context check.
 
-CloudKit subscriptions can send a push without a server of the developer, because the Apple CloudKit server sends it when a record changes. Pact does not use this path in the first version: it gives no path for Android, and it puts trigger records into a third-party store. [CKSubscription][s-apple-cksubscription].
+A remote push is possible only through a free platform service that satisfies [§1.4](#14-autonomy-no-backend-of-its-own). The paths are different on the two platforms:
+
+- **iOS: CloudKit subscriptions.** The Apple CloudKit server sends a push when a record changes, so Pact needs no server of its own. [CKSubscription][s-apple-cksubscription].
+- **Android: no remote push.** APNs and FCM accept a message only from a sender that holds a credential of the project. A credential in the application is not secret, because each user can extract it. Thus APNs and FCM need a server, and Pact does not use them directly. No free Android path without a server is known.
+
+The CloudKit path has these rules:
+
+1. It works only between two iOS devices, and the two users must be signed in to iCloud. Each other pair of devices has no remote push.
+2. It is off by default. A user turns it on in the settings, after the application explains the disclosure of rule 6. The sender writes a trigger only for a contact who turned it on.
+3. The sender writes a trigger record into the public database of the Pact container. The recipient device has a `CKQuerySubscription` for each of its notification tags. The push shows one fixed localized text, with no contact name and no request data.
+4. A notification tag is a separate fresh 32-byte value from the system CSPRNG, for each relationship and direction. It MUST NOT be a routing reference ([RECIPIENT-KEY-LIFECYCLE.md](RECIPIENT-KEY-LIFECYCLE.md#routing-references)), because a record in the public database is readable by each user of the application. The parties exchange tags privately, the same as route bindings.
+5. A trigger record has only the tag. It has no capsule content, no request details, and no sender identity. The device still reads the capsule through a carrier, and the full verification applies. A trigger gives no permission.
+6. Disclosure: Apple sees the iCloud accounts that write and subscribe, the time, and the tags. Each user of the application can read the tags and the time of the triggers. A party that knows a tag can send unwanted pushes to its recipient. Such a push opens no request.
+
+The record schema, the deletion of triggers, the rotation of tags, and the rate limits are open in [§19](#19-decisions-to-finalize-before-production).
 
 A widget or a system shortcut can open a card or start the preparation of a request. It does not approve a critical action on the lock screen. A deep link does not bypass the review, the freshness policy, or the key authorization.
 
@@ -1962,6 +1982,7 @@ The project owner decided the questions below on 1 December 2026. The section th
 | External review | The cryptographic analysis of the frozen profile after Stage A; the implementation audit before Stage D ([§17.7](#177-external-review)) | The selection of the reviewers |
 | Zeroization | The `zeroize` crate, exactly version 1.9.2; the core has its own secret buffer type `SecretBytes` ([§15.7](#157-memory)) | The clearing of the session secrets at the vault lock ([§10.3](#103-vault-lock)) |
 | Panic hook | In release builds, one fixed line with the panic location, with no message and no backtrace; debug builds keep the default hook ([§15.6](#156-errors-and-panic-boundaries)) | The implementation of the hook |
+| Infrastructure | Decided on 17 December 2026: Pact uses only local devices and never operates a server; a free, optional service of the Apple or Google platform is permitted, for example for notifications ([§1.4](#14-autonomy-no-backend-of-its-own)). iOS uses CloudKit subscriptions for an opt-in remote push between two iOS devices; Android has no remote push ([§16.3](#163-notifications-widgets-and-shortcuts)) | The record schema and its security roles, the deletion of triggers, the rotation of notification tags, the rate limits, the CloudKit quotas, the privacy text and the App Store privacy label; device tests of delivery |
 | Process memory protection | Android: `android:memtagMode="sync"` in each build type ([§14.10](#1410-parser-and-mte)). iOS: Enhanced Security with enforced memory tagging and no soft mode in any configuration ([§13.5](#135-process-protection)) | Device tests of MTE and MIE; pointer authentication on iOS needs a Rust library for `arm64e` (a Tier 3 target), so the application has only an `arm64` slice |
 
 A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage-a-freeze-the-protocol)). Until then, the constructions that the specification calls candidates stay candidates. This register separates the invariants that are already described from the work that still needs real API tests, independent analysis, or a later specification.
@@ -1983,7 +2004,7 @@ A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage
 | ADR-011 | FS/PCS as a separate protocol | These properties do not come from one PQ KEM |
 | ADR-012 | OTP only as research | The strict assumptions are not compatible with a simple promise of an ordinary app |
 | ADR-013 | Attestation as evidence about the environment | It does not replace verification of the person and of the action meaning |
-| ADR-014 | No backend of its own in the first version | No server to block, seize, or compromise; the protocol does not need one for trust |
+| ADR-014 | No backend of its own, in each version; only optional free platform services of Apple and Google | No server to block, seize, or compromise; the protocol does not need one for trust |
 | ADR-015 | Capsules independent of the carrier | The same bytes go through a QR image, Bluetooth LE, a file, or a third-party app |
 | ADR-016 | Trust head in each signed message | Honest devices and forwarded events show a contact that a newer trust state exists, without a server |
 | ADR-017 | Two freshness profiles | Without push, a response can take hours; the weaker guarantee is explicit |

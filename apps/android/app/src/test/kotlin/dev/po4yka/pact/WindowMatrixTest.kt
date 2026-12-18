@@ -38,7 +38,9 @@ internal fun checkLayout(compose: ComposeContentTestRule, file: String) {
     vault.enterForeground { throw PactCoreException(PactErrorCategory.STORAGE_FAILURE) }
     compose.setContent {
         PactTheme(darkTheme = false) {
-            PactNavDisplay(onLeaveVault = vault::lock) { VaultScreen(vault) }
+            PactNavDisplay(onLeaveVault = vault::lock) { welcome ->
+                VaultScreen(vault, welcomeActions = welcome)
+            }
         }
     }
     compose.onNode(hasText("Vault") and hasClickAction()).assertIsSelected()

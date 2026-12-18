@@ -8,6 +8,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
@@ -17,6 +20,7 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -31,6 +35,7 @@ import com.github.takahirom.roborazzi.captureScreenRoboImage
 import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.Freshness
 import dev.po4yka.pact.core.ffi.KeyData
+import dev.po4yka.pact.core.ffi.SignedAnswer
 import java.time.Duration
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -328,4 +333,124 @@ class ReviewScreenTest {
         val flags = checkNotNull(ShadowDialog.getLatestDialog().window).attributes.flags
         assertTrue(flags and WindowManager.LayoutParams.FLAG_SECURE != 0)
     }
+
+    /**
+     * TalkBack starts the review at the contact header (docs/DESIGN.md §5.2): the header comes
+     * before the close action of the top app bar and before each decision button.
+     */
+    @Test
+    fun talkBackReadsTheContactHeaderFirst() {
+        show(model(), DecisionState.Reviewing)
+        val header = compose.onNodeWithText("Anna", useUnmergedTree = true).fetchSemanticsNode()
+        val close =
+            compose
+                .onNodeWithContentDescription("Close the request", useUnmergedTree = true)
+                .fetchSemanticsNode()
+        val decline =
+            compose.onNodeWithText("Decline request", useUnmergedTree = true).fetchSemanticsNode()
+        assertTrue(readsBefore(header, close))
+        assertTrue(readsBefore(header, decline))
+    }
+
+    /** After the decision, the screens keep the standard order: the top app bar comes first. */
+    @Test
+    fun theSignedAnswerKeepsTheTopAppBarFirst() {
+        show(model(), DecisionState.Signed(SignedAnswer(byteArrayOf(1), Decision.Approve)))
+        val close =
+            compose
+                .onNodeWithContentDescription("Close the request", useUnmergedTree = true)
+                .fetchSemanticsNode()
+        val send =
+            compose.onNodeWithText("Send the answer", useUnmergedTree = true).fetchSemanticsNode()
+        assertTrue(readsBefore(close, send))
+    }
+
+    @Test
+    fun aPromptCountOtherThanTwoShowsNoPromptLine() {
+        show(model(request(terms = CLAIM, prompts = 3)), DecisionState.Reviewing)
+        compose.onNodeWithText(APPROVE_CLAIM).performScrollTo().assertIsDisplayed()
+        assertEquals(0, compose.onAllNodes(hasText(PROMPT_LINE)).fetchSemanticsNodes().size)
+        compose.onRoot().assertAccessible()
+    }
+
+    @Test
+    fun theConfirmationStepShowsThePromptLineForTwoPrompts() {
+        show(model(request(terms = CLAIM, prompts = 2)), DecisionState.Confirming)
+        compose.waitForIdle()
+        compose.onNode(hasText(PROMPT_LINE) and hasAnyAncestor(isDialog())).assertExists()
+    }
+
+    @Test
+    fun theConfirmationStepShowsNoPromptLineForThreePrompts() {
+        compose.mainClock.autoAdvance = false
+        show(model(request(terms = CLAIM, prompts = 3)), DecisionState.Confirming)
+        compose.mainClock.advanceTimeBy(FRAMES)
+        focusDialog(true)
+        compose.mainClock.advanceTimeBy(INPUT_PROTECTION_MILLIS + FRAMES)
+        compose.onNode(hasText(APPROVE_CLAIM) and hasAnyAncestor(isDialog())).assertIsEnabled()
+        assertEquals(0, compose.onAllNodes(hasText(PROMPT_LINE)).fetchSemanticsNodes().size)
+        compose.onNode(isDialog()).assertAccessible()
+    }
+
+    @Test
+    fun theConfirmationStepReadsTheAmountWithTheNameOfItsCurrency() {
+        show(model(request(terms = CLAIM)), DecisionState.Confirming)
+        compose.waitForIdle()
+        compose
+            .onNode(
+                hasContentDescription("Georgian lari", substring = true, ignoreCase = true) and
+                    hasAnyAncestor(isDialog()),
+                useUnmergedTree = true,
+            )
+            .assertExists()
+    }
+
+    @Test
+    fun theDarkConfirmationStep() {
+        compose.mainClock.autoAdvance = false
+        show(model(request(terms = CLAIM, prompts = 2)), DecisionState.Confirming, dark = true)
+        compose.mainClock.advanceTimeBy(FRAMES)
+        focusDialog(true)
+        compose.mainClock.advanceTimeBy(INPUT_PROTECTION_MILLIS + FRAMES)
+        compose.onNode(hasText(APPROVE_CLAIM) and hasAnyAncestor(isDialog())).assertIsEnabled()
+        compose.onNode(isDialog()).assertAccessible()
+        captureScreenRoboImage("$SHOTS/confirmation_claim_dark.png")
+    }
+
+    /** At a font scale of 2 the terms scroll, and both actions of the step stay on the screen. */
+    @Test
+    fun theConfirmationStepAtLargeText() {
+        RuntimeEnvironment.setFontScale(2f)
+        compose.mainClock.autoAdvance = false
+        show(model(request(terms = CLAIM, prompts = 2)), DecisionState.Confirming)
+        compose.mainClock.advanceTimeBy(FRAMES)
+        focusDialog(true)
+        compose.mainClock.advanceTimeBy(INPUT_PROTECTION_MILLIS + FRAMES)
+        compose.onNode(hasText(APPROVE_CLAIM) and hasAnyAncestor(isDialog())).assertIsDisplayed()
+        compose.onNodeWithText("Cancel").assertIsDisplayed()
+        compose.onNode(isDialog()).assertAccessible()
+        captureScreenRoboImage("$SHOTS/confirmation_claim_large.png")
+    }
+}
+
+private const val PROMPT_LINE = "Your device asks you to confirm 2 times."
+
+/**
+ * True when TalkBack reads [first] before [second]. The order follows the rule of Compose: at the
+ * lowest common ancestor, the child with the smaller traversal index comes first, then the child
+ * that is higher on the screen. The helper does not model rows of nodes side by side. Neither node
+ * can be an ancestor of the other.
+ */
+private fun readsBefore(first: SemanticsNode, second: SemanticsNode): Boolean {
+    val firstPath = generateSequence(first) { it.parent }.toList().asReversed()
+    val secondPath = generateSequence(second) { it.parent }.toList().asReversed()
+    val split = firstPath.indices.firstOrNull { firstPath[it].id != secondPath.getOrNull(it)?.id }
+    require(split != null && split < secondPath.size) {
+        "One node is an ancestor of the other."
+    }
+    val a = firstPath[split]
+    val b = secondPath[split]
+    val indexA = a.config.getOrNull(SemanticsProperties.TraversalIndex) ?: 0f
+    val indexB = b.config.getOrNull(SemanticsProperties.TraversalIndex) ?: 0f
+    return if (indexA != indexB) indexA < indexB else a.boundsInRoot.top < b.boundsInRoot.top
 }

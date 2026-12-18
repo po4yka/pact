@@ -152,6 +152,8 @@ CHECKS: tuple[Check, ...] = (
           cwd="apps/android", slow=True, ci=_same("./gradlew -Ppact.detekt=true detektMain detektTest")),
     Check("ios", "XCFramework", "tools/packaging/build-xcframework.sh",
           ci=_same("tools/packaging/build-xcframework.sh")),
+    Check("ios", "XCFramework with the trial path", "tools/packaging/build-xcframework.sh --trial",
+          ci=_same("tools/packaging/build-xcframework.sh --trial")),
     Check("ios", "format", "apps/ios/format.sh --check", ci=_same("apps/ios/format.sh --check")),
     Check("ios", "SwiftLint", "apps/ios/lint.sh", ci=_same("apps/ios/lint.sh")),
     Check("ios", "SwiftLint analyzer", "apps/ios/analyze.sh", slow=True, ci=_same("apps/ios/analyze.sh")),

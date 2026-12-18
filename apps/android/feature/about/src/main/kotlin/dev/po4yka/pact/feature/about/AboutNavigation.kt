@@ -20,6 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
+import dev.po4yka.pact.core.designsystem.PactTheme
 import dev.po4yka.pact.core.ffi.ProfileId
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.modules.PolymorphicModuleBuilder
@@ -36,10 +37,14 @@ import kotlinx.serialization.modules.subclass
  */
 @Serializable data class ProfileKey(val profileId: String) : NavKey
 
+/** A sample answer never opens an inbox, even in a build with a trial session. */
+@Serializable data object ReplyPracticeKey : NavKey
+
 /** Registers the serializers of the navigation keys of this feature. */
 fun PolymorphicModuleBuilder<NavKey>.aboutNavKeys() {
     subclass(ContactsKey::class)
     subclass(RequestsKey::class)
+    subclass(ReplyPracticeKey::class)
     subclass(AboutKey::class)
     subclass(ProfileKey::class)
 }
@@ -65,6 +70,7 @@ fun EntryProviderScope<NavKey>.aboutEntries(
 ) {
     val open: (ProfileId) -> Unit = { onOpenProfile(ProfileKey(it.value)) }
     entry<ContactsKey> { ContactPractice() }
+    entry<ReplyPracticeKey> { RequestPractice() }
     entry<RequestsKey> { requests()?.invoke() ?: RequestPractice() }
     entry<AboutKey> {
         AboutLayout(
@@ -110,11 +116,7 @@ internal fun AboutLayout(
                 Box(Modifier.width(listWidth)) { list() }
                 VerticalDivider()
                 Surface(Modifier.weight(1f).fillMaxSize().then(paneModifier)) {
-                    Crossfade(
-                        targetState = selection,
-                        animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
-                        label = "Profile details",
-                    ) { profile ->
+                    val pane: @Composable (ProfileKey?) -> Unit = { profile ->
                         if (profile == null) {
                             Box(Modifier.padding(24.dp), contentAlignment = Alignment.Center) {
                                 Text(
@@ -126,6 +128,14 @@ internal fun AboutLayout(
                             detail(profile)
                         }
                     }
+                    if (PactTheme.motionEnabled) {
+                        Crossfade(
+                            targetState = selection,
+                            animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+                            label = "Profile details",
+                            content = { pane(it) },
+                        )
+                    } else pane(selection)
                 }
             }
         } else if (selection == null) {

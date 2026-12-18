@@ -31,7 +31,8 @@ import dev.po4yka.pact.core.ffi.TrustState
  * The pairing flow needs the camera and a QR image. [qrMatrix] makes the grid of a QR part, and
  * [scanner] is the camera slot. Without one of them the inbox has no pairing action, as in a
  * release build. [onOpenCameraSettings] opens the system settings of the app when the camera is not
- * allowed. It is null when the app cannot open them.
+ * allowed. It is null when the app cannot open them. [haptics] is the vault preference for system
+ * feedback: when it is false, the result plays no feedback pattern (docs/DESIGN.md §2.5).
  */
 @Composable
 fun RequestsHost(
@@ -42,6 +43,7 @@ fun RequestsHost(
     qrMatrix: ((String) -> QrMatrix)? = null,
     scanner: PairingScanner? = null,
     onOpenCameraSettings: (() -> Unit)? = null,
+    haptics: Boolean = true,
 ) {
     val route by model.route.collectAsState()
     val backProgress = rememberBackProgress()
@@ -58,7 +60,12 @@ fun RequestsHost(
         RequestRoute.Inbox -> InboxRoute(model, onEndSession, pairing != null, modifier)
         is RequestRoute.Review -> ReviewRoute(model, current, modifier.backPreview(backProgress))
         is RequestRoute.Result ->
-            ResultScreen(current.result, model::back, modifier.backPreview(backProgress))
+            ResultScreen(
+                current.result,
+                model::back,
+                modifier.backPreview(backProgress),
+                haptics = haptics,
+            )
         is RequestRoute.Send -> SendRoute(model, current.kind, modifier.backPreview(backProgress))
         is RequestRoute.Pairing ->
             if (pairing != null) {

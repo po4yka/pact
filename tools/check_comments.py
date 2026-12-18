@@ -56,6 +56,8 @@ SKIP_PREFIXES: tuple[str, ...] = (
     "apps/ios/Packages/PactCoreFFI/Sources/PactTrialBindings/",
     "apps/ios/Packages/PactCoreFFI/Headers/PactTrialRustFFI/",
     "supply-chain/",
+    "fuzz/supply-chain/",
+    "tools/compatibility/approval-exchange/supply-chain/",
     "apps/android/gradle/wrapper/",
 )
 SKIP_NAMES = {"verification-metadata.xml", "gradlew"}

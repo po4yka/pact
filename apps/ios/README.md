@@ -79,6 +79,7 @@ Run `tools/packaging/build-xcframework.sh` before each script that builds or tes
 - `lint.sh` runs SwiftLint 0.65.1 with the command plugin of the package `Tools/`. `analyze.sh` runs the analyzer rules of SwiftLint on the compiler log of a clean build for the simulator.
 - `check-enhanced-security.sh` runs `tools/check_enhanced_security.py` (the entitlements and the build settings of Debug and Release: enforced memory tagging, no soft mode). Then it builds Release for a generic iOS device without signing, to show that the application links with the Rust XCFramework, and it checks that the executable has only the arm64 slice.
 - `voiceover.sh` runs the VoiceOver UI test (see "Tests").
+- `performance.sh` runs the optional motion performance UI tests with the test plan `PactPerformance` (`docs/PERFORMANCE.md`). The `Pact` test plan skips them.
 
 ## Rules
 

@@ -41,7 +41,7 @@ sequenceDiagram
 - **Typed intents.** The user confirms a structured action with exact terms, not free text from a remote party.
 - **Two mandatory signatures.** Each approval carries an ECDSA P-256 signature and an ML-DSA-87 signature. The verifier requires both.
 - **End-to-end encrypted capsules.** The candidate profile is HPKE Base with X-Wing (ML-KEM-768 + X25519), HKDF-SHA-256, and AES-256-GCM.
-- **No backend of its own.** Pact is two mobile applications and no server. Capsules go through channels that Pact does not operate: QR codes, Bluetooth LE, files, or a third-party messenger. A carrier sees ciphertext only and cannot change a trusted key bundle. There are no push notifications: a third-party app that carries a capsule shows its own notification.
+- **Local devices only.** Pact is two mobile applications and no server, in this version and in later versions. Capsules go through channels that Pact does not operate: QR codes, Bluetooth LE, files, or a third-party messenger. A carrier sees ciphertext only and cannot change a trusted key bundle. Pact can use a free service of the Apple or Google platform, for example for notifications, but no function depends on it. Between two iOS devices, the users can turn on a push through CloudKit. In each other case, a third-party app that carries a capsule shows its own notification.
 - **Commit before release.** A result is durably stored before the UI shows it or the transport sends it.
 
 ## Core decisions
@@ -49,7 +49,7 @@ sequenceDiagram
 | Area | Decision |
 | --- | --- |
 | Platforms | iOS 27+ and Android 17 / API 37+ |
-| Infrastructure | No relay, account service, or push service of its own |
+| Infrastructure | No relay, account service, or push service of its own; only optional free services of the Apple and Google platforms |
 | Shared core | Rust: protocol state, verification, policies, serialization, cryptographic providers |
 | iOS client | Native SwiftUI, CryptoKit, Secure Enclave, Keychain, LocalAuthentication |
 | Android client | Native Kotlin and Jetpack Compose, Android Keystore / KeyMint, BiometricPrompt |
@@ -58,7 +58,7 @@ sequenceDiagram
 | Recovery | New device keys, and a separate confirmation that links them to the earlier contact |
 | First version | Small requests and responses; no built-in messenger and no custom ratchet |
 
-The first version does not include a relay server, push notifications, messaging with forward secrecy, remote pairing through a short code, group quorum and guardian recovery, an SDK for third-party applications, attachments, or automation of payments. The specification describes their direction only.
+The first version does not include messaging with forward secrecy, remote pairing through a short code, group quorum and guardian recovery, an SDK for third-party applications, attachments, or automation of payments. The specification describes their direction only.
 
 ## Documentation
 
@@ -68,6 +68,7 @@ The first version does not include a relay server, push notifications, messaging
 | [docs/CRYPTOGRAPHY.md](docs/CRYPTOGRAPHY.md) | Cryptographic profiles, keys and their lifecycle, deterministic encoding, signed objects, capsule and vault encryption, forward secrecy limits, library selection, and test vectors |
 | [docs/PLATFORM-STACK.md](docs/PLATFORM-STACK.md) | Frameworks, libraries, tools, and versions of the iOS and Android applications: build, UI and design, navigation, dependency injection, tests, module structure, and the excluded technologies |
 | [docs/STATIC-ANALYSIS.md](docs/STATIC-ANALYSIS.md) | Formatters, linters, static analyzers, supply-chain checks, local hooks, and CI gates of the Rust core and the two applications |
+| [docs/PERFORMANCE.md](docs/PERFORMANCE.md) | Motion acceptance checks and optional frame timing measurements on a device |
 | [docs/DESIGN.md](docs/DESIGN.md) | Interface design of the two applications: principles, color, typography, status presentation, components, screen patterns, writing rules, accessibility, and the excluded patterns |
 | [docs/research/2026-11-30-technology-review.md](docs/research/2026-11-30-technology-review.md) | Review of the standards, platform interfaces, libraries, carriers, and prior art against primary sources, with proposed changes to the specification |
 | [docs/research/2026-12-02-minimalist-app-design-review.md](docs/research/2026-12-02-minimalist-app-design-review.md) | Review of the interface patterns of minimalist and focus applications, and their relevance to Pact |
