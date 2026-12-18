@@ -10,8 +10,23 @@ nonisolated func requestsText(_ value: String.LocalizationValue) -> LocalizedStr
     LocalizedStringResource(value, bundle: .atURL(Bundle.module.bundleURL))
 }
 
+/// A text whose English value is also the value of another key with a
+/// different translation.
+nonisolated func requestsText(
+    key: StaticString,
+    _ value: String.LocalizationValue
+) -> LocalizedStringResource {
+    LocalizedStringResource(key, defaultValue: value, bundle: .atURL(Bundle.module.bundleURL))
+}
+
 /// The reason that a system prompt shows (docs/DESIGN.md §5.2.3 item 3).
 public nonisolated enum ApprovalPromptReason {
+    /// The reason of the system prompts that sign a contact check of this
+    /// device.
+    public static var contactCheck: String {
+        String(localized: requestsText("Send a contact check"))
+    }
+
     /// The localized reason of the prompt for `step` of `decision`. With one
     /// prompt the text has no step. With two prompts it names the step.
     public static func text(for decision: ApprovalDecision, step: AuthorizationStep) -> String {

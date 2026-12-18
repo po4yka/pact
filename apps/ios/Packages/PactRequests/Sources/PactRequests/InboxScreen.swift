@@ -1,0 +1,197 @@
+// SPDX-License-Identifier: MPL-2.0
+
+import PactCoreFFI
+import SwiftUI
+
+/// The inbox of the requests area: the open request of the contact, the
+/// request of this device that waits, and the answer to send. With one
+/// operation at a time, each kind has one row at most.
+///
+/// The navigation bar does not collapse, and the tab bar stays visible.
+struct InboxScreen: View {
+    let model: InboxModel
+    /// The manual end of the trial session. `nil` hides "End session".
+    let onEndSession: (() -> Void)?
+    /// A fixed time for snapshot tests. `nil` uses the timeline.
+    var now: Date?
+
+    @State private var confirmingEnd = false
+
+    /// The trial path has no contact name.
+    private var label: String { String(localized: requestsText("Paired device")) }
+
+    var body: some View {
+        List {
+            if let message = model.message {
+                Section {
+                    Text(text(of: message))
+                        .accessibilityIdentifier("inbox.message")
+                }
+            }
+            if model.hasContact {
+                rows
+                actions
+            } else {
+                Section {
+                } footer: {
+                    Text(
+                        requestsText("Pair with a contact in person to send and receive requests.")
+                    )
+                    .font(.body)
+                    .foregroundStyle(Color(uiColor: .label))
+                    .accessibilityIdentifier("inbox.noContact")
+                }
+            }
+            if onEndSession != nil, model.hasSessionState {
+                Section {
+                    Button(role: .destructive) {
+                        confirmingEnd = true
+                    } label: {
+                        Text(requestsText("End session"))
+                            .foregroundStyle(Color(uiColor: .label))
+                    }
+                    .accessibilityIdentifier("inbox.endSession")
+                }
+            }
+        }
+        .navigationTitle(Text(requestsText("Requests")))
+        .navigationBarTitleDisplayMode(.inline)
+        .onChange(of: model.message) { _, message in
+            guard let message else { return }
+            AccessibilityNotification.Announcement(String(localized: text(of: message))).post()
+        }
+        .sheet(isPresented: $confirmingEnd) {
+            ConfirmationSheet(
+                title: requestsText("End the session?"),
+                message: requestsText(
+                    "Pact forgets the paired device and the open requests. To continue, pair again."
+                ),
+                action: requestsText("End session"),
+                destructive: true,
+                identifier: "inbox.endConfirmation"
+            ) {
+                onEndSession?()
+            }
+        }
+    }
+
+    @ViewBuilder private var rows: some View {
+        Section {
+            if model.incoming == nil, !model.outgoing, !model.answer {
+                Text(requestsText("No requests."))
+                    .accessibilityIdentifier("inbox.empty")
+            }
+            if let incoming = model.incoming {
+                incomingRow(incoming)
+            }
+            if model.outgoing {
+                row(
+                    headline: requestsText("Contact check for \(label)"),
+                    detail: requestsText("Waiting for an answer"),
+                    kind: .request,
+                    identifier: "inbox.outgoing"
+                )
+            }
+            if model.answer {
+                row(
+                    headline: requestsText("Your answer to \(label)"),
+                    detail: nil,
+                    kind: .answer,
+                    identifier: "inbox.answer"
+                )
+            }
+        }
+    }
+
+    private func incomingRow(_ incoming: ApprovalReview) -> some View {
+        Button {
+            Task { await model.openIncoming() }
+        } label: {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(requestsText("Contact check from \(label)"))
+                    .font(.headline)
+                DeadlineText(
+                    expiresAt: incoming.expiresAt,
+                    freshness: incoming.freshness,
+                    now: now
+                )
+                .font(.subheadline)
+                .foregroundStyle(Color(uiColor: .label))
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .foregroundStyle(Color(uiColor: .label))
+        .accessibilityHint(Text(requestsText("Review the request")))
+        .accessibilityIdentifier("inbox.incoming")
+    }
+
+    private func row(
+        headline: LocalizedStringResource,
+        detail: LocalizedStringResource?,
+        kind: SendKind,
+        identifier: String
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(headline)
+                .font(.headline)
+            if let detail {
+                Text(detail)
+                    .font(.subheadline)
+                    .foregroundStyle(Color(uiColor: .label))
+            }
+            Button(requestsText("Send again")) { model.send(kind) }
+                .buttonStyle(.borderless)
+                .accessibilityLabel(
+                    Text(
+                        "\(String(localized: requestsText("Send again"))). \(String(localized: headline))"
+                    )
+                )
+                .accessibilityIdentifier("\(identifier).sendAgain")
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier(identifier)
+    }
+
+    @ViewBuilder private var actions: some View {
+        Section {
+            if !model.outgoing, model.incoming == nil {
+                Button {
+                    Task { await model.sendContactCheck() }
+                } label: {
+                    Text(requestsText("Send a contact check"))
+                        .font(.title3.bold())
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
+                .listRowSeparator(.hidden)
+                .accessibilityIdentifier("inbox.sendContactCheck")
+            }
+            PasteButton(payloadType: String.self) { strings in
+                let text = strings.first
+                Task { @MainActor in await model.paste(text) }
+            }
+            .frame(maxWidth: .infinity)
+            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
+            .accessibilityIdentifier("inbox.paste")
+        } footer: {
+            Text(requestsText("Paste from a message"))
+                .foregroundStyle(Color(uiColor: .label))
+        }
+    }
+
+    private func text(of message: InboxMessage) -> LocalizedStringResource {
+        switch message {
+        case .nothingUsable:
+            requestsText("The clipboard has no Pact request or answer.")
+        case .couldNotOpen:
+            requestsText("Pact could not open this message. The session with \(label) ended.")
+        case .requestFailed:
+            requestsText("Pact could not make the request. The session with \(label) ended.")
+        }
+    }
+}

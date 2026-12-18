@@ -1,0 +1,325 @@
+// SPDX-License-Identifier: MPL-2.0
+
+#if DEBUG && canImport(PactTrialRustFFI)
+    internal import Dispatch
+    internal import Foundation
+    internal import PactTrialBindings
+
+    /// The trial session of the Rust core. A serial queue runs each call, so
+    /// a blocking authorization prompt never blocks the main thread.
+    final class RustTrialEngine: TrialEngine {
+        private let exchange: TrialExchange
+        private let queue = DispatchQueue(label: "dev.po4yka.pact.trial", qos: .userInitiated)
+
+        init(signer: any TrialSigner, authorizationPrompts: Int) throws(TrialFailure) {
+            guard let prompts = UInt8(exactly: authorizationPrompts) else { throw .rejected }
+            do {
+                exchange = try TrialExchange(
+                    native: TrialNativeBridge(signer: signer),
+                    authorizationPrompts: prompts
+                )
+            } catch {
+                throw TrialFailure(error)
+            }
+        }
+
+        func offer() async throws(TrialFailure) -> Data {
+            try await run { try $0.offer() }
+        }
+
+        func compare(peer: Data) async throws(TrialFailure) -> TrialComparisonCode {
+            try await run { TrialComparisonCode(try $0.compare(peer: peer)) }
+        }
+
+        func introduce() async throws(TrialFailure) -> Data {
+            try await run { try $0.introduce() }
+        }
+
+        func inspect(introduction: Data) async throws(TrialFailure) -> TrialComparisonCode {
+            try await run { TrialComparisonCode(try $0.inspect(introduction: introduction)) }
+        }
+
+        func pair() async throws(TrialFailure) {
+            try await run { try $0.pair() }
+        }
+
+        func hasContact() async -> Bool {
+            (try? await run { try $0.contact() != nil }) ?? false
+        }
+
+        func requestContactCheck() async throws(TrialFailure) -> Data {
+            try await run { try $0.request(intent: .contactCheck) }
+        }
+
+        func review(capsule: Data) async throws(TrialFailure) -> ApprovalReview {
+            try await run { ApprovalReview(try $0.review(capsule: capsule)) }
+        }
+
+        func decide(
+            _ operation: OperationID,
+            decision: ApprovalDecision
+        ) async throws(TrialFailure) -> Data {
+            let value: TrialDecision =
+                switch decision {
+                case .approve: .approve
+                case .decline: .decline
+                }
+            return try await run { try $0.decide(operationId: operation.bytes, decision: value) }
+        }
+
+        func accept(reply: Data) async throws(TrialFailure) -> ApprovalOutcome {
+            try await run { ApprovalOutcome(try $0.accept(reply: reply)) }
+        }
+
+        func lock() {
+            exchange.lock()
+        }
+
+        private func run<Value: Sendable>(
+            _ call: @escaping @Sendable (TrialExchange) throws -> Value
+        ) async throws(TrialFailure) -> Value {
+            let exchange = exchange
+            let result: Result<Value, TrialFailure> = await withCheckedContinuation { waiter in
+                queue.async {
+                    do {
+                        waiter.resume(returning: .success(try call(exchange)))
+                    } catch {
+                        waiter.resume(returning: .failure(TrialFailure(error)))
+                    }
+                }
+            }
+            return try result.get()
+        }
+    }
+
+    /// Passes the callbacks of the core to the signer of the application.
+    private final class TrialNativeBridge: TrialNative {
+        private let signer: any TrialSigner
+
+        init(signer: any TrialSigner) {
+            self.signer = signer
+        }
+
+        func keys() throws -> TrialPublicKeys {
+            try bridged { () throws(TrialFailure) in TrialPublicKeys(try signer.approvalKeys()) }
+        }
+
+        func managementKeys() throws -> TrialPublicKeys {
+            try bridged { () throws(TrialFailure) in TrialPublicKeys(try signer.managementKeys()) }
+        }
+
+        func signClassic(message: Data, step: TrialStep) throws -> Data {
+            try bridged { () throws(TrialFailure) in
+                try signer.signClassic(message, step: AuthorizationStep(step))
+            }
+        }
+
+        func signQuantum(message: Data, step: TrialStep) throws -> Data {
+            try bridged { () throws(TrialFailure) in
+                try signer.signQuantum(message, step: AuthorizationStep(step))
+            }
+        }
+
+        func clock() throws -> TrialClock {
+            TrialClock(
+                elapsedMillis: Self.monotonicMillis(),
+                utcMillis: UInt64(max(0, Date().timeIntervalSince1970 * 1000))
+            )
+        }
+
+        /// Gives the core its own error for a failure of the signer.
+        private func bridged<Value>(_ body: () throws(TrialFailure) -> Value) throws -> Value {
+            do {
+                return try body()
+            } catch {
+                throw TrialError(error)
+            }
+        }
+
+        /// Milliseconds since boot, sleep included, like `ContinuousClock`.
+        private static func monotonicMillis() -> UInt64 {
+            clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW) / 1_000_000
+        }
+    }
+
+    extension TrialFailure {
+        /// Maps an error of a call of the core.
+        init(_ error: any Error) {
+            guard let error = error as? TrialError else {
+                self = .internalFailure
+                return
+            }
+            switch error {
+            case .Rejected: self = .rejected
+            case .Stale: self = .stale
+            case .Unavailable: self = .unavailable
+            case .Cancelled: self = .cancelled
+            case .InternalFailure: self = .internalFailure
+            case .OutcomeUnknown: self = .outcomeUnknown
+            }
+        }
+    }
+
+    extension TrialError {
+        init(_ failure: TrialFailure) {
+            switch failure {
+            case .rejected: self = .Rejected
+            case .stale: self = .Stale
+            case .unavailable: self = .Unavailable
+            case .cancelled: self = .Cancelled
+            case .internalFailure: self = .InternalFailure
+            case .outcomeUnknown: self = .OutcomeUnknown
+            }
+        }
+    }
+
+    extension TrialPublicKeys {
+        init(_ keys: TrialKeys) {
+            self.init(classic: keys.classic, quantum: keys.quantum)
+        }
+    }
+
+    extension AuthorizationStep {
+        init(_ step: TrialStep) {
+            self.init(position: Int(step.position), total: Int(step.total))
+        }
+    }
+
+    extension TrialComparisonCode {
+        init(_ code: TrialComparison) {
+            self.init(position: Int(code.position), total: Int(code.total), groups: code.groups)
+        }
+    }
+
+    extension ApprovalReview {
+        init(_ review: TrialReview) {
+            let keyDataCurrent: Bool =
+                switch review.keyData {
+                case .current: true
+                case .notCurrent: false
+                }
+            self.init(
+                operationID: OperationID(bytes: review.operationId),
+                requester: review.requester,
+                requesterDevice: review.requesterDevice,
+                requesterTrust: RequesterTrust(review.requesterTrust),
+                terms: ApprovalTerms(review.terms),
+                freshness: ApprovalFreshness(review.freshness),
+                expiresAt: review.expiresAt,
+                keyDataCurrent: keyDataCurrent,
+                permittedDecisions: review.permittedDecisions.map(ApprovalDecision.init),
+                authorizationPrompts: Int(review.authorizationPrompts),
+                firstApprovalCommitted: review.firstApprovalCommitted,
+                trustedConfirmationRequired: review.trustedConfirmationRequired
+            )
+        }
+    }
+
+    extension RequesterTrust {
+        init(_ state: TrialTrustState) {
+            switch state {
+            case .verified: self = .verified
+            case .unverified: self = .unverified
+            case .changePending: self = .changePending
+            case .stale: self = .stale
+            case .suspended: self = .suspended
+            case .revoked: self = .revoked
+            case .recoveryPending: self = .recoveryPending
+            }
+        }
+    }
+
+    extension ApprovalTerms {
+        init(_ terms: TrialReviewTerms) {
+            switch terms {
+            case .contactCheck: self = .contactCheck
+            }
+        }
+    }
+
+    extension ApprovalFreshness {
+        init(_ profile: TrialFreshnessProfile) {
+            switch profile {
+            case .interactive: self = .interactive
+            case .deferred: self = .deferred
+            }
+        }
+    }
+
+    extension ApprovalDecision {
+        init(_ decision: TrialDecision) {
+            switch decision {
+            case .approve: self = .approve
+            case .decline: self = .decline
+            }
+        }
+    }
+
+    extension ApprovalIntent {
+        init(_ intent: TrialIntentKind) {
+            switch intent {
+            case .contactCheck: self = .contactCheck
+            case .claimConfirmation: self = .claimConfirmation
+            }
+        }
+    }
+
+    extension RequesterLink {
+        init(_ link: TrialContactLink) {
+            switch link {
+            case .verifiedInPerson: self = .verifiedInPerson
+            case .notVerified: self = .notVerified
+            }
+        }
+    }
+
+    extension ResultFactStatus {
+        init(_ status: TrialFactStatus) {
+            switch status {
+            case .confirmed: self = .confirmed
+            case .needsAttention: self = .needsAttention
+            case .failed: self = .failed
+            case .notChecked: self = .notChecked
+            }
+        }
+    }
+
+    extension ResultFactSubject {
+        init(_ subject: TrialFactSubject) {
+            switch subject {
+            case .contactLink(let link): self = .contactLink(RequesterLink(link))
+            case .responseOwner: self = .responseOwner
+            case .meaning(let intent, let decision):
+                self = .meaning(
+                    intent: ApprovalIntent(intent),
+                    decision: decision.map(ApprovalDecision.init)
+                )
+            case .freshness(let profile, let delaySeconds):
+                self = .freshness(ApprovalFreshness(profile), delaySeconds: delaySeconds)
+            case .keyData(let status):
+                let current: Bool =
+                    switch status {
+                    case .current: true
+                    case .notCurrent: false
+                    }
+                self = .keyData(current: current)
+            case .trustedDisplay: self = .trustedDisplay
+            }
+        }
+    }
+
+    extension ApprovalOutcome {
+        init(_ result: TrialResult) {
+            self.init(
+                facts: result.facts.map {
+                    ResultFact(
+                        subject: ResultFactSubject($0.subject),
+                        status: ResultFactStatus($0.status)
+                    )
+                },
+                headline: result.headline.map(Int.init),
+                decision: result.decision.map(ApprovalDecision.init)
+            )
+        }
+    }
+#endif

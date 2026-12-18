@@ -1,0 +1,284 @@
+// SPDX-License-Identifier: MPL-2.0
+
+import UIKit
+import XCTest
+
+/// The inbox and the send screen of the trial path (ADR-038) with the
+/// scenarios of `UITestTrial`: an in-process peer plays the contact, and a
+/// signer without a system prompt replaces the passcode prompt, which a
+/// simulator test cannot answer. Each screen gets the accessibility audit
+/// in English, in Russian, in the dark appearance and at large text, with
+/// the exclusions of `auditInClearView` and one measured exclusion: see
+/// `isMeasuredClippedReport`.
+nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
+    override func setUp() async throws {
+        continueAfterFailure = false
+    }
+
+    private static let configurations = [
+        FlowConfiguration(name: "en"),
+        FlowConfiguration(name: "ru", russian: true),
+        FlowConfiguration(name: "dark", dark: true),
+        FlowConfiguration(name: "ax", largeText: true),
+    ]
+
+    @MainActor
+    private func launch(
+        _ scenario: String,
+        _ configuration: FlowConfiguration = FlowConfiguration(name: "en")
+    )
+        -> XCUIApplication
+    {
+        launch(configuration, extra: ["-PactUITestTrial", scenario])
+    }
+
+    @MainActor
+    func testAuditOfTheInboxStates() throws {
+        for configuration in Self.configurations {
+            for (scenario, identifier) in [
+                ("noPasscode", "requests.passcode"),
+                ("noContact", "inbox.noContact"),
+                ("paired", "inbox.empty"),
+                ("incoming", "inbox.incoming"),
+            ] {
+                let app = launch(scenario, configuration)
+                if scenario == "incoming" {
+                    let back = app.navigationBars.buttons.firstMatch
+                    XCTAssertTrue(back.waitForExistence(timeout: Self.timeout))
+                    back.tap()
+                }
+                XCTAssertTrue(
+                    element(app, identifier).waitForExistence(timeout: Self.timeout),
+                    "\(scenario) \(configuration.name)"
+                )
+                capture(app, name: "trial-\(scenario)-\(configuration.name)")
+                try auditInClearView(app) { issue in
+                    Self.isMeasuredClippedReport(issue, app: app, configuration: configuration)
+                }
+                app.terminate()
+            }
+        }
+    }
+
+    @MainActor
+    func testConfirmingTheEndEndsTheSession() throws {
+        let app = launch("paired")
+        let end = element(app, "inbox.endSession")
+        XCTAssertTrue(end.waitForExistence(timeout: Self.timeout))
+        scrollTo(end, in: app)
+        end.tap()
+        let confirm = element(app, "inbox.endConfirmation.action")
+        XCTAssertTrue(confirm.waitForExistence(timeout: Self.timeout))
+        waitUntilStill(confirm)
+        capture(app, name: "trial-end-confirmation")
+        try auditInClearView(app)
+        confirm.tap()
+        XCTAssertTrue(element(app, "inbox.noContact").waitForExistence(timeout: Self.timeout))
+        XCTAssertFalse(element(app, "inbox.endSession").exists)
+    }
+
+    @MainActor
+    func testCancellingTheEndKeepsTheSession() throws {
+        let app = launch("paired", FlowConfiguration(name: "ru", russian: true, dark: true))
+        let end = element(app, "inbox.endSession")
+        XCTAssertTrue(end.waitForExistence(timeout: Self.timeout))
+        scrollTo(end, in: app)
+        end.tap()
+        let cancel = element(app, "inbox.endConfirmation.cancel")
+        XCTAssertTrue(cancel.waitForExistence(timeout: Self.timeout))
+        XCTAssertEqual(cancel.label, "Отмена")
+        waitUntilStill(cancel)
+        capture(app, name: "trial-end-confirmation-ru-dark")
+        try auditInClearView(app)
+        cancel.tap()
+        XCTAssertTrue(element(app, "inbox.empty").waitForExistence(timeout: Self.timeout))
+        XCTAssertTrue(element(app, "inbox.endSession").exists)
+    }
+
+    @MainActor
+    func testTheEndConfirmationHasTheEndAndTheCancelAction() throws {
+        let app = launch("paired")
+        let end = element(app, "inbox.endSession")
+        XCTAssertTrue(end.waitForExistence(timeout: Self.timeout))
+        scrollTo(end, in: app)
+        end.tap()
+        let action = element(app, "inbox.endConfirmation.action")
+        XCTAssertTrue(action.waitForExistence(timeout: Self.timeout))
+        XCTAssertEqual(action.label, "End session")
+        XCTAssertEqual(element(app, "inbox.endConfirmation.cancel").label, "Cancel")
+        XCTAssertTrue(
+            element(app, "inbox.endConfirmation.message").label.hasPrefix(
+                "Pact forgets the paired device"
+            )
+        )
+    }
+
+    /// The answer of an approval: "Send the answer" first, then the send
+    /// screen, then the full explanation before the first share. Cancel
+    /// shares nothing.
+    @MainActor
+    func testTheSignedAnswerLeadsToTheSendScreenAndTheExplanation() throws {
+        for configuration in Self.configurations {
+            let app = launch("incoming", configuration)
+            XCTAssertTrue(element(app, "review.header").waitForExistence(timeout: Self.timeout))
+            let decline = element(app, "review.decision.decline")
+            scrollTo(decline, in: app)
+            XCTAssertTrue(decline.waitForExistence(timeout: Self.timeout), configuration.name)
+            decline.tap()
+            let send = element(app, "flow.committed.send")
+            XCTAssertTrue(send.waitForExistence(timeout: Self.timeout), configuration.name)
+            waitUntilStill(send)
+            capture(app, name: "trial-signed-\(configuration.name)")
+            try auditInClearView(app)
+            send.tap()
+            let action = element(app, "send.action")
+            XCTAssertTrue(action.waitForExistence(timeout: Self.timeout))
+            capture(app, name: "trial-send-\(configuration.name)")
+            try auditInClearView(app) { issue in
+                Self.isMeasuredClippedReport(issue, app: app, configuration: configuration)
+            }
+            action.tap()
+            let cancel = element(app, "send.explanation.cancel")
+            XCTAssertTrue(cancel.waitForExistence(timeout: Self.timeout))
+            waitUntilStill(cancel)
+            capture(app, name: "trial-explanation-\(configuration.name)")
+            try auditInClearView(app)
+            cancel.tap()
+            XCTAssertTrue(action.waitForExistence(timeout: Self.timeout))
+            app.navigationBars.buttons.firstMatch.tap()
+            XCTAssertTrue(element(app, "inbox.answer").waitForExistence(timeout: Self.timeout))
+            app.terminate()
+        }
+    }
+
+    @MainActor
+    func testAContactCheckWaitsForTheAnswer() throws {
+        let app = launch("paired")
+        let check = element(app, "inbox.sendContactCheck")
+        XCTAssertTrue(check.waitForExistence(timeout: Self.timeout))
+        check.tap()
+        XCTAssertTrue(element(app, "send.action").waitForExistence(timeout: Self.timeout))
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(element(app, "inbox.outgoing").waitForExistence(timeout: Self.timeout))
+        XCTAssertFalse(element(app, "inbox.sendContactCheck").exists)
+        capture(app, name: "trial-outgoing")
+        try auditInClearView(app)
+    }
+
+    /// The paste control reads the clipboard only when the user taps it.
+    @MainActor
+    func testPasteOpensTheRequestOfThePeer() throws {
+        let app = launch("pasteboard")
+        let paste = element(app, "inbox.paste")
+        XCTAssertTrue(paste.waitForExistence(timeout: Self.timeout))
+        XCTAssertTrue(element(app, "inbox.empty").waitForExistence(timeout: Self.timeout))
+        paste.tap()
+        XCTAssertTrue(element(app, "review.header").waitForExistence(timeout: Self.timeout))
+    }
+
+    /// The texts that the text-clipped check reports in Russian only. Each is a
+    /// text in a section footer, which the screenshots show in full. The body
+    /// font is the largest font of these texts, so the measurement is
+    /// conservative.
+    static let measuredClippedTexts: Set<String> = ["inbox.noContact", "send.format"]
+
+    /// The horizontal inset of the text in its footer frame, on each side.
+    static let footerInset: CGFloat = 20
+
+    /// True for a "Text clipped" report on a text of `measuredClippedTexts` that
+    /// its frame holds in full. The check measures the label with the body font
+    /// of the text size of `configuration`, at the width that the footer gives
+    /// the text. The frame must be in the window and at least as tall as the
+    /// measured text. Each other report stays a failure.
+    @MainActor
+    static func isMeasuredClippedReport(
+        _ issue: XCUIAccessibilityAuditIssue,
+        app: XCUIApplication,
+        configuration: FlowConfiguration
+    ) -> Bool {
+        guard issue.auditType == .textClipped, let element = issue.element,
+            measuredClippedTexts.contains(element.identifier)
+        else { return false }
+        return holdsText(
+            element.label,
+            in: element.frame,
+            window: app.windows.firstMatch.frame,
+            largeText: configuration.largeText
+        )
+    }
+
+    /// True when `frame` is in `window` and is at least as tall as `label` in the
+    /// body font, at the frame width less `footerInset` on each side.
+    nonisolated static func holdsText(
+        _ label: String,
+        in frame: CGRect,
+        window: CGRect,
+        largeText: Bool
+    ) -> Bool {
+        guard !label.isEmpty, window.contains(frame) else { return false }
+        let category: UIContentSizeCategory = largeText ? .accessibilityExtraExtraLarge : .large
+        let font: UIFont = .preferredFont(
+            forTextStyle: .body,
+            compatibleWith: UITraitCollection(preferredContentSizeCategory: category)
+        )
+        let width: CGFloat = frame.width - 2 * footerInset
+        guard width > 0 else { return false }
+        let needed: CGRect = (label as NSString).boundingRect(
+            with: CGSize(width: width, height: .greatestFiniteMagnitude),
+            options: [.usesLineFragmentOrigin, .usesFontLeading],
+            attributes: [.font: font],
+            context: nil
+        )
+        return ceil(needed.height) <= frame.height
+    }
+
+    /// The measured exclusion accepts the reported Russian texts at their
+    /// reported frames, and rejects a frame that is too short or outside the
+    /// window, and a text that is too long for its frame.
+    func testTheMeasuredClippedExclusionRejectsClippedText() {
+        let window = CGRect(x: 0, y: 0, width: 440, height: 956)
+        let noContact =
+            "Создайте пару с контактом при личной встрече, чтобы отправлять и получать запросы."
+        let format = "Формат сообщения — кандидат."
+        let noContactFrame = CGRect(x: 20, y: 151, width: 400, height: 78.33)
+        let formatFrame = CGRect(x: 20, y: 245.33, width: 400, height: 32)
+        XCTAssertTrue(
+            Self.holdsText(noContact, in: noContactFrame, window: window, largeText: false)
+        )
+        XCTAssertTrue(Self.holdsText(format, in: formatFrame, window: window, largeText: false))
+        var short = noContactFrame
+        short.size.height = 40
+        XCTAssertFalse(Self.holdsText(noContact, in: short, window: window, largeText: false))
+        XCTAssertFalse(
+            Self.holdsText(noContact, in: noContactFrame, window: window, largeText: true)
+        )
+        XCTAssertFalse(
+            Self.holdsText(
+                String(repeating: noContact + " ", count: 2),
+                in: noContactFrame,
+                window: window,
+                largeText: false
+            )
+        )
+        var outside = formatFrame
+        outside.origin.y = 940
+        XCTAssertFalse(Self.holdsText(format, in: outside, window: window, largeText: false))
+        XCTAssertFalse(Self.holdsText("", in: formatFrame, window: window, largeText: false))
+    }
+
+    /// Waits until the frame of `element` is the same in two reads 0.3 s apart.
+    /// A sheet or a page that still moves gives the audit scaled frames, and the
+    /// audit then reports clipped text or partial Dynamic Type for text that
+    /// shows in full when the motion ends.
+    @MainActor
+    private func waitUntilStill(_ element: XCUIElement) {
+        var previous = element.frame
+        for _ in 0..<20 {
+            Thread.sleep(forTimeInterval: 0.3)
+            let frame = element.frame
+            if frame == previous { return }
+            previous = frame
+        }
+        XCTFail("\(element.identifier) does not stop moving")
+    }
+}

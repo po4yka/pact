@@ -13,8 +13,10 @@ public import SwiftUI
 public struct RequestFlowView: View {
     private let model: DecisionFlowModel
     private let inputProtection: Duration
+    private let reviewable: Bool
     private let onDone: () -> Void
     private let onReviewAgain: () -> Void
+    private let onSendAnswer: (() -> Void)?
 
     /// Creates the flow of `model`. `onDone` runs when the user leaves the
     /// committed answer or a failure. The host then closes the flow and does
@@ -31,8 +33,31 @@ public struct RequestFlowView: View {
         self.init(
             model: model,
             inputProtection: confirmationInputProtection,
+            reviewable: true,
             onDone: onDone,
-            onReviewAgain: onReviewAgain
+            onReviewAgain: onReviewAgain,
+            onSendAnswer: nil
+        )
+    }
+
+    /// Creates the flow of a request of the inbox. `reviewable` is false
+    /// when the host cannot open the request again, for example after the
+    /// session ended: a failure then offers only "Done". `onSendAnswer`
+    /// opens the send screen of the committed answer.
+    public init(
+        model: DecisionFlowModel,
+        reviewable: Bool,
+        onDone: @escaping () -> Void,
+        onReviewAgain: @escaping () -> Void,
+        onSendAnswer: @escaping () -> Void
+    ) {
+        self.init(
+            model: model,
+            inputProtection: confirmationInputProtection,
+            reviewable: reviewable,
+            onDone: onDone,
+            onReviewAgain: onReviewAgain,
+            onSendAnswer: onSendAnswer
         )
     }
 
@@ -49,8 +74,10 @@ public struct RequestFlowView: View {
             self.init(
                 model: model,
                 inputProtection: max(longerInputProtection, confirmationInputProtection),
+                reviewable: true,
                 onDone: onDone,
-                onReviewAgain: onReviewAgain
+                onReviewAgain: onReviewAgain,
+                onSendAnswer: nil
             )
         }
     #endif
@@ -58,13 +85,17 @@ public struct RequestFlowView: View {
     init(
         model: DecisionFlowModel,
         inputProtection: Duration,
+        reviewable: Bool,
         onDone: @escaping () -> Void,
-        onReviewAgain: @escaping () -> Void
+        onReviewAgain: @escaping () -> Void,
+        onSendAnswer: (() -> Void)?
     ) {
         self.model = model
         self.inputProtection = inputProtection
+        self.reviewable = reviewable
         self.onDone = onDone
         self.onReviewAgain = onReviewAgain
+        self.onSendAnswer = onSendAnswer
     }
 
     /// The view of the current state. The tab bar is hidden: a decision has
@@ -86,12 +117,13 @@ public struct RequestFlowView: View {
             AnswerCommittedView(
                 requester: model.review.requester,
                 decision: decision,
+                onSendAnswer: onSendAnswer,
                 onDone: onDone
             )
         case .failed(let error):
             DecisionFailureView(
                 error: error,
-                deadlineValid: model.review.expiresAt > Date.now,
+                deadlineValid: reviewable && model.review.expiresAt > Date.now,
                 onReviewAgain: onReviewAgain,
                 onDone: onDone
             )
@@ -287,6 +319,7 @@ struct DecisionFailureView: View {
 struct AnswerCommittedView: View {
     let requester: String
     let decision: ApprovalDecision
+    var onSendAnswer: (() -> Void)?
     let onDone: () -> Void
 
     private var sendLine: LocalizedStringResource {
@@ -313,6 +346,59 @@ struct AnswerCommittedView: View {
     }
 
     var body: some View {
+        Group {
+            if let onSendAnswer {
+                sendPage(onSendAnswer)
+            } else {
+                donePage
+            }
+        }
+        .navigationTitle(Text(requestsText("Answer signed")))
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarBackButtonHidden()
+    }
+
+    /// The page with "Send the answer" first and "Done" second. It has the
+    /// layout of ``DecisionFailureView``: the buttons of a list row reported
+    /// partial Dynamic Type in the accessibility audit. The status has the
+    /// leading and trailing edges of an inset-grouped card.
+    private func sendPage(_ onSendAnswer: @escaping () -> Void) -> some View {
+        ScrollView {
+            VStack(spacing: 24) {
+                StatusView(status)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("flow.committed")
+                VStack(spacing: 12) {
+                    Button(action: onSendAnswer) {
+                        Text(requestsText("Send the answer"))
+                            .font(.title3.bold())
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
+                    .accessibilityIdentifier("flow.committed.send")
+                    Button(action: onDone) {
+                        Text(requestsText("Done"))
+                            .font(.title3.bold())
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(Color(uiColor: .label))
+                    .controlSize(.large)
+                    .accessibilityIdentifier("flow.committed.done")
+                }
+            }
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 24)
+            .frame(maxWidth: .infinity)
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+    }
+
+    /// The page with "Done" only.
+    private var donePage: some View {
         List {
             Section {
                 StatusView(status)
@@ -332,8 +418,5 @@ struct AnswerCommittedView: View {
                 .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
             }
         }
-        .navigationTitle(Text(requestsText("Answer signed")))
-        .navigationBarTitleDisplayMode(.inline)
-        .navigationBarBackButtonHidden()
     }
 }

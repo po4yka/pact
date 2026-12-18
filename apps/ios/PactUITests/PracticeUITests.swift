@@ -123,7 +123,9 @@ nonisolated final class PracticeUITests: XCTestCase {
     @MainActor
     func testRussianExercisesAndProfileLabels() throws {
         let app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(ru)", "-AppleLocale", "ru_RU"]
+        app.launchArguments = [
+            "-AppleLanguages", "(ru)", "-AppleLocale", "ru_RU", "-PactUITestPractice",
+        ]
         app.launch()
         openVaultIfNeeded(app)
         let tabs = app.tabBars.buttons

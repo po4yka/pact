@@ -3,6 +3,7 @@
 import Foundation
 import PactCoreFFI
 import PactPlatform
+import PactRequests
 import PactVault
 import UIKit
 
@@ -22,10 +23,33 @@ struct AppComposition {
     /// The shared view model. Keychain prompts start only after an explicit vault action.
     let vault: VaultModel
 
+    #if DEBUG
+        /// The trial session of a debug build with the trial path
+        /// (ADR-038). `nil` shows the practice in the requests area.
+        let trial: TrialSessionHolder?
+    #endif
+
     init(core: any PactCore, approvals: any ApprovalService) {
-        self.core = core
-        self.approvals = approvals
-        vault = VaultModel(cancelProbes: core.cancelStorageProbes) {
+        #if DEBUG
+            self.init(core: core, approvals: approvals, trial: nil)
+        #else
+            self.core = core
+            self.approvals = approvals
+            vault = Self.makeVault(core: core)
+        #endif
+    }
+
+    #if DEBUG
+        init(core: any PactCore, approvals: any ApprovalService, trial: TrialSessionHolder?) {
+            self.core = core
+            self.approvals = approvals
+            self.trial = trial
+            vault = Self.makeVault(core: core)
+        }
+    #endif
+
+    private static func makeVault(core: any PactCore) -> VaultModel {
+        VaultModel(cancelProbes: core.cancelStorageProbes) {
             () throws(PactCoreError) -> any PactVault in
             guard UIApplication.shared.applicationState == .active,
                 UIApplication.shared.isProtectedDataAvailable
@@ -44,9 +68,14 @@ struct AppComposition {
     }
 
     #if DEBUG
-        private init(testCore: UITestFakeCore, entry: UITestVault.State) {
+        private init(
+            testCore: UITestFakeCore,
+            entry: UITestVault.State,
+            trial: TrialSessionHolder?
+        ) {
             core = testCore
             approvals = testCore
+            self.trial = trial
             vault = VaultModel(cancelProbes: testCore.cancelStorageProbes) { UITestVault(entry) }
         }
     #endif
@@ -54,13 +83,38 @@ struct AppComposition {
     /// The composition of the real application.
     static let live: AppComposition = {
         let core = RustPactCore()
-        return AppComposition(core: core, approvals: core)
+        #if DEBUG
+            return AppComposition(core: core, approvals: core, trial: deviceTrial())
+        #else
+            return AppComposition(core: core, approvals: core)
+        #endif
     }()
+
+    #if DEBUG
+        /// The trial session of this device: the signer of the device and the
+        /// engine of the core. `nil` when the build has no trial path.
+        static func deviceTrial() -> TrialSessionHolder? {
+            guard TrialEngines.isCompiled else { return nil }
+            return TrialSessionHolder(open: {
+                let requests = TrialRequestSession(signer: DeviceTrialSigner())
+                return TrialSession(model: InboxModel(session: requests), requests: requests)
+            })
+        }
+    #endif
+
+    #if DEBUG
+        /// The launch argument of a UI test that needs the practice in the
+        /// requests area of a debug build: the live core without the trial
+        /// session.
+        static let practiceArgument = "-PactUITestPractice"
+    #endif
 
     /// The composition for a launch with the process arguments `arguments`.
     ///
     /// A debug build uses the fake core of the UI tests when the arguments
-    /// contain ``UITestFakeCore/launchArgument``. A release build does not
+    /// contain ``UITestFakeCore/launchArgument``, and the live core without
+    /// the trial session when they contain ``practiceArgument``. A release
+    /// build does not
     /// compile the fake core, so it always uses the live composition
     /// (INVARIANTS.md, invariant 10).
     static func forLaunch(
@@ -69,12 +123,17 @@ struct AppComposition {
         #if DEBUG
             if arguments.contains(UITestFakeCore.launchArgument) {
                 let core = UITestFakeCore()
+                let trial = UITestTrial.scenario(arguments: arguments)?.holder()
                 if let key = arguments.firstIndex(of: "-PactUITestVault") {
                     let value = arguments.dropFirst(key + 1).first
                     let entry = value.flatMap(UITestVault.State.init(rawValue:)) ?? .failure
-                    return AppComposition(testCore: core, entry: entry)
+                    return AppComposition(testCore: core, entry: entry, trial: trial)
                 }
-                return AppComposition(core: core, approvals: core)
+                return AppComposition(core: core, approvals: core, trial: trial)
+            }
+            if arguments.contains(Self.practiceArgument) {
+                let core = RustPactCore()
+                return AppComposition(core: core, approvals: core, trial: nil)
             }
         #endif
         return live

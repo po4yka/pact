@@ -19,6 +19,9 @@ enum RootTab: Hashable {
 struct RootView: View {
     let vault: VaultModel
     let approvals: any ApprovalService
+    #if DEBUG
+        var trial: TrialSessionHolder?
+    #endif
     @State private var tab = RootTab.vault
 
     var body: some View {
@@ -47,6 +50,8 @@ struct RootView: View {
                 arguments: ProcessInfo.processInfo.arguments
             ) {
                 UITestRequestRoot(screen: screen, approvals: approvals)
+            } else if let trial {
+                TrialRequestsArea(trial: trial)
             } else {
                 RequestPractice()
             }

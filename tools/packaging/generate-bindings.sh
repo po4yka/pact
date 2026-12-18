@@ -62,7 +62,12 @@ cp "$work/raw/PactCoreBindings.swift" "$staged/swift/PactCoreBindings.swift"
 cp "$work/raw/PactCoreRustFFI.h" "$staged/headers/PactCoreRustFFI.h"
 cp "$work/raw/PactCoreRustFFI.modulemap" "$staged/headers/module.modulemap"
 cp "$work/trial/$trial_kotlin_dir/pact_trial.kt" "$staged/trial-kotlin/pact_trial.kt"
-cp "$work/trial/PactTrialBindings.swift" "$staged/trial-swift/PactTrialBindings.swift"
+{
+    echo '#if DEBUG && canImport(PactTrialRustFFI)'
+    cat "$work/trial/PactTrialBindings.swift"
+    echo
+    echo '#endif'
+} > "$staged/trial-swift/PactTrialBindings.swift"
 cp "$work/trial/PactTrialRustFFI.h" "$staged/trial-headers/PactTrialRustFFI.h"
 cp "$work/trial/PactTrialRustFFI.modulemap" "$staged/trial-headers/module.modulemap"
 
