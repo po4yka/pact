@@ -156,7 +156,9 @@ jobs:
 
       - name: Select the test device without starting it
         if: matrix.check != 'lint'
-        run: apps/ios/select-simulator.sh "iPhone 18 Pro Max" 27.2
+        run: |
+          xcrun simctl list runtimes
+          apps/ios/select-simulator.sh "iPhone 18 Pro Max" 27.2
 
       - name: Build and test the application and packages
         if: matrix.check == 'default'
