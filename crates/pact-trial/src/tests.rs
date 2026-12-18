@@ -114,6 +114,21 @@ fn device_with(i: u8, prompts: u8, clock: &Clock) -> (Arc<TrialExchange>, SignLo
     (exchange, log, hooks)
 }
 
+/// The device name of the test device with the variable `v`.
+fn name(v: &str) -> String {
+    format!("Phone {}", v.to_uppercase())
+}
+
+/// Checks that two devices show the same code, each with the name of the
+/// other device.
+fn same(x: &TrialComparison, y: &TrialComparison) {
+    assert_eq!(
+        (x.position, x.total, &x.groups),
+        (y.position, y.total, &y.groups)
+    );
+    assert_ne!(x.device_name, y.device_name);
+}
+
 fn device(i: u8) -> Arc<TrialExchange> {
     device_with(i, 1, &Clock::default()).0
 }
@@ -121,9 +136,9 @@ fn device(i: u8) -> Arc<TrialExchange> {
 fn compared() -> (Arc<TrialExchange>, Arc<TrialExchange>) {
     let a = device(1);
     let b = device(2);
-    let ac = a.offer().unwrap();
-    let bc = b.offer().unwrap();
-    assert_eq!(a.compare(bc).unwrap(), b.compare(ac).unwrap());
+    let ac = a.offer(name("a")).unwrap();
+    let bc = b.offer(name("b")).unwrap();
+    same(&a.compare(bc).unwrap(), &b.compare(ac).unwrap());
     (a, b)
 }
 
@@ -131,7 +146,7 @@ fn inspected() -> (Arc<TrialExchange>, Arc<TrialExchange>) {
     let (a, b) = compared();
     let ai = a.introduce().unwrap();
     let bi = b.introduce().unwrap();
-    assert_eq!(a.inspect(bi).unwrap(), b.inspect(ai).unwrap());
+    same(&a.inspect(bi).unwrap(), &b.inspect(ai).unwrap());
     (a, b)
 }
 
@@ -146,16 +161,16 @@ fn paired() -> (Arc<TrialExchange>, Arc<TrialExchange>) {
 fn two_devices_pair_and_see_the_same_codes() {
     let a = device(1);
     let b = device(2);
-    let ac = a.offer().unwrap();
-    let bc = b.offer().unwrap();
+    let ac = a.offer(name("a")).unwrap();
+    let bc = b.offer(name("b")).unwrap();
     let code = a.compare(bc).unwrap();
-    assert_eq!(code, b.compare(ac).unwrap());
+    same(&code, &b.compare(ac).unwrap());
     assert_eq!((code.position, code.total, code.groups.len()), (1, 2, 16));
     assert!(a.contact().unwrap().is_none());
     let ai = a.introduce().unwrap();
     let bi = b.introduce().unwrap();
     let first: TrialComparison = a.inspect(bi).unwrap();
-    assert_eq!(first, b.inspect(ai).unwrap());
+    same(&first, &b.inspect(ai).unwrap());
     assert_eq!(
         (first.position, first.total, first.groups.len()),
         (2, 2, 16)
@@ -167,6 +182,9 @@ fn two_devices_pair_and_see_the_same_codes() {
     let ca = a.contact().unwrap().unwrap();
     let cb = b.contact().unwrap().unwrap();
     assert_ne!(ca.device_id, cb.device_id);
+    assert_eq!((ca.device_name.as_str(), cb.device_name.as_str()), ("Phone B", "Phone A"));
+    assert_eq!(code.device_name, "Phone B");
+    assert_eq!(first.device_name, "Phone B");
     assert_eq!(ca.relationship_id, cb.relationship_id);
     assert_eq!((ca.trust_version, ca.trust_hash.len()), (1, 64));
 }
@@ -174,7 +192,7 @@ fn two_devices_pair_and_see_the_same_codes() {
 #[test]
 fn rejects_the_own_offer_and_closes_the_exchange() {
     let a = device(1);
-    let own = a.offer().unwrap();
+    let own = a.offer(name("a")).unwrap();
     assert_eq!(a.compare(own).unwrap_err(), TrialError::Rejected);
     assert_eq!(a.introduce().unwrap_err(), TrialError::Cancelled);
 }
@@ -305,12 +323,12 @@ fn flow(prompts: u8) -> Flow {
     let clock = Clock::default();
     let (a, a_log, a_hooks) = device_with(1, prompts, &clock);
     let (b, b_log, _) = device_with(2, prompts, &clock);
-    let ac = a.offer().unwrap();
-    let bc = b.offer().unwrap();
-    assert_eq!(a.compare(bc).unwrap(), b.compare(ac).unwrap());
+    let ac = a.offer(name("a")).unwrap();
+    let bc = b.offer(name("b")).unwrap();
+    same(&a.compare(bc).unwrap(), &b.compare(ac).unwrap());
     let ai = a.introduce().unwrap();
     let bi = b.introduce().unwrap();
-    assert_eq!(a.inspect(bi).unwrap(), b.inspect(ai).unwrap());
+    same(&a.inspect(bi).unwrap(), &b.inspect(ai).unwrap());
     a.pair().unwrap();
     b.pair().unwrap();
     Flow {
@@ -334,7 +352,8 @@ fn the_full_flow_gives_an_accepted_result() {
     let review = f.b.review(packet).unwrap();
     assert_eq!(review.operation_id.len(), 32);
     assert_eq!(review.requester_trust, TrialTrustState::Verified);
-    assert_eq!(review.requester_device, review.requester);
+    assert_eq!(review.requester_device, "Phone A");
+    assert_ne!(review.requester_device, review.requester);
     assert_eq!(review.permitted_decisions.len(), 2);
     assert_eq!(review.authorization_prompts, 1);
     assert!(!review.first_approval_committed);
@@ -627,13 +646,85 @@ fn two_devices_pair_through_animated_qr_codes() {
     use crate::TrialQrKind::{Introduction, Offer};
     let a = device(1);
     let b = device(2);
-    let ac = through_qr(Offer, a.offer().unwrap());
-    let bc = through_qr(Offer, b.offer().unwrap());
-    assert_eq!(a.compare(bc).unwrap(), b.compare(ac).unwrap());
+    let ac = through_qr(Offer, a.offer(name("a")).unwrap());
+    let bc = through_qr(Offer, b.offer(name("b")).unwrap());
+    same(&a.compare(bc).unwrap(), &b.compare(ac).unwrap());
     let ai = through_qr(Introduction, a.introduce().unwrap());
     let bi = through_qr(Introduction, b.introduce().unwrap());
-    assert_eq!(a.inspect(bi).unwrap(), b.inspect(ai).unwrap());
+    same(&a.inspect(bi).unwrap(), &b.inspect(ai).unwrap());
     a.pair().unwrap();
     b.pair().unwrap();
     assert!(a.contact().unwrap().is_some());
+}
+
+/// Replaces the device name at the end of an offer with a name of the same
+/// length in UTF-8 bytes.
+fn rename(offer: &[u8], from: &str, to: &str) -> Vec<u8> {
+    assert_eq!(from.len(), to.len());
+    let start = offer.len().checked_sub(from.len()).unwrap();
+    assert_eq!(&offer[start..], from.as_bytes());
+    let mut changed = offer[..start].to_vec();
+    changed.extend_from_slice(to.as_bytes());
+    changed
+}
+
+#[test]
+fn a_changed_device_name_makes_the_pairing_fail() {
+    let a = device(1);
+    let b = device(2);
+    let ac = a.offer(name("a")).unwrap();
+    let bc = b.offer(name("b")).unwrap();
+    let code_a = a.compare(rename(&bc, "Phone B", "Phone C")).unwrap();
+    let code_b = b.compare(ac).unwrap();
+    assert_eq!(code_a.device_name, "Phone C");
+    assert_ne!(code_a.groups, code_b.groups);
+    let ai = a.introduce().unwrap();
+    let bi = b.introduce().unwrap();
+    assert_eq!(a.inspect(bi).unwrap_err(), TrialError::Rejected);
+    assert_eq!(b.inspect(ai).unwrap_err(), TrialError::Rejected);
+    assert!(a.contact().unwrap().is_none());
+    assert!(b.contact().unwrap().is_none());
+}
+
+#[test]
+fn rejects_an_offer_with_a_name_that_is_not_normal() {
+    for bad in ["Phone\tB", "Phone\u{7}B", "Pho\u{202e}B", " PhoneB", "PhoneB ", "Phone  "] {
+        let a = device(1);
+        let b = device(2);
+        a.offer(name("a")).unwrap();
+        let bc = b.offer(name("b")).unwrap();
+        let changed = rename(&bc, "Phone B", bad);
+        assert_eq!(a.compare(changed).unwrap_err(), TrialError::Rejected, "{bad:?}");
+    }
+}
+
+#[test]
+fn the_device_name_is_normalized_and_limited() {
+    use crate::trial_device_name as normal;
+    assert_eq!(normal("  Anna's \t Pixel\n9  ".into()).as_deref(), Some("Anna's Pixel 9"));
+    assert_eq!(normal("Телефон Анны".into()).as_deref(), Some("Телефон Анны"));
+    assert_eq!(normal(" \t\n".into()), None);
+    assert_eq!(normal(String::new()), None);
+    assert_eq!(normal("Pixel\u{0}9".into()), None);
+    assert_eq!(normal("Pixel\u{200b}9".into()), None);
+    assert_eq!(normal("Pixel \u{202e}9".into()), None);
+    let long = "a".repeat(70);
+    assert_eq!(normal(long).map(|n| n.len()), Some(64));
+    // A two-byte letter at the limit is not cut in the middle.
+    let wide = format!("{}я", "a".repeat(63));
+    assert_eq!(normal(wide).as_deref(), Some("a".repeat(63).as_str()));
+    // A cut that ends in white space drops it.
+    let words = format!("{} b", "a".repeat(63));
+    assert_eq!(normal(words).as_deref(), Some("a".repeat(63).as_str()));
+}
+
+#[test]
+fn an_offer_needs_a_valid_name_and_a_bad_name_does_not_close() {
+    let a = device(1);
+    assert_eq!(a.offer(" \u{7} ".into()).unwrap_err(), TrialError::Rejected);
+    assert_eq!(a.offer(String::new()).unwrap_err(), TrialError::Rejected);
+    let offer = a.offer(format!("  {}  ", "x".repeat(80))).unwrap();
+    let b = device(2);
+    b.offer(name("b")).unwrap();
+    assert_eq!(b.compare(offer).unwrap().device_name, "x".repeat(64));
 }

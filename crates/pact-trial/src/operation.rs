@@ -68,8 +68,8 @@ impl Session {
         let mut request = pair.bind(&content, false, now)?;
         let device = CriticalText::new(fingerprint(route.sender.device.as_bytes()))?;
         let local = LocalReview {
-            requester: device.clone(),
-            requester_device: device,
+            requester: device,
+            requester_device: self.pairing.peer_name()?.clone(),
             requester_trust: TrustState::Verified,
             requester_member: pair.peer.member,
             key_data: KeyDataStatus::Current,

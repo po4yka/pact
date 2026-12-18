@@ -5,17 +5,15 @@
 use crate::{
     error::{
         Result,
-        TrialError::{Cancelled, InternalFailure, Stale, Unavailable},
+        TrialError::{Cancelled, InternalFailure, Rejected, Stale, Unavailable},
     },
     model::{TrialDecision, TrialResult, TrialReview},
+    name,
     native::TrialNative,
     session::{Session, operation_id},
 };
 use pact_crypto::vault::SystemEntropy;
-use pact_protocol::{
-    AuthorizationPrompts,
-    comparison::{ComparisonCode, ComparisonStep},
-};
+use pact_protocol::{AuthorizationPrompts, CriticalText};
 use std::{
     panic::{AssertUnwindSafe, catch_unwind},
     sync::{
@@ -37,7 +35,8 @@ pub enum TrialIntent {
 
 /// Candidate of ADR-038, for debug and trial builds only. A full comparison
 /// code of a pairing as groups of eight hexadecimal digits. The platform
-/// shows "comparison `position` of `total`" and the numbered groups.
+/// shows "comparison `position` of `total`", the numbered groups, and the
+/// device name of the peer.
 #[derive(Clone, Debug, PartialEq, Eq, uniffi::Record)]
 pub struct TrialComparison {
     /// The position of the code: 1 for the offer, 2 for the introduction.
@@ -46,16 +45,9 @@ pub struct TrialComparison {
     pub total: u8,
     /// The groups in their order. The first group has the number 1.
     pub groups: Vec<String>,
-}
-
-impl From<&ComparisonCode> for TrialComparison {
-    fn from(code: &ComparisonCode) -> Self {
-        Self {
-            position: code.step().position(),
-            total: ComparisonStep::TOTAL,
-            groups: code.groups().to_vec(),
-        }
-    }
+    /// The device name of the peer from its offer. Both comparison codes
+    /// cover it, so a changed name gives different codes.
+    pub device_name: String,
 }
 
 /// Candidate of ADR-038, for debug and trial builds only. A paired contact.
@@ -64,6 +56,9 @@ impl From<&ComparisonCode> for TrialComparison {
 pub struct TrialContact {
     /// The device identifier of the peer as groups of four bytes.
     pub device_id: String,
+    /// The device name of the peer, which the pairing confirmed: at most 64
+    /// UTF-8 bytes in the normal form of `trial_device_name`.
+    pub device_name: String,
     /// The identifier of the relationship (32 bytes).
     pub relationship_id: Vec<u8>,
     /// The version of the trust head of the peer: 1 in the trial path.
@@ -269,13 +264,24 @@ impl TrialExchange {
         self.run(|s| s.accept(self, &reply))
     }
 
-    /// Makes the offer of this device: the bytes that the peer reads.
+    /// Makes the offer of this device: the bytes that the peer reads. The
+    /// offer carries `device_name` in the normal form of
+    /// `trial_device_name`, and the peer shows it.
     ///
     /// # Errors
     ///
-    /// `Stale` after the first offer. `Unavailable` when the native side fails.
-    pub fn offer(&self) -> Result<Vec<u8>> {
-        self.run(|s| s.offer(self))
+    /// `Rejected` when no valid name remains after the normalization: this
+    /// error does not close the exchange. `Stale` after the first offer.
+    /// `Unavailable` when the native side fails.
+    #[expect(
+        clippy::needless_pass_by_value,
+        reason = "UniFFI passes an owned value"
+    )]
+    pub fn offer(&self, device_name: String) -> Result<Vec<u8>> {
+        let name = name::normalize(&device_name)
+            .and_then(|text| CriticalText::new(text).ok())
+            .ok_or(Rejected)?;
+        self.run(|s| s.offer(self, &name))
     }
 
     /// Reads the offer of the peer. Returns comparison 1 of 2.

@@ -15,7 +15,10 @@ use crate::{
 };
 use pact_codec::{Reader, Writer};
 use pact_crypto::vault::digest;
-use pact_protocol::binding::{CapsuleBinding, Route};
+use pact_protocol::{
+    CriticalText,
+    binding::{CapsuleBinding, Route},
+};
 use pact_types::{PolicyHash, RelationshipId};
 use std::collections::BTreeSet;
 use zeroize::Zeroizing;
@@ -52,14 +55,14 @@ pub(crate) struct Pairing {
 }
 
 impl Pairing {
-    pub(crate) fn offer(&mut self, e: &TrialExchange) -> Result<Vec<u8>> {
+    pub(crate) fn offer(&mut self, e: &TrialExchange, name: &CriticalText) -> Result<Vec<u8>> {
         if self.local.is_some() {
             return Err(Stale);
         }
         let keys = e.callback(|n| n.keys())?;
         let management = e.callback(|n| n.management_keys())?;
         let (private, public) = capsule::generate()?;
-        let bytes = Card::make(&keys, &management, &public)?;
+        let bytes = Card::make(&keys, &management, &public, name)?;
         self.local = Some(Card::read(&bytes)?);
         self.key = Some(private);
         Ok(bytes)
@@ -70,6 +73,11 @@ impl Pairing {
             self.local.as_ref().ok_or(Stale)?,
             self.peer.as_ref().ok_or(Stale)?,
         ))
+    }
+
+    /// Returns the device name of the peer after its offer.
+    pub(crate) fn peer_name(&self) -> Result<&CriticalText> {
+        Ok(&self.cards()?.1.name)
     }
 
     fn transcript(&self, second: bool) -> Result<[u8; 64]> {

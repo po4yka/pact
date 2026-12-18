@@ -343,7 +343,7 @@ void uniffi_pact_trial_fn_method_trialexchange_lock(uint64_t ptr, RustCallStatus
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_OFFER
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_OFFER
-RustBuffer uniffi_pact_trial_fn_method_trialexchange_offer(uint64_t ptr, RustCallStatus *_Nonnull out_status
+RustBuffer uniffi_pact_trial_fn_method_trialexchange_offer(uint64_t ptr, RustBuffer device_name, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_PAIR
@@ -424,6 +424,11 @@ uint32_t uniffi_pact_trial_fn_method_trialqrencoder_total(uint64_t ptr, RustCall
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_INIT_CALLBACK_VTABLE_TRIALNATIVE
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_INIT_CALLBACK_VTABLE_TRIALNATIVE
 void uniffi_pact_trial_fn_init_callback_vtable_trialnative(const UniffiVTableCallbackInterfaceTrialNative* _Nonnull vtable
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_FUNC_TRIAL_DEVICE_NAME
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_FUNC_TRIAL_DEVICE_NAME
+RustBuffer uniffi_pact_trial_fn_func_trial_device_name(RustBuffer raw, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_FFI_PACT_TRIAL_RUSTBUFFER_ALLOC
@@ -684,6 +689,12 @@ void ffi_pact_trial_rust_future_free_void(uint64_t handle
 #ifndef UNIFFI_FFIDEF_FFI_PACT_TRIAL_RUST_FUTURE_COMPLETE_VOID
 #define UNIFFI_FFIDEF_FFI_PACT_TRIAL_RUST_FUTURE_COMPLETE_VOID
 void ffi_pact_trial_rust_future_complete_void(uint64_t handle, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_FUNC_TRIAL_DEVICE_NAME
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_FUNC_TRIAL_DEVICE_NAME
+uint16_t uniffi_pact_trial_checksum_func_trial_device_name(void
+
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_ACCEPT
