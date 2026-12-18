@@ -92,9 +92,9 @@ internal fun TrialException.toRequestFailure(): RequestFailure =
         is TrialException.InternalFailure -> RequestFailure.Internal
     }
 
-/** Copies the comparison of a pairing exchange. The copy changes no group. */
+/** Copies the comparison of a pairing exchange. The copy changes no group and not the name. */
 internal fun TrialComparison.toModel(): PairingCode =
-    PairingCode(position.toInt(), total.toInt(), groups.toImmutableList())
+    PairingCode(position.toInt(), total.toInt(), groups.toImmutableList(), deviceName)
 
 /** Copies the progress of a QR transfer. */
 internal fun TrialQrProgress.toModel(): QrProgress =

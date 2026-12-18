@@ -119,7 +119,6 @@ private fun PairingRoute(
     val state by model.state.collectAsState()
     PairingScreen(
         state,
-        stringResource(R.string.inbox_contact_label),
         PairingActions.of(model, onOpenCameraSettings),
         slots.qrMatrix,
         slots.scanner,
@@ -135,12 +134,14 @@ private fun ReviewRoute(
 ) {
     val decision by route.flow.state.collectAsState()
     val inbox by model.state.collectAsState()
-    val label = stringResource(R.string.inbox_contact_label)
     val review =
-        remember(route.request, label) {
+        remember(route.request) {
             ReviewModel(
                 route.request,
-                ReviewContact(label, route.request.requesterTrust.presentation()),
+                ReviewContact(
+                    route.request.requesterDevice,
+                    route.request.requesterTrust.presentation(),
+                ),
             )
         }
     RequestScreen(

@@ -12,6 +12,7 @@ import dev.po4yka.pact.core.ffi.generated.trial.TrialPublicKeys
 import dev.po4yka.pact.core.ffi.generated.trial.TrialQrDecoder
 import dev.po4yka.pact.core.ffi.generated.trial.TrialQrEncoder
 import dev.po4yka.pact.core.ffi.generated.trial.TrialStep
+import dev.po4yka.pact.core.ffi.generated.trial.trialDeviceName
 import java.util.concurrent.atomic.AtomicReference
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.sync.Mutex
@@ -24,12 +25,28 @@ private const val AUTHORIZATION_PROMPTS: UByte = 2u
 /**
  * Makes the request session of the trial path (ADR-038). The session loads the native library at
  * its first call, not here. [signer] makes the native signer. The session calls it once, at its
- * first use, so a build without a session never makes a signer.
+ * first use, so a build without a session never makes a signer. [deviceNames] gives the names of
+ * this device in the order of preference. The offer carries the first name that the core accepts,
+ * or [FALLBACK_DEVICE_NAME].
  */
 public fun requestSession(
     signer: () -> ApprovalSigner,
     dispatcher: CoroutineDispatcher,
-): RequestSession? = TrialRequestSession(signer, dispatcher)
+    deviceNames: () -> List<String>,
+): RequestSession? = TrialRequestSession(signer, dispatcher, deviceNames)
+
+/** The device name of the offer when the system gives no name that the core accepts. */
+internal const val FALLBACK_DEVICE_NAME: String = "Android"
+
+/**
+ * Returns the normal form of the first name of [names] that [normalize] accepts, or
+ * [FALLBACK_DEVICE_NAME]. [normalize] is the rule of the core by default. The core cuts a long name
+ * and rejects a name with a control or an invisible character (ADR-038).
+ */
+internal fun offerDeviceName(
+    names: List<String>,
+    normalize: (String) -> String? = ::trialDeviceName,
+): String = names.firstNotNullOfOrNull(normalize) ?: FALLBACK_DEVICE_NAME
 
 /**
  * The request session on the trial exchange of `pact-trial`. Each call runs on [dispatcher], and
@@ -41,6 +58,7 @@ public fun requestSession(
 internal class TrialRequestSession(
     signerFactory: () -> ApprovalSigner,
     private val dispatcher: CoroutineDispatcher,
+    private val deviceNames: () -> List<String>,
     private val exchangeFactory: (TrialNative) -> TrialExchange = {
         TrialExchange(it, AUTHORIZATION_PROMPTS)
     },
@@ -72,7 +90,7 @@ internal class TrialRequestSession(
         it.accept(reply).toModel()
     }
 
-    override suspend fun offer(): ByteArray = call { it.offer() }
+    override suspend fun offer(): ByteArray = call { it.offer(offerDeviceName(deviceNames())) }
 
     override suspend fun compare(peer: ByteArray): PairingCode = call { it.compare(peer).toModel() }
 

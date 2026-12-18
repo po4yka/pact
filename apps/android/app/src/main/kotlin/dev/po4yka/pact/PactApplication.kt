@@ -9,9 +9,11 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import android.provider.Settings
 import dagger.hilt.android.HiltAndroidApp
 import dev.po4yka.pact.core.ffi.FfiDispatcher
 import dev.po4yka.pact.core.ffi.requestSession
@@ -86,11 +88,22 @@ class PactApplication : Application() {
             requestSession(
                 { PromptApprovalSigner(ApprovalKeyStore(), promptHost).also(signer::set) },
                 dispatcher,
+                { deviceNames() },
             ) ?: return null
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
         return TrialSession(InboxModel(session, scope)) { signer.get()?.retire() }
     }
 }
+
+/**
+ * The names of this device for the pairing offer, in the order of preference: the device name of
+ * the system settings, then the model name. Both need no permission.
+ */
+private fun Context.deviceNames(): List<String> =
+    listOfNotNull(
+        Settings.Global.getString(contentResolver, Settings.Global.DEVICE_NAME),
+        Build.MODEL,
+    )
 
 private val mainHandler: Handler by lazy { Handler(Looper.getMainLooper()) }
 
