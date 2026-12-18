@@ -10,15 +10,21 @@ use pact_protocol::CriticalText;
 pub(crate) const MAX_DEVICE_NAME: usize = 64;
 
 /// Returns the normal form of a device name, or `None` when no valid name
-/// remains. The rule: each run of white space becomes one U+0020, the text
-/// has no white space at the start or the end, and a text longer than
-/// [`MAX_DEVICE_NAME`] bytes is cut at the last character that fits. The
-/// result must then be a valid [`CriticalText`]: the rule does not remove a
-/// control, invisible, or unassigned character, it rejects the name.
+/// remains. The rule: each run of white space, white-space control
+/// characters included, becomes one U+0020. The text has no white space at
+/// the start or the end. A text longer than [`MAX_DEVICE_NAME`] bytes is cut
+/// after the last full character that fits, not after a full grapheme, so
+/// the cut drops each character after it. A joiner (U+200C, U+200D) at the
+/// end goes too, because a cut can leave one. The result must then be a valid
+/// [`CriticalText`]: each other control, invisible, or unassigned character
+/// in the result rejects the name.
 pub(crate) fn normalize(raw: &str) -> Option<String> {
     let mut text = raw.split_whitespace().collect::<Vec<_>>().join(" ");
     text.truncate(text.floor_char_boundary(MAX_DEVICE_NAME));
-    text.truncate(text.trim_end().len());
+    text.truncate(
+        text.trim_end_matches(|c: char| c.is_whitespace() || matches!(c, '\u{200c}' | '\u{200d}'))
+            .len(),
+    );
     CriticalText::new(text).ok().map(|t| t.as_str().to_owned())
 }
 
@@ -37,7 +43,10 @@ pub(crate) fn check(text: &str) -> Result<CriticalText> {
 /// system and uses a fallback name when it gives nothing.
 #[uniffi::export]
 #[must_use]
-#[expect(clippy::needless_pass_by_value, reason = "UniFFI passes an owned value")]
+#[expect(
+    clippy::needless_pass_by_value,
+    reason = "UniFFI passes an owned value"
+)]
 pub fn trial_device_name(raw: String) -> Option<String> {
     normalize(&raw)
 }

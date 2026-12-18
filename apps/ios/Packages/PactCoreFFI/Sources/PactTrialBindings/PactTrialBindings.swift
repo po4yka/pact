@@ -677,8 +677,9 @@ fileprivate struct FfiConverterTimestamp: FfiConverterRustBuffer {
  * Candidate of ADR-038, for debug and trial builds only. The pairing
  * session of two devices. Each error inside a call closes the exchange, and
  * the platform makes a new one. A call that fails before it reaches the
- * session closes nothing: an intent that the trial path does not run, and a
- * decision that differs from a committed one. `lock` closes the exchange and
+ * session closes nothing: an intent that the trial path does not run, a
+ * decision that differs from a committed one, and a device name of an offer
+ * that has no valid normal form. `lock` closes the exchange and
  * drops the session and the contact.
  */
 public protocol TrialExchangeProtocol: AnyObject, Sendable {
@@ -759,8 +760,9 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
      *
      * # Errors
      *
-     * `Rejected` when no valid name remains after the normalization: this
-     * error does not close the exchange. `Stale` after the first offer.
+     * `Cancelled` after the exchange closed. `Rejected` when no valid name
+     * remains after the normalization: this error does not close the
+     * exchange. `Stale` after the first offer.
      * `Unavailable` when the native side fails.
      */
     func offer(deviceName: String) throws  -> Data
@@ -800,8 +802,9 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
  * Candidate of ADR-038, for debug and trial builds only. The pairing
  * session of two devices. Each error inside a call closes the exchange, and
  * the platform makes a new one. A call that fails before it reaches the
- * session closes nothing: an intent that the trial path does not run, and a
- * decision that differs from a committed one. `lock` closes the exchange and
+ * session closes nothing: an intent that the trial path does not run, a
+ * decision that differs from a committed one, and a device name of an offer
+ * that has no valid normal form. `lock` closes the exchange and
  * drops the session and the contact.
  */
 open class TrialExchange: TrialExchangeProtocol, @unchecked Sendable {
@@ -1006,8 +1009,9 @@ open func lock()  {try! rustCall() {
      *
      * # Errors
      *
-     * `Rejected` when no valid name remains after the normalization: this
-     * error does not close the exchange. `Stale` after the first offer.
+     * `Cancelled` after the exchange closed. `Rejected` when no valid name
+     * remains after the normalization: this error does not close the
+     * exchange. `Stale` after the first offer.
      * `Unavailable` when the native side fails.
      */
 open func offer(deviceName: String)throws  -> Data  {
@@ -1625,7 +1629,7 @@ public func FfiConverterTypeTrialClock_lift(_ buf: RustBuffer) throws -> TrialCl
  * Candidate of ADR-038, for debug and trial builds only. A full comparison
  * code of a pairing as groups of eight hexadecimal digits. The platform
  * shows "comparison `position` of `total`", the numbered groups, and the
- * device name of the peer.
+ * device name of the peer. The `Debug` output does not contain the name.
  */
 public struct TrialComparison: Equatable, Hashable {
     /**
@@ -1717,7 +1721,8 @@ public func FfiConverterTypeTrialComparison_lift(_ buf: RustBuffer) throws -> Tr
 
 /**
  * Candidate of ADR-038, for debug and trial builds only. A paired contact.
- * The session keeps it in memory only.
+ * The session keeps it in memory only. The `Debug` output does not contain
+ * the device name.
  */
 public struct TrialContact: Equatable, Hashable {
     /**
@@ -4045,7 +4050,7 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_method_trialexchange_lock() != 55616) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_method_trialexchange_offer() != 27502) {
+    if (uniffi_pact_trial_checksum_method_trialexchange_offer() != 60118) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_pair() != 46590) {

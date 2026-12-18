@@ -15,6 +15,7 @@ use crate::{
 use pact_crypto::vault::SystemEntropy;
 use pact_protocol::{AuthorizationPrompts, CriticalText};
 use std::{
+    fmt,
     panic::{AssertUnwindSafe, catch_unwind},
     sync::{
         Mutex,
@@ -36,8 +37,8 @@ pub enum TrialIntent {
 /// Candidate of ADR-038, for debug and trial builds only. A full comparison
 /// code of a pairing as groups of eight hexadecimal digits. The platform
 /// shows "comparison `position` of `total`", the numbered groups, and the
-/// device name of the peer.
-#[derive(Clone, Debug, PartialEq, Eq, uniffi::Record)]
+/// device name of the peer. The `Debug` output does not contain the name.
+#[derive(Clone, PartialEq, Eq, uniffi::Record)]
 pub struct TrialComparison {
     /// The position of the code: 1 for the offer, 2 for the introduction.
     pub position: u8,
@@ -51,8 +52,9 @@ pub struct TrialComparison {
 }
 
 /// Candidate of ADR-038, for debug and trial builds only. A paired contact.
-/// The session keeps it in memory only.
-#[derive(Clone, Debug, PartialEq, Eq, uniffi::Record)]
+/// The session keeps it in memory only. The `Debug` output does not contain
+/// the device name.
+#[derive(Clone, PartialEq, Eq, uniffi::Record)]
 pub struct TrialContact {
     /// The device identifier of the peer as groups of four bytes.
     pub device_id: String,
@@ -67,11 +69,33 @@ pub struct TrialContact {
     pub trust_hash: Vec<u8>,
 }
 
+impl fmt::Debug for TrialComparison {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("TrialComparison")
+            .field("position", &self.position)
+            .field("total", &self.total)
+            .field("groups", &self.groups)
+            .finish_non_exhaustive()
+    }
+}
+
+impl fmt::Debug for TrialContact {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("TrialContact")
+            .field("device_id", &self.device_id)
+            .field("relationship_id", &self.relationship_id)
+            .field("trust_version", &self.trust_version)
+            .field("trust_hash", &self.trust_hash)
+            .finish_non_exhaustive()
+    }
+}
+
 /// Candidate of ADR-038, for debug and trial builds only. The pairing
 /// session of two devices. Each error inside a call closes the exchange, and
 /// the platform makes a new one. A call that fails before it reaches the
-/// session closes nothing: an intent that the trial path does not run, and a
-/// decision that differs from a committed one. `lock` closes the exchange and
+/// session closes nothing: an intent that the trial path does not run, a
+/// decision that differs from a committed one, and a device name of an offer
+/// that has no valid normal form. `lock` closes the exchange and
 /// drops the session and the contact.
 #[derive(uniffi::Object)]
 pub struct TrialExchange {
@@ -270,14 +294,16 @@ impl TrialExchange {
     ///
     /// # Errors
     ///
-    /// `Rejected` when no valid name remains after the normalization: this
-    /// error does not close the exchange. `Stale` after the first offer.
+    /// `Cancelled` after the exchange closed. `Rejected` when no valid name
+    /// remains after the normalization: this error does not close the
+    /// exchange. `Stale` after the first offer.
     /// `Unavailable` when the native side fails.
     #[expect(
         clippy::needless_pass_by_value,
         reason = "UniFFI passes an owned value"
     )]
     pub fn offer(&self, device_name: String) -> Result<Vec<u8>> {
+        self.check()?;
         let name = name::normalize(&device_name)
             .and_then(|text| CriticalText::new(text).ok())
             .ok_or(Rejected)?;

@@ -182,7 +182,10 @@ fn two_devices_pair_and_see_the_same_codes() {
     let ca = a.contact().unwrap().unwrap();
     let cb = b.contact().unwrap().unwrap();
     assert_ne!(ca.device_id, cb.device_id);
-    assert_eq!((ca.device_name.as_str(), cb.device_name.as_str()), ("Phone B", "Phone A"));
+    assert_eq!(
+        (ca.device_name.as_str(), cb.device_name.as_str()),
+        ("Phone B", "Phone A")
+    );
     assert_eq!(code.device_name, "Phone B");
     assert_eq!(first.device_name, "Phone B");
     assert_eq!(ca.relationship_id, cb.relationship_id);
@@ -688,21 +691,38 @@ fn a_changed_device_name_makes_the_pairing_fail() {
 
 #[test]
 fn rejects_an_offer_with_a_name_that_is_not_normal() {
-    for bad in ["Phone\tB", "Phone\u{7}B", "Pho\u{202e}B", " PhoneB", "PhoneB ", "Phone  "] {
+    for bad in [
+        "Phone\tB",
+        "Phone\u{7}B",
+        "Pho\u{202e}B",
+        " PhoneB",
+        "PhoneB ",
+        "Phone  ",
+    ] {
         let a = device(1);
         let b = device(2);
         a.offer(name("a")).unwrap();
         let bc = b.offer(name("b")).unwrap();
         let changed = rename(&bc, "Phone B", bad);
-        assert_eq!(a.compare(changed).unwrap_err(), TrialError::Rejected, "{bad:?}");
+        assert_eq!(
+            a.compare(changed).unwrap_err(),
+            TrialError::Rejected,
+            "{bad:?}"
+        );
     }
 }
 
 #[test]
 fn the_device_name_is_normalized_and_limited() {
     use crate::trial_device_name as normal;
-    assert_eq!(normal("  Anna's \t Pixel\n9  ".into()).as_deref(), Some("Anna's Pixel 9"));
-    assert_eq!(normal("Телефон Анны".into()).as_deref(), Some("Телефон Анны"));
+    assert_eq!(
+        normal("  Anna's \t Pixel\n9  ".into()).as_deref(),
+        Some("Anna's Pixel 9")
+    );
+    assert_eq!(
+        normal("Телефон Анны".into()).as_deref(),
+        Some("Телефон Анны")
+    );
     assert_eq!(normal(" \t\n".into()), None);
     assert_eq!(normal(String::new()), None);
     assert_eq!(normal("Pixel\u{0}9".into()), None);
@@ -727,4 +747,54 @@ fn an_offer_needs_a_valid_name_and_a_bad_name_does_not_close() {
     let b = device(2);
     b.offer(name("b")).unwrap();
     assert_eq!(b.compare(offer).unwrap().device_name, "x".repeat(64));
+}
+
+/// Replaces the device name "Phone B" at the end of an offer with the CBOR
+/// text header `header` and the bytes `name`.
+fn with_name(offer: &[u8], header: &[u8], name: &str) -> Vec<u8> {
+    let tail = b"\x67Phone B";
+    let start = offer.len().checked_sub(tail.len()).unwrap();
+    assert_eq!(&offer[start..], tail);
+    let mut changed = offer[..start].to_vec();
+    changed.extend_from_slice(header);
+    changed.extend_from_slice(name.as_bytes());
+    changed
+}
+
+#[test]
+fn the_receiver_limits_the_name_to_64_bytes() {
+    let wide = "я".repeat(32);
+    assert_eq!(wide.len(), 64);
+    let a = device(1);
+    let b = device(2);
+    a.offer(name("a")).unwrap();
+    let bc = b.offer(name("b")).unwrap();
+    let code = a.compare(with_name(&bc, &[0x78, 64], &wide)).unwrap();
+    assert_eq!(code.device_name, wide);
+
+    let a = device(1);
+    let b = device(2);
+    a.offer(name("a")).unwrap();
+    let bc = b.offer(name("b")).unwrap();
+    let long = "a".repeat(65);
+    assert_eq!(
+        a.compare(with_name(&bc, &[0x78, 65], &long)).unwrap_err(),
+        TrialError::Rejected
+    );
+}
+
+#[test]
+fn a_cut_drops_a_joiner_at_the_end() {
+    let name = format!("{}\u{1f468}\u{200d}\u{1f469}", "a".repeat(57));
+    assert_eq!(
+        crate::trial_device_name(name).as_deref(),
+        Some(format!("{}\u{1f468}", "a".repeat(57)).as_str())
+    );
+}
+
+#[test]
+fn an_offer_after_the_lock_is_cancelled_also_with_a_bad_name() {
+    let a = device(1);
+    a.lock();
+    assert_eq!(a.offer(String::new()).unwrap_err(), TrialError::Cancelled);
 }
