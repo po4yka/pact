@@ -4,6 +4,7 @@ package dev.po4yka.pact
 
 import android.content.ComponentName
 import androidx.activity.ComponentActivity
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertCountEquals
@@ -44,7 +45,7 @@ class NavigationLayoutTest {
     @Test
     @Config(qualifiers = "w360dp-h800dp")
     fun compactWindowShowsTheNavigationBar() {
-        checkLayout("bar")
+        checkLayout("bar", NavigationSuiteType.NavigationBar)
         compose.onNodeWithContentDescription("How Pact works").performClick()
         compose.onNodeWithText("Contacts").assertDoesNotExist()
         compose.mainClock.advanceTimeBy(3300)
@@ -66,7 +67,18 @@ class NavigationLayoutTest {
 
     @Test
     @Config(qualifiers = "w840dp-h720dp")
-    fun wideWindowShowsTheNavigationRail() = checkLayout("rail")
+    fun wideWindowShowsTheNavigationRail() = checkLayout("rail", NavigationSuiteType.NavigationRail)
+
+    @Test
+    @Config(qualifiers = "w800dp-h360dp")
+    fun compactHeightWindowShowsTheNavigationBar() {
+        compose.setContent { PactTheme(darkTheme = false) { PactNavDisplay(onLeaveVault = {}) {} } }
+        compose.onNodeWithText("Requests").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("Read a reply").assertIsDisplayed()
+        compose.assertNavigationSuite(NavigationSuiteType.NavigationBar)
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("src/test/screenshots/navigation_compact_height.png")
+    }
 
     @Test
     @Config(qualifiers = "ru-rRU-w360dp-h800dp")
@@ -142,5 +154,6 @@ class NavigationLayoutTest {
         assertEquals(1, leaves)
     }
 
-    private fun checkLayout(file: String) = checkLayout(compose, file)
+    private fun checkLayout(file: String, suite: NavigationSuiteType) =
+        checkLayout(compose, file, suite)
 }

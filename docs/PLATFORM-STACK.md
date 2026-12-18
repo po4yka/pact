@@ -79,7 +79,7 @@ The versions and coordinates of Kotlin (K2) with the Compose compiler plugin, KS
 
 ### 3.4. UI and design
 
-The versions of the Compose BOM, Activity, and Lifecycle are in `apps/android/gradle/libs.versions.toml`. Material 3 and Compose UI come from the BOM. The catalog has no entry yet for the libraries below:
+The versions of the Compose BOM, Activity, and Lifecycle are in `apps/android/gradle/libs.versions.toml`. Material 3, the Material 3 navigation suite (`androidx.compose.material3:material3-adaptive-navigation-suite`), and Compose UI come from the BOM. The catalog has no entry yet for the libraries below:
 
 | Library | Coordinates | Version |
 | --- | --- | --- |

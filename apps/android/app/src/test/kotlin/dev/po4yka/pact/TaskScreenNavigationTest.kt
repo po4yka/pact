@@ -36,7 +36,13 @@ class TaskScreenNavigationTest {
 
     @Test
     @Config(qualifiers = "w360dp-h800dp")
-    fun theNavigationBarHidesOnATaskScreenAndShowsOnTheInbox() {
+    fun theNavigationBarHidesOnATaskScreenAndShowsOnTheInbox() = checkHiding()
+
+    @Test
+    @Config(qualifiers = "w840dp-h720dp")
+    fun theNavigationRailHidesOnATaskScreenAndShowsOnTheInbox() = checkHiding()
+
+    private fun checkHiding() {
         val task = mutableStateOf(false)
         compose.setContent {
             PactTheme {

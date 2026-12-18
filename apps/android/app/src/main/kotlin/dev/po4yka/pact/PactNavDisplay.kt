@@ -4,22 +4,14 @@ package dev.po4yka.pact
 
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.systemBars
-import androidx.compose.foundation.layout.union
 import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationRail
-import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Text
+import androidx.compose.material3.adaptive.WindowAdaptiveInfo
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldDefaults
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -31,7 +23,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -194,13 +185,6 @@ fun PactNavDisplay(
     }
 }
 
-/**
- * Consumes [insets] when [consume] is true. The content then does not pad for the bar that covers
- * them. Without a bar the content keeps the insets and pads for the system bars itself.
- */
-private fun Modifier.consumeIf(consume: Boolean, insets: WindowInsets): Modifier =
-    if (consume) consumeWindowInsets(insets) else this
-
 /** Opens the Vault destination each time the "Lock vault" shortcut increments [requests]. */
 @Composable
 private fun VaultRequestEffect(requests: Int, open: () -> Unit) {
@@ -208,6 +192,19 @@ private fun VaultRequestEffect(requests: Int, open: () -> Unit) {
     LaunchedEffect(requests) { if (requests > 0) latestOpen() }
 }
 
+/**
+ * The type of the navigation suite for [adaptiveInfo] (docs/DESIGN.md §9.3). It is a navigation bar
+ * when the width is compact, when the height is compact, or when the device is in the tabletop
+ * posture. Otherwise it is a navigation rail.
+ */
+internal fun navigationSuiteType(adaptiveInfo: WindowAdaptiveInfo): NavigationSuiteType =
+    NavigationSuiteScaffoldDefaults.calculateFromAdaptiveInfo(adaptiveInfo)
+
+/**
+ * Shows the destinations in a navigation suite around [content]. When [showNavigation] is false,
+ * the suite type is None: the suite is not in the composition, the scaffold does not consume its
+ * insets, and the content pads for the system bars itself.
+ */
 @Composable
 private fun PactDestinations(
     current: NavKey,
@@ -216,53 +213,22 @@ private fun PactDestinations(
     showNavigation: Boolean = true,
     content: @Composable (Boolean) -> Unit,
 ) {
-    BoxWithConstraints(modifier.fillMaxSize()) {
-        val barInsets = WindowInsets.systemBars.union(WindowInsets.displayCutout)
-        val wide = maxWidth >= 600.dp
-        val coveredEdge = if (wide) WindowInsetsSides.Start else WindowInsetsSides.Bottom
-        Row(Modifier.fillMaxSize()) {
-            if (wide && showNavigation) {
-                NavigationRail(
-                    windowInsets =
-                        barInsets.only(
-                            WindowInsetsSides.Vertical + WindowInsetsSides.Start,
-                        ),
-                ) {
-                    destinations.forEach { item ->
-                        NavigationRailItem(
-                            selected = current == item.key,
-                            onClick = { select(item.key) },
-                            icon = { DestinationIcon(item) },
-                            label = { Text(stringResource(item.label)) },
-                        )
-                    }
-                }
+    val suiteType = navigationSuiteType(currentWindowAdaptiveInfoV2())
+    NavigationSuiteScaffold(
+        navigationSuiteItems = {
+            destinations.forEach { item ->
+                item(
+                    selected = current == item.key,
+                    onClick = { select(item.key) },
+                    icon = { DestinationIcon(item) },
+                    label = { Text(stringResource(item.label)) },
+                )
             }
-            Column(Modifier.weight(1f)) {
-                BoxWithConstraints(
-                    Modifier.weight(1f).consumeIf(showNavigation, barInsets.only(coveredEdge)),
-                ) {
-                    content(maxWidth >= profilePaneWidth)
-                }
-                if (!wide && showNavigation) {
-                    NavigationBar(
-                        windowInsets =
-                            barInsets.only(
-                                WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom,
-                            ),
-                    ) {
-                        destinations.forEach { item ->
-                            NavigationBarItem(
-                                selected = current == item.key,
-                                onClick = { select(item.key) },
-                                icon = { DestinationIcon(item) },
-                                label = { Text(stringResource(item.label)) },
-                            )
-                        }
-                    }
-                }
-            }
-        }
+        },
+        modifier = modifier.fillMaxSize(),
+        layoutType = if (showNavigation) suiteType else NavigationSuiteType.None,
+    ) {
+        BoxWithConstraints(Modifier.fillMaxSize()) { content(maxWidth >= profilePaneWidth) }
     }
 }
 
