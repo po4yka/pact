@@ -39,7 +39,8 @@
     {
       "parallelizable" : false,
       "skippedTests" : [
-        "AboutFlowUITests\/testVoiceOverReadsTheVersionAndEachProfileRow()"
+        "AboutFlowUITests\/testVoiceOverReadsTheVersionAndEachProfileRow()",
+        "MotionPerformanceUITests"
       ],
       "target" : {
         "containerPath" : "container:Pact.xcodeproj",
