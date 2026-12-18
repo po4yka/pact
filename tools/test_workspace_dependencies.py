@@ -64,9 +64,17 @@ class StoreIsolationTest(unittest.TestCase):
         scripts = [workspace_dependencies.ROOT / "tools" / "workspace_dependencies.py"]
         scripts += [workspace / "check_dependencies.py" for workspace in WORKSPACES[1:]]
         scripts.append(workspace_dependencies.ROOT / ".github" / "workflows" / "rust.yml")
+        scripts.append(workspace_dependencies.ROOT / "tools" / "check.py")
         for script in scripts:
             with self.subTest(script=script.name):
                 self.assertNotIn("--store-path", script.read_text())
+
+
+    def test_fuzz_store_sets_safe_to_run_for_pact_fuzz(self) -> None:
+        config = tomllib.loads((WORKSPACES[2] / "supply-chain" / "config.toml").read_text())
+        self.assertEqual(config["policy"]["pact-fuzz"]["criteria"], "safe-to-run")
+        root = tomllib.loads((WORKSPACES[0] / "supply-chain" / "config.toml").read_text())
+        self.assertNotIn("policy", root)
 
 
 if __name__ == "__main__":
