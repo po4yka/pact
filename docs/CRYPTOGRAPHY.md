@@ -788,7 +788,7 @@ Comparison of secret values and MACs uses suitable constant-time primitives. Sta
 
 ### 14.5. Evaluated dependencies
 
-This section records the evaluation of [§14.1](#141-selection-criteria) for each dependency that handles secrets and that the owner approved. `supply-chain/config.toml` refers to it.
+This section records the evaluation of [§14.1](#141-selection-criteria) for each dependency that handles secrets and that the owner approved. The `config.toml` file of each `cargo vet` store that has such a dependency refers to it ([STATIC-ANALYSIS.md §3.5](STATIC-ANALYSIS.md#35-supply-chain)).
 
 **Local vault provider.** On 2 December 2026 the owner selected RustCrypto for the local vault. The exact pins are `chacha20poly1305` 0.11.0 (alloc and zeroize), `hkdf` 0.13.0, `sha2` 0.11.3 (zeroize), and `getrandom` 0.4.3. These crates have their default features disabled. On 3 December 2026 the owner approved `hmac` 0.13.0 (zeroize) as a direct dependency in place of `hkdf`, which was already its transitive dependency. `hkdf` 0.13.0 keeps the HKDF output block `T(1)` in a buffer that it does not clear, and the first 32 bytes of that block are the AEAD key. Thus `pact-crypto` composes the derivation from HMAC ([§3.8](#38-hash-hkdf-and-aead-do-different-tasks)). `hkdf` 0.13.0 stays as a test dependency, as the reference for that derivation. Cargo.lock records the transitives. Native Keychain and Keystore still enforce per-open user presence. The signature, X-Wing and archive providers require their own decisions.
 
