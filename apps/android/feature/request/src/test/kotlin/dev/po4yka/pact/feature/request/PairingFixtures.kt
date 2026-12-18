@@ -54,7 +54,11 @@ internal fun pairingCode(position: Int): PairingCode =
         2,
         List(FAKE_GROUPS) { String.format(Locale.ROOT, "AB%d%05d", position, it * 1_103) }
             .toImmutableList(),
+        PEER_DEVICE_NAME,
     )
+
+/** The device name of the other phone in the fixtures. */
+internal const val PEER_DEVICE_NAME: String = "Pixel 10"
 
 /** The parts of the fake transport: "kind|sender|index". The parts cycle without end. */
 private class FakeParts(private val kind: QrKind, private val sender: String) : QrParts {
@@ -94,10 +98,11 @@ private class FakeReader(private val kind: QrKind, private val failProgress: () 
                 fields[0] == kind.name &&
                 (sender == null || sender == fields[1]) &&
                 read.size < FAKE_PARTS
-        if (!accepted) return null
-        sender = fields[1]
-        read += fields[2].toInt()
-        return progress()
+        return if (accepted) {
+            sender = fields[1]
+            read += fields[2].toInt()
+            progress()
+        } else null
     }
 
     override fun progress(): QrProgress =
@@ -171,6 +176,7 @@ internal class PairingSession(private val id: String) : RequestSession {
             2,
             List(FAKE_GROUPS) { String.format(Locale.ROOT, "$key$position%05d", it * 1_103) }
                 .toImmutableList(),
+            PEER_DEVICE_NAME,
         )
     }
 

@@ -3,6 +3,8 @@
 package dev.po4yka.pact.feature.vault
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
@@ -30,6 +32,7 @@ import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.designsystem.PactTheme
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.PactErrorCategory
 import dev.po4yka.pact.core.platform.AuthenticationSupport
@@ -44,16 +47,23 @@ internal fun DeviceSupportPanel(
     var open by
         remember(error) { mutableStateOf(error == PactErrorCategory.UNSUPPORTED_CAPABILITY) }
     val motion = MaterialTheme.motionScheme
+    val animate = PactTheme.motionEnabled
     Surface(
         shape = MaterialTheme.shapes.extraLarge,
         color = MaterialTheme.colorScheme.surfaceContainer,
     ) {
         Column {
-            SupportHeader(open) { open = it }
+            SupportHeader(open, animate) { open = it }
             AnimatedVisibility(
                 visible = open,
-                enter = expandVertically(motion.defaultSpatialSpec(), expandFrom = Alignment.Top),
-                exit = shrinkVertically(motion.defaultSpatialSpec(), shrinkTowards = Alignment.Top),
+                enter =
+                    if (animate)
+                        expandVertically(motion.defaultSpatialSpec(), expandFrom = Alignment.Top)
+                    else EnterTransition.None,
+                exit =
+                    if (animate)
+                        shrinkVertically(motion.defaultSpatialSpec(), shrinkTowards = Alignment.Top)
+                    else ExitTransition.None,
             ) {
                 Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp)) {
                     if (report == null) Text(stringResource(R.string.support_unknown))
@@ -65,13 +75,17 @@ internal fun DeviceSupportPanel(
 }
 
 @Composable
-private fun SupportHeader(open: Boolean, onOpenChange: (Boolean) -> Unit) {
-    val rotation by
-        animateFloatAsState(
-            if (open) 180f else 0f,
-            MaterialTheme.motionScheme.fastSpatialSpec(),
-            label = "Device details",
-        )
+private fun SupportHeader(open: Boolean, animate: Boolean, onOpenChange: (Boolean) -> Unit) {
+    val angle = if (open) 180f else 0f
+    val rotation =
+        if (animate)
+            animateFloatAsState(
+                    angle,
+                    MaterialTheme.motionScheme.fastSpatialSpec(),
+                    label = "Device details",
+                )
+                .value
+        else angle
     Surface(
         onClick = { onOpenChange(!open) },
         modifier =

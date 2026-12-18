@@ -3,15 +3,30 @@
 import PactDesign
 import SwiftUI
 
+enum PracticeAnchor { case start, feedback }
+
 struct PracticePage<Content: View>: View {
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    let answered: Bool
     @ViewBuilder let content: () -> Content
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20, content: content)
-                .frame(maxWidth: 640)
-                .padding(20)
-                .frame(maxWidth: .infinity)
+        ScrollViewReader { reader in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20, content: content)
+                    .frame(maxWidth: 640)
+                    .padding(20)
+                    .frame(maxWidth: .infinity)
+                    .id(PracticeAnchor.start)
+            }
+            .onChange(of: answered) {
+                guard !voiceOver else { return }
+                if answered {
+                    reader.scrollTo(PracticeAnchor.feedback)
+                } else {
+                    reader.scrollTo(PracticeAnchor.start, anchor: .top)
+                }
+            }
         }
         .background(Color(uiColor: .systemGroupedBackground))
         .buttonStyle(.plain)
@@ -19,10 +34,11 @@ struct PracticePage<Content: View>: View {
 }
 
 struct PracticeGroup<Content: View>: View {
+    var spacing: CGFloat = 12
     @ViewBuilder let content: () -> Content
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12, content: content)
+        VStack(alignment: .leading, spacing: spacing, content: content)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(16)
             .background(
@@ -80,7 +96,7 @@ struct PracticeText: View {
 
 /// The result of one practice answer: the chosen answer and the correct answer, each with a
 /// symbol and text. It uses neutral colors only, because a status color is only for a status
-/// view (DESIGN.md §2.1). It has no animation (DESIGN.md §2.5).
+/// view (DESIGN.md §2.1). The grade and the answer appear in one frame.
 struct PracticeFeedback<Details: View>: View {
     let chosen: Text
     let correctAnswer: Text
@@ -159,7 +175,7 @@ struct RequestPractice: View {
 
     var body: some View {
         NavigationStack {
-            PracticePage {
+            PracticePage(answered: choice != nil) {
                 PracticeGroup {
                     PracticeHeader(
                         title: "Read a reply",
@@ -172,11 +188,9 @@ struct RequestPractice: View {
                         Text(current.example)
                             .font(.headline)
                             .fixedSize(horizontal: false, vertical: true)
-                        if choice == nil {
-                            Text("What can you conclude?")
-                                .font(.body)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
+                        Text("What can you conclude?")
+                            .font(.body)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     .accessibilityElement(children: .combine)
                     .accessibilityFocused($focus, equals: .prompt)
@@ -199,6 +213,7 @@ struct RequestPractice: View {
             ) { answer in
                 if answer != .approve { Divider() }
                 Button {
+                    guard choice == nil else { return }
                     choice = answer
                     focus = .feedback
                 } label: {
@@ -218,10 +233,11 @@ struct RequestPractice: View {
                 correctAnswer: Text(current.answer),
                 correct: choice == current
             ) {
-                PracticeText(current.explanation)
+                ReplyExplanation(text: current.explanation)
             }
             .accessibilityElement(children: .combine)
             .accessibilityFocused($focus, equals: .feedback)
+            .id(PracticeAnchor.feedback)
             Button {
                 self.choice = nil
                 index = (index + 1) % examples.count
@@ -234,5 +250,29 @@ struct RequestPractice: View {
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
         }
+    }
+}
+
+private struct ReplyExplanation: View {
+    let text: LocalizedStringKey
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var shown = false
+
+    var body: some View {
+        PracticeText(text)
+            .padding(.leading, 12)
+            .overlay(alignment: .leading) {
+                Capsule()
+                    .fill(.secondary)
+                    .frame(width: 3)
+                    .opacity(shown || reduceMotion ? 1 : 0)
+                    .animation(
+                        PactMotion.fastEffects.animation(reduceMotion: reduceMotion),
+                        value: shown
+                    )
+                    .accessibilityHidden(true)
+                    .allowsHitTesting(false)
+            }
+            .onAppear { shown = true }
     }
 }

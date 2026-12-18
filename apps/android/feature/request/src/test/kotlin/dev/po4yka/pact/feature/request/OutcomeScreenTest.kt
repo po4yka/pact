@@ -24,6 +24,7 @@ import dev.po4yka.pact.core.ffi.SignedAnswer
 import java.time.Duration
 import kotlinx.collections.immutable.persistentListOf
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -48,16 +49,36 @@ class OutcomeScreenTest {
         compose.setContent { Themed(dark) { RequestScreen(model, state, actions) } }
     }
 
-    private fun showResult(result: ResponseResult, dark: Boolean = false) {
-        compose.setContent { Themed(dark) { ResultScreen(result, {}) } }
-    }
-
     @Test
     fun theScreenUnderTheSecondPromptNamesTheStep() {
         show(DecisionState.Authorizing(Decision.Approve, AuthorizationStep(2, 2)))
         compose.onNodeWithText("Step 2 of 2").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/authorizing_step.png")
+    }
+
+    @Test
+    fun aStepCountOtherThanTwoShowsNoStep() {
+        show(DecisionState.Authorizing(Decision.Approve, AuthorizationStep(2, 3)))
+        compose.onNodeWithText("Waiting for device authorization").assertIsDisplayed()
+        assertEquals(
+            0,
+            compose.onAllNodes(hasText("Step ", substring = true)).fetchSemanticsNodes().size,
+        )
+        compose.onRoot().assertAccessible()
+    }
+
+    @Test
+    fun theNoteAboutTheDeadlineIsBetweenReviewAgainAndDone() {
+        show(DecisionState.Failed(DecisionFailure.Cancelled))
+        fun top(text: String): Float =
+            compose.onNodeWithText(text).fetchSemanticsNode().boundsInRoot.top
+        val review = top("Review again")
+        val note = top("You can review the request again while it is open.")
+        val done = top("Done")
+        assertTrue("The note is under Review again", review < note)
+        assertTrue("The note is above Done", note < done)
+        compose.onRoot().assertAccessible()
     }
 
     @Test
@@ -144,97 +165,6 @@ class OutcomeScreenTest {
         compose.onNodeWithText("Send the answer to Anna to complete the check.").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/signed_decline.png")
-    }
-
-    @Test
-    fun aConfirmedResultHasNoHeadlineAndKeepsTheFactOrder() {
-        showResult(confirmedResult())
-        compose.onNodeWithText("The keys were verified in person").assertIsDisplayed()
-        compose.onNodeWithText("The device answered the contact check").assertIsDisplayed()
-        compose.onNodeWithText("The key data is current").assertIsDisplayed()
-        compose.onRoot().assertAccessible()
-        compose.onRoot().captureRoboImage("$SHOTS/result_confirmed.png")
-    }
-
-    @Test
-    fun aRejectedResultRepeatsTheFailedCheckFirst() {
-        showResult(REJECTED_RESULT)
-        val headline =
-            compose.onAllNodes(hasTextExactly("The response is not from the permitted device"))
-        assertEquals(2, headline.fetchSemanticsNodes().size)
-        compose.onAllNodes(hasText("Pact did not check this")).fetchSemanticsNodes().let {
-            assertEquals(3, it.size)
-        }
-        compose.onRoot().assertAccessible()
-        compose.onRoot().captureRoboImage("$SHOTS/result_rejected.png")
-    }
-
-    @Test
-    fun failedKeyDataAndDisplayChecksHaveTheirOwnTexts() {
-        showResult(
-            ResponseResult(
-                facts =
-                    persistentListOf(
-                        ResultFact(FactSubject.Keys(KeyData.Current), FactStatus.Failed),
-                        ResultFact(FactSubject.TrustedDisplay, FactStatus.Failed),
-                    ),
-                headline = 0,
-                decision = null,
-            ),
-        )
-        compose.onAllNodes(hasText("The key data is not current")).fetchSemanticsNodes().let {
-            assertEquals(2, it.size)
-        }
-        compose.onNodeWithText("The display proof could not be verified").assertIsDisplayed()
-    }
-
-    @Test
-    fun onlyAConfirmedDisplayProofIsShownAsVerified() {
-        showResult(
-            ResponseResult(
-                facts =
-                    persistentListOf(
-                        ResultFact(FactSubject.TrustedDisplay, FactStatus.NeedsAttention),
-                    ),
-                headline = 0,
-                decision = null,
-            ),
-        )
-        compose
-            .onAllNodes(hasText("The display proof could not be verified"))
-            .onFirst()
-            .assertIsDisplayed()
-        assertEquals(
-            0,
-            compose
-                .onAllNodes(hasText("An additional display proof was verified"))
-                .fetchSemanticsNodes()
-                .size,
-        )
-    }
-
-    @Test
-    @Config(qualifiers = "ru-rRU-w390dp-h1200dp-xxhdpi")
-    fun theRussianDeferredDeclinedResult() {
-        showResult(DEFERRED_DECLINED_RESULT, dark = true)
-        compose.onNodeWithText("Устройство отклонило запрос").assertIsDisplayed()
-        compose
-            .onNodeWithText(
-                "Ответ пришёл через 3 часа 5 минут после запроса. Свежесть зависит от часов этого устройства.",
-                substring = true,
-            )
-            .assertIsDisplayed()
-        compose.onRoot().assertAccessible()
-        compose.onRoot().captureRoboImage("$SHOTS/result_deferred_ru_dark.png")
-    }
-
-    @Test
-    @Config(qualifiers = "w390dp-h2400dp-xxhdpi")
-    fun theResultAtLargeText() {
-        RuntimeEnvironment.setFontScale(2f)
-        showResult(DEFERRED_DECLINED_RESULT)
-        compose.onRoot().assertAccessible()
-        compose.onRoot().captureRoboImage("$SHOTS/result_deferred_large.png")
     }
 
     /**
@@ -329,6 +259,108 @@ class OutcomeScreenTest {
         compose.onNodeWithText("Done").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/signed_send_large.png")
+    }
+}
+
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w390dp-h1200dp-xxhdpi")
+class ResultScreenTest {
+    @get:Rule val compose = createComposeRule()
+
+    private fun showResult(result: ResponseResult, dark: Boolean = false) {
+        compose.setContent { Themed(dark) { ResultScreen(result, {}) } }
+    }
+
+    @Test
+    fun aConfirmedResultHasNoHeadlineAndKeepsTheFactOrder() {
+        showResult(confirmedResult())
+        compose.onNodeWithText("The keys were verified in person").assertIsDisplayed()
+        compose.onNodeWithText("The device answered the contact check").assertIsDisplayed()
+        compose.onNodeWithText("The key data is current").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/result_confirmed.png")
+    }
+
+    @Test
+    fun aRejectedResultRepeatsTheFailedCheckFirst() {
+        showResult(REJECTED_RESULT)
+        val headline =
+            compose.onAllNodes(hasTextExactly("The response is not from the permitted device"))
+        assertEquals(2, headline.fetchSemanticsNodes().size)
+        compose.onAllNodes(hasText("Pact did not check this")).fetchSemanticsNodes().let {
+            assertEquals(3, it.size)
+        }
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/result_rejected.png")
+    }
+
+    @Test
+    fun failedKeyDataAndDisplayChecksHaveTheirOwnTexts() {
+        showResult(
+            ResponseResult(
+                facts =
+                    persistentListOf(
+                        ResultFact(FactSubject.Keys(KeyData.Current), FactStatus.Failed),
+                        ResultFact(FactSubject.TrustedDisplay, FactStatus.Failed),
+                    ),
+                headline = 0,
+                decision = null,
+            ),
+        )
+        compose.onAllNodes(hasText("The key data is not current")).fetchSemanticsNodes().let {
+            assertEquals(2, it.size)
+        }
+        compose.onNodeWithText("The display proof could not be verified").assertIsDisplayed()
+    }
+
+    @Test
+    fun onlyAConfirmedDisplayProofIsShownAsVerified() {
+        showResult(
+            ResponseResult(
+                facts =
+                    persistentListOf(
+                        ResultFact(FactSubject.TrustedDisplay, FactStatus.NeedsAttention),
+                    ),
+                headline = 0,
+                decision = null,
+            ),
+        )
+        compose
+            .onAllNodes(hasText("The display proof could not be verified"))
+            .onFirst()
+            .assertIsDisplayed()
+        assertEquals(
+            0,
+            compose
+                .onAllNodes(hasText("An additional display proof was verified"))
+                .fetchSemanticsNodes()
+                .size,
+        )
+    }
+
+    @Test
+    @Config(qualifiers = "ru-rRU-w390dp-h1200dp-xxhdpi")
+    fun theRussianDeferredDeclinedResult() {
+        showResult(DEFERRED_DECLINED_RESULT, dark = true)
+        compose.onNodeWithText("Устройство отклонило запрос").assertIsDisplayed()
+        compose
+            .onNodeWithText(
+                "Ответ пришёл через 3 часа 5 минут после запроса. Свежесть зависит от часов этого устройства.",
+                substring = true,
+            )
+            .assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/result_deferred_ru_dark.png")
+    }
+
+    @Test
+    @Config(qualifiers = "w390dp-h2400dp-xxhdpi")
+    fun theResultAtLargeText() {
+        RuntimeEnvironment.setFontScale(2f)
+        showResult(DEFERRED_DECLINED_RESULT)
+        compose.onRoot().assertAccessible()
+        compose.onRoot().captureRoboImage("$SHOTS/result_deferred_large.png")
     }
 
     @Test

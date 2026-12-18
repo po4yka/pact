@@ -39,15 +39,15 @@ private val crossUp = strokePath(-3.5f, 3.5f, 3.5f, -3.5f)
 private val waveHeights = floatArrayOf(5f, 10f, 16f, 8f, 4f)
 private val trail = -25..-3 step 11
 
-internal fun WelcomeInk.draw(frame: WelcomeFrame) {
-    device(frame, right = false)
-    device(frame, right = true)
-    if (frame.outgoing > 0f) tint(frame.outgoing).accents(frame.start)
-    if (frame.incoming > 0f) tint(frame.incoming).accents(frame.end)
+internal fun WelcomeInk.draw(frame: WelcomeFrame, emphasis: WelcomeEmphasis) {
+    device(frame, right = false, emphasis.code)
+    device(frame, right = true, 1f)
+    if (frame.outgoing > 0f) tint(frame.outgoing * emphasis.reply).accents(frame.start)
+    if (frame.incoming > 0f) tint(frame.incoming * emphasis.reply).accents(frame.end)
     packet(frame)
 }
 
-private fun WelcomeInk.device(frame: WelcomeFrame, right: Boolean) {
+private fun WelcomeInk.device(frame: WelcomeFrame, right: Boolean, opacity: Float) {
     val (a, b) = frame
     val shape = frame.device(right)
     val bars =
@@ -59,7 +59,8 @@ private fun WelcomeInk.device(frame: WelcomeFrame, right: Boolean) {
         }
     at(shape.x, shape.y, shape.scale, shape.turn) {
         val outline = if (right) 1 - frame.mark else 1f
-        if (outline > 0f) tint(outline).box(shape.width, shape.height, shape.radius, shape.pen)
+        if (outline > 0f)
+            tint(outline * opacity).box(shape.width, shape.height, shape.radius, shape.pen)
         if (bars > 0f) {
             val y = shape.height / 2 - 7
             val speaker = strokePath(-5f, -y, 5f, -y)
@@ -68,8 +69,8 @@ private fun WelcomeInk.device(frame: WelcomeFrame, right: Boolean) {
             phoneInk.line(speaker, width = 2.5f)
             phoneInk.line(home, width = 2.5f)
         }
-        if (frame.outgoing > 0f) tint(frame.outgoing).details(a, right)
-        if (frame.incoming > 0f) tint(frame.incoming).details(b, right)
+        if (frame.outgoing > 0f) tint(frame.outgoing * opacity).details(a, right)
+        if (frame.incoming > 0f) tint(frame.incoming * opacity).details(b, right)
     }
 }
 

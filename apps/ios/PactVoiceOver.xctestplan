@@ -15,7 +15,8 @@
     {
       "parallelizable" : false,
       "selectedTests" : [
-        "AboutFlowUITests\/testVoiceOverReadsTheVersionAndEachProfileRow()"
+        "AboutFlowUITests\/testVoiceOverReadsTheVersionAndEachProfileRow()",
+        "RequestFlowUITests\/testVoiceOverReadsTheSectionHeadersAsHeadings()"
       ],
       "target" : {
         "containerPath" : "container:Pact.xcodeproj",

@@ -30,8 +30,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -44,6 +46,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.compose.ui.window.SecureFlagPolicy
+import dev.po4yka.pact.core.designsystem.rememberEmphasis
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.VaultStatus
 
@@ -53,6 +56,7 @@ private class VaultDetails(
     val status: VaultStatus,
     val operation: VaultOperation?,
     val completed: VaultOperation?,
+    val emphasis: State<Float>,
 ) {
     val busy = operation != null
 }
@@ -75,7 +79,7 @@ internal fun VaultSettings(
     LaunchedEffect(status.label) {
         if (draft?.selection == status.label) draft = null
     }
-    val details = VaultDetails(status, operation, completed)
+    val details = VaultDetails(status, operation, completed, rememberEmphasis(completed != null))
     val overview =
         VaultOverview(
             status,
@@ -125,7 +129,8 @@ private fun NameSettings(
             }
         }
         SaveNameButton(details, current, conflict, save)
-        if (details.completed == VaultOperation.SAVE && !changed) Notice(R.string.vault_saved)
+        if (details.completed == VaultOperation.SAVE && !changed)
+            Notice(R.string.vault_saved, details.emphasis)
     }
 }
 
@@ -166,7 +171,8 @@ private fun DataSettings(details: VaultDetails, rotate: () -> Unit) {
                 R.string.vault_rotate,
             )
         }
-        if (details.completed == VaultOperation.ROTATE_DATA) Notice(R.string.vault_rotated_data)
+        if (details.completed == VaultOperation.ROTATE_DATA)
+            Notice(R.string.vault_rotated_data, details.emphasis)
     }
 }
 
@@ -185,18 +191,31 @@ private fun IncomingSettings(details: VaultDetails, actions: VaultActions) {
                 R.string.vault_verify_seed,
             )
         }
-        if (details.completed == VaultOperation.VERIFY) Notice(R.string.vault_seed_checked)
+        if (details.completed == VaultOperation.VERIFY)
+            Notice(R.string.vault_seed_checked, details.emphasis)
         RotateRecipient(details.status, details.operation, actions.rotateRecipient)
         if (details.completed == VaultOperation.ROTATE_RECIPIENT)
-            Notice(R.string.vault_rotated_recipient)
+            Notice(R.string.vault_rotated_recipient, details.emphasis)
     }
 }
 
 @Composable
-private fun Notice(message: Int) {
+private fun Notice(message: Int, emphasis: State<Float>? = null) {
+    val ink = MaterialTheme.colorScheme.onSurface
+    val accent =
+        if (emphasis == null) Modifier
+        else
+            Modifier.drawBehind {
+                    drawRoundRect(
+                        ink,
+                        cornerRadius = CornerRadius(8.dp.toPx()),
+                        alpha = emphasis.value * 0.06f,
+                    )
+                }
+                .padding(horizontal = 10.dp, vertical = 6.dp)
     Text(
         stringResource(message),
-        Modifier.semantics { liveRegion = LiveRegionMode.Polite }.sensitiveData(),
+        accent.semantics { liveRegion = LiveRegionMode.Polite }.sensitiveData(),
         style = MaterialTheme.typography.bodyMedium,
     )
 }

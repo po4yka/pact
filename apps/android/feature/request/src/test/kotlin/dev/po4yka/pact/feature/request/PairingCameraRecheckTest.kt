@@ -48,7 +48,6 @@ class PairingCameraRecheckTest {
             Themed {
                 PairingScreen(
                     PairingState(PairingStep.Scan(1), cameraDenied = true),
-                    "Paired device",
                     actions,
                     ::fakeQrMatrix,
                     PLACEHOLDER_SCANNER,

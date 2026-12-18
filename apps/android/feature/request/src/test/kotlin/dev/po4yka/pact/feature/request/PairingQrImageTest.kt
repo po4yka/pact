@@ -8,8 +8,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import kotlinx.coroutines.Dispatchers
+import java.util.concurrent.Executors
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.test.StandardTestDispatcher
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -28,22 +29,26 @@ class PairingQrImageTest {
 
     @Test
     fun theGridOfAPartIsMadeAwayFromTheMainThread() {
-        var onMain: Boolean? = null
-        var shown: QrMatrix? = null
-        compose.setContent {
-            shown =
-                rememberQrMatrix(
-                    "part",
-                    { text ->
-                        onMain = Looper.myLooper() == Looper.getMainLooper()
-                        fakeQrMatrix(text)
-                    },
-                    Dispatchers.Default,
-                )
+        val worker = Executors.newSingleThreadExecutor()
+        worker.asCoroutineDispatcher().use { dispatcher ->
+            val expected = worker.submit<Thread> { Thread.currentThread() }.get()
+            var actual: Thread? = null
+            var shown: QrMatrix? = null
+            compose.setContent {
+                shown =
+                    rememberQrMatrix(
+                        "part",
+                        { text ->
+                            actual = Thread.currentThread()
+                            fakeQrMatrix(text)
+                        },
+                        dispatcher,
+                    )
+            }
+            compose.waitUntil { shown != null }
+            assertSame(expected, actual)
+            assertNotSame(Looper.getMainLooper().thread, actual)
         }
-
-        compose.waitUntil { shown != null }
-        assertFalse(checkNotNull(onMain))
     }
 
     @Test
@@ -54,7 +59,6 @@ class PairingQrImageTest {
             Themed {
                 PairingScreen(
                     PairingState(PairingStep.Show(1, scanned = false), part = "Offer|A|0"),
-                    "Paired device",
                     actions,
                     { text ->
                         onMain = Looper.myLooper() == Looper.getMainLooper()

@@ -95,9 +95,33 @@ The user selected strict lints in all crates. The levels are in `Cargo.toml` `[w
 
 Other checks:
 
-- `cargo vet` records an audit for each dependency version. The audit of a cryptographic crate refers to the evaluation of [CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria). `supply-chain/config.toml` imports the audit sets of ISRG and Mozilla. `supply-chain/imports.lock` records the imported audits that the checks use. Other imports are an open item ([§10](#10-open-items)). `supply-chain/` holds an exemption for each crate that existed when the records started. An exemption is not an audit: it records the baseline, and a new or updated crate needs an audit.
-- **The fuzz workspace.** `fuzz/` is a separate Cargo workspace with its own `Cargo.lock`, so the root `cargo deny` and `cargo vet` do not see its dependency graph. `fuzz/check_dependencies.py` runs both tools on it with the root `deny.toml` and the root `supply-chain/` store. The shared runner is `tools/workspace_dependencies.py`. It adds only two items, in temporary copies: a license exception for the NCSA license of `libfuzzer-sys`, and a `cargo vet` policy that sets the criteria of `pact-fuzz` to `safe-to-run`. The fuzz targets run only on development and CI hosts and never ship. The root `cargo vet` rejects a policy for a crate that is not in its graph, so the policy is not in `supply-chain/config.toml`. The exemptions of the fuzz-only crates are in that file with the `safe-to-run` criteria.
-- **The Stage B workspace.** `tools/compatibility/approval-exchange/` is also a separate Cargo workspace with its own `Cargo.lock`. `tools/compatibility/approval-exchange/check_dependencies.py` uses the same runner to run `cargo deny` and `cargo vet` on it. It adds only license exceptions for the ISC licenses of `ring`, `rustls-webpki` and `untrusted`. The Stage B apps run on test devices, so the check keeps the default `safe-to-deploy` criteria and uses the root store without changes. The exemptions of the Stage B-only crates are in `supply-chain/config.toml`. Each exemption has a note that gives the reason for the crate and states that it records no source audit. `untrusted` 0.9.0 has no exemption: the ISRG audit of 0.7.1 and the Mozilla audit of the change from 0.7.1 to 0.9.0 cover it.
+- `cargo vet` records an audit for each dependency version. The audit of a cryptographic crate refers to the evaluation of [CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria). An exemption is not an audit: it records the baseline, and a new or updated crate needs an audit. Each store holds an exemption for each crate of its graph that existed when the records started. Other imports are an open item ([§10](#10-open-items)).
+- **One store for each workspace.** `cargo vet` checks three Cargo workspaces. Each has its own `Cargo.lock` and its own `cargo vet` store. `cargo vet` uses the store in the `supply-chain/` directory of the workspace in which it runs:
+
+  | Workspace | Directory | Store | Criteria |
+  |---|---|---|---|
+  | Root | repository root | `supply-chain/` | `safe-to-deploy` |
+  | Stage B | `tools/compatibility/approval-exchange/` | `tools/compatibility/approval-exchange/supply-chain/` | `safe-to-deploy` |
+  | Fuzz | `fuzz/` | `fuzz/supply-chain/` | `safe-to-run` for `pact-fuzz` |
+
+  The fourth Cargo workspace, `tools/compatibility/signature-backends/`, has no `cargo vet` store and no dependency check.
+
+  A `cargo vet` command without `--locked` keeps only the records that the graph of its workspace uses. It removes the publisher records of other crates from `imports.lock`. `cargo vet certify` and `cargo vet trust` also remove the exemption of the crate version. With one shared store, a command in one workspace removed the records of the other two. With one store for each workspace, a command changes only the store of its workspace. A crate that is in two graphs has an exemption in each store. `tools/test_workspace_dependencies.py` makes sure that each workspace has its own store and that no runner gives `--store-path`.
+- **The runner.** The root `cargo deny` and `cargo vet` do not see the graphs of the fuzz workspace and the Stage B workspace. `fuzz/check_dependencies.py` and `tools/compatibility/approval-exchange/check_dependencies.py` run `cargo deny --locked` with the root `deny.toml` and `cargo vet --locked` with the workspace store. The shared runner is `tools/workspace_dependencies.py`. It adds only license exceptions, in a temporary copy of `deny.toml`: the NCSA license of `libfuzzer-sys` for the fuzz workspace, and the ISC licenses of `ring`, `rustls-webpki` and `untrusted` for the Stage B workspace.
+- **The fuzz workspace.** The policy in `fuzz/supply-chain/config.toml` sets the criteria of `pact-fuzz` to `safe-to-run`. The fuzz targets run only on development and CI hosts and never ship. The exemptions of the fuzz-only crates have the `safe-to-run` criteria.
+- **The Stage B workspace.** The Stage B apps run on test devices, so the Stage B store keeps the default `safe-to-deploy` criteria. Each exemption of a Stage B-only crate has a note that gives the reason for the crate and states that it records no source audit. `tools/compatibility/approval-exchange/supply-chain/config.toml` imports the audit sets of ISRG and Mozilla, and its `imports.lock` records the imported audits that the check uses. `untrusted` 0.9.0 has no exemption: the ISRG audit of 0.7.1 and the Mozilla audit of the change from 0.7.1 to 0.9.0 cover it. `supply-chain/config.toml` also declares the two imports, and `supply-chain/imports.lock` keeps the two `untrusted` audits from the time of the shared store. No crate of the root graph uses them now.
+- **Owner commands.** A trust entry, an import, and a certified audit are decisions of the owner. Run each command in the directory of the workspace, not with `--store-path`: `cargo vet certify` and `cargo vet trust` do not accept that option. Then run the check of each workspace that has the crate, and commit the changed store.
+
+  | Decision | Root | Stage B | Fuzz |
+  |---|---|---|---|
+  | Certify an audit | `cargo vet certify <crate> <version>` | `cd tools/compatibility/approval-exchange && cargo vet certify <crate> <version>` | `cd fuzz && cargo vet certify <crate> <version>` |
+  | Trust a publisher | `cargo vet trust <crate> <publisher>` | `cd tools/compatibility/approval-exchange && cargo vet trust <crate> <publisher>` | `cd fuzz && cargo vet trust <crate> <publisher>` |
+  | Fetch the records of new imports or trust entries | `cargo vet` | `cd tools/compatibility/approval-exchange && cargo vet` | `cd fuzz && cargo vet` |
+  | Check | `cargo vet --locked` | `python3 tools/compatibility/approval-exchange/check_dependencies.py` | `python3 fuzz/check_dependencies.py` |
+
+  `cargo vet regenerate imports`, `cargo vet regenerate exemptions` and `cargo vet prune` replace or remove exemptions. Run them only for an owner decision, and review the diff of the store.
+
+  A crate that is in more than one graph needs the decision in each store that has it. For a crate in the fuzz workspace, give the criteria `safe-to-run` (`--criteria safe-to-run`) unless the crate also ships.
 - `cargo shear` fails on a dependency that no crate uses.
 - `cargo geiger` gives the volume of `unsafe` in each dependency. This is an input to criterion 8 of [CRYPTOGRAPHY.md §14.1](CRYPTOGRAPHY.md#141-selection-criteria). It is a report, not a gate.
 - **Release feature check.** No test feature (test RNG, test profiles) is in a release build ([INVARIANTS.md](INVARIANTS.md#invariants), invariant 10). The user selected this rule: a test feature is a Cargo feature whose name starts with `test-`. `tools/check_release_features.py` reads the normal dependency graph of `pact-ffi` from `cargo tree` and fails when an enabled feature has this prefix. `pact-ffi` is the release artifact, and the packaging scripts build it with its default features. The script fails closed when `cargo tree` fails. The same check fails when the release graph contains the trial path of [ADR-038](adr/0038-candidate-decisions-and-trial-path.md): the package `pact-trial`, the package `hpke`, or the feature `trial`.
@@ -253,7 +277,7 @@ GitHub secret scanning and push protection are on for the repository. The reposi
 - **Rust.** CodeQL supports the Rust editions 2021 and 2024. It does not support nightly features.
 - **Kotlin.** `build-mode: none` does not analyze Kotlin, so the job builds the application with `build-mode: manual`. The build runs with the in-process Kotlin compiler and with the Gradle cache off, so CodeQL sees each compilation.
 - **GitHub Actions** workflows.
-- **Swift is not analyzed yet.** CodeQL does not list the Swift version that Pact uses ([§10](#10-open-items)).
+- **Swift.** CodeQL currently covers Swift through 6.3. Pact uses Swift 6.4.2 with Xcode 27.2. [GitHub explains why CodeQL cannot trace builds with Xcode 27](https://github.blog/changelog/2026-10-19-codeql-changes-for-macos-27-xcode-27-and-swift-6-4/). Track [the Swift scanner update](https://github.com/github/codeql/issues/22742#issuecomment-5949040893) and [Pact issue #56](https://github.com/po4yka/pact/issues/56).
 
 An open CodeQL alert of high or critical severity blocks a release.
 
@@ -294,7 +318,7 @@ The blocking policy:
 - The jobs of `rust.yml`, `android.yml` (except `android-detekt`), `ios.yml`, and `repo.yml` are blocking.
 - `android-detekt` is not blocking ([§4.5](#45-detekt-advisory)).
 - `ios-lint` is blocking after the check of [§5.4](#54-swiftlint).
-- `codeql` alerts are triaged. High and critical alerts block a release ([§6.5](#65-codeql)).
+- `codeql` covers Rust, Java/Kotlin, and GitHub Actions. The results exclude Swift. Triage each alert. High and critical alerts block a release ([§6.5](#65-codeql)).
 - The scheduled jobs `fuzz` and `links-external` are not blocking.
 
 The CI facts that no workflow line explains:
@@ -391,7 +415,7 @@ A protocol state machine or a generated table can need an exception. Protocol te
 | Miri and the cryptographic crates | Whether Miri runs the selected cryptographic crates (SIMD intrinsics, CPU feature detection) in an acceptable time; tests that Miri cannot run use `#[cfg_attr(miri, ignore)]` with a reason |
 | SwiftLint analyze of the package tests | The command plugin runs `swiftlint analyze` with the compiler log of the Xcode project ([§5.4](#54-swiftlint)). The tests of the Swift packages are not in that log. Add them to the analysis with the logs of the package test builds, or accept the gap |
 | `ExistentialAny` in the generated Swift | Turn the feature on in the generated target when a UniFFI release writes `any` for the protocol of a foreign trait ([§5.2](#52-swift-compiler)) |
-| CodeQL for Swift | Add Swift when CodeQL supports the Swift version of Pact |
+| CodeQL for Swift | When [CodeQL supports the Swift version of Pact](https://codeql.github.com/docs/codeql-overview/supported-languages-and-frameworks/), select a supported runner and extraction mode. Check the analyzed files for the app and each first-party Swift package. Verify that code scanning received the Swift results for the same commit. |
 | `cargo vet` exemptions | Replace the initial exemptions with audits, first for the crates in the dependency graph of `pact-ffi` ([§3.5](#35-supply-chain)) |
 | RUSTSEC-2026-0374 | The exception for `basic-toml` in `deny.toml` has an end date. Check whether a UniFFI release no longer depends on `basic-toml` ([§3.5](#35-supply-chain)) |
 | Imported `cargo vet` audits | Which audit sets Pact imports in addition to ISRG and Mozilla ([§3.5](#35-supply-chain)); an import is a trust decision of the user |

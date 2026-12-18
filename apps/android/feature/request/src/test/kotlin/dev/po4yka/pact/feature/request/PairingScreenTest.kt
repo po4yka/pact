@@ -6,7 +6,6 @@ import android.Manifest
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
@@ -83,7 +82,6 @@ class PairingScreenTest {
             Themed(dark) {
                 PairingScreen(
                     state,
-                    stringResource(R.string.inbox_contact_label),
                     actions,
                     ::fakeQrMatrix,
                     PLACEHOLDER_SCANNER,
@@ -207,6 +205,9 @@ class PairingScreenTest {
     fun theDecisionToAddTheContact() {
         show(PairingStep.Confirm(pairingCode(2)))
         compose.onNodeWithText("Add this contact?").assertIsDisplayed()
+        compose
+            .onNodeWithText("You add the device $PEER_DEVICE_NAME as a contact", substring = true)
+            .assertIsDisplayed()
         compose.onNode(isDialog()).assertAccessible()
         captureDialog("$SHOTS/pairing_confirm.png")
         compose.onNodeWithText("Cancel").performClick()
@@ -313,7 +314,6 @@ class PairingScreenTest {
             Themed {
                 PairingScreen(
                     PairingState(step, part = "Offer|A|0"),
-                    stringResource(R.string.inbox_contact_label),
                     actions,
                     ::fakeQrMatrix,
                     PLACEHOLDER_SCANNER,

@@ -5,9 +5,13 @@ package dev.po4yka.pact.feature.request
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -15,10 +19,12 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -26,9 +32,12 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.po4yka.pact.core.designsystem.ScanParts
 import dev.po4yka.pact.core.designsystem.ScanProgress
+import dev.po4yka.pact.core.designsystem.SplitDisc
 import kotlin.coroutines.CoroutineContext
 import kotlin.math.floor
 import kotlinx.coroutines.withContext
+
+private val DISC_SIDE = 48.dp
 
 /** The width of the quiet zone around a QR code, in modules. */
 private const val QUIET_ZONE_MODULES = 4
@@ -91,20 +100,61 @@ internal fun QrImage(matrix: QrMatrix?, modifier: Modifier = Modifier) {
         val cell = floor(size.minDimension / modules).coerceAtLeast(1f)
         val origin = (size.minDimension - cell * modules) / 2f + cell * QUIET_ZONE_MODULES
         for (y in 0 until matrix.size) {
-            var x = 0
-            while (x < matrix.size) {
-                if (!matrix[x, y]) {
-                    x++
-                    continue
-                }
-                val start = x
-                while (x < matrix.size && matrix[x, y]) x++
-                drawRect(
-                    Color.Black,
-                    Offset(origin + start * cell, origin + y * cell),
-                    Size((x - start) * cell, cell),
-                )
-            }
+            drawQrRow(matrix, y, origin, cell)
+        }
+    }
+}
+
+private fun DrawScope.drawQrRow(matrix: QrMatrix, y: Int, origin: Float, cell: Float) {
+    var x = 0
+    while (x < matrix.size) {
+        if (!matrix[x, y]) {
+            x++
+            continue
+        }
+        val start = x
+        while (x < matrix.size && matrix[x, y]) x++
+        drawRect(
+            Color.Black,
+            Offset(origin + start * cell, origin + y * cell),
+            Size((x - start) * cell, cell),
+        )
+    }
+}
+
+@Composable
+internal fun ColumnScope.ShowStep(
+    step: PairingStep.Show,
+    part: String?,
+    qrMatrix: (String) -> QrMatrix,
+    qrContext: CoroutineContext,
+    actions: PairingActions,
+) {
+    StepTitle(stringResource(R.string.pairing_show_title))
+    StepText(stringResource(R.string.pairing_show_text))
+    if (part != null) {
+        QrImage(
+            rememberQrMatrix(part, qrMatrix, qrContext),
+            Modifier.align(Alignment.CenterHorizontally),
+        )
+    }
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        SplitDisc(0, Modifier.size(DISC_SIDE))
+        Text(
+            stringResource(R.string.pairing_compare_title, step.exchange, EXCHANGES),
+            style = MaterialTheme.typography.titleMedium,
+        )
+    }
+    if (step.scanned) {
+        Button(actions.otherScanned, Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.pairing_show_done))
+        }
+    } else {
+        Button(actions.scan, Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.pairing_show_scan))
         }
     }
 }

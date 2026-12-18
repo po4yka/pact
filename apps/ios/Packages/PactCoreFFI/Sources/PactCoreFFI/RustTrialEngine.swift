@@ -11,6 +11,11 @@
         private let exchange: TrialExchange
         private let queue = DispatchQueue(label: "dev.po4yka.pact.trial", qos: .userInitiated)
 
+        /// The device name in the offer of this device. The core gives it to
+        /// the peer. iOS sends a fixed name until the iOS pairing flow selects
+        /// a name from the system.
+        private static let deviceName = "iPhone"
+
         init(signer: any TrialSigner, authorizationPrompts: Int) throws(TrialFailure) {
             guard let prompts = UInt8(exactly: authorizationPrompts) else { throw .rejected }
             do {
@@ -24,7 +29,7 @@
         }
 
         func offer() async throws(TrialFailure) -> Data {
-            try await run { try $0.offer() }
+            try await run { try $0.offer(deviceName: Self.deviceName) }
         }
 
         func compare(peer: Data) async throws(TrialFailure) -> TrialComparisonCode {

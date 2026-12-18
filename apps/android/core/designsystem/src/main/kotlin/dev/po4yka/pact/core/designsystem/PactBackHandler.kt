@@ -35,7 +35,7 @@ public fun PactBackHandler(
     onCancel: () -> Unit,
     onBack: () -> Unit,
 ) {
-    val motionEnabled = PactTheme.motionEnabled
+    val motionEnabled by rememberUpdatedState(PactTheme.motionEnabled)
     val progress by rememberUpdatedState(onProgress)
     val cancel by rememberUpdatedState(onCancel)
     val back by rememberUpdatedState(onBack)
@@ -57,7 +57,9 @@ public class BackProgress internal constructor() {
 }
 
 /** Remembers the [BackProgress] of one pane. */
-@Composable public fun rememberBackProgress(): BackProgress = remember { BackProgress() }
+@Composable
+public fun rememberBackProgress(): BackProgress =
+    remember(PactTheme.motionEnabled) { BackProgress() }
 
 /**
  * A back handler for a pane that the gesture closes.

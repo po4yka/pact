@@ -63,7 +63,7 @@ internal fun ConfirmationDialog(model: ReviewModel, approve: () -> Unit, cancel:
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 ConfirmationTerms(model)
-                if (request.authorizationPrompts > 1) {
+                if (request.authorizationPrompts == TWO_PROMPTS) {
                     Text(stringResource(R.string.prompts_two))
                 }
             }

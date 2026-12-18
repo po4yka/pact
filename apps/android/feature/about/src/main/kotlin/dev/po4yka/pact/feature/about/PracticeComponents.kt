@@ -20,6 +20,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -34,6 +36,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -50,18 +56,24 @@ import dev.po4yka.pact.core.designsystem.SplitDisc
 
 /**
  * The frame of a practice tab: a top app bar with the tab name, the practice heading, and the
- * notice. It scrolls to the top when [step] changes.
+ * notice. Only a new question returns to the top. A restored answer keeps its scroll position.
  */
 @Composable
 internal fun Practice(
     @StringRes screen: Int,
     @StringRes title: Int,
     @StringRes notice: Int,
-    step: Any?,
-    content: @Composable () -> Unit,
+    answered: Boolean,
+    content: @Composable (BringIntoViewRequester) -> Unit,
 ) {
     val scroll = rememberScrollState()
-    LaunchedEffect(step) { scroll.scrollTo(0) }
+    val feedback = remember { BringIntoViewRequester() }
+    var previous by remember { mutableStateOf(answered) }
+    LaunchedEffect(answered) {
+        if (previous == answered) return@LaunchedEffect
+        previous = answered
+        if (answered) feedback.bringIntoView() else scroll.scrollTo(0)
+    }
     Scaffold(
         topBar = {
             TopAppBar(
@@ -82,26 +94,31 @@ internal fun Practice(
                     .padding(horizontal = 20.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
-                ) {
-                    SplitDisc(0, Modifier.size(56.dp))
-                    Column {
-                        Text(
-                            stringResource(R.string.practice),
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                        Text(
-                            stringResource(title),
-                            Modifier.semantics { heading() },
-                            style = MaterialTheme.typography.headlineSmall,
-                        )
-                    }
-                }
+                PracticeHeading(title)
                 Text(stringResource(notice), style = MaterialTheme.typography.bodyMedium)
-                content()
+                content(feedback)
             }
+        }
+    }
+}
+
+@Composable
+private fun PracticeHeading(@StringRes title: Int) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        SplitDisc(0, Modifier.size(56.dp))
+        Column {
+            Text(
+                stringResource(R.string.practice),
+                style = MaterialTheme.typography.labelLarge,
+            )
+            Text(
+                stringResource(title),
+                Modifier.semantics { heading() },
+                style = MaterialTheme.typography.headlineSmall,
+            )
         }
     }
 }
@@ -119,24 +136,19 @@ internal fun PracticeGroup(content: @Composable ColumnScope.() -> Unit) {
 
 /**
  * One row of an answer list. The row is a button while [onClick] is not null. After the answer, the
- * row only shows its content, and [highlighted] gives it a neutral background.
+ * row only shows its content. Its area stays the same.
  */
 @Composable
 internal fun ChoiceRow(
     onClick: (() -> Unit)?,
-    highlighted: Boolean = false,
+    modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
     ListItem(
         modifier =
-            if (onClick == null) Modifier
-            else Modifier.clickable(role = Role.Button, onClick = onClick),
-        colors =
-            ListItemDefaults.colors(
-                containerColor =
-                    if (highlighted) MaterialTheme.colorScheme.secondaryContainer
-                    else Color.Transparent,
-            ),
+            if (onClick == null) modifier
+            else modifier.clickable(role = Role.Button, onClick = onClick),
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         content = content,
     )
 }
@@ -158,6 +170,7 @@ internal fun FeedbackGroup(
     result: AnswerResult,
     @StringRes action: Int,
     onAction: () -> Unit,
+    summary: BringIntoViewRequester,
     content: @Composable () -> Unit,
 ) {
     PracticeGroup {
@@ -165,7 +178,7 @@ internal fun FeedbackGroup(
             Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            FeedbackSummary(result, content)
+            FeedbackSummary(result, summary, content)
             Button(onClick = onAction, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Text(stringResource(action))
             }
@@ -174,10 +187,16 @@ internal fun FeedbackGroup(
 }
 
 @Composable
-internal fun FeedbackSummary(result: AnswerResult, content: @Composable () -> Unit) {
+private fun FeedbackSummary(
+    result: AnswerResult,
+    summary: BringIntoViewRequester,
+    content: @Composable () -> Unit,
+) {
     val correct = result.correct
     Column(
-        Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+        Modifier.bringIntoViewRequester(summary).semantics(mergeDescendants = true) {
+            liveRegion = LiveRegionMode.Polite
+        },
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(
@@ -211,6 +230,6 @@ internal fun AnswerLine(@DrawableRes symbol: Int, text: String) {
 
 /** One line of explanation in the feedback. */
 @Composable
-internal fun FeedbackText(text: String) {
-    Text(text, style = MaterialTheme.typography.bodyLarge)
+internal fun FeedbackText(text: String, modifier: Modifier = Modifier) {
+    Text(text, modifier, style = MaterialTheme.typography.bodyLarge)
 }

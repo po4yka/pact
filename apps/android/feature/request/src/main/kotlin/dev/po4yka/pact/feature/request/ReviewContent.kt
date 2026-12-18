@@ -11,6 +11,7 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -60,7 +61,7 @@ internal fun ReviewContent(model: ReviewModel, select: (Decision) -> Unit, paddi
         if (Decision.Approve in request.permittedDecisions) {
             item { Transferability(request.firstApprovalCommitted) }
         }
-        if (request.authorizationPrompts > 1) {
+        if (request.authorizationPrompts == TWO_PROMPTS) {
             item { Paragraph(stringResource(R.string.prompts_two)) }
         }
         item { DecisionBar(request, select, Modifier.padding(16.dp)) }
@@ -68,6 +69,7 @@ internal fun ReviewContent(model: ReviewModel, select: (Decision) -> Unit, paddi
 }
 
 @Composable
+@ReadOnlyComposable
 private fun question(request: PreparedRequest): String =
     when (request.terms) {
         RequestTerms.ContactCheck ->
@@ -105,6 +107,7 @@ private fun LazyListScope.terms(terms: RequestTerms) {
 }
 
 @Composable
+@ReadOnlyComposable
 private fun freshnessText(freshness: Freshness): String =
     when (freshness) {
         Freshness.Interactive -> stringResource(R.string.freshness_interactive)
@@ -112,6 +115,7 @@ private fun freshnessText(freshness: Freshness): String =
     }
 
 @Composable
+@ReadOnlyComposable
 private fun keyDataWarning(): StatusContent =
     StatusContent(
         role = StatusRole.Attention,
@@ -156,6 +160,7 @@ internal fun Paragraph(text: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
+@ReadOnlyComposable
 internal fun tabular() =
     MaterialTheme.typography.bodyLarge.copy(fontFeatureSettings = TABULAR_FIGURES)
 

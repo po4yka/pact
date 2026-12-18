@@ -23,6 +23,17 @@ enum ResultPresentation {
         return outcome.decision == .approve ? .success : .warning
     }
 
+    /// The system feedback of `outcome`, or `nil` when the vault preference
+    /// turned haptic feedback off (docs/DESIGN.md §2.5).
+    static func sensoryFeedback(for outcome: ApprovalOutcome, enabled: Bool) -> SensoryFeedback? {
+        guard enabled else { return nil }
+        switch feedback(for: outcome) {
+        case .success: return .success
+        case .warning: return .warning
+        case .error: return .error
+        }
+    }
+
     /// The role of `fact`. A decline is never verified, because it must not
     /// look like a success.
     static func role(of fact: ResultFact) -> StatusRole {
@@ -162,11 +173,13 @@ enum ResultPresentation {
 /// When the core names a headline fact, the screen repeats it first as a
 /// heading. Then it shows each fact, in the order of the core, as one status
 /// view. It has no banner, no green header, and no animation. One haptic plays
-/// when the screen appears. Put it in a `NavigationStack`.
+/// when the screen appears, unless the vault preference turned haptic feedback
+/// off. Put it in a `NavigationStack`.
 public struct ResultScreen: View {
     private let outcome: ApprovalOutcome
 
     @Environment(\.locale) private var locale
+    @Environment(\.hapticFeedbackEnabled) private var hapticFeedbackEnabled
     @State private var appeared = false
 
     /// Creates the screen of `outcome`.
@@ -219,11 +232,10 @@ public struct ResultScreen: View {
         .onAppear { appeared = true }
         .sensoryFeedback(trigger: appeared) { _, isShown in
             guard isShown else { return nil }
-            switch ResultPresentation.feedback(for: outcome) {
-            case .success: return .success
-            case .warning: return .warning
-            case .error: return .error
-            }
+            return ResultPresentation.sensoryFeedback(
+                for: outcome,
+                enabled: hapticFeedbackEnabled
+            )
         }
     }
 }

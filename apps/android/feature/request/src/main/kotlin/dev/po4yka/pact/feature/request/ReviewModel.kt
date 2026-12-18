@@ -17,9 +17,9 @@ import java.time.Clock
 /**
  * The contact who asks, as the contact header shows it (docs/DESIGN.md §4).
  *
- * The review model of the Rust core has no device name and no trust state yet, so the caller gives
- * them. [trust] is the state that the core reports: the screen takes no trust decision
- * (INVARIANTS.md, invariant 1).
+ * The caller gives the device name and the presentation of the trust state from the request.
+ * [trust] is the state that the core reports: the screen takes no trust decision (INVARIANTS.md,
+ * invariant 1).
  */
 @Immutable
 data class ReviewContact(

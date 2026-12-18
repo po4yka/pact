@@ -3,6 +3,7 @@
 package dev.po4yka.pact.feature.request
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.res.stringResource
 import dev.po4yka.pact.core.designsystem.StatusContent
 import dev.po4yka.pact.core.designsystem.StatusRole
@@ -23,6 +24,7 @@ import dev.po4yka.pact.core.ffi.ResultFact
  * positive result. The view takes no decision of its own.
  */
 @Composable
+@ReadOnlyComposable
 internal fun ResultFact.content(): StatusContent {
     if (status == FactStatus.NotChecked) {
         return StatusContent(
@@ -53,6 +55,7 @@ internal fun ResultFact.content(): StatusContent {
 }
 
 @Composable
+@ReadOnlyComposable
 private fun ResultFact.label(): String {
     val failed = status == FactStatus.Failed
     return when (val subject = subject) {
@@ -85,6 +88,7 @@ private fun ResultFact.label(): String {
 }
 
 @Composable
+@ReadOnlyComposable
 private fun meaningLabel(subject: FactSubject.Meaning, failed: Boolean): String =
     stringResource(
         when {
@@ -96,6 +100,7 @@ private fun meaningLabel(subject: FactSubject.Meaning, failed: Boolean): String 
     )
 
 @Composable
+@ReadOnlyComposable
 private fun freshLabel(subject: FactSubject.Fresh, status: FactStatus): String {
     val delay = subject.delaySeconds
     return when {

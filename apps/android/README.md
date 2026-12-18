@@ -23,7 +23,7 @@ Select **About** to see how Pact uses each profile.
 | `:core:designsystem` | The theme, the fixed status colors, the Material Symbols that it uses, the shared components of `docs/DESIGN.md` §4 (status view, fact list, terms row, contact header), and the presentation of the trust states with its string resources |
 | `:feature:vault` | The local vault screen and its foreground session |
 | `:feature:about` | The practice exercises, the version of the Rust core, and the cryptographic profiles |
-| `:benchmark` | The Macrobenchmark tests of the motion. They measure the `benchmark` build type of `:app` on a device (`docs/PERFORMANCE.md`) |
+| `:benchmark` | Optional Macrobenchmark tests for motion. They measure the `benchmark` build type of `:app` on a device (`docs/PERFORMANCE.md`) |
 
 A feature module depends on `:core:*` modules only.
 

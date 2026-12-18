@@ -781,6 +781,8 @@ internal object IntegrityCheckingUniffiLib {
     }
 
     internal fun ensureInitialized() = Unit
+    external fun uniffi_pact_trial_checksum_func_trial_device_name(
+    ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_accept(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_compare(
@@ -873,7 +875,7 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_lock(`ptr`: Long,uniffi_out_err: Pointer,
     ): Unit
-    external fun uniffi_pact_trial_fn_method_trialexchange_offer(`ptr`: Long,uniffi_out_err: Pointer,
+    external fun uniffi_pact_trial_fn_method_trialexchange_offer(`ptr`: Long,`deviceName`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_pair(`ptr`: Long,uniffi_out_err: Pointer,
     ): Unit
@@ -907,6 +909,8 @@ internal object UniffiLib {
     ): Int
     external fun uniffi_pact_trial_fn_init_callback_vtable_trialnative(`vtable`: UniffiVTableCallbackInterfaceTrialNative,
     ): Unit
+    external fun uniffi_pact_trial_fn_func_trial_device_name(`raw`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
     external fun ffi_pact_trial_rustbuffer_alloc(`size`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun ffi_pact_trial_rustbuffer_from_bytes(`bytes`: ForeignBytes.ByValue,uniffi_out_err: Pointer,
@@ -1026,6 +1030,9 @@ private fun uniffiCheckContractApiVersion(lib: IntegrityCheckingUniffiLib) {
 }
 @Suppress("UNUSED_PARAMETER")
 private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
+    if ((lib.uniffi_pact_trial_checksum_func_trial_device_name() and 0xFFFF) != 43859) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_accept() and 0xFFFF) != 13086) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -1047,7 +1054,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_lock() and 0xFFFF) != 55616) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_offer() and 0xFFFF) != 17671) {
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_offer() and 0xFFFF) != 60118) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_pair() and 0xFFFF) != 46590) {
@@ -1604,8 +1611,9 @@ public object FfiConverterTimestamp: FfiConverterRustBuffer<java.time.Instant> {
  * Candidate of ADR-038, for debug and trial builds only. The pairing
  * session of two devices. Each error inside a call closes the exchange, and
  * the platform makes a new one. A call that fails before it reaches the
- * session closes nothing: an intent that the trial path does not run, and a
- * decision that differs from a committed one. `lock` closes the exchange and
+ * session closes nothing: an intent that the trial path does not run, a
+ * decision that differs from a committed one, and a device name of an offer
+ * that has no valid normal form. `lock` closes the exchange and
  * drops the session and the contact.
  */
 public interface TrialExchangeInterface {
@@ -1680,13 +1688,18 @@ public interface TrialExchangeInterface {
     fun `lock`()
 
     /**
-     * Makes the offer of this device: the bytes that the peer reads.
+     * Makes the offer of this device: the bytes that the peer reads. The
+     * offer carries `device_name` in the normal form of
+     * `trial_device_name`, and the peer shows it.
      *
      * # Errors
      *
-     * `Stale` after the first offer. `Unavailable` when the native side fails.
+     * `Cancelled` after the exchange closed. `Rejected` when no valid name
+     * remains after the normalization: this error does not close the
+     * exchange. `Stale` after the first offer.
+     * `Unavailable` when the native side fails.
      */
-    fun `offer`(): kotlin.ByteArray
+    fun `offer`(`deviceName`: kotlin.String): kotlin.ByteArray
 
     /**
      * Confirms the pair after the user accepted both comparisons.
@@ -1725,8 +1738,9 @@ public interface TrialExchangeInterface {
  * Candidate of ADR-038, for debug and trial builds only. The pairing
  * session of two devices. Each error inside a call closes the exchange, and
  * the platform makes a new one. A call that fails before it reaches the
- * session closes nothing: an intent that the trial path does not run, and a
- * decision that differs from a committed one. `lock` closes the exchange and
+ * session closes nothing: an intent that the trial path does not run, a
+ * decision that differs from a committed one, and a device name of an offer
+ * that has no valid normal form. `lock` closes the exchange and
  * drops the session and the contact.
  */
 open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
@@ -2013,19 +2027,25 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
 
 
     /**
-     * Makes the offer of this device: the bytes that the peer reads.
+     * Makes the offer of this device: the bytes that the peer reads. The
+     * offer carries `device_name` in the normal form of
+     * `trial_device_name`, and the peer shows it.
      *
      * # Errors
      *
-     * `Stale` after the first offer. `Unavailable` when the native side fails.
+     * `Cancelled` after the exchange closed. `Rejected` when no valid name
+     * remains after the normalization: this error does not close the
+     * exchange. `Stale` after the first offer.
+     * `Unavailable` when the native side fails.
      */
-    @Throws(TrialException::class)override fun `offer`(): kotlin.ByteArray {
+    @Throws(TrialException::class)override fun `offer`(`deviceName`: kotlin.String): kotlin.ByteArray {
             return FfiConverterByteArray.lift(
     callWithHandle {
     uniffiRustCallWithError(TrialException) { _status ->
     UniffiLib.uniffi_pact_trial_fn_method_trialexchange_offer(
         it,
-        _status)
+
+        FfiConverterString.lower(`deviceName`),_status)
 }
     }
     )
@@ -2928,7 +2948,8 @@ public object FfiConverterTypeTrialClock: FfiConverterRustBuffer<TrialClock> {
 /**
  * Candidate of ADR-038, for debug and trial builds only. A full comparison
  * code of a pairing as groups of eight hexadecimal digits. The platform
- * shows "comparison `position` of `total`" and the numbered groups.
+ * shows "comparison `position` of `total`", the numbered groups, and the
+ * device name of the peer. The `Debug` output does not contain the name.
  */
 data class TrialComparison (
     /**
@@ -2945,6 +2966,12 @@ data class TrialComparison (
      * The groups in their order. The first group has the number 1.
      */
     val `groups`: List<kotlin.String>
+    ,
+    /**
+     * The device name of the peer from its offer. Both comparison codes
+     * cover it, so a changed name gives different codes.
+     */
+    val `deviceName`: kotlin.String
 
 ){
 
@@ -2964,19 +2991,22 @@ public object FfiConverterTypeTrialComparison: FfiConverterRustBuffer<TrialCompa
             FfiConverterUByte.read(buf),
             FfiConverterUByte.read(buf),
             FfiConverterSequenceString.read(buf),
+            FfiConverterString.read(buf),
         )
     }
 
     override fun allocationSize(value: TrialComparison) = (
             FfiConverterUByte.allocationSize(value.`position`) +
             FfiConverterUByte.allocationSize(value.`total`) +
-            FfiConverterSequenceString.allocationSize(value.`groups`)
+            FfiConverterSequenceString.allocationSize(value.`groups`) +
+            FfiConverterString.allocationSize(value.`deviceName`)
     )
 
     override fun write(value: TrialComparison, buf: ByteBuffer) {
             FfiConverterUByte.write(value.`position`, buf)
             FfiConverterUByte.write(value.`total`, buf)
             FfiConverterSequenceString.write(value.`groups`, buf)
+            FfiConverterString.write(value.`deviceName`, buf)
     }
 }
 
@@ -2984,13 +3014,20 @@ public object FfiConverterTypeTrialComparison: FfiConverterRustBuffer<TrialCompa
 
 /**
  * Candidate of ADR-038, for debug and trial builds only. A paired contact.
- * The session keeps it in memory only.
+ * The session keeps it in memory only. The `Debug` output does not contain
+ * the device name.
  */
 data class TrialContact (
     /**
      * The device identifier of the peer as groups of four bytes.
      */
     val `deviceId`: kotlin.String
+    ,
+    /**
+     * The device name of the peer, which the pairing confirmed: at most 64
+     * UTF-8 bytes in the normal form of `trial_device_name`.
+     */
+    val `deviceName`: kotlin.String
     ,
     /**
      * The identifier of the relationship (32 bytes).
@@ -3023,6 +3060,7 @@ public object FfiConverterTypeTrialContact: FfiConverterRustBuffer<TrialContact>
     override fun read(buf: ByteBuffer): TrialContact {
         return TrialContact(
             FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
             FfiConverterByteArray.read(buf),
             FfiConverterULong.read(buf),
             FfiConverterByteArray.read(buf),
@@ -3031,6 +3069,7 @@ public object FfiConverterTypeTrialContact: FfiConverterRustBuffer<TrialContact>
 
     override fun allocationSize(value: TrialContact) = (
             FfiConverterString.allocationSize(value.`deviceId`) +
+            FfiConverterString.allocationSize(value.`deviceName`) +
             FfiConverterByteArray.allocationSize(value.`relationshipId`) +
             FfiConverterULong.allocationSize(value.`trustVersion`) +
             FfiConverterByteArray.allocationSize(value.`trustHash`)
@@ -3038,6 +3077,7 @@ public object FfiConverterTypeTrialContact: FfiConverterRustBuffer<TrialContact>
 
     override fun write(value: TrialContact, buf: ByteBuffer) {
             FfiConverterString.write(value.`deviceId`, buf)
+            FfiConverterString.write(value.`deviceName`, buf)
             FfiConverterByteArray.write(value.`relationshipId`, buf)
             FfiConverterULong.write(value.`trustVersion`, buf)
             FfiConverterByteArray.write(value.`trustHash`, buf)
@@ -3272,8 +3312,8 @@ data class TrialReview (
     val `requester`: kotlin.String
     ,
     /**
-     * The name of the device of the contact who asks: the same fingerprint,
-     * because the trial path has no names.
+     * The name of the device of the contact who asks: the device name from
+     * its offer, which the pairing confirmed.
      */
     val `requesterDevice`: kotlin.String
     ,
@@ -4526,6 +4566,38 @@ public object FfiConverterOptionalULong: FfiConverterRustBuffer<kotlin.ULong?> {
 /**
  * @suppress
  */
+public object FfiConverterOptionalString: FfiConverterRustBuffer<kotlin.String?> {
+    override fun read(buf: ByteBuffer): kotlin.String? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterString.read(buf)
+    }
+
+    override fun allocationSize(value: kotlin.String?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterString.allocationSize(value)
+        }
+    }
+
+    override fun write(value: kotlin.String?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterString.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterOptionalByteArray: FfiConverterRustBuffer<kotlin.ByteArray?> {
     override fun read(buf: ByteBuffer): kotlin.ByteArray? {
         if (buf.get().toInt() == 0) {
@@ -4699,3 +4771,18 @@ public object FfiConverterSequenceTypeTrialDecision: FfiConverterRustBuffer<List
         }
     }
 }
+        /**
+         * Candidate of ADR-038, for debug and trial builds only. Returns the normal
+         * form of a device name that `TrialExchange::offer` accepts, or nothing when
+         * no valid name remains. The platform calls it to select a name from the
+         * system and uses a fallback name when it gives nothing.
+         */ fun `trialDeviceName`(`raw`: kotlin.String): kotlin.String? {
+            return FfiConverterOptionalString.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_pact_trial_fn_func_trial_device_name(
+
+
+        FfiConverterString.lower(`raw`),_status)
+}
+    )
+    }

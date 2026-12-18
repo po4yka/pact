@@ -121,6 +121,61 @@ nonisolated final class PracticeUITests: XCTestCase {
     }
 
     @MainActor
+    func testCodeRowsKeepTheirSpacingAndReadingAfterAChoice() {
+        continueAfterFailure = false
+        let app = guide("resume")
+        let contacts = app.tabBars.buttons["Contacts"]
+        XCTAssertTrue(contacts.waitForExistence(timeout: 15))
+        contacts.tap()
+        let rows = (1...4).map { "Row \($0)" }
+        let buttons = rows.map { app.buttons[$0] }
+        XCTAssertTrue(buttons[0].waitForExistence(timeout: 5))
+        let frames = buttons.map { $0.frame }
+        let readings = buttons.map { $0.value as? String ?? "" }
+        XCTAssertTrue(readings.allSatisfy { !$0.isEmpty })
+        buttons[1].tap()
+        XCTAssertTrue(app.buttons["New codes"].waitForExistence(timeout: 5))
+        var origin: CGFloat = 0
+        for (index, label) in rows.enumerated() {
+            XCTAssertFalse(app.buttons[label].exists)
+            let row = app.staticTexts[label + ", " + readings[index]]
+            XCTAssertTrue(row.exists, app.debugDescription)
+            if index == 0 { origin = row.frame.minY }
+            XCTAssertEqual(row.frame.minX, frames[index].minX, accuracy: 0.5)
+            XCTAssertEqual(
+                row.frame.minY - origin,
+                frames[index].minY - frames[0].minY,
+                accuracy: 0.5
+            )
+        }
+        app.buttons["New codes"].tap()
+        XCTAssertTrue(buttons[0].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["New codes"].exists)
+    }
+
+    @MainActor
+    func testGuideOpensSampleRepliesEvenWhenTheTrialIsAvailable() {
+        continueAfterFailure = false
+        let app = guide("create", extra: ["-PactUITestTrial", "noPasscode"])
+        let start = app.buttons["See an example"]
+        XCTAssertTrue(start.waitForExistence(timeout: 15))
+        start.tap()
+        let next = app.buttons["Next scene"]
+        XCTAssertTrue(next.waitForExistence(timeout: 5))
+        for _ in 0..<5 where next.exists { next.tap() }
+        let sample = app.buttons["Read a sample reply"]
+        XCTAssertTrue(sample.waitForExistence(timeout: 5))
+        sample.tap()
+        XCTAssertTrue(app.buttons["Request declined"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.tabBars.buttons["Requests"].isSelected)
+        app.tabBars.buttons["Vault"].tap()
+        app.tabBars.buttons["Requests"].tap()
+        XCTAssertTrue(
+            app.descendants(matching: .any)["requests.passcode"].waitForExistence(timeout: 5)
+        )
+    }
+
+    @MainActor
     func testRussianExercisesAndProfileLabels() throws {
         let app = XCUIApplication()
         app.launchArguments = [

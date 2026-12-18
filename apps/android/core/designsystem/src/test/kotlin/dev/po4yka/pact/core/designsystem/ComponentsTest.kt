@@ -10,6 +10,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.NonRestartableComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.setValue
@@ -361,6 +362,7 @@ class ComponentsTest {
 }
 
 @Composable
+@NonRestartableComposable
 private fun Themed(content: @Composable () -> Unit) {
     PactTheme(darkTheme = false, content = content)
 }

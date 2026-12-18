@@ -1828,28 +1828,35 @@ A simulator is useful for UI logic, but it does not confirm hardware guarantees.
 
 #### 17.4.1. Android: biometric enrollment and the vault wrapping key
 
-An emulator has only a software KeyMint, and an enrollment needs a person. Thus CI cannot show that a new biometric enrollment keeps the vault wrapping key. Do this test by hand on a physical device before each release, and also after each change of the key spec of `KeystoreSecureStorage`.
+Run the probe and the manual vault check before each release and after each change to the wrapping key specification. Use the same physical Android test device and the same commit for both checks. Keep the secure screen lock and the original strong biometric throughout both checks. Use a test profile with no existing Pact vault.
 
-Preconditions:
+**Hardware probe.** Connect the unlocked device to a trusted host with ADB. If more than one device is online, set `ANDROID_SERIAL` to select the test device. From a clean checkout, give the script a new report path outside the repository.
 
-- A physical Android device with a secure lock screen and at least one enrolled strong biometric.
-- The key is in the TEE or StrongBox. To check this, run `WrappingKeyInfoDeviceTest` in `apps/android`. The test `secureHardwareEnforcesTheAuthentication` must pass. If the test runner reports it as skipped, the device is not applicable.
+```bash
+python3 tools/keymint.py "$HOME/pact-keymint-$(date +%Y%m%d-%H%M%S).json"
+```
 
-  ```bash
-  ./gradlew :core:platform:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=dev.po4yka.pact.core.platform.WrappingKeyInfoDeviceTest
-  ```
+1. Confirm installation of the platform test APK. Both tests in `WrappingKeyInfoDeviceTest` must pass. The probe checks that the key uses TEE or StrongBox. A skipped test gives an incomplete result.
+2. Use the original biometric twice. The test encrypts a value and opens it with the same key.
+3. When prompted, add one strong biometric in the system settings. Confirm the addition on the host. Use only the new biometric for the next prompt and confirm its use on the host. Enter the device credential on the device.
+4. Remove only the biometric that you added. Confirm removal on the host. Use the original biometric again.
 
-Procedure, with the debug build of the release commit:
+The test uses a separate alias for each run. Only the first operation creates a key. The script checks the original value after each unlock and requests cleanup even on failure. If interrupted, check that you removed the added biometric. If cleanup failed, remove the dedicated platform test APK after the run.
 
-1. Open Pact. Select **Create vault** and authorize with the enrolled biometric. Save a vault name, then select **Lock vault**.
-2. Select **Unlock vault** and authorize with the same biometric. The vault opens and shows the saved name.
-3. Lock the vault. In the system settings, enroll one more biometric, for example a second fingerprint.
-4. Select **Unlock vault** and authorize with the new biometric. Then lock the vault and unlock it with the device credential.
-5. Remove the biometric that you added in step 3, and unlock the vault one more time.
+The JSON report contains the commit, device model, Android version, hardware level, successful steps, operator confirmations and any failure. The host does not record the device serial or raw test output. Android distinguishes biometric authentication from a device credential. The operator must confirm which biometric was used. A successful probe does not establish that the app can open a vault.
 
-Expected result: each unlock in steps 4 and 5 opens the vault and shows the saved name. The test fails if Pact shows "Pact could not open or update the vault." (an invalidated key maps to a storage failure) or if Pact asks to create a new vault.
+**Manual vault check.** Use the debug build of the same commit. Repeat the enrollment change with a real test vault.
 
-Record each run in this table, in the same change as the release.
+1. Open Pact. Select **Create vault** and authenticate with the original biometric. Select **Vault name**, choose a different name, and select **Save name**. Wait for **Name saved.** Then select **Lock vault**.
+2. Select **Unlock vault** and authenticate with the original biometric. Check the saved name and lock the vault.
+3. In the system settings, enroll one more biometric, for example a second fingerprint.
+4. Unlock the vault with the new biometric. Check the saved name and lock the vault.
+5. Unlock the vault with the device credential. Check the saved name and lock the vault.
+6. In the system settings, remove only the biometric that you added in step 3. Unlock the vault with the original biometric and check the saved name.
+
+Each unlock must open the same vault and show the name saved in step 1. Fail the test if the name changes, Pact asks to create a new vault, or Pact cannot open the vault. For a storage failure, the English UI shows **Vault unavailable** and "Pact cannot access the vault. Check your device settings and try again."
+
+Record both results in this table. Copy the commit, device model, Android version and security level from the probe report. Record a pass only if the probe and the manual vault check both pass. For a failure or a skipped test, include the step or test name and the reason. Include the release result in the same change as the release.
 
 | Date | Pact commit | Device and Android version | Security level | Result |
 | --- | --- | --- | --- | --- |

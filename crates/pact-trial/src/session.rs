@@ -11,7 +11,7 @@ use crate::{
     pairing::{Pairing, fingerprint},
 };
 use pact_protocol::{
-    Decision, PreparedApproval,
+    CriticalText, Decision, PreparedApproval,
     binding::AddressedRequest,
     comparison::{ComparisonCode, ComparisonStep},
 };
@@ -91,13 +91,23 @@ pub(crate) fn operation_id(bytes: &[u8]) -> Result<OperationId> {
 }
 
 impl Session {
-    pub(crate) fn offer(&mut self, e: &TrialExchange) -> Result<Vec<u8>> {
-        self.pairing.offer(e)
+    pub(crate) fn offer(&mut self, e: &TrialExchange, name: &CriticalText) -> Result<Vec<u8>> {
+        self.pairing.offer(e, name)
+    }
+
+    fn comparison(&self, step: ComparisonStep, digest: &[u8; 64]) -> Result<TrialComparison> {
+        let code = ComparisonCode::new(step, digest);
+        Ok(TrialComparison {
+            position: code.step().position(),
+            total: ComparisonStep::TOTAL,
+            groups: code.groups().to_vec(),
+            device_name: self.pairing.peer_name()?.as_str().to_owned(),
+        })
     }
 
     pub(crate) fn compare(&mut self, peer: &[u8]) -> Result<TrialComparison> {
         let digest = self.pairing.compare(peer)?;
-        Ok((&ComparisonCode::new(ComparisonStep::Offer, &digest)).into())
+        self.comparison(ComparisonStep::Offer, &digest)
     }
 
     pub(crate) fn introduce(&mut self) -> Result<Vec<u8>> {
@@ -106,7 +116,7 @@ impl Session {
 
     pub(crate) fn inspect(&mut self, introduction: &[u8]) -> Result<TrialComparison> {
         let digest = self.pairing.inspect(introduction)?;
-        Ok((&ComparisonCode::new(ComparisonStep::Introduction, &digest)).into())
+        self.comparison(ComparisonStep::Introduction, &digest)
     }
 
     pub(crate) fn pair(&mut self) -> Result<()> {
@@ -124,6 +134,7 @@ impl Session {
         let pair = self.pairing.ready().ok()?;
         Some(TrialContact {
             device_id: fingerprint(pair.peer.endpoint.device.as_bytes()),
+            device_name: self.pairing.peer_name().ok()?.as_str().to_owned(),
             relationship_id: pair.relationship.as_bytes().to_vec(),
             trust_version: pair.peer.head.version.get(),
             trust_hash: pair.peer.head.state_hash.as_bytes().to_vec(),

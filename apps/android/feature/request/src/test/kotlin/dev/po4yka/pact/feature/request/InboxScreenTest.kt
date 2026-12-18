@@ -6,11 +6,18 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -46,6 +53,8 @@ class InboxScreenTest {
 
     private var endings = 0
 
+    private var opened = 0
+
     private fun show(
         state: InboxState,
         label: String,
@@ -54,7 +63,7 @@ class InboxScreenTest {
     ) {
         val actions =
             InboxActions(
-                {},
+                { opened++ },
                 {},
                 {},
                 { contactChecks++ },
@@ -114,6 +123,34 @@ class InboxScreenTest {
         compose.onNodeWithText("Contact check from Paired device").assertIsDisplayed()
         assertEquals(0, compose.onAllNodesWithTextCount("Send a contact check"))
         compose.onNodeWithText("Paste from a message").assertIsDisplayed()
+        compose.onRoot().assertAccessible()
+    }
+
+    @Test
+    fun theIncomingRowEndsWithADisclosureSymbolThatTalkBackDoesNotRead() {
+        show(CONTACT.copy(incoming = request()), "Paired device")
+        val symbol = compose.onNodeWithTag(INBOX_DISCLOSURE_TAG, useUnmergedTree = true)
+        symbol.assertIsDisplayed()
+        symbol.assert(
+            hasAnyAncestor(
+                SemanticsMatcher("opens the review") {
+                    it.config.getOrNull(SemanticsActions.OnClick)?.label == "Review the request"
+                },
+            ),
+        )
+        assertEquals(
+            1,
+            compose
+                .onAllNodes(hasClickAction() and hasText("Contact check from Paired device"))
+                .fetchSemanticsNodes()
+                .size,
+        )
+        assertEquals(
+            null,
+            symbol.fetchSemanticsNode().config.getOrNull(SemanticsProperties.ContentDescription),
+        )
+        symbol.performClick()
+        assertEquals(1, opened)
         compose.onRoot().assertAccessible()
     }
 

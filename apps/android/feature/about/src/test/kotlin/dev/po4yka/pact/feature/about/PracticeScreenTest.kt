@@ -2,14 +2,19 @@
 
 package dev.po4yka.pact.feature.about
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import dev.po4yka.pact.core.designsystem.PactTheme
@@ -17,6 +22,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -93,6 +99,104 @@ class PracticeScreenTest {
         composeRule.onNodeWithText("Запрос подтверждён").performClick()
         composeRule.onNodeWithText("Ваш ответ: Запрос подтверждён").assertIsDisplayed()
         capture("requests_answered_ru")
+    }
+
+    @Test
+    fun rowsKeepTheirPositionAndTheirValuesDuringTheHighlight() {
+        composeRule.setContent { PactTheme { ContactPractice { sampleExercise } } }
+        val rows =
+            (1..4).map { composeRule.onNodeWithContentDescription("Row $it", substring = true) }
+        val bounds = rows.map { it.fetchSemanticsNode().boundsInRoot }
+        val labels = rows.map {
+            it.fetchSemanticsNode().config[SemanticsProperties.ContentDescription]
+        }
+        composeRule.mainClock.autoAdvance = false
+        rows.first().performSemanticsAction(SemanticsActions.OnClick)
+        composeRule.mainClock.advanceTimeUntil(timeoutMillis = 500) {
+            composeRule.onNodeWithText("Check the explanation").isDisplayed()
+        }
+        repeat(12) {
+            composeRule.mainClock.advanceTimeByFrame()
+            rows.forEachIndexed { index, row ->
+                val node = row.assertHasNoClickAction().fetchSemanticsNode()
+                assertEquals(bounds[index], node.boundsInRoot)
+                assertEquals(labels[index], node.config[SemanticsProperties.ContentDescription])
+            }
+        }
+        composeRule.mainClock.autoAdvance = true
+        composeRule.onNodeWithText("Correct answer: Row 2").assertIsDisplayed()
+        composeRule.onNodeWithText("New codes").performScrollTo().performClick()
+        composeRule.onNodeWithText("All rows match").assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = "w320dp-h470dp")
+    fun smallWindowShowsTheExplanationAndReturnsToTheQuestion() {
+        composeRule.setContent { PactTheme { ContactPractice { sampleExercise } } }
+        composeRule
+            .onNodeWithContentDescription("Row 1", substring = true)
+            .performScrollTo()
+            .performClick()
+        composeRule.onNodeWithText("Check the explanation").assertIsDisplayed()
+        composeRule.onNodeWithText("New codes").performScrollTo().performClick()
+        composeRule.onNodeWithText("Compare two codes").assertIsDisplayed()
+    }
+
+    @Test
+    fun eachReplyKeepsTheQuestionUntilAnExplicitAdvance() {
+        composeRule.setContent { PactTheme { RequestPractice() } }
+        val answers =
+            listOf(
+                "Request declined",
+                "Deadline passed",
+                "Reply could not be verified",
+                "Outcome unknown",
+                "Request approved",
+            )
+        answers.forEachIndexed { index, answer ->
+            val question = composeRule.onNodeWithText("What can you conclude?")
+            val bounds = question.fetchSemanticsNode().boundsInRoot
+            composeRule.onNodeWithText(answer).performClick()
+            composeRule.onNodeWithText("Correct").assertIsDisplayed()
+            assertEquals(bounds, question.fetchSemanticsNode().boundsInRoot)
+            composeRule.onNodeWithText("Example ${index+1} of 5").assertIsDisplayed()
+            composeRule
+                .onNodeWithText(if (index == answers.lastIndex) "Start again" else "Next example")
+                .performClick()
+        }
+        composeRule.onNodeWithText("Example 1 of 5").assertIsDisplayed()
+        composeRule.onNodeWithText("Correct").assertDoesNotExist()
+    }
+
+    @Test
+    fun eachPossibleMismatchAndEqualCodesStartWithAFreshChoice() {
+        val cases = listOf(1, 2, 3, 4, null)
+        var index = 0
+        composeRule.setContent { PactTheme { ContactPractice { CodeExercise(cases[index]) } } }
+        cases.forEachIndexed { position, row ->
+            composeRule.onNodeWithText("Correct").assertDoesNotExist()
+            if (row == null) composeRule.onNodeWithText("All rows match").performClick()
+            else
+                composeRule
+                    .onNodeWithContentDescription("Row $row", substring = true)
+                    .performClick()
+            composeRule.onNodeWithText("Correct").assertIsDisplayed()
+            if (position < cases.lastIndex) {
+                index++
+                composeRule.onNodeWithText("New codes").performScrollTo().performClick()
+            }
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "ru-rRU-w320dp-h470dp")
+    fun largeTypeKeepsTheFeedbackReachable() {
+        RuntimeEnvironment.setFontScale(2f)
+        composeRule.setContent { PactTheme { ContactPractice { sampleExercise } } }
+        composeRule.onNodeWithText("Все строки совпадают").performScrollTo().performClick()
+        composeRule.onNodeWithText("Посмотрите пояснение").assertIsDisplayed()
+        composeRule.onNodeWithText("Новые коды").performScrollTo().performClick()
+        composeRule.onNodeWithText("Сверьте два кода").assertIsDisplayed()
     }
 
     private fun firstRow(): List<String> =

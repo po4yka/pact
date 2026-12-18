@@ -185,16 +185,6 @@ jobs:
         if: matrix.check == 'tsan'
         run: apps/ios/sanitize.sh thread
 
-      - name: Save the snapshots that do not match the references
-        if: failure() && matrix.check == 'default' && env.PACT_SIMULATOR_ID != ''
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: ios-mismatched-snapshots
-          path: ~/Library/Developer/CoreSimulator/Devices/${{ env.PACT_SIMULATOR_ID }}/data/tmp/**/*.png
-          if-no-files-found: ignore
-          retention-days: 1
-          overwrite: true
-
       - name: Save the executed test identifiers and results
         if: matrix.check != 'lint' && matrix.check != 'stage'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
