@@ -2,7 +2,6 @@
 
 package dev.po4yka.pact.benchmark
 
-import android.graphics.Rect
 import android.os.SystemClock
 import androidx.benchmark.macro.MacrobenchmarkScope
 import androidx.test.uiautomator.By
@@ -61,7 +60,7 @@ internal enum class Tab(val label: String) {
     About("About"),
 }
 
-private const val FIND_TIMEOUT_MS: Long = 5_000
+internal const val FIND_TIMEOUT_MS: Long = 5_000
 
 /**
  * The longest time from the start to the result of the entry check, or to "Go to vault". The
@@ -81,17 +80,10 @@ private const val SETTLE_MS: Long = 700
 private const val MAX_SCROLLS: Int = 6
 private const val SCROLL_PERCENT: Float = 0.6f
 
-/** A fast drag: each step takes about 5 ms, so the release has a high velocity. */
-private const val FLING_STEPS: Int = 4
-
-/** A slow edge swipe: the predictive back animation follows the finger before it commits. */
-private const val BACK_SWIPE_STEPS: Int = 60
-private const val BACK_SWIPE_END: Float = 0.7f
-
 /** Waits for the element of [selector] and returns it, or fails with the name of the element. */
 internal fun MacrobenchmarkScope.find(selector: BySelector, name: String): UiObject2 =
     device.wait(Until.findObject(selector), FIND_TIMEOUT_MS)
-        ?: error("No \"$name\" on the screen. Set the device language to English.")
+        ?: error("No '$name' on the screen. Set the device language to English.")
 
 /** Waits until the screen has no pending accessibility events, then until springs come to rest. */
 internal fun MacrobenchmarkScope.settle() {
@@ -176,7 +168,7 @@ internal fun MacrobenchmarkScope.waitForClickable(
                 return it
             }
         check(SystemClock.uptimeMillis() < end) {
-            "No \"${texts.joinToString("\" or \"")}\" on the screen. Set the device language to English."
+            "No ${texts.joinToString(" or ") { "'$it'" }} on the screen. Set the device language to English."
         }
         Thread.sleep(POLL_MS)
     }
@@ -185,35 +177,10 @@ internal fun MacrobenchmarkScope.waitForClickable(
 /** Scrolls the first scrollable element down until the clickable element [text] is visible. */
 internal fun MacrobenchmarkScope.scrollToClickable(text: String): UiObject2 {
     repeat(MAX_SCROLLS) {
-        clickableOrNull(text)?.let {
-            return it
+        clickableOrNull(text)?.let { found ->
+            return found
         }
         find(By.scrollable(true), "scrollable list").scroll(Direction.DOWN, SCROLL_PERCENT)
     }
     return findClickable(text)
-}
-
-/** Drags [element] sideways at a high speed and releases it, as a fling. */
-internal fun MacrobenchmarkScope.fling(element: UiObject2, toEnd: Boolean) {
-    val bounds: Rect = element.visibleBounds
-    val distance = bounds.width()
-    val startX = bounds.centerX()
-    val endX = if (toEnd) startX + distance else startX - distance
-    device.swipe(startX, bounds.centerY(), endX, bounds.centerY(), FLING_STEPS)
-}
-
-/**
- * Does a predictive back gesture: a slow swipe from the left edge. The device must use gesture
- * navigation. With three-button navigation the swipe does not go back, and the journey fails when
- * it checks the previous screen.
- */
-internal fun MacrobenchmarkScope.backSwipe() {
-    val y = device.displayHeight / 2
-    val endX = (device.displayWidth * BACK_SWIPE_END).toInt()
-    device.swipe(1, y, endX, y, BACK_SWIPE_STEPS)
-}
-
-/** Fails when the element of [selector] stays on the screen. */
-internal fun MacrobenchmarkScope.expectGone(selector: BySelector, reason: String) {
-    check(device.wait(Until.gone(selector), FIND_TIMEOUT_MS)) { reason }
 }
