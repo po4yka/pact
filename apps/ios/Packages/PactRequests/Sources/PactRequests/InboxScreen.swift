@@ -12,6 +12,8 @@ struct InboxScreen: View {
     let model: InboxModel
     /// The manual end of the trial session. `nil` hides "End session".
     let onEndSession: (() -> Void)?
+    /// True when the application gives a camera for the pairing.
+    var canPair = false
     /// A fixed time for snapshot tests. `nil` uses the timeline.
     var now: Date?
 
@@ -40,6 +42,15 @@ struct InboxScreen: View {
                     .font(.body)
                     .foregroundStyle(Color(uiColor: .label))
                     .accessibilityIdentifier("inbox.noContact")
+                }
+                if canPair, model.canPair {
+                    Section {
+                        PairingButton(
+                            title: requestsText("Pair with a contact"),
+                            prominent: true,
+                            identifier: "inbox.pair"
+                        ) { model.startPairing() }
+                    }
                 }
             }
             if onEndSession != nil, model.hasSessionState {

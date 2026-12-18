@@ -79,9 +79,12 @@ public final class InboxModel {
     public private(set) var flow: DecisionFlowModel?
     /// The result of the last answer of the contact.
     public private(set) var outcome: ApprovalOutcome?
+    /// The open pairing flow.
+    public private(set) var pairing: PairingModel?
 
     @ObservationIgnored private let session: any RequestSession
     @ObservationIgnored private let carrier: CarrierExplanation
+    @ObservationIgnored private let pairingSession: (any PairingSession)?
     @ObservationIgnored private var busy = false
     @ObservationIgnored private var generation = 0
     @ObservationIgnored private var outgoingCapsule: Data?
@@ -89,10 +92,32 @@ public final class InboxModel {
     @ObservationIgnored private var incomingCapsule: Data?
     @ObservationIgnored private var incomingOpen = false
 
-    /// Creates the inbox of `session`.
-    public init(session: any RequestSession, carrier: CarrierExplanation = .process) {
+    /// Creates the inbox of `session`. Without `pairing`, the inbox has no
+    /// pairing action.
+    public init(
+        session: any RequestSession,
+        pairing: (any PairingSession)? = nil,
+        carrier: CarrierExplanation = .process
+    ) {
         self.session = session
+        self.pairingSession = pairing
         self.carrier = carrier
+    }
+
+    /// True when the inbox shows "Pair with a contact".
+    public var canPair: Bool { pairingSession != nil && !hasContact }
+
+    /// Opens the pairing flow. It does nothing while the session has a
+    /// contact, while another screen is open, or while a call runs: the
+    /// pairing starts a new exchange of the core.
+    public func startPairing() {
+        message = nil
+        guard let pairingSession, !hasContact, route == .inbox, pairing == nil, !busy else {
+            return
+        }
+        pairing = PairingModel(session: pairingSession) { [weak self] in
+            self?.finishPairing()
+        }
     }
 
     /// True while the full carrier explanation must come before a send.
@@ -237,12 +262,23 @@ public final class InboxModel {
     /// Ends the session: an open prompt is cancelled, the session forgets
     /// the contact, and the inbox drops each request.
     public func lock() {
+        closePairing()
         session.lock()
         clear()
         route = .inbox
         flow = nil
         outcome = nil
         message = nil
+    }
+
+    private func finishPairing() {
+        closePairing()
+        Task { await refresh() }
+    }
+
+    private func closePairing() {
+        pairing?.dispose()
+        pairing = nil
     }
 
     private func exclusive(_ body: () async -> Void) async {

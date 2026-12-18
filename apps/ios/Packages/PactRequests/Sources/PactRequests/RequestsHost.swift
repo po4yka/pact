@@ -11,23 +11,44 @@ public import SwiftUI
 public struct RequestsHost: View {
     private let model: InboxModel
     private let onEndSession: (() -> Void)?
+    private let scanner: PairingScanner?
+    private let onOpenSettings: () -> Void
 
     /// Creates the area. `onEndSession` is the manual end of the trial
-    /// session; `nil` hides "End session".
-    public init(model: InboxModel, onEndSession: (() -> Void)?) {
+    /// session; `nil` hides "End session". The pairing flow needs
+    /// `scanner`; without it the inbox has no pairing action.
+    /// `onOpenSettings` opens the settings of the application after a
+    /// camera denial.
+    public init(
+        model: InboxModel,
+        onEndSession: (() -> Void)?,
+        scanner: PairingScanner? = nil,
+        onOpenSettings: @escaping () -> Void = {}
+    ) {
         self.model = model
         self.onEndSession = onEndSession
+        self.scanner = scanner
+        self.onOpenSettings = onOpenSettings
     }
 
     /// The navigation stack of the area.
     public var body: some View {
         NavigationStack(path: path) {
-            InboxScreen(model: model, onEndSession: onEndSession)
+            InboxScreen(model: model, onEndSession: onEndSession, canPair: scanner != nil)
                 .navigationDestination(for: InboxRoute.self) { route in
                     destination(route)
                 }
         }
         .task { await model.refresh() }
+        .fullScreenCover(isPresented: pairing) {
+            if let flow = model.pairing, let scanner {
+                PairingFlowView(model: flow, scanner: scanner, onOpenSettings: onOpenSettings)
+            }
+        }
+    }
+
+    private var pairing: Binding<Bool> {
+        Binding(get: { model.pairing != nil }, set: { _ in })
     }
 
     private var path: Binding<[InboxRoute]> {

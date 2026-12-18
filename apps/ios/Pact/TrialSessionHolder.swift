@@ -42,6 +42,8 @@
         @ObservationIgnored private let sleep: @Sendable (Duration) async -> Void
         @ObservationIgnored private let open: () -> TrialSession?
         @ObservationIgnored private let deviceSecure: () -> Bool
+        /// The camera of the pairing scan.
+        @ObservationIgnored let scanner: PairingScanner
 
         private(set) var session: TrialSession?
         private(set) var secure = true
@@ -56,8 +58,10 @@
                 try? await Task.sleep(for: $0)
             },
             open: @escaping () -> TrialSession?,
-            deviceSecure: @escaping () -> Bool = TrialSessionHolder.hasDevicePasscode
+            deviceSecure: @escaping () -> Bool = TrialSessionHolder.hasDevicePasscode,
+            scanner: PairingScanner = PairingCamera.scanner
         ) {
+            self.scanner = scanner
             self.limit = limit
             self.now = now
             self.sleep = sleep

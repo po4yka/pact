@@ -97,7 +97,10 @@ struct AppComposition {
             guard TrialEngines.isCompiled else { return nil }
             return TrialSessionHolder(open: {
                 let requests = TrialRequestSession(signer: DeviceTrialSigner())
-                return TrialSession(model: InboxModel(session: requests), requests: requests)
+                return TrialSession(
+                    model: InboxModel(session: requests, pairing: requests),
+                    requests: requests
+                )
             })
         }
     #endif
