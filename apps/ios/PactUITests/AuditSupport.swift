@@ -3,6 +3,23 @@
 import XCTest
 
 extension XCTestCase {
+    /// Wait for the entry check before using the tabs. An empty store starts the full-screen guide.
+    @MainActor
+    func openVaultIfNeeded(_ app: XCUIApplication) {
+        let skip = ["Go to vault", "К хранилищу"]
+        let other = [
+            "How Pact works", "Как работает Pact", "Unlock vault", "Разблокировать",
+            "Continue setup", "Продолжить настройку",
+        ]
+        let entry = app.buttons.matching(NSPredicate(format: "label IN %@", skip + other))
+            .firstMatch
+        XCTAssertTrue(entry.waitForExistence(timeout: 15))
+        if skip.contains(entry.label) {
+            for _ in 0..<6 where !entry.isHittable { app.swipeUp() }
+            entry.tap()
+        }
+    }
+
     /// Runs the full audit at two scroll positions and fails the test for each issue that
     /// `auditFailures` returns.
     @MainActor

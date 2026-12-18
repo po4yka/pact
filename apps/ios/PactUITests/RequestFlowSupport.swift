@@ -43,7 +43,8 @@ extension RequestFlowTesting {
     ) -> XCUIApplication {
         XCUIDevice.shared.appearance = configuration.dark ? .dark : .light
         let app = XCUIApplication()
-        var arguments = [Self.fakeCoreArgument] + configuration.arguments
+        var arguments = [Self.fakeCoreArgument, "-PactUITestVault", "resume"]
+        arguments += configuration.arguments
         if let review { arguments += ["-PactUITestReview", review] }
         if let result { arguments += ["-PactUITestResult", result] }
         arguments += extra
@@ -61,7 +62,7 @@ extension RequestFlowTesting {
     func approve(_ app: XCUIApplication) throws {
         try approveOpeningTheSheet(app)
         let confirm = app.buttons["confirm.approve"]
-        try waitUntilEnabled(confirm)
+        waitUntilEnabled(confirm)
         scrollTo(confirm, in: app)
         confirm.tap()
     }
@@ -79,12 +80,18 @@ extension RequestFlowTesting {
 
     /// Waits at most `timeout` until the button accepts input.
     @MainActor
-    func waitUntilEnabled(_ button: XCUIElement, timeout: TimeInterval = 3) throws {
-        let enabled = expectation(
-            for: NSPredicate(format: "isEnabled == true"),
-            evaluatedWith: button
+    func waitUntilEnabled(
+        _ button: XCUIElement,
+        timeout: TimeInterval = 3,
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) {
+        XCTAssertTrue(
+            button.wait(for: \.isEnabled, toEqual: true, timeout: timeout),
+            "The approval button did not become enabled",
+            file: file,
+            line: line
         )
-        XCTAssertEqual(XCTWaiter().wait(for: [enabled], timeout: timeout), .completed)
     }
 
     /// Scrolls up to twelve times down the page, then up to twelve times back,

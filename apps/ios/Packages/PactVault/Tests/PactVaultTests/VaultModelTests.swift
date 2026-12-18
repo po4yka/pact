@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
+import Foundation
 import PactCoreFFI
 import Testing
 
@@ -395,5 +396,206 @@ actor DelayedVault: PactVault {
         await model.checkEntry()
         #expect(model.presentedDisc)
         #expect(model.status == nil)
+    }
+
+    @Test(arguments: [VaultEntry.create, .resume, .unlock])
+    func welcomeRequiresAVisibleEmptyStore(entry: VaultEntry) async {
+        let model = VaultModel(cancelProbes: {}) { DelayedVault(entry) }
+        #expect(model.welcome == nil)
+        model.setScreenVisible(true)
+        await model.checkEntry()
+        #expect(model.welcome == (entry == .create ? .meet : nil))
+        #expect(model.offersHelp == (entry != .unlock))
+        model.setScreenVisible(false)
+        #expect(model.welcome == nil)
+    }
+
+    @Test func adjacentScenesShareTheirOutlinesAndCanReverseInFlight() throws {
+        for step in WelcomeStep.allCases.dropLast() {
+            let a = WelcomePose(step, CGFloat(step.cues.count))
+            let b = WelcomePose(try #require(step.next))
+            var track = WelcomeTrack(a)
+            track.advance(b)
+            #expect(track.frame(at: 0) == WelcomeFrame(a))
+            #expect(track.frame(at: 1) == WelcomeFrame(b))
+            let half = track.frame(at: 0.5)
+            track.advance(a)
+            #expect(track.frame(at: 0.5) == half)
+            #expect(track.cursor == 0)
+            #expect(track.frame(at: CGFloat(track.cursor)) == WelcomeFrame(a))
+            var repeated = track
+            repeated.advance(b)
+            #expect(repeated.frame(at: 0.5) == half)
+            #expect(repeated.cursor == 1)
+            for right in [false, true] {
+                #expect(half.device(right) == a.device(right).toward(b.device(right), 0.5))
+                #expect(half.device(right) == track.frame(at: 0.5).device(right))
+                let quarter = a.device(right).toward(b.device(right), 0.25)
+                #expect(track.frame(at: 0.25).device(right) == quarter)
+            }
+        }
+    }
+
+    @Test func backWithdrawsTheCancelledTitleAndReturnsThePhoneWithoutAnExtraStop() {
+        let call = WelcomePose(.call, 6)
+        let pair = WelcomePose(.pair)
+        var track = WelcomeTrack(call)
+        track.advance(pair)
+        track.advance(call)
+        var x = track.frame(at: 0.5).device(true).x
+        var title = WelcomeTypography(track.frame(at: 0.5)).visibility(.lead, old: false)
+        for percent in (1...49).reversed() {
+            let frame = track.frame(at: CGFloat(percent) / 100)
+            let visible = WelcomeTypography(frame).visibility(.lead, old: false)
+            #expect(frame.device(true).x < x)
+            #expect(visible <= title)
+            x = frame.device(true).x
+            title = visible
+        }
+        #expect(title == 0)
+        var partial = WelcomeTrack(WelcomePose(.call, 2))
+        partial.advance(pair)
+        let half = partial.frame(at: 0.5)
+        partial.advance(call)
+        #expect(partial.frame(at: 0.5) == half)
+        #expect(partial.frame(at: CGFloat(partial.cursor)) == WelcomeFrame(call))
+    }
+
+    @Test func controlsFollowTheSameFrameInBothDirections() {
+        let decided = WelcomePose(.decide, 2)
+        let ready = WelcomePose(.ready)
+        let call = WelcomePose(.call)
+        let end = WelcomePose(.practice, 2)
+        let opening = WelcomeFrame.between(decided, ready, 0.35)
+        #expect(WelcomeControl.primary.visibility(opening) > 0)
+        #expect(WelcomeControl.secondary.visibility(opening) == 0)
+        #expect(opening.outgoing == 1 && opening.incoming == 0)
+        for percent in 0...100 {
+            let t = CGFloat(percent) / 100
+            let scene = WelcomeFrame.between(call, WelcomePose(.pair), t)
+            for control in [WelcomeControl.meter, .arrows, .playback, .skip, .brand] {
+                #expect(control.visibility(scene) == 1)
+            }
+            for (a, b) in [
+                (ready, call), (call, ready), (WelcomePose(.expiry), end),
+                (end, WelcomePose(.expiry)),
+            ] {
+                let frame = WelcomeFrame.between(a, b, t)
+                let buttons = max(
+                    WelcomeControl.primary.visibility(frame),
+                    WelcomeControl.secondary.visibility(frame)
+                )
+                for control in [WelcomeControl.meter, .playback, .arrows] {
+                    #expect(buttons * control.visibility(frame) == 0)
+                }
+                #expect(
+                    WelcomeControl.brand.visibility(frame) * WelcomeControl.back.visibility(frame)
+                        == 0
+                )
+            }
+        }
+        let first = WelcomeFrame(WelcomePose(.practice, 1))
+        #expect(WelcomeControl.primary.visibility(first) == 1)
+        #expect(WelcomeControl.secondary.visibility(first) == 0)
+        #expect(WelcomeControl.secondary.visibility(WelcomeFrame(end)) == 1)
+    }
+
+    @Test func textUsesTheIconPositionAndKeepsPhrasesSeparate() {
+        let call = WelcomePose(.call, 6)
+        var track = WelcomeTrack(call)
+        track.advance(WelcomePose(.pair))
+        var back = WelcomeTrack(WelcomePose(.pair))
+        back.advance(call)
+        var interrupted = track
+        interrupted.advance(call)
+        for percent in 1...99 {
+            let position = CGFloat(percent) / 100
+            let type = WelcomeTypography(track.frame(at: position))
+            #expect(abs(type.progress - position) < 0.0001)
+            for line in WelcomeLine.allCases {
+                let outgoing = type.visibility(line, old: true)
+                for next in WelcomeLine.allCases {
+                    #expect(outgoing * type.visibility(next, old: false) == 0)
+                }
+            }
+            #expect(WelcomeTypography(back.frame(at: position)).direction == -1)
+            let reverse = WelcomeTypography(interrupted.frame(at: position))
+            for line in WelcomeLine.allCases {
+                let delta = type.visibility(line, old: false) - reverse.visibility(line, old: false)
+                #expect(abs(delta) < 0.0001)
+            }
+        }
+        let half = WelcomeTypography(track.frame(at: 0.5))
+        #expect(half.visibility(.lead, old: false) > half.visibility(.focus, old: false))
+        #expect(half.visibility(.body, old: false) == 0)
+        #expect(WelcomeTypography(track.frame(at: 1)).visibility(.body, old: false) == 1)
+        var opening = WelcomeTrack(WelcomePose(.meet, 2))
+        opening.advance(WelcomePose(.compare))
+        #expect(WelcomeTypography(opening.frame(at: 0.5)).emphasis == 0.5)
+        #expect(WelcomeTypography(opening.frame(at: 0.5)).reveal == 1)
+    }
+
+    @Test func aPausedCueResumesWithOnlyItsRemainingDelay() {
+        let progress = WelcomePlayback()
+        let interval = WelcomeStep.request.cues[0]
+        for _ in 0..<5 {
+            #expect(!progress.didWait(progress.remaining(interval), interval: interval))
+        }
+        progress.paused = true
+        #expect(progress.elapsed == 100)
+        progress.paused = false
+        #expect(!progress.didWait(139, interval: interval))
+        #expect(progress.remaining(interval) == 1)
+        #expect(progress.didWait(1, interval: interval))
+        #expect(progress.elapsed == 0)
+    }
+
+    @Test func aLockKeepsOnlyTheLessonPositionUntilTheNextEntryCheck() async {
+        let model = VaultModel(cancelProbes: {}) { DelayedVault(.create) }
+        model.setScreenVisible(true)
+        await model.checkEntry()
+        model.welcomeStep = .request
+        model.welcomePlayback.paused = true
+        model.welcomePlayback.ticks = 71
+        model.welcomePlayback.cue = 2
+        model.lock()
+        #expect(model.welcome == nil)
+        await model.checkEntry()
+        #expect(model.welcome == .request)
+        #expect(model.welcomePlayback.paused)
+        #expect(model.welcomePlayback.ticks == 71)
+        #expect(model.welcomePlayback.cue == 2)
+        #expect(model.status == nil)
+    }
+
+    @Test func welcomeSurvivesChecksAndStaysClosedAfterCompletion() async {
+        let model = VaultModel(cancelProbes: {}) { DelayedVault(.create) }
+        model.setScreenVisible(true)
+        await model.checkEntry()
+        #expect(model.welcome == .meet)
+        model.welcomeStep = model.welcome?.next
+        model.lock()
+        #expect(model.welcome == nil)
+        await model.checkEntry()
+        #expect(model.welcome == .compare)
+        #expect(model.welcome?.previous == nil)
+        #expect(model.welcome?.beat != nil)
+        model.welcomeStep = model.welcome?.next
+        #expect(model.welcome == .decide)
+        model.welcomeStep = model.welcome?.next
+        #expect(model.welcome == .ready)
+        #expect(model.welcome?.beat == nil)
+        for scene in WelcomeStep.scenes {
+            #expect(scene.previous == model.welcome)
+            model.welcomeStep = model.welcome?.next
+            #expect(model.welcome == scene)
+            #expect(scene.scene != nil)
+        }
+        model.welcomeStep = model.welcome?.next
+        #expect(model.welcome == .practice)
+        model.welcomeStep = model.welcome?.next
+        await model.checkEntry()
+        #expect(model.welcome == nil)
+        #expect(model.entry == .create)
     }
 }

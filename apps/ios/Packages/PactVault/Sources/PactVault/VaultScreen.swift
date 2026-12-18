@@ -8,13 +8,16 @@ public import SwiftUI
 /// The controls for the local encrypted vault.
 public struct VaultScreen: View {
     private let model: VaultModel
+    private let practice: (WelcomePractice) -> Void
     @Environment(\.scenePhase) private var phase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var readiness: VaultReadiness?
+    @State private var help: WelcomeStep?
 
     /// Shows the vault session from the composition root.
-    public init(model: VaultModel) {
+    public init(model: VaultModel, practice: @escaping (WelcomePractice) -> Void) {
         self.model = model
+        self.practice = practice
     }
 
     /// Shows only actions that apply to the current view state.
@@ -28,6 +31,13 @@ public struct VaultScreen: View {
                             removal: IdentityTransition()
                         )
                     )
+            } else if let step = help ?? model.welcome, !model.isBusy {
+                Welcome(
+                    step: step,
+                    progress: model.welcomePlayback,
+                    select: selectStep,
+                    practice: practice
+                )
             } else {
                 NavigationStack {
                     access
@@ -36,6 +46,16 @@ public struct VaultScreen: View {
                             if model.isBusy {
                                 ToolbarItem(placement: .topBarTrailing) {
                                     LockVaultButton(model: model)
+                                }
+                            } else if model.offersHelp {
+                                ToolbarItem(placement: .topBarTrailing) {
+                                    Button {
+                                        model.welcomePlayback = WelcomePlayback()
+                                        help = .meet
+                                    } label: {
+                                        Image(systemName: "questionmark.circle")
+                                    }
+                                    .accessibilityLabel(Text(vaultText("How Pact works")))
                                 }
                             }
                         }
@@ -78,6 +98,18 @@ public struct VaultScreen: View {
     }
 
     private var visible: Bool { phase == .active && model.screenVisible }
+
+    private func selectStep(_ step: WelcomeStep?) {
+        model.welcomePlayback = WelcomePlayback(
+            paused: model.welcomePlayback.paused && step?.sceneIndex != nil
+        )
+        if help != nil, let step {
+            help = step
+        } else {
+            help = nil
+            model.welcomeStep = step
+        }
+    }
 
     private func announce(_ message: LocalizedStringResource) {
         AccessibilityNotification.Announcement(String(localized: message)).post()

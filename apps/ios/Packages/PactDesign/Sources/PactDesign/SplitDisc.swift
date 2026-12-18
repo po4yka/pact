@@ -2,6 +2,27 @@
 
 public import SwiftUI
 
+/// The small outline mark uses the same cut as the application icon.
+public struct PactMark: View {
+    /// Creates a mark that follows the foreground color.
+    public init() {}
+
+    /// Both outlines leave the cut open at small sizes.
+    public var body: some View {
+        Canvas { context, size in
+            let unit = min(size.width, size.height) / 110
+            context.scaleBy(x: unit, y: unit)
+            context.translateBy(x: 1, y: 5)
+            let pen = StrokeStyle(lineWidth: 7, lineJoin: .round)
+            context.stroke(DiscGeometry.left, with: .foreground, style: pen)
+            context.translateBy(x: 8, y: 0)
+            context.stroke(DiscGeometry.right, with: .foreground, style: pen)
+        }
+        .aspectRatio(1, contentMode: .fit)
+        .accessibilityHidden(true)
+    }
+}
+
 /// A disc with two separate halves. A change in tone identifies a comparison step only.
 public struct SplitDisc: View {
     private let stage: Int

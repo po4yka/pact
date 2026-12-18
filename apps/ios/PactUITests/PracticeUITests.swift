@@ -4,10 +4,128 @@ import XCTest
 
 nonisolated final class PracticeUITests: XCTestCase {
     @MainActor
+    private func guide(_ entry: String, extra: [String] = []) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["-PactUITestFakeCore", "-PactUITestVault", entry] + extra
+        app.launch()
+        return app
+    }
+
+    @MainActor
+    func testGuideOpensFromSetupAndErrorButNotFromUnlock() {
+        for entry in ["resume", "failure"] {
+            let app = guide(entry)
+            let help = app.buttons["How Pact works"]
+            XCTAssertTrue(help.waitForExistence(timeout: 15))
+            XCTAssertFalse(app.buttons["See an example"].exists)
+            if entry == "failure" {
+                XCTAssertTrue(app.staticTexts["Vault unavailable"].exists)
+            }
+            help.tap()
+            XCTAssertTrue(app.buttons["See an example"].waitForExistence(timeout: 8))
+            app.terminate()
+        }
+        let app = guide("unlock")
+        let actions = app.buttons.matching(
+            NSPredicate(format: "label IN %@", ["Unlock vault", "Check again"])
+        )
+        XCTAssertTrue(actions.firstMatch.waitForExistence(timeout: 15))
+        XCTAssertFalse(app.buttons["How Pact works"].exists)
+        XCTAssertFalse(app.buttons["See an example"].exists)
+    }
+
+    @MainActor
+    func testLargeTextReturnsToTheStartOfEachScene() {
+        let sizes = FlowConfiguration(name: "ru-large", russian: true, largeText: true)
+        let app = guide("create", extra: sizes.arguments)
+        let start = app.buttons["Разобрать пример"]
+        XCTAssertTrue(start.waitForExistence(timeout: 15))
+        for _ in 0..<3 where !start.isHittable { app.swipeUp() }
+        start.tap()
+        let pause = app.buttons["Пауза"]
+        XCTAssertTrue(pause.waitForExistence(timeout: 5))
+        for _ in 0..<3 where !pause.isHittable { app.swipeUp() }
+        pause.tap()
+        let play = app.buttons["Продолжить"]
+        XCTAssertTrue(play.waitForExistence(timeout: 3))
+        XCTAssertTrue(app.frame.contains(play.frame))
+        for name in ["Следующая сцена", "Назад"] {
+            let arrow = app.buttons[name]
+            for _ in 0..<3 where !arrow.isHittable { app.swipeUp() }
+            arrow.tap()
+            let skip = app.buttons["К хранилищу"]
+            XCTAssertTrue(skip.wait(for: \.isHittable, toEqual: true, timeout: 5))
+            XCTAssertTrue(app.frame.contains(skip.frame))
+        }
+    }
+
+    @MainActor
+    func testWelcomeLeadsToPracticeAndDoesNotReopenOnReturn() throws {
+        continueAfterFailure = false
+        let app = guide("create")
+        let start = app.buttons["See an example"]
+        XCTAssertTrue(start.waitForExistence(timeout: 15))
+        XCTAssertFalse(app.tabBars.firstMatch.exists)
+        capture(app, name: "welcome")
+        try app.performAccessibilityAudit()
+        start.tap()
+        let pause = app.buttons["Pause"]
+        if pause.wait(for: \.isHittable, toEqual: true, timeout: 5) {
+            pause.tap()
+            XCTAssertTrue(app.buttons["Play"].waitForExistence(timeout: 3))
+        } else {
+            XCTAssertTrue(app.staticTexts["Example · 1 of 5"].exists)
+        }
+        try checkScenes(app)
+        let practice = app.buttons["Try sample codes"]
+        XCTAssertTrue(practice.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Read a sample reply"].exists)
+        capture(app, name: "practice")
+        try app.performAccessibilityAudit()
+        practice.tap()
+        XCTAssertTrue(app.buttons["All rows match"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.tabBars.buttons["Contacts"].isSelected)
+        app.tabBars.buttons["Vault"].tap()
+        XCTAssertTrue(app.navigationBars["Vault"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["How Pact works"].waitForExistence(timeout: 5))
+        XCTAssertFalse(start.exists)
+    }
+
+    @MainActor
+    private func checkScenes(_ app: XCUIApplication) throws {
+        let scenes = [
+            ("call", "Familiar voice."), ("pair", "It starts"), ("request", "One request."),
+            ("reply", "Signed reply."), ("expiry", "What if the reply"),
+        ]
+        func heading(_ text: String) -> XCUIElement {
+            app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", text)).firstMatch
+        }
+        let back = app.buttons["Back"]
+        let forward = app.buttons["Next scene"]
+        XCTAssertTrue(forward.waitForExistence(timeout: 5))
+        let first = heading(scenes[0].1)
+        for _ in scenes.dropFirst() {
+            if first.exists { break }
+            back.tap()
+        }
+        XCTAssertTrue(first.waitForExistence(timeout: 5))
+        forward.tap()
+        XCTAssertTrue(heading(scenes[1].1).waitForExistence(timeout: 5))
+        back.tap()
+        for (name, title) in scenes {
+            XCTAssertTrue(heading(title).waitForExistence(timeout: 5), name)
+            capture(app, name: name)
+            try app.performAccessibilityAudit()
+            forward.tap()
+        }
+    }
+
+    @MainActor
     func testRussianExercisesAndProfileLabels() throws {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(ru)", "-AppleLocale", "ru_RU"]
         app.launch()
+        openVaultIfNeeded(app)
         let tabs = app.tabBars.buttons
         XCTAssertTrue(tabs["Хранилище"].waitForExistence(timeout: 15))
         tabs["Запросы"].tap()

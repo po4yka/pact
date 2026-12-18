@@ -80,7 +80,8 @@ import UIKit
         await handle.finish(label: "Personal")
         await open.value
         model.selectName("Work")
-        let screen = VaultScreen(model: model).environment(\.scenePhase, .active)
+        let screen = VaultScreen(model: model) { _ in Issue.record("Unexpected practice") }
+            .environment(\.scenePhase, .active)
         verify(screen, name: "settings")
         verify(screen, name: "split", tablet: true, russian: true)
         verify(screen, name: "dynamic", large: true, russian: true)
