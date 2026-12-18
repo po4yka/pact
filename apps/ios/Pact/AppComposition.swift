@@ -67,6 +67,19 @@ struct AppComposition {
         }
     }
 
+    #if DEBUG
+        private init(
+            testCore: UITestFakeCore,
+            entry: UITestVault.State,
+            trial: TrialSessionHolder?
+        ) {
+            core = testCore
+            approvals = testCore
+            self.trial = trial
+            vault = VaultModel(cancelProbes: testCore.cancelStorageProbes) { UITestVault(entry) }
+        }
+    #endif
+
     /// The composition of the real application.
     static let live: AppComposition = {
         let core = RustPactCore()
@@ -111,6 +124,11 @@ struct AppComposition {
             if arguments.contains(UITestFakeCore.launchArgument) {
                 let core = UITestFakeCore()
                 let trial = UITestTrial.scenario(arguments: arguments)?.holder()
+                if let key = arguments.firstIndex(of: "-PactUITestVault") {
+                    let value = arguments.dropFirst(key + 1).first
+                    let entry = value.flatMap(UITestVault.State.init(rawValue:)) ?? .failure
+                    return AppComposition(testCore: core, entry: entry, trial: trial)
+                }
                 return AppComposition(core: core, approvals: core, trial: trial)
             }
             if arguments.contains(Self.practiceArgument) {

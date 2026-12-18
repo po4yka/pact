@@ -28,7 +28,9 @@ struct RootView: View {
         let selection = Binding(get: { tab }, set: { tab.select($0, vault: vault) })
         TabView(selection: selection) {
             Tab("Vault", systemImage: "lock", value: RootTab.vault) {
-                VaultScreen(model: vault)
+                VaultScreen(model: vault) { exercise in
+                    selection.wrappedValue = exercise == .codes ? .contacts : .requests
+                }
             }
             Tab("Requests", systemImage: "tray", value: RootTab.requests) { requestsRoot }
             Tab("Contacts", systemImage: "person.2", value: RootTab.contacts) { ContactPractice() }

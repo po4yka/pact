@@ -50,6 +50,31 @@
         }
     }
 
+    /// The guide tests use only the entry check. They cannot open or write a vault.
+    nonisolated final class UITestVault: PactVault {
+        enum State: String {
+            case create, resume, unlock, failure
+        }
+
+        private let state: State
+        init(_ state: State) { self.state = state }
+
+        func entry() async throws(PactCoreError) -> VaultEntry {
+            switch state {
+            case .create: return .create
+            case .resume: return .resume
+            case .unlock: return .unlock
+            case .failure: throw .locked
+            }
+        }
+
+        func perform(_ action: VaultAction) async throws(PactCoreError) -> VaultStatus {
+            throw .unsupportedCapability
+        }
+
+        func lock() {}
+    }
+
     extension UITestFakeCore: ApprovalService {
         /// The time that the fake waits at each system prompt, so that a UI
         /// test can see the step.

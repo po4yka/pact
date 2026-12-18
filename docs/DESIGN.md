@@ -71,7 +71,9 @@ The content color of each role has a contrast ratio of at least 7:1 with its con
 
 ### 2.3. Icons
 
-Icons are SF Symbols on iOS and Material Symbols on Android ([PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design), [§4.4](PLATFORM-STACK.md#44-ui-and-design)). An icon next to a status always has a text label. An icon-only button has an accessibility label.
+Controls use SF Symbols on iOS and Material Symbols on Android ([PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design), [§4.4](PLATFORM-STACK.md#44-ui-and-design)). An icon next to a status always has a text label. An icon-only button has an accessibility label.
+
+The welcome guide uses short vector sequences in the primary text color. The small Pact mark uses the outlines of the two halves of the application icon. It omits the engraving. The mark and the other symbols use round strokes.
 
 ### 2.4. Layout
 
@@ -196,6 +198,18 @@ The interface shows the operation states of [ARCHITECTURE.md §9.1](ARCHITECTURE
 ### 5.1. Lock and start
 
 After a launch, the application shows the lock screen or the root screen. It does not restore a review screen ([PLATFORM-STACK.md §3.5](PLATFORM-STACK.md#35-navigation), [§4.5](PLATFORM-STACK.md#45-navigation)). The Vault tab opens first. A check without a prompt selects one action. An empty store permits creation. A setup file permits continuation. An existing vault requires an unlock. If the check fails, the user can repeat it. The lock screen has one action to unlock the vault. It shows no count of pending requests.
+
+Only an empty store starts the full-screen guide automatically. **How Pact works** opens it again from the creation, setup continuation, or error screen. The opening plays once. It emphasizes **Meet**, **Compare** and **Decide** in turn. The symbol changes in place. After the last word, **See an example** and **Go to vault** appear. The guide keeps its position in memory only. When the user closes it, it stays closed for that session.
+
+The example follows one call about a money transfer. Five scenes explain the call, the previous meeting, the exact request, the signed refusal and the deadline. A scene gives eight seconds of reading time. The user can pause, resume, move in either direction or go to the vault. A screen reader or the system setting that removes motion makes the opening immediate and the story manual. The last screen waits for a choice. **Try sample codes** opens the code exercise. **Read a sample reply** opens the reply exercise, including in a build with a trial inbox. The guide does not create a vault, link devices or send a request.
+
+The guide keeps one drawing area. The outlines change shape between scenes. The question bubble becomes the second phone. An underline moves below the same digit on both phones. The sample digits stay fixed. The phones then keep their positions. The check mark folds into the flap of the envelope. A lock closes on the request before it leaves the first phone. The envelope opens into a reply. The signed refusal travels back. For the approval example, the phones become a document and a clock. The clock becomes the Pact mark between the two exercises.
+
+The icon and text use the same animation progress. The opening moves the emphasis between words. In the example, the first line, the emphasized line and the description move in sequence. Each line clears before its replacement appears. The text area changes height with the outlines. Only the new text is available to a screen reader during the change.
+
+The controls use the same progress as the text and the icon. The primary action appears first. At the end, the two actions appear with the code and the reply. When actions change, the old controls stop accepting input before they fade out. The progress bar, playback button and arrows enter in sequence. They stay in place across the five scenes. The Pact mark gives way to Back on the exercise screen. A screen reader or the setting that removes motion makes each change immediate.
+
+Each sequence runs once and ends in a still image. Back reverses the direction of the text and returns to the last frame of the previous scene. A new tap continues from the current position of the outlines. With motion off, each scene shows the last frame immediately.
 
 Keep device details in a disclosure below the entry action. Show a required change to device settings above the action. Keep the draft name in the open session only. Show a conflict if the saved name changes. Show the name and the two key generations on the overview. Use a separate detail screen for the name, the data key, and the recipient key. After an uncertain change, check the committed values before another write. Do not repeat the change. A cancelled sign-in leaves the vault locked. Keep the lock action in the top bar. Start a recipient key change in a separate protected dialog at the first line of its warning.
 

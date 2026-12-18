@@ -39,6 +39,14 @@ public final class VaultModel {
 
     /// This switch applies to all scenes until the application exits.
     public var hapticsEnabled = true
+
+    /// Keep the lesson across tabs and foreground checks, without a second store.
+    var welcomeStep: WelcomeStep? = .meet
+    var welcomePlayback = WelcomePlayback()
+    var offersHelp: Bool { entry == .create || entry == .resume || error != nil }
+    var welcome: WelcomeStep? {
+        entry == .create && error == nil && !isBusy && !checking ? welcomeStep : nil
+    }
     private(set) var checkedLastChange = false
     private(set) var signInCancelled = false
 

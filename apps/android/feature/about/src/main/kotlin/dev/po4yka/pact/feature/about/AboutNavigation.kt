@@ -36,10 +36,14 @@ import kotlinx.serialization.modules.subclass
  */
 @Serializable data class ProfileKey(val profileId: String) : NavKey
 
+/** A sample answer never opens an inbox, even in a build with a trial session. */
+@Serializable data object ReplyPracticeKey : NavKey
+
 /** Registers the serializers of the navigation keys of this feature. */
 fun PolymorphicModuleBuilder<NavKey>.aboutNavKeys() {
     subclass(ContactsKey::class)
     subclass(RequestsKey::class)
+    subclass(ReplyPracticeKey::class)
     subclass(AboutKey::class)
     subclass(ProfileKey::class)
 }
@@ -65,6 +69,7 @@ fun EntryProviderScope<NavKey>.aboutEntries(
 ) {
     val open: (ProfileId) -> Unit = { onOpenProfile(ProfileKey(it.value)) }
     entry<ContactsKey> { ContactPractice() }
+    entry<ReplyPracticeKey> { RequestPractice() }
     entry<RequestsKey> { requests()?.invoke() ?: RequestPractice() }
     entry<AboutKey> {
         AboutLayout(

@@ -53,6 +53,9 @@ internal data class VaultUiState(
     val reconciled: Boolean = false,
     val cancelledWhileOpen: Boolean = false,
 ) {
+    val offersHelp: Boolean
+        get() = entry == VaultEntry.CREATE || entry == VaultEntry.RESUME || error != null
+
     val checking: Boolean
         get() = operation == VaultOperation.CHECK
 
@@ -60,11 +63,26 @@ internal data class VaultUiState(
         get() = operation != null && !checking
 }
 
+internal class WelcomeGuide {
+    private val lesson = MutableStateFlow<WelcomeLesson?>(WelcomeLesson(WelcomeStep.Meet))
+    internal val current = lesson.asStateFlow()
+
+    internal fun openHelp() {
+        lesson.value = WelcomeLesson(WelcomeStep.Meet, fromHelp = true)
+    }
+
+    internal fun select(next: WelcomeStep?) {
+        lesson.value = next?.let { lesson.value?.move(it) }
+    }
+}
+
 /** The activity calls the lifecycle methods synchronously on its main thread. */
 @HiltViewModel
 class VaultViewModel @Inject constructor(@FfiDispatcher dispatcher: CoroutineDispatcher) :
     ViewModel() {
     internal val discEntrance = DiscEntrance()
+    internal val welcome = WelcomeGuide()
+
     private val operations = VaultOperations(viewModelScope, dispatcher)
     internal val uiState = operations.uiState
     val hapticsEnabled = operations.haptics.asStateFlow()
