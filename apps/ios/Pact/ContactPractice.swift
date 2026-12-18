@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
+import PactDesign
 import SwiftUI
 
 /// Local reading exercise. These short codes never enter a pairing session.
@@ -38,6 +39,7 @@ struct CodeExercise {
 
 struct ContactPractice: View {
     @Environment(\.dynamicTypeSize) private var size
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var exercise = CodeExercise()
     /// The answer of the user: a row number, or `nil` for "All rows match".
     private enum Answer: Equatable { case pending, chosen(Int?) }
@@ -47,23 +49,22 @@ struct ContactPractice: View {
 
     var body: some View {
         NavigationStack {
-            PracticePage {
+            PracticePage(answered: answer != .pending) {
                 PracticeGroup {
                     PracticeHeader(
                         title: "Compare two codes",
                         notice: "Practice only. These codes do not link devices or save contacts."
                     )
-                    if answer == .pending {
-                        Text(
-                            "Compare each pair. Select the row that differs or confirm that all rows match."
-                        )
-                        .font(.headline)
-                        .lineSpacing(3)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityFocused($startFocused)
-                    }
+                    Text(
+                        "Compare each pair. Select the row that differs or confirm that all rows match."
+                    )
+                    .font(.headline)
+                    .lineSpacing(3)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityFocused($startFocused)
                 }
+                codeRows
                 if case .chosen(let chosen) = answer {
                     PracticeGroup {
                         feedback(chosen)
@@ -79,15 +80,15 @@ struct ContactPractice: View {
                         .buttonStyle(.borderedProminent)
                         .controlSize(.large)
                     }
+                    .id(PracticeAnchor.feedback)
                 }
-                codeRows
             }
             .navigationTitle("Contacts")
         }
     }
 
     private var codeRows: some View {
-        PracticeGroup {
+        PracticeGroup(spacing: 4) {
             ForEach(Array(exercise.rows.enumerated()), id: \.offset) { index, row in
                 if index > 0 { Divider() }
                 comparison(index + 1, row: row)
@@ -108,33 +109,41 @@ struct ContactPractice: View {
     }
 
     private func choose(_ index: Int?) {
+        guard answer == .pending else { return }
         answer = .chosen(index)
         resultFocused = true
     }
 
     /// A code row is a button until the user answers. After the answer, it only shows the codes,
     /// at full contrast, and the row that differs has a neutral background.
-    @ViewBuilder
     private func comparison(_ number: Int, row: CodeExercise.Row) -> some View {
-        if answer == .pending {
-            Button {
-                choose(number)
-            } label: {
-                comparisonContent(number, row: row)
-            }
-            .accessibilityLabel(Text("Row \(number)"))
-            .accessibilityValue(Text(verbatim: row.reading))
-            .foregroundStyle(.primary)
-        } else {
-            comparisonContent(number, row: row)
-                .accessibilityElement(children: .ignore)
+        let highlight = answer != .pending && exercise.difference == number
+        return ZStack(alignment: .leading) {
+            if answer == .pending {
+                Button {
+                    choose(number)
+                } label: {
+                    comparisonContent(number, row: row)
+                }
+                .foregroundStyle(.primary)
                 .accessibilityLabel(Text("Row \(number)"))
                 .accessibilityValue(Text(verbatim: row.reading))
-                .background(
-                    exercise.difference == number
-                        ? Color.primary.opacity(0.10)
-                        : Color(uiColor: .secondarySystemGroupedBackground)
+            } else {
+                let label = String(localized: "Row \(number)")
+                comparisonContent(number, row: row)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text(verbatim: label + ", " + row.reading))
+                    .accessibilityAddTraits(.isStaticText)
+            }
+        }
+        .background {
+            RoundedRectangle(cornerRadius: 10)
+                .fill(Color.primary.opacity(highlight ? 0.10 : 0))
+                .animation(
+                    highlight ? PactMotion.fastEffects.animation(reduceMotion: reduceMotion) : nil,
+                    value: highlight
                 )
+                .accessibilityHidden(true)
         }
     }
 

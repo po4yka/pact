@@ -3,7 +3,6 @@
 package dev.po4yka.pact.feature.vault
 
 import android.view.accessibility.AccessibilityManager
-import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -28,11 +27,9 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -45,11 +42,8 @@ import dev.po4yka.pact.core.designsystem.backPreview
 import dev.po4yka.pact.core.designsystem.rememberBackProgress
 import dev.po4yka.pact.core.ffi.VaultEntry
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 private const val WAIT_SLICE_MS = 20L
-private const val EXIT_SCALE = 0.985f
-private const val EXIT_SCALE_CHANGE = 0.015f
 
 enum class WelcomePractice {
     Codes,
@@ -179,22 +173,17 @@ internal fun Welcome(
     val page = if (manual && step.beat != null) WelcomeStep.Ready else step
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     OpeningEffect(step, manual, lifecycle, select)
-    val scope = rememberCoroutineScope()
-    val exit = remember { Animatable(1f) }
+    val press = remember { WelcomePress() }
     var leaving by remember { mutableStateOf(false) }
-    val motion = MaterialTheme.motionScheme
     fun go(next: WelcomeStep?, exercise: WelcomePractice? = null) {
-        if (leaving) return
+        if (leaving || lifecycle != Lifecycle.State.RESUMED) return
         if (next != null) {
             select(next)
             return
         }
         leaving = true
-        scope.launch {
-            if (!manual) exit.animateTo(0f, motion.fastSpatialSpec())
-            select(null)
-            if (exercise != null) practice(exercise)
-        }
+        select(null)
+        if (exercise != null) practice(exercise)
     }
     val progress = rememberBackProgress()
     PaneBackHandler(true, progress) { go(page.previous) }
@@ -208,23 +197,26 @@ internal fun Welcome(
     val type by remember(frame) { derivedStateOf { WelcomeTypography(frame.value) } }
     WelcomeColumn(
         page,
-        { exit.value },
         modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .safeDrawingPadding()
             .backPreview(progress),
     ) {
-        WelcomeControls(page, frame.value) { go(it) }
+        WelcomeControls(page, frame.value, press) { go(it) }
         Spacer(Modifier.weight(1f).heightIn(min = 28.dp))
-        WelcomeDrawing(page) { frame.value }
+        WelcomeDrawing(page, if (manual) null else press) { frame.value }
         WelcomeText(type)
         Spacer(Modifier.weight(1f).heightIn(min = 32.dp))
         Box(
             Modifier.fillMaxWidth().heightIn(min = 122.dp),
             contentAlignment = Alignment.BottomCenter,
         ) {
-            WelcomeFooter(WelcomeNavigation(page, manual, !leaving, playback), frame.value, ::go)
+            WelcomeFooter(
+                WelcomeNavigation(page, manual, !leaving, playback, press),
+                frame.value,
+                ::go,
+            )
         }
     }
 }
@@ -250,7 +242,6 @@ private fun OpeningEffect(
 @Composable
 private fun WelcomeColumn(
     page: WelcomeStep,
-    opacity: () -> Float,
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -262,11 +253,6 @@ private fun WelcomeColumn(
         Column(
             Modifier.widthIn(max = 500.dp)
                 .fillMaxWidth()
-                .graphicsLayer {
-                    alpha = opacity().coerceIn(0f, 1f)
-                    scaleX = EXIT_SCALE + EXIT_SCALE_CHANGE * alpha
-                    scaleY = scaleX
-                }
                 .verticalScroll(scroll)
                 .heightIn(min = maxHeight)
                 .padding(horizontal = 26.dp)

@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -21,14 +22,19 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavKey
+import dev.po4yka.pact.core.designsystem.rememberEmphasis
 import kotlin.random.Random
 import kotlinx.serialization.Serializable
 
@@ -57,19 +63,22 @@ internal fun RequestPractice() {
     var index by rememberSaveable { mutableIntStateOf(0) }
     var choice by rememberSaveable { mutableStateOf<Lesson?>(null) }
     val current = Lesson.entries[index]
+    val accent = rememberEmphasis(choice != null)
     Practice(
         R.string.requests_title,
         R.string.request_lesson,
         R.string.request_notice,
-        index to choice,
-    ) {
-        RequestExample(index, current, showQuestion = choice == null)
+        answered = choice != null,
+    ) { summary ->
+        RequestExample(index, current)
         val chosen = choice
         if (chosen == null) {
             PracticeGroup {
                 answerOrder.forEachIndexed { position, answer ->
                     if (position > 0) ChoiceDivider()
-                    ChoiceRow(onClick = { choice = answer }) { Text(stringResource(answer.answer)) }
+                    ChoiceRow(onClick = { if (choice == null) choice = answer }) {
+                        Text(stringResource(answer.answer))
+                    }
                 }
             }
         } else {
@@ -80,20 +89,39 @@ internal fun RequestPractice() {
                     right = stringResource(current.answer),
                     correct = chosen == current,
                 ),
+                summary = summary,
                 action = if (next == 0) R.string.lesson_reset else R.string.lesson_next,
                 onAction = {
                     choice = null
                     index = next
                 },
             ) {
-                FeedbackText(stringResource(current.reason))
+                val ink = MaterialTheme.colorScheme.outline
+                FeedbackText(
+                    stringResource(current.reason),
+                    Modifier.drawBehind {
+                            val inset = 1.5.dp.toPx()
+                            val x =
+                                if (layoutDirection == LayoutDirection.Ltr) inset
+                                else size.width - inset
+                            drawLine(
+                                ink,
+                                Offset(x, inset),
+                                Offset(x, size.height - inset),
+                                strokeWidth = 2 * inset,
+                                cap = StrokeCap.Round,
+                                alpha = accent.value,
+                            )
+                        }
+                        .padding(start = 12.dp),
+                )
             }
         }
     }
 }
 
 @Composable
-private fun RequestExample(index: Int, current: Lesson, showQuestion: Boolean) {
+private fun RequestExample(index: Int, current: Lesson) {
     PracticeGroup {
         Column(
             Modifier.padding(16.dp).semantics(mergeDescendants = true) {},
@@ -104,12 +132,10 @@ private fun RequestExample(index: Int, current: Lesson, showQuestion: Boolean) {
                 style = MaterialTheme.typography.labelLarge,
             )
             Text(stringResource(current.example), style = MaterialTheme.typography.titleMedium)
-            if (showQuestion) {
-                Text(
-                    stringResource(R.string.request_question),
-                    style = MaterialTheme.typography.bodyLarge,
-                )
-            }
+            Text(
+                stringResource(R.string.request_question),
+                style = MaterialTheme.typography.bodyLarge,
+            )
         }
     }
 }
@@ -161,25 +187,27 @@ private val exerciseSaver =
 internal fun ContactPractice(newExercise: () -> CodeExercise = { CodeExercise() }) {
     var exercise by rememberSaveable(stateSaver = exerciseSaver) { mutableStateOf(newExercise()) }
     var chosen by rememberSaveable { mutableStateOf<Int?>(null) }
+    val accent = rememberEmphasis(chosen != null)
     Practice(
         R.string.contacts_title,
         R.string.contact_lesson,
         R.string.contact_notice,
-        exercise to chosen,
-    ) {
+        answered = chosen != null,
+    ) { summary ->
         val answer = chosen
-        if (answer == null) {
-            Text(
-                stringResource(R.string.contact_instruction),
-                style = MaterialTheme.typography.titleMedium,
-            )
-        } else {
+        Text(
+            stringResource(R.string.contact_instruction),
+            style = MaterialTheme.typography.titleMedium,
+        )
+        CodeChoices(exercise, answer, accent) { if (chosen == null) chosen = it }
+        if (answer != null) {
             FeedbackGroup(
                 AnswerResult(
                     chosen = codeAnswer(answer),
                     right = codeAnswer(exercise.difference ?: ALL_MATCH),
                     correct = answer == (exercise.difference ?: ALL_MATCH),
                 ),
+                summary = summary,
                 action = R.string.contact_retry,
                 onAction = {
                     exercise = newExercise()
@@ -189,20 +217,28 @@ internal fun ContactPractice(newExercise: () -> CodeExercise = { CodeExercise() 
                 CodeDetails(exercise.difference)
             }
         }
-        CodeChoices(exercise, answer) { chosen = it }
     }
 }
 
 /** The code rows and "All rows match". They are buttons until the user answers. */
 @Composable
-private fun CodeChoices(exercise: CodeExercise, answer: Int?, onChoose: (Int) -> Unit) {
+private fun CodeChoices(
+    exercise: CodeExercise,
+    answer: Int?,
+    accent: State<Float>,
+    onChoose: (Int) -> Unit,
+) {
+    val highlight = MaterialTheme.colorScheme.secondaryContainer
     PracticeGroup {
         exercise.rows.forEachIndexed { index, row ->
             val number = index + 1
             if (index > 0) ChoiceDivider()
             ChoiceRow(
                 onClick = if (answer == null) ({ onChoose(number) }) else null,
-                highlighted = answer != null && number == exercise.difference,
+                modifier =
+                    if (answer != null && number == exercise.difference)
+                        Modifier.drawBehind { drawRect(highlight, alpha = accent.value) }
+                    else Modifier,
             ) {
                 CodeRow(number, row)
             }
