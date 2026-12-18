@@ -12,6 +12,7 @@ struct VaultDetail: View {
     @Environment(\.scenePhase) private var phase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var confirmingRotation = false
+    @State private var emphasized = true
 
     private var visible: Bool { phase == .active && model.screenVisible && model.status == status }
 
@@ -26,7 +27,7 @@ struct VaultDetail: View {
         .navigationTitle(Text(panel.title))
         .navigationBarTitleDisplayMode(.inline)
         .disabled(model.isBusy || !visible)
-        .animation(PactMotion.effects.animation(reduceMotion: reduceMotion), value: model.completed)
+        .onChange(of: model.completed, initial: true) { emphasized = model.completed != nil }
         .onChange(of: visible) { confirmingRotation = false }
         .onChange(of: panel) { confirmingRotation = false }
         .onChange(of: model.status) { confirmingRotation = false }
@@ -218,7 +219,13 @@ struct VaultDetail: View {
                 Image(systemName: "checkmark.circle")
             }
             .font(.callout)
-            .transition(.opacity)
+            .listRowBackground(
+                Color.primary.opacity(emphasized || reduceMotion ? 0.06 : 0)
+                    .animation(
+                        PactMotion.fastEffects.animation(reduceMotion: reduceMotion),
+                        value: emphasized
+                    )
+            )
         }
     }
 

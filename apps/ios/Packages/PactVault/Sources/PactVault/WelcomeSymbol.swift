@@ -150,11 +150,24 @@ private struct WelcomeContent<Content: View>: View, Animatable {
 struct WelcomeStory: View {
     let frame: WelcomeFrame
     let step: WelcomeStep
+    let pressed: WelcomeDestination?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             WelcomeDrawing(frame: frame)
                 .frame(width: 208, height: 84)
+                .mask(alignment: .leading) {
+                    if step == .practice {
+                        HStack(spacing: 0) {
+                            slot(.codes).frame(width: 60)
+                            slot(.vault).frame(width: 60)
+                            slot(.replies)
+                        }
+                    } else {
+                        Rectangle()
+                    }
+                }
                 .foregroundStyle(.primary)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(
@@ -163,6 +176,12 @@ struct WelcomeStory: View {
                 .accessibilityHidden(step != .pair)
             WelcomeText(type: WelcomeTypography(frame))
         }
+    }
+
+    private func slot(_ destination: WelcomeDestination) -> some View {
+        Rectangle()
+            .opacity(pressed == nil || pressed == destination ? 1 : 0.48)
+            .animation(PactMotion.fastEffects.animation(reduceMotion: reduceMotion), value: pressed)
     }
 }
 

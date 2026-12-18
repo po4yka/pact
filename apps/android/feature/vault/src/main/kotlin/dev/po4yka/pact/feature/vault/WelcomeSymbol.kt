@@ -140,7 +140,13 @@ internal fun rememberWelcomeFrame(
 }
 
 @Composable
-internal fun WelcomeDrawing(page: WelcomeStep, frame: () -> WelcomeFrame) {
+internal fun WelcomeDrawing(
+    page: WelcomeStep,
+    press: WelcomePress? = null,
+    frame: () -> WelcomeFrame,
+) {
+    val emphasis =
+        if (page == WelcomeStep.Practice && press != null) press.emphasis() else WelcomeEmphasis()
     val ink = MaterialTheme.colorScheme.onBackground
     val paper = MaterialTheme.colorScheme.background
     val description =
@@ -151,7 +157,7 @@ internal fun WelcomeDrawing(page: WelcomeStep, frame: () -> WelcomeFrame) {
     Box(Modifier.size(VIEWPORT_WIDTH.dp, VIEWPORT_HEIGHT.dp).then(description)) {
         Canvas(Modifier.matchParentSize()) {
             scale(size.width / VIEWPORT_WIDTH, size.height / VIEWPORT_HEIGHT, pivot = Offset.Zero) {
-                WelcomeInk(this, ink, paper).draw(frame())
+                WelcomeInk(this, ink, paper).draw(frame(), emphasis)
             }
         }
         PactMark(
@@ -159,7 +165,7 @@ internal fun WelcomeDrawing(page: WelcomeStep, frame: () -> WelcomeFrame) {
                 .size(MARK_SIZE.dp)
                 .graphicsLayer {
                     val pose = frame()
-                    alpha = pose.mark
+                    alpha = pose.mark * emphasis.mark
                     if (alpha > 0f) {
                         val circle = pose.device(true)
                         translationX = (circle.x - STAGE_X).dp.toPx()

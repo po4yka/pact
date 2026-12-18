@@ -111,7 +111,7 @@ Each token is a spring. The values are those of the standard motion scheme of Ma
 
 With Reduce Motion (iOS) or Remove animations (Android) on, Pact uses no custom motion. On iOS, `PactMotion.animation(reduceMotion:)` returns `nil`. On Android, `PactTheme.motionEnabled` is `false`, and each caller snaps to the end value.
 
-Screen transitions use the platform pattern. On iOS, `NavigationStack` uses the system push, and the About disc opens with the zoom transition. On Android, `NavDisplay` uses a shared axis on the X axis with the specs of the motion scheme. The predictive back gesture shows the previous screen, or shrinks the pane that it closes. A decision or pairing screen adds no transition of its own. [PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design) and [§4.4](PLATFORM-STACK.md#44-ui-and-design) give the use in code.
+Screen transitions use the platform pattern. On iOS, `NavigationStack` uses the system push, and the selected row in About opens the profile with the zoom transition. In a two-pane layout, only the detail pane changes. On Android, `NavDisplay` uses a shared axis on the X axis with the specs of the motion scheme. The predictive back gesture shows the previous screen, or shrinks the pane that it closes. A decision or pairing screen adds no transition of its own. [PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design) and [§4.4](PLATFORM-STACK.md#44-ui-and-design) give the use in code.
 
 ### 2.6. Application icon
 
@@ -211,9 +211,15 @@ The controls use the same progress as the text and the icon. The primary action 
 
 Each sequence runs once and ends in a still image. Back reverses the direction of the text and returns to the last frame of the previous scene. A new tap continues from the current position of the outlines. With motion off, each scene shows the last frame immediately.
 
+On the last screen, a press keeps the symbol for the selected exercise at full contrast and dims the other symbols. A cancelled press restores the symbols. Open the selected destination when the user activates the action. Do not wait for an exit animation. The sample reply opens the exercise even in a build with a trial inbox.
+
 Keep device details in a disclosure below the entry action. Show a required change to device settings above the action. Keep the draft name in the open session only. Show a conflict if the saved name changes. Show the name and the two key generations on the overview. Use a separate detail screen for the name, the data key, and the recipient key. After an uncertain change, check the committed values before another write. Do not repeat the change. A cancelled sign-in leaves the vault locked. Keep the lock action in the top bar. Start a recipient key change in a separate protected dialog at the first line of its warning.
 
-In the current applications, **Requests** and **Contacts** are practice screens. Each screen identifies the exercise before the first choice. The exercises do not use vault data, accept real codes, sign a reply, or create trust. The reply exercise separates the decision from signature validity and the deadline. The code exercise generates fresh examples and explains when to stop. Leaving **Vault** for any other tab locks the session.
+The guide opens practice screens in **Requests** and **Contacts**. Each screen identifies the exercise before the first choice. The exercises do not use vault data, accept real codes, sign a reply, or create trust. The reply exercise separates the decision from signature validity and the deadline. The code exercise generates fresh examples and explains when to stop. Leaving **Vault** for any other tab locks the session.
+
+Keep the question and the four code rows in place. After a choice, remove the actions from the rows. Show the explanation below them. Apply a neutral background to the row that differs, even if the user chose another row. If all rows match, leave all backgrounds unchanged. In the reply exercise, keep the example and the question in place. Replace the choices with the explanation. A short line marks the explanation.
+
+Show the answer and its text immediately. Use the fast effects token only for the row background, the line, or the background of a vault completion message. Reveal the answer if it lies outside the visible area. Only an explicit action starts the next example. Do not replay the emphasis when the screen restores an answer.
 
 The application icon shows a badge with the count of pending requests only when the user turns on this option in the settings. The option is off by default. The application updates the count only while it runs, also when the CloudKit push on iOS is on, so the count can be out of date ([ARCHITECTURE.md §16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)). A tab or a navigation destination never shows a badge.
 

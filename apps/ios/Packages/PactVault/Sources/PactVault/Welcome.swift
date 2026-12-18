@@ -23,6 +23,8 @@ import SwiftUI
     init(paused: Bool = false) { self.paused = paused }
 }
 
+enum WelcomeDestination { case codes, vault, replies }
+
 struct Welcome: View {
     let step: WelcomeStep
     let progress: WelcomePlayback
@@ -35,6 +37,7 @@ struct Welcome: View {
     @State private var scroll = ScrollPosition(edge: .top)
     private var paused: Bool { progress.paused }
     @State private var leaving = false
+    @GestureState private var pressed: WelcomeDestination?
 
     private var manual: Bool { reduceMotion || voiceOver }
     private var active: Bool { phase == .active && !leaving }
@@ -52,14 +55,12 @@ struct Welcome: View {
                     VStack(alignment: .leading, spacing: 0) {
                         controls(frame).frame(minHeight: 52)
                         Spacer(minLength: 28)
-                        WelcomeStory(frame: frame, step: page)
+                        WelcomeStory(frame: frame, step: page, pressed: manual ? nil : pressed)
                         Spacer(minLength: 32)
                         footer(frame).frame(minHeight: 122, alignment: .bottom)
                     }
                 }
                 .allowsHitTesting(!leaving)
-                .opacity(leaving ? 0 : 1)
-                .scaleEffect(leaving ? 0.985 : 1)
                 .padding(.horizontal, 26)
                 .padding(.top, 8)
                 .padding(.bottom, 22)
@@ -84,23 +85,19 @@ struct Welcome: View {
     }
 
     private func go(_ next: WelcomeStep?, exercise: WelcomePractice? = nil) {
-        guard !leaving else { return }
+        guard active else { return }
         if let next {
             select(next)
             return
         }
-        let finish = {
-            select(nil)
-            if let exercise { practice(exercise) }
-        }
-        if manual {
-            finish()
-            return
-        }
-        withAnimation(PactMotion.fastSpatial.animation) {
-            leaving = true
-        } completion: {
-            finish()
+        leaving = true
+        select(nil)
+        if let exercise { practice(exercise) }
+    }
+
+    private func press(_ destination: WelcomeDestination) -> some Gesture {
+        DragGesture(minimumDistance: 0).updating($pressed) { _, target, _ in
+            target = destination
         }
     }
 
@@ -134,6 +131,7 @@ struct Welcome: View {
                         .frame(minHeight: 44)
                 }
                 .buttonStyle(.plain)
+                .simultaneousGesture(press(.vault), isEnabled: page == .practice && !manual)
                 .controlMotion(skip, offset: -8, active: page.previous != nil)
             }
         }
@@ -241,6 +239,7 @@ struct Welcome: View {
             } label: {
                 actionLabel(last ? vaultText("Try sample codes") : vaultText("See an example"))
             }
+            .simultaneousGesture(press(.codes), isEnabled: last && !manual)
             .buttonStyle(.borderedProminent)
             .tint(Color(uiColor: .label))
             .foregroundStyle(Color(uiColor: .systemBackground))
@@ -254,6 +253,7 @@ struct Welcome: View {
             } label: {
                 actionLabel(last ? vaultText("Read a sample reply") : vaultText("Go to vault"))
             }
+            .simultaneousGesture(press(.replies), isEnabled: last && !manual)
             .buttonStyle(.bordered)
             .tint(.primary)
             .controlMotion(

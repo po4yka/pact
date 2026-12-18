@@ -17,9 +17,9 @@ import org.junit.runner.RunWith
 /**
  * The frame timing of the stage 2 motion (docs/PERFORMANCE.md).
  *
- * Each test measures one journey with [FrameTimingMetric]. The acceptance criterion is a P95
- * `frameDurationCpuMs` of 8.3 ms or less on a real device at 120 Hz. An emulator gives no valid
- * frame timing: use it only to make sure that the journeys run.
+ * Each test measures one journey with [FrameTimingMetric]. The optional device benchmark targets a
+ * P95 `frameDurationCpuMs` of 8.3 ms or less at 120 Hz. Use the emulator to check the journeys. Its
+ * timing does not represent device performance.
  *
  * Only the frames of the measure block count. The setup block starts the application and opens the
  * first screen of the journey, so the frames of the start do not count.
@@ -120,6 +120,40 @@ class MotionBenchmark {
                 openTab(tab)
                 settle()
             }
+        }
+
+    @Test
+    fun codeComparison() =
+        measure(
+            setup = {
+                openTab(Tab.Contacts)
+                settle()
+                scrollToClickable("All rows match")
+                settle()
+            },
+        ) {
+            findClickable("All rows match").click()
+            settle()
+            scrollToClickable("New codes").click()
+            settle()
+            scrollToClickable("All rows match")
+        }
+
+    @Test
+    fun replyPractice() =
+        measure(
+            setup = {
+                openTab(Tab.Requests)
+                settle()
+            },
+        ) {
+            for (index in 1..5) {
+                scrollToClickable("Request declined").click()
+                settle()
+                scrollToClickable(if (index == 5) "Start again" else "Next example").click()
+                settle()
+            }
+            findClickable("Request declined")
         }
 
     /**

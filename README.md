@@ -68,7 +68,7 @@ The first version does not include messaging with forward secrecy, remote pairin
 | [docs/CRYPTOGRAPHY.md](docs/CRYPTOGRAPHY.md) | Cryptographic profiles, keys and their lifecycle, deterministic encoding, signed objects, capsule and vault encryption, forward secrecy limits, library selection, and test vectors |
 | [docs/PLATFORM-STACK.md](docs/PLATFORM-STACK.md) | Frameworks, libraries, tools, and versions of the iOS and Android applications: build, UI and design, navigation, dependency injection, tests, module structure, and the excluded technologies |
 | [docs/STATIC-ANALYSIS.md](docs/STATIC-ANALYSIS.md) | Formatters, linters, static analyzers, supply-chain checks, local hooks, and CI gates of the Rust core and the two applications |
-| [docs/PERFORMANCE.md](docs/PERFORMANCE.md) | How to measure the frame timing of the motion on a device, how to read the result, and the pass criteria |
+| [docs/PERFORMANCE.md](docs/PERFORMANCE.md) | Motion acceptance checks and optional frame timing measurements on a device |
 | [docs/DESIGN.md](docs/DESIGN.md) | Interface design of the two applications: principles, color, typography, status presentation, components, screen patterns, writing rules, accessibility, and the excluded patterns |
 | [docs/research/2026-11-30-technology-review.md](docs/research/2026-11-30-technology-review.md) | Review of the standards, platform interfaces, libraries, carriers, and prior art against primary sources, with proposed changes to the specification |
 | [docs/research/2026-12-02-minimalist-app-design-review.md](docs/research/2026-12-02-minimalist-app-design-review.md) | Review of the interface patterns of minimalist and focus applications, and their relevance to Pact |

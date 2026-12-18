@@ -4,6 +4,7 @@ package dev.po4yka.pact.core.designsystem
 
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.snapshots.Snapshot
@@ -86,6 +87,49 @@ class SplitDiscMotionTest {
         compose.runOnIdle { enabled.value = true }
         compose.mainClock.advanceTimeBy(400)
         assertEquals(settled, frame())
+    }
+
+    @Test
+    fun onlyANewAnswerFadesInAndRemovingMotionFinishesIt() {
+        val motion = mutableStateOf(true)
+        val active = mutableStateOf(true)
+        lateinit var alpha: State<Float>
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            PactTheme { alpha = rememberEmphasis(active.value, motion.value) }
+        }
+        compose.mainClock.advanceTimeByFrame()
+        assertEquals(1f, alpha.value)
+        compose.runOnIdle {
+            active.value = false
+            Snapshot.sendApplyNotifications()
+        }
+        compose.mainClock.advanceTimeByFrame()
+        assertEquals(0f, alpha.value)
+        compose.runOnIdle {
+            active.value = true
+            Snapshot.sendApplyNotifications()
+        }
+        compose.mainClock.advanceTimeBy(64)
+        assertTrue(alpha.value > 0f && alpha.value < 1f)
+        compose.runOnIdle {
+            motion.value = false
+            Snapshot.sendApplyNotifications()
+        }
+        compose.mainClock.advanceTimeByFrame()
+        assertEquals(1f, alpha.value)
+        compose.runOnIdle {
+            active.value = false
+            Snapshot.sendApplyNotifications()
+        }
+        compose.mainClock.advanceTimeByFrame()
+        assertEquals(0f, alpha.value)
+        compose.runOnIdle {
+            active.value = true
+            Snapshot.sendApplyNotifications()
+        }
+        compose.mainClock.advanceTimeByFrame()
+        assertEquals(1f, alpha.value)
     }
 
     @Test

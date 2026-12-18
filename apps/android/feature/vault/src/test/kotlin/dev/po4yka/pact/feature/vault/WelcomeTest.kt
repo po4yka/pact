@@ -285,6 +285,17 @@ class WelcomeTest {
     }
 
     @Test
+    fun selectingAnExerciseDoesNotWaitForAnExitAnimation() {
+        step.value = WelcomeStep.Practice
+        show()
+        compose.mainClock.autoAdvance = false
+        compose.mainClock.advanceTimeBy(2000)
+        click("Read a sample reply")
+        assertEquals(WelcomePractice.Replies, exercise)
+        assertNull(step.value)
+    }
+
+    @Test
     fun automaticStoryStopsAtTheExerciseChoice() {
         step.value = WelcomeStep.Call
         show()

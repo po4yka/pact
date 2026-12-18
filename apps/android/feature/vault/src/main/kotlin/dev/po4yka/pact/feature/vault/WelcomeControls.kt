@@ -4,6 +4,8 @@ package dev.po4yka.pact.feature.vault
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -64,10 +66,40 @@ private fun ControlLayer(
     }
 }
 
+internal class WelcomePress {
+    val codes = MutableInteractionSource()
+    val replies = MutableInteractionSource()
+    val vault = MutableInteractionSource()
+
+    @Composable
+    fun emphasis(): WelcomeEmphasis {
+        val left by codes.collectIsPressedAsState()
+        val right by replies.collectIsPressedAsState()
+        val center by vault.collectIsPressedAsState()
+        val active = left || right || center
+        val spec = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
+        val code by animateFloatAsState(if (!active || left) 1f else DIM, spec, label = "Codes")
+        val reply by animateFloatAsState(if (!active || right) 1f else DIM, spec, label = "Replies")
+        val mark by animateFloatAsState(if (!active || center) 1f else DIM, spec, label = "Vault")
+        return WelcomeEmphasis(code, reply, mark)
+    }
+
+    private companion object {
+        const val DIM = 0.48f
+    }
+}
+
+internal data class WelcomeEmphasis(
+    val code: Float = 1f,
+    val reply: Float = 1f,
+    val mark: Float = 1f,
+)
+
 @Composable
 internal fun WelcomeControls(
     page: WelcomeStep,
     frame: WelcomeFrame,
+    press: WelcomePress,
     select: (WelcomeStep?) -> Unit,
 ) {
     val brand = WelcomeControl.Brand.visibility(frame)
@@ -108,7 +140,9 @@ internal fun WelcomeControls(
         if (skip > 0f) {
             val current = page.previous != null
             ControlLayer(skip, offset = -8f, current, { select(null) }) { click ->
-                TextButton(onClick = click) { Text(stringResource(R.string.welcome_skip)) }
+                TextButton(onClick = click, interactionSource = press.vault) {
+                    Text(stringResource(R.string.welcome_skip))
+                }
             }
         }
     }
@@ -119,6 +153,7 @@ internal data class WelcomeNavigation(
     val manual: Boolean,
     val active: Boolean,
     val playback: WelcomePlayback,
+    val press: WelcomePress,
 )
 
 @Composable
@@ -143,7 +178,7 @@ internal fun WelcomeFooter(
     val secondary = WelcomeControl.Secondary.visibility(frame)
     val current = navigation.active && page == target
     if (current || primary > 0f || secondary > 0f) {
-        WelcomeChoices(last, primary, secondary, current) { first ->
+        WelcomeChoices(last, primary, secondary, current, navigation.press) { first ->
             navigation.choose(last, first, go)
         }
     }
@@ -260,6 +295,7 @@ private fun WelcomeChoices(
     primary: Float,
     secondary: Float,
     current: Boolean,
+    press: WelcomePress,
     choose: (Boolean) -> Unit,
 ) {
     val action = Modifier.fillMaxWidth().heightIn(min = 56.dp)
@@ -269,6 +305,7 @@ private fun WelcomeChoices(
             Button(
                 onClick = click,
                 modifier = action,
+                interactionSource = press.codes,
                 colors =
                     ButtonDefaults.buttonColors(
                         containerColor = colors.onBackground,
@@ -286,6 +323,7 @@ private fun WelcomeChoices(
             FilledTonalButton(
                 onClick = click,
                 modifier = action,
+                interactionSource = press.replies,
             ) {
                 Text(
                     stringResource(if (last) R.string.welcome_replies else R.string.welcome_skip),

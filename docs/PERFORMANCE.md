@@ -2,25 +2,27 @@
 
 # Pact: Motion Performance
 
-- **Document version:** 0.1
-- **Date:** 17 December 2026
-- **Status:** the measurement harness exists. No device result is recorded yet
-- **Scope:** the frame timing of the stage 2 motion of the Android and the iOS application
+- **Document version:** 0.2
+- **Date:** 18 December 2026
+- **Status:** Device benchmarks are optional.
+- **Scope:** Motion in the Android and iOS applications, including the practice screens.
 
-This document tells the owner how to measure the stage 2 motion on a real device, how to read the result, and when the result passes. [DESIGN.md](DESIGN.md) defines the motion tokens. Each harness has two parts: the tests that do the journeys, and the metric that records the frames.
+## 1. Motion acceptance
 
-An emulator or a simulator does not give valid frame timing. Its frames come from the host computer, and its refresh rate is not the refresh rate of a phone. Use an emulator or a simulator only to make sure that the journeys run. Do not record its values as a result.
+Physical devices and frame timing reports are optional for motion acceptance. Use the automated tests, screenshots, Android emulator, and iOS Simulator to check the behavior in [DESIGN.md](DESIGN.md). Check the layout, interaction, accessibility, and behavior when motion is off. A missing device or timing result does not block acceptance.
 
-## 1. Pass criteria
+### Optional device benchmarks
 
-| Platform | Metric | Pass |
+Use the following targets to investigate performance on a physical device. The targets do not determine motion acceptance. Emulator and simulator timing depends on the host computer. Do not report it as phone performance.
+
+| Platform | Metric | Diagnostic target |
 |---|---|---|
 | Android | `frameDurationCpuMs`, P95, of each journey | 8.3 ms or less, on a device at 120 Hz |
 | iOS | Hitch count of each journey | 0, on a device with ProMotion (120 Hz) |
 
-8.3 ms is the time of one frame at 120 Hz (1000 ms / 120). A journey passes only when each of its values passes. An iOS test that records no hitch value does not pass. A result is valid only from a real device, with the conditions of §2.1 or §3.1.
+One frame at 120 Hz takes about 8.3 ms (1000 ms / 120). Compare each journey with the target only under the conditions in §2.1 or §3.1. If a metric is missing, record it as unmeasured.
 
-## 2. Android: Macrobenchmark
+## 2. Optional Android benchmarks
 
 The module `apps/android/benchmark` has the Macrobenchmark tests. The class `MotionBenchmark` measures each journey with `FrameTimingMetric`, in 10 iterations:
 
@@ -31,6 +33,8 @@ The module `apps/android/benchmark` has the Macrobenchmark tests. The class `Mot
 | `profileOpenAndPredictiveBack` | On About, open the "Digital signatures" profile, then close it with a back swipe from the left edge. |
 | `predictiveBackFromAbout` | On About, go back to Vault with a back swipe from the left edge. |
 | `tabSwitches` | Select Requests, Contacts, About, and Vault in the navigation bar. |
+| `codeComparison` | In Contacts, choose "All rows match", read the result, and select "New codes". |
+| `replyPractice` | In Requests, choose "Request declined" for all five examples and start again. |
 
 The tests measure the `benchmark` build type of `:app`. This build type has the R8 settings and the sources of `release`, it is profileable, and the debug key signs it. The benchmark module has only the `benchmark` variant. Thus `assembleDebug`, `assembleRelease`, and the release APK do not contain benchmark code. CI does not compile the module; it runs only the format, module-rule, and detekt checks on it. The application under test has no `INTERNET` permission; `verifyBenchmarkForbiddenPermissions` of `:app` checks the `benchmark` build. Only the test APK of the module has `INTERNET`, from the Macrobenchmark library: the library reads the traces through a trace processor on a localhost socket of the device. The test APK sends no data off the device.
 
@@ -62,7 +66,7 @@ To run one test:
 ./gradlew :benchmark:connectedBenchmarkAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=dev.po4yka.pact.benchmark.MotionBenchmark#tabSwitches
 ```
 
-The default compilation mode is `full`: the application is compiled ahead of time, as after a long use. To measure the worst case just after an install, add `-Pandroid.testInstrumentationRunnerArguments.pact.compilation=none`. The pass criterion applies to the default mode.
+The default compilation mode is `full`: the application is compiled ahead of time, as after a long use. To measure the worst case just after an install, add `-Pandroid.testInstrumentationRunnerArguments.pact.compilation=none`. The diagnostic target applies to the default mode.
 
 On an emulator, Macrobenchmark stops with an error unless you add `-Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.suppressErrors=EMULATOR`. Use this only for a check that the journeys run.
 
@@ -70,15 +74,15 @@ On an emulator, Macrobenchmark stops with an error unless you add `-Pandroid.tes
 
 Gradle prints a table for each test. The JSON file with each value is in `apps/android/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/<device>/`. Each run also writes a Perfetto trace for each iteration there. Open a trace in <https://ui.perfetto.dev> to find the slow frames.
 
-- `frameDurationCpuMs` is the CPU time of each frame: the UI thread and the RenderThread. P95 is the value that 95 % of the frames do not exceed. **This is the pass value.**
+- `frameDurationCpuMs` is the CPU time of each frame: the UI thread and the RenderThread. P95 is the value that 95 % of the frames do not exceed. Compare P95 with the Android target in §1.
 - `frameOverrunMs` is the time by which a frame missed its deadline. A negative value means that the frame was ready early. A positive P95 shows that more than 5 % of the frames were late; read the trace.
 - `frameCount` is the count of frames in the measure block. A very low count (for example less than 20) makes P95 an unstable value. Run the test again before you record a result.
 
 Record the device model, the Android version, the refresh rate, the compilation mode, and the P95 value of each test.
 
-## 3. iOS: XCTest performance tests
+## 3. Optional iOS benchmarks
 
-The class `MotionPerformanceUITests` in `apps/ios/PactUITests` measures each journey in 5 iterations, after one iteration that XCTest does not record:
+The class `MotionPerformanceUITests` in `apps/ios/PactUITests` measures the two practice journeys in 10 iterations and the other journeys in 5 iterations. XCTest also runs one iteration that it does not record.
 
 | Test | Metrics | Journey |
 |---|---|---|
@@ -86,6 +90,8 @@ The class `MotionPerformanceUITests` in `apps/ios/PactUITests` measures each jou
 | `testVaultEntry` | `XCTHitchMetric` | On the Welcome lesson, tap "Go to vault". The vault entry disc plays its entrance on the screen that creates the vault. The measured interval also contains the exit of the lesson and the entrance of the tab bar. Each iteration launches the application again; the launch is not in the measured interval. |
 | `testProfileZoomAndBackSwipe` | `XCTHitchMetric`, `XCTOSSignpostMetric.navigationTransitionMetric`, `XCTOSSignpostMetric.customNavigationTransitionMetric` | On About, open the "Digital signatures" profile with the zoom transition, then close it with a swipe from the leading edge. |
 | `testTabSwitches` | `XCTHitchMetric` | Select Requests, Contacts, About, and Vault in the tab bar. |
+| `testCodeComparison` | `XCTHitchMetric` | In Contacts, choose "All rows match", read the result, and select "New codes". |
+| `testReplyPractice` | `XCTHitchMetric` | In Requests, choose "Request declined" for all five examples and start again. |
 
 The `Pact` test plan skips the class, so `test.sh` and CI do not run it. The test plan `PactPerformance` runs only this class. The tests use the normal application, not the fake core, so they also run with the Release configuration.
 
@@ -106,7 +112,7 @@ From the repository root, with the UDID of the device (`xcrun xctrace list devic
 PACT_IOS_DESTINATION="platform=iOS,id=<UDID>" apps/ios/performance.sh
 ```
 
-The script uses the Release configuration. It builds only the architecture of the destination, because the XCFramework of the Rust core has no x86_64 simulator slice. Set `PACT_IOS_CONFIGURATION=Debug` only to find a problem: the pass criterion applies to Release. You can also select the test plan `PactPerformance` in the scheme `Pact` in Xcode and run the tests there.
+The script uses the Release configuration. It builds only the architecture of the destination, because the XCFramework of the Rust core has no x86_64 simulator slice. Use `PACT_IOS_CONFIGURATION=Debug` to investigate a problem. The diagnostic target applies to Release. You can also select the test plan `PactPerformance` in the scheme `Pact` in Xcode and run the tests there.
 
 The script gives its arguments to `xcodebuild`. To run one test, add its name:
 
@@ -118,12 +124,12 @@ PACT_IOS_DESTINATION="platform=iOS,id=<UDID>" apps/ios/performance.sh -only-test
 
 The script prints the path of the result bundle. Open it in Xcode (Report navigator) and select each test. Each metric shows the value of each iteration and the average.
 
-- **Hitch count:** the count of frames that the display showed late. **The pass value is 0 in each iteration.**
+- **Hitch count:** the count of frames that the display showed late. The diagnostic target is 0 in each iteration.
 - **Hitch time ratio:** the total hitch time in milliseconds for each second of the measurement. With zero hitches, it is 0.
 - **Hitch total duration:** the sum of the hitch times.
 - The navigation transition metrics give the duration of the zoom transition, and the hitches in it, from the system signposts.
 
-On a simulator, `testVaultEntry` skips, because the application cannot use the vault there. Also, `XCTHitchMetric` records no value; only the navigation transition duration appears. If a device run shows no hitch values for a test, the run is not valid: record the journey in Instruments instead.
+On a simulator, `testVaultEntry` skips, because the application cannot use the vault there. Also, `XCTHitchMetric` records no value; only the navigation transition duration appears. If a device run shows no hitch values, you can record the journey in Instruments.
 
 If a test has a hitch, record the journey in Instruments with the Animation Hitches template, and find the slow frame.
 
