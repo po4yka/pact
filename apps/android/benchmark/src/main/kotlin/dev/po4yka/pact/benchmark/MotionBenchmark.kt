@@ -147,10 +147,11 @@ class MotionBenchmark {
                 settle()
             },
         ) {
-            for (index in 1..5) {
+            for (index in 1..REPLY_EXAMPLES) {
                 scrollToClickable("Request declined").click()
                 settle()
-                scrollToClickable(if (index == 5) "Start again" else "Next example").click()
+                scrollToClickable(if (index == REPLY_EXAMPLES) "Start again" else "Next example")
+                    .click()
                 settle()
             }
             findClickable("Request declined")
@@ -189,6 +190,7 @@ class MotionBenchmark {
 
     private companion object {
         const val ITERATIONS: Int = 10
+        const val REPLY_EXAMPLES: Int = 5
 
         /** The instrumentation argument that selects the compilation mode. */
         const val COMPILATION_ARGUMENT: String = "pact.compilation"
