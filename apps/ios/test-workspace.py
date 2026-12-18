@@ -12,6 +12,12 @@ from xml.etree import ElementTree
 IOS = Path(__file__).resolve().parent
 
 
+def sanitizer_skips() -> dict[str, list[str]]:
+    """The tests of each target that only the Default configuration runs (README.md, "Scripts")."""
+    data = json.loads((IOS / "sanitizer-skipped-tests.json").read_text(encoding="utf-8"))
+    return {target: list(tests) for target, tests in data["targets"].items()}
+
+
 def prepare(name: str, configuration: str, directory: Path) -> None:
     directory = directory.resolve()
     if name not in {"Pact", "PactPackages"} or directory == IOS:
@@ -52,9 +58,14 @@ def prepare(name: str, configuration: str, directory: Path) -> None:
     ElementTree.SubElement(plans, "TestPlanReference", reference=f"container:{name}.xctestplan", default="YES")
     scheme.write(schemes / f"{name}CI.xcscheme")
 
+    skipped = sanitizer_skips() if configuration != "Default" else {}
     for entry in plan["testTargets"]:
         target = entry["target"]
         target["containerPath"] = relocate(target["containerPath"])
+        if target["name"] in skipped:
+            if "selectedTests" in entry:
+                raise ValueError(f"{target['name']} selects tests, so it cannot skip more")
+            entry["skippedTests"] = sorted(set(entry.get("skippedTests", [])) | set(skipped[target["name"]]))
     (directory / f"{name}.xctestplan").write_text(json.dumps(plan) + "\n", encoding="utf-8")
 
 

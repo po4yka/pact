@@ -1,0 +1,19 @@
+{
+  "rule": "Only the Default configuration runs these tests. Each one repeats the screens of a test that all configurations run, in another language, appearance or text size. Or it tests the audit helper of the UI tests with the audit probe screen, which only a debug build has. Thus the sanitizers do not check other application code. See apps/ios/README.md, section Scripts.",
+  "targets": {
+    "PactUITests": [
+      "AuditSupportTests",
+      "RequestFlowAuditUITests/testAuditEnglishDark()",
+      "RequestFlowAuditUITests/testAuditEnglishLargeText()",
+      "RequestFlowAuditUITests/testAuditRussian()",
+      "RequestFlowAuditUITests/testAuditRussianDark()",
+      "RequestFlowAuditUITests/testAuditRussianLargeText()",
+      "TrialInboxUITests/testAuditOfTheInboxStatesDark()",
+      "TrialInboxUITests/testAuditOfTheInboxStatesLargeText()",
+      "TrialInboxUITests/testAuditOfTheInboxStatesRussian()",
+      "TrialInboxUITests/testTheSignedAnswerLeadsToTheSendScreenAndTheExplanationDark()",
+      "TrialInboxUITests/testTheSignedAnswerLeadsToTheSendScreenAndTheExplanationLargeText()",
+      "TrialInboxUITests/testTheSignedAnswerLeadsToTheSendScreenAndTheExplanationRussian()"
+    ]
+  }
+}

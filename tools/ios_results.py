@@ -95,19 +95,45 @@ def record(mode: str, plan: str) -> None:
             report("- Xcode did not record the launch intervals.")
 
 
+def sanitizer_skips() -> dict[str, set[str]]:
+    """The tests that only the Default configuration runs, from apps/ios/sanitizer-skipped-tests.json."""
+    data = json.loads((IOS / "sanitizer-skipped-tests.json").read_text(encoding="utf-8"))
+    return {bundle: set(tests) for bundle, tests in data["targets"].items()}
+
+
+def skipped(identifier: str, entries: set[str]) -> bool:
+    """True if an entry names the test, or names its class (an entry without "/")."""
+    return identifier in entries or identifier.split("/", 1)[0] in entries
+
+
 def compare(directory: Path) -> None:
+    skips = sanitizer_skips()
+    bundles: set[str] = set()
     for plan in PLANS:
         inventories = {
             mode: json.loads((directory / f"{mode}-{plan}.json").read_text(encoding="utf-8"))
             for mode in MODES
         }
         reference = inventories["default"]
+        bundles |= reference.keys()
+        expected = {}
+        for bundle, cases in reference.items():
+            entries = skips.get(bundle, set())
+            missing = sorted(entry for entry in entries if not any(skipped(name, {entry}) for name, _ in cases))
+            if missing:
+                raise ValueError(f"The Default configuration did not run the skipped tests {missing}")
+            expected[bundle] = [case for case in cases if not skipped(case[0], entries)]
         for mode in ("address", "thread"):
             other = inventories[mode]
-            different = sorted(k for k in reference.keys() | other.keys() if reference.get(k) != other.get(k))
+            different = sorted(k for k in expected.keys() | other.keys() if expected.get(k) != other.get(k))
             if not reference or different:
                 raise ValueError(f"Test inventory differs for {plan} {mode} in {different}")
-        report(f"- {plan} ran the same {sum(map(len, reference.values()))} tests in all three configurations.")
+        only_default = sum(len(reference[bundle]) - len(expected[bundle]) for bundle in reference)
+        report(f"- {plan} ran the same {sum(map(len, expected.values()))} tests in all three configurations, "
+               f"and {only_default} more in the Default configuration only.")
+    unknown = sorted(skips.keys() - bundles)
+    if unknown:
+        raise ValueError(f"No configuration has the test bundles {unknown} of sanitizer-skipped-tests.json")
 
 
 if __name__ == "__main__":

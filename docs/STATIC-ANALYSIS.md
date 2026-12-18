@@ -223,6 +223,7 @@ The user selected SwiftLint. It adds rules that `swift format` and the compiler 
 ### 5.5. Sanitizers
 
 - The plans `Pact.xctestplan` and `PactPackages.xctestplan` in `apps/ios/` each have a default configuration and one configuration per sanitizer. `apps/ios/sanitize.sh` runs both plans with the selected sanitizer.
+- The sanitizer configurations do not run the tests in `apps/ios/sanitizer-skipped-tests.json`. These tests repeat the screens of other UI tests in another language, appearance or text size, or they test the audit helper with the audit probe screen of a debug build. Thus the sanitizers do not check other application code ([apps/ios/README.md](../apps/ios/README.md), "Scripts").
 - The Rust static library is not instrumented. The sanitizers check the Swift code and the calls into the generated bindings. Miri checks the Rust code without FFI and the Rust tests of the slot ABI ([§3.6](#36-dynamic-analysis-in-ci)).
 - The Clang static analyzer (`xcodebuild analyze`) is not used. It checks C and Objective-C code, and Pact has no such code in the application.
 

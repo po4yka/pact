@@ -32,6 +32,8 @@ class PlanTest(unittest.TestCase):
         self.assertCountEqual(plan["testTargets"], expected)
 
     def test_generated_plans_keep_all_targets_and_only_the_requested_configuration(self) -> None:
+        skips = {bundle: sorted(tests) for bundle, tests in results.sanitizer_skips().items()}
+        self.assertTrue(skips)
         for plan in results.PLANS:
             original = json.loads((results.IOS / f"{plan}.xctestplan").read_text())
             for configuration in results.MODES.values():
@@ -55,7 +57,15 @@ class PlanTest(unittest.TestCase):
                         target["containerPath"] = "container:" + str(
                             (root / path).resolve().relative_to(results.IOS.resolve())
                         )
-                    self.assertEqual(generated, {**original, "configurations": expected})
+                    targets = original["testTargets"]
+                    if configuration != "Default":
+                        targets = [
+                            {**item, "skippedTests": sorted(set(item.get("skippedTests", []))
+                                                            | set(skips.get(item["target"]["name"], [])))}
+                            if item["target"]["name"] in skips else item
+                            for item in targets
+                        ]
+                    self.assertEqual(generated, {**original, "configurations": expected, "testTargets": targets})
                     if plan == "PactPackages":
                         lock = Path("xcshareddata/swiftpm/Package.resolved")
                         source = results.IOS / "PactPackages.xcworkspace" / lock
@@ -97,8 +107,9 @@ class ResultsTest(unittest.TestCase):
         self.assertEqual(times, [3.5])
         read.assert_called_once_with(bundle, "activities", "--test-id", "A")
 
+    @patch("ios_results.sanitizer_skips", return_value={})
     @patch("ios_results.report")
-    def test_missing_inventory_or_a_different_test_or_skip_fails(self, report) -> None:
+    def test_missing_inventory_or_a_different_test_or_skip_fails(self, report, _) -> None:
         with TemporaryDirectory() as folder:
             path = Path(folder)
             with self.assertRaises(FileNotFoundError):
@@ -111,4 +122,28 @@ class ResultsTest(unittest.TestCase):
             for change in ('["B","Passed"]', '["A","Skipped"]'):
                 (path / "thread-PactPackages.json").write_text('{"Tests":[' + change + ']}')
                 with self.assertRaises(ValueError):
+                    results.compare(path)
+
+    @patch("ios_results.report")
+    def test_only_the_default_configuration_runs_the_listed_tests(self, report) -> None:
+        listed = {"Tests": {"Only/testDefault()", "Class"}}
+        default = '{"Tests":[["A","Passed"],["Class/testOne()","Passed"],["Only/testDefault()","Passed"]]}'
+        with TemporaryDirectory() as folder, patch("ios_results.sanitizer_skips", return_value=listed):
+            path = Path(folder)
+            for plan in results.PLANS:
+                for mode in results.MODES:
+                    text = default if mode == "default" else '{"Tests":[["A","Passed"]]}'
+                    (path / f"{mode}-{plan}.json").write_text(text)
+            results.compare(path)
+            (path / "thread-Pact.json").write_text('{"Tests":[["A","Passed"],["Only/testDefault()","Passed"]]}')
+            with self.assertRaises(ValueError):
+                results.compare(path)
+            (path / "thread-Pact.json").write_text('{"Tests":[["A","Passed"]]}')
+            (path / "default-Pact.json").write_text('{"Tests":[["A","Passed"],["Class/testOne()","Passed"]]}')
+            with self.assertRaisesRegex(ValueError, "did not run"):
+                results.compare(path)
+            for plan in results.PLANS:
+                (path / f"default-{plan}.json").write_text('{"Tests":[["A","Passed"]]}')
+            with patch("ios_results.sanitizer_skips", return_value={"Missing": {"Class"}}):
+                with self.assertRaisesRegex(ValueError, "No configuration has the test bundles"):
                     results.compare(path)
