@@ -86,3 +86,9 @@ internal const val UNIFFI_BINDINGS_MODULE: String = ":core:ffi:bindings"
 
 /** The module that holds the generated UniFFI Kotlin files of the Stage B exchange application. */
 internal const val EXCHANGE_BINDINGS_MODULE: String = ":exchange:bindings"
+
+/**
+ * The release-like, profileable build type of `:app` that the Macrobenchmark module `:benchmark`
+ * tests (docs/PERFORMANCE.md).
+ */
+internal const val BENCHMARK_BUILD_TYPE: String = "benchmark"

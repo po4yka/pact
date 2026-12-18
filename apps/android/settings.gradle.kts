@@ -52,6 +52,8 @@ rootProject.name = "pact"
 
 include(":app")
 
+include(":benchmark")
+
 include(":core:ffi")
 
 include(":core:ffi:bindings")

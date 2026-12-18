@@ -23,6 +23,7 @@ Select **About** to see how Pact uses each profile.
 | `:core:designsystem` | The theme, the fixed status colors, the Material Symbols that it uses, the shared components of `docs/DESIGN.md` §4 (status view, fact list, terms row, contact header), and the presentation of the trust states with its string resources |
 | `:feature:vault` | The local vault screen and its foreground session |
 | `:feature:about` | The practice exercises, the version of the Rust core, and the cryptographic profiles |
+| `:benchmark` | The Macrobenchmark tests of the motion. They measure the `benchmark` build type of `:app` on a device (`docs/PERFORMANCE.md`) |
 
 A feature module depends on `:core:*` modules only.
 
@@ -37,6 +38,7 @@ A feature module depends on `:core:*` modules only.
 | `pact.android.hilt` | Hilt with KSP |
 | `pact.android.feature` | The plugins and the dependencies of a feature module |
 | `pact.android.test` | The libraries of the JVM tests |
+| `pact.android.benchmark` | A `com.android.test` module that has only the `benchmark` variant and tests `:app` |
 | `pact.android.screenshot` | The Compose UI test libraries and the Roborazzi screenshot tests, which `check` verifies |
 | `pact.android.rust` | The task that calls `cargo ndk` and gives the libraries to each variant as generated `jniLibs` |
 | `pact.ktfmt` | The `ktfmtCheck` and `ktfmtFormat` tasks |
