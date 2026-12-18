@@ -24,6 +24,7 @@ import dev.po4yka.pact.core.ffi.SignedAnswer
 import java.time.Duration
 import kotlinx.collections.immutable.persistentListOf
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -58,6 +59,30 @@ class OutcomeScreenTest {
         compose.onNodeWithText("Step 2 of 2").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/authorizing_step.png")
+    }
+
+    @Test
+    fun aStepCountOtherThanTwoShowsNoStep() {
+        show(DecisionState.Authorizing(Decision.Approve, AuthorizationStep(2, 3)))
+        compose.onNodeWithText("Waiting for device authorization").assertIsDisplayed()
+        assertEquals(
+            0,
+            compose.onAllNodes(hasText("Step ", substring = true)).fetchSemanticsNodes().size,
+        )
+        compose.onRoot().assertAccessible()
+    }
+
+    @Test
+    fun theNoteAboutTheDeadlineIsBetweenReviewAgainAndDone() {
+        show(DecisionState.Failed(DecisionFailure.Cancelled))
+        fun top(text: String): Float =
+            compose.onNodeWithText(text).fetchSemanticsNode().boundsInRoot.top
+        val review = top("Review again")
+        val note = top("You can review the request again while it is open.")
+        val done = top("Done")
+        assertTrue("The note is under Review again", review < note)
+        assertTrue("The note is above Done", note < done)
+        compose.onRoot().assertAccessible()
     }
 
     @Test

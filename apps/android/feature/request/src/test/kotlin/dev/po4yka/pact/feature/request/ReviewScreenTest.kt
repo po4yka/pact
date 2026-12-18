@@ -366,6 +366,29 @@ class ReviewScreenTest {
     }
 
     @Test
+    fun aPromptCountOtherThanTwoShowsNoPromptLine() {
+        show(model(request(terms = CLAIM, prompts = 3)), DecisionState.Reviewing)
+        compose.onNodeWithText(APPROVE_CLAIM).performScrollTo().assertIsDisplayed()
+        assertEquals(0, compose.onAllNodes(hasText(PROMPT_LINE)).fetchSemanticsNodes().size)
+        compose.onRoot().assertAccessible()
+    }
+
+    @Test
+    fun theConfirmationStepShowsThePromptLineOnlyForTwoPrompts() {
+        show(model(request(terms = CLAIM, prompts = 2)), DecisionState.Confirming)
+        compose.waitForIdle()
+        compose.onNode(hasText(PROMPT_LINE) and hasAnyAncestor(isDialog())).assertExists()
+    }
+
+    @Test
+    fun theConfirmationStepShowsNoPromptLineForThreePrompts() {
+        show(model(request(terms = CLAIM, prompts = 3)), DecisionState.Confirming)
+        compose.waitForIdle()
+        compose.onNode(hasText(APPROVE_CLAIM) and hasAnyAncestor(isDialog())).assertExists()
+        assertEquals(0, compose.onAllNodes(hasText(PROMPT_LINE)).fetchSemanticsNodes().size)
+    }
+
+    @Test
     fun theConfirmationStepReadsTheAmountWithTheNameOfItsCurrency() {
         show(model(request(terms = CLAIM)), DecisionState.Confirming)
         compose.waitForIdle()
@@ -405,6 +428,8 @@ class ReviewScreenTest {
         captureScreenRoboImage("$SHOTS/confirmation_claim_large.png")
     }
 }
+
+private const val PROMPT_LINE = "Your device asks you to confirm 2 times."
 
 /**
  * True when TalkBack reads [first] before [second]. The order follows the rule of Compose: at the

@@ -60,7 +60,7 @@ internal fun ReviewContent(model: ReviewModel, select: (Decision) -> Unit, paddi
         if (Decision.Approve in request.permittedDecisions) {
             item { Transferability(request.firstApprovalCommitted) }
         }
-        if (request.authorizationPrompts > 1) {
+        if (request.authorizationPrompts == TWO_PROMPTS) {
             item { Paragraph(stringResource(R.string.prompts_two)) }
         }
         item { DecisionBar(request, select, Modifier.padding(16.dp)) }
