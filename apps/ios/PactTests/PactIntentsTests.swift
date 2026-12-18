@@ -1,12 +1,16 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import AppIntents
+import PactCoreFFI
+import PactVault
 import Testing
+import UIKit
 
 @testable import Pact
 
 /// The system interfaces of Pact carry no request or contact data (docs/ARCHITECTURE.md §16.3).
-@Suite struct PactIntentsTests {
+/// Two tests change the global ``VaultLocker/lock``, so the tests run one at a time.
+@Suite(.serialized) struct PactIntentsTests {
     @Test func pactHasOnlyTheOpenAndLockShortcuts() {
         #expect(PactShortcuts.appShortcuts.count == 2)
     }
@@ -46,4 +50,28 @@ import Testing
         _ = try await LockVaultIntent().perform()
         #expect(locks == 1)
     }
+
+    #if DEBUG
+        /// The launch path sets the lock hook. The lock intent then locks the
+        /// vault that the scenes share, not a copy.
+        @MainActor
+        @Test func theLockHookOfTheLaunchLocksTheSharedVault() async throws {
+            let appLock = VaultLocker.lock
+            defer { VaultLocker.lock = appLock }
+            let arguments = [
+                "Pact", UITestFakeCore.launchArgument, "-PactUITestVault", "unlock",
+            ]
+            let composition = AppComposition.forLaunch(arguments: arguments)
+            let delegate = PactAppDelegate(composition: composition)
+            #expect(delegate.application(.shared, didFinishLaunchingWithOptions: nil))
+            let vault = delegate.composition.vault
+            vault.setScreenVisible(true)
+            await vault.checkEntry()
+            #expect(vault.entry == .unlock)
+
+            _ = try await LockVaultIntent().perform()
+
+            #expect(vault.entry == nil)
+        }
+    #endif
 }
