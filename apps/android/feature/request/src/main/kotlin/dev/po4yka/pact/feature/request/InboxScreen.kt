@@ -85,7 +85,7 @@ fun InboxScreen(
                 }
             }
             val endSession = actions.endSession
-            if (endSession != null && state.holdsSession()) {
+            if (endSession != null && state.holdsSession) {
                 item { EndSessionAction(endSession) }
             }
         }
@@ -151,8 +151,8 @@ private fun IncomingRow(incoming: PreparedRequest, contactLabel: String, onClick
     }
 }
 
-private fun InboxState.holdsSession(): Boolean =
-    hasContact || incoming != null || outgoing || answer
+private val InboxState.holdsSession: Boolean
+    get() = hasContact || incoming != null || outgoing || answer
 
 @Composable
 private fun EndSessionAction(endSession: () -> Unit) {
