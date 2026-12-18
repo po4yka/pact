@@ -1828,20 +1828,24 @@ A simulator is useful for UI logic, but it does not confirm hardware guarantees.
 
 #### 17.4.1. Android: biometric enrollment and the vault wrapping key
 
-Run this test on a physical device before each release and after each change to the wrapping key specification. `WrappingKeyInfoDeviceTest` checks the properties of a test key. Only the manual steps below check that Pact can still open the same vault after a change to biometric enrollment.
+Run the probe and the manual vault check before each release and after each change to the wrapping key specification. Use the same physical Android test device and the same commit for both checks. Keep the secure screen lock and the original strong biometric throughout both checks. Use a test profile with no existing Pact vault.
 
-Preconditions:
+**Hardware probe.** Connect the unlocked device to a trusted host with ADB. If more than one device is online, set `ANDROID_SERIAL` to select the test device. From a clean checkout, give the script a new report path outside the repository.
 
-- Use a physical Android test device with a secure screen lock and an enrolled strong biometric. Use a test profile with no existing Pact vault. Keep the screen lock and the original biometric throughout the test.
-- From `apps/android`, run both tests on the same device and commit as the manual test.
+```bash
+python3 tools/keymint.py "$HOME/pact-keymint-$(date +%Y%m%d-%H%M%S).json"
+```
 
-  ```bash
-  ./gradlew :core:platform:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=dev.po4yka.pact.core.platform.WrappingKeyInfoDeviceTest
-  ```
+1. Confirm installation of the platform test APK. Both tests in `WrappingKeyInfoDeviceTest` must pass. The probe checks that the key uses TEE or StrongBox. A skipped test gives an incomplete result.
+2. Use the original biometric twice. The test encrypts a value and opens it with the same key.
+3. When prompted, add one strong biometric in the system settings. Confirm the addition on the host. Use only the new biometric for the next prompt and confirm its use on the host. Enter the device credential on the device.
+4. Remove only the biometric that you added. Confirm removal on the host. Use the original biometric again.
 
-- Check the test report. Both `theWrappingKeyHasThePromisedRestrictions` and `secureHardwareEnforcesTheAuthentication` must pass. A skipped test does not qualify the device. To identify the security level, inspect `info.securityLevel` in the debugger in `secureHardwareEnforcesTheAuthentication` before the assumption. Record `SECURITY_LEVEL_TRUSTED_ENVIRONMENT` as TEE or `SECURITY_LEVEL_STRONGBOX` as StrongBox.
+The test uses a separate alias for each run. Only the first operation creates a key. The script checks the original value after each unlock and requests cleanup even on failure. If interrupted, check that you removed the added biometric. If cleanup failed, remove the dedicated platform test APK after the run.
 
-Procedure with the debug build of the commit under test:
+The JSON report contains the commit, device model, Android version, hardware level, successful steps, operator confirmations and any failure. The host does not record the device serial or raw test output. Android distinguishes biometric authentication from a device credential. The operator must confirm which biometric was used. A successful probe does not establish that the app can open a vault.
+
+**Manual vault check.** Use the debug build of the same commit. Repeat the enrollment change with a real test vault.
 
 1. Open Pact. Select **Create vault** and authenticate with the original biometric. Select **Vault name**, choose a different name, and select **Save name**. Wait for **Name saved.** Then select **Lock vault**.
 2. Select **Unlock vault** and authenticate with the original biometric. Check the saved name and lock the vault.
@@ -1852,7 +1856,7 @@ Procedure with the debug build of the commit under test:
 
 Each unlock must open the same vault and show the name saved in step 1. Fail the test if the name changes, Pact asks to create a new vault, or Pact cannot open the vault. For a storage failure, the English UI shows **Vault unavailable** and "Pact cannot access the vault. Check your device settings and try again."
 
-Record each run in this table. For a failure or a skipped test, include the step or test name and the reason. Include the release result in the same change as the release.
+Record both results in this table. Copy the commit, device model, Android version and security level from the probe report. Record a pass only if the probe and the manual vault check both pass. For a failure or a skipped test, include the step or test name and the reason. Include the release result in the same change as the release.
 
 | Date | Pact commit | Device and Android version | Security level | Result |
 | --- | --- | --- | --- | --- |
