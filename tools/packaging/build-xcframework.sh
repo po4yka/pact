@@ -76,7 +76,7 @@ fi
 echo "The Clang module name '$ffi_module' is unique."
 
 for target in "$device_target" "$simulator_target"; do
-    cargo build --locked --package pact-ffi "${features[@]}" --profile "$profile" --target "$target" \
+    cargo build --locked --package pact-ffi ${features[@]+"${features[@]}"} --profile "$profile" --target "$target" \
         --target-dir "$target_dir"
 done
 
