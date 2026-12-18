@@ -85,6 +85,99 @@ nonisolated final class RequestFlowUITests: XCTestCase, RequestFlowTesting {
         XCTAssertTrue(decline.isHittable)
     }
 
+    /// The deadline of an interactive request shows the whole minutes that remain and changes
+    /// each minute while the review stays open (docs/DESIGN.md §3.3, §6 item 4).
+    @MainActor
+    func testTheDeadlineTextChangesWhileTheReviewIsOpen() throws {
+        let app = launch(review: "claim", extra: ["-PactUITestDeadline", "75"])
+        let deadline = element(app, "review.deadline")
+        XCTAssertTrue(deadline.waitForExistence(timeout: Self.timeout))
+        XCTAssertEqual(deadline.label, "The request ends in 1 minute")
+        let changed = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "label == %@", "The request ends in less than 1 minute"),
+            object: deadline
+        )
+        XCTAssertEqual(XCTWaiter().wait(for: [changed], timeout: 40), .completed, deadline.label)
+    }
+
+    /// "Review again" shows only while the deadline is valid (docs/DESIGN.md §5.2.3 item 5).
+    /// The failure stays on the screen when the deadline passes, so the button must go away
+    /// without a new input. "Done" stays.
+    @MainActor
+    func testReviewAgainGoesAwayWhenTheDeadlinePasses() throws {
+        let app = launch(review: "cancelStep2", extra: ["-PactUITestDeadline", "45"])
+        XCTAssertTrue(element(app, "review.header").waitForExistence(timeout: Self.timeout))
+        try approve(app)
+        XCTAssertTrue(element(app, "flow.failure").waitForExistence(timeout: Self.timeout))
+        let reviewAgain = app.buttons["Review again"]
+        XCTAssertTrue(
+            reviewAgain.waitForExistence(timeout: Self.timeout),
+            "The failure did not offer Review again before the deadline"
+        )
+        let gone = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "exists == false"),
+            object: reviewAgain
+        )
+        XCTAssertEqual(XCTWaiter().wait(for: [gone], timeout: 60), .completed)
+        XCTAssertTrue(app.buttons["flow.failure.done"].exists)
+    }
+
+    /// VoiceOver reads the section headers of the review and of the result as headings, so that
+    /// a user can move from section to section with the heading rotor (docs/DESIGN.md §7). A
+    /// section header of a `List` gets the header trait from the system, so the views add no
+    /// trait. The test keeps this behavior. It runs in the plan `PactVoiceOver`
+    /// (`voiceover.sh`), not in the default plan.
+    @MainActor
+    func testVoiceOverReadsTheSectionHeadersAsHeadings() throws {
+        addTeardownBlock { @MainActor in
+            let voiceOver = XCUIDevice.shared.voiceOverService
+            if voiceOver.isEnabled { _ = try? voiceOver.disable() }
+        }
+        let review = launch(review: "claim")
+        XCTAssertTrue(element(review, "review.header").waitForExistence(timeout: Self.timeout))
+        try assertVoiceOverReadsHeadings(["Terms", "Before you decide"])
+        let voiceOver = XCUIDevice.shared.voiceOverService
+        try voiceOver.disable()
+        review.terminate()
+        let result = launch(result: "resultVerified")
+        XCTAssertTrue(element(result, "result.fact.0").waitForExistence(timeout: Self.timeout))
+        try assertVoiceOverReadsHeadings(["Facts"])
+    }
+
+    /// Turns on VoiceOver and moves forward from the first element until VoiceOver read each
+    /// of `titles`. Each title must be read as a heading.
+    @MainActor
+    private func assertVoiceOverReadsHeadings(
+        _ titles: [String],
+        file: StaticString = #filePath,
+        line: UInt = #line
+    ) throws {
+        let voiceOver = XCUIDevice.shared.voiceOverService
+        try voiceOver.enable()
+        var utterances = [(try? voiceOver.currentSpeech())?.utterance].compactMap { $0 }
+        func read(_ title: String) -> String? {
+            utterances.first { $0 == title || $0.hasPrefix(title + " ") }
+        }
+        while utterances.count < 40, titles.contains(where: { read($0) == nil }) {
+            utterances.append(try voiceOver.moveForward().utterance)
+        }
+        for title in titles {
+            let utterance = read(title)
+            XCTAssertNotNil(
+                utterance,
+                "VoiceOver did not read \(title): \(utterances)",
+                file: file,
+                line: line
+            )
+            XCTAssertTrue(
+                utterance?.localizedCaseInsensitiveContains("heading") == true,
+                "VoiceOver did not read \(title) as a heading: \(utterances)",
+                file: file,
+                line: line
+            )
+        }
+    }
+
     /// "Done" on a failure closes the flow: the decision bar does not come back.
     @MainActor
     func testDoneOnAFailureClosesTheFlow() throws {

@@ -121,13 +121,27 @@ public struct RequestFlowView: View {
                 onDone: onDone
             )
         case .failed(let error):
-            DecisionFailureView(
-                error: error,
-                deadlineValid: reviewable && model.review.expiresAt > Date.now,
-                onReviewAgain: onReviewAgain,
-                onDone: onDone
-            )
+            let expiresAt = model.review.expiresAt
+            ScheduledClock(
+                id: expiresAt,
+                updates: { Self.failureUpdates(until: expiresAt, from: $0) }
+            ) { now in
+                DecisionFailureView(
+                    error: error,
+                    deadlineValid: reviewable && expiresAt > now,
+                    onReviewAgain: onReviewAgain,
+                    onDone: onDone
+                )
+            }
         }
+    }
+}
+
+extension RequestFlowView {
+    /// The moment when a failure stops to offer "Review again": the deadline
+    /// (docs/DESIGN.md §5.2.3 item 5). It is empty when the deadline passed.
+    static func failureUpdates(until expiresAt: Date, from start: Date) -> [Date] {
+        expiresAt > start ? [expiresAt] : []
     }
 }
 

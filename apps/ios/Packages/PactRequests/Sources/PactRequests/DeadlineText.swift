@@ -6,9 +6,9 @@ import SwiftUI
 /// The deadline of a request (docs/DESIGN.md §5.2).
 ///
 /// An interactive request shows the whole minutes that remain and updates once
-/// a minute. A deferred request shows its date and time in the language of the
-/// app. The text never shows seconds. A timer never decides: the text only
-/// informs.
+/// a minute. A deferred request shows its time in the language of the app, and
+/// its date only when the deadline is not today (docs/DESIGN.md §6.1). The text
+/// never shows seconds. A timer never decides: the text only informs.
 struct DeadlineText: View {
     let expiresAt: Date
     let freshness: ApprovalFreshness
@@ -45,29 +45,102 @@ struct DeadlineText: View {
             .reversed()
     }
 
+    /// The text of a deferred deadline. It names the date only when the
+    /// deadline is not on the day of `now` in `calendar`, for example "Answer
+    /// by 14:05" today and "Answer by 4 Dec 2026, 14:05" on another day.
+    static func deferredText(
+        until expiresAt: Date,
+        now: Date,
+        locale: Locale,
+        calendar: Calendar
+    ) -> LocalizedStringResource {
+        if now >= expiresAt { return requestsText("The request expired") }
+        let today = calendar.isDate(expiresAt, inSameDayAs: now)
+        let style = Date.FormatStyle(
+            date: today ? .omitted : .abbreviated,
+            time: .shortened,
+            locale: locale,
+            calendar: calendar,
+            timeZone: calendar.timeZone
+        )
+        return requestsText("Answer by \(expiresAt.formatted(style))")
+    }
+
+    /// The moments when the deferred text changes: the start of the day of
+    /// the deadline, when the date goes away, and the deadline itself. The
+    /// dates are in ascending order.
+    static func deferredUpdates(until expiresAt: Date, from start: Date, calendar: Calendar)
+        -> [Date]
+    {
+        guard expiresAt > start else { return [] }
+        let dayStart = calendar.startOfDay(for: expiresAt)
+        return dayStart > start ? [dayStart, expiresAt] : [expiresAt]
+    }
+
+    /// The calendar of the environment in the time zone of the environment.
+    private var zonedCalendar: Calendar {
+        var zoned = calendar
+        zoned.timeZone = timeZone
+        return zoned
+    }
+
     var body: some View {
         switch freshness {
         case .interactive:
-            TimelineView(.explicit(Self.updates(until: expiresAt, from: now ?? Date.now))) {
-                context in
-                Text(Self.interactiveText(until: expiresAt, now: now ?? context.date))
+            ScheduledClock(id: expiresAt, updates: { Self.updates(until: expiresAt, from: $0) }) {
+                clock in
+                Text(Self.interactiveText(until: expiresAt, now: now ?? clock))
                     .monospacedDigit()
                     .accessibilityIdentifier("review.deadline")
             }
         case .deferred:
-            let style = Date.FormatStyle(
-                date: .abbreviated,
-                time: .shortened,
-                locale: locale,
-                calendar: calendar,
-                timeZone: timeZone
-            )
-            if (now ?? Date.now) >= expiresAt {
-                Text(requestsText("The request expired"))
-            } else {
-                Text(requestsText("Answer by \(expiresAt.formatted(style))"))
-                    .monospacedDigit()
+            ScheduledClock(
+                id: expiresAt,
+                updates: {
+                    Self.deferredUpdates(until: expiresAt, from: $0, calendar: zonedCalendar)
+                }
+            ) { clock in
+                Text(
+                    Self.deferredText(
+                        until: expiresAt,
+                        now: now ?? clock,
+                        locale: locale,
+                        calendar: zonedCalendar
+                    )
+                )
+                .monospacedDigit()
+                .accessibilityIdentifier("review.deadline")
             }
         }
+    }
+}
+
+/// A view that reads the clock when it appears and again at each date of
+/// `updates`, so a text that depends on the time changes without an input of
+/// the user. `updates` gives the dates after a time, in ascending order. The
+/// sleep uses the continuous clock, so it also counts the time while the
+/// device sleeps. A new `id` starts the schedule again.
+///
+/// `TimelineView` with an explicit schedule did not draw these screens again
+/// at its dates on iOS 27.0, so the view uses a task.
+struct ScheduledClock<ID: Equatable, Content: View>: View {
+    let id: ID
+    let updates: (_ from: Date) -> [Date]
+    @ViewBuilder let content: (_ now: Date) -> Content
+    @State private var now = Date.now
+
+    var body: some View {
+        content(now)
+            .task(id: id) {
+                now = Date.now
+                while let next = updates(now).first {
+                    do {
+                        try await Task.sleep(for: .seconds(max(0, next.timeIntervalSinceNow)))
+                    } catch {
+                        return
+                    }
+                    now = Date.now
+                }
+            }
     }
 }

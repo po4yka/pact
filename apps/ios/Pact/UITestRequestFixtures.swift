@@ -58,9 +58,9 @@
             self.init(rawValue: String(decoding: operationID.bytes, as: UTF8.self))
         }
 
-        /// The review of this fixture. Its deadline is 15 minutes after
-        /// `launch`.
-        func review(launch: Date) -> ApprovalReview {
+        /// The review of this fixture. Its deadline is `lifetime` seconds
+        /// after `launch`.
+        func review(launch: Date, lifetime: TimeInterval) -> ApprovalReview {
             let isRussian = Locale.current.language.languageCode == .russian
             let spoofedDevice = isRussian ? "Неизвестное устройство" : "Unknown device"
             let isSpoofed = self == .spoofed
@@ -71,7 +71,7 @@
                 requesterTrust: isSpoofed ? .unverified : .verified,
                 terms: self == .contactCheck ? .contactCheck : .claimConfirmation(Self.claimText),
                 freshness: .interactive,
-                expiresAt: launch.addingTimeInterval(15 * 60),
+                expiresAt: launch.addingTimeInterval(lifetime),
                 keyDataCurrent: true,
                 permittedDecisions: [.approve, .decline],
                 authorizationPrompts: prompts,
@@ -208,6 +208,19 @@
         /// `-PactUITestInputProtection <seconds>`: a longer input protection of
         /// the approve action, so that a UI test can see the protected state.
         static let inputProtectionArgument = "-PactUITestInputProtection"
+
+        /// `-PactUITestDeadline <seconds>`: a shorter deadline of the review,
+        /// so that a UI test can see the screen after the deadline.
+        static let deadlineArgument = "-PactUITestDeadline"
+
+        /// The seconds from the launch to the deadline of a review. The
+        /// default is 15 minutes.
+        static func lifetime(arguments: [String]) -> TimeInterval {
+            guard let text = value(after: deadlineArgument, in: arguments),
+                let seconds = Int(text), seconds > 0
+            else { return 15 * 60 }
+            return TimeInterval(seconds)
+        }
 
         /// The time of the launch. The deadlines of the fixtures count from it.
         static let launchDate: Date = .now
