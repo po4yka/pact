@@ -12,9 +12,10 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -41,11 +42,12 @@ private class CountingView(context: Context) : View(context) {
  * The vault preference for system feedback reaches the result (docs/DESIGN.md §2.5): when the user
  * turns feedback off, the result of an answer plays no pattern.
  */
+@OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(AndroidJUnit4::class)
 class ResultHapticsTest {
     @get:Rule val compose = createComposeRule()
 
-    private val scope = CoroutineScope(Dispatchers.Unconfined + Job())
+    private val scope = CoroutineScope(UnconfinedTestDispatcher() + Job())
 
     @After
     fun cancelScope() {
