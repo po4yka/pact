@@ -125,7 +125,6 @@ import Testing
     }
 
     @Test func aDeferredDeadlineShowsTheDateOnlyWhenItIsNotToday() {
-        // 2027-01-15 08:00 UTC.
         let now = Date(timeIntervalSince1970: 1_800_000_000)
         let english = Locale(identifier: "en")
         let today = String(

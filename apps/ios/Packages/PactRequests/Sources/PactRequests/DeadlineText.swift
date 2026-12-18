@@ -77,7 +77,8 @@ struct DeadlineText: View {
         return dayStart > start ? [dayStart, expiresAt] : [expiresAt]
     }
 
-    /// The identity of a deferred schedule.
+    /// The identity of a deferred schedule. A new calendar or time zone moves
+    /// the start of the deadline day, so it starts the schedule again.
     private struct DeferredSchedule: Equatable {
         let expiresAt: Date
         let calendar: Calendar
@@ -100,8 +101,6 @@ struct DeadlineText: View {
                     .accessibilityIdentifier("review.deadline")
             }
         case .deferred:
-            // A new calendar or time zone moves the start of the deadline
-            // day, so it starts the schedule again.
             ScheduledClock(
                 id: DeferredSchedule(expiresAt: expiresAt, calendar: zonedCalendar),
                 updates: { [zonedCalendar] start in
@@ -127,7 +126,9 @@ struct DeadlineText: View {
 /// `updates`, so a text that depends on the time changes without an input of
 /// the user. `updates` gives the dates after a time, in ascending order. The
 /// sleep uses the continuous clock, so it also counts the time while the
-/// device sleeps. A new `id` starts the schedule again.
+/// device sleeps. The view wakes 1 ms after each date, so that the clock is
+/// not before the date when the view reads it. A new `id` starts the schedule
+/// again.
 ///
 /// `TimelineView` with an explicit schedule did not draw these screens again
 /// at its dates on iOS 27.0, so the view uses a task.
@@ -143,8 +144,6 @@ struct ScheduledClock<ID: Equatable, Content: View>: View {
                 now = Date.now
                 while let next = updates(now).first {
                     do {
-                        // 1 ms after the date, so that the clock is not
-                        // before the date when the view reads it.
                         try await Task.sleep(
                             for: .seconds(max(0, next.timeIntervalSinceNow) + 0.001)
                         )

@@ -86,11 +86,11 @@ nonisolated final class RequestFlowUITests: XCTestCase, RequestFlowTesting {
     }
 
     /// The deadline of an interactive request shows the whole minutes that remain and changes
-    /// each minute while the review stays open (docs/DESIGN.md §3.3, §6 item 4).
+    /// each minute while the review stays open (docs/DESIGN.md §3.3, §6 item 4). The text says
+    /// "1 minute" from 119 s to 60 s before the deadline, so the test has 40 s to read it, also
+    /// under a sanitizer.
     @MainActor
     func testTheDeadlineTextChangesWhileTheReviewIsOpen() throws {
-        // The text says "1 minute" from 60 s to 119 s before the deadline, so the test has
-        // 40 s to read it, also under a sanitizer.
         let app = launch(review: "claim", extra: ["-PactUITestDeadline", "100"])
         let deadline = element(app, "review.deadline")
         XCTAssertTrue(deadline.waitForExistence(timeout: Self.timeout))
