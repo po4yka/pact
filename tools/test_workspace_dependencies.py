@@ -26,13 +26,47 @@ class DenyPolicyTest(unittest.TestCase):
 
 
 class CheckTest(unittest.TestCase):
-    def test_runs_deny_then_vet_with_the_root_store_and_keeps_a_failure(self) -> None:
+    def test_runs_deny_then_vet_with_the_workspace_store_and_keeps_a_failure(self) -> None:
         with mock.patch.object(workspace_dependencies.subprocess, "call", side_effect=[3, 0]) as call:
             status = workspace_dependencies.check(workspace_dependencies.ROOT, ())
         self.assertEqual(status, 3)
         deny, vet = (args.args[0] for args in call.call_args_list)
         self.assertEqual(deny[:4], ["cargo", "deny", "--locked", "--config"])
-        self.assertEqual(vet, ["cargo", "vet", "--locked", "--store-path", str(workspace_dependencies.STORE)])
+        self.assertEqual(vet, ["cargo", "vet", "--locked"])
+        self.assertEqual(call.call_args_list[1].kwargs["cwd"], workspace_dependencies.ROOT)
+
+
+WORKSPACES = (
+    workspace_dependencies.ROOT,
+    workspace_dependencies.ROOT / "tools" / "compatibility" / "approval-exchange",
+    workspace_dependencies.ROOT / "fuzz",
+)
+
+
+class StoreIsolationTest(unittest.TestCase):
+    """Each Cargo workspace has its own cargo vet store.
+
+    `cargo vet` without `--locked` drops the records that the current graph
+    does not use, so a shared store loses the records of the other workspaces.
+    """
+
+    def test_each_workspace_uses_its_default_store(self) -> None:
+        for workspace in WORKSPACES:
+            with self.subTest(workspace=workspace.name):
+                manifest = tomllib.loads((workspace / "Cargo.toml").read_text())
+                self.assertIn("workspace", manifest)
+                for table in ("workspace", "package"):
+                    self.assertNotIn("vet", manifest.get(table, {}).get("metadata", {}))
+                for name in ("config.toml", "audits.toml", "imports.lock"):
+                    self.assertTrue((workspace / "supply-chain" / name).is_file())
+
+    def test_no_runner_points_vet_at_another_store(self) -> None:
+        scripts = [workspace_dependencies.ROOT / "tools" / "workspace_dependencies.py"]
+        scripts += [workspace / "check_dependencies.py" for workspace in WORKSPACES[1:]]
+        scripts.append(workspace_dependencies.ROOT / ".github" / "workflows" / "rust.yml")
+        for script in scripts:
+            with self.subTest(script=script.name):
+                self.assertNotIn("--store-path", script.read_text())
 
 
 if __name__ == "__main__":
