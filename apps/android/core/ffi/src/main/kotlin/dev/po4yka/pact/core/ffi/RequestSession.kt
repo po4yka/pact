@@ -93,12 +93,14 @@ public class RequestException(public val failure: RequestFailure) : Exception(fa
  * A code that two people compare in person (ADR-038). Both phones show the same [groups] in the
  * same order. [position] is the number of this comparison of [total] comparisons. The code is not
  * secret: it carries no key. The core takes the decision, not the user's eyes alone, so the screen
- * only shows the groups.
+ * only shows the groups. [deviceName] is the device name that the other phone sent in its offer.
+ * Both codes cover it, so a changed name gives different codes.
  */
 public data class PairingCode(
     val position: Int,
     val total: Int,
     val groups: ImmutableList<String>,
+    val deviceName: String,
 )
 
 /** The kind of message that a QR transfer carries. A reader accepts only parts of its kind. */

@@ -194,14 +194,27 @@ class TrialMappingTest {
     }
 
     @Test
-    fun comparisonCopiesThePositionAndEachGroupInOrder() {
+    fun comparisonCopiesThePositionEachGroupInOrderAndTheName() {
         val groups = List(16) { String.format(Locale.ROOT, "G%07d", it) }
 
-        val code = TrialComparison(2u, 2u, groups).toModel()
+        val code = TrialComparison(2u, 2u, groups, "Anna's Pixel").toModel()
 
         assertEquals(2, code.position)
         assertEquals(2, code.total)
         assertEquals(groups, code.groups)
+        assertEquals("Anna's Pixel", code.deviceName)
+    }
+
+    @Test
+    fun theOfferUsesTheFirstNameThatTheCoreAcceptsOrTheFallback() {
+        val accepts = { name: String -> name.trim().takeIf { it.isNotEmpty() && '\u0007' !in it } }
+
+        assertEquals(
+            "Pixel",
+            offerDeviceName(listOf(" ", "Bad\u0007", " Pixel ", "Model"), accepts),
+        )
+        assertEquals(FALLBACK_DEVICE_NAME, offerDeviceName(listOf(" ", "Bad\u0007"), accepts))
+        assertEquals(FALLBACK_DEVICE_NAME, offerDeviceName(emptyList(), accepts))
     }
 
     @Test

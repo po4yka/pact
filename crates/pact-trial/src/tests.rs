@@ -6,6 +6,7 @@ use crate::{
     TrialClock, TrialComparison, TrialDecision, TrialError, TrialExchange, TrialFactStatus,
     TrialFactSubject, TrialIntent, TrialNative, TrialPublicKeys, TrialStep, TrialTrustState,
     error::Result,
+    name_tests::{name, same},
 };
 use ml_dsa::{MlDsa87, SigningKey};
 use p256::ecdsa::{Signature, signature::Signer};
@@ -114,16 +115,16 @@ fn device_with(i: u8, prompts: u8, clock: &Clock) -> (Arc<TrialExchange>, SignLo
     (exchange, log, hooks)
 }
 
-fn device(i: u8) -> Arc<TrialExchange> {
+pub(crate) fn device(i: u8) -> Arc<TrialExchange> {
     device_with(i, 1, &Clock::default()).0
 }
 
 fn compared() -> (Arc<TrialExchange>, Arc<TrialExchange>) {
     let a = device(1);
     let b = device(2);
-    let ac = a.offer().unwrap();
-    let bc = b.offer().unwrap();
-    assert_eq!(a.compare(bc).unwrap(), b.compare(ac).unwrap());
+    let ac = a.offer(name("a")).unwrap();
+    let bc = b.offer(name("b")).unwrap();
+    same(&a.compare(bc).unwrap(), &b.compare(ac).unwrap());
     (a, b)
 }
 
@@ -131,7 +132,7 @@ fn inspected() -> (Arc<TrialExchange>, Arc<TrialExchange>) {
     let (a, b) = compared();
     let ai = a.introduce().unwrap();
     let bi = b.introduce().unwrap();
-    assert_eq!(a.inspect(bi).unwrap(), b.inspect(ai).unwrap());
+    same(&a.inspect(bi).unwrap(), &b.inspect(ai).unwrap());
     (a, b)
 }
 
@@ -146,16 +147,16 @@ fn paired() -> (Arc<TrialExchange>, Arc<TrialExchange>) {
 fn two_devices_pair_and_see_the_same_codes() {
     let a = device(1);
     let b = device(2);
-    let ac = a.offer().unwrap();
-    let bc = b.offer().unwrap();
+    let ac = a.offer(name("a")).unwrap();
+    let bc = b.offer(name("b")).unwrap();
     let code = a.compare(bc).unwrap();
-    assert_eq!(code, b.compare(ac).unwrap());
+    same(&code, &b.compare(ac).unwrap());
     assert_eq!((code.position, code.total, code.groups.len()), (1, 2, 16));
     assert!(a.contact().unwrap().is_none());
     let ai = a.introduce().unwrap();
     let bi = b.introduce().unwrap();
     let first: TrialComparison = a.inspect(bi).unwrap();
-    assert_eq!(first, b.inspect(ai).unwrap());
+    same(&first, &b.inspect(ai).unwrap());
     assert_eq!(
         (first.position, first.total, first.groups.len()),
         (2, 2, 16)
@@ -167,6 +168,12 @@ fn two_devices_pair_and_see_the_same_codes() {
     let ca = a.contact().unwrap().unwrap();
     let cb = b.contact().unwrap().unwrap();
     assert_ne!(ca.device_id, cb.device_id);
+    assert_eq!(
+        (ca.device_name.as_str(), cb.device_name.as_str()),
+        ("Phone B", "Phone A")
+    );
+    assert_eq!(code.device_name, "Phone B");
+    assert_eq!(first.device_name, "Phone B");
     assert_eq!(ca.relationship_id, cb.relationship_id);
     assert_eq!((ca.trust_version, ca.trust_hash.len()), (1, 64));
 }
@@ -174,7 +181,7 @@ fn two_devices_pair_and_see_the_same_codes() {
 #[test]
 fn rejects_the_own_offer_and_closes_the_exchange() {
     let a = device(1);
-    let own = a.offer().unwrap();
+    let own = a.offer(name("a")).unwrap();
     assert_eq!(a.compare(own).unwrap_err(), TrialError::Rejected);
     assert_eq!(a.introduce().unwrap_err(), TrialError::Cancelled);
 }
@@ -305,12 +312,12 @@ fn flow(prompts: u8) -> Flow {
     let clock = Clock::default();
     let (a, a_log, a_hooks) = device_with(1, prompts, &clock);
     let (b, b_log, _) = device_with(2, prompts, &clock);
-    let ac = a.offer().unwrap();
-    let bc = b.offer().unwrap();
-    assert_eq!(a.compare(bc).unwrap(), b.compare(ac).unwrap());
+    let ac = a.offer(name("a")).unwrap();
+    let bc = b.offer(name("b")).unwrap();
+    same(&a.compare(bc).unwrap(), &b.compare(ac).unwrap());
     let ai = a.introduce().unwrap();
     let bi = b.introduce().unwrap();
-    assert_eq!(a.inspect(bi).unwrap(), b.inspect(ai).unwrap());
+    same(&a.inspect(bi).unwrap(), &b.inspect(ai).unwrap());
     a.pair().unwrap();
     b.pair().unwrap();
     Flow {
@@ -334,7 +341,8 @@ fn the_full_flow_gives_an_accepted_result() {
     let review = f.b.review(packet).unwrap();
     assert_eq!(review.operation_id.len(), 32);
     assert_eq!(review.requester_trust, TrialTrustState::Verified);
-    assert_eq!(review.requester_device, review.requester);
+    assert_eq!(review.requester_device, "Phone A");
+    assert_ne!(review.requester_device, review.requester);
     assert_eq!(review.permitted_decisions.len(), 2);
     assert_eq!(review.authorization_prompts, 1);
     assert!(!review.first_approval_committed);
@@ -627,12 +635,12 @@ fn two_devices_pair_through_animated_qr_codes() {
     use crate::TrialQrKind::{Introduction, Offer};
     let a = device(1);
     let b = device(2);
-    let ac = through_qr(Offer, a.offer().unwrap());
-    let bc = through_qr(Offer, b.offer().unwrap());
-    assert_eq!(a.compare(bc).unwrap(), b.compare(ac).unwrap());
+    let ac = through_qr(Offer, a.offer(name("a")).unwrap());
+    let bc = through_qr(Offer, b.offer(name("b")).unwrap());
+    same(&a.compare(bc).unwrap(), &b.compare(ac).unwrap());
     let ai = through_qr(Introduction, a.introduce().unwrap());
     let bi = through_qr(Introduction, b.introduce().unwrap());
-    assert_eq!(a.inspect(bi).unwrap(), b.inspect(ai).unwrap());
+    same(&a.inspect(bi).unwrap(), &b.inspect(ai).unwrap());
     a.pair().unwrap();
     b.pair().unwrap();
     assert!(a.contact().unwrap().is_some());

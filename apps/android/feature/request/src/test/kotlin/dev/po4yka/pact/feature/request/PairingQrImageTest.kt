@@ -59,7 +59,6 @@ class PairingQrImageTest {
             Themed {
                 PairingScreen(
                     PairingState(PairingStep.Show(1, scanned = false), part = "Offer|A|0"),
-                    "Paired device",
                     actions,
                     { text ->
                         onMain = Looper.myLooper() == Looper.getMainLooper()

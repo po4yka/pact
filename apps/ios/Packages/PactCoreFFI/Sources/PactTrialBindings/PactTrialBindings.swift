@@ -677,8 +677,9 @@ fileprivate struct FfiConverterTimestamp: FfiConverterRustBuffer {
  * Candidate of ADR-038, for debug and trial builds only. The pairing
  * session of two devices. Each error inside a call closes the exchange, and
  * the platform makes a new one. A call that fails before it reaches the
- * session closes nothing: an intent that the trial path does not run, and a
- * decision that differs from a committed one. `lock` closes the exchange and
+ * session closes nothing: an intent that the trial path does not run, a
+ * decision that differs from a committed one, and a device name of an offer
+ * that has no valid normal form. `lock` closes the exchange and
  * drops the session and the contact.
  */
 public protocol TrialExchangeProtocol: AnyObject, Sendable {
@@ -753,13 +754,18 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
     func lock()
 
     /**
-     * Makes the offer of this device: the bytes that the peer reads.
+     * Makes the offer of this device: the bytes that the peer reads. The
+     * offer carries `device_name` in the normal form of
+     * `trial_device_name`, and the peer shows it.
      *
      * # Errors
      *
-     * `Stale` after the first offer. `Unavailable` when the native side fails.
+     * `Cancelled` after the exchange closed. `Rejected` when no valid name
+     * remains after the normalization: this error does not close the
+     * exchange. `Stale` after the first offer.
+     * `Unavailable` when the native side fails.
      */
-    func offer() throws  -> Data
+    func offer(deviceName: String) throws  -> Data
 
     /**
      * Confirms the pair after the user accepted both comparisons.
@@ -796,8 +802,9 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
  * Candidate of ADR-038, for debug and trial builds only. The pairing
  * session of two devices. Each error inside a call closes the exchange, and
  * the platform makes a new one. A call that fails before it reaches the
- * session closes nothing: an intent that the trial path does not run, and a
- * decision that differs from a committed one. `lock` closes the exchange and
+ * session closes nothing: an intent that the trial path does not run, a
+ * decision that differs from a committed one, and a device name of an offer
+ * that has no valid normal form. `lock` closes the exchange and
  * drops the session and the contact.
  */
 open class TrialExchange: TrialExchangeProtocol, @unchecked Sendable {
@@ -996,17 +1003,23 @@ open func lock()  {try! rustCall() {
 }
 
     /**
-     * Makes the offer of this device: the bytes that the peer reads.
+     * Makes the offer of this device: the bytes that the peer reads. The
+     * offer carries `device_name` in the normal form of
+     * `trial_device_name`, and the peer shows it.
      *
      * # Errors
      *
-     * `Stale` after the first offer. `Unavailable` when the native side fails.
+     * `Cancelled` after the exchange closed. `Rejected` when no valid name
+     * remains after the normalization: this error does not close the
+     * exchange. `Stale` after the first offer.
+     * `Unavailable` when the native side fails.
      */
-open func offer()throws  -> Data  {
+open func offer(deviceName: String)throws  -> Data  {
     return try  FfiConverterData.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
         uniffiCallStatus in
     uniffi_pact_trial_fn_method_trialexchange_offer(
-            self.uniffiCloneHandle(),uniffiCallStatus
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(deviceName),uniffiCallStatus
     )
 })
 }
@@ -1615,7 +1628,8 @@ public func FfiConverterTypeTrialClock_lift(_ buf: RustBuffer) throws -> TrialCl
 /**
  * Candidate of ADR-038, for debug and trial builds only. A full comparison
  * code of a pairing as groups of eight hexadecimal digits. The platform
- * shows "comparison `position` of `total`" and the numbered groups.
+ * shows "comparison `position` of `total`", the numbered groups, and the
+ * device name of the peer. The `Debug` output does not contain the name.
  */
 public struct TrialComparison: Equatable, Hashable {
     /**
@@ -1630,6 +1644,11 @@ public struct TrialComparison: Equatable, Hashable {
      * The groups in their order. The first group has the number 1.
      */
     public let groups: [String]
+    /**
+     * The device name of the peer from its offer. Both comparison codes
+     * cover it, so a changed name gives different codes.
+     */
+    public let deviceName: String
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
@@ -1642,10 +1661,15 @@ public struct TrialComparison: Equatable, Hashable {
          */total: UInt8,
         /**
          * The groups in their order. The first group has the number 1.
-         */groups: [String]) {
+         */groups: [String],
+        /**
+         * The device name of the peer from its offer. Both comparison codes
+         * cover it, so a changed name gives different codes.
+         */deviceName: String) {
         self.position = position
         self.total = total
         self.groups = groups
+        self.deviceName = deviceName
     }
 
 
@@ -1666,7 +1690,8 @@ public struct FfiConverterTypeTrialComparison: FfiConverterRustBuffer {
             try TrialComparison(
                 position: FfiConverterUInt8.read(from: &buf),
                 total: FfiConverterUInt8.read(from: &buf),
-                groups: FfiConverterSequenceString.read(from: &buf)
+                groups: FfiConverterSequenceString.read(from: &buf),
+                deviceName: FfiConverterString.read(from: &buf)
         )
     }
 
@@ -1674,6 +1699,7 @@ public struct FfiConverterTypeTrialComparison: FfiConverterRustBuffer {
         FfiConverterUInt8.write(value.position, into: &buf)
         FfiConverterUInt8.write(value.total, into: &buf)
         FfiConverterSequenceString.write(value.groups, into: &buf)
+        FfiConverterString.write(value.deviceName, into: &buf)
     }
 }
 
@@ -1695,13 +1721,19 @@ public func FfiConverterTypeTrialComparison_lift(_ buf: RustBuffer) throws -> Tr
 
 /**
  * Candidate of ADR-038, for debug and trial builds only. A paired contact.
- * The session keeps it in memory only.
+ * The session keeps it in memory only. The `Debug` output does not contain
+ * the device name.
  */
 public struct TrialContact: Equatable, Hashable {
     /**
      * The device identifier of the peer as groups of four bytes.
      */
     public let deviceId: String
+    /**
+     * The device name of the peer, which the pairing confirmed: at most 64
+     * UTF-8 bytes in the normal form of `trial_device_name`.
+     */
+    public let deviceName: String
     /**
      * The identifier of the relationship (32 bytes).
      */
@@ -1722,6 +1754,10 @@ public struct TrialContact: Equatable, Hashable {
          * The device identifier of the peer as groups of four bytes.
          */deviceId: String,
         /**
+         * The device name of the peer, which the pairing confirmed: at most 64
+         * UTF-8 bytes in the normal form of `trial_device_name`.
+         */deviceName: String,
+        /**
          * The identifier of the relationship (32 bytes).
          */relationshipId: Data,
         /**
@@ -1731,6 +1767,7 @@ public struct TrialContact: Equatable, Hashable {
          * The hash of the trust head of the peer (64 bytes).
          */trustHash: Data) {
         self.deviceId = deviceId
+        self.deviceName = deviceName
         self.relationshipId = relationshipId
         self.trustVersion = trustVersion
         self.trustHash = trustHash
@@ -1753,6 +1790,7 @@ public struct FfiConverterTypeTrialContact: FfiConverterRustBuffer {
         return
             try TrialContact(
                 deviceId: FfiConverterString.read(from: &buf),
+                deviceName: FfiConverterString.read(from: &buf),
                 relationshipId: FfiConverterData.read(from: &buf),
                 trustVersion: FfiConverterUInt64.read(from: &buf),
                 trustHash: FfiConverterData.read(from: &buf)
@@ -1761,6 +1799,7 @@ public struct FfiConverterTypeTrialContact: FfiConverterRustBuffer {
 
     public static func write(_ value: TrialContact, into buf: inout [UInt8]) {
         FfiConverterString.write(value.deviceId, into: &buf)
+        FfiConverterString.write(value.deviceName, into: &buf)
         FfiConverterData.write(value.relationshipId, into: &buf)
         FfiConverterUInt64.write(value.trustVersion, into: &buf)
         FfiConverterData.write(value.trustHash, into: &buf)
@@ -2100,8 +2139,8 @@ public struct TrialReview: Equatable, Hashable {
      */
     public let requester: String
     /**
-     * The name of the device of the contact who asks: the same fingerprint,
-     * because the trial path has no names.
+     * The name of the device of the contact who asks: the device name from
+     * its offer, which the pairing confirmed.
      */
     public let requesterDevice: String
     /**
@@ -2152,8 +2191,8 @@ public struct TrialReview: Equatable, Hashable {
          * The name of the contact who asks: the fingerprint of its device.
          */requester: String,
         /**
-         * The name of the device of the contact who asks: the same fingerprint,
-         * because the trial path has no names.
+         * The name of the device of the contact who asks: the device name from
+         * its offer, which the pairing confirmed.
          */requesterDevice: String,
         /**
          * The trust state of the contact who asks. A review exists only after a
@@ -3790,6 +3829,30 @@ fileprivate struct FfiConverterOptionUInt64: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterOptionString: FfiConverterRustBuffer {
+    typealias SwiftType = String?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterString.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterString.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterOptionData: FfiConverterRustBuffer {
     typealias SwiftType = Data?
 
@@ -3933,6 +3996,20 @@ fileprivate struct FfiConverterSequenceTypeTrialDecision: FfiConverterRustBuffer
         return seq
     }
 }
+/**
+ * Candidate of ADR-038, for debug and trial builds only. Returns the normal
+ * form of a device name that `TrialExchange::offer` accepts, or nothing when
+ * no valid name remains. The platform calls it to select a name from the
+ * system and uses a fallback name when it gives nothing.
+ */
+public func trialDeviceName(raw: String) -> String?  {
+    return try!  FfiConverterOptionString.lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_func_trial_device_name(
+        FfiConverterString.lower(raw),uniffiCallStatus
+    )
+})
+}
 
 private enum InitializationResult {
     case ok
@@ -3948,6 +4025,9 @@ private let initializationResult: InitializationResult = {
     let scaffolding_contract_version = ffi_pact_trial_uniffi_contract_version()
     if bindings_contract_version != scaffolding_contract_version {
         return InitializationResult.contractVersionMismatch
+    }
+    if (uniffi_pact_trial_checksum_func_trial_device_name() != 43859) {
+        return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_accept() != 13086) {
         return InitializationResult.apiChecksumMismatch
@@ -3970,7 +4050,7 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_method_trialexchange_lock() != 55616) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_method_trialexchange_offer() != 17671) {
+    if (uniffi_pact_trial_checksum_method_trialexchange_offer() != 60118) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_pair() != 46590) {

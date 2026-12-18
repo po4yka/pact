@@ -47,6 +47,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.SplitDisc
+import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.PairingCode
 import kotlin.coroutines.CoroutineContext
 import kotlinx.collections.immutable.ImmutableSet
@@ -104,14 +105,14 @@ data class PairingActions(
 
 /**
  * The screens of the pairing flow (docs/DESIGN.md §5.4) in a neutral scheme. [qrMatrix] makes the
- * grid of one QR part, and [scanner] is the camera of the scan step. [contactLabel] names the
- * device in the decision to add it. [initialMarks] are the rows that a screenshot test marks at the
- * start. [qrContext] runs [qrMatrix] away from the main thread; a test can run it in place.
+ * grid of one QR part, and [scanner] is the camera of the scan step. The decision to add the device
+ * names it with the device name of its offer. [initialMarks] are the rows that a screenshot test
+ * marks at the start. [qrContext] runs [qrMatrix] away from the main thread; a test can run it in
+ * place.
  */
 @Composable
 fun PairingScreen(
     state: PairingState,
-    contactLabel: String,
     actions: PairingActions,
     qrMatrix: (String) -> QrMatrix,
     scanner: PairingScanner,
@@ -138,7 +139,7 @@ fun PairingScreen(
                 is PairingStep.Compare,
                 is PairingStep.Confirm -> {
                     CompareStep(step.comparedCode(), initialMarks, actions)
-                    if (step is PairingStep.Confirm) ConfirmDialog(contactLabel, actions)
+                    if (step is PairingStep.Confirm) ConfirmDialog(step.code.deviceName, actions)
                 }
                 PairingStep.Waiting -> WaitingStep(actions)
                 is PairingStep.Stopped -> StoppedStep(step.reason, actions)
@@ -257,11 +258,16 @@ private fun CompareRow(number: Int, group: String, marked: Boolean, onMark: (Boo
 }
 
 @Composable
-private fun ConfirmDialog(contactLabel: String, actions: PairingActions) {
+private fun ConfirmDialog(deviceName: String, actions: PairingActions) {
     AlertDialog(
         onDismissRequest = actions.cancelConfirm,
         title = { Text(stringResource(R.string.pairing_confirm_title)) },
-        text = { Text(stringResource(R.string.pairing_confirm_text, contactLabel)) },
+        text = {
+            Text(
+                stringResource(R.string.pairing_confirm_text, deviceName),
+                Modifier.sensitiveData(),
+            )
+        },
         confirmButton = {
             TextButton(actions.add) { Text(stringResource(R.string.pairing_confirm_add)) }
         },

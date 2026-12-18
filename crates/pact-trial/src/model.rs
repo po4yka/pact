@@ -16,8 +16,8 @@ pub struct TrialReview {
     pub operation_id: Vec<u8>,
     /// The name of the contact who asks: the fingerprint of its device.
     pub requester: String,
-    /// The name of the device of the contact who asks: the same fingerprint,
-    /// because the trial path has no names.
+    /// The name of the device of the contact who asks: the device name from
+    /// its offer, which the pairing confirmed.
     pub requester_device: String,
     /// The trust state of the contact who asks. A review exists only after a
     /// pairing in person in this session, so it is `Verified`.

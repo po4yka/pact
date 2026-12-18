@@ -24,6 +24,7 @@ mod error;
 mod exchange;
 mod identity;
 mod model;
+mod name;
 mod native;
 mod operation;
 mod pair;
@@ -39,6 +40,7 @@ pub use model::{
     TrialIntentKind, TrialKeyDataStatus, TrialResult, TrialResultFact, TrialReview,
     TrialReviewTerms, TrialTrustState,
 };
+pub use name::trial_device_name;
 pub use native::{TrialClock, TrialNative, TrialPublicKeys, TrialStep};
 #[cfg(fuzzing)]
 #[doc(hidden)]
@@ -47,5 +49,7 @@ pub use qr::{TrialQrDecoder, TrialQrEncoder, TrialQrKind, TrialQrProgress};
 
 uniffi::setup_scaffolding!("pact_trial");
 
+#[cfg(test)]
+mod name_tests;
 #[cfg(test)]
 mod tests;

@@ -7,6 +7,7 @@
 use crate::{
     capsule::Public,
     error::{Result, TrialError::Rejected},
+    name::{self, MAX_DEVICE_NAME},
     native::TrialPublicKeys,
     pair::Identity,
 };
@@ -16,7 +17,7 @@ use pact_crypto::{
     signature::{CompositeVerifyingKey, MlDsa87PublicKey, P256PublicKey},
     vault::{SystemEntropy, digest},
 };
-use pact_protocol::{PinnedSigningBundle, TrustHead, binding::Endpoint};
+use pact_protocol::{CriticalText, PinnedSigningBundle, TrustHead, binding::Endpoint};
 use pact_types::{
     DeviceEpoch, DeviceId, KeyBundleHash, KeyPurpose, MemberReference, RoutingReference,
     TrustStateHash, TrustStateVersion,
@@ -25,10 +26,12 @@ use zeroize::Zeroizing;
 
 const MAX_CARD: usize = 8192;
 
-/// The card of a device: its keys and its receive key. The first offer
-/// carries it.
+/// The card of a device: its keys, its receive key, and its device name. The
+/// first offer carries it. The card hash covers the name, so both comparison
+/// codes and the key of the introduction depend on it.
 pub(crate) struct Card {
     pub(crate) device: DeviceId,
+    pub(crate) name: CriticalText,
     pub(crate) nonce: [u8; 32],
     pub(crate) encryption: Public,
     pub(crate) hash: [u8; 64],
@@ -42,9 +45,10 @@ impl Card {
         keys: &TrialPublicKeys,
         management: &TrialPublicKeys,
         encryption: &Public,
+        name: &CriticalText,
     ) -> Result<Vec<u8>> {
         let mut w = Writer::default();
-        w.array(7)?;
+        w.array(8)?;
         w.bytes(&SystemEntropy::public_bytes::<32>()?)?;
         w.bytes(&SystemEntropy::public_bytes::<32>()?)?;
         w.bytes(&keys.classic)?;
@@ -52,6 +56,7 @@ impl Card {
         w.bytes(&encryption.to_bytes())?;
         w.bytes(&management.classic)?;
         w.bytes(&management.quantum)?;
+        w.text(name.as_str())?;
         Ok(w.finish())
     }
 
@@ -68,7 +73,7 @@ impl Card {
             return Err(Rejected);
         }
         let mut r = Reader::new(input);
-        r.array(7)?;
+        r.array(8)?;
         let device = DeviceId::from_bytes(r.fixed()?);
         let nonce = r.fixed()?;
         let classic = r.bytes(65)?;
@@ -87,9 +92,11 @@ impl Card {
         }
         P256PublicKey::from_bytes(&management.classic)?;
         MlDsa87PublicKey::from_bytes(&management.quantum)?;
+        let name = name::check(r.text(MAX_DEVICE_NAME)?)?;
         r.finish()?;
         Ok(Self {
             management,
+            name,
             device,
             nonce,
             encryption,
