@@ -138,8 +138,9 @@ public struct RequestFlowView: View {
 }
 
 extension RequestFlowView {
-    /// The moment when a failure stops to offer "Review again": the deadline
-    /// (docs/DESIGN.md §5.2.3 item 5). It is empty when the deadline passed.
+    /// The time after which a failure does not offer "Review again": the
+    /// deadline (docs/DESIGN.md §5.2.3 item 5). It is empty when the deadline
+    /// passed.
     static func failureUpdates(until expiresAt: Date, from start: Date) -> [Date] {
         expiresAt > start ? [expiresAt] : []
     }

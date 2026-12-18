@@ -172,7 +172,7 @@ import Testing
         #expect(DeadlineText.deferredUpdates(until: now, from: later, calendar: utc).isEmpty)
     }
 
-    @Test func aFailureStopsToOfferReviewAgainAtTheDeadline() {
+    @Test func aFailureDoesNotOfferReviewAgainAfterTheDeadline() {
         let now = Date(timeIntervalSince1970: 1_000)
         let deadline = now.addingTimeInterval(90)
         #expect(RequestFlowView.failureUpdates(until: deadline, from: now) == [deadline])

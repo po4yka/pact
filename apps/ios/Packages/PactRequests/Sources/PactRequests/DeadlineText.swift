@@ -12,7 +12,7 @@ import SwiftUI
 struct DeadlineText: View {
     let expiresAt: Date
     let freshness: ApprovalFreshness
-    /// A fixed time for tests. `nil` uses the time of the timeline.
+    /// A fixed time for tests. `nil` uses the time of the clock.
     let now: Date?
 
     @Environment(\.locale) private var locale
@@ -77,6 +77,12 @@ struct DeadlineText: View {
         return dayStart > start ? [dayStart, expiresAt] : [expiresAt]
     }
 
+    /// The identity of a deferred schedule.
+    private struct DeferredSchedule: Equatable {
+        let expiresAt: Date
+        let calendar: Calendar
+    }
+
     /// The calendar of the environment in the time zone of the environment.
     private var zonedCalendar: Calendar {
         var zoned = calendar
@@ -94,10 +100,12 @@ struct DeadlineText: View {
                     .accessibilityIdentifier("review.deadline")
             }
         case .deferred:
+            // A new calendar or time zone moves the start of the deadline
+            // day, so it starts the schedule again.
             ScheduledClock(
-                id: expiresAt,
-                updates: {
-                    Self.deferredUpdates(until: expiresAt, from: $0, calendar: zonedCalendar)
+                id: DeferredSchedule(expiresAt: expiresAt, calendar: zonedCalendar),
+                updates: { [zonedCalendar] start in
+                    Self.deferredUpdates(until: expiresAt, from: start, calendar: zonedCalendar)
                 }
             ) { clock in
                 Text(
@@ -135,7 +143,11 @@ struct ScheduledClock<ID: Equatable, Content: View>: View {
                 now = Date.now
                 while let next = updates(now).first {
                     do {
-                        try await Task.sleep(for: .seconds(max(0, next.timeIntervalSinceNow)))
+                        // 1 ms after the date, so that the clock is not
+                        // before the date when the view reads it.
+                        try await Task.sleep(
+                            for: .seconds(max(0, next.timeIntervalSinceNow) + 0.001)
+                        )
                     } catch {
                         return
                     }

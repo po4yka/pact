@@ -209,11 +209,11 @@
         /// the approve action, so that a UI test can see the protected state.
         static let inputProtectionArgument = "-PactUITestInputProtection"
 
-        /// `-PactUITestDeadline <seconds>`: a shorter deadline of the review,
-        /// so that a UI test can see the screen after the deadline.
+        /// `-PactUITestDeadline <seconds>`: the deadline of the review, so
+        /// that a UI test can see the screen before and after the deadline.
         static let deadlineArgument = "-PactUITestDeadline"
 
-        /// The seconds from the launch to the deadline of a review. The
+        /// The seconds from `launchDate` to the deadline of a review. The
         /// default is 15 minutes.
         static func lifetime(arguments: [String]) -> TimeInterval {
             guard let text = value(after: deadlineArgument, in: arguments),

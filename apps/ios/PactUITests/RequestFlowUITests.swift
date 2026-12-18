@@ -89,7 +89,9 @@ nonisolated final class RequestFlowUITests: XCTestCase, RequestFlowTesting {
     /// each minute while the review stays open (docs/DESIGN.md §3.3, §6 item 4).
     @MainActor
     func testTheDeadlineTextChangesWhileTheReviewIsOpen() throws {
-        let app = launch(review: "claim", extra: ["-PactUITestDeadline", "75"])
+        // The text says "1 minute" from 60 s to 119 s before the deadline, so the test has
+        // 40 s to read it, also under a sanitizer.
+        let app = launch(review: "claim", extra: ["-PactUITestDeadline", "100"])
         let deadline = element(app, "review.deadline")
         XCTAssertTrue(deadline.waitForExistence(timeout: Self.timeout))
         XCTAssertEqual(deadline.label, "The request ends in 1 minute")
@@ -97,7 +99,7 @@ nonisolated final class RequestFlowUITests: XCTestCase, RequestFlowTesting {
             predicate: NSPredicate(format: "label == %@", "The request ends in less than 1 minute"),
             object: deadline
         )
-        XCTAssertEqual(XCTWaiter().wait(for: [changed], timeout: 40), .completed, deadline.label)
+        XCTAssertEqual(XCTWaiter().wait(for: [changed], timeout: 70), .completed, deadline.label)
     }
 
     /// "Review again" shows only while the deadline is valid (docs/DESIGN.md §5.2.3 item 5).
