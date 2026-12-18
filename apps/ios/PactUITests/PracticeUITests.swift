@@ -61,6 +61,7 @@ nonisolated final class PracticeUITests: XCTestCase {
 
     @MainActor
     func testWelcomeLeadsToPracticeAndDoesNotReopenOnReturn() throws {
+        continueAfterFailure = false
         let app = guide("create")
         let start = app.buttons["See an example"]
         XCTAssertTrue(start.waitForExistence(timeout: 15))
@@ -69,9 +70,11 @@ nonisolated final class PracticeUITests: XCTestCase {
         try app.performAccessibilityAudit()
         start.tap()
         let pause = app.buttons["Pause"]
-        if pause.waitForExistence(timeout: 2) {
+        if pause.wait(for: \.isHittable, toEqual: true, timeout: 5) {
             pause.tap()
             XCTAssertTrue(app.buttons["Play"].waitForExistence(timeout: 3))
+        } else {
+            XCTAssertTrue(app.staticTexts["Example · 1 of 5"].exists)
         }
         try checkScenes(app)
         let practice = app.buttons["Try sample codes"]
@@ -90,11 +93,27 @@ nonisolated final class PracticeUITests: XCTestCase {
 
     @MainActor
     private func checkScenes(_ app: XCUIApplication) throws {
+        let scenes = [
+            ("call", "Familiar voice."), ("pair", "It starts"), ("request", "One request."),
+            ("reply", "Signed reply."), ("expiry", "What if the reply"),
+        ]
+        func heading(_ text: String) -> XCUIElement {
+            app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", text)).firstMatch
+        }
+        let back = app.buttons["Back"]
         let forward = app.buttons["Next scene"]
         XCTAssertTrue(forward.waitForExistence(timeout: 5))
+        let first = heading(scenes[0].1)
+        for _ in scenes.dropFirst() {
+            if first.exists { break }
+            back.tap()
+        }
+        XCTAssertTrue(first.waitForExistence(timeout: 5))
         forward.tap()
-        app.buttons["Back"].tap()
-        for name in ["call", "pair", "request", "reply", "expiry"] {
+        XCTAssertTrue(heading(scenes[1].1).waitForExistence(timeout: 5))
+        back.tap()
+        for (name, title) in scenes {
+            XCTAssertTrue(heading(title).waitForExistence(timeout: 5), name)
             capture(app, name: name)
             try app.performAccessibilityAudit()
             forward.tap()
