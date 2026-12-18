@@ -18,6 +18,9 @@
         private var parts: [PairingMessage: any TrialQrParts] = [:]
         private var started = false
 
+        /// The device name of the peer.
+        static let deviceName = "Test iPhone"
+
         init() throws(TrialFailure) {
             engine = try TrialEngines.make(
                 signer: PromptFreeTrialSigner(),
@@ -29,7 +32,7 @@
         func start() async {
             guard !started else { return }
             started = true
-            guard let offer = try? await engine.offer() else { return }
+            guard let offer = try? await engine.offer(deviceName: Self.deviceName) else { return }
             parts[.offer] = try? TrialQr.parts(.offer, bytes: offer)
         }
 

@@ -37,8 +37,11 @@ struct PairingFlowView: View {
 
     @AccessibilityFocusState private var titleFocused: Bool
 
-    /// The trial path has no contact name.
-    private var label: String { String(localized: requestsText("Paired device")) }
+    /// The device name of the other phone, from the second code.
+    private var deviceName: String {
+        if case .confirm(let code) = model.step { return code.deviceName }
+        return ""
+    }
 
     var body: some View {
         NavigationStack {
@@ -52,7 +55,7 @@ struct PairingFlowView: View {
             ConfirmationSheet(
                 title: requestsText("Add this contact?"),
                 message: requestsText(
-                    "You add the device \(label) as a contact. You can send it contact checks, and it can send them to you. Add it only if you compared both codes with this person in front of you."
+                    "You add the device \(deviceName) as a contact. You can send it contact checks, and it can send them to you. Add it only if you compared both codes with this person in front of you."
                 ),
                 action: requestsText("Add contact"),
                 destructive: false,
@@ -143,8 +146,7 @@ struct PairingFlowView: View {
         case .stopped(let reason):
             page {
                 heading(requestsText("Pairing stopped"))
-                paragraph(stopText(reason))
-                    .accessibilityIdentifier("pairing.stopped.text")
+                paragraph(stopText(reason), identifier: "pairing.stopped.text")
             } actions: {
                 primary(requestsText("Start again"), identifier: "pairing.stopped.again") {
                     model.startAgain()
@@ -162,12 +164,8 @@ struct PairingFlowView: View {
                 )
             )
         } actions: {
-            if let part = model.part {
-                PairingQrImage(part: part)
-                    .frame(maxWidth: .infinity)
-                    .listRowBackground(Color.clear)
-                    .accessibilityIdentifier("pairing.code")
-            }
+            PairingLiveCode(model: model)
+                .frame(maxWidth: .infinity)
             HStack(spacing: 16) {
                 SplitDisc(stage: 0)
                     .frame(width: 44, height: 44)
@@ -177,7 +175,7 @@ struct PairingFlowView: View {
                 .font(.headline)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .listRowBackground(Color.clear)
+            .padding(.horizontal, 20)
             .accessibilityElement(children: .combine)
             if scanned {
                 primary(
@@ -196,13 +194,9 @@ struct PairingFlowView: View {
         @ViewBuilder text: () -> Header,
         @ViewBuilder actions: () -> Actions
     ) -> some View {
-        List {
-            Section {
-                text()
-            }
-            Section {
-                actions()
-            }
+        PairingPage {
+            PairingCard { text() }
+            actions()
         }
     }
 
@@ -214,10 +208,16 @@ struct PairingFlowView: View {
             .accessibilityIdentifier("pairing.title")
     }
 
-    private func paragraph(_ text: LocalizedStringResource) -> some View {
+    private func paragraph(
+        _ text: LocalizedStringResource,
+        identifier: String = "pairing.text"
+    ) -> some View {
         Text(text)
             .font(.body)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .foregroundStyle(Color(uiColor: .label))
+            .accessibilityIdentifier(identifier)
     }
 
     private func primary(
@@ -245,7 +245,57 @@ struct PairingFlowView: View {
     }
 }
 
-/// A large button of the pairing, as a row of a list with no background.
+/// The QR code of the show step. Only this view reads the part that
+/// changes four times a second, so the rest of the page does not change
+/// while the code moves.
+struct PairingLiveCode: View {
+    let model: PairingModel
+
+    var body: some View {
+        if let part = model.part {
+            PairingQrImage(part: part)
+        }
+    }
+}
+
+/// A page of the pairing: a scroll view on the grouped background. The
+/// large buttons are not rows of a list, because the accessibility audit
+/// reports partial Dynamic Type for such a button in a list row (the same
+/// layout as ``DecisionFailureView``).
+struct PairingPage<Content: View>: View {
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                content
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 24)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+    }
+}
+
+/// A card with the edges of an inset-grouped section.
+struct PairingCard<Content: View>: View {
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            content
+        }
+        .padding(20)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            Color(uiColor: .secondarySystemGroupedBackground),
+            in: .rect(cornerRadius: 26)
+        )
+    }
+}
+
+/// A large button of the pairing. In a list it is a row with no background.
 /// The labels use a bold 20 pt font, because white on the system blue
 /// passes the contrast check only as large text.
 struct PairingButton: View {
@@ -277,167 +327,5 @@ struct PairingButton: View {
             .font(.title3.bold())
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity)
-    }
-}
-
-/// The scan step: the camera fills the top of the screen, and the texts
-/// and the progress are below it, not over it. "Show my code" in the
-/// navigation bar goes back to the code of this phone.
-struct PairingScanStep: View {
-    let model: PairingModel
-    let exchange: Int
-    let scanner: PairingScanner
-    let onOpenSettings: () -> Void
-    let titleFocused: AccessibilityFocusState<Bool>.Binding
-
-    var body: some View {
-        if model.cameraDenied {
-            List {
-                Section {
-                    title
-                    Text(
-                        requestsText(
-                            "Pact needs the camera to scan the code. Allow camera access in Settings."
-                        )
-                    )
-                    .accessibilityIdentifier("pairing.camera.denied")
-                }
-                Section {
-                    PairingButton(
-                        title: requestsText("Open settings"),
-                        prominent: true,
-                        identifier: "pairing.camera.settings",
-                        action: onOpenSettings
-                    )
-                }
-            }
-            .background {
-                scanner.make(request)
-                    .frame(width: 0, height: 0)
-                    .hidden()
-            }
-        } else {
-            VStack(spacing: 0) {
-                scanner.make(request)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .accessibilityIdentifier("pairing.camera")
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 12) {
-                        title
-                        Text(
-                            requestsText(
-                                "Scan the code directly from the screen of the other phone, not from a photo or a forwarded image."
-                            )
-                        )
-                        ScanProgress(
-                            accepted: Set(0..<(model.progress?.read ?? 0)),
-                            total: model.progress?.total
-                        )
-                        .accessibilityIdentifier("pairing.progress")
-                        Text(requestsText("Keep the camera on the code."))
-                    }
-                    .font(.body)
-                    .foregroundStyle(Color(uiColor: .label))
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding()
-                }
-                .frame(maxHeight: 280)
-                .fixedSize(horizontal: false, vertical: true)
-                .background(Color(uiColor: .systemBackground))
-            }
-        }
-    }
-
-    /// The camera stays in the view also after a denial, hidden, so that it
-    /// can see when the user allows the camera in Settings.
-    private var request: PairingScanRequest {
-        PairingScanRequest(
-            message: exchange == 1 ? .offer : .introduction,
-            onText: { text in Task { await model.scanned(text) } },
-            onCameraDenied: { model.setCameraDenied($0) }
-        )
-    }
-
-    private var title: some View {
-        Text(requestsText("Scan the code on the other phone"))
-            .font(.title2.bold())
-            .accessibilityAddTraits(.isHeader)
-            .accessibilityFocused(titleFocused)
-            .accessibilityIdentifier("pairing.title")
-    }
-}
-
-/// A comparison: the numbered rows of the code, which the two people read
-/// in the same order on both phones. The user may mark a row while
-/// comparing; the mark is only a memory aid and changes nothing in the
-/// verification. The left half of the disc shows the first code, the right
-/// half the second.
-struct PairingCompareStep: View {
-    let model: PairingModel
-    let code: PairingCode
-    let titleFocused: AccessibilityFocusState<Bool>.Binding
-
-    @State private var marks: Set<Int> = []
-
-    var body: some View {
-        List {
-            Section {
-                Text(requestsText("Compare code \(code.position) of \(code.total)"))
-                    .font(.title2.bold())
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityFocused(titleFocused)
-                    .accessibilityIdentifier("pairing.title")
-                Text(
-                    requestsText(
-                        "Compare each row with the same row on the other phone. All characters must match."
-                    )
-                )
-                SplitDisc(stage: code.position)
-                    .frame(width: 96, height: 96)
-                    .frame(maxWidth: .infinity)
-            }
-            Section {
-                ForEach(Array(code.groups.enumerated()), id: \.offset) { index, group in
-                    row(index + 1, group: group)
-                }
-            }
-            Section {
-                PairingButton(
-                    title: requestsText("The codes match"),
-                    prominent: true,
-                    identifier: "pairing.compare.match"
-                ) { Task { await model.codesMatch() } }
-                PairingButton(
-                    title: requestsText("The codes are different"),
-                    prominent: false,
-                    identifier: "pairing.compare.mismatch"
-                ) { model.codesDiffer() }
-            }
-            .disabled(model.busy)
-        }
-        .id(code.position)
-    }
-
-    private func row(_ number: Int, group: String) -> some View {
-        let marked = marks.contains(number)
-        return Button {
-            if marked { marks.remove(number) } else { marks.insert(number) }
-        } label: {
-            HStack(spacing: 16) {
-                Text(requestsText("Row \(number)"))
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                Text(verbatim: group)
-                    .font(.title3.monospaced())
-                Image(systemName: marked ? "checkmark.circle.fill" : "circle")
-                    .accessibilityHidden(true)
-            }
-            .frame(minHeight: 44)
-            .contentShape(Rectangle())
-        }
-        .foregroundStyle(Color(uiColor: .label))
-        .accessibilityLabel(Text(requestsText("Row \(number)")))
-        .accessibilityValue(Text(verbatim: group.map(String.init).joined(separator: " ")))
-        .accessibilityAddTraits(marked ? .isSelected : [])
-        .accessibilityIdentifier("pairing.row.\(number)")
     }
 }

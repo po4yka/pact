@@ -96,7 +96,11 @@ struct AppComposition {
         static func deviceTrial() -> TrialSessionHolder? {
             guard TrialEngines.isCompiled else { return nil }
             return TrialSessionHolder(open: {
-                let requests = TrialRequestSession(signer: DeviceTrialSigner())
+                let requests = TrialRequestSession(
+                    signer: DeviceTrialSigner(),
+                    deviceName: TrialDeviceName.normalized(UIDevice.current.name)
+                        ?? TrialDeviceName.fallback
+                )
                 return TrialSession(
                     model: InboxModel(session: requests, pairing: requests),
                     requests: requests

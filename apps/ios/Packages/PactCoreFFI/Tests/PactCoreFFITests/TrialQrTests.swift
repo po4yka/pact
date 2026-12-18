@@ -44,6 +44,15 @@
             #expect(try reader.progress().read == 0)
         }
 
+        @Test func theDeviceNameGetsTheNormalFormOfTheCore() {
+            #expect(TrialDeviceName.normalized("  Anna's   iPhone ") == "Anna's iPhone")
+            #expect(TrialDeviceName.normalized("Anna\u{200B}") == nil)
+            #expect(TrialDeviceName.normalized("Line\u{0007}") == nil)
+            let long = String(repeating: "я", count: 40)
+            let cut = TrialDeviceName.normalized(long)
+            #expect(cut.map { $0.utf8.count <= 64 } == true)
+        }
+
         @Test func noBytesAreRejected() {
             #expect(throws: TrialFailure.rejected) {
                 _ = try TrialQr.parts(.capsule, bytes: Data())

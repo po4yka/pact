@@ -7,6 +7,7 @@
     import PactCoreFFI
     import PactRequests
     import Synchronization
+    import SwiftUI
     import UIKit
 
     /// The trial scenarios of the UI tests. A debug build with the fake core
@@ -113,8 +114,8 @@
         private static func pair(_ a: any TrialEngine, _ b: any TrialEngine)
             async throws(TrialFailure)
         {
-            let offerA = try await a.offer()
-            let offerB = try await b.offer()
+            let offerA = try await a.offer(deviceName: TrialDeviceName.fallback)
+            let offerB = try await b.offer(deviceName: UITestPairingPeer.deviceName)
             _ = try await a.compare(peer: offerB)
             _ = try await b.compare(peer: offerA)
             let introA = try await a.introduce()

@@ -9,8 +9,9 @@ import XCTest
 /// phone; both go through the QR codec of the core. The QR image and the
 /// live camera are not in this test. Each step gets the accessibility audit
 /// in English, in Russian, in the dark appearance and at large text, with
-/// the exclusions of `auditInClearView` and the measured exclusion of
-/// `TrialInboxUITests.isMeasuredClippedReport`.
+/// the exclusions of `auditInClearView`, the measured exclusion of this
+/// class (see `isMeasuredClippedReport`) and, for the inbox before and
+/// after the pairing, the measured exclusion of `TrialInboxUITests`.
 nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
     override func setUp() async throws {
         continueAfterFailure = false
@@ -39,7 +40,10 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
     private func tap(_ app: XCUIApplication, _ identifier: String, timeout: TimeInterval = timeout)
     {
         let target = element(app, identifier)
-        XCTAssertTrue(target.waitForExistence(timeout: timeout), identifier)
+        if !target.waitForExistence(timeout: timeout) {
+            for _ in 0..<12 where !target.exists { app.swipeUp() }
+        }
+        XCTAssertTrue(target.exists, identifier)
         scrollTo(target, in: app)
         XCTAssertTrue(target.wait(for: \.isEnabled, toEqual: true, timeout: timeout), identifier)
         target.tap()
@@ -57,16 +61,108 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         waitUntilStill(anchor)
         capture(app, name: "pairing-\(step)-\(configuration.name)")
         try auditInClearView(app) { issue in
-            TrialInboxUITests.isMeasuredClippedReport(
-                issue,
-                app: app,
-                configuration: configuration
-            )
+            Self.isMeasuredClippedReport(issue, app: app, configuration: configuration)
+                || TrialInboxUITests.isMeasuredClippedReport(
+                    issue,
+                    app: app,
+                    configuration: configuration
+                )
         }
     }
 
     /// Both exchanges, both comparisons, the decision and the wait, then
     /// the inbox has the contact. Each step gets the audit.
+    /// The texts of the pairing that the audit reports as clipped on the
+    /// simulator in Russian, while the screenshot shows each one in full.
+    static let measuredClippedTexts: Set<String> = [
+        "pairing.text", "pairing.stopped.text", "pairing.camera.denied",
+    ]
+
+    /// The inset of a pairing text from each edge of the window: 20 points
+    /// of the page and 20 points of the card.
+    static let columnInset: CGFloat = 40
+
+    /// True for a "Text clipped" report on a text of `measuredClippedTexts`
+    /// that its frame holds in full. The audit gives the frame of the lines,
+    /// which is only as wide as the longest line, so the check measures the
+    /// label at the width of the text column with the body font of the text
+    /// size of `configuration`. Each other report stays a failure.
+    @MainActor
+    static func isMeasuredClippedReport(
+        _ issue: XCUIAccessibilityAuditIssue,
+        app: XCUIApplication,
+        configuration: FlowConfiguration
+    ) -> Bool {
+        guard issue.auditType == .textClipped, let element = issue.element,
+            measuredClippedTexts.contains(element.identifier)
+        else { return false }
+        return holdsInColumn(
+            element.label,
+            in: element.frame,
+            window: app.windows.firstMatch.frame,
+            largeText: configuration.largeText
+        )
+    }
+
+    /// True when `frame` is in the text column of `window` and is at least
+    /// as tall as `label` at the column width.
+    nonisolated static func holdsInColumn(
+        _ label: String,
+        in frame: CGRect,
+        window: CGRect,
+        largeText: Bool
+    ) -> Bool {
+        let column = CGRect(
+            x: window.minX + columnInset,
+            y: frame.minY,
+            width: window.width - 2 * columnInset,
+            height: frame.height
+        )
+        guard column.insetBy(dx: -1, dy: 0).contains(frame) else { return false }
+        return TrialInboxUITests.holdsText(
+            label,
+            in: column,
+            window: window,
+            largeText: largeText,
+            inset: 0
+        )
+    }
+
+    /// The negative probe of the measured exclusion: a frame that is too
+    /// short, a frame for a smaller text size, a frame out of the window and
+    /// an empty label are not excluded.
+    func testTheMeasuredExclusionKeepsRealClipping() {
+        let window = CGRect(x: 0, y: 0, width: 440, height: 956)
+        let text =
+            "Коды различаются. Ничего не сохранено. Начните заново при встрече и сканируйте код прямо с другого телефона."
+        let font: UIFont = .preferredFont(
+            forTextStyle: .body,
+            compatibleWith: UITraitCollection(preferredContentSizeCategory: .large)
+        )
+        let needed: CGRect = (text as NSString).boundingRect(
+            with: CGSize(width: 360, height: CGFloat.greatestFiniteMagnitude),
+            options: [.usesLineFragmentOrigin, .usesFontLeading],
+            attributes: [.font: font],
+            context: nil
+        )
+        let frame = CGRect(x: 40, y: 300, width: 345, height: ceil(needed.height))
+        let holds: (String, CGRect, Bool) -> Bool = { label, frame, largeText in
+            Self.holdsInColumn(label, in: frame, window: window, largeText: largeText)
+        }
+        XCTAssertTrue(holds(text, frame, false))
+        var short = frame
+        short.size.height -= 20
+        XCTAssertFalse(holds(text, short, false))
+        XCTAssertFalse(holds(text, frame, true))
+        var outside = frame
+        outside.origin.y = 940
+        XCTAssertFalse(holds(text, outside, false))
+        XCTAssertFalse(holds("", frame, false))
+        var wide = frame
+        wide.size.width = 380
+        XCTAssertFalse(holds(text, wide, false))
+    }
+
     @MainActor
     func testTheFullPairingWithTheInProcessPeer() throws {
         for configuration in Self.configurations {
@@ -77,7 +173,6 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
             tap(app, "pairing.start")
             for exchange in 1...2 {
                 try audit(app, "show-\(exchange)", configuration, still: "pairing.show.scan")
-                XCTAssertTrue(element(app, "pairing.code").exists)
                 tap(app, "pairing.show.scan")
                 tap(app, "pairing.show.done", timeout: Self.pairingTimeout)
                 let row = element(app, "pairing.row.1")
@@ -89,6 +184,10 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
                 tap(app, "pairing.compare.match")
             }
             try audit(app, "confirm", configuration, still: "pairing.confirm.action")
+            XCTAssertTrue(
+                element(app, "pairing.confirm.message").label.contains("Test iPhone"),
+                configuration.name
+            )
             tap(app, "pairing.confirm.action")
             try audit(app, "waiting", configuration, still: "pairing.waiting.done")
             XCTAssertFalse(element(app, "pairing.close").exists)
@@ -153,7 +252,6 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         XCTAssertEqual(show.label, "Show my code")
         show.tap()
         XCTAssertTrue(element(app, "pairing.show.scan").waitForExistence(timeout: Self.timeout))
-        XCTAssertTrue(element(app, "pairing.code").exists)
     }
 
     /// Without the camera, the scan step says why, and offers the settings.

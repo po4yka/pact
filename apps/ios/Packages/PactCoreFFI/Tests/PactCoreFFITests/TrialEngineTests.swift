@@ -75,17 +75,20 @@
         }
 
         private func pair() async throws {
-            let offerA = try await requester.offer()
-            let offerB = try await answerer.offer()
+            let offerA = try await requester.offer(deviceName: "Requester iPhone")
+            let offerB = try await answerer.offer(deviceName: "Answerer iPhone")
             let codeA = try await requester.compare(peer: offerB)
             let codeB = try await answerer.compare(peer: offerA)
-            #expect(codeA == codeB)
+            #expect(codeA.groups == codeB.groups)
             #expect(codeA.position == 1)
+            #expect(codeA.deviceName == "Answerer iPhone")
+            #expect(codeB.deviceName == "Requester iPhone")
             let introA = try await requester.introduce()
             let introB = try await answerer.introduce()
             let secondA = try await requester.inspect(introduction: introB)
             let secondB = try await answerer.inspect(introduction: introA)
-            #expect(secondA == secondB)
+            #expect(secondA.groups == secondB.groups)
+            #expect(secondA.deviceName == "Answerer iPhone")
             try await requester.pair()
             try await answerer.pair()
         }

@@ -83,10 +83,10 @@ nonisolated final class FakePairingSession: PairingSession {
         var locks = 0
         var readers: [FakeQrReader] = []
         var compareResult: Result<PairingCode, PairingFailure> = .success(
-            PairingCode(position: 1, total: 2, groups: ["AB12", "CD34"])
+            PairingCode(position: 1, total: 2, groups: ["AB12", "CD34"], deviceName: "Peer iPhone")
         )
         var inspectResult: Result<PairingCode, PairingFailure> = .success(
-            PairingCode(position: 2, total: 2, groups: ["EF56", "GH78"])
+            PairingCode(position: 2, total: 2, groups: ["EF56", "GH78"], deviceName: "Peer iPhone")
         )
         var pairResult: Result<Void, PairingFailure> = .success(())
     }
@@ -189,7 +189,12 @@ struct PairingModelTests {
         #expect(model.part == "A-O2")
 
         model.otherScanned()
-        let first = PairingCode(position: 1, total: 2, groups: ["AB12", "CD34"])
+        let first = PairingCode(
+            position: 1,
+            total: 2,
+            groups: ["AB12", "CD34"],
+            deviceName: "Peer iPhone"
+        )
         #expect(model.step == .compare(first))
         #expect(model.part == nil)
 
@@ -199,7 +204,12 @@ struct PairingModelTests {
         model.scan()
         await scanAll(model, exchange: 2)
         model.otherScanned()
-        let second = PairingCode(position: 2, total: 2, groups: ["EF56", "GH78"])
+        let second = PairingCode(
+            position: 2,
+            total: 2,
+            groups: ["EF56", "GH78"],
+            deviceName: "Peer iPhone"
+        )
         #expect(model.step == .compare(second))
 
         await model.codesMatch()
@@ -328,7 +338,15 @@ struct PairingModelTests {
         await reachTheDecision(model)
         model.cancelConfirm()
         #expect(
-            model.step == .compare(PairingCode(position: 2, total: 2, groups: ["EF56", "GH78"]))
+            model.step
+                == .compare(
+                    PairingCode(
+                        position: 2,
+                        total: 2,
+                        groups: ["EF56", "GH78"],
+                        deviceName: "Peer iPhone"
+                    )
+                )
         )
         #expect(!session.calls.contains("pair"))
     }

@@ -32,10 +32,17 @@
         static let authorizationPrompts = 2
 
         let signer: any TrialDecisionSigner
+        /// The device name in the pairing offer of this device.
+        let deviceName: String
         private let engine = Mutex<(any TrialEngine)?>(nil)
 
-        init(signer: any TrialDecisionSigner, engine: (any TrialEngine)? = nil) {
+        init(
+            signer: any TrialDecisionSigner,
+            deviceName: String = TrialDeviceName.fallback,
+            engine: (any TrialEngine)? = nil
+        ) {
             self.signer = signer
+            self.deviceName = deviceName
             self.engine.withLock { $0 = engine }
         }
 
@@ -173,7 +180,10 @@
     /// because the core closes the exchange.
     nonisolated extension TrialRequestSession: PairingSession {
         func offer() async throws(PairingFailure) -> Data {
-            try await pairing { engine throws(TrialFailure) in try await engine.offer() }
+            let name = deviceName
+            return try await pairing { engine throws(TrialFailure) in
+                try await engine.offer(deviceName: name)
+            }
         }
 
         func compare(peer: Data) async throws(PairingFailure) -> PairingCode {
@@ -297,7 +307,12 @@
 
     nonisolated extension PairingCode {
         init(_ code: TrialComparisonCode) {
-            self.init(position: code.position, total: code.total, groups: code.groups)
+            self.init(
+                position: code.position,
+                total: code.total,
+                groups: code.groups,
+                deviceName: code.deviceName
+            )
         }
     }
 

@@ -10,12 +10,15 @@ public nonisolated struct PairingCode: Sendable, Equatable {
     public let total: Int
     /// The groups of characters that the two people compare, row by row.
     public let groups: [String]
+    /// The device name of the other phone, from its offer.
+    public let deviceName: String
 
     /// Creates a code.
-    public init(position: Int, total: Int, groups: [String]) {
+    public init(position: Int, total: Int, groups: [String], deviceName: String) {
         self.position = position
         self.total = total
         self.groups = groups
+        self.deviceName = deviceName
     }
 }
 

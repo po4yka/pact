@@ -5,6 +5,7 @@
     import PactRequests
     import SwiftUI
     import UIKit
+    import Vision
     import VisionKit
 
     /// The camera of the pairing scan on a device: VisionKit
