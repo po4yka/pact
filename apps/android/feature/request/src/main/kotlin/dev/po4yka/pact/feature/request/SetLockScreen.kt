@@ -2,14 +2,21 @@
 
 package dev.po4yka.pact.feature.request
 
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -18,6 +25,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -27,10 +35,11 @@ import androidx.compose.ui.unit.dp
 /**
  * The Requests destination of a device without a secure screen lock. The approval keys need a
  * secure lock screen, so Pact opens no trial session and shows no inbox. The texts are the texts of
- * the Vault destination for the same state: `vault_set_lock_title` and `support_set_lock` of
- * `:feature:vault`. The module rules forbid a dependency on that module, so the module has a copy
- * of the two strings. The copies MUST stay identical to the originals in English and Russian. Pact
- * checks the lock again at each return to the foreground.
+ * the Vault destination for the same state: `vault_set_lock_title`, `support_set_lock`, and
+ * `vault_open_security_settings` of `:feature:vault`. The module rules forbid a dependency on that
+ * module, so the module has a copy of the three strings. The copies MUST stay identical to the
+ * originals in English and Russian. As on the Vault destination, one action opens the security
+ * settings. Pact checks the lock again at each return to the foreground.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -59,6 +68,28 @@ fun SetLockRequests(modifier: Modifier = Modifier) {
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center,
             )
+            val context = LocalContext.current
+            Button(
+                onClick = { openSecuritySettings(context) },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+            ) {
+                Text(stringResource(R.string.requests_open_security_settings))
+            }
         }
     }
 }
+
+/**
+ * Opens the system security settings, where the user sets a screen lock. If the device has no such
+ * screen, opens the main settings. Returns false if neither screen opens. It is a copy of the
+ * function of `:feature:vault`.
+ */
+internal fun openSecuritySettings(context: Context): Boolean =
+    listOf(Settings.ACTION_SECURITY_SETTINGS, Settings.ACTION_SETTINGS).any { action ->
+        try {
+            context.startActivity(Intent(action))
+            true
+        } catch (_: ActivityNotFoundException) {
+            false
+        }
+    }

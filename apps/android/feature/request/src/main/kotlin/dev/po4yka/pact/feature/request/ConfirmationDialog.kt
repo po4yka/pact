@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
@@ -98,7 +99,12 @@ private fun ConfirmationTerms(model: ReviewModel) {
                 stringResource(R.string.confirm_claim, request.requester),
                 Modifier.sensitiveData(),
             )
-            DialogTerm(stringResource(R.string.terms_amount), terms.amount, amount = true)
+            DialogTerm(
+                stringResource(R.string.terms_amount),
+                terms.amount,
+                amount = true,
+                spokenValue = spokenAmount(terms.amount, terms.currencyCode, currentLocale()),
+            )
             DialogTerm(stringResource(R.string.terms_payee), terms.payeeName)
             DialogTerm(stringResource(R.string.terms_account), terms.account)
             DialogTerm(stringResource(R.string.terms_purpose), terms.purpose)
@@ -106,13 +112,25 @@ private fun ConfirmationTerms(model: ReviewModel) {
     }
 }
 
-/** One term in the dialog: the title, then the full value. TalkBack reads them together. */
+/**
+ * One term in the dialog: the title, then the full value. TalkBack reads them together. TalkBack
+ * reads [spokenValue] in place of the value, if it is not null, as on the review screen: an amount
+ * with the name of its currency (docs/DESIGN.md §7).
+ */
 @Composable
-private fun DialogTerm(title: String, value: String, amount: Boolean = false) {
+private fun DialogTerm(
+    title: String,
+    value: String,
+    amount: Boolean = false,
+    spokenValue: String? = null,
+) {
     Column(Modifier.semantics(mergeDescendants = true) {}.sensitiveData()) {
         Text(title, style = MaterialTheme.typography.labelLarge)
         Text(
             value,
+            modifier =
+                if (spokenValue == null) Modifier
+                else Modifier.semantics { contentDescription = spokenValue },
             style =
                 (if (amount) MaterialTheme.typography.headlineSmall
                     else MaterialTheme.typography.bodyLarge)

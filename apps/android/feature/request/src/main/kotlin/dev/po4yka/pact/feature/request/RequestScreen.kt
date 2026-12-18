@@ -15,6 +15,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.traversalIndex
 
 /**
  * The screens of one decision: the review, the confirmation step, the wait for the system prompts,
@@ -22,6 +25,9 @@ import androidx.compose.ui.res.stringResource
  *
  * A change of [state] replaces the content in one frame: a decision screen adds no transition of
  * its own (docs/DESIGN.md §2.5.1). The top app bar does not collapse (docs/DESIGN.md §9.3).
+ *
+ * On the review, TalkBack starts at the contact header: the top app bar comes after the content in
+ * the traversal order, and no decision button comes first (docs/DESIGN.md §5.2).
  */
 @Composable
 fun RequestScreen(
@@ -35,8 +41,12 @@ fun RequestScreen(
             is DecisionState.Signed -> R.string.signed_title
             else -> R.string.review_title
         }
-    RequestScaffold(stringResource(title), actions.close.takeIf { state.closable }, modifier) {
-        padding ->
+    RequestScaffold(
+        stringResource(title),
+        actions.close.takeIf { state.closable },
+        modifier,
+        contentFirst = state.reviewing,
+    ) { padding ->
         when (state) {
             DecisionState.Reviewing,
             DecisionState.Confirming -> {
@@ -57,12 +67,23 @@ fun RequestScreen(
 private val DecisionState.closable: Boolean
     get() = this !is DecisionState.Authorizing
 
+/** The review and its confirmation step show the contact header. */
+private val DecisionState.reviewing: Boolean
+    get() = this == DecisionState.Reviewing || this == DecisionState.Confirming
+
+/**
+ * The position of the top app bar in the traversal order of TalkBack when the content comes first:
+ * after the content, whose index is 0.
+ */
+private const val TOP_BAR_AFTER_CONTENT: Float = 1f
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun RequestScaffold(
     title: String,
     close: (() -> Unit)?,
     modifier: Modifier = Modifier,
+    contentFirst: Boolean = false,
     content: @Composable (PaddingValues) -> Unit,
 ) {
     Scaffold(
@@ -70,6 +91,15 @@ private fun RequestScaffold(
         contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
             TopAppBar(
+                modifier =
+                    if (contentFirst) {
+                        Modifier.semantics {
+                            isTraversalGroup = true
+                            traversalIndex = TOP_BAR_AFTER_CONTENT
+                        }
+                    } else {
+                        Modifier
+                    },
                 title = { Text(title) },
                 navigationIcon = {
                     if (close != null) {

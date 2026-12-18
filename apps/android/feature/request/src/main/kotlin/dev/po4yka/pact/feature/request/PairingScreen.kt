@@ -20,11 +20,15 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
@@ -34,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -52,7 +57,11 @@ private val MIN_TOUCH_TARGET = 48.dp
 private val DISC_SIDE = 48.dp
 private val COMPARE_DISC_SIDE = 96.dp
 
-/** The actions of the pairing screens. [openSettings] is null when the app cannot open them. */
+/**
+ * The actions of the pairing screens. [openSettings] is null when the app cannot open them. [close]
+ * is the action of the close button, the same action as the back gesture. When it is null, the
+ * screen has no close button.
+ */
 @Immutable
 data class PairingActions(
     val start: () -> Unit,
@@ -69,6 +78,7 @@ data class PairingActions(
     val done: () -> Unit,
     val startAgain: () -> Unit,
     val openSettings: (() -> Unit)? = null,
+    val close: (() -> Unit)? = null,
 ) {
     companion object {
         /** The actions of [model]. */
@@ -88,6 +98,7 @@ data class PairingActions(
                 done = model::done,
                 startAgain = model::startAgain,
                 openSettings = openSettings,
+                close = model::back,
             )
     }
 }
@@ -109,7 +120,11 @@ fun PairingScreen(
     initialMarks: ImmutableSet<Int> = persistentSetOf(),
     qrContext: CoroutineContext = Dispatchers.Default,
 ) {
-    Scaffold(modifier = modifier, contentWindowInsets = WindowInsets.safeDrawing) { padding ->
+    Scaffold(
+        modifier = modifier,
+        contentWindowInsets = WindowInsets.safeDrawing,
+        topBar = { PairingTopBar(state.step, actions.close) },
+    ) { padding ->
         Column(
             Modifier.fillMaxSize()
                 .padding(padding)
@@ -131,6 +146,28 @@ fun PairingScreen(
             }
         }
     }
+}
+
+/**
+ * The top app bar with the close action: the same action as the back gesture. The wait has no close
+ * action, because the contact is saved and "Done" ends the step.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun PairingTopBar(step: PairingStep, close: (() -> Unit)?) {
+    TopAppBar(
+        title = {},
+        navigationIcon = {
+            if (close != null && step != PairingStep.Waiting) {
+                IconButton(onClick = close) {
+                    Icon(
+                        painterResource(R.drawable.request_close),
+                        contentDescription = stringResource(R.string.pairing_close),
+                    )
+                }
+            }
+        },
+    )
 }
 
 private fun PairingStep.comparedCode(): PairingCode =
