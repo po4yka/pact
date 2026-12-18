@@ -100,11 +100,11 @@ nonisolated final class RequestFlowAuditUITests: XCTestCase, RequestFlowTesting 
         try openTheSheetAtTheTop(app)
         let confirm = app.buttons["confirm.approve"]
         capture(app, name: "\(prefix)-sheet-protected")
-        if confirm.waitForExistence(timeout: 2) { try waitUntilEnabled(confirm) }
+        if confirm.waitForExistence(timeout: 2) { waitUntilEnabled(confirm) }
         capture(app, name: "\(prefix)-sheet")
         try audit(app)
         scrollTo(confirm, in: app)
-        try waitUntilEnabled(confirm)
+        waitUntilEnabled(confirm)
         try auditOnly(["confirm.approve"], in: app)
         /// The audit can scroll the sheet, so the button can be off the page now.
         scrollTo(confirm, in: app)

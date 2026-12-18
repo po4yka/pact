@@ -47,7 +47,7 @@ nonisolated final class RequestFlowUITests: XCTestCase, RequestFlowTesting {
         XCTAssertTrue(confirm.waitForExistence(timeout: Self.timeout))
         XCTAssertFalse(confirm.isEnabled)
         capture(app, name: "sheet-protected")
-        try waitUntilEnabled(confirm, timeout: 6)
+        waitUntilEnabled(confirm, timeout: 6)
         capture(app, name: "sheet-enabled")
         confirm.tap()
         XCTAssertTrue(element(app, "flow.committed").waitForExistence(timeout: Self.timeout))
