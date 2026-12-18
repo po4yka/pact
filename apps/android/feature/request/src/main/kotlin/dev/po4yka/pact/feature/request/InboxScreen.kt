@@ -41,6 +41,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.ffi.PreparedRequest
 
 /** The test tag of the disclosure symbol at the end of the incoming row. */
 internal const val INBOX_DISCLOSURE_TAG: String = "inbox.incoming.disclosure"
@@ -101,29 +102,7 @@ private fun LazyListScope.inboxRows(
         item { InfoText(stringResource(R.string.inbox_empty)) }
     }
     if (incoming != null) {
-        item {
-            val now = rememberMinuteNow(incoming.expiresAt)
-            ListItem(
-                supportingContent = {
-                    Text(deadlineText(incoming.freshness, incoming.expiresAt, now))
-                },
-                trailingContent = {
-                    Icon(
-                        painterResource(R.drawable.request_disclosure),
-                        contentDescription = null,
-                        modifier = Modifier.testTag(INBOX_DISCLOSURE_TAG),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                },
-                modifier =
-                    Modifier.clickable(
-                        onClickLabel = stringResource(R.string.inbox_review_request),
-                        onClick = actions.openIncoming,
-                    ),
-            ) {
-                Text(stringResource(R.string.inbox_incoming, contactLabel))
-            }
-        }
+        item { IncomingRow(incoming, contactLabel, actions.openIncoming) }
     }
     if (state.outgoing) {
         item {
@@ -144,6 +123,31 @@ private fun LazyListScope.inboxRows(
                 Text(answer)
             }
         }
+    }
+}
+
+@Composable
+private fun IncomingRow(incoming: PreparedRequest, contactLabel: String, onClick: () -> Unit) {
+    val now = rememberMinuteNow(incoming.expiresAt)
+    ListItem(
+        supportingContent = {
+            Text(deadlineText(incoming.freshness, incoming.expiresAt, now))
+        },
+        trailingContent = {
+            Icon(
+                painterResource(R.drawable.request_disclosure),
+                contentDescription = null,
+                modifier = Modifier.testTag(INBOX_DISCLOSURE_TAG),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        },
+        modifier =
+            Modifier.clickable(
+                onClickLabel = stringResource(R.string.inbox_review_request),
+                onClick = onClick,
+            ),
+    ) {
+        Text(stringResource(R.string.inbox_incoming, contactLabel))
     }
 }
 
