@@ -374,7 +374,7 @@ class ReviewScreenTest {
     }
 
     @Test
-    fun theConfirmationStepShowsThePromptLineOnlyForTwoPrompts() {
+    fun theConfirmationStepShowsThePromptLineForTwoPrompts() {
         show(model(request(terms = CLAIM, prompts = 2)), DecisionState.Confirming)
         compose.waitForIdle()
         compose.onNode(hasText(PROMPT_LINE) and hasAnyAncestor(isDialog())).assertExists()
@@ -382,10 +382,14 @@ class ReviewScreenTest {
 
     @Test
     fun theConfirmationStepShowsNoPromptLineForThreePrompts() {
+        compose.mainClock.autoAdvance = false
         show(model(request(terms = CLAIM, prompts = 3)), DecisionState.Confirming)
-        compose.waitForIdle()
-        compose.onNode(hasText(APPROVE_CLAIM) and hasAnyAncestor(isDialog())).assertExists()
+        compose.mainClock.advanceTimeBy(FRAMES)
+        focusDialog(true)
+        compose.mainClock.advanceTimeBy(INPUT_PROTECTION_MILLIS + FRAMES)
+        compose.onNode(hasText(APPROVE_CLAIM) and hasAnyAncestor(isDialog())).assertIsEnabled()
         assertEquals(0, compose.onAllNodes(hasText(PROMPT_LINE)).fetchSemanticsNodes().size)
+        compose.onNode(isDialog()).assertAccessible()
     }
 
     @Test

@@ -6,8 +6,10 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
@@ -129,7 +131,20 @@ class InboxScreenTest {
         show(CONTACT.copy(incoming = request()), "Paired device")
         val symbol = compose.onNodeWithTag(INBOX_DISCLOSURE_TAG, useUnmergedTree = true)
         symbol.assertIsDisplayed()
-        symbol.assert(hasAnyAncestor(hasClickAction()))
+        symbol.assert(
+            hasAnyAncestor(
+                SemanticsMatcher("opens the review") {
+                    it.config.getOrNull(SemanticsActions.OnClick)?.label == "Review the request"
+                },
+            ),
+        )
+        assertEquals(
+            1,
+            compose
+                .onAllNodes(hasClickAction() and hasText("Contact check from Paired device"))
+                .fetchSemanticsNodes()
+                .size,
+        )
         assertEquals(
             null,
             symbol.fetchSemanticsNode().config.getOrNull(SemanticsProperties.ContentDescription),
