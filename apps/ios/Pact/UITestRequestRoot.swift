@@ -58,7 +58,12 @@
             _ approvals: any ApprovalService
         ) -> DecisionFlowModel {
             DecisionFlowModel(
-                review: fixture.review(launch: UITestRequestLaunch.launchDate),
+                review: fixture.review(
+                    launch: UITestRequestLaunch.launchDate,
+                    lifetime: UITestRequestLaunch.lifetime(
+                        arguments: ProcessInfo.processInfo.arguments
+                    )
+                ),
                 service: approvals
             )
         }

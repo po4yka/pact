@@ -3,6 +3,7 @@
 import Foundation
 import PactAbout
 import PactCoreFFI
+import PactDesign
 import PactVault
 import SwiftUI
 
@@ -41,6 +42,7 @@ struct RootView: View {
             Tab("Contacts", systemImage: "person.2", value: RootTab.contacts) { ContactPractice() }
             Tab("About", systemImage: "info.circle", value: RootTab.about) { AboutFlow() }
         }
+        .environment(\.hapticFeedbackEnabled, vault.hapticsEnabled)
     }
 
     /// The practice. A debug build with the fake core can show a request

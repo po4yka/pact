@@ -3,6 +3,7 @@
 import Foundation
 import PactCoreFFI
 import PactDesign
+import SwiftUI
 import Testing
 
 @testable import PactRequests
@@ -106,5 +107,74 @@ import Testing
         let updates = DeadlineText.updates(until: end, from: start)
         #expect(updates == [start.addingTimeInterval(30), start.addingTimeInterval(90), end])
         #expect(DeadlineText.updates(until: start, from: end).isEmpty)
+    }
+
+    @Test func theResultPlaysNoHapticWhenTheVaultTurnedHapticsOff() {
+        let approved = outcome([confirmed], decision: .approve)
+        let failed = outcome([ResultFact(subject: .responseOwner, status: .failed)], decision: nil)
+        #expect(ResultPresentation.sensoryFeedback(for: approved, enabled: true) == .success)
+        #expect(ResultPresentation.sensoryFeedback(for: failed, enabled: true) == .error)
+        #expect(ResultPresentation.sensoryFeedback(for: approved, enabled: false) == nil)
+        #expect(ResultPresentation.sensoryFeedback(for: failed, enabled: false) == nil)
+    }
+
+    private var utc: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC") ?? .gmt
+        return calendar
+    }
+
+    @Test func aDeferredDeadlineShowsTheDateOnlyWhenItIsNotToday() {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let english = Locale(identifier: "en")
+        let today = String(
+            localized: DeadlineText.deferredText(
+                until: now.addingTimeInterval(6 * 3600),
+                now: now,
+                locale: english,
+                calendar: utc
+            )
+        )
+        let tomorrow = String(
+            localized: DeadlineText.deferredText(
+                until: now.addingTimeInterval(20 * 3600),
+                now: now,
+                locale: english,
+                calendar: utc
+            )
+        )
+        #expect(today.hasPrefix("Answer by"))
+        #expect(!today.contains("2027"), "\(today)")
+        #expect(!today.contains("Jan"), "\(today)")
+        #expect(tomorrow.contains("Jan 16, 2027"), "\(tomorrow)")
+        let expired = String(
+            localized: DeadlineText.deferredText(
+                until: now,
+                now: now,
+                locale: english,
+                calendar: utc
+            )
+        )
+        #expect(expired == String(localized: requestsText("The request expired")))
+    }
+
+    @Test func theDeferredDeadlineTextUpdatesAtTheStartOfItsDayAndAtTheDeadline() {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let tomorrow = now.addingTimeInterval(20 * 3600)
+        let midnight = Date(timeIntervalSince1970: 1_800_057_600)
+        #expect(
+            DeadlineText.deferredUpdates(until: tomorrow, from: now, calendar: utc)
+                == [midnight, tomorrow]
+        )
+        let later = now.addingTimeInterval(3600)
+        #expect(DeadlineText.deferredUpdates(until: later, from: now, calendar: utc) == [later])
+        #expect(DeadlineText.deferredUpdates(until: now, from: later, calendar: utc).isEmpty)
+    }
+
+    @Test func aFailureDoesNotOfferReviewAgainAfterTheDeadline() {
+        let now = Date(timeIntervalSince1970: 1_000)
+        let deadline = now.addingTimeInterval(90)
+        #expect(RequestFlowView.failureUpdates(until: deadline, from: now) == [deadline])
+        #expect(RequestFlowView.failureUpdates(until: now, from: deadline).isEmpty)
     }
 }
