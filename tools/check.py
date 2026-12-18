@@ -129,8 +129,8 @@ CHECKS: tuple[Check, ...] = (
           ci=_same("./gradlew -Ppact.ktfmt=true ktfmtCheck")),
     Check(
         "android", "build, lint, module rules",
-        "./gradlew --warning-mode=fail assembleDebug :app:lintRelease checkModuleRules", cwd="apps/android",
-        ci=_same("./gradlew --warning-mode=fail assembleDebug :app:lintRelease checkModuleRules"),
+        "./gradlew --warning-mode=fail assembleDebug :core:platform:assembleDebugAndroidTest :app:lintRelease checkModuleRules", cwd="apps/android",
+        ci=_same("./gradlew --warning-mode=fail assembleDebug :core:platform:assembleDebugAndroidTest :app:lintRelease checkModuleRules"),
     ),
     Check(
         "android", "Stage B application",

@@ -48,6 +48,7 @@ internal object ConnectedTests {
                 ),
             ":core:platform" to
                 mapOf(
+                    "$PLATFORM.BiometricEnrollmentDeviceTest" to 1,
                     "$PLATFORM.KeystoreSecureStorageDeviceTest" to 5,
                     "$PLATFORM.SecretItemLengthDeviceTest" to 1,
                     "$PLATFORM.SlotTransferTest" to 1,
