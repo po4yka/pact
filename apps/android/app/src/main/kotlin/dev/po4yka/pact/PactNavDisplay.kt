@@ -40,6 +40,7 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.serialization.SavedStateConfiguration
+import dev.po4yka.pact.core.designsystem.PactTheme
 import dev.po4yka.pact.core.designsystem.PaneBackHandler
 import dev.po4yka.pact.core.designsystem.backPreview
 import dev.po4yka.pact.core.designsystem.rememberBackProgress
@@ -148,6 +149,7 @@ fun PactNavDisplay(
         val pane = (backStack.last() as? ProfileKey)?.takeIf { split }
         val backProgress = rememberBackProgress()
         val transitions = rememberNavTransitions()
+        val shareProfile = !split && PactTheme.motionEnabled
         val decorators =
             listOf(
                 rememberSaveableStateHolderNavEntryDecorator<NavKey>(),
@@ -156,7 +158,7 @@ fun PactNavDisplay(
         key(current) {
             SharedTransitionLayout {
                 val bounds: @Composable (String) -> Modifier = { id ->
-                    if (split) Modifier
+                    if (!shareProfile) Modifier
                     else
                         Modifier.sharedBounds(
                             sharedContentState = rememberSharedContentState(id),

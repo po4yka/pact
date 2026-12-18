@@ -65,16 +65,18 @@ class VaultMotionTest {
     @Test
     fun aCancelledBackGestureKeepsTheDetail() {
         val systemBack = openIncomingRequests()
-        compose.runOnUiThread {
-            systemBack.dispatchOnBackStarted(backEvent(0f))
-            systemBack.dispatchOnBackProgressed(backEvent(0.5f))
+        for (progress in listOf(0.25f, 0.5f, 0.9f)) {
+            compose.runOnUiThread {
+                systemBack.dispatchOnBackStarted(backEvent(0f))
+                systemBack.dispatchOnBackProgressed(backEvent(progress))
+            }
+            compose.waitForIdle()
+            compose.onNodeWithText("Stored data").assertExists()
+            compose.runOnUiThread { systemBack.dispatchOnBackCancelled() }
+            compose.waitForIdle()
+            compose.onNodeWithText("Recipient key generation 2").assertExists()
+            compose.onNodeWithText("Stored data").assertDoesNotExist()
         }
-        compose.waitForIdle()
-        compose.onNodeWithText("Stored data").assertExists()
-        compose.runOnUiThread { systemBack.dispatchOnBackCancelled() }
-        compose.waitForIdle()
-        compose.onNodeWithText("Recipient key generation 2").assertExists()
-        compose.onNodeWithText("Stored data").assertDoesNotExist()
     }
 
     @Test

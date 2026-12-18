@@ -358,6 +358,12 @@ class AboutContentTest {
         composeRule.onRoot().assertAccessible()
         composeRule.onNodeWithText("Pact-Vault-1").performClick()
         composeRule.onNodeWithText("Implemented candidate").assertIsDisplayed()
+        for (available in listOf(719, 720, 721)) {
+            composeRule.runOnIdle { width.value = available.dp }
+            val list = composeRule.onNodeWithText("About Pact")
+            if (available < 720) list.assertDoesNotExist() else list.assertIsDisplayed()
+            composeRule.onNodeWithText("Implemented candidate").assertIsDisplayed()
+        }
         composeRule.runOnIdle { width.value = 320.dp }
         composeRule.onNodeWithText("About Pact").assertDoesNotExist()
         composeRule.onNodeWithText("Pact-Vault-1").assertIsDisplayed()
