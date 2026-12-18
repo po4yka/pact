@@ -59,7 +59,7 @@ nonisolated final class AboutFlowUITests: XCTestCase {
         XCTAssertTrue(support.waitForExistence(timeout: Self.timeout))
         if !signing.firstMatch.exists { support.tap() }
         XCTAssertTrue(signing.firstMatch.waitForExistence(timeout: Self.timeout))
-        try app.performAccessibilityAudit()
+        try Self.audit(app, for: .all) { _ in false }
         if title == "Check again" {
             XCTAssertTrue(
                 app.staticTexts.matching(
@@ -137,11 +137,11 @@ nonisolated final class AboutFlowUITests: XCTestCase {
         let tabBar = app.tabBars.firstMatch
         XCTAssertTrue(tabBar.waitForExistence(timeout: Self.timeout))
         XCTAssertLessThanOrEqual(version.frame.maxY, tabBar.frame.minY)
-        try app.performAccessibilityAudit()
+        try Self.audit(app, for: .all) { _ in false }
 
         profileRow("Pact-Sign-1", in: app).tap()
         XCTAssertTrue(app.navigationBars["Pact-Sign-1"].waitForExistence(timeout: Self.timeout))
-        try app.performAccessibilityAudit()
+        try Self.audit(app, for: .all) { _ in false }
     }
 
     @MainActor
