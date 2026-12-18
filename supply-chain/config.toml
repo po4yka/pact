@@ -4,6 +4,12 @@
 [cargo-vet]
 version = "0.10"
 
+[imports.isrg]
+url = "https://raw.githubusercontent.com/divviup/libprio-rs/main/supply-chain/audits.toml"
+
+[imports.mozilla]
+url = "https://raw.githubusercontent.com/mozilla/supply-chain/main/audits.toml"
+
 [[exemptions.aead]]
 version = "0.6.1"
 criteria = "safe-to-deploy"
@@ -683,11 +689,6 @@ criteria = "safe-to-deploy"
 version = "0.6.1"
 criteria = "safe-to-deploy"
 notes = "Owner-approved local vault dependency, 2 December 2026. This exemption records no source audit."
-
-[[exemptions.untrusted]]
-version = "0.9.0"
-criteria = "safe-to-deploy"
-notes = "Stage B-only dependency of approval-exchange, 17 December 2026. Reached through ring 0.17.14 and rustls-webpki 0.103.17, which parse input with it. This exemption records no source audit."
 
 [[exemptions.vcpkg]]
 version = "0.2.15"
