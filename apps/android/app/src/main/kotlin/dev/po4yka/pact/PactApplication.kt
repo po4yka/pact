@@ -99,7 +99,7 @@ class PactApplication : Application() {
  * The names of this device for the pairing offer, in the order of preference: the device name of
  * the system settings, then the model name. Both need no permission.
  */
-private fun Context.deviceNames(): List<String> =
+internal fun Context.deviceNames(): List<String> =
     listOfNotNull(
         Settings.Global.getString(contentResolver, Settings.Global.DEVICE_NAME),
         Build.MODEL,

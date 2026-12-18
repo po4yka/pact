@@ -50,4 +50,6 @@ pub use qr::{TrialQrDecoder, TrialQrEncoder, TrialQrKind, TrialQrProgress};
 uniffi::setup_scaffolding!("pact_trial");
 
 #[cfg(test)]
+mod name_tests;
+#[cfg(test)]
 mod tests;
