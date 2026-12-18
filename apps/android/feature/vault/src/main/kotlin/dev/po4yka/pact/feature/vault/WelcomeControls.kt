@@ -174,13 +174,9 @@ internal fun WelcomeFooter(
     val last = frame.start.page == WelcomeStep.Practice || frame.end.page == WelcomeStep.Practice
     val target = if (last) WelcomeStep.Practice else WelcomeStep.Ready
     if (frame.start.page != target && frame.end.page != target) return
-    val primary = WelcomeControl.Primary.visibility(frame)
-    val secondary = WelcomeControl.Secondary.visibility(frame)
     val current = navigation.active && page == target
-    if (current || primary > 0f || secondary > 0f) {
-        WelcomeChoices(last, primary, secondary, current, navigation.press) { first ->
-            navigation.choose(last, first, go)
-        }
+    WelcomeChoices(last, frame, current, navigation.press) { first ->
+        navigation.choose(last, first, go)
     }
 }
 
@@ -292,12 +288,14 @@ private fun SceneArrow(back: Boolean, onClick: () -> Unit) {
 @Composable
 private fun WelcomeChoices(
     last: Boolean,
-    primary: Float,
-    secondary: Float,
+    frame: WelcomeFrame,
     current: Boolean,
     press: WelcomePress,
     choose: (Boolean) -> Unit,
 ) {
+    val primary = WelcomeControl.Primary.visibility(frame)
+    val secondary = WelcomeControl.Secondary.visibility(frame)
+    if (!current && primary <= 0f && secondary <= 0f) return
     val action = Modifier.fillMaxWidth().heightIn(min = 56.dp)
     val colors = MaterialTheme.colorScheme
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
