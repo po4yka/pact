@@ -2,6 +2,10 @@
 
 package dev.po4yka.pact.feature.request
 
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.icu.text.MeasureFormat
 import android.icu.util.Measure
 import android.icu.util.MeasureUnit
@@ -10,12 +14,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.LifecycleStartEffect
 import dev.po4yka.pact.core.ffi.Freshness
 import java.time.Duration
 import java.time.Instant
@@ -29,13 +35,16 @@ private const val SECONDS_PER_MINUTE = 60L
 
 /**
  * The time of [LocalReviewClock], read again each time the whole minutes before [deadline] change
- * (docs/DESIGN.md §6.1). Pact shows no countdown in seconds.
+ * (docs/DESIGN.md §6.1). Pact shows no countdown in seconds. While the screen is started, a change
+ * of the device clock or of the time zone reads the time again at once.
  */
 @Composable
 internal fun rememberMinuteNow(deadline: Instant): Instant {
     val clock = LocalReviewClock.current
+    val changes = rememberClockChanges()
     var now by remember(clock, deadline) { mutableStateOf(clock.instant()) }
-    LaunchedEffect(clock, deadline) {
+    LaunchedEffect(clock, deadline, changes) {
+        now = clock.instant()
         while (now < deadline) {
             val remaining = Duration.between(now, deadline).toMillis()
             delay(remaining % MILLIS_PER_MINUTE + 1)
@@ -43,6 +52,32 @@ internal fun rememberMinuteNow(deadline: Instant): Instant {
         }
     }
     return now
+}
+
+/**
+ * The number of changes of the device clock and of the time zone while the screen is started. The
+ * user can set the clock by hand, so the time of a delay is then not correct.
+ */
+@Composable
+private fun rememberClockChanges(): Int {
+    val context = LocalContext.current
+    var changes by remember { mutableIntStateOf(0) }
+    LifecycleStartEffect(context) {
+        val receiver =
+            object : BroadcastReceiver() {
+                override fun onReceive(context: Context, intent: Intent) {
+                    changes++
+                }
+            }
+        val filter =
+            IntentFilter().apply {
+                addAction(Intent.ACTION_TIME_CHANGED)
+                addAction(Intent.ACTION_TIMEZONE_CHANGED)
+            }
+        context.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+        onStopOrDispose { context.unregisterReceiver(receiver) }
+    }
+    return changes
 }
 
 /**

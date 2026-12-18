@@ -13,6 +13,8 @@ import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestTerms
 import java.time.Clock
+import java.time.Instant
+import java.time.ZoneId
 
 /**
  * The contact who asks, as the contact header shows it (docs/DESIGN.md §4).
@@ -74,11 +76,21 @@ data class DecisionActions(
     }
 }
 
+/**
+ * The clock of the device. Its time zone is the current default time zone, so a change of the time
+ * zone of the device applies at the next read.
+ */
+private object DeviceClock : Clock() {
+    override fun getZone(): ZoneId = ZoneId.systemDefault()
+
+    override fun withZone(zone: ZoneId): Clock = Clock.system(zone)
+
+    override fun instant(): Instant = Instant.now()
+}
+
 /** The clock of the deadline text. Tests give a fixed clock. */
 @Suppress("ComposeCompositionLocalUsage")
-val LocalReviewClock: ProvidableCompositionLocal<Clock> = staticCompositionLocalOf {
-    Clock.systemDefaultZone()
-}
+val LocalReviewClock: ProvidableCompositionLocal<Clock> = staticCompositionLocalOf { DeviceClock }
 
 /** The label of [decision] for the intent of this request (docs/DESIGN.md §5.2, §6 item 3). */
 @Composable
