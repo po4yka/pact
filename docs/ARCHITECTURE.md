@@ -1828,28 +1828,31 @@ A simulator is useful for UI logic, but it does not confirm hardware guarantees.
 
 #### 17.4.1. Android: biometric enrollment and the vault wrapping key
 
-An emulator has only a software KeyMint, and an enrollment needs a person. Thus CI cannot show that a new biometric enrollment keeps the vault wrapping key. Do this test by hand on a physical device before each release, and also after each change of the key spec of `KeystoreSecureStorage`.
+Run this test on a physical device before each release and after each change to the wrapping key specification. `WrappingKeyInfoDeviceTest` checks the properties of a test key. Only the manual steps below check that Pact can still open the same vault after a change to biometric enrollment.
 
 Preconditions:
 
-- A physical Android device with a secure lock screen and at least one enrolled strong biometric.
-- The key is in the TEE or StrongBox. To check this, run `WrappingKeyInfoDeviceTest` in `apps/android`. The test `secureHardwareEnforcesTheAuthentication` must pass. If the test runner reports it as skipped, the device is not applicable.
+- Use a physical Android test device with a secure screen lock and an enrolled strong biometric. Use a test profile with no existing Pact vault. Keep the screen lock and the original biometric throughout the test.
+- From `apps/android`, run both tests on the same device and commit as the manual test.
 
   ```bash
   ./gradlew :core:platform:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=dev.po4yka.pact.core.platform.WrappingKeyInfoDeviceTest
   ```
 
-Procedure, with the debug build of the release commit:
+- Check the test report. Both `theWrappingKeyHasThePromisedRestrictions` and `secureHardwareEnforcesTheAuthentication` must pass. A skipped test does not qualify the device. To identify the security level, inspect `info.securityLevel` in the debugger in `secureHardwareEnforcesTheAuthentication` before the assumption. Record `SECURITY_LEVEL_TRUSTED_ENVIRONMENT` as TEE or `SECURITY_LEVEL_STRONGBOX` as StrongBox.
 
-1. Open Pact. Select **Create vault** and authorize with the enrolled biometric. Save a vault name, then select **Lock vault**.
-2. Select **Unlock vault** and authorize with the same biometric. The vault opens and shows the saved name.
-3. Lock the vault. In the system settings, enroll one more biometric, for example a second fingerprint.
-4. Select **Unlock vault** and authorize with the new biometric. Then lock the vault and unlock it with the device credential.
-5. Remove the biometric that you added in step 3, and unlock the vault one more time.
+Procedure with the debug build of the commit under test:
 
-Expected result: each unlock in steps 4 and 5 opens the vault and shows the saved name. The test fails if Pact shows "Pact could not open or update the vault." (an invalidated key maps to a storage failure) or if Pact asks to create a new vault.
+1. Open Pact. Select **Create vault** and authenticate with the original biometric. Select **Vault name**, choose a different name, and select **Save name**. Wait for **Name saved.** Then select **Lock vault**.
+2. Select **Unlock vault** and authenticate with the original biometric. Check the saved name and lock the vault.
+3. In the system settings, enroll one more biometric, for example a second fingerprint.
+4. Unlock the vault with the new biometric. Check the saved name and lock the vault.
+5. Unlock the vault with the device credential. Check the saved name and lock the vault.
+6. In the system settings, remove only the biometric that you added in step 3. Unlock the vault with the original biometric and check the saved name.
 
-Record each run in this table, in the same change as the release.
+Each unlock must open the same vault and show the name saved in step 1. Fail the test if the name changes, Pact asks to create a new vault, or Pact cannot open the vault. For a storage failure, the English UI shows **Vault unavailable** and "Pact cannot access the vault. Check your device settings and try again."
+
+Record each run in this table. For a failure or a skipped test, include the step or test name and the reason. Include the release result in the same change as the release.
 
 | Date | Pact commit | Device and Android version | Security level | Result |
 | --- | --- | --- | --- | --- |
