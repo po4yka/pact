@@ -42,7 +42,17 @@ extension PactApp {
 }
 
 final class PactAppDelegate: NSObject, UIApplicationDelegate {
-    let composition = AppComposition.forLaunch()
+    let composition: AppComposition
+
+    override convenience init() {
+        self.init(composition: .forLaunch())
+    }
+
+    /// Tests give a composition with a fake core.
+    init(composition: AppComposition) {
+        self.composition = composition
+        super.init()
+    }
 
     func application(
         _ application: UIApplication,

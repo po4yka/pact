@@ -67,32 +67,12 @@ class BiometricEnrollmentDeviceTest {
             ActivityScenario.launch(PromptTestActivity::class.java).use { scenario ->
                 lateinit var host: Activity
                 scenario.onActivity { host = it }
-                val prompt =
-                    if (phase == null) {
-                        BiometricPromptAuthorizer(
-                            { host },
-                            "Pact test",
-                            "Confirm the test operation",
-                        )
-                    } else {
-                        EnrollmentPrompt(host, phase == "credential")
-                    }
+                val prompt = promptFor(host, phase)
                 val storage =
                     KeystoreSecureStorage(SecretFileStore(directory), keys, prompt) {
                         lock.isDeviceSecure
                     }
-                when (phase) {
-                    null -> {
-                        storage.protect(item, policy, probe)
-                        verify(storage, probe)
-                    }
-                    "create" -> storage.protect(item, policy, probe)
-                    "baseline",
-                    "added",
-                    "credential",
-                    "removed" -> verify(storage, probe)
-                    else -> error("Unknown enrollment phase")
-                }
+                runPhase(phase, storage, probe)
                 if (phase != null) {
                     val result = Bundle()
                     result.putString("pactLevel", keys.level().name)
@@ -102,6 +82,28 @@ class BiometricEnrollmentDeviceTest {
             }
         } finally {
             if (phase == null) cleanup()
+        }
+    }
+
+    private fun promptFor(host: Activity, phase: String?): CipherAuthorizer =
+        if (phase == null) {
+            BiometricPromptAuthorizer({ host }, "Pact test", "Confirm the test operation")
+        } else {
+            EnrollmentPrompt(host, phase == "credential")
+        }
+
+    private fun runPhase(phase: String?, storage: KeystoreSecureStorage, probe: ByteArray) {
+        when (phase) {
+            null -> {
+                storage.protect(item, policy, probe)
+                verify(storage, probe)
+            }
+            "create" -> storage.protect(item, policy, probe)
+            "baseline",
+            "added",
+            "credential",
+            "removed" -> verify(storage, probe)
+            else -> error("Unknown enrollment phase")
         }
     }
 

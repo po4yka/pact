@@ -270,15 +270,18 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
         XCTAssertFalse(Self.holdsText("", in: formatFrame, window: window, largeText: false))
     }
 
-    /// The incoming row is one button. VoiceOver reads its texts and not the
-    /// chevron at its trailing edge.
+    /// The incoming row is one button. VoiceOver reads the label of the button:
+    /// its texts, and not the chevron at its trailing edge ("Forward").
+    ///
+    /// The test tree of XCUITest also shows the children of a button, and the
+    /// hidden chevron is one of them. VoiceOver does not move into a button,
+    /// so the test checks the label and not the children.
     @MainActor
     private func assertIncomingRowIsOneTarget(_ app: XCUIApplication) {
         let row: XCUIElement = app.buttons["inbox.incoming"]
         XCTAssertTrue(row.exists, "The incoming row is not a button")
         XCTAssertTrue(row.label.hasPrefix("Contact check from"), row.label)
         XCTAssertFalse(row.label.localizedCaseInsensitiveContains("forward"), row.label)
-        XCTAssertEqual(row.images.count, 0, "VoiceOver can find the chevron")
     }
 
     /// Waits until the frame of `element` is the same in two reads 0.3 s apart.
