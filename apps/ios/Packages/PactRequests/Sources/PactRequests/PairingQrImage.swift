@@ -155,9 +155,9 @@ struct PairingQrImage: View {
         .frame(maxWidth: 360)
         .accessibilityHidden(true)
         .task(id: part) {
-            guard let matrix = await QrMatrix.render(part), let made = matrix.image() else {
-                return
-            }
+            guard let matrix = await QrMatrix.render(part), let made = matrix.image(),
+                !Task.isCancelled
+            else { return }
             image = made
         }
     }

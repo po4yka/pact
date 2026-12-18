@@ -75,6 +75,10 @@ public final class PairingModel {
     @ObservationIgnored private var pending: PairingCode?
     @ObservationIgnored private var ticker: Task<Void, Never>?
     @ObservationIgnored private var ignored = 0
+    /// True after `dispose()`. A call of the core that returns later then
+    /// changes nothing: it starts no cycle and does not lock the session,
+    /// which a new pairing may use already.
+    @ObservationIgnored private var disposed = false
 
     /// Creates the flow. `exit` ends it and returns to the inbox. `sleep`
     /// waits between two QR parts; a test can replace it.
@@ -196,6 +200,7 @@ public final class PairingModel {
         await exclusive {
             do throws(PairingFailure) {
                 try await self.session.pair()
+                guard !self.disposed else { return }
                 self.release()
                 self.step = .waiting
             } catch {
@@ -237,6 +242,7 @@ public final class PairingModel {
     /// Drops the QR parts and the reader, and stops the cycle of the parts.
     /// The owner calls it before it drops the model.
     public func dispose() {
+        disposed = true
         release()
     }
 
@@ -244,6 +250,7 @@ public final class PairingModel {
         do throws(PairingFailure) {
             var bytes = try await exchange == 1 ? session.offer() : session.introduce()
             defer { bytes.resetBytes(in: 0..<bytes.count) }
+            guard !disposed else { return }
             let next = try session.qrParts(Self.message(exchange), bytes: bytes)
             release()
             parts = next
@@ -297,6 +304,7 @@ public final class PairingModel {
             let code =
                 try await exchange == 1
                 ? session.compare(peer: bytes) : session.inspect(introduction: bytes)
+            guard !disposed else { return }
             reader = nil
             pending = code
             show(exchange, scanned: true)
@@ -338,6 +346,7 @@ public final class PairingModel {
 
     /// Stops the pairing and locks the session at once.
     private func stop(_ reason: PairingStopReason) {
+        guard !disposed else { return }
         release()
         session.lock()
         step = .stopped(reason)

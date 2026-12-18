@@ -89,9 +89,17 @@ nonisolated final class FakePairingSession: PairingSession {
             PairingCode(position: 2, total: 2, groups: ["EF56", "GH78"], deviceName: "Peer iPhone")
         )
         var pairResult: Result<Void, PairingFailure> = .success(())
+        var offerResult: Result<Data, PairingFailure> = .success(Data("A-OFFER".utf8))
     }
 
     let state = Mutex(State())
+    /// With `gated`, the offer waits until the test yields to `gate`.
+    let gated: Bool
+    let gate = AsyncStream<Void>.makeStream()
+
+    init(gated: Bool = false) {
+        self.gated = gated
+    }
 
     var calls: [String] { state.withLock { $0.calls } }
     var locks: Int { state.withLock { $0.locks } }
@@ -102,7 +110,10 @@ nonisolated final class FakePairingSession: PairingSession {
 
     func offer() async throws(PairingFailure) -> Data {
         record("offer")
-        return Data("A-OFFER".utf8)
+        if gated {
+            for await _ in gate.stream { break }
+        }
+        return try state.withLock { $0.offerResult }.get()
     }
 
     func compare(peer: Data) async throws(PairingFailure) -> PairingCode {
@@ -349,6 +360,36 @@ struct PairingModelTests {
                 )
         )
         #expect(!session.calls.contains("pair"))
+    }
+
+    /// The inbox locks while the offer runs: the model is dropped, and the
+    /// offer that returns later starts no cycle of the parts.
+    @Test func anOfferAfterTheDisposeStartsNoCycle() async {
+        let session = FakePairingSession(gated: true)
+        let model = PairingModel(session: session) {}
+        let start = Task { await model.start() }
+        while session.calls.isEmpty { await Task.yield() }
+        model.dispose()
+        session.gate.continuation.yield()
+        await start.value
+        #expect(model.part == nil)
+        #expect(session.calls == ["offer"])
+        #expect(session.locks == 0)
+    }
+
+    /// A failure that returns after the dispose does not lock the session,
+    /// which a new pairing may use already.
+    @Test func aFailureAfterTheDisposeDoesNotLockTheSession() async {
+        let session = FakePairingSession(gated: true)
+        session.state.withLock { $0.offerResult = .failure(.failure) }
+        let model = PairingModel(session: session) {}
+        let start = Task { await model.start() }
+        while session.calls.isEmpty { await Task.yield() }
+        model.dispose()
+        session.gate.continuation.yield()
+        await start.value
+        #expect(session.locks == 0)
+        #expect(model.step != .stopped(.failure))
     }
 
     @Test func closeAbandonsThePairingAndLocksTheSession() async {
