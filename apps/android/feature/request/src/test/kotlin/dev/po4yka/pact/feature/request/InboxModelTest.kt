@@ -37,7 +37,7 @@ private val ANSWER_BYTES = byteArrayOf(9, 8, 7)
 
 private fun preparedRequest(): PreparedRequest = request()
 
-private class FakeSession : RequestSession {
+internal class FakeSession : RequestSession {
     var contact: String? = "device"
     var rejectNext = false
     var decisionFailure: DecisionFailure? = null

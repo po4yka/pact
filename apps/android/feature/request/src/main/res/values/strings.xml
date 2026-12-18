@@ -121,8 +121,10 @@
     <string name="send_explain_title">Before you send</string>
     <string name="send_explain_text">The app that you send with can see that you send Pact data, and to whom. It cannot read the message. The company that runs the app can keep this information and give it to others.</string>
     <string name="send_explain_continue">Continue</string>
+    <string name="requests_open_security_settings">Open security settings</string>
     <string name="requests_set_lock_title">Set a screen lock</string>
     <string name="requests_set_lock">Set a PIN, pattern or password in Android settings. Pact checks again when you return.</string>
+    <string name="pairing_close">Close pairing</string>
     <string name="pairing_start_title">Pair with a contact</string>
     <string name="pairing_start_text">Meet the person. Both phones show a code and scan the code on the other phone, then you compare two codes.</string>
     <string name="pairing_start_first">Start pairing</string>
