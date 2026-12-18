@@ -54,7 +54,6 @@ private const val SHOTS = "src/test/screenshots"
 private const val FRAMES = 32L
 private const val APPROVE_CLAIM = "Confirm that I asked for 25\u202F000.00\u00A0GEL"
 
-@OptIn(ExperimentalRoborazziApi::class)
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w390dp-h1800dp-xxhdpi")
@@ -226,6 +225,94 @@ class ReviewScreenTest {
         assertEquals(listOf(Decision.Decline), decisions)
     }
 
+    @Test
+    fun atTheDefaultTextSizeTheDecisionsShareOneRowWithTheSameWidth() {
+        show(model(), DecisionState.Reviewing)
+        val approve =
+            compose
+                .onNodeWithText("Answer the contact check")
+                .performScrollTo()
+                .fetchSemanticsNode()
+                .boundsInRoot
+        val decline = compose.onNodeWithText("Decline request").fetchSemanticsNode().boundsInRoot
+        assertEquals(approve.top, decline.top)
+    }
+
+    @Test
+    fun theReturnKeySelectsNoDecision() {
+        val decisions = mutableListOf<Decision>()
+        compose.setContent {
+            Themed {
+                RequestScreen(
+                    model(),
+                    DecisionState.Reviewing,
+                    NO_ACTIONS.copy(select = { decisions += it }),
+                )
+            }
+        }
+        listOf("Answer the contact check", "Decline request").forEach { label ->
+            compose.onNodeWithText(label).performScrollTo().requestFocus().performKeyInput {
+                pressKey(Key.Enter)
+                pressKey(Key.NumPadEnter)
+            }
+        }
+        assertTrue(decisions.isEmpty())
+    }
+
+    /**
+     * TalkBack starts the review at the contact header (docs/DESIGN.md §5.2): the header comes
+     * before the close action of the top app bar and before each decision button.
+     */
+    @Test
+    fun talkBackReadsTheContactHeaderFirst() {
+        show(model(), DecisionState.Reviewing)
+        val header = compose.onNodeWithText("Anna", useUnmergedTree = true).fetchSemanticsNode()
+        val close =
+            compose
+                .onNodeWithContentDescription("Close the request", useUnmergedTree = true)
+                .fetchSemanticsNode()
+        val decline =
+            compose.onNodeWithText("Decline request", useUnmergedTree = true).fetchSemanticsNode()
+        assertTrue(readsBefore(header, close))
+        assertTrue(readsBefore(header, decline))
+    }
+
+    /** After the decision, the screens keep the standard order: the top app bar comes first. */
+    @Test
+    fun theSignedAnswerKeepsTheTopAppBarFirst() {
+        show(model(), DecisionState.Signed(SignedAnswer(byteArrayOf(1), Decision.Approve)))
+        val close =
+            compose
+                .onNodeWithContentDescription("Close the request", useUnmergedTree = true)
+                .fetchSemanticsNode()
+        val send =
+            compose.onNodeWithText("Send the answer", useUnmergedTree = true).fetchSemanticsNode()
+        assertTrue(readsBefore(close, send))
+    }
+
+    @Test
+    fun aPromptCountOtherThanTwoShowsNoPromptLine() {
+        show(model(request(terms = CLAIM, prompts = 3)), DecisionState.Reviewing)
+        compose.onNodeWithText(APPROVE_CLAIM).performScrollTo().assertIsDisplayed()
+        assertEquals(0, compose.onAllNodes(hasText(PROMPT_LINE)).fetchSemanticsNodes().size)
+        compose.onRoot().assertAccessible()
+    }
+}
+
+@OptIn(ExperimentalRoborazziApi::class)
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w390dp-h1800dp-xxhdpi")
+class ConfirmationDialogTest {
+    @get:Rule val compose = createComposeRule()
+    @get:Rule val overlays = GrantHideOverlayWindowsRule()
+
+    private fun showConfirmation(model: ReviewModel, dark: Boolean = false) {
+        compose.setContent {
+            Themed(dark) { RequestScreen(model, DecisionState.Confirming, NO_ACTIONS) }
+        }
+    }
+
     /**
      * Gives the window of the dialog the focus, or takes it away, as the window manager does when
      * the step becomes visible or hidden. Robolectric gives no focus to a dialog window by itself.
@@ -283,7 +370,7 @@ class ReviewScreenTest {
     @Config(qualifiers = "ru-rRU-w390dp-h1800dp-xxhdpi")
     fun theRussianConfirmationStep() {
         compose.mainClock.autoAdvance = false
-        show(model(), DecisionState.Confirming)
+        showConfirmation(model())
         compose.mainClock.advanceTimeBy(FRAMES)
         focusDialog(true)
         compose.mainClock.advanceTimeBy(INPUT_PROTECTION_MILLIS + FRAMES)
@@ -293,89 +380,16 @@ class ReviewScreenTest {
     }
 
     @Test
-    fun atTheDefaultTextSizeTheDecisionsShareOneRowWithTheSameWidth() {
-        show(model(), DecisionState.Reviewing)
-        val approve =
-            compose
-                .onNodeWithText("Answer the contact check")
-                .performScrollTo()
-                .fetchSemanticsNode()
-                .boundsInRoot
-        val decline = compose.onNodeWithText("Decline request").fetchSemanticsNode().boundsInRoot
-        assertEquals(approve.top, decline.top)
-    }
-
-    @Test
-    fun theReturnKeySelectsNoDecision() {
-        val decisions = mutableListOf<Decision>()
-        compose.setContent {
-            Themed {
-                RequestScreen(
-                    model(),
-                    DecisionState.Reviewing,
-                    NO_ACTIONS.copy(select = { decisions += it }),
-                )
-            }
-        }
-        listOf("Answer the contact check", "Decline request").forEach { label ->
-            compose.onNodeWithText(label).performScrollTo().requestFocus().performKeyInput {
-                pressKey(Key.Enter)
-                pressKey(Key.NumPadEnter)
-            }
-        }
-        assertTrue(decisions.isEmpty())
-    }
-
-    @Test
     fun theWindowOfTheConfirmationStepIsSecure() {
-        show(model(), DecisionState.Confirming)
+        showConfirmation(model())
         compose.waitForIdle()
         val flags = checkNotNull(ShadowDialog.getLatestDialog().window).attributes.flags
         assertTrue(flags and WindowManager.LayoutParams.FLAG_SECURE != 0)
     }
 
-    /**
-     * TalkBack starts the review at the contact header (docs/DESIGN.md §5.2): the header comes
-     * before the close action of the top app bar and before each decision button.
-     */
-    @Test
-    fun talkBackReadsTheContactHeaderFirst() {
-        show(model(), DecisionState.Reviewing)
-        val header = compose.onNodeWithText("Anna", useUnmergedTree = true).fetchSemanticsNode()
-        val close =
-            compose
-                .onNodeWithContentDescription("Close the request", useUnmergedTree = true)
-                .fetchSemanticsNode()
-        val decline =
-            compose.onNodeWithText("Decline request", useUnmergedTree = true).fetchSemanticsNode()
-        assertTrue(readsBefore(header, close))
-        assertTrue(readsBefore(header, decline))
-    }
-
-    /** After the decision, the screens keep the standard order: the top app bar comes first. */
-    @Test
-    fun theSignedAnswerKeepsTheTopAppBarFirst() {
-        show(model(), DecisionState.Signed(SignedAnswer(byteArrayOf(1), Decision.Approve)))
-        val close =
-            compose
-                .onNodeWithContentDescription("Close the request", useUnmergedTree = true)
-                .fetchSemanticsNode()
-        val send =
-            compose.onNodeWithText("Send the answer", useUnmergedTree = true).fetchSemanticsNode()
-        assertTrue(readsBefore(close, send))
-    }
-
-    @Test
-    fun aPromptCountOtherThanTwoShowsNoPromptLine() {
-        show(model(request(terms = CLAIM, prompts = 3)), DecisionState.Reviewing)
-        compose.onNodeWithText(APPROVE_CLAIM).performScrollTo().assertIsDisplayed()
-        assertEquals(0, compose.onAllNodes(hasText(PROMPT_LINE)).fetchSemanticsNodes().size)
-        compose.onRoot().assertAccessible()
-    }
-
     @Test
     fun theConfirmationStepShowsThePromptLineForTwoPrompts() {
-        show(model(request(terms = CLAIM, prompts = 2)), DecisionState.Confirming)
+        showConfirmation(model(request(terms = CLAIM, prompts = 2)))
         compose.waitForIdle()
         compose.onNode(hasText(PROMPT_LINE) and hasAnyAncestor(isDialog())).assertExists()
     }
@@ -383,7 +397,7 @@ class ReviewScreenTest {
     @Test
     fun theConfirmationStepShowsNoPromptLineForThreePrompts() {
         compose.mainClock.autoAdvance = false
-        show(model(request(terms = CLAIM, prompts = 3)), DecisionState.Confirming)
+        showConfirmation(model(request(terms = CLAIM, prompts = 3)))
         compose.mainClock.advanceTimeBy(FRAMES)
         focusDialog(true)
         compose.mainClock.advanceTimeBy(INPUT_PROTECTION_MILLIS + FRAMES)
@@ -394,7 +408,7 @@ class ReviewScreenTest {
 
     @Test
     fun theConfirmationStepReadsTheAmountWithTheNameOfItsCurrency() {
-        show(model(request(terms = CLAIM)), DecisionState.Confirming)
+        showConfirmation(model(request(terms = CLAIM)))
         compose.waitForIdle()
         compose
             .onNode(
@@ -408,7 +422,7 @@ class ReviewScreenTest {
     @Test
     fun theDarkConfirmationStep() {
         compose.mainClock.autoAdvance = false
-        show(model(request(terms = CLAIM, prompts = 2)), DecisionState.Confirming, dark = true)
+        showConfirmation(model(request(terms = CLAIM, prompts = 2)), dark = true)
         compose.mainClock.advanceTimeBy(FRAMES)
         focusDialog(true)
         compose.mainClock.advanceTimeBy(INPUT_PROTECTION_MILLIS + FRAMES)
@@ -422,7 +436,7 @@ class ReviewScreenTest {
     fun theConfirmationStepAtLargeText() {
         RuntimeEnvironment.setFontScale(2f)
         compose.mainClock.autoAdvance = false
-        show(model(request(terms = CLAIM, prompts = 2)), DecisionState.Confirming)
+        showConfirmation(model(request(terms = CLAIM, prompts = 2)))
         compose.mainClock.advanceTimeBy(FRAMES)
         focusDialog(true)
         compose.mainClock.advanceTimeBy(INPUT_PROTECTION_MILLIS + FRAMES)
