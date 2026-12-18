@@ -2,6 +2,7 @@
 
 import PactCoreFFI
 import SwiftUI
+import UIKit
 
 /// The deadline of a request (docs/DESIGN.md §5.2).
 ///
@@ -124,34 +125,100 @@ struct DeadlineText: View {
 
 /// A view that reads the clock when it appears and again at each date of
 /// `updates`, so a text that depends on the time changes without an input of
-/// the user. `updates` gives the dates after a time, in ascending order. The
-/// sleep uses the continuous clock, so it also counts the time while the
-/// device sleeps. The view wakes 1 ms after each date, so that the clock is
-/// not before the date when the view reads it. A new `id` starts the schedule
-/// again.
+/// the user. `updates` gives the dates after a time, in ascending order. A new
+/// `id` starts the schedule again. A change of the device clock or of the time
+/// zone also starts the schedule again (see `ClockSchedule`).
 ///
 /// `TimelineView` with an explicit schedule did not draw these screens again
 /// at its dates on iOS 27.0, so the view uses a task.
 struct ScheduledClock<ID: Equatable, Content: View>: View {
     let id: ID
-    let updates: (_ from: Date) -> [Date]
+    let updates: @MainActor (_ from: Date) -> [Date]
     @ViewBuilder let content: (_ now: Date) -> Content
     @State private var now = Date.now
 
     var body: some View {
         content(now)
             .task(id: id) {
-                now = Date.now
-                while let next = updates(now).first {
-                    do {
-                        try await Task.sleep(
-                            for: .seconds(max(0, next.timeIntervalSinceNow) + 0.001)
-                        )
-                    } catch {
-                        return
+                await ClockSchedule.run(
+                    updates: updates,
+                    clockChanges: ClockSchedule.clockChanges(),
+                    publish: { now = $0 }
+                )
+            }
+    }
+}
+
+/// The schedule of `ScheduledClock`.
+///
+/// The schedule reads the clock at the start and again at each date of
+/// `updates`. The sleep uses the continuous clock, so it also counts the time
+/// while the device sleeps. The schedule wakes 1 ms after each date, so that
+/// the clock is not before the date when the schedule reads it.
+///
+/// The user can set the device clock or the time zone. Then the dates of the
+/// sleep are not correct, so each element of `clockChanges` reads the clock at
+/// once and starts the sleep again from the new time.
+enum ClockSchedule {
+    /// The changes of the device clock and of the time zone, from `center`.
+    static func clockChanges(center: NotificationCenter = .default) -> AsyncStream<Void> {
+        let names: [Notification.Name] = [
+            UIApplication.significantTimeChangeNotification,
+            .NSSystemClockDidChange,
+            .NSSystemTimeZoneDidChange,
+        ]
+        return AsyncStream { continuation in
+            let listener = Task { @concurrent in
+                await withDiscardingTaskGroup { group in
+                    for name in names {
+                        group.addTask {
+                            for await _ in center.notifications(named: name) {
+                                continuation.yield()
+                            }
+                        }
                     }
-                    now = Date.now
                 }
             }
+            continuation.onTermination = { _ in listener.cancel() }
+        }
+    }
+
+    /// Gives the time of `now` to `publish` at the start, at each date of
+    /// `updates`, and at each element of `clockChanges`. The function returns
+    /// when its task is cancelled or when `clockChanges` ends.
+    static func run(
+        updates: @escaping @MainActor (_ from: Date) -> [Date],
+        clockChanges: some AsyncSequence<Void, Never>,
+        now: @escaping @MainActor () -> Date = { Date.now },
+        publish: @escaping @MainActor (Date) -> Void
+    ) async {
+        var timer = start(updates: updates, now: now, publish: publish)
+        for await _ in clockChanges {
+            timer.cancel()
+            timer = start(updates: updates, now: now, publish: publish)
+        }
+        timer.cancel()
+    }
+
+    private static func start(
+        updates: @escaping @MainActor (_ from: Date) -> [Date],
+        now: @escaping @MainActor () -> Date,
+        publish: @escaping @MainActor (Date) -> Void
+    ) -> Task<Void, Never> {
+        Task { @MainActor in
+            var current = now()
+            publish(current)
+            while let next = updates(current).first {
+                do {
+                    try await Task.sleep(
+                        for: .seconds(max(0, next.timeIntervalSince(current)) + 0.001)
+                    )
+                } catch {
+                    return
+                }
+                current = now()
+                publish(current)
+            }
+        }
     }
 }
