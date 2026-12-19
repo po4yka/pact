@@ -291,6 +291,21 @@
             #expect(!(await local.hasContact()))
         }
 
+        @Test func aLockedJournalCannotPreviewOrSendAnAction() async {
+            let local = TrialRequestSession(signer: PromptFreeTrialSigner(), persistent: true)
+            var action = FamilyAction()
+            action.subject = "Sam"
+            action.place = "School"
+            action.atUTC = "2030-04-15 16:30"
+            await #expect(throws: RequestFailure()) {
+                try await local.previewAction(.family(action))
+            }
+            await #expect(throws: RequestFailure()) {
+                try await local.requestAction(.family(action))
+            }
+            #expect(!(await local.hasContact()))
+        }
+
         @Test func cancellingAnOutgoingSignatureKeepsItsReason() async throws {
             let local = TrialRequestSession(signer: PromptFreeTrialSigner(cancelAt: 2))
             let peer = TrialRequestSession(signer: PromptFreeTrialSigner())

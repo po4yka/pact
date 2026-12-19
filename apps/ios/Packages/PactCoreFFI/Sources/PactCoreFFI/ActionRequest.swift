@@ -74,33 +74,4 @@
             TrialDeviceTarget(deviceId: deviceID, bundleHash: bundleHash)
         }
     }
-
-    extension RustTrialEngine {
-        func previewAction(_ draft: ActionDraft) async throws(TrialFailure) -> ApprovalTerms {
-            try await run { exchange in
-                switch draft {
-                case .family(let action):
-                    return .family(FamilyAction(try trialActionPreview(action: action.binding)))
-                case .device(let change, let id):
-                    let target = try exchange.deviceTarget(relationshipId: id)
-                    return .device(change, DeviceTarget(target))
-                }
-            }
-        }
-
-        func requestAction(_ terms: ApprovalTerms) async throws(TrialFailure) -> Data {
-            try await run { exchange in
-                let value: TrialReviewTerms
-                switch terms {
-                case .family(let action): value = .actionApproval(action: action.binding)
-                case .device(.admission, let target):
-                    value = .deviceAdmission(device: target.binding)
-                case .device(.revocation, let target):
-                    value = .deviceRevocation(device: target.binding)
-                case .contactCheck, .claimConfirmation: throw TrialError.Rejected
-                }
-                return try exchange.requestAction(terms: value)
-            }
-        }
-    }
 #endif
