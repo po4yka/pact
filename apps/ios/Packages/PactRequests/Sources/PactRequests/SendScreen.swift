@@ -95,12 +95,15 @@ struct SendScreen: View {
 /// controller of the active scene.
 enum SharePresenter {
     static func present(_ text: String) {
+        present(UIActivityViewController(activityItems: [text], applicationActivities: nil))
+    }
+
+    static func present(_ sheet: UIActivityViewController) {
         let scene = UIApplication.shared.connectedScenes
             .compactMap { $0 as? UIWindowScene }
             .first { $0.activationState == .foregroundActive }
         guard var top = scene?.keyWindow?.rootViewController else { return }
         while let presented = top.presentedViewController { top = presented }
-        let sheet = UIActivityViewController(activityItems: [text], applicationActivities: nil)
         if let popover = sheet.popoverPresentationController {
             popover.sourceView = top.view
             popover.sourceRect = CGRect(
