@@ -72,6 +72,7 @@ final class PactAppDelegate: NSObject, UIApplicationDelegate {
         #if DEBUG
             if let trial = composition.trial {
                 UNUserNotificationCenter.current().delegate = self
+                TrialCloudAlerts.install()
                 watch(trial)
             }
         #endif

@@ -1,0 +1,266 @@
+// SPDX-License-Identifier: MPL-2.0
+
+#if DEBUG
+    import CloudKit
+    public import Foundation
+    import PactCoreFFI
+    import Synchronization
+    import UIKit
+    import UserNotifications
+
+    struct AlertBook: Codable, CustomStringConvertible, CustomDebugStringConvertible {
+        struct Destination: Codable, Equatable, CustomStringConvertible,
+            CustomDebugStringConvertible
+        {
+            let owner: String
+            let code: String
+            var sent: Date?
+            nonisolated var description: String { "Destination" }
+            nonisolated var debugDescription: String { description }
+        }
+
+        struct Resource: Codable, Hashable {
+            let owner: String
+            let name: String
+        }
+
+        var sending: [Data: Destination] = [:]
+        var receiving: [Data: Resource] = [:]
+        var subscriptions: Set<Resource> = []
+        var triggers: Set<Resource> = []
+
+        nonisolated var description: String { "AlertBook" }
+        nonisolated var debugDescription: String { description }
+
+        mutating func retain(_ ids: Set<Data>) {
+            sending = sending.filter { ids.contains($0.key) }
+            for id in receiving.keys where !ids.contains(id) { stop(id) }
+        }
+
+        mutating func stop(_ id: Data) {
+            if let resource = receiving.removeValue(forKey: id) {
+                subscriptions.insert(resource)
+            }
+        }
+
+        mutating func reserve(
+            id: Data,
+            target: Destination,
+            now: Date,
+            record: Resource
+        ) throws {
+            guard target == sending[id], target.owner == record.owner,
+                target.sent.map({ now.timeIntervalSince($0) >= 60 }) ?? true,
+                triggers.count < 64
+            else { throw CloudAlerts.Failure.unavailable }
+            sending[id]?.sent = now
+            triggers.insert(record)
+        }
+    }
+
+    /// Optional iPhone alerts. The signed app supplies a device-only Keychain item.
+    public enum CloudAlerts {
+        enum Failure: Error { case unavailable, permission }
+        static var read: (() throws -> Data?)?
+        private static var write: ((Data) throws -> Void)?
+        private static var inFlight: Set<AlertBook.Resource> = []
+        private static var cleaning = false
+        private static var requested = false
+        private nonisolated static let epoch = Mutex(UUID())
+        private static var observer: (any NSObjectProtocol)?
+        static var generation: UUID { epoch.withLock { $0 } }
+
+        /// Install only for a trial build with the CloudKit entitlement.
+        public static func install(
+            read: @escaping () throws -> Data?,
+            write: @escaping (Data) throws -> Void
+        ) {
+            if observer == nil {
+                observer = NotificationCenter.default.addObserver(
+                    forName: .CKAccountChanged,
+                    object: nil,
+                    queue: nil
+                ) { _ in
+                    epoch.withLock { $0 = UUID() }
+                }
+            }
+            self.read = read
+            self.write = write
+            guard let book = try? load() else { return }
+            if !book.receiving.isEmpty { UIApplication.shared.registerForRemoteNotifications() }
+            if !book.subscriptions.isEmpty || !book.triggers.isEmpty {
+                Task { await clean() }
+            }
+        }
+
+        static func load() throws -> AlertBook {
+            guard let read else { throw Failure.unavailable }
+            guard let data = try read() else { return AlertBook() }
+            return try JSONDecoder().decode(AlertBook.self, from: data)
+        }
+
+        static func update(_ change: (inout AlertBook) throws -> Void) throws {
+            guard let write else { throw Failure.unavailable }
+            var book = try load()
+            try change(&book)
+            try write(JSONEncoder().encode(book))
+        }
+
+        static func reconcile(contacts: [SavedContact]) {
+            guard let book = try? load() else { return }
+            let ids = Set(contacts.map(\.id))
+            if !ids.isSuperset(of: book.sending.keys) || !ids.isSuperset(of: book.receiving.keys) {
+                try? update { $0.retain(ids) }
+            }
+            Task { await clean() }
+        }
+
+        private static var container: CKContainer {
+            CKContainer(identifier: "iCloud.dev.po4yka.pact")
+        }
+
+        private static func account() async throws -> String {
+            guard try await container.accountStatus() == .available else {
+                throw Failure.unavailable
+            }
+            return try await container.userRecordID().recordName
+        }
+
+        static func subscription(tag: String, name: String) -> CKQuerySubscription {
+            let item = CKQuerySubscription(
+                recordType: "PactAlert",
+                predicate: NSPredicate(format: "tag == %@", tag),
+                subscriptionID: name,
+                options: .firesOnRecordCreation
+            )
+            let info = CKSubscription.NotificationInfo()
+            info.alertLocalizationKey = "PactNewRequest"
+            info.desiredKeys = []
+            item.notificationInfo = info
+            return item
+        }
+
+        static func trigger(tag: String, name: String) -> CKRecord {
+            let record = CKRecord(recordType: "PactAlert", recordID: CKRecord.ID(recordName: name))
+            record["tag"] = tag
+            return record
+        }
+
+        static func receive(
+            id: Data,
+            tag: String,
+            current: () -> Bool
+        ) async throws {
+            let start = generation
+            let settings = await UNUserNotificationCenter.current().notificationSettings()
+            guard settings.authorizationStatus == .authorized else { throw Failure.permission }
+            let owner = try await account()
+            guard current(), start == generation else { throw Failure.unavailable }
+            let resource = AlertBook.Resource(owner: owner, name: UUID().uuidString)
+            try update {
+                guard $0.receiving[id] == nil, $0.subscriptions.count < 64 else {
+                    throw Failure.unavailable
+                }
+                $0.subscriptions.insert(resource)
+            }
+            inFlight.insert(resource)
+            defer { inFlight.remove(resource) }
+            let item = subscription(tag: tag, name: resource.name)
+            _ = try await container.publicCloudDatabase.save(item)
+            guard current(), try await account() == owner, current(), start == generation else {
+                throw Failure.unavailable
+            }
+            try update {
+                guard $0.receiving[id] == nil else { throw Failure.unavailable }
+                $0.subscriptions.remove(resource)
+                $0.receiving[id] = resource
+            }
+            UIApplication.shared.registerForRemoteNotifications()
+        }
+
+        static func enableSending(id: Data, code: String, current: () -> Bool) async throws {
+            let start = generation
+            let owner = try await account()
+            guard current(), start == generation else { throw Failure.unavailable }
+            try update { $0.sending[id] = AlertBook.Destination(owner: owner, code: code) }
+        }
+
+        static func notifyIfEnabled(
+            relationshipId id: Data,
+            packet: Data,
+            session: any JournalSession
+        ) {
+            let start = generation
+            guard let target = try? load().sending[id] else { return }
+            Task {
+                guard let owner = try? await account(), owner == target.owner, start == generation
+                else { return }
+                let action = PortableAction.notificationTag(id, target.code, packet)
+                guard
+                    case .notificationTag(let tag?) = try? await session.portable(
+                        action,
+                        reason: ""
+                    ),
+                    start == generation, UIApplication.shared.applicationState == .active
+                else { return }
+                let record = AlertBook.Resource(owner: owner, name: UUID().uuidString)
+                do {
+                    try update {
+                        try $0.reserve(id: id, target: target, now: Date(), record: record)
+                    }
+                } catch { return }
+                inFlight.insert(record)
+                _ = try? await container.publicCloudDatabase.save(
+                    trigger(tag: tag, name: record.name)
+                )
+                inFlight.remove(record)
+                await clean()
+            }
+        }
+
+        static func clean() async {
+            requested = true
+            guard !cleaning else { return }
+            cleaning = true
+            defer { cleaning = false }
+            while requested {
+                requested = false
+                await removePending()
+            }
+        }
+
+        private static func removePending() async {
+            let start = generation
+            guard let book = try? load(),
+                !book.subscriptions.isEmpty || !book.triggers.isEmpty
+            else { return }
+            guard let owner = try? await account(), generation == start else { return }
+            let database = container.publicCloudDatabase
+            for item in book.subscriptions where item.owner == owner {
+                guard generation == start else { return }
+                guard !inFlight.contains(item), (try? load().subscriptions.contains(item)) == true
+                else { continue }
+                do {
+                    _ = try await database.deleteSubscription(withID: item.name)
+                } catch {
+                    guard (error as? CKError)?.code == .unknownItem else { continue }
+                }
+                guard generation == start else { return }
+                try? update { $0.subscriptions.remove(item) }
+            }
+            for item in book.triggers where item.owner == owner {
+                guard generation == start else { return }
+                guard !inFlight.contains(item), (try? load().triggers.contains(item)) == true else {
+                    continue
+                }
+                do {
+                    _ = try await database.deleteRecord(withID: CKRecord.ID(recordName: item.name))
+                } catch {
+                    guard (error as? CKError)?.code == .unknownItem else { continue }
+                }
+                guard generation == start else { return }
+                try? update { $0.triggers.remove(item) }
+            }
+        }
+    }
+#endif
