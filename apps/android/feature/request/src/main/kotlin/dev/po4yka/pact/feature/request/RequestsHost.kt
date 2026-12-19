@@ -47,7 +47,6 @@ fun RequestsHost(
     directory: Boolean = false,
 ) {
     val route by model.route.collectAsState()
-    val contacts by model.book.collectAsState()
     val backProgress = rememberBackProgress()
     val report by rememberUpdatedState(onTask)
     val task = route.isTask
@@ -57,13 +56,13 @@ fun RequestsHost(
     DisposableEffect(Unit) { onDispose { report(false) } }
     when (val current = route) {
         RequestRoute.Inbox -> InboxRoute(model, onEndSession, pairing != null, modifier, directory)
-        RequestRoute.Payment ->
+        is RequestRoute.Payment ->
             PaymentScreen(
                 preview = checkNotNull(model.persistent)::preview,
                 close = model::back,
                 modifier = modifier.backPreview(backProgress),
-                contact = contacts?.selected?.let { "${it.name} · ${it.deviceId}" },
-                send = model::sendRequest,
+                contact = current.contact.label,
+                send = { model.sendPayment(current, it) },
             )
         is RequestRoute.History ->
             HistoryScreen(current.records, model, modifier.backPreview(backProgress))
@@ -77,7 +76,7 @@ fun RequestsHost(
                 modifier.backPreview(backProgress),
                 haptics = haptics,
             )
-        is RequestRoute.Send -> SendRoute(model, current.kind, modifier.backPreview(backProgress))
+        is RequestRoute.Send -> SendRoute(model, current, modifier.backPreview(backProgress))
         is RequestRoute.Pairing ->
             if (pairing != null) {
                 PairingRoute(
@@ -101,7 +100,7 @@ private val RequestRoute.isTask: Boolean
             is RequestRoute.Review,
             is RequestRoute.Result,
             is RequestRoute.Pairing,
-            RequestRoute.Payment,
+            is RequestRoute.Payment,
             is RequestRoute.History,
             is RequestRoute.Export -> true
         }
@@ -118,8 +117,7 @@ private fun InboxRoute(
     val book by model.book.collectAsState()
     InboxScreen(
         state,
-        book?.selected?.let { "${it.name} · ${it.deviceId}" }
-            ?: stringResource(R.string.inbox_contact_label),
+        book?.selected?.label ?: stringResource(R.string.inbox_contact_label),
         InboxActions(
             openIncoming = model::openIncoming,
             sendRequestAgain = { model.send(SendKind.Request) },
@@ -193,13 +191,14 @@ private fun ReviewRoute(
 }
 
 @Composable
-private fun SendRoute(model: InboxModel, kind: SendKind, modifier: Modifier = Modifier) {
+private fun SendRoute(model: InboxModel, screen: RequestRoute.Send, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     SendScreen(
-        kind = kind,
+        kind = screen.kind,
+        contact = screen.contact?.label,
         firstSend = { model.carrierExplanationPending },
         send = {
-            model.deliver(kind) {
+            model.deliver(screen) {
                 model.markCarrierExplained()
                 shareText(context, it)
             }

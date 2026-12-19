@@ -13,6 +13,9 @@ internal class ContactBook(
     val hasIdentity: Boolean,
 )
 
+internal val SavedContact.label: String
+    get() = "$name · $deviceId"
+
 internal object RevocationText {
     private const val PREFIX = "pact-revoke1:"
     private const val MAX_BYTES = 8 * 1024

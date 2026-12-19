@@ -134,6 +134,72 @@ class PersistentRequestsTest {
     }
 
     @Test
+    fun aLateEditDiscardsThePreviewAndAnOldError() = runTest {
+        val editor = PaymentEditor()
+        val initial = PaymentInput("500", "GEL", "Dana", "Ab010012", "Rent")
+        editor.edit(initial)
+        editor.check {
+            editor.edit(initial.copy(amount = "501"))
+            CLAIM
+        }
+        assertNull(editor.checked)
+        editor.check {
+            editor.edit(initial)
+            throw RequestException(RequestFailure.Rejected)
+        }
+        assertFalse(editor.error)
+        editor.check { CLAIM }
+        assertEquals(initial, editor.checked?.draft)
+        editor.edit(initial.copy(beneficiary = "Other"))
+        assertNull(editor.checked)
+    }
+
+    @Test
+    fun aPaymentAndShareStayBoundToTheSelectedDeviceAndScreen() = runTest {
+        val directory = Directory()
+        val signedFor = mutableListOf<String?>()
+        val engine =
+            object : PersistentRequests by directory {
+                override suspend fun requestPayment(payment: PaymentInput): ByteArray {
+                    signedFor.add(contact())
+                    return byteArrayOf(1)
+                }
+            }
+        val model = InboxModel(engine, backgroundScope, authorizeDirectory = { true })
+        val draft = PaymentInput("500", "GEL", "Dana", "Ab010012", "Rent")
+        model.unlock()
+        runCurrent()
+        model.select(directory.first)
+        runCurrent()
+        model.send(SendKind.Request)
+        val oldShare = model.route.value as RequestRoute.Send
+        model.back()
+        model.cancel()
+        runCurrent()
+        model.payment()
+        val oldScreen = model.route.value as RequestRoute.Payment
+        assertEquals("Phone · A", oldScreen.contact.label)
+        model.back()
+        model.select(directory.second)
+        runCurrent()
+        model.cancel()
+        runCurrent()
+        model.payment()
+        val selected = model.route.value as RequestRoute.Payment
+        assertEquals("Phone · B", selected.contact.label)
+        model.sendPayment(oldScreen, draft)
+        runCurrent()
+        assertTrue(signedFor.isEmpty())
+        model.sendPayment(selected, draft)
+        runCurrent()
+        assertEquals(listOf("B"), signedFor)
+        assertEquals("Phone · B", (model.route.value as RequestRoute.Send).contact?.label)
+        model.deliver(oldShare) { error("Stale share") }
+        runCurrent()
+        assertTrue(model.route.value is RequestRoute.Send)
+    }
+
+    @Test
     fun expiredBytesNeverReachTheShareSheet() = runTest {
         val engine = Directory()
         val model = InboxModel(engine, backgroundScope, authorizeDirectory = { true })
@@ -143,7 +209,7 @@ class PersistentRequestsTest {
         runCurrent()
         model.send(SendKind.Request)
         engine.cancelPending()
-        model.deliver(SendKind.Request) { error("Expired") }
+        model.deliver(model.route.value as RequestRoute.Send) { error("Expired") }
         runCurrent()
         assertEquals(InboxMessage.NotSendable, model.state.value.message)
         assertNull(model.textToSend(SendKind.Request))

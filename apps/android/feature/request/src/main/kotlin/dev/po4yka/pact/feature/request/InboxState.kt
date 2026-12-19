@@ -6,6 +6,7 @@ import androidx.compose.runtime.Immutable
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestRecord
 import dev.po4yka.pact.core.ffi.ResponseResult
+import dev.po4yka.pact.core.ffi.SavedContact
 import kotlinx.collections.immutable.ImmutableList
 
 /** The kind of capsule that the send screen sends. */
@@ -61,7 +62,7 @@ sealed interface RequestRoute {
     /** The inbox. */
     data object Inbox : RequestRoute
 
-    data object Payment : RequestRoute
+    class Payment(val contact: SavedContact) : RequestRoute
 
     class History(val records: ImmutableList<RequestRecord>) : RequestRoute
 
@@ -74,7 +75,7 @@ sealed interface RequestRoute {
     class Result(val result: ResponseResult) : RequestRoute
 
     /** The send screen of a capsule of [kind]. */
-    data class Send(val kind: SendKind) : RequestRoute
+    data class Send(val kind: SendKind, val contact: SavedContact? = null) : RequestRoute
 
     /** The pairing flow of [model]. */
     class Pairing(val model: PairingModel) : RequestRoute
