@@ -302,3 +302,38 @@ fn export_rejects_history_beyond_the_import_date_limit() {
         }
     }
 }
+
+#[test]
+fn a_replacement_validates_only_the_separately_kept_event_and_requires_new_pairing() {
+    let (old, peer, new) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    let id = old.link(&peer).unwrap();
+    let event = old.open().self_revocation(old.native()).unwrap();
+    let other = peer.open().self_revocation(peer.native()).unwrap();
+    let archive = old.open().export_archive(false).unwrap();
+    restore(&new, &archive);
+    let plan = new.open().replacement_plan().unwrap().unwrap();
+    assert_ne!(plan.source_id, plan.replacement_id);
+    assert_eq!(plan.remaining_ids.len(), 1);
+    assert_eq!(new.open().contacts().unwrap().len(), 0);
+    assert!(!new.open().check_lost_device(other).unwrap());
+    let mut altered = event.clone();
+    *altered.last_mut().unwrap() ^= 1;
+    assert!(!new.open().check_lost_device(altered).unwrap());
+    assert!(new.open().check_lost_device(event.clone()).unwrap());
+    assert!(peer.open().select(id.clone()).is_ok());
+    peer.open().apply_revocation(event).unwrap();
+    assert!(peer.open().select(id).is_err());
+    let fresh = new.link(&peer).unwrap();
+    assert_eq!(
+        new.open()
+            .replacement_plan()
+            .unwrap()
+            .unwrap()
+            .remaining_ids
+            .len(),
+        0
+    );
+    assert!(new.open().select(fresh).is_ok());
+    new.open().clear_recovered_data().unwrap();
+    assert!(new.open().replacement_plan().unwrap().is_none());
+}

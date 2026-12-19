@@ -4,6 +4,8 @@
 
 mod envelope;
 mod records;
+mod replacement;
+pub use replacement::TrialReplacement;
 
 use crate::{
     TrialError::{Cancelled, InternalFailure, OutcomeUnknown, Rejected, Stale},
@@ -176,6 +178,7 @@ impl TrialExchange {
             s.deselect();
             records.expire(reading(local_time(self)?)?.utc);
             s.journal.restored = records.encode()?;
+            replacement::check_replacement(&s.journal)?;
             Ok(())
         })?;
         self.recovered_data().map_err(|_| OutcomeUnknown)
