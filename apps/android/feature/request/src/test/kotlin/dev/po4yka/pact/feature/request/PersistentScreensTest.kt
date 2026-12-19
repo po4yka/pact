@@ -57,10 +57,12 @@ class PersistentScreensTest {
         compose.onNodeWithText("Open saved contacts").performClick()
         compose.onNodeWithText("Request history").assertIsDisplayed()
         assertEquals(1, prompts)
-        compose.onRoot().captureRoboImage("src/test/screenshots/saved_contacts.png")
         val sensitive = SemanticsMatcher.expectValue(SemanticsProperties.IsSensitiveData, true)
         compose.onNode(hasText("Phone") and hasText("A") and sensitive).assertExists()
         compose.onNode(hasText("A") and sensitive, useUnmergedTree = true).assertExists()
+        compose.mainClock.advanceTimeByFrame()
+        compose.waitForIdle()
+        compose.onRoot().captureRoboImage("src/test/screenshots/saved_contacts.png")
         compose.runOnIdle { model.lock() }
         compose.onNodeWithText("Request history").assertDoesNotExist()
         compose.onNodeWithText("Open saved contacts").assertIsDisplayed()
