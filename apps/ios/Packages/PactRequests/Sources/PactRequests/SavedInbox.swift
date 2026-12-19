@@ -70,21 +70,25 @@ public final class SavedInbox {
                 reason: String(localized: requestsText("Create a revocation for this device"))
             )
             guard start == generation else { return }
-            snapshot = next
-            inbox = nil
-            if let selection = next.selected {
-                let model = InboxModel(session: session)
-                model.restore(selection, records: next.records)
-                inbox = model
-            } else if case .pair = action {
-                pairing = PairingModel(session: session) { [weak self] in
-                    self?.finishPairing()
-                }
-            }
+            apply(next, after: action)
         } catch {
             guard start == generation else { return }
             lock()
             failed = true
+        }
+    }
+
+    private func apply(_ next: JournalSnapshot, after action: JournalAction) {
+        snapshot = next
+        inbox = nil
+        if let selection = next.selected {
+            let model = InboxModel(session: session)
+            model.restore(selection, records: next.records)
+            inbox = model
+        } else if case .pair = action {
+            pairing = PairingModel(session: session) { [weak self] in
+                self?.finishPairing()
+            }
         }
     }
 

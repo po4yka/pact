@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 #if DEBUG
+    import CryptoKit
     import Foundation
     import LocalAuthentication
     import PactCoreFFI
@@ -20,10 +21,49 @@
             }
         }
 
+        @Test func theJournalRejectsWrongKeysAndChangedCiphertext() throws {
+            let input = Data("approval".utf8)
+            let key = Data(repeating: 11, count: 32)
+            let box = try AES.GCM.seal(input, using: SymmetricKey(data: key))
+            var encrypted = try #require(box.combined)
+            #expect(try DeviceJournal.open(encrypted, key: key) == input)
+            #expect(throws: (any Error).self) {
+                try DeviceJournal.open(encrypted, key: Data(repeating: 12, count: 32))
+            }
+            encrypted[encrypted.startIndex] ^= 1
+            #expect(throws: (any Error).self) { try DeviceJournal.open(encrypted, key: key) }
+        }
+
+        #if targetEnvironment(simulator)
+            private func canProtectDirectory() throws -> Bool {
+                let manager = FileManager.default
+                let probe = manager.temporaryDirectory.appending(path: UUID().uuidString)
+                let protection: [FileAttributeKey: Any] = [
+                    .protectionKey: FileProtectionType.complete
+                ]
+                try manager.createDirectory(
+                    at: probe,
+                    withIntermediateDirectories: true,
+                    attributes: protection
+                )
+                defer { try? manager.removeItem(at: probe) }
+                try manager.setAttributes(protection, ofItemAtPath: probe.path)
+                return try probe.resourceValues(forKeys: [.fileProtectionKey]).fileProtection
+                    == .complete
+            }
+        #endif
+
         @Test func theJournalRejectsStaleWritesAndCorruptRecords() throws {
             let account = UUID().uuidString
             let journal = DeviceJournal(account: account)
             let secret = Data(repeating: 42, count: 100)
+            #if targetEnvironment(simulator)
+                if try !canProtectDirectory() {
+                    #expect(throws: PactCoreError.storageFailure) { try journal.load() }
+                    #expect(try DeviceItem(account: account).read() == nil)
+                    return
+                }
+            #endif
             let directory = try VaultDirectory.prepare().location
             let first = directory.appending(path: "\(account)-1.sealed")
             let second = directory.appending(path: "\(account)-2.sealed")

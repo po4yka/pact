@@ -88,8 +88,12 @@
             }
             let data = try Data(contentsOf: target)
             guard data.count == length else { throw TrialFailure.rejected }
+            return try Self.open(data, key: anchor.dropFirst())
+        }
+
+        static func open(_ data: Data, key: Data) throws -> Data {
             let box = try AES.GCM.SealedBox(combined: data)
-            return try AES.GCM.open(box, using: SymmetricKey(data: anchor.dropFirst()))
+            return try AES.GCM.open(box, using: SymmetricKey(data: key))
         }
     }
 

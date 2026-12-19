@@ -55,8 +55,7 @@ public nonisolated final class CarrierExplanation: Sendable {
     }
 }
 
-/// The inbox of the trial path (ADR-038): one contact, one operation at a
-/// time, only in memory.
+/// The inbox presents one selected contact and its current operation.
 ///
 /// "Paste" decides by the state, not by trial and error: with a request of
 /// this device that waits, the text is the answer; else it is a request of
@@ -271,35 +270,6 @@ public final class InboxModel {
         return capsule.map(CapsuleText.encode)
     }
 
-    /// The core checks the live deadline and the exact bytes before each handoff.
-    func delivery(_ kind: SendKind) async -> String? {
-        guard route == .send(kind), !busy, let original = textToSend(kind) else { return nil }
-        guard let contact = selectedContact else { return original }
-        guard let journal = session as? any JournalSession else { return nil }
-        let start = generation
-        busy = true
-        defer { busy = false }
-        do {
-            let snapshot = try await journal.perform(.select(contact.id), reason: "")
-            guard start == generation, route == .send(kind),
-                let value = snapshot.selected, value.contact.id == contact.id
-            else { return nil }
-            let packet = kind == .request ? value.outgoing : value.reply
-            guard packet.map(CapsuleText.encode) == original else {
-                restore(value, records: snapshot.records)
-                route = .inbox
-                message = .expired
-                return nil
-            }
-            return original
-        } catch {
-            guard start == generation else { return nil }
-            lock()
-            message = .couldNotOpen
-            return nil
-        }
-    }
-
     /// Records the first send of this process.
     public func markCarrierExplained() {
         carrier.markExplained()
@@ -468,4 +438,36 @@ private nonisolated struct InboxApprovalService: ApprovalService {
             throw error
         }
     }
+}
+
+extension InboxModel {
+    /// The core checks the live deadline and the exact bytes before each handoff.
+    func delivery(_ kind: SendKind) async -> String? {
+        guard route == .send(kind), !busy, let original = textToSend(kind) else { return nil }
+        guard let contact = selectedContact else { return original }
+        guard let journal = session as? any JournalSession else { return nil }
+        let start = generation
+        busy = true
+        defer { busy = false }
+        do {
+            let snapshot = try await journal.perform(.select(contact.id), reason: "")
+            guard start == generation, route == .send(kind),
+                let value = snapshot.selected, value.contact.id == contact.id
+            else { return nil }
+            let packet = kind == .request ? value.outgoing : value.reply
+            guard packet.map(CapsuleText.encode) == original else {
+                restore(value, records: snapshot.records)
+                route = .inbox
+                message = .expired
+                return nil
+            }
+            return original
+        } catch {
+            guard start == generation else { return nil }
+            lock()
+            message = .couldNotOpen
+            return nil
+        }
+    }
+
 }
