@@ -318,6 +318,7 @@ Swift Testing comes with the Swift 6.4.2 toolchain. XCTest and XCUITest come wit
 - Each Swift package dependency has an `exact:` version. `Package.resolved` is committed.
 - The iOS vault measures the receive interval with the system boot clock (reason 35F9.1). The boot marker and readings stay on the device.
 - The application has a privacy manifest `PrivacyInfo.xcprivacy`. It declares the required-reason APIs of the application and of the Rust library.
+- The SQLite library that rusqlite bundles into the Rust core calls `statfs` and `fstatfs` on Apple platforms when it opens a database file. The privacy manifest declares the disk space category with reason E174.1. `tools/test_ios_store_compliance.py` checks the declaration in the manifests of the application and of the Stage B exchange application.
 
 ## 5. Excluded technologies
 
@@ -349,7 +350,7 @@ Swift Testing comes with the Swift 6.4.2 toolchain. XCTest and XCUITest come wit
 | QR generation | Generation of the module matrix in Rust or on each platform; tied to "Capsule representations" in [ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production). For the trial path: per platform, candidate (Android ZXing core 3.5.4 in debug builds, iOS Core Image; [ADR-038](adr/0038-candidate-decisions-and-trial-path.md)). Open for release |
 | Bluetooth LE profile | The platform APIs are selected. The profile is open in [ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production), "Local channel" |
 | UniFFI Swift 6 | Remove the wrapper workarounds when issue 2448 is closed |
-| Privacy manifest of the Rust library | The required-reason APIs that the Rust library calls |
+| Privacy manifest of the Rust library | The required-reason APIs that the Rust library calls. Declared: file timestamp (the Rust standard library and SQLite), system boot time, and disk space (SQLite). Open: a symbol check of the iOS static library against the list of Apple |
 | CloudKit push | The record schema and security roles, the deletion of triggers, the rotation of notification tags, the rate limits, the quotas, and device tests of delivery ([ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production), "Infrastructure") |
 | Third-party keyboards on iOS | Whether the application rejects all third-party keyboards with `application(_:shouldAllowExtensionPointIdentifier:)`. A rejection stops a third-party keyboard from getting the keys that the user types. It also removes a keyboard that a user needs for a language or for accessibility ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)) |
 | Edit menu and inline predictions on iOS | Whether a sensitive text field removes items of the system edit menu, for example Share and Translate, and turns off inline predictions. SwiftUI has no modifier for this, so it needs a UIKit text field and a change of the UIKit rule of [§4.4](#44-ui-and-design) ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)) |
