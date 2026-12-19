@@ -112,6 +112,53 @@ fn check_restore(a: &Phone, cases: &[Case]) {
 }
 
 #[test]
+fn revoking_the_responder_closes_the_proposal_but_keeps_the_target_active() {
+    let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    let responder = a.link(&b).unwrap();
+    let target = a.link(&c).unwrap();
+    let device = a.open().device_target(target.clone()).unwrap();
+    let proposal = TrialReviewTerms::DeviceRevocation {
+        device: device.clone(),
+    };
+    a.selected(&responder)
+        .request_action(proposal.clone())
+        .unwrap();
+    a.open().revoke(responder).unwrap();
+    assert_eq!(a.open().device_target(target).unwrap(), device);
+    let rows = a.open().history().unwrap();
+    assert_eq!(rows.len(), 2);
+    assert_eq!(rows[1].extra.as_ref(), Some(&proposal));
+
+    let archive = a.open().export_archive(false).unwrap();
+    let restored = Phone::new(4);
+    restored
+        .open()
+        .restore_archive(
+            archive.file().unwrap(),
+            archive.take_recovery_key().unwrap(),
+            "New".into(),
+        )
+        .unwrap();
+    for phone in [&a, &restored] {
+        phone
+            .clock
+            .store(pact_trust::TERMS_MILLIS, Ordering::SeqCst);
+    }
+    for history in [
+        a.open().history().unwrap(),
+        restored.open().recovered_data().unwrap().history,
+    ] {
+        assert_eq!(history.len(), 2);
+        assert_eq!(history[0].kind, TrialIntentKind::ContactCheck);
+        assert_eq!(history[1].kind, TrialIntentKind::DeviceRevocation);
+        for row in history {
+            assert_eq!(row.status, crate::TrialStatus::Revoked);
+            assert!(row.extra.is_none());
+        }
+    }
+}
+
+#[test]
 fn invalid_drafts_cannot_trigger_a_signature_or_downgrade_to_a_check() {
     let (a, b) = (Phone::new(1), Phone::new(2));
     let id = a.link(&b).unwrap();
