@@ -115,26 +115,27 @@ fn direct_request(f: &Circle) {
         vec![id.clone()]
     );
     assert_ne!(id, f.original);
-    let packet = f
-        .secondary
-        .selected(&id)
-        .request(TrialIntent::ContactCheck)
-        .unwrap();
-    let receiver = f.contact.selected(&id);
-    let review = receiver.review(packet).unwrap();
-    let reply = receiver
-        .decide(review.operation_id, TrialDecision::Approve)
-        .unwrap();
-    let result = f.secondary.selected(&id).accept(reply).unwrap();
-    assert_eq!(result.decision, Some(TrialDecision::Approve));
-    assert_eq!(result.headline, Some(0));
-    assert_eq!(
-        result.facts[0].subject,
-        TrialFactSubject::ContactLink {
-            link: TrialContactLink::Introduced
-        }
-    );
-    assert_eq!(result.facts[0].status, TrialFactStatus::NeedsAttention);
+    for (sender, responder) in [(&f.secondary, &f.contact), (&f.contact, &f.secondary)] {
+        let packet = sender
+            .selected(&id)
+            .request(TrialIntent::ContactCheck)
+            .unwrap();
+        let receiver = responder.selected(&id);
+        let review = receiver.review(packet).unwrap();
+        let reply = receiver
+            .decide(review.operation_id, TrialDecision::Approve)
+            .unwrap();
+        let result = sender.selected(&id).accept(reply).unwrap();
+        assert_eq!(result.decision, Some(TrialDecision::Approve));
+        assert_eq!(result.headline, Some(0));
+        assert_eq!(
+            result.facts[0].subject,
+            TrialFactSubject::ContactLink {
+                link: TrialContactLink::Introduced
+            }
+        );
+        assert_eq!(result.facts[0].status, TrialFactStatus::NeedsAttention);
+    }
 }
 
 #[test]

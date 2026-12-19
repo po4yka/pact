@@ -79,6 +79,38 @@ fn earlier_response_survives_one_cutover_and_leaves_no_old_outbox() {
 }
 
 #[test]
+fn deferred_replies_need_both_a_live_previous_route_and_the_original_deadline() {
+    const HOUR: u64 = 3_600_000;
+    const DAY: u64 = 24 * HOUR;
+    for (arrival, reboot) in [(DAY - 1, false), (DAY, false), (2 * HOUR, true)] {
+        let (a, b) = (Phone::new(1), Phone::new(2));
+        let id = a.link(&b).unwrap();
+        let request = a.selected(&id).request_deferred().unwrap();
+        let peer = b.selected(&id);
+        let review = peer.review(request).unwrap();
+        let reply = peer
+            .decide(review.operation_id, TrialDecision::Approve)
+            .unwrap();
+        a.clock.store(HOUR, Ordering::SeqCst);
+        rotate(&a, &b, &id);
+        a.clock.store(arrival, Ordering::SeqCst);
+        if reboot {
+            a.store.boot.store(1, Ordering::SeqCst);
+        }
+        let result = a.selected(&id).accept(reply);
+        if !reboot && arrival < DAY {
+            assert_eq!(result.unwrap().decision, Some(TrialDecision::Approve));
+        } else {
+            assert!(result.is_err());
+            assert_eq!(
+                a.open().history().unwrap()[0].status,
+                super::TrialStatus::Expired
+            );
+        }
+    }
+}
+
+#[test]
 fn rejects_unsigned_changes_and_revocation_prevents_resuming() {
     let (a, b) = (Phone::new(1), Phone::new(2));
     let id = a.link(&b).unwrap();
