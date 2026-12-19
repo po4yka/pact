@@ -155,6 +155,35 @@ import Testing
         )
     }
 
+    @Test func aDeferredWarningShowsTheDelayAndClockDependency() {
+        let locale = Locale(identifier: "en")
+        let delayed = ResultFact(
+            subject: .freshness(.deferred, delaySeconds: 10_800),
+            status: .needsAttention
+        )
+        var label = ResultPresentation.content(of: delayed, locale: locale).label
+        label.locale = locale
+        #expect(ResultPresentation.role(of: delayed) == .attention)
+        #expect(
+            String(localized: label)
+                == "The response came 3 hours after the request. Freshness depends on the clock of this device."
+        )
+
+        let missing = ResultFact(
+            subject: .freshness(.deferred, delaySeconds: nil),
+            status: .needsAttention
+        )
+        #expect(
+            ResultPresentation.content(of: missing, locale: locale).label
+                == requestsText("A fresh check is necessary")
+        )
+        let failed = ResultFact(subject: delayed.subject, status: .failed)
+        #expect(
+            ResultPresentation.content(of: failed, locale: locale).label
+                == requestsText("The response is not to your current request")
+        )
+    }
+
     @Test func aDeclineIsNeverVerified() {
         let decline = ResultFact(
             subject: .meaning(intent: .claimConfirmation, decision: .decline),
