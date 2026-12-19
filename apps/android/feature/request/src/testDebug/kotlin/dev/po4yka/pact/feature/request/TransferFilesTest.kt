@@ -59,6 +59,9 @@ class TransferFilesTest {
 
     @Test
     fun fileLimitsApplyToTheStreamEvenWithoutMetadata() {
+        assertEquals(65_536, Document.Device.limit)
+        assertEquals(65_536, Document.Packet.limit)
+        assertEquals(16_777_216, Document.Archive.limit)
         for (kind in Document.entries) {
             val full = ByteArray(kind.limit) { 1 }
             assertArrayEquals(full, full.inputStream().readDocument(kind))
