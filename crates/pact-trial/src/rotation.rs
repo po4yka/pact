@@ -8,6 +8,8 @@ mod receive;
 mod state;
 mod update;
 
+const MAX_HASHES: usize = 600;
+
 use crate::{
     TrialError::{Rejected, Stale},
     TrialExchange, TrialManagement, TrialStatus, capsule,
@@ -82,6 +84,7 @@ pub(crate) struct State {
     phase: Phase,
     input: Vec<u8>,
     packet: Vec<u8>,
+    previous_proof: Vec<u8>,
 }
 
 impl Pairing {
@@ -144,7 +147,7 @@ impl TrialExchange {
         if state.input == digest(packet) || matches!(state.phase, Phase::Challenge(..)) {
             return Ok(());
         }
-        if matches!(state.phase, Phase::Suspended) || state.used.len() >= 768 {
+        if matches!(state.phase, Phase::Suspended) || state.used.len() >= MAX_HASHES {
             return Err(Stale);
         }
         if matches!(state.phase, Phase::Offer(..)) {
@@ -159,7 +162,9 @@ impl TrialExchange {
         }
         update::proposal(pairing, packet, journal)?;
         clear_outbox(journal, id)?;
+        journal.introductions.invalidate(id);
         let state = &mut pin_mut(journal, id)?.rotation;
+        state.previous_proof.clear();
         state.phase = Phase::Suspended;
         state.input = digest(packet).to_vec();
         state.packet.clear();
@@ -176,7 +181,7 @@ impl TrialExchange {
         let pairing = Pairing::for_update(self, journal, id, false)?;
         let state = &journal.active(id)?.rotation;
         if state.input == digest(packet) && !matches!(state.phase, Phase::Suspended) {
-            return Ok(state.display());
+            return Ok(state.retry());
         }
         let mut auth = Authorization::new(self, signer, &journal.original)?;
         let next = match &state.phase {
@@ -203,6 +208,7 @@ impl TrialExchange {
             _ => return Err(Stale),
         };
         let state = &mut pin_mut(journal, id)?.rotation;
+        state.previous_proof.clear();
         (state.phase, state.packet) = next;
         state.input = digest(packet).to_vec();
         Ok(state.display())
@@ -233,14 +239,19 @@ impl TrialExchange {
             let id = &relationship_id;
             let pairing = Pairing::for_update(self, journal, id, false)?;
             if journal.active(id)?.rotation.blocked()
-                || journal.active(id)?.rotation.used.len() >= 768
+                || journal.active(id)?.rotation.used.len() >= MAX_HASHES
             {
                 return Err(Stale);
             }
             let mut auth = Authorization::new(self, signer.as_ref(), &journal.original)?;
             let (phase, packet) = update::offer(&pairing, journal, &mut auth)?;
+            journal.introductions.invalidate(id);
             let state = &mut pin_mut(journal, id)?.rotation;
-            state.input.clear();
+            if matches!(state.phase, Phase::Proof) {
+                state.previous_proof = std::mem::take(&mut state.packet);
+            } else {
+                state.input.clear();
+            }
             state.phase = phase;
             state.packet = packet;
             let output = state.display();

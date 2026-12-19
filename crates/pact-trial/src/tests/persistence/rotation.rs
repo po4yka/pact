@@ -151,3 +151,73 @@ fn failed_challenge_signature_cannot_restore_old_exports_and_the_offer_can_resum
     assert!(b.open().select(id.clone()).unwrap().outgoing.is_none());
     check(&a, &b, &id);
 }
+
+#[test]
+fn a_missing_proof_can_be_recovered_even_after_the_next_offer() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let id = a.link(&b).unwrap();
+    let start = || {
+        a.open()
+            .start_rotation(id.clone(), a.native())
+            .unwrap()
+            .packet
+    };
+    let send = |phone: &Phone, packet: Vec<u8>| {
+        phone
+            .open()
+            .advance_rotation(id.clone(), packet, phone.native())
+            .unwrap()
+    };
+    let challenge = send(&b, start());
+    let lost = send(&a, challenge.packet.clone());
+    let next = start();
+    assert!(
+        b.open()
+            .advance_rotation(id.clone(), next.clone(), b.native())
+            .is_err()
+    );
+    let saved = b.open().current_rotation(id.clone()).unwrap();
+    let resent = send(&a, saved.packet);
+    assert_eq!(resent.packet, lost.packet);
+    assert_eq!(resent.phase, TrialRotationPhase::Proof);
+    assert_eq!(a.open().current_rotation(id.clone()).unwrap().packet, next);
+    send(&b, resent.packet);
+    let new_challenge = send(&b, next);
+    let new_proof = send(&a, new_challenge.packet);
+    send(&b, new_proof.packet);
+    assert!(
+        a.open()
+            .advance_rotation(id.clone(), challenge.packet, a.native())
+            .is_err()
+    );
+    check(&a, &b, &id);
+}
+
+#[test]
+fn concurrent_offers_choose_one_direction_and_keep_both_contacts() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let id = a.link(&b).unwrap();
+    let offer_a = a.open().start_rotation(id.clone(), a.native()).unwrap();
+    let offer_b = b.open().start_rotation(id.clone(), b.native()).unwrap();
+    let left = a
+        .open()
+        .advance_rotation(id.clone(), offer_b.packet, a.native());
+    let right = b
+        .open()
+        .advance_rotation(id.clone(), offer_a.packet, b.native());
+    let (owner, other, challenge) = match (left, right) {
+        (Ok(challenge), Err(_)) => (&b, &a, challenge),
+        (Err(_), Ok(challenge)) => (&a, &b, challenge),
+        _ => panic!("one device must issue the challenge"),
+    };
+    let proof = owner
+        .open()
+        .advance_rotation(id.clone(), challenge.packet, owner.native())
+        .unwrap();
+    other
+        .open()
+        .advance_rotation(id.clone(), proof.packet, other.native())
+        .unwrap();
+    check(&a, &b, &id);
+    check(&b, &a, &id);
+}

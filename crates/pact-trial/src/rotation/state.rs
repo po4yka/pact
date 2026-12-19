@@ -4,6 +4,7 @@ use super::{
     Key, Phase, Reader, Rejected, Result, Retired, Secret, State, TrialRotation,
     TrialRotationPhase, Writer, Zeroizing, capsule, digest,
 };
+use crate::identity::Enrollment;
 use hpke::{Deserializable, Serializable};
 use pact_trust::Reading;
 use pact_types::RoutingReference;
@@ -121,6 +122,30 @@ impl State {
         matches!(self.phase, Phase::Idle)
     }
 
+    pub(crate) fn conflicts(&self, enrollment: &Enrollment) -> Result<bool> {
+        let references = [
+            digest(enrollment.route.as_bytes()),
+            digest(enrollment.response.as_bytes()),
+        ];
+        if references.iter().any(|r| self.used.contains(r)) {
+            return Ok(true);
+        }
+        if let Phase::Offer(key, _) | Phase::Challenge(key, _) = &self.phase {
+            return Ok(key.hashes()?.iter().any(|h| references.contains(h)));
+        }
+        Ok(false)
+    }
+
+    pub(super) fn retry(&self) -> TrialRotation {
+        if self.previous_proof.is_empty() {
+            return self.display();
+        }
+        TrialRotation {
+            phase: TrialRotationPhase::Proof,
+            packet: self.previous_proof.clone(),
+        }
+    }
+
     pub(crate) fn blocked(&self) -> bool {
         matches!(
             self.phase,
@@ -144,7 +169,7 @@ impl State {
 
     pub(crate) fn encode(&self) -> Result<Secret> {
         let mut w = Writer::with_cleanup(zeroize::Zeroize::zeroize);
-        w.array(7)?;
+        w.array(8)?;
         Key::write(self.local.as_ref(), &mut w)?;
         Key::write(self.peer.as_ref(), &mut w)?;
         Retired::write(self.retired.as_ref(), &mut w)?;
@@ -154,6 +179,7 @@ impl State {
         }
         w.bytes(&self.input)?;
         w.bytes(&self.packet)?;
+        w.bytes(&self.previous_proof)?;
         match &self.phase {
             Phase::Offer(key, hash) => {
                 w.array(3)?;
@@ -178,7 +204,7 @@ impl State {
                 })?;
             }
         }
-        if self.used.len() > 768 || w.byte_count() > 65536 {
+        if self.used.len() > super::MAX_HASHES || w.byte_count() > 65536 {
             return Err(Rejected);
         }
         Ok(Zeroizing::new(w.finish()))
@@ -186,18 +212,19 @@ impl State {
 
     pub(crate) fn decode(bytes: &[u8]) -> Result<Self> {
         let mut r = Reader::new(bytes);
-        r.array(7)?;
+        r.array(8)?;
         let local = Key::read(&mut r, true)?;
         let peer = Key::read(&mut r, false)?;
         let retired = Retired::read(&mut r, local.as_ref())?;
         let mut used = std::collections::BTreeSet::new();
-        for _ in 0..r.array_in(0..=768)? {
+        for _ in 0..r.array_in(0..=u64::try_from(super::MAX_HASHES).map_err(|_| Rejected)?)? {
             if !used.insert(r.fixed()?) {
                 return Err(Rejected);
             }
         }
         let input = r.bytes(64)?.to_vec();
         let packet = r.bytes(10_240)?.to_vec();
+        let previous_proof = r.bytes(10_240)?.to_vec();
         let phase = match (r.array_up_to(3)?, r.uint()?) {
             (1, 0) => Phase::Idle,
             (3, 1) => Phase::Offer(Key::read(&mut r, true)?.ok_or(Rejected)?, r.fixed()?),
@@ -213,11 +240,12 @@ impl State {
         r.finish()?;
         if packet.is_empty() != matches!(phase, Phase::Idle | Phase::Suspended | Phase::Complete)
             || input.len()
-                != if matches!(phase, Phase::Idle | Phase::Offer(..)) {
+                != if matches!(phase, Phase::Idle | Phase::Offer(..)) && previous_proof.is_empty() {
                     0
                 } else {
                     64
                 }
+            || !previous_proof.is_empty() && !matches!(phase, Phase::Offer(..))
             || matches!(phase, Phase::Idle)
                 && (local.is_some() || peer.is_some() || !used.is_empty())
         {
@@ -231,6 +259,7 @@ impl State {
             phase,
             input,
             packet,
+            previous_proof,
         })
     }
 }

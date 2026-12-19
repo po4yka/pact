@@ -24,6 +24,9 @@ fn reserve(journal: &Journal, key: &Key) -> Result<()> {
     if hashes.contains(&digest(&local.encryption.to_bytes())) {
         return Err(Rejected);
     }
+    for raw in journal.introductions.pending_routes() {
+        check_references(raw, &hashes)?;
+    }
     for pin in &journal.pins {
         let card = Card::read(&pin.peer)?;
         if hashes.contains(&digest(&card.encryption.to_bytes()))
@@ -37,12 +40,17 @@ fn reserve(journal: &Journal, key: &Key) -> Result<()> {
             return Err(Rejected);
         }
         for data in [&pin.sent, &pin.received] {
-            let entry = Enrollment::read(data)?;
-            for reference in [entry.route, entry.response] {
-                if hashes.contains(&digest(reference.as_bytes())) {
-                    return Err(Rejected);
-                }
-            }
+            check_references(data, &hashes)?;
+        }
+    }
+    Ok(())
+}
+
+fn check_references(raw: &[u8], hashes: &[[u8; 64]]) -> Result<()> {
+    let entry = Enrollment::read(raw)?;
+    for reference in [entry.route, entry.response] {
+        if hashes.contains(&digest(reference.as_bytes())) {
+            return Err(Rejected);
         }
     }
     Ok(())

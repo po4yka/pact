@@ -104,7 +104,9 @@
                     "Create an offer or open the offer from this contact. Exchange files only with the device below."
                 )
             case .offer:
-                requestsText("Send the offer to this contact. Then open the challenge they return.")
+                requestsText(
+                    "Send the offer to this contact. Then open the challenge they return. If the previous proof was lost, reopen their previous challenge to send the proof again."
+                )
             case .challenge where step.packet.isEmpty:
                 requestsText(
                     "Delivery to the old key has stopped. Open the same offer again to sign the challenge."
@@ -115,7 +117,7 @@
                 )
             case .proof:
                 requestsText(
-                    "Your new key is active. Send the proof to this contact. They must open it to finish the change."
+                    "Send this proof to the contact to finish the change. If you recovered a previous proof, reopen the device to resume the latest offer."
                 )
             case .complete:
                 requestsText("Proof verified. New requests to this contact use the new key.")
