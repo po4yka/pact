@@ -16,7 +16,7 @@ use crate::{
     pairing::{Pairing, fingerprint},
 };
 use pact_types::DeviceId;
-use proof::Authorization;
+pub(crate) use proof::Authorization;
 
 const MAX_PROOF: usize = 12_288;
 pub(crate) const MAX_NOTICE: usize = 32_768;

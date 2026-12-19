@@ -16,7 +16,7 @@ use pact_codec::{Reader, Writer};
 use pact_trust::Reading;
 use zeroize::Zeroizing;
 
-pub(super) struct Authorization<'a> {
+pub(crate) struct Authorization<'a> {
     exchange: &'a TrialExchange,
     management: &'a dyn TrialManagement,
     store: &'a dyn TrialStore,
@@ -27,7 +27,7 @@ pub(super) struct Authorization<'a> {
 }
 
 impl<'a> Authorization<'a> {
-    pub(super) fn new(
+    pub(crate) fn new(
         exchange: &'a TrialExchange,
         management: &'a dyn TrialManagement,
         original: &'a Secret,
@@ -63,7 +63,7 @@ impl<'a> Authorization<'a> {
         self.exchange.check()
     }
 
-    pub(super) fn sign(&mut self, message: &[u8], management: bool) -> Result<Vec<u8>> {
+    pub(crate) fn sign(&mut self, message: &[u8], management: bool) -> Result<Vec<u8>> {
         let total = self.exchange.prompts.get();
         let first = TrialStep { position: 1, total };
         let last = TrialStep {
