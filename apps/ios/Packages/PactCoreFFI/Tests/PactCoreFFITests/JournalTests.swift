@@ -91,6 +91,31 @@
             #expect(cleared.records.isEmpty)
         }
 
+        @Test(arguments: [20, 188])
+        func radioAndFileKeepTheOriginalSignedPacket(limit: Int) async throws {
+            let a = try await open(true)
+            let b = try await open(false)
+            _ = try await pair(a, b)
+            let packet = try await a.requestContactCheck()
+            let file = try TrialTransfer.file(packet, revocation: false)
+            #expect(throws: (any Error).self) {
+                try TrialTransfer.file(packet, revocation: true)
+            }
+            let key = try TrialRadio.key()
+            let sealed = try TrialRadio.seal(file, key: key)
+            var radio = TrialRadio()
+            while !radio.complete {
+                let frame = try TrialRadio.frame(sealed, offset: radio.partial.count, limit: limit)
+                #expect(frame.count <= limit)
+                try radio.append(frame)
+            }
+            #expect(throws: (any Error).self) { try radio.open(key: TrialRadio.key()) }
+            let parsed = try TrialTransfer(file: radio.open(key: key))
+            #expect(parsed.packet == packet)
+            #expect(!parsed.revocation)
+            _ = try await b.review(capsule: parsed.packet)
+        }
+
         @Test func cancelAndSignedRevocationSurviveReopen() async throws {
             var a = try await open(true)
             let b = try await open(false)
@@ -103,7 +128,10 @@
             #expect(cancelled.records.first?.status == .cancelled)
             let created = try await b.perform(.createRevocation)
             let event = try #require(created.revocation)
-            _ = try await a.perform(.applyRevocation(event))
+            let file = try TrialTransfer.file(event, revocation: true)
+            let parsed = try TrialTransfer(file: file)
+            #expect(parsed.revocation)
+            _ = try await a.perform(.applyRevocation(parsed.packet))
             a.lock()
             #expect(first.closed.withLock { $0 })
             a = try await open(true)

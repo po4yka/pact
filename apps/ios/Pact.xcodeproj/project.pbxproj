@@ -372,6 +372,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = Pact;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = YES;
 				INFOPLIST_FILE = "Trial-Info.plist";
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Pact uses Bluetooth to transfer a file between nearby phones while both apps are open.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Pact uses the camera to scan the code on the other phone when you pair.";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "Pact uses Face ID or your passcode to open its data on this device.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;

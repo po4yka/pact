@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import SwiftUI
+#if DEBUG
+    import PactCoreFFI
+#endif
 import UIKit
 
 /// The send screen (docs/DESIGN.md §5.5): the carrier line, the candidate
@@ -11,6 +14,16 @@ struct SendScreen: View {
     let model: InboxModel
     let kind: SendKind
 
+    private enum Method {
+        case text, save, share
+    }
+
+    @State private var method = Method.text
+    #if DEBUG
+        @State private var document: TransferFile?
+        @State private var nearby = false
+        @Environment(\.nearbyScanner) private var scanner
+    #endif
     @State private var explaining = false
     @State private var shareAfterExplanation = false
 
@@ -29,11 +42,7 @@ struct SendScreen: View {
             }
             Section {
                 Button {
-                    if model.carrierExplanationPending {
-                        explaining = true
-                    } else {
-                        share()
-                    }
+                    send(.text)
                 } label: {
                     Text(requestsText("Send"))
                         .font(.title3.bold())
@@ -45,7 +54,34 @@ struct SendScreen: View {
                 .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
                 .accessibilityIdentifier("send.action")
             }
+            #if DEBUG
+                if model.selectedContact != nil {
+                    Section {
+                        Button(requestsText("Share Pact file")) { send(.share) }
+                        Button(requestsText("Save Pact file")) { send(.save) }
+                        if scanner != nil {
+                            Button(requestsText("Send via Bluetooth")) { nearby = true }
+                        }
+                    }
+                }
+            #endif
         }
+        #if DEBUG
+            .modifier(TransferExport(document: $document))
+            .sheet(isPresented: $nearby) {
+                if let scanner {
+                    NearbyTransfer(
+                        scanner: scanner,
+                        send: {
+                            guard let text = await model.delivery(kind),
+                                let bytes = CapsuleText.decode(text)
+                            else { return nil }
+                            return try? TrialTransfer.file(bytes, revocation: false)
+                        }
+                    )
+                }
+            }
+        #endif
         .navigationTitle(Text(title))
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $explaining, onDismiss: shareAfterDismissal) {
@@ -82,11 +118,29 @@ struct SendScreen: View {
         share()
     }
 
+    private func send(_ selected: Method) {
+        method = selected
+        if model.carrierExplanationPending {
+            explaining = true
+        } else {
+            share()
+        }
+    }
+
     private func share() {
+        let selected = method
         Task {
             guard let text = await model.delivery(kind) else { return }
             model.markCarrierExplained()
-            SharePresenter.present(text)
+            #if DEBUG
+                if selected != .text, let packet = CapsuleText.decode(text),
+                    let bytes = try? TrialTransfer.file(packet, revocation: false)
+                {
+                    let file = TransferFile(bytes, type: .capsule)
+                    if selected == .save { document = file } else { file.share() }
+                }
+            #endif
+            if selected == .text { SharePresenter.present(text) }
         }
     }
 }

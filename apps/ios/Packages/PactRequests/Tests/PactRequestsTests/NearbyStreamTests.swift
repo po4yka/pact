@@ -1,0 +1,48 @@
+// SPDX-License-Identifier: MPL-2.0
+
+#if DEBUG
+    import Foundation
+    import PactCoreFFI
+    import Testing
+
+    @testable import PactRequests
+
+    @MainActor @Suite(.enabled(if: TrialEngines.isCompiled, "Needs the trial XCFramework"))
+    struct NearbyStreamTests {
+        @Test func qrBindsDirectionAndUsesCanonicalKey() throws {
+            let key = try TrialRadio.key()
+            let receiver = try NearbyStream(key: key, file: nil)
+            #expect(try NearbyStream.scan(receiver.code, sending: true) == key)
+            #expect(try NearbyStream.scan("pact-ble1:s:" + key, sending: false) == key)
+            for invalid in [
+                "pact-ble1:s:" + key, "pact-ble1:r:" + String(repeating: "B", count: 64),
+                receiver.code + "\n", String(receiver.code.dropLast()), "pact-ble2:r:" + key,
+            ] {
+                #expect(throws: NearbyStream.Failure.self) {
+                    try NearbyStream.scan(invalid, sending: true)
+                }
+            }
+        }
+
+        @Test func droppedFrameCannotAdvanceCursorOrFinish() throws {
+            let key = try TrialRadio.key()
+            var receiver = try NearbyStream(key: key, file: nil)
+            let bytes = Data(repeating: 5, count: 450)
+            let first = try TrialRadio.frame(bytes, offset: 0, limit: 20)
+            let later = try TrialRadio.frame(bytes, offset: 270, limit: 188)
+            #expect(throws: (any Error).self) { try receiver.append(later) }
+            #expect(receiver.cursor == Data([0, 0, 0, 0]))
+            try receiver.append(first)
+            #expect(receiver.cursor == Data([0, 0, 0, 12]))
+            #expect(throws: (any Error).self) { try receiver.append(first) }
+            #expect(throws: (any Error).self) { try receiver.result() }
+            try receiver.append(TrialRadio.frame(bytes, offset: 12, limit: 188))
+            try receiver.append(TrialRadio.frame(bytes, offset: 192, limit: 86))
+            #expect(receiver.cursor == Data([0, 0, 1, 14]))
+            try receiver.append(later)
+            #expect(receiver.complete)
+            #expect(throws: (any Error).self) { try receiver.result() }
+            #expect(throws: (any Error).self) { try receiver.append(first) }
+        }
+    }
+#endif

@@ -1,0 +1,108 @@
+// SPDX-License-Identifier: MPL-2.0
+
+#if DEBUG
+    import CoreBluetooth
+    import Foundation
+
+    extension NearbyConnection: @preconcurrency CBPeripheralManagerDelegate {
+        func peripheralManagerDidUpdateState(_ peripheral: CBPeripheralManager) {
+            guard peripheral === server else { return }
+            switch peripheral.state {
+            case .poweredOn:
+                let service = CBMutableService(type: Self.service, primary: true)
+                let characteristic = CBMutableCharacteristic(
+                    type: Self.channel,
+                    properties: [.read, .write],
+                    value: nil,
+                    permissions: [.readable, .writeable]
+                )
+                channel = characteristic
+                service.characteristics = [characteristic]
+                peripheral.add(service)
+            case .unknown: break
+            default: fail()
+            }
+        }
+
+        func peripheralManager(
+            _ peripheral: CBPeripheralManager,
+            didAdd service: CBService,
+            error: (any Error)?
+        ) {
+            guard peripheral === server else { return }
+            guard error == nil else { fail(); return }
+            peripheral.startAdvertising([CBAdvertisementDataServiceUUIDsKey: [Self.service]])
+        }
+
+        func peripheralManagerDidStartAdvertising(
+            _ peripheral: CBPeripheralManager,
+            error: (any Error)?
+        ) {
+            guard peripheral === server, let stream else { return }
+            guard error == nil else { fail(); return }
+            if recipient == nil { show(stream.code) }
+        }
+
+        func peripheralManager(
+            _ peripheral: CBPeripheralManager,
+            didReceiveRead request: CBATTRequest
+        ) {
+            guard peripheral === server else { return }
+            guard waitingForRead, request.characteristic.uuid == Self.channel,
+                request.central.identifier == recipient, request.offset == 0,
+                var stream
+            else {
+                peripheral.respond(to: request, withResult: .readNotPermitted)
+                return
+            }
+            do {
+                request.value = try stream.next(limit: request.central.maximumUpdateValueLength)
+                self.stream = stream
+                waitingForRead = false
+                peripheral.respond(to: request, withResult: .success)
+            } catch {
+                peripheral.respond(to: request, withResult: .invalidOffset)
+                fail()
+            }
+        }
+
+        func peripheralManager(
+            _ peripheral: CBPeripheralManager,
+            didReceiveWrite requests: [CBATTRequest]
+        ) {
+            guard peripheral === server, let request = requests.first else { return }
+            guard requests.count == 1, request.characteristic.uuid == Self.channel,
+                request.offset == 0, let value = request.value, !waitingForRead,
+                recipient == nil || recipient == request.central.identifier,
+                var stream
+            else {
+                peripheral.respond(to: request, withResult: .writeNotPermitted)
+                return
+            }
+            do {
+                if value == NearbyStream.finish {
+                    let file = try stream.result()
+                    peripheral.respond(to: request, withResult: .success)
+                    finish(file)
+                    return
+                }
+                if stream.outbound == nil {
+                    try stream.append(value)
+                } else {
+                    guard value == stream.cursor, !stream.complete else {
+                        throw NearbyStream.Failure.invalid
+                    }
+                    waitingForRead = true
+                }
+                self.stream = stream
+                recipient = request.central.identifier
+                peripheral.stopAdvertising()
+                connected()
+                peripheral.respond(to: request, withResult: .success)
+            } catch {
+                peripheral.respond(to: request, withResult: .invalidOffset)
+                fail()
+            }
+        }
+    }
+#endif

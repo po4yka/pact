@@ -38,6 +38,9 @@ struct InboxScreen: View {
             if model.hasContact {
                 rows
                 actions
+                #if DEBUG
+                    if let directory { FileActions(directory: directory, inbox: model) }
+                #endif
             } else if directory == nil {
                 Section {
                 } footer: {

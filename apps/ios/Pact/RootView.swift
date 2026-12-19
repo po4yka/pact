@@ -59,6 +59,13 @@ struct RootView: View {
             Tab("About", systemImage: "info.circle", value: RootTab.about) { AboutFlow() }
         }
         .environment(\.hapticFeedbackEnabled, vault.hapticsEnabled)
+        #if DEBUG
+            .onOpenURL { url in
+                guard url.isFileURL, let directory = trial?.session?.saved else { return }
+                selection.wrappedValue = .requests
+                Task { await directory.receive(url) }
+            }
+        #endif
     }
 
     /// The practice. A debug build with the fake core can show a request

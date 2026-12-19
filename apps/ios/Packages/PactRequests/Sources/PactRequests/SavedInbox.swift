@@ -24,6 +24,13 @@ public final class SavedInbox {
     private(set) var failure: ApprovalError?
     private(set) var invalidEvent = false
 
+    #if DEBUG
+        var pending: TrialTransfer?
+        var invalidFile = false
+        var readingFile = false
+        var transferGeneration: Int { generation }
+    #endif
+
     /// Creates a locked directory.
     public init(session: any JournalSession) {
         self.session = session
@@ -32,6 +39,11 @@ public final class SavedInbox {
     /// Stops prompts and removes every visible value from memory.
     public func lock() {
         generation += 1
+        #if DEBUG
+            pending = nil
+            invalidFile = false
+            readingFile = false
+        #endif
         pairing?.dispose()
         pairing = nil
         inbox?.retire()

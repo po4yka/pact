@@ -28,7 +28,7 @@ public struct SavedRequestsHost: View {
     public var body: some View {
         Group {
             if let inbox = model.inbox, showRequests == nil {
-                RequestsHost(model: inbox, onEndSession: nil, directory: model)
+                RequestsHost(model: inbox, onEndSession: nil, scanner: scanner, directory: model)
                     .id(ObjectIdentifier(inbox))
             } else {
                 NavigationStack {
@@ -36,6 +36,9 @@ public struct SavedRequestsHost: View {
                 }
             }
         }
+        #if DEBUG
+            .environment(\.nearbyScanner, scanner)
+        #endif
         .fullScreenCover(
             isPresented: Binding(
                 get: { model.pairing != nil && showRequests == nil },
@@ -62,11 +65,18 @@ private struct DirectoryScreen: View {
             if model.busy || model.needsRefresh {
                 ProgressView()
             } else if let snapshot = model.snapshot {
+                #if DEBUG
+                    FileActions(directory: model)
+                #endif
                 contacts(snapshot)
                 history(snapshot)
                 lostDevice(snapshot)
                 Button(requestsText("Lock")) { model.lock() }
             } else {
+                #if DEBUG
+                    if model.pending != nil { Text(requestsText("Unlock to review the file.")) }
+                    if model.invalidFile { Text(requestsText("Could not open the Pact file.")) }
+                #endif
                 if let failure = model.failure {
                     Text(failure.journalMessage)
                 }
@@ -222,6 +232,9 @@ private struct DirectoryScreen: View {
     private func lostDevice(_ snapshot: JournalSnapshot) -> some View {
         Section {
             if let data = snapshot.revocation {
+                #if DEBUG
+                    RevocationFile(data: data)
+                #endif
                 Button(requestsText("Save revocation elsewhere")) {
                     SharePresenter.present(RevocationText.encode(data))
                 }
