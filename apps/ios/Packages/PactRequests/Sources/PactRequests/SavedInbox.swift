@@ -80,10 +80,13 @@ public final class SavedInbox {
             do {
                 let result = try await session.portable(action, reason: reason)
                 guard generation == start else { return nil }
-                if case .restore = action {
+                switch action {
+                case .restore, .advanceIntroduction, .applyReport, .startRotation, .advanceRotation:
                     let refreshed = try await session.perform(.list, reason: "")
                     guard generation == start else { return nil }
                     snapshot = refreshed
+                    CloudAlerts.reconcile(contacts: refreshed.contacts)
+                default: break
                 }
                 return result
             } catch {

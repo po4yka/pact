@@ -418,5 +418,44 @@
             #expect(own.revocation != nil)
             await #expect(throws: TrialFailure.self) { try await a.perform(.select(id)) }
         }
+
+        @Test func aCircleMemberCanForwardButCannotRevokeAnotherPhone() async throws {
+            let a = try await open(true)
+            let b = try await open(false)
+            let c = try await TrialEngines.persistent(
+                signer: SoftwareTrialSigner(),
+                journal: Storage(),
+                authorizationPrompts: 2
+            )
+            let peer = try await pair(a, b)
+            _ = try await pair(a, c)
+            _ = try await pair(b, c)
+            let alice = try await a.perform(.list)
+            let boris = try await b.perform(.list)
+            let subject = try #require(alice.contacts.first { $0.id != peer })
+            let other = try #require(boris.contacts.first { $0.id != peer })
+            for id in [peer, subject.id] {
+                _ = try await a.portable(.membership(id, true), deviceName: "A")
+            }
+            for id in [peer, other.id] {
+                _ = try await b.portable(.membership(id, true), deviceName: "B")
+            }
+            let lost = try await c.perform(.createRevocation)
+            _ = try await b.perform(.applyRevocation(#require(lost.revocation)))
+            let output = try await b.portable(.report(peer, other.id), deviceName: "B")
+            guard case .report(let data) = output else { Issue.record("Missing update"); return }
+            let preview = try await a.portable(.inspectReport(peer, data), deviceName: "A")
+            guard case .inspected(let result) = preview else {
+                Issue.record("Missing preview"); return
+            }
+            #expect(result.revocation)
+            #expect(result.subject.id == subject.id)
+            #expect(!result.subject.blocked)
+            _ = try await a.portable(.applyReport(peer, subject.id, data), deviceName: "A")
+            a.lock()
+            let reopened = try await open(true)
+            let list = try await reopened.perform(.list)
+            #expect(list.contacts.map(\.id) == [peer])
+        }
     }
 #endif

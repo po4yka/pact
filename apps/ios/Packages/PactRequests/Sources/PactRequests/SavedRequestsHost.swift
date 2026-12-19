@@ -60,6 +60,7 @@ private struct DirectoryScreen: View {
     @State private var confirmClear = false
     @State private var event: String?
     #if DEBUG
+        @State private var circle = false
         @State private var devices = false
         @State private var archive = false
     #endif
@@ -74,6 +75,9 @@ private struct DirectoryScreen: View {
                 #endif
                 contacts(snapshot)
                 #if DEBUG
+                    if !snapshot.contacts.isEmpty {
+                        Button(requestsText("Trust circle")) { circle = true }
+                    }
                     Button(requestsText("Link devices")) { devices = true }
                     Button(requestsText("Encrypted archive")) { archive = true }
                 #endif
@@ -160,13 +164,16 @@ private struct DirectoryScreen: View {
             .sheet(isPresented: $archive) {
                 if model.snapshot != nil { ArchivePanel(model: model, showRequests: showRequests) }
             }
+            .sheet(isPresented: $circle) {
+                if model.snapshot != nil { CirclePanel(model: model) }
+            }
             .sheet(isPresented: $devices) {
                 if model.snapshot != nil { DevicePanel(model: model) }
             }
         #endif
         .onChange(of: model.snapshot == nil) { _, locked in
             #if DEBUG
-                if locked { devices = false; archive = false }
+                if locked { devices = false; archive = false; circle = false }
             #endif
             if locked { event = nil; revoking = nil; confirmCreate = false; confirmClear = false }
         }
