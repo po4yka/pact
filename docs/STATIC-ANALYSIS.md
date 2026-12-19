@@ -2,7 +2,7 @@
 
 - **Document version:** 0.3
 - **Date:** 1 December 2026
-- **Status:** selected checks. The Rust workspace and the two application skeletons use the checks of §3 to §5, §6.1 to §6.3, §6.5, and §6.6, and the limits of §8. The ktfmt plugin runs only on request (§4.4), and detekt is advisory (§4.5)
+- **Status:** selected checks. The Rust workspace and both native applications use the checks of §3 to §5, §6.1 to §6.3, §6.5, and §6.6, and the limits of §8. The ktfmt plugin runs only on request (§4.4), and detekt is advisory (§4.5)
 - **Scope:** the Rust core, the Android application, the iOS application, and the repository
 
 This document selects the formatters, linters, static analyzers, and supply-chain checks, and the CI jobs that run them. It states the reason for each selection and the policy around it. The configuration files and the workflows hold the settings, the versions, and the command lists. This document points to them and does not copy them. When this document and a configuration file disagree, the file states the current behavior, and a change of this document fixes the text. A change of a policy, for example a ban of `deny.toml` or a lint threshold, still needs the decision of the project owner ([INVARIANTS.md](INVARIANTS.md)).
@@ -198,8 +198,8 @@ The Xcode targets and the Swift packages use the same settings: warnings are err
 
 - The Swift 6 language mode, the strict concurrency checks, and `SWIFT_APPROACHABLE_CONCURRENCY` are in [PLATFORM-STACK.md §4.3](PLATFORM-STACK.md#43-language-and-concurrency).
 - Strict memory safety gives a warning for each unsafe construct that is not marked with `unsafe`. This is the Swift side of invariant 11. Some system APIs take unsafe pointers, for example the Keychain function `SecItemCopyMatching` in `PactPlatform`. Each such call is marked with `unsafe` and has a comment that states why it is safe.
-- **The generated target.** The `PactCoreFFI` package has three targets: the `binaryTarget` with the Rust XCFramework, a source target that contains only the generated UniFFI Swift file, and the target with the hand-written wrapper. A `binaryTarget` has no Swift settings, and the generated file uses unsafe pointers without the `unsafe` marker. In the generated target only, the diagnostic group `StrictMemorySafety` stays a warning, set after the setting that makes all warnings errors. The later setting wins, so the order is important. The generated file also exposes the types of its C module in public API, so it does not compile with `InternalImportsByDefault`. It names the protocol of a foreign trait without `any`, so it does not compile with `ExistentialAny`. These two features are off in the generated target only. The wrapper target has no exception.
-- Each upcoming feature is checked against the generated UniFFI code before it is turned on. If the generated code does not compile, the feature stays off in the generated target only, and [§10](#10-open-items) records it.
+- **Generated targets.** In [PactCoreFFI](../apps/ios/Packages/PactCoreFFI/Package.swift), `PactCoreBindings` and `PactTrialBindings` use `generatedSettings`. The generated files use pointers without the `unsafe` marker. Only these targets keep the diagnostic group `StrictMemorySafety` at warning level after the general warnings-as-errors setting. Their public API exposes C module types and names a foreign trait protocol without `any`. The generated targets omit `InternalImportsByDefault` and `ExistentialAny`. The wrapper and its tests use the strict settings.
+- Check each upcoming feature against both sets of generated bindings before enabling it. Record open exceptions in [§10](#10-open-items).
 
 ### 5.3. swift format
 
@@ -288,7 +288,7 @@ Dependabot opens pull requests for the ecosystems that `.github/dependabot.yml` 
 
 ### 6.7. Comments
 
-The code has no comments. A name, a type, a test, or a document says what a comment would say. A decision goes into an architecture decision record in `docs/adr/` and into the register of [ARCHITECTURE.md §20](ARCHITECTURE.md#20-architecture-decision-register). A defect or a workaround goes into an issue. `tools/check_comments.py` enforces the rule. It defines the checked file types. The generated bindings and the files that tools write are not checked.
+The rule excludes ordinary explanatory comments. A name, a type, a test, or a document says what a comment would say. A decision goes into an architecture decision record in `docs/adr/` and into the register of [ARCHITECTURE.md §20](ARCHITECTURE.md#20-architecture-decision-register). A defect or a workaround goes into an issue. `tools/check_comments.py` enforces the rule. It defines the checked file types. The generated bindings and the files that tools write are not checked.
 
 These comments are permitted, because a tool or a rule needs them:
 
@@ -308,7 +308,7 @@ The comments that existed before the rule are in `tools/comment_budget.json`. Th
 
 The user selected lefthook. `lefthook.yml` at the root holds the version, the hooks, and the commands. It sets `no_auto_install: true`, so only `lefthook install` changes the git hooks. A contributor installs lefthook and runs `lefthook install` once. A command that needs the Rust, Kotlin, or Swift tools goes into `lefthook.yml` with the first code of that language.
 
-The hooks run only fast checks. Android Lint, the iOS build, Miri, and CodeQL run only in CI.
+The hooks run only fast checks. CI runs Android Lint, the iOS build, Miri and CodeQL outside these hooks. Run `python3 tools/check.py --all --slow --list` to see the local checks and the jobs that need CI.
 
 ### 7.2. CI gates
 
