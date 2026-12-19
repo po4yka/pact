@@ -99,6 +99,20 @@ class ResultsTest(unittest.TestCase):
         ]}]
         self.assertEqual(results.inventory(nodes, {"Tests"}), {"Tests": [["A", "Passed"], ["B", "Skipped"]]})
 
+    def test_a_test_that_passes_on_the_retry_passes_and_is_listed(self) -> None:
+        def case(name: str, result: str, *runs: str) -> dict:
+            children = [{"nodeType": "Repetition", "result": run} for run in runs]
+            return {"nodeType": "Test Case", "nodeIdentifier": name, "result": result, "children": children}
+        nodes = [{"nodeType": "UI test bundle", "name": "Tests", "children": [
+            case("A", "Failed", "Failed", "Passed"), case("B", "Passed", "Passed"),
+        ]}]
+        retried: list[str] = []
+        self.assertEqual(results.inventory(nodes, {"Tests"}, retried), {"Tests": [["A", "Passed"], ["B", "Passed"]]})
+        self.assertEqual(retried, ["Tests/A"])
+        nodes[0]["children"].append(case("C", "Failed", "Failed", "Failed"))
+        with self.assertRaises(ValueError):
+            results.inventory(nodes, {"Tests"}, [])
+
     @patch("ios_results.xcresult")
     def test_ui_launch_time_excludes_setup_and_the_next_action(self, read) -> None:
         read.return_value = {"testRuns": [{"activities": [

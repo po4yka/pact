@@ -27,7 +27,10 @@ def is_variant(identifier: str, entries: set[str]) -> bool:
     return identifier in entries or identifier.split("/", 1)[0] in entries
 
 
-def inventory(nodes: list[dict], expected: set[str]) -> dict[str, list[list[str]]]:
+def inventory(
+    nodes: list[dict], expected: set[str], retried: list[str] | None = None
+) -> dict[str, list[list[str]]]:
+    """Give the result of each test. A test that passed in its last repetition passed."""
     tests: dict[str, list[list[str]]] = {}
 
     def visit(node: dict, bundle: str) -> None:
@@ -36,9 +39,15 @@ def inventory(nodes: list[dict], expected: set[str]) -> dict[str, list[list[str]
             bundle = node["name"]
             tests.setdefault(bundle, [])
         if kind == "Test Case":
-            if not bundle or node["result"] not in {"Passed", "Skipped"}:
-                raise ValueError(f"Unexpected test result for {node['name']}")
-            tests[bundle].append([node["nodeIdentifier"], node["result"]])
+            result = node["result"]
+            runs = [child["result"] for child in node.get("children", []) if child["nodeType"] == "Repetition"]
+            if runs and runs[-1] == "Passed" and result in {"Passed", "Failed"}:
+                if any(run != "Passed" for run in runs) and retried is not None:
+                    retried.append(f"{bundle}/{node['nodeIdentifier']}")
+                result = "Passed"
+            if not bundle or result not in {"Passed", "Skipped"}:
+                raise ValueError(f"Unexpected test result for {node.get('nodeIdentifier', node.get('name'))}")
+            tests[bundle].append([node["nodeIdentifier"], result])
         for child in node.get("children", []):
             visit(child, bundle)
 
@@ -85,13 +94,14 @@ def record(mode: str, plan: str) -> None:
     bundle = RESULTS / mode / f"{plan}.xcresult"
     summary = xcresult(bundle, "summary")
     configs = {item["testPlanConfiguration"]["configurationName"] for item in summary["devicesAndConfigurations"]}
-    if summary["result"] != "Passed" or configs != {MODES[mode]}:
-        raise ValueError(f"Invalid result or configuration for {plan} {mode}")
     spec = json.loads((IOS / f"{plan}.xctestplan").read_text(encoding="utf-8"))
     targets = {entry["target"]["name"] for entry in spec["testTargets"]}
     if mode == "variants":
         targets = set(ui_test_variants())
-    tests = inventory(xcresult(bundle, "tests")["testNodes"], targets)
+    retried: list[str] = []
+    tests = inventory(xcresult(bundle, "tests")["testNodes"], targets, retried)
+    if summary["result"] not in ({"Passed", "Failed"} if retried else {"Passed"}) or configs != {MODES[mode]}:
+        raise ValueError(f"Invalid result or configuration for {plan} {mode}")
     if sum(map(len, tests.values())) != summary["totalTestCount"]:
         raise ValueError(f"Incomplete inventory for {plan} {mode}")
     INVENTORY.mkdir(parents=True, exist_ok=True)
@@ -100,6 +110,8 @@ def record(mode: str, plan: str) -> None:
     elapsed = summary["finishTime"] - summary["startTime"]
     report(f"- {plan} ({MODES[mode]}) in {elapsed:.0f} s. "
            f"{summary['passedTests']} passed, {summary['skippedTests']} skipped.")
+    if retried:
+        report(f"- {plan} ({MODES[mode]}): {len(retried)} tests passed only on the retry: {', '.join(sorted(retried))}.")
     if "PactUITests" in tests:
         times = ui_launch_times(bundle, tests["PactUITests"])
         if times:

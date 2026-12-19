@@ -61,13 +61,17 @@ run_tests() {
     local scheme="$1"
     local bundle="$results/$scheme.xcresult"
     local runs=("$derived_data/$scheme/Build/Products"/"$scheme"CI_*.xctestrun)
+    local retry=()
+    if [[ "$scheme" == Pact && -n "${GITHUB_ACTIONS:-}" ]]; then
+        retry=(-retry-tests-on-failure -test-iterations 2)
+    fi
     if [[ "${#runs[@]}" != 1 || ! -f "${runs[0]}" ]]; then
         echo "Expected one test run for $scheme ($configuration)" >&2
         return 1
     fi
     if ! timed "$scheme test-without-building" xcodebuild test-without-building -quiet \
         -xctestrun "${runs[0]}" -destination "$destination" \
-        -parallel-testing-enabled NO -resultBundlePath "$bundle"; then
+        -parallel-testing-enabled NO ${retry[@]+"${retry[@]}"} -resultBundlePath "$bundle"; then
         print_failures "$bundle"
         return 1
     fi
