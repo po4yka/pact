@@ -50,6 +50,12 @@ pub enum IntentKind {
     ContactCheck,
     /// `claim_confirmation`.
     ClaimConfirmation,
+    /// Consent for one action in the stated scope.
+    ActionApproval,
+    /// Consent to admit a specific bundle.
+    DeviceAdmission,
+    /// Consent to revoke a specific device and its bundle.
+    DeviceRevocation,
 }
 
 /// One fact of a result, in the order of `docs/ARCHITECTURE.md` §16.5.
@@ -137,6 +143,9 @@ impl ResponseResult {
         let intent = match signed.intent {
             Intent::ContactCheck => IntentKind::ContactCheck,
             Intent::ClaimConfirmation(_) => IntentKind::ClaimConfirmation,
+            Intent::ActionApproval(_) => IntentKind::ActionApproval,
+            Intent::DeviceAdmission(_) => IntentKind::DeviceAdmission,
+            Intent::DeviceRevocation(_) => IntentKind::DeviceRevocation,
         };
         let mut facts = vec![
             local(

@@ -192,6 +192,12 @@ pub enum ReviewTerms {
     ContactCheck,
     /// `claim_confirmation` of a payment request.
     ClaimConfirmation(PaymentClaim),
+    /// Consent for one action in the stated scope.
+    ActionApproval(crate::FamilyAction),
+    /// Consent to admit a specific bundle.
+    DeviceAdmission(crate::DeviceTarget),
+    /// Consent to revoke a specific device and its bundle.
+    DeviceRevocation(crate::DeviceTarget),
 }
 
 /// The facts that the review screen shows (`docs/ARCHITECTURE.md` §15.5).
@@ -311,6 +317,9 @@ impl PreparedApproval {
                 ReviewTerms::ClaimConfirmation(intent.claim.clone())
             }
             Intent::ClaimConfirmation(_) => return Err(ErrorCategory::InvalidEvidence),
+            Intent::ActionApproval(action) => ReviewTerms::ActionApproval(action.clone()),
+            Intent::DeviceAdmission(device) => ReviewTerms::DeviceAdmission(*device),
+            Intent::DeviceRevocation(device) => ReviewTerms::DeviceRevocation(*device),
         };
         let policy = request.policy();
         let token = OperationToken {

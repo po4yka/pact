@@ -211,7 +211,7 @@ impl TryFrom<&pact_protocol::PreparedApproval> for PreparedApproval {
             requester: review.requester.as_str().to_owned(),
             requester_device: review.requester_device.as_str().to_owned(),
             requester_trust: review.requester_trust.into(),
-            terms: terms(&review.terms),
+            terms: terms(&review.terms)?,
             freshness: match review.freshness {
                 pact_protocol::FreshnessProfile::Interactive => FreshnessProfile::Interactive,
                 pact_protocol::FreshnessProfile::Deferred => FreshnessProfile::Deferred,
@@ -229,13 +229,16 @@ impl TryFrom<&pact_protocol::PreparedApproval> for PreparedApproval {
     }
 }
 
-fn terms(terms: &CoreReviewTerms) -> ReviewTerms {
-    match terms {
+fn terms(terms: &CoreReviewTerms) -> Result<ReviewTerms, PactError> {
+    Ok(match terms {
         CoreReviewTerms::ContactCheck => ReviewTerms::ContactCheck,
         CoreReviewTerms::ClaimConfirmation(claim) => ReviewTerms::ClaimConfirmation {
             claim: claim.into(),
         },
-    }
+        CoreReviewTerms::ActionApproval(_)
+        | CoreReviewTerms::DeviceAdmission(_)
+        | CoreReviewTerms::DeviceRevocation(_) => return Err(PactError::UnsupportedCapability),
+    })
 }
 
 impl From<&pact_protocol::PaymentClaim> for PaymentClaim {
