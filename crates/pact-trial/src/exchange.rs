@@ -152,8 +152,10 @@ impl TrialExchange {
     }
 
     /// Runs one operation on the session. Each error closes the exchange. A
-    /// lock during the operation drops the session and gives `Cancelled`.
+    /// lock after a durable commit gives `OutcomeUnknown`. An earlier lock
+    /// gives `Cancelled`.
     pub(crate) fn run<T>(&self, operation: impl FnOnce(&mut Session) -> Result<T>) -> Result<T> {
+        let mut committed = false;
         guard(|| {
             self.check()?;
             let mut session = self
@@ -162,7 +164,7 @@ impl TrialExchange {
                 .map_err(|_| InternalFailure)?
                 .take()
                 .ok_or(Stale)?;
-            let result = self.transact(&mut session, operation);
+            let result = guard(|| self.transact(&mut session, &mut committed, operation));
             let mut state = self.session.lock().map_err(|_| InternalFailure)?;
             if result.is_err() {
                 self.close();
@@ -172,6 +174,13 @@ impl TrialExchange {
             *self.contact.lock().map_err(|_| InternalFailure)? = session.contact();
             *state = Some(session);
             result
+        })
+        .map_err(|error| {
+            if committed {
+                crate::TrialError::OutcomeUnknown
+            } else {
+                error
+            }
         })
     }
 
@@ -215,8 +224,8 @@ impl TrialExchange {
     }
 
     /// Locks the app: the session ends. The exchange closes, and it drops
-    /// the session and the contact. A call after the lock gives `Cancelled`,
-    /// and so does a native return after the lock.
+    /// the session and the contact. A call after the lock gives `Cancelled`.
+    /// A call that already committed its change gives `OutcomeUnknown`.
     pub fn lock(&self) {
         let _publication = self
             .publication
@@ -288,7 +297,8 @@ impl TrialExchange {
     /// error does not close the exchange, and the same call as before still
     /// returns the committed reply. `Rejected` for an identifier that is not
     /// 32 bytes. `Stale` for another operation or a passed deadline.
-    /// `Cancelled` when the user cancels or the app locks.
+    /// `Cancelled` when the user cancels or the app locks before the commit.
+    /// `OutcomeUnknown` when the reply was stored but the final check failed.
     #[expect(
         clippy::needless_pass_by_value,
         reason = "UniFFI passes an owned value"

@@ -93,7 +93,6 @@ impl Journal {
             return Ok(Zeroizing::default());
         };
         let active = self.pins.iter().filter(|p| !p.revoked).count();
-        let unsigned = self.pins.iter().filter(|p| p.evidence.is_empty()).count();
         if size(self.pins.len())? > MAX_PINS
             || size(self.rows.len().saturating_add(active))? > MAX_ROWS
             || size(self.seen.len())? > MAX_SEEN
@@ -107,8 +106,9 @@ impl Journal {
         w.bytes(profile.seed.as_slice())?;
         w.uint(u64::from(self.approved))?;
         w.array(size(self.pins.len())?)?;
+        let mut reserve = 0usize;
         for pin in &self.pins {
-            pin.write(&mut w)?;
+            reserve = reserve.saturating_add(pin.write(&mut w)?);
         }
         w.array(size(self.rows.len())?)?;
         for row in &self.rows {
@@ -120,7 +120,6 @@ impl Journal {
             w.bytes(id)?;
             w.bytes(request)?;
         }
-        let reserve = unsigned.saturating_mul(8192 + 256);
         if w.byte_count().saturating_add(reserve) > LIMIT {
             return Err(Unavailable);
         }
@@ -170,8 +169,8 @@ impl Pin {
             _ => return Err(Rejected),
         };
         Ok(Self {
-            id,
             device,
+            id,
             peer,
             head,
             sent,
@@ -182,7 +181,17 @@ impl Pin {
         })
     }
 
-    fn write(&self, w: &mut Writer) -> Result<()> {
+    /// Keep space for the clock readings, a local revocation row and the signed
+    /// event. After local revocation only the event needs more space.
+    fn write(&self, w: &mut Writer) -> Result<usize> {
+        // An 8192-byte event adds two bytes to the empty CBOR string header.
+        let evidence = if self.evidence.is_empty() {
+            8192 + 2
+        } else {
+            0
+        };
+        // A row with a 64-byte name and two full-width clocks fits in 254 bytes.
+        let mut reserve = if self.revoked { 0usize } else { 254 };
         w.array(8)?;
         w.bytes(&self.head)?;
         w.bytes(&self.id)?;
@@ -196,8 +205,10 @@ impl Pin {
             w.uint(live.window.start.utc)?;
             w.uint(live.window.start.elapsed)?;
             w.bytes(&live.window.start.boot)?;
+            let before = w.byte_count();
             w.uint(live.window.last.utc)?;
             w.uint(live.window.last.elapsed)?;
+            reserve = reserve.saturating_sub(w.byte_count().saturating_sub(before));
             w.uint(live.window.expires)?;
             w.bytes(&live.content)?;
             w.bytes(&live.packet)?;
@@ -205,7 +216,7 @@ impl Pin {
         } else {
             w.array(0)?;
         }
-        Ok(())
+        Ok(reserve.saturating_add(evidence))
     }
 }
 

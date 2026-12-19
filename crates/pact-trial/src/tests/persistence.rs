@@ -7,17 +7,38 @@ use super::{
 };
 use crate::{TrialManagement, TrialPayment, TrialStatus, TrialStore, trial_payment_preview};
 use p256::ecdsa::{Signature, signature::Signer};
+use std::sync::Barrier;
+
+enum AfterCommit {
+    ReadFailure,
+    ClockFailure(Arc<Hooks>),
+    Pause(Arc<Barrier>),
+    Advance(Clock, u64),
+}
 
 #[derive(Clone, Default)]
 struct Store {
     bytes: Arc<Mutex<Vec<u8>>>,
     fail: Arc<AtomicBool>,
     boot: Clock,
-    advance: Arc<Mutex<Option<Clock>>>,
+    after_commit: Arc<Mutex<Option<AfterCommit>>>,
+    on_readback: Arc<Mutex<Option<AfterCommit>>>,
 }
 
 impl TrialStore for Store {
     fn load(&self) -> Result<Vec<u8>> {
+        match self.on_readback.lock().unwrap().take() {
+            Some(AfterCommit::ReadFailure) => return Err(TrialError::Unavailable),
+            Some(AfterCommit::ClockFailure(hooks)) => {
+                hooks.fail_clock.store(true, Ordering::SeqCst);
+            }
+            Some(AfterCommit::Pause(barrier)) => {
+                barrier.wait();
+                barrier.wait();
+            }
+            Some(AfterCommit::Advance(clock, millis)) => clock.store(millis, Ordering::SeqCst),
+            None => {}
+        }
         Ok(self.bytes.lock().unwrap().clone())
     }
     fn commit(&self, expected: Vec<u8>, next: Vec<u8>) -> Result<()> {
@@ -26,9 +47,7 @@ impl TrialStore for Store {
             return Err(TrialError::Unavailable);
         }
         *state = next;
-        if let Some(clock) = self.advance.lock().unwrap().take() {
-            clock.store(300_000, Ordering::SeqCst);
-        }
+        *self.on_readback.lock().unwrap() = self.after_commit.lock().unwrap().take();
         Ok(())
     }
     fn boot_id(&self) -> Result<String> {
@@ -116,6 +135,28 @@ fn draft() -> TrialPayment {
         account: "GE123".into(),
         purpose: "Order 17".into(),
     }
+}
+
+#[test]
+fn the_identity_and_peer_fingerprint_survive_revocation() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let e = a.open();
+    assert!(!e.has_identity().unwrap());
+    e.offer(name("Alice")).unwrap();
+    assert!(e.has_identity().unwrap());
+    e.lock();
+    let id = a.link(&b).unwrap();
+    let e = a.selected(&id);
+    let peer = e.contact().unwrap().unwrap();
+    e.request_payment(draft()).unwrap();
+    e.revoke(id).unwrap();
+    let reopened = a.open();
+    assert!(reopened.has_identity().unwrap());
+    assert_eq!(reopened.contacts().unwrap().len(), 0);
+    let history = reopened.history().unwrap();
+    assert_eq!(history.len(), 2);
+    assert_eq!(history[0].device_id, peer.device_id);
+    assert_eq!(history[1].device_id, peer.device_id);
 }
 
 #[test]
@@ -315,12 +356,48 @@ fn the_last_observation_survives_restart_and_expiry_during_commit_blocks_deliver
     assert!(a.open().select(id.clone()).unwrap().outgoing.is_none());
     let e = b.selected(&id);
     let review = e.review(packet).unwrap();
-    *b.store.advance.lock().unwrap() = Some(b.clock.clone());
+    *b.store.after_commit.lock().unwrap() = Some(AfterCommit::Advance(b.clock.clone(), 300_000));
     assert_eq!(
         e.decide(review.operation_id, TrialDecision::Approve),
-        Err(TrialError::Stale)
+        Err(TrialError::OutcomeUnknown)
     );
+    b.clock.store(0, Ordering::SeqCst);
     assert!(b.open().select(id).unwrap().reply.is_none());
+}
+
+#[test]
+fn failed_readback_clock_or_lock_after_commit_never_reports_an_unsigned_decision() {
+    let hooks = Arc::new(Hooks::default());
+    let barrier = Arc::new(Barrier::new(2));
+    for failure in [
+        AfterCommit::ReadFailure,
+        AfterCommit::Pause(barrier.clone()),
+        AfterCommit::ClockFailure(hooks.clone()),
+    ] {
+        let (a, b) = (Phone::new(1), Phone::new(2));
+        let id = a.link(&b).unwrap();
+        let packet = a.selected(&id).request_payment(draft()).unwrap();
+        let mut native = b.native();
+        native.hooks = hooks.clone();
+        let e = TrialExchange::persistent(native, 2, Box::new(b.store.clone())).unwrap();
+        e.select(id.clone()).unwrap();
+        let review = e.review(packet).unwrap();
+        let lock = matches!(failure, AfterCommit::Pause(_));
+        *b.store.after_commit.lock().unwrap() = Some(failure);
+        let decision = std::thread::scope(|scope| {
+            if lock {
+                scope.spawn(|| {
+                    barrier.wait();
+                    e.lock();
+                    barrier.wait();
+                });
+            }
+            e.decide(review.operation_id, TrialDecision::Approve)
+        });
+        assert_eq!(decision, Err(TrialError::OutcomeUnknown));
+        assert!(e.contact().unwrap().is_none());
+        assert!(b.open().select(id).unwrap().reply.is_some());
+    }
 }
 
 #[test]
@@ -341,6 +418,75 @@ fn a_full_journal_keeps_capacity_for_revocation() {
     a.open().apply_revocation(event).unwrap();
     assert!(a.open().select(id).is_err());
     assert_eq!(a.open().history().unwrap().len(), 4096);
+}
+
+#[test]
+fn a_local_revocation_can_use_the_last_reserved_bytes_before_a_signed_event() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let id = a.link(&b).unwrap();
+    let e = a.selected(&id);
+    e.request_payment(draft()).unwrap();
+    e.cancel_pending().unwrap();
+    e.run(|s| {
+        let journal = &mut s.journal;
+        let mut row = journal.rows.pop().unwrap();
+        let payment = row.payment.as_mut().unwrap();
+        payment.beneficiary = "a".repeat(4096);
+        payment.purpose = "b".repeat(256);
+        journal.rows.resize(900, row);
+        // Fill the snapshot with valid payment rows right up to the byte reserve.
+        let target = crate::journal::LIMIT.saturating_sub(8192 + 256);
+        let mut remaining = target.checked_sub(journal.encode()?.len()).unwrap();
+        for row in &mut journal.rows {
+            let extra = remaining.min(4096 - 256);
+            row.payment
+                .as_mut()
+                .unwrap()
+                .purpose
+                .push_str(&"b".repeat(extra));
+            remaining = remaining.saturating_sub(extra);
+        }
+        assert_eq!(journal.encode()?.len(), target);
+        Ok(())
+    })
+    .unwrap();
+    e.revoke(id.clone()).unwrap();
+    let event = b.open().self_revocation(b.native()).unwrap();
+    a.open().apply_revocation(event).unwrap();
+    assert!(a.open().select(id).is_err());
+}
+
+#[test]
+fn a_restart_does_not_forget_time_spent_before_publication() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let id = a.link(&b).unwrap();
+    let e = a.selected(&id);
+    e.run(|s| {
+        let packet = s.request(&e, None)?;
+        a.clock.store(240_000, Ordering::SeqCst);
+        Ok(packet)
+    })
+    .unwrap();
+    a.clock.store(120_000, Ordering::SeqCst);
+    assert!(a.open().select(id).unwrap().outgoing.is_none());
+    assert_eq!(a.open().history().unwrap()[0].status, TrialStatus::Expired);
+}
+
+#[test]
+fn a_backward_step_during_publication_permanently_closes_the_request() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let id = a.link(&b).unwrap();
+    let e = a.selected(&id);
+    *a.store.after_commit.lock().unwrap() = Some(AfterCommit::Advance(a.clock.clone(), 120_000));
+    let result = e.run(|s| {
+        let packet = s.request(&e, None)?;
+        a.clock.store(240_000, Ordering::SeqCst);
+        Ok(packet)
+    });
+    assert_eq!(result, Err(TrialError::OutcomeUnknown));
+    a.clock.store(250_000, Ordering::SeqCst);
+    assert!(a.open().select(id).unwrap().outgoing.is_none());
+    assert_eq!(a.open().history().unwrap()[0].status, TrialStatus::Expired);
 }
 
 #[test]

@@ -21,7 +21,7 @@ use std::time::Duration;
 use zeroize::Zeroizing;
 
 impl TrialExchange {
-    fn flush(&self, journal: &mut Journal) -> Result<()> {
+    fn flush(&self, journal: &mut Journal, committed: &mut bool) -> Result<()> {
         let Some(store) = &self.store else {
             return Ok(());
         };
@@ -31,6 +31,7 @@ impl TrialExchange {
             let _publication = self.publication.lock().map_err(|_| InternalFailure)?;
             self.check()?;
             store.commit(journal.original.to_vec(), next.to_vec())?;
+            *committed = true;
             journal.original = next;
         }
         self.check()?;
@@ -43,6 +44,7 @@ impl TrialExchange {
     pub(crate) fn transact<T>(
         &self,
         s: &mut Session,
+        committed: &mut bool,
         operation: impl FnOnce(&mut Session) -> Result<T>,
     ) -> Result<T> {
         if let Some(store) = &self.store {
@@ -58,24 +60,32 @@ impl TrialExchange {
             {
                 s.operation = Operation::None;
             }
-            self.flush(&mut s.journal)?;
+            self.flush(&mut s.journal, committed)?;
+            // A clock update does not commit the user's next action.
+            *committed = false;
         }
         let previous = s.selected_window();
         let output = operation(s)?;
-        let delivery = match s.operation {
+        let mut delivery = match s.operation {
             Operation::Done => previous,
             _ => s.selected_window(),
         };
-        if let Some(window) = delivery
-            && !window.permits(reading(local_time(self)?)?)
-        {
-            return Err(Stale);
+        if let Some(window) = &mut delivery {
+            let now = reading(local_time(self)?)?;
+            if !window.permits(now) {
+                return Err(Stale);
+            }
+            window.last = now;
+            s.journal.expire(now);
         }
-        self.flush(&mut s.journal)?;
-        if let Some(window) = delivery
-            && !window.permits(reading(local_time(self)?)?)
-        {
-            return Err(Stale);
+        self.flush(&mut s.journal, committed)?;
+        if let Some(window) = delivery {
+            let now = reading(local_time(self)?)?;
+            if !window.permits(now) {
+                s.journal.expire(now);
+                self.flush(&mut s.journal, committed)?;
+                return Err(Stale);
+            }
         }
         Ok(output)
     }
