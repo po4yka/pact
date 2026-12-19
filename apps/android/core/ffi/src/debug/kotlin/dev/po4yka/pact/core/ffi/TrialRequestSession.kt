@@ -24,7 +24,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /** Only the typed failure can cross the adapter. Do not retain a native exception as a cause. */
-private inline fun <T> trialCall(block: () -> T): T {
+internal inline fun <T> trialCall(block: () -> T): T {
     val failure =
         try {
             return block()

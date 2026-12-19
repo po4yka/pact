@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="transfer_close">Close</string>
+    <string name="transfer_open">Open a .pact file</string>
+    <string name="transfer_share">Share a .pact file</string>
+    <string name="transfer_save">Save a .pact file</string>
+    <string name="transfer_waiting">Another app sent data to Pact. Select the contact for a request or reply before opening it.</string>
+    <string name="transfer_shared">Open shared data</string>
+    <string name="transfer_check">Check this packet against the selected device %1$s? This does not sign an answer.</string>
+    <string name="transfer_select">Select the contact first, then open the file again.</string>
+    <string name="transfer_error">Could not transfer or verify this data. Check the file and try again.</string>
+    <string name="transfer_saved">File saved.</string>
+    <string name="transfer_block">Check the signed revocation? Pact will block the matching saved device on this phone.</string>
+</resources>

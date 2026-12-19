@@ -115,6 +115,7 @@ private fun InboxRoute(
 ) {
     val state by model.state.collectAsState()
     val book by model.book.collectAsState()
+    val tools = LocalTransfers.current
     InboxScreen(
         state,
         book?.selected?.label ?: stringResource(R.string.inbox_contact_label),
@@ -125,7 +126,7 @@ private fun InboxRoute(
         unlocked = book != null,
         hasDevices = book?.devices?.isNotEmpty() == true,
     ) {
-        if (model.hasDirectory) savedActions(model, book, state, canPair, directory)
+        if (model.hasDirectory) savedActions(model, book, state, canPair, directory, tools)
     }
 }
 
@@ -207,6 +208,7 @@ private fun SendRoute(model: InboxModel, screen: RequestRoute.Send, modifier: Mo
     SendScreen(
         kind = screen.kind,
         contact = screen.contact?.label,
+        transfer = { LocalTransfers.current?.send?.invoke(screen) },
         firstSend = { model.carrierExplanationPending },
         send = {
             model.deliver(screen) {

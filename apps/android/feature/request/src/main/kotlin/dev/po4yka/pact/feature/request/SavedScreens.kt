@@ -40,6 +40,7 @@ internal fun LazyListScope.savedActions(
     state: InboxState,
     canPair: Boolean,
     directory: Boolean,
+    tools: TransferSlots?,
 ) {
     if (book == null) {
         item {
@@ -49,6 +50,7 @@ internal fun LazyListScope.savedActions(
         }
         return
     }
+    if (tools != null) item { tools.receive(book, directory) }
     if (state.hasContact && !directory) {
         item { key(book) { SelectedContactActions(model, book, state) } }
     }
@@ -247,6 +249,7 @@ internal fun ExportRevocation(text: String, close: () -> Unit, modifier: Modifie
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             item { Paragraph(stringResource(R.string.book_export_body)) }
+            item { LocalTransfers.current?.revoke?.invoke(text) }
             item {
                 Button({ shareText(context, text) }, Modifier.fillMaxWidth().padding(16.dp)) {
                     Text(stringResource(R.string.book_save))
