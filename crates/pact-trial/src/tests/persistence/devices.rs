@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use super::{
-    FakeNative, Ordering, Phone, Result, TrialError, TrialExchange, TrialManagement, TrialStep,
-    TrialStore,
+    Arc, AtomicBool, FakeNative, Ordering, Phone, Result, TrialError, TrialExchange,
+    TrialManagement, TrialStep, TrialStore,
 };
 
 fn admission(primary: &Phone, secondary: &Phone, id: &[u8]) -> Vec<u8> {
@@ -147,6 +147,45 @@ fn a_late_prompt_stops_admission() {
         .open()
         .admit_device(ab, proof, Box::new(SlowSigner(a.native())));
     assert!(matches!(result, Err(TrialError::Stale)));
+    assert!(a.open().device_links().unwrap().is_empty());
+}
+
+struct RevokingSigner {
+    native: Box<FakeNative>,
+    other: TrialExchange,
+    id: Vec<u8>,
+    second_prompt: Arc<AtomicBool>,
+}
+
+impl TrialManagement for RevokingSigner {
+    fn sign_management_classic(&self, message: Vec<u8>, step: TrialStep) -> Result<Vec<u8>> {
+        let signature = self.native.sign_management_classic(message, step)?;
+        self.other.revoke(self.id.clone())?;
+        Ok(signature)
+    }
+
+    fn sign_management_quantum(&self, message: Vec<u8>, step: TrialStep) -> Result<Vec<u8>> {
+        self.second_prompt.store(true, Ordering::SeqCst);
+        self.native.sign_management_quantum(message, step)
+    }
+}
+
+#[test]
+fn revocation_during_admission_stops_the_next_prompt() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let id = a.link(&b).unwrap();
+    let proof = b.open().device_proof(id.clone(), b.native()).unwrap();
+    let second_prompt = Arc::new(AtomicBool::default());
+    let signer = RevokingSigner {
+        native: a.native(),
+        other: a.open(),
+        id: id.clone(),
+        second_prompt: Arc::clone(&second_prompt),
+    };
+    let result = a.open().admit_device(id, proof, Box::new(signer));
+    assert!(!second_prompt.load(Ordering::SeqCst));
+    assert_eq!(result, Err(TrialError::Stale));
+    assert_eq!(a.open().contacts().unwrap().len(), 0);
     assert!(a.open().device_links().unwrap().is_empty());
 }
 

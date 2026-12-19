@@ -20,6 +20,8 @@ The proof and event are signed public data. A copy can reveal a stable associati
 
 The trial uses the [Stage B admission statements and event](../../tools/compatibility/approval-exchange/ADMISSION-EVENT.md) with the persistent trial cards. D2 signs type 14 for approval and type 13 for management. D1 endorses type 4 under the previous one-device policy. The reader reconstructs the objects from local cards and checks their exact bytes. The limits are 12 KiB per proof and 32 KiB per event. A local signing operation has a five-minute prompt window on both clocks. A portable proof has no time limit. It binds one setup and still needs a D1 endorsement.
 
+After each signature prompt, Rust reads the authenticated journal again. If another session changed the journal, Rust stops the operation before the next prompt. The final write still requires the same journal snapshot.
+
 The version 2 journal adds two fields to the seven-field version 1 array. The first contains up to 32 public events. The last holds the bytes of restored records, or an empty byte string. The same 4 MiB limit applies. A journal with neither extension retains version 1. On open, Rust checks each stored event again, including events for revoked devices.
 
 An identical event is safe to deliver again. A different event for either device fails once this installation has saved a link. Revocation hides that link and prevents reuse of the transition. It leaves the other device's independent pairing intact. Offline participants learn about a revocation only when they receive and verify it. A proof alone does not reserve either device. Separate installations can receive conflicting endorsements before they exchange events. The trial has no global conflict resolution.

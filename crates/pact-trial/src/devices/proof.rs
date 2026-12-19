@@ -5,19 +5,22 @@
 
 use super::{MAX_PROOF, Setup};
 use crate::{
-    TrialError::{Rejected, Stale},
-    TrialExchange, TrialManagement, TrialStep, capsule,
+    TrialError::{Rejected, Stale, Unavailable},
+    TrialExchange, TrialManagement, TrialStep, TrialStore, capsule,
     error::Result,
-    journal::reading,
+    journal::{Secret, reading},
     pairing::GENERATION,
     signer::local_time,
 };
 use pact_codec::{Reader, Writer};
 use pact_trust::Reading;
+use zeroize::Zeroizing;
 
 pub(super) struct Authorization<'a> {
     exchange: &'a TrialExchange,
     management: &'a dyn TrialManagement,
+    store: &'a dyn TrialStore,
+    original: &'a Secret,
     start: Reading,
     last: Reading,
     expires: u64,
@@ -27,16 +30,28 @@ impl<'a> Authorization<'a> {
     pub(super) fn new(
         exchange: &'a TrialExchange,
         management: &'a dyn TrialManagement,
+        original: &'a Secret,
     ) -> Result<Self> {
+        let store = exchange.store.as_deref().ok_or(Unavailable)?;
         let start = reading(local_time(exchange)?)?;
         let expires = start.utc.checked_add(300_000).ok_or(Stale)?;
         Ok(Self {
             exchange,
             management,
+            store,
+            original,
             start,
             last: start,
             expires,
         })
+    }
+
+    fn after_prompt(&mut self) -> Result<()> {
+        self.exchange.check()?;
+        if &Zeroizing::new(self.store.load()?) != self.original {
+            return Err(Stale);
+        }
+        self.check()
     }
 
     fn check(&mut self) -> Result<()> {
@@ -64,7 +79,7 @@ impl<'a> Authorization<'a> {
                 .callback(|n| n.sign_classic(message.to_vec(), first))?
         };
         let classic = capsule::raw_signature(&der)?;
-        self.check()?;
+        self.after_prompt()?;
         let quantum = if management {
             self.management
                 .sign_management_quantum(message.to_vec(), last)?
@@ -72,7 +87,7 @@ impl<'a> Authorization<'a> {
             self.exchange
                 .callback(|n| n.sign_quantum(message.to_vec(), last))?
         };
-        self.check()?;
+        self.after_prompt()?;
         capsule::signed(message, &classic, &quantum, None)
     }
 }

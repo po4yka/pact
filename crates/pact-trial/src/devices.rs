@@ -174,9 +174,9 @@ impl TrialExchange {
         signer: Box<dyn TrialManagement>,
     ) -> Result<Vec<u8>> {
         self.run(move |s| {
-            self.store.as_ref().ok_or(Unavailable)?;
+            let mut auth = Authorization::new(self, signer.as_ref(), &s.journal.original)?;
             let setup = Setup::paired(&s.journal, &relationship_id, false)?;
-            setup.prove(&mut Authorization::new(self, signer.as_ref())?)
+            setup.prove(&mut auth)
         })
     }
 
@@ -193,9 +193,9 @@ impl TrialExchange {
         signer: Box<dyn TrialManagement>,
     ) -> Result<Vec<u8>> {
         self.run(move |s| {
-            self.store.as_ref().ok_or(Unavailable)?;
+            let mut auth = Authorization::new(self, signer.as_ref(), &s.journal.original)?;
             let setup = Setup::paired(&s.journal, &relationship_id, true)?;
-            let event = setup.endorse(&mut Authorization::new(self, signer.as_ref())?, &proof)?;
+            let event = setup.endorse(&mut auth, &proof)?;
             s.journal.save_link(event.clone(), false)?;
             Ok(event)
         })
