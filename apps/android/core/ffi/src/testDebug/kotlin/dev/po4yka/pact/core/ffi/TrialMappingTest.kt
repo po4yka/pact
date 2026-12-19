@@ -37,7 +37,9 @@ class TrialMappingTest {
     @Test
     fun historyKeepsThePaymentKindAfterTheTermsExpire() {
         val payment = TrialPayment("500.00 GEL", "GEL", "Dana", "Ab01 0012", "Rent")
-        val history = TrialHistory(id, "Phone", false, 1uL, TrialStatus.APPROVED, payment, true)
+        val history =
+            TrialHistory(id, "Phone", false, 1uL, TrialStatus.APPROVED, payment, true, "A1B2 C3D4")
+        assertEquals("A1B2 C3D4", history.toModel().deviceId)
         assertEquals(payment.toModel(), history.toModel().payment)
         val expired = history.copy(payment = null)
         assertTrue(expired.toModel().isPayment)

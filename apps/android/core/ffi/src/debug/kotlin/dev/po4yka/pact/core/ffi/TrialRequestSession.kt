@@ -99,6 +99,8 @@ internal class TrialRequestSession(
             signing(SigningAction.Request) { it.request(TrialIntent.CONTACT_CHECK) }
         }
 
+    override suspend fun hasIdentity(): Boolean = call { it.hasIdentity() }
+
     override suspend fun contacts(): ImmutableList<SavedContact> = call {
         it.contacts().map { device -> device.toModel() }.toImmutableList()
     }

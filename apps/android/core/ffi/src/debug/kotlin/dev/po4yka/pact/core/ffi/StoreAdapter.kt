@@ -52,7 +52,7 @@ internal fun TrialHistory.toModel(): RequestRecord =
             TrialStatus.INVALID -> RecordStatus.Invalid
         },
         if (isPayment) PaymentRecord(payment?.toModel()) else null,
-        relationshipId.toHexString(),
+        deviceId,
     )
 
 internal fun PaymentInput.toTrial(): TrialPayment =

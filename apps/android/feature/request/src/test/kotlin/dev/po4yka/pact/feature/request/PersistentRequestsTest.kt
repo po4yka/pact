@@ -149,6 +149,8 @@ internal class Directory : PersistentRequests, RequestSession by FakeSession() {
 
     override suspend fun contact(): String? = active?.deviceId
 
+    override suspend fun hasIdentity() = true
+
     override suspend fun contacts() = devices
 
     override suspend fun select(contact: SavedContact): ResumedContact {
@@ -190,7 +192,7 @@ internal class Directory : PersistentRequests, RequestSession by FakeSession() {
 
     override suspend fun requestPayment(payment: PaymentInput) = error("Unexpected payment")
 
-    override suspend fun selfRevocation() = error("Unexpected revocation")
+    override suspend fun selfRevocation() = byteArrayOf(7)
 
     override suspend fun applyRevocation(event: ByteArray) = error("Unexpected code")
 }

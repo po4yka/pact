@@ -49,7 +49,7 @@ internal constructor(
     public val created: Instant,
     public val status: RecordStatus,
     paymentRecord: PaymentRecord?,
-    public val relationship: String,
+    public val deviceId: String,
 ) {
     public val payment: RequestTerms.ClaimConfirmation? = paymentRecord?.terms
     public val isPayment: Boolean = paymentRecord != null
@@ -65,6 +65,8 @@ public class ResumedContact(
 
 /** Capability of a request engine with durable storage. The UI cannot change trust itself. */
 public interface PersistentRequests : RequestSession {
+    public suspend fun hasIdentity(): Boolean
+
     public suspend fun contacts(): ImmutableList<SavedContact>
 
     public suspend fun select(contact: SavedContact): ResumedContact

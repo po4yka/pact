@@ -10,6 +10,7 @@ import kotlinx.collections.immutable.ImmutableList
 internal class ContactBook(
     val devices: ImmutableList<SavedContact>,
     val selected: SavedContact?,
+    val hasIdentity: Boolean,
 )
 
 internal object RevocationText {

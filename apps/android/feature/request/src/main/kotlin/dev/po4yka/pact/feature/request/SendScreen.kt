@@ -123,6 +123,7 @@ private fun CarrierExplanation(onContinue: () -> Unit, onCancel: () -> Unit) {
         title = { Text(stringResource(R.string.send_explain_title)) },
         text = { Text(stringResource(R.string.send_explain_text)) },
         confirmButton = {
+            ProtectWindow()
             TextButton(onClick = onContinue) {
                 Text(stringResource(R.string.send_explain_continue))
             }

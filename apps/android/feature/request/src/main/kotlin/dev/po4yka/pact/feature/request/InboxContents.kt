@@ -100,11 +100,12 @@ internal class InboxContents(
 
     suspend fun reload(engine: PersistentRequests, requested: SavedContact? = null) {
         val devices = engine.contacts()
+        val hasIdentity = devices.isNotEmpty() || engine.hasIdentity()
         val current = if (requested == null) engine.contact() else null
         val selected = requested ?: devices.singleOrNull { it.deviceId == current }
         val active = selected?.let { engine.select(it) }
         clear()
-        mutableBook.value = ContactBook(devices, active?.contact)
+        mutableBook.value = ContactBook(devices, active?.contact, hasIdentity)
         if (active != null) resume(active)
     }
 

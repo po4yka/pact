@@ -97,14 +97,14 @@ private fun LazyListScope.savedDevices(model: InboxModel, book: ContactBook) {
                 ListItem(
                     modifier = Modifier.sensitiveData().clickable { model.select(device) },
                     supportingContent = {
-                        Text(device.deviceId, style = tabular())
+                        Text(device.deviceId, Modifier.sensitiveData(), style = tabular())
                     },
                     trailingContent = {
                         if (book.selected?.deviceId == device.deviceId)
-                            Text(stringResource(R.string.book_selected))
+                            Text(stringResource(R.string.book_selected), Modifier.sensitiveData())
                     },
                 ) {
-                    Text(device.name)
+                    Text(device.name, Modifier.sensitiveData())
                 }
                 ConfirmAction(
                     R.string.book_revoke,
@@ -122,12 +122,14 @@ private fun JournalActions(model: InboxModel, book: ContactBook) {
     val context = LocalContext.current
     Column(Modifier.padding(horizontal = 16.dp)) {
         TextButton(model::journal) { Text(stringResource(R.string.book_history)) }
-        if (book.devices.isNotEmpty()) {
+        if (book.hasIdentity) {
             ConfirmAction(
                 R.string.book_export,
                 stringResource(R.string.book_export_body),
                 model::exportRevocation,
             )
+        }
+        if (book.devices.isNotEmpty()) {
             ConfirmAction(R.string.book_import, stringResource(R.string.book_import_body)) {
                 model.applyRevocation(readClipboardText(context))
             }
@@ -145,6 +147,7 @@ private fun ConfirmAction(label: Int, body: String, action: () -> Unit) {
             title = { Text(stringResource(label)) },
             text = { Text(body, Modifier.sensitiveData()) },
             confirmButton = {
+                ProtectWindow()
                 TextButton({
                     showing = false
                     action()
@@ -196,8 +199,9 @@ private fun HistoryEntry(record: RequestRecord) {
                     direction,
                     record.deviceName,
                     time,
-                    record.relationship,
+                    record.deviceId,
                 ),
+                Modifier.sensitiveData(),
             )
         },
     ) {
@@ -210,6 +214,7 @@ private fun HistoryEntry(record: RequestRecord) {
                     stringResource(kind),
                     status,
                 ),
+            Modifier.sensitiveData(),
         )
     }
 }

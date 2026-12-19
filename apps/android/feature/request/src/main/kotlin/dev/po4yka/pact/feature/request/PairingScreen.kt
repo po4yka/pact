@@ -269,6 +269,7 @@ private fun ConfirmDialog(deviceName: String, actions: PairingActions) {
             )
         },
         confirmButton = {
+            ProtectWindow()
             TextButton(actions.add) { Text(stringResource(R.string.pairing_confirm_add)) }
         },
         dismissButton = {

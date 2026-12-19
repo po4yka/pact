@@ -58,6 +58,7 @@ internal fun EndSessionDialog(confirm: () -> Unit, cancel: () -> Unit, durable: 
             )
         },
         confirmButton = {
+            ProtectWindow()
             TextButton(confirm) { Text(stringResource(R.string.inbox_end_session)) }
         },
         dismissButton = { TextButton(cancel) { Text(stringResource(R.string.confirm_cancel)) } },

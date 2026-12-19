@@ -4,7 +4,13 @@ package dev.po4yka.pact.feature.request
 
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -24,6 +30,7 @@ import org.robolectric.annotation.GraphicsMode
 @Config(qualifiers = "w390dp-h880dp-xxhdpi")
 class PersistentScreensTest {
     @get:Rule val compose = createComposeRule()
+    @get:Rule val overlays = GrantHideOverlayWindowsRule()
 
     @Test
     fun directoryRequiresAnExplicitUnlockAndHidesOnLock() {
@@ -51,9 +58,36 @@ class PersistentScreensTest {
         compose.onNodeWithText("Request history").assertIsDisplayed()
         assertEquals(1, prompts)
         compose.onRoot().captureRoboImage("src/test/screenshots/saved_contacts.png")
+        val sensitive = SemanticsMatcher.expectValue(SemanticsProperties.IsSensitiveData, true)
+        compose.onNode(hasText("Phone") and hasText("A") and sensitive).assertExists()
+        compose.onNode(hasText("A") and sensitive, useUnmergedTree = true).assertExists()
         compose.runOnIdle { model.lock() }
         compose.onNodeWithText("Request history").assertDoesNotExist()
         compose.onNodeWithText("Open saved contacts").assertIsDisplayed()
+    }
+
+    @Test
+    fun theLocalIdentityCanStillBeRevokedAfterTheLastPeerIsBlocked() {
+        val directory = Directory()
+        lateinit var model: InboxModel
+        compose.setContent {
+            val scope = rememberCoroutineScope()
+            model = remember(scope) { InboxModel(directory, scope, authorizeDirectory = { true }) }
+            Themed { RequestsHost(model, directory = true) }
+        }
+        compose.onNodeWithText("Open saved contacts").performClick()
+        compose.runOnIdle { model.revoke(directory.first) }
+        compose.runOnIdle { model.revoke(directory.second) }
+        compose.onNodeWithText("Phone").assertDoesNotExist()
+        compose.onNodeWithText("Prepare a revocation code").performClick()
+        compose
+            .onNode(
+                hasText("Prepare a revocation code") and
+                    hasAnyAncestor(isDialog()) and
+                    hasClickAction(),
+            )
+            .performClick()
+        compose.onNodeWithText("Share code for safekeeping").assertIsDisplayed()
     }
 
     @Test

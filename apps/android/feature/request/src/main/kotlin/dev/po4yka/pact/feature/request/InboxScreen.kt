@@ -33,9 +33,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.isSensitiveData
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestTerms
 
@@ -138,19 +140,23 @@ private fun LazyListScope.inboxRows(
                     contactLabel,
                 )
             ListItem(
+                modifier = Modifier.sensitiveData(),
                 supportingContent = {
                     SendAgain(R.string.inbox_outgoing_waiting, outgoing, actions.sendRequestAgain)
                 },
             ) {
-                Text(outgoing)
+                Text(outgoing, Modifier.sensitiveData())
             }
         }
     }
     if (state.answer) {
         item {
             val answer = stringResource(R.string.inbox_answer, contactLabel)
-            ListItem(supportingContent = { SendAgain(null, answer, actions.sendAnswerAgain) }) {
-                Text(answer)
+            ListItem(
+                modifier = Modifier.sensitiveData(),
+                supportingContent = { SendAgain(null, answer, actions.sendAnswerAgain) },
+            ) {
+                Text(answer, Modifier.sensitiveData())
             }
         }
     }
@@ -161,7 +167,10 @@ private fun IncomingRow(incoming: PreparedRequest, contactLabel: String, onClick
     val now = rememberMinuteNow(incoming.expiresAt)
     ListItem(
         supportingContent = {
-            Text(deadlineText(incoming.freshness, incoming.expiresAt, now))
+            Text(
+                deadlineText(incoming.freshness, incoming.expiresAt, now),
+                Modifier.sensitiveData(),
+            )
         },
         trailingContent = {
             Icon(
@@ -172,10 +181,11 @@ private fun IncomingRow(incoming: PreparedRequest, contactLabel: String, onClick
             )
         },
         modifier =
-            Modifier.clickable(
-                onClickLabel = stringResource(R.string.inbox_review_request),
-                onClick = onClick,
-            ),
+            Modifier.sensitiveData()
+                .clickable(
+                    onClickLabel = stringResource(R.string.inbox_review_request),
+                    onClick = onClick,
+                ),
     ) {
         Text(
             stringResource(
@@ -183,6 +193,7 @@ private fun IncomingRow(incoming: PreparedRequest, contactLabel: String, onClick
                 else R.string.inbox_incoming,
                 contactLabel,
             ),
+            Modifier.sensitiveData(),
         )
     }
 }
@@ -194,9 +205,15 @@ private val InboxState.holdsSession: Boolean
 private fun SendAgain(status: Int?, headline: String, onClick: () -> Unit) {
     val label = stringResource(R.string.inbox_send_again)
     Column {
-        if (status != null) Text(stringResource(status))
-        TextButton(onClick) {
-            Text(label, Modifier.clearAndSetSemantics { contentDescription = "$label. $headline" })
+        if (status != null) Text(stringResource(status), Modifier.sensitiveData())
+        TextButton(onClick, Modifier.sensitiveData()) {
+            Text(
+                label,
+                Modifier.clearAndSetSemantics {
+                    isSensitiveData = true
+                    contentDescription = "$label. $headline"
+                },
+            )
         }
     }
 }
@@ -230,7 +247,7 @@ private fun PairAction(pair: () -> Unit) {
 private fun InfoText(text: String) {
     Text(
         text,
-        Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+        Modifier.sensitiveData().padding(horizontal = 16.dp, vertical = 8.dp),
         style = MaterialTheme.typography.bodyLarge,
     )
 }
@@ -253,7 +270,7 @@ private fun MessageText(message: InboxMessage, contactLabel: String) {
         }
     Text(
         text,
-        Modifier.padding(horizontal = 16.dp, vertical = 8.dp).semantics {
+        Modifier.sensitiveData().padding(horizontal = 16.dp, vertical = 8.dp).semantics {
             liveRegion = LiveRegionMode.Polite
         },
         style = MaterialTheme.typography.bodyLarge,
