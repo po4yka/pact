@@ -14,7 +14,8 @@
         {
             let owner: String
             let code: String
-            var sent: Date?
+            // A callback from a previous opt-in must fail even after a scan of the same code.
+            var revision: UUID? = UUID()
             nonisolated var description: String { "Destination" }
             nonisolated var debugDescription: String { description }
         }
@@ -25,6 +26,7 @@
         }
 
         var sending: [Data: Destination] = [:]
+        private var attempts: [Data: Date]?
         var receiving: [Data: Resource] = [:]
         var subscriptions: Set<Resource> = []
         var triggers: Set<Resource> = []
@@ -33,8 +35,28 @@
         nonisolated var debugDescription: String { description }
 
         mutating func retain(_ ids: Set<Data>) {
+            attempts = attempts?.filter { ids.contains($0.key) }
             sending = sending.filter { ids.contains($0.key) }
             for id in receiving.keys where !ids.contains(id) { stop(id) }
+        }
+
+        func hasRetiredAttempts(active: Set<Data>) -> Bool {
+            attempts.map { !active.isSuperset(of: $0.keys) } ?? false
+        }
+
+        func hasOtherOwner(for id: Data, account: String) -> Bool {
+            [sending[id]?.owner, receiving[id]?.owner].contains { owner in
+                guard let owner else { return false }
+                return owner != account
+            }
+        }
+
+        mutating func queueSubscription(id: Data, resource: Resource) throws {
+            // Leave space to remove every active subscription while offline.
+            guard receiving[id] == nil, subscriptions.count + receiving.count < 64 else {
+                throw CloudAlerts.Failure.unavailable
+            }
+            subscriptions.insert(resource)
         }
 
         func canRemove(
@@ -59,10 +81,11 @@
             record: Resource
         ) throws {
             guard target == sending[id], target.owner == record.owner,
-                target.sent.map({ now.timeIntervalSince($0) >= 60 }) ?? true,
+                attempts?[id].map({ now.timeIntervalSince($0) >= 60 }) ?? true,
                 triggers.count < 64
             else { throw CloudAlerts.Failure.unavailable }
-            sending[id]?.sent = now
+            if attempts == nil { attempts = [:] }
+            attempts?[id] = now
             triggers.insert(record)
         }
     }
@@ -118,7 +141,9 @@
         static func reconcile(contacts: [SavedContact]) {
             guard let book = try? load() else { return }
             let ids = Set(contacts.map(\.id))
-            if !ids.isSuperset(of: book.sending.keys) || !ids.isSuperset(of: book.receiving.keys) {
+            if !ids.isSuperset(of: book.sending.keys) || !ids.isSuperset(of: book.receiving.keys)
+                || book.hasRetiredAttempts(active: ids)
+            {
                 try? update { $0.retain(ids) }
             }
             Task { await clean() }
@@ -128,7 +153,7 @@
             CKContainer(identifier: "iCloud.dev.po4yka.pact")
         }
 
-        private static func account() async throws -> String {
+        static func account() async throws -> String {
             guard try await container.accountStatus() == .available else {
                 throw Failure.unavailable
             }
@@ -166,12 +191,7 @@
             let owner = try await account()
             guard current(), start == generation else { throw Failure.unavailable }
             let resource = AlertBook.Resource(owner: owner, name: UUID().uuidString)
-            try update {
-                guard $0.receiving[id] == nil, $0.subscriptions.count < 64 else {
-                    throw Failure.unavailable
-                }
-                $0.subscriptions.insert(resource)
-            }
+            try update { try $0.queueSubscription(id: id, resource: resource) }
             inFlight.insert(resource)
             defer { inFlight.remove(resource) }
             let item = subscription(tag: tag, name: resource.name)
@@ -191,25 +211,27 @@
             let start = generation
             let owner = try await account()
             guard current(), start == generation else { throw Failure.unavailable }
-            try update { $0.sending[id] = AlertBook.Destination(owner: owner, code: code) }
+            try update {
+                guard $0.sending[id] == nil else { throw Failure.unavailable }
+                $0.sending[id] = AlertBook.Destination(owner: owner, code: code)
+            }
         }
 
         static func notifyIfEnabled(
             relationshipId id: Data,
             packet: Data,
-            session: any JournalSession
+            directory: SavedInbox
         ) {
             let start = generation
             guard let target = try? load().sending[id] else { return }
-            Task {
-                guard let owner = try? await account(), owner == target.owner, start == generation
+            let opened = directory.transferGeneration
+            Task { [weak directory] in
+                guard let owner = try? await account(), owner == target.owner, start == generation,
+                    let directory, directory.transferGeneration == opened
                 else { return }
                 let action = PortableAction.notificationTag(id, target.code, packet)
                 guard
-                    case .notificationTag(let tag?) = try? await session.portable(
-                        action,
-                        reason: ""
-                    ),
+                    case .notificationTag(let tag?) = await directory.alertOperation(action),
                     start == generation, UIApplication.shared.applicationState == .active
                 else { return }
                 let record = AlertBook.Resource(owner: owner, name: UUID().uuidString)

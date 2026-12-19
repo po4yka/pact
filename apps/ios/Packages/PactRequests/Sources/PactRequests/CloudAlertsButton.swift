@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 
 #if DEBUG
+    import CloudKit
+    import Combine
     import Foundation
     import PactCoreFFI
     import PactDesign
@@ -30,6 +32,7 @@
         @State private var receiving = false
         @State private var sending = false
         @State private var pending = false
+        @State private var otherOwner = false
         @State private var scanning = false
         @State private var denied = false
         @State private var busy = false
@@ -69,6 +72,10 @@
             .privacyCover()
             .onAppear { refresh() }
             .onDisappear { retire() }
+            .onReceive(
+                NotificationCenter.default.publisher(for: .CKAccountChanged)
+                    .receive(on: DispatchQueue.main)
+            ) { _ in close() }
             .onChange(of: phase) { _, next in
                 if next == .background { close() }
             }
@@ -105,6 +112,14 @@
 
         @ViewBuilder private func settings(_ person: SavedContact) -> some View {
             identity(person)
+                .task(id: person.id) { await checkOwner(person.id) }
+            if otherOwner {
+                Text(
+                    requestsText(
+                        "Some alerts belong to another iCloud account. Use the original account or turn them off here."
+                    )
+                )
+            }
             if scanning, let scanner {
                 camera(scanner)
             } else {
@@ -182,6 +197,21 @@
             }
         }
 
+        private func checkOwner(_ id: Data) async {
+            guard sending || receiving else {
+                otherOwner = false
+                return
+            }
+            let start = CloudAlerts.generation
+            let owner = try? await CloudAlerts.account()
+            guard current, start == CloudAlerts.generation else { return }
+            guard let owner, let book = try? CloudAlerts.load() else {
+                failure = .unavailable
+                return
+            }
+            otherOwner = book.hasOtherOwner(for: id, account: owner)
+        }
+
         private func refresh() {
             guard let book = try? CloudAlerts.load() else { failure = .unavailable; return }
             pending = !book.subscriptions.isEmpty || !book.triggers.isEmpty
@@ -210,7 +240,7 @@
         }
 
         private func receive(_ id: Data) async throws {
-            let result = try await model.session.portable(.notificationInvitation(id), reason: "")
+            let result = await model.alertOperation(.notificationInvitation(id))
             guard current, case .invitation(let text, let tag) = result else {
                 throw CloudAlerts.Failure.unavailable
             }
@@ -224,10 +254,7 @@
             run {
                 let check = PortableAction.notificationTag(id, text, nil)
                 guard text.utf8.count <= 256,
-                    case .notificationTag(.some) = try await model.session.portable(
-                        check,
-                        reason: ""
-                    ),
+                    case .notificationTag(.some) = await model.alertOperation(check),
                     current
                 else { throw CloudAlerts.Failure.unavailable }
                 try await CloudAlerts.enableSending(id: id, code: text) { current }

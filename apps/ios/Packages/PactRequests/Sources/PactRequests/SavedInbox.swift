@@ -55,6 +55,21 @@ public final class SavedInbox {
             }
         }
 
+        /// A failed journal transaction closes the exchange. A rejected QR returns a nil tag.
+        func alertOperation(_ action: PortableAction) async -> PortableResult? {
+            guard snapshot != nil else { return nil }
+            let start = generation
+            do {
+                let result = try await session.portable(action, reason: "")
+                return start == generation ? result : nil
+            } catch {
+                guard start == generation else { return nil }
+                lock()
+                failure = error as? ApprovalError ?? .internalFailure
+                return nil
+            }
+        }
+
         func portable(_ action: PortableAction, reason: String = "") async -> PortableResult? {
             guard snapshot != nil, canSwitch else { return nil }
             let start = generation
@@ -161,6 +176,10 @@ public final class SavedInbox {
             let model = InboxModel(session: session)
             #if DEBUG
                 model.onNewRequest = RequestNotifications.deliver
+                model.onOutgoing = { [weak self] id, packet in
+                    guard let self else { return }
+                    CloudAlerts.notifyIfEnabled(relationshipId: id, packet: packet, directory: self)
+                }
             #endif
             model.restore(selection, records: next.records)
             inbox = model

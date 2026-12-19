@@ -61,6 +61,81 @@
             #expect(!book.canRemove(item, from: \.triggers, inFlight: []))
         }
 
+        @Test func scanningTheSameCodeCannotReviveAnOldCallback() throws {
+            let id = Data([1])
+            let target = AlertBook.Destination(owner: "alice", code: "private")
+            var book = AlertBook()
+            book.sending[id] = AlertBook.Destination(owner: "alice", code: "private")
+            #expect(throws: CloudAlerts.Failure.unavailable) {
+                try book.reserve(
+                    id: id,
+                    target: target,
+                    now: Date(),
+                    record: AlertBook.Resource(owner: "alice", name: "stale")
+                )
+            }
+            #expect(book.triggers.isEmpty)
+        }
+
+        @Test func offlineRemovalAlwaysHasRoomForActiveSubscriptions() throws {
+            let active = Data([1])
+            var book = AlertBook()
+            book.receiving[active] = AlertBook.Resource(owner: "alice", name: "active")
+            for index in 0..<63 {
+                let resource = AlertBook.Resource(owner: "alice", name: String(index))
+                try book.queueSubscription(id: Data([2]), resource: resource)
+            }
+            #expect(throws: CloudAlerts.Failure.unavailable) {
+                try book.queueSubscription(
+                    id: Data([2]),
+                    resource: AlertBook.Resource(owner: "alice", name: "extra")
+                )
+            }
+            book.stop(active)
+            #expect(book.subscriptions.count == 64)
+        }
+
+        @Test func theAccountMustMatchBothDirectionsOfTheSelectedRelationship() {
+            let id = Data([1])
+            var book = AlertBook()
+            book.sending[id] = AlertBook.Destination(owner: "alice", code: "private")
+            #expect(!book.hasOtherOwner(for: id, account: "alice"))
+            #expect(book.hasOtherOwner(for: id, account: "bob"))
+            book.receiving[id] = AlertBook.Resource(owner: "bob", name: "subscription")
+            #expect(book.hasOtherOwner(for: id, account: "alice"))
+            #expect(book.hasOtherOwner(for: id, account: "bob"))
+            #expect(!book.hasOtherOwner(for: Data([2]), account: "alice"))
+        }
+
+        @Test func replacingAnInvitationKeepsTheRateLimitAcrossRestarts() throws {
+            let id = Data([1])
+            let original = AlertBook.Destination(owner: "alice", code: "first")
+            let replacement = AlertBook.Destination(owner: "alice", code: "next")
+            let record = AlertBook.Resource(owner: "alice", name: "attempt")
+            let now = Date(timeIntervalSince1970: 100)
+            var book = AlertBook()
+            book.sending[id] = original
+            try book.reserve(id: id, target: original, now: now, record: record)
+            book.sending[id] = nil
+            let saved = try JSONEncoder().encode(book)
+            var reopened = try JSONDecoder().decode(AlertBook.self, from: saved)
+            reopened.sending[id] = replacement
+            #expect(throws: CloudAlerts.Failure.unavailable) {
+                try reopened.reserve(
+                    id: id,
+                    target: replacement,
+                    now: now.addingTimeInterval(59),
+                    record: record
+                )
+            }
+            try reopened.reserve(
+                id: id,
+                target: replacement,
+                now: now.addingTimeInterval(60),
+                record: record
+            )
+        }
+
         @Test func aLateCallbackCannotSendAfterAnAccountChangeOrOptOut() throws {
             let id = Data([1])
             let target = AlertBook.Destination(owner: "alice", code: "private")

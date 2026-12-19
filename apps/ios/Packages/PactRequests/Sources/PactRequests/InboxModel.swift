@@ -91,6 +91,7 @@ public final class InboxModel {
     @ObservationIgnored private let pairingSession: (any PairingSession)?
     #if DEBUG
         @ObservationIgnored var onNewRequest: (() -> Void)?
+        @ObservationIgnored var onOutgoing: ((Data, Data) -> Void)?
     #endif
     private var busy = false
     @ObservationIgnored private var generation = 0
@@ -490,14 +491,8 @@ extension InboxModel {
                 self.outgoingIntent = intent
                 self.route = .send(.request)
                 #if DEBUG
-                    if let contact = self.selectedContact,
-                        let journal = self.session as? any JournalSession
-                    {
-                        CloudAlerts.notifyIfEnabled(
-                            relationshipId: contact.id,
-                            packet: capsule,
-                            session: journal
-                        )
+                    if let contact = self.selectedContact {
+                        self.onOutgoing?(contact.id, capsule)
                     }
                 #endif
             } catch {
