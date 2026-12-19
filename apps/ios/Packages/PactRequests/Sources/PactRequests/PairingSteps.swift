@@ -101,7 +101,6 @@ struct PairingCompareStep: View {
     let titleFocused: AccessibilityFocusState<Bool>.Binding
 
     @State private var marks: Set<Int> = []
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         PairingPage {
@@ -145,37 +144,72 @@ struct PairingCompareStep: View {
         .id(code.position)
     }
 
-    /// One numbered row. At an accessibility text size the group goes below
-    /// the row number. A group stays on one line: a wrap would split it and
-    /// can add a hyphen that is not part of the code.
     private func row(_ number: Int, group: String) -> some View {
         let marked = marks.contains(number)
         return Button {
             if marked { marks.remove(number) } else { marks.insert(number) }
         } label: {
-            HStack(spacing: 16) {
-                let layout =
-                    dynamicTypeSize.isAccessibilitySize
-                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
-                    : AnyLayout(HStackLayout(spacing: 16))
-                layout {
-                    Text(requestsText("Row \(number)"))
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    Text(verbatim: group)
-                        .font(.title3.monospaced())
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.5)
-                }
-                Image(systemName: marked ? "checkmark.circle.fill" : "circle")
-                    .accessibilityHidden(true)
-            }
-            .frame(minHeight: 44)
-            .contentShape(Rectangle())
+            PairingRowLabel(number: number, group: group, marked: marked)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
         }
         .foregroundStyle(Color(uiColor: .label))
         .accessibilityLabel(Text(requestsText("Row \(number)")))
         .accessibilityValue(Text(verbatim: group.map(String.init).joined(separator: " ")))
         .accessibilityAddTraits(marked ? .isSelected : [])
         .accessibilityIdentifier("pairing.row.\(number)")
+    }
+}
+
+/// The label of one row of a comparison: the row number, the group, and the
+/// mark. At an accessibility text size the number and the mark are on the
+/// first line, and the group has a line of its own with the full width of
+/// the card. A group never wraps: a wrap splits it and can add a hyphen that
+/// is not part of the code. If a group is too wide for its line, the text
+/// becomes smaller; it does not become shorter.
+struct PairingRowLabel: View {
+    let number: Int
+    let group: String
+    let marked: Bool
+
+    /// The font of a group. All characters have the same width, so each
+    /// group of the same length has the same width.
+    static let groupFont = Font.title3.monospaced()
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 16) {
+                    numberText
+                    mark
+                }
+                groupText
+            }
+        } else {
+            HStack(spacing: 16) {
+                numberText
+                groupText
+                mark
+            }
+        }
+    }
+
+    private var numberText: some View {
+        Text(requestsText("Row \(number)"))
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var groupText: some View {
+        Text(verbatim: group)
+            .font(Self.groupFont)
+            .lineLimit(1)
+            .minimumScaleFactor(0.5)
+    }
+
+    private var mark: some View {
+        Image(systemName: marked ? "checkmark.circle.fill" : "circle")
+            .accessibilityHidden(true)
     }
 }
