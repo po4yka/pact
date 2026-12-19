@@ -65,7 +65,11 @@ public class DeviceAssociation(
 /** Only a possession proof needs signatures from both pairs of keys. */
 internal fun SigningAction.forKey(management: Boolean): SigningAction {
     val purpose =
-        if (this == SigningAction.DeviceProof && management) SigningAction.ManagementProof else this
+        when {
+            this == SigningAction.DeviceProof && management -> SigningAction.ManagementProof
+            this == SigningAction.RemoteProof && management -> SigningAction.RemoteManagement
+            else -> this
+        }
     if (purpose.management != management) throw DecisionException(DecisionFailure.Unavailable)
     return purpose
 }

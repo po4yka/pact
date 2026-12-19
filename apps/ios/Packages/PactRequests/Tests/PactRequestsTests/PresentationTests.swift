@@ -208,6 +208,9 @@ import Testing
                 == TrustStatePresentation.recoveryPending.content
         )
         #expect(RequesterTrust.verified.presentation == TrustStatePresentation.verified.content)
+        let remote = RequesterTrust.remote.presentation
+        #expect(remote.role == .attention)
+        #expect(remote.label == requestsText("Remote · Contact checks only"))
         let introduced = RequesterTrust.introduced.presentation
         #expect(introduced.role == .attention)
         #expect(

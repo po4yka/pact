@@ -16,6 +16,7 @@ import dev.po4yka.pact.core.ffi.generated.trial.TrialKeyDataStatus
 import dev.po4yka.pact.core.ffi.generated.trial.TrialPayment
 import dev.po4yka.pact.core.ffi.generated.trial.TrialQrKind
 import dev.po4yka.pact.core.ffi.generated.trial.TrialQrProgress
+import dev.po4yka.pact.core.ffi.generated.trial.TrialRemoteVerification
 import dev.po4yka.pact.core.ffi.generated.trial.TrialResult
 import dev.po4yka.pact.core.ffi.generated.trial.TrialResultFact
 import dev.po4yka.pact.core.ffi.generated.trial.TrialReview
@@ -39,6 +40,7 @@ class TrialMappingTest {
         val payment = TrialPayment("500.00 GEL", "GEL", "Dana", "Ab01 0012", "Rent")
         val history =
             TrialHistory(
+                null,
                 id,
                 "Phone",
                 false,
@@ -55,10 +57,15 @@ class TrialMappingTest {
         val expired = history.copy(payment = null)
         assertEquals(RequestKind.ClaimConfirmation, expired.toModel().kind)
         assertNull(expired.toModel().terms)
-        assertEquals(
-            RequestKind.ContactCheck,
-            expired.copy(isPayment = false, kind = TrialIntentKind.CONTACT_CHECK).toModel().kind,
-        )
+        assertNull(expired.toModel().remote)
+        val check =
+            expired.copy(
+                remote = TrialRemoteVerification("Signal", 1uL),
+                isPayment = false,
+                kind = TrialIntentKind.CONTACT_CHECK,
+            )
+        assertEquals(RequestKind.ContactCheck, check.toModel().kind)
+        assertEquals("Signal", check.toModel().remote)
     }
 
     @Test

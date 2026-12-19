@@ -97,6 +97,8 @@ impl Pairing {
 
     pub(crate) fn record(&self) -> Result<Pin> {
         Ok(Pin {
+            remote: None,
+            previous: None,
             device: self.cards()?.1.device,
             head: self.transcript(true)?,
             id: *self.ready()?.relationship.as_bytes(),
@@ -124,6 +126,9 @@ impl Pairing {
     /// Recheck a pairing for the fixed-generation admission profile. The
     /// journal also checks old events for revoked pins, without opening a route.
     pub(crate) fn admission_peer(local: Card, pin: &Pin) -> Result<Card> {
+        if pin.remote.is_some() {
+            return Err(Rejected);
+        }
         let mut pairing = Self {
             local: Some(local),
             ..Self::default()
@@ -190,6 +195,15 @@ impl Pairing {
     /// Returns the device name of the peer after its offer.
     pub(crate) fn peer_name(&self) -> Result<&CriticalText> {
         Ok(&self.cards()?.1.name)
+    }
+
+    pub(crate) fn resume_enrollment(&mut self, bytes: &[u8]) -> Result<()> {
+        self.outgoing = Some(Enrollment::read(bytes)?);
+        Ok(())
+    }
+
+    pub(crate) fn enrollment(&self) -> Result<Zeroizing<Vec<u8>>> {
+        Ok(self.outgoing.as_ref().ok_or(Stale)?.bytes.clone())
     }
 
     fn transcript(&self, second: bool) -> Result<[u8; 64]> {

@@ -22,6 +22,7 @@ In the tables, **Both** means the feature is in each main app in both build mode
 | Local recipient key | [Verify or rotate the vault recipient seed](../crates/pact-ffi/src/vault.rs) | Vault → Incoming requests | Vault → Incoming requests | Both. This key is separate from the data encryption key and the trial journal. |
 | Practice and shortcuts | No signing operation | Exercises, open app, lock vault | Exercises, open app, lock vault | Both |
 | Payment terms | [Shared draft validation](../crates/pact-ffi/src/approval.rs) | Local preview or trial request | Local preview or trial request | Release preview only. Trial can ask for a signed reply. |
+| Remote pairing | [Invitation and confirmation files](../crates/pact-trial/src/remote.rs) | Contacts → Add a contact remotely | Contacts → Add a contact remotely | Trial. [Contact checks only](USER-GUIDE.md#add-a-contact-remotely). |
 | In-person pairing | [Offers and introductions](../crates/pact-trial/src/pairing.rs) | Animated QR and two comparisons | Animated QR and two comparisons | Trial |
 | Contacts, inbox and history | [Persistent exchange](../crates/pact-trial/src/persistent.rs) | Protected journal files | Protected journal files | Trial. One active request per contact. Full terms for up to 90 days. |
 | Contact check or payment claim | [Deadline checks](../crates/pact-trial/src/deferred.rs) | Five minutes or 24 hours | Five minutes or 24 hours | Trial. The longer window depends on the device clock. |

@@ -963,6 +963,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_select(
     ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_remote_pair(
+    ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_apply_revocation(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_revoke(
@@ -1146,6 +1148,8 @@ internal object UniffiLib {
     external fun uniffi_pact_trial_fn_method_trialexchange_history(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_select(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_remote_pair(`ptr`: Long,`action`: RustBuffer.ByValue,`input`: RustBuffer.ByValue,`text`: RustBuffer.ByValue,`witness`: RustBuffer.ByValue,`signer`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_apply_revocation(`ptr`: Long,`event`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): Unit
@@ -1510,6 +1514,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_select() and 0xFFFF) != 36176) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_remote_pair() and 0xFFFF) != 54483) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_apply_revocation() and 0xFFFF) != 59401) {
@@ -2838,6 +2845,15 @@ public interface TrialExchangeInterface {
     fun `select`(`relationshipId`: kotlin.ByteArray): TrialResume
 
     /**
+     * Applies one user action to the encrypted journal. The witness id is local.
+     *
+     * # Errors
+     * Rejects an expired, reflected, mismatched or out-of-order packet, unknown
+     * channel, stale witness, failed authorization or failed publication.
+     */
+    fun `remotePair`(`action`: TrialRemoteAction, `input`: kotlin.ByteArray, `text`: kotlin.String, `witness`: kotlin.ByteArray, `signer`: TrialManagement): TrialRemoteView
+
+    /**
      * Applies a portable revocation to the matching verified device.
      *
      * # Errors
@@ -4046,6 +4062,32 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
 
 
     /**
+     * Applies one user action to the encrypted journal. The witness id is local.
+     *
+     * # Errors
+     * Rejects an expired, reflected, mismatched or out-of-order packet, unknown
+     * channel, stale witness, failed authorization or failed publication.
+     */
+    @Throws(TrialException::class)override fun `remotePair`(`action`: TrialRemoteAction, `input`: kotlin.ByteArray, `text`: kotlin.String, `witness`: kotlin.ByteArray, `signer`: TrialManagement): TrialRemoteView {
+            return FfiConverterTypeTrialRemoteView.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_remote_pair(
+        it,
+
+        FfiConverterTypeTrialRemoteAction.lower(`action`),
+        FfiConverterByteArray.lower(`input`),
+        FfiConverterString.lower(`text`),
+        FfiConverterByteArray.lower(`witness`),
+        FfiConverterTypeTrialManagement.lower(`signer`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
      * Applies a portable revocation to the matching verified device.
      *
      * # Errors
@@ -5237,6 +5279,11 @@ public object FfiConverterTypeTrialComparison: FfiConverterRustBuffer<TrialCompa
  */
 data class TrialContact (
     /**
+     * The remote verification channel or witness. Absent for an in-person pair.
+     */
+    val `remote`: TrialRemoteVerification?
+    ,
+    /**
      * The device identifier of the peer as groups of four bytes.
      */
     val `deviceId`: kotlin.String
@@ -5277,6 +5324,7 @@ data class TrialContact (
 public object FfiConverterTypeTrialContact: FfiConverterRustBuffer<TrialContact> {
     override fun read(buf: ByteBuffer): TrialContact {
         return TrialContact(
+            FfiConverterOptionalTypeTrialRemoteVerification.read(buf),
             FfiConverterString.read(buf),
             FfiConverterString.read(buf),
             FfiConverterByteArray.read(buf),
@@ -5286,6 +5334,7 @@ public object FfiConverterTypeTrialContact: FfiConverterRustBuffer<TrialContact>
     }
 
     override fun allocationSize(value: TrialContact) = (
+            FfiConverterOptionalTypeTrialRemoteVerification.allocationSize(value.`remote`) +
             FfiConverterString.allocationSize(value.`deviceId`) +
             FfiConverterString.allocationSize(value.`deviceName`) +
             FfiConverterByteArray.allocationSize(value.`relationshipId`) +
@@ -5294,6 +5343,7 @@ public object FfiConverterTypeTrialContact: FfiConverterRustBuffer<TrialContact>
     )
 
     override fun write(value: TrialContact, buf: ByteBuffer) {
+            FfiConverterOptionalTypeTrialRemoteVerification.write(value.`remote`, buf)
             FfiConverterString.write(value.`deviceId`, buf)
             FfiConverterString.write(value.`deviceName`, buf)
             FfiConverterByteArray.write(value.`relationshipId`, buf)
@@ -5475,6 +5525,11 @@ public object FfiConverterTypeTrialFile: FfiConverterRustBuffer<TrialFile> {
  */
 data class TrialHistory (
     /**
+     * The original remote check, when available in the local journal.
+     */
+    val `remote`: TrialRemoteVerification?
+    ,
+    /**
      * The original relationship.
      */
     val `relationshipId`: kotlin.ByteArray
@@ -5539,6 +5594,7 @@ data class TrialHistory (
 public object FfiConverterTypeTrialHistory: FfiConverterRustBuffer<TrialHistory> {
     override fun read(buf: ByteBuffer): TrialHistory {
         return TrialHistory(
+            FfiConverterOptionalTypeTrialRemoteVerification.read(buf),
             FfiConverterByteArray.read(buf),
             FfiConverterString.read(buf),
             FfiConverterBoolean.read(buf),
@@ -5553,6 +5609,7 @@ public object FfiConverterTypeTrialHistory: FfiConverterRustBuffer<TrialHistory>
     }
 
     override fun allocationSize(value: TrialHistory) = (
+            FfiConverterOptionalTypeTrialRemoteVerification.allocationSize(value.`remote`) +
             FfiConverterByteArray.allocationSize(value.`relationshipId`) +
             FfiConverterString.allocationSize(value.`deviceName`) +
             FfiConverterBoolean.allocationSize(value.`incoming`) +
@@ -5566,6 +5623,7 @@ public object FfiConverterTypeTrialHistory: FfiConverterRustBuffer<TrialHistory>
     )
 
     override fun write(value: TrialHistory, buf: ByteBuffer) {
+            FfiConverterOptionalTypeTrialRemoteVerification.write(value.`remote`, buf)
             FfiConverterByteArray.write(value.`relationshipId`, buf)
             FfiConverterString.write(value.`deviceName`, buf)
             FfiConverterBoolean.write(value.`incoming`, buf)
@@ -6028,6 +6086,140 @@ public object FfiConverterTypeTrialRecovery: FfiConverterRustBuffer<TrialRecover
             FfiConverterSequenceTypeTrialRecoveredContact.write(value.`contacts`, buf)
             FfiConverterSequenceTypeTrialHistory.write(value.`history`, buf)
             FfiConverterOptionalBoolean.write(value.`haptics`, buf)
+    }
+}
+
+
+
+/**
+ * The local record of a completed remote check. It grants no other privileges.
+ */
+data class TrialRemoteVerification (
+    /**
+     * User-selected channel or the name and fingerprint of the witness.
+     */
+    val `method`: kotlin.String
+    ,
+    /**
+     * Local time of acceptance of the peer receipt in UTC milliseconds.
+     */
+    val `verifiedMillis`: kotlin.ULong
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialRemoteVerification: FfiConverterRustBuffer<TrialRemoteVerification> {
+    override fun read(buf: ByteBuffer): TrialRemoteVerification {
+        return TrialRemoteVerification(
+            FfiConverterString.read(buf),
+            FfiConverterULong.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialRemoteVerification) = (
+            FfiConverterString.allocationSize(value.`method`) +
+            FfiConverterULong.allocationSize(value.`verifiedMillis`)
+    )
+
+    override fun write(value: TrialRemoteVerification, buf: ByteBuffer) {
+            FfiConverterString.write(value.`method`, buf)
+            FfiConverterULong.write(value.`verifiedMillis`, buf)
+    }
+}
+
+
+
+/**
+ * Only committed public data. The codes are directional.
+ */
+data class TrialRemoteView (
+    /**
+     * Empty, offer, first, introduction, second, confirm, receipt, saved, preview or endorsed.
+     */
+    val `stage`: kotlin.String
+    ,
+    /**
+     * Display name and fingerprint, or both verified contacts in a witness preview.
+     */
+    val `peer`: kotlin.String
+    ,
+    /**
+     * Current packet for the other participant.
+     */
+    val `packet`: kotlin.ByteArray
+    ,
+    /**
+     * Request for an independent witness.
+     */
+    val `reference`: kotlin.ByteArray
+    ,
+    /**
+     * Send this text only through a separate verified channel.
+     */
+    val `code`: kotlin.String
+    ,
+    /**
+     * User-declared channel or verified witness fingerprint.
+     */
+    val `method`: kotlin.String
+    ,
+    /**
+     * Absolute UTC deadline in milliseconds.
+     */
+    val `expires`: kotlin.ULong
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialRemoteView: FfiConverterRustBuffer<TrialRemoteView> {
+    override fun read(buf: ByteBuffer): TrialRemoteView {
+        return TrialRemoteView(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterByteArray.read(buf),
+            FfiConverterByteArray.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterULong.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialRemoteView) = (
+            FfiConverterString.allocationSize(value.`stage`) +
+            FfiConverterString.allocationSize(value.`peer`) +
+            FfiConverterByteArray.allocationSize(value.`packet`) +
+            FfiConverterByteArray.allocationSize(value.`reference`) +
+            FfiConverterString.allocationSize(value.`code`) +
+            FfiConverterString.allocationSize(value.`method`) +
+            FfiConverterULong.allocationSize(value.`expires`)
+    )
+
+    override fun write(value: TrialRemoteView, buf: ByteBuffer) {
+            FfiConverterString.write(value.`stage`, buf)
+            FfiConverterString.write(value.`peer`, buf)
+            FfiConverterByteArray.write(value.`packet`, buf)
+            FfiConverterByteArray.write(value.`reference`, buf)
+            FfiConverterString.write(value.`code`, buf)
+            FfiConverterString.write(value.`method`, buf)
+            FfiConverterULong.write(value.`expires`, buf)
     }
 }
 
@@ -7384,6 +7576,77 @@ public object FfiConverterTypeTrialQrKind: FfiConverterRustBuffer<TrialQrKind> {
 
 
 /**
+ * An explicit step. Only Sign and Endorse can prompt for signatures.
+ */
+
+enum class TrialRemoteAction {
+
+    /**
+     * Resume the current invitation.
+     */
+    RESUME,
+    /**
+     * Issue a new invitation.
+     */
+    CREATE,
+    /**
+     * Import an invitation, answer, introduction, or signed receipt.
+     */
+    OPEN,
+    /**
+     * Compare the complete peer code from an independently checked channel.
+     */
+    COMPARE,
+    /**
+     * Preview both local pins before endorsing them.
+     */
+    PREVIEW,
+    /**
+     * Endorse exactly the reviewed file.
+     */
+    ENDORSE,
+    /**
+     * Use the selected in-person witness.
+     */
+    DELEGATE,
+    /**
+     * Confirm the displayed peer and sign the transcript.
+     */
+    SIGN,
+    /**
+     * Forget the pending session, leaving saved contacts intact.
+     */
+    CLOSE;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialRemoteAction: FfiConverterRustBuffer<TrialRemoteAction> {
+    override fun read(buf: ByteBuffer) = try {
+        TrialRemoteAction.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: TrialRemoteAction) = 4UL
+
+    override fun write(value: TrialRemoteAction, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
  * Candidate of ADR-038, for debug and trial builds only. The terms of the
  * intent as verified by the core.
  */
@@ -7720,7 +7983,11 @@ enum class TrialTrustState {
     /**
      * A linked phone introduced the devices without an in-person comparison.
      */
-    INTRODUCED;
+    INTRODUCED,
+    /**
+     * The devices completed the remote contact check only.
+     */
+    REMOTE;
 
 
 
@@ -8419,6 +8686,38 @@ public object FfiConverterOptionalTypeTrialPayment: FfiConverterRustBuffer<Trial
         } else {
             buf.put(1)
             FfiConverterTypeTrialPayment.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalTypeTrialRemoteVerification: FfiConverterRustBuffer<TrialRemoteVerification?> {
+    override fun read(buf: ByteBuffer): TrialRemoteVerification? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeTrialRemoteVerification.read(buf)
+    }
+
+    override fun allocationSize(value: TrialRemoteVerification?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeTrialRemoteVerification.allocationSize(value)
+        }
+    }
+
+    override fun write(value: TrialRemoteVerification?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeTrialRemoteVerification.write(value, buf)
         }
     }
 }

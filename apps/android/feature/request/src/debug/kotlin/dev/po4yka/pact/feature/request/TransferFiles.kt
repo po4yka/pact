@@ -21,6 +21,7 @@ private const val MAX_ARCHIVE_BYTES = 16 * 1024 * 1024
 
 internal enum class Document(val mime: String, val extension: String, val limit: Int) {
     Packet("application/vnd.pact.capsule", "pact", MAX_TRANSFER_BYTES),
+    Invite("application/vnd.pact.invite", "pactinvite", 32768),
     Device("application/vnd.pact.device", "pactdevice", MAX_TRANSFER_BYTES),
     Archive("application/vnd.pact.archive", "pactarchive", MAX_ARCHIVE_BYTES),
 }
@@ -47,18 +48,23 @@ fun readSharedTransfer(intent: Intent?): IncomingTransfer? =
                     }
                     ?.let { IncomingTransfer(null, it) }
             }
-            intent?.type != Document.Packet.mime -> null
-            intent.action == Intent.ACTION_VIEW -> sharedFile(intent.data)
+            intent == null ||
+                (intent.type != Document.Packet.mime && intent.type != Document.Invite.mime) -> null
+            intent.action == Intent.ACTION_VIEW ->
+                sharedFile(intent.data, intent.type == Document.Invite.mime)
             intent.action == Intent.ACTION_SEND ->
-                sharedFile(intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java))
+                sharedFile(
+                    intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java),
+                    intent.type == Document.Invite.mime,
+                )
             else -> null
         }
     } catch (_: RuntimeException) {
         null
     }
 
-private fun sharedFile(uri: Uri?): IncomingTransfer? =
-    uri?.takeIf(::contentUri)?.let { IncomingTransfer(it, null) }
+private fun sharedFile(uri: Uri?, invite: Boolean): IncomingTransfer? =
+    uri?.takeIf(::contentUri)?.let { IncomingTransfer(it, null, invite) }
 
 internal fun contentUri(uri: Uri): Boolean =
     uri.scheme == ContentResolver.SCHEME_CONTENT && !uri.authority.isNullOrEmpty()

@@ -101,7 +101,7 @@
                         "Pair both phones in person first. Linking does not copy contacts or permissions."
                     )
                 )
-                ForEach(contacts) { contact in
+                ForEach(contacts.filter { $0.remote == nil }) { contact in
                     Button {
                         selected = contact
                         output = nil

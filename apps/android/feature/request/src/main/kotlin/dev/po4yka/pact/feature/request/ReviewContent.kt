@@ -83,6 +83,12 @@ private fun TrustState.presentation(): StatusContent =
         TrustState.Suspended -> TrustStatePresentation.Suspended.content()
         TrustState.Revoked -> TrustStatePresentation.Revoked.content()
         TrustState.RecoveryPending -> TrustStatePresentation.RecoveryPending.content()
+        TrustState.Remote ->
+            StatusContent(
+                StatusRole.Attention,
+                StatusSymbol.Warning,
+                stringResource(R.string.remote_contact_check),
+            )
         TrustState.Introduced ->
             StatusContent(
                 StatusRole.Attention,

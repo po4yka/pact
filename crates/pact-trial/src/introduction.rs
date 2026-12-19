@@ -73,7 +73,7 @@ impl TrialExchange {
 
 fn in_person<'a>(j: &'a Journal, id: &[u8]) -> Result<&'a Pin> {
     let pin = j.active(id)?;
-    if j.introductions.was_introduced(&pin.id) {
+    if pin.remote.is_some() || j.introductions.was_introduced(&pin.id) {
         return Err(Rejected);
     }
     Ok(pin)

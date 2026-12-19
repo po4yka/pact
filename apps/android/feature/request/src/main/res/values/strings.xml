@@ -255,4 +255,8 @@
     <string name="prompt_rotation">Sign a receive key change</string>
     <string name="prompt_update">Sign a trust update</string>
     <string name="fact_link_introduced">A linked phone introduced this contact. The keys were not compared in person.</string>
+    <string name="prompt_remote">Confirm the remote contact</string>
+    <string name="prompt_witness">Sign the introduction</string>
+    <string name="remote_status">Remote · Contact checks only · %1$s</string>
+    <string name="remote_contact_check">Remote · Contact checks only</string>
 </resources>

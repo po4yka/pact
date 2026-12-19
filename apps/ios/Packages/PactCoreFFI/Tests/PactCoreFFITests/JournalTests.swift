@@ -467,4 +467,46 @@
             #expect(list.contacts.map(\.id) == [peer])
         }
     }
+
+    extension JournalTests {
+        private func remote(_ first: Bool, _ action: RemoteCommand, _ bytes: Data = Data())
+            async throws -> RemoteProgress
+        {
+            let engine = try await open(first)
+            defer { engine.lock() }
+            let result = try await engine.portable(
+                .remote(action, bytes, "Signal", Data()),
+                deviceName: first ? "A" : "B"
+            )
+            guard case .remote(let progress) = result else { throw TrialFailure.rejected }
+            return progress
+        }
+
+        @Test func remoteContactRequiresBothReceiptsAcrossLocks() async throws {
+            let offer = try await remote(true, .create)
+            let reply = try await remote(false, .open, offer.packet)
+            let first = try await remote(true, .open, reply.packet)
+            #expect(first.code != reply.code)
+            #expect(first.reference == reply.reference)
+            let introA = try await remote(true, .compare, Data(reply.code.utf8))
+            let introB = try await remote(false, .compare, Data(first.code.utf8))
+            let a = try await remote(true, .open, introB.packet)
+            let b = try await remote(false, .open, introA.packet)
+            #expect(a.stage == "second")
+            #expect(signer.steps.isEmpty)
+            let signedA = try await remote(true, .sign, Data(b.code.utf8))
+            let signedB = try await remote(false, .sign, Data(a.code.utf8))
+            #expect(signedA.stage == "receipt")
+            let saved = try await remote(true, .open, signedB.packet)
+            #expect(saved.stage == "saved")
+            _ = try await remote(false, .open, signedA.packet)
+            let engine = try await open(true)
+            let contacts = try await engine.perform(.list).contacts
+            #expect(contacts.count == 1)
+            #expect(contacts.first?.remote == "Signal")
+            #expect(contacts.first?.verifiedAt != nil)
+            #expect(signer.steps.count == 4)
+        }
+
+    }
 #endif

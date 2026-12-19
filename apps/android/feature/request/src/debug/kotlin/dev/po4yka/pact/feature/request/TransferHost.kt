@@ -45,12 +45,19 @@ fun transferSlots(
         receive = { book, directory ->
             key(book) {
                 Column(Modifier.padding(horizontal = 16.dp)) {
+                    RemoteActions(model, book, input?.takeIf { it.invitation }, consumed, directory)
                     if (directory) {
                         DeviceActions(model, book)
                         CircleActions(model, book)
                         ArchiveActions(model, book, haptics, applyHaptics)
                     } else {
-                        ReceiveFiles(model, book, input, consumed, radio)
+                        ReceiveFiles(
+                            model,
+                            book,
+                            input?.takeUnless { it.invitation },
+                            consumed,
+                            radio,
+                        )
                         NotificationPreference()
                     }
                 }

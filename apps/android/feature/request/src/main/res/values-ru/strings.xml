@@ -257,4 +257,8 @@
     <string name="prompt_rotation">Подпишите смену ключа получения</string>
     <string name="prompt_update">Подпишите сведения об отзыве</string>
     <string name="fact_link_introduced">Контакт получен через связанный телефон. Ключи не сверены при личной встрече.</string>
+    <string name="prompt_remote">Подтвердите удалённый контакт</string>
+    <string name="prompt_witness">Подпишите поручительство</string>
+    <string name="remote_status">Удалённо · Только проверка связи · %1$s</string>
+    <string name="remote_contact_check">Удалённо · Только проверка связи</string>
 </resources>

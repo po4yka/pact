@@ -82,6 +82,7 @@ fun RequestsHost(
                 model::back,
                 modifier.backPreview(backProgress),
                 haptics = haptics,
+                remote = model.book.collectAsState().value?.selected?.remote,
             )
         is RequestRoute.Send ->
             SendRoute(model, current, transfers, modifier.backPreview(backProgress))

@@ -52,6 +52,15 @@ impl Session {
         }
         let start = local_time(e)?;
         let pair = self.pairing.ready()?;
+        if self
+            .journal
+            .active(pair.relationship.as_bytes())?
+            .remote
+            .is_some()
+            && !matches!(terms, TrialReviewTerms::ContactCheck)
+        {
+            return Err(Rejected);
+        }
         let request = pair.request(
             start,
             terms.intent(pair.local.member, &self.journal)?,
@@ -102,6 +111,19 @@ impl Session {
         now: pact_protocol::binding::LocalTime,
     ) -> Result<TrialReview> {
         let pair = self.pairing.ready()?;
+        let remote = self
+            .journal
+            .active(pair.relationship.as_bytes())?
+            .remote
+            .is_some();
+        if remote
+            && !matches!(
+                request.get().request.intent,
+                pact_protocol::Intent::ContactCheck
+            )
+        {
+            return Err(Rejected);
+        }
         let route = pair.route(Direction::Request, false);
         let device = CriticalText::new(fingerprint(route.sender.device.as_bytes()))?;
         let local = LocalReview {
@@ -122,7 +144,9 @@ impl Session {
         };
         let approval = PreparedApproval::for_request(&mut request, now, local, binding)?;
         let mut review = TrialReview::try_from(&approval)?;
-        if self
+        if remote {
+            review.requester_trust = crate::TrialTrustState::Remote;
+        } else if self
             .journal
             .introductions
             .was_introduced(pair.relationship.as_bytes())
@@ -191,12 +215,11 @@ impl Session {
             route: &route,
             payload: &payload,
         };
-        let introduced = self
-            .journal
-            .introductions
-            .was_introduced(route.relationship.as_bytes());
+        let id = route.relationship.as_bytes();
+        let introduced = self.journal.introductions.was_introduced(id);
+        let remote = self.journal.active(id)?.remote.is_some();
         let facts = ResultContext {
-            contact: if introduced {
+            contact: if introduced || remote {
                 ContactLink::NotVerified
             } else {
                 ContactLink::VerifiedInPerson

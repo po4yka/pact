@@ -6,7 +6,7 @@ import android.net.Uri
 import androidx.compose.runtime.Composable
 
 /** A transient reference. No carrier bytes go to the navigation state. */
-class IncomingTransfer(val uri: Uri?, val text: String?)
+class IncomingTransfer(val uri: Uri?, val text: String?, val invitation: Boolean = false)
 
 class TransferSlots
 internal constructor(

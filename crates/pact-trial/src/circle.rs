@@ -205,7 +205,14 @@ impl TrialExchange {
     /// # Errors
     /// Rejects invalid cards or unavailable storage.
     pub fn circle_members(&self) -> Result<Vec<TrialCircleMember>> {
-        self.run(move |s| s.journal.pins.iter().map(|p| s.journal.member(p)).collect())
+        self.run(move |s| {
+            s.journal
+                .pins
+                .iter()
+                .filter(|p| p.remote.is_none())
+                .map(|p| s.journal.member(p))
+                .collect()
+        })
     }
 
     /// Include only an active pin after explicit confirmation. Previously
@@ -217,7 +224,7 @@ impl TrialExchange {
         self.run(move |s| {
             let pin = s.journal.pins.iter().find(|p| id == p.id).ok_or(Stale)?;
             if enabled {
-                if pin.revoked {
+                if pin.revoked || pin.remote.is_some() {
                     return Err(Rejected);
                 }
                 s.journal.circle.insert(pin.id);

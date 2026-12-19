@@ -160,6 +160,7 @@ struct InboxScreen: View {
                 }
                 if let selected = model.selectedContact {
                     Text(verbatim: selected.name).font(.headline)
+                    RemoteVerificationLabel(method: selected.remote)
                     Text(verbatim: selected.fingerprint).font(.caption.monospaced())
                 }
                 if model.outgoing || model.incoming != nil {
@@ -284,12 +285,13 @@ struct InboxScreen: View {
                         .accessibilityIdentifier("inbox.deferred")
                     }
                 #endif
-                if model.payments != nil {
+                if model.payments != nil, model.selectedContact?.remote == nil {
                     Button(requestsText("Payment request")) { composing = true }
+                        .tint(Color(uiColor: .label))
                         .accessibilityIdentifier("inbox.payment")
                 }
                 #if DEBUG
-                    if directory != nil {
+                    if directory != nil, model.selectedContact?.remote == nil {
                         Button(requestsText("Propose an action")) { proposing = true }
                             .accessibilityIdentifier("inbox.action")
                     }

@@ -441,6 +441,8 @@ The scheme "compare six digits of the public key hash" is not accepted as a safe
 
 ### 6.4. Remote invitation
 
+[ADR-046](adr/0046-remote-contacts.md) describes the debug and trial implementation. It allows contact checks after two independent channel checks or a signed introduction by a mutual in-person contact. Both routes require a signed confirmation from each device. The release restriction in §2.2 still applies.
+
 A contact that arrives through a link first has the `Unverified` status. A match of the name, number, avatar, email address, or a message from a known messenger does not change it to `Verified`.
 
 Permitted next paths: a later verification in person, an independent channel that was verified in advance, or a separate explicitly approved policy of confirmation by members that are already trusted. The last option is delegated trust. It MUST be visible to the user.
@@ -2063,6 +2065,7 @@ A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage
 | [ADR-043](adr/0043-trial-data-recovery.md) | Data recovery | Restore history under a fresh identity and pair again. |
 | [ADR-044](adr/0044-request-alerts.md) | Private request alerts | Local alerts and optional iPhone alerts without request details. |
 | [ADR-045](adr/0045-device-continuity.md) | Deferred requests and device changes | Per-contact consent, manual evidence exchange, receive keys and replacement under a fresh identity. |
+| [ADR-046](adr/0046-remote-contacts.md) | Remote contact checks | Exchange invitation files and verify both devices through a separate channel or a mutual witness. |
 
 ## 21. Glossary
 

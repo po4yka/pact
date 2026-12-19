@@ -122,7 +122,7 @@ impl Session {
 
     pub(crate) fn pair(&mut self) -> Result<()> {
         self.pairing.pair()?;
-        self.journal.add(&self.pairing)
+        self.journal.add_in_person(&self.pairing)
     }
 
     /// True when the operation is committed and this call differs from it.
@@ -135,6 +135,12 @@ impl Session {
     pub(crate) fn contact(&self) -> Option<TrialContact> {
         let pair = self.pairing.ready().ok()?;
         Some(TrialContact {
+            remote: self
+                .journal
+                .active(pair.relationship.as_bytes())
+                .ok()?
+                .remote
+                .clone(),
             device_id: fingerprint(pair.peer.endpoint.device.as_bytes()),
             device_name: self.pairing.peer_name().ok()?.as_str().to_owned(),
             relationship_id: pair.relationship.as_bytes().to_vec(),

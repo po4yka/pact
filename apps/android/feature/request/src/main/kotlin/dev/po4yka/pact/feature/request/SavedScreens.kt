@@ -88,7 +88,7 @@ private fun SelectedContactActions(model: InboxModel, book: ContactBook, state: 
             ) {
                 model.withSelection(book, model::cancel)
             }
-        else {
+        else if (book.selected?.remote == null) {
             book.selected?.let { contact ->
                 ConfirmAction(
                     R.string.deferred_check,
@@ -127,7 +127,22 @@ private fun LazyListScope.savedDevices(model: InboxModel, book: ContactBook) {
                             Text(stringResource(R.string.book_selected), Modifier.sensitiveData())
                     },
                 ) {
-                    Text(device.name, Modifier.sensitiveData())
+                    Column {
+                        Text(device.name, Modifier.sensitiveData())
+                        device.remote?.let {
+                            Text(
+                                stringResource(R.string.remote_status, it) +
+                                    device.verifiedAt
+                                        ?.let { instant ->
+                                            "\n" +
+                                                DateFormat.getDateTimeInstance()
+                                                    .format(Date.from(instant))
+                                        }
+                                        .orEmpty(),
+                                Modifier.sensitiveData(),
+                            )
+                        }
+                    }
                 }
                 ConfirmAction(
                     R.string.book_revoke,
@@ -227,7 +242,10 @@ internal fun HistoryEntry(record: RequestRecord) {
                     record.deviceName,
                     time,
                     record.deviceId,
-                ),
+                ) +
+                    record.remote
+                        ?.let { "\n" + stringResource(R.string.remote_status, it) }
+                        .orEmpty(),
                 Modifier.sensitiveData(),
             )
         },

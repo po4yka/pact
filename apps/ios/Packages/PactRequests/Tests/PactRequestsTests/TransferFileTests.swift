@@ -4,11 +4,12 @@
     import Foundation
     import PactCoreFFI
     import Testing
+    import PactCoreFFI
 
     @testable import PactRequests
 
     @Suite struct TransferFileTests {
-        @Test(arguments: [TransferType.capsule, .device, .archive])
+        @Test(arguments: [TransferType.capsule, .device, .archive, .invite])
         func exactLimitAndUntrustedSources(type: TransferType) throws {
             let root = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
             try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false)
@@ -43,6 +44,20 @@
                     #expect(action.failureMessage(for: error) == error.journalMessage)
                 }
             }
+        }
+
+        @Test func onlyExplicitRemoteConfirmationsCanSign() {
+            for command: RemoteCommand in [
+                .create, .resume, .open, .compare, .delegate, .preview, .close,
+            ] {
+                let action = PortableAction.remote(command, Data(), "", Data())
+                #expect(!action.signs)
+            }
+            for command: RemoteCommand in [.sign, .endorse] {
+                #expect(PortableAction.remote(command, Data(), "", Data()).signs)
+            }
+            #expect(TransferType.invite.limit == 32768)
+            #expect(TransferType.invite.rawValue == "pactinvite")
         }
 
         @Test func wrongExtensionAndRemoteFilesAreRejected() throws {

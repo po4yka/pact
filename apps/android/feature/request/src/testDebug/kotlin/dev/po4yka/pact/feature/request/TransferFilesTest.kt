@@ -50,6 +50,29 @@ class TransferFilesTest {
     }
 
     @Test
+    fun separateInvitationsFromCapsulesAndNeverReadFilePaths() {
+        val file = Uri.parse("content://example/invitation")
+        val send =
+            Intent(Intent.ACTION_SEND)
+                .setType(Document.Invite.mime)
+                .putExtra(Intent.EXTRA_STREAM, file)
+        assertTrue(readSharedTransfer(send)?.invitation == true)
+        assertFalse(readSharedTransfer(send.setType(Document.Packet.mime))?.invitation == true)
+        val view = Intent(Intent.ACTION_VIEW).setDataAndType(file, Document.Invite.mime)
+        assertTrue(readSharedTransfer(view)?.invitation == true)
+        assertNull(
+            readSharedTransfer(
+                view.setDataAndType(Uri.parse("file:///private"), Document.Invite.mime),
+            ),
+        )
+        assertEquals(32768, Document.Invite.limit)
+        assertEquals("pactinvite", Document.Invite.extension)
+        assertEquals(R.string.remote_failed, remoteInstruction("unsupported"))
+        assertEquals(R.string.remote_receipt, remoteInstruction("receipt"))
+        assertEquals(R.string.remote_preview, remoteInstruction("preview"))
+    }
+
+    @Test
     fun recoveryKeyMustBeCanonicalAndComplete() {
         val text = "0123456789abcdef".repeat(4)
         assertTrue(validRecoveryKey(text))
