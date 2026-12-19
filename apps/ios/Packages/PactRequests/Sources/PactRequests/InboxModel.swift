@@ -209,6 +209,12 @@ public final class InboxModel {
             message = .nothingUsable
             return
         }
+        await verify(capsule)
+    }
+
+    /// Binary files do not have the size limit of base64 text.
+    func verify(_ capsule: Data) async {
+        message = nil
         await exclusive {
             let start = self.generation
             do throws(RequestFailure) {
@@ -275,12 +281,14 @@ public final class InboxModel {
 
     /// The text of a kept message, or `nil`.
     public func textToSend(_ kind: SendKind) -> String? {
-        let capsule =
-            switch kind {
-            case .request: outgoingCapsule
-            case .answer: answerCapsule
-            }
-        return capsule.map(CapsuleText.encode)
+        packetToSend(kind).map(CapsuleText.encode)
+    }
+
+    private func packetToSend(_ kind: SendKind) -> Data? {
+        switch kind {
+        case .request: outgoingCapsule
+        case .answer: answerCapsule
+        }
     }
 
     /// Records the first send of this process.
@@ -467,8 +475,8 @@ extension InboxModel {
     }
 
     /// The core checks the live deadline and the exact bytes before each handoff.
-    func delivery(_ kind: SendKind) async -> String? {
-        guard route == .send(kind), !busy, let original = textToSend(kind) else { return nil }
+    func delivery(_ kind: SendKind) async -> Data? {
+        guard route == .send(kind), !busy, let original = packetToSend(kind) else { return nil }
         guard let contact = selectedContact else { return original }
         guard let journal = session as? any JournalSession else { return nil }
         let start = generation
@@ -480,7 +488,7 @@ extension InboxModel {
                 let value = snapshot.selected, value.contact.id == contact.id
             else { return nil }
             let packet = kind == .request ? value.outgoing : value.reply
-            guard packet.map(CapsuleText.encode) == original else {
+            guard packet == original else {
                 journalChanged = true
                 restore(value, records: snapshot.records)
                 route = .inbox

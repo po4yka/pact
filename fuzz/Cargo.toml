@@ -60,3 +60,10 @@ path = "fuzz_targets/trial_qr_fountain.rs"
 test = false
 doc = false
 bench = false
+
+[[bin]]
+name = "trial_transfer"
+path = "fuzz_targets/trial_transfer.rs"
+test = false
+doc = false
+bench = false

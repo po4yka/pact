@@ -40,6 +40,7 @@ internal fun LazyListScope.savedActions(
     state: InboxState,
     canPair: Boolean,
     directory: Boolean,
+    tools: TransferSlots?,
 ) {
     if (book == null) {
         item {
@@ -49,6 +50,7 @@ internal fun LazyListScope.savedActions(
         }
         return
     }
+    if (tools != null) item { tools.receive(book, directory) }
     if (state.hasContact && !directory) {
         item { key(book) { SelectedContactActions(model, book, state) } }
     }
@@ -193,7 +195,7 @@ internal fun HistoryScreen(
 }
 
 @Composable
-private fun HistoryEntry(record: RequestRecord) {
+internal fun HistoryEntry(record: RequestRecord) {
     val direction = if (record.incoming) R.string.history_from else R.string.history_to
     val kind = if (record.isPayment) R.string.history_payment else R.string.history_check
     val time = DateFormat.getDateTimeInstance().format(Date.from(record.created))
@@ -238,7 +240,12 @@ private fun RecordStatus.label(): Int =
     }
 
 @Composable
-internal fun ExportRevocation(text: String, close: () -> Unit, modifier: Modifier = Modifier) {
+internal fun ExportRevocation(
+    text: String,
+    close: () -> Unit,
+    modifier: Modifier = Modifier,
+    tools: TransferSlots? = null,
+) {
     val context = LocalContext.current
     RequestScaffold(stringResource(R.string.book_export), close, modifier) { padding ->
         LazyColumn(
@@ -247,6 +254,7 @@ internal fun ExportRevocation(text: String, close: () -> Unit, modifier: Modifie
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             item { Paragraph(stringResource(R.string.book_export_body)) }
+            item { tools?.revoke?.invoke(text) }
             item {
                 Button({ shareText(context, text) }, Modifier.fillMaxWidth().padding(16.dp)) {
                     Text(stringResource(R.string.book_save))

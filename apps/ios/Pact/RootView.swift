@@ -4,6 +4,9 @@ import Foundation
 import PactAbout
 import PactCoreFFI
 import PactDesign
+#if DEBUG
+    import PactRequests
+#endif
 import PactVault
 import SwiftUI
 
@@ -59,6 +62,19 @@ struct RootView: View {
             Tab("About", systemImage: "info.circle", value: RootTab.about) { AboutFlow() }
         }
         .environment(\.hapticFeedbackEnabled, vault.hapticsEnabled)
+        #if DEBUG
+            .environment(
+                \.archiveHaptics,
+                Binding(get: { vault.hapticsEnabled }, set: { vault.hapticsEnabled = $0 })
+            )
+            .onOpenURL { url in
+                guard url.isFileURL, let trial, !trial.captured else { return }
+                if trial.session == nil { trial.prepare() }
+                replyExercise = false
+                selection.wrappedValue = .requests
+                trial.session?.saved?.receive(url)
+            }
+        #endif
     }
 
     /// The practice. A debug build with the fake core can show a request

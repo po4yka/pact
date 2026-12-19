@@ -109,7 +109,24 @@ Enter an amount in major units, the currency code, the payee, the account and th
 
 Open **Contacts** or **Requests** and authenticate. Pair in person, then select the device to resume a request, review, or reply. **All contacts and history** returns to the list. The core allows an open operation for each contact. Cancellation affects this device only. A swipe to the left on a contact offers local revocation.
 
-After pairing, create a signed revocation for your own device. Save it separately. A holder can distribute it to contacts after you lose this device. Each contact must paste and verify the code on their phone. The app does not send it automatically. Use test data only.
+After pairing, create a signed revocation for your own device. Save it separately. A holder can distribute it to contacts after you lose this device. Each contact must verify the code or file on their phone. The app does not send it automatically. Use test data only.
+
+### Files and nearby transfers in trial builds
+
+On the send screen, share a `.pact` attachment or save it in Files. The same options are available for a signed revocation. A revocation is public. Keep it safe. Open a file in Pact from the system menu or the saved directory. Select the paired device and confirm verification. Opening a file cannot unlock the journal, approve a request or apply a revocation.
+
+For Bluetooth, keep both apps in the foreground. Select **Send via Bluetooth** on one phone and **Receive via Bluetooth** on the other. On Android, show the code and scan it on the iPhone. Between iPhones, either phone can show the code. Only let the other phone scan it. The code identifies a temporary service and protects the transfer. It does not pair devices. After the transfer, verify the file as usual. A timeout or background entry stops the transfer. Start again with a new code.
+
+### Second device and archive in trial builds
+
+1. Pair your two phones in person. Open **Link devices** and select your other phone by fingerprint.
+2. On the new phone, create a proof and send the `.pactdevice` file to your primary phone.
+3. On the primary phone, open the proof. Check the selected device and sign the link. Send the signed link back.
+4. Open the signed link on the new phone. Another contact can also verify it after separate pairings with both phones. Each phone keeps its own keys and permissions.
+
+After pairing, open **Encrypted archive** and confirm export. Write down the key before you close the screen. Save the `.pactarchive` file separately. Anyone with both items can read the archived history. The file does not contain the key.
+
+On a new installation, open **Encrypted archive** before pairing. Select the file, enter its key and confirm restore. Pact creates a new identity. The restored contact descriptions and history are read-only and unverified. You can delete them or apply the old haptics setting until restart. Pair each contact again to exchange requests.
 
 ### Release builds
 

@@ -1,0 +1,121 @@
+// SPDX-License-Identifier: MPL-2.0
+
+#if DEBUG
+    import Foundation
+    import SwiftUI
+    import UIKit
+    import UniformTypeIdentifiers
+
+    nonisolated enum TransferType: String, Sendable {
+        case capsule = "pact"
+        case device = "pactdevice"
+        case archive = "pactarchive"
+
+        var limit: Int {
+            switch self {
+            case .capsule: 65_536
+            case .device: 32_768
+            case .archive: 16 * 1024 * 1024
+            }
+        }
+
+        var content: UTType {
+            switch self {
+            case .capsule: UTType(exportedAs: "dev.po4yka.pact.capsule", conformingTo: .data)
+            case .device: UTType(exportedAs: "dev.po4yka.pact.device", conformingTo: .data)
+            case .archive: UTType(exportedAs: "dev.po4yka.pact.archive", conformingTo: .data)
+            }
+        }
+
+        /// The URL and the provider metadata are untrusted. Bound the read even
+        /// when the provider replaces or extends the file after the size check.
+        func read(_ url: URL) throws -> Data {
+            guard url.isFileURL, url.pathExtension.lowercased() == rawValue else {
+                throw CocoaError(.fileReadUnsupportedScheme)
+            }
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            var url = url
+            url.removeAllCachedResourceValues()
+            let info = try url.resourceValues(forKeys: [
+                .isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey,
+            ])
+            guard info.isRegularFile == true, info.isSymbolicLink == false,
+                let size = info.fileSize, (1...limit).contains(size)
+            else { throw CocoaError(.fileReadCorruptFile) }
+            let file = try FileHandle(forReadingFrom: url)
+            defer { try? file.close() }
+            var bytes = Data()
+            while let chunk = try file.read(upToCount: min(size + 1 - bytes.count, 64 * 1024)),
+                !chunk.isEmpty
+            {
+                bytes.append(chunk)
+                guard bytes.count <= size else { throw CocoaError(.fileReadCorruptFile) }
+            }
+            guard bytes.count == size else { throw CocoaError(.fileReadCorruptFile) }
+            return bytes
+        }
+    }
+
+    nonisolated struct TransferFile: FileDocument, Sendable {
+        static var readableContentTypes: [UTType] { [] }
+        static var writableContentTypes: [UTType] {
+            [
+                TransferType.capsule.content, TransferType.archive.content,
+                TransferType.device.content,
+            ]
+        }
+
+        let bytes: Data
+        let type: TransferType
+
+        init(_ bytes: Data, type: TransferType) {
+            self.bytes = bytes
+            self.type = type
+        }
+
+        init(configuration: ReadConfiguration) throws {
+            throw CocoaError(.fileReadUnsupportedScheme)
+        }
+
+        func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
+            guard configuration.contentType == type.content, (1...type.limit).contains(bytes.count)
+            else { throw CocoaError(.fileWriteUnknown) }
+            return FileWrapper(regularFileWithContents: bytes)
+        }
+
+        @MainActor func share() {
+            guard (1...type.limit).contains(bytes.count) else { return }
+            let provider = NSItemProvider()
+            provider.suggestedName = "Pact." + type.rawValue
+            provider.registerDataRepresentation(for: type.content, visibility: .all) { reply in
+                reply(bytes, nil)
+                return nil
+            }
+            let items = UIActivityItemsConfiguration(itemProviders: [provider])
+            SharePresenter.present(UIActivityViewController(activityItemsConfiguration: items))
+        }
+    }
+
+    struct TransferExport: ViewModifier {
+        @Binding var document: TransferFile?
+        @State private var failed = false
+
+        func body(content: Content) -> some View {
+            content
+                .fileExporter(
+                    isPresented: Binding(
+                        get: { document != nil },
+                        set: { if !$0 { document = nil } }
+                    ),
+                    document: document,
+                    contentType: document?.type.content ?? .data,
+                    defaultFilename: "Pact"
+                ) { result in
+                    if case .failure = result { failed = true }
+                    document = nil
+                }
+                .alert(Text(requestsText("Could not save the file.")), isPresented: $failed) {}
+        }
+    }
+#endif

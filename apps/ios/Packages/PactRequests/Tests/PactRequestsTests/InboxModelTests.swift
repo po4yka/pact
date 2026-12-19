@@ -96,6 +96,15 @@ nonisolated final class FakeRequestSession: RequestSession {
         #expect(!model.hasSessionState)
     }
 
+    @Test func fullSizeBinaryPacketDoesNotPassThroughTheTextLimit() async {
+        let packet = Data(repeating: 17, count: 65_536)
+        session.state.withLock { $0.requestResult = .success(packet) }
+        let model = await ready()
+        await model.sendContactCheck()
+        #expect(CapsuleText.decode(CapsuleText.encode(packet)) == nil)
+        #expect(await model.delivery(.request) == packet)
+    }
+
     @Test func aPastedTextIsReviewedWhenNoRequestOfThisDeviceWaits() async {
         let model = await ready()
         await model.paste("pact1:AQID")

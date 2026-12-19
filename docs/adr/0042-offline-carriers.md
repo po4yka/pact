@@ -1,0 +1,27 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+# 42. File, system share and Bluetooth LE transfer
+
+Status: candidate for the trial builds of [ADR-039](0039-persistent-requests.md).
+
+## Files
+
+A `.pact` file (`application/vnd.pact.capsule`) contains the exact bytes of one encrypted capsule or one public self-revocation. The file limit is 65,536 bytes. A revocation has a separate limit of 8,192 bytes. Both clients can open a file from the system, save one and share one through the system share sheet. A third-party app can keep a copy. A public revocation can disclose a stable identifier and can block a device on delivery.
+
+Check the actual length on read. The extension, MIME type and size from a file provider cannot establish validity. Rust checks canonical framing and the object type. The user selects a paired device for a capsule. Verification and replay checks use the same exchange and journal as QR and text. Only an explicit review decision can sign a response. For a public revocation, request confirmation and check both management signatures against a local pin before a change.
+
+Open `.pactdevice` (`application/vnd.pact.device`, up to 32 KiB) only in the [device workflow](0041-verified-device-links.md). Open `.pactarchive` (`application/vnd.pact.archive`, up to 16 MiB) only for [recovery](0043-trial-data-recovery.md).
+
+## One foreground radio transfer
+
+1. Keep both apps open. For an iOS and Android pair, show the invitation on Android and scan it on iOS. Either platform can use either role for a same-platform pair. The peripheral shows `pact-ble1:s:` to send or `pact-ble1:r:` to receive, followed by 64 lower-case hexadecimal digits from a fresh random 32-byte key. The central checks the direction.
+2. Both sides take the first 16 bytes of SHA-256 over ASCII `Pact/BLE/Service/1` followed by the raw key. Set the UUID version to 8 and the variant bits to binary 10. Use this UUID for discovery and service selection. The read and write characteristic is `a90f7a0d-d650-448b-a830-01a9cda33c71`. The public service identifier does not authenticate the peer.
+3. Rust encrypts one complete file with XChaCha20-Poly1305 under the invitation key. The associated data is ASCII `Pact/BLE/1`. Transfer the random 24-byte nonce, ciphertext and 16-byte tag in order.
+4. A data frame starts with the current offset and total length as two unsigned 32-bit big-endian integers. Send 1 to 180 payload bytes per frame within the negotiated value size. The total must stay in the range 41 to 65,576. Reject a gap, duplicate, excess byte or change in total.
+5. The central either writes a frame with a response, or writes the four-byte offset with a response and then reads one frame. It writes four bytes of `ff` to end the transfer. The receiver checks the entire sealed object before it can give the file to the review flow. A completed transfer does not certify delivery to a particular person or a decision.
+
+Cancel on background, timeout or failure. Discard partial state. For another attempt use a new invitation. A person who scans or records the invitation can use its key. A nearby observer can see radio activity and approximate file sizes.
+
+## Device acceptance
+
+Test requests, replies and public revocations in both directions on iOS and Android hardware. Repeat with two nearby invitations, a wrong direction, denied permissions, the minimum MTU, disconnect, screen lock, timeout, damage to the last frame and redelivery through a second carrier. Check that neither app advertises in the background. This candidate does not change the in-person pairing method or the release gates.

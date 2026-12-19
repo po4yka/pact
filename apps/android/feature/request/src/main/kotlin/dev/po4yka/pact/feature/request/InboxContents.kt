@@ -85,7 +85,7 @@ internal class InboxContents(
     }
 
     /** Recheck the expiry, recipient and committed bytes before the handoff. */
-    suspend fun delivery(engine: PersistentRequests?, screen: RequestRoute.Send): String? {
+    suspend fun delivery(engine: PersistentRequests?, screen: RequestRoute.Send): ByteArray? {
         val device = screen.contact?.deviceId
         val expected = capsule(screen.kind)?.copyOf() ?: return null
         return try {
@@ -94,7 +94,7 @@ internal class InboxContents(
                 ?.takeIf {
                     device == mutableBook.value?.selected?.deviceId && it.contentEquals(expected)
                 }
-                ?.let(CapsuleText::encode)
+                ?.copyOf()
         } finally {
             expected.fill(0)
         }

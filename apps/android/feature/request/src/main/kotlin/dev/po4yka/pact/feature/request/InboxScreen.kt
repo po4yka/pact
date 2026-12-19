@@ -257,6 +257,7 @@ private fun MessageText(message: InboxMessage, contactLabel: String, durable: Bo
     val text =
         when (message) {
             InboxMessage.NotSendable -> stringResource(R.string.book_not_sendable)
+            InboxMessage.Restored -> stringResource(R.string.archive_restored)
             InboxMessage.Locked -> stringResource(R.string.book_locked)
             InboxMessage.PromptCancelled -> stringResource(R.string.failure_cancelled)
             InboxMessage.StorageFailed -> stringResource(R.string.book_failed)

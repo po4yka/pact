@@ -25,7 +25,7 @@ use std::collections::BTreeSet;
 use zeroize::Zeroizing;
 
 /// The generation of the receive key. A session makes one key.
-const GENERATION: u64 = 1;
+pub(crate) const GENERATION: u64 = 1;
 const MAX_ENC: usize = 1120;
 const MAX_INTRODUCTION: usize = 512;
 
@@ -112,6 +112,25 @@ impl Pairing {
         if pin.revoked {
             return Err(Rejected);
         }
+        self.load_pin(pin)
+    }
+
+    /// Recheck a pairing for the fixed-generation admission profile. The
+    /// journal also checks old events for revoked pins, without opening a route.
+    pub(crate) fn admission_peer(local: Card, pin: &Pin) -> Result<Card> {
+        let mut pairing = Self {
+            local: Some(local),
+            ..Self::default()
+        };
+        pairing.load_pin(pin)?;
+        let pair = pairing.ready()?;
+        if pair.local.generation != GENERATION || pair.peer.generation != GENERATION {
+            return Err(Rejected);
+        }
+        pairing.peer.ok_or(Rejected)
+    }
+
+    fn load_pin(&mut self, pin: &Pin) -> Result<()> {
         self.compare(&pin.peer)?;
         self.outgoing = Some(Enrollment::read(&pin.sent)?);
         self.incoming = Some(Enrollment::read(&pin.received)?);

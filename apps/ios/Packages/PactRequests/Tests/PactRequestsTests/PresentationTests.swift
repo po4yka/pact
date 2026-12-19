@@ -15,6 +15,16 @@ import Testing
 
     private let confirmed = ResultFact(subject: .responseOwner, status: .confirmed)
 
+    @Test func aDeviceRevocationIsNotAContactCheckInHistory() {
+        #expect(JournalRecord.Status.revoked.intent(isPayment: false) == nil)
+        #expect(
+            JournalRecord.Status.approved.intent(isPayment: false) == requestsText("Contact check")
+        )
+        #expect(
+            JournalRecord.Status.declined.intent(isPayment: true) == requestsText("Payment request")
+        )
+    }
+
     @Test func laterEditsCannotChangeTheInputOfAPaymentSignature() {
         var draft = PaymentDraft()
         draft.amount = "120.00"

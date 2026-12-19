@@ -28,7 +28,7 @@ public struct SavedRequestsHost: View {
     public var body: some View {
         Group {
             if let inbox = model.inbox, showRequests == nil {
-                RequestsHost(model: inbox, onEndSession: nil, directory: model)
+                RequestsHost(model: inbox, onEndSession: nil, scanner: scanner, directory: model)
                     .id(ObjectIdentifier(inbox))
             } else {
                 NavigationStack {
@@ -36,6 +36,9 @@ public struct SavedRequestsHost: View {
                 }
             }
         }
+        #if DEBUG
+            .environment(\.nearbyScanner, scanner)
+        #endif
         .fullScreenCover(
             isPresented: Binding(
                 get: { model.pairing != nil && showRequests == nil },
@@ -56,17 +59,32 @@ private struct DirectoryScreen: View {
     @State private var confirmCreate = false
     @State private var confirmClear = false
     @State private var event: String?
+    #if DEBUG
+        @State private var devices = false
+        @State private var archive = false
+    #endif
 
     var body: some View {
         List {
             if model.busy || model.needsRefresh {
                 ProgressView()
             } else if let snapshot = model.snapshot {
+                #if DEBUG
+                    FileActions(directory: model)
+                #endif
                 contacts(snapshot)
+                #if DEBUG
+                    Button(requestsText("Link devices")) { devices = true }
+                    Button(requestsText("Encrypted archive")) { archive = true }
+                #endif
                 history(snapshot)
                 lostDevice(snapshot)
                 Button(requestsText("Lock")) { model.lock() }
             } else {
+                #if DEBUG
+                    if model.pending != nil { Text(requestsText("Unlock to review the file.")) }
+                    if model.invalidFile { Text(requestsText("Could not open the Pact file.")) }
+                #endif
                 if let failure = model.failure {
                     Text(failure.journalMessage)
                 }
@@ -134,7 +152,18 @@ private struct DirectoryScreen: View {
                 Task { await model.apply(text) }
             }
         }
+        #if DEBUG
+            .sheet(isPresented: $archive) {
+                if model.snapshot != nil { ArchivePanel(model: model) }
+            }
+            .sheet(isPresented: $devices) {
+                if model.snapshot != nil { DevicePanel(model: model) }
+            }
+        #endif
         .onChange(of: model.snapshot == nil) { _, locked in
+            #if DEBUG
+                if locked { devices = false; archive = false }
+            #endif
             if locked { event = nil; revoking = nil; confirmCreate = false; confirmClear = false }
         }
     }
@@ -194,12 +223,8 @@ private struct DirectoryScreen: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(verbatim: record.device).font(.headline)
                             Text(verbatim: record.fingerprint).font(.caption.monospaced())
-                            if record.status != .revoked {
-                                Text(
-                                    record.isPayment
-                                        ? requestsText("Payment request")
-                                        : requestsText("Contact check")
-                                )
+                            if let intent = record.status.intent(isPayment: record.isPayment) {
+                                Text(intent)
                             }
                             Text(record.status.text)
                             Text(
@@ -222,6 +247,9 @@ private struct DirectoryScreen: View {
     private func lostDevice(_ snapshot: JournalSnapshot) -> some View {
         Section {
             if let data = snapshot.revocation {
+                #if DEBUG
+                    RevocationFile(data: data)
+                #endif
                 Button(requestsText("Save revocation elsewhere")) {
                     SharePresenter.present(RevocationText.encode(data))
                 }
@@ -249,6 +277,11 @@ private struct DirectoryScreen: View {
 }
 
 extension JournalRecord.Status {
+    nonisolated func intent(isPayment: Bool) -> LocalizedStringResource? {
+        guard self != .revoked else { return nil }
+        return isPayment ? requestsText("Payment request") : requestsText("Contact check")
+    }
+
     var text: LocalizedStringResource {
         switch self {
         case .pending: requestsText("Waiting for an answer")

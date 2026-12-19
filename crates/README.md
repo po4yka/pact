@@ -15,9 +15,10 @@ The core implements the encrypted local vault. The secure storage of secrets cro
 | `pact-ffi` | Typed vault operations, the storage callback, the fixed-size C transfer, the panic boundary, and the records of the review model |
 | `pact-protocol` | The decoder and encoder of the candidate `ApprovalRequest` payload, the candidate signed object of a request with the verification of both signatures, the candidate review model `PreparedApproval`, critical text, amounts with the formatting rules of version 1, and payment details |
 | `pact-trust` | Interactive lifetime across restarts, history retention and verification of a device self-revocation |
-| `pact-trial` | The candidate exchange, persistent contacts, encrypted capsules, payment claims, history and revocation. Only debug and trial builds use this crate |
+| `pact-trial` | The candidate exchange, persistent contacts, encrypted capsules, payment claims, history, revocation, device links and encrypted recovery. Only debug and trial builds use this crate |
 | `pact-codec`, `pact-policy`, `pact-vault` | Deterministic CBOR, policy checks and the local encrypted vault |
-| `pact-transport`, `pact-test-vectors` | Reserved for the release transport and shared vectors |
+| `pact-transport` | Bounded capsule files and QR-bound Bluetooth LE framing for the trial exchange |
+| `pact-test-vectors` | Reserved for shared vectors |
 
 ## Dependency direction
 
@@ -33,12 +34,13 @@ A crate depends only on crates that are above it in this table. The graph has no
 | `pact-trust` | `pact-types`, `pact-codec`, `pact-crypto`, `pact-policy`, `pact-vault` |
 | `pact-transport` | `pact-types`, `pact-codec`, `pact-crypto`, `pact-vault` |
 | `pact-protocol` | Each crate above |
-| `pact-ffi` | `pact-protocol` and each crate above |
+| `pact-trial` | `pact-protocol` and each crate above |
+| `pact-ffi` | `pact-protocol` and its dependencies, plus `pact-trial` only with the trial feature |
 | `pact-test-vectors` | `pact-types`, `pact-codec` |
 
 Rules:
 
-- `pact-ffi` is the only crate that Swift and Kotlin call. No other crate in `crates/` depends on `pact-ffi` or on `uniffi`. The binding generator in `tools/packaging/uniffi-bindgen` also depends on `uniffi`.
+- `pact-ffi` is the only crate that Swift and Kotlin call. No other crate in `crates/` depends on `pact-ffi`. The optional `pact-trial` crate uses a separate `uniffi` namespace. The binding generator in `tools/packaging/uniffi-bindgen` also depends on `uniffi`.
 - `pact-test-vectors` is a development dependency of each crate except `pact-types` and `pact-codec`. It is not a dependency of a release build. `pact-types` and `pact-codec` do not depend on it: a cycle through a development dependency compiles a crate two times, and the two copies of a type do not match.
 - The eight provider interfaces are in `pact-crypto`, because `docs/ARCHITECTURE.md` §4.4 gives the provider interfaces to this crate. `pact-policy` gets the clock from there.
 - A split into crates is not a security boundary (`docs/ARCHITECTURE.md` §4.1).

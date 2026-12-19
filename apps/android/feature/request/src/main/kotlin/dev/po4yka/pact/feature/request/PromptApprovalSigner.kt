@@ -153,8 +153,7 @@ internal constructor(
         step: AuthorizationStep,
     ): ByteArray =
         try {
-            val signature =
-                keyStore.signature(kind, management = action == SigningAction.Revocation)
+            val signature = keyStore.signature(kind, management = action.management)
             authorizer.authorize(activity, signature, action, step)
             signature.update(message)
             signature.sign()

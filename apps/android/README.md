@@ -16,13 +16,23 @@ Use **Request history** to check or clear completed records. To block a lost pee
 
 Select **About** to see how Pact uses each profile.
 
+### Offline transfer and recovery in debug builds
+
+In **Requests**, select the paired phone before you open a request or reply. Open a `.pact` file, or share one packet or its text with Pact from another app. Check the sender and the terms before you answer. Use **Save a .pact file** or **Share a .pact file** to send a packet or a signed revocation code. Revocation files are public. A transfer does not approve a request.
+
+For Bluetooth LE, select **Show code** on one Android phone and scan the code on the other phone. Select send on one side and receive on the other. With an iPhone, show the code on Android. Allow nearby devices and camera access when requested. Keep the code private and both apps open. Each invitation has a separate service identifier and expires after 90 seconds. If the transfer stops, start again with a new code.
+
+In **Contacts**, open the directory and select **Link my devices** after you pair your own phones in person. On the new phone select the primary phone and create a proof. Approve both key pairs, then send the `.pactdevice` file to the primary phone. On the primary phone select the new phone, open the proof and sign the link. Return the signed file and open it on the new phone. To verify a link, another contact must first pair with each phone. Each phone keeps its own keys and permissions.
+
+Select **Export encrypted archive** in **Contacts** to save a `.pactarchive` file. Write down the 64-character recovery key separately before you leave the screen. Anyone with the file and key can read the archived data. On a new installation, open the directory and select **Restore archive** before you pair a device. Open the directory again after restoration. **Recovered data** shows historical contacts and completed records. You can apply the saved haptic setting for this session or delete the recovered data. Pair with each contact again. The archive cannot restore signing authority, pending requests or device keys.
+
 ### Local request storage
 
 The candidate request store accepts up to 4 MiB of snapshot data in credential-protected, non-backup storage. Each session uses a separate journal key. The system prompt authorizes a Keystore cipher operation that protects or opens this key. A lock cancels the prompt and clears the key from the session. The first authorized open of an earlier trial snapshot adds this protection through the same atomic file update. If a protected snapshot loses its key, Pact does not create a replacement.
 
 The outer file uses two rotating Android Keystore slots with hardware AES-256-GCM keys that work only on an unlocked device. A separate slot holds only the authenticated empty state during the first write. Each commit compares the previous bytes under the process lock, writes and syncs a new file, replaces the old file, syncs the directory, verifies the new snapshot, and deletes the old key. A missing file with a key, a missing key, a wrong tag or a stale write causes an error. A failure after the rename can leave a new snapshot and two keys. The next successful open or commit removes the unused key after a directory sync. The store cannot detect rollback of both Keystore and the file.
 
-The debug adapter calls the persistent Rust engine. It keeps the existing approval and management key pairs in Android Keystore. Each key must pass the hardware and per-use authentication checks on creation and reuse. A device without the required TEE or StrongBox support cannot sign. The system prompt names the action for each signature. The management keys sign only the device revocation. The release adapter does not create a trial engine.
+The debug adapter calls the persistent Rust engine. It keeps the existing approval and management key pairs in Android Keystore. Each key must pass the hardware and per-use authentication checks on creation and reuse. A device without the required TEE or StrongBox support cannot sign. The system prompt names the action for each signature. The management keys sign device revocations, proofs of control and device links. The release adapter does not create a trial engine.
 
 ## Modules
 

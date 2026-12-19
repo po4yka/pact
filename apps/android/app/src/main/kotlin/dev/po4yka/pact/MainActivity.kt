@@ -31,6 +31,7 @@ import dev.po4yka.pact.core.platform.PromptHost
 import dev.po4yka.pact.core.platform.VaultDirectory
 import dev.po4yka.pact.core.platform.readVaultBootTime
 import dev.po4yka.pact.feature.about.RequestPractice
+import dev.po4yka.pact.feature.request.IncomingTransfer
 import dev.po4yka.pact.feature.request.RequestsHost
 import dev.po4yka.pact.feature.request.SetLockRequests
 import dev.po4yka.pact.feature.vault.VaultScreen
@@ -49,6 +50,8 @@ class MainActivity : ComponentActivity() {
     @Volatile private var foreground = false
     private var previewEpoch by mutableIntStateOf(0)
     private var recording by mutableStateOf(false)
+    private var incoming by mutableStateOf<IncomingTransfer?>(null)
+    private var transferRequests by mutableIntStateOf(0)
     private var vaultRequests by mutableIntStateOf(0)
     private var contacts: (@Composable (onTask: (Boolean) -> Unit) -> Unit)? by mutableStateOf(null)
     private var requests: (@Composable (onTask: (Boolean) -> Unit) -> Unit)? by mutableStateOf(null)
@@ -86,6 +89,7 @@ class MainActivity : ComponentActivity() {
                 PactNavDisplay(
                     onLeaveVault = vault::lock,
                     vaultRequests = vaultRequests,
+                    transferRequests = transferRequests,
                     contacts = contacts,
                     requests = requests,
                 ) { welcome ->
@@ -120,6 +124,7 @@ class MainActivity : ComponentActivity() {
                 session == null -> null
                 else -> { onTask ->
                     val haptics by vault.hapticsEnabled.collectAsState()
+                    val shared = incoming
                     RequestsHost(
                         session.model,
                         onTask = onTask,
@@ -129,6 +134,14 @@ class MainActivity : ComponentActivity() {
                         onOpenCameraSettings = { openAppSettings() },
                         haptics = haptics,
                         directory = directory,
+                        transfers =
+                            trialTransfers(
+                                session.model,
+                                shared,
+                                { if (incoming === shared) incoming = null },
+                                haptics,
+                                vault::setHapticsEnabled,
+                            ),
                     )
                 }
             }
@@ -153,7 +166,14 @@ class MainActivity : ComponentActivity() {
      * creation, and an open vault stays open.
      */
     private fun handleShortcut(intent: Intent?) {
-        if (intent?.action != ACTION_LOCK_VAULT) return
+        if (intent?.action != ACTION_LOCK_VAULT) {
+            trialInput(intent)?.let {
+                incoming = it
+                transferRequests++
+            }
+            return
+        }
+        incoming = null
         lockVault()
         trial.end()
         vaultRequests++
@@ -236,6 +256,7 @@ class MainActivity : ComponentActivity() {
 
     /** Locks the vault and ends the trial session. */
     internal fun lockAll() {
+        incoming = null
         lockForBackground()
         trial.end()
     }

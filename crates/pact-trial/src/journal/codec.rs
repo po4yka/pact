@@ -50,8 +50,12 @@ impl Journal {
             return Err(Rejected);
         }
         let mut r = Reader::new(&original);
-        r.array(7)?;
-        r.require(1)?;
+        let extended = match r.array_in(7..=9)? {
+            7 => false,
+            9 => true,
+            _ => return Err(Rejected),
+        };
+        r.require(if extended { 2 } else { 1 })?;
         let profile = Profile {
             card: r.bytes(8192)?.to_vec(),
             seed: Zeroizing::new(r.fixed()?),
@@ -80,12 +84,27 @@ impl Journal {
                 return Err(Rejected);
             }
         }
+        if extended {
+            journal.read_extension(&mut r)?;
+        }
         r.finish()?;
         if journal.encode()? != original {
             return Err(Rejected);
         }
         journal.original = original;
         Ok(journal)
+    }
+
+    fn read_extension(&mut self, r: &mut Reader<'_>) -> Result<()> {
+        for _ in 0..r.array_in(0..=32)? {
+            self.save_link(r.bytes(crate::devices::MAX_NOTICE)?.to_vec(), true)?;
+        }
+        let restored = r.bytes(LIMIT)?;
+        if !restored.is_empty() {
+            crate::archive::validate(restored)?;
+            self.restored = Zeroizing::new(restored.to_vec());
+        }
+        Ok(())
     }
 
     pub(crate) fn encode(&self) -> Result<Secret> {
@@ -100,8 +119,9 @@ impl Journal {
             return Err(Unavailable);
         }
         let mut w = Writer::with_cleanup(zeroize::Zeroize::zeroize);
-        w.array(7)?;
-        w.uint(1)?;
+        let extended = !self.links.is_empty() || !self.restored.is_empty();
+        w.array(if extended { 9 } else { 7 })?;
+        w.uint(if extended { 2 } else { 1 })?;
         w.bytes(&profile.card)?;
         w.bytes(profile.seed.as_slice())?;
         w.uint(u64::from(self.approved))?;
@@ -119,6 +139,13 @@ impl Journal {
             w.array(2)?;
             w.bytes(id)?;
             w.bytes(request)?;
+        }
+        if extended {
+            w.array(size(self.links.len())?)?;
+            for link in &self.links {
+                w.bytes(&link.event)?;
+            }
+            w.bytes(&self.restored)?;
         }
         if w.byte_count().saturating_add(reserve) > LIMIT {
             return Err(Unavailable);
@@ -233,21 +260,7 @@ impl TrialHistory {
         let created_millis = r.uint()?;
         let status = status(r)?;
         let is_payment = flag(r)?;
-        let payment = match r.array_in(0..=5)? {
-            0 => None,
-            5 if is_payment => {
-                let draft = TrialPayment {
-                    amount: r.text(21)?.to_owned(),
-                    currency: r.text(3)?.to_owned(),
-                    beneficiary: r.text(CriticalText::MAX_LEN)?.to_owned(),
-                    account: r.text(34)?.to_owned(),
-                    purpose: r.text(CriticalText::MAX_LEN)?.to_owned(),
-                };
-                draft.claim()?;
-                Some(draft)
-            }
-            _ => return Err(Rejected),
-        };
+        let payment = Self::read_payment(r, is_payment)?;
         Ok(Self {
             relationship_id,
             device_id: crate::pairing::fingerprint(pin.device.as_bytes()),
@@ -268,6 +281,28 @@ impl TrialHistory {
         w.uint(self.created_millis)?;
         w.uint(tag(self.status)?)?;
         w.uint(u64::from(self.is_payment))?;
+        self.write_payment(w)
+    }
+
+    pub(crate) fn read_payment(r: &mut Reader<'_>, payment: bool) -> Result<Option<TrialPayment>> {
+        match r.array_in(0..=5)? {
+            0 => Ok(None),
+            5 if payment => {
+                let draft = TrialPayment {
+                    amount: r.text(21)?.to_owned(),
+                    currency: r.text(3)?.to_owned(),
+                    beneficiary: r.text(CriticalText::MAX_LEN)?.to_owned(),
+                    account: r.text(34)?.to_owned(),
+                    purpose: r.text(CriticalText::MAX_LEN)?.to_owned(),
+                };
+                draft.claim()?;
+                Ok(Some(draft))
+            }
+            _ => Err(Rejected),
+        }
+    }
+
+    pub(crate) fn write_payment(&self, w: &mut Writer) -> Result<()> {
         if let Some(draft) = &self.payment {
             w.array(5)?;
             for text in [

@@ -110,9 +110,12 @@ class InboxModel(
      * of this device that waits makes the text an answer; else it is a request to review.
      */
     fun paste(text: String?) {
+        receivePacket(text?.let(CapsuleText::decode))
+    }
+
+    internal fun receivePacket(capsule: ByteArray?) {
         if (persistent != null && !state.value.hasContact) return
         dismissMessage()
-        val capsule = text?.let(CapsuleText::decode)
         if (capsule == null) {
             mutableState.update { it.copy(message = InboxMessage.NothingUsable) }
             return
@@ -201,15 +204,26 @@ class InboxModel(
 
     /** Recheck the deadline and the exact committed packet before the carrier receives it. */
     internal fun deliver(screen: RequestRoute.Send, share: (String) -> Unit) {
-        if (screen !== route.value) return
+        deliverPacket(screen) { share(CapsuleText.encode(it)) }
+    }
+
+    internal suspend fun awaitPacket(screen: RequestRoute.Send): ByteArray? {
+        var file: ByteArray? = null
+        deliverPacket(screen) { file = it }?.join()
+        return file?.takeIf { route.value === screen }
+    }
+
+    private fun deliverPacket(screen: RequestRoute.Send, share: (ByteArray) -> Unit): Job? {
+        if (screen !== route.value || busy) return null
         launchExclusive {
-            val text = contents.delivery(persistent, screen)
+            val packet = contents.delivery(persistent, screen)
             if (mutableRoute.value !== screen) return@launchExclusive
-            if (text == null) {
+            if (packet == null) {
                 mutableRoute.value = RequestRoute.Inbox
                 mutableState.update { it.copy(message = InboxMessage.NotSendable) }
-            } else share(text)
+            } else share(packet)
         }
+        return task
     }
 
     /** The text of the capsule of [kind] for the share sheet, or null when none is kept. */
@@ -387,12 +401,17 @@ class InboxModel(
         if (book.value != null) persistent?.let { launchExclusive { block(it) } }
     }
 
+    internal fun restored() {
+        lock()
+        mutableState.update { it.copy(message = InboxMessage.Restored) }
+    }
+
     private fun storageFailed() {
         lock()
         mutableState.update { it.copy(message = InboxMessage.StorageFailed) }
     }
 
-    private fun launchExclusive(block: suspend () -> Unit) {
+    internal fun launchExclusive(block: suspend () -> Unit) {
         if (busy) return
         busy = true
         task = scope.launch {

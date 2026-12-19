@@ -96,6 +96,9 @@ public struct JournalSnapshot: Sendable {
     public protocol SavedTrialEngine: TrialEngine {
         /// Executes the command on the engine queue.
         func perform(_ action: JournalAction) async throws(TrialFailure) -> JournalSnapshot
+        /// Serializes enrollment and archive operations with journal mutations.
+        func portable(_ action: PortableAction, deviceName: String) async throws(TrialFailure)
+            -> PortableResult
     }
 
     extension TrialEngines {
