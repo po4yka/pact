@@ -13,6 +13,7 @@ repository = "https://github.com/po4yka/pact"
 publish = false
 
 [workspace.dependencies]
+pact-transport = { path = "crates/pact-transport" }
 pact-trust = { path = "crates/pact-trust" }
 pact-types = { path = "crates/pact-types" }
 pact-crypto = { path = "crates/pact-crypto" }
