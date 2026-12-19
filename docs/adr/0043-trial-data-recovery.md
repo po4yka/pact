@@ -17,6 +17,7 @@ The plaintext is an array of 1 to 4,096 maps of the form `{0: class, 1: id, 2: v
 | 1 | All zero bytes | One-element array with the haptic feedback preference |
 | 2 | Historical device ID | Device name and revocation flag in an array |
 | 3 | Random record ID | Array with the historical device ID, incoming flag, original UTC time in milliseconds, outcome, intent code and terms |
+| 5 | Exporting device ID | Public card of the exporting phone as a byte string, up to 8 KiB. Use it only for [guided replacement](0045-device-continuity.md). |
 
 The outcome codes 0 through 5 mean approved, declined, cancelled, expired, revoked and invalid. The intent codes in the journal and archive are 0 for a contact check or a block, 1 for a payment claim, 2 for a family action, 3 for device admission and 4 for device revocation. Codes 0 and 1 preserve the previous payment flag. The terms array is empty after removal and for code 0. For code 1 it can contain the five validated payment fields in journal order. For codes 2 through 4 it can contain one [structured intent map](../../protocol/schemas/approval-request.md#action-approval) of the corresponding type. Earlier trial builds reject records with the new codes. A historical proposal gives no authority to change a device. Remove terms when the original time is unknown, in the future or at least 90 days old. Check on export, import and subsequent access. Re-export preserves the original time.
 

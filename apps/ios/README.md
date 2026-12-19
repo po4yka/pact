@@ -117,6 +117,12 @@ On the send screen, share a `.pact` attachment or save it in Files. The same opt
 
 For Bluetooth, keep both apps in the foreground. Select **Send via Bluetooth** on one phone and **Receive via Bluetooth** on the other. On Android, show the code and scan it on the iPhone. Between iPhones, either phone can show the code. Only let the other phone scan it. The code identifies a temporary service and protects the transfer. It does not pair devices. After the transfer, verify the file as usual. A timeout or background entry stops the transfer. Start again with a new code.
 
+### Deferred requests and device changes in trial builds
+
+Select a saved contact to send a 24-hour check or allow 24 hours for a payment reply. For an introduction, link your own phones first. Ask one contact for consent and follow the prompts on all three phones. For a receive key change, exchange the offer, challenge and proof with the selected contact. In **Trust circle**, include only people who know one another. Exchange a signed request or a saved revocation with another member.
+
+After a restore, check the separately saved revocation against the old phone before you share it. Pair again in person. See the [steps, limits and device checks](../../docs/adr/0045-device-continuity.md).
+
 ### Second device and archive in trial builds
 
 1. Pair your two phones in person. Open **Link devices** and select your other phone by fingerprint.
