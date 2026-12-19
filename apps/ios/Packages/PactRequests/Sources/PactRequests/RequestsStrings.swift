@@ -63,18 +63,24 @@ public nonisolated enum ApprovalPromptReason {
 }
 
 extension RequesterTrust {
-    /// The presentation of the trust state of the requester. Each state has
-    /// the same presentation as the trust state of a contact
-    /// (docs/DESIGN.md §3.2).
-    var presentation: TrustStatePresentation {
+    /// A linked phone can introduce a requester without an in-person comparison.
+    var presentation: StatusContent {
         switch self {
-        case .verified: .verified
-        case .unverified: .unverified
-        case .changePending: .changePending
-        case .stale: .stale
-        case .suspended: .suspended
-        case .revoked: .revoked
-        case .recoveryPending: .recoveryPending
+        case .verified: TrustStatePresentation.verified.content
+        case .introduced:
+            StatusContent(
+                role: .attention,
+                symbolName: "exclamationmark.triangle",
+                label: requestsText(
+                    "A linked phone introduced this contact. The keys were not compared in person."
+                )
+            )
+        case .unverified: TrustStatePresentation.unverified.content
+        case .changePending: TrustStatePresentation.changePending.content
+        case .stale: TrustStatePresentation.stale.content
+        case .suspended: TrustStatePresentation.suspended.content
+        case .revoked: TrustStatePresentation.revoked.content
+        case .recoveryPending: TrustStatePresentation.recoveryPending.content
         }
     }
 }

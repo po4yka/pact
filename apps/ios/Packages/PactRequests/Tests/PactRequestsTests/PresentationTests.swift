@@ -202,8 +202,20 @@ import Testing
     }
 
     @Test func eachTrustStateHasItsPresentation() {
-        #expect(RequesterTrust.unverified.presentation == .unverified)
-        #expect(RequesterTrust.recoveryPending.presentation == .recoveryPending)
+        #expect(RequesterTrust.unverified.presentation == TrustStatePresentation.unverified.content)
+        #expect(
+            RequesterTrust.recoveryPending.presentation
+                == TrustStatePresentation.recoveryPending.content
+        )
+        #expect(RequesterTrust.verified.presentation == TrustStatePresentation.verified.content)
+        let introduced = RequesterTrust.introduced.presentation
+        #expect(introduced.role == .attention)
+        #expect(
+            introduced.label
+                == requestsText(
+                    "A linked phone introduced this contact. The keys were not compared in person."
+                )
+        )
     }
 
     @Test func theDeadlineTextUpdatesAtEachMinuteAndAtTheDeadline() {

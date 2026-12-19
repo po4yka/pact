@@ -2,6 +2,9 @@
 
 import Foundation
 import PactCoreBindings
+#if DEBUG && canImport(PactTrialRustFFI)
+    import PactTrialBindings
+#endif
 import Testing
 
 @testable import PactCoreFFI
@@ -173,6 +176,13 @@ import Testing
             )
         }
     }
+
+    #if DEBUG && canImport(PactTrialRustFFI)
+        @Test func anIntroductionIsDistinctFromAnInPersonPairing() {
+            #expect(RequesterTrust(TrialTrustState.introduced) == .introduced)
+            #expect(RequesterTrust(TrialTrustState.verified) == .verified)
+        }
+    #endif
 
     @Test(arguments: [
         (PactCoreBindings.TrustState.verified, RequesterTrust.verified),
