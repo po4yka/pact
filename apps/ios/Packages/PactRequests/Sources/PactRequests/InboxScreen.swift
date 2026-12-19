@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import PactCoreFFI
+#if DEBUG
+    import PactDesign
+#endif
 import SwiftUI
 
 /// The inbox of the requests area: the open request of the contact, the
@@ -108,6 +111,7 @@ struct InboxScreen: View {
                             await model.sendDeferred()
                         }
                     }
+                    .privacyCover()
                 }
             }
             .sheet(isPresented: $proposing) {
