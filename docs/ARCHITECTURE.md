@@ -11,9 +11,11 @@
 
 > **Purpose of Pact:** to help people verify trusted contacts and confirm specific intents. The verification does not depend on a phone number, a voice, a video call, or a messenger account.
 >
-> The cryptographic primitives follow published standards. The Pact composition in this document is an application protocol design. It has not passed formal analysis, an external audit, or implementation tests. The document explicitly marks the decisions that must be final before the release of a compatible wire format.
+> The cryptographic primitives follow published standards. The Pact composition in this document is an application protocol design. The candidate code has automated tests. Formal analysis, independent audit and device acceptance remain open. The document explicitly marks the decisions that must be final before the release of a compatible wire format.
 
 This document describes the system: components, trust model, protocols, state, storage, platforms, and release conditions. The companion document [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md) describes the algorithms, keys, encodings, and the objects that Pact signs and encrypts.
+
+See [implementation status](IMPLEMENTATION-STATUS.md) for the main apps through P3. The [roadmap](ROADMAP.md) separates the proposed engineering work from the [release conditions](RELEASE-READINESS.md). Use the [device test plan](DEVICE-TEST-PLAN.md) for the checks that need hardware.
 
 ## How to read this document
 
@@ -120,6 +122,8 @@ The consequences are explicit. Remote delivery uses channels that Pact does not 
 ## 2. Scope of the first version
 
 ### 2.1. Primary scenarios
+
+These are the goals for the first version. In the main trial, the users exchange pairing data by animated QR. For requests and replies they use text, files or Bluetooth LE. The Rust QR codec also supports capsules, but the apps have no direct QR send action for them.
 
 1. Create a local profile and device keys.
 2. Add a trusted contact in person.
@@ -268,6 +272,8 @@ Swift and Kotlin do not contain parallel, slightly different implementations of 
 
 ### 4.4. Proposed Rust modules
 
+This table states the design. See the [crate inventory](../crates/README.md) for the current split. The optional `pact-trial` crate owns the candidate exchange and the persistent trial journal. Production builds exclude it.
+
 | Module | Responsibility |
 | --- | --- |
 | `pact-types` | Identifiers, bounded types, validated models |
@@ -298,6 +304,8 @@ crates/
   pact-vault/
   pact-transport/
   pact-ffi/
+  pact-trial/
+  pact-test-vectors/
 apps/
   ios/
   android/
@@ -849,7 +857,7 @@ The [candidate record and manifest format](VAULT-AND-ARCHIVE.md#vault-records) d
 
 The vault is a transactional store that encrypts sensitive values before the write to SQLite. The engine is SQLite, which is bundled in the application through the `rusqlite` crate with the bundled-SQLite feature. The owner selected version 0.44.0 with the bundled SQLite feature. The journal mode is WAL with full synchronous writes. SQLite stores opaque IDs and AEAD records (XChaCha20-Poly1305). Private search indexes MUST NOT accidentally store plaintext. The record format `Pact-Vault-1` and its key derivation are in [CRYPTOGRAPHY.md §9](CRYPTOGRAPHY.md#9-pact-vault-1-local-storage-encryption).
 
-The [Stage B trial](RECIPIENT-KEY-LIFECYCLE.md#stage-b-remote-update) exchanges signed updates with a contact from the current session. The release app has no authority to accept these updates.
+The [Stage B trial](RECIPIENT-KEY-LIFECYCLE.md#stage-b-remote-update) exchanges signed updates with a contact from the current session. The release app has no authority to accept these updates. The [main trial](adr/0045-device-continuity.md#change-a-receive-key) can change one relationship at a time. It does not enforce a single time of cutover across contacts.
 
 The vault can rotate its X-Wing key independently of the DEK. The [recipient index](VAULT-AND-ARCHIVE.md#recipient-index) persists the local generations, cutoff and confirmed routes. The native clock supplies boot evidence and elapsed time only. Rust decides whether the previous key is usable. A missing reading closes the overlap. The apps expose the generation numbers and require explicit confirmation before rotation. No private key or route crosses this interface.
 
@@ -905,6 +913,8 @@ Proposed process:
 5. Contacts verify the event against the policy that they already accepted.
 6. Each contact enforces the restrictions and any separate confirmation required by the relationship policy. Admission alone creates no route to the new device.
 7. For a selected contact, an authorized existing device sends an addressed [RouteIntroduction](RECIPIENT-KEY-LIFECYCLE.md#second-device-introduction) on its confirmed route. The new device and the contact use their own provisional routes for direct key confirmation (§6.2). Each stores the result before it enables ordinary traffic.
+
+The main trial supports a [signed device link](adr/0041-verified-device-links.md) and a [separate introduction with consent](adr/0045-device-continuity.md#introduce-one-linked-phone). A signed device proposal only records consent. It cannot change the trusted set.
 
 The separate [Stage B apps](../tools/compatibility/approval-exchange/ADMISSION.md) implement this path with a one-of-one preceding policy and one selected contact. A process restart can resume the original admission after the local user opens its vault.
 
@@ -997,6 +1007,8 @@ No server distributes revocations. These mechanisms move a revocation to the con
 - **Trust head.** Each signed message carries the trust head of its sender: the version and the hash of the sender's trust state in the identity scope ([CRYPTOGRAPHY.md §7.1](CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object)).
 
 The trust head works through honest devices. After a revocation, each message from a different device of the same person shows the contact that a newer state exists. A revoked or stolen device continues to send its old head. Thus the head alone does not reveal the revocation of the device that sends it.
+
+[The main trial](adr/0045-device-continuity.md#exchange-evidence-in-a-trust-circle) checks the original trust head and can forward a signed self-revocation in a local circle. It has no general event log or automatic exchange of missing events. A local block gives no authority to revoke a device elsewhere.
 
 Candidate reaction of the recipient:
 
@@ -1098,6 +1110,8 @@ A change of guardians, a decrease of the quorum, or a change of the recovery pol
 If no path was permitted in advance and all keys are lost, the safe exit is a new device identity and a new verification of contacts. The application MUST NOT simulate preserved continuity of trust.
 
 ### 11.9. Self-revocation for a user with one device
+
+In the [main trial](adr/0039-persistent-requests.md#self-revocation), the user can create an event after pairing and save it separately. The setup and paper procedure below is a design for the first version. See [guided replacement](adr/0045-device-continuity.md#replace-a-lost-phone) for the current recovery steps.
 
 A user with one device has no second device that can sign a revocation. The first version uses the model of the OpenPGP key revocation. During setup, the device creates a self-revocation event, signed with its device management bundle. The event is an identity-scope trust event that is not addressed to one contact ([CRYPTOGRAPHY.md §7.3](CRYPTOGRAPHY.md#73-signing-in-the-application-flow)).
 
@@ -1961,9 +1975,9 @@ The quorum of family actions, guardian recovery, sessions with FS/PCS, remote SA
 
 ## 19. Decisions to finalize before production
 
-The project owner decided the questions below on 1 December 2026. The section that a row names states the rule, except the row "Panic hook", which only this register records until its implementation updates the specification. This register records the decision in short form and the work that stays open. A row whose decision needs a device test says so.
+The initial decisions date from 1 December 2026. Later decisions and trial implementations have separate references. Each row lists the work that stays open for production.
 
-| Question | Decision (2026-12-01) | What stays open |
+| Question | Decision | What stays open |
 | --- | --- | --- |
 | Stage order | A non-production Stage B spike on two devices runs first and settles the decisions that need real APIs; then Stage A freezes the protocol; the spike exchanges no production approvals ([§18](#18-implementation-sequence)) | The results of the spike |
 | HPKE/X-Wing wire profile | `draft-ietf-hpke-pq` revision 05 governs `DeriveKeyPair` and the test vectors of KEM `0x647a` ([CRYPTOGRAPHY.md §3.1](CRYPTOGRAPHY.md#31-status-and-versioning)) | Identifiers and encodings in the frozen profile; an interop test against CryptoKit, which cites X-Wing revision 06, is a release condition |
@@ -1984,9 +1998,9 @@ The project owner decided the questions below on 1 December 2026. The section th
 | Updates | A vulnerable profile is withdrawn only by an app update; an updated device rejects each object in the withdrawn profile; no central signing key ([CRYPTOGRAPHY.md §3.6](CRYPTOGRAPHY.md#36-cryptographic-agility)) | Peer notification without an application version in the trust head; the transition encoding and the recovery of lost confirmations in [§11.2.1](#1121-profile-changes); the checks in [§17.5.1](#1751-rust-acceptance-criteria-for-profile-changes) |
 | Local channel | Bluetooth LE GATT with a large MTU; a QR code starts the session with the two applications in the foreground; the iOS device is the central ([§8.4](#84-local-channel)) | The GATT layout, the MTU values, the background behavior, and the session binding need device tests |
 | Capsule representations | Multipart UR with fountain-coded frames for QR images and animated QR codes; base64url with a short header for text ([§8.3](#83-capsule-representations)) | The header format, the limits, and the registration of the file type and the URL scheme. Candidate, owner review pending: the file, text, and QR forms of [ADR-038](adr/0038-candidate-decisions-and-trial-path.md). |
-| Deferred freshness | At most 24 hours on the wall clock, with the delay shown; only `contact_check` and `claim_confirmation` permit it ([§9.3](#93-time-and-freshness)) | The clock checks |
+| Deferred freshness | At most 24 hours on the wall clock, with the delay shown; only `contact_check` and `claim_confirmation` permit it ([§9.3](#93-time-and-freshness)) | Verify the [trial clock checks](adr/0045-device-continuity.md#deferred-checks-and-claims) on each platform across suspension and reboot. |
 | Trust head | The forwarding device checks common-circle membership locally and forwards the exact signed envelope ([§11.4](#114-limit-of-offline-revocation)) | The final field format (candidate: [signed object](../protocol/schemas/signed-object.md)), the reaction rules, the message that asks for missing events, and the signed form of an event that is not addressed to one contact. Candidate, owner review pending: the field format of the signed object, version 1 for a trial contact ([ADR-038](adr/0038-candidate-decisions-and-trial-path.md)). |
-| Self-revocation | The OpenPGP key revocation model: the event covers only `device_bundle_hash`, stays valid for later states, and is printed as several QR codes; a holder can revoke, not impersonate ([§11.9](#119-self-revocation-for-a-user-with-one-device)) | The field layout, the paper layout, and the storage of the event |
+| Self-revocation | The OpenPGP key revocation model: the event covers only `device_bundle_hash`, stays valid for later states, and is printed as several QR codes; a holder can revoke, not impersonate ([§11.9](#119-self-revocation-for-a-user-with-one-device)) | Review the [candidate event](adr/0039-persistent-requests.md#self-revocation), its storage and the paper layout. |
 | Duress signal | Not in the first version ([§2.2](#22-functions-that-need-a-separate-specification)) | A research section and a threat analysis for version 2 |
 | App Attest | Optional evidence: an attested key when the network is available, attached to the bundle and verified locally by the contact; enrollment makes proof mandatory for the responder in that session ([§13.7](#137-app-attest)) | The validation rules in the Rust core; device tests |
 | Distribution | The first version uses the App Store and Google Play; an APK outside Google Play comes later under developer verification ([§16.8](#168-distribution-of-the-application)) | The plan for a removal from a store; the answers to the export questions of App Store Connect, including whether the X-Wing KEM counts as a standard algorithm, and the annual U.S. self-classification report ([§16.8](#168-distribution-of-the-application)) |
@@ -1994,7 +2008,7 @@ The project owner decided the questions below on 1 December 2026. The section th
 | CBOR codec | The local vault codec in `pact-codec` uses minicbor 2.3.1 with explicit canonical checks. The protocol wire codec uses its own strict encoder and decoder ([CRYPTOGRAPHY.md §5.1](CRYPTOGRAPHY.md#51-deterministic-serialization)) | The implementation, its fuzz targets, and its property tests |
 | External review | The cryptographic analysis of the frozen profile after Stage A; the implementation audit before Stage D ([§17.7](#177-external-review)) | The selection of the reviewers |
 | Zeroization | The `zeroize` crate, exactly version 1.9.2; the core has its own secret buffer type `SecretBytes` ([§15.7](#157-memory)) | The clearing of the session secrets at the vault lock ([§10.3](#103-vault-lock)) |
-| Panic hook | In release builds, one fixed line with the panic location, with no message and no backtrace; debug builds keep the default hook ([§15.6](#156-errors-and-panic-boundaries)) | The implementation of the hook |
+| Panic hook | In release builds, one fixed line with the panic location, with no message and no backtrace; debug builds keep the default hook ([§15.6](#156-errors-and-panic-boundaries)) | The [FFI boundary](../crates/pact-ffi/src/boundary.rs) installs the hook. Check the log of each release build. |
 | Infrastructure | Decided on 17 December 2026: Pact uses only local devices and never operates a server; a free, optional service of the Apple or Google platform is permitted, for example for notifications ([§1.4](#14-autonomy-no-backend-of-its-own)). iOS uses CloudKit subscriptions for an opt-in remote push between two iOS devices; Android has no remote push ([§16.3](#163-notifications-widgets-and-shortcuts)) | The record schema and its security roles, the deletion of triggers, the rotation of notification tags, the rate limits, the CloudKit quotas, the privacy text and the App Store privacy label; device tests of delivery |
 | Process memory protection | Android: `android:memtagMode="sync"` in each build type ([§14.10](#1410-parser-and-mte)). iOS: Enhanced Security with enforced memory tagging and no soft mode in any configuration ([§13.5](#135-process-protection)) | Device tests of MTE and MIE; pointer authentication on iOS needs a Rust library for `arm64e` (a Tier 3 target), so the application has only an `arm64` slice |
 
@@ -2044,6 +2058,10 @@ A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage
 | [ADR-038](adr/0038-candidate-decisions-and-trial-path.md) | Candidate decisions for the open items and the trial path of the main flows | Each open item of §19 gets a candidate option that waits for the review of the owner; the trial path is the crate `pact-trial` behind the feature `trial` of `pact-ffi`, which release builds do not enable. |
 | [ADR-039](adr/0039-persistent-requests.md) | Persistent candidate exchange | Device identity, pins, request journal and self-revocation. |
 | [ADR-040](adr/0040-release-payment-preview.md) | Release preview and admission | Shared input checks and local display of a draft. Candidate profiles block production exchange. |
+| [ADR-041](adr/0041-verified-device-links.md) | Verified device links | Separate keys, proof of possession and a signed association. |
+| [ADR-042](adr/0042-offline-carriers.md) | Offline carriers | File limits, system sharing and foreground Bluetooth LE. |
+| [ADR-043](adr/0043-trial-data-recovery.md) | Data recovery | Restore history under a fresh identity and pair again. |
+| [ADR-044](adr/0044-request-alerts.md) | Private request alerts | Local alerts and optional iPhone alerts without request details. |
 | [ADR-045](adr/0045-device-continuity.md) | Deferred requests and device changes | Per-contact consent, manual evidence exchange, receive keys and replacement under a fresh identity. |
 
 ## 21. Glossary
