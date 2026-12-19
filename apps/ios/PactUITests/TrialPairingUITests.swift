@@ -76,6 +76,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
     /// simulator in Russian, while the screenshot shows each one in full.
     static let measuredClippedTexts: Set<String> = [
         "pairing.text", "pairing.stopped.text", "pairing.camera.denied",
+        "pairing.compare.text",
     ]
 
     /// The inset of a pairing text from each edge of the window: 20 points
