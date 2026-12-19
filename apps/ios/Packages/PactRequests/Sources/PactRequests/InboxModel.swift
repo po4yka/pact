@@ -89,6 +89,9 @@ public final class InboxModel {
     @ObservationIgnored private let session: any RequestSession
     @ObservationIgnored private let carrier: CarrierExplanation
     @ObservationIgnored private let pairingSession: (any PairingSession)?
+    #if DEBUG
+        @ObservationIgnored var onNewRequest: (() -> Void)?
+    #endif
     private var busy = false
     @ObservationIgnored private var generation = 0
     @ObservationIgnored private var outgoingCapsule: Data?
@@ -232,6 +235,9 @@ public final class InboxModel {
                     let review = try await self.session.review(capsule: capsule)
                     guard start == self.generation else { return }
                     self.startReview(review, capsule: capsule)
+                    #if DEBUG
+                        self.onNewRequest?()
+                    #endif
                 }
             } catch {
                 guard start == self.generation else { return }

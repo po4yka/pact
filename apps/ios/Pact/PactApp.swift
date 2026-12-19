@@ -5,6 +5,9 @@ import PactDesign
 import PactVault
 import SwiftUI
 import UIKit
+#if DEBUG
+    import UserNotifications
+#endif
 
 /// The application shares one vault controller across its scenes.
 @main
@@ -68,6 +71,7 @@ final class PactAppDelegate: NSObject, UIApplicationDelegate {
         )
         #if DEBUG
             if let trial = composition.trial {
+                UNUserNotificationCenter.current().delegate = self
                 watch(trial)
             }
         #endif
@@ -132,3 +136,16 @@ final class PactAppDelegate: NSObject, UIApplicationDelegate {
         #endif
     }
 }
+
+#if DEBUG
+    extension PactAppDelegate: UNUserNotificationCenterDelegate {
+        nonisolated func userNotificationCenter(
+            _ center: UNUserNotificationCenter,
+            willPresent notification: UNNotification,
+            withCompletionHandler completionHandler:
+                @escaping (UNNotificationPresentationOptions) -> Void
+        ) {
+            completionHandler([.banner, .list])
+        }
+    }
+#endif

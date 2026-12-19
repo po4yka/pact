@@ -765,6 +765,23 @@
           }
         }
       }
+    },
+    "PactNewRequest" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Pact request"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новый запрос в Pact"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

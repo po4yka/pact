@@ -131,3 +131,7 @@ On a new installation, open **Encrypted archive** before pairing. Select the fil
 ### Release builds
 
 The Requests tab has a local preview. The release core checks the profile status and formats sample terms without creating a signing operation. A release build does not include the trial exchange, its journal adapter or its signing keys. The saved inbox uses a separate service interface. It requires a release implementation and admitted profiles before it can serve a production request.
+
+## Request notifications in the trial
+
+Open the saved directory and select **Allow request notifications**. The system permission controls local alerts. Change it in **Open notification settings**. A new request that passes verification and commits to the journal can show one fixed alert. A reply, failed import, restored session or repeat review does not send an alert. The alert contains no contact, terms, identifier of the request, badge or decision action. Opening it follows the usual app access checks. The exchange works without notification permission.

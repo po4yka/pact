@@ -135,6 +135,9 @@ public final class SavedInbox {
         snapshot = next
         if let selection = next.selected {
             let model = InboxModel(session: session)
+            #if DEBUG
+                model.onNewRequest = RequestNotifications.deliver
+            #endif
             model.restore(selection, records: next.records)
             inbox = model
         } else if case .pair = action {

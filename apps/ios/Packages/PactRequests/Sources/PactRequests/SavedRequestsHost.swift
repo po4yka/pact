@@ -79,6 +79,9 @@ private struct DirectoryScreen: View {
                 #endif
                 history(snapshot)
                 lostDevice(snapshot)
+                #if DEBUG
+                    RequestNotificationSettings()
+                #endif
                 Button(requestsText("Lock")) { model.lock() }
             } else {
                 #if DEBUG
