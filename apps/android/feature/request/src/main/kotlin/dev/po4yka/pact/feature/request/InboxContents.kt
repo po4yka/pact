@@ -1,0 +1,122 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.feature.request
+
+import dev.po4yka.pact.core.ffi.PersistentRequests
+import dev.po4yka.pact.core.ffi.PreparedRequest
+import dev.po4yka.pact.core.ffi.RequestException
+import dev.po4yka.pact.core.ffi.ResumedContact
+import dev.po4yka.pact.core.ffi.SavedContact
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
+
+/** Keeps the visible inbox in step with the packets of the selected contact. */
+internal class InboxContents(
+    private val mutableState: MutableStateFlow<InboxState>,
+    private val mutableBook: MutableStateFlow<ContactBook?>,
+) {
+    private var outgoingCapsule: ByteArray? = null
+    private var answerCapsule: ByteArray? = null
+    var incomingCapsule: ByteArray? = null
+        private set
+    var incomingOpen = false
+
+    fun capsule(kind: SendKind): ByteArray? =
+        when (kind) {
+            SendKind.Request -> outgoingCapsule
+            SendKind.Answer -> answerCapsule
+        }
+
+    fun sent(capsule: ByteArray, replaceAnswer: Boolean) {
+        if (replaceAnswer) {
+            answerCapsule?.fill(0)
+            answerCapsule = null
+        }
+        outgoingCapsule = capsule
+        mutableState.update {
+            it.copy(
+                hasContact = true,
+                outgoing = true,
+                answer = answerCapsule != null,
+                message = null,
+            )
+        }
+    }
+
+    fun reviewing(request: PreparedRequest, capsule: ByteArray) {
+        incomingCapsule?.fill(0)
+        incomingCapsule = capsule
+        answerCapsule?.fill(0)
+        answerCapsule = null
+        incomingOpen = true
+        mutableState.update {
+            it.copy(hasContact = true, incoming = request, answer = false, message = null)
+        }
+    }
+
+    fun signed(answer: ByteArray) {
+        answerCapsule?.fill(0)
+        answerCapsule = answer
+        incomingCapsule?.fill(0)
+        incomingCapsule = null
+        incomingOpen = false
+        mutableState.update { it.copy(incoming = null, answer = true) }
+    }
+
+    fun dropOutgoing() {
+        outgoingCapsule?.fill(0)
+        outgoingCapsule = null
+        mutableState.update { it.copy(outgoing = false) }
+    }
+
+    fun clear() {
+        outgoingCapsule?.fill(0)
+        answerCapsule?.fill(0)
+        incomingCapsule?.fill(0)
+        outgoingCapsule = null
+        answerCapsule = null
+        incomingCapsule = null
+        incomingOpen = false
+        mutableState.value = InboxState()
+    }
+
+    suspend fun applyRevocation(engine: PersistentRequests, text: String?) {
+        val bytes = RevocationText.decode(text)
+        if (bytes == null) {
+            mutableState.update { state -> state.copy(message = InboxMessage.RevocationFailed) }
+        } else {
+            val message =
+                try {
+                    engine.applyRevocation(bytes)
+                    InboxMessage.Revoked
+                } catch (_: RequestException) {
+                    InboxMessage.RevocationFailed
+                }
+            reload(engine)
+            mutableState.update { state -> state.copy(message = message) }
+        }
+    }
+
+    suspend fun reload(engine: PersistentRequests, requested: SavedContact? = null) {
+        val devices = engine.contacts()
+        val current = if (requested == null) engine.contact() else null
+        val selected = requested ?: devices.singleOrNull { it.deviceId == current }
+        val active = selected?.let { engine.select(it) }
+        clear()
+        mutableBook.value = ContactBook(devices, active?.contact)
+        if (active != null) resume(active)
+    }
+
+    private fun resume(active: ResumedContact) {
+        outgoingCapsule = active.outgoing
+        answerCapsule = active.reply
+        incomingOpen = active.review != null
+        mutableState.value =
+            InboxState(
+                hasContact = true,
+                incoming = active.review,
+                outgoing = active.outgoing != null,
+                answer = active.reply != null,
+            )
+    }
+}

@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -26,10 +25,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -91,33 +86,32 @@ fun InboxScreen(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             state.message?.let { item { MessageText(it, contactLabel) } }
-            if (directory) {
-                if (state.hasContact)
-                    item { InfoText(stringResource(R.string.book_continue, contactLabel)) }
-            } else if (!state.hasContact) {
-                if (!durable || unlocked)
+            when {
+                directory -> directorySelection(state, contactLabel)
+                !state.hasContact -> noContact(actions, !durable || unlocked, hasDevices)
+                else -> {
+                    inboxRows(state, contactLabel, actions, durable)
                     item {
-                        InfoText(
-                            stringResource(
-                                if (hasDevices) R.string.book_select else R.string.inbox_no_contact,
-                            ),
-                        )
+                        Actions(state, actions, durable) { actions.paste(readClipboardText(context)) }
                     }
-                actions.pair?.let { pair -> item { PairAction(pair) } }
-            } else {
-                if (durable) item { InfoText(contactLabel) }
-                inboxRows(state, contactLabel, actions, durable)
-                item {
-                    Actions(state, actions, durable) { actions.paste(readClipboardText(context)) }
                 }
             }
             saved()
-            val endSession = actions.endSession
-            if (endSession != null && (unlocked || state.holdsSession)) {
-                item { EndSessionAction(endSession, durable) }
-            }
+            endSessionAction(actions.endSession, unlocked || state.holdsSession, durable)
         }
     }
+}
+
+private fun LazyListScope.directorySelection(state: InboxState, contactLabel: String) {
+    if (state.hasContact) item { InfoText(stringResource(R.string.book_continue, contactLabel)) }
+}
+
+private fun LazyListScope.noContact(actions: InboxActions, showHint: Boolean, hasDevices: Boolean) {
+    if (showHint) {
+        val hint = if (hasDevices) R.string.book_select else R.string.inbox_no_contact
+        item { InfoText(stringResource(hint)) }
+    }
+    actions.pair?.let { pair -> item { PairAction(pair) } }
 }
 
 private fun LazyListScope.inboxRows(
@@ -126,6 +120,7 @@ private fun LazyListScope.inboxRows(
     actions: InboxActions,
     durable: Boolean,
 ) {
+    if (durable) item { InfoText(contactLabel) }
     val incoming = state.incoming
     if (incoming == null && !state.outgoing && !state.answer) {
         item { InfoText(stringResource(R.string.inbox_empty)) }
@@ -192,44 +187,6 @@ private fun IncomingRow(incoming: PreparedRequest, contactLabel: String, onClick
 
 private val InboxState.holdsSession: Boolean
     get() = hasContact || incoming != null || outgoing || answer
-
-@Composable
-private fun EndSessionAction(endSession: () -> Unit, durable: Boolean) {
-    var confirming by remember { mutableStateOf(false) }
-    TextButton({ confirming = true }, Modifier.padding(horizontal = 16.dp)) {
-        Text(stringResource(R.string.inbox_end_session))
-    }
-    if (confirming) {
-        EndSessionDialog(
-            durable = durable,
-            confirm = {
-                confirming = false
-                endSession()
-            },
-            cancel = { confirming = false },
-        )
-    }
-}
-
-/** The confirmation of the "End session" action: [confirm] ends the session, [cancel] keeps it. */
-@Composable
-internal fun EndSessionDialog(confirm: () -> Unit, cancel: () -> Unit, durable: Boolean = false) {
-    AlertDialog(
-        onDismissRequest = cancel,
-        title = { Text(stringResource(R.string.inbox_end_session_title)) },
-        text = {
-            Text(
-                stringResource(
-                    if (durable) R.string.book_close_session else R.string.inbox_end_session_text,
-                ),
-            )
-        },
-        confirmButton = {
-            TextButton(confirm) { Text(stringResource(R.string.inbox_end_session)) }
-        },
-        dismissButton = { TextButton(cancel) { Text(stringResource(R.string.confirm_cancel)) } },
-    )
-}
 
 @Composable
 private fun SendAgain(status: Int?, headline: String, onClick: () -> Unit) {

@@ -7,7 +7,6 @@ import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestSession
-import dev.po4yka.pact.core.ffi.ResumedContact
 import dev.po4yka.pact.core.ffi.SavedContact
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -45,10 +44,7 @@ class InboxModel(
     internal val book = mutableBook.asStateFlow()
     private var task: Job? = null
     private var busy = false
-    private var outgoingCapsule: ByteArray? = null
-    private var answerCapsule: ByteArray? = null
-    private var incomingCapsule: ByteArray? = null
-    private var incomingOpen = false
+    private val contents = InboxContents(mutableState, mutableBook)
     private var reviewScope: CoroutineScope? = null
     private var pairingScope: CoroutineScope? = null
     private var pairing: PairingModel? = null
@@ -63,7 +59,7 @@ class InboxModel(
         val engine = persistent ?: return
         if (book.value == null)
             launchExclusive {
-                if (authorizeDirectory()) reload(engine)
+                if (authorizeDirectory()) contents.reload(engine)
                 else mutableState.update { it.copy(message = InboxMessage.Locked) }
             }
     }
@@ -78,7 +74,7 @@ class InboxModel(
         if (persistent != null && book.value == null) return
         launchExclusive {
             if (persistent == null) sync()
-            else if (mutableRoute.value == RequestRoute.Inbox) reload(persistent)
+            else if (mutableRoute.value == RequestRoute.Inbox) contents.reload(persistent)
         }
     }
 
@@ -92,25 +88,13 @@ class InboxModel(
     internal fun sendRequest(draft: PaymentInput?) {
         dismissMessage()
         val current = mutableState.value
-        if (!current.hasContact || outgoingCapsule != null || current.incoming != null) return
+        if (!current.hasContact || contents.capsule(SendKind.Request) != null || current.incoming != null) return
         launchExclusive {
             try {
                 val capsule =
                     if (draft == null) session.request()
                     else checkNotNull(persistent).requestPayment(draft)
-                if (persistent != null) {
-                    answerCapsule?.fill(0)
-                    answerCapsule = null
-                }
-                outgoingCapsule = capsule
-                mutableState.update {
-                    it.copy(
-                        hasContact = true,
-                        outgoing = true,
-                        answer = answerCapsule != null,
-                        message = null,
-                    )
-                }
+                contents.sent(capsule, replaceAnswer = persistent != null)
                 mutableRoute.value = RequestRoute.Send(SendKind.Request)
             } catch (_: RequestException) {
                 fail(InboxMessage.RequestFailed)
@@ -132,10 +116,10 @@ class InboxModel(
         }
         launchExclusive {
             try {
-                if (outgoingCapsule != null) {
+                if (contents.capsule(SendKind.Request) != null) {
                     val result = session.accept(capsule)
-                    if (result.decision != null || persistent == null) dropOutgoing()
-                    else reload(persistent)
+                    if (result.decision != null || persistent == null) contents.dropOutgoing()
+                    else contents.reload(persistent)
                     mutableState.update { it.copy(hasContact = true, message = null) }
                     mutableRoute.value = RequestRoute.Result(result)
                 } else {
@@ -156,17 +140,17 @@ class InboxModel(
     fun openIncoming() {
         dismissMessage()
         val request = mutableState.value.incoming ?: return
-        if (incomingOpen) openReview(request) else reviewAgain()
+        if (contents.incomingOpen) openReview(request) else reviewAgain()
     }
 
     /** The "Review again" action of the host: prepares the kept capsule again, if there is one. */
     fun reviewAgain() {
         dismissMessage()
-        if (persistent != null && incomingOpen) {
+        if (persistent != null && contents.incomingOpen) {
             mutableState.value.incoming?.let(::openReview)
             return
         }
-        val capsule = incomingCapsule
+        val capsule = contents.incomingCapsule
         if (capsule == null) {
             mutableRoute.value = RequestRoute.Inbox
             return
@@ -190,7 +174,7 @@ class InboxModel(
         else if (book.value != null)
             launchExclusive {
                 persistent.beginPairing()
-                clear()
+                contents.clear()
                 openPairing()
             }
     }
@@ -209,17 +193,17 @@ class InboxModel(
     /** Opens the send screen for the capsule of [kind], if the model keeps one. */
     fun send(kind: SendKind) {
         dismissMessage()
-        if (capsule(kind) != null) mutableRoute.value = RequestRoute.Send(kind)
+        if (contents.capsule(kind) != null) mutableRoute.value = RequestRoute.Send(kind)
     }
 
     /** Recheck the deadline and the exact committed packet before the carrier receives it. */
     internal fun deliver(kind: SendKind, share: (String) -> Unit) {
         val screen = mutableRoute.value as? RequestRoute.Send ?: return
-        val expected = capsule(kind)?.copyOf() ?: return
+        val expected = contents.capsule(kind)?.copyOf() ?: return
         launchExclusive {
-            if (persistent != null) reload(persistent)
+            if (persistent != null) contents.reload(persistent)
             if (mutableRoute.value !== screen) return@launchExclusive
-            val current = capsule(kind)
+            val current = contents.capsule(kind)
             if (current == null || !current.contentEquals(expected)) {
                 mutableRoute.value = RequestRoute.Inbox
                 mutableState.update { it.copy(message = InboxMessage.NotSendable) }
@@ -230,7 +214,7 @@ class InboxModel(
     }
 
     /** The text of the capsule of [kind] for the share sheet, or null when none is kept. */
-    fun textToSend(kind: SendKind): String? = capsule(kind)?.let(CapsuleText::encode)
+    fun textToSend(kind: SendKind): String? = contents.capsule(kind)?.let(CapsuleText::encode)
 
     /**
      * True until the first share of this app session. Then the send screen shows the full carrier
@@ -279,19 +263,13 @@ class InboxModel(
         stopReview()
         stopPairing()
         session.lock()
-        clear()
+        contents.clear()
         mutableRoute.value = RequestRoute.Inbox
     }
 
-    private fun capsule(kind: SendKind): ByteArray? =
-        when (kind) {
-            SendKind.Request -> outgoingCapsule
-            SendKind.Answer -> answerCapsule
-        }
-
     private suspend fun sync(leaveRoute: Boolean = true) {
         if (session.contact() == null) {
-            clear()
+            contents.clear()
             if (leaveRoute) mutableRoute.value = RequestRoute.Inbox
         } else {
             mutableState.update { it.copy(hasContact = true) }
@@ -301,19 +279,12 @@ class InboxModel(
     private suspend fun fail(message: InboxMessage) {
         stopReview()
         mutableRoute.value = RequestRoute.Inbox
-        if (persistent == null) sync() else reload(persistent, book.value?.selected)
+        if (persistent == null) sync() else contents.reload(persistent, book.value?.selected)
         mutableState.update { it.copy(message = message) }
     }
 
     private fun startReview(request: PreparedRequest, capsule: ByteArray) {
-        incomingCapsule?.fill(0)
-        incomingCapsule = capsule
-        answerCapsule?.fill(0)
-        answerCapsule = null
-        incomingOpen = true
-        mutableState.update {
-            it.copy(hasContact = true, incoming = request, answer = false, message = null)
-        }
+        contents.reviewing(request, capsule)
         openReview(request)
     }
 
@@ -329,18 +300,11 @@ class InboxModel(
 
     private fun onDecision(state: DecisionState) {
         when (state) {
-            is DecisionState.Signed -> {
-                answerCapsule?.fill(0)
-                answerCapsule = state.answer.bytes
-                incomingCapsule?.fill(0)
-                incomingCapsule = null
-                incomingOpen = false
-                mutableState.update { it.copy(incoming = null, answer = true) }
-            }
+            is DecisionState.Signed -> contents.signed(state.answer.bytes)
             is DecisionState.Failed -> {
-                incomingOpen = false
+                contents.incomingOpen = false
                 if (persistent == null) scope.launch { sync(leaveRoute = false) }
-                else launchExclusive { reload(persistent, book.value?.selected) }
+                else launchExclusive { contents.reload(persistent, book.value?.selected) }
             }
             else -> Unit
         }
@@ -369,34 +333,17 @@ class InboxModel(
         reviewScope = null
     }
 
-    private fun dropOutgoing() {
-        outgoingCapsule?.fill(0)
-        outgoingCapsule = null
-        mutableState.update { it.copy(outgoing = false) }
-    }
-
-    private fun clear() {
-        outgoingCapsule?.fill(0)
-        answerCapsule?.fill(0)
-        incomingCapsule?.fill(0)
-        outgoingCapsule = null
-        answerCapsule = null
-        incomingCapsule = null
-        incomingOpen = false
-        mutableState.value = InboxState()
-    }
-
-    internal fun select(contact: SavedContact) = withBook { reload(it, contact) }
+    internal fun select(contact: SavedContact) = withBook { contents.reload(it, contact) }
 
     internal fun revoke(contact: SavedContact) = withBook {
         it.revoke(contact)
-        reload(it)
+        contents.reload(it)
         mutableState.update { state -> state.copy(message = InboxMessage.Revoked) }
     }
 
     internal fun cancel() = withBook {
         it.cancelPending()
-        reload(it)
+        contents.reload(it)
         mutableState.update { state -> state.copy(message = InboxMessage.Cancelled) }
     }
 
@@ -417,47 +364,11 @@ class InboxModel(
     }
 
     internal fun applyRevocation(text: String?) = withBook {
-        val bytes = RevocationText.decode(text)
-        if (bytes == null) {
-            mutableState.update { state -> state.copy(message = InboxMessage.RevocationFailed) }
-        } else {
-            val message =
-                try {
-                    it.applyRevocation(bytes)
-                    InboxMessage.Revoked
-                } catch (_: RequestException) {
-                    InboxMessage.RevocationFailed
-                }
-            reload(it)
-            mutableState.update { state -> state.copy(message = message) }
-        }
+        contents.applyRevocation(it, text)
     }
 
     private fun withBook(block: suspend (PersistentRequests) -> Unit) {
         if (book.value != null) persistent?.let { launchExclusive { block(it) } }
-    }
-
-    private suspend fun reload(engine: PersistentRequests, requested: SavedContact? = null) {
-        val devices = engine.contacts()
-        val current = if (requested == null) engine.contact() else null
-        val selected = requested ?: devices.singleOrNull { it.deviceId == current }
-        val active = selected?.let { engine.select(it) }
-        clear()
-        mutableBook.value = ContactBook(devices, active?.contact)
-        if (active != null) resume(active)
-    }
-
-    private fun resume(active: ResumedContact) {
-        outgoingCapsule = active.outgoing
-        answerCapsule = active.reply
-        incomingOpen = active.review != null
-        mutableState.value =
-            InboxState(
-                hasContact = true,
-                incoming = active.review,
-                outgoing = active.outgoing != null,
-                answer = active.reply != null,
-            )
     }
 
     private fun launchExclusive(block: suspend () -> Unit) {
@@ -468,7 +379,7 @@ class InboxModel(
                 block()
             } catch (_: RequestException) {
                 session.lock()
-                clear()
+                contents.clear()
                 mutableBook.value = null
                 mutableRoute.value = RequestRoute.Inbox
                 mutableState.update { it.copy(message = InboxMessage.StorageFailed) }

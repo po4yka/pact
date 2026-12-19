@@ -50,13 +50,7 @@ fun RequestsHost(
     val contacts by model.book.collectAsState()
     val backProgress = rememberBackProgress()
     val report by rememberUpdatedState(onTask)
-    val task =
-        route is RequestRoute.Review ||
-            route is RequestRoute.Result ||
-            route is RequestRoute.Pairing ||
-            route is RequestRoute.Payment ||
-            route is RequestRoute.History ||
-            route is RequestRoute.Export
+    val task = route.isTask
     val pairing = if (qrMatrix != null && scanner != null) PairingSlots(qrMatrix, scanner) else null
     LaunchedEffect(Unit) { model.refresh() }
     LaunchedEffect(task) { report(task) }
@@ -98,6 +92,18 @@ fun RequestsHost(
     }
     PaneBackHandler(enabled = route != RequestRoute.Inbox, backProgress, model::back)
 }
+
+private val RequestRoute.isTask: Boolean
+    get() =
+        when (this) {
+            RequestRoute.Inbox, is RequestRoute.Send -> false
+            is RequestRoute.Review,
+            is RequestRoute.Result,
+            is RequestRoute.Pairing,
+            RequestRoute.Payment,
+            is RequestRoute.History,
+            is RequestRoute.Export -> true
+        }
 
 @Composable
 private fun InboxRoute(
