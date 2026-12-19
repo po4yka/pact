@@ -90,9 +90,23 @@ class InboxModel(
      */
     fun sendContactCheck() = sendRequest { session.request() }
 
-    internal fun sendPayment(screen: RequestRoute.Payment, draft: PaymentInput) {
+    internal fun sendDeferredCheck(displayed: ContactBook) {
+        withSelection(displayed) {
+            if (displayed.selected != null)
+                sendRequest { checkNotNull(persistent).requestDeferred(null) }
+        }
+    }
+
+    internal fun sendPayment(
+        screen: RequestRoute.Payment,
+        draft: PaymentInput,
+        deferred: Boolean = false,
+    ) {
         if (screen === route.value && screen.contact === book.value?.selected)
-            sendRequest { checkNotNull(persistent).requestPayment(draft) }
+            sendRequest {
+                val api = checkNotNull(persistent)
+                if (deferred) api.requestDeferred(draft) else api.requestPayment(draft)
+            }
     }
 
     internal fun sendConsent(screen: RequestRoute.Proposal, terms: Consent) {

@@ -97,4 +97,7 @@ public interface PersistentRequests : RequestSession, SavedDevices {
     public suspend fun requestConsent(terms: Consent): ByteArray
 
     public suspend fun requestPayment(payment: PaymentInput): ByteArray
+
+    /** With no payment, the 24-hour request checks the selected contact. */
+    public suspend fun requestDeferred(payment: PaymentInput?): ByteArray
 }

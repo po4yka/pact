@@ -10,10 +10,13 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -24,6 +27,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -39,6 +43,8 @@ internal class PaymentPreview(val draft: PaymentInput, val terms: RequestTerms.C
 internal class PaymentEditor {
     var input by mutableStateOf(PaymentInput("", "", "", "", ""))
         private set
+
+    var deferred by mutableStateOf(false)
 
     var checked by mutableStateOf<PaymentPreview?>(null)
         private set
@@ -77,7 +83,7 @@ fun PaymentScreen(
     close: () -> Unit,
     modifier: Modifier = Modifier,
     contact: String? = null,
-    send: ((PaymentInput) -> Unit)? = null,
+    send: ((PaymentInput, Boolean) -> Unit)? = null,
 ) {
     val scope = rememberCoroutineScope()
     val editor = remember(contact) { PaymentEditor() }
@@ -136,15 +142,26 @@ private fun LazyListScope.paymentDraft(
 private fun LazyListScope.paymentActions(
     result: PaymentPreview,
     contact: String?,
-    send: ((PaymentInput) -> Unit)?,
+    send: ((PaymentInput, Boolean) -> Unit)?,
     editor: PaymentEditor,
 ) {
     terms(result.terms)
     if (send != null && contact != null) {
+        item {
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.deferred_reply)) },
+                trailingContent = { Switch(editor.deferred, onCheckedChange = null) },
+                modifier =
+                    Modifier.toggleable(editor.deferred, role = Role.Switch) {
+                        editor.deferred = it
+                    },
+            )
+        }
+        if (editor.deferred) item { Paragraph(stringResource(R.string.deferred_limit)) }
         item { Paragraph(stringResource(R.string.prompts_two)) }
         item {
             Button(
-                { if (editor.checked === result) send(result.draft) },
+                { if (editor.checked === result) send(result.draft, editor.deferred) },
                 Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             ) {
                 Text(stringResource(R.string.payment_sign))

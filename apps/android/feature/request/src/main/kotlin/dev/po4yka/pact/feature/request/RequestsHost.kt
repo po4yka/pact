@@ -66,7 +66,7 @@ fun RequestsHost(
                 close = model::back,
                 modifier = modifier.backPreview(backProgress),
                 contact = current.contact.label,
-                send = { model.sendPayment(current, it) },
+                send = { draft, deferred -> model.sendPayment(current, draft, deferred) },
             )
         is RequestRoute.History ->
             HistoryScreen(current.records, model, modifier.backPreview(backProgress))

@@ -149,6 +149,13 @@ internal class TrialRequestSession(
         signing(SigningAction.Request) { it.requestAction(terms.toTrial()) }
     }
 
+    override suspend fun requestDeferred(payment: PaymentInput?): ByteArray = call {
+        signing(SigningAction.Request) {
+            if (payment == null) it.requestDeferred()
+            else it.requestPaymentDeferred(payment.toTrial())
+        }
+    }
+
     override suspend fun requestPayment(payment: PaymentInput): ByteArray = call {
         signing(SigningAction.Request) { it.requestPayment(payment.toTrial()) }
     }
