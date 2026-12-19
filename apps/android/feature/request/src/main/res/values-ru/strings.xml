@@ -100,6 +100,9 @@
     <string name="inbox_no_contact">Создайте пару с контактом при личной встрече, чтобы отправлять и получать запросы.</string>
     <string name="inbox_empty">Запросов нет.</string>
     <string name="inbox_contact_label">Устройство из пары</string>
+    <string name="deferred_check">Отправить запрос на проверку контакта на 24 часа</string>
+    <string name="deferred_reply">Дать 24 часа на ответ</string>
+    <string name="deferred_limit">Запрос действует до 24 часов вместо 5 минут. После перезапуска время проверяется по часам устройства.</string>
     <string name="inbox_action_request">Отправить проверку связи</string>
     <string name="inbox_action_paste">Вставить из сообщения</string>
     <string name="inbox_incoming">Проверка связи от: %1$s</string>
@@ -249,4 +252,8 @@
     <string name="consent_family_result">Устройство подтвердило согласие на семейное действие. Это не означает, что действие выполнено.</string>
     <string name="consent_admit_result">Устройство подтвердило согласие на добавление. Pact не добавил устройство.</string>
     <string name="consent_revoke_result">Устройство подтвердило согласие на отзыв. Pact не отозвал устройство.</string>
+    <string name="prompt_introduction">Подпишите знакомство устройств</string>
+    <string name="prompt_rotation">Подпишите смену ключа получения</string>
+    <string name="prompt_update">Подпишите сведения об отзыве</string>
+    <string name="fact_link_introduced">Контакт получен через связанный телефон. Ключи не сверены при личной встрече.</string>
 </resources>
