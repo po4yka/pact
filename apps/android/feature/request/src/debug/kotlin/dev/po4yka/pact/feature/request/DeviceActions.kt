@@ -23,8 +23,6 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.launch
 
-internal class DeviceDocument(val body: Int, val bytes: ByteArray)
-
 @Composable
 internal fun DeviceActions(model: InboxModel, book: ContactBook) {
     val devices = model.persistent as? DeviceEnrollment ?: return

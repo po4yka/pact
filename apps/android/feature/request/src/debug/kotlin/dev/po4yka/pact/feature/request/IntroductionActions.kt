@@ -20,31 +20,41 @@ import dev.po4yka.pact.core.ffi.ContactIntroduction
 import dev.po4yka.pact.core.ffi.DeviceEnrollment
 import dev.po4yka.pact.core.ffi.SavedContact
 
+private const val CONSENT_REQUEST = 1
+private const val CONTACT_CONSENT = 2
+private const val CONTACT_DISCLOSURE = 3
+private const val DEVICE_OFFER = 4
+private const val FORWARDED_OFFER = 5
+private const val DIRECT_CHALLENGE = 6
+private const val DIRECT_PROOF = 7
+private const val FINAL_ACKNOWLEDGEMENT = 8
+private const val INTRODUCTION_COMPLETE = 9
+
 private class ReviewedIntroduction(val summary: ContactIntroduction, val bytes: ByteArray)
 
 internal fun introductionQuestion(step: Int): Int? =
     when (step) {
-        1 -> R.string.intro_consent
-        2 -> R.string.intro_disclose
-        3 -> R.string.intro_offer
-        4 -> R.string.intro_forward
-        5 -> R.string.intro_challenge
-        6 -> R.string.intro_answer
-        7,
-        8 -> R.string.intro_finish
+        CONSENT_REQUEST -> R.string.intro_consent
+        CONTACT_CONSENT -> R.string.intro_disclose
+        CONTACT_DISCLOSURE -> R.string.intro_offer
+        DEVICE_OFFER -> R.string.intro_forward
+        FORWARDED_OFFER -> R.string.intro_challenge
+        DIRECT_CHALLENGE -> R.string.intro_answer
+        DIRECT_PROOF,
+        FINAL_ACKNOWLEDGEMENT -> R.string.intro_finish
         else -> null
     }
 
 internal fun introductionDestination(step: Int): Int? =
     when (step) {
-        1,
-        5,
-        7 -> R.string.intro_to_contact
-        2,
-        4 -> R.string.intro_to_primary
-        3,
-        6 -> R.string.intro_to_link
-        8 -> R.string.intro_last
+        CONSENT_REQUEST,
+        FORWARDED_OFFER,
+        DIRECT_PROOF -> R.string.intro_to_contact
+        CONTACT_CONSENT,
+        DEVICE_OFFER -> R.string.intro_to_primary
+        CONTACT_DISCLOSURE,
+        DIRECT_CHALLENGE -> R.string.intro_to_link
+        FINAL_ACKNOWLEDGEMENT -> R.string.intro_last
         else -> null
     }
 
@@ -64,7 +74,8 @@ internal fun IntroductionActions(
         val message = value?.let { introductionDestination(it.step) }
         when {
             value == null -> operation.notice = R.string.intro_empty
-            value.step == 9 && value.packet.isEmpty() -> operation.notice = R.string.intro_done
+            value.step == INTRODUCTION_COMPLETE && value.packet.isEmpty() ->
+                operation.notice = R.string.intro_done
             message == null || value.packet.isEmpty() -> operation.notice = R.string.intro_error
             else -> output(DeviceDocument(message, value.packet))
         }
