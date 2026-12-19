@@ -212,6 +212,44 @@ fn interrupted_setup_and_both_sides_of_commit_recover() -> TestResult {
     Ok(())
 }
 
+/// The child commits the next version, writes its anchor, and stops before it
+/// deletes the previous anchor.
+#[test]
+fn an_older_database_is_rejected_while_both_anchors_exist() -> TestResult {
+    let _exclusive = SPAWN.write().unwrap_or_else(PoisonError::into_inner);
+    let dir = Directory::unshared()?;
+    let saved = Directory::unshared()?;
+    {
+        let core = vault(&dir.0, "")?;
+        core.create()?;
+        core.set_label("old")?;
+        core.lock()?;
+    }
+    copy_database(&dir.0, &saved.0)?;
+    let status = Command::new(std::env::current_exe()?)
+        .args(["--exact", "controller::tests::child_process"])
+        .env("PACT_TEST_VAULT_DIR", &dir.0)
+        .env("PACT_TEST_VAULT_FAULT", "after-anchor")
+        .status()?;
+    assert_eq!(status.code(), Some(76));
+    let anchors = [
+        fs::read(dir.0.join("test-anchor-a"))?,
+        fs::read(dir.0.join("test-anchor-b"))?,
+    ];
+    copy_database(&saved.0, &dir.0)?;
+    assert_eq!(
+        vault(&dir.0, "")?.unlock().map(|status| status.label).err(),
+        Some(ErrorCategory::InvalidEvidence)
+    );
+    assert!(dir.0.join("test-key-b").try_exists()?);
+    let after = [
+        fs::read(dir.0.join("test-anchor-a"))?,
+        fs::read(dir.0.join("test-anchor-b"))?,
+    ];
+    assert_eq!(anchors, after);
+    Ok(())
+}
+
 /// A vault whose storage runs `on_protect` before each protect.
 pub(super) fn hooked(
     dir: &Path,

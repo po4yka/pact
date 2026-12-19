@@ -54,6 +54,7 @@ pub struct Vault {
 }
 
 mod action;
+mod anchor;
 #[cfg(feature = "test-exchange")]
 mod command;
 mod recipient;
@@ -307,22 +308,6 @@ impl Operation<'_> {
                 .map(|_| ())
         })?;
         Ok(other)
-    }
-    /// Rejects an authenticated snapshot that is older than the anchor, before any slot change.
-    fn check_anchor(&self, boot: &Bootstrap) -> Result<()> {
-        let (current, other) = anchor_slots(boot.version);
-        if let Some(found) = self.open_anchor(current)? {
-            if found.expose_secret() != boot.anchor()?.as_slice() {
-                return Err(INVALID);
-            }
-            return self.delete(other);
-        }
-        let previous = boot.version.checked_sub(1).ok_or(STORAGE)?.to_be_bytes();
-        let found = self.open_anchor(other)?.ok_or(STORAGE)?;
-        if found.expose_secret().get(..previous.len()) != Some(previous.as_slice()) {
-            return Err(INVALID);
-        }
-        self.write_anchor(boot)
     }
     fn fresh() -> Result<SecretBytes> {
         let mut key = SecretBytes::zeroed(32)?;
