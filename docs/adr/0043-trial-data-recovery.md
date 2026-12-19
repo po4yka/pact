@@ -1,0 +1,33 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+# 43. Restore data under a new identity
+
+Status: candidate for the trial builds of [ADR-039](0039-persistent-requests.md).
+
+## Export
+
+Use the [archive envelope](../VAULT-AND-ARCHIVE.md#archive-envelope) with key mode 1. Ask for confirmation before export. Show the 32-byte recovery key as 64 lower-case hexadecimal digits. Save only the encrypted file. Keep the key separate. Anyone with both can read the history after local deletion. Password mode requires separate device measurements.
+
+The plaintext is an array of 1 to 4,096 maps of the form `{0: class, 1: id, 2: value}`. Each identifier has 32 bytes. The pair of class and identifier must be unique. Flags are unsigned 0 or 1. The closed value schemas below are smaller than the 256 KiB item limit.
+
+| Class | Identifier | Value |
+| --- | --- | --- |
+| 1 | All zero bytes | One-element array with the haptic feedback preference |
+| 2 | Historical device ID | Device name and revocation flag in an array |
+| 3 | Random record ID | Array with the historical device ID, incoming flag, original UTC time in milliseconds, outcome, payment flag and terms |
+
+The outcome codes 0 through 5 mean approved, declined, cancelled, expired, revoked and invalid. The terms array is empty or contains the five validated payment fields in journal order. Remove terms when the original time is unknown, in the future or at least 90 days old. Check on export, import and subsequent access. Re-export preserves the original time.
+
+Never copy a private key, authorization token, pending request, route, replay index, signed self-revocation or raw journal into an archive. The trial has no class 4 event that can be verified independently after recovery. A [device endorsement](0041-verified-device-links.md) requires independently pinned cards. Exclude those events and reject unsupported classes on import. Fail before publication if the limits would omit records.
+
+## Import
+
+Use the dedicated picker on an installation with no trial identity. Check framing, version, algorithm and key mode before the key prompt. Authenticate the complete file before decoding records. Reject extra fields, unknown outcomes, invalid payment terms and history without a contact. Do not stage plaintext on disk.
+
+Create a fresh local card. Commit the card and the historical records together using the authenticated compare-and-swap of the trial journal. Its 4 MiB limit also applies after import. Reopen after an uncertain write. The production SQLite manifest and migration checks in [the vault design](../VAULT-AND-ARCHIVE.md#complete-import-or-no-change) remain release requirements.
+
+Keep the restored data separate from active contacts. Apply the feedback preference only at the user's request. Pair again in person with each contact. Deleting the restored copy does not change current pairings or recall exported files.
+
+## Device acceptance
+
+Transfer an archive in both directions across platforms. Compare names, fingerprints, history, terms and settings. Check a wrong key, a truncated file, lock and full storage during import. Reopen the app after each attempt. Verify that there is either a complete import or no change, that the old phone cannot sign as the new one and that the new phone cannot receive the old phone's requests.
