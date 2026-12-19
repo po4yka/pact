@@ -35,6 +35,7 @@ class InboxModel(
     private val session: RequestSession,
     private val scope: CoroutineScope,
     private val carrier: CarrierExplanation = CarrierExplanation.process,
+    private val onNewRequest: () -> Unit = {},
     private val authorizeDirectory: suspend () -> Boolean = { false },
 ) {
     private val mutableState = MutableStateFlow(InboxState())
@@ -126,6 +127,7 @@ class InboxModel(
                     mutableRoute.value = RequestRoute.Result(contents.accept(session, capsule))
                 } else {
                     startReview(session.review(capsule), capsule)
+                    if (persistent != null) onNewRequest()
                 }
             } catch (error: RequestException) {
                 fail(error, InboxMessage.CouldNotOpen)
