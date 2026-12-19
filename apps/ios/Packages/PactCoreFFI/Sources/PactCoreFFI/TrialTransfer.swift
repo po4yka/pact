@@ -76,6 +76,15 @@
             #endif
         }
 
+        /// The invitation selects one temporary service for discovery.
+        public static func service(key: String) throws -> String {
+            #if canImport(PactTrialRustFFI)
+                try trialRadioService(key: key)
+            #else
+                throw TrialFailure.unavailable
+            #endif
+        }
+
         /// Authenticates an incoming envelope against the scanned code.
         public func open(key: String) throws -> Data {
             #if canImport(PactTrialRustFFI)

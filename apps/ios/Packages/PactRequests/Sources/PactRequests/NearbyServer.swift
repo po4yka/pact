@@ -9,7 +9,8 @@
             guard peripheral === server else { return }
             switch peripheral.state {
             case .poweredOn:
-                let service = CBMutableService(type: Self.service, primary: true)
+                guard let serviceID else { fail(); return }
+                let service = CBMutableService(type: serviceID, primary: true)
                 let characteristic = CBMutableCharacteristic(
                     type: Self.channel,
                     properties: [.read, .write],
@@ -31,7 +32,8 @@
         ) {
             guard peripheral === server else { return }
             guard error == nil else { fail(); return }
-            peripheral.startAdvertising([CBAdvertisementDataServiceUUIDsKey: [Self.service]])
+            guard let serviceID, service.uuid == serviceID else { fail(); return }
+            peripheral.startAdvertising([CBAdvertisementDataServiceUUIDsKey: [serviceID]])
         }
 
         func peripheralManagerDidStartAdvertising(
@@ -72,7 +74,7 @@
         ) {
             guard peripheral === server, let request = requests.first else { return }
             guard requests.count == 1, request.characteristic.uuid == Self.channel,
-                request.offset == 0, let value = request.value, !waitingForRead,
+                request.offset == 0, let value = request.value, !waitingForRead, !validating,
                 recipient == nil || recipient == request.central.identifier,
                 var stream
             else {
@@ -98,7 +100,24 @@
                 recipient = request.central.identifier
                 peripheral.stopAdvertising()
                 connected()
-                peripheral.respond(to: request, withResult: .success)
+                if let validate {
+                    waitingForRead = false
+                    validating = true
+                    self.validate = nil
+                    Task {
+                        let valid = await validate()
+                        guard peripheral === server else { return }
+                        validating = false
+                        waitingForRead = valid
+                        peripheral.respond(
+                            to: request,
+                            withResult: valid ? .success : .unlikelyError
+                        )
+                        if !valid { fail() }
+                    }
+                } else {
+                    peripheral.respond(to: request, withResult: .success)
+                }
             } catch {
                 peripheral.respond(to: request, withResult: .invalidOffset)
                 fail()

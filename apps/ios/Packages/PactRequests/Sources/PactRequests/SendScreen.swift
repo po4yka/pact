@@ -15,7 +15,7 @@ struct SendScreen: View {
     let kind: SendKind
 
     private enum Method {
-        case text, save, share
+        case text, save, share, bluetooth
     }
 
     @State private var method = Method.text
@@ -60,7 +60,7 @@ struct SendScreen: View {
                         Button(requestsText("Share Pact file")) { send(.share) }
                         Button(requestsText("Save Pact file")) { send(.save) }
                         if scanner != nil {
-                            Button(requestsText("Send via Bluetooth")) { nearby = true }
+                            Button(requestsText("Send via Bluetooth")) { send(.bluetooth) }
                         }
                     }
                 }
@@ -73,9 +73,7 @@ struct SendScreen: View {
                     NearbyTransfer(
                         scanner: scanner,
                         send: {
-                            guard let text = await model.delivery(kind),
-                                let bytes = CapsuleText.decode(text)
-                            else { return nil }
+                            guard let bytes = await model.delivery(kind) else { return nil }
                             return try? TrialTransfer.file(bytes, revocation: false)
                         }
                     )
@@ -130,17 +128,21 @@ struct SendScreen: View {
     private func share() {
         let selected = method
         Task {
-            guard let text = await model.delivery(kind) else { return }
+            guard let packet = await model.delivery(kind) else { return }
             model.markCarrierExplained()
             #if DEBUG
-                if selected != .text, let packet = CapsuleText.decode(text),
+                if selected == .bluetooth {
+                    nearby = true
+                    return
+                }
+                if selected != .text,
                     let bytes = try? TrialTransfer.file(packet, revocation: false)
                 {
                     let file = TransferFile(bytes, type: .capsule)
                     if selected == .save { document = file } else { file.share() }
                 }
             #endif
-            if selected == .text { SharePresenter.present(text) }
+            if selected == .text { SharePresenter.present(CapsuleText.encode(packet)) }
         }
     }
 }

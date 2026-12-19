@@ -114,6 +114,9 @@
                     if send != nil && file == nil { throw NearbyStream.Failure.invalid }
                     let key = try scanned ?? TrialRadio.key()
                     let stream = try NearbyStream(key: key, file: file)
+                    if let send, let file {
+                        radio.validate = { await send() == file }
+                    }
                     radio.start(stream, central: scanned != nil, receive: receive)
                 } catch { failed = true }
             }

@@ -9,6 +9,7 @@
         enum Failure: Error { case invalid }
 
         static let finish = Data(repeating: 255, count: 4)
+        let service: String
         let key: String
         let outbound: Data?
         private(set) var position = 0
@@ -18,6 +19,7 @@
         var complete: Bool { outbound.map { position == $0.count } ?? receiver.complete }
 
         init(key: String, file: Data?) throws {
+            service = try TrialRadio.service(key: key)
             self.key = key
             outbound = try file.map { try TrialRadio.seal($0, key: key) }
         }

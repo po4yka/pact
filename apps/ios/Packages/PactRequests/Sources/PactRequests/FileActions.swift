@@ -7,14 +7,20 @@
 
     extension SavedInbox {
         /// Handles a file opened by the system. No file can unlock the journal.
-        public func receive(_ url: URL) async {
-            guard !readingFile, pending == nil, canSwitch else { return }
+        public func receive(_ url: URL) {
+            guard !readingFile, pending == nil else {
+                invalidFile = true
+                return
+            }
             let generation = transferGeneration
             readingFile = true
-            defer { if transferGeneration == generation { readingFile = false } }
-            let data = await Task.detached { try? TransferType.capsule.read(url) }.value
-            guard generation == transferGeneration, canSwitch else { return }
-            receive(bytes: data)
+            invalidFile = false
+            Task {
+                let data = await Task.detached { try? TransferType.capsule.read(url) }.value
+                guard generation == transferGeneration else { return }
+                readingFile = false
+                receive(bytes: data)
+            }
         }
 
         func receive(bytes: Data?) {
@@ -28,7 +34,7 @@
                 inbox.route == .inbox
             else { return }
             self.pending = nil
-            await inbox.paste(CapsuleText.encode(pending.packet))
+            await inbox.verify(pending.packet)
         }
 
         func verifyRevocation() async {
@@ -95,7 +101,7 @@
                 result in
                 switch result {
                 case .success(let url):
-                    Task { await directory.receive(url) }
+                    directory.receive(url)
                 case .failure: directory.invalidFile = true
                 }
             }

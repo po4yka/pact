@@ -68,9 +68,11 @@ struct RootView: View {
                 Binding(get: { vault.hapticsEnabled }, set: { vault.hapticsEnabled = $0 })
             )
             .onOpenURL { url in
-                guard url.isFileURL, let directory = trial?.session?.saved else { return }
+                guard url.isFileURL, let trial, !trial.captured else { return }
+                if trial.session == nil { trial.prepare() }
+                replyExercise = false
                 selection.wrappedValue = .requests
-                Task { await directory.receive(url) }
+                trial.session?.saved?.receive(url)
             }
         #endif
     }

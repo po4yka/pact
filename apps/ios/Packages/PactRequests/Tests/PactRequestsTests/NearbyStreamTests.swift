@@ -12,6 +12,10 @@
         @Test func qrBindsDirectionAndUsesCanonicalKey() throws {
             let key = try TrialRadio.key()
             let receiver = try NearbyStream(key: key, file: nil)
+            let second = try NearbyStream(key: TrialRadio.key(), file: nil)
+            #expect(receiver.service != second.service)
+            #expect(UUID(uuidString: receiver.service) != nil)
+            #expect(try TrialRadio.service(key: key) == receiver.service)
             #expect(try NearbyStream.scan(receiver.code, sending: true) == key)
             #expect(try NearbyStream.scan("pact-ble1:s:" + key, sending: false) == key)
             for invalid in [

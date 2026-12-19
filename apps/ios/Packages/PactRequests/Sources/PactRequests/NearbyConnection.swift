@@ -13,7 +13,7 @@
             case idle, waiting, showing(String), transferring, sent, received, failed
         }
 
-        static let service = CBUUID(string: "A90F7A0D-D650-448B-A830-01A9CDA33C70")
+        var serviceID: CBUUID? { stream.map { CBUUID(string: $0.service) } }
         static let channel = CBUUID(string: "A90F7A0D-D650-448B-A830-01A9CDA33C71")
 
         private(set) var state = State.idle
@@ -24,7 +24,10 @@
         @ObservationIgnored var channel: CBCharacteristic?
         @ObservationIgnored var recipient: UUID?
         @ObservationIgnored var waitingForRead = false
-        @ObservationIgnored var finishing = false
+        @ObservationIgnored var validating = false
+        @ObservationIgnored private var verifiedFile: Data?
+        @ObservationIgnored private var finishing = false
+        @ObservationIgnored var validate: (() async -> Bool)?
         @ObservationIgnored private var timer: Task<Void, Never>?
         @ObservationIgnored private var received: ((Data) -> Void)?
 
@@ -71,7 +74,10 @@
             channel = nil
             recipient = nil
             waitingForRead = false
+            validating = false
             finishing = false
+            verifiedFile = nil
+            validate = nil
             client = nil
             server = nil
         }
@@ -92,7 +98,8 @@
             guard central === client else { return }
             switch central.state {
             case .poweredOn:
-                central.scanForPeripherals(withServices: [Self.service])
+                guard let serviceID else { fail(); return }
+                central.scanForPeripherals(withServices: [serviceID])
             case .unknown: break
             default: fail()
             }
@@ -114,7 +121,8 @@
         func centralManager(_ central: CBCentralManager, didConnect peripheral: CBPeripheral) {
             guard central === client, peripheral === peer else { return }
             connected()
-            peripheral.discoverServices([Self.service])
+            guard let serviceID else { fail(); return }
+            peripheral.discoverServices([serviceID])
         }
 
         func centralManager(
@@ -138,7 +146,7 @@
         func peripheral(_ peripheral: CBPeripheral, didDiscoverServices error: (any Error)?) {
             guard peripheral === peer else { return }
             guard error == nil,
-                let service = peripheral.services?.first(where: { $0.uuid == Self.service })
+                let service = peripheral.services?.first(where: { $0.uuid == serviceID })
             else { fail(); return }
             peripheral.discoverCharacteristics([Self.channel], for: service)
         }
@@ -149,12 +157,17 @@
             error: (any Error)?
         ) {
             guard peripheral === peer else { return }
-            guard error == nil, service.uuid == Self.service,
+            guard error == nil, service.uuid == serviceID,
                 let channel = service.characteristics?.first(where: { $0.uuid == Self.channel }),
                 channel.properties.contains([.read, .write])
             else { fail(); return }
             self.channel = channel
-            advance(peripheral, channel)
+            Task {
+                let valid = await validate?() ?? true
+                guard peripheral === peer, channel === self.channel else { return }
+                guard valid else { fail(); return }
+                advance(peripheral, channel)
+            }
         }
 
         private func advance(_ peripheral: CBPeripheral, _ channel: CBCharacteristic) {
@@ -162,6 +175,7 @@
                 guard var stream else { throw NearbyStream.Failure.invalid }
                 let value: Data
                 if stream.complete {
+                    verifiedFile = try stream.result()
                     finishing = true
                     value = NearbyStream.finish
                 } else if stream.outbound != nil {
@@ -184,7 +198,7 @@
             guard peripheral === peer, characteristic === channel, let stream else { return }
             guard error == nil else { fail(); return }
             if finishing {
-                do { finish(try stream.result()) } catch { fail() }
+                finish(verifiedFile)
             } else if stream.outbound == nil {
                 peripheral.readValue(for: characteristic)
             } else {
