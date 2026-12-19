@@ -94,7 +94,7 @@ impl Turn {
         let pending = j.introductions.pending.as_ref();
         let (msg, raw) = incoming(ex, j, id, packet, pending)?;
         let local = j.local_card()?;
-        let primary = Card::read(&j.active(id)?.peer)?;
+        let primary = Card::read(&super::in_person(j, id)?.peer)?;
         let mut p = if let Some(p) = pending {
             if id != p.primary || p.context != msg.context {
                 return Err(Rejected);

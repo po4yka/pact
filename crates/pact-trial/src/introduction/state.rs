@@ -25,6 +25,7 @@ pub(crate) struct Introductions {
 pub(super) struct Pending {
     pub context: Context,
     pub primary: Id,
+    // The broker's contact, or the new direct relationship after activation.
     pub contact: Id,
     pub peer: Vec<u8>,
     pub event: Vec<u8>,
@@ -71,9 +72,8 @@ impl Pending {
             Err(Stale)
         }
     }
-    pub(super) fn display(&self, preview: Option<u32>) -> Result<TrialIntroduction> {
-        let c = Card::read(&self.peer)?;
-        Ok(TrialIntroduction {
+    pub(super) fn display(&self, c: &Card, preview: Option<u32>) -> TrialIntroduction {
+        TrialIntroduction {
             peer_id: fingerprint(c.device.as_bytes()),
             peer_name: c.name.as_str().to_owned(),
             step: preview.unwrap_or(self.step),
@@ -82,12 +82,12 @@ impl Pending {
             } else {
                 vec![]
             },
-        })
+        }
     }
     pub(super) fn available(&self, j: &Journal) -> Result<()> {
-        j.active(&self.primary)?;
+        super::in_person(j, &self.primary)?;
         if self.broker() {
-            j.active(&self.contact)?;
+            super::in_person(j, &self.contact)?;
         }
         if matches!(self.step, 8 | 9) {
             let peer = Card::read(&self.peer)?;
@@ -99,9 +99,6 @@ impl Pending {
     }
     pub(super) fn broker(&self) -> bool {
         matches!(self.step, 1 | 3 | 5)
-    }
-    pub(super) fn complete(&self) -> bool {
-        matches!(self.step, 5 | 8 | 9)
     }
     fn encode(&self, w: &mut Writer) -> Result<()> {
         w.array(13)?;
@@ -182,7 +179,7 @@ impl Introductions {
         if self
             .pending
             .as_ref()
-            .is_some_and(|p| p.primary == id || p.contact == id || p.complete())
+            .is_some_and(|p| p.primary == id || p.contact == id)
         {
             self.pending = None;
         }

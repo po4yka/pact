@@ -12,7 +12,7 @@ use crate::{
     devices::Authorization,
     error::Result,
     identity::Card,
-    journal::{Id, Journal, Secret, reading},
+    journal::{Id, Journal, Pin, Secret, reading},
     signer::local_time,
 };
 use advance::Turn;
@@ -45,10 +45,40 @@ impl TrialExchange {
         reading(local_time(self)?)
     }
 
-    fn present_intro(&self, p: &Pending) -> Result<TrialIntroduction> {
-        p.check(self.now_for_intro()?)?;
-        p.display(None)
+    fn introduction_outbox(
+        &self,
+        change: impl FnOnce(&mut Journal) -> Result<()>,
+    ) -> Result<Option<TrialIntroduction>> {
+        let saved = self.run(|s| {
+            let j = &mut s.journal;
+            change(j)?;
+            let Some(p) = &j.introductions.pending else {
+                return Ok(None);
+            };
+            p.available(j)?;
+            // Only the delivery view names the next recipient. A preview names
+            // the participant whose card the user must check.
+            let recipient = if matches!(p.step, 2..=4) {
+                &j.active(&p.primary)?.peer
+            } else {
+                &p.peer
+            };
+            Ok(Some((p.clone(), Card::read(recipient)?)))
+        })?;
+        let Some((pending, recipient)) = saved else {
+            return Ok(None);
+        };
+        pending.check(self.now_for_intro()?)?;
+        Ok(Some(pending.display(&recipient, None)))
     }
+}
+
+fn in_person<'a>(j: &'a Journal, id: &[u8]) -> Result<&'a Pin> {
+    let pin = j.active(id)?;
+    if j.introductions.was_introduced(&pin.id) {
+        return Err(Rejected);
+    }
+    Ok(pin)
 }
 
 #[uniffi::export]
@@ -64,19 +94,17 @@ impl TrialExchange {
         contact_id: Vec<u8>,
         signer: Box<dyn TrialManagement>,
     ) -> Result<TrialIntroduction> {
-        let saved = self.run(move |s| {
-            let j = &mut s.journal;
+        self.introduction_outbox(move |j| {
             if let Some(p) = &j.introductions.pending {
                 return if p.step == 1 && secondary_id == p.primary && contact_id == p.contact {
-                    p.available(j)?;
-                    Ok(p.clone())
+                    Ok(())
                 } else {
                     Err(Stale)
                 };
             }
             let primary = j.local_card()?;
-            let secondary = Card::read(&j.active(&secondary_id)?.peer)?;
-            let pin = j.active(&contact_id)?;
+            let secondary = Card::read(&in_person(j, &secondary_id)?.peer)?;
+            let pin = in_person(j, &contact_id)?;
             let contact = Card::read(&pin.peer)?;
             if contact.device == secondary.device {
                 return Err(Rejected);
@@ -109,10 +137,10 @@ impl TrialExchange {
             let mut auth = Authorization::new(self, signer.as_ref(), &j.original)?;
             p.send(self, j, &mut auth, 1, Zeroizing::new(event.clone()))?;
             p.check(self.now_for_intro()?)?;
-            j.introductions.save(p.clone());
-            Ok(p)
-        })?;
-        self.present_intro(&saved)
+            j.introductions.save(p);
+            Ok(())
+        })?
+        .ok_or(Stale)
     }
 
     /// Show the authenticated participant and incoming step without signing or adding a contact.
@@ -128,10 +156,10 @@ impl TrialExchange {
         self.run(move |s| {
             let j = &s.journal;
             if let Some(p) = retry(j, &primary_id, &packet)? {
-                return p.display(Some(previous(p.step)?));
+                return Ok(p.display(&Card::read(&p.peer)?, Some(previous(p.step)?)));
             }
             let turn = Turn::parse(self, j, &primary_id, &packet, self.now_for_intro()?)?;
-            turn.p.display(Some(turn.step))
+            Ok(turn.p.display(&Card::read(&turn.p.peer)?, Some(turn.step)))
         })
     }
 
@@ -147,10 +175,9 @@ impl TrialExchange {
         packet: Vec<u8>,
         signer: Box<dyn TrialManagement>,
     ) -> Result<TrialIntroduction> {
-        let saved = self.run(move |s| {
-            let j = &mut s.journal;
-            if let Some(p) = retry(j, &primary_id, &packet)? {
-                return Ok(p.clone());
+        self.introduction_outbox(move |j| {
+            if retry(j, &primary_id, &packet)?.is_some() {
+                return Ok(());
             }
             let turn = Turn::parse(self, j, &primary_id, &packet, self.now_for_intro()?)?;
             let mut auth = Authorization::new(self, signer.as_ref(), &j.original)?;
@@ -161,18 +188,17 @@ impl TrialExchange {
                 if p.step == 8 {
                     j.save_link(p.event.clone(), false)?;
                 }
-                j.introductions
-                    .provenance
-                    .insert(*pair.ready()?.relationship.as_bytes());
+                p.contact = *pair.ready()?.relationship.as_bytes();
+                j.introductions.provenance.insert(p.contact);
                 p.sent = Secret::default();
                 p.received = Secret::default();
                 p.challenge = [0; 64];
             }
             p.check(self.now_for_intro()?)?;
-            j.introductions.save(p.clone());
-            Ok(p)
-        })?;
-        self.present_intro(&saved)
+            j.introductions.save(p);
+            Ok(())
+        })?
+        .ok_or(Stale)
     }
 
     /// Return the committed encrypted packet for redelivery on the same boot.
@@ -181,14 +207,7 @@ impl TrialExchange {
     ///
     /// Fails on a changed journal or invalidated relationship.
     pub fn current_introduction(&self) -> Result<Option<TrialIntroduction>> {
-        let pending = self.run(|s| {
-            let j = &s.journal;
-            if let Some(p) = &j.introductions.pending {
-                p.available(j)?;
-            }
-            Ok(j.introductions.pending.clone())
-        })?;
-        pending.as_ref().map(|p| self.present_intro(p)).transpose()
+        self.introduction_outbox(|_| Ok(()))
     }
 
     /// Discard pending data and the outbox. Existing pins stay unchanged.
