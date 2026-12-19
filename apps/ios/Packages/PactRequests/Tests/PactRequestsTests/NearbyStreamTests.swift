@@ -28,6 +28,35 @@
             }
         }
 
+        @Test func diagnosticsDoNotIncludeTheInvitation() throws {
+            let key = String(repeating: "a", count: 64)
+            let radio = NearbyConnection()
+            let stream = try NearbyStream(key: key, file: nil)
+            radio.stream = stream
+            radio.show()
+            #expect(!String(describing: stream).contains(key))
+            #expect(!String(reflecting: stream).contains(key))
+            #expect(!String(reflecting: radio.state).contains(key))
+        }
+
+        @Test func invalidRequestConsumesOnlyTheCurrentPeersInvitation() throws {
+            let radio = NearbyConnection()
+            let peer = UUID()
+            var stream = try NearbyStream(key: TrialRadio.key(), file: nil)
+            let frame = try TrialRadio.frame(Data(repeating: 5, count: 90), offset: 0, limit: 20)
+            try stream.append(frame)
+            radio.stream = stream
+            radio.connected()
+            radio.recipient = peer
+            radio.rejectRequest(from: UUID())
+            #expect(radio.state == .transferring)
+            #expect(radio.stream?.position == 12)
+            radio.rejectRequest(from: peer)
+            #expect(radio.state == .failed)
+            #expect(radio.stream == nil)
+            #expect(radio.recipient == nil)
+        }
+
         @Test func droppedFrameCannotAdvanceCursorOrFinish() throws {
             let key = try TrialRadio.key()
             var receiver = try NearbyStream(key: key, file: nil)

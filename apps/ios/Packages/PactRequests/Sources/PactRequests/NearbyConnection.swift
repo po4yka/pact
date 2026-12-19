@@ -10,7 +10,7 @@
     @Observable
     final class NearbyConnection: NSObject {
         enum State: Equatable {
-            case idle, waiting, showing(String), transferring, sent, received, failed
+            case idle, waiting, showing, transferring, sent, received, failed
         }
 
         var serviceID: CBUUID? { stream.map { CBUUID(string: $0.service) } }
@@ -89,7 +89,7 @@
             if let file { receive?(file) }
         }
 
-        func show(_ code: String) { state = .showing(code) }
+        func show() { state = .showing }
         func connected() { state = .transferring }
     }
 

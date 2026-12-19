@@ -5,12 +5,15 @@
     import PactCoreFFI
 
     /// A single-use stream. The QR secret never travels over the GATT link.
-    struct NearbyStream {
+    struct NearbyStream: CustomStringConvertible, CustomDebugStringConvertible {
+        nonisolated var description: String { "NearbyStream" }
+        nonisolated var debugDescription: String { description }
+
         enum Failure: Error { case invalid }
 
         static let finish = Data(repeating: 255, count: 4)
         let service: String
-        let key: String
+        private let key: String
         let outbound: Data?
         private(set) var position = 0
         private var receiver = TrialRadio()

@@ -3,6 +3,7 @@
 #if DEBUG
     import Foundation
     import PactCoreFFI
+    import PactDesign
     import SwiftUI
 
     extension EnvironmentValues {
@@ -46,8 +47,9 @@
                     }
                 }
             }
+            .privacyCover()
             .onChange(of: phase) { _, state in
-                if state == .background || (state != .active && radio.state != .idle) { stop() }
+                if state == .background { stop() }
             }
             .onDisappear {
                 retired = true
@@ -82,9 +84,9 @@
                     .buttonStyle(.borderedProminent).disabled(busy)
                 Button(requestsText("Show Bluetooth code")) { begin(nil) }
                     .buttonStyle(.bordered).disabled(busy)
-            case .showing(let value):
+            case .showing:
                 Text(requestsText("Only let the other phone scan this code."))
-                PairingQrImage(part: value)
+                if let stream = radio.stream { PairingQrImage(part: stream.code) }
             case .waiting, .transferring:
                 ProgressView(requestsText("Connecting and transferring…"))
             case .received:
@@ -108,6 +110,7 @@
             guard !busy, !retired, phase == .active else { return }
             busy = true
             Task {
+                defer { busy = false }
                 let file = await send?()
                 guard !retired, phase == .active else { return }
                 do {

@@ -5,6 +5,12 @@
     import Foundation
 
     extension NearbyConnection: @preconcurrency CBPeripheralManagerDelegate {
+        /// Reject other centrals without interrupting the selected peer.
+        /// A protocol error in this transfer consumes its invitation.
+        func rejectRequest(from central: UUID) {
+            if recipient == nil || recipient == central { fail() }
+        }
+
         func peripheralManagerDidUpdateState(_ peripheral: CBPeripheralManager) {
             guard peripheral === server else { return }
             switch peripheral.state {
@@ -40,9 +46,9 @@
             _ peripheral: CBPeripheralManager,
             error: (any Error)?
         ) {
-            guard peripheral === server, let stream else { return }
+            guard peripheral === server, stream != nil else { return }
             guard error == nil else { fail(); return }
-            if recipient == nil { show(stream.code) }
+            if recipient == nil { show() }
         }
 
         func peripheralManager(
@@ -55,6 +61,7 @@
                 var stream
             else {
                 peripheral.respond(to: request, withResult: .readNotPermitted)
+                rejectRequest(from: request.central.identifier)
                 return
             }
             do {
@@ -79,6 +86,7 @@
                 var stream
             else {
                 peripheral.respond(to: request, withResult: .writeNotPermitted)
+                rejectRequest(from: request.central.identifier)
                 return
             }
             do {
@@ -100,27 +108,31 @@
                 recipient = request.central.identifier
                 peripheral.stopAdvertising()
                 connected()
-                if let validate {
-                    waitingForRead = false
-                    validating = true
-                    self.validate = nil
-                    Task {
-                        let valid = await validate()
-                        guard peripheral === server else { return }
-                        validating = false
-                        waitingForRead = valid
-                        peripheral.respond(
-                            to: request,
-                            withResult: valid ? .success : .unlikelyError
-                        )
-                        if !valid { fail() }
-                    }
-                } else {
-                    peripheral.respond(to: request, withResult: .success)
-                }
+                acknowledge(request, on: peripheral)
             } catch {
                 peripheral.respond(to: request, withResult: .invalidOffset)
                 fail()
+            }
+        }
+
+        private func acknowledge(_ request: CBATTRequest, on peripheral: CBPeripheralManager) {
+            if let validate {
+                waitingForRead = false
+                validating = true
+                self.validate = nil
+                Task {
+                    let valid = await validate()
+                    guard peripheral === server else { return }
+                    validating = false
+                    waitingForRead = valid
+                    peripheral.respond(
+                        to: request,
+                        withResult: valid ? .success : .unlikelyError
+                    )
+                    if !valid { fail() }
+                }
+            } else {
+                peripheral.respond(to: request, withResult: .success)
             }
         }
     }
