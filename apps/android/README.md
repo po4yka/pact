@@ -48,11 +48,11 @@ Select **Export encrypted archive** in **Contacts** to save a `.pactarchive` fil
 
 ### Deferred requests and device changes in debug builds
 
-Select a saved contact in **Requests**. A contact check or payment question can allow 24 hours for a reply. Family and device proposals keep the five-minute deadline.
+In **Requests**, select a saved contact. Use the [24-hour option](../../docs/USER-GUIDE.md#send-a-question-and-check-the-answer) for a contact check or a payment question. Family and device proposals keep the five-minute deadline.
 
 For an [introduction](../../docs/USER-GUIDE.md#introduce-one-contact-to-the-linked-phone), select the phone in **Contacts** before opening **Link my devices**. For a [receive key change](../../docs/USER-GUIDE.md#change-a-receive-key), select the contact inside **Change receive key**. In **Trust circle**, include only people who know one another. A member can ask for a signed revocation or forward one. Delivery is manual.
 
-After a restore, check the separate revocation file against the old phone's card before you share it. Pair again in person. See the [steps, limits and device checks](../../docs/adr/0045-device-continuity.md).
+After a restore, open **Contacts** → **Recovered data**. If the archive includes the old device card, follow [Replace a lost phone](../../docs/USER-GUIDE.md#replace-a-lost-phone) to check the separate revocation file before you share it. Pair again in person.
 
 ### Local request storage
 

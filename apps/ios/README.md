@@ -137,17 +137,17 @@ After pairing, create a signed revocation for your own device. Save it separatel
 
 ### Files and nearby transfers in trial builds
 
-On the send screen, share a `.pact` attachment or save it in Files. The same options are available for a signed revocation. A revocation is public. Keep it safe. Open a file in Pact from the system menu or the saved directory. Select the paired device and confirm verification. Opening a file cannot unlock the journal, approve a request or apply a revocation.
+On the send screen, share a `.pact` attachment or save it in Files. The same options are available for a signed revocation. A revocation is public. Keep it safe. Open a file in Pact from the system menu or the saved directory. Select the paired device to verify a request or reply. A signed revocation needs separate confirmation. Pact finds the affected device from the signed event. Opening a file alone cannot unlock the journal, approve a request or apply a revocation.
 
 For Bluetooth, keep both apps in the foreground. Select **Send via Bluetooth** on one phone and **Receive via Bluetooth** on the other. On Android, show the code and scan it on the iPhone. Between iPhones, either phone can show the code. Only let the other phone scan it. The code identifies a temporary service and protects the transfer. It does not pair devices. After the transfer, verify the file as usual. A timeout or background entry stops the transfer. Start again with a new code.
 
 ### Deferred requests and device changes in trial builds
 
-Select a saved contact in **Requests**. A contact check or payment question can allow 24 hours for a reply. Family and device proposals keep the five-minute deadline.
+In **Requests**, select a saved contact. Use the [24-hour option](../../docs/USER-GUIDE.md#send-a-question-and-check-the-answer) for a contact check or a payment question. Family and device proposals keep the five-minute deadline.
 
 In **Contacts**, open **Link devices** to [introduce a linked phone](../../docs/USER-GUIDE.md#introduce-one-contact-to-the-linked-phone) or [change a receive key](../../docs/USER-GUIDE.md#change-a-receive-key) for one contact. In **Trust circle**, include only people who know one another. A member can ask for a signed revocation or forward one. Delivery is manual.
 
-After a restore, check the separate revocation file against the old phone's card before you share it. Pair again in person. See the [steps, limits and device checks](../../docs/adr/0045-device-continuity.md).
+After a restore, open **Contacts** → **Encrypted archive**. If the archive includes the old device card, follow [Replace a lost phone](../../docs/USER-GUIDE.md#replace-a-lost-phone) to check the separate revocation file before you share it. Pair again in person.
 
 ### Second device and archive in trial builds
 
@@ -158,7 +158,7 @@ After a restore, check the separate revocation file against the old phone's card
 
 After pairing, open **Encrypted archive** and confirm export. Write down the key before you close the screen. Save the `.pactarchive` file separately. Anyone with both items can read the archived history. The file does not contain the key.
 
-On a new installation, open **Encrypted archive** before pairing. Select the file, enter its key and confirm restore. Pact creates a new identity. The restored contact descriptions and history are read-only and unverified. You can delete them or apply the old haptics setting until restart. Pair each contact again to exchange requests.
+On a new installation, open **Encrypted archive** before pairing. Select the file, enter its key and confirm restore. Pact creates a new identity. Reopen the directory and select **Encrypted archive** to see the restored records and any replacement steps. The restored contact descriptions and history are read-only and unverified. You can delete them or apply the old haptics setting until restart. Pair each contact again to exchange requests.
 
 ### Release builds
 

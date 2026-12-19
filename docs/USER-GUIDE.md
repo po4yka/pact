@@ -13,6 +13,8 @@ Use test data only. Pact checks whether a device that you trust signed an answer
 
 For an exchange, set a screen lock on both phones. The device must support the signing keys. The local **Vault** and the saved contacts have separate locks. If a practice screen opens from the welcome guide, leave that tab and open it again. A release build cannot exchange requests.
 
+In either build, open **Vault** and select **Incoming requests** to check the local recipient key. Use **Check recipient key storage** to check that it matches the vault. **Rotate recipient key** changes that local key. It does not change the key that protects stored data or update a trial contact. For a paired phone, use [Change a receive key](#change-a-receive-key).
+
 For the build steps, see [iOS](../apps/ios/README.md) or [Android](../apps/android/README.md). The rest of this guide describes the trial. Use the same trial version on both phones. Older builds can reject newer saved data. Do not downgrade a phone with trial data.
 
 ## Pair two phones in person
@@ -47,7 +49,7 @@ Family and device proposals always have a five-minute window. A future date in a
 ### Transfer a request or reply
 
 - **Text.** Use **Send** and choose a messenger. On the receiving phone, copy the whole message. In Pact, use the paste button on iPhone or **Paste from a message** on Android.
-- **File.** Share or save a `.pact` file. Open it in Pact and verify it with the selected contact. The same file extension can carry a public signed revocation. Check what Pact asks you to do before you continue.
+- **File.** Share or save a `.pact` file. Select the paired device to verify a request or reply. A file of the same type can contain a public signed revocation. If Pact asks to apply a revocation when you expect a request, discard the file. After you confirm a revocation, Pact looks for a matching device card in the saved contacts. The signed event determines which device to block, regardless of the current selection.
 - **Bluetooth.** Select send on one phone and receive on the other. Show the Bluetooth code on Android and scan it on iPhone. With two phones on the same platform, either phone can show it. Keep the code private and both apps open. If the transfer stops, start again with a new code.
 
 A messenger can see who exchanged a message and when. Keep signed answers private. A recipient can share them with others. Cancelling a request stops acceptance on your phone. It cannot recall a copy you sent.
@@ -73,8 +75,8 @@ After pairing, keep three items in separate safe places away from your phone. Us
 ### Replace a lost phone
 
 1. Tell your contacts about the loss through a known channel. If you cannot supply the signed revocation, ask them to block the old phone locally. On iPhone, swipe left on the old device in **Contacts** and select **Revoke device**. On Android, select **Stop trusting this device**. Check the identifier first.
-2. On a fresh installation, open the saved contacts **before you pair**. Select **Encrypted archive** then **Open encrypted archive** on iPhone or **Restore archive** on Android. Select the file, enter the key and confirm. Pact creates a new identity. Reopen the directory to view the historical records.
-3. In **Replace a lost phone**, compare the old and new device identifiers. Select **Check the old revocation file** and open the separate `.pact` file. Share the verified file with the old phone's contacts. Each contact must receive, verify and apply it. Older archives without a device card cannot guide this check.
+2. On a fresh installation, open the saved contacts **before you pair**. Select **Encrypted archive** then **Open encrypted archive** on iPhone or **Restore archive** on Android. Select the file, enter the key and confirm. Pact creates a new identity. Reopen **Contacts** and authenticate. Select **Encrypted archive** on iPhone or **Recovered data** on Android to see the historical records and the replacement steps.
+3. If the archive contains the old device card, compare the old and new device identifiers under **Replace a lost phone**. Select **Check the old revocation file** and open the separate `.pact` file. Share the verified file with the old phone's contacts. Each contact must receive, verify and apply it. Older archives without a device card cannot guide this check.
 4. Pair again in person. If you have no usable archive, you can still pair the new phone in person. The list of contacts to pair again cannot tell you who blocked the old phone.
 
 ## Manage more than one phone
@@ -107,7 +109,7 @@ The recipient opens the update from the selected sender, checks the affected pho
 
 Finish outstanding requests first. On iPhone, select the contact in **Link devices**, then select **Change receive key**. On Android, open **Link my devices**, select **Change receive key**, then select the contact. Check the fingerprint. Create and send an offer. The contact opens it and returns a challenge. Open the challenge and send the proof back. The contact opens the proof to finish.
 
-Accepting an offer cancels open requests for that contact and stops delivery of saved replies. If requests pause, reopen the key change for that contact. Send the saved file again or reopen the same offer if Pact asks for it. Check that the contact got the proof before you start another change. You can still send requests to other contacts.
+When the other phone accepts the offer, it cancels open requests for that contact and stops sending saved replies. It cannot recall a reply that has already left the phone. If requests pause, reopen the key change for that contact. Send the saved file again or reopen the same offer if Pact asks for it. Check that the contact got the proof before you start another change. You can still send requests to other contacts.
 
 ## If something goes wrong
 

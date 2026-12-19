@@ -19,6 +19,7 @@ In the tables, **Both** means the feature is in each main app in both build mode
 | Capability | Rust | iOS | Android | Availability |
 | --- | --- | --- | --- | --- |
 | Local vault and data key rotation | [Encrypted SQLite records](../crates/pact-vault/src) | Keychain and system authentication | Keystore and system authentication | Both |
+| Local recipient key | [Verify or rotate the vault recipient seed](../crates/pact-ffi/src/vault.rs) | Vault → Incoming requests | Vault → Incoming requests | Both. This key is separate from the data encryption key and the trial journal. |
 | Practice and shortcuts | No signing operation | Exercises, open app, lock vault | Exercises, open app, lock vault | Both |
 | Payment terms | [Shared draft validation](../crates/pact-ffi/src/approval.rs) | Local preview or trial request | Local preview or trial request | Release preview only. Trial can ask for a signed reply. |
 | In-person pairing | [Offers and introductions](../crates/pact-trial/src/pairing.rs) | Animated QR and two comparisons | Animated QR and two comparisons | Trial |
@@ -38,7 +39,7 @@ In the tables, **Both** means the feature is in each main app in both build mode
 | Link two phones | [Proof and signed link](../crates/pact-trial/src/devices.rs) | Exchange device files | Exchange device files | Trial. Each phone keeps its own keys and permissions. |
 | Introduce a contact | [Consent and direct confirmation](../crates/pact-trial/src/introduction.rs) | Three-phone exchange | Three-phone exchange | Trial. The primary phone must know the contact in person. The new pair sees the origin of the link. |
 | Local trust circle | [Check and apply evidence](../crates/pact-trial/src/circle.rs) | Select members and exchange files | Select members and exchange files | Trial. One local circle. Manual delivery of self-revocation evidence. |
-| Change a receive key | [Offer, challenge and proof](../crates/pact-trial/src/rotation.rs) | Select one relationship | Select one relationship | Trial. Other relationships keep their routes. |
+| Change the receive key for one contact | [Offer, challenge and proof](../crates/pact-trial/src/rotation.rs) | Select one relationship | Select one relationship | Trial. Other relationships keep their routes. |
 | Export, restore and replace a phone | [Archive and replacement](../crates/pact-trial/src/archive/replacement.rs) | Export or import an encrypted file | Export or import an encrypted file | Trial. Restore history under a fresh identity. Check the separate self-revocation and pair again. |
 
 ## How to check a change
