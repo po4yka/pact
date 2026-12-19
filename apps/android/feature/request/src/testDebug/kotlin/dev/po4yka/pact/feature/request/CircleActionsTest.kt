@@ -13,6 +13,7 @@ import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.po4yka.pact.core.ffi.CircleMember
 import dev.po4yka.pact.core.ffi.CircleReport
+import dev.po4yka.pact.core.ffi.CircleStatus
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -27,14 +28,13 @@ class CircleActionsTest {
     @get:Rule val compose = createComposeRule()
 
     private val peer = phone(1)
-    private val revoked = phone(2, blocked = true, event = true)
+    private val revoked = phone(2, status = CircleStatus.Revoked)
 
     private fun phone(
         id: Int,
         member: Boolean = true,
-        blocked: Boolean = false,
-        event: Boolean = false,
-    ) = CircleMember(byteArrayOf(id.toByte()), "Phone", "ID-$id", member, blocked, event, false)
+        status: CircleStatus = CircleStatus.Paired,
+    ) = CircleMember(byteArrayOf(id.toByte()), "Phone", "ID-$id", member, status, false)
 
     @Test
     fun requireTwoDifferentMembersAndAnActiveRecipient() {
@@ -43,7 +43,7 @@ class CircleActionsTest {
         assertFalse(peer.canReportTo(phone(2, member = false)))
         assertFalse(phone(2, member = false).canReportTo(peer))
         assertTrue(revoked.canReportTo(peer))
-        assertTrue(phone(2, blocked = true).canReportTo(peer))
+        assertTrue(phone(2, status = CircleStatus.LocalBlock).canReportTo(peer))
     }
 
     @Test
@@ -65,7 +65,7 @@ class CircleActionsTest {
 
     @Test
     fun blockedPhonesCannotJoinOrActAsPeers() {
-        val outside = phone(3, member = false, blocked = true)
+        val outside = phone(3, member = false, status = CircleStatus.LocalBlock)
         compose.setContent {
             Themed {
                 Column {

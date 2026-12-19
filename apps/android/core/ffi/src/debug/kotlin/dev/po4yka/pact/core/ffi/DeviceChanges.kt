@@ -25,15 +25,23 @@ public class ContactIntroduction(
     public val packet: ByteArray,
 )
 
+public enum class CircleStatus {
+    Paired,
+    LocalBlock,
+    Revoked,
+}
+
 public class CircleMember(
     public val id: ByteArray,
     public val name: String,
     public val fingerprint: String,
     public val member: Boolean,
-    public val blocked: Boolean,
-    public val hasEvent: Boolean,
+    status: CircleStatus,
     public val introduced: Boolean,
-)
+) {
+    public val blocked: Boolean = status != CircleStatus.Paired
+    public val hasEvent: Boolean = status == CircleStatus.Revoked
+}
 
 public class CircleReport(
     public val subject: CircleMember,
@@ -47,8 +55,11 @@ internal fun TrialCircleMember.display(): CircleMember =
         name,
         fingerprint,
         member,
-        status != TrialCircleStatus.PAIRED,
-        status == TrialCircleStatus.REVOKED,
+        when (status) {
+            TrialCircleStatus.PAIRED -> CircleStatus.Paired
+            TrialCircleStatus.LOCAL_BLOCK -> CircleStatus.LocalBlock
+            TrialCircleStatus.REVOKED -> CircleStatus.Revoked
+        },
         introduced,
     )
 
