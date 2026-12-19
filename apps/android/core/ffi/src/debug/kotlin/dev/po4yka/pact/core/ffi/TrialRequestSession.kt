@@ -71,7 +71,11 @@ internal class TrialRequestSession(
 ) : PersistentRequests {
     private val signer: ApprovalSigner by lazy(signerFactory)
     private val mutex = Mutex()
-    private val current = AtomicReference<TrialExchange?>(null)
+    private val current =
+        ExchangeWindow<TrialExchange> {
+            it.lock()
+            it.close()
+        }
     private val signerFailure = AtomicReference<DecisionFailure?>(null)
     private val activeAction = AtomicReference<SigningAction?>(null)
     private val stepListener = AtomicReference<((AuthorizationStep) -> Unit)?>(null)
@@ -179,69 +183,67 @@ internal class TrialRequestSession(
         operationId: OperationId,
         decision: Decision,
         onStep: (AuthorizationStep) -> Unit,
-    ): SignedAnswer = mutex.withLock {
-        withContext(dispatcher) {
-            signerFailure.set(null)
-            activeAction.set(
-                when (decision) {
-                    Decision.Approve -> SigningAction.Approve
-                    Decision.Decline -> SigningAction.Decline
-                },
-            )
-            stepListener.set(onStep)
-            try {
-                val bytes =
-                    guard(exchange(), null) { it.decide(operationId.bytes, decision.toTrial()) }
-                SignedAnswer(bytes, decision)
-            } catch (error: TrialException) {
-                throw DecisionException(error.toDecisionFailure(signerFailure.get()))
-            } finally {
-                stepListener.set(null)
-                activeAction.set(null)
+    ): SignedAnswer {
+        val ticket = current.ticket()
+        return mutex.withLock {
+            withContext(dispatcher) {
+                signerFailure.set(null)
+                activeAction.set(
+                    when (decision) {
+                        Decision.Approve -> SigningAction.Approve
+                        Decision.Decline -> SigningAction.Decline
+                    },
+                )
+                stepListener.set(onStep)
+                try {
+                    val bytes =
+                        guard(ticket, null) { it.decide(operationId.bytes, decision.toTrial()) }
+                    SignedAnswer(bytes, decision)
+                } catch (error: TrialException) {
+                    throw DecisionException(error.toDecisionFailure(signerFailure.get()))
+                } finally {
+                    stepListener.set(null)
+                    activeAction.set(null)
+                }
             }
         }
     }
 
-    override fun lock() {
-        current.getAndSet(null)?.let {
-            it.lock()
-            it.close()
-        }
-    }
+    override fun lock() = current.lock()
 
     @Suppress("SwallowedException")
-    private suspend fun <T> call(intent: TrialIntent? = null, block: (TrialExchange) -> T): T =
-        mutex.withLock {
+    private suspend fun <T> call(intent: TrialIntent? = null, block: (TrialExchange) -> T): T {
+        val ticket = current.ticket()
+        return mutex.withLock {
             withContext(dispatcher) {
                 try {
-                    guard(exchange(), intent, block)
+                    guard(ticket, intent, block)
                 } catch (error: TrialException) {
                     throw RequestException(error.toRequestFailure())
                 }
             }
         }
-
-    private fun exchange(): TrialExchange {
-        current.get()?.let {
-            return it
-        }
-        val created = exchangeFactory(native)
-        current.set(created)
-        return created
     }
 
     private fun <T> guard(
-        exchange: TrialExchange,
+        ticket: AtomicReference<TrialExchange?>,
         intent: TrialIntent?,
         block: (TrialExchange) -> T,
-    ): T =
-        try {
-            block(exchange)
+    ): T {
+        val exchange = current.exchange(ticket) { exchangeFactory(native) }
+        return try {
+            block(exchange).also {
+                if (ticket !== current.ticket()) throw TrialException.Cancelled()
+            }
         } catch (error: TrialException) {
             val keep = intent != null && keepsExchange(intent, error)
-            if (!keep && current.compareAndSet(exchange, null)) exchange.close()
+            if (!keep && ticket.compareAndSet(exchange, null)) exchange.close()
+            throw error
+        } catch (error: IllegalStateException) {
+            if (ticket !== current.ticket()) throw TrialException.Cancelled()
             throw error
         }
+    }
 
     private inner class SignerNative : TrialNative, TrialManagement {
         override fun signManagementClassic(message: ByteArray, step: TrialStep): ByteArray =
