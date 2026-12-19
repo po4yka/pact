@@ -23,6 +23,17 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
+/** Only the typed failure can cross the adapter. Do not retain a native exception as a cause. */
+private inline fun <T> trialCall(block: () -> T): T {
+    val failure =
+        try {
+            return block()
+        } catch (error: TrialException) {
+            error.toRequestFailure()
+        }
+    throw RequestException(failure)
+}
+
 /** The number of system prompts of a decision: one for each Keystore key. */
 private const val AUTHORIZATION_PROMPTS: UByte = 2u
 
@@ -116,11 +127,7 @@ internal class TrialRequestSession(
 
     override suspend fun preview(payment: PaymentInput): RequestTerms.ClaimConfirmation =
         withContext(dispatcher) {
-            try {
-                trialPaymentPreview(payment.toTrial()).toModel()
-            } catch (error: TrialException) {
-                throw RequestException(error.toRequestFailure())
-            }
+            trialCall { trialPaymentPreview(payment.toTrial()).toModel() }
         }
 
     override suspend fun requestPayment(payment: PaymentInput): ByteArray = call {
@@ -162,21 +169,13 @@ internal class TrialRequestSession(
 
     override suspend fun pair() = call { it.pair() }
 
-    @Suppress("SwallowedException")
-    override fun qrParts(kind: QrKind, bytes: ByteArray): QrParts =
-        try {
-            TrialQrParts(TrialQrEncoder(kind.toTrial(), bytes))
-        } catch (error: TrialException) {
-            throw RequestException(error.toRequestFailure())
-        }
+    override fun qrParts(kind: QrKind, bytes: ByteArray): QrParts = trialCall {
+        TrialQrParts(TrialQrEncoder(kind.toTrial(), bytes))
+    }
 
-    @Suppress("SwallowedException")
-    override fun qrReader(kind: QrKind): QrReader =
-        try {
-            TrialQrReader(TrialQrDecoder(kind.toTrial()))
-        } catch (error: TrialException) {
-            throw RequestException(error.toRequestFailure())
-        }
+    override fun qrReader(kind: QrKind): QrReader = trialCall {
+        TrialQrReader(TrialQrDecoder(kind.toTrial()))
+    }
 
     @Suppress("SwallowedException")
     override suspend fun decide(
@@ -211,16 +210,11 @@ internal class TrialRequestSession(
 
     override fun lock() = current.lock()
 
-    @Suppress("SwallowedException")
     private suspend fun <T> call(intent: TrialIntent? = null, block: (TrialExchange) -> T): T {
         val ticket = current.ticket()
         return mutex.withLock {
             withContext(dispatcher) {
-                try {
-                    guard(ticket, intent, block)
-                } catch (error: TrialException) {
-                    throw RequestException(error.toRequestFailure())
-                }
+                trialCall { guard(ticket, intent, block) }
             }
         }
     }
@@ -232,15 +226,13 @@ internal class TrialRequestSession(
     ): T {
         val exchange = current.exchange(ticket) { exchangeFactory(native) }
         return try {
-            block(exchange).also {
-                if (ticket !== current.ticket()) throw TrialException.Cancelled()
-            }
+            block(exchange).also { current.requireCurrent(ticket) }
         } catch (error: TrialException) {
             val keep = intent != null && keepsExchange(intent, error)
             if (!keep && ticket.compareAndSet(exchange, null)) exchange.close()
             throw error
         } catch (error: IllegalStateException) {
-            if (ticket !== current.ticket()) throw TrialException.Cancelled()
+            current.requireCurrent(ticket)
             throw error
         }
     }

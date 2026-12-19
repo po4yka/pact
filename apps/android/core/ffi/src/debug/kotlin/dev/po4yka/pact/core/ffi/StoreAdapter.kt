@@ -51,8 +51,7 @@ internal fun TrialHistory.toModel(): RequestRecord =
             TrialStatus.REVOKED -> RecordStatus.Revoked
             TrialStatus.INVALID -> RecordStatus.Invalid
         },
-        payment?.toModel(),
-        isPayment,
+        if (isPayment) PaymentRecord(payment?.toModel()) else null,
         relationshipId.toHexString(),
     )
 

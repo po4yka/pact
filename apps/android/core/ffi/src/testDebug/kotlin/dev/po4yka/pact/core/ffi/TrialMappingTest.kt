@@ -9,6 +9,7 @@ import dev.po4yka.pact.core.ffi.generated.trial.TrialException
 import dev.po4yka.pact.core.ffi.generated.trial.TrialFactStatus
 import dev.po4yka.pact.core.ffi.generated.trial.TrialFactSubject
 import dev.po4yka.pact.core.ffi.generated.trial.TrialFreshnessProfile
+import dev.po4yka.pact.core.ffi.generated.trial.TrialHistory
 import dev.po4yka.pact.core.ffi.generated.trial.TrialIntent
 import dev.po4yka.pact.core.ffi.generated.trial.TrialIntentKind
 import dev.po4yka.pact.core.ffi.generated.trial.TrialKeyDataStatus
@@ -19,6 +20,7 @@ import dev.po4yka.pact.core.ffi.generated.trial.TrialResult
 import dev.po4yka.pact.core.ffi.generated.trial.TrialResultFact
 import dev.po4yka.pact.core.ffi.generated.trial.TrialReview
 import dev.po4yka.pact.core.ffi.generated.trial.TrialReviewTerms
+import dev.po4yka.pact.core.ffi.generated.trial.TrialStatus
 import dev.po4yka.pact.core.ffi.generated.trial.TrialTrustState
 import java.time.Instant
 import java.util.Locale
@@ -31,6 +33,17 @@ import org.junit.Test
 @Suppress("TooManyFunctions") // One test for each mapping.
 class TrialMappingTest {
     private val id = ByteArray(OPERATION_ID_SIZE) { it.toByte() }
+
+    @Test
+    fun historyKeepsThePaymentKindAfterTheTermsExpire() {
+        val payment = TrialPayment("500.00 GEL", "GEL", "Dana", "Ab01 0012", "Rent")
+        val history = TrialHistory(id, "Phone", false, 1uL, TrialStatus.APPROVED, payment, true)
+        assertEquals(payment.toModel(), history.toModel().payment)
+        val expired = history.copy(payment = null)
+        assertTrue(expired.toModel().isPayment)
+        assertNull(expired.toModel().payment)
+        assertFalse(expired.copy(isPayment = false).toModel().isPayment)
+    }
 
     @Test
     fun reviewCopiesEachValue() {

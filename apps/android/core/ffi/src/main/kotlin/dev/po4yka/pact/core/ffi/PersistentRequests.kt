@@ -39,16 +39,21 @@ public enum class RecordStatus {
     Invalid,
 }
 
-/** The core removes full payment terms at the retention deadline. */
-public class RequestRecord(
+/** A payment remains a payment when the core removes its terms at the retention deadline. */
+internal class PaymentRecord(val terms: RequestTerms.ClaimConfirmation?)
+
+public class RequestRecord
+internal constructor(
     public val deviceName: String,
     public val incoming: Boolean,
     public val created: Instant,
     public val status: RecordStatus,
-    public val payment: RequestTerms.ClaimConfirmation?,
-    public val isPayment: Boolean,
+    paymentRecord: PaymentRecord?,
     public val relationship: String,
-)
+) {
+    public val payment: RequestTerms.ClaimConfirmation? = paymentRecord?.terms
+    public val isPayment: Boolean = paymentRecord != null
+}
 
 /** A single active relationship, including the exact committed bytes for redelivery. */
 public class ResumedContact(

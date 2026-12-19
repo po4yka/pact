@@ -14,8 +14,12 @@ internal class ExchangeWindow<T : Any>(private val retire: (T) -> Unit) {
 
     fun ticket(): AtomicReference<T?> = current.get()
 
-    fun exchange(ticket: AtomicReference<T?>, create: () -> T): T {
+    fun requireCurrent(ticket: AtomicReference<T?>) {
         if (ticket !== current.get()) throw TrialException.Cancelled()
+    }
+
+    fun exchange(ticket: AtomicReference<T?>, create: () -> T): T {
+        requireCurrent(ticket)
         ticket.get()?.let {
             return it
         }
