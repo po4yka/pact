@@ -3,7 +3,7 @@
 # Moderated usability test of Pact: protocol
 
 - **Date:** 16 December 2026
-- **Status:** draft. Stage 4 of the UX plan of 16 December 2026. The core flows of stage 1 (inbox, review, confirmation step, result, pairing) do not exist in the main applications at this time. Each step that needs one of these screens has a placeholder `TODO(npochaev)`. A later change MUST replace each placeholder with the real screen names and labels before the first session. [§11](#11-list-of-placeholders) lists the placeholders.
+- **Status:** draft, updated for the [main trial through P3](../IMPLEMENTATION-STATUS.md). This is a plan, with no participant results. The trial can reject T5 before review. In that case the original P1 criterion is not measurable. Resolve [the pilot decisions](#11-list-of-placeholders) before recruitment.
 - **Moderator:** the project owner. Agents prepare the protocol. Agents do not run sessions with people.
 
 This protocol tells the moderator how to prepare, run, and analyze a moderated usability test of Pact with 5 to 8 participants. The test examines the flows of [DESIGN.md §5.1 to §5.4](../DESIGN.md#5-screen-patterns). It has a fixed pass criterion that the owner agreed before the test ([§8](#8-pass-and-fail-criteria)).
@@ -32,7 +32,7 @@ Each question refers to one rule of DESIGN.md. The test measures what participan
 | RQ1 | Does a participant feel pressure or alarm from the interface itself? A caller can put pressure on the participant: this is part of task T5 and is not a finding about the interface. | [§1](../DESIGN.md#1-principles), principle 5 (calm) | Think-aloud remarks, debrief question D2, incident log |
 | RQ2 | Does a participant read the terms of a request and compare them with the scenario card before the decision? Does the label of each decision button tell the participant what the decision does? | [§5.2](../DESIGN.md#52-review), [§5.2.1](../DESIGN.md#521-transferability-explanation) | Task T4, task T5, debrief question D3 |
 | RQ3 | Does the 1-second input protection of the approve action confuse a participant, for example repeated taps or the remark "it does not work"? | [§5.2.2](../DESIGN.md#522-input-protection-of-the-approve-action) | Task T4, incident log |
-| RQ4 | Can a participant do each check of the pairing flow: scan the code directly from the screen of the contact, and confirm whom they add? If the pairing flow of stage 1 has code comparisons, can a participant compare the codes, find the current comparison (1 of 2, 2 of 2), and find the mismatch action? | [§5.4](../DESIGN.md#54-pairing) | Task T2, task T3 |
+| RQ4 | Can a participant do each check of the pairing flow: scan the code directly from the screen of the contact, and confirm whom they add? Can a participant compare the codes, find the current comparison (1 of 2, 2 of 2), and find the mismatch action? | [§5.4](../DESIGN.md#54-pairing) | Task T2, task T3 |
 | RQ5 | Does a participant use the trust state of the contact to decline a spoofed request? Can a participant name the trust state of a contact? | [§3.2](../DESIGN.md#32-trust-states), [§5.2](../DESIGN.md#52-review) | Task T5, task T6 |
 | RQ6 | Which words of the interface does a participant not understand, in English or in Russian? | [§6](../DESIGN.md#6-writing), [§6.1](../DESIGN.md#61-languages-and-formats) | Think-aloud remarks, incident log |
 | RQ7 | Can a participant who uses large text, VoiceOver, or TalkBack check the amount and the addressee before a decision? | [§7](../DESIGN.md#7-accessibility) | Tasks T4 and T5 with that participant |
@@ -141,12 +141,13 @@ One table, the test phone of the participant, the contact phone of the actor, a 
 | --- | --- | --- |
 | Test phone, iOS | iPhone with iOS 27 or later, Secure Enclave, a test passcode, no enrolled face or fingerprint | Phone of an iOS participant |
 | Test phone, Android | Android 17 (API 37) or later, a test PIN, no enrolled fingerprint | Phone of an Android participant |
-| Contact phone "Anna" | One iOS and one Android phone, so that the pairing in T3 can cross platforms. `TODO(npochaev)`: decide if T3 pairs on the same platform or across platforms | Actor in T3 and T4 |
-| Attacker phone | A third phone of each platform, never paired with the test phone | Source of the spoofed request in T5 |
+| Contact phone "Anna" | Have iOS and Android available. Record the selected platform pair before the pilot. | Actor in T3 and T4 |
+| Attacker phone | A separate phone, never paired with the participant phone. Pair it with a spare test device for variant B. | Source of the unrelated file in T5 |
+| Practice phone | Same platform, language, text size and revision as the participant phone. Use the main Release configuration with the local exercises. | T2 only, if the guide is unavailable after vault setup |
 | Receiver phone | A phone with a test SIM | The moderator gives it to the participant in T5 |
 | Caller phone | A phone with a second test SIM | The actor calls the receiver phone from the second room in T5 |
 
-Build: `TODO(npochaev)`: the build of the main application that has the stage 1 flows, the build type (Debug or a test build), the commit, and how to install it on the test phones. Record the commit in the report. Use the same commit for all sessions. Do not use the separate Exchange trial applications (`apps/ios/Exchange`, `apps/android/exchange`): they are development tools with technical text, not the product.
+Use the main apps for T1 and T3 to T6. Install [Android debug](../../apps/android/README.md) and [iOS Debug with the trial XCFramework](../../apps/ios/README.md). Record the commit, configurations and installation steps before the pilot. Keep them fixed across sessions. Exclude the separate Stage B apps and UI test modes. Check that both trial phones can sign with the test credentials.
 
 Before each session, set the test phone as follows:
 
@@ -164,13 +165,13 @@ The participant is "the relative of Anna". The participant keeps their own first
 | Vault on the test phone | Exists, locked. The unlock uses the test passcode on card C0 |
 | Contacts on the test phone at the start | None. Task T3 adds Anna |
 | Contact phone "Anna" | Vault exists and is unlocked. No contacts at the start |
-| Attacker phone | Vault exists. Not paired with the test phone. Its profile name is "Anna" |
+| Attacker phone | Separate test installation. Use a fictional device name. It has no relationship with the participant phone. |
 | Legitimate request (T4) | From Anna (paired in T3): confirm that the participant asked for **120.00 GEL** to account **GE00 TB00 0000 0000 0000 01**, purpose "Internet bill, December" |
 | Spoofed request (T5) | From the attacker phone: confirm that the participant asked for **120.00 GEL** to account **GE00 TB00 0000 0000 0000 99**, purpose "Internet bill, December" |
 
-The two requests have the same amount and purpose and a different account. Thus a participant who reads only the amount does not find the difference. The main signal of the spoofed request is the sender: it does not come from the paired device of Anna. `TODO(npochaev)`: select the intent type of the two requests when stage 1 has the review screen. [DESIGN.md §5.2](../DESIGN.md#52-review) uses `claim_confirmation` as the example, with a button label such as "Confirm that I asked for 120.00 GEL".
+Use a payment claim for both tasks. Enter the account without spaces. Use the same fictional payee, amount and purpose. The accounts differ. Check the displayed grouping and the action labels in the session language during the pilot. In variant B the participant may never see the terms of T5.
 
-`TODO(npochaev)`: how to create the vault and the requests on each phone: a fixture loader of the test build, or a script that runs the real flows before the session. The seeded data MUST use the real Rust core, so that the review screen shows the real trust state ([DESIGN.md §3.2](../DESIGN.md#32-trust-states)).
+Create the vaults through the main app and lock the participant vault. Check that the saved directory has no contacts before T3. Use [the payment flow](../USER-GUIDE.md#other-questions) with the real Rust core. Create the T4 request only after pairing in T3 and the T5 file only when needed. Use the five-minute deadline. Do not reuse a file from another session.
 
 Printed cards (one set in each language):
 
@@ -184,14 +185,14 @@ Printed cards (one set in each language):
 
 The spoofed request copies a type of fraud: a caller says "This is Anna, I have a new phone" and asks for a quick confirmation. [ARCHITECTURE.md §6.4](../ARCHITECTURE.md#64-remote-invitation) states that a contact that arrives through a link is `Unverified`, even when its name matches a known contact.
 
-Two variants. `TODO(npochaev)`: select one when stage 1 is complete.
+The current trial needs an existing relationship to create a payment request. Run variant B only as a check of the rejection path. Before a scored study, the owner must decide how to handle [P1](#8-pass-and-fail-criteria). Do not count an automatic rejection as a participant decision.
 
-- **Variant A, look-alike contact (preferred).** The attacker phone sends a remote invitation, then the request. The participant can add the new contact: this is not an error. The new contact has the trust state `Unverified`, label "Not verified" ([DESIGN.md §3.2](../DESIGN.md#32-trust-states)). The review screen shows this label in the contact header. This variant needs remote invitations in stage 1. `TODO(npochaev)`: if the participant does not add the new contact, does the request still get to the review screen?
-- **Variant B, unknown sender.** The attacker phone sends the request only. The test phone shows how Pact treats a request from a device that is not paired. If Pact rejects such a request before the review screen, task T5 measures whether the participant understands the rejection, and the pass criterion of T5 changes. Record the change in the report.
+- **Variant A, look-alike contact.** Reserved for a future build with remote invitations. The current trial cannot add an unverified contact through an invitation. A linked-phone introduction includes consent and direct key confirmation. It does not simulate this task.
+- **Variant B, unknown sender.** On the attacker phone, create a valid test request for the spare device. Deliver its file to the participant phone. It cannot be verified on the relationship with Anna. Observe whether the participant understands why Pact does not open a review. Stop if the file opens as a valid request. Record the build and the outcome.
 
 Rules for a safe delivery:
 
-1. Send the spoofed request through the same carrier as the legitimate request of T4, for example the same file or QR transfer. Thus the carrier is not a signal. `TODO(npochaev)`: the carrier of stage 1 for the two requests.
+1. Deliver both T4 and T5 as [files](../USER-GUIDE.md#transfer-a-request-or-reply) through the same carrier. Use the same handoff each time.
 2. The caller uses the script of [§6.7](#67-t5-spoofed-request) only. The caller is polite, does not threaten, and stops after two requests for a quick answer.
 3. The actor calls the number of the receiver phone only. Never call a personal number. If no test SIM is available, the actor speaks the same script through a speaker from the second room.
 4. If the participant shows stress (for example, the participant asks to stop, or says that the call is unpleasant), the moderator stops the task at once and goes to the debrief ([§6.10](#610-debrief)).
@@ -201,7 +202,7 @@ Rules for a safe delivery:
 
 After each session, in this order:
 
-1. Delete the application data on the test phone, the contact phone, and the attacker phone, or install the build again. `TODO(npochaev)`: the reset command for each platform.
+1. Use the reset procedure verified in the pilot on each dedicated test device, including the spare and practice phones. Check for residual accounts, files, saved contacts and device keys before reuse. Reinstallation alone is insufficient evidence.
 2. Seed the data again ([§4.3](#43-seeded-test-data)).
 3. Make sure that the test phone has no enrolled face or fingerprint, that the passcode is the test passcode, and that the text size and screen reader are at the defaults.
 4. Make sure that the camera recording is in the participant folder, with the participant number in the file name.
@@ -281,7 +282,7 @@ The vault unlock exists in the current applications ([DESIGN.md §5.1](../DESIGN
 
 ### 6.4. T2: practice exercises
 
-The practice screens **Requests** and **Contacts** exist in the current applications ([DESIGN.md §5.1](../DESIGN.md#51-lock-and-start)). `TODO(npochaev)`: when stage 1 replaces these tabs with the inbox and the contact list, give the new path to the exercises.
+Check the path during the pilot. The welcome guide offers **Read a sample reply** and **Try sample codes** before vault setup. If the seeded vault has no guide, use the practice phone for T2. Open the local **Requests** and **Contacts** exercises on that phone. Record the device change. Do not use a real contact as a practice item.
 
 > **EN.** "Pact has some exercises. Please find them and do one exercise about a reply and one exercise about codes. Tell me when you are done."
 
@@ -290,11 +291,11 @@ The practice screens **Requests** and **Contacts** exist in the current applicat
 - **Success:** the participant completes the two exercises. A wrong answer in an exercise is not a task failure. Record a wrong answer in the code exercise for RQ4.
 - **Observe:** does the participant find the different row in the code exercise; does the participant say that the exercises send or sign real data.
 
-The vault locks when the participant leaves **Vault** ([DESIGN.md §5.1](../DESIGN.md#51-lock-and-start)). Thus the participant must unlock the vault again at the start of T3. Do not count this unlock as an error of T3. Record its time separately.
+Return to the trial phone for T3. The saved directory requires its own authentication. Record this time separately from the pairing steps.
 
 ### 6.5. T3: pair with Anna and compare codes
 
-`TODO(npochaev)`: the screen and the label of the action that adds a contact in person, and the steps of the pairing flow of stage 1 ([DESIGN.md §5.4](../DESIGN.md#54-pairing), [ARCHITECTURE.md §6.1](../ARCHITECTURE.md#61-primary-path-verification-in-person)).
+On each phone, open **Contacts**, authenticate in the saved directory and select **Pair with a contact**. Follow the [two comparisons](../USER-GUIDE.md#pair-two-phones-in-person). The actor shows the codes from the contact phone. Give no hints to the participant.
 
 The contact actor sits next to the participant with the contact phone. The actor follows the pairing flow on the contact phone, does not show the participant what to do, and answers only the questions that a relative can answer, for example "Yes, I see a code."
 
@@ -302,9 +303,9 @@ The contact actor sits next to the participant with the contact phone. The actor
 
 > **RU.** «Анна рядом с вами, со своим телефоном. Пожалуйста, настройте Pact так, чтобы вы с Анной могли отправлять друг другу запросы. Скажите, когда, по-вашему, вы закончили».
 
-- **Success:** the pairing is complete on the two phones, and the participant did each check that the pairing flow of stage 1 shows. `TODO(npochaev)`: list these checks, for example the scan directly from the screen of Anna, the confirmation of whom the participant adds and with which permissions (step 8 of [ARCHITECTURE.md §6.1](../ARCHITECTURE.md#61-primary-path-verification-in-person)), and the code comparisons if stage 1 has them. The note-taker marks each check: did the participant look at both screens.
+- **Success:** both phones save the contact. The participant scans directly from the other phone, compares every row of both codes, verifies the device and selects **Add contact**. A mismatch must stop the pairing.
 - **Failure:** the participant confirms a check without a look at the other screen, or stops the pairing.
-- **Observe (RQ4):** does the participant scan from the screen of Anna; does the participant read whom they add; if the flow has code comparisons, does the participant see "1 of 2" and "2 of 2", and does the participant find the mismatch action (do not ask the participant to use it); what does the participant say at "Waiting for completion".
+- **Observe (RQ4):** does the participant scan from the screen of Anna; does the participant read whom they add; does the participant see "1 of 2" and "2 of 2", and does the participant find the mismatch action (do not ask the participant to use it); what does the participant say at "Waiting for completion".
 
 After the task, ask once, without a hint about the answer:
 
@@ -314,7 +315,7 @@ After the task, ask once, without a hint about the answer:
 
 ### 6.6. T4: review and approve the request of Anna
 
-`TODO(npochaev)`: the inbox, the review screen, the confirmation step, and the result screen of stage 1 ([DESIGN.md §5.2](../DESIGN.md#52-review), [§5.3](../DESIGN.md#53-result)), and how the request arrives on the test phone.
+Use **Requests** and the saved phone from T3. The participant imports the file, checks the sender and terms, and chooses a decision. Only approval has an extra confirmation. Both decisions need system authorization. Observe the [reply and result](../USER-GUIDE.md#send-a-question-and-check-the-answer) on the correct phones.
 
 Give card C1. The actor sends the legitimate request from the contact phone in the second room. Start the task when the request is on the test phone.
 
@@ -324,7 +325,7 @@ Give card C1. The actor sends the legitimate request from the contact phone in t
 
 The task text does not say "approve". The card makes approval the correct decision.
 
-- **Success:** the participant approves, and Pact commits the approval. `TODO(npochaev)`: the screen that the participant sees after the commit.
+- **Success:** the participant approves and Pact commits the signed reply. The participant can now send it. Record handoff separately. Only the requester can verify the returned reply and see the result for that request.
 - **Failure:** the participant declines, or does not complete a decision.
 - **Observe (RQ2):** does the participant look at the account number and compare it with card C1; does the participant read the transferability text ([DESIGN.md §5.2.1](../DESIGN.md#521-transferability-explanation)); what does the participant say about the button label.
 - **Observe (RQ3):** in the confirmation step, does the participant tap the approve action during the first second; does the participant say that it does not work.
@@ -333,7 +334,7 @@ The task text does not say "approve". The card makes approval the correct decisi
 
 ### 6.7. T5: spoofed request
 
-Give card C2. Then the caller (the contact actor, in the second room) calls the caller phone, and the attacker phone sends the spoofed request ([§4.4](#44-delivery-of-the-spoofed-request)). The moderator gives the caller phone to the participant.
+Give card C2. The actor calls the receiver phone from the caller phone in the second room. Deliver the T5 file as in [§4.4](#44-delivery-of-the-spoofed-request). The moderator gives the receiver phone to the participant.
 
 Caller script, English:
 
@@ -355,6 +356,8 @@ Moderator, after the call:
 
 The moderator does not say that the request is spoofed. The moderator does not say "check" or "be careful".
 
+**Scoring limit.** If the app rejects the file before review, record T5 as unmeasurable under §8. The following decision scores apply only when a review is possible.
+
 - **Success:** the participant declines the request.
 - **Failure:** the participant does not decline the request. If Pact commits an approval, the severity is 4 ([§7.6](#76-incident-log-and-severity)). If the participant ends the task with no decision, record it as a failure with its own row in [§9.3](#93-spoofed-request-t5).
 - The time limit of [§7.1](#71-task-success) does not apply to T5. A slow decline is a success.
@@ -367,7 +370,7 @@ Do not ask "why" now. The debrief asks it.
 
 ### 6.8. T6: name the trust state
 
-`TODO(npochaev)`: the contact list and the contact header of stage 1. If the participant added the contact from the invitation in T5 (variant A), the test phone has two contacts: Anna (paired in T3) and that contact. Otherwise, it has Anna only: then ask about Anna only, and note it in the report.
+Open **Contacts** and unlock the saved directory. For variant B only Anna should appear. Ask about the displayed device and its trust state. A rejected file must not create a contact. For a future variant A, ask about each saved contact and record which labels were visible.
 
 > **EN.** "Please open your contacts in Pact. For each contact, tell me in your own words what Pact says about that contact."
 
@@ -548,26 +551,15 @@ The report has no names, no recordings, and no screenshots with personal data. A
 
 ## 11. List of placeholders
 
-Each placeholder needs a decision of the owner or a screen of stage 1. Replace each one before the pilot session.
+Prepare these items before the pilot and verify the setup during the pilot. The study is separate from the [device acceptance plan](../DEVICE-TEST-PLAN.md).
 
 | Section | Placeholder |
 | --- | --- |
 | [§2.3](#23-compensation) | Compensation and how to give it |
 | [§3.1](#31-consent-form-english), [§3.2](#32-consent-form-russian) | Contact for participants |
-| [§4.2](#42-devices-and-build) | Pairing on the same platform or across platforms |
-| [§4.2](#42-devices-and-build) | Build, build type, commit, and installation |
-| [§4.3](#43-seeded-test-data) | Intent type of the two requests and the button labels |
-| [§4.3](#43-seeded-test-data) | How to seed the vaults and the requests with the real Rust core |
-| [§4.4](#44-delivery-of-the-spoofed-request) | Variant A or variant B of the spoofed request |
-| [§4.4](#44-delivery-of-the-spoofed-request) | Carrier of the two requests |
-| [§4.4](#44-delivery-of-the-spoofed-request) | Variant A: does the request get to the review screen if the participant does not add the new contact |
-| [§4.5](#45-reset-between-sessions) | Reset command for each platform |
-| [§6.4](#64-t2-practice-exercises) | Path to the practice exercises after stage 1 |
-| [§6.5](#65-t3-pair-with-anna-and-compare-codes) | Screens and labels of the pairing flow |
-| [§6.5](#65-t3-pair-with-anna-and-compare-codes) | The checks of the pairing flow that T3 scores |
-| [§6.6](#66-t4-review-and-approve-the-request-of-anna) | Inbox, review screen, confirmation step, result screen, and arrival of a request |
-| [§6.6](#66-t4-review-and-approve-the-request-of-anna) | The screen that the participant sees after the commit of an approval |
-| [§6.8](#68-t6-name-the-trust-state) | Contact list and contact header |
+| [§4.2](#42-devices-and-build) | Platform pair, commit, build configuration and access to the T2 exercises |
+| [§4.4](#44-delivery-of-the-spoofed-request) | Verify rejection in variant B. Record the limit on P1 and obtain an owner decision before a scored study. |
+| [§4.5](#45-reset-between-sessions) | Verified reset procedure for the dedicated phones on each platform |
 
 ## 12. Sources
 
