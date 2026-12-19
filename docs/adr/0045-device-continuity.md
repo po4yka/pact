@@ -44,6 +44,6 @@ Pair again in person. The list omits blocked and already paired contacts. An emp
 
 ## Storage and acceptance
 
-Journal version 3 extends the nine fields of version 2 with introduction state and circle membership. A pin can carry rotation state. A deferred window adds two fields. Older builds can reject the extended journal and archives. Do not downgrade an installation with trial data.
+The [journal writer](../../crates/pact-trial/src/journal/codec.rs) selects version 3 when it stores introduction state, circle membership or a pin with rotation state. The eleven fields include the nine fields of [version 2](0041-verified-device-links.md#verification-and-storage), introduction state and circle membership. A deferred window adds two fields inside a live operation. The outer version alone cannot establish compatibility. Older builds can reject the extended journal and archives. Do not downgrade an installation with trial data.
 
 On physical iOS and Android devices, repeat the five workflows in both directions. Check restart, reboot, delayed delivery, wrong file, lock during approval and interrupted storage. Verify a rejected introduction, removal from a circle, duplicate evidence, a late reply across a key change and a revocation for a different restored phone. Confirm that a fresh installation cannot use the lost phone's permissions.

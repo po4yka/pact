@@ -2,11 +2,11 @@
 
 # 39. Persistent requests and revocation
 
-Status: candidate. This decision extends ADR-038 in candidate builds only.
+Status: candidate. This decision extends [ADR-038](0038-candidate-decisions-and-trial-path.md) in candidate builds only.
 
 ## Common policy
 
-The application and the candidate exchange use `pact-trust`. After a restart, an interactive request keeps the initial boot identifier and both clock readings. The interval cannot exceed five minutes. A different boot, a clock before its initial value, or expiry on either clock closes the request. If no boot identifier is available, an identifier for the process closes open requests at process death. Full terms stay in the journal for at most 90 days.
+The application and the candidate exchange use `pact-trust`. After a restart, an interactive request keeps the initial boot identifier and both clock readings. The interval cannot exceed five minutes. A different boot, a clock before its initial value, or expiry on either clock closes the request. If no boot identifier is available, an identifier for the process closes open requests at process death. Full terms stay in the journal for at most 90 days. The [deferred option](0045-device-continuity.md#deferred-checks-and-claims) has separate deadline and reboot rules.
 
 ## Self-revocation
 
@@ -20,7 +20,9 @@ The shared policy does not authorize release of a capsule. A production exchange
 
 The persistent constructor uses a separate encrypted file and device-only Keychain or Keystore items. A system authorization opens the journal key before Rust uses the store. A lock cancels pending authorization and closes access to the key. The native adapter authenticates the file before it passes bytes to Rust. The buffer includes the local receive seed. The app must not log, share, or back up this buffer. The approval and management signing keys stay in the platform provider. A new session checks both public pairs and the receive key against the saved card. Each new relationship has its own introductions and routing references. A repeated device identifier or signing key cannot replace an active or revoked pin. A stable card discloses the same device identifier to contacts during pairing.
 
-The version 1 deterministic CBOR snapshot has seven fields. [Version 2](0041-verified-device-links.md#verification-and-storage) adds device events and [restored data](0043-trial-data-recovery.md). They are version 1, the local offer, the 32-byte receive seed, the first approval flag, the pins, the history and the authenticated replay index. The maximum size is 4 MiB. The reader checks at most 64 pins, 4096 history rows and 32768 replay entries. Each pin holds the second comparison digest, relationship identifier, peer offer, two introductions, revocation flag, evidence and optional live operation. The replay key is the relationship identifier and the signed request identifier. Each relationship binds two fixed devices at epoch one. The history shows the device fingerprint from the saved card, even for a revoked contact. The device name alone cannot distinguish contacts.
+The version 1 deterministic CBOR snapshot has seven fields. They are version 1, the local offer, the 32-byte receive seed, the first approval flag, the pins, the history and the authenticated replay index. [Version 2](0041-verified-device-links.md#verification-and-storage) adds device events and [restored data](0043-trial-data-recovery.md). [Version 3](0045-device-continuity.md#storage-and-acceptance) adds introduction state and circle membership. These numbers refer to the trial journal, independently of the SQLite vault schema.
+
+The maximum size is 4 MiB. The reader checks at most 64 pins, 4096 history rows and 32768 replay entries. Each pin holds the second comparison digest, relationship identifier, peer offer, two introductions, revocation flag, evidence and optional live operation. The replay key is the relationship identifier and the signed request identifier. Each relationship binds two fixed devices at epoch one. The history shows the device fingerprint from the saved card, even for a revoked contact. The device name alone cannot distinguish contacts.
 
 A contact can have one active request at a time. Other contacts can have independent open requests. A pending request keeps its signed content and exact outbound packet. An incoming request keeps verified content. A new review gets a fresh operation identifier. A committed reply is available for redelivery until expiry or the next operation. After a lock, the app must reopen the store and select the contact. Deletion of completed history preserves the replay index, active requests, the first approval flag and revoked devices.
 

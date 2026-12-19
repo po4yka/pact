@@ -6,17 +6,17 @@ The crates of this directory are the Rust core of Pact. `docs/ARCHITECTURE.md` �
 
 ## Status
 
-The core implements the encrypted local vault. The secure storage of secrets crosses the FFI to the Keychain and Keystore adapters. The request protocol is still a candidate.
+The core implements the encrypted local vault. The secure storage of secrets crosses the FFI to the Keychain and Keystore adapters. The [release API](../docs/adr/0040-release-payment-preview.md) can check a payment draft locally. Only a build with the trial feature includes the [candidate exchange](../docs/adr/0039-persistent-requests.md). The [Stage B applications](../tools/compatibility/approval-exchange/README.md) have a separate Rust workspace.
 
 | Crate | Content at this time |
 | --- | --- |
 | `pact-types` | The identifier types, the counters, `OperationToken`, the time types, the profile list, and the error categories |
 | `pact-crypto` | The native provider interfaces of `docs/ARCHITECTURE.md` §15.2, the fail-closed provider, the secret buffer type `SecretBytes`, the checked operations of the secure storage, and the verification of the two `Pact-Sign-1` signatures over exact bytes |
-| `pact-ffi` | Typed vault operations, the storage callback, the fixed-size C transfer, the panic boundary, and the records of the review model |
-| `pact-protocol` | The decoder and encoder of the candidate `ApprovalRequest` payload, the candidate signed object of a request with the verification of both signatures, the candidate review model `PreparedApproval`, critical text, amounts with the formatting rules of version 1, and payment details |
+| `pact-ffi` | Typed vault operations, the storage callback, the fixed-size C transfer, the panic boundary, review and result records, payment preview and the release policy |
+| `pact-protocol` | [Request and response formats](../protocol/schemas/README.md), verification of signed objects, route binding, review and result models, critical text, payment formatting, family actions and device proposals |
 | `pact-trust` | Interactive lifetime across restarts, history retention and verification of a device self-revocation |
-| `pact-trial` | The candidate exchange, persistent contacts, encrypted capsules, payment claims, history, revocation, device links and encrypted recovery. Only debug and trial builds use this crate |
-| `pact-codec`, `pact-policy`, `pact-vault` | Deterministic CBOR, policy checks and the local encrypted vault |
+| `pact-trial` | Pairing, encrypted capsules, the persistent journal, history, revocation, device links, alert tags and encrypted recovery. [Device workflows](../docs/adr/0045-device-continuity.md) include deferred requests, introductions, circle reports, receive key changes and replacement |
+| `pact-codec`, `pact-policy`, `pact-vault` | Deterministic CBOR, recipient key access policy and the local encrypted vault |
 | `pact-transport` | Bounded capsule files and QR-bound Bluetooth LE framing for the trial exchange |
 | `pact-test-vectors` | Reserved for shared vectors |
 
@@ -40,9 +40,9 @@ A crate depends only on crates that are above it in this table. The graph has no
 
 Rules:
 
-- `pact-ffi` is the only crate that Swift and Kotlin call. No other crate in `crates/` depends on `pact-ffi`. The optional `pact-trial` crate uses a separate `uniffi` namespace. The binding generator in `tools/packaging/uniffi-bindgen` also depends on `uniffi`.
-- `pact-test-vectors` is a development dependency of each crate except `pact-types` and `pact-codec`. It is not a dependency of a release build. `pact-types` and `pact-codec` do not depend on it: a cycle through a development dependency compiles a crate two times, and the two copies of a type do not match.
-- The eight provider interfaces are in `pact-crypto`, because `docs/ARCHITECTURE.md` §4.4 gives the provider interfaces to this crate. `pact-policy` gets the clock from there.
+- The main apps link the `pact-ffi` library. No other crate in `crates/` depends on `pact-ffi`. The optional `pact-trial` crate exposes a separate UniFFI namespace to Swift and Kotlin. The binding generator in `tools/packaging/uniffi-bindgen` also depends on `uniffi`.
+- Reserve `pact-test-vectors` for development dependencies. Keep it out of release builds and the dependencies of `pact-types` and `pact-codec` to avoid cycles. The [shared suite](../protocol/README.md) is pending.
+- The eight [provider interfaces](pact-crypto/src/provider.rs) are in `pact-crypto`. The caller supplies boot and elapsed time readings to [recipient key policy](pact-policy/src/lib.rs).
 - A split into crates is not a security boundary (`docs/ARCHITECTURE.md` §4.1).
 
 ## Rules for code
