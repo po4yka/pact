@@ -144,3 +144,9 @@ Open a saved contact and select **Propose an action**. Use test data only.
 - For a device proposal, select an active paired device. Compare the full device and key bundle fingerprints with an independent source. A signed answer to a proposal gives consent or declines it. To change trust, use the separate device link or revocation procedure.
 
 Review the recipient and all terms before you sign. On the other phone, check the requester, action and exact terms before you answer. Open completed history to see the decision. After the retention period, the entry keeps its request type without the full terms.
+
+### Optional iCloud trial
+
+The normal build uses no iCloud entitlement. To build the [optional trial](../../docs/adr/0044-request-alerts.md), use the trial XCFramework and a development profile for `dev.po4yka.pact` with push notifications and the CloudKit container `iCloud.dev.po4yka.pact`. The development public database needs a `PactAlert` record type with one queryable string field named `tag`. Allow authenticated creation, public read and deletion by the creator. Do not provision a production database for this trial.
+
+From `apps/ios`, build the app for a provisioned device with `xcodebuild -project Pact.xcodeproj -scheme Pact -configuration Debug -destination 'generic/platform=iOS' CODE_SIGN_ENTITLEMENTS=Trial-Cloud.entitlements build`. In the unlocked directory, open **iCloud alerts between iPhones**. Follow the instructions on both devices. To stop, turn off each enabled direction on both phones. Keep the original iCloud account available until removal succeeds.

@@ -37,6 +37,19 @@ def app_configurations(project: str) -> dict[str, str]:
 
 
 class EntitlementsFileTest(unittest.TestCase):
+    def test_cloud_trial_adds_only_the_development_capabilities(self) -> None:
+        base = plistlib.loads((IOS / ENTITLEMENTS_SETTING).read_bytes())
+        trial = plistlib.loads((IOS / "Trial-Cloud.entitlements").read_bytes())
+        additions = {
+            "aps-environment": "development",
+            "com.apple.developer.icloud-container-identifiers": ["iCloud.dev.po4yka.pact"],
+            "com.apple.developer.icloud-services": ["CloudKit"],
+        }
+        self.assertTrue(base.keys().isdisjoint(additions))
+        self.assertEqual(trial, {**base, **additions})
+        info = plistlib.loads((IOS / "Trial-Info.plist").read_bytes())
+        self.assertEqual(info["PactTrialEntitlements"], "$(CODE_SIGN_ENTITLEMENTS)")
+
     def test_default_data_protection_is_complete(self) -> None:
         with (IOS / ENTITLEMENTS_SETTING).open("rb") as handle:
             entitlements = plistlib.load(handle)
