@@ -20,6 +20,7 @@
 #![deny(missing_docs)]
 
 mod capsule;
+mod devices;
 mod error;
 mod exchange;
 mod identity;
@@ -39,6 +40,7 @@ mod qr;
 mod session;
 mod signer;
 
+pub use devices::TrialDeviceLink;
 pub use error::TrialError;
 pub use exchange::{TrialComparison, TrialContact, TrialExchange, TrialIntent};
 pub use model::{

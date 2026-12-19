@@ -162,6 +162,7 @@ pub(crate) struct Live {
 pub(crate) struct Journal {
     pub(crate) profile: Option<Profile>,
     pub(crate) pins: Vec<Pin>,
+    pub(crate) links: Vec<crate::devices::Link>,
     pub(crate) rows: Vec<TrialHistory>,
     seen: std::collections::BTreeSet<(Id, Id)>,
     pub(crate) approved: bool,

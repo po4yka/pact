@@ -50,8 +50,12 @@ impl Journal {
             return Err(Rejected);
         }
         let mut r = Reader::new(&original);
-        r.array(7)?;
-        r.require(1)?;
+        let extended = match r.array_in(7..=9)? {
+            7 => false,
+            9 => true,
+            _ => return Err(Rejected),
+        };
+        r.require(if extended { 2 } else { 1 })?;
         let profile = Profile {
             card: r.bytes(8192)?.to_vec(),
             seed: Zeroizing::new(r.fixed()?),
@@ -80,6 +84,12 @@ impl Journal {
                 return Err(Rejected);
             }
         }
+        if extended {
+            for _ in 0..r.array_in(0..=32)? {
+                journal.save_link(r.bytes(crate::devices::MAX_NOTICE)?.to_vec(), true)?;
+            }
+            r.bytes(0)?;
+        }
         r.finish()?;
         if journal.encode()? != original {
             return Err(Rejected);
@@ -100,8 +110,9 @@ impl Journal {
             return Err(Unavailable);
         }
         let mut w = Writer::with_cleanup(zeroize::Zeroize::zeroize);
-        w.array(7)?;
-        w.uint(1)?;
+        let extended = !self.links.is_empty();
+        w.array(if extended { 9 } else { 7 })?;
+        w.uint(if extended { 2 } else { 1 })?;
         w.bytes(&profile.card)?;
         w.bytes(profile.seed.as_slice())?;
         w.uint(u64::from(self.approved))?;
@@ -119,6 +130,13 @@ impl Journal {
             w.array(2)?;
             w.bytes(id)?;
             w.bytes(request)?;
+        }
+        if extended {
+            w.array(size(self.links.len())?)?;
+            for link in &self.links {
+                w.bytes(&link.event)?;
+            }
+            w.bytes(&[])?;
         }
         if w.byte_count().saturating_add(reserve) > LIMIT {
             return Err(Unavailable);

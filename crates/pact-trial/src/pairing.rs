@@ -25,7 +25,7 @@ use std::collections::BTreeSet;
 use zeroize::Zeroizing;
 
 /// The generation of the receive key. A session makes one key.
-const GENERATION: u64 = 1;
+pub(crate) const GENERATION: u64 = 1;
 const MAX_ENC: usize = 1120;
 const MAX_INTRODUCTION: usize = 512;
 
