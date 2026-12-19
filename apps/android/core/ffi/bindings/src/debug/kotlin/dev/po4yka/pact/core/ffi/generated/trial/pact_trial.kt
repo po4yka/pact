@@ -1175,7 +1175,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_contact() and 0xFFFF) != 308) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_decide() and 0xFFFF) != 33470) {
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_decide() and 0xFFFF) != 8985) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_inspect() and 0xFFFF) != 32264) {
@@ -1184,7 +1184,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_introduce() and 0xFFFF) != 49984) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_lock() and 0xFFFF) != 55616) {
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_lock() and 0xFFFF) != 677) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_offer() and 0xFFFF) != 60118) {
@@ -1842,7 +1842,8 @@ public interface TrialExchangeInterface {
      * error does not close the exchange, and the same call as before still
      * returns the committed reply. `Rejected` for an identifier that is not
      * 32 bytes. `Stale` for another operation or a passed deadline.
-     * `Cancelled` when the user cancels or the app locks.
+     * `Cancelled` when the user cancels or the app locks before the commit.
+     * `OutcomeUnknown` when the reply was stored but the final check failed.
      */
     fun `decide`(`operationId`: kotlin.ByteArray, `decision`: TrialDecision): kotlin.ByteArray
 
@@ -1866,8 +1867,8 @@ public interface TrialExchangeInterface {
 
     /**
      * Locks the app: the session ends. The exchange closes, and it drops
-     * the session and the contact. A call after the lock gives `Cancelled`,
-     * and so does a native return after the lock.
+     * the session and the contact. A call after the lock gives `Cancelled`.
+     * A call that already committed its change gives `OutcomeUnknown`.
      */
     fun `lock`()
 
@@ -2233,7 +2234,8 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
      * error does not close the exchange, and the same call as before still
      * returns the committed reply. `Rejected` for an identifier that is not
      * 32 bytes. `Stale` for another operation or a passed deadline.
-     * `Cancelled` when the user cancels or the app locks.
+     * `Cancelled` when the user cancels or the app locks before the commit.
+     * `OutcomeUnknown` when the reply was stored but the final check failed.
      */
     @Throws(TrialException::class)override fun `decide`(`operationId`: kotlin.ByteArray, `decision`: TrialDecision): kotlin.ByteArray {
             return FfiConverterByteArray.lift(
@@ -2296,8 +2298,8 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
 
     /**
      * Locks the app: the session ends. The exchange closes, and it drops
-     * the session and the contact. A call after the lock gives `Cancelled`,
-     * and so does a native return after the lock.
+     * the session and the contact. A call after the lock gives `Cancelled`.
+     * A call that already committed its change gives `OutcomeUnknown`.
      */override fun `lock`()
         =
     callWithHandle {

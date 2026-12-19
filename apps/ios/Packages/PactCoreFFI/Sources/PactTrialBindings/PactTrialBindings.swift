@@ -724,7 +724,8 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
      * error does not close the exchange, and the same call as before still
      * returns the committed reply. `Rejected` for an identifier that is not
      * 32 bytes. `Stale` for another operation or a passed deadline.
-     * `Cancelled` when the user cancels or the app locks.
+     * `Cancelled` when the user cancels or the app locks before the commit.
+     * `OutcomeUnknown` when the reply was stored but the final check failed.
      */
     func decide(operationId: Data, decision: TrialDecision) throws  -> Data
 
@@ -748,8 +749,8 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
 
     /**
      * Locks the app: the session ends. The exchange closes, and it drops
-     * the session and the contact. A call after the lock gives `Cancelled`,
-     * and so does a native return after the lock.
+     * the session and the contact. A call after the lock gives `Cancelled`.
+     * A call that already committed its change gives `OutcomeUnknown`.
      */
     func lock()
 
@@ -1062,7 +1063,8 @@ open func contact()throws  -> TrialContact?  {
      * error does not close the exchange, and the same call as before still
      * returns the committed reply. `Rejected` for an identifier that is not
      * 32 bytes. `Stale` for another operation or a passed deadline.
-     * `Cancelled` when the user cancels or the app locks.
+     * `Cancelled` when the user cancels or the app locks before the commit.
+     * `OutcomeUnknown` when the reply was stored but the final check failed.
      */
 open func decide(operationId: Data, decision: TrialDecision)throws  -> Data  {
     return try  FfiConverterData.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
@@ -1110,8 +1112,8 @@ open func introduce()throws  -> Data  {
 
     /**
      * Locks the app: the session ends. The exchange closes, and it drops
-     * the session and the contact. A call after the lock gives `Cancelled`,
-     * and so does a native return after the lock.
+     * the session and the contact. A call after the lock gives `Cancelled`.
+     * A call that already committed its change gives `OutcomeUnknown`.
      */
 open func lock()  {try! rustCall() {
         uniffiCallStatus in
@@ -5327,7 +5329,7 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_method_trialexchange_contact() != 308) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_method_trialexchange_decide() != 33470) {
+    if (uniffi_pact_trial_checksum_method_trialexchange_decide() != 8985) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_inspect() != 32264) {
@@ -5336,7 +5338,7 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_method_trialexchange_introduce() != 49984) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_method_trialexchange_lock() != 55616) {
+    if (uniffi_pact_trial_checksum_method_trialexchange_lock() != 677) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_offer() != 60118) {
