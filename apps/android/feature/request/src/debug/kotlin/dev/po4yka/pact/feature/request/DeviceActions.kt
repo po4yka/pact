@@ -23,7 +23,7 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.launch
 
-private class DeviceDocument(val body: Int, val bytes: ByteArray)
+internal class DeviceDocument(val body: Int, val bytes: ByteArray)
 
 @Composable
 internal fun DeviceActions(model: InboxModel, book: ContactBook) {
@@ -39,9 +39,14 @@ internal fun DeviceActions(model: InboxModel, book: ContactBook) {
     links?.let { current ->
         DeviceDialog(
             current.toImmutableList(),
-            { links = null },
+            {
+                links = null
+                model.refresh()
+            },
             { output = DeviceDocument(R.string.device_event_ready, it) },
         ) {
+            RotationActions(book, devices, operation) { output = it }
+            IntroductionActions(book, devices, operation) { output = it }
             EnrollmentActions(book, devices, operation, { output = it }) {
                 links = it
             }
@@ -140,7 +145,7 @@ private fun EnrollmentActions(
 }
 
 @Composable
-private fun OpenDeviceDocument(
+internal fun OpenDeviceDocument(
     label: Int,
     body: String,
     operation: DirectoryOperation,
@@ -170,7 +175,7 @@ private fun OpenDeviceDocument(
 }
 
 @Composable
-private fun DeliverDeviceDocument(
+internal fun DeliverDeviceDocument(
     document: DeviceDocument,
     operation: DirectoryOperation,
     close: () -> Unit,

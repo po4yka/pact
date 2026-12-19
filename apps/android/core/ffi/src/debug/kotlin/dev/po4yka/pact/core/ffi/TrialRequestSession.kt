@@ -212,7 +212,86 @@ internal class TrialRequestSession(
         }
     }
 
-    private fun signing(action: SigningAction, block: () -> ByteArray): ByteArray {
+    override suspend fun replacementPlan(): ReplacementPlan? = call {
+        it.replacementPlan()?.let { plan ->
+            ReplacementPlan(plan.sourceId, plan.sourceName, plan.replacementId, plan.remainingIds)
+        }
+    }
+
+    override suspend fun checkLostDevice(event: ByteArray): Boolean = call {
+        it.checkLostDevice(event)
+    }
+
+    override suspend fun currentRotation(contact: SavedContact): DeviceRotation = call {
+        it.currentRotation(contact.id()).display()
+    }
+
+    override suspend fun startRotation(contact: SavedContact): DeviceRotation = call {
+        signing(SigningAction.Rotation) { it.startRotation(contact.id(), native).display() }
+    }
+
+    override suspend fun advanceRotation(contact: SavedContact, packet: ByteArray): DeviceRotation =
+        call {
+            signing(SigningAction.Rotation) {
+                it.advanceRotation(contact.id(), packet, native).display()
+            }
+        }
+
+    override suspend fun introduceContact(
+        secondary: SavedContact,
+        contact: SavedContact,
+    ): ContactIntroduction = call {
+        signing(SigningAction.Introduction) {
+            it.introduceContact(secondary.id(), contact.id(), native).display()
+        }
+    }
+
+    override suspend fun previewIntroduction(
+        primary: SavedContact,
+        packet: ByteArray,
+    ): ContactIntroduction = call {
+        it.previewIntroduction(primary.id(), packet).display()
+    }
+
+    override suspend fun advanceIntroduction(
+        primary: SavedContact,
+        packet: ByteArray,
+    ): ContactIntroduction = call {
+        signing(SigningAction.Introduction) {
+            it.advanceIntroduction(primary.id(), packet, native).display()
+        }
+    }
+
+    override suspend fun currentIntroduction(): ContactIntroduction? = call {
+        it.currentIntroduction()?.display()
+    }
+
+    override suspend fun cancelIntroduction() = call { it.cancelIntroduction() }
+
+    override suspend fun circleMembers(): List<CircleMember> = call {
+        it.circleMembers().map { member -> member.display() }
+    }
+
+    override suspend fun setCircleMember(id: ByteArray, enabled: Boolean) = call {
+        it.setCircleMember(id, enabled)
+    }
+
+    override suspend fun trustUpdate(peer: ByteArray, subject: ByteArray): ByteArray = call {
+        signing(SigningAction.TrustUpdate) { it.trustUpdate(peer, subject, native) }
+    }
+
+    override suspend fun inspectTrustUpdate(peer: ByteArray, packet: ByteArray): CircleReport =
+        call {
+            val report = it.inspectTrustUpdate(peer, packet)
+            CircleReport(report.subject.display(), report.issuedMillis.toLong(), report.revocation)
+        }
+
+    override suspend fun applyTrustUpdate(peer: ByteArray, subject: ByteArray, packet: ByteArray) =
+        call {
+            it.applyTrustUpdate(peer, subject, packet)
+        }
+
+    private fun <T> signing(action: SigningAction, block: () -> T): T {
         activeAction.set(action)
         return try {
             block()

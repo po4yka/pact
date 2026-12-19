@@ -18,7 +18,7 @@ import kotlinx.coroutines.withContext
 
 internal enum class Document(val mime: String, val extension: String, val limit: Int) {
     Packet("application/vnd.pact.capsule", "pact", 65536),
-    Device("application/vnd.pact.device", "pactdevice", 32768),
+    Device("application/vnd.pact.device", "pactdevice", 65536),
     Archive("application/vnd.pact.archive", "pactarchive", 16 * 1024 * 1024),
 }
 

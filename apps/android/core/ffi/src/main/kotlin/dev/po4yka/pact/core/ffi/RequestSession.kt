@@ -32,6 +32,9 @@ public enum class SigningAction(public val management: Boolean = false) {
     DeviceProof,
     ManagementProof(true),
     Admission(true),
+    Introduction(true),
+    Rotation(true),
+    TrustUpdate(true),
 }
 
 /** The kind of a signing key of the device. */

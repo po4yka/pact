@@ -149,13 +149,14 @@ private fun LazyListScope.paymentActions(
     if (send != null && contact != null) {
         item {
             ListItem(
-                headlineContent = { Text(stringResource(R.string.deferred_reply)) },
                 trailingContent = { Switch(editor.deferred, onCheckedChange = null) },
                 modifier =
                     Modifier.toggleable(editor.deferred, role = Role.Switch) {
                         editor.deferred = it
                     },
-            )
+            ) {
+                Text(stringResource(R.string.deferred_reply))
+            }
         }
         if (editor.deferred) item { Paragraph(stringResource(R.string.deferred_limit)) }
         item { Paragraph(stringResource(R.string.prompts_two)) }
