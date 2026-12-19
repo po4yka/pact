@@ -231,6 +231,9 @@ nonisolated final class PracticeUITests: XCTestCase {
     @MainActor
     private func audit(_ app: XCUIApplication, feedback: XCUIElement) throws {
         let label = feedback.label
+        // The answer starts the animation of the background of the row that differs. Under
+        // a sanitizer the contrast check measured a frame of it (CI run 50448354979).
+        Self.waitUntilDrawn(app.windows.firstMatch)
         try auditInClearView(app) { issue in
             guard issue.auditType == .textClipped, let element = issue.element else {
                 return false

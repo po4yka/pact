@@ -218,6 +218,10 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
     /// The horizontal inset of the text in its footer frame, on each side.
     static let footerInset: CGFloat = 20
 
+    /// The difference in height that the rounding of a frame to the pixel grid
+    /// can cause. It is much less than the height of one line.
+    static let pixelTolerance: CGFloat = 0.5
+
     /// True for a "Text clipped" report on a text of `measuredClippedTexts` that
     /// its frame holds in full. The check measures the label with the body font
     /// of the text size of `configuration`, at the width that the footer gives
@@ -241,7 +245,11 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
     }
 
     /// True when `frame` is in `window` and is at least as tall as `label` in the
-    /// body font, at the frame width less `inset` on each side.
+    /// body font, at the frame width less `inset` on each side. SwiftUI sets 3
+    /// body lines in 64.33 pt: the measurement without the leading of the font
+    /// gives 64.29 pt, and with the leading 66 pt. Thus the measurement does not
+    /// add the leading and is not rounded up, and `pixelTolerance` permits the
+    /// rounding of the frame to the pixel grid. One line more is 22 pt.
     nonisolated static func holdsText(
         _ label: String,
         in frame: CGRect,
@@ -259,11 +267,11 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
         guard width > 0 else { return false }
         let needed: CGRect = (label as NSString).boundingRect(
             with: CGSize(width: width, height: .greatestFiniteMagnitude),
-            options: [.usesLineFragmentOrigin, .usesFontLeading],
+            options: [.usesLineFragmentOrigin],
             attributes: [.font: font],
             context: nil
         )
-        return ceil(needed.height) <= frame.height
+        return needed.height <= frame.height + pixelTolerance
     }
 
     /// The measured exclusion accepts the reported Russian texts at their

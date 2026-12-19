@@ -141,7 +141,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         )
         let needed: CGRect = (text as NSString).boundingRect(
             with: CGSize(width: 360, height: CGFloat.greatestFiniteMagnitude),
-            options: [.usesLineFragmentOrigin, .usesFontLeading],
+            options: [.usesLineFragmentOrigin],
             attributes: [.font: font],
             context: nil
         )
@@ -161,6 +161,25 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         var wide = frame
         wide.size.width = 380
         XCTAssertFalse(holds(text, wide, false))
+        // The frames that the audit reported on iOS 27.2 in CI run 50448354979.
+        // Each text shows in full on 3 lines in the screenshot of that run.
+        let reported: [(String, CGRect)] = [
+            (
+                "Встретьтесь с человеком. Каждый телефон покажет код и отсканирует код на другом телефоне, затем вы сверите два кода.",
+                CGRect(x: 40, y: 198.33, width: 351, height: 64.33)
+            ),
+            (text, CGRect(x: 40, y: 198.33, width: 345, height: 64.33)),
+            (
+                "Pact нужна камера, чтобы отсканировать код. Разрешите доступ к камере в настройках.",
+                CGRect(x: 40, y: 226.33, width: 352.67, height: 64.33)
+            ),
+        ]
+        for (label, frame) in reported {
+            XCTAssertTrue(holds(label, frame, false), label)
+            var twoLines = frame
+            twoLines.size.height = 42.89
+            XCTAssertFalse(holds(label, twoLines, false), label)
+        }
     }
 
     @MainActor
