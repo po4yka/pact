@@ -30,6 +30,7 @@ import dev.po4yka.pact.core.platform.KeystoreSecureStorage
 import dev.po4yka.pact.core.platform.PromptHost
 import dev.po4yka.pact.core.platform.VaultDirectory
 import dev.po4yka.pact.core.platform.readVaultBootTime
+import dev.po4yka.pact.feature.about.RequestPractice
 import dev.po4yka.pact.feature.request.RequestsHost
 import dev.po4yka.pact.feature.request.SetLockRequests
 import dev.po4yka.pact.feature.vault.VaultScreen
@@ -46,7 +47,10 @@ class MainActivity : ComponentActivity() {
     @Inject @FfiDispatcher lateinit var dispatcher: CoroutineDispatcher
     private val vault by lazy { ViewModelProvider(this)[VaultViewModel::class.java] }
     @Volatile private var foreground = false
+    private var previewEpoch by mutableIntStateOf(0)
+    private var recording by mutableStateOf(false)
     private var vaultRequests by mutableIntStateOf(0)
+    private var contacts: (@Composable (onTask: (Boolean) -> Unit) -> Unit)? by mutableStateOf(null)
     private var requests: (@Composable (onTask: (Boolean) -> Unit) -> Unit)? by mutableStateOf(null)
     private var requestsKey: Pair<Boolean, TrialSession?>? = null
 
@@ -82,6 +86,7 @@ class MainActivity : ComponentActivity() {
                 PactNavDisplay(
                     onLeaveVault = vault::lock,
                     vaultRequests = vaultRequests,
+                    contacts = contacts,
                     requests = requests,
                 ) { welcome ->
                     VaultScreen(vault, onManualLock = { trial.end() }, welcomeActions = welcome)
@@ -103,27 +108,38 @@ class MainActivity : ComponentActivity() {
         val key = secure to session
         if (key == requestsKey) return
         requestsKey = key
-        requests =
-            when {
-                !TRIAL_AVAILABLE -> null
-                !secure -> { _ ->
-                    SetLockRequests()
-                }
-                session == null -> null
-                else -> { onTask ->
-                    val haptics by vault.hapticsEnabled.collectAsState()
-                    RequestsHost(
-                        session.model,
-                        onTask = onTask,
-                        onEndSession = { trial.end() },
-                        qrMatrix = trialQrMatrix,
-                        scanner = trialScanner,
-                        onOpenCameraSettings = { openAppSettings() },
-                        haptics = haptics,
-                    )
-                }
-            }
+        requests = area(secure, session, false)
+        contacts = if (session?.model?.hasDirectory == true) area(secure, session, true) else null
     }
+
+    private fun area(
+        secure: Boolean,
+        session: TrialSession?,
+        directory: Boolean,
+    ): (@Composable (onTask: (Boolean) -> Unit) -> Unit)? =
+        when {
+            !TRIAL_AVAILABLE -> { onTask ->
+                if (!recording) LocalRequests(dispatcher, previewEpoch, onTask)
+                else RequestPractice()
+            }
+            !secure -> { _ ->
+                SetLockRequests()
+            }
+            session == null -> null
+            else -> { onTask ->
+                val haptics by vault.hapticsEnabled.collectAsState()
+                RequestsHost(
+                    session.model,
+                    onTask = onTask,
+                    onEndSession = { trial.end() },
+                    qrMatrix = trialQrMatrix,
+                    scanner = trialScanner,
+                    onOpenCameraSettings = { openAppSettings() },
+                    haptics = haptics,
+                    directory = directory,
+                )
+            }
+        }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
@@ -154,8 +170,15 @@ class MainActivity : ComponentActivity() {
         stopWatchingCapture =
             pactApplication.captureWatcher(
                 this,
-                { trial.end() },
-                { if (trial.setRecording(it)) refreshRequests() },
+                {
+                    previewEpoch++
+                    trial.end()
+                },
+                {
+                    recording = it
+                    if (it) previewEpoch++
+                    if (trial.setRecording(it)) refreshRequests()
+                },
             )
         refreshRequests()
     }
@@ -211,6 +234,7 @@ class MainActivity : ComponentActivity() {
      */
     internal fun lockForBackground() {
         foreground = false
+        previewEpoch++
         vault.leaveForeground()
     }
 

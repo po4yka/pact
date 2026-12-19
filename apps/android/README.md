@@ -8,7 +8,11 @@ The app opens the Vault screen. It checks the local store without an authenticat
 
 The navigation bar moves to a side rail in a wide window. When you leave **Vault**, Pact locks it and clears the draft name. In the vault, select a row to see its details. The list stays next to the details in a wide window. A key check or a key change keeps the draft. You can turn off haptic feedback until you restart Pact.
 
-**Requests** and **Contacts** contain local practice exercises in English and Russian. Try to distinguish a signed refusal from an invalid reply. Compare pairs of short codes and find the different row. These exercises do not send data, sign decisions, or create a trusted contact. The separate Exchange application runs the two-device test.
+In a release build, **Requests** and **Contacts** offer practice exercises in English and Russian. Select **Preview a payment question** to check example details with the Rust core. The draft stays in memory and closes when the app enters the background. The release application has no trial engine and cannot pair, sign, or send a request. The separate Exchange application runs the two-device protocol test.
+
+In a debug build, select **Open saved contacts** and use a strong biometric or the device credential. Opening a tab does not start a prompt. Pair in person and compare both codes. Select a device to restore its current request, review, or signed reply. In **Requests**, send a contact check or a payment question. Use test data only. Check all terms before signing. Pact does not transfer money. Send the text through a messenger and paste the reply in Pact. Cancellation blocks the reply on this phone. It cannot remove a message from the other device.
+
+Use **Request history** to check or clear completed records. To block a lost peer device on this phone, select **Stop trusting this device**. To prepare for loss of this phone, sign a revocation code and keep it separately. Anyone with that code can revoke this device. Each contact must apply the code on their own phone. **End session** closes the directory and clears the screens. The debug session also ends on screen lock, capture, or five minutes in the background.
 
 Select **About** to see how Pact uses each profile.
 
@@ -16,7 +20,7 @@ Select **About** to see how Pact uses each profile.
 
 The candidate request store uses one encrypted snapshot of at most 4 MiB in credential-protected, non-backup storage. The store needs a secure screen lock. It uses two Android Keystore slots with hardware AES-256-GCM keys that work only on an unlocked device. Each commit compares the previous bytes under the process lock, writes and syncs a new file, replaces the old file, syncs the directory, verifies the new snapshot, and deletes the old key. A missing file with a key, a missing key, a wrong tag or a stale write causes an error. A failure after the rename can leave a new snapshot and two keys. The next successful commit removes the unused key. The store cannot detect rollback of both Keystore and the file.
 
-The debug adapter calls the persistent Rust engine. It keeps the existing approval and management key pairs in Android Keystore. The system prompt names the action for each signature. The management keys sign only the device revocation. The release adapter does not create a trial engine.
+The debug adapter calls the persistent Rust engine. It keeps the existing approval and management key pairs in Android Keystore. Each key must pass the hardware and per-use authentication checks on creation and reuse. A device without the required TEE or StrongBox support cannot sign. The system prompt names the action for each signature. The management keys sign only the device revocation. The release adapter does not create a trial engine.
 
 ## Modules
 
@@ -28,6 +32,7 @@ The debug adapter calls the persistent Rust engine. It keeps the existing approv
 | `:core:platform` | The native adapters: `KeystoreSecureStorage` (Keystore key, system biometric prompt, files in `noBackupFilesDir`) |
 | `:core:designsystem` | The theme, the fixed status colors, the Material Symbols that it uses, the shared components of `docs/DESIGN.md` §4 (status view, fact list, terms row, contact header), and the presentation of the trust states with its string resources |
 | `:feature:vault` | The local vault screen and its foreground session |
+| `:feature:request` | The contact directory, local payment preview, pairing, signed decisions, redelivery, history, and revocation |
 | `:feature:about` | The practice exercises, the version of the Rust core, and the cryptographic profiles |
 | `:benchmark` | Optional Macrobenchmark tests for motion. They measure the `benchmark` build type of `:app` on a device (`docs/PERFORMANCE.md`) |
 
@@ -55,7 +60,7 @@ A feature module depends on `:core:*` modules only.
 ## Rules
 
 - A screen shows the immutable models of `:core:ffi`. It takes no protocol or trust decision (`docs/INVARIANTS.md`, invariant 1).
-- `UniffiPactCore.kt`, `VaultSession.kt`, `SecureStorageBridge.kt`, and `PactCoreException.kt` are the production sources that use the generated package `dev.po4yka.pact.core.ffi.generated`. Their tests also use the package. An adapter in `:core:platform` implements the hand-written interface `SecureStorage`, not a generated one.
+- Only `:core:ffi` uses the generated package `dev.po4yka.pact.core.ffi.generated`. Its debug source set contains the trial adapter. An adapter in `:core:platform` implements the hand-written interface `SecureStorage`, not a generated one.
 - A navigation key contains only opaque identifiers (`docs/PLATFORM-STACK.md` §3.5).
 - The application excludes its state from each backup and transfer direction (`docs/ARCHITECTURE.md` §14.8).
 

@@ -167,7 +167,11 @@
     <string name="book_title">Contacts</string>
     <string name="book_devices">Paired devices</string>
     <string name="book_continue">Open Requests to contact %1$s.</string>
+    <string name="book_locked">Contacts are locked. Confirm your identity to open them.</string>
+    <string name="book_select">Select a paired device to send and receive requests.</string>
     <string name="book_open">Open saved contacts</string>
+    <string name="book_abandon">Close without a reply</string>
+    <string name="book_abandon_body">Close this review on this phone? You cannot reply later. The other person will receive no decision.</string>
     <string name="book_cancel">Cancel request</string>
     <string name="book_cancel_body">This device will reject the answer. The other device can still see the request.</string>
     <string name="book_selected">Selected</string>
@@ -200,4 +204,7 @@
     <string name="history_expired">Expired</string>
     <string name="history_revoked">Device revoked</string>
     <string name="history_invalid">No verified decision</string>
+    <string name="inbox_payment_from">Payment question from %1$s</string>
+    <string name="inbox_request_to">Request for %1$s</string>
+    <string name="book_not_sendable">This message expired or changed. Check the contact before you send again.</string>
 </resources>

@@ -18,9 +18,9 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 
 /**
- * The system authorization prompt of one signature of a action (docs/DESIGN.md §5.2.3).
+ * The system authorization prompt of one signature of an action (docs/DESIGN.md §5.2.3).
  *
- * The title names the action, and the subtitle names the step when a action has two prompts. The
+ * The title names the action, and the subtitle names the step when an action has two prompts. The
  * prompt names no amount, payee, contact, or device, because the screen protection does not cover a
  * system prompt (docs/DESIGN.md §9.1). The key of [Signature] keeps its per-use ACL: each prompt
  * authorizes exactly one signature operation (docs/ARCHITECTURE.md §13.3).
@@ -65,6 +65,41 @@ class AuthorizationPrompt(private val activity: Activity) {
         }
     }
 
+    /** The directory prompt never authorizes a signature. It opens the current session only. */
+    suspend fun openContacts(): Boolean =
+        withContext(Dispatchers.Main) {
+            suspendCancellableCoroutine { continuation ->
+                val signal = CancellationSignal()
+                continuation.invokeOnCancellation { signal.cancel() }
+                val callback =
+                    object : BiometricPrompt.AuthenticationCallback() {
+                        override fun onAuthenticationSucceeded(
+                            result: BiometricPrompt.AuthenticationResult,
+                        ) {
+                            continuation.resume(true)
+                        }
+
+                        override fun onAuthenticationError(code: Int, message: CharSequence) {
+                            continuation.resume(false)
+                        }
+                    }
+                try {
+                    builder(R.string.book_open)
+                        .build()
+                        .authenticate(signal, activity.mainExecutor, callback)
+                } catch (_: RuntimeException) {
+                    continuation.resume(false)
+                }
+            }
+        }
+
+    private fun builder(title: Int) =
+        BiometricPrompt.Builder(activity)
+            .setTitle(activity.getString(title))
+            .setAllowedAuthenticators(
+                Authenticators.BIOMETRIC_STRONG or Authenticators.DEVICE_CREDENTIAL,
+            )
+
     private fun prompt(action: SigningAction, step: AuthorizationStep): BiometricPrompt {
         val title =
             when (action) {
@@ -73,12 +108,7 @@ class AuthorizationPrompt(private val activity: Activity) {
                 SigningAction.Approve -> R.string.prompt_approve
                 SigningAction.Decline -> R.string.prompt_decline
             }
-        val builder =
-            BiometricPrompt.Builder(activity)
-                .setTitle(activity.getString(title))
-                .setAllowedAuthenticators(
-                    Authenticators.BIOMETRIC_STRONG or Authenticators.DEVICE_CREDENTIAL,
-                )
+        val builder = builder(title)
         if (step.total > 1) {
             builder.setSubtitle(activity.getString(R.string.prompt_step, step.position, step.total))
         }

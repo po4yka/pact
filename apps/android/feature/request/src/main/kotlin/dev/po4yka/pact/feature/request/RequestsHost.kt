@@ -44,20 +44,37 @@ fun RequestsHost(
     scanner: PairingScanner? = null,
     onOpenCameraSettings: (() -> Unit)? = null,
     haptics: Boolean = true,
+    directory: Boolean = false,
 ) {
     val route by model.route.collectAsState()
+    val contacts by model.book.collectAsState()
     val backProgress = rememberBackProgress()
     val report by rememberUpdatedState(onTask)
     val task =
         route is RequestRoute.Review ||
             route is RequestRoute.Result ||
-            route is RequestRoute.Pairing
+            route is RequestRoute.Pairing ||
+            route is RequestRoute.Payment ||
+            route is RequestRoute.History ||
+            route is RequestRoute.Export
     val pairing = if (qrMatrix != null && scanner != null) PairingSlots(qrMatrix, scanner) else null
     LaunchedEffect(Unit) { model.refresh() }
     LaunchedEffect(task) { report(task) }
     DisposableEffect(Unit) { onDispose { report(false) } }
     when (val current = route) {
-        RequestRoute.Inbox -> InboxRoute(model, onEndSession, pairing != null, modifier)
+        RequestRoute.Inbox -> InboxRoute(model, onEndSession, pairing != null, modifier, directory)
+        RequestRoute.Payment ->
+            PaymentScreen(
+                preview = checkNotNull(model.persistent)::preview,
+                close = model::back,
+                modifier = modifier.backPreview(backProgress),
+                contact = contacts?.selected?.let { "${it.name} · ${it.deviceId}" },
+                send = model::sendRequest,
+            )
+        is RequestRoute.History ->
+            HistoryScreen(current.records, model, modifier.backPreview(backProgress))
+        is RequestRoute.Export ->
+            ExportRevocation(current.text, model::back, modifier.backPreview(backProgress))
         is RequestRoute.Review -> ReviewRoute(model, current, modifier.backPreview(backProgress))
         is RequestRoute.Result ->
             ResultScreen(
@@ -88,11 +105,14 @@ private fun InboxRoute(
     onEndSession: (() -> Unit)?,
     canPair: Boolean,
     modifier: Modifier = Modifier,
+    directory: Boolean = false,
 ) {
     val state by model.state.collectAsState()
+    val book by model.book.collectAsState()
     InboxScreen(
         state,
-        stringResource(R.string.inbox_contact_label),
+        book?.selected?.let { "${it.name} · ${it.deviceId}" }
+            ?: stringResource(R.string.inbox_contact_label),
         InboxActions(
             openIncoming = model::openIncoming,
             sendRequestAgain = { model.send(SendKind.Request) },
@@ -100,10 +120,17 @@ private fun InboxRoute(
             sendContactCheck = model::sendContactCheck,
             paste = model::paste,
             endSession = onEndSession,
-            pair = if (canPair) model::startPairing else null,
+            pair =
+                if (canPair && (!model.hasDirectory || book != null)) model::startPairing else null,
         ),
         modifier,
-    )
+        directory,
+        model.hasDirectory,
+        unlocked = book != null,
+        hasDevices = book?.devices?.isNotEmpty() == true,
+    ) {
+        if (model.hasDirectory) savedActions(model, book, state, canPair, directory)
+    }
 }
 
 /** The two debug-only slots of the pairing flow. */
@@ -165,7 +192,7 @@ private fun SendRoute(model: InboxModel, kind: SendKind, modifier: Modifier = Mo
         kind = kind,
         firstSend = { model.carrierExplanationPending },
         send = {
-            model.textToSend(kind)?.let {
+            model.deliver(kind) {
                 model.markCarrierExplained()
                 shareText(context, it)
             }

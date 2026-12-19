@@ -169,7 +169,11 @@
     <string name="book_title">Контакты</string>
     <string name="book_devices">Связанные устройства</string>
     <string name="book_continue">Чтобы связаться с %1$s, откройте «Запросы».</string>
+    <string name="book_locked">Контакты закрыты. Подтвердите личность, чтобы открыть их.</string>
+    <string name="book_select">Выберите устройство контакта, чтобы обмениваться запросами.</string>
     <string name="book_open">Открыть сохранённые контакты</string>
+    <string name="book_abandon">Закрыть без ответа</string>
+    <string name="book_abandon_body">Закрыть проверку на этом телефоне? Ответить позже будет нельзя. Собеседник не получит решения.</string>
     <string name="book_cancel">Отменить запрос</string>
     <string name="book_cancel_body">Это устройство отклонит ответ. На другом устройстве запрос останется виден.</string>
     <string name="book_selected">Выбрано</string>
@@ -202,4 +206,7 @@
     <string name="history_expired">Срок истёк</string>
     <string name="history_revoked">Доверие отозвано</string>
     <string name="history_invalid">Нет проверенного решения</string>
+    <string name="inbox_payment_from">Вопрос о переводе от %1$s</string>
+    <string name="inbox_request_to">Запрос для %1$s</string>
+    <string name="book_not_sendable">Срок сообщения истёк или оно изменилось. Перед повторной отправкой проверьте контакт.</string>
 </resources>

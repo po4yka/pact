@@ -20,6 +20,7 @@ import dev.po4yka.pact.core.ffi.requestSession
 import dev.po4yka.pact.core.platform.ApprovalKeyStore
 import dev.po4yka.pact.core.platform.DeviceRequestStore
 import dev.po4yka.pact.core.platform.PromptHost
+import dev.po4yka.pact.feature.request.AuthorizationPrompt
 import dev.po4yka.pact.feature.request.InboxModel
 import dev.po4yka.pact.feature.request.PromptApprovalSigner
 import java.lang.ref.WeakReference
@@ -93,7 +94,19 @@ class PactApplication : Application() {
                 { DeviceRequestStore(this) },
             ) ?: return null
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-        return TrialSession(InboxModel(session, scope)) { signer.get()?.retire() }
+        val model =
+            InboxModel(
+                session,
+                scope,
+                authorizeDirectory = {
+                    val activity = promptHost.foregroundActivity()
+                    activity != null && AuthorizationPrompt(activity).openContacts()
+                },
+            )
+        return TrialSession(model) {
+            model.cancelUnlock()
+            signer.get()?.retire()
+        }
     }
 }
 

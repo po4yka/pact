@@ -42,6 +42,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.ffi.PreparedRequest
+import dev.po4yka.pact.core.ffi.RequestTerms
 
 /** The test tag of the disclosure symbol at the end of the incoming row. */
 internal const val INBOX_DISCLOSURE_TAG: String = "inbox.incoming.disclosure"
@@ -62,12 +63,27 @@ fun InboxScreen(
     contactLabel: String,
     actions: InboxActions,
     modifier: Modifier = Modifier,
+    directory: Boolean = false,
+    durable: Boolean = false,
+    unlocked: Boolean = false,
+    hasDevices: Boolean = false,
+    saved: LazyListScope.() -> Unit = {},
 ) {
     val context = LocalContext.current
     Scaffold(
         modifier = modifier,
         contentWindowInsets = WindowInsets.safeDrawing,
-        topBar = { TopAppBar(title = { Text(stringResource(R.string.inbox_title)) }) },
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        stringResource(
+                            if (directory) R.string.book_title else R.string.inbox_title,
+                        ),
+                    )
+                },
+            )
+        },
     ) { padding ->
         LazyColumn(
             Modifier.fillMaxSize(),
@@ -75,18 +91,30 @@ fun InboxScreen(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             state.message?.let { item { MessageText(it, contactLabel) } }
-            if (!state.hasContact) {
-                item { InfoText(stringResource(R.string.inbox_no_contact)) }
+            if (directory) {
+                if (state.hasContact)
+                    item { InfoText(stringResource(R.string.book_continue, contactLabel)) }
+            } else if (!state.hasContact) {
+                if (!durable || unlocked)
+                    item {
+                        InfoText(
+                            stringResource(
+                                if (hasDevices) R.string.book_select else R.string.inbox_no_contact,
+                            ),
+                        )
+                    }
                 actions.pair?.let { pair -> item { PairAction(pair) } }
             } else {
-                inboxRows(state, contactLabel, actions)
+                if (durable) item { InfoText(contactLabel) }
+                inboxRows(state, contactLabel, actions, durable)
                 item {
-                    Actions(state, actions) { actions.paste(readClipboardText(context)) }
+                    Actions(state, actions, durable) { actions.paste(readClipboardText(context)) }
                 }
             }
+            saved()
             val endSession = actions.endSession
-            if (endSession != null && state.holdsSession) {
-                item { EndSessionAction(endSession) }
+            if (endSession != null && (unlocked || state.holdsSession)) {
+                item { EndSessionAction(endSession, durable) }
             }
         }
     }
@@ -96,6 +124,7 @@ private fun LazyListScope.inboxRows(
     state: InboxState,
     contactLabel: String,
     actions: InboxActions,
+    durable: Boolean,
 ) {
     val incoming = state.incoming
     if (incoming == null && !state.outgoing && !state.answer) {
@@ -106,7 +135,11 @@ private fun LazyListScope.inboxRows(
     }
     if (state.outgoing) {
         item {
-            val outgoing = stringResource(R.string.inbox_outgoing, contactLabel)
+            val outgoing =
+                stringResource(
+                    if (durable) R.string.inbox_request_to else R.string.inbox_outgoing,
+                    contactLabel,
+                )
             ListItem(
                 supportingContent = {
                     SendAgain(R.string.inbox_outgoing_waiting, outgoing, actions.sendRequestAgain)
@@ -147,7 +180,13 @@ private fun IncomingRow(incoming: PreparedRequest, contactLabel: String, onClick
                 onClick = onClick,
             ),
     ) {
-        Text(stringResource(R.string.inbox_incoming, contactLabel))
+        Text(
+            stringResource(
+                if (incoming.terms is RequestTerms.ClaimConfirmation) R.string.inbox_payment_from
+                else R.string.inbox_incoming,
+                contactLabel,
+            ),
+        )
     }
 }
 
@@ -155,13 +194,14 @@ private val InboxState.holdsSession: Boolean
     get() = hasContact || incoming != null || outgoing || answer
 
 @Composable
-private fun EndSessionAction(endSession: () -> Unit) {
+private fun EndSessionAction(endSession: () -> Unit, durable: Boolean) {
     var confirming by remember { mutableStateOf(false) }
     TextButton({ confirming = true }, Modifier.padding(horizontal = 16.dp)) {
         Text(stringResource(R.string.inbox_end_session))
     }
     if (confirming) {
         EndSessionDialog(
+            durable = durable,
             confirm = {
                 confirming = false
                 endSession()
@@ -173,11 +213,17 @@ private fun EndSessionAction(endSession: () -> Unit) {
 
 /** The confirmation of the "End session" action: [confirm] ends the session, [cancel] keeps it. */
 @Composable
-internal fun EndSessionDialog(confirm: () -> Unit, cancel: () -> Unit) {
+internal fun EndSessionDialog(confirm: () -> Unit, cancel: () -> Unit, durable: Boolean = false) {
     AlertDialog(
         onDismissRequest = cancel,
         title = { Text(stringResource(R.string.inbox_end_session_title)) },
-        text = { Text(stringResource(R.string.inbox_end_session_text)) },
+        text = {
+            Text(
+                stringResource(
+                    if (durable) R.string.book_close_session else R.string.inbox_end_session_text,
+                ),
+            )
+        },
         confirmButton = {
             TextButton(confirm) { Text(stringResource(R.string.inbox_end_session)) }
         },
@@ -197,7 +243,7 @@ private fun SendAgain(status: Int?, headline: String, onClick: () -> Unit) {
 }
 
 @Composable
-private fun Actions(state: InboxState, actions: InboxActions, paste: () -> Unit) {
+private fun Actions(state: InboxState, actions: InboxActions, durable: Boolean, paste: () -> Unit) {
     Column(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -207,9 +253,10 @@ private fun Actions(state: InboxState, actions: InboxActions, paste: () -> Unit)
                 Text(stringResource(R.string.inbox_action_request))
             }
         }
-        OutlinedButton(paste, Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.inbox_action_paste))
-        }
+        if (!durable || state.incoming == null)
+            OutlinedButton(paste, Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.inbox_action_paste))
+            }
     }
 }
 
@@ -233,6 +280,13 @@ private fun InfoText(text: String) {
 private fun MessageText(message: InboxMessage, contactLabel: String) {
     val text =
         when (message) {
+            InboxMessage.NotSendable -> stringResource(R.string.book_not_sendable)
+            InboxMessage.Locked -> stringResource(R.string.book_locked)
+            InboxMessage.StorageFailed -> stringResource(R.string.book_failed)
+            InboxMessage.Revoked -> stringResource(R.string.book_revoked)
+            InboxMessage.RevocationFailed -> stringResource(R.string.book_invalid)
+            InboxMessage.Cancelled -> stringResource(R.string.book_cancelled)
+            InboxMessage.HistoryCleared -> stringResource(R.string.history_cleared)
             InboxMessage.NothingUsable -> stringResource(R.string.inbox_paste_nothing)
             InboxMessage.CouldNotOpen -> stringResource(R.string.inbox_paste_rejected, contactLabel)
             InboxMessage.RequestFailed ->
@@ -252,7 +306,7 @@ private fun MessageText(message: InboxMessage, contactLabel: String) {
  * the clipboard, so it runs only on a user tap. It reads the text of the first item only: it does
  * not resolve a content URI, and it does not copy a text over [CapsuleText.MAX_LENGTH].
  */
-private fun readClipboardText(context: Context): String? {
+internal fun readClipboardText(context: Context): String? {
     val clip = context.getSystemService(ClipboardManager::class.java)?.primaryClip
     return CapsuleText.bounded(clip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.text)
 }
