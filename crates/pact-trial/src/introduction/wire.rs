@@ -192,6 +192,12 @@ pub(super) fn direct(from: &Card, to: &Card, receiver: &[u8], ctx: &Context) -> 
     })
 }
 
+pub(super) fn new_enrollment(j: &Journal) -> Result<Secret> {
+    let enrollment = Enrollment::make(GENERATION)?;
+    unique(j, &enrollment)?;
+    Ok(enrollment)
+}
+
 pub(super) fn unique(j: &Journal, bytes: &[u8]) -> Result<()> {
     let e = Enrollment::read(bytes)?;
     if e.generation != GENERATION {
@@ -201,14 +207,19 @@ pub(super) fn unique(j: &Journal, bytes: &[u8]) -> Result<()> {
         if pin.rotation.conflicts(&e)? {
             return Err(Rejected);
         }
-        for raw in [&pin.sent, &pin.received] {
-            let other = Enrollment::read(raw)?;
-            if [other.route, other.response]
-                .iter()
-                .any(|r| *r == e.route || *r == e.response)
-            {
-                return Err(Rejected);
-            }
+    }
+    for raw in j
+        .pins
+        .iter()
+        .flat_map(|pin| [&pin.sent, &pin.received])
+        .chain(j.introductions.reserved.values())
+    {
+        let other = Enrollment::read(raw)?;
+        if [other.route, other.response]
+            .iter()
+            .any(|r| *r == e.route || *r == e.response)
+        {
+            return Err(Rejected);
         }
     }
     Ok(())

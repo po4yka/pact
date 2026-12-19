@@ -10,8 +10,7 @@ use super::{
 use crate::{
     capsule,
     devices::{Authorization, Setup},
-    identity::Enrollment,
-    pairing::{GENERATION, Pairing},
+    pairing::Pairing,
 };
 use pact_crypto::vault::digest;
 use pact_protocol::binding::Direction;
@@ -142,7 +141,15 @@ impl Turn {
                 } else {
                     verify_offer(p, &msg.body, &peer, &j.local_card()?)?
                 };
-                wire::unique(j, &received)?;
+                if msg.step == 5
+                    && let Some(pin) = p.recovery_pin(j)?
+                {
+                    if pin.received != received {
+                        return Err(Rejected);
+                    }
+                } else {
+                    wire::unique(j, &received)?;
+                }
                 p.received = received;
                 msg.body
             }
@@ -180,7 +187,6 @@ impl Turn {
                 if setup.primary.hash != ctx.primary || setup.secondary.hash != ctx.secondary {
                     return Err(Rejected);
                 }
-                j.check_unlinked(primary.device, setup.secondary.device)?;
                 (setup.secondary, msg.body.to_vec())
             }
             3 if local.hash == ctx.secondary => {
@@ -207,8 +213,17 @@ impl Turn {
         if digest(&event) != ctx.event {
             return Err(Rejected);
         }
+        let mut pending = Pending::begin(ctx.clone(), id, peer, event, now);
+        let peer = Card::read(&pending.peer)?;
+        if msg.step == 1 {
+            if let Some(pin) = pending.recovery_pin(j)? {
+                pending.contact = pin.id;
+                return Ok(pending);
+            }
+            j.check_unlinked(primary.device, peer.device)?;
+        }
         reject_existing(j, &peer)?;
-        Ok(Pending::begin(ctx.clone(), id, peer, event, now))
+        Ok(pending)
     }
 
     pub(super) fn respond(
@@ -218,7 +233,6 @@ impl Turn {
         auth: &mut Authorization<'_>,
     ) -> Result<Pending> {
         let p = &mut self.p;
-        let local = j.local_card()?;
         let step = self.step.checked_add(1).ok_or(Rejected)?;
         if step == 9 {
             p.step = 9;
@@ -229,21 +243,20 @@ impl Turn {
             2 => Secret::default(),
             3 => fields(&[&p.peer, &self.data])?,
             4 => {
-                p.sent = Enrollment::make(GENERATION)?;
-                wire::unique(j, &p.sent)?;
-                Message::sign(
-                    auth,
-                    &p.context,
-                    10,
-                    &local,
-                    &Card::read(&p.peer)?,
-                    p.sent.clone(),
-                )?
+                p.sent = j
+                    .introductions
+                    .reserved
+                    .get(&p.context.contact)
+                    .map_or_else(|| wire::new_enrollment(j), |route| Ok(route.clone()))?;
+                p.signed_offer(j, auth)?
             }
             5 => self.data,
             6 => {
-                p.sent = Enrollment::make(GENERATION)?;
-                wire::unique(j, &p.sent)?;
+                p.sent = if let Some(pin) = p.recovery_pin(j)? {
+                    pin.sent.clone()
+                } else {
+                    wire::new_enrollment(j)?
+                };
                 p.direct_pair(ex, j)?;
                 let challenge = capsule::generate()?;
                 p.challenge = digest(challenge.as_ref());
@@ -267,6 +280,32 @@ impl Turn {
 }
 
 impl Pending {
+    fn signed_offer(&self, j: &Journal, auth: &mut Authorization<'_>) -> Result<Secret> {
+        Message::sign(
+            auth,
+            &self.context,
+            10,
+            &j.local_card()?,
+            &Card::read(&self.peer)?,
+            self.sent.clone(),
+        )
+    }
+
+    /// A fresh signed exchange can finish a lost acknowledgement without replacing any pin.
+    pub(super) fn recovery_pin<'a>(&self, j: &'a Journal) -> Result<Option<&'a super::Pin>> {
+        let Some(pin) = j.pins.iter().find(|p| p.peer == self.peer) else {
+            return Ok(None);
+        };
+        if pin.revoked
+            || !pin.rotation.original_routes()
+            || !j.introductions.was_introduced(&pin.id)
+            || !j.links.iter().any(|link| link.event == self.event)
+        {
+            return Err(Rejected);
+        }
+        Ok(Some(pin))
+    }
+
     fn ack(&self, proof: &[u8]) -> Result<Secret> {
         fields(&[&digest(&self.sent), &digest(&self.received), proof])
     }

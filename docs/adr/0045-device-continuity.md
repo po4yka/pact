@@ -18,7 +18,9 @@ First pair the primary phone (D1) with the contact (C) in person. Pair and [link
 2. D1 sends the card to D2. D2 returns an offer. D1 relays it to C.
 3. C and D2 exchange the last three files directly. Check the selected cards and confirm possession of the receive keys before use.
 
-The participants disclose names, device identifiers, public keys and an association between the phones. The primary phone participates in the introduction. The two endpoints have no in-person comparison with each other. Show this distinction when the user checks a result. Neither endpoint inherits the other phone's permissions. An introduction has a five-minute window. Resume one exchange from the journal or cancel it. The trial format has no Stage B interoperability guarantee.
+The participants disclose names, device identifiers, public keys and an association between the phones. The primary phone participates in the introduction. The two endpoints have no in-person comparison with each other. Show this distinction before the user signs a response and when the user checks a result. An introduced contact cannot serve as the in-person contact in a new introduction. Neither endpoint inherits the other phone's permissions. An introduction has a five-minute window. Resume one exchange from the journal or cancel it. The trial format has no Stage B interoperability guarantee.
+
+If the last file is lost, send it again within the same window. If the exchange expires, start again on D1. Require fresh consent and new challenges. D2 keeps its own inactive routing references for up to 64 unfinished contacts in the encrypted journal. These references cannot authorize a request. They let D2 repeat its offer for the same contact card. C checks the original link and both routes before it reuses an active introduced relationship. Keep its history, replay records, pending request and any first unanswered rotation offer. Reject a changed or blocked relationship. A completed exchange on D2 removes the reservation.
 
 ## Exchange evidence in a trust circle
 

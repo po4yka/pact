@@ -87,6 +87,15 @@ pub(crate) struct State {
     previous_proof: Vec<u8>,
 }
 
+impl State {
+    /// The first outgoing offer has not changed either route. A retry must preserve that offer.
+    pub(crate) fn original_routes(&self) -> bool {
+        self.local.is_none()
+            && self.peer.is_none()
+            && matches!(self.phase, Phase::Idle | Phase::Offer(..))
+    }
+}
+
 impl Pairing {
     pub(crate) fn apply_rotation(&mut self, pin: &Pin, previous: bool) -> Result<()> {
         let state = &pin.rotation;

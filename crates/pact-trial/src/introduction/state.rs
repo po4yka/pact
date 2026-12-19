@@ -9,7 +9,7 @@ use super::{
 use crate::pairing::fingerprint;
 use pact_codec::{Reader, Writer};
 use pact_trust::Reading;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use zeroize::{Zeroize, Zeroizing};
 
 const LIMIT: usize = 2048;
@@ -19,13 +19,15 @@ pub(crate) struct Introductions {
     pub(super) pending: Option<Pending>,
     pub(super) provenance: BTreeSet<Id>,
     retired: BTreeSet<Id>,
+    /// Inactive local routes after step 7, indexed by the exact contact card.
+    pub(super) reserved: BTreeMap<Hash, Secret>,
 }
 
 #[derive(Clone)]
 pub(super) struct Pending {
     pub context: Context,
     pub primary: Id,
-    // The broker's contact, or the new direct relationship after activation.
+    /// The broker's contact, or the new direct relationship after activation.
     pub contact: Id,
     pub peer: Vec<u8>,
     pub event: Vec<u8>,
@@ -157,11 +159,16 @@ fn clock(r: &mut Reader<'_>) -> Result<Reading> {
 }
 
 impl Introductions {
+    pub(crate) fn pending_clock(&self) -> Option<(Reading, Reading)> {
+        self.pending.as_ref().map(|p| (p.start, p.last))
+    }
+
     pub(crate) fn pending_routes(&self) -> impl Iterator<Item = &[u8]> {
         self.pending
             .iter()
             .flat_map(|p| [p.sent.as_slice(), p.received.as_slice()])
             .filter(|bytes| !bytes.is_empty())
+            .chain(self.reserved.values().map(|route| route.as_slice()))
     }
     pub(crate) fn was_introduced(&self, id: &Id) -> bool {
         self.provenance.contains(id)
@@ -185,7 +192,10 @@ impl Introductions {
         }
     }
     pub(crate) fn is_empty(&self) -> bool {
-        self.pending.is_none() && self.provenance.is_empty() && self.retired.is_empty()
+        self.pending.is_none()
+            && self.provenance.is_empty()
+            && self.retired.is_empty()
+            && self.reserved.is_empty()
     }
     pub(super) fn check_new(&self, ctx: &Context) -> Result<()> {
         if self.retired.contains(&ctx.nonce) || self.retired.len() >= LIMIT {
@@ -199,7 +209,7 @@ impl Introductions {
     }
     pub(crate) fn encode(&self) -> Result<Secret> {
         let mut w = Writer::with_cleanup(Zeroize::zeroize);
-        w.array(3)?;
+        w.array(if self.reserved.is_empty() { 3 } else { 4 })?;
         for ids in [&self.provenance, &self.retired] {
             w.array(u64::try_from(ids.len()).map_err(|_| Rejected)?)?;
             for id in ids {
@@ -209,6 +219,17 @@ impl Introductions {
         w.array(u64::from(self.pending.is_some()))?;
         if let Some(p) = &self.pending {
             p.encode(&mut w)?;
+        }
+        if !self.reserved.is_empty() {
+            if self.reserved.len() > 64 {
+                return Err(super::Unavailable);
+            }
+            w.array(u64::try_from(self.reserved.len()).map_err(|_| Rejected)?)?;
+            for (card, route) in &self.reserved {
+                w.array(2)?;
+                w.bytes(card)?;
+                w.bytes(route)?;
+            }
         }
         let bytes = Zeroizing::new(w.finish());
         if bytes.len() > MAX_STATE {
@@ -225,7 +246,7 @@ impl Introductions {
         }
         let mut s = Self::default();
         let mut r = Reader::new(bytes);
-        r.array(3)?;
+        let reserved = r.array_in(3..=4)? == 4;
         for (set, max) in [
             (&mut s.provenance, 64),
             (&mut s.retired, u64::try_from(LIMIT).map_err(|_| Rejected)?),
@@ -242,6 +263,18 @@ impl Introductions {
                 return Err(Rejected);
             }
             s.pending = Some(p);
+        }
+        if reserved {
+            for _ in 0..r.array_in(1..=64)? {
+                r.array(2)?;
+                let card = r.fixed()?;
+                let route = crate::identity::Enrollment::read(r.bytes(128)?)?;
+                if route.generation != crate::pairing::GENERATION
+                    || s.reserved.insert(card, route.bytes).is_some()
+                {
+                    return Err(Rejected);
+                }
+            }
         }
         r.finish()?;
         Ok(s)

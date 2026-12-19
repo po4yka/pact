@@ -307,3 +307,104 @@ fn outgoing_instructions_show_the_recipient_without_changing_the_preview() {
         assert_eq!(replay.peer_id, preview.peer_id);
     }
 }
+
+#[test]
+fn a_lost_final_packet_can_be_recovered_only_with_fresh_consent() {
+    let f = Circle::paired();
+    let lost = f.final_packet();
+    let pinned = f.contact.open().introduced_contacts().unwrap();
+    let waiting = f.contact.selected(&pinned[0]).request_deferred().unwrap();
+    for phone in [&f.broker, &f.contact, &f.secondary] {
+        phone.clock.store(300_000, Ordering::SeqCst);
+        phone.store.boot.store(1, Ordering::SeqCst);
+        assert!(phone.open().current_introduction().unwrap().is_none());
+    }
+    assert!(
+        f.secondary
+            .open()
+            .advance_introduction(f.link.clone(), lost.packet, f.secondary.native())
+            .is_err()
+    );
+    retry_after_loss(&f);
+    assert_eq!(f.secondary.open().introduced_contacts().unwrap(), pinned);
+    assert_eq!(f.contact.open().introduced_contacts().unwrap(), pinned);
+    assert_eq!(
+        f.contact.open().select(pinned[0].clone()).unwrap().outgoing,
+        Some(waiting.clone())
+    );
+    let device = f.secondary.selected(&pinned[0]);
+    let review = device.review(waiting).unwrap();
+    let response = device
+        .decide(review.operation_id, TrialDecision::Approve)
+        .unwrap();
+    assert_eq!(
+        f.contact
+            .selected(&pinned[0])
+            .accept(response)
+            .unwrap()
+            .decision,
+        Some(TrialDecision::Approve)
+    );
+}
+
+#[test]
+fn a_new_introduction_cannot_reopen_a_blocked_secondary() {
+    let f = Circle::paired();
+    let _ = f.final_packet();
+    let pin = f
+        .contact
+        .open()
+        .introduced_contacts()
+        .unwrap()
+        .pop()
+        .unwrap();
+    f.contact.open().revoke(pin).unwrap();
+    f.broker.open().cancel_introduction().unwrap();
+    let request = f.start().unwrap();
+    assert!(
+        f.contact
+            .open()
+            .preview_introduction(f.original, request.packet)
+            .is_err()
+    );
+}
+
+fn retry_after_loss(f: &Circle) {
+    let consent = accept(&f.contact, &f.original, f.start().unwrap(), 1);
+    let disclosure = accept(&f.broker, &f.link, consent, 2);
+    let offer = accept(&f.secondary, &f.link, disclosure, 3);
+    let forward = accept(&f.broker, &f.link, offer, 4);
+    let reply = accept(&f.contact, &f.original, forward, 5);
+    let proof = accept(&f.secondary, &f.link, reply, 6);
+    let ack = accept(&f.contact, &f.original, proof, 7);
+    accept(&f.secondary, &f.link, ack, 8);
+}
+
+#[test]
+fn a_retried_acknowledgement_preserves_an_unanswered_first_rotation_offer() {
+    let f = Circle::paired();
+    let _ = f.final_packet();
+    let id = f
+        .contact
+        .open()
+        .introduced_contacts()
+        .unwrap()
+        .pop()
+        .unwrap();
+    let offer = f
+        .contact
+        .open()
+        .start_rotation(id.clone(), f.contact.native())
+        .unwrap();
+    for phone in [&f.broker, &f.secondary] {
+        phone.open().cancel_introduction().unwrap();
+    }
+    retry_after_loss(&f);
+    let saved = f.contact.open().current_rotation(id.clone()).unwrap();
+    assert_eq!(offer.packet, saved.packet);
+    assert!(f.contact.open().select(id.clone()).is_err());
+    f.secondary
+        .open()
+        .advance_rotation(id, saved.packet, f.secondary.native())
+        .unwrap();
+}

@@ -56,8 +56,6 @@ impl TrialExchange {
                 return Ok(None);
             };
             p.available(j)?;
-            // Only the delivery view names the next recipient. A preview names
-            // the participant whose card the user must check.
             let recipient = if matches!(p.step, 2..=4) {
                 &j.active(&p.primary)?.peer
             } else {
@@ -182,9 +180,23 @@ impl TrialExchange {
             let turn = Turn::parse(self, j, &primary_id, &packet, self.now_for_intro()?)?;
             let mut auth = Authorization::new(self, signer.as_ref(), &j.original)?;
             let mut p = turn.respond(self, j, &mut auth)?;
+            if p.step == 7 {
+                j.introductions
+                    .reserved
+                    .insert(p.context.contact, p.sent.clone());
+            }
             if matches!(p.step, 8 | 9) {
                 let pair = p.direct_pair(self, j)?;
-                j.add(&pair)?;
+                if p.step == 8 && p.recovery_pin(j)?.is_some() {
+                    if pair.ready()?.relationship.as_bytes() != &p.contact {
+                        return Err(Rejected);
+                    }
+                } else {
+                    j.add(&pair)?;
+                }
+                if p.step == 9 {
+                    j.introductions.reserved.remove(&p.context.contact);
+                }
                 if p.step == 8 {
                     j.save_link(p.event.clone(), false)?;
                 }
