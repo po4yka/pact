@@ -342,3 +342,45 @@ fn a_full_journal_keeps_capacity_for_revocation() {
     assert!(a.open().select(id).is_err());
     assert_eq!(a.open().history().unwrap().len(), 4096);
 }
+
+#[test]
+fn a_concurrent_revocation_wins_over_an_authorized_but_uncommitted_answer() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let id = a.link(&b).unwrap();
+    let packet = a.selected(&id).request_payment(draft()).unwrap();
+    let receiver = b.selected(&id);
+    let review = receiver.review(packet).unwrap();
+    let other = b.open();
+    let result = receiver.run(|s| {
+        let response = s.decide(&receiver, &review.operation_id, TrialDecision::Approve)?;
+        other.revoke(id.clone())?;
+        Ok(response)
+    });
+    assert_eq!(result, Err(TrialError::Unavailable));
+    assert!(b.open().select(id).is_err());
+    assert!(
+        b.open()
+            .history()
+            .unwrap()
+            .iter()
+            .all(|r| r.status == TrialStatus::Revoked)
+    );
+}
+
+#[test]
+fn locking_between_signing_and_publication_suppresses_the_reply() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let id = a.link(&b).unwrap();
+    let packet = a.selected(&id).request_payment(draft()).unwrap();
+    let receiver = b.selected(&id);
+    let review = receiver.review(packet).unwrap();
+    let result = receiver.run(|s| {
+        let response = s.decide(&receiver, &review.operation_id, TrialDecision::Approve)?;
+        receiver.lock();
+        Ok(response)
+    });
+    assert_eq!(result, Err(TrialError::Cancelled));
+    let resumed = b.open().select(id).unwrap();
+    assert!(resumed.reply.is_none());
+    assert_ne!(resumed.review.unwrap().operation_id, review.operation_id);
+}
