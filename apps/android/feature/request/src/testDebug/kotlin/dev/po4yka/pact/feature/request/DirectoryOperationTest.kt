@@ -2,8 +2,11 @@
 
 package dev.po4yka.pact.feature.request
 
+import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
+import dev.po4yka.pact.core.ffi.ResumedContact
+import dev.po4yka.pact.core.ffi.SavedContact
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -46,6 +49,46 @@ class DirectoryOperationTest {
         action.run(1) { resumed = engine.contact() }
         runCurrent()
         assertEquals(engine.first.deviceId, resumed)
+    }
+
+    @Test
+    fun aCancelledChallengeClearsThePausedSelectionAndKeepsOtherContactsAvailable() = runTest {
+        val directory = Directory()
+        var paused = false
+        val engine =
+            object : PersistentRequests by directory {
+                override suspend fun select(contact: SavedContact): ResumedContact? {
+                    if (paused && contact === directory.first) {
+                        directory.beginPairing()
+                        return null
+                    }
+                    return directory.select(contact)
+                }
+            }
+        val model = InboxModel(engine, this, authorizeDirectory = { true })
+        model.unlock()
+        runCurrent()
+        model.select(directory.first)
+        runCurrent()
+        assertNotNull(model.textToSend(SendKind.Request))
+        val action = DirectoryOperation(model, checkNotNull(model.book.value))
+        action.run(1) {
+            paused = true
+            throw RequestException(RequestFailure.Cancelled)
+        }
+        runCurrent()
+        assertEquals(InboxMessage.RotationPending, model.state.value.message)
+        assertNull(checkNotNull(model.book.value).selected)
+        assertNull(model.textToSend(SendKind.Request))
+        model.select(directory.second)
+        runCurrent()
+        assertEquals(directory.second, model.book.value?.selected)
+        assertNotNull(model.state.value.incoming)
+        model.select(directory.first)
+        runCurrent()
+        assertEquals(InboxMessage.RotationPending, model.state.value.message)
+        assertNull(checkNotNull(model.book.value).selected)
+        assertNull(model.state.value.incoming)
     }
 
     @Test

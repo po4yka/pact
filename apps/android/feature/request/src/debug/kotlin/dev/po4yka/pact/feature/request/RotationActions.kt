@@ -91,7 +91,7 @@ internal fun RotationStep(
             output(DeviceDocument(instructions, step.packet, contact.label))
         }
     }
-    if (step.phase != RotationPhase.Offer && step.phase != RotationPhase.Challenge) {
+    if (!step.pausesRequests) {
         TransferButton(R.string.rotation_start) { confirm = true }
     }
     if (confirm) {

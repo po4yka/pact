@@ -382,6 +382,16 @@ class InboxModel(
 
     internal fun select(contact: SavedContact) = withBook { contents.reload(it, contact) }
 
+    /** A cancelled signature can leave the old route suspended in the journal. */
+    internal suspend fun resumeDirectory(selected: SavedContact?) {
+        val engine = checkNotNull(persistent)
+        if (selected == null) engine.hasIdentity()
+        else if (engine.select(selected) == null) {
+            contents.reload(engine)
+            mutableState.update { it.copy(message = InboxMessage.RotationPending) }
+        }
+    }
+
     internal fun revoke(contact: SavedContact) = withBook {
         it.revoke(contact)
         contents.reload(it)

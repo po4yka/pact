@@ -69,7 +69,8 @@ public interface SavedDevices {
 
     public suspend fun contacts(): ImmutableList<SavedContact>
 
-    public suspend fun select(contact: SavedContact): ResumedContact
+    /** Returns null and clears the selection while a receive key change pauses requests. */
+    public suspend fun select(contact: SavedContact): ResumedContact?
 
     public suspend fun beginPairing()
 

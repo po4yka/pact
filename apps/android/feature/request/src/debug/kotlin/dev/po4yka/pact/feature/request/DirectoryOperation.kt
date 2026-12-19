@@ -27,9 +27,7 @@ internal class DirectoryOperation(private val model: InboxModel, private val boo
                     block()
                 } catch (error: RequestException) {
                     if (error.failure == RequestFailure.OutcomeUnknown) throw error
-                    val session = checkNotNull(model.persistent)
-                    val selected = book.selected
-                    if (selected == null) session.hasIdentity() else session.select(selected)
+                    model.resumeDirectory(book.selected)
                     if (error.failure != RequestFailure.Cancelled) notice = failure
                 } finally {
                     busy = false

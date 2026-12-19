@@ -108,8 +108,14 @@ internal class TrialRequestSession(
         it.contacts().map { device -> device.toModel() }.toImmutableList()
     }
 
-    override suspend fun select(contact: SavedContact): ResumedContact = call {
-        val restored = it.select(contact.id())
+    override suspend fun select(contact: SavedContact): ResumedContact? = call {
+        val id = contact.id()
+        if (it.currentRotation(id).display().pausesRequests) {
+            // Deselect the old route. The pending exchange stays in the journal.
+            it.beginPairing()
+            return@call null
+        }
+        val restored = it.select(id)
         ResumedContact(
             restored.contact.toModel(),
             restored.outgoing,

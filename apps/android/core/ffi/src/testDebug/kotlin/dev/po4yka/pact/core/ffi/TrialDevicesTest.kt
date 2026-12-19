@@ -8,6 +8,14 @@ import org.junit.Test
 
 class TrialDevicesTest {
     @Test
+    fun pendingOffersAndChallengesPauseRequestsEvenWithoutASavedPacket() {
+        for (packet in listOf(byteArrayOf(), byteArrayOf(1))) {
+            val paused = RotationPhase.entries.filter { DeviceRotation(it, packet).pausesRequests }
+            assertEquals(listOf(RotationPhase.Offer, RotationPhase.Challenge), paused)
+        }
+    }
+
+    @Test
     fun possessionPromptsIdentifyBothKeyPurposes() {
         assertEquals(SigningAction.DeviceProof, SigningAction.DeviceProof.forKey(false))
         assertEquals(SigningAction.ManagementProof, SigningAction.DeviceProof.forKey(true))

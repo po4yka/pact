@@ -16,7 +16,10 @@ public enum class RotationPhase {
     Complete,
 }
 
-public class DeviceRotation(public val phase: RotationPhase, public val packet: ByteArray)
+public class DeviceRotation(public val phase: RotationPhase, public val packet: ByteArray) {
+    public val pausesRequests: Boolean =
+        phase == RotationPhase.Offer || phase == RotationPhase.Challenge
+}
 
 public class ContactIntroduction(
     public val peerName: String,

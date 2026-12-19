@@ -134,6 +134,8 @@ internal class InboxContents(
         clear()
         mutableBook.value = ContactBook(devices, active?.contact, hasIdentity)
         if (active != null) resume(active)
+        else if (selected != null)
+            mutableState.update { it.copy(message = InboxMessage.RotationPending) }
     }
 
     private fun resume(active: ResumedContact) {
