@@ -109,7 +109,16 @@ public final class InboxModel {
     }
 
     private(set) var selectedContact: SavedContact?
-    var canSwitch: Bool { route == .inbox && !busy && pairing == nil }
+    @ObservationIgnored private var retired = false
+    private(set) var journalChanged = false
+
+    var canSwitch: Bool {
+        guard !busy, pairing == nil else { return false }
+        switch route {
+        case .inbox, .send: return true
+        case .review, .result: return false
+        }
+    }
 
     func restore(_ selection: ResumedContact, records: [JournalRecord]) {
         selectedContact = selection.contact
@@ -182,6 +191,7 @@ public final class InboxModel {
                 self.answer = false
                 self.outgoingCapsule = capsule
                 self.outgoing = true
+                self.journalChanged = true
                 self.paymentOutgoing = payment
                 self.route = .send(.request)
             } catch {
@@ -209,6 +219,7 @@ public final class InboxModel {
                         Self.erase(&self.outgoingCapsule)
                         self.outgoing = false
                     }
+                    self.journalChanged = true
                     self.outcome = result
                     self.route = .result
                 } else {
@@ -322,7 +333,7 @@ public final class InboxModel {
     }
 
     private func exclusive(_ body: () async -> Void) async {
-        guard !busy else { return }
+        guard !busy, !retired else { return }
         busy = true
         defer { busy = false }
         await body()
@@ -351,6 +362,7 @@ public final class InboxModel {
 
     private func startReview(_ review: ApprovalReview, capsule: Data) {
         Self.erase(&incomingCapsule)
+        journalChanged = true
         incomingCapsule = capsule
         Self.erase(&answerCapsule)
         answer = false
@@ -380,6 +392,7 @@ public final class InboxModel {
     private func signed(_ capsule: Data, generation start: Int) {
         guard start == generation else { return }
         Self.erase(&answerCapsule)
+        journalChanged = true
         answerCapsule = capsule
         Self.erase(&incomingCapsule)
         incomingOpen = false
@@ -443,6 +456,16 @@ private nonisolated struct InboxApprovalService: ApprovalService {
 }
 
 extension InboxModel {
+    /// A delayed action of the old screen cannot use a later selection of the same engine.
+    func retire() {
+        retired = true
+        clear()
+        route = .inbox
+        flow = nil
+        outcome = nil
+        message = nil
+    }
+
     /// The core checks the live deadline and the exact bytes before each handoff.
     func delivery(_ kind: SendKind) async -> String? {
         guard route == .send(kind), !busy, let original = textToSend(kind) else { return nil }
@@ -458,6 +481,7 @@ extension InboxModel {
             else { return nil }
             let packet = kind == .request ? value.outgoing : value.reply
             guard packet.map(CapsuleText.encode) == original else {
+                journalChanged = true
                 restore(value, records: snapshot.records)
                 route = .inbox
                 message = .expired
@@ -467,7 +491,7 @@ extension InboxModel {
         } catch {
             guard start == generation else { return nil }
             lock()
-            message = .couldNotOpen
+            message = (error as? ApprovalError).map(InboxMessage.failed) ?? .couldNotOpen
             return nil
         }
     }

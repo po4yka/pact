@@ -38,7 +38,7 @@ struct InboxScreen: View {
             if model.hasContact {
                 rows
                 actions
-            } else {
+            } else if directory == nil {
                 Section {
                 } footer: {
                     Text(
@@ -71,7 +71,10 @@ struct InboxScreen: View {
             isPresented: $cancelling
         ) {
             Button(requestsText("Cancel request locally"), role: .destructive) {
-                Task { await directory?.update(.cancel) }
+                Task {
+                    guard let directory, directory.inbox === model else { return }
+                    await directory.update(.cancel)
+                }
             }
         } message: {
             Text(requestsText("The other device will not receive a cancellation."))
@@ -114,7 +117,10 @@ struct InboxScreen: View {
         if let directory {
             Section {
                 Button(requestsText("All contacts and history")) {
-                    Task { await directory.update(.list) }
+                    Task {
+                        guard directory.inbox === model else { return }
+                        await directory.update(.list)
+                    }
                 }
                 if let selected = model.selectedContact {
                     Text(verbatim: selected.name).font(.headline)

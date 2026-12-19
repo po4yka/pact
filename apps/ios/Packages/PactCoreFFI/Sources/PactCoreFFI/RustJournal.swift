@@ -73,6 +73,7 @@
                 }
                 return JournalSnapshot(
                     contacts: try exchange.contacts().map(SavedContact.init),
+                    hasIdentity: try exchange.hasIdentity(),
                     records: try exchange.history().map(JournalRecord.init),
                     selected: selected,
                     revocation: event
@@ -103,6 +104,7 @@
             self.init(
                 relationship: value.relationshipId,
                 device: value.deviceName,
+                fingerprint: value.deviceId,
                 incoming: value.incoming,
                 created: Date(timeIntervalSince1970: Double(value.createdMillis) / 1000),
                 status: state,

@@ -34,7 +34,8 @@ public final class SavedInbox {
         generation += 1
         pairing?.dispose()
         pairing = nil
-        if let inbox { inbox.lock() } else { session.lock() }
+        inbox?.retire()
+        session.lock()
         inbox = nil
         snapshot = nil
         failure = nil
@@ -44,6 +45,16 @@ public final class SavedInbox {
 
     var canSwitch: Bool {
         !busy && pairing == nil && (inbox?.canSwitch ?? true)
+    }
+
+    var needsRefresh: Bool {
+        guard let inbox else { return false }
+        return inbox.journalChanged || !inbox.hasContact
+    }
+
+    func refreshDirectory() async {
+        guard snapshot != nil, needsRefresh, canSwitch else { return }
+        await update(.list)
     }
 
     func update(_ action: JournalAction) async {
@@ -58,6 +69,8 @@ public final class SavedInbox {
                 lock()
                 return
             }
+            inbox?.retire()
+            inbox = nil
             if snapshot == nil {
                 guard case .list = action else { return }
                 try await session.unlock(
@@ -80,7 +93,6 @@ public final class SavedInbox {
 
     private func apply(_ next: JournalSnapshot, after action: JournalAction) {
         snapshot = next
-        inbox = nil
         if let selection = next.selected {
             let model = InboxModel(session: session)
             model.restore(selection, records: next.records)
@@ -97,7 +109,11 @@ public final class SavedInbox {
         pairing?.dispose()
         pairing = nil
         if saved {
-            Task { await update(.list) }
+            let start = generation
+            Task {
+                guard generation == start else { return }
+                await update(.list)
+            }
         } else {
             lock()
         }

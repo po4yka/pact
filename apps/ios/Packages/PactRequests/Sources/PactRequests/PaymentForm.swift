@@ -28,12 +28,22 @@ public struct LocalPaymentPreview: View {
     }
 }
 
+/// Only the input that produced these terms can be signed.
+struct ReviewedPayment {
+    let input: PaymentDraft
+    let terms: PaymentClaimText
+
+    func reviewedInput(for current: PaymentDraft) -> PaymentDraft? {
+        current == input ? input : nil
+    }
+}
+
 struct PaymentForm: View {
     var model: InboxModel?
     var contact: String?
     var session: (any PaymentSession)?
     @State private var draft = PaymentDraft()
-    @State private var preview: PaymentClaimText?
+    @State private var preview: ReviewedPayment?
     @State private var checking = false
     @State private var checkingPreview = false
     @Environment(\.scenePhase) private var scenePhase
@@ -46,6 +56,9 @@ struct PaymentForm: View {
                 Section {
                     if let contact {
                         Text(requestsText("Ask \(contact) whether they requested this transfer."))
+                        if let saved = model?.selectedContact {
+                            Text(verbatim: saved.fingerprint).font(.caption.monospaced())
+                        }
                     } else {
                         Text(
                             requestsText(
@@ -54,14 +67,16 @@ struct PaymentForm: View {
                         )
                     }
                 }
-                if let preview {
-                    TermsSection(terms: .claimConfirmation(preview))
+                if let preview, preview.input == draft {
+                    TermsSection(terms: .claimConfirmation(preview.terms))
                     Section {
                         if let model, let session {
                             PromptCountLine(prompts: 2)
                             Button(requestsText("Sign the request")) {
+                                guard let reviewed = preview.reviewedInput(for: draft) else {
+                                    return
+                                }
                                 checking = true
-                                let reviewed = draft
                                 Task {
                                     await model.sendPayment(reviewed, with: session)
                                     dismiss()
@@ -85,6 +100,7 @@ struct PaymentForm: View {
         }
         .interactiveDismissDisabled(checking)
         .privacyCover()
+        .onChange(of: draft) { _, _ in preview = nil }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background {
                 draft = PaymentDraft()
@@ -95,15 +111,18 @@ struct PaymentForm: View {
         }
         .task(id: checkingPreview) {
             guard checkingPreview else { return }
+            let input = draft
             let result: PaymentClaimText?
             if let session {
-                result = try? await session.preview(draft)
+                result = try? await session.preview(input)
             } else {
-                result = try? await draft.localPreview()
+                result = try? await input.localPreview()
             }
             guard !Task.isCancelled, checkingPreview else { return }
-            preview = result
-            invalid = result == nil
+            if draft == input {
+                preview = result.map { ReviewedPayment(input: input, terms: $0) }
+                invalid = result == nil
+            }
             checkingPreview = false
             checking = false
         }

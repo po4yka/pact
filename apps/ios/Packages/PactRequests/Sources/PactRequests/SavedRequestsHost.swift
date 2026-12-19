@@ -59,7 +59,7 @@ private struct DirectoryScreen: View {
 
     var body: some View {
         List {
-            if model.busy {
+            if model.busy || model.needsRefresh {
                 ProgressView()
             } else if let snapshot = model.snapshot {
                 contacts(snapshot)
@@ -80,6 +80,10 @@ private struct DirectoryScreen: View {
         )
         .navigationBarTitleDisplayMode(.inline)
         .disabled(!model.canSwitch)
+        .task(id: model.needsRefresh && model.canSwitch) {
+            guard !Task.isCancelled else { return }
+            await model.refreshDirectory()
+        }
         .confirmationDialog(
             Text(requestsText("Revoke this device here?")),
             isPresented: Binding(get: { revoking != nil }, set: { if !$0 { revoking = nil } }),
@@ -89,6 +93,7 @@ private struct DirectoryScreen: View {
                 Task { await model.update(.revoke(contact.id)) }
             }
         } message: { contact in
+            Text(verbatim: contact.fingerprint)
             Text(
                 requestsText(
                     "Pact will reject new requests and replies from \(contact.name) on this phone."
@@ -183,14 +188,12 @@ private struct DirectoryScreen: View {
                     DisclosureGroup {
                         Text(record.incoming ? requestsText("Incoming") : requestsText("Outgoing"))
                         if let claim = record.payment {
-                            Text(verbatim: claim.amount)
-                            Text(verbatim: claim.payeeName)
-                            Text(verbatim: claim.account)
-                            Text(verbatim: claim.purpose)
+                            PaymentTermsRows(claim: claim)
                         }
                     } label: {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(verbatim: record.device).font(.headline)
+                            Text(verbatim: record.fingerprint).font(.caption.monospaced())
                             if record.status != .revoked {
                                 Text(
                                     record.isPayment
@@ -199,7 +202,11 @@ private struct DirectoryScreen: View {
                                 )
                             }
                             Text(record.status.text)
-                            Text(record.created.formatted()).font(.subheadline)
+                            Text(
+                                record.created,
+                                format: Date.FormatStyle(date: .abbreviated, time: .shortened)
+                            )
+                            .font(.subheadline).monospacedDigit()
                         }
                     }
                 }
@@ -218,7 +225,7 @@ private struct DirectoryScreen: View {
                 Button(requestsText("Save revocation elsewhere")) {
                     SharePresenter.present(RevocationText.encode(data))
                 }
-            } else if !snapshot.contacts.isEmpty {
+            } else if snapshot.hasIdentity {
                 Button(requestsText("Create a revocation for this device")) { confirmCreate = true }
             }
             if model.invalidEvent {

@@ -91,7 +91,10 @@
         @Test func cancelAndSignedRevocationSurviveReopen() async throws {
             var a = try await open(true)
             let b = try await open(false)
+            #expect(try await !a.perform(.list).hasIdentity)
             let id = try await pair(a, b)
+            let saved = try await a.perform(.list)
+            let fingerprint = try #require(saved.contacts.first?.fingerprint)
             _ = try await a.requestContactCheck()
             let cancelled = try await a.perform(.cancel)
             #expect(cancelled.records.first?.status == .cancelled)
@@ -102,7 +105,11 @@
             a = try await open(true)
             let list = try await a.perform(.list)
             #expect(list.contacts.isEmpty)
+            #expect(list.hasIdentity)
             #expect(list.records.first?.status == .revoked)
+            #expect(list.records.allSatisfy { $0.fingerprint == fingerprint })
+            let own = try await a.perform(.createRevocation)
+            #expect(own.revocation != nil)
             await #expect(throws: TrialFailure.self) { try await a.perform(.select(id)) }
         }
     }

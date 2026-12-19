@@ -263,6 +263,23 @@ nonisolated final class FakeRequestSession: RequestSession {
         #expect(!InboxModel(session: session, carrier: carrier).carrierExplanationPending)
     }
 
+    @Test func anOldInboxCannotUseTheNextContactOrReportStaleHistory() async {
+        let model = await ready()
+        #expect(!model.journalChanged)
+        await model.sendContactCheck()
+        #expect(model.journalChanged)
+        #expect(model.canSwitch)
+        model.retire()
+        await model.refresh()
+        await model.sendContactCheck()
+        await model.paste("pact1:AQID")
+        #expect(session.calls == ["request"])
+        #expect(!model.hasContact)
+        #expect(model.textToSend(.request) == nil)
+        #expect(await model.delivery(.request) == nil)
+        #expect(await session.hasContact())
+    }
+
     @Test func aContactCheckAfterALockDoesNothing() async {
         let model = await ready()
         model.lock()

@@ -23,6 +23,8 @@ public struct JournalRecord: Sendable {
     public let relationship: Data
     /// The name from the verified card.
     public let device: String
+    /// The verified device identifier, also after revocation.
+    public let fingerprint: String
     /// Whether the peer sent the request.
     public let incoming: Bool
     /// The local time of receipt or creation.
@@ -57,6 +59,8 @@ public enum JournalAction: Sendable {
 public struct JournalSnapshot: Sendable {
     /// All contacts that can still answer.
     public let contacts: [SavedContact]
+    /// The device has a card for self-revocation.
+    public let hasIdentity: Bool
     /// The permitted history.
     public let records: [JournalRecord]
     /// The current selection when the user opens an inbox.
