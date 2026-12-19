@@ -10,6 +10,8 @@ import sys
 from xml.etree import ElementTree
 
 IOS = Path(__file__).resolve().parent
+WARM_UP_TARGET = "PactUITests"
+WARM_UP = "WarmUpUITests"
 
 
 def ui_test_variants() -> dict[str, list[str]]:
@@ -28,6 +30,8 @@ def select(plan: dict, mode: str) -> None:
         for name, tests in variants.items():
             entries[name].pop("skippedTests", None)
             entries[name]["selectedTests"] = sorted(tests)
+        # The warm-up launch of a CI job runs alone before the variants. See test.sh.
+        entries[WARM_UP_TARGET]["selectedTests"] = sorted({*entries[WARM_UP_TARGET]["selectedTests"], WARM_UP})
         return
     for name, tests in variants.items():
         if "selectedTests" in entries[name]:
