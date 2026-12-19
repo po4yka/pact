@@ -99,11 +99,13 @@ struct AppComposition {
                 let requests = TrialRequestSession(
                     signer: DeviceTrialSigner(),
                     deviceName: TrialDeviceName.normalized(UIDevice.current.name)
-                        ?? TrialDeviceName.fallback
+                        ?? TrialDeviceName.fallback,
+                    journal: DeviceJournal()
                 )
                 return TrialSession(
                     model: InboxModel(session: requests, pairing: requests),
-                    requests: requests
+                    requests: requests,
+                    saved: SavedInbox(session: requests)
                 )
             })
         }

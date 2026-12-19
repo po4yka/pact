@@ -14,17 +14,21 @@ struct InboxScreen: View {
     let onEndSession: (() -> Void)?
     /// True when the application gives a camera for the pairing.
     var canPair = false
+    var directory: SavedInbox?
     /// A fixed time for snapshot tests. `nil` uses the timeline.
     var now: Date?
 
+    @State private var cancelling = false
     @State private var composing = false
     @State private var confirmingEnd = false
 
-    /// The trial path has no contact name.
-    private var label: String { String(localized: requestsText("Paired device")) }
+    private var label: String {
+        model.selectedContact?.name ?? String(localized: requestsText("Paired device"))
+    }
 
     var body: some View {
         List {
+            selection
             if let message = model.message {
                 Section {
                     Text(text(of: message))
@@ -54,23 +58,23 @@ struct InboxScreen: View {
                     }
                 }
             }
-            if onEndSession != nil, model.hasSessionState {
-                Section {
-                    Button(role: .destructive) {
-                        confirmingEnd = true
-                    } label: {
-                        Text(requestsText("End session"))
-                            .foregroundStyle(Color(uiColor: .label))
-                    }
-                    .accessibilityIdentifier("inbox.endSession")
-                }
-            }
+            endSessionButton
         }
         .navigationTitle(Text(requestsText("Requests")))
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: model.message) { _, message in
             guard let message else { return }
             AccessibilityNotification.Announcement(String(localized: text(of: message))).post()
+        }
+        .confirmationDialog(
+            Text(requestsText("Cancel this request locally?")),
+            isPresented: $cancelling
+        ) {
+            Button(requestsText("Cancel request locally"), role: .destructive) {
+                Task { await directory?.update(.cancel) }
+            }
+        } message: {
+            Text(requestsText("The other device will not receive a cancellation."))
         }
         .sheet(isPresented: $composing) {
             if let payments = model.payments, model.hasContact {
@@ -88,6 +92,39 @@ struct InboxScreen: View {
                 identifier: "inbox.endConfirmation"
             ) {
                 onEndSession?()
+            }
+        }
+    }
+
+    @ViewBuilder private var endSessionButton: some View {
+        if onEndSession != nil, model.hasSessionState {
+            Section {
+                Button(role: .destructive) {
+                    confirmingEnd = true
+                } label: {
+                    Text(requestsText("End session"))
+                        .foregroundStyle(Color(uiColor: .label))
+                }
+                .accessibilityIdentifier("inbox.endSession")
+            }
+        }
+    }
+
+    @ViewBuilder private var selection: some View {
+        if let directory {
+            Section {
+                Button(requestsText("All contacts and history")) {
+                    Task { await directory.update(.list) }
+                }
+                if let selected = model.selectedContact {
+                    Text(verbatim: selected.name).font(.headline)
+                    Text(verbatim: selected.fingerprint).font(.caption.monospaced())
+                }
+                if model.outgoing || model.incoming != nil {
+                    Button(requestsText("Cancel request locally"), role: .destructive) {
+                        cancelling = true
+                    }
+                }
             }
         }
     }
@@ -218,6 +255,8 @@ struct InboxScreen: View {
 
     private func text(of message: InboxMessage) -> LocalizedStringResource {
         switch message {
+        case .expired:
+            requestsText("The request or answer is no longer available.")
         case .nothingUsable:
             requestsText("The clipboard has no Pact request or answer.")
         case .couldNotOpen:

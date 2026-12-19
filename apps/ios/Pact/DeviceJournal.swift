@@ -10,7 +10,7 @@
 
     /// The application is the only writer. A Keychain update selects the
     /// new file after its data is on disk. The old key cannot open that file.
-    nonisolated struct DeviceJournal: Sendable {
+    nonisolated struct DeviceJournal: TrialJournal {
         static let maximum = 4 * 1024 * 1024
         private static let access = Mutex(())
         private static let process = UUID().uuidString

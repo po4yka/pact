@@ -14,7 +14,7 @@
     /// approval keys are Secure Enclave keys that need the user
     /// (`kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly`, `.userPresence`).
     /// Each signature asks the system for one authorization.
-    nonisolated final class DeviceTrialSigner: TrialSigner, TrialDecisionSigner {
+    nonisolated final class DeviceTrialSigner: TrialManagementSigner, TrialDecisionSigner {
         private enum ApprovalKeys {
             case enclave(
                 classic: SecureEnclave.P256.Signing.PrivateKey,
@@ -51,9 +51,21 @@
         }
 
         func signClassic(_ message: Data, step: AuthorizationStep) throws(TrialFailure) -> Data {
+            try performClassic(message, step: step, management: false)
+        }
+
+        func managementClassic(_ message: Data, step: AuthorizationStep) throws(TrialFailure)
+            -> Data
+        {
+            try performClassic(message, step: step, management: true)
+        }
+
+        private func performClassic(_ message: Data, step: AuthorizationStep, management: Bool)
+            throws(TrialFailure) -> Data
+        {
             let context = try authorize(step)
             do {
-                switch try keys() {
+                switch try keys(management: management) {
                 case .enclave(let classic, _):
                     let key = try SecureEnclave.P256.Signing.PrivateKey(
                         dataRepresentation: classic.dataRepresentation,
@@ -67,9 +79,21 @@
         }
 
         func signQuantum(_ message: Data, step: AuthorizationStep) throws(TrialFailure) -> Data {
+            try performQuantum(message, step: step, management: false)
+        }
+
+        func managementQuantum(_ message: Data, step: AuthorizationStep) throws(TrialFailure)
+            -> Data
+        {
+            try performQuantum(message, step: step, management: true)
+        }
+
+        private func performQuantum(_ message: Data, step: AuthorizationStep, management: Bool)
+            throws(TrialFailure) -> Data
+        {
             let context = try authorize(step)
             do {
-                switch try keys() {
+                switch try keys(management: management) {
                 case .enclave(_, let quantum):
                     let key = try SecureEnclave.MLDSA87.PrivateKey(
                         dataRepresentation: quantum.dataRepresentation,

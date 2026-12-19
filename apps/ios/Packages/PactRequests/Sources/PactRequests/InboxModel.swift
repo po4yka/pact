@@ -13,6 +13,8 @@ public nonisolated enum InboxMessage: Sendable, Equatable {
     case couldNotOpen
     /// The session could not make the request, and it ended.
     case requestFailed
+    /// The live request or answer is no longer available.
+    case expired
 }
 
 /// What the send screen sends.
@@ -86,7 +88,7 @@ public final class InboxModel {
     @ObservationIgnored private let session: any RequestSession
     @ObservationIgnored private let carrier: CarrierExplanation
     @ObservationIgnored private let pairingSession: (any PairingSession)?
-    @ObservationIgnored private var busy = false
+    private var busy = false
     @ObservationIgnored private var generation = 0
     @ObservationIgnored private var outgoingCapsule: Data?
     @ObservationIgnored private var answerCapsule: Data?
@@ -103,6 +105,23 @@ public final class InboxModel {
         self.session = session
         self.pairingSession = pairing
         self.carrier = carrier
+    }
+
+    private(set) var selectedContact: SavedContact?
+    var canSwitch: Bool { route == .inbox && !busy && pairing == nil }
+
+    func restore(_ selection: ResumedContact, records: [JournalRecord]) {
+        selectedContact = selection.contact
+        hasContact = true
+        outgoingCapsule = selection.outgoing
+        outgoing = selection.outgoing != nil
+        incoming = selection.review
+        incomingOpen = incoming != nil
+        answerCapsule = selection.reply
+        answer = selection.reply != nil
+        paymentOutgoing =
+            records.first { $0.relationship == selection.contact.id && $0.status == .pending }?
+            .isPayment ?? false
     }
 
     var payments: (any PaymentSession)? { session as? any PaymentSession }
@@ -158,6 +177,8 @@ public final class InboxModel {
             do throws(RequestFailure) {
                 let capsule = try await make()
                 guard start == self.generation else { return }
+                Self.erase(&self.answerCapsule)
+                self.answer = false
                 self.outgoingCapsule = capsule
                 self.outgoing = true
                 self.paymentOutgoing = payment
@@ -183,8 +204,10 @@ public final class InboxModel {
                 if self.outgoingCapsule != nil {
                     let result = try await self.session.accept(reply: capsule)
                     guard start == self.generation else { return }
-                    Self.erase(&self.outgoingCapsule)
-                    self.outgoing = false
+                    if result.decision != nil {
+                        Self.erase(&self.outgoingCapsule)
+                        self.outgoing = false
+                    }
                     self.outcome = result
                     self.route = .result
                 } else {
@@ -246,6 +269,35 @@ public final class InboxModel {
             case .answer: answerCapsule
             }
         return capsule.map(CapsuleText.encode)
+    }
+
+    /// The core checks the live deadline and the exact bytes before each handoff.
+    func delivery(_ kind: SendKind) async -> String? {
+        guard route == .send(kind), !busy, let original = textToSend(kind) else { return nil }
+        guard let contact = selectedContact else { return original }
+        guard let journal = session as? any JournalSession else { return nil }
+        let start = generation
+        busy = true
+        defer { busy = false }
+        do {
+            let snapshot = try await journal.perform(.select(contact.id), reason: "")
+            guard start == generation, route == .send(kind),
+                let value = snapshot.selected, value.contact.id == contact.id
+            else { return nil }
+            let packet = kind == .request ? value.outgoing : value.reply
+            guard packet.map(CapsuleText.encode) == original else {
+                restore(value, records: snapshot.records)
+                route = .inbox
+                message = .expired
+                return nil
+            }
+            return original
+        } catch {
+            guard start == generation else { return nil }
+            lock()
+            message = .couldNotOpen
+            return nil
+        }
     }
 
     /// Records the first send of this process.
@@ -376,6 +428,7 @@ public final class InboxModel {
         Self.erase(&incomingCapsule)
         incomingOpen = false
         hasContact = false
+        selectedContact = nil
         incoming = nil
         outgoing = false
         answer = false

@@ -11,6 +11,7 @@
     struct TrialSession {
         let model: InboxModel
         let requests: TrialRequestSession
+        var saved: SavedInbox? = nil
     }
 
     /// The content of the requests area of a debug build.
@@ -100,6 +101,7 @@
         /// The process entered the background. An open prompt is cancelled
         /// even when the session survives.
         func enterBackground() {
+            session?.requests.cancelUnlock()
             session?.requests.signer.retire()
             guard session != nil, backgroundSince == nil else { return }
             guard limit > .zero else {
@@ -136,7 +138,7 @@
             timer?.cancel()
             timer = nil
             backgroundSince = nil
-            session?.model.lock()
+            if let saved = session?.saved { saved.lock() } else { session?.model.lock() }
         }
 
         private func endWhenDue() {

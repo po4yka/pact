@@ -27,6 +27,11 @@ public nonisolated enum ApprovalPromptReason {
         String(localized: requestsText("Send a contact check"))
     }
 
+    /// The unlock prompt for the authenticated contact journal.
+    public static var openJournal: String {
+        String(localized: requestsText("Open saved contacts and requests"))
+    }
+
     /// The reason for signing a request to confirm a payment claim.
     public static var payment: String {
         String(localized: requestsText("Sign the payment request"))

@@ -34,14 +34,18 @@
         let signer: any TrialDecisionSigner
         /// The device name in the pairing offer of this device.
         let deviceName: String
-        private let engine = Mutex<(any TrialEngine)?>(nil)
+        let journal: (any TrialJournal)?
+        let authorization = Mutex<PromptHandle?>(nil)
+        let engine = Mutex<(any TrialEngine)?>(nil)
 
         init(
             signer: any TrialDecisionSigner,
             deviceName: String = TrialDeviceName.fallback,
+            journal: (any TrialJournal)? = nil,
             engine: (any TrialEngine)? = nil
         ) {
             self.signer = signer
+            self.journal = journal
             self.deviceName = deviceName
             self.engine.withLock { $0 = engine }
         }
@@ -53,6 +57,7 @@
         func currentEngine() throws(TrialFailure) -> any TrialEngine {
             try engine.withLock { current throws(TrialFailure) -> any TrialEngine in
                 if let current { return current }
+                guard journal == nil else { throw .cancelled }
                 let made = try TrialEngines.make(
                     signer: signer,
                     authorizationPrompts: Self.authorizationPrompts
@@ -158,6 +163,7 @@
         /// Ends the session: the open prompt is cancelled, and the engine
         /// forgets the contact.
         func lock() {
+            cancelUnlock()
             signer.retire()
             let current = engine.withLock { current in
                 defer { current = nil }
@@ -199,6 +205,11 @@
     /// because the core closes the exchange.
     nonisolated extension TrialRequestSession: PairingSession {
         func offer() async throws(PairingFailure) -> Data {
+            if journal != nil, engine.withLock({ $0 == nil }) {
+                do { try await unlock(reason: ApprovalPromptReason.openJournal) } catch {
+                    throw .failure
+                }
+            }
             let name = deviceName
             return try await pairing { engine throws(TrialFailure) in
                 try await engine.offer(deviceName: name)

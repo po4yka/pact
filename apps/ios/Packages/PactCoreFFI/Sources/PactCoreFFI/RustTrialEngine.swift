@@ -8,16 +8,26 @@
     /// The trial session of the Rust core. A serial queue runs each call, so
     /// a blocking authorization prompt never blocks the main thread.
     final class RustTrialEngine: TrialEngine {
+        let management: (any TrialManagementSigner)?
         private let exchange: TrialExchange
         private let queue = DispatchQueue(label: "dev.po4yka.pact.trial", qos: .userInitiated)
 
-        init(signer: any TrialSigner, authorizationPrompts: Int) throws(TrialFailure) {
+        init(signer: any TrialSigner, authorizationPrompts: Int, journal: (any TrialJournal)? = nil)
+            throws(TrialFailure)
+        {
             guard let prompts = UInt8(exactly: authorizationPrompts) else { throw .rejected }
             do {
-                exchange = try TrialExchange(
-                    native: TrialNativeBridge(signer: signer),
-                    authorizationPrompts: prompts
-                )
+                management = signer as? any TrialManagementSigner
+                let native = TrialNativeBridge(signer: signer)
+                if let journal {
+                    exchange = try TrialExchange.persistent(
+                        native: native,
+                        authorizationPrompts: prompts,
+                        store: JournalBridge(journal)
+                    )
+                } else {
+                    exchange = try TrialExchange(native: native, authorizationPrompts: prompts)
+                }
             } catch {
                 throw TrialFailure(error)
             }
@@ -89,7 +99,7 @@
             exchange.lock()
         }
 
-        private func run<Value: Sendable>(
+        func run<Value: Sendable>(
             _ call: @escaping @Sendable (TrialExchange) throws -> Value
         ) async throws(TrialFailure) -> Value {
             let exchange = exchange

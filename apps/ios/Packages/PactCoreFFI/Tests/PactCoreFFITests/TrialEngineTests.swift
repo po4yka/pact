@@ -9,20 +9,18 @@
     @testable import PactCoreFFI
 
     /// A signer with software keys and no prompt. It records each step.
-    nonisolated final class SoftwareTrialSigner: TrialSigner {
+    nonisolated final class SoftwareTrialSigner: TrialManagementSigner {
         private let classic = P256.Signing.PrivateKey()
         private let quantum: MLDSA87.PrivateKey
-        private let management: TrialKeys
+        private let classicManagement = P256.Signing.PrivateKey()
+        private let quantumManagement: MLDSA87.PrivateKey
         private let state = Mutex<(steps: [AuthorizationStep], cancelAt: Int?)>(([], nil))
 
         var steps: [AuthorizationStep] { state.withLock { $0.steps } }
 
         init(cancelAt: Int? = nil) throws {
             quantum = try MLDSA87.PrivateKey()
-            management = TrialKeys(
-                classic: P256.Signing.PrivateKey().publicKey.x963Representation,
-                quantum: try MLDSA87.PrivateKey().publicKey.rawRepresentation
-            )
+            quantumManagement = try MLDSA87.PrivateKey()
             state.withLock { $0.cancelAt = cancelAt }
         }
 
@@ -33,7 +31,28 @@
             )
         }
 
-        func managementKeys() throws(TrialFailure) -> TrialKeys { management }
+        func managementKeys() throws(TrialFailure) -> TrialKeys {
+            TrialKeys(
+                classic: classicManagement.publicKey.x963Representation,
+                quantum: quantumManagement.publicKey.rawRepresentation
+            )
+        }
+
+        func managementClassic(_ message: Data, step: AuthorizationStep) throws(TrialFailure)
+            -> Data
+        {
+            try record(step)
+            do { return try classicManagement.signature(for: message).derRepresentation } catch {
+                throw .unavailable
+            }
+        }
+
+        func managementQuantum(_ message: Data, step: AuthorizationStep) throws(TrialFailure)
+            -> Data
+        {
+            try record(step)
+            do { return try quantumManagement.signature(for: message) } catch { throw .unavailable }
+        }
 
         func signClassic(_ message: Data, step: AuthorizationStep) throws(TrialFailure) -> Data {
             try record(step)
@@ -123,8 +142,7 @@
             draft.account = "ABCD1234"
             draft.beneficiary = "Ada"
             draft.purpose = "Rent"
-            let invalid = draft
-            var rounded = invalid
+            var rounded = draft
             rounded.amount = "500.256"
             await #expect(throws: TrialFailure.rejected) {
                 try await requester.preview(rounded)

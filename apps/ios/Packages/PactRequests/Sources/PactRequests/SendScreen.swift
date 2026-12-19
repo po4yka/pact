@@ -83,9 +83,11 @@ struct SendScreen: View {
     }
 
     private func share() {
-        guard let text = model.textToSend(kind) else { return }
-        model.markCarrierExplained()
-        SharePresenter.present(text)
+        Task {
+            guard let text = await model.delivery(kind) else { return }
+            model.markCarrierExplained()
+            SharePresenter.present(text)
+        }
     }
 }
 
