@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -48,6 +49,21 @@ fun PaymentScreen(
     var input by remember(contact) { mutableStateOf(PaymentInput("", "", "", "", "")) }
     var error by remember { mutableStateOf(false) }
     var waiting by remember { mutableStateOf(false) }
+    val check: () -> Unit = {
+        if (!waiting) {
+            waiting = true
+            val draft = input
+            scope.launch {
+                try {
+                    checked = PaymentPreview(draft, preview(draft))
+                } catch (_: RequestException) {
+                    error = true
+                } finally {
+                    waiting = false
+                }
+            }
+        }
+    }
     RequestScaffold(stringResource(R.string.payment_title), close, modifier) { padding ->
         val result = checked
         LazyColumn(
@@ -55,73 +71,70 @@ fun PaymentScreen(
             contentPadding = padding,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            item {
-                if (contact == null) Paragraph(stringResource(R.string.payment_local))
-                else
-                    Paragraph(
-                        stringResource(R.string.payment_question, contact),
-                        Modifier.sensitiveData(),
-                    )
-            }
+            item { PaymentQuestion(contact) }
             if (result == null) {
-                item {
-                    PaymentFields(input, enabled = !waiting) {
-                        input = it
-                        error = false
-                    }
-                }
-                if (error) {
-                    item {
-                        Text(
-                            stringResource(R.string.payment_error),
-                            Modifier.padding(horizontal = 16.dp),
-                            color = MaterialTheme.colorScheme.error,
-                        )
-                    }
-                }
-                item {
-                    Button(
-                        onClick = {
-                            if (!waiting) {
-                                waiting = true
-                                val draft = input
-                                scope.launch {
-                                    try {
-                                        checked = PaymentPreview(draft, preview(draft))
-                                    } catch (_: RequestException) {
-                                        error = true
-                                    } finally {
-                                        waiting = false
-                                    }
-                                }
-                            }
-                        },
-                        enabled = !waiting,
-                        modifier = Modifier.fillMaxWidth().padding(16.dp),
-                    ) {
-                        Text(stringResource(R.string.payment_check))
-                    }
+                paymentDraft(input, waiting, error, check) {
+                    input = it
+                    error = false
                 }
             } else {
-                terms(result.terms)
-                if (send != null && contact != null) {
-                    item { Paragraph(stringResource(R.string.prompts_two)) }
-                    item {
-                        Button(
-                            { send(result.draft) },
-                            Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-                        ) {
-                            Text(stringResource(R.string.payment_sign))
-                        }
-                    }
-                }
-                item {
-                    TextButton({ checked = null }, Modifier.fillMaxWidth()) {
-                        Text(stringResource(R.string.payment_edit))
-                    }
-                }
+                paymentActions(result, contact, send) { checked = null }
             }
         }
+    }
+}
+
+@Composable
+private fun PaymentQuestion(contact: String?) {
+    if (contact == null) Paragraph(stringResource(R.string.payment_local))
+    else Paragraph(stringResource(R.string.payment_question, contact), Modifier.sensitiveData())
+}
+
+private fun LazyListScope.paymentDraft(
+    input: PaymentInput,
+    waiting: Boolean,
+    error: Boolean,
+    check: () -> Unit,
+    change: (PaymentInput) -> Unit,
+) {
+    item { PaymentFields(input, enabled = !waiting, change = change) }
+    if (error) {
+        item {
+            Text(
+                stringResource(R.string.payment_error),
+                Modifier.padding(horizontal = 16.dp),
+                color = MaterialTheme.colorScheme.error,
+            )
+        }
+    }
+    item {
+        Button(
+            onClick = check,
+            enabled = !waiting,
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
+        ) {
+            Text(stringResource(R.string.payment_check))
+        }
+    }
+}
+
+private fun LazyListScope.paymentActions(
+    result: PaymentPreview,
+    contact: String?,
+    send: ((PaymentInput) -> Unit)?,
+    edit: () -> Unit,
+) {
+    terms(result.terms)
+    if (send != null && contact != null) {
+        item { Paragraph(stringResource(R.string.prompts_two)) }
+        item {
+            Button({ send(result.draft) }, Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+                Text(stringResource(R.string.payment_sign))
+            }
+        }
+    }
+    item {
+        TextButton(edit, Modifier.fillMaxWidth()) { Text(stringResource(R.string.payment_edit)) }
     }
 }
 

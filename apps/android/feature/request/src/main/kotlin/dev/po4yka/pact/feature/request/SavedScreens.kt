@@ -49,28 +49,46 @@ internal fun LazyListScope.savedActions(
         return
     }
     if (state.hasContact && !directory) {
+        item { SelectedContactActions(model, state) }
+    }
+    savedDevices(model, book)
+    if (canPair && (state.hasContact || directory)) {
         item {
-            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-                if (state.outgoing)
-                    ConfirmAction(
-                        R.string.book_cancel,
-                        stringResource(R.string.book_cancel_body),
-                        model::cancel,
-                    )
-                else if (state.incoming != null)
-                    ConfirmAction(
-                        R.string.book_abandon,
-                        stringResource(R.string.book_abandon_body),
-                        model::cancel,
-                    )
-                else {
-                    OutlinedButton(model::payment, Modifier.fillMaxWidth()) {
-                        Text(stringResource(R.string.payment_title))
-                    }
-                }
+            OutlinedButton(
+                model::startPairing,
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            ) {
+                Text(stringResource(R.string.pairing_start_title))
             }
         }
     }
+    item { JournalActions(model, book) }
+}
+
+@Composable
+private fun SelectedContactActions(model: InboxModel, state: InboxState) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+        if (state.outgoing)
+            ConfirmAction(
+                R.string.book_cancel,
+                stringResource(R.string.book_cancel_body),
+                model::cancel,
+            )
+        else if (state.incoming != null)
+            ConfirmAction(
+                R.string.book_abandon,
+                stringResource(R.string.book_abandon_body),
+                model::cancel,
+            )
+        else {
+            OutlinedButton(model::payment, Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.payment_title))
+            }
+        }
+    }
+}
+
+private fun LazyListScope.savedDevices(model: InboxModel, book: ContactBook) {
     if (book.devices.isNotEmpty()) {
         item { SectionTitle(stringResource(R.string.book_devices)) }
         items(book.devices.size) { index ->
@@ -97,29 +115,21 @@ internal fun LazyListScope.savedActions(
             }
         }
     }
-    if (canPair && (state.hasContact || directory)) {
-        item {
-            OutlinedButton(
-                model::startPairing,
-                Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            ) {
-                Text(stringResource(R.string.pairing_start_title))
-            }
-        }
-    }
-    item {
-        val context = LocalContext.current
-        Column(Modifier.padding(horizontal = 16.dp)) {
-            TextButton(model::journal) { Text(stringResource(R.string.book_history)) }
-            if (book.devices.isNotEmpty()) {
-                ConfirmAction(
-                    R.string.book_export,
-                    stringResource(R.string.book_export_body),
-                    model::exportRevocation,
-                )
-                ConfirmAction(R.string.book_import, stringResource(R.string.book_import_body)) {
-                    model.applyRevocation(readClipboardText(context))
-                }
+}
+
+@Composable
+private fun JournalActions(model: InboxModel, book: ContactBook) {
+    val context = LocalContext.current
+    Column(Modifier.padding(horizontal = 16.dp)) {
+        TextButton(model::journal) { Text(stringResource(R.string.book_history)) }
+        if (book.devices.isNotEmpty()) {
+            ConfirmAction(
+                R.string.book_export,
+                stringResource(R.string.book_export_body),
+                model::exportRevocation,
+            )
+            ConfirmAction(R.string.book_import, stringResource(R.string.book_import_body)) {
+                model.applyRevocation(readClipboardText(context))
             }
         }
     }
@@ -166,40 +176,43 @@ internal fun HistoryScreen(
                     )
                 }
             records.forEach { record ->
-                item {
-                    val direction =
-                        if (record.incoming) R.string.history_from else R.string.history_to
-                    val kind =
-                        if (record.isPayment) R.string.history_payment else R.string.history_check
-                    val time = DateFormat.getDateTimeInstance().format(Date.from(record.created))
-                    ListItem(
-                        modifier = Modifier.sensitiveData(),
-                        supportingContent = {
-                            Text(
-                                stringResource(
-                                    direction,
-                                    record.deviceName,
-                                    time,
-                                    record.relationship,
-                                ),
-                            )
-                        },
-                    ) {
-                        val status = stringResource(record.status.label())
-                        Text(
-                            if (record.status == RecordStatus.Revoked && !record.isPayment) status
-                            else
-                                stringResource(
-                                    R.string.history_status,
-                                    stringResource(kind),
-                                    status,
-                                ),
-                        )
-                    }
-                }
+                item { HistoryEntry(record) }
                 record.payment?.let { terms(it) }
             }
         }
+    }
+}
+
+@Composable
+private fun HistoryEntry(record: RequestRecord) {
+    val direction =
+        if (record.incoming) R.string.history_from else R.string.history_to
+    val kind =
+        if (record.isPayment) R.string.history_payment else R.string.history_check
+    val time = DateFormat.getDateTimeInstance().format(Date.from(record.created))
+    ListItem(
+        modifier = Modifier.sensitiveData(),
+        supportingContent = {
+            Text(
+                stringResource(
+                    direction,
+                    record.deviceName,
+                    time,
+                    record.relationship,
+                ),
+            )
+        },
+    ) {
+        val status = stringResource(record.status.label())
+        Text(
+            if (record.status == RecordStatus.Revoked && !record.isPayment) status
+            else
+                stringResource(
+                    R.string.history_status,
+                    stringResource(kind),
+                    status,
+                ),
+        )
     }
 }
 
