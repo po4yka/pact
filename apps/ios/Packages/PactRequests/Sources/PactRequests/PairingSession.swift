@@ -27,6 +27,8 @@ public nonisolated struct PairingCode: Sendable, Equatable {
 public nonisolated enum PairingFailure: Error, Sendable, Equatable {
     /// The core did not accept the scanned message.
     case rejected
+    /// The store cannot confirm whether the device was added.
+    case outcomeUnknown
     /// Any other failure.
     case failure
 }

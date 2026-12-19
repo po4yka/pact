@@ -67,8 +67,8 @@ private struct DirectoryScreen: View {
                 lostDevice(snapshot)
                 Button(requestsText("Lock")) { model.lock() }
             } else {
-                if model.failed {
-                    Text(requestsText("The operation failed. Unlock and check the saved state."))
+                if let failure = model.failure {
+                    Text(failure.journalMessage)
                 }
                 Button(requestsText("Open saved contacts and requests")) {
                     Task { await model.update(.list) }

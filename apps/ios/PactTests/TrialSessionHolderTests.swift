@@ -291,6 +291,16 @@
             #expect(!(await local.hasContact()))
         }
 
+        @Test func cancellingAnOutgoingSignatureKeepsItsReason() async throws {
+            let local = TrialRequestSession(signer: PromptFreeTrialSigner(cancelAt: 2))
+            let peer = TrialRequestSession(signer: PromptFreeTrialSigner())
+            try await pairEngines(local.currentEngine(), peer.currentEngine())
+            await #expect(throws: RequestFailure(.cancelled)) {
+                try await local.request()
+            }
+            #expect(!(await local.hasContact()))
+        }
+
         @Test func aContactCheckSignsTheRequestAndTheAnswerCompletesIt() async throws {
             let local = TrialRequestSession(signer: PromptFreeTrialSigner())
             let peer = TrialRequestSession(signer: PromptFreeTrialSigner())

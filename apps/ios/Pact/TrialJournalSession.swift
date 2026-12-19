@@ -20,12 +20,16 @@
                 }
                 prompt.context.invalidate()
             }
-            guard
-                try await prompt.context.evaluatePolicy(
-                    .deviceOwnerAuthentication,
-                    localizedReason: reason
-                )
-            else { throw TrialFailure.cancelled }
+            do {
+                guard
+                    try await prompt.context.evaluatePolicy(
+                        .deviceOwnerAuthentication,
+                        localizedReason: reason
+                    )
+                else { throw ApprovalError.cancelled }
+            } catch let failure as LAError {
+                throw ApprovalError(failure.code)
+            }
             let made = try await TrialEngines.persistent(
                 signer: management,
                 journal: journal,
@@ -47,20 +51,35 @@
 
         func perform(_ action: JournalAction, reason: String) async throws -> JournalSnapshot {
             guard let saved = engine.withLock({ $0 as? any SavedTrialEngine }) else {
-                throw TrialFailure.cancelled
+                throw ApprovalError.cancelled
             }
-            if case .createRevocation = action {
-                let (_, continuation) = AsyncStream.makeStream(of: AuthorizationStep.self)
-                signer.begin(
-                    TrialDecisionContext(reasons: [1: reason, 2: reason], steps: continuation)
-                )
-                defer {
-                    _ = signer.finish()
-                    continuation.finish()
+            guard case .createRevocation = action else {
+                do throws(TrialFailure) {
+                    return try await saved.perform(action)
+                } catch {
+                    throw ApprovalError(error)
                 }
-                return try await saved.perform(action)
             }
-            return try await saved.perform(action)
+            return try await signRevocation(saved, reason: reason)
+        }
+
+        private func signRevocation(_ saved: any SavedTrialEngine, reason: String) async throws
+            -> JournalSnapshot
+        {
+            let (_, continuation) = AsyncStream.makeStream(of: AuthorizationStep.self)
+            signer.begin(
+                TrialDecisionContext(reasons: [1: reason, 2: reason], steps: continuation)
+            )
+            defer { continuation.finish() }
+            do throws(TrialFailure) {
+                let result = try await saved.perform(.createRevocation)
+                _ = signer.finish()
+                return result
+            } catch {
+                let failure = signer.finish()
+                if error == .outcomeUnknown { throw ApprovalError.outcomeUnknown }
+                throw failure ?? ApprovalError(error)
+            }
         }
 
         func cancelUnlock() {

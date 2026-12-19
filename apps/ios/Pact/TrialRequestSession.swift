@@ -98,13 +98,18 @@
             signer.begin(
                 TrialDecisionContext(reasons: [1: reason, 2: reason], steps: continuation)
             )
-            defer {
+            defer { continuation.finish() }
+            do throws(RequestFailure) {
+                let packet = try await call { engine throws(TrialFailure) in
+                    if let draft { return try await engine.requestPayment(draft) }
+                    return try await engine.requestContactCheck()
+                }
                 _ = signer.finish()
-                continuation.finish()
-            }
-            return try await call { engine throws(TrialFailure) in
-                if let draft { return try await engine.requestPayment(draft) }
-                return try await engine.requestContactCheck()
+                return packet
+            } catch {
+                let failure = signer.finish()
+                if error.reason == .outcomeUnknown { throw error }
+                throw RequestFailure(failure ?? error.reason)
             }
         }
 
@@ -156,6 +161,7 @@
                 return answer
             case .failure(let failure):
                 drop(engine)
+                if failure == .outcomeUnknown { throw .outcomeUnknown }
                 throw signerFailure ?? ApprovalError(failure)
             }
         }
@@ -185,13 +191,11 @@
                 return try await body(engine)
             } catch {
                 drop(engine)
-                throw RequestFailure()
+                throw RequestFailure(ApprovalError(error))
             }
         }
 
-        /// The core closes the exchange on each error of these calls. Only an
-        /// unavailable claim confirmation keeps it open, and iOS sends no claim.
-        /// The next call makes a new engine.
+        /// A failed exchange must be opened again before another request.
         fileprivate func drop(_ failed: any TrialEngine) {
             engine.withLock { current in
                 if current === failed { current = nil }
@@ -329,9 +333,12 @@
     }
 
     nonisolated extension PairingFailure {
-        /// Only a rejected message has its own stop text.
         init(_ failure: TrialFailure) {
-            self = failure == .rejected ? .rejected : .failure
+            switch failure {
+            case .rejected: self = .rejected
+            case .outcomeUnknown: self = .outcomeUnknown
+            default: self = .failure
+            }
         }
     }
 

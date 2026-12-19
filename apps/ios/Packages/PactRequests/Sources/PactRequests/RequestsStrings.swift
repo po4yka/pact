@@ -83,3 +83,19 @@ extension ApprovalReview {
         }
     }
 }
+
+extension ApprovalError {
+    var journalMessage: LocalizedStringResource {
+        switch self {
+        case .outcomeUnknown: requestsText("Result unknown. Unlock and check the saved state.")
+        case .cancelled: requestsText("Authorization cancelled")
+        case .timedOut: requestsText("Authorization timed out")
+        case .authorizationUnavailable: requestsText("Authorization is not available")
+        case .authenticationFailed: requestsText("Authorization failed")
+        case .lockedOut: requestsText("Authorization is locked")
+        case .expired: requestsText("The request or answer is no longer available.")
+        case .internalFailure, .unavailable:
+            requestsText("The operation failed. Unlock and check the saved state.")
+        }
+    }
+}

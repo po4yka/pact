@@ -255,6 +255,7 @@ struct InboxScreen: View {
 
     private func text(of message: InboxMessage) -> LocalizedStringResource {
         switch message {
+        case .failed(let failure): failure.journalMessage
         case .expired:
             requestsText("The request or answer is no longer available.")
         case .nothingUsable:

@@ -21,7 +21,7 @@ public final class SavedInbox {
     private(set) var inbox: InboxModel?
     private(set) var pairing: PairingModel?
     private(set) var busy = false
-    private(set) var failed = false
+    private(set) var failure: ApprovalError?
     private(set) var invalidEvent = false
 
     /// Creates a locked directory.
@@ -37,7 +37,7 @@ public final class SavedInbox {
         if let inbox { inbox.lock() } else { session.lock() }
         inbox = nil
         snapshot = nil
-        failed = false
+        failure = nil
         invalidEvent = false
         busy = false
     }
@@ -50,7 +50,7 @@ public final class SavedInbox {
         guard canSwitch else { return }
         let start = generation
         busy = true
-        failed = false
+        failure = nil
         invalidEvent = false
         defer { if generation == start { busy = false } }
         do {
@@ -74,7 +74,7 @@ public final class SavedInbox {
         } catch {
             guard start == generation else { return }
             lock()
-            failed = true
+            failure = error as? ApprovalError ?? .internalFailure
         }
     }
 

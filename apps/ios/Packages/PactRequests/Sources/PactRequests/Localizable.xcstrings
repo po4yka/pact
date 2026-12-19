@@ -3191,6 +3191,23 @@
           }
         }
       }
+    },
+    "Result unknown. Unlock and check the saved state." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Result unknown. Unlock and check the saved state."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Результат неизвестен. Разблокируйте приложение и проверьте сохранённые данные."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

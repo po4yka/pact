@@ -13,6 +13,8 @@ public nonisolated enum InboxMessage: Sendable, Equatable {
     case couldNotOpen
     /// The session could not make the request, and it ended.
     case requestFailed
+    /// The session returned a specific failure.
+    case failed(ApprovalError)
     /// The live request or answer is no longer available.
     case expired
 }
@@ -184,7 +186,7 @@ public final class InboxModel {
                 self.route = .send(.request)
             } catch {
                 guard start == self.generation else { return }
-                await self.fail(.requestFailed)
+                await self.fail(error.reason.map(InboxMessage.failed) ?? .requestFailed)
             }
         }
     }
@@ -216,7 +218,7 @@ public final class InboxModel {
                 }
             } catch {
                 guard start == self.generation else { return }
-                await self.fail(.couldNotOpen)
+                await self.fail(error.reason.map(InboxMessage.failed) ?? .couldNotOpen)
             }
         }
     }
@@ -248,7 +250,7 @@ public final class InboxModel {
                 self.startReview(review, capsule: capsule)
             } catch {
                 guard start == self.generation else { return }
-                await self.fail(.couldNotOpen)
+                await self.fail(error.reason.map(InboxMessage.failed) ?? .couldNotOpen)
             }
         }
     }

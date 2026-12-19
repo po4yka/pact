@@ -148,6 +148,26 @@ nonisolated final class FakeRequestSession: RequestSession {
         #expect(model.route == .inbox)
     }
 
+    @Test func anUncertainWriteIsNotReportedAsARejectedRequestOrReply() async {
+        let model = await ready()
+        session.state.withLock {
+            $0.requestResult = .failure(RequestFailure(.outcomeUnknown))
+        }
+        await model.sendContactCheck()
+        #expect(model.message == .failed(.outcomeUnknown))
+        #expect(!model.hasContact)
+        session.state.withLock {
+            $0.contact = true
+            $0.requestResult = .success(Data([1]))
+            $0.acceptResult = .failure(RequestFailure(.outcomeUnknown))
+        }
+        await model.refresh()
+        await model.sendContactCheck()
+        await model.paste("pact1:AQID")
+        #expect(model.message == .failed(.outcomeUnknown))
+        #expect(!model.hasContact)
+    }
+
     @Test func aFailedRequestGivesTheMessageAndDropsTheContact() async {
         session.state.withLock { $0.requestResult = .failure(RequestFailure()) }
         let model = await ready()
