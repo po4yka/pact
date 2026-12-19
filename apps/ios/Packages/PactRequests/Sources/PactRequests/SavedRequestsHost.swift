@@ -158,7 +158,7 @@ private struct DirectoryScreen: View {
         }
         #if DEBUG
             .sheet(isPresented: $archive) {
-                if model.snapshot != nil { ArchivePanel(model: model) }
+                if model.snapshot != nil { ArchivePanel(model: model, showRequests: showRequests) }
             }
             .sheet(isPresented: $devices) {
                 if model.snapshot != nil { DevicePanel(model: model) }

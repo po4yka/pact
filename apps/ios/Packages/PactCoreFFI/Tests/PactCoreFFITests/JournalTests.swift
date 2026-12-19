@@ -233,6 +233,9 @@
             _ = try await b.review(capsule: parsed.packet)
         }
 
+    }
+
+    extension JournalTests {
         @Test func rotateReceiveKeyAndUseBothRoutesAfterRestart() async throws {
             let a = try await open(true)
             let b = try await open(false)
@@ -301,6 +304,43 @@
             #expect(try await reopened.perform(.list).contacts.count == 1)
         }
 
+        @Test func replacementChecksOnlyTheOldPhonesRevocation() async throws {
+            let a = try await open(true)
+            let b = try await open(false)
+            _ = try await pair(a, b)
+            let saved = try await a.perform(.createRevocation)
+            let event = try #require(saved.revocation)
+            let otherFile = try await b.perform(.createRevocation)
+            let otherEvent = try #require(otherFile.revocation)
+            let archive = try await a.portable(.export(haptics: true), deviceName: "A")
+            guard case .archive(let file, let key) = archive else {
+                Issue.record("No archive"); return
+            }
+            let fresh = try await TrialEngines.persistent(
+                signer: SoftwareTrialSigner(),
+                journal: Storage(),
+                authorizationPrompts: 2
+            )
+            let result = try await fresh.portable(.restore(file: file, key: key), deviceName: "C")
+            guard case .recovered(let rows) = result else {
+                Issue.record("No restored data"); return
+            }
+            let plan = try #require(rows.replacement)
+            #expect(plan.sourceName == "A")
+            #expect(plan.sourceID != plan.replacementID)
+            #expect(plan.remainingIDs == rows.contacts.map(\.fingerprint))
+            for input in [otherEvent, Data(event.dropLast()), event] {
+                let command = PortableAction.checkLostDevice(input)
+                #expect(!command.signs)
+                let response = try await fresh.portable(command, deviceName: "C")
+                guard case .checkedLostDevice(let valid) = response else {
+                    Issue.record("No verification result"); return
+                }
+                #expect(valid == (input == event))
+            }
+            #expect(try await fresh.perform(.list).contacts.isEmpty)
+        }
+
         @Test func archiveRestoresOnlyRecordsAndDoesNotTransferTrust() async throws {
             let a = try await open(true)
             let b = try await open(false)
@@ -345,6 +385,7 @@
             )
             let cleared = try await reopened.portable(.clear, deviceName: "C")
             guard case .recovered(let empty) = cleared else { Issue.record("No result"); return }
+            #expect(empty.replacement == nil)
             #expect(empty.contacts.isEmpty && empty.history.isEmpty && empty.haptics == nil)
             #expect(try await reopened.perform(.list).hasIdentity)
         }

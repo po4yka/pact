@@ -110,6 +110,157 @@
                         pendingPacket: packet
                     )
                 )
+            case .rotation, .startRotation, .advanceRotation:
+                return try rotation(action, signer: signer, exchange: exchange)
+            case .introduceContact, .previewIntroduction, .advanceIntroduction,
+                .currentIntroduction, .cancelIntroduction:
+                return try introduction(action, signer: signer, exchange: exchange)
+            case .circle, .membership, .report, .inspectReport, .applyReport:
+                return try circle(action, signer: signer, exchange: exchange)
+            case .links, .proof, .admit, .accept:
+                return try enrollment(action, signer: signer, exchange: exchange)
+            case .checkLostDevice(let event):
+                return try .checkedLostDevice(exchange.checkLostDevice(event: event))
+            case .export(let haptics):
+                let archive = try exchange.exportArchive(haptics: haptics)
+                return try .archive(file: archive.file(), key: archive.takeRecoveryKey())
+            case .restore(let file, let key):
+                let data = try exchange.restoreArchive(
+                    file: file,
+                    recoveryKey: key,
+                    deviceName: deviceName
+                )
+                return try .recovered(ArchivedData(data, plan: exchange.replacementPlan()))
+            case .recovered:
+                return try .recovered(
+                    ArchivedData(exchange.recoveredData(), plan: exchange.replacementPlan())
+                )
+            case .clear:
+                try exchange.clearRecoveredData()
+                return try .recovered(
+                    ArchivedData(exchange.recoveredData(), plan: exchange.replacementPlan())
+                )
+            }
+        }
+
+    }
+
+    extension RustTrialEngine {
+        private static func rotation(
+            _ action: PortableAction,
+            signer: (any TrialManagementSigner)?,
+            exchange: TrialExchange
+        ) throws -> PortableResult {
+            switch action {
+            case .rotation(let id):
+                return try .rotation(DeviceRotation(exchange.currentRotation(relationshipId: id)))
+            case .startRotation(let id):
+                guard let signer else { throw TrialError.Unavailable }
+                return try .rotation(
+                    DeviceRotation(
+                        exchange.startRotation(relationshipId: id, signer: ManagementBridge(signer))
+                    )
+                )
+            case .advanceRotation(let id, let bytes):
+                guard let signer else { throw TrialError.Unavailable }
+                return try .rotation(
+                    DeviceRotation(
+                        exchange.advanceRotation(
+                            relationshipId: id,
+                            packet: bytes,
+                            signer: ManagementBridge(signer)
+                        )
+                    )
+                )
+            default: throw TrialError.Rejected
+            }
+        }
+
+        private static func introduction(
+            _ action: PortableAction,
+            signer: (any TrialManagementSigner)?,
+            exchange: TrialExchange
+        ) throws -> PortableResult {
+            switch action {
+            case .introduceContact(let secondary, let contact):
+                guard let signer else { throw TrialError.Unavailable }
+                return try .introduction(
+                    ContactIntroduction(
+                        exchange.introduceContact(
+                            secondaryId: secondary,
+                            contactId: contact,
+                            signer: ManagementBridge(signer)
+                        )
+                    )
+                )
+            case .previewIntroduction(let id, let bytes):
+                return try .introduction(
+                    ContactIntroduction(exchange.previewIntroduction(primaryId: id, packet: bytes))
+                )
+            case .advanceIntroduction(let id, let bytes):
+                guard let signer else { throw TrialError.Unavailable }
+                return try .introduction(
+                    ContactIntroduction(
+                        exchange.advanceIntroduction(
+                            primaryId: id,
+                            packet: bytes,
+                            signer: ManagementBridge(signer)
+                        )
+                    )
+                )
+            case .currentIntroduction:
+                return try .introduction(
+                    exchange.currentIntroduction().map(ContactIntroduction.init)
+                )
+            case .cancelIntroduction:
+                try exchange.cancelIntroduction()
+                return .introduction(nil)
+            default: throw TrialError.Rejected
+            }
+        }
+
+        private static func circle(
+            _ action: PortableAction,
+            signer: (any TrialManagementSigner)?,
+            exchange: TrialExchange
+        ) throws -> PortableResult {
+            switch action {
+            case .circle:
+                return try .circle(exchange.circleMembers().map(CircleMember.init))
+            case .membership(let id, let enabled):
+                try exchange.setCircleMember(id: id, enabled: enabled)
+                return try .circle(exchange.circleMembers().map(CircleMember.init))
+            case .report(let peer, let subject):
+                guard let signer else { throw TrialError.Unavailable }
+                return try .report(
+                    exchange.trustUpdate(
+                        peer: peer,
+                        subject: subject,
+                        signer: ManagementBridge(signer)
+                    )
+                )
+            case .inspectReport(let peer, let bytes):
+                let report = try exchange.inspectTrustUpdate(peer: peer, packet: bytes)
+                return .inspected(
+                    CircleReport(
+                        subject: CircleMember(report.subject),
+                        issued: Date(timeIntervalSince1970: Double(report.issuedMillis) / 1000),
+                        revocation: report.revocation
+                    )
+                )
+            case .applyReport(let peer, let subject, let bytes):
+                try exchange.applyTrustUpdate(peer: peer, subject: subject, packet: bytes)
+                return try .circle(exchange.circleMembers().map(CircleMember.init))
+            default: throw TrialError.Rejected
+            }
+        }
+
+        private static func enrollment(
+            _ action: PortableAction,
+            signer: (any TrialManagementSigner)?,
+            exchange: TrialExchange
+        ) throws -> PortableResult {
+            switch action {
             case .links:
                 return try .links(exchange.deviceLinks().map(DeviceLink.init))
             case .proof(let id):
@@ -130,21 +281,7 @@
             case .accept(let event):
                 try exchange.acceptDevice(event: event)
                 return try .links(exchange.deviceLinks().map(DeviceLink.init))
-            case .export(let haptics):
-                let archive = try exchange.exportArchive(haptics: haptics)
-                return try .archive(file: archive.file(), key: archive.takeRecoveryKey())
-            case .restore(let file, let key):
-                let data = try exchange.restoreArchive(
-                    file: file,
-                    recoveryKey: key,
-                    deviceName: deviceName
-                )
-                return .recovered(ArchivedData(data))
-            case .recovered:
-                return try .recovered(ArchivedData(exchange.recoveredData()))
-            case .clear:
-                try exchange.clearRecoveredData()
-                return try .recovered(ArchivedData(exchange.recoveredData()))
+            default: throw TrialError.Rejected
             }
         }
 
