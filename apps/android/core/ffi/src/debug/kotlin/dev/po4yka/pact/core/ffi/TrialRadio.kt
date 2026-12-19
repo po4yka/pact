@@ -22,9 +22,9 @@ public class TrialRadio(private val key: String, private val prepare: (suspend (
     public val complete: Boolean
         get() = offset > 0 && offset == if (outgoing) data.size else total.toInt()
 
+    /** Checks delivery at the first read and returns one frame from the same sealed packet. */
     public suspend fun read(limit: Int): ByteArray = trialCall {
         check(outgoing && !complete)
-        // The peer can take time to connect. Check delivery only when the first frame is due.
         if (offset == 0) data = trialRadioSeal(key, checkNotNull(prepare).invoke())
         trialRadioFrame(data, offset.toUInt(), limit.toUInt()).also { offset += it.size - HEADER }
     }

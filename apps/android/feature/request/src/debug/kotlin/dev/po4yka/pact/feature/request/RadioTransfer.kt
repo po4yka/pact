@@ -79,7 +79,6 @@ internal class RadioSession(
         }
     }
 
-    // Do not wait for a frame or for composition disposal when the app pauses.
     fun stop() {
         stopped = true
         exchange?.cancel()

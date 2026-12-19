@@ -69,6 +69,7 @@ internal suspend fun Context.readDocument(uri: Uri, type: Document): ByteArray =
         checkNotNull(contentResolver.openInputStream(uri)).use { it.readDocument(type) }
     }
 
+/** Calls [source] after the provider opens the stream so it can reject an expired request. */
 internal suspend fun Context.writeDocument(
     uri: Uri,
     type: Document,
@@ -77,7 +78,6 @@ internal suspend fun Context.writeDocument(
     withContext(Dispatchers.IO) {
         require(contentUri(uri))
         checkNotNull(contentResolver.openOutputStream(uri, "wt")).use { stream ->
-            // Opening a provider can block until after a request expires.
             check(isActive)
             val bytes = source()
             check(isActive)
