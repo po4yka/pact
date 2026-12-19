@@ -8,6 +8,7 @@ use crate::{
 
 fn radio(file: &[u8]) -> Vec<u8> {
     let key = trial_radio_key().unwrap();
+    assert!(trial_radio_seal("0".repeat(63), file.to_vec()).is_err());
     let sealed = trial_radio_seal(key.clone(), file.to_vec()).unwrap();
     let mut partial = Vec::new();
     let mut total = 0;

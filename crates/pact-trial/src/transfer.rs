@@ -77,8 +77,9 @@ pub fn trial_radio_key() -> Result<String> {
 #[uniffi::export]
 pub fn trial_radio_seal(key: String, file: Vec<u8>) -> Result<Vec<u8>> {
     guard(move || {
+        let key = portable::parse(key)?;
         classify(&file)?;
-        Ok(channel::seal(&portable::parse(key)?, &file)?)
+        Ok(channel::seal(&key, &file)?)
     })
 }
 
