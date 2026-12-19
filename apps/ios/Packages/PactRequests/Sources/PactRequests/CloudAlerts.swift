@@ -37,6 +37,15 @@
             for id in receiving.keys where !ids.contains(id) { stop(id) }
         }
 
+        func canRemove(
+            _ item: Resource,
+            from queue: KeyPath<AlertBook, Set<Resource>>,
+            inFlight: Set<Resource>
+        ) -> Bool {
+            self[keyPath: queue].contains(item) && !inFlight.contains(item)
+                && !receiving.values.contains(item)
+        }
+
         mutating func stop(_ id: Data) {
             if let resource = receiving.removeValue(forKey: id) {
                 subscriptions.insert(resource)
@@ -235,31 +244,34 @@
                 !book.subscriptions.isEmpty || !book.triggers.isEmpty
             else { return }
             guard let owner = try? await account(), generation == start else { return }
-            let database = container.publicCloudDatabase
-            for item in book.subscriptions where item.owner == owner {
+            await remove(book.subscriptions, from: \.subscriptions, owner: owner, start: start) {
+                _ = try await container.publicCloudDatabase.deleteSubscription(withID: $0)
+            }
+            await remove(book.triggers, from: \.triggers, owner: owner, start: start) {
+                _ = try await container.publicCloudDatabase.deleteRecord(
+                    withID: CKRecord.ID(recordName: $0)
+                )
+            }
+        }
+
+        private static func remove(
+            _ items: Set<AlertBook.Resource>,
+            from queue: WritableKeyPath<AlertBook, Set<AlertBook.Resource>>,
+            owner: String,
+            start: UUID,
+            delete: (String) async throws -> Void
+        ) async {
+            for item in items where item.owner == owner {
                 guard generation == start else { return }
-                guard !inFlight.contains(item), (try? load().subscriptions.contains(item)) == true
+                guard (try? load().canRemove(item, from: queue, inFlight: inFlight)) == true
                 else { continue }
                 do {
-                    _ = try await database.deleteSubscription(withID: item.name)
+                    try await delete(item.name)
                 } catch {
                     guard (error as? CKError)?.code == .unknownItem else { continue }
                 }
                 guard generation == start else { return }
-                try? update { $0.subscriptions.remove(item) }
-            }
-            for item in book.triggers where item.owner == owner {
-                guard generation == start else { return }
-                guard !inFlight.contains(item), (try? load().triggers.contains(item)) == true else {
-                    continue
-                }
-                do {
-                    _ = try await database.deleteRecord(withID: CKRecord.ID(recordName: item.name))
-                } catch {
-                    guard (error as? CKError)?.code == .unknownItem else { continue }
-                }
-                guard generation == start else { return }
-                try? update { $0.triggers.remove(item) }
+                try? update { $0[keyPath: queue].remove(item) }
             }
         }
     }

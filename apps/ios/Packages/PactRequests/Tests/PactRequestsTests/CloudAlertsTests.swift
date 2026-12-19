@@ -47,6 +47,20 @@
             #expect(!String(reflecting: destination).contains("private"))
         }
 
+        @Test func cleanupRechecksTheCurrentQueueAfterSubscriptionCreation() {
+            let id = Data([1])
+            let item = AlertBook.Resource(owner: "alice", name: "pending")
+            var book = AlertBook()
+            book.subscriptions.insert(item)
+            #expect(!book.canRemove(item, from: \.subscriptions, inFlight: [item]))
+            book.subscriptions.remove(item)
+            book.receiving[id] = item
+            #expect(!book.canRemove(item, from: \.subscriptions, inFlight: []))
+            book.stop(id)
+            #expect(book.canRemove(item, from: \.subscriptions, inFlight: []))
+            #expect(!book.canRemove(item, from: \.triggers, inFlight: []))
+        }
+
         @Test func aLateCallbackCannotSendAfterAnAccountChangeOrOptOut() throws {
             let id = Data([1])
             let target = AlertBook.Destination(owner: "alice", code: "private")
