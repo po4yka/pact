@@ -54,14 +54,7 @@
             {
                 if let pending { confirmation(pending) }
             }
-            .alert(
-                Text(
-                    requestsText(
-                        "Could not complete the key change. Check the device and file, then reopen the saved step."
-                    )
-                ),
-                isPresented: $failed
-            ) {}
+            .alert(Text(DeviceFileFailure.rotation.message), isPresented: $failed) {}
         }
 
         private func delivery(_ bytes: Data) -> some View {

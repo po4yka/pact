@@ -85,14 +85,7 @@
                     .privacyCover()
                 }
             }
-            .alert(
-                Text(
-                    requestsText(
-                        "Could not verify the update. Check the selected phone and circle on both devices."
-                    )
-                ),
-                isPresented: $failed
-            ) {}
+            .alert(Text(DeviceFileFailure.circle.message), isPresented: $failed) {}
         }
 
         private var membership: some View {

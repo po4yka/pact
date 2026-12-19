@@ -33,7 +33,7 @@ public final class SavedInbox {
     private(set) var inbox: InboxModel?
     private(set) var pairing: PairingModel?
     private(set) var busy = false
-    private(set) var failure: ApprovalError?
+    private(set) var failure: LocalizedStringResource?
     private(set) var invalidEvent = false
 
     #if DEBUG
@@ -50,7 +50,7 @@ public final class SavedInbox {
                 guard inbox === model else { return nil }
                 if case .family = draft, error.reason == nil { return nil }
                 lock()
-                failure = error.reason ?? .unavailable
+                failure = (error.reason ?? .unavailable).journalMessage
                 return nil
             }
         }
@@ -65,7 +65,7 @@ public final class SavedInbox {
             } catch {
                 guard start == generation else { return nil }
                 lock()
-                failure = error as? ApprovalError ?? .internalFailure
+                failure = (error as? ApprovalError ?? .internalFailure).journalMessage
                 return nil
             }
         }
@@ -92,7 +92,7 @@ public final class SavedInbox {
             } catch {
                 guard generation == start else { return nil }
                 lock()
-                failure = error as? ApprovalError ?? .internalFailure
+                failure = action.failureMessage(for: error)
                 return nil
             }
         }
@@ -166,7 +166,7 @@ public final class SavedInbox {
         } catch {
             guard start == generation else { return }
             lock()
-            failure = error as? ApprovalError ?? .internalFailure
+            failure = (error as? ApprovalError ?? .internalFailure).journalMessage
         }
     }
 

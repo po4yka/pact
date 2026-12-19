@@ -116,14 +116,7 @@
             {
                 if let pending { confirmation(pending) }
             }
-            .alert(
-                Text(
-                    requestsText(
-                        "Could not verify this introduction. Check the selected phone, file and time limit."
-                    )
-                ),
-                isPresented: $failed
-            ) {}
+            .alert(Text(DeviceFileFailure.introduction.message), isPresented: $failed) {}
         }
 
         private func label(_ device: SavedContact) -> String {

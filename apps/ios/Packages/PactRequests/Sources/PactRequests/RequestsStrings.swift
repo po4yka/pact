@@ -117,3 +117,42 @@ extension ApprovalError {
         }
     }
 }
+
+#if DEBUG
+    enum DeviceFileFailure {
+        case introduction, rotation, circle
+
+        var message: LocalizedStringResource {
+            switch self {
+            case .introduction:
+                requestsText(
+                    "Could not verify this introduction. Check the selected phone, file and time limit."
+                )
+            case .rotation:
+                requestsText(
+                    "Could not complete the key change. Check the device and file, then reopen the saved step."
+                )
+            case .circle:
+                requestsText(
+                    "Could not verify the update. Check the selected phone and circle on both devices."
+                )
+            }
+        }
+    }
+
+    extension PortableAction {
+        /// The journal closes on rejection. Keep the guidance after the sheet closes.
+        func failureMessage(for error: any Error) -> LocalizedStringResource {
+            guard error as? TrialFailure == .rejected else {
+                return (error as? ApprovalError ?? .internalFailure).journalMessage
+            }
+            switch self {
+            case .previewIntroduction, .advanceIntroduction:
+                return DeviceFileFailure.introduction.message
+            case .advanceRotation: return DeviceFileFailure.rotation.message
+            case .inspectReport, .applyReport: return DeviceFileFailure.circle.message
+            default: return ApprovalError.internalFailure.journalMessage
+            }
+        }
+    }
+#endif

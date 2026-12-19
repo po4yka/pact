@@ -94,7 +94,7 @@ private struct DirectoryScreen: View {
                     if model.invalidFile { Text(requestsText("Could not open the Pact file.")) }
                 #endif
                 if let failure = model.failure {
-                    Text(failure.journalMessage)
+                    Text(failure)
                 }
                 Button(requestsText("Open saved contacts and requests")) {
                     Task { await model.update(.list) }

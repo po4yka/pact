@@ -2,6 +2,7 @@
 
 #if DEBUG
     import Foundation
+    import PactCoreFFI
     import Testing
 
     @testable import PactRequests
@@ -24,6 +25,24 @@
             #expect(throws: (any Error).self) { try type.read(link) }
             try (exact + Data([0])).write(to: url)
             #expect(throws: (any Error).self) { try type.read(url) }
+        }
+
+        @Test func rejectedDeviceFilesKeepTheirGuidanceAfterTheJournalCloses() {
+            let id = Data(repeating: 1, count: 32)
+            let file = Data([0])
+            let imports: [(PortableAction, DeviceFileFailure)] = [
+                (.previewIntroduction(id, file), .introduction),
+                (.advanceIntroduction(id, file), .introduction),
+                (.advanceRotation(id, file), .rotation),
+                (.inspectReport(id, file), .circle),
+                (.applyReport(id, id, file), .circle),
+            ]
+            for (action, expected) in imports {
+                #expect(action.failureMessage(for: TrialFailure.rejected) == expected.message)
+                for error in [ApprovalError.outcomeUnknown, .cancelled, .internalFailure] {
+                    #expect(action.failureMessage(for: error) == error.journalMessage)
+                }
+            }
         }
 
         @Test func wrongExtensionAndRemoteFilesAreRejected() throws {
