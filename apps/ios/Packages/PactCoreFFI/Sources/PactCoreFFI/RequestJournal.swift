@@ -67,6 +67,10 @@ public struct JournalSnapshot: Sendable {
     public let records: [JournalRecord]
     /// The current selection when the user opens an inbox.
     public let selected: ResumedContact?
+    #if DEBUG
+        /// The selected relationship needs a key exchange before it can open.
+        public let pausedRelationship: Data?
+    #endif
     /// The signed event for the user to save separately.
     public let revocation: Data?
 }

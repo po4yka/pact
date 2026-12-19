@@ -409,6 +409,23 @@
         }
       }
     },
+    "Requests are paused. Open Link devices, select this phone and choose Change receive key to finish the exchange." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requests are paused. Open Link devices, select this phone and choose Change receive key to finish the exchange."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запросы приостановлены. Откройте «Связать устройства», выберите этот телефон и нажмите «Сменить ключ получения», чтобы завершить обмен."
+          }
+        }
+      }
+    },
     "Change receive key" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5096,19 +5113,19 @@
         }
       }
     },
-    "Select your other phone" : {
+    "Select a phone" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select your other phone"
+            "value" : "Select a phone"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выберите свой второй телефон"
+            "value" : "Выберите телефон"
           }
         }
       }

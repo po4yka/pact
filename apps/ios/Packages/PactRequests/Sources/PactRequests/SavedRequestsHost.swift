@@ -192,6 +192,15 @@ private struct DirectoryScreen: View {
                         Text(verbatim: contact.name).font(.headline)
                         Text(verbatim: contact.fingerprint).font(.caption.monospaced())
                             .foregroundStyle(Color(uiColor: .label))
+                        #if DEBUG
+                            if snapshot.pausedRelationship == contact.id {
+                                Text(
+                                    requestsText(
+                                        "Requests are paused. Open Link devices, select this phone and choose Change receive key to finish the exchange."
+                                    )
+                                )
+                            }
+                        #endif
                         if let open = snapshot.records.first(where: {
                             $0.relationship == contact.id
                                 && ($0.status == .pending || $0.status == .reviewing)

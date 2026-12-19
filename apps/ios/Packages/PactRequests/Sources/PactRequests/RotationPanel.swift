@@ -29,7 +29,7 @@
                     }
                     Section {
                         Button(requestsText("Open a key change file")) { importing = true }
-                        if step.phase != .offer && step.phase != .challenge {
+                        if !step.requestsPaused {
                             Button(requestsText("Create a key offer")) {
                                 pending = .startRotation(contact.id)
                             }

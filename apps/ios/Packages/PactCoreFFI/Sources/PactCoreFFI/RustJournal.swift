@@ -289,11 +289,19 @@
             let signer = management
             return try await run { exchange in
                 var selected: ResumedContact?
+                var pausedRelationship: Data?
                 var event: Data?
                 switch action {
                 case .list: break
                 case .pair: try exchange.beginPairing()
                 case .select(let id):
+                    let rotation = try DeviceRotation(exchange.currentRotation(relationshipId: id))
+                    if rotation.requestsPaused {
+                        // Leave any previous selection without cancelling its saved requests.
+                        try exchange.beginPairing()
+                        pausedRelationship = id
+                        break
+                    }
                     let resumed = try exchange.select(relationshipId: id)
                     selected = ResumedContact(
                         contact: SavedContact(resumed.contact),
@@ -314,6 +322,7 @@
                     hasIdentity: try exchange.hasIdentity(),
                     records: try exchange.history().map(JournalRecord.init),
                     selected: selected,
+                    pausedRelationship: pausedRelationship,
                     revocation: event
                 )
             }

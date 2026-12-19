@@ -11,6 +11,14 @@
         public let phase: Phase
         /// Exact encrypted bytes for delivery, if available.
         public let packet: Data
+
+        /// A suspended challenge has the same phase as a signed challenge.
+        public var requestsPaused: Bool {
+            switch phase {
+            case .offer, .challenge: true
+            case .idle, .proof, .complete: false
+            }
+        }
     }
 
     /// A private introduction mediated by a linked device.

@@ -115,7 +115,7 @@
                     .badge(selected == contact ? Text(requestsText("Selected")) : nil)
                 }
             } header: {
-                Text(requestsText("Select your other phone"))
+                Text(requestsText("Select a phone"))
             }
         }
 

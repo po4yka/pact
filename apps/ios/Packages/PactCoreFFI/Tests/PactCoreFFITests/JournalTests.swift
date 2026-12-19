@@ -250,11 +250,17 @@
             let saved = try await resumed.portable(.rotation(id), deviceName: "A")
             guard case .rotation(let step) = saved else { Issue.record("Lost the offer"); return }
             #expect(step.packet == offer.packet)
+            let waiting = try await resumed.perform(.select(id))
+            #expect(waiting.selected == nil)
+            #expect(waiting.pausedRelationship == id)
             let answer = try await b.portable(.advanceRotation(id, step.packet), deviceName: "B")
             guard case .rotation(let challenge) = answer else {
                 Issue.record("Expected a challenge"); return
             }
             #expect(challenge.phase == .challenge)
+            let pending = try await b.perform(.select(id))
+            #expect(pending.selected == nil)
+            #expect(pending.pausedRelationship == id)
             let verified = try await resumed.portable(
                 .advanceRotation(id, challenge.packet),
                 deviceName: "A"
@@ -269,8 +275,11 @@
             }
             #expect(change.phase == .complete)
             #expect(change.packet.isEmpty)
-            _ = try await resumed.perform(.select(id))
-            _ = try await b.perform(.select(id))
+            for engine in [resumed, b] {
+                let ready = try await engine.perform(.select(id))
+                #expect(ready.selected?.contact.id == id)
+                #expect(ready.pausedRelationship == nil)
+            }
             let packet = try await b.requestContactCheck()
             let review = try await resumed.review(capsule: packet)
             let reply = try await resumed.decide(review.operationID, decision: .approve)
