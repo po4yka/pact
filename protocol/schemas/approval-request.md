@@ -56,7 +56,7 @@ Intent type, in the order of [ARCHITECTURE.md §7.1](../../docs/ARCHITECTURE.md#
 
 Decision: 1 is `approve`, 2 is `decline`.
 
-Freshness policy ([ARCHITECTURE.md §9.3](../../docs/ARCHITECTURE.md#93-time-and-freshness)): 1 is interactive, 2 is deferred.
+Freshness policy ([ARCHITECTURE.md §9.3](../../docs/ARCHITECTURE.md#93-time-and-freshness)): 1 is interactive, 2 is deferred. In the [trial applications](../../docs/adr/0045-device-continuity.md#deferred-checks-and-claims), a contact check or payment claim can use the 24-hour option. The default is five minutes. Family actions and device proposals always use the interactive option.
 
 Profile: 1 is `Pact-Sign-1`, 2 is `Pact-Seal-2`, 3 is `Pact-Vault-1`, in the order of `ProfileId::ALL`. A request can require only the profiles of the table above.
 

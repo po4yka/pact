@@ -2,7 +2,7 @@
 
 # Signed object: candidate registry
 
-This is a candidate. Stage A freezes the registry ([ARCHITECTURE.md §18.1](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol)). Until then, these values MUST NOT be used to exchange production approvals. The object is `ToBeSigned` of [CRYPTOGRAPHY.md §7.1](../../docs/CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object). Types 1 to 3 and 5 to 14 use capsule tag 0. Type 4 signs a commitment to the event in tag 1 in [CAPSULE-FORMAT.md](../../docs/CAPSULE-FORMAT.md#encoding). `crates/pact-protocol/src/signed.rs` implements this schema for an approval request.
+This is a candidate. Stage A freezes the registry ([ARCHITECTURE.md §18.1](../../docs/ARCHITECTURE.md#181-stage-a-freeze-the-protocol)). Until then, these values MUST NOT be used to exchange production approvals. The object is `ToBeSigned` of [CRYPTOGRAPHY.md §7.1](../../docs/CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object). In the [capsule format](../../docs/CAPSULE-FORMAT.md#encoding), types 1 to 3 and 5 to 14 use tag 0. Type 4 signs a commitment to an event in tag 1. The trial also uses type 4 for a separate [public self-revocation](../../docs/adr/0039-persistent-requests.md#self-revocation). `crates/pact-protocol/src/signed.rs` implements this schema for an approval request.
 
 The two signatures sign the exact bytes of this object ([CRYPTOGRAPHY.md §7.1](../../docs/CRYPTOGRAPHY.md#71-domain-separation-and-the-common-signed-object)). They are not part of it.
 
@@ -58,8 +58,8 @@ Message type:
 | ---: | --- | --- | --- | --- | --- |
 | 1 | Approval request | 2 | [ApprovalRequest](approval-request.md) | None: the binding is null | Supported |
 | 2 | Approval response | 2 | [ApprovalResponse](approval-response.md) | Optional Android confirmation proof | Exact comparison with the pending operation |
-| 3 | Recipient key update | 1 | [Stage B update](../../docs/RECIPIENT-KEY-LIFECYCLE.md#stage-b-remote-update) | None | Stage B only |
-| 4 | Governing endorsement | 1 | [Stage B quorum](../../tools/compatibility/approval-exchange/QUORUM.md) | Signed in the event body | Stage B only |
+| 3 | Recipient key update | 1 | [Stage B update](../../docs/RECIPIENT-KEY-LIFECYCLE.md#stage-b-remote-update) or [trial rotation](../../crates/pact-trial/src/rotation/message.rs) | None | Stage B and trial, per relationship |
+| 4 | Governing endorsement | 1 | [Stage B quorum](../../tools/compatibility/approval-exchange/QUORUM.md), [device link](../../docs/adr/0041-verified-device-links.md) or [self-revocation](../../docs/adr/0039-persistent-requests.md#self-revocation) | Event body when applicable | Stage B and trial |
 | 5 | Contact consent | 1 | [Admission](../../tools/compatibility/approval-exchange/ADMISSION.md#message-checks) | None | Stage B only |
 | 6 | Selected contact disclosure | 1 | Admission | None | Stage B only |
 | 7 | Route offer | 1 | Admission | None | Stage B only |
@@ -68,12 +68,14 @@ Message type:
 | 10 | Direct route reply | 1 | Admission | None | Stage B only |
 | 11 | Direct key challenge | 1 | Admission | None | Stage B only |
 | 12 | Direct key acknowledgment | 1 | Admission | None | Stage B only |
-| 13 | Pairing confirmation | 1 | [Possession](../../tools/compatibility/approval-exchange/ADMISSION-EVENT.md) | None | Stage B only |
-| 14 | Approval key possession | 3 | Possession | None | Stage B only |
+| 13 | Pairing confirmation | 1 | [Possession](../../tools/compatibility/approval-exchange/ADMISSION-EVENT.md) | None | Stage B and trial device links |
+| 14 | Approval key possession | 3 | Possession | None | Stage B and trial device links |
+
+The trial uses its own [introduction](../../docs/adr/0045-device-continuity.md#introduce-one-linked-phone) format. Shared type numbers do not establish interoperability with Stage B.
 
 For Stage B types 5 through 12, the signed message body contains two byte strings: the expected link or offer transcript commitment and the type-specific body. Types 6 and 8 use the private D1–D2 relationship. The other types keep the original contact relationship. The recipient reference identifies the member. D1 and D2 belong to the same member. Each sender binds its accepted trust head.
 
-Key usage ([ARCHITECTURE.md §5.4](../../docs/ARCHITECTURE.md#54-public-key-bundle)): 1 is device management, 2 is approval, and 3 is possession of the approval keys for Stage B admission. An encryption key does not sign, so it has no value.
+Key usage ([ARCHITECTURE.md §5.4](../../docs/ARCHITECTURE.md#54-public-key-bundle)): 1 is device management, 2 is approval, and 3 is possession of the approval keys for Stage B admission and trial device links. An encryption key does not sign, so it has no value.
 
 An integer that is not in a table is malformed input. A key usage that is in the table but is not the value of the message type is malformed input.
 
@@ -96,10 +98,9 @@ The verifier accepts the object only if all of these are true:
 
 The verifier hashes the exact signing input with SHA-512. Before the caller can read the signed content, it must bind the request to the authenticated route and local responder permissions ([ARCHITECTURE §7.6](../../docs/ARCHITECTURE.md#76-approval-algorithm)).
 
-The verifier does not compute the bundle hash. The contact store gives the pinned bundle with its device. It does not exist yet.
+The verifier receives the pinned bundle and device from the caller. The [trial journal](../../docs/adr/0039-persistent-requests.md#candidate-snapshot) stores the cards separately from the release vault.
 
 ## Open
 
-- The other message types: the endorsement of a governing event (capsule tag 1), the key confirmation, and the route introduction.
-- The fixed recipient and relationship values of an identity-scope event ([CRYPTOGRAPHY.md §7.3](../../docs/CRYPTOGRAPHY.md#73-signing-in-the-application-flow)).
+- Freeze the production rules for governing events, key confirmation and route introduction. Review the candidate [identity-scope references](../../docs/CRYPTOGRAPHY.md#73-signing-in-the-application-flow) as part of that work.
 - Evidence for other message types.
