@@ -13,7 +13,7 @@ use crate::{
     error::Result,
     identity::Card,
     journal::Journal,
-    pairing::fingerprint,
+    pairing::{Pairing, fingerprint},
 };
 use pact_types::DeviceId;
 use proof::Authorization;
@@ -76,7 +76,7 @@ impl Setup {
     fn paired(journal: &Journal, id: &[u8], primary_local: bool) -> Result<Self> {
         let pin = journal.active(id)?;
         let local = journal.local_card()?;
-        let peer = Card::read(&pin.peer)?;
+        let peer = Pairing::admission_peer(journal.local_card()?, pin)?;
         journal.check_unlinked(local.device, peer.device)?;
         let (primary, secondary) = if primary_local {
             (local, peer)
@@ -117,7 +117,7 @@ impl Journal {
 
     fn device(&self, id: &DeviceId) -> Result<Card> {
         if let Some(pin) = self.pins.iter().find(|p| p.device == *id) {
-            return Card::read(&pin.peer);
+            return Pairing::admission_peer(self.local_card()?, pin);
         }
         let local = self.local_card()?;
         if local.device != *id {
