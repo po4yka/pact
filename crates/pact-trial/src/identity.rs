@@ -48,10 +48,42 @@ impl Card {
         encryption: &Public,
         name: &CriticalText,
     ) -> Result<Vec<u8>> {
+        Self::encode(
+            &SystemEntropy::public_bytes::<32>()?,
+            &SystemEntropy::public_bytes::<32>()?,
+            keys,
+            management,
+            encryption,
+            name,
+        )
+    }
+
+    pub(crate) fn successor(&self, encryption: &Public) -> Result<Self> {
+        if *encryption == self.encryption {
+            return Err(Rejected);
+        }
+        Self::read(&Self::encode(
+            self.device.as_bytes(),
+            &self.nonce,
+            &self.keys,
+            &self.management,
+            encryption,
+            &self.name,
+        )?)
+    }
+
+    fn encode(
+        device: &[u8; 32],
+        nonce: &[u8; 32],
+        keys: &TrialPublicKeys,
+        management: &TrialPublicKeys,
+        encryption: &Public,
+        name: &CriticalText,
+    ) -> Result<Vec<u8>> {
         let mut w = Writer::default();
         w.array(8)?;
-        w.bytes(&SystemEntropy::public_bytes::<32>()?)?;
-        w.bytes(&SystemEntropy::public_bytes::<32>()?)?;
+        w.bytes(device)?;
+        w.bytes(nonce)?;
         w.bytes(&keys.classic)?;
         w.bytes(&keys.quantum)?;
         w.bytes(&encryption.to_bytes())?;

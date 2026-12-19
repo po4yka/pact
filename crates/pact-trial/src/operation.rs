@@ -84,10 +84,9 @@ impl Session {
             return Err(Stale);
         }
         let now = local_time(e)?;
-        let route = self.pairing.ready()?.route(Direction::Request, false);
-        let (content, _) = self.pairing.open(&route, packet)?;
-        let pair = self.pairing.ready()?;
-        let request = pair.bind(&content, false, now)?;
+        let mut route = self.pairing.ready()?.route(Direction::Request, false);
+        let (content, _) = self.receive(e, &mut route, packet)?;
+        let request = self.bind_incoming(e, &content, now)?;
         if e.store.is_none() && request.get().request.freshness == FreshnessProfile::Deferred {
             return Err(Rejected);
         }
@@ -177,8 +176,8 @@ impl Session {
             _ => return Err(Stale),
         }
         let now = local_time(e)?;
-        let route = self.pairing.ready()?.route(Direction::Response, false);
-        let (content, header) = self.pairing.open(&route, packet)?;
+        let mut route = self.pairing.ready()?.route(Direction::Response, false);
+        let (content, header) = self.receive(e, &mut route, packet)?;
         let payload = capsule::parse(&content)?;
         let received = Received {
             header,

@@ -63,6 +63,7 @@ impl TrialExchange {
             self.check_snapshot(&s.journal.original)?;
             let now = reading(local_time(self)?)?;
             s.journal.expire(now);
+            s.journal.tick_rotation(now)?;
             crate::archive::expire(&mut s.journal, now.utc)?;
             if let Ok(pair) = s.pairing.ready()
                 && s.journal
@@ -75,8 +76,12 @@ impl TrialExchange {
             self.flush(&mut s.journal, committed)?;
             *committed = false;
         }
+        s.pairing.used_previous = false;
         let previous = s.selected_window();
         let output = operation(s)?;
+        if s.pairing.used_previous {
+            s.check_previous(reading(local_time(self)?)?)?;
+        }
         let mut delivery = match s.operation {
             Operation::Done => previous,
             _ => s.selected_window(),
@@ -94,6 +99,9 @@ impl TrialExchange {
                 self.flush(&mut s.journal, committed)?;
                 return Err(Stale);
             }
+        }
+        if s.pairing.used_previous {
+            s.check_previous(reading(local_time(self)?)?)?;
         }
         Ok(output)
     }
@@ -141,7 +149,7 @@ impl Session {
         match live.status {
             TrialStatus::Pending | TrialStatus::Reviewing => {
                 let outbound = live.status == TrialStatus::Pending;
-                let mut request = self.pairing.ready()?.bind(&live.content, outbound, start)?;
+                let mut request = self.restore_request(e, &live.content, outbound, start)?;
                 if !live.window.matches(&request.get().request)? {
                     return Err(Rejected);
                 }
