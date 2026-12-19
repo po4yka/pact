@@ -2,17 +2,28 @@
 
 # Pact for iOS
 
-The [Stage B contact check](Exchange/README.md) has a separate development project for a two-device test.
+For a first exchange, see the [user guide](../../docs/USER-GUIDE.md). Check the [build comparison](../../docs/IMPLEMENTATION-STATUS.md) before you use the [device test plan](../../docs/DEVICE-TEST-PLAN.md). The [Stage B contact check](Exchange/README.md) uses a separate development project.
 
-The native iOS application: SwiftUI and the Rust core through UniFFI. `docs/PLATFORM-STACK.md` §4 selects each framework, tool, and version. The build needs Xcode 27.2 and an installed iOS 27 simulator. `python3 tools/check.py --area ios --slow --list` prints the commands to build, test, and format.
+The native iOS app uses SwiftUI and calls the Rust core through UniFFI. `docs/PLATFORM-STACK.md` §4 selects each framework, tool, and version. The build needs Xcode 27.2 and an installed iOS 27 simulator. `python3 tools/check.py --area ios --slow --list` prints the commands to build, test, and format.
 
-Run `tools/packaging/build-xcframework.sh` before the first build. The package `PactCoreFFI` needs the XCFramework that this script creates.
+## Select a build
+
+Run the script from the repository root before you open the project. Both commands write to the same `PactCoreRust.xcframework` in `Packages/PactCoreFFI/Artifacts`. Run the command for the build that you need.
+
+| Build | Command | Requests and contacts |
+| --- | --- | --- |
+| Release | `tools/packaging/build-xcframework.sh` | Local practice and payment preview. No signed exchange. |
+| Debug with the trial | `tools/packaging/build-xcframework.sh --trial` | Saved contacts and requests, pairing, transfers and recovery. Use test data only. |
+
+After a trial, rebuild the framework without `--trial` before a release build. Keep the two phones on the same trial version. An older build can reject an updated journal or archive.
+
+## Open the app
 
 The app opens the Vault screen. It checks the local store without an authentication prompt. If the check fails, select **Check again**. The app offers **Create vault** only for an empty store.
 
 The system tab bar and toolbar use Liquid Glass. When you leave **Vault**, Pact locks it and clears the draft name. In the vault, select a row to see its details. The list stays next to the details in a wide window. A key check or a key change keeps the draft. You can turn off haptic feedback until you restart Pact.
 
-**Requests** and **Contacts** contain local practice exercises in English and Russian. Try to distinguish a signed refusal from an invalid reply. Compare pairs of short codes and find the different row. These exercises do not send data, sign decisions, or create a trusted contact. The separate Exchange application runs the two-device test.
+The welcome guide opens practice exercises in **Requests** and **Contacts** in English and Russian. Try to distinguish a signed refusal from an invalid reply. Compare pairs of short codes and find the different row. These exercises do not send data, sign decisions, or create a trusted contact. In a trial build, leave the exercise tab and return to open saved contacts.
 
 Select **About** to see how Pact uses each profile.
 
@@ -22,10 +33,11 @@ Select **About** to see how Pact uses each profile.
 | --- | --- |
 | `Pact` (application target) | `PactApp`, the composition root, and the top-level navigation. `Pact/` is a synchronized folder |
 | `PactTests` | Tests that run inside the application, also the Keychain tests. `PACT_KEYCHAIN_PROMPT_TESTS=1` (as `TEST_RUNNER_PACT_KEYCHAIN_PROMPT_TESTS=1` for `xcodebuild`) also runs the tests that open an item |
-| `PactUITests` | XCUITest tests of the navigation and of accessibility. They launch the application with the fake core of the UI tests |
-| `Packages/PactCoreFFI` | The binary target `PactCoreRust` (the XCFramework), the target `PactCoreBindings` (the generated UniFFI Swift file), and the product `PactCoreFFI` (the hand-written `Sendable` wrapper) |
+| `PactUITests` | XCUITest coverage of navigation, practice, pairing, requests and accessibility. Test launch arguments select the scenario |
+| `Packages/PactCoreFFI` | The binary target `PactCoreRust`, generated UniFFI targets `PactCoreBindings` and `PactTrialBindings`, and the hand-written Swift wrapper. The trial bindings require Debug and the trial framework |
 | `Packages/PactPlatform` | The native adapters: `KeychainSecureStorage`. Its Keychain tests are in `PactTests`, because the Keychain needs a host application |
 | `Packages/PactVault` | The local vault screen and its session model. Vault actions use the Rust controller and the device Keychain |
+| `Packages/PactRequests` | Practice payment preview, contact directory, pairing, review, results, transfers, alerts, device changes and recovery |
 | `Packages/PactDesign` | The fixed status colors, the shared components, the presentation of the trust states with its String Catalog (`Localizable.xcstrings`, English and Russian), the privacy cover, which hides the content when the scene is not active or when the screen is captured, and the modifier of a sensitive text field, which closes the keyboard under the same conditions |
 | `Packages/PactAbout` | The views and the models that show the version of the Rust core and its cryptographic profiles |
 
@@ -34,15 +46,15 @@ The project uses no project generator. `Pact.xcodeproj` is a plain Xcode project
 ## Language settings
 
 - Swift 6 language mode with complete strict concurrency checking, and approachable concurrency in each target.
-- The default actor isolation is `MainActor` in the application target, `PactDesign`, `PactAbout`, and `PactVault`. It is `nonisolated` in `PactCoreFFI` and `PactPlatform`.
+- The default actor isolation is `MainActor` in the application target, `PactDesign`, `PactAbout`, `PactRequests`, and `PactVault`. It is `nonisolated` in `PactCoreFFI` and `PactPlatform`.
 
 ## Tests
 
 `apps/ios/test.sh` runs the application plan and then the package plan. `docs/PLATFORM-STACK.md` §4.9 selects the tools.
 
-The `PactPackages.xcworkspace` workspace has one shared scheme for the five local packages. Each package keeps its own test bundle and its snapshot files. When you add a test target, include it in the workspace scheme and `PactPackages.xctestplan`. Update the workspace lock file with the package lock files when a dependency changes.
+The `PactPackages.xcworkspace` workspace has one shared scheme for the six local packages. Each package keeps its own test bundle and its snapshot files. When you add a test target, include it in the workspace scheme and `PactPackages.xctestplan`. Update the workspace lock file with the package lock files when a dependency changes.
 
-To reproduce all three configurations and the UI test variants, run these commands from the repository root after you build the XCFramework.
+To reproduce all three configurations and the UI test variants, run these commands from the repository root after you build the trial XCFramework as in CI.
 
 ```bash
 export PACT_IOS_DESTINATION='platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.2'
@@ -88,10 +100,12 @@ Run `tools/packaging/build-xcframework.sh` before each script that builds or tes
 ## Rules
 
 - A view shows the immutable values of `PactCoreFFI`. It takes no protocol or trust decision (`docs/INVARIANTS.md`, invariant 1).
-- `RustPactCore.swift` is the only hand-written source of a product that imports `PactCoreBindings`. The tests of the wrapper also import it.
+- Keep imports of `PactCoreBindings` and `PactTrialBindings` inside the `PactCoreFFI` package. The app and feature packages use the wrapper.
 - A route contains only opaque identifiers, and the application stores no navigation path (`docs/PLATFORM-STACK.md` §4.5).
 - The application targets iPhone only at this time. `docs/PLATFORM-STACK.md` §4.5 requires a `NavigationSplitView` root on iPad, and the phone uses a tab for each flow. Add iPad to `TARGETED_DEVICE_FAMILY` together with the split-view root.
 - A service with a protocol type goes into the environment through an `@Entry` key. Its default value fails closed (`docs/PLATFORM-STACK.md` §4.6).
+
+## Contact and request builds
 
 ### Candidate device identity and journal
 
@@ -101,13 +115,13 @@ The trial journal uses a separate Keychain service for a device-only wrapping ke
 
 The trial journal uses two files with Complete protection in the private vault directory. Both files are excluded from backup. Each update compares the previous state, writes a new AES-GCM ciphertext to the inactive file, synchronizes it, then replaces the Keychain item with the wrapped new key and file number. The app is the only writer. A missing file, a wrong key or a lost Keychain item with existing files stops the operation. A restore of both files and the Keychain to an earlier state is outside this check.
 
-### Payment requests
+### Payment requests in trial builds
 
 Enter an amount in major units, the currency code, the payee, the account and the purpose. The core validates the input and shows the exact terms before signing. The contact can approve or decline the claim that they asked for the transfer. Pact does not send money.
 
 ### Saved requests in trial builds
 
-Open **Contacts** or **Requests** and authenticate. Pair in person, then select the device to resume a request, review, or reply. **All contacts and history** returns to the list. The core allows an open operation for each contact. Cancellation affects this device only. A swipe to the left on a contact offers local revocation.
+Open **Contacts** or **Requests**, select **Open saved contacts and requests** and authenticate. Pair in person, then select the device to resume a request, review, or reply. **All contacts and history** returns to the list. The core allows an open operation for each contact. Cancellation affects this device only. A swipe to the left on a contact offers local revocation.
 
 After pairing, create a signed revocation for your own device. Save it separately. A holder can distribute it to contacts after you lose this device. Each contact must verify the code or file on their phone. The app does not send it automatically. Use test data only.
 
@@ -119,9 +133,11 @@ For Bluetooth, keep both apps in the foreground. Select **Send via Bluetooth** o
 
 ### Deferred requests and device changes in trial builds
 
-Select a saved contact to send a 24-hour check or allow 24 hours for a payment reply. For an introduction, link your own phones first. Ask one contact for consent and follow the prompts on all three phones. For a receive key change, exchange the offer, challenge and proof with the selected contact. In **Trust circle**, include only people who know one another. Exchange a signed request or a saved revocation with another member.
+Select a saved contact in **Requests**. A contact check or payment question can allow 24 hours for a reply. Family and device proposals keep the five-minute deadline.
 
-After a restore, check the separately saved revocation against the old phone before you share it. Pair again in person. See the [steps, limits and device checks](../../docs/adr/0045-device-continuity.md).
+In **Contacts**, open **Link devices** to [introduce a linked phone](../../docs/USER-GUIDE.md#introduce-one-contact-to-the-linked-phone) or [change a receive key](../../docs/USER-GUIDE.md#change-a-receive-key) for one contact. In **Trust circle**, include only people who know one another. A member can ask for a signed revocation or forward one. Delivery is manual.
+
+After a restore, check the separate revocation file against the old phone's card before you share it. Pair again in person. See the [steps, limits and device checks](../../docs/adr/0045-device-continuity.md).
 
 ### Second device and archive in trial builds
 
@@ -136,13 +152,13 @@ On a new installation, open **Encrypted archive** before pairing. Select the fil
 
 ### Release builds
 
-The Requests tab has a local preview. The release core checks the profile status and formats sample terms without creating a signing operation. A release build does not include the trial exchange, its journal adapter or its signing keys. The saved inbox uses a separate service interface. It requires a release implementation and admitted profiles before it can serve a production request.
+In **Requests**, select **Preview a payment request** to check a local draft. The release core checks the profile status and formats sample terms without creating a signing operation. A release build does not include the trial exchange, its journal adapter or its signing keys. The saved inbox uses a separate service interface. It requires a release implementation and admitted profiles before it can serve a production request.
 
-## Request notifications in the trial
+### Request notifications in the trial
 
 Open the saved directory and select **Allow request notifications**. The system permission controls local alerts. Change it in **Open notification settings**. A new request that passes verification and commits to the journal can show one fixed alert. A reply, failed import, restored session or repeat review does not send an alert. The alert contains no contact, terms, identifier of the request, badge or decision action. Opening it follows the usual app access checks. The exchange works without notification permission.
 
-## Action proposals in the trial
+### Action proposals in the trial
 
 Open a saved contact and select **Propose an action**. Use test data only.
 

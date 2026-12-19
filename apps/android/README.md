@@ -2,17 +2,25 @@
 
 # Pact for Android
 
+For a first exchange, see the [user guide](../../docs/USER-GUIDE.md). Check the [build comparison](../../docs/IMPLEMENTATION-STATUS.md) before you use the [device test plan](../../docs/DEVICE-TEST-PLAN.md). The [Stage B test exchange](#stage-b-test-exchange) uses a separate app.
+
 The native Android application: Kotlin, Jetpack Compose, and the Rust core through UniFFI. `docs/PLATFORM-STACK.md` §3 selects each library, tool, and version. `python3 tools/check.py --area android --list` prints the commands to build, test, and lint.
+
+## Select a build
+
+From `apps/android`, run `./gradlew :app:assembleDebug` for the trial or `./gradlew :app:assembleRelease` for the release APK. See [build and check notes](#build-and-check-notes) for prerequisites. Use test data only. Keep both phones on the same trial version. An older build can reject an updated journal or archive.
+
+## Open the app
 
 The app opens the Vault screen. It checks the local store without an authentication prompt. If the check fails, select **Check again**. The app offers **Create vault** only for an empty store.
 
 The navigation bar moves to a side rail in a wide window. When you leave **Vault**, Pact locks it and clears the draft name. In the vault, select a row to see its details. The list stays next to the details in a wide window. A key check or a key change keeps the draft. You can turn off haptic feedback until you restart Pact.
 
-In a release build, **Requests** and **Contacts** offer practice exercises in English and Russian. Select **Preview a payment question** to check example details with the Rust core. The draft stays in memory and closes when the app enters the background. The release application has no trial engine and cannot pair, sign, or send a request. The separate Exchange application runs the two-device protocol test.
+In a release build, **Requests** and **Contacts** offer practice exercises in English and Russian. Select **Preview a payment question** to check example details with the Rust core. The draft stays in memory and closes when the app enters the background. The release application has no trial engine and cannot pair, sign, or send a request. The welcome guide opens practice exercises even in a debug build. Leave the exercise and return to the tab to open saved contacts in that build.
 
-In a debug build, select **Open saved contacts** and use a strong biometric or the device credential. Opening a tab does not start a prompt. Pair in person and compare both codes. Select a device to restore its current request, review, or signed reply. In **Requests**, send a contact check or a payment question. Use test data only. Check all terms before signing. Pact does not transfer money. Send the text through a messenger and paste the reply in Pact. Cancellation blocks the reply on this phone. It cannot remove a message from the other device.
+In a debug build, open **Contacts** or **Requests**. Select **Open saved contacts** and use a strong biometric or the device credential. Opening a tab does not start a prompt. Pair in person and compare both codes. Select a device to restore its current request, review, or signed reply. In **Requests**, send a contact check or a payment question. Use test data only. Check all terms before signing. Pact does not transfer money. Send the text through a messenger and paste the reply in Pact. Cancellation blocks the reply on this phone. It cannot remove a message from the other device.
 
-Use **Request history** to check or clear completed records. To block a lost peer device on this phone, select **Stop trusting this device**. To prepare for loss of this phone, sign a revocation code and keep it separately. Anyone with that code can revoke this device. Each contact must apply the code on their own phone. **End session** closes the directory and clears the screens. The debug session also ends on screen lock, capture, or five minutes in the background.
+Use **Request history** to check or clear completed records. To block a lost peer device on this phone, select **Stop trusting this device**. To prepare for loss of this phone, select **Prepare a revocation code**. Sign and save the `.pact` file away from the phone. Anyone with that code can revoke this device. Each contact must apply the code on their own phone. **End session** closes the directory and clears the screens. The debug session also ends on screen lock, capture, or five minutes in the background.
 
 Select **About** to see how Pact uses each profile.
 
@@ -32,17 +40,19 @@ After Rust verifies and saves a new incoming request, the notice says only “Ne
 
 In **Requests**, select the paired phone before you open a request or reply. Open a `.pact` file, or share one packet or its text with Pact from another app. Check the sender and the terms before you answer. Use **Save a .pact file** or **Share a .pact file** to send a packet or a signed revocation code. Revocation files are public. A transfer does not approve a request.
 
-For Bluetooth LE, select **Show code** on one Android phone and scan the code on the other phone. Select send on one side and receive on the other. With an iPhone, show the code on Android. Allow nearby devices and camera access when requested. Keep the code private and both apps open. Each invitation has a separate service identifier and expires after 90 seconds. If the transfer stops, start again with a new code.
+For Bluetooth LE, select **Send via Bluetooth · Show code** on the sending Android phone and **Receive from Android · Scan code** on the receiving Android phone. You can also show the code on the receiving phone and scan it on the sender. With an iPhone, show the code on Android. Allow nearby devices and camera access when requested. Keep the code private and both apps open. Each invitation has a separate service identifier and expires after 90 seconds. If the transfer stops, start again with a new code.
 
-In **Contacts**, open the directory and select **Link my devices** after you pair your own phones in person. On the new phone select the primary phone and create a proof. Approve both key pairs, then send the `.pactdevice` file to the primary phone. On the primary phone select the new phone, open the proof and sign the link. Return the signed file and open it on the new phone. To verify a link, another contact must first pair with each phone. Each phone keeps its own keys and permissions.
+Pair your own phones in person. On each phone, open **Contacts**, select the other phone by identifier and open **Link my devices**. On the new phone, create a proof. Approve both key pairs, then send the `.pactdevice` file to the primary phone. On the primary phone, open the proof and sign the link. Return the signed file and open it on the new phone. To verify a link, another contact must first pair with each phone. Each phone keeps its own keys and permissions.
 
 Select **Export encrypted archive** in **Contacts** to save a `.pactarchive` file. Write down the 64-character recovery key separately before you leave the screen. Anyone with the file and key can read the archived data. On a new installation, open the directory and select **Restore archive** before you pair a device. Open the directory again after restoration. **Recovered data** shows historical contacts and completed records. You can apply the saved haptic setting for this session or delete the recovered data. Pair with each contact again. The archive cannot restore signing authority, pending requests or device keys.
 
-### Deferred requests and device changes in trial builds
+### Deferred requests and device changes in debug builds
 
-Select a saved contact to send a 24-hour check or allow 24 hours for a payment reply. For an introduction, link your own phones first. Ask one contact for consent and follow the prompts on all three phones. For a receive key change, exchange the offer, challenge and proof with the selected contact. In **Trust circle**, include only people who know one another. Exchange a signed request or a saved revocation with another member.
+Select a saved contact in **Requests**. A contact check or payment question can allow 24 hours for a reply. Family and device proposals keep the five-minute deadline.
 
-After a restore, check the separately saved revocation against the old phone before you share it. Pair again in person. See the [steps, limits and device checks](../../docs/adr/0045-device-continuity.md).
+In **Contacts**, open **Link my devices** to [introduce a linked phone](../../docs/USER-GUIDE.md#introduce-one-contact-to-the-linked-phone) or [change a receive key](../../docs/USER-GUIDE.md#change-a-receive-key) for one contact. In **Trust circle**, include only people who know one another. A member can ask for a signed revocation or forward one. Delivery is manual.
+
+After a restore, check the separate revocation file against the old phone's card before you share it. Pair again in person. See the [steps, limits and device checks](../../docs/adr/0045-device-continuity.md).
 
 ### Local request storage
 
@@ -62,8 +72,9 @@ The debug adapter calls the persistent Rust engine. It keeps the existing approv
 | `:core:platform` | The native adapters: `KeystoreSecureStorage` (Keystore key, system biometric prompt, files in `noBackupFilesDir`) |
 | `:core:designsystem` | The theme, the fixed status colors, the Material Symbols that it uses, the shared components of `docs/DESIGN.md` §4 (status view, fact list, terms row, contact header), and the presentation of the trust states with its string resources |
 | `:feature:vault` | The local vault screen and its foreground session |
-| `:feature:request` | The contact directory, local payment preview, pairing, signed decisions, redelivery, history, and revocation |
+| `:feature:request` | The contact directory, payment form, pairing, decisions, history, transfers, alerts, device changes and recovery |
 | `:feature:about` | The practice exercises, the version of the Rust core, and the cryptographic profiles |
+| `:exchange` and `:exchange:bindings` | Separate Stage B app and its Rust bindings. Only with `-Ppact.exchange=true` |
 | `:benchmark` | Optional Macrobenchmark tests for motion. They measure the `benchmark` build type of `:app` on a device (`docs/PERFORMANCE.md`) |
 
 A feature module depends on `:core:*` modules only.
@@ -175,7 +186,7 @@ A full platform run needs a [physical device with the required key protection](c
 
 ## Build and check notes
 
-The build needs JDK 21, the Android SDK with platform 37 and NDK `30.0.16248370`, and `cargo-ndk` 4.1.2. `python3 tools/check.py --area android --slow --list` prints the check commands, with the release build and detekt 2.0.0-alpha.7 (advisory).
+The build needs JDK 21, the Android SDK with platform 37 and NDK `30.0.16248370`, and `cargo-ndk` 4.1.2. `python3 tools/check.py --area android --slow --list` prints the check commands, with the release build and advisory detekt checks. See the [version catalog](gradle/libs.versions.toml) for the detekt version.
 
 - The Kotlin compiler treats warnings as errors (`docs/STATIC-ANALYSIS.md` §4.2). `lint.xml` lists the disabled Lint checks with their reasons.
 - The ktfmt plugin is applied only with `-Ppact.ktfmt=true`, because it calls a deprecated Gradle API (`docs/STATIC-ANALYSIS.md` §4.4). `./gradlew -Ppact.ktfmt=true ktfmtFormat` formats the Kotlin sources, the Gradle scripts of each project, and `build-logic/convention`. `./gradlew recordRoborazziDebug` records the screenshots again after an intended change of the UI.
