@@ -201,14 +201,6 @@ internal fun HistoryScreen(
 @Composable
 internal fun HistoryEntry(record: RequestRecord) {
     val direction = if (record.incoming) R.string.history_from else R.string.history_to
-    val kind =
-        when (record.kind) {
-            RequestKind.ContactCheck -> R.string.history_check
-            RequestKind.ClaimConfirmation -> R.string.history_payment
-            RequestKind.ActionApproval -> R.string.consent_family
-            RequestKind.DeviceAdmission -> R.string.consent_admit
-            RequestKind.DeviceRevocation -> R.string.consent_revoke
-        }
     val time = DateFormat.getDateTimeInstance().format(Date.from(record.created))
     ListItem(
         modifier = Modifier.sensitiveData(),
@@ -224,19 +216,31 @@ internal fun HistoryEntry(record: RequestRecord) {
             )
         },
     ) {
-        val status = stringResource(record.status.label())
-        Text(
-            if (record.status == RecordStatus.Revoked && record.kind == RequestKind.ContactCheck)
-                status
-            else
-                stringResource(
-                    R.string.history_status,
-                    stringResource(kind),
-                    status,
-                ),
-            Modifier.sensitiveData(),
-        )
+        HistoryTitle(record.kind, record.status)
     }
+}
+
+@Composable
+internal fun HistoryTitle(kind: RequestKind, status: RecordStatus) {
+    val label =
+        when (kind) {
+            RequestKind.ContactCheck -> R.string.history_check
+            RequestKind.ClaimConfirmation -> R.string.history_payment
+            RequestKind.ActionApproval -> R.string.consent_family
+            RequestKind.DeviceAdmission -> R.string.consent_admit
+            RequestKind.DeviceRevocation -> R.string.consent_revoke
+        }
+    Text(
+        if (status == RecordStatus.Revoked && kind == RequestKind.ContactCheck)
+            stringResource(R.string.history_revoked)
+        else
+            stringResource(
+                R.string.history_status,
+                stringResource(label),
+                stringResource(status.label()),
+            ),
+        Modifier.sensitiveData(),
+    )
 }
 
 private fun RecordStatus.label(): Int =
@@ -247,7 +251,7 @@ private fun RecordStatus.label(): Int =
         RecordStatus.Declined -> R.string.history_declined
         RecordStatus.Cancelled -> R.string.history_cancelled
         RecordStatus.Expired -> R.string.history_expired
-        RecordStatus.Revoked -> R.string.history_revoked
+        RecordStatus.Revoked -> R.string.history_peer_revoked
         RecordStatus.Invalid -> R.string.history_invalid
     }
 

@@ -207,6 +207,7 @@
     <string name="history_cancelled">Отменено</string>
     <string name="history_expired">Срок истёк</string>
     <string name="history_revoked">Доверие отозвано</string>
+    <string name="history_peer_revoked">Запрос закрыт из-за отзыва доверия к устройству собеседника</string>
     <string name="history_invalid">Нет проверенного решения</string>
     <string name="inbox_payment_from">Вопрос о переводе от %1$s</string>
     <string name="inbox_request_to">Запрос для %1$s</string>
@@ -234,7 +235,6 @@
     <string name="consent_no_change">Сверьте оба идентификатора с владельцем устройства. Согласие не добавляет и не отзывает устройство.</string>
     <string name="consent_choose">Выбрать другое действие</string>
     <string name="consent_error">Проверьте имя, место и дату по UTC. Удалите пробелы в начале и в конце.</string>
-    <string name="consent_unavailable">Не удалось проверить устройство. Откройте сохранённые контакты и повторите попытку.</string>
     <string name="consent_collect_question">%1$s просит разрешения забрать ребёнка в указанном месте в указанное время.</string>
     <string name="consent_keys_question">%1$s просит разрешения передать ключи этому человеку в указанном месте в указанное время.</string>
     <string name="consent_admit_question">%1$s просит согласия на добавление этого устройства и его ключей.</string>

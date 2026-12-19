@@ -2,6 +2,9 @@
 
 package dev.po4yka.pact.feature.request
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasText
@@ -17,9 +20,11 @@ import dev.po4yka.pact.core.ffi.Consent
 import dev.po4yka.pact.core.ffi.DeviceChange
 import dev.po4yka.pact.core.ffi.FamilyTask
 import dev.po4yka.pact.core.ffi.PersistentRequests
+import dev.po4yka.pact.core.ffi.RecordStatus
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
-import kotlinx.collections.immutable.persistentListOf
+import dev.po4yka.pact.core.ffi.RequestKind
+import dev.po4yka.pact.core.ffi.SavedContact
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -39,14 +44,63 @@ class ConsentScreenTest {
     @get:Rule val compose = createComposeRule()
     @get:Rule val overlays = GrantHideOverlayWindowsRule()
 
-    private fun editor(send: (Consent) -> Unit) {
+    private fun editor(failure: RequestFailure? = null, send: (Consent) -> Unit): InboxModel {
         val directory = Directory()
-        val route =
-            RequestRoute.Proposal(
-                directory.first,
-                persistentListOf(directory.first, directory.second),
+        val api =
+            object : PersistentRequests by directory {
+                override suspend fun target(
+                    contact: SavedContact,
+                    change: DeviceChange,
+                ): Consent.Device {
+                    if (failure != null) throw RequestException(failure)
+                    return directory.target(contact, change)
+                }
+
+                override suspend fun requestConsent(terms: Consent): ByteArray {
+                    send(terms)
+                    return byteArrayOf(1)
+                }
+            }
+        lateinit var model: InboxModel
+        compose.setContent {
+            val scope = rememberCoroutineScope()
+            model = remember(scope) { InboxModel(api, scope, authorizeDirectory = { true }) }
+            Themed { RequestsHost(model) }
+        }
+        compose.runOnIdle { model.unlock() }
+        compose.runOnIdle { model.select(directory.first) }
+        compose.runOnIdle { model.cancel() }
+        compose.runOnIdle { model.propose() }
+        return model
+    }
+
+    @Test
+    fun anUncertainDeviceLookupLocksTheDirectory() {
+        val model = editor(RequestFailure.OutcomeUnknown) { error("Unexpected signature") }
+        compose.onNodeWithText("Consent to revoke a device").performClick()
+        compose.onNodeWithText("Phone · B").performClick()
+        compose.onNodeWithText("Open saved contacts").assertIsDisplayed()
+        compose.onNodeWithText("Sign the request").assertDoesNotExist()
+        assertEquals(InboxMessage.StorageFailed, model.state.value.message)
+        assertNull(model.book.value)
+    }
+
+    @Test
+    fun blockingTheContactDoesNotImplyThatTheProposedDeviceWasRevoked() {
+        compose.setContent {
+            Themed {
+                Column {
+                    HistoryTitle(RequestKind.ContactCheck, RecordStatus.Revoked)
+                    HistoryTitle(RequestKind.DeviceRevocation, RecordStatus.Revoked)
+                }
+            }
+        }
+        compose.onNodeWithText("Device revoked").assertIsDisplayed()
+        compose
+            .onNodeWithText(
+                "Consent to revoke a device · Request closed because the contact’s device was revoked",
             )
-        compose.setContent { Themed { ConsentScreen(route, directory, {}, send) } }
+            .assertIsDisplayed()
     }
 
     @Test

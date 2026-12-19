@@ -59,13 +59,7 @@ fun RequestsHost(
         RequestRoute.Inbox ->
             InboxRoute(model, onEndSession, pairing != null, modifier, directory, transfers)
         is RequestRoute.Proposal ->
-            ConsentScreen(
-                current,
-                checkNotNull(model.persistent),
-                model::back,
-                { model.sendConsent(current, it) },
-                modifier.backPreview(backProgress),
-            )
+            ConsentScreen(current, model, modifier.backPreview(backProgress))
         is RequestRoute.Payment ->
             PaymentScreen(
                 preview = checkNotNull(model.persistent)::preview,

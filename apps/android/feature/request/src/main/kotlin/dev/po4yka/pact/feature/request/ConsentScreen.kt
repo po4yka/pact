@@ -19,7 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -30,8 +29,8 @@ import dev.po4yka.pact.core.ffi.DeviceChange
 import dev.po4yka.pact.core.ffi.FamilyTask
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.RequestException
+import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.SavedContact
-import kotlinx.coroutines.launch
 
 internal sealed interface ProposalDraft {
     class Action(val input: Consent.Family) : ProposalDraft
@@ -68,7 +67,10 @@ internal class ConsentEditor {
                     is ProposalDraft.Device -> api.target(checkNotNull(device), current.change)
                 }
             if (draft === current) checked = result
-        } catch (_: RequestException) {
+        } catch (exception: RequestException) {
+            // Only a rejected local draft leaves the exchange open.
+            if (current !is ProposalDraft.Action || exception.failure != RequestFailure.Rejected)
+                throw exception
             if (draft === current) error = true
         } finally {
             waiting = false
@@ -79,14 +81,11 @@ internal class ConsentEditor {
 @Composable
 internal fun ConsentScreen(
     route: RequestRoute.Proposal,
-    api: PersistentRequests,
-    close: () -> Unit,
-    send: (Consent) -> Unit,
+    model: InboxModel,
     modifier: Modifier = Modifier,
 ) {
-    val scope = rememberCoroutineScope()
     val editor = remember(route) { ConsentEditor() }
-    RequestScaffold(stringResource(R.string.consent_title), close, modifier) { padding ->
+    RequestScaffold(stringResource(R.string.consent_title), model::back, modifier) { padding ->
         val result = editor.checked
         val draft = editor.draft
         LazyColumn(
@@ -101,15 +100,24 @@ internal fun ConsentScreen(
                 )
             }
             when {
-                result != null -> consentPreview(editor, result, send)
+                result != null -> consentPreview(editor, result) { model.sendConsent(route, it) }
                 draft == null -> proposalChoices(editor)
                 else ->
                     proposalInput(route, editor, draft) { device ->
-                        scope.launch { editor.check(api, draft, device) }
+                        model.checkProposal(route) { editor.check(it, draft, device) }
                     }
             }
         }
     }
+}
+
+private fun InboxModel.checkProposal(
+    screen: RequestRoute.Proposal,
+    check: suspend (PersistentRequests) -> Unit,
+) {
+    if (screen !== route.value || screen.contact !== book.value?.selected) return
+    val api = persistent ?: return
+    launchExclusive { check(api) }
 }
 
 private fun LazyListScope.proposalChoices(editor: ConsentEditor) {
@@ -141,10 +149,7 @@ private fun LazyListScope.proposalInput(
     if (editor.error)
         item {
             Text(
-                stringResource(
-                    if (draft is ProposalDraft.Action) R.string.consent_error
-                    else R.string.consent_unavailable,
-                ),
+                stringResource(R.string.consent_error),
                 Modifier.padding(horizontal = 16.dp),
                 color = MaterialTheme.colorScheme.error,
             )

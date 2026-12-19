@@ -205,6 +205,7 @@
     <string name="history_cancelled">Cancelled</string>
     <string name="history_expired">Expired</string>
     <string name="history_revoked">Device revoked</string>
+    <string name="history_peer_revoked">Request closed because the contact’s device was revoked</string>
     <string name="history_invalid">No verified decision</string>
     <string name="inbox_payment_from">Payment question from %1$s</string>
     <string name="inbox_request_to">Request for %1$s</string>
@@ -232,7 +233,6 @@
     <string name="consent_no_change">Check both identifiers with the device owner. Consent does not add or revoke a device.</string>
     <string name="consent_choose">Choose another action</string>
     <string name="consent_error">Check the name, place and date in UTC. Remove spaces at the start and end.</string>
-    <string name="consent_unavailable">Could not check this device. Reopen your saved contacts and try again.</string>
     <string name="consent_collect_question">%1$s asks for your approval to pick up this child at the specified place and time.</string>
     <string name="consent_keys_question">%1$s asks for your approval to hand the keys to this person at the specified place and time.</string>
     <string name="consent_admit_question">%1$s asks for your consent to add this device and its keys.</string>
