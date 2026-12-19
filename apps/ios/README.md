@@ -92,3 +92,9 @@ Run `tools/packaging/build-xcframework.sh` before each script that builds or tes
 - A route contains only opaque identifiers, and the application stores no navigation path (`docs/PLATFORM-STACK.md` §4.5).
 - The application targets iPhone only at this time. `docs/PLATFORM-STACK.md` §4.5 requires a `NavigationSplitView` root on iPad, and the phone uses a tab for each flow. Add iPad to `TARGETED_DEVICE_FAMILY` together with the split-view root.
 - A service with a protocol type goes into the environment through an `@Entry` key. Its default value fails closed (`docs/PLATFORM-STACK.md` §4.6).
+
+### Candidate device identity and journal
+
+The debug build with the trial XCFramework uses separate approval and management key pairs. Both pairs require Secure Enclave support and user presence for signing. The passcode-bound, device-only Keychain stores their wrapped handles. A device without these capabilities cannot sign.
+
+The trial journal uses two files with Complete protection in the private vault directory. Both files are excluded from backup. Each update compares the previous state, writes a new AES-GCM ciphertext to the inactive file, synchronizes it, then replaces the Keychain item with a new key and the file number. The app is the only writer. A missing file, a wrong key or a lost Keychain item with existing files stops the operation. A restore of both files and the Keychain to an earlier state is outside this check.
