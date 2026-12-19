@@ -30,6 +30,8 @@ extend-ignore-re = [
   # A misspelling in the comment of the UniFFI 0.33.0 template for a foreign
   # trait. The generated bindings are written without change.
   "different implmentations available",
+  # Apple's CBAttributePermissions case for GATT writes.
+  "permissions: \\[\\.readable, \\.writeable\\]",
   # The name of the journal "MIS Quarterly", cited in a research note.
   "MIS Quarterly",
 ]
