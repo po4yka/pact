@@ -54,9 +54,10 @@ The project uses no project generator. `Pact.xcodeproj` is a plain Xcode project
 
 The `PactPackages.xcworkspace` workspace has one shared scheme for the six local packages. Each package keeps its own test bundle and its snapshot files. When you add a test target, include it in the workspace scheme and `PactPackages.xctestplan`. Update the workspace lock file with the package lock files when a dependency changes.
 
-To reproduce all three configurations and the UI test variants, run these commands from the repository root after you build the trial XCFramework as in CI.
+To reproduce the three test configurations and the UI test variants, run these commands from the repository root. Keep the trial framework in place for all four runs.
 
 ```bash
+tools/packaging/build-xcframework.sh --trial
 export PACT_IOS_DESTINATION='platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.2'
 apps/ios/test.sh
 apps/ios/test.sh variants
@@ -83,7 +84,16 @@ CI selects one simulator by ID. It downloads the dependencies and calls `build-f
 
 ## Scripts
 
-Run `tools/packaging/build-xcframework.sh` before each script that builds or tests the application. All scripts take the simulator from `PACT_IOS_DESTINATION` when they need one.
+Select the [framework for the build](#select-a-build) before running the scripts. Use `--trial` for the Debug test and sanitizer plans. A build without that flag replaces the framework and excludes the trial tests. Scripts that use a simulator accept `PACT_IOS_DESTINATION`.
+
+The [CI lint job](../../.github/workflows/ios.yml) checks a Release executable with the trial framework present. The [local slow checks](../../tools/check.py) also build the trial framework last. This tests the exclusion of trial symbols from the executable. For a separate check of the normal Release configuration, run both commands below from the repository root. They replace the trial framework and build an unsigned app for a generic device.
+
+```bash
+tools/packaging/build-xcframework.sh
+apps/ios/check-enhanced-security.sh
+```
+
+Build the trial framework again before you return to the trial tests.
 
 - `test.sh app` runs the application and UI tests. `test.sh packages` runs all package tests in one plan. Without an argument, the script runs both. `test.sh variants` runs only the UI test variants (see `tools/ios_results.py` below). It writes the result bundles under `build/TestResults/<mode>` and prints the failure texts from each failed bundle.
 - `sanitize.sh address|thread` runs both plans under the selected sanitizer. The Rust static library is not instrumented. Results go to `build/TestResults/address` or `build/TestResults/thread`.

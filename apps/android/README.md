@@ -8,7 +8,7 @@ The native Android application: Kotlin, Jetpack Compose, and the Rust core throu
 
 ## Select a build
 
-From `apps/android`, run `./gradlew :app:assembleDebug` for the trial or `./gradlew :app:assembleRelease` for the release APK. See [build and check notes](#build-and-check-notes) for prerequisites. Use test data only. Keep both phones on the same trial version. An older build can reject an updated journal or archive.
+From `apps/android`, run `./gradlew :app:assembleDebug` for the trial or `./gradlew :app:assembleRelease` for the unsigned release APK. A physical device needs a signed copy of that build. The benchmark variant uses debug signing and does not validate the Release signing process. See [build and check notes](#build-and-check-notes) for prerequisites. Use test data only. Keep both phones on the same trial version. An older build can reject an updated journal or archive.
 
 ## Open the app
 
@@ -186,7 +186,7 @@ A full platform run needs a [physical device with the required key protection](c
 
 ## Build and check notes
 
-The build needs JDK 21, the Android SDK with platform 37 and NDK `30.0.16248370`, and `cargo-ndk` 4.1.2. `python3 tools/check.py --area android --slow --list` prints the check commands, with the release build and advisory detekt checks. See the [version catalog](gradle/libs.versions.toml) for the detekt version.
+The build needs JDK 21, the Android SDK package `platforms;android-37.1` and NDK `30.0.16248370`, and `cargo-ndk` 4.1.2. `python3 tools/check.py --area android --slow --list` prints the check commands, with the release build and advisory detekt checks. See the [version catalog](gradle/libs.versions.toml) for the detekt version.
 
 - The Kotlin compiler treats warnings as errors (`docs/STATIC-ANALYSIS.md` §4.2). `lint.xml` lists the disabled Lint checks with their reasons.
 - The ktfmt plugin is applied only with `-Ppact.ktfmt=true`, because it calls a deprecated Gradle API (`docs/STATIC-ANALYSIS.md` §4.4). `./gradlew -Ppact.ktfmt=true ktfmtFormat` formats the Kotlin sources, the Gradle scripts of each project, and `build-logic/convention`. `./gradlew recordRoborazziDebug` records the screenshots again after an intended change of the UI.
