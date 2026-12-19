@@ -23,4 +23,22 @@
     <string name="radio_display">Scan on the other phone. With an iPhone, always scan on the iPhone. Keep this code private.</string>
     <string name="radio_scan">Scan the other Android phone’s Bluetooth code.</string>
     <string name="radio_wait">Keep both apps open.</string>
+    <string name="device_links">Link my devices</string>
+    <string name="device_steps">Pair both phones in person and compare both codes. On the new phone, send a proof. On the primary phone, sign the link and return it to the new phone.</string>
+    <string name="device_link">Primary %1$s · %2$s
+Second %3$s · %4$s</string>
+    <string name="device_resend">Send signed link again</string>
+    <string name="device_select">Select your other phone in Contacts first.</string>
+    <string name="device_proof">New phone · Create proof</string>
+    <string name="device_proof_confirm">Prove control of both pairs of keys to %1$s? Continue only if you own both phones. Expect two prompts for each pair.</string>
+    <string name="device_proof_ready">Send this proof to your primary phone. The file identifies both devices.</string>
+    <string name="device_admit">Primary phone · Open proof</string>
+    <string name="device_admit_confirm">Sign a link to %1$s? Link only your own phone. It keeps its own keys and must pair separately with each contact.</string>
+    <string name="device_event_ready">Send this signed file to the new phone. It identifies both phones. Each recipient must pair with both phones separately.</string>
+    <string name="device_accept">Open a signed link</string>
+    <string name="device_accept_confirm">Check the signed link against the devices already paired here? This grants no permissions.</string>
+    <string name="device_accepted">Signed link verified and saved.</string>
+    <string name="device_failed">Could not verify the link. Check the selected device, pairing and file.</string>
+    <string name="device_save">Save .pactdevice</string>
+    <string name="device_share">Share .pactdevice</string>
 </resources>

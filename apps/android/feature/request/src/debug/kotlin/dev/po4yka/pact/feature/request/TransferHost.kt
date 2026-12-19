@@ -12,7 +12,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -29,41 +28,39 @@ import dev.po4yka.pact.core.ffi.decodeFile
 import dev.po4yka.pact.core.ffi.encodeFile
 import kotlinx.coroutines.launch
 
-@Composable
-fun TransferHost(
+fun transferSlots(
     model: InboxModel,
     input: IncomingTransfer?,
     consumed: () -> Unit,
     matrix: (String) -> QrMatrix,
     scanner: PairingScanner,
-    content: @Composable () -> Unit,
-) {
+): TransferSlots {
     val radio = RadioUi(matrix, scanner)
-    val tools =
-        TransferSlots(
-            receive = { book, _ ->
-                key(book) {
-                    Column(Modifier.padding(horizontal = 16.dp)) {
-                        ReceiveFiles(model, book, input, consumed, radio)
-                    }
+    return TransferSlots(
+        receive = { book, directory ->
+            key(book) {
+                Column(Modifier.padding(horizontal = 16.dp)) {
+                    if (directory) {
+                        DeviceActions(model, book)
+                    } else ReceiveFiles(model, book, input, consumed, radio)
                 }
-            },
-            send = { screen ->
-                key(screen) {
-                    SendFiles(model, radio) { send ->
-                        model.deliver(screen) { text ->
-                            send(encodeFile(checkNotNull(CapsuleText.decode(text)), false))
-                        }
-                    }
-                }
-            },
-            revoke = { text ->
+            }
+        },
+        send = { screen ->
+            key(screen) {
                 SendFiles(model, radio) { send ->
-                    send(encodeFile(checkNotNull(RevocationText.decode(text)), true))
+                    model.deliver(screen) { text ->
+                        send(encodeFile(checkNotNull(CapsuleText.decode(text)), false))
+                    }
                 }
-            },
-        )
-    CompositionLocalProvider(LocalTransfers provides tools, content = content)
+            }
+        },
+        revoke = { text ->
+            SendFiles(model, radio) { send ->
+                send(encodeFile(checkNotNull(RevocationText.decode(text)), true))
+            }
+        },
+    )
 }
 
 @Composable
@@ -98,13 +95,13 @@ internal fun TransferConfirm(body: String, accept: () -> Unit, cancel: () -> Uni
 }
 
 @Composable
-internal fun DocumentPicker(read: (Uri) -> Unit): () -> Unit {
+internal fun documentPicker(read: (Uri) -> Unit): () -> Unit {
     val open = rememberLauncherForActivityResult(OpenDocument()) { uri -> uri?.let(read) }
     return { open.launch(arrayOf("*/*")) }
 }
 
 @Composable
-internal fun SavePicker(type: Document, write: (Uri) -> Unit): () -> Unit {
+internal fun savePicker(type: Document, write: (Uri) -> Unit): () -> Unit {
     val save =
         rememberLauncherForActivityResult(CreateDocument(type.mime)) { uri -> uri?.let(write) }
     return { save.launch("Pact.${type.extension}") }
@@ -145,7 +142,7 @@ private fun ReceiveFiles(
         }
         TransferButton(R.string.confirm_cancel, consumed)
     }
-    TransferButton(R.string.transfer_open, DocumentPicker() { receive(IncomingTransfer(it, null)) })
+    TransferButton(R.string.transfer_open, documentPicker() { receive(IncomingTransfer(it, null)) })
     TransferNotice(notice) { notice = null }
     RadioActions(radio, null) { received = decodeFile(it) }
     received?.let { packet ->
@@ -187,7 +184,7 @@ private fun SendFiles(model: InboxModel, radio: RadioUi, deliver: ((ByteArray) -
         if (model.carrierExplanationPending) pending = action else action()
     }
     val save =
-        SavePicker(Document.Packet) { uri ->
+        savePicker(Document.Packet) { uri ->
             deliver { bytes ->
                 scope.launch {
                     attemptTransfer(failed) {
@@ -197,17 +194,19 @@ private fun SendFiles(model: InboxModel, radio: RadioUi, deliver: ((ByteArray) -
                 }
             }
         }
-    TransferButton(R.string.transfer_save) { explain(save) }
-    TransferButton(R.string.transfer_share) {
-        explain {
-            deliver { file ->
-                scope.launch {
-                    attemptTransfer(failed) { context.shareDocument(Document.Packet, file) }
+    Column {
+        TransferButton(R.string.transfer_save) { explain(save) }
+        TransferButton(R.string.transfer_share) {
+            explain {
+                deliver { file ->
+                    scope.launch {
+                        attemptTransfer(failed) { context.shareDocument(Document.Packet, file) }
+                    }
                 }
             }
         }
+        RadioActions(radio, { send -> explain { deliver(send) } }) {}
     }
-    RadioActions(radio, { send -> explain { deliver(send) } }) {}
     pending?.let { action ->
         CarrierExplanation(
             onContinue = {

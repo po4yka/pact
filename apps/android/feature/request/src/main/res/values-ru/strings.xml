@@ -211,4 +211,7 @@
     <string name="inbox_payment_from">Вопрос о переводе от %1$s</string>
     <string name="inbox_request_to">Запрос для %1$s</string>
     <string name="book_not_sendable">Срок сообщения истёк или оно изменилось. Перед повторной отправкой проверьте контакт.</string>
+    <string name="prompt_device_proof">Подтвердите владение ключами одобрения</string>
+    <string name="prompt_management_proof">Подтвердите владение ключами управления</string>
+    <string name="prompt_admission">Привяжите своё второе устройство</string>
 </resources>

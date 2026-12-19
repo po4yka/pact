@@ -240,7 +240,12 @@ private fun RecordStatus.label(): Int =
     }
 
 @Composable
-internal fun ExportRevocation(text: String, close: () -> Unit, modifier: Modifier = Modifier) {
+internal fun ExportRevocation(
+    text: String,
+    close: () -> Unit,
+    modifier: Modifier = Modifier,
+    tools: TransferSlots? = null,
+) {
     val context = LocalContext.current
     RequestScaffold(stringResource(R.string.book_export), close, modifier) { padding ->
         LazyColumn(
@@ -249,7 +254,7 @@ internal fun ExportRevocation(text: String, close: () -> Unit, modifier: Modifie
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             item { Paragraph(stringResource(R.string.book_export_body)) }
-            item { LocalTransfers.current?.revoke?.invoke(text) }
+            item { tools?.revoke?.invoke(text) }
             item {
                 Button({ shareText(context, text) }, Modifier.fillMaxWidth().padding(16.dp)) {
                     Text(stringResource(R.string.book_save))

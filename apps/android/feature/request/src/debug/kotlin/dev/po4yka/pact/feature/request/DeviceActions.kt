@@ -1,0 +1,212 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.feature.request
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import dev.po4yka.pact.core.designsystem.sensitiveData
+import dev.po4yka.pact.core.ffi.DeviceAssociation
+import dev.po4yka.pact.core.ffi.DeviceEnrollment
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.launch
+
+private class DeviceDocument(val body: Int, val bytes: ByteArray)
+
+@Composable
+internal fun DeviceActions(model: InboxModel, book: ContactBook) {
+    val devices = model.persistent as? DeviceEnrollment ?: return
+    if (!book.hasIdentity) return
+    val operation = remember { DirectoryOperation(model, book) }
+    var links by remember { mutableStateOf<List<DeviceAssociation>?>(null) }
+    var output by remember { mutableStateOf<DeviceDocument?>(null) }
+    fun show() {
+        operation.run(R.string.device_failed) { links = devices.deviceLinks() }
+    }
+    TransferButton(R.string.device_links, ::show)
+    links?.let { current ->
+        DeviceDialog(
+            current.toImmutableList(),
+            { links = null },
+            { output = DeviceDocument(R.string.device_event_ready, it) },
+        ) {
+            EnrollmentActions(book, devices, operation, { output = it }) {
+                links = it
+            }
+        }
+    }
+    operation.Status()
+    output?.let { document ->
+        DeliverDeviceDocument(document, operation) { output = null }
+    }
+}
+
+@Composable
+private fun DeviceDialog(
+    links: ImmutableList<DeviceAssociation>,
+    close: () -> Unit,
+    resend: (ByteArray) -> Unit,
+    content: @Composable () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = close,
+        title = { Text(stringResource(R.string.device_links)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text(stringResource(R.string.device_steps))
+                content()
+                links.forEach { link ->
+                    Text(
+                        stringResource(
+                            R.string.device_link,
+                            link.primaryName,
+                            link.primaryId,
+                            link.secondaryName,
+                            link.secondaryId,
+                        ),
+                        Modifier.sensitiveData(),
+                    )
+                    TransferButton(R.string.device_resend) { resend(link.event) }
+                }
+            }
+        },
+        confirmButton = {
+            ProtectWindow()
+            TransferButton(R.string.transfer_close, close)
+        },
+    )
+}
+
+@Composable
+private fun EnrollmentActions(
+    book: ContactBook,
+    devices: DeviceEnrollment,
+    operation: DirectoryOperation,
+    output: (DeviceDocument) -> Unit,
+    updated: (List<DeviceAssociation>) -> Unit,
+) {
+    val selected = book.selected
+    var confirmProof by remember { mutableStateOf(false) }
+    if (selected != null) {
+        Text(selected.label, Modifier.sensitiveData())
+        TransferButton(R.string.device_proof) { confirmProof = true }
+        if (confirmProof)
+            TransferConfirm(
+                stringResource(R.string.device_proof_confirm, selected.label),
+                {
+                    confirmProof = false
+                    operation.run(R.string.device_failed) {
+                        output(
+                            DeviceDocument(
+                                R.string.device_proof_ready,
+                                devices.deviceProof(selected),
+                            ),
+                        )
+                    }
+                },
+                { confirmProof = false },
+            )
+        OpenDeviceDocument(
+            R.string.device_admit,
+            stringResource(R.string.device_admit_confirm, selected.label),
+            operation,
+        ) { proof ->
+            val event = devices.admitDevice(selected, proof)
+            updated(devices.deviceLinks())
+            output(DeviceDocument(R.string.device_event_ready, event))
+        }
+    } else Text(stringResource(R.string.device_select))
+    OpenDeviceDocument(
+        R.string.device_accept,
+        stringResource(R.string.device_accept_confirm),
+        operation,
+    ) { event ->
+        devices.acceptDevice(event)
+        updated(devices.deviceLinks())
+        operation.notice = R.string.device_accepted
+    }
+}
+
+@Composable
+private fun OpenDeviceDocument(
+    label: Int,
+    body: String,
+    operation: DirectoryOperation,
+    accept: suspend (ByteArray) -> Unit,
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var input by remember { mutableStateOf<ByteArray?>(null) }
+    val open = documentPicker { uri ->
+        scope.launch {
+            attemptTransfer({ operation.notice = R.string.device_failed }) {
+                input = context.readDocument(uri, Document.Device)
+            }
+        }
+    }
+    TransferButton(label, open)
+    input?.let { bytes ->
+        TransferConfirm(
+            body,
+            {
+                input = null
+                operation.run(R.string.device_failed) { accept(bytes) }
+            },
+            { input = null },
+        )
+    }
+}
+
+@Composable
+private fun DeliverDeviceDocument(
+    document: DeviceDocument,
+    operation: DirectoryOperation,
+    close: () -> Unit,
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var failed by remember { mutableStateOf(false) }
+    val save =
+        savePicker(Document.Device) { uri ->
+            scope.launch {
+                attemptTransfer({ failed = true }) {
+                    context.writeDocument(uri, Document.Device, document.bytes)
+                    close()
+                    operation.notice = R.string.transfer_saved
+                }
+            }
+        }
+    AlertDialog(
+        onDismissRequest = close,
+        text = {
+            Column {
+                Text(stringResource(document.body))
+                TransferButton(R.string.device_save, save)
+                TransferButton(R.string.device_share) {
+                    scope.launch {
+                        attemptTransfer({ failed = true }) {
+                            context.shareDocument(Document.Device, document.bytes)
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            ProtectWindow()
+            TransferButton(R.string.transfer_close, close)
+        },
+    )
+    TransferNotice(if (failed) R.string.transfer_error else null) { failed = false }
+}

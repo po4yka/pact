@@ -392,7 +392,7 @@ class InboxModel(
         mutableState.update { it.copy(message = InboxMessage.StorageFailed) }
     }
 
-    private fun launchExclusive(block: suspend () -> Unit) {
+    internal fun launchExclusive(block: suspend () -> Unit) {
         if (busy) return
         busy = true
         task = scope.launch {

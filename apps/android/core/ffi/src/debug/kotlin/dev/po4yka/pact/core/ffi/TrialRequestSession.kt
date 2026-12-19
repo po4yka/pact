@@ -80,8 +80,8 @@ internal class TrialRequestSession(
     private val deviceNames: () -> List<String>,
     private val store: RequestStore,
     private val exchangeFactory: (TrialNative) -> TrialExchange,
-) : PersistentRequests {
-    private val signer: ApprovalSigner by lazy(signerFactory)
+) : PersistentRequests, DeviceEnrollment {
+    private val signer = lazy(signerFactory)
     private val mutex = Mutex()
     private val current =
         ExchangeWindow<TrialExchange> {
@@ -142,6 +142,28 @@ internal class TrialRequestSession(
     }
 
     override suspend fun applyRevocation(event: ByteArray) = call { it.applyRevocation(event) }
+
+    override suspend fun deviceProof(primary: SavedContact): ByteArray = call {
+        signing(SigningAction.DeviceProof) { it.deviceProof(primary.id(), native) }
+    }
+
+    override suspend fun admitDevice(secondary: SavedContact, proof: ByteArray): ByteArray = call {
+        signing(SigningAction.Admission) { it.admitDevice(secondary.id(), proof, native) }
+    }
+
+    override suspend fun acceptDevice(event: ByteArray) = call { it.acceptDevice(event) }
+
+    override suspend fun deviceLinks(): List<DeviceAssociation> = call {
+        it.deviceLinks().map { link ->
+            DeviceAssociation(
+                link.primaryName,
+                link.primaryId,
+                link.secondaryName,
+                link.secondaryId,
+                link.event,
+            )
+        }
+    }
 
     private fun signing(action: SigningAction, block: () -> ByteArray): ByteArray {
         activeAction.set(action)
@@ -250,10 +272,10 @@ internal class TrialRequestSession(
         override fun signManagementQuantum(message: ByteArray, step: TrialStep): ByteArray =
             sign(ApprovalKeyKind.Quantum, message, step, management = true)
 
-        override fun keys(): TrialPublicKeys = fromSigner { signer.approvalKeys().toTrial() }
+        override fun keys(): TrialPublicKeys = fromSigner { signer.value.approvalKeys().toTrial() }
 
         override fun managementKeys(): TrialPublicKeys = fromSigner {
-            signer.managementKeys().toTrial()
+            signer.value.managementKeys().toTrial()
         }
 
         override fun signClassic(message: ByteArray, step: TrialStep): ByteArray =
@@ -275,12 +297,10 @@ internal class TrialRequestSession(
             management: Boolean = false,
         ): ByteArray = fromSigner {
             val action = activeAction.get() ?: throw DecisionException(DecisionFailure.Unavailable)
-            if (management != (action == SigningAction.Revocation)) {
-                throw DecisionException(DecisionFailure.Unavailable)
-            }
+            val purpose = action.forKey(management)
             val prompt = AuthorizationStep(step.position.toInt(), step.total.toInt())
             stepListener.get()?.invoke(prompt)
-            signer.sign(kind, message, action, prompt)
+            signer.value.sign(kind, message, purpose, prompt)
         }
 
         @Suppress("TooGenericExceptionCaught", "SwallowedException")

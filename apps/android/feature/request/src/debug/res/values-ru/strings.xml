@@ -23,4 +23,22 @@
     <string name="radio_display">Сканируйте на другом телефоне. Если один из телефонов — iPhone, сканируйте на нём. Не показывайте код посторонним.</string>
     <string name="radio_scan">Сканируйте код Bluetooth с другого телефона Android.</string>
     <string name="radio_wait">Оставьте оба приложения открытыми.</string>
+    <string name="device_links">Связать мои устройства</string>
+    <string name="device_steps">Сопрягите телефоны лично и сверьте оба кода. С нового телефона отправьте доказательство. На основном подпишите привязку и верните её на новый.</string>
+    <string name="device_link">Основное %1$s · %2$s
+Второе %3$s · %4$s</string>
+    <string name="device_resend">Отправить подписанную привязку ещё раз</string>
+    <string name="device_select">Сначала выберите свой второй телефон в контактах.</string>
+    <string name="device_proof">Новый телефон · Создать доказательство</string>
+    <string name="device_proof_confirm">Подтвердить владение обеими парами ключей для %1$s? Продолжайте, только если оба телефона ваши. Для каждой пары нужны два подтверждения.</string>
+    <string name="device_proof_ready">Передайте доказательство на основной телефон. Файл содержит данные об обоих устройствах.</string>
+    <string name="device_admit">Основной телефон · Открыть доказательство</string>
+    <string name="device_admit_confirm">Подписать привязку к %1$s? Привязывайте только свой телефон. У него останутся собственные ключи. С каждым контактом потребуется отдельное сопряжение.</string>
+    <string name="device_event_ready">Передайте подписанный файл на новый телефон. В нём указаны оба устройства. Получатель должен выполнить сопряжение с каждым из них.</string>
+    <string name="device_accept">Открыть подписанную привязку</string>
+    <string name="device_accept_confirm">Проверить подписанную привязку по ранее сопряжённым устройствам? Новые права не выдаются.</string>
+    <string name="device_accepted">Подписанная привязка проверена и сохранена.</string>
+    <string name="device_failed">Не удалось проверить привязку. Проверьте выбранное устройство, сопряжение и файл.</string>
+    <string name="device_save">Сохранить .pactdevice</string>
+    <string name="device_share">Поделиться .pactdevice</string>
 </resources>

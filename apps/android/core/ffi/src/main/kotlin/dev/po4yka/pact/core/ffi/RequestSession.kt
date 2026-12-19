@@ -24,11 +24,14 @@ public class ApprovalPublicKeys(classic: ByteArray, quantum: ByteArray) {
 }
 
 /** The exact user action that each system prompt authorizes. */
-public enum class SigningAction {
+public enum class SigningAction(public val management: Boolean = false) {
     Request,
     Approve,
     Decline,
-    Revocation,
+    Revocation(true),
+    DeviceProof,
+    ManagementProof(true),
+    Admission(true),
 }
 
 /** The kind of a signing key of the device. */

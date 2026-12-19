@@ -124,18 +124,17 @@ class MainActivity : ComponentActivity() {
                 session == null -> null
                 else -> { onTask ->
                     val haptics by vault.hapticsEnabled.collectAsState()
-                    TrialTransfers(session.model, incoming, { incoming = null }) {
-                        RequestsHost(
-                            session.model,
-                            onTask = onTask,
-                            onEndSession = { trial.end() },
-                            qrMatrix = trialQrMatrix,
-                            scanner = trialScanner,
-                            onOpenCameraSettings = { openAppSettings() },
-                            haptics = haptics,
-                            directory = directory,
-                        )
-                    }
+                    RequestsHost(
+                        session.model,
+                        onTask = onTask,
+                        onEndSession = { trial.end() },
+                        qrMatrix = trialQrMatrix,
+                        scanner = trialScanner,
+                        onOpenCameraSettings = { openAppSettings() },
+                        haptics = haptics,
+                        directory = directory,
+                        transfers = trialTransfers(session.model, incoming, { incoming = null }),
+                    )
                 }
             }
 

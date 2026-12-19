@@ -45,6 +45,7 @@ fun RequestsHost(
     onOpenCameraSettings: (() -> Unit)? = null,
     haptics: Boolean = true,
     directory: Boolean = false,
+    transfers: TransferSlots? = null,
 ) {
     val route by model.route.collectAsState()
     val backProgress = rememberBackProgress()
@@ -55,7 +56,8 @@ fun RequestsHost(
     LaunchedEffect(task) { report(task) }
     DisposableEffect(Unit) { onDispose { report(false) } }
     when (val current = route) {
-        RequestRoute.Inbox -> InboxRoute(model, onEndSession, pairing != null, modifier, directory)
+        RequestRoute.Inbox ->
+            InboxRoute(model, onEndSession, pairing != null, modifier, directory, transfers)
         is RequestRoute.Payment ->
             PaymentScreen(
                 preview = checkNotNull(model.persistent)::preview,
@@ -67,7 +69,12 @@ fun RequestsHost(
         is RequestRoute.History ->
             HistoryScreen(current.records, model, modifier.backPreview(backProgress))
         is RequestRoute.Export ->
-            ExportRevocation(current.text, model::back, modifier.backPreview(backProgress))
+            ExportRevocation(
+                current.text,
+                model::back,
+                modifier.backPreview(backProgress),
+                transfers,
+            )
         is RequestRoute.Review -> ReviewRoute(model, current, modifier.backPreview(backProgress))
         is RequestRoute.Result ->
             ResultScreen(
@@ -76,7 +83,8 @@ fun RequestsHost(
                 modifier.backPreview(backProgress),
                 haptics = haptics,
             )
-        is RequestRoute.Send -> SendRoute(model, current, modifier.backPreview(backProgress))
+        is RequestRoute.Send ->
+            SendRoute(model, current, transfers, modifier.backPreview(backProgress))
         is RequestRoute.Pairing ->
             if (pairing != null) {
                 PairingRoute(
@@ -112,10 +120,10 @@ private fun InboxRoute(
     canPair: Boolean,
     modifier: Modifier = Modifier,
     directory: Boolean = false,
+    tools: TransferSlots? = null,
 ) {
     val state by model.state.collectAsState()
     val book by model.book.collectAsState()
-    val tools = LocalTransfers.current
     InboxScreen(
         state,
         book?.selected?.label ?: stringResource(R.string.inbox_contact_label),
@@ -203,12 +211,17 @@ private fun ReviewRoute(
 }
 
 @Composable
-private fun SendRoute(model: InboxModel, screen: RequestRoute.Send, modifier: Modifier = Modifier) {
+private fun SendRoute(
+    model: InboxModel,
+    screen: RequestRoute.Send,
+    tools: TransferSlots?,
+    modifier: Modifier = Modifier,
+) {
     val context = LocalContext.current
     SendScreen(
         kind = screen.kind,
         contact = screen.contact?.label,
-        transfer = { LocalTransfers.current?.send?.invoke(screen) },
+        content = { tools?.send?.invoke(screen) },
         firstSend = { model.carrierExplanationPending },
         send = {
             model.deliver(screen) {
