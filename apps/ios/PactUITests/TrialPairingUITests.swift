@@ -1,0 +1,285 @@
+// SPDX-License-Identifier: MPL-2.0
+
+import XCTest
+
+/// The pairing of the trial path (ADR-038) with the scenarios `pairing` and
+/// `pairingNoCamera` of `UITestTrial`: a second trial engine in the process
+/// plays the other phone. The simulator has no camera, so the scanner slot
+/// gives the QR texts of the peer, and the peer reads the QR texts of this
+/// phone; both go through the QR codec of the core. The QR image and the
+/// live camera are not in this test. Each step gets the accessibility audit
+/// in English, in Russian, in the dark appearance and at large text, with
+/// the exclusions of `auditInClearView`, the measured exclusion of this
+/// class (see `isMeasuredClippedReport`) and, for the inbox before and
+/// after the pairing, the measured exclusion of `TrialInboxUITests`.
+nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
+    override func setUp() async throws {
+        continueAfterFailure = false
+    }
+
+    private static let configurations = [
+        FlowConfiguration(name: "en"),
+        FlowConfiguration(name: "ru", russian: true),
+        FlowConfiguration(name: "dark", dark: true),
+        FlowConfiguration(name: "ax", largeText: true),
+    ]
+
+    /// A scan reads all parts of the peer in about 2 s; the core needs time
+    /// for the keys of each engine.
+    private static let pairingTimeout: TimeInterval = 30
+
+    @MainActor
+    private func launch(
+        _ scenario: String,
+        _ configuration: FlowConfiguration = FlowConfiguration(name: "en")
+    ) -> XCUIApplication {
+        launch(configuration, extra: ["-PactUITestTrial", scenario])
+    }
+
+    @MainActor
+    private func tap(_ app: XCUIApplication, _ identifier: String, timeout: TimeInterval = timeout)
+    {
+        let target = element(app, identifier)
+        if !target.waitForExistence(timeout: timeout) {
+            for _ in 0..<12 where !target.exists { app.swipeUp() }
+        }
+        XCTAssertTrue(target.exists, identifier)
+        scrollTo(target, in: app)
+        XCTAssertTrue(target.wait(for: \.isEnabled, toEqual: true, timeout: timeout), identifier)
+        target.tap()
+    }
+
+    @MainActor
+    private func audit(
+        _ app: XCUIApplication,
+        _ step: String,
+        _ configuration: FlowConfiguration,
+        still identifier: String
+    ) throws {
+        let anchor = element(app, identifier)
+        XCTAssertTrue(anchor.waitForExistence(timeout: Self.timeout), identifier)
+        waitUntilStill(anchor)
+        capture(app, name: "pairing-\(step)-\(configuration.name)")
+        try auditInClearView(app) { issue in
+            Self.isMeasuredClippedReport(issue, app: app, configuration: configuration)
+                || TrialInboxUITests.isMeasuredClippedReport(
+                    issue,
+                    app: app,
+                    configuration: configuration
+                )
+        }
+    }
+
+    /// Both exchanges, both comparisons, the decision and the wait, then
+    /// the inbox has the contact. Each step gets the audit.
+    /// The texts of the pairing that the audit reports as clipped on the
+    /// simulator in Russian, while the screenshot shows each one in full.
+    static let measuredClippedTexts: Set<String> = [
+        "pairing.text", "pairing.stopped.text", "pairing.camera.denied",
+    ]
+
+    /// The inset of a pairing text from each edge of the window: 20 points
+    /// of the page and 20 points of the card.
+    static let columnInset: CGFloat = 40
+
+    /// True for a "Text clipped" report on a text of `measuredClippedTexts`
+    /// that its frame holds in full. The audit gives the frame of the lines,
+    /// which is only as wide as the longest line, so the check measures the
+    /// label at the width of the text column with the body font of the text
+    /// size of `configuration`. Each other report stays a failure.
+    @MainActor
+    static func isMeasuredClippedReport(
+        _ issue: XCUIAccessibilityAuditIssue,
+        app: XCUIApplication,
+        configuration: FlowConfiguration
+    ) -> Bool {
+        guard issue.auditType == .textClipped, let element = issue.element,
+            measuredClippedTexts.contains(element.identifier)
+        else { return false }
+        return holdsInColumn(
+            element.label,
+            in: element.frame,
+            window: app.windows.firstMatch.frame,
+            largeText: configuration.largeText
+        )
+    }
+
+    /// True when `frame` is in the text column of `window` and is at least
+    /// as tall as `label` at the column width.
+    nonisolated static func holdsInColumn(
+        _ label: String,
+        in frame: CGRect,
+        window: CGRect,
+        largeText: Bool
+    ) -> Bool {
+        let column = CGRect(
+            x: window.minX + columnInset,
+            y: frame.minY,
+            width: window.width - 2 * columnInset,
+            height: frame.height
+        )
+        guard column.insetBy(dx: -1, dy: 0).contains(frame) else { return false }
+        return TrialInboxUITests.holdsText(
+            label,
+            in: column,
+            window: window,
+            largeText: largeText,
+            inset: 0
+        )
+    }
+
+    /// The negative probe of the measured exclusion: a frame that is too
+    /// short, a frame for a smaller text size, a frame out of the window and
+    /// an empty label are not excluded.
+    func testTheMeasuredExclusionKeepsRealClipping() {
+        let window = CGRect(x: 0, y: 0, width: 440, height: 956)
+        let text =
+            "Коды различаются. Ничего не сохранено. Начните заново при встрече и сканируйте код прямо с другого телефона."
+        let font: UIFont = .preferredFont(
+            forTextStyle: .body,
+            compatibleWith: UITraitCollection(preferredContentSizeCategory: .large)
+        )
+        let needed: CGRect = (text as NSString).boundingRect(
+            with: CGSize(width: 360, height: CGFloat.greatestFiniteMagnitude),
+            options: [.usesLineFragmentOrigin, .usesFontLeading],
+            attributes: [.font: font],
+            context: nil
+        )
+        let frame = CGRect(x: 40, y: 300, width: 345, height: ceil(needed.height))
+        let holds: (String, CGRect, Bool) -> Bool = { label, frame, largeText in
+            Self.holdsInColumn(label, in: frame, window: window, largeText: largeText)
+        }
+        XCTAssertTrue(holds(text, frame, false))
+        var short = frame
+        short.size.height -= 20
+        XCTAssertFalse(holds(text, short, false))
+        XCTAssertFalse(holds(text, frame, true))
+        var outside = frame
+        outside.origin.y = 940
+        XCTAssertFalse(holds(text, outside, false))
+        XCTAssertFalse(holds("", frame, false))
+        var wide = frame
+        wide.size.width = 380
+        XCTAssertFalse(holds(text, wide, false))
+    }
+
+    @MainActor
+    func testTheFullPairingWithTheInProcessPeer() throws {
+        for configuration in Self.configurations {
+            let app = launch("pairing", configuration)
+            try audit(app, "inbox", configuration, still: "inbox.pair")
+            tap(app, "inbox.pair")
+            try audit(app, "start", configuration, still: "pairing.start")
+            tap(app, "pairing.start")
+            for exchange in 1...2 {
+                try audit(app, "show-\(exchange)", configuration, still: "pairing.show.scan")
+                tap(app, "pairing.show.scan")
+                tap(app, "pairing.show.done", timeout: Self.pairingTimeout)
+                let row = element(app, "pairing.row.1")
+                XCTAssertTrue(row.waitForExistence(timeout: Self.timeout))
+                XCTAssertFalse(row.isSelected)
+                row.tap()
+                XCTAssertTrue(row.wait(for: \.isSelected, toEqual: true, timeout: Self.timeout))
+                try audit(app, "compare-\(exchange)", configuration, still: "pairing.title")
+                tap(app, "pairing.compare.match")
+            }
+            try audit(app, "confirm", configuration, still: "pairing.confirm.action")
+            XCTAssertTrue(
+                element(app, "pairing.confirm.message").label.contains("Test iPhone"),
+                configuration.name
+            )
+            tap(app, "pairing.confirm.action")
+            try audit(app, "waiting", configuration, still: "pairing.waiting.done")
+            XCTAssertFalse(element(app, "pairing.close").exists)
+            tap(app, "pairing.waiting.done")
+            XCTAssertTrue(
+                element(app, "inbox.empty").waitForExistence(timeout: Self.timeout),
+                configuration.name
+            )
+            app.terminate()
+        }
+    }
+
+    @MainActor
+    func testTheTextsOfTheStepsMatchTheAgreedTexts() throws {
+        let app = launch("pairing")
+        tap(app, "inbox.pair")
+        XCTAssertEqual(element(app, "pairing.title").label, "Pair with a contact")
+        tap(app, "pairing.start")
+        XCTAssertTrue(text(app, "Show this code").waitForExistence(timeout: Self.timeout))
+        XCTAssertTrue(text(app, "Compare code 1 of 2").exists)
+        XCTAssertEqual(element(app, "pairing.show.scan").label, "Scan the other code")
+        XCTAssertEqual(element(app, "pairing.close").label, "Close pairing")
+    }
+
+    /// "The codes are different" ends the pairing calmly: the stop screen,
+    /// and "Start again" opens the first step.
+    @MainActor
+    func testDifferentCodesStopThePairing() throws {
+        for configuration in Self.configurations {
+            let app = launch("pairing", configuration)
+            tap(app, "inbox.pair")
+            tap(app, "pairing.start")
+            tap(app, "pairing.show.scan")
+            tap(app, "pairing.show.done", timeout: Self.pairingTimeout)
+            tap(app, "pairing.compare.mismatch")
+            try audit(app, "stopped", configuration, still: "pairing.stopped.again")
+            if !configuration.russian {
+                XCTAssertTrue(
+                    element(app, "pairing.stopped.text").label.hasPrefix(
+                        "The codes are different. Nothing was saved."
+                    )
+                )
+            }
+            tap(app, "pairing.stopped.again")
+            XCTAssertTrue(element(app, "pairing.start").waitForExistence(timeout: Self.timeout))
+            tap(app, "pairing.close")
+            XCTAssertTrue(element(app, "inbox.pair").waitForExistence(timeout: Self.timeout))
+            app.terminate()
+        }
+    }
+
+    /// "Show my code" in the navigation bar of the scan step goes back to the
+    /// code of this phone, so that the other phone can scan first.
+    @MainActor
+    func testShowMyCodeLeavesTheScan() throws {
+        let app = launch("pairingNoCamera")
+        tap(app, "inbox.pair")
+        tap(app, "pairing.start")
+        tap(app, "pairing.show.scan")
+        let show = element(app, "pairing.scan.showCode")
+        XCTAssertTrue(show.waitForExistence(timeout: Self.timeout))
+        XCTAssertEqual(show.label, "Show my code")
+        show.tap()
+        XCTAssertTrue(element(app, "pairing.show.scan").waitForExistence(timeout: Self.timeout))
+    }
+
+    /// Without the camera, the scan step says why, and offers the settings.
+    @MainActor
+    func testTheScanWithoutTheCameraOffersTheSettings() throws {
+        for configuration in Self.configurations {
+            let app = launch("pairingNoCamera", configuration)
+            tap(app, "inbox.pair")
+            tap(app, "pairing.start")
+            tap(app, "pairing.show.scan")
+            try audit(app, "no-camera", configuration, still: "pairing.camera.settings")
+            XCTAssertTrue(element(app, "pairing.camera.denied").exists)
+            XCTAssertTrue(element(app, "pairing.scan.showCode").exists)
+            app.terminate()
+        }
+    }
+
+    /// Waits until the frame of `element` is the same in two reads 0.3 s
+    /// apart, so that the audit sees no moving sheet or page.
+    @MainActor
+    private func waitUntilStill(_ element: XCUIElement) {
+        var previous = element.frame
+        for _ in 0..<20 {
+            Thread.sleep(forTimeInterval: 0.3)
+            let frame = element.frame
+            if frame == previous { return }
+            previous = frame
+        }
+        XCTFail("\(element.identifier) does not stop moving")
+    }
+}

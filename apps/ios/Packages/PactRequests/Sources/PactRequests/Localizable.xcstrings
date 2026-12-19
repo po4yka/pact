@@ -1899,6 +1899,499 @@
           }
         }
       }
+    },
+    "Show my code" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show my code"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать мой код"
+          }
+        }
+      }
+    },
+    "Close pairing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close pairing"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрыть создание пары"
+          }
+        }
+      }
+    },
+    "Pair with a contact" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pair with a contact"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создать пару с контактом"
+          }
+        }
+      }
+    },
+    "Meet the person. Both phones show a code and scan the code on the other phone, then you compare two codes." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meet the person. Both phones show a code and scan the code on the other phone, then you compare two codes."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Встретьтесь с человеком. Каждый телефон покажет код и отсканирует код на другом телефоне, затем вы сверите два кода."
+          }
+        }
+      }
+    },
+    "Start pairing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start pairing"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начать"
+          }
+        }
+      }
+    },
+    "Show this code" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show this code"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Покажите этот код"
+          }
+        }
+      }
+    },
+    "Let the other phone scan this code from your screen. Do not send a photo of it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let the other phone scan this code from your screen. Do not send a photo of it."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дайте другому телефону отсканировать этот код с вашего экрана. Не отправляйте его фото."
+          }
+        }
+      }
+    },
+    "Scan the other code" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan the other code"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сканировать другой код"
+          }
+        }
+      }
+    },
+    "The other phone has scanned it" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The other phone has scanned it"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Другой телефон отсканировал код"
+          }
+        }
+      }
+    },
+    "Scan the code on the other phone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan the code on the other phone"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отсканируйте код на другом телефоне"
+          }
+        }
+      }
+    },
+    "Scan the code directly from the screen of the other phone, not from a photo or a forwarded image." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan the code directly from the screen of the other phone, not from a photo or a forwarded image."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сканируйте код прямо с экрана другого телефона, а не с фото или пересланного изображения."
+          }
+        }
+      }
+    },
+    "Keep the camera on the code." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the camera on the code."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Держите камеру над кодом."
+          }
+        }
+      }
+    },
+    "Pact needs the camera to scan the code. Allow camera access in Settings." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact needs the camera to scan the code. Allow camera access in Settings."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact нужна камера, чтобы отсканировать код. Разрешите доступ к камере в настройках."
+          }
+        }
+      }
+    },
+    "Open settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open settings"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть настройки"
+          }
+        }
+      }
+    },
+    "Compare code %lld of %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compare code %lld of %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сверка кода %lld из %lld"
+          }
+        }
+      }
+    },
+    "Compare each row with the same row on the other phone. All characters must match." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compare each row with the same row on the other phone. All characters must match."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сравните каждую строку с той же строкой на другом телефоне. Все символы должны совпадать."
+          }
+        }
+      }
+    },
+    "Row %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Row %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Строка %lld"
+          }
+        }
+      }
+    },
+    "The codes match" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The codes match"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коды совпадают"
+          }
+        }
+      }
+    },
+    "The codes are different" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The codes are different"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коды различаются"
+          }
+        }
+      }
+    },
+    "Add this contact?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add this contact?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить контакт?"
+          }
+        }
+      }
+    },
+    "You add the device %@ as a contact. You can send it contact checks, and it can send them to you. Add it only if you compared both codes with this person in front of you." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You add the device %@ as a contact. You can send it contact checks, and it can send them to you. Add it only if you compared both codes with this person in front of you."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы добавляете устройство %@ как контакт. Вы сможете отправлять ему проверки связи, а оно — вам. Добавляйте его, только если сверили оба кода при личной встрече с этим человеком."
+          }
+        }
+      }
+    },
+    "Add contact" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add contact"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить контакт"
+          }
+        }
+      }
+    },
+    "Waiting for completion" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for completion"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ожидание завершения"
+          }
+        }
+      }
+    },
+    "This phone saved the contact. Wait until the other phone also adds you, then tap Done." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This phone saved the contact. Wait until the other phone also adds you, then tap Done."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот телефон сохранил контакт. Дождитесь, пока другой телефон тоже добавит вас, затем нажмите «Готово»."
+          }
+        }
+      }
+    },
+    "Pairing stopped" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pairing stopped"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создание пары остановлено"
+          }
+        }
+      }
+    },
+    "The codes are different. Nothing was saved. Start again when you are together, and scan the code directly from the other phone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The codes are different. Nothing was saved. Start again when you are together, and scan the code directly from the other phone."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коды различаются. Ничего не сохранено. Начните заново при встрече и сканируйте код прямо с другого телефона."
+          }
+        }
+      }
+    },
+    "This code cannot be used. Nothing was saved. Start again and scan the code on the other phone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This code cannot be used. Nothing was saved. Start again and scan the code on the other phone."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот код нельзя использовать. Ничего не сохранено. Начните заново и отсканируйте код на другом телефоне."
+          }
+        }
+      }
+    },
+    "Pact could not finish the pairing. Nothing was saved. Start again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact could not finish the pairing. Nothing was saved. Start again."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не удалось завершить создание пары. Ничего не сохранено. Начните заново."
+          }
+        }
+      }
+    },
+    "Start again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start again"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начать заново"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

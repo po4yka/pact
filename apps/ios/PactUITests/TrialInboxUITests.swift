@@ -241,12 +241,13 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
     }
 
     /// True when `frame` is in `window` and is at least as tall as `label` in the
-    /// body font, at the frame width less `footerInset` on each side.
+    /// body font, at the frame width less `inset` on each side.
     nonisolated static func holdsText(
         _ label: String,
         in frame: CGRect,
         window: CGRect,
-        largeText: Bool
+        largeText: Bool,
+        inset: CGFloat = footerInset
     ) -> Bool {
         guard !label.isEmpty, window.contains(frame) else { return false }
         let category: UIContentSizeCategory = largeText ? .accessibilityExtraExtraLarge : .large
@@ -254,7 +255,7 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
             forTextStyle: .body,
             compatibleWith: UITraitCollection(preferredContentSizeCategory: category)
         )
-        let width: CGFloat = frame.width - 2 * footerInset
+        let width: CGFloat = frame.width - 2 * inset
         guard width > 0 else { return false }
         let needed: CGRect = (label as NSString).boundingRect(
             with: CGSize(width: width, height: .greatestFiniteMagnitude),

@@ -7,6 +7,7 @@
     import PactCoreFFI
     import PactRequests
     import Synchronization
+    import SwiftUI
     import UIKit
 
     /// The trial scenarios of the UI tests. A debug build with the fake core
@@ -25,6 +26,10 @@
         case incoming
         /// Paired, and the request of the peer is on the pasteboard.
         case pasteboard
+        /// No contact, and an in-process peer to pair with.
+        case pairing
+        /// No contact, and the camera is not allowed.
+        case pairingNoCamera
 
         static let argument = "-PactUITestTrial"
 
@@ -39,6 +44,9 @@
         /// The holder of the scenario.
         func holder() -> TrialSessionHolder {
             let scenario = self
+            if self == .pairing || self == .pairingNoCamera {
+                return pairingHolder(denied: self == .pairingNoCamera)
+            }
             return TrialSessionHolder(
                 open: {
                     let requests = TrialRequestSession(signer: PromptFreeTrialSigner())
@@ -47,6 +55,32 @@
                     return TrialSession(model: model, requests: requests)
                 },
                 deviceSecure: { scenario != .noPasscode }
+            )
+        }
+
+        /// A session with no contact, whose pairing goes to an in-process
+        /// peer. Each new session has a new peer.
+        private func pairingHolder(denied: Bool) -> TrialSessionHolder {
+            let current = UITestPairingCurrent()
+            return TrialSessionHolder(
+                open: {
+                    let requests = TrialRequestSession(signer: PromptFreeTrialSigner())
+                    guard let peer = try? UITestPairingPeer() else { return nil }
+                    current.peer = peer
+                    let pairing = UITestPairingSession(base: requests, peer: peer)
+                    let model = InboxModel(
+                        session: requests,
+                        pairing: pairing,
+                        carrier: CarrierExplanation()
+                    )
+                    return TrialSession(model: model, requests: requests)
+                },
+                deviceSecure: { true },
+                scanner: PairingScanner { request in
+                    if let peer = current.peer {
+                        UITestPairingScanner(request: request, peer: peer, denied: denied)
+                    }
+                }
             )
         }
 
@@ -68,7 +102,7 @@
                     let capsule = try await peer.requestContactCheck()
                     UIPasteboard.general.string = CapsuleText.encode(capsule)
                     await model.refresh()
-                case .paired, .noPasscode, .noContact:
+                case .paired, .noPasscode, .noContact, .pairing, .pairingNoCamera:
                     await model.refresh()
                 }
             } catch {
@@ -80,8 +114,8 @@
         private static func pair(_ a: any TrialEngine, _ b: any TrialEngine)
             async throws(TrialFailure)
         {
-            let offerA = try await a.offer()
-            let offerB = try await b.offer()
+            let offerA = try await a.offer(deviceName: TrialDeviceName.fallback)
+            let offerB = try await b.offer(deviceName: UITestPairingPeer.deviceName)
             _ = try await a.compare(peer: offerB)
             _ = try await b.compare(peer: offerA)
             let introA = try await a.introduce()
@@ -91,6 +125,11 @@
             try await a.pair()
             try await b.pair()
         }
+    }
+
+    /// The pairing peer of the open session.
+    final class UITestPairingCurrent {
+        var peer: UITestPairingPeer?
     }
 
     /// The peer of the running scenario, kept alive for the test.

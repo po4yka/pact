@@ -53,8 +53,8 @@
     /// Pairs two engines as two devices in person: both offers, both first
     /// codes, both introductions, both second codes, then both pairs.
     func pairEngines(_ a: any TrialEngine, _ b: any TrialEngine) async throws {
-        let offerA = try await a.offer()
-        let offerB = try await b.offer()
+        let offerA = try await a.offer(deviceName: "Phone A")
+        let offerB = try await b.offer(deviceName: "Phone B")
         _ = try await a.compare(peer: offerB)
         _ = try await b.compare(peer: offerA)
         let introA = try await a.introduce()

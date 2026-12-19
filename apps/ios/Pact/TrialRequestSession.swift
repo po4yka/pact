@@ -32,10 +32,17 @@
         static let authorizationPrompts = 2
 
         let signer: any TrialDecisionSigner
+        /// The device name in the pairing offer of this device.
+        let deviceName: String
         private let engine = Mutex<(any TrialEngine)?>(nil)
 
-        init(signer: any TrialDecisionSigner, engine: (any TrialEngine)? = nil) {
+        init(
+            signer: any TrialDecisionSigner,
+            deviceName: String = TrialDeviceName.fallback,
+            engine: (any TrialEngine)? = nil
+        ) {
             self.signer = signer
+            self.deviceName = deviceName
             self.engine.withLock { $0 = engine }
         }
 
@@ -160,11 +167,167 @@
         /// The core closes the exchange on each error of these calls. Only an
         /// unavailable claim confirmation keeps it open, and iOS sends no claim.
         /// The next call makes a new engine.
-        private func drop(_ failed: any TrialEngine) {
+        fileprivate func drop(_ failed: any TrialEngine) {
             engine.withLock { current in
                 if current === failed { current = nil }
             }
             failed.lock()
+        }
+    }
+
+    /// The pairing of the trial path (ADR-038). Pairing and the inbox share
+    /// the engine of the session. Each failure of a call ends the engine,
+    /// because the core closes the exchange.
+    nonisolated extension TrialRequestSession: PairingSession {
+        func offer() async throws(PairingFailure) -> Data {
+            let name = deviceName
+            return try await pairing { engine throws(TrialFailure) in
+                try await engine.offer(deviceName: name)
+            }
+        }
+
+        func compare(peer: Data) async throws(PairingFailure) -> PairingCode {
+            try await pairing { engine throws(TrialFailure) in
+                PairingCode(try await engine.compare(peer: peer))
+            }
+        }
+
+        func introduce() async throws(PairingFailure) -> Data {
+            try await pairing { engine throws(TrialFailure) in try await engine.introduce() }
+        }
+
+        func inspect(introduction: Data) async throws(PairingFailure) -> PairingCode {
+            try await pairing { engine throws(TrialFailure) in
+                PairingCode(try await engine.inspect(introduction: introduction))
+            }
+        }
+
+        func pair() async throws(PairingFailure) {
+            try await pairing { engine throws(TrialFailure) in try await engine.pair() }
+        }
+
+        func qrParts(_ message: PairingMessage, bytes: Data) throws(PairingFailure) -> any QrParts {
+            do throws(TrialFailure) {
+                return TrialQrPartsAdapter(try TrialQr.parts(TrialQrKind(message), bytes: bytes))
+            } catch {
+                throw PairingFailure(error)
+            }
+        }
+
+        func qrReader(_ message: PairingMessage) throws(PairingFailure) -> any QrReader {
+            do throws(TrialFailure) {
+                return TrialQrReaderAdapter(try TrialQr.reader(TrialQrKind(message)))
+            } catch {
+                throw PairingFailure(error)
+            }
+        }
+
+        private func pairing<Value>(
+            _ body: (any TrialEngine) async throws(TrialFailure) -> Value
+        ) async throws(PairingFailure) -> Value {
+            let engine: any TrialEngine
+            do {
+                engine = try currentEngine()
+            } catch {
+                throw .failure
+            }
+            do {
+                return try await body(engine)
+            } catch {
+                drop(engine)
+                throw PairingFailure(error)
+            }
+        }
+    }
+
+    /// The QR parts of the core for the pairing flow.
+    nonisolated final class TrialQrPartsAdapter: QrParts {
+        private let parts: any TrialQrParts
+
+        init(_ parts: any TrialQrParts) {
+            self.parts = parts
+        }
+
+        func next() throws(PairingFailure) -> String {
+            do throws(TrialFailure) {
+                return try parts.next()
+            } catch {
+                throw PairingFailure(error)
+            }
+        }
+    }
+
+    /// The QR reader of the core for the pairing flow.
+    nonisolated final class TrialQrReaderAdapter: QrReader {
+        private let reader: any TrialQrReader
+
+        init(_ reader: any TrialQrReader) {
+            self.reader = reader
+        }
+
+        func receive(_ text: String) throws(PairingFailure) -> QrProgress? {
+            do throws(TrialFailure) {
+                return try reader.receive(text).map(QrProgress.init)
+            } catch {
+                throw PairingFailure(error)
+            }
+        }
+
+        func progress() throws(PairingFailure) -> QrProgress {
+            do throws(TrialFailure) {
+                return QrProgress(try reader.progress())
+            } catch {
+                throw PairingFailure(error)
+            }
+        }
+
+        func message() throws(PairingFailure) -> Data? {
+            do throws(TrialFailure) {
+                return try reader.message()
+            } catch {
+                throw PairingFailure(error)
+            }
+        }
+
+        func reset() throws(PairingFailure) {
+            do throws(TrialFailure) {
+                try reader.reset()
+            } catch {
+                throw PairingFailure(error)
+            }
+        }
+    }
+
+    nonisolated extension PairingFailure {
+        /// Only a rejected message has its own stop text.
+        init(_ failure: TrialFailure) {
+            self = failure == .rejected ? .rejected : .failure
+        }
+    }
+
+    nonisolated extension PairingCode {
+        init(_ code: TrialComparisonCode) {
+            self.init(
+                position: code.position,
+                total: code.total,
+                groups: code.groups,
+                deviceName: code.deviceName
+            )
+        }
+    }
+
+    nonisolated extension QrProgress {
+        init(_ progress: TrialQrProgress) {
+            self.init(read: progress.read, total: progress.total, complete: progress.complete)
+        }
+    }
+
+    nonisolated extension TrialQrKind {
+        init(_ message: PairingMessage) {
+            switch message {
+            case .offer: self = .offer
+            case .introduction: self = .introduction
+            }
         }
     }
 

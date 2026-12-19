@@ -1,0 +1,331 @@
+// SPDX-License-Identifier: MPL-2.0
+
+import PactDesign
+public import SwiftUI
+
+/// What the camera of the scan step needs.
+public struct PairingScanRequest {
+    /// The message that the scan reads.
+    public let message: PairingMessage
+    /// Gives one scanned text to the flow.
+    public let onText: (String) -> Void
+    /// Tells the flow whether the camera is not allowed.
+    public let onCameraDenied: (Bool) -> Void
+}
+
+/// The camera of the scan step. The application gives it, because the
+/// camera is a system service: VisionKit on a device, an in-process peer in
+/// the UI tests. It shows the camera only, with no own overlay, blur or
+/// dim (docs/DESIGN.md §5.4).
+public struct PairingScanner {
+    let make: (PairingScanRequest) -> AnyView
+
+    /// Creates the slot.
+    public init<Content: View>(@ViewBuilder _ make: @escaping (PairingScanRequest) -> Content) {
+        self.make = { AnyView(make($0)) }
+    }
+}
+
+/// The screens of the pairing flow (docs/DESIGN.md §5.4): the start, the
+/// code of this phone, the scan, the two comparisons, the decision to add
+/// the contact, the wait, and the stop. The texts are the same as in the
+/// Android application.
+struct PairingFlowView: View {
+    let model: PairingModel
+    let scanner: PairingScanner
+    let onOpenSettings: () -> Void
+
+    @AccessibilityFocusState private var titleFocused: Bool
+
+    /// The device name of the other phone, from the second code.
+    private var deviceName: String {
+        if case .confirm(let code) = model.step { return code.deviceName }
+        return ""
+    }
+
+    var body: some View {
+        NavigationStack {
+            content
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar { toolbar }
+                .interactiveDismissDisabled()
+        }
+        .onChange(of: model.step) { titleFocused = true }
+        .sheet(isPresented: confirming, onDismiss: { model.cancelConfirm() }) {
+            ConfirmationSheet(
+                title: requestsText("Add this contact?"),
+                message: requestsText(
+                    "You add the device \(deviceName) as a contact. You can send it contact checks, and it can send them to you. Add it only if you compared both codes with this person in front of you."
+                ),
+                action: requestsText("Add contact"),
+                destructive: false,
+                identifier: "pairing.confirm"
+            ) {
+                Task { await model.add() }
+            }
+        }
+    }
+
+    private var confirming: Binding<Bool> {
+        Binding(
+            get: {
+                if case .confirm = model.step { return true }
+                return false
+            },
+            set: { _ in }
+        )
+    }
+
+    @ToolbarContentBuilder private var toolbar: some ToolbarContent {
+        ToolbarItem(placement: .cancellationAction) {
+            if case .scan = model.step {
+                Button {
+                    model.showCode()
+                } label: {
+                    Text(requestsText("Show my code"))
+                }
+                .disabled(model.busy)
+                .accessibilityIdentifier("pairing.scan.showCode")
+            } else if model.step != .waiting {
+                Button {
+                    model.close()
+                } label: {
+                    Label {
+                        Text(requestsText("Close pairing"))
+                    } icon: {
+                        Image(systemName: "xmark")
+                    }
+                    .labelStyle(.iconOnly)
+                }
+                .disabled(!model.canClose)
+                .accessibilityIdentifier("pairing.close")
+            }
+        }
+    }
+
+    @ViewBuilder private var content: some View {
+        switch model.step {
+        case .start:
+            page {
+                heading(requestsText("Pair with a contact"))
+                paragraph(
+                    requestsText(
+                        "Meet the person. Both phones show a code and scan the code on the other phone, then you compare two codes."
+                    )
+                )
+            } actions: {
+                primary(requestsText("Start pairing"), identifier: "pairing.start") {
+                    Task { await model.start() }
+                }
+            }
+        case .show(let exchange, let scanned):
+            showStep(exchange: exchange, scanned: scanned)
+        case .scan(let exchange):
+            PairingScanStep(
+                model: model,
+                exchange: exchange,
+                scanner: scanner,
+                onOpenSettings: onOpenSettings,
+                titleFocused: $titleFocused
+            )
+        case .compare(let code), .confirm(let code):
+            PairingCompareStep(model: model, code: code, titleFocused: $titleFocused)
+        case .waiting:
+            page {
+                heading(requestsText("Waiting for completion"))
+                paragraph(
+                    requestsText(
+                        "This phone saved the contact. Wait until the other phone also adds you, then tap Done."
+                    )
+                )
+            } actions: {
+                primary(requestsText("Done"), identifier: "pairing.waiting.done") {
+                    model.done()
+                }
+            }
+        case .stopped(let reason):
+            page {
+                heading(requestsText("Pairing stopped"))
+                paragraph(stopText(reason), identifier: "pairing.stopped.text")
+            } actions: {
+                primary(requestsText("Start again"), identifier: "pairing.stopped.again") {
+                    model.startAgain()
+                }
+            }
+        }
+    }
+
+    private func showStep(exchange: Int, scanned: Bool) -> some View {
+        page {
+            heading(requestsText("Show this code"))
+            paragraph(
+                requestsText(
+                    "Let the other phone scan this code from your screen. Do not send a photo of it."
+                )
+            )
+        } actions: {
+            PairingLiveCode(model: model)
+                .frame(maxWidth: .infinity)
+            HStack(spacing: 16) {
+                SplitDisc(stage: 0)
+                    .frame(width: 44, height: 44)
+                Text(
+                    requestsText("Compare code \(exchange) of \(PairingModel.exchanges)")
+                )
+                .font(.headline)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .padding(.horizontal, 20)
+            .accessibilityElement(children: .combine)
+            if scanned {
+                primary(
+                    requestsText("The other phone has scanned it"),
+                    identifier: "pairing.show.done"
+                ) { model.otherScanned() }
+            } else {
+                primary(requestsText("Scan the other code"), identifier: "pairing.show.scan") {
+                    model.scan()
+                }
+            }
+        }
+    }
+
+    private func page<Header: View, Actions: View>(
+        @ViewBuilder text: () -> Header,
+        @ViewBuilder actions: () -> Actions
+    ) -> some View {
+        PairingPage {
+            PairingCard { text() }
+            actions()
+        }
+    }
+
+    private func heading(_ text: LocalizedStringResource) -> some View {
+        Text(text)
+            .font(.title2.bold())
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityFocused($titleFocused)
+            .accessibilityIdentifier("pairing.title")
+    }
+
+    private func paragraph(
+        _ text: LocalizedStringResource,
+        identifier: String = "pairing.text"
+    ) -> some View {
+        Text(text)
+            .font(.body)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .foregroundStyle(Color(uiColor: .label))
+            .accessibilityIdentifier(identifier)
+    }
+
+    private func primary(
+        _ title: LocalizedStringResource,
+        identifier: String,
+        action: @escaping () -> Void
+    ) -> some View {
+        PairingButton(title: title, prominent: true, identifier: identifier, action: action)
+            .disabled(model.busy)
+    }
+
+    private func stopText(_ reason: PairingStopReason) -> LocalizedStringResource {
+        switch reason {
+        case .mismatch:
+            requestsText(
+                "The codes are different. Nothing was saved. Start again when you are together, and scan the code directly from the other phone."
+            )
+        case .code:
+            requestsText(
+                "This code cannot be used. Nothing was saved. Start again and scan the code on the other phone."
+            )
+        case .failure:
+            requestsText("Pact could not finish the pairing. Nothing was saved. Start again.")
+        }
+    }
+}
+
+/// The QR code of the show step. Only this view reads the part that
+/// changes four times a second, so the rest of the page does not change
+/// while the code moves.
+struct PairingLiveCode: View {
+    let model: PairingModel
+
+    var body: some View {
+        if let part = model.part {
+            PairingQrImage(part: part)
+        }
+    }
+}
+
+/// A page of the pairing: a scroll view on the grouped background. The
+/// large buttons are not rows of a list, because the accessibility audit
+/// reports partial Dynamic Type for such a button in a list row (the same
+/// layout as ``DecisionFailureView``).
+struct PairingPage<Content: View>: View {
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                content
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 24)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .background(Color(uiColor: .systemGroupedBackground))
+    }
+}
+
+/// A card with the edges of an inset-grouped section.
+struct PairingCard<Content: View>: View {
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            content
+        }
+        .padding(20)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            Color(uiColor: .secondarySystemGroupedBackground),
+            in: .rect(cornerRadius: 26)
+        )
+    }
+}
+
+/// A large button of the pairing. In a list it is a row with no background.
+/// The labels use a bold 20 pt font, because white on the system blue
+/// passes the contrast check only as large text.
+struct PairingButton: View {
+    let title: LocalizedStringResource
+    let prominent: Bool
+    let identifier: String
+    let action: () -> Void
+
+    var body: some View {
+        Group {
+            if prominent {
+                Button(action: action) { label }
+                    .buttonStyle(.borderedProminent)
+            } else {
+                Button(action: action) { label }
+                    .buttonStyle(.bordered)
+                    .tint(Color(uiColor: .label))
+            }
+        }
+        .controlSize(.large)
+        .listRowBackground(Color.clear)
+        .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
+        .listRowSeparator(.hidden)
+        .accessibilityIdentifier(identifier)
+    }
+
+    private var label: some View {
+        Text(title)
+            .font(.title3.bold())
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
+    }
+}

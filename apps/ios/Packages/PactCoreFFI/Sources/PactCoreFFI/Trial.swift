@@ -60,12 +60,33 @@
         public let total: Int
         /// The groups of digits that the user compares.
         public let groups: [String]
+        /// The device name in the offer of the peer.
+        public let deviceName: String
 
         /// Creates a code.
-        public init(position: Int, total: Int, groups: [String]) {
+        public init(position: Int, total: Int, groups: [String], deviceName: String) {
             self.position = position
             self.total = total
             self.groups = groups
+            self.deviceName = deviceName
+        }
+    }
+
+    /// Candidate of ADR-038. The device name of the pairing offer.
+    public enum TrialDeviceName {
+        /// The name when the system gives none that the core accepts.
+        public static let fallback = "iPhone"
+
+        /// The normal form of `raw` that the core accepts in an offer: one
+        /// space for each run of white space, no white space at the ends, at
+        /// most 64 UTF-8 bytes. `nil` for a name with a control or invisible
+        /// character, and for a build without the trial path.
+        public static func normalized(_ raw: String) -> String? {
+            #if canImport(PactTrialRustFFI)
+                RustTrialEngine.normalizedDeviceName(raw)
+            #else
+                nil
+            #endif
         }
     }
 
@@ -73,8 +94,9 @@
     /// session: one paired contact and one operation at a time, only in
     /// memory. Each call runs on the worker thread of the engine.
     public protocol TrialEngine: AnyObject, Sendable {
-        /// The first pairing message of this device.
-        func offer() async throws(TrialFailure) -> Data
+        /// The first pairing message of this device, with `deviceName` in
+        /// the normal form of ``TrialDeviceName/normalized(_:)``.
+        func offer(deviceName: String) async throws(TrialFailure) -> Data
         /// Reads the offer of the peer and gives the first code.
         func compare(peer: Data) async throws(TrialFailure) -> TrialComparisonCode
         /// The second pairing message of this device.
