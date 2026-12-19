@@ -92,7 +92,9 @@ fun InboxScreen(
                 else -> {
                     inboxRows(state, contactLabel, actions, durable)
                     item {
-                        Actions(state, actions, durable) { actions.paste(readClipboardText(context)) }
+                        Actions(state, actions, durable) {
+                            actions.paste(readClipboardText(context))
+                        }
                     }
                 }
             }

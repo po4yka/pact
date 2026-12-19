@@ -185,10 +185,8 @@ internal fun HistoryScreen(
 
 @Composable
 private fun HistoryEntry(record: RequestRecord) {
-    val direction =
-        if (record.incoming) R.string.history_from else R.string.history_to
-    val kind =
-        if (record.isPayment) R.string.history_payment else R.string.history_check
+    val direction = if (record.incoming) R.string.history_from else R.string.history_to
+    val kind = if (record.isPayment) R.string.history_payment else R.string.history_check
     val time = DateFormat.getDateTimeInstance().format(Date.from(record.created))
     ListItem(
         modifier = Modifier.sensitiveData(),

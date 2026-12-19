@@ -19,6 +19,7 @@ internal class InboxContents(
     private var answerCapsule: ByteArray? = null
     var incomingCapsule: ByteArray? = null
         private set
+
     var incomingOpen = false
 
     fun capsule(kind: SendKind): ByteArray? =

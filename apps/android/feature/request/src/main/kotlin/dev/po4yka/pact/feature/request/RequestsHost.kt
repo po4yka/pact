@@ -96,7 +96,8 @@ fun RequestsHost(
 private val RequestRoute.isTask: Boolean
     get() =
         when (this) {
-            RequestRoute.Inbox, is RequestRoute.Send -> false
+            RequestRoute.Inbox,
+            is RequestRoute.Send -> false
             is RequestRoute.Review,
             is RequestRoute.Result,
             is RequestRoute.Pairing,

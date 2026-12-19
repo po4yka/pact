@@ -16,7 +16,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
-internal fun LazyListScope.endSessionAction(endSession: (() -> Unit)?, visible: Boolean, durable: Boolean) {
+internal fun LazyListScope.endSessionAction(
+    endSession: (() -> Unit)?,
+    visible: Boolean,
+    durable: Boolean,
+) {
     if (endSession != null && visible) {
         item { EndSessionAction(endSession, durable) }
     }

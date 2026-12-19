@@ -88,7 +88,12 @@ class InboxModel(
     internal fun sendRequest(draft: PaymentInput?) {
         dismissMessage()
         val current = mutableState.value
-        if (!current.hasContact || contents.capsule(SendKind.Request) != null || current.incoming != null) return
+        if (
+            !current.hasContact ||
+                contents.capsule(SendKind.Request) != null ||
+                current.incoming != null
+        )
+            return
         launchExclusive {
             try {
                 val capsule =
