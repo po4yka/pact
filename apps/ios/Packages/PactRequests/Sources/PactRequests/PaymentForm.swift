@@ -53,20 +53,7 @@ struct PaymentForm: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    if let contact {
-                        Text(requestsText("Ask \(contact) whether they requested this transfer."))
-                        if let saved = model?.selectedContact {
-                            Text(verbatim: saved.fingerprint).font(.caption.monospaced())
-                        }
-                    } else {
-                        Text(
-                            requestsText(
-                                "Local preview only. Use sample data. Pact cannot sign or send this draft."
-                            )
-                        )
-                    }
-                }
+                recipient
                 if let preview, preview.input == draft {
                     TermsSection(terms: .claimConfirmation(preview.terms))
                     Section {
@@ -125,6 +112,23 @@ struct PaymentForm: View {
             }
             checkingPreview = false
             checking = false
+        }
+    }
+
+    private var recipient: some View {
+        Section {
+            if let contact {
+                Text(requestsText("Ask \(contact) whether they requested this transfer."))
+                if let saved = model?.selectedContact {
+                    Text(verbatim: saved.fingerprint).font(.caption.monospaced())
+                }
+            } else {
+                Text(
+                    requestsText(
+                        "Local preview only. Use sample data. Pact cannot sign or send this draft."
+                    )
+                )
+            }
         }
     }
 
