@@ -25,6 +25,18 @@
                     if let snapshot = model.snapshot {
                         selection(snapshot.contacts)
                         operations
+                        if let selected {
+                            NavigationLink {
+                                RotationPanel(model: model, contact: selected)
+                            } label: {
+                                Text(requestsText("Change receive key"))
+                            }
+                            NavigationLink {
+                                IntroductionPanel(model: model, contact: selected)
+                            } label: {
+                                Text(requestsText("Introduce a linked phone"))
+                            }
+                        }
                         if let output { delivery(output, proof: true) }
                         forEachLink
                     }
@@ -103,7 +115,7 @@
                     .badge(selected == contact ? Text(requestsText("Selected")) : nil)
                 }
             } header: {
-                Text(requestsText("Select your other phone"))
+                Text(requestsText("Select a phone"))
             }
         }
 

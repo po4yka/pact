@@ -60,6 +60,7 @@ private struct DirectoryScreen: View {
     @State private var confirmClear = false
     @State private var event: String?
     #if DEBUG
+        @State private var circle = false
         @State private var devices = false
         @State private var archive = false
     #endif
@@ -74,6 +75,9 @@ private struct DirectoryScreen: View {
                 #endif
                 contacts(snapshot)
                 #if DEBUG
+                    if snapshot.hasIdentity {
+                        Button(requestsText("Trust circle")) { circle = true }
+                    }
                     Button(requestsText("Link devices")) { devices = true }
                     Button(requestsText("Encrypted archive")) { archive = true }
                 #endif
@@ -90,7 +94,7 @@ private struct DirectoryScreen: View {
                     if model.invalidFile { Text(requestsText("Could not open the Pact file.")) }
                 #endif
                 if let failure = model.failure {
-                    Text(failure.journalMessage)
+                    Text(failure)
                 }
                 Button(requestsText("Open saved contacts and requests")) {
                     Task { await model.update(.list) }
@@ -158,7 +162,10 @@ private struct DirectoryScreen: View {
         }
         #if DEBUG
             .sheet(isPresented: $archive) {
-                if model.snapshot != nil { ArchivePanel(model: model) }
+                if model.snapshot != nil { ArchivePanel(model: model, showRequests: showRequests) }
+            }
+            .sheet(isPresented: $circle) {
+                if model.snapshot != nil { CirclePanel(model: model) }
             }
             .sheet(isPresented: $devices) {
                 if model.snapshot != nil { DevicePanel(model: model) }
@@ -166,7 +173,7 @@ private struct DirectoryScreen: View {
         #endif
         .onChange(of: model.snapshot == nil) { _, locked in
             #if DEBUG
-                if locked { devices = false; archive = false }
+                if locked { devices = false; archive = false; circle = false }
             #endif
             if locked { event = nil; revoking = nil; confirmCreate = false; confirmClear = false }
         }
@@ -185,6 +192,15 @@ private struct DirectoryScreen: View {
                         Text(verbatim: contact.name).font(.headline)
                         Text(verbatim: contact.fingerprint).font(.caption.monospaced())
                             .foregroundStyle(Color(uiColor: .label))
+                        #if DEBUG
+                            if snapshot.pausedRelationship == contact.id {
+                                Text(
+                                    requestsText(
+                                        "Requests are paused. Open Link devices, select this phone and choose Change receive key to finish the exchange."
+                                    )
+                                )
+                            }
+                        #endif
                         if let open = snapshot.records.first(where: {
                             $0.relationship == contact.id
                                 && ($0.status == .pending || $0.status == .reviewing)

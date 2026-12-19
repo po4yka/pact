@@ -1,6 +1,1366 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Include only people who know one another. Each phone must set up its own circle. A missing event cannot prove that a phone is still trusted." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include only people who know one another. Each phone must set up its own circle. A missing event cannot prove that a phone is still trusted."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавляйте только знакомых между собой людей. Настройте круг на каждом телефоне отдельно. Отсутствие отзыва не гарантирует, что телефону можно доверять."
+          }
+        }
+      }
+    },
+    "The signed revocation was saved on this phone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The signed revocation was saved on this phone."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подписанный отзыв сохранён на этом телефоне."
+          }
+        }
+      }
+    },
+    "Trust circle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trust circle"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Круг доверия"
+          }
+        }
+      }
+    },
+    "Could not verify the update. Check the selected phone and circle on both devices." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not verify the update. Check the selected phone and circle on both devices."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось проверить сведения. Проверьте выбранный телефон и круг доверия на обоих устройствах."
+          }
+        }
+      }
+    },
+    "Introduced by a linked phone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduced by a linked phone"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Знакомство через связанный телефон"
+          }
+        }
+      }
+    },
+    "Signed revocation available" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signed revocation available"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Есть подписанный отзыв"
+          }
+        }
+      }
+    },
+    "Blocked here. No signed revocation." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blocked here. No signed revocation."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Устройство заблокировано здесь. Подписанного отзыва нет."
+          }
+        }
+      }
+    },
+    "Exchange updates with this phone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exchange updates with this phone"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обменяться сведениями с этим телефоном"
+          }
+        }
+      }
+    },
+    "Remove from circle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove from circle"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Исключить из круга"
+          }
+        }
+      }
+    },
+    "Add to circle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add to circle"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить в круг"
+          }
+        }
+      }
+    },
+    "Stop sharing updates for this device. You cannot add a blocked phone again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop sharing updates for this device. You cannot add a blocked phone again."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прекратить обмен сведениями об этом устройстве? Вернуть заблокированный телефон в круг нельзя."
+          }
+        }
+      }
+    },
+    "Allow updates about this device in your circle? An update can disclose who knows whom. Nothing is sent automatically." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow updates about this device in your circle? An update can disclose who knows whom. Nothing is sent automatically."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить обмен сведениями об этом устройстве внутри круга? Участники могут узнать, кто с кем знаком. Отправку нужно подтверждать каждый раз."
+          }
+        }
+      }
+    },
+    "Open update from this phone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open update from this phone"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть сведения от этого телефона"
+          }
+        }
+      }
+    },
+    "The sender asked for a missing revocation. Send an update for the device below if you have its signed event." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The sender asked for a missing revocation. Send an update for the device below if you have its signed event."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправитель запрашивает отзыв. Если у вас есть подписанный отзыв для устройства ниже, отправьте его."
+          }
+        }
+      }
+    },
+    "Share update" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share update"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поделиться сведениями"
+          }
+        }
+      }
+    },
+    "Save update" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save update"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить сведения"
+          }
+        }
+      }
+    },
+    "Exchange with" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exchange with"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "С кем обмениваться"
+          }
+        }
+      }
+    },
+    "Forward signed revocation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forward signed revocation"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переслать подписанный отзыв"
+          }
+        }
+      }
+    },
+    "Ask for a revocation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask for a revocation"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запросить отзыв"
+          }
+        }
+      }
+    },
+    "Sign an encrypted update for the first phone about the second. Check both fingerprints." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign an encrypted update for the first phone about the second. Check both fingerprints."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подпишите зашифрованные сведения о втором телефоне для первого. Проверьте оба отпечатка."
+          }
+        }
+      }
+    },
+    "Choose another circle member" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose another circle member"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите другого участника круга"
+          }
+        }
+      }
+    },
+    "Block the second phone using its own signed revocation? The first phone forwarded the file." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Block the second phone using its own signed revocation? The first phone forwarded the file."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заблокировать второй телефон по подписанному им отзыву? Первый телефон переслал файл."
+          }
+        }
+      }
+    },
+    "Sign a trust update" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign a trust update"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подпишите сведения об отзыве"
+          }
+        }
+      }
+    },
+    "A linked phone introduced this contact. The keys were not compared in person." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A linked phone introduced this contact. The keys were not compared in person."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Контакт получен через связанный телефон. Ключи не сверены при личной встрече."
+          }
+        }
+      }
+    },
+    "Requests are paused. Open Link devices, select this phone and choose Change receive key to finish the exchange." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requests are paused. Open Link devices, select this phone and choose Change receive key to finish the exchange."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запросы приостановлены. Откройте «Связать устройства», выберите этот телефон и нажмите «Сменить ключ получения», чтобы завершить обмен."
+          }
+        }
+      }
+    },
+    "Change receive key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change receive key"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сменить ключ получения"
+          }
+        }
+      }
+    },
+    "Create a key offer" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create a key offer"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создать предложение о смене ключа"
+          }
+        }
+      }
+    },
+    "Open a key change file" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open a key change file"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть файл смены ключа"
+          }
+        }
+      }
+    },
+    "Save key change file" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save key change file"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить файл смены ключа"
+          }
+        }
+      }
+    },
+    "Share key change file" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share key change file"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Передать файл смены ключа"
+          }
+        }
+      }
+    },
+    "This changes the receive key only for this contact. Requests pause until the exchange finishes. Before you start again, check that the contact received your last proof." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This changes the receive key only for this contact. Requests pause until the exchange finishes. Before you start again, check that the contact received your last proof."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ключ получения сменится только для этого контакта. До завершения обмена запросы приостановлены. Перед повторной сменой убедитесь, что контакт получил последнее доказательство."
+          }
+        }
+      }
+    },
+    "Check the device fingerprint first. Accepting an offer cancels open requests and stops delivery of saved replies. You may need to sign the next step." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check the device fingerprint first. Accepting an offer cancels open requests and stops delivery of saved replies. You may need to sign the next step."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сначала сверьте отпечаток устройства. Принятие предложения отменит открытые запросы и остановит отправку сохранённых ответов. Может потребоваться подпись следующего шага."
+          }
+        }
+      }
+    },
+    "Create an offer or open the offer from this contact. Exchange files only with the device below." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create an offer or open the offer from this contact. Exchange files only with the device below."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создайте предложение или откройте предложение от контакта. Обменивайтесь файлами только с указанным устройством."
+          }
+        }
+      }
+    },
+    "Send the offer to this contact. Then open the challenge they return. If the previous proof was lost, reopen their previous challenge to send the proof again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send the offer to this contact. Then open the challenge they return. If the previous proof was lost, reopen their previous challenge to send the proof again."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Передайте предложение контакту. Затем откройте полученный от него проверочный файл. Если прошлое доказательство потеряно, снова откройте прежний проверочный файл и повторите отправку."
+          }
+        }
+      }
+    },
+    "Return the challenge to this contact. Then open their proof to activate the new key." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return the challenge to this contact. Then open their proof to activate the new key."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправьте контакту проверочный файл. Затем откройте его доказательство, чтобы активировать новый ключ."
+          }
+        }
+      }
+    },
+    "Delivery to the old key has stopped. Open the same offer again to sign the challenge." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delivery to the old key has stopped. Open the same offer again to sign the challenge."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправка на старый ключ остановлена. Снова откройте то же предложение, чтобы подписать проверочный файл."
+          }
+        }
+      }
+    },
+    "Send this proof to the contact to finish the change. If you recovered a previous proof, reopen the device to resume the latest offer." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send this proof to the contact to finish the change. If you recovered a previous proof, reopen the device to resume the latest offer."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Передайте доказательство контакту для завершения смены ключа. Если вы восстановили предыдущее доказательство, снова выберите устройство, чтобы вернуться к последнему предложению."
+          }
+        }
+      }
+    },
+    "Proof verified. New requests to this contact use the new key." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proof verified. New requests to this contact use the new key."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доказательство проверено. Новые запросы этому контакту используют новый ключ."
+          }
+        }
+      }
+    },
+    "Could not complete the key change. Check the device and file, then reopen the saved step." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not complete the key change. Check the device and file, then reopen the saved step."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось выполнить смену ключа. Проверьте устройство и файл и снова откройте сохранённый шаг."
+          }
+        }
+      }
+    },
+    "Confirm key change" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirm key change"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подтвердить смену ключа"
+          }
+        }
+      }
+    },
+    "Replace a lost phone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace a lost phone"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Замена потерянного телефона"
+          }
+        }
+      }
+    },
+    "Phone that created this archive" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phone that created this archive"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Телефон, на котором создан архив"
+          }
+        }
+      }
+    },
+    "New device ID" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New device ID"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Идентификатор нового устройства"
+          }
+        }
+      }
+    },
+    "This archive has no device card. Ask each contact to block your old phone and pair again in person." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This archive has no device card. Ask each contact to block your old phone and pair again in person."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В этом архиве нет карточки устройства. Попросите каждого контакта заблокировать старый телефон и заново установите связь при личной встрече."
+          }
+        }
+      }
+    },
+    "Select the .pact revocation file you saved separately for the old phone. If you lost it, ask each contact to block that phone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select the .pact revocation file you saved separately for the old phone. If you lost it, ask each contact to block that phone."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите отдельно сохранённый файл отзыва .pact для старого телефона. Если файл потерян, попросите каждого контакта заблокировать этот телефон."
+          }
+        }
+      }
+    },
+    "Check the old revocation file" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check the old revocation file"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверить файл отзыва старого устройства"
+          }
+        }
+      }
+    },
+    "Pact could not verify this file for the phone that created the archive." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact could not verify this file for the phone that created the archive."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось проверить этот файл для телефона, на котором создан архив."
+          }
+        }
+      }
+    },
+    "Share the verified file" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share the verified file"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поделиться проверенным файлом"
+          }
+        }
+      }
+    },
+    "The file matches the old phone. Send it only to those contacts. A recipient can identify and block that phone. Offline contacts must receive and apply the file. Sharing does not confirm a block." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file matches the old phone. Send it only to those contacts. A recipient can identify and block that phone. Offline contacts must receive and apply the file. Sharing does not confirm a block."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файл соответствует старому телефону. Отправляйте его только своим прежним контактам. Получатель сможет определить и заблокировать этот телефон. Контакты без связи должны получить и применить файл. Отправка не подтверждает блокировку."
+          }
+        }
+      }
+    },
+    "Contacts to pair again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contacts to pair again"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Контакты для повторного сопряжения"
+          }
+        }
+      }
+    },
+    "Meet each contact in person. Show your new device ID and compare both codes on both phones. The archive cannot verify a new pairing." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meet each contact in person. Show your new device ID and compare both codes on both phones. The archive cannot verify a new pairing."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Встретьтесь с каждым контактом лично. Покажите идентификатор нового устройства и сравните оба кода на двух телефонах. Архив не подтверждает новое сопряжение."
+          }
+        }
+      }
+    },
+    "No more contacts from this archive need pairing. This does not confirm a block of the old phone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No more contacts from this archive need pairing. This does not confirm a block of the old phone."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В архиве не осталось контактов для повторного сопряжения. Это не подтверждает блокировку старого телефона."
+          }
+        }
+      }
+    },
+    "Introduce a linked phone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduce a linked phone"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Представить связанный телефон"
+          }
+        }
+      }
+    },
+    "On the primary phone, select the linked phone. On the other two phones, select the primary phone. Exchange the files within five minutes. Check each fingerprint. Resume opens the saved introduction even if you selected a different phone. Check the recipient before sharing." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On the primary phone, select the linked phone. On the other two phones, select the primary phone. Exchange the files within five minutes. Check each fingerprint. Resume opens the saved introduction even if you selected a different phone. Check the recipient before sharing."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На основном телефоне выберите связанный телефон. На двух других выберите основной. Обменяйтесь файлами за пять минут. Сверяйте каждый отпечаток. Если вы выбрали другой телефон, при возобновлении всё равно откроется сохранённый обмен. Проверьте получателя перед отправкой."
+          }
+        }
+      }
+    },
+    "Primary phone · Choose a contact" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Primary phone · Choose a contact"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Основной телефон · Выбрать контакт"
+          }
+        }
+      }
+    },
+    "Ask this contact to share their device card with the linked phone? The contact will see the link between your phones." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask this contact to share their device card with the linked phone? The contact will see the link between your phones."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запросить согласие контакта на передачу его карточки связанному телефону? Контакт увидит связь между вашими телефонами."
+          }
+        }
+      }
+    },
+    "Open introduction file" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open introduction file"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть файл знакомства"
+          }
+        }
+      }
+    },
+    "Resume introduction" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resume introduction"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить знакомство"
+          }
+        }
+      }
+    },
+    "No current introduction. Start again if five minutes have passed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No current introduction. Start again if five minutes have passed."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет текущего знакомства. Если прошло пять минут, начните заново."
+          }
+        }
+      }
+    },
+    "End introduction" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "End introduction"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершить знакомство"
+          }
+        }
+      }
+    },
+    "Discard the current exchange and its saved file? Contacts already added will remain." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discard the current exchange and its saved file? Contacts already added will remain."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сбросить текущий обмен и его сохранённый файл? Уже добавленные контакты останутся."
+          }
+        }
+      }
+    },
+    "Confirm step" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirm step"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подтвердить шаг"
+          }
+        }
+      }
+    },
+    "Could not verify this introduction. Check the selected phone, file and time limit." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not verify this introduction. Check the selected phone, file and time limit."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось проверить знакомство. Проверьте выбранный телефон, файл и срок действия."
+          }
+        }
+      }
+    },
+    "Allow the primary phone to share your device card with this linked phone? The card includes your name, device ID and public keys." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow the primary phone to share your device card with this linked phone? The card includes your name, device ID and public keys."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить основному телефону передать связанному телефону вашу карточку? Она содержит имя, идентификатор устройства и открытые ключи."
+          }
+        }
+      }
+    },
+    "The contact agreed. Share only this contact’s card with your linked phone?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The contact agreed. Share only this contact’s card with your linked phone?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Контакт дал согласие. Передать связанному телефону карточку только этого контакта?"
+          }
+        }
+      }
+    },
+    "Accept the contact introduced by your primary phone and start a direct key check? You have not met in person through this process." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accept the contact introduced by your primary phone and start a direct key check? You have not met in person through this process."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Принять контакт от основного телефона и начать прямую проверку ключей? При таком знакомстве нет личной сверки."
+          }
+        }
+      }
+    },
+    "Send your linked phone’s signed offer to this contact?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send your linked phone’s signed offer to this contact?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Передать этому контакту подписанное предложение связанного телефона?"
+          }
+        }
+      }
+    },
+    "Start a direct key check with this linked phone? The primary phone cannot answer for it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start a direct key check with this linked phone? The primary phone cannot answer for it."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начать прямую проверку ключей связанного телефона? Основной телефон не может ответить за него."
+          }
+        }
+      }
+    },
+    "Answer this contact’s key check and ask them to confirm their key?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Answer this contact’s key check and ask them to confirm their key?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ответить на проверку ключа и запросить подтверждение ключа контакта?"
+          }
+        }
+      }
+    },
+    "Add this device after direct key confirmation? This introduction does not include an in-person comparison." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add this device after direct key confirmation? This introduction does not include an in-person comparison."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить устройство после прямого подтверждения ключей? При этом знакомстве нет личной сверки."
+          }
+        }
+      }
+    },
+    "Send this file to the contact shown below." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send this file to the contact shown below."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправьте этот файл контакту, указанному ниже."
+          }
+        }
+      }
+    },
+    "Send this file to the primary phone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send this file to the primary phone."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправьте этот файл на основной телефон."
+          }
+        }
+      }
+    },
+    "Send this file to the linked phone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send this file to the linked phone."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправьте этот файл на связанный телефон."
+          }
+        }
+      }
+    },
+    "Contact added. Send this last file to the linked phone to finish its check." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contact added. Send this last file to the linked phone to finish its check."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Контакт добавлен. Передайте последний файл связанному телефону для завершения проверки."
+          }
+        }
+      }
+    },
+    "Contact added after direct key confirmation." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contact added after direct key confirmation."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Контакт добавлен после прямого подтверждения ключей."
+          }
+        }
+      }
+    },
+    "Save introduction file" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save introduction file"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить файл знакомства"
+          }
+        }
+      }
+    },
+    "Share introduction file" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share introduction file"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поделиться файлом знакомства"
+          }
+        }
+      }
+    },
+    "The request stays open for up to 24 hours instead of 5 minutes. After a restart, the time check depends on the device clock." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The request stays open for up to 24 hours instead of 5 minutes. After a restart, the time check depends on the device clock."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запрос действует до 24 часов вместо 5 минут. После перезапуска время проверяется по часам устройства."
+          }
+        }
+      }
+    },
+    "Allow 24 hours to reply" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow 24 hours to reply"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дать 24 часа на ответ"
+          }
+        }
+      }
+    },
+    "Send a 24-hour contact check" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send a 24-hour contact check"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправить запрос на проверку контакта на 24 часа"
+          }
+        }
+      }
+    },
     "Review request" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3753,19 +5113,19 @@
         }
       }
     },
-    "Select your other phone" : {
+    "Select a phone" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select your other phone"
+            "value" : "Select a phone"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выберите свой второй телефон"
+            "value" : "Выберите телефон"
           }
         }
       }

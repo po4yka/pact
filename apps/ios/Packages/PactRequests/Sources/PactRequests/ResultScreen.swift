@@ -91,6 +91,8 @@ enum ResultPresentation {
         switch fact.subject {
         case .contactLink(.verifiedInPerson):
             return requestsText("The keys were verified in person")
+        case .contactLink(.introduced):
+            return RequesterTrust.introduced.presentation.label
         case .contactLink(.notVerified):
             return requestsText("The keys were not verified in person")
         case .responseOwner:
@@ -155,26 +157,26 @@ enum ResultPresentation {
         status: ResultFactStatus,
         locale: Locale
     ) -> LocalizedStringResource {
-        switch status {
-        case .needsAttention: return requestsText("A fresh check is necessary")
-        case .failed: return requestsText("The response is not to your current request")
-        case .confirmed, .notChecked:
-            guard freshness == .deferred, let delaySeconds else {
-                return requestsText("The response is to your current request")
-            }
-            let delay = Duration.seconds(Int64(clamping: delaySeconds))
-            let style = Duration.UnitsFormatStyle.units(
-                allowed: [.days, .hours, .minutes, .seconds],
-                width: .wide,
-                maximumUnitCount: 2
-            ).locale(locale)
-            return requestsText(
-                """
-                The response came \(delay.formatted(style)) after the request. \
-                Freshness depends on the clock of this device.
-                """
-            )
+        if status == .failed {
+            return requestsText("The response is not to your current request")
         }
+        guard freshness == .deferred, let delaySeconds else {
+            return status == .needsAttention
+                ? requestsText("A fresh check is necessary")
+                : requestsText("The response is to your current request")
+        }
+        let delay = Duration.seconds(Int64(clamping: delaySeconds))
+        let style = Duration.UnitsFormatStyle.units(
+            allowed: [.days, .hours, .minutes, .seconds],
+            width: .wide,
+            maximumUnitCount: 2
+        ).locale(locale)
+        return requestsText(
+            """
+            The response came \(delay.formatted(style)) after the request. \
+            Freshness depends on the clock of this device.
+            """
+        )
     }
 }
 

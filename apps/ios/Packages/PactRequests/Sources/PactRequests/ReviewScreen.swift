@@ -91,7 +91,7 @@ struct ReviewContent: View {
     var body: some View {
         List {
             Section {
-                StatusView(review.requesterTrust.presentation.content)
+                StatusView(review.requesterTrust.presentation)
                     .statusRow()
                     .accessibilityIdentifier("review.trust")
             } header: {

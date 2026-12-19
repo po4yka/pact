@@ -2,8 +2,49 @@
 
 package dev.po4yka.pact.core.ffi
 
+public interface DeviceRotations {
+    public suspend fun currentRotation(contact: SavedContact): DeviceRotation
+
+    public suspend fun startRotation(contact: SavedContact): DeviceRotation
+
+    public suspend fun advanceRotation(contact: SavedContact, packet: ByteArray): DeviceRotation
+}
+
+public interface ContactIntroductions {
+    public suspend fun introduceContact(
+        secondary: SavedContact,
+        contact: SavedContact,
+    ): ContactIntroduction
+
+    public suspend fun previewIntroduction(
+        primary: SavedContact,
+        packet: ByteArray,
+    ): ContactIntroduction
+
+    public suspend fun advanceIntroduction(
+        primary: SavedContact,
+        packet: ByteArray,
+    ): ContactIntroduction
+
+    public suspend fun currentIntroduction(): ContactIntroduction?
+
+    public suspend fun cancelIntroduction()
+}
+
+public interface TrustCircle {
+    public suspend fun circleMembers(): List<CircleMember>
+
+    public suspend fun setCircleMember(id: ByteArray, enabled: Boolean)
+
+    public suspend fun trustUpdate(peer: ByteArray, subject: ByteArray): ByteArray
+
+    public suspend fun inspectTrustUpdate(peer: ByteArray, packet: ByteArray): CircleReport
+
+    public suspend fun applyTrustUpdate(peer: ByteArray, subject: ByteArray, packet: ByteArray)
+}
+
 /** Both devices must already have verified their pairing on this installation. */
-public interface DeviceEnrollment {
+public interface DeviceEnrollment : DeviceRotations, ContactIntroductions, TrustCircle {
     public suspend fun deviceProof(primary: SavedContact): ByteArray
 
     public suspend fun admitDevice(secondary: SavedContact, proof: ByteArray): ByteArray

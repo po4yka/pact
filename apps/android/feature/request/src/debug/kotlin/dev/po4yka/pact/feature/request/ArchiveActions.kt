@@ -4,6 +4,7 @@ package dev.po4yka.pact.feature.request
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
@@ -53,7 +54,9 @@ internal fun ArchiveActions(
     Column {
         if (book.hasIdentity) {
             ExportArchive(archive, operation, haptics)
-            HistoricalData(archive, operation, applyHaptics)
+            HistoricalData(archive, operation, applyHaptics) {
+                model.withSelection(book, model::startPairing)
+            }
         } else RestoreArchive(archive, operation, model::restored)
     }
     operation.Status()
@@ -222,19 +225,29 @@ private fun HistoricalData(
     archive: ArchiveOperations,
     operation: DirectoryOperation,
     applyHaptics: (Boolean) -> Unit,
+    pair: () -> Unit,
 ) {
-    var data by remember { mutableStateOf<RecoveredData?>(null) }
+    var data by remember { mutableStateOf<RecoveryGuide?>(null) }
     var clear by remember { mutableStateOf(false) }
     TransferButton(R.string.archive_records) {
         operation.run(R.string.archive_failed) {
-            val records = archive.recoveredData()
-            if (records.haptics == null && records.history.isEmpty() && records.contacts.isEmpty())
-                operation.notice = R.string.archive_empty
-            else data = records
+            val guide = RecoveryGuide(archive.recoveredData(), archive.replacementPlan())
+            if (guide.empty) operation.notice = R.string.archive_empty else data = guide
         }
     }
-    data?.let { records ->
-        RecoveryDialog(records, { data = null }, { clear = true }) { setting ->
+    data?.let { guide ->
+        val pick = replacementPicker(archive, operation)
+        RecoveryDialog(
+            guide.records,
+            { data = null },
+            { clear = true },
+            {
+                replacementSteps(guide, pick) {
+                    data = null
+                    pair()
+                }
+            },
+        ) { setting ->
             applyHaptics(setting)
             operation.notice = R.string.archive_applied
         }
@@ -259,6 +272,7 @@ private fun RecoveryDialog(
     records: RecoveredData,
     close: () -> Unit,
     clear: () -> Unit,
+    steps: LazyListScope.() -> Unit,
     applyHaptics: (Boolean) -> Unit,
 ) {
     AlertDialog(
@@ -266,6 +280,7 @@ private fun RecoveryDialog(
         title = { Text(stringResource(R.string.archive_records)) },
         text = {
             LazyColumn {
+                steps()
                 item { Text(stringResource(R.string.archive_history)) }
                 records.haptics?.let { value ->
                     item {

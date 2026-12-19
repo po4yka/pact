@@ -1943,6 +1943,8 @@ The separate [test applications](../tools/compatibility/approval-exchange/README
 
 The main applications use the trial path of [ADR-038](adr/0038-candidate-decisions-and-trial-path.md) in debug and trial builds only. [ADR-039](adr/0039-persistent-requests.md) adds local identity, persistent contacts, payment claims, history and revocation to that path. In debug and trial builds the trial session survives background entry for at most 5 minutes, so that a capsule can go through a messenger and back. The vault still locks at background entry. This exception is a candidate, owner review pending ([ADR-038](adr/0038-candidate-decisions-and-trial-path.md#candidate-exception-background-entry-of-the-trial-session)). Release builds exclude the trial session. They have a separate [local draft preview](adr/0040-release-payment-preview.md).
 
+[ADR-045](adr/0045-device-continuity.md) adds a trial path for deferred requests, introductions, an explicit local trust circle, per-relationship receive key changes and replacement of a lost phone. Manual exchange cannot establish global freshness. Device acceptance and the release decision remain separate.
+
 ### 18.3. Stage C: limited first version
 
 Add the Bluetooth LE channel, the capsule representations (file, QR image, text), encrypted state, clear revocation with the trust head, multiple devices, and data export. Critical recovery transitions stay explicit.
@@ -2042,6 +2044,7 @@ A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage
 | [ADR-038](adr/0038-candidate-decisions-and-trial-path.md) | Candidate decisions for the open items and the trial path of the main flows | Each open item of §19 gets a candidate option that waits for the review of the owner; the trial path is the crate `pact-trial` behind the feature `trial` of `pact-ffi`, which release builds do not enable. |
 | [ADR-039](adr/0039-persistent-requests.md) | Persistent candidate exchange | Device identity, pins, request journal and self-revocation. |
 | [ADR-040](adr/0040-release-payment-preview.md) | Release preview and admission | Shared input checks and local display of a draft. Candidate profiles block production exchange. |
+| [ADR-045](adr/0045-device-continuity.md) | Deferred requests and device changes | Per-contact consent, manual evidence exchange, receive keys and replacement under a fresh identity. |
 
 ## 21. Glossary
 

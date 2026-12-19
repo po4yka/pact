@@ -35,7 +35,19 @@ internal fun TrialRecovery.historical(): RecoveredData =
         haptics,
     )
 
+/** Imported device information for the user. This record confers no trust. */
+public class ReplacementPlan(
+    public val sourceId: String,
+    public val sourceName: String,
+    public val replacementId: String,
+    public val remainingIds: List<String>,
+)
+
 public interface ArchiveOperations {
+    public suspend fun replacementPlan(): ReplacementPlan?
+
+    public suspend fun checkLostDevice(event: ByteArray): Boolean
+
     public suspend fun exportArchive(haptics: Boolean): PortableArchive
 
     public suspend fun checkArchive(file: ByteArray)

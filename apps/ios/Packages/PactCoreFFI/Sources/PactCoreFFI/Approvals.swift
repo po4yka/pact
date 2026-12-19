@@ -25,11 +25,13 @@ public enum ApprovalDecision: Sendable, Equatable, Hashable {
 public enum RequesterLink: Sendable, Equatable, Hashable {
     case verifiedInPerson
     case notVerified
+    case introduced
 }
 
 /// The trust state of a requester (docs/DESIGN.md §3.2).
 public enum RequesterTrust: Sendable, Equatable, Hashable {
     case verified
+    case introduced
     case unverified
     case changePending
     case stale

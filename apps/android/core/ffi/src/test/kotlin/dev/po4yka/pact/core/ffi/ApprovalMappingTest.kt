@@ -96,7 +96,7 @@ class ApprovalMappingTest {
                     .toModel()
                     .requesterTrust
             }
-        assertEquals(TrustState.entries, mapped)
+        assertEquals(TrustState.entries - TrustState.Introduced, mapped)
     }
 
     @Test

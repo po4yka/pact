@@ -98,6 +98,9 @@
     <string name="inbox_no_contact">Pair with a contact in person to send and receive requests.</string>
     <string name="inbox_empty">No requests.</string>
     <string name="inbox_contact_label">Paired device</string>
+    <string name="deferred_check">Send a 24-hour contact check</string>
+    <string name="deferred_reply">Allow 24 hours to reply</string>
+    <string name="deferred_limit">The request stays open for up to 24 hours instead of 5 minutes. After a restart, the time check depends on the device clock.</string>
     <string name="inbox_action_request">Send a contact check</string>
     <string name="inbox_action_paste">Paste from a message</string>
     <string name="inbox_incoming">Contact check from %1$s</string>
@@ -209,6 +212,7 @@
     <string name="history_invalid">No verified decision</string>
     <string name="inbox_payment_from">Payment question from %1$s</string>
     <string name="inbox_request_to">Request for %1$s</string>
+    <string name="book_rotation_pending">Requests to this contact are paused. In Contacts, open Link my devices and select Change receive key to continue.</string>
     <string name="book_not_sendable">This message expired or changed. Check the contact before you send again.</string>
     <string name="prompt_device_proof">Prove control of the approval keys</string>
     <string name="prompt_management_proof">Prove control of the management keys</string>
@@ -247,4 +251,8 @@
     <string name="consent_family_result">The device approved the proposed family action. This does not show that it took place.</string>
     <string name="consent_admit_result">The device agreed to the proposed addition. Pact did not add a device.</string>
     <string name="consent_revoke_result">The device agreed to the proposed revocation. Pact did not revoke a device.</string>
+    <string name="prompt_introduction">Sign a device introduction</string>
+    <string name="prompt_rotation">Sign a receive key change</string>
+    <string name="prompt_update">Sign a trust update</string>
+    <string name="fact_link_introduced">A linked phone introduced this contact. The keys were not compared in person.</string>
 </resources>

@@ -894,6 +894,86 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
     func restoreArchive(file: Data, recoveryKey: String, deviceName: String) throws  -> TrialRecovery
 
     /**
+     * Checks the separately kept self-revocation against the archived public
+     * card. The caller may share the original file with the old contacts.
+     * This check cannot block a local device or confirm remote delivery.
+     *
+     * # Errors
+     * Fails if the archive lacks the old card or the session has expired.
+     */
+    func checkLostDevice(event: Data) throws  -> Bool
+
+    /**
+     * Returns no plan for an older archive without its exporting card.
+     *
+     * # Errors
+     * Fails on invalid records or a closed session.
+     */
+    func replacementPlan() throws  -> TrialReplacement?
+
+    /**
+     * Recheck the approved file and apply the enclosed self-revocation atomically.
+     *
+     * # Errors
+     * Rejects a request for information, a different subject or a changed pin.
+     */
+    func applyTrustUpdate(peer: Data, subject: Data, packet: Data) throws
+
+    /**
+     * Lists local membership and signed evidence, independently of retained history.
+     *
+     * # Errors
+     * Rejects invalid cards or unavailable storage.
+     */
+    func circleMembers() throws  -> [TrialCircleMember]
+
+    /**
+     * Preview a signed report without changing trust.
+     *
+     * # Errors
+     * Rejects invalid signatures, foreign recipients and non-members.
+     */
+    func inspectTrustUpdate(peer: Data, packet: Data) throws  -> TrialTrustUpdate
+
+    /**
+     * Include only an active pin after explicit confirmation. Previously
+     * admitted members can still be removed after a revocation.
+     *
+     * # Errors
+     * Rejects an unknown pin or an attempt to add a blocked peer.
+     */
+    func setCircleMember(id: Data, enabled: Bool) throws
+
+    /**
+     * Ask a member for a missing event, or forward the exact signed event.
+     * Local distrust alone is never transmitted as a revocation.
+     *
+     * # Errors
+     * Requires two distinct members, current keys and local authorization.
+     */
+    func trustUpdate(peer: Data, subject: Data, signer: TrialManagement) throws  -> Data
+
+    /**
+     * Asks a saved contact for a check with a signed deadline of 24 hours.
+     *
+     * # Errors
+     *
+     * Requires a persistent exchange and an available contact. The errors
+     * of signing and committing a request match those of `request`.
+     */
+    func requestDeferred() throws  -> Data
+
+    /**
+     * Asks a saved contact to confirm a payment within 24 hours.
+     *
+     * # Errors
+     *
+     * Rejects invalid terms before authorization. Other failures match
+     * those of `request_deferred`.
+     */
+    func requestPaymentDeferred(payment: TrialPayment) throws  -> Data
+
+    /**
      * Record a public admission between two locally verified devices.
      * A repeat of the same event does not create a second record.
      *
@@ -1057,6 +1137,61 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
     func review(capsule: Data) throws  -> TrialReview
 
     /**
+     * Accept the exact reviewed packet. Use the primary's relationship on each
+     * endpoint and the secondary's relationship on the primary.
+     *
+     * # Errors
+     *
+     * Rejects mismatches, expiry, revoked devices, failed authorization and stale storage.
+     */
+    func advanceIntroduction(primaryId: Data, packet: Data, signer: TrialManagement) throws  -> TrialIntroduction
+
+    /**
+     * Discard pending data and the outbox. Existing pins stay unchanged.
+     *
+     * # Errors
+     *
+     * Fails when the device cannot save the change.
+     */
+    func cancelIntroduction() throws
+
+    /**
+     * Return the committed encrypted packet for redelivery on the same boot.
+     *
+     * # Errors
+     *
+     * Fails on a changed journal or invalidated relationship.
+     */
+    func currentIntroduction() throws  -> TrialIntroduction?
+
+    /**
+     * Ask one selected contact whether the primary may disclose its card to the secondary.
+     *
+     * # Errors
+     *
+     * Requires an admitted pair, a separate active contact, and the primary management keys.
+     */
+    func introduceContact(secondaryId: Data, contactId: Data, signer: TrialManagement) throws  -> TrialIntroduction
+
+    /**
+     * Return active relationship IDs established through a broker.
+     *
+     * # Errors
+     *
+     * Fails if the journal is stale or inaccessible.
+     */
+    func introducedContacts() throws  -> [Data]
+
+    /**
+     * Show the authenticated participant and incoming step without signing or adding a contact.
+     *
+     * # Errors
+     *
+     * Rejects packets for other roles, stale exchanges and invalid proofs.
+     */
+    func previewIntroduction(primaryId: Data, packet: Data) throws  -> TrialIntroduction
+
+    /**
      * Creates an unrelated random tag for one direction of one verified relationship.
      *
      * # Errors
@@ -1163,6 +1298,31 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
      * Fails before setup, on cancellation, or if either management signature is invalid.
      */
     func selfRevocation(signer: TrialManagement) throws  -> Data
+
+    /**
+     * Verify the selected peer's file. Suspend the old destination before
+     * asking the native signer for the challenge. Retry with the same file.
+     *
+     * # Errors
+     * Rejects stale, malformed or misaddressed messages and storage failures.
+     */
+    func advanceRotation(relationshipId: Data, packet: Data, signer: TrialManagement) throws  -> TrialRotation
+
+    /**
+     * Read the saved rotation step and its exact file without another signature.
+     *
+     * # Errors
+     * Fails if the journal or contact is unavailable.
+     */
+    func currentRotation(relationshipId: Data) throws  -> TrialRotation
+
+    /**
+     * Reserve a new recipient key and both references for a paired device.
+     *
+     * # Errors
+     * Rejects another unfinished change or a failed signature or commit.
+     */
+    func startRotation(relationshipId: Data, signer: TrialManagement) throws  -> TrialRotation
 
 }
 /**
@@ -1359,6 +1519,159 @@ open func restoreArchive(file: Data, recoveryKey: String, deviceName: String)thr
         FfiConverterData.lower(file),
         FfiConverterString.lower(recoveryKey),
         FfiConverterString.lower(deviceName),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Checks the separately kept self-revocation against the archived public
+     * card. The caller may share the original file with the old contacts.
+     * This check cannot block a local device or confirm remote delivery.
+     *
+     * # Errors
+     * Fails if the archive lacks the old card or the session has expired.
+     */
+open func checkLostDevice(event: Data)throws  -> Bool  {
+    return try  FfiConverterBool.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_check_lost_device(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(event),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Returns no plan for an older archive without its exporting card.
+     *
+     * # Errors
+     * Fails on invalid records or a closed session.
+     */
+open func replacementPlan()throws  -> TrialReplacement?  {
+    return try  FfiConverterOptionTypeTrialReplacement.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_replacement_plan(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Recheck the approved file and apply the enclosed self-revocation atomically.
+     *
+     * # Errors
+     * Rejects a request for information, a different subject or a changed pin.
+     */
+open func applyTrustUpdate(peer: Data, subject: Data, packet: Data)throws   {try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_apply_trust_update(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(peer),
+        FfiConverterData.lower(subject),
+        FfiConverterData.lower(packet),uniffiCallStatus
+    )
+}
+}
+
+    /**
+     * Lists local membership and signed evidence, independently of retained history.
+     *
+     * # Errors
+     * Rejects invalid cards or unavailable storage.
+     */
+open func circleMembers()throws  -> [TrialCircleMember]  {
+    return try  FfiConverterSequenceTypeTrialCircleMember.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_circle_members(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Preview a signed report without changing trust.
+     *
+     * # Errors
+     * Rejects invalid signatures, foreign recipients and non-members.
+     */
+open func inspectTrustUpdate(peer: Data, packet: Data)throws  -> TrialTrustUpdate  {
+    return try  FfiConverterTypeTrialTrustUpdate_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_inspect_trust_update(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(peer),
+        FfiConverterData.lower(packet),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Include only an active pin after explicit confirmation. Previously
+     * admitted members can still be removed after a revocation.
+     *
+     * # Errors
+     * Rejects an unknown pin or an attempt to add a blocked peer.
+     */
+open func setCircleMember(id: Data, enabled: Bool)throws   {try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_set_circle_member(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(id),
+        FfiConverterBool.lower(enabled),uniffiCallStatus
+    )
+}
+}
+
+    /**
+     * Ask a member for a missing event, or forward the exact signed event.
+     * Local distrust alone is never transmitted as a revocation.
+     *
+     * # Errors
+     * Requires two distinct members, current keys and local authorization.
+     */
+open func trustUpdate(peer: Data, subject: Data, signer: TrialManagement)throws  -> Data  {
+    return try  FfiConverterData.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_trust_update(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(peer),
+        FfiConverterData.lower(subject),
+        FfiConverterCallbackInterfaceTrialManagement_lower(signer),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Asks a saved contact for a check with a signed deadline of 24 hours.
+     *
+     * # Errors
+     *
+     * Requires a persistent exchange and an available contact. The errors
+     * of signing and committing a request match those of `request`.
+     */
+open func requestDeferred()throws  -> Data  {
+    return try  FfiConverterData.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_request_deferred(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Asks a saved contact to confirm a payment within 24 hours.
+     *
+     * # Errors
+     *
+     * Rejects invalid terms before authorization. Other failures match
+     * those of `request_deferred`.
+     */
+open func requestPaymentDeferred(payment: TrialPayment)throws  -> Data  {
+    return try  FfiConverterData.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_request_payment_deferred(
+            self.uniffiCloneHandle(),
+        FfiConverterTypeTrialPayment_lower(payment),uniffiCallStatus
     )
 })
 }
@@ -1651,6 +1964,110 @@ open func review(capsule: Data)throws  -> TrialReview  {
 }
 
     /**
+     * Accept the exact reviewed packet. Use the primary's relationship on each
+     * endpoint and the secondary's relationship on the primary.
+     *
+     * # Errors
+     *
+     * Rejects mismatches, expiry, revoked devices, failed authorization and stale storage.
+     */
+open func advanceIntroduction(primaryId: Data, packet: Data, signer: TrialManagement)throws  -> TrialIntroduction  {
+    return try  FfiConverterTypeTrialIntroduction_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_advance_introduction(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(primaryId),
+        FfiConverterData.lower(packet),
+        FfiConverterCallbackInterfaceTrialManagement_lower(signer),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Discard pending data and the outbox. Existing pins stay unchanged.
+     *
+     * # Errors
+     *
+     * Fails when the device cannot save the change.
+     */
+open func cancelIntroduction()throws   {try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_cancel_introduction(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
+}
+
+    /**
+     * Return the committed encrypted packet for redelivery on the same boot.
+     *
+     * # Errors
+     *
+     * Fails on a changed journal or invalidated relationship.
+     */
+open func currentIntroduction()throws  -> TrialIntroduction?  {
+    return try  FfiConverterOptionTypeTrialIntroduction.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_current_introduction(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Ask one selected contact whether the primary may disclose its card to the secondary.
+     *
+     * # Errors
+     *
+     * Requires an admitted pair, a separate active contact, and the primary management keys.
+     */
+open func introduceContact(secondaryId: Data, contactId: Data, signer: TrialManagement)throws  -> TrialIntroduction  {
+    return try  FfiConverterTypeTrialIntroduction_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_introduce_contact(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(secondaryId),
+        FfiConverterData.lower(contactId),
+        FfiConverterCallbackInterfaceTrialManagement_lower(signer),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Return active relationship IDs established through a broker.
+     *
+     * # Errors
+     *
+     * Fails if the journal is stale or inaccessible.
+     */
+open func introducedContacts()throws  -> [Data]  {
+    return try  FfiConverterSequenceData.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_introduced_contacts(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Show the authenticated participant and incoming step without signing or adding a contact.
+     *
+     * # Errors
+     *
+     * Rejects packets for other roles, stale exchanges and invalid proofs.
+     */
+open func previewIntroduction(primaryId: Data, packet: Data)throws  -> TrialIntroduction  {
+    return try  FfiConverterTypeTrialIntroduction_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_preview_introduction(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(primaryId),
+        FfiConverterData.lower(packet),uniffiCallStatus
+    )
+})
+}
+
+    /**
      * Creates an unrelated random tag for one direction of one verified relationship.
      *
      * # Errors
@@ -1840,6 +2257,58 @@ open func selfRevocation(signer: TrialManagement)throws  -> Data  {
         uniffiCallStatus in
     uniffi_pact_trial_fn_method_trialexchange_self_revocation(
             self.uniffiCloneHandle(),
+        FfiConverterCallbackInterfaceTrialManagement_lower(signer),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Verify the selected peer's file. Suspend the old destination before
+     * asking the native signer for the challenge. Retry with the same file.
+     *
+     * # Errors
+     * Rejects stale, malformed or misaddressed messages and storage failures.
+     */
+open func advanceRotation(relationshipId: Data, packet: Data, signer: TrialManagement)throws  -> TrialRotation  {
+    return try  FfiConverterTypeTrialRotation_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_advance_rotation(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(relationshipId),
+        FfiConverterData.lower(packet),
+        FfiConverterCallbackInterfaceTrialManagement_lower(signer),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Read the saved rotation step and its exact file without another signature.
+     *
+     * # Errors
+     * Fails if the journal or contact is unavailable.
+     */
+open func currentRotation(relationshipId: Data)throws  -> TrialRotation  {
+    return try  FfiConverterTypeTrialRotation_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_current_rotation(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(relationshipId),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Reserve a new recipient key and both references for a paired device.
+     *
+     * # Errors
+     * Rejects another unfinished change or a failed signature or commit.
+     */
+open func startRotation(relationshipId: Data, signer: TrialManagement)throws  -> TrialRotation  {
+    return try  FfiConverterTypeTrialRotation_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_start_rotation(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(relationshipId),
         FfiConverterCallbackInterfaceTrialManagement_lower(signer),uniffiCallStatus
     )
 })
@@ -2410,6 +2879,115 @@ public func FfiConverterTypeTrialAction_lift(_ buf: RustBuffer) throws -> TrialA
 #endif
 @Sendable public func FfiConverterTypeTrialAction_lower(_ value: TrialAction) -> RustBuffer {
     return FfiConverterTypeTrialAction.lower(value)
+}
+
+
+/**
+ * A local circle never implies permission to sign for another device.
+ */
+public struct TrialCircleMember: Equatable, Hashable {
+    /**
+     * Stable local selection token, even after a revocation.
+     */
+    public let id: Data
+    /**
+     * Name from the original paired card.
+     */
+    public let name: String
+    /**
+     * Full device identifier from the same card.
+     */
+    public let fingerprint: String
+    /**
+     * Local consent to share trust updates with this circle.
+     */
+    public let member: Bool
+    /**
+     * The strongest evidence available on this installation.
+     */
+    public let status: TrialCircleStatus
+    /**
+     * An introduced route was not confirmed by an in-person pairing.
+     */
+    public let introduced: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * Stable local selection token, even after a revocation.
+         */id: Data,
+        /**
+         * Name from the original paired card.
+         */name: String,
+        /**
+         * Full device identifier from the same card.
+         */fingerprint: String,
+        /**
+         * Local consent to share trust updates with this circle.
+         */member: Bool,
+        /**
+         * The strongest evidence available on this installation.
+         */status: TrialCircleStatus,
+        /**
+         * An introduced route was not confirmed by an in-person pairing.
+         */introduced: Bool) {
+        self.id = id
+        self.name = name
+        self.fingerprint = fingerprint
+        self.member = member
+        self.status = status
+        self.introduced = introduced
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialCircleMember: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialCircleMember: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialCircleMember {
+        return
+            try TrialCircleMember(
+                id: FfiConverterData.read(from: &buf),
+                name: FfiConverterString.read(from: &buf),
+                fingerprint: FfiConverterString.read(from: &buf),
+                member: FfiConverterBool.read(from: &buf),
+                status: FfiConverterTypeTrialCircleStatus.read(from: &buf),
+                introduced: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialCircleMember, into buf: inout [UInt8]) {
+        FfiConverterData.write(value.id, into: &buf)
+        FfiConverterString.write(value.name, into: &buf)
+        FfiConverterString.write(value.fingerprint, into: &buf)
+        FfiConverterBool.write(value.member, into: &buf)
+        FfiConverterTypeTrialCircleStatus.write(value.status, into: &buf)
+        FfiConverterBool.write(value.introduced, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialCircleMember_lift(_ buf: RustBuffer) throws -> TrialCircleMember {
+    return try FfiConverterTypeTrialCircleMember.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialCircleMember_lower(_ value: TrialCircleMember) -> RustBuffer {
+    return FfiConverterTypeTrialCircleMember.lower(value)
 }
 
 
@@ -3068,6 +3646,95 @@ public func FfiConverterTypeTrialHistory_lift(_ buf: RustBuffer) throws -> Trial
 
 
 /**
+ * One step of a private introduction. A preview never contains an outbound packet.
+ */
+public struct TrialIntroduction: Equatable, Hashable {
+    /**
+     * Name from the authenticated card.
+     */
+    public let peerName: String
+    /**
+     * Full device fingerprint.
+     */
+    public let peerId: String
+    /**
+     * Current step, from the consent request (1) to final activation (9).
+     */
+    public let step: UInt32
+    /**
+     * Exact encrypted bytes for the next participant, empty at completion.
+     */
+    public let packet: Data
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * Name from the authenticated card.
+         */peerName: String,
+        /**
+         * Full device fingerprint.
+         */peerId: String,
+        /**
+         * Current step, from the consent request (1) to final activation (9).
+         */step: UInt32,
+        /**
+         * Exact encrypted bytes for the next participant, empty at completion.
+         */packet: Data) {
+        self.peerName = peerName
+        self.peerId = peerId
+        self.step = step
+        self.packet = packet
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialIntroduction: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialIntroduction: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialIntroduction {
+        return
+            try TrialIntroduction(
+                peerName: FfiConverterString.read(from: &buf),
+                peerId: FfiConverterString.read(from: &buf),
+                step: FfiConverterUInt32.read(from: &buf),
+                packet: FfiConverterData.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialIntroduction, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.peerName, into: &buf)
+        FfiConverterString.write(value.peerId, into: &buf)
+        FfiConverterUInt32.write(value.step, into: &buf)
+        FfiConverterData.write(value.packet, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialIntroduction_lift(_ buf: RustBuffer) throws -> TrialIntroduction {
+    return try FfiConverterTypeTrialIntroduction.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialIntroduction_lower(_ value: TrialIntroduction) -> RustBuffer {
+    return FfiConverterTypeTrialIntroduction.lower(value)
+}
+
+
+/**
  * A private code for a direct scan. Only the independent tag can leave Pact for `CloudKit`.
  */
 public struct TrialNotificationInvitation: Equatable, Hashable {
@@ -3625,6 +4292,95 @@ public func FfiConverterTypeTrialRecovery_lift(_ buf: RustBuffer) throws -> Tria
 
 
 /**
+ * Recovery progress for an imported archive. Never a source of signing authority.
+ */
+public struct TrialReplacement: Equatable, Hashable {
+    /**
+     * The public identity that exported this archive.
+     */
+    public let sourceId: String
+    /**
+     * The name on the archived card.
+     */
+    public let sourceName: String
+    /**
+     * The new local fingerprint to compare at the next pairing.
+     */
+    public let replacementId: String
+    /**
+     * Remaining historical contacts. Blocked devices are not suggested.
+     */
+    public let remainingIds: [String]
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * The public identity that exported this archive.
+         */sourceId: String,
+        /**
+         * The name on the archived card.
+         */sourceName: String,
+        /**
+         * The new local fingerprint to compare at the next pairing.
+         */replacementId: String,
+        /**
+         * Remaining historical contacts. Blocked devices are not suggested.
+         */remainingIds: [String]) {
+        self.sourceId = sourceId
+        self.sourceName = sourceName
+        self.replacementId = replacementId
+        self.remainingIds = remainingIds
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialReplacement: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialReplacement: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialReplacement {
+        return
+            try TrialReplacement(
+                sourceId: FfiConverterString.read(from: &buf),
+                sourceName: FfiConverterString.read(from: &buf),
+                replacementId: FfiConverterString.read(from: &buf),
+                remainingIds: FfiConverterSequenceString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialReplacement, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.sourceId, into: &buf)
+        FfiConverterString.write(value.sourceName, into: &buf)
+        FfiConverterString.write(value.replacementId, into: &buf)
+        FfiConverterSequenceString.write(value.remainingIds, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialReplacement_lift(_ buf: RustBuffer) throws -> TrialReplacement {
+    return try FfiConverterTypeTrialReplacement.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialReplacement_lower(_ value: TrialReplacement) -> RustBuffer {
+    return FfiConverterTypeTrialReplacement.lower(value)
+}
+
+
+/**
  * Candidate of ADR-038, for debug and trial builds only. The result of a
  * response.
  */
@@ -4040,6 +4796,75 @@ public func FfiConverterTypeTrialReview_lift(_ buf: RustBuffer) throws -> TrialR
 
 
 /**
+ * Only the saved encrypted packet can be shared with the selected device.
+ */
+public struct TrialRotation: Equatable, Hashable {
+    /**
+     * The step that the user can resume.
+     */
+    public let phase: TrialRotationPhase
+    /**
+     * Empty if no file is ready. A suspended challenge requires the same offer again.
+     */
+    public let packet: Data
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * The step that the user can resume.
+         */phase: TrialRotationPhase,
+        /**
+         * Empty if no file is ready. A suspended challenge requires the same offer again.
+         */packet: Data) {
+        self.phase = phase
+        self.packet = packet
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialRotation: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialRotation: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialRotation {
+        return
+            try TrialRotation(
+                phase: FfiConverterTypeTrialRotationPhase.read(from: &buf),
+                packet: FfiConverterData.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialRotation, into buf: inout [UInt8]) {
+        FfiConverterTypeTrialRotationPhase.write(value.phase, into: &buf)
+        FfiConverterData.write(value.packet, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialRotation_lift(_ buf: RustBuffer) throws -> TrialRotation {
+    return try FfiConverterTypeTrialRotation.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialRotation_lower(_ value: TrialRotation) -> RustBuffer {
+    return FfiConverterTypeTrialRotation.lower(value)
+}
+
+
+/**
  * Candidate of ADR-038, for debug and trial builds only. The position of a
  * signature in the authorization prompts of an operation. With one prompt,
  * both signatures have the step 1 of 1.
@@ -4107,6 +4932,86 @@ public func FfiConverterTypeTrialStep_lift(_ buf: RustBuffer) throws -> TrialSte
 #endif
 @Sendable public func FfiConverterTypeTrialStep_lower(_ value: TrialStep) -> RustBuffer {
     return FfiConverterTypeTrialStep.lower(value)
+}
+
+
+/**
+ * A peer reports only the state they have seen. Absence of a revocation
+ * cannot override a block, change a pin or prove that the device is current.
+ */
+public struct TrialTrustUpdate: Equatable, Hashable {
+    /**
+     * The exact local pin to which this report refers.
+     */
+    public let subject: TrialCircleMember
+    /**
+     * Time claimed by the forwarding device, not a proof of freshness.
+     */
+    public let issuedMillis: UInt64
+    /**
+     * True if this file includes the verified original event.
+     */
+    public let revocation: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * The exact local pin to which this report refers.
+         */subject: TrialCircleMember,
+        /**
+         * Time claimed by the forwarding device, not a proof of freshness.
+         */issuedMillis: UInt64,
+        /**
+         * True if this file includes the verified original event.
+         */revocation: Bool) {
+        self.subject = subject
+        self.issuedMillis = issuedMillis
+        self.revocation = revocation
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialTrustUpdate: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialTrustUpdate: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialTrustUpdate {
+        return
+            try TrialTrustUpdate(
+                subject: FfiConverterTypeTrialCircleMember.read(from: &buf),
+                issuedMillis: FfiConverterUInt64.read(from: &buf),
+                revocation: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialTrustUpdate, into buf: inout [UInt8]) {
+        FfiConverterTypeTrialCircleMember.write(value.subject, into: &buf)
+        FfiConverterUInt64.write(value.issuedMillis, into: &buf)
+        FfiConverterBool.write(value.revocation, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialTrustUpdate_lift(_ buf: RustBuffer) throws -> TrialTrustUpdate {
+    return try FfiConverterTypeTrialTrustUpdate.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialTrustUpdate_lower(_ value: TrialTrustUpdate) -> RustBuffer {
+    return FfiConverterTypeTrialTrustUpdate.lower(value)
 }
 
 
@@ -4186,6 +5091,91 @@ public func FfiConverterTypeTrialActionKind_lift(_ buf: RustBuffer) throws -> Tr
 
 
 /**
+ * A local block has no portable authority.
+ */
+
+public enum TrialCircleStatus: Equatable, Hashable {
+
+    /**
+     * No block recorded here.
+     */
+    case paired
+    /**
+     * Only this installation blocked the device.
+     */
+    case localBlock
+    /**
+     * The signed event is available for forwarding.
+     */
+    case revoked
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialCircleStatus: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialCircleStatus: FfiConverterRustBuffer {
+    typealias SwiftType = TrialCircleStatus
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialCircleStatus {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .paired
+
+        case 2: return .localBlock
+
+        case 3: return .revoked
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: TrialCircleStatus, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case .paired:
+            writeInt(&buf, Int32(1))
+
+
+        case .localBlock:
+            writeInt(&buf, Int32(2))
+
+
+        case .revoked:
+            writeInt(&buf, Int32(3))
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialCircleStatus_lift(_ buf: RustBuffer) throws -> TrialCircleStatus {
+    return try FfiConverterTypeTrialCircleStatus.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialCircleStatus_lower(_ value: TrialCircleStatus) -> RustBuffer {
+    return FfiConverterTypeTrialCircleStatus.lower(value)
+}
+
+
+
+/**
  * Candidate of ADR-038, for debug and trial builds only. How this device
  * verified the link to the contact.
  */
@@ -4200,6 +5190,10 @@ public enum TrialContactLink: Equatable, Hashable {
      * The link is not verified in person.
      */
     case notVerified
+    /**
+     * A linked phone supplied the card. The two endpoints then confirmed their keys directly.
+     */
+    case introduced
 
 
 
@@ -4225,6 +5219,8 @@ public struct FfiConverterTypeTrialContactLink: FfiConverterRustBuffer {
 
         case 2: return .notVerified
 
+        case 3: return .introduced
+
         default: throw UniffiInternalError.unexpectedEnumCase
         }
     }
@@ -4239,6 +5235,10 @@ public struct FfiConverterTypeTrialContactLink: FfiConverterRustBuffer {
 
         case .notVerified:
             writeInt(&buf, Int32(2))
+
+
+        case .introduced:
+            writeInt(&buf, Int32(3))
 
         }
     }
@@ -5268,6 +6268,111 @@ public func FfiConverterTypeTrialReviewTerms_lift(_ buf: RustBuffer) throws -> T
 
 
 /**
+ * The local step of the selected relationship's recipient-key change.
+ */
+
+public enum TrialRotationPhase: Equatable, Hashable {
+
+    /**
+     * No earlier change.
+     */
+    case idle
+    /**
+     * Deliver the offer and wait for the peer's challenge.
+     */
+    case offer
+    /**
+     * Deliver the challenge and wait for proof of possession.
+     */
+    case challenge
+    /**
+     * The new local key is active. Deliver the proof to the peer.
+     */
+    case proof
+    /**
+     * The peer's replacement key is confirmed.
+     */
+    case complete
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialRotationPhase: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialRotationPhase: FfiConverterRustBuffer {
+    typealias SwiftType = TrialRotationPhase
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialRotationPhase {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .idle
+
+        case 2: return .offer
+
+        case 3: return .challenge
+
+        case 4: return .proof
+
+        case 5: return .complete
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: TrialRotationPhase, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case .idle:
+            writeInt(&buf, Int32(1))
+
+
+        case .offer:
+            writeInt(&buf, Int32(2))
+
+
+        case .challenge:
+            writeInt(&buf, Int32(3))
+
+
+        case .proof:
+            writeInt(&buf, Int32(4))
+
+
+        case .complete:
+            writeInt(&buf, Int32(5))
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialRotationPhase_lift(_ buf: RustBuffer) throws -> TrialRotationPhase {
+    return try FfiConverterTypeTrialRotationPhase.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialRotationPhase_lower(_ value: TrialRotationPhase) -> RustBuffer {
+    return FfiConverterTypeTrialRotationPhase.lower(value)
+}
+
+
+
+/**
  * The local state of one authenticated request.
  */
 
@@ -5438,6 +6543,10 @@ public enum TrialTrustState: Equatable, Hashable {
      * New keys are in verification after loss of access.
      */
     case recoveryPending
+    /**
+     * A linked phone introduced the devices without an in-person comparison.
+     */
+    case introduced
 
 
 
@@ -5473,6 +6582,8 @@ public struct FfiConverterTypeTrialTrustState: FfiConverterRustBuffer {
 
         case 7: return .recoveryPending
 
+        case 8: return .introduced
+
         default: throw UniffiInternalError.unexpectedEnumCase
         }
     }
@@ -5507,6 +6618,10 @@ public struct FfiConverterTypeTrialTrustState: FfiConverterRustBuffer {
 
         case .recoveryPending:
             writeInt(&buf, Int32(7))
+
+
+        case .introduced:
+            writeInt(&buf, Int32(8))
 
         }
     }
@@ -6376,6 +7491,30 @@ fileprivate struct FfiConverterOptionTypeTrialContact: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterOptionTypeTrialIntroduction: FfiConverterRustBuffer {
+    typealias SwiftType = TrialIntroduction?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypeTrialIntroduction.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypeTrialIntroduction.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterOptionTypeTrialPayment: FfiConverterRustBuffer {
     typealias SwiftType = TrialPayment?
 
@@ -6392,6 +7531,30 @@ fileprivate struct FfiConverterOptionTypeTrialPayment: FfiConverterRustBuffer {
         switch try readInt(&buf) as Int8 {
         case 0: return nil
         case 1: return try FfiConverterTypeTrialPayment.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterOptionTypeTrialReplacement: FfiConverterRustBuffer {
+    typealias SwiftType = TrialReplacement?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypeTrialReplacement.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypeTrialReplacement.read(from: &buf)
         default: throw UniffiInternalError.unexpectedOptionalTag
         }
     }
@@ -6489,6 +7652,56 @@ fileprivate struct FfiConverterSequenceString: FfiConverterRustBuffer {
         seq.reserveCapacity(Int(len))
         for _ in 0 ..< len {
             seq.append(try FfiConverterString.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceData: FfiConverterRustBuffer {
+    typealias SwiftType = [Data]
+
+    public static func write(_ value: [Data], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterData.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [Data] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [Data]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterData.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeTrialCircleMember: FfiConverterRustBuffer {
+    typealias SwiftType = [TrialCircleMember]
+
+    public static func write(_ value: [TrialCircleMember], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeTrialCircleMember.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [TrialCircleMember] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [TrialCircleMember]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeTrialCircleMember.read(from: &buf))
         }
         return seq
     }
@@ -6894,6 +8107,33 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_method_trialexchange_restore_archive() != 16529) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_pact_trial_checksum_method_trialexchange_check_lost_device() != 1558) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_replacement_plan() != 39946) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_apply_trust_update() != 11717) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_circle_members() != 46927) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_inspect_trust_update() != 39042) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_set_circle_member() != 38039) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_trust_update() != 26703) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_request_deferred() != 25916) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_request_payment_deferred() != 24876) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_pact_trial_checksum_method_trialexchange_accept_device() != 54868) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -6942,6 +8182,24 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_method_trialexchange_review() != 38281) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_pact_trial_checksum_method_trialexchange_advance_introduction() != 61486) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_cancel_introduction() != 33259) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_current_introduction() != 13304) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_introduce_contact() != 42660) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_introduced_contacts() != 50973) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_preview_introduction() != 37524) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_pact_trial_checksum_method_trialexchange_notification_invitation() != 8154) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -6976,6 +8234,15 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_self_revocation() != 28354) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_advance_rotation() != 6753) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_current_rotation() != 21211) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_start_rotation() != 1667) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialqrdecoder_message() != 14074) {

@@ -10,7 +10,7 @@ A `.pact` file (`application/vnd.pact.capsule`) contains the exact bytes of one 
 
 Check the actual length on read. The extension, MIME type and size from a file provider cannot establish validity. Rust checks canonical framing and the object type. The user selects a paired device for a capsule. Verification and replay checks use the same exchange and journal as QR and text. Only an explicit review decision can sign a response. For a public revocation, request confirmation and check both management signatures against a local pin before a change.
 
-Open `.pactdevice` (`application/vnd.pact.device`, up to 32 KiB) only in the [device workflow](0041-verified-device-links.md). Open `.pactarchive` (`application/vnd.pact.archive`, up to 16 MiB) only for [recovery](0043-trial-data-recovery.md).
+Open `.pactdevice` (`application/vnd.pact.device`, up to 64 KiB) only for [device links](0041-verified-device-links.md) and [device changes](0045-device-continuity.md). Keep the smaller proof and event limits in ADR-041. Open `.pactarchive` (`application/vnd.pact.archive`, up to 16 MiB) only for [recovery](0043-trial-data-recovery.md).
 
 ## One foreground radio transfer
 

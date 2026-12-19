@@ -145,6 +145,41 @@
             #expect(recovered.history.first?.intent == list.records.first?.intent)
         }
 
+        @Test(arguments: [false, true])
+        func deferredCheckAndPaymentKeepTheirTermsAfterRestart(payment: Bool) async throws {
+            let a = try await open(true)
+            var b = try await open(false)
+            let id = try await pair(a, b)
+            var draft = PaymentDraft()
+            draft.amount = "500.25"
+            draft.currency = "GEL"
+            draft.account = "ABCD1234"
+            draft.beneficiary = "Ada"
+            draft.purpose = "Rent"
+            let terms: ApprovalTerms =
+                payment ? .claimConfirmation(try await a.preview(draft)) : .contactCheck
+            let packet = try await a.requestDeferred(payment ? draft : nil)
+            let firstReview = try await b.review(capsule: packet)
+            #expect(firstReview.freshness == .deferred)
+            b.lock()
+            b = try await open(false)
+            let snapshot = try await b.perform(.select(id))
+            let review = try #require(snapshot.selected?.review)
+            #expect(review.terms == terms)
+            #expect(review.expiresAt == firstReview.expiresAt)
+            let reply = try await b.decide(review.operationID, decision: .decline)
+            let outcome = try await a.accept(reply: reply)
+            #expect(outcome.decision == .decline)
+            #expect(
+                outcome.facts.contains { fact in
+                    if case .freshness(.deferred, .some) = fact.subject {
+                        return fact.status == .needsAttention
+                    }
+                    return false
+                }
+            )
+        }
+
         @Test func pendingReviewAndResponseSurviveReopen() async throws {
             var a = try await open(true)
             var b = try await open(false)
@@ -198,6 +233,60 @@
             _ = try await b.review(capsule: parsed.packet)
         }
 
+    }
+
+    extension JournalTests {
+        @Test func rotateReceiveKeyAndUseBothRoutesAfterRestart() async throws {
+            let a = try await open(true)
+            let b = try await open(false)
+            let id = try await pair(a, b)
+            let initial = try await a.portable(.startRotation(id), deviceName: "A")
+            guard case .rotation(let offer) = initial else {
+                Issue.record("Expected an offer"); return
+            }
+            #expect(offer.phase == .offer)
+            a.lock()
+            let resumed = try await open(true)
+            let saved = try await resumed.portable(.rotation(id), deviceName: "A")
+            guard case .rotation(let step) = saved else { Issue.record("Lost the offer"); return }
+            #expect(step.packet == offer.packet)
+            let waiting = try await resumed.perform(.select(id))
+            #expect(waiting.selected == nil)
+            #expect(waiting.pausedRelationship == id)
+            let answer = try await b.portable(.advanceRotation(id, step.packet), deviceName: "B")
+            guard case .rotation(let challenge) = answer else {
+                Issue.record("Expected a challenge"); return
+            }
+            #expect(challenge.phase == .challenge)
+            let pending = try await b.perform(.select(id))
+            #expect(pending.selected == nil)
+            #expect(pending.pausedRelationship == id)
+            let verified = try await resumed.portable(
+                .advanceRotation(id, challenge.packet),
+                deviceName: "A"
+            )
+            guard case .rotation(let proof) = verified else {
+                Issue.record("Expected a proof"); return
+            }
+            #expect(proof.phase == .proof)
+            let result = try await b.portable(.advanceRotation(id, proof.packet), deviceName: "B")
+            guard case .rotation(let change) = result else {
+                Issue.record("Expected completion"); return
+            }
+            #expect(change.phase == .complete)
+            #expect(change.packet.isEmpty)
+            for engine in [resumed, b] {
+                let ready = try await engine.perform(.select(id))
+                #expect(ready.selected?.contact.id == id)
+                #expect(ready.pausedRelationship == nil)
+            }
+            let packet = try await b.requestContactCheck()
+            let review = try await resumed.review(capsule: packet)
+            let reply = try await resumed.decide(review.operationID, decision: .approve)
+            let outcome = try await b.accept(reply: reply)
+            #expect(outcome.decision == .approve)
+        }
+
         @Test func linksNeedBothSignaturesAndSurviveReopen() async throws {
             let a = try await open(true)
             let b = try await open(false)
@@ -222,6 +311,43 @@
             #expect(links.count == 1)
             #expect(links.first?.event == event)
             #expect(try await reopened.perform(.list).contacts.count == 1)
+        }
+
+        @Test func replacementChecksOnlyTheOldPhonesRevocation() async throws {
+            let a = try await open(true)
+            let b = try await open(false)
+            _ = try await pair(a, b)
+            let saved = try await a.perform(.createRevocation)
+            let event = try #require(saved.revocation)
+            let otherFile = try await b.perform(.createRevocation)
+            let otherEvent = try #require(otherFile.revocation)
+            let archive = try await a.portable(.export(haptics: true), deviceName: "A")
+            guard case .archive(let file, let key) = archive else {
+                Issue.record("No archive"); return
+            }
+            let fresh = try await TrialEngines.persistent(
+                signer: SoftwareTrialSigner(),
+                journal: Storage(),
+                authorizationPrompts: 2
+            )
+            let result = try await fresh.portable(.restore(file: file, key: key), deviceName: "C")
+            guard case .recovered(let rows) = result else {
+                Issue.record("No restored data"); return
+            }
+            let plan = try #require(rows.replacement)
+            #expect(plan.sourceName == "A")
+            #expect(plan.sourceID != plan.replacementID)
+            #expect(plan.remainingIDs == rows.contacts.map(\.fingerprint))
+            for input in [otherEvent, Data(event.dropLast()), event] {
+                let command = PortableAction.checkLostDevice(input)
+                #expect(!command.signs)
+                let response = try await fresh.portable(command, deviceName: "C")
+                guard case .checkedLostDevice(let valid) = response else {
+                    Issue.record("No verification result"); return
+                }
+                #expect(valid == (input == event))
+            }
+            #expect(try await fresh.perform(.list).contacts.isEmpty)
         }
 
         @Test func archiveRestoresOnlyRecordsAndDoesNotTransferTrust() async throws {
@@ -268,6 +394,7 @@
             )
             let cleared = try await reopened.portable(.clear, deviceName: "C")
             guard case .recovered(let empty) = cleared else { Issue.record("No result"); return }
+            #expect(empty.replacement == nil)
             #expect(empty.contacts.isEmpty && empty.history.isEmpty && empty.haptics == nil)
             #expect(try await reopened.perform(.list).hasIdentity)
         }
@@ -299,6 +426,45 @@
             let own = try await a.perform(.createRevocation)
             #expect(own.revocation != nil)
             await #expect(throws: TrialFailure.self) { try await a.perform(.select(id)) }
+        }
+
+        @Test func aCircleMemberCanForwardButCannotRevokeAnotherPhone() async throws {
+            let a = try await open(true)
+            let b = try await open(false)
+            let c = try await TrialEngines.persistent(
+                signer: SoftwareTrialSigner(),
+                journal: Storage(),
+                authorizationPrompts: 2
+            )
+            let peer = try await pair(a, b)
+            _ = try await pair(a, c)
+            _ = try await pair(b, c)
+            let alice = try await a.perform(.list)
+            let boris = try await b.perform(.list)
+            let subject = try #require(alice.contacts.first { $0.id != peer })
+            let other = try #require(boris.contacts.first { $0.id != peer })
+            for id in [peer, subject.id] {
+                _ = try await a.portable(.membership(id, true), deviceName: "A")
+            }
+            for id in [peer, other.id] {
+                _ = try await b.portable(.membership(id, true), deviceName: "B")
+            }
+            let lost = try await c.perform(.createRevocation)
+            _ = try await b.perform(.applyRevocation(#require(lost.revocation)))
+            let output = try await b.portable(.report(peer, other.id), deviceName: "B")
+            guard case .report(let data) = output else { Issue.record("Missing update"); return }
+            let preview = try await a.portable(.inspectReport(peer, data), deviceName: "A")
+            guard case .inspected(let result) = preview else {
+                Issue.record("Missing preview"); return
+            }
+            #expect(result.revocation)
+            #expect(result.subject.id == subject.id)
+            #expect(!result.subject.blocked)
+            _ = try await a.portable(.applyReport(peer, subject.id, data), deviceName: "A")
+            a.lock()
+            let reopened = try await open(true)
+            let list = try await reopened.perform(.list)
+            #expect(list.contacts.map(\.id) == [peer])
         }
     }
 #endif

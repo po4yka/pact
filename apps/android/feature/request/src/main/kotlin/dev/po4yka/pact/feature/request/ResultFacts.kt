@@ -62,8 +62,12 @@ private fun ResultFact.label(): String {
     return when (val subject = subject) {
         is FactSubject.ContactLink ->
             stringResource(
-                if (subject.verifiedInPerson && !failed) R.string.fact_link_verified
-                else R.string.fact_link_not_verified,
+                when {
+                    subject.origin == FactSubject.ContactLink.Origin.Introduced ->
+                        R.string.fact_link_introduced
+                    subject.verifiedInPerson && !failed -> R.string.fact_link_verified
+                    else -> R.string.fact_link_not_verified
+                },
             )
         FactSubject.ResponseOwner ->
             stringResource(
@@ -112,9 +116,9 @@ private fun freshLabel(subject: FactSubject.Fresh, status: FactStatus): String {
     val delay = subject.delaySeconds
     return when {
         status == FactStatus.Failed -> stringResource(R.string.fact_fresh_failed)
-        status == FactStatus.NeedsAttention -> stringResource(R.string.fact_fresh_check)
         subject.profile == Freshness.Deferred && delay != null ->
             stringResource(R.string.fact_fresh_delay, delayText(delay))
+        status == FactStatus.NeedsAttention -> stringResource(R.string.fact_fresh_check)
         else -> stringResource(R.string.fact_fresh_current)
     }
 }

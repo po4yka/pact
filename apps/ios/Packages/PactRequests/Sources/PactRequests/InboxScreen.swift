@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import PactCoreFFI
+#if DEBUG
+    import PactDesign
+#endif
 import SwiftUI
 
 /// The inbox of the requests area: the open request of the contact, the
@@ -22,6 +25,7 @@ struct InboxScreen: View {
     @State private var composing = false
     #if DEBUG
         @State private var proposing = false
+        @State private var confirmingDeferred = false
     #endif
     @State private var confirmingEnd = false
 
@@ -91,6 +95,25 @@ struct InboxScreen: View {
             }
         }
         #if DEBUG
+            .sheet(isPresented: $confirmingDeferred) {
+                if let directory, directory.inbox === model, let contact = model.selectedContact {
+                    ConfirmationSheet(
+                        title: requestsText("Allow 24 hours to reply"),
+                        message: replyWindowWarning,
+                        detail: contact.name + " · " + contact.fingerprint,
+                        action: requestsText("Send a 24-hour contact check"),
+                        destructive: false,
+                        identifier: "inbox.deferredConfirmation"
+                    ) {
+                        Task {
+                            guard directory.inbox === model, contact.id == model.selectedContact?.id
+                            else { return }
+                            await model.sendDeferred()
+                        }
+                    }
+                    .privacyCover()
+                }
+            }
             .sheet(isPresented: $proposing) {
                 if let directory, directory.inbox === model {
                     ActionForm(model: model, directory: directory)
@@ -232,23 +255,35 @@ struct InboxScreen: View {
         .accessibilityIdentifier(identifier)
     }
 
+    private var immediateCheck: some View {
+        Button {
+            Task { await model.sendContactCheck() }
+        } label: {
+            Text(requestsText("Send a contact check"))
+                .font(.title3.bold())
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.borderedProminent)
+        .controlSize(.large)
+        .listRowBackground(Color.clear)
+        .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
+        .listRowSeparator(.hidden)
+        .accessibilityIdentifier("inbox.sendContactCheck")
+    }
+
     @ViewBuilder private var actions: some View {
         Section {
             if !model.outgoing, model.incoming == nil {
-                Button {
-                    Task { await model.sendContactCheck() }
-                } label: {
-                    Text(requestsText("Send a contact check"))
-                        .font(.title3.bold())
-                        .multilineTextAlignment(.center)
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .listRowBackground(Color.clear)
-                .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
-                .listRowSeparator(.hidden)
-                .accessibilityIdentifier("inbox.sendContactCheck")
+                immediateCheck
+                #if DEBUG
+                    if directory != nil, model.selectedContact != nil {
+                        Button(requestsText("Send a 24-hour contact check")) {
+                            confirmingDeferred = true
+                        }
+                        .accessibilityIdentifier("inbox.deferred")
+                    }
+                #endif
                 if model.payments != nil {
                     Button(requestsText("Payment request")) { composing = true }
                         .accessibilityIdentifier("inbox.payment")
@@ -288,3 +323,11 @@ struct InboxScreen: View {
         }
     }
 }
+
+#if DEBUG
+    var replyWindowWarning: LocalizedStringResource {
+        requestsText(
+            "The request stays open for up to 24 hours instead of 5 minutes. After a restart, the time check depends on the device clock."
+        )
+    }
+#endif

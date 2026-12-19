@@ -883,6 +883,24 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_restore_archive(
     ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_check_lost_device(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_replacement_plan(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_apply_trust_update(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_circle_members(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_inspect_trust_update(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_set_circle_member(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_trust_update(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_request_deferred(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_request_payment_deferred(
+    ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_accept_device(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_admit_device(
@@ -915,6 +933,18 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_review(
     ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_advance_introduction(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_cancel_introduction(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_current_introduction(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_introduce_contact(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_introduced_contacts(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_preview_introduction(
+    ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_notification_invitation(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_notification_tag(
@@ -938,6 +968,12 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_pact_trial_checksum_method_trialexchange_revoke(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_self_revocation(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_advance_rotation(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_current_rotation(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_start_rotation(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialqrdecoder_message(
     ): Int
@@ -1031,6 +1067,24 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_restore_archive(`ptr`: Long,`file`: RustBuffer.ByValue,`recoveryKey`: RustBuffer.ByValue,`deviceName`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_check_lost_device(`ptr`: Long,`event`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): Byte
+    external fun uniffi_pact_trial_fn_method_trialexchange_replacement_plan(`ptr`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_apply_trust_update(`ptr`: Long,`peer`: RustBuffer.ByValue,`subject`: RustBuffer.ByValue,`packet`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): Unit
+    external fun uniffi_pact_trial_fn_method_trialexchange_circle_members(`ptr`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_inspect_trust_update(`ptr`: Long,`peer`: RustBuffer.ByValue,`packet`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_set_circle_member(`ptr`: Long,`id`: RustBuffer.ByValue,`enabled`: Byte,uniffi_out_err: Pointer,
+    ): Unit
+    external fun uniffi_pact_trial_fn_method_trialexchange_trust_update(`ptr`: Long,`peer`: RustBuffer.ByValue,`subject`: RustBuffer.ByValue,`signer`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_request_deferred(`ptr`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_request_payment_deferred(`ptr`: Long,`payment`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_accept_device(`ptr`: Long,`event`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): Unit
     external fun uniffi_pact_trial_fn_method_trialexchange_admit_device(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,`proof`: RustBuffer.ByValue,`signer`: Long,uniffi_out_err: Pointer,
@@ -1063,6 +1117,18 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_review(`ptr`: Long,`capsule`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_advance_introduction(`ptr`: Long,`primaryId`: RustBuffer.ByValue,`packet`: RustBuffer.ByValue,`signer`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_cancel_introduction(`ptr`: Long,uniffi_out_err: Pointer,
+    ): Unit
+    external fun uniffi_pact_trial_fn_method_trialexchange_current_introduction(`ptr`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_introduce_contact(`ptr`: Long,`secondaryId`: RustBuffer.ByValue,`contactId`: RustBuffer.ByValue,`signer`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_introduced_contacts(`ptr`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_preview_introduction(`ptr`: Long,`primaryId`: RustBuffer.ByValue,`packet`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_notification_invitation(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_notification_tag(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,`code`: RustBuffer.ByValue,`pendingPacket`: RustBuffer.ByValue,uniffi_out_err: Pointer,
@@ -1086,6 +1152,12 @@ internal object UniffiLib {
     external fun uniffi_pact_trial_fn_method_trialexchange_revoke(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): Unit
     external fun uniffi_pact_trial_fn_method_trialexchange_self_revocation(`ptr`: Long,`signer`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_advance_rotation(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,`packet`: RustBuffer.ByValue,`signer`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_current_rotation(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_start_rotation(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,`signer`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_clone_trialqrdecoder(`handle`: Long,uniffi_out_err: Pointer,
     ): Long
@@ -1320,6 +1392,33 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_restore_archive() and 0xFFFF) != 16529) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_check_lost_device() and 0xFFFF) != 1558) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_replacement_plan() and 0xFFFF) != 39946) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_apply_trust_update() and 0xFFFF) != 11717) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_circle_members() and 0xFFFF) != 46927) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_inspect_trust_update() and 0xFFFF) != 39042) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_set_circle_member() and 0xFFFF) != 38039) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_trust_update() and 0xFFFF) != 26703) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_request_deferred() and 0xFFFF) != 25916) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_request_payment_deferred() and 0xFFFF) != 24876) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_accept_device() and 0xFFFF) != 54868) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -1368,6 +1467,24 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_review() and 0xFFFF) != 38281) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_advance_introduction() and 0xFFFF) != 61486) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_cancel_introduction() and 0xFFFF) != 33259) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_current_introduction() and 0xFFFF) != 13304) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_introduce_contact() and 0xFFFF) != 42660) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_introduced_contacts() and 0xFFFF) != 50973) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_preview_introduction() and 0xFFFF) != 37524) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_notification_invitation() and 0xFFFF) != 8154) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -1402,6 +1519,15 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_self_revocation() and 0xFFFF) != 28354) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_advance_rotation() and 0xFFFF) != 6753) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_current_rotation() and 0xFFFF) != 21211) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_start_rotation() and 0xFFFF) != 1667) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialqrdecoder_message() and 0xFFFF) != 14074) {
@@ -2333,6 +2459,86 @@ public interface TrialExchangeInterface {
     fun `restoreArchive`(`file`: kotlin.ByteArray, `recoveryKey`: kotlin.String, `deviceName`: kotlin.String): TrialRecovery
 
     /**
+     * Checks the separately kept self-revocation against the archived public
+     * card. The caller may share the original file with the old contacts.
+     * This check cannot block a local device or confirm remote delivery.
+     *
+     * # Errors
+     * Fails if the archive lacks the old card or the session has expired.
+     */
+    fun `checkLostDevice`(`event`: kotlin.ByteArray): kotlin.Boolean
+
+    /**
+     * Returns no plan for an older archive without its exporting card.
+     *
+     * # Errors
+     * Fails on invalid records or a closed session.
+     */
+    fun `replacementPlan`(): TrialReplacement?
+
+    /**
+     * Recheck the approved file and apply the enclosed self-revocation atomically.
+     *
+     * # Errors
+     * Rejects a request for information, a different subject or a changed pin.
+     */
+    fun `applyTrustUpdate`(`peer`: kotlin.ByteArray, `subject`: kotlin.ByteArray, `packet`: kotlin.ByteArray)
+
+    /**
+     * Lists local membership and signed evidence, independently of retained history.
+     *
+     * # Errors
+     * Rejects invalid cards or unavailable storage.
+     */
+    fun `circleMembers`(): List<TrialCircleMember>
+
+    /**
+     * Preview a signed report without changing trust.
+     *
+     * # Errors
+     * Rejects invalid signatures, foreign recipients and non-members.
+     */
+    fun `inspectTrustUpdate`(`peer`: kotlin.ByteArray, `packet`: kotlin.ByteArray): TrialTrustUpdate
+
+    /**
+     * Include only an active pin after explicit confirmation. Previously
+     * admitted members can still be removed after a revocation.
+     *
+     * # Errors
+     * Rejects an unknown pin or an attempt to add a blocked peer.
+     */
+    fun `setCircleMember`(`id`: kotlin.ByteArray, `enabled`: kotlin.Boolean)
+
+    /**
+     * Ask a member for a missing event, or forward the exact signed event.
+     * Local distrust alone is never transmitted as a revocation.
+     *
+     * # Errors
+     * Requires two distinct members, current keys and local authorization.
+     */
+    fun `trustUpdate`(`peer`: kotlin.ByteArray, `subject`: kotlin.ByteArray, `signer`: TrialManagement): kotlin.ByteArray
+
+    /**
+     * Asks a saved contact for a check with a signed deadline of 24 hours.
+     *
+     * # Errors
+     *
+     * Requires a persistent exchange and an available contact. The errors
+     * of signing and committing a request match those of `request`.
+     */
+    fun `requestDeferred`(): kotlin.ByteArray
+
+    /**
+     * Asks a saved contact to confirm a payment within 24 hours.
+     *
+     * # Errors
+     *
+     * Rejects invalid terms before authorization. Other failures match
+     * those of `request_deferred`.
+     */
+    fun `requestPaymentDeferred`(`payment`: TrialPayment): kotlin.ByteArray
+
+    /**
      * Record a public admission between two locally verified devices.
      * A repeat of the same event does not create a second record.
      *
@@ -2496,6 +2702,61 @@ public interface TrialExchangeInterface {
     fun `review`(`capsule`: kotlin.ByteArray): TrialReview
 
     /**
+     * Accept the exact reviewed packet. Use the primary's relationship on each
+     * endpoint and the secondary's relationship on the primary.
+     *
+     * # Errors
+     *
+     * Rejects mismatches, expiry, revoked devices, failed authorization and stale storage.
+     */
+    fun `advanceIntroduction`(`primaryId`: kotlin.ByteArray, `packet`: kotlin.ByteArray, `signer`: TrialManagement): TrialIntroduction
+
+    /**
+     * Discard pending data and the outbox. Existing pins stay unchanged.
+     *
+     * # Errors
+     *
+     * Fails when the device cannot save the change.
+     */
+    fun `cancelIntroduction`()
+
+    /**
+     * Return the committed encrypted packet for redelivery on the same boot.
+     *
+     * # Errors
+     *
+     * Fails on a changed journal or invalidated relationship.
+     */
+    fun `currentIntroduction`(): TrialIntroduction?
+
+    /**
+     * Ask one selected contact whether the primary may disclose its card to the secondary.
+     *
+     * # Errors
+     *
+     * Requires an admitted pair, a separate active contact, and the primary management keys.
+     */
+    fun `introduceContact`(`secondaryId`: kotlin.ByteArray, `contactId`: kotlin.ByteArray, `signer`: TrialManagement): TrialIntroduction
+
+    /**
+     * Return active relationship IDs established through a broker.
+     *
+     * # Errors
+     *
+     * Fails if the journal is stale or inaccessible.
+     */
+    fun `introducedContacts`(): List<kotlin.ByteArray>
+
+    /**
+     * Show the authenticated participant and incoming step without signing or adding a contact.
+     *
+     * # Errors
+     *
+     * Rejects packets for other roles, stale exchanges and invalid proofs.
+     */
+    fun `previewIntroduction`(`primaryId`: kotlin.ByteArray, `packet`: kotlin.ByteArray): TrialIntroduction
+
+    /**
      * Creates an unrelated random tag for one direction of one verified relationship.
      *
      * # Errors
@@ -2602,6 +2863,31 @@ public interface TrialExchangeInterface {
      * Fails before setup, on cancellation, or if either management signature is invalid.
      */
     fun `selfRevocation`(`signer`: TrialManagement): kotlin.ByteArray
+
+    /**
+     * Verify the selected peer's file. Suspend the old destination before
+     * asking the native signer for the challenge. Retry with the same file.
+     *
+     * # Errors
+     * Rejects stale, malformed or misaddressed messages and storage failures.
+     */
+    fun `advanceRotation`(`relationshipId`: kotlin.ByteArray, `packet`: kotlin.ByteArray, `signer`: TrialManagement): TrialRotation
+
+    /**
+     * Read the saved rotation step and its exact file without another signature.
+     *
+     * # Errors
+     * Fails if the journal or contact is unavailable.
+     */
+    fun `currentRotation`(`relationshipId`: kotlin.ByteArray): TrialRotation
+
+    /**
+     * Reserve a new recipient key and both references for a paired device.
+     *
+     * # Errors
+     * Rejects another unfinished change or a failed signature or commit.
+     */
+    fun `startRotation`(`relationshipId`: kotlin.ByteArray, `signer`: TrialManagement): TrialRotation
 
     companion object
 }
@@ -2863,6 +3149,204 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
         FfiConverterByteArray.lower(`file`),
         FfiConverterString.lower(`recoveryKey`),
         FfiConverterString.lower(`deviceName`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Checks the separately kept self-revocation against the archived public
+     * card. The caller may share the original file with the old contacts.
+     * This check cannot block a local device or confirm remote delivery.
+     *
+     * # Errors
+     * Fails if the archive lacks the old card or the session has expired.
+     */
+    @Throws(TrialException::class)override fun `checkLostDevice`(`event`: kotlin.ByteArray): kotlin.Boolean {
+            return FfiConverterBoolean.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_check_lost_device(
+        it,
+
+        FfiConverterByteArray.lower(`event`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Returns no plan for an older archive without its exporting card.
+     *
+     * # Errors
+     * Fails on invalid records or a closed session.
+     */
+    @Throws(TrialException::class)override fun `replacementPlan`(): TrialReplacement? {
+            return FfiConverterOptionalTypeTrialReplacement.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_replacement_plan(
+        it,
+        _status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Recheck the approved file and apply the enclosed self-revocation atomically.
+     *
+     * # Errors
+     * Rejects a request for information, a different subject or a changed pin.
+     */
+    @Throws(TrialException::class)override fun `applyTrustUpdate`(`peer`: kotlin.ByteArray, `subject`: kotlin.ByteArray, `packet`: kotlin.ByteArray)
+        =
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_apply_trust_update(
+        it,
+
+        FfiConverterByteArray.lower(`peer`),
+        FfiConverterByteArray.lower(`subject`),
+        FfiConverterByteArray.lower(`packet`),_status)
+}
+    }
+
+
+
+
+    /**
+     * Lists local membership and signed evidence, independently of retained history.
+     *
+     * # Errors
+     * Rejects invalid cards or unavailable storage.
+     */
+    @Throws(TrialException::class)override fun `circleMembers`(): List<TrialCircleMember> {
+            return FfiConverterSequenceTypeTrialCircleMember.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_circle_members(
+        it,
+        _status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Preview a signed report without changing trust.
+     *
+     * # Errors
+     * Rejects invalid signatures, foreign recipients and non-members.
+     */
+    @Throws(TrialException::class)override fun `inspectTrustUpdate`(`peer`: kotlin.ByteArray, `packet`: kotlin.ByteArray): TrialTrustUpdate {
+            return FfiConverterTypeTrialTrustUpdate.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_inspect_trust_update(
+        it,
+
+        FfiConverterByteArray.lower(`peer`),
+        FfiConverterByteArray.lower(`packet`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Include only an active pin after explicit confirmation. Previously
+     * admitted members can still be removed after a revocation.
+     *
+     * # Errors
+     * Rejects an unknown pin or an attempt to add a blocked peer.
+     */
+    @Throws(TrialException::class)override fun `setCircleMember`(`id`: kotlin.ByteArray, `enabled`: kotlin.Boolean)
+        =
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_set_circle_member(
+        it,
+
+        FfiConverterByteArray.lower(`id`),
+        FfiConverterBoolean.lower(`enabled`),_status)
+}
+    }
+
+
+
+
+    /**
+     * Ask a member for a missing event, or forward the exact signed event.
+     * Local distrust alone is never transmitted as a revocation.
+     *
+     * # Errors
+     * Requires two distinct members, current keys and local authorization.
+     */
+    @Throws(TrialException::class)override fun `trustUpdate`(`peer`: kotlin.ByteArray, `subject`: kotlin.ByteArray, `signer`: TrialManagement): kotlin.ByteArray {
+            return FfiConverterByteArray.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_trust_update(
+        it,
+
+        FfiConverterByteArray.lower(`peer`),
+        FfiConverterByteArray.lower(`subject`),
+        FfiConverterTypeTrialManagement.lower(`signer`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Asks a saved contact for a check with a signed deadline of 24 hours.
+     *
+     * # Errors
+     *
+     * Requires a persistent exchange and an available contact. The errors
+     * of signing and committing a request match those of `request`.
+     */
+    @Throws(TrialException::class)override fun `requestDeferred`(): kotlin.ByteArray {
+            return FfiConverterByteArray.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_request_deferred(
+        it,
+        _status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Asks a saved contact to confirm a payment within 24 hours.
+     *
+     * # Errors
+     *
+     * Rejects invalid terms before authorization. Other failures match
+     * those of `request_deferred`.
+     */
+    @Throws(TrialException::class)override fun `requestPaymentDeferred`(`payment`: TrialPayment): kotlin.ByteArray {
+            return FfiConverterByteArray.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_request_payment_deferred(
+        it,
+
+        FfiConverterTypeTrialPayment.lower(`payment`),_status)
 }
     }
     )
@@ -3237,6 +3721,140 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
 
 
     /**
+     * Accept the exact reviewed packet. Use the primary's relationship on each
+     * endpoint and the secondary's relationship on the primary.
+     *
+     * # Errors
+     *
+     * Rejects mismatches, expiry, revoked devices, failed authorization and stale storage.
+     */
+    @Throws(TrialException::class)override fun `advanceIntroduction`(`primaryId`: kotlin.ByteArray, `packet`: kotlin.ByteArray, `signer`: TrialManagement): TrialIntroduction {
+            return FfiConverterTypeTrialIntroduction.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_advance_introduction(
+        it,
+
+        FfiConverterByteArray.lower(`primaryId`),
+        FfiConverterByteArray.lower(`packet`),
+        FfiConverterTypeTrialManagement.lower(`signer`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Discard pending data and the outbox. Existing pins stay unchanged.
+     *
+     * # Errors
+     *
+     * Fails when the device cannot save the change.
+     */
+    @Throws(TrialException::class)override fun `cancelIntroduction`()
+        =
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_cancel_introduction(
+        it,
+        _status)
+}
+    }
+
+
+
+
+    /**
+     * Return the committed encrypted packet for redelivery on the same boot.
+     *
+     * # Errors
+     *
+     * Fails on a changed journal or invalidated relationship.
+     */
+    @Throws(TrialException::class)override fun `currentIntroduction`(): TrialIntroduction? {
+            return FfiConverterOptionalTypeTrialIntroduction.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_current_introduction(
+        it,
+        _status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Ask one selected contact whether the primary may disclose its card to the secondary.
+     *
+     * # Errors
+     *
+     * Requires an admitted pair, a separate active contact, and the primary management keys.
+     */
+    @Throws(TrialException::class)override fun `introduceContact`(`secondaryId`: kotlin.ByteArray, `contactId`: kotlin.ByteArray, `signer`: TrialManagement): TrialIntroduction {
+            return FfiConverterTypeTrialIntroduction.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_introduce_contact(
+        it,
+
+        FfiConverterByteArray.lower(`secondaryId`),
+        FfiConverterByteArray.lower(`contactId`),
+        FfiConverterTypeTrialManagement.lower(`signer`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Return active relationship IDs established through a broker.
+     *
+     * # Errors
+     *
+     * Fails if the journal is stale or inaccessible.
+     */
+    @Throws(TrialException::class)override fun `introducedContacts`(): List<kotlin.ByteArray> {
+            return FfiConverterSequenceByteArray.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_introduced_contacts(
+        it,
+        _status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Show the authenticated participant and incoming step without signing or adding a contact.
+     *
+     * # Errors
+     *
+     * Rejects packets for other roles, stale exchanges and invalid proofs.
+     */
+    @Throws(TrialException::class)override fun `previewIntroduction`(`primaryId`: kotlin.ByteArray, `packet`: kotlin.ByteArray): TrialIntroduction {
+            return FfiConverterTypeTrialIntroduction.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_preview_introduction(
+        it,
+
+        FfiConverterByteArray.lower(`primaryId`),
+        FfiConverterByteArray.lower(`packet`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
      * Creates an unrelated random tag for one direction of one verified relationship.
      *
      * # Errors
@@ -3483,6 +4101,73 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
     UniffiLib.uniffi_pact_trial_fn_method_trialexchange_self_revocation(
         it,
 
+        FfiConverterTypeTrialManagement.lower(`signer`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Verify the selected peer's file. Suspend the old destination before
+     * asking the native signer for the challenge. Retry with the same file.
+     *
+     * # Errors
+     * Rejects stale, malformed or misaddressed messages and storage failures.
+     */
+    @Throws(TrialException::class)override fun `advanceRotation`(`relationshipId`: kotlin.ByteArray, `packet`: kotlin.ByteArray, `signer`: TrialManagement): TrialRotation {
+            return FfiConverterTypeTrialRotation.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_advance_rotation(
+        it,
+
+        FfiConverterByteArray.lower(`relationshipId`),
+        FfiConverterByteArray.lower(`packet`),
+        FfiConverterTypeTrialManagement.lower(`signer`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Read the saved rotation step and its exact file without another signature.
+     *
+     * # Errors
+     * Fails if the journal or contact is unavailable.
+     */
+    @Throws(TrialException::class)override fun `currentRotation`(`relationshipId`: kotlin.ByteArray): TrialRotation {
+            return FfiConverterTypeTrialRotation.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_current_rotation(
+        it,
+
+        FfiConverterByteArray.lower(`relationshipId`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Reserve a new recipient key and both references for a paired device.
+     *
+     * # Errors
+     * Rejects another unfinished change or a failed signature or commit.
+     */
+    @Throws(TrialException::class)override fun `startRotation`(`relationshipId`: kotlin.ByteArray, `signer`: TrialManagement): TrialRotation {
+            return FfiConverterTypeTrialRotation.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_start_rotation(
+        it,
+
+        FfiConverterByteArray.lower(`relationshipId`),
         FfiConverterTypeTrialManagement.lower(`signer`),_status)
 }
     }
@@ -4352,6 +5037,85 @@ public object FfiConverterTypeTrialAction: FfiConverterRustBuffer<TrialAction> {
 
 
 /**
+ * A local circle never implies permission to sign for another device.
+ */
+data class TrialCircleMember (
+    /**
+     * Stable local selection token, even after a revocation.
+     */
+    val `id`: kotlin.ByteArray
+    ,
+    /**
+     * Name from the original paired card.
+     */
+    val `name`: kotlin.String
+    ,
+    /**
+     * Full device identifier from the same card.
+     */
+    val `fingerprint`: kotlin.String
+    ,
+    /**
+     * Local consent to share trust updates with this circle.
+     */
+    val `member`: kotlin.Boolean
+    ,
+    /**
+     * The strongest evidence available on this installation.
+     */
+    val `status`: TrialCircleStatus
+    ,
+    /**
+     * An introduced route was not confirmed by an in-person pairing.
+     */
+    val `introduced`: kotlin.Boolean
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialCircleMember: FfiConverterRustBuffer<TrialCircleMember> {
+    override fun read(buf: ByteBuffer): TrialCircleMember {
+        return TrialCircleMember(
+            FfiConverterByteArray.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterBoolean.read(buf),
+            FfiConverterTypeTrialCircleStatus.read(buf),
+            FfiConverterBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialCircleMember) = (
+            FfiConverterByteArray.allocationSize(value.`id`) +
+            FfiConverterString.allocationSize(value.`name`) +
+            FfiConverterString.allocationSize(value.`fingerprint`) +
+            FfiConverterBoolean.allocationSize(value.`member`) +
+            FfiConverterTypeTrialCircleStatus.allocationSize(value.`status`) +
+            FfiConverterBoolean.allocationSize(value.`introduced`)
+    )
+
+    override fun write(value: TrialCircleMember, buf: ByteBuffer) {
+            FfiConverterByteArray.write(value.`id`, buf)
+            FfiConverterString.write(value.`name`, buf)
+            FfiConverterString.write(value.`fingerprint`, buf)
+            FfiConverterBoolean.write(value.`member`, buf)
+            FfiConverterTypeTrialCircleStatus.write(value.`status`, buf)
+            FfiConverterBoolean.write(value.`introduced`, buf)
+    }
+}
+
+
+
+/**
  * Candidate of ADR-038, for debug and trial builds only. The two clock
  * readings of the device.
  */
@@ -4818,6 +5582,69 @@ public object FfiConverterTypeTrialHistory: FfiConverterRustBuffer<TrialHistory>
 
 
 /**
+ * One step of a private introduction. A preview never contains an outbound packet.
+ */
+data class TrialIntroduction (
+    /**
+     * Name from the authenticated card.
+     */
+    val `peerName`: kotlin.String
+    ,
+    /**
+     * Full device fingerprint.
+     */
+    val `peerId`: kotlin.String
+    ,
+    /**
+     * Current step, from the consent request (1) to final activation (9).
+     */
+    val `step`: kotlin.UInt
+    ,
+    /**
+     * Exact encrypted bytes for the next participant, empty at completion.
+     */
+    val `packet`: kotlin.ByteArray
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialIntroduction: FfiConverterRustBuffer<TrialIntroduction> {
+    override fun read(buf: ByteBuffer): TrialIntroduction {
+        return TrialIntroduction(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterByteArray.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialIntroduction) = (
+            FfiConverterString.allocationSize(value.`peerName`) +
+            FfiConverterString.allocationSize(value.`peerId`) +
+            FfiConverterUInt.allocationSize(value.`step`) +
+            FfiConverterByteArray.allocationSize(value.`packet`)
+    )
+
+    override fun write(value: TrialIntroduction, buf: ByteBuffer) {
+            FfiConverterString.write(value.`peerName`, buf)
+            FfiConverterString.write(value.`peerId`, buf)
+            FfiConverterUInt.write(value.`step`, buf)
+            FfiConverterByteArray.write(value.`packet`, buf)
+    }
+}
+
+
+
+/**
  * A private code for a direct scan. Only the independent tag can leave Pact for `CloudKit`.
  */
 data class TrialNotificationInvitation (
@@ -5207,6 +6034,69 @@ public object FfiConverterTypeTrialRecovery: FfiConverterRustBuffer<TrialRecover
 
 
 /**
+ * Recovery progress for an imported archive. Never a source of signing authority.
+ */
+data class TrialReplacement (
+    /**
+     * The public identity that exported this archive.
+     */
+    val `sourceId`: kotlin.String
+    ,
+    /**
+     * The name on the archived card.
+     */
+    val `sourceName`: kotlin.String
+    ,
+    /**
+     * The new local fingerprint to compare at the next pairing.
+     */
+    val `replacementId`: kotlin.String
+    ,
+    /**
+     * Remaining historical contacts. Blocked devices are not suggested.
+     */
+    val `remainingIds`: List<kotlin.String>
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialReplacement: FfiConverterRustBuffer<TrialReplacement> {
+    override fun read(buf: ByteBuffer): TrialReplacement {
+        return TrialReplacement(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterSequenceString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialReplacement) = (
+            FfiConverterString.allocationSize(value.`sourceId`) +
+            FfiConverterString.allocationSize(value.`sourceName`) +
+            FfiConverterString.allocationSize(value.`replacementId`) +
+            FfiConverterSequenceString.allocationSize(value.`remainingIds`)
+    )
+
+    override fun write(value: TrialReplacement, buf: ByteBuffer) {
+            FfiConverterString.write(value.`sourceId`, buf)
+            FfiConverterString.write(value.`sourceName`, buf)
+            FfiConverterString.write(value.`replacementId`, buf)
+            FfiConverterSequenceString.write(value.`remainingIds`, buf)
+    }
+}
+
+
+
+/**
  * Candidate of ADR-038, for debug and trial builds only. The result of a
  * response.
  */
@@ -5505,6 +6395,53 @@ public object FfiConverterTypeTrialReview: FfiConverterRustBuffer<TrialReview> {
 
 
 /**
+ * Only the saved encrypted packet can be shared with the selected device.
+ */
+data class TrialRotation (
+    /**
+     * The step that the user can resume.
+     */
+    val `phase`: TrialRotationPhase
+    ,
+    /**
+     * Empty if no file is ready. A suspended challenge requires the same offer again.
+     */
+    val `packet`: kotlin.ByteArray
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialRotation: FfiConverterRustBuffer<TrialRotation> {
+    override fun read(buf: ByteBuffer): TrialRotation {
+        return TrialRotation(
+            FfiConverterTypeTrialRotationPhase.read(buf),
+            FfiConverterByteArray.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialRotation) = (
+            FfiConverterTypeTrialRotationPhase.allocationSize(value.`phase`) +
+            FfiConverterByteArray.allocationSize(value.`packet`)
+    )
+
+    override fun write(value: TrialRotation, buf: ByteBuffer) {
+            FfiConverterTypeTrialRotationPhase.write(value.`phase`, buf)
+            FfiConverterByteArray.write(value.`packet`, buf)
+    }
+}
+
+
+
+/**
  * Candidate of ADR-038, for debug and trial builds only. The position of a
  * signature in the authorization prompts of an operation. With one prompt,
  * both signatures have the step 1 of 1.
@@ -5554,6 +6491,62 @@ public object FfiConverterTypeTrialStep: FfiConverterRustBuffer<TrialStep> {
 
 
 /**
+ * A peer reports only the state they have seen. Absence of a revocation
+ * cannot override a block, change a pin or prove that the device is current.
+ */
+data class TrialTrustUpdate (
+    /**
+     * The exact local pin to which this report refers.
+     */
+    val `subject`: TrialCircleMember
+    ,
+    /**
+     * Time claimed by the forwarding device, not a proof of freshness.
+     */
+    val `issuedMillis`: kotlin.ULong
+    ,
+    /**
+     * True if this file includes the verified original event.
+     */
+    val `revocation`: kotlin.Boolean
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialTrustUpdate: FfiConverterRustBuffer<TrialTrustUpdate> {
+    override fun read(buf: ByteBuffer): TrialTrustUpdate {
+        return TrialTrustUpdate(
+            FfiConverterTypeTrialCircleMember.read(buf),
+            FfiConverterULong.read(buf),
+            FfiConverterBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialTrustUpdate) = (
+            FfiConverterTypeTrialCircleMember.allocationSize(value.`subject`) +
+            FfiConverterULong.allocationSize(value.`issuedMillis`) +
+            FfiConverterBoolean.allocationSize(value.`revocation`)
+    )
+
+    override fun write(value: TrialTrustUpdate, buf: ByteBuffer) {
+            FfiConverterTypeTrialCircleMember.write(value.`subject`, buf)
+            FfiConverterULong.write(value.`issuedMillis`, buf)
+            FfiConverterBoolean.write(value.`revocation`, buf)
+    }
+}
+
+
+
+/**
  * The requester asks for permission to do this action.
  */
 
@@ -5597,6 +6590,53 @@ public object FfiConverterTypeTrialActionKind: FfiConverterRustBuffer<TrialActio
 
 
 /**
+ * A local block has no portable authority.
+ */
+
+enum class TrialCircleStatus {
+
+    /**
+     * No block recorded here.
+     */
+    PAIRED,
+    /**
+     * Only this installation blocked the device.
+     */
+    LOCAL_BLOCK,
+    /**
+     * The signed event is available for forwarding.
+     */
+    REVOKED;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialCircleStatus: FfiConverterRustBuffer<TrialCircleStatus> {
+    override fun read(buf: ByteBuffer) = try {
+        TrialCircleStatus.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: TrialCircleStatus) = 4UL
+
+    override fun write(value: TrialCircleStatus, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
  * Candidate of ADR-038, for debug and trial builds only. How this device
  * verified the link to the contact.
  */
@@ -5610,7 +6650,11 @@ enum class TrialContactLink {
     /**
      * The link is not verified in person.
      */
-    NOT_VERIFIED;
+    NOT_VERIFIED,
+    /**
+     * A linked phone supplied the card. The two endpoints then confirmed their keys directly.
+     */
+    INTRODUCED;
 
 
 
@@ -6516,6 +7560,61 @@ public object FfiConverterTypeTrialReviewTerms : FfiConverterRustBuffer<TrialRev
 
 
 /**
+ * The local step of the selected relationship's recipient-key change.
+ */
+
+enum class TrialRotationPhase {
+
+    /**
+     * No earlier change.
+     */
+    IDLE,
+    /**
+     * Deliver the offer and wait for the peer's challenge.
+     */
+    OFFER,
+    /**
+     * Deliver the challenge and wait for proof of possession.
+     */
+    CHALLENGE,
+    /**
+     * The new local key is active. Deliver the proof to the peer.
+     */
+    PROOF,
+    /**
+     * The peer's replacement key is confirmed.
+     */
+    COMPLETE;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialRotationPhase: FfiConverterRustBuffer<TrialRotationPhase> {
+    override fun read(buf: ByteBuffer) = try {
+        TrialRotationPhase.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: TrialRotationPhase) = 4UL
+
+    override fun write(value: TrialRotationPhase, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
  * The local state of one authenticated request.
  */
 
@@ -6617,7 +7716,11 @@ enum class TrialTrustState {
     /**
      * New keys are in verification after loss of access.
      */
-    RECOVERY_PENDING;
+    RECOVERY_PENDING,
+    /**
+     * A linked phone introduced the devices without an in-person comparison.
+     */
+    INTRODUCED;
 
 
 
@@ -7262,6 +8365,38 @@ public object FfiConverterOptionalTypeTrialContact: FfiConverterRustBuffer<Trial
 /**
  * @suppress
  */
+public object FfiConverterOptionalTypeTrialIntroduction: FfiConverterRustBuffer<TrialIntroduction?> {
+    override fun read(buf: ByteBuffer): TrialIntroduction? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeTrialIntroduction.read(buf)
+    }
+
+    override fun allocationSize(value: TrialIntroduction?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeTrialIntroduction.allocationSize(value)
+        }
+    }
+
+    override fun write(value: TrialIntroduction?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeTrialIntroduction.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterOptionalTypeTrialPayment: FfiConverterRustBuffer<TrialPayment?> {
     override fun read(buf: ByteBuffer): TrialPayment? {
         if (buf.get().toInt() == 0) {
@@ -7284,6 +8419,38 @@ public object FfiConverterOptionalTypeTrialPayment: FfiConverterRustBuffer<Trial
         } else {
             buf.put(1)
             FfiConverterTypeTrialPayment.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalTypeTrialReplacement: FfiConverterRustBuffer<TrialReplacement?> {
+    override fun read(buf: ByteBuffer): TrialReplacement? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeTrialReplacement.read(buf)
+    }
+
+    override fun allocationSize(value: TrialReplacement?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeTrialReplacement.allocationSize(value)
+        }
+    }
+
+    override fun write(value: TrialReplacement?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeTrialReplacement.write(value, buf)
         }
     }
 }
@@ -7408,6 +8575,62 @@ public object FfiConverterSequenceString: FfiConverterRustBuffer<List<kotlin.Str
         buf.putInt(value.size)
         value.iterator().forEach {
             FfiConverterString.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceByteArray: FfiConverterRustBuffer<List<kotlin.ByteArray>> {
+    override fun read(buf: ByteBuffer): List<kotlin.ByteArray> {
+        val len = buf.getInt()
+        return List<kotlin.ByteArray>(len) {
+            FfiConverterByteArray.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<kotlin.ByteArray>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterByteArray.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<kotlin.ByteArray>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterByteArray.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeTrialCircleMember: FfiConverterRustBuffer<List<TrialCircleMember>> {
+    override fun read(buf: ByteBuffer): List<TrialCircleMember> {
+        val len = buf.getInt()
+        return List<TrialCircleMember>(len) {
+            FfiConverterTypeTrialCircleMember.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<TrialCircleMember>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeTrialCircleMember.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<TrialCircleMember>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeTrialCircleMember.write(it, buf)
         }
     }
 }

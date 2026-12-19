@@ -63,18 +63,24 @@ public nonisolated enum ApprovalPromptReason {
 }
 
 extension RequesterTrust {
-    /// The presentation of the trust state of the requester. Each state has
-    /// the same presentation as the trust state of a contact
-    /// (docs/DESIGN.md §3.2).
-    var presentation: TrustStatePresentation {
+    /// A linked phone can introduce a requester without an in-person comparison.
+    var presentation: StatusContent {
         switch self {
-        case .verified: .verified
-        case .unverified: .unverified
-        case .changePending: .changePending
-        case .stale: .stale
-        case .suspended: .suspended
-        case .revoked: .revoked
-        case .recoveryPending: .recoveryPending
+        case .verified: TrustStatePresentation.verified.content
+        case .introduced:
+            StatusContent(
+                role: .attention,
+                symbolName: "exclamationmark.triangle",
+                label: requestsText(
+                    "A linked phone introduced this contact. The keys were not compared in person."
+                )
+            )
+        case .unverified: TrustStatePresentation.unverified.content
+        case .changePending: TrustStatePresentation.changePending.content
+        case .stale: TrustStatePresentation.stale.content
+        case .suspended: TrustStatePresentation.suspended.content
+        case .revoked: TrustStatePresentation.revoked.content
+        case .recoveryPending: TrustStatePresentation.recoveryPending.content
         }
     }
 }
@@ -111,3 +117,42 @@ extension ApprovalError {
         }
     }
 }
+
+#if DEBUG
+    enum DeviceFileFailure {
+        case introduction, rotation, circle
+
+        var message: LocalizedStringResource {
+            switch self {
+            case .introduction:
+                requestsText(
+                    "Could not verify this introduction. Check the selected phone, file and time limit."
+                )
+            case .rotation:
+                requestsText(
+                    "Could not complete the key change. Check the device and file, then reopen the saved step."
+                )
+            case .circle:
+                requestsText(
+                    "Could not verify the update. Check the selected phone and circle on both devices."
+                )
+            }
+        }
+    }
+
+    extension PortableAction {
+        /// The journal closes on rejection. Keep the guidance after the sheet closes.
+        func failureMessage(for error: any Error) -> LocalizedStringResource {
+            guard error as? TrialFailure == .rejected else {
+                return (error as? ApprovalError ?? .internalFailure).journalMessage
+            }
+            switch self {
+            case .previewIntroduction, .advanceIntroduction:
+                return DeviceFileFailure.introduction.message
+            case .advanceRotation: return DeviceFileFailure.rotation.message
+            case .inspectReport, .applyReport: return DeviceFileFailure.circle.message
+            default: return ApprovalError.internalFailure.journalMessage
+            }
+        }
+    }
+#endif

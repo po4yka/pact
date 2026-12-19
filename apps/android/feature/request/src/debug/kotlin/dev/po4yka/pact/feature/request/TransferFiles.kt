@@ -16,10 +16,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 
+private const val MAX_TRANSFER_BYTES = 64 * 1024
+private const val MAX_ARCHIVE_BYTES = 16 * 1024 * 1024
+
 internal enum class Document(val mime: String, val extension: String, val limit: Int) {
-    Packet("application/vnd.pact.capsule", "pact", 65536),
-    Device("application/vnd.pact.device", "pactdevice", 32768),
-    Archive("application/vnd.pact.archive", "pactarchive", 16 * 1024 * 1024),
+    Packet("application/vnd.pact.capsule", "pact", MAX_TRANSFER_BYTES),
+    Device("application/vnd.pact.device", "pactdevice", MAX_TRANSFER_BYTES),
+    Archive("application/vnd.pact.archive", "pactarchive", MAX_ARCHIVE_BYTES),
 }
 
 class TransferProvider : FileProvider() {

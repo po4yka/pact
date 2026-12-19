@@ -118,7 +118,13 @@ private fun TrialKeyDataStatus.toModel(): KeyData =
 private fun TrialFactSubject.toModel(): FactSubject =
     when (this) {
         is TrialFactSubject.ContactLink ->
-            FactSubject.ContactLink(link == TrialContactLink.VERIFIED_IN_PERSON)
+            FactSubject.ContactLink(
+                when (link) {
+                    TrialContactLink.VERIFIED_IN_PERSON -> FactSubject.ContactLink.Origin.InPerson
+                    TrialContactLink.INTRODUCED -> FactSubject.ContactLink.Origin.Introduced
+                    TrialContactLink.NOT_VERIFIED -> FactSubject.ContactLink.Origin.Unverified
+                },
+            )
         TrialFactSubject.ResponseOwner -> FactSubject.ResponseOwner
         is TrialFactSubject.Meaning -> FactSubject.Meaning(intent.toModel(), decision?.toModel())
         is TrialFactSubject.Freshness ->
@@ -144,4 +150,5 @@ private fun TrialTrustState.toModel(): TrustState =
         TrialTrustState.SUSPENDED -> TrustState.Suspended
         TrialTrustState.REVOKED -> TrustState.Revoked
         TrialTrustState.RECOVERY_PENDING -> TrustState.RecoveryPending
+        TrialTrustState.INTRODUCED -> TrustState.Introduced
     }

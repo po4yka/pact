@@ -25,6 +25,7 @@ import dev.po4yka.pact.core.designsystem.StatusRole
 import dev.po4yka.pact.core.designsystem.StatusSymbol
 import dev.po4yka.pact.core.designsystem.TermsRow
 import dev.po4yka.pact.core.designsystem.TermsValueStyle
+import dev.po4yka.pact.core.designsystem.TrustStatePresentation
 import dev.po4yka.pact.core.designsystem.content
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.Consent
@@ -33,6 +34,7 @@ import dev.po4yka.pact.core.ffi.Freshness
 import dev.po4yka.pact.core.ffi.KeyData
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestTerms
+import dev.po4yka.pact.core.ffi.TrustState
 
 /**
  * The review screen of docs/DESIGN.md §5.2, in its order: the contact header, the question, the
@@ -48,7 +50,7 @@ internal fun ReviewContent(model: ReviewModel, select: (Decision) -> Unit, paddi
             ContactHeader(
                 localName = request.requester,
                 deviceName = model.contact.deviceName,
-                status = model.contact.trust.content(),
+                status = model.contact.trust.presentation(),
             )
         }
         item { Paragraph(question(request), Modifier.sensitiveData()) }
@@ -68,6 +70,26 @@ internal fun ReviewContent(model: ReviewModel, select: (Decision) -> Unit, paddi
         item { DecisionBar(request, select, Modifier.padding(16.dp)) }
     }
 }
+
+/** The presentation of the trust state that the core reports. The mapping takes no decision. */
+@Composable
+@ReadOnlyComposable
+private fun TrustState.presentation(): StatusContent =
+    when (this) {
+        TrustState.Unverified -> TrustStatePresentation.Unverified.content()
+        TrustState.Verified -> TrustStatePresentation.Verified.content()
+        TrustState.ChangePending -> TrustStatePresentation.ChangePending.content()
+        TrustState.Stale -> TrustStatePresentation.Stale.content()
+        TrustState.Suspended -> TrustStatePresentation.Suspended.content()
+        TrustState.Revoked -> TrustStatePresentation.Revoked.content()
+        TrustState.RecoveryPending -> TrustStatePresentation.RecoveryPending.content()
+        TrustState.Introduced ->
+            StatusContent(
+                StatusRole.Attention,
+                StatusSymbol.Warning,
+                stringResource(R.string.fact_link_introduced),
+            )
+    }
 
 @Composable
 @ReadOnlyComposable

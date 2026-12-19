@@ -67,7 +67,7 @@ internal fun request(
         firstApprovalCommitted = firstApprovalCommitted,
     )
 
-internal val VERIFIED_CONTACT = ReviewContact("Pixel 10", TrustState.Verified.presentation())
+internal val VERIFIED_CONTACT = ReviewContact("Pixel 10", TrustState.Verified)
 
 /** The shared "spoofed" fixture of both apps: a request that names Anna from an unknown device. */
 internal val SPOOFED_REQUEST =
@@ -75,7 +75,7 @@ internal val SPOOFED_REQUEST =
 
 /** The contact of [SPOOFED_REQUEST], as the review route builds it. */
 internal val SPOOFED_CONTACT =
-    ReviewContact(SPOOFED_REQUEST.requesterDevice, SPOOFED_REQUEST.requesterTrust.presentation())
+    ReviewContact(SPOOFED_REQUEST.requesterDevice, SPOOFED_REQUEST.requesterTrust)
 
 internal fun model(
     request: PreparedRequest = request(),

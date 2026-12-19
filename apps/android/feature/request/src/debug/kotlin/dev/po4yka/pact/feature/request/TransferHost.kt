@@ -47,6 +47,7 @@ fun transferSlots(
                 Column(Modifier.padding(horizontal = 16.dp)) {
                     if (directory) {
                         DeviceActions(model, book)
+                        CircleActions(model, book)
                         ArchiveActions(model, book, haptics, applyHaptics)
                     } else {
                         ReceiveFiles(model, book, input, consumed, radio)

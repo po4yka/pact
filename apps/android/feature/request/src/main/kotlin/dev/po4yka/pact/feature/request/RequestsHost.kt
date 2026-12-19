@@ -13,10 +13,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import dev.po4yka.pact.core.designsystem.PaneBackHandler
-import dev.po4yka.pact.core.designsystem.TrustStatePresentation
 import dev.po4yka.pact.core.designsystem.backPreview
 import dev.po4yka.pact.core.designsystem.rememberBackProgress
-import dev.po4yka.pact.core.ffi.TrustState
 
 /**
  * The Requests destination on the trial path: the inbox, the review of a request, the result, and
@@ -66,7 +64,7 @@ fun RequestsHost(
                 close = model::back,
                 modifier = modifier.backPreview(backProgress),
                 contact = current.contact.label,
-                send = { model.sendPayment(current, it) },
+                send = { draft, deferred -> model.sendPayment(current, draft, deferred) },
             )
         is RequestRoute.History ->
             HistoryScreen(current.records, model, modifier.backPreview(backProgress))
@@ -193,10 +191,7 @@ private fun ReviewRoute(
         remember(route.request) {
             ReviewModel(
                 route.request,
-                ReviewContact(
-                    route.request.requesterDevice,
-                    route.request.requesterTrust.presentation(),
-                ),
+                ReviewContact(route.request.requesterDevice, route.request.requesterTrust),
             )
         }
     RequestScreen(
@@ -236,15 +231,3 @@ private fun SendRoute(
         modifier = modifier,
     )
 }
-
-/** The presentation of the trust state that the core reports. The mapping takes no decision. */
-internal fun TrustState.presentation(): TrustStatePresentation =
-    when (this) {
-        TrustState.Unverified -> TrustStatePresentation.Unverified
-        TrustState.Verified -> TrustStatePresentation.Verified
-        TrustState.ChangePending -> TrustStatePresentation.ChangePending
-        TrustState.Stale -> TrustStatePresentation.Stale
-        TrustState.Suspended -> TrustStatePresentation.Suspended
-        TrustState.Revoked -> TrustStatePresentation.Revoked
-        TrustState.RecoveryPending -> TrustStatePresentation.RecoveryPending
-    }

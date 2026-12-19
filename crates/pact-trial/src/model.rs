@@ -67,6 +67,8 @@ pub enum TrialTrustState {
     Revoked,
     /// New keys are in verification after loss of access.
     RecoveryPending,
+    /// A linked phone introduced the devices without an in-person comparison.
+    Introduced,
 }
 
 impl From<protocol::TrustState> for TrialTrustState {
@@ -221,6 +223,8 @@ pub enum TrialContactLink {
     VerifiedInPerson,
     /// The link is not verified in person.
     NotVerified,
+    /// A linked phone supplied the card. The two endpoints then confirmed their keys directly.
+    Introduced,
 }
 
 /// Candidate of ADR-038, for debug and trial builds only. The intent type of

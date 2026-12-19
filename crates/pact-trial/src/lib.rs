@@ -22,15 +22,22 @@
 mod action;
 mod archive;
 mod capsule;
+mod circle;
+pub use circle::{TrialCircleMember, TrialCircleStatus, TrialTrustUpdate};
+mod deferred;
 mod devices;
 mod error;
 mod exchange;
 mod identity;
+mod introduction;
+pub use introduction::TrialIntroduction;
 mod journal;
 mod persistent;
 mod revocation;
+mod rotation;
 pub use journal::{TrialHistory, TrialResume, TrialStatus, TrialStore};
 pub use revocation::TrialManagement;
+pub use rotation::{TrialRotation, TrialRotationPhase};
 mod model;
 mod name;
 mod native;
@@ -49,7 +56,9 @@ pub use transfer::{
 };
 
 pub use action::{TrialAction, TrialActionKind, TrialDeviceTarget, trial_action_preview};
-pub use archive::{TrialArchive, TrialRecoveredContact, TrialRecovery, trial_check_archive};
+pub use archive::{
+    TrialArchive, TrialRecoveredContact, TrialRecovery, TrialReplacement, trial_check_archive,
+};
 pub use devices::TrialDeviceLink;
 pub use error::TrialError;
 pub use exchange::{TrialComparison, TrialContact, TrialExchange, TrialIntent};

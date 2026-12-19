@@ -38,6 +38,12 @@ In **Contacts**, open the directory and select **Link my devices** after you pai
 
 Select **Export encrypted archive** in **Contacts** to save a `.pactarchive` file. Write down the 64-character recovery key separately before you leave the screen. Anyone with the file and key can read the archived data. On a new installation, open the directory and select **Restore archive** before you pair a device. Open the directory again after restoration. **Recovered data** shows historical contacts and completed records. You can apply the saved haptic setting for this session or delete the recovered data. Pair with each contact again. The archive cannot restore signing authority, pending requests or device keys.
 
+### Deferred requests and device changes in trial builds
+
+Select a saved contact to send a 24-hour check or allow 24 hours for a payment reply. For an introduction, link your own phones first. Ask one contact for consent and follow the prompts on all three phones. For a receive key change, exchange the offer, challenge and proof with the selected contact. In **Trust circle**, include only people who know one another. Exchange a signed request or a saved revocation with another member.
+
+After a restore, check the separately saved revocation against the old phone before you share it. Pair again in person. See the [steps, limits and device checks](../../docs/adr/0045-device-continuity.md).
+
 ### Local request storage
 
 The candidate request store accepts up to 4 MiB of snapshot data in credential-protected, non-backup storage. Each session uses a separate journal key. The system prompt authorizes a Keystore cipher operation that protects or opens this key. A lock cancels the prompt and clears the key from the session. The first authorized open of an earlier trial snapshot adds this protection through the same atomic file update. If a protected snapshot loses its key, Pact does not create a replacement.

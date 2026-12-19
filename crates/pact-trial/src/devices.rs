@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 //! Admission of one secondary device. Both devices first pair in person.
-//! A contact must pin each independently. No route, private key, approval
+//! Each endpoint needs a separate pin. No route, private key, approval
 //! or management privilege is inherited from the other device.
 
 mod event;
@@ -16,7 +16,7 @@ use crate::{
     pairing::{Pairing, fingerprint},
 };
 use pact_types::DeviceId;
-use proof::Authorization;
+pub(crate) use proof::Authorization;
 
 const MAX_PROOF: usize = 12_288;
 pub(crate) const MAX_NOTICE: usize = 32_768;
@@ -38,8 +38,8 @@ pub struct TrialDeviceLink {
 }
 
 pub(crate) struct Link {
-    primary: DeviceId,
-    secondary: DeviceId,
+    pub(crate) primary: DeviceId,
+    pub(crate) secondary: DeviceId,
     pub(crate) event: Vec<u8>,
 }
 
@@ -66,9 +66,9 @@ impl Link {
     }
 }
 
-struct Setup {
-    primary: Card,
-    secondary: Card,
+pub(crate) struct Setup {
+    pub(crate) primary: Card,
+    pub(crate) secondary: Card,
     head: [u8; 64],
 }
 
@@ -111,7 +111,7 @@ impl Setup {
 }
 
 impl Journal {
-    fn local_card(&self) -> Result<Card> {
+    pub(crate) fn local_card(&self) -> Result<Card> {
         Card::read(&self.profile.as_ref().ok_or(Stale)?.card)
     }
 
@@ -128,7 +128,7 @@ impl Journal {
 
     /// A single preceding device can endorse only one transition. Revocation
     /// hides a link, but must not let either endpoint reuse that transition.
-    fn check_unlinked(&self, primary: DeviceId, secondary: DeviceId) -> Result<()> {
+    pub(crate) fn check_unlinked(&self, primary: DeviceId, secondary: DeviceId) -> Result<()> {
         if self
             .links
             .iter()

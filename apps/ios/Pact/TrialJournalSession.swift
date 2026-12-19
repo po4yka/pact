@@ -80,6 +80,7 @@
             } catch {
                 let failure = action.signs ? signer.finish() : nil
                 if error == .outcomeUnknown { throw ApprovalError.outcomeUnknown }
+                if failure == nil, error == .rejected { throw error }
                 throw failure ?? ApprovalError(error)
             }
         }

@@ -8,11 +8,11 @@ import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.res.stringResource
-import dev.po4yka.pact.core.designsystem.TrustStatePresentation
 import dev.po4yka.pact.core.ffi.Consent
 import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestTerms
+import dev.po4yka.pact.core.ffi.TrustState
 import java.time.Clock
 import java.time.Instant
 import java.time.ZoneId
@@ -20,16 +20,15 @@ import java.time.ZoneId
 /**
  * The contact who asks, as the contact header shows it (docs/DESIGN.md §4).
  *
- * The caller gives the device name and the presentation of the trust state from the request.
- * [trust] is the state that the core reports: the screen takes no trust decision (INVARIANTS.md,
- * invariant 1).
+ * The caller gives the device name and the trust state from the request. [trust] is the state that
+ * the core reports: the screen takes no trust decision (INVARIANTS.md, invariant 1).
  */
 @Immutable
 data class ReviewContact(
     /** The name of the device of the contact. */
     val deviceName: String,
     /** The trust state of the contact. */
-    val trust: TrustStatePresentation,
+    val trust: TrustState,
 ) {
     override fun toString(): String = "ReviewContact(..)"
 }

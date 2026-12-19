@@ -4,7 +4,7 @@
 //! decision, and the result. This is a candidate of ADR-038.
 
 use crate::{
-    TrialReviewTerms,
+    TrialContactLink, TrialFactSubject, TrialReviewTerms,
     capsule::{self, raw_signature},
     error::{
         Result,
@@ -19,8 +19,8 @@ use crate::{
 };
 use pact_crypto::vault::SystemEntropy;
 use pact_protocol::{
-    ContactLink, CriticalText, Decision, KeyDataStatus, LocalReview, PreparedApproval,
-    ResultContext, SessionBinding, TrustState,
+    ContactLink, CriticalText, Decision, FreshnessProfile, KeyDataStatus, LocalReview,
+    PreparedApproval, ResultContext, SessionBinding, TrustState,
     binding::{Deadline, Direction},
     response::Received,
 };
@@ -38,12 +38,25 @@ impl Session {
         e: &TrialExchange,
         terms: &TrialReviewTerms,
     ) -> Result<Vec<u8>> {
+        self.request_with_profile(e, terms, FreshnessProfile::Interactive)
+    }
+
+    pub(crate) fn request_with_profile(
+        &mut self,
+        e: &TrialExchange,
+        terms: &TrialReviewTerms,
+        freshness: FreshnessProfile,
+    ) -> Result<Vec<u8>> {
         if !self.operation.is_idle() {
             return Err(Stale);
         }
         let start = local_time(e)?;
         let pair = self.pairing.ready()?;
-        let request = pair.request(start, terms.intent(pair.local.member, &self.journal)?)?;
+        let request = pair.request(
+            start,
+            terms.intent(pair.local.member, &self.journal)?,
+            freshness,
+        )?;
         let mut deadline = Deadline::start(&request.request, start)?;
         let message = request.to_be_signed()?;
         let total = e.prompts.get();
@@ -71,10 +84,12 @@ impl Session {
             return Err(Stale);
         }
         let now = local_time(e)?;
-        let route = self.pairing.ready()?.route(Direction::Request, false);
-        let (content, _) = self.pairing.open(&route, packet)?;
-        let pair = self.pairing.ready()?;
-        let request = pair.bind(&content, false, now)?;
+        let mut route = self.pairing.ready()?.route(Direction::Request, false);
+        let (content, _) = self.receive(e, &mut route, packet)?;
+        let request = self.bind_incoming(e, &content, now)?;
+        if e.store.is_none() && request.get().request.freshness == FreshnessProfile::Deferred {
+            return Err(Rejected);
+        }
         self.journal
             .track(&self.pairing, &request, now, &content, None)?;
         self.prepare(e, request, now)
@@ -106,7 +121,14 @@ impl Session {
             ),
         };
         let approval = PreparedApproval::for_request(&mut request, now, local, binding)?;
-        let review = TrialReview::try_from(&approval)?;
+        let mut review = TrialReview::try_from(&approval)?;
+        if self
+            .journal
+            .introductions
+            .was_introduced(pair.relationship.as_bytes())
+        {
+            review.requester_trust = crate::TrialTrustState::Introduced;
+        }
         self.operation = Operation::Reviewing(Box::new(Reviewing { request, approval }));
         Ok(review)
     }
@@ -161,16 +183,24 @@ impl Session {
             _ => return Err(Stale),
         }
         let now = local_time(e)?;
-        let route = self.pairing.ready()?.route(Direction::Response, false);
-        let (content, header) = self.pairing.open(&route, packet)?;
+        let mut route = self.pairing.ready()?.route(Direction::Response, false);
+        let (content, header) = self.receive(e, &mut route, packet)?;
         let payload = capsule::parse(&content)?;
         let received = Received {
             header,
             route: &route,
             payload: &payload,
         };
+        let introduced = self
+            .journal
+            .introductions
+            .was_introduced(route.relationship.as_bytes());
         let facts = ResultContext {
-            contact: ContactLink::VerifiedInPerson,
+            contact: if introduced {
+                ContactLink::NotVerified
+            } else {
+                ContactLink::VerifiedInPerson
+            },
             key_data: KeyDataStatus::Current,
         };
         let pins = self.pairing.ready()?.reply_pins(false);
@@ -178,14 +208,22 @@ impl Session {
             return Err(Stale);
         };
         let result = pins.verify_result(request, now, &received, facts)?;
+        let mut outcome = TrialResult::from(&result);
+        if introduced {
+            for fact in &mut outcome.facts {
+                if let TrialFactSubject::ContactLink { link } = &mut fact.subject {
+                    *link = TrialContactLink::Introduced;
+                }
+            }
+        }
         let Some(decision) = result.accepted() else {
-            return Ok(TrialResult::from(&result));
+            return Ok(outcome);
         };
         request.check_deadline(local_time(e)?)?;
         let status = TrialDecision::from(decision).into();
         self.journal
             .finish(self.pairing.ready()?.relationship.as_bytes(), status, None)?;
         self.operation = Operation::Done;
-        Ok(TrialResult::from(&result))
+        Ok(outcome)
     }
 }

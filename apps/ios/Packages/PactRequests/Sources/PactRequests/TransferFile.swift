@@ -14,7 +14,7 @@
         var limit: Int {
             switch self {
             case .capsule: 65_536
-            case .device: 32_768
+            case .device: 65_536
             case .archive: 16 * 1024 * 1024
             }
         }

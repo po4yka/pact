@@ -194,6 +194,15 @@ impl Setup {
     }
 
     pub(super) fn verify(journal: &Journal, event: &[u8]) -> Result<Self> {
+        let setup = Self::candidate(journal, event)?;
+        if journal.device(&setup.secondary.device)?.bytes != setup.secondary.bytes {
+            return Err(Rejected);
+        }
+        Ok(setup)
+    }
+
+    /// Check the endorsement and both possession proofs before admitting a new pin.
+    pub(crate) fn candidate(journal: &Journal, event: &[u8]) -> Result<Self> {
         let notice = Notice::read(event)?;
         let primary = journal.device(&sender(notice.vote.message)?)?;
         let prior = Prior::from_broker(&primary)?;
@@ -212,10 +221,9 @@ impl Setup {
         let head = r.fixed()?;
         let proof = r.bytes(MAX_PROOF)?;
         r.finish()?;
-        let secondary = journal.device(&card.device)?;
+        let secondary = card;
         let id = notice.id()?;
-        if secondary.bytes != card.bytes
-            || secondary.device == primary.device
+        if secondary.device == primary.device
             || secondary.shares_signing_key(&primary)
             || secondary.encryption == primary.encryption
             || generation != GENERATION

@@ -80,6 +80,9 @@ class AuthorizationPrompt(private val activity: Activity) {
                 SigningAction.DeviceProof -> R.string.prompt_device_proof
                 SigningAction.ManagementProof -> R.string.prompt_management_proof
                 SigningAction.Admission -> R.string.prompt_admission
+                SigningAction.Introduction -> R.string.prompt_introduction
+                SigningAction.Rotation -> R.string.prompt_rotation
+                SigningAction.TrustUpdate -> R.string.prompt_update
                 SigningAction.Approve -> R.string.prompt_approve
                 SigningAction.Decline -> R.string.prompt_decline
             }

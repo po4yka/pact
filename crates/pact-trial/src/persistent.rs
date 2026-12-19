@@ -63,6 +63,7 @@ impl TrialExchange {
             self.check_snapshot(&s.journal.original)?;
             let now = reading(local_time(self)?)?;
             s.journal.expire(now);
+            s.journal.tick_rotation(now)?;
             crate::archive::expire(&mut s.journal, now.utc)?;
             if let Ok(pair) = s.pairing.ready()
                 && s.journal
@@ -75,35 +76,39 @@ impl TrialExchange {
             self.flush(&mut s.journal, committed)?;
             *committed = false;
         }
+        s.pairing.used_previous = false;
         let previous = s.selected_window();
         let output = operation(s)?;
+        if s.pairing.used_previous {
+            s.check_previous(reading(local_time(self)?)?)?;
+        }
         let mut delivery = match s.operation {
             Operation::Done => previous,
             _ => s.selected_window(),
         };
         if let Some(window) = &mut delivery {
             let now = reading(local_time(self)?)?;
-            if !window.permits(now) {
-                return Err(Stale);
-            }
-            window.last = now;
+            *window = window.advance(now).ok_or(Stale)?;
             s.journal.expire(now);
         }
         self.flush(&mut s.journal, committed)?;
         if let Some(window) = delivery {
             let now = reading(local_time(self)?)?;
-            if !window.permits(now) {
+            if window.advance(now).is_none() {
                 s.journal.expire(now);
                 self.flush(&mut s.journal, committed)?;
                 return Err(Stale);
             }
+        }
+        if s.pairing.used_previous {
+            s.check_previous(reading(local_time(self)?)?)?;
         }
         Ok(output)
     }
 }
 
 impl Session {
-    fn selected_window(&self) -> Option<crate::journal::Window> {
+    fn selected_window(&self) -> Option<crate::deferred::Window> {
         let id = self.pairing.ready().ok()?.relationship.as_bytes();
         Some(self.journal.active(id).ok()?.live.as_ref()?.window)
     }
@@ -138,13 +143,16 @@ impl Session {
             boot: Some(live.window.start.boot),
         };
         let now = local_time(e)?;
-        if !live.window.permits(reading(now)?) {
+        if live.window.advance(reading(now)?).is_none() {
             return Err(Stale);
         }
         match live.status {
             TrialStatus::Pending | TrialStatus::Reviewing => {
                 let outbound = live.status == TrialStatus::Pending;
-                let mut request = self.pairing.ready()?.bind(&live.content, outbound, start)?;
+                let mut request = self.restore_request(e, &live.content, outbound, start)?;
+                if !live.window.matches(&request.get().request)? {
+                    return Err(Rejected);
+                }
                 request.check_deadline(now)?;
                 if outbound {
                     self.operation = Operation::Pending(Box::new(request));

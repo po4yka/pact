@@ -90,9 +90,23 @@ class InboxModel(
      */
     fun sendContactCheck() = sendRequest { session.request() }
 
-    internal fun sendPayment(screen: RequestRoute.Payment, draft: PaymentInput) {
+    internal fun sendDeferredCheck(displayed: ContactBook) {
+        withSelection(displayed) {
+            if (displayed.selected != null)
+                sendRequest { checkNotNull(persistent).requestDeferred(null) }
+        }
+    }
+
+    internal fun sendPayment(
+        screen: RequestRoute.Payment,
+        draft: PaymentInput,
+        deferred: Boolean = false,
+    ) {
         if (screen === route.value && screen.contact === book.value?.selected)
-            sendRequest { checkNotNull(persistent).requestPayment(draft) }
+            sendRequest {
+                val api = checkNotNull(persistent)
+                if (deferred) api.requestDeferred(draft) else api.requestPayment(draft)
+            }
     }
 
     internal fun sendConsent(screen: RequestRoute.Proposal, terms: Consent) {
@@ -367,6 +381,16 @@ class InboxModel(
     }
 
     internal fun select(contact: SavedContact) = withBook { contents.reload(it, contact) }
+
+    /** A cancelled signature can leave the old route suspended in the journal. */
+    internal suspend fun resumeDirectory(selected: SavedContact?) {
+        val engine = checkNotNull(persistent)
+        if (selected == null) engine.hasIdentity()
+        else if (engine.select(selected) == null) {
+            contents.reload(engine)
+            mutableState.update { it.copy(message = InboxMessage.RotationPending) }
+        }
+    }
 
     internal fun revoke(contact: SavedContact) = withBook {
         it.revoke(contact)

@@ -23,8 +23,6 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.launch
 
-private class DeviceDocument(val body: Int, val bytes: ByteArray)
-
 @Composable
 internal fun DeviceActions(model: InboxModel, book: ContactBook) {
     val devices = model.persistent as? DeviceEnrollment ?: return
@@ -39,9 +37,14 @@ internal fun DeviceActions(model: InboxModel, book: ContactBook) {
     links?.let { current ->
         DeviceDialog(
             current.toImmutableList(),
-            { links = null },
+            {
+                links = null
+                model.refresh()
+            },
             { output = DeviceDocument(R.string.device_event_ready, it) },
         ) {
+            RotationActions(book, devices, operation) { output = it }
+            IntroductionActions(book, devices, operation) { output = it }
             EnrollmentActions(book, devices, operation, { output = it }) {
                 links = it
             }
@@ -140,10 +143,11 @@ private fun EnrollmentActions(
 }
 
 @Composable
-private fun OpenDeviceDocument(
+internal fun OpenDeviceDocument(
     label: Int,
     body: String,
     operation: DirectoryOperation,
+    failure: Int = R.string.device_failed,
     accept: suspend (ByteArray) -> Unit,
 ) {
     val context = LocalContext.current
@@ -151,7 +155,7 @@ private fun OpenDeviceDocument(
     var input by remember { mutableStateOf<ByteArray?>(null) }
     val open = documentPicker { uri ->
         scope.launch {
-            attemptTransfer({ operation.notice = R.string.device_failed }) {
+            attemptTransfer({ operation.notice = failure }) {
                 input = context.readDocument(uri, Document.Device)
             }
         }
@@ -162,7 +166,7 @@ private fun OpenDeviceDocument(
             body,
             {
                 input = null
-                operation.run(R.string.device_failed) { accept(bytes) }
+                operation.run(failure) { accept(bytes) }
             },
             { input = null },
         )
@@ -170,7 +174,7 @@ private fun OpenDeviceDocument(
 }
 
 @Composable
-private fun DeliverDeviceDocument(
+internal fun DeliverDeviceDocument(
     document: DeviceDocument,
     operation: DirectoryOperation,
     close: () -> Unit,
@@ -191,8 +195,9 @@ private fun DeliverDeviceDocument(
     AlertDialog(
         onDismissRequest = close,
         text = {
-            Column {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
                 Text(stringResource(document.body))
+                document.recipient?.let { Text(it, Modifier.sensitiveData()) }
                 TransferButton(R.string.device_save, save)
                 TransferButton(R.string.device_share) {
                     scope.launch {

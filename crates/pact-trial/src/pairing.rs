@@ -53,6 +53,7 @@ pub(crate) struct Pairing {
     pins: Option<Pair>,
     opened: BTreeSet<[u8; 64]>,
     confirmed: bool,
+    pub(crate) used_previous: bool,
 }
 
 impl Pairing {
@@ -105,6 +106,7 @@ impl Pairing {
             revoked: false,
             live: None,
             evidence: Vec::new(),
+            rotation: crate::rotation::State::default(),
         })
     }
 
@@ -112,7 +114,11 @@ impl Pairing {
         if pin.revoked {
             return Err(Rejected);
         }
-        self.load_pin(pin)
+        if pin.rotation.blocked() {
+            return Err(Stale);
+        }
+        self.load_pin(pin)?;
+        self.apply_rotation(pin, false)
     }
 
     /// Recheck a pairing for the fixed-generation admission profile. The
@@ -130,19 +136,51 @@ impl Pairing {
         pairing.peer.ok_or(Rejected)
     }
 
-    fn load_pin(&mut self, pin: &Pin) -> Result<()> {
-        self.compare(&pin.peer)?;
-        self.outgoing = Some(Enrollment::read(&pin.sent)?);
-        self.incoming = Some(Enrollment::read(&pin.received)?);
+    pub(crate) fn introduced(&mut self, peer: &[u8], sent: &[u8], received: &[u8]) -> Result<()> {
+        self.compare(peer)?;
+        self.outgoing = Some(Enrollment::read(sent)?);
+        self.incoming = Some(Enrollment::read(received)?);
         self.pins = Some(self.pin(self.transcript(true)?)?);
-        self.pair()?;
+        self.pair()
+    }
+
+    pub(crate) fn load_pin(&mut self, pin: &Pin) -> Result<()> {
+        self.introduced(&pin.peer, &pin.sent, &pin.received)?;
         if self.ready()?.relationship.as_bytes() != &pin.id || self.transcript(true)? != pin.head {
             return Err(Rejected);
         }
         Ok(())
     }
 
-    fn cards(&self) -> Result<(&Card, &Card)> {
+    pub(crate) fn replace_key(&mut self, local: bool, key: &crate::rotation::Key) -> Result<()> {
+        let (card, enrollment) = if local {
+            (&mut self.local, &self.outgoing)
+        } else {
+            (&mut self.peer, &self.incoming)
+        };
+        let pair = self.pins.as_mut().ok_or(Stale)?;
+        let pin = if local {
+            &mut pair.local
+        } else {
+            &mut pair.peer
+        };
+        let successor = card.as_ref().ok_or(Stale)?.successor(&key.public()?)?;
+        let mut next = successor.pin(
+            enrollment.as_ref().ok_or(Stale)?,
+            *pin.head.state_hash.as_bytes(),
+        )?;
+        next.reference = key.request;
+        next.response = key.response;
+        next.generation = key.generation;
+        if local {
+            self.key = Some(key.private()?);
+        }
+        *pin = next;
+        *card = Some(successor);
+        Ok(())
+    }
+
+    pub(crate) fn cards(&self) -> Result<(&Card, &Card)> {
         Ok((
             self.local.as_ref().ok_or(Stale)?,
             self.peer.as_ref().ok_or(Stale)?,

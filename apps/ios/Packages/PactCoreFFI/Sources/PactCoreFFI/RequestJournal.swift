@@ -67,6 +67,10 @@ public struct JournalSnapshot: Sendable {
     public let records: [JournalRecord]
     /// The current selection when the user opens an inbox.
     public let selected: ResumedContact?
+    #if DEBUG
+        /// The selected relationship needs a key exchange before it can open.
+        public let pausedRelationship: Data?
+    #endif
     /// The signed event for the user to save separately.
     public let revocation: Data?
 }
@@ -96,6 +100,8 @@ public struct JournalSnapshot: Sendable {
 
     /// A session that can resume a persistent pairing.
     public protocol SavedTrialEngine: TrialEngine {
+        /// Signs a contact check or an exact payment with a 24-hour deadline.
+        func requestDeferred(_ payment: PaymentDraft?) async throws(TrialFailure) -> Data
         /// Resolves the selected card or validates the family action before signing.
         func previewAction(_ draft: ActionDraft) async throws(TrialFailure) -> ApprovalTerms
         /// Signs only the action the requester reviewed.

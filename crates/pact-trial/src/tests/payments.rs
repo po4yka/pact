@@ -69,6 +69,7 @@ fn other_request(sender: &TrialExchange, wrong_payer: bool) -> Vec<u8> {
                     payer: pair.local.member,
                     claim: payment("500.11").claim()?,
                 }),
+                pact_protocol::FreshnessProfile::Interactive,
             )?;
             if wrong_payer {
                 let Intent::ClaimConfirmation(intent) = &mut signed.request.intent else {

@@ -7,6 +7,10 @@ public import SwiftUI
 
 /// A service that verifies and signs requests to confirm a payment claim.
 public protocol PaymentSession: RequestSession {
+    #if DEBUG
+        /// Signs a 24-hour contact check or a payment with the reviewed input.
+        func requestDeferred(_ payment: PaymentDraft?) async throws(RequestFailure) -> Data
+    #endif
     /// Returns the terms as the responder will see them.
     func preview(_ draft: PaymentDraft) async throws(RequestFailure) -> PaymentClaimText
     /// Signs the reviewed input and returns its committed capsule.
@@ -44,6 +48,9 @@ struct PaymentForm: View {
     var session: (any PaymentSession)?
     @State private var draft = PaymentDraft()
     @State private var preview: ReviewedPayment?
+    #if DEBUG
+        @State private var deferred = false
+    #endif
     @State private var checking = false
     @State private var checkingPreview = false
     @Environment(\.scenePhase) private var scenePhase
@@ -58,16 +65,19 @@ struct PaymentForm: View {
                     TermsSection(terms: .claimConfirmation(preview.terms))
                     Section {
                         if let model, let session {
+                            #if DEBUG
+                                if model.selectedContact != nil {
+                                    Toggle(requestsText("Allow 24 hours to reply"), isOn: $deferred)
+                                        .accessibilityIdentifier("payment.deferred")
+                                    if deferred { Text(replyWindowWarning) }
+                                }
+                            #endif
                             PromptCountLine(prompts: 2)
                             Button(requestsText("Sign the request")) {
                                 guard let reviewed = preview.reviewedInput(for: draft) else {
                                     return
                                 }
-                                checking = true
-                                Task {
-                                    await model.sendPayment(reviewed, with: session)
-                                    dismiss()
-                                }
+                                sign(reviewed, model: model, session: session)
                             }
                         }
                         Button(requestsText("Edit terms")) { self.preview = nil }
@@ -112,6 +122,23 @@ struct PaymentForm: View {
             }
             checkingPreview = false
             checking = false
+        }
+    }
+
+    private func sign(_ reviewed: PaymentDraft, model: InboxModel, session: any PaymentSession) {
+        checking = true
+        #if DEBUG
+            if deferred {
+                Task {
+                    await model.sendDeferred(reviewed)
+                    dismiss()
+                }
+                return
+            }
+        #endif
+        Task {
+            await model.sendPayment(reviewed, with: session)
+            dismiss()
         }
     }
 

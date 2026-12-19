@@ -28,4 +28,4 @@ An identical event is safe to deliver again. A different event for either device
 
 ## Limits
 
-This workflow uses independent pairing for each route. It does not implement the [Stage B contact disclosure and route introduction](../../tools/compatibility/approval-exchange/ADMISSION.md), a quorum change, or an automatic transfer of trust. The trial makes no claim of wire compatibility with the Stage B apps. [Architecture §11.1](../ARCHITECTURE.md#111-adding-a-second-device) describes the proposed introduction path. The release gates in ADR-039 still apply.
+The link alone requires independent pairing for each route. [ADR-045](0045-device-continuity.md) adds a separate introduction with consent. It does not implement the [Stage B contact disclosure and route introduction](../../tools/compatibility/approval-exchange/ADMISSION.md), a quorum change, or an automatic transfer of trust. The trial makes no claim of wire compatibility with the Stage B apps. [Architecture §11.1](../ARCHITECTURE.md#111-adding-a-second-device) describes the proposed introduction path. The release gates in ADR-039 still apply.

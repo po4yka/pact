@@ -251,6 +251,7 @@
         init(_ state: TrialTrustState) {
             switch state {
             case .verified: self = .verified
+            case .introduced: self = .introduced
             case .unverified: self = .unverified
             case .changePending: self = .changePending
             case .stale: self = .stale
@@ -333,6 +334,7 @@
             switch link {
             case .verifiedInPerson: self = .verifiedInPerson
             case .notVerified: self = .notVerified
+            case .introduced: self = .introduced
             }
         }
     }

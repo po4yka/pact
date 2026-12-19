@@ -75,8 +75,17 @@ impl Pair {
     }
 
     /// Binds a typed request to the selected pair.
-    pub(crate) fn request(&self, now: LocalTime, intent: Intent) -> Result<SignedRequest> {
+    pub(crate) fn request(
+        &self,
+        now: LocalTime,
+        intent: Intent,
+        freshness: FreshnessProfile,
+    ) -> Result<SignedRequest> {
         let start = Duration::from_secs(now.utc.since_unix_epoch().as_secs());
+        let duration = match freshness {
+            FreshnessProfile::Interactive => Duration::from_mins(5),
+            FreshnessProfile::Deferred => crate::deferred::MAX_DELAY,
+        };
         let request = ApprovalRequest {
             request_id: RequestId::from_bytes(SystemEntropy::public_bytes()?),
             challenge: Challenge::from_bytes(SystemEntropy::public_bytes()?),
@@ -90,10 +99,8 @@ impl Pair {
             intent,
             allowed_decisions: PermittedDecisions::new(&[Decision::Approve, Decision::Decline])?,
             issued_at: UtcTime::from_unix_epoch(start),
-            expires_at: UtcTime::from_unix_epoch(
-                start.checked_add(Duration::from_mins(5)).ok_or(Rejected)?,
-            ),
-            freshness: FreshnessProfile::Interactive,
+            expires_at: UtcTime::from_unix_epoch(start.checked_add(duration).ok_or(Rejected)?),
+            freshness,
             request_policy_version: POLICY_VERSION,
             request_policy_hash: self.policy,
             required_profiles: RequiredProfiles::V1,
@@ -149,7 +156,6 @@ impl Pair {
         };
         if bound.get().sender_trust_head != sender.head
             || !sender_matches
-            || req.freshness != FreshnessProfile::Interactive
             || !req.allowed_decisions.contains(Decision::Approve)
             || !req.allowed_decisions.contains(Decision::Decline)
         {

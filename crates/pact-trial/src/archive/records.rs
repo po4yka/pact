@@ -31,6 +31,7 @@ const OUTCOMES: [TrialStatus; 6] = [
 #[derive(Default)]
 pub(super) struct Records {
     haptics: Option<bool>,
+    pub(super) source: Option<Card>,
     contacts: BTreeMap<Id, TrialRecoveredContact>,
     rows: Vec<(Id, Id, TrialHistory)>,
 }
@@ -138,16 +139,28 @@ impl Records {
                     let (device, history) = row(&mut r)?;
                     out.rows.push((id, device, history));
                 }
+                5 if out.source.is_none() => {
+                    let card = Card::read(r.bytes(8192)?)?;
+                    if card.device.as_bytes() != &id {
+                        return Err(Rejected);
+                    }
+                    out.source = Some(card);
+                }
                 _ => return Err(Rejected),
             }
         }
         r.finish()?;
-        for (_, id, entry) in &mut out.rows {
+        out.resolve_names()?;
+        Ok(out)
+    }
+
+    fn resolve_names(&mut self) -> Result<()> {
+        for (_, id, entry) in &mut self.rows {
             entry
                 .device_name
-                .clone_from(&out.contacts.get(id).ok_or(Rejected)?.device_name);
+                .clone_from(&self.contacts.get(id).ok_or(Rejected)?.device_name);
         }
-        Ok(out)
+        Ok(())
     }
 
     pub(super) fn encode(&self) -> Result<Zeroizing<Vec<u8>>> {
@@ -155,7 +168,8 @@ impl Records {
             .rows
             .len()
             .saturating_add(self.contacts.len())
-            .saturating_add(usize::from(self.haptics.is_some()));
+            .saturating_add(usize::from(self.haptics.is_some()))
+            .saturating_add(usize::from(self.source.is_some()));
         let count = u64::try_from(count).map_err(|_| Unavailable)?;
         if !(1..=MAX_ITEMS).contains(&count) {
             return Err(Unavailable);
@@ -177,6 +191,10 @@ impl Records {
             header(&mut w, 3, id)?;
             write_row(&mut w, device, record)?;
         }
+        if let Some(source) = &self.source {
+            header(&mut w, 5, source.device.as_bytes())?;
+            w.bytes(&source.bytes)?;
+        }
         Ok(Zeroizing::new(w.finish()))
     }
 
@@ -190,6 +208,7 @@ impl Records {
 
     pub(super) fn include(&mut self, journal: &Journal, haptics: bool) -> Result<()> {
         self.haptics = Some(haptics);
+        self.source = Some(Card::read(&journal.profile.as_ref().ok_or(Rejected)?.card)?);
         let mut devices = BTreeMap::new();
         for pin in &journal.pins {
             let id = *pin.device.as_bytes();

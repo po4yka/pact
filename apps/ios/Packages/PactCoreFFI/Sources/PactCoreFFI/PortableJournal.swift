@@ -11,13 +11,24 @@
         public var debugDescription: String { description }
 
         case notificationInvitation(Data), notificationTag(Data, String, Data?)
+        case rotation(Data), startRotation(Data), advanceRotation(Data, Data)
+        case introduceContact(Data, Data), previewIntroduction(Data, Data), advanceIntroduction(
+            Data,
+            Data
+        )
+        case currentIntroduction, cancelIntroduction
+        case circle, membership(Data, Bool), report(Data, Data)
+        case inspectReport(Data, Data), applyReport(Data, Data, Data)
         case links, proof(Data), admit(Data, Data), accept(Data)
+        case checkLostDevice(Data)
         case export(haptics: Bool), restore(file: Data, key: String), recovered, clear
 
-        /// Only a proof or admission can request a device signature.
+        /// The app sets an authorization reason before any signing operation.
         public var signs: Bool {
             switch self {
-            case .proof, .admit: true
+            case .proof, .admit, .startRotation, .advanceRotation, .introduceContact,
+                .advanceIntroduction, .report:
+                true
             default: false
             }
         }
@@ -43,10 +54,24 @@
         public let revoked: Bool
     }
 
+    /// A new device can show the old public card but cannot inherit its authority.
+    public struct ReplacementPlan: Sendable {
+        /// Name of the phone that exported the archive.
+        public let sourceName: String
+        /// Old fingerprint for comparison.
+        public let sourceID: String
+        /// New fingerprint for the next pairing.
+        public let replacementID: String
+        /// Unblocked contacts without a local pairing or block.
+        public let remainingIDs: [String]
+    }
+
     /// Archive rows for display only.
     public struct ArchivedData: Sendable {
         /// The user can choose to apply this preference in Vault.
         public enum Haptics: Sendable { case enabled, disabled }
+        /// Absent when an older archive has no exporting card.
+        public let replacement: ReplacementPlan?
         /// Device descriptions without permissions.
         public let contacts: [ArchivedContact]
         /// Completed history without live operations.
@@ -63,7 +88,10 @@
         public var debugDescription: String { description }
 
         case invitation(code: String, tag: String), notificationTag(String?)
+        case rotation(DeviceRotation), introduction(ContactIntroduction?)
+        case circle([CircleMember]), report(Data), inspected(CircleReport)
         case links([DeviceLink]), proof(Data), admission(Data)
         case archive(file: Data, key: String), recovered(ArchivedData)
+        case checkedLostDevice(Bool)
     }
 #endif

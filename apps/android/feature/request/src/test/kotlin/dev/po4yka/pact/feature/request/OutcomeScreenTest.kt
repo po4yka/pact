@@ -17,6 +17,7 @@ import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.DecisionFailure
 import dev.po4yka.pact.core.ffi.FactStatus
 import dev.po4yka.pact.core.ffi.FactSubject
+import dev.po4yka.pact.core.ffi.Freshness
 import dev.po4yka.pact.core.ffi.KeyData
 import dev.po4yka.pact.core.ffi.ResponseResult
 import dev.po4yka.pact.core.ffi.ResultFact
@@ -293,6 +294,22 @@ class ResultScreenTest {
         }
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/result_rejected.png")
+    }
+
+    @Test
+    fun aDeferredApprovalShowsTheDelayAndClockWarningInTheHeadlineAndFact() {
+        val fresh = FactSubject.Fresh(Freshness.Deferred, 10_800L)
+        showResult(
+            ResponseResult(
+                facts = persistentListOf(ResultFact(fresh, FactStatus.NeedsAttention)),
+                headline = 0,
+                decision = Decision.Approve,
+            ),
+        )
+        val warning =
+            "The response came 3 hours after the request. Freshness depends on the clock of this device."
+        assertEquals(2, compose.onAllNodes(hasText(warning)).fetchSemanticsNodes().size)
+        compose.onNodeWithText("A fresh check is necessary").assertDoesNotExist()
     }
 
     @Test

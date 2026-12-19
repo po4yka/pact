@@ -157,6 +157,44 @@ class PersistentRequestsTest {
     }
 
     @Test
+    fun aDeferredRequestNeedsTheCurrentContactAndExactReviewedPayment() = runTest {
+        val directory = Directory()
+        val signed = mutableListOf<PaymentInput?>()
+        val engine =
+            object : PersistentRequests by directory {
+                override suspend fun requestDeferred(payment: PaymentInput?): ByteArray {
+                    signed.add(payment)
+                    return byteArrayOf(1)
+                }
+            }
+        val model = InboxModel(engine, backgroundScope, authorizeDirectory = { true })
+        model.unlock()
+        runCurrent()
+        model.select(directory.first)
+        runCurrent()
+        model.cancel()
+        runCurrent()
+        val first = checkNotNull(model.book.value)
+        model.sendDeferredCheck(first)
+        runCurrent()
+        assertEquals(listOf<PaymentInput?>(null), signed)
+        model.back()
+        model.select(directory.second)
+        runCurrent()
+        model.cancel()
+        runCurrent()
+        model.sendDeferredCheck(first)
+        runCurrent()
+        assertEquals(1, signed.size)
+        model.payment()
+        val screen = model.route.value as RequestRoute.Payment
+        val draft = PaymentInput("500", "GEL", "Dana", "Ab010012", "Rent")
+        model.sendPayment(screen, draft, deferred = true)
+        runCurrent()
+        assertEquals(listOf(null, draft), signed)
+    }
+
+    @Test
     fun aPaymentAndShareStayBoundToTheSelectedDeviceAndScreen() = runTest {
         val directory = Directory()
         val signedFor = mutableListOf<String?>()
@@ -323,6 +361,9 @@ internal class Directory(private val session: RequestSession = FakeSession()) :
     override suspend fun requestConsent(terms: Consent) = error("Unexpected consent")
 
     override suspend fun requestPayment(payment: PaymentInput) = error("Unexpected payment")
+
+    override suspend fun requestDeferred(payment: PaymentInput?) =
+        error("Unexpected deferred request")
 
     override suspend fun selfRevocation() = byteArrayOf(7)
 

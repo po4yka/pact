@@ -14,8 +14,16 @@
     }
 
     extension ArchivedData {
-        init(_ value: TrialRecovery) {
+        init(_ value: TrialRecovery, plan: TrialReplacement?) {
             self.init(
+                replacement: plan.map {
+                    ReplacementPlan(
+                        sourceName: $0.sourceName,
+                        sourceID: $0.sourceId,
+                        replacementID: $0.replacementId,
+                        remainingIDs: $0.remainingIds
+                    )
+                },
                 contacts: value.contacts.map {
                     ArchivedContact(
                         name: $0.deviceName,

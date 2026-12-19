@@ -13,10 +13,14 @@
 
     struct ArchivePanel: View {
         let model: SavedInbox
+        let showRequests: (() -> Void)?
         @Environment(\.hapticFeedbackEnabled) private var haptics
         @Environment(\.dismiss) private var dismiss
         @Environment(\.scenePhase) private var phase
         @State private var importing = false
+        @State private var importType = TransferType.archive
+        @State private var checkedFile: TransferFile?
+        @State private var wrongFile = false
         @State private var exportConsent = false
         @State private var clearConsent = false
         @State private var document: TransferFile?
@@ -30,27 +34,14 @@
 
         var body: some View {
             NavigationStack {
-                List {
-                    if let snapshot = model.snapshot {
-                        if reading || model.busy {
-                            ProgressView()
-                        } else if snapshot.hasIdentity {
-                            export
-                            if let recovered {
-                                ArchivedRows(data: recovered) { clearConsent = true }
-                            }
-                        } else {
-                            restore
+                contents
+                    .navigationTitle(Text(requestsText("Encrypted archive")))
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(requestsText("Close")) { close() }.disabled(model.busy)
                         }
                     }
-                }
-                .navigationTitle(Text(requestsText("Encrypted archive")))
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button(requestsText("Close")) { close() }.disabled(model.busy)
-                    }
-                }
             }
             .privacyCover()
             .interactiveDismissDisabled(model.busy)
@@ -60,11 +51,10 @@
             .modifier(TransferExport(document: $document))
             .fileImporter(
                 isPresented: $importing,
-                allowedContentTypes: [TransferType.archive.content]
-            ) {
-                result in
-                guard let url = try? result.get() else { failed = true; return }
-                read(url)
+                allowedContentTypes: [importType.content]
+            ) { result in
+                guard let url = try? result.get() else { return }
+                read(url, type: importType)
             }
             .onChange(of: phase) { _, next in
                 if next == .background { close() }
@@ -81,6 +71,120 @@
                 Text(requestsText("Could not open or save the archive. Check the file and key.")),
                 isPresented: $failed
             ) {}
+            .alert(
+                Text(
+                    requestsText(
+                        "Pact could not verify this file for the phone that created the archive."
+                    )
+                ),
+                isPresented: $wrongFile
+            ) {}
+        }
+
+        private var contents: some View {
+            List {
+                if let snapshot = model.snapshot {
+                    if reading || model.busy {
+                        ProgressView()
+                    } else if snapshot.hasIdentity {
+                        export
+                        if let recovered {
+                            if let plan = recovered.replacement {
+                                replacement(plan, records: recovered)
+                            } else if !recovered.contacts.isEmpty || !recovered.history.isEmpty
+                                || recovered.haptics != nil
+                            {
+                                Text(
+                                    requestsText(
+                                        "This archive has no device card. Ask each contact to block your old phone and pair again in person."
+                                    )
+                                )
+                                pairAgain
+                            }
+                            ArchivedRows(data: recovered) { clearConsent = true }
+                        }
+                    } else {
+                        restore
+                    }
+                }
+            }
+        }
+
+        private func replacement(_ plan: ReplacementPlan, records: ArchivedData) -> some View {
+            Section {
+                Text(requestsText("Phone that created this archive"))
+                Text(verbatim: plan.sourceName)
+                Text(verbatim: plan.sourceID).font(.caption.monospaced())
+                Text(
+                    requestsText(
+                        "Select the .pact revocation file you saved separately for the old phone. If you lost it, ask each contact to block that phone."
+                    )
+                )
+                Button(requestsText("Check the old revocation file")) {
+                    checkedFile = nil
+                    importType = .capsule
+                    importing = true
+                }
+                if let checkedFile {
+                    Text(
+                        requestsText(
+                            "The file matches the old phone. Send it only to those contacts. A recipient can identify and block that phone. Offline contacts must receive and apply the file. Sharing does not confirm a block."
+                        )
+                    )
+                    Button(requestsText("Share the verified file")) {
+                        guard !retired, phase == .active, model.snapshot != nil else { return }
+                        checkedFile.share()
+                    }
+                }
+                remainingContacts(plan, records: records)
+            } header: {
+                Text(requestsText("Replace a lost phone"))
+            }
+            .privacySensitive()
+        }
+
+        @ViewBuilder private func remainingContacts(
+            _ plan: ReplacementPlan,
+            records: ArchivedData
+        ) -> some View {
+            Text(requestsText("New device ID"))
+            Text(verbatim: plan.replacementID).font(.caption.monospaced())
+            if plan.remainingIDs.isEmpty {
+                Text(
+                    requestsText(
+                        "No more contacts from this archive need pairing. This does not confirm a block of the old phone."
+                    )
+                )
+            } else {
+                Text(requestsText("Contacts to pair again")).font(.headline)
+                ForEach(plan.remainingIDs, id: \.self) { id in
+                    if let contact = records.contacts.first(where: {
+                        $0.fingerprint == id && !$0.revoked
+                    }) {
+                        Text(verbatim: contact.name)
+                        Text(verbatim: id).font(.caption.monospaced())
+                    }
+                }
+                Text(
+                    requestsText(
+                        "Meet each contact in person. Show your new device ID and compare both codes on both phones. The archive cannot verify a new pairing."
+                    )
+                )
+                pairAgain
+            }
+        }
+
+        private var pairAgain: some View {
+            Button(requestsText("Pair with a contact")) {
+                guard model.canSwitch, model.snapshot != nil else { return }
+                let generation = model.transferGeneration
+                close()
+                showRequests?()
+                Task {
+                    guard generation == model.transferGeneration else { return }
+                    await model.update(.pair)
+                }
+            }
         }
 
         private var export: some View {
@@ -130,7 +234,10 @@
                         "Restore creates a new identity. Pair again with every contact before you exchange requests."
                     )
                 )
-                Button(requestsText("Open encrypted archive")) { importing = true }
+                Button(requestsText("Open encrypted archive")) {
+                    importType = .archive
+                    importing = true
+                }
                 if let file {
                     SecureField(text: $key) { Text(requestsText("64-digit recovery key")) }
                         .textInputAutocapitalization(.never)
@@ -147,7 +254,7 @@
             }
         }
 
-        private func read(_ url: URL) {
+        private func read(_ url: URL, type: TransferType) {
             forget()
             reading = true
             let generation = model.transferGeneration
@@ -155,13 +262,24 @@
                 defer { reading = false }
                 do {
                     let data = try await Task.detached {
-                        let bytes = try TransferType.archive.read(url)
-                        try TrialTransfer.checkArchive(bytes)
+                        let bytes = try type.read(url)
+                        if type == .archive { try TrialTransfer.checkArchive(bytes) }
                         return bytes
                     }.value
                     guard !retired, generation == model.transferGeneration else { return }
-                    file = data
-                } catch { failed = true }
+                    if type == .archive {
+                        file = data
+                    } else if case .checkedLostDevice(true) = await model.portable(
+                        .checkLostDevice(data)
+                    ) {
+                        guard !retired, generation == model.transferGeneration else { return }
+                        checkedFile = TransferFile(data, type: .capsule)
+                    } else {
+                        wrongFile = true
+                    }
+                } catch {
+                    if type == .archive { failed = true } else { wrongFile = true }
+                }
             }
         }
 
@@ -181,6 +299,7 @@
         }
 
         private func forget() {
+            checkedFile = nil
             key = ""
             document = nil
             output = nil
@@ -201,7 +320,9 @@
         @Environment(\.archiveHaptics) private var preference
 
         var body: some View {
-            if !data.contacts.isEmpty || !data.history.isEmpty || data.haptics != nil {
+            if data.replacement != nil || !data.contacts.isEmpty || !data.history.isEmpty
+                || data.haptics != nil
+            {
                 Section {
                     Text(
                         requestsText(

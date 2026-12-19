@@ -69,7 +69,8 @@ public interface SavedDevices {
 
     public suspend fun contacts(): ImmutableList<SavedContact>
 
-    public suspend fun select(contact: SavedContact): ResumedContact
+    /** Returns null and clears the selection while a receive key change pauses requests. */
+    public suspend fun select(contact: SavedContact): ResumedContact?
 
     public suspend fun beginPairing()
 
@@ -97,4 +98,7 @@ public interface PersistentRequests : RequestSession, SavedDevices {
     public suspend fun requestConsent(terms: Consent): ByteArray
 
     public suspend fun requestPayment(payment: PaymentInput): ByteArray
+
+    /** With no payment, the 24-hour request checks the selected contact. */
+    public suspend fun requestDeferred(payment: PaymentInput?): ByteArray
 }

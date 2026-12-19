@@ -111,6 +111,25 @@ class RevocationDialogTest {
     @get:Rule val overlays = GrantHideOverlayWindowsRule()
 
     @Test
+    fun theDeferredPromptNamesTheSelectedDeviceAndClosesOnSelectionChange() {
+        val directory = Directory()
+        lateinit var model: InboxModel
+        compose.setContent {
+            val scope = rememberCoroutineScope()
+            model = remember(scope) { InboxModel(directory, scope, authorizeDirectory = { true }) }
+            Themed { RequestsHost(model) }
+        }
+        compose.runOnIdle { model.unlock() }
+        compose.runOnIdle { model.select(directory.first) }
+        compose.runOnIdle { model.cancel() }
+        compose.onNodeWithText("Send a 24-hour contact check").performClick()
+        val identity = hasAnyAncestor(isDialog()) and hasText("Phone · A", substring = true)
+        compose.onNode(identity).assertIsDisplayed()
+        compose.runOnIdle { model.select(directory.second) }
+        compose.onNode(identity).assertDoesNotExist()
+    }
+
+    @Test
     fun theLocalIdentityCanStillBeRevokedAfterTheLastPeerIsBlocked() {
         val directory = Directory()
         lateinit var model: InboxModel

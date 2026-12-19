@@ -136,6 +136,22 @@ class TrialMappingTest {
         assertEquals(Decision.Decline, model.decision)
     }
 
+    @Test
+    fun anIntroductionCarriesAnExplicitWarningEvenOnApproval() {
+        val link = TrialFactSubject.ContactLink(TrialContactLink.INTRODUCED)
+        val result =
+            TrialResult(
+                listOf(fact(link, TrialFactStatus.NEEDS_ATTENTION)),
+                0u,
+                TrialDecision.APPROVE,
+            )
+        val model = result.toModel()
+        val subject = FactSubject.ContactLink(FactSubject.ContactLink.Origin.Introduced)
+        assertFalse(subject.verifiedInPerson)
+        assertEquals(ResultFact(subject, FactStatus.NeedsAttention), model.facts.single())
+        assertEquals(0, model.headline)
+    }
+
     private fun trialFacts(): List<TrialResultFact> =
         listOf(
             fact(

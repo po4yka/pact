@@ -14,6 +14,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 
+private const val TRANSFER_LIMIT_BYTES = 65_536
+private const val ARCHIVE_LIMIT_BYTES = 16_777_216
+
 @RunWith(AndroidJUnit4::class)
 class TransferFilesTest {
     @Test
@@ -59,6 +62,9 @@ class TransferFilesTest {
 
     @Test
     fun fileLimitsApplyToTheStreamEvenWithoutMetadata() {
+        assertEquals(TRANSFER_LIMIT_BYTES, Document.Device.limit)
+        assertEquals(TRANSFER_LIMIT_BYTES, Document.Packet.limit)
+        assertEquals(ARCHIVE_LIMIT_BYTES, Document.Archive.limit)
         for (kind in Document.entries) {
             val full = ByteArray(kind.limit) { 1 }
             assertArrayEquals(full, full.inputStream().readDocument(kind))

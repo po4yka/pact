@@ -90,6 +90,15 @@
             }
         }
 
+        func requestDeferred(_ payment: PaymentDraft?) async throws(RequestFailure) -> Data {
+            let reason =
+                payment == nil ? ApprovalPromptReason.contactCheck : ApprovalPromptReason.payment
+            return try await signRequest(reason: reason) { engine throws(TrialFailure) in
+                guard let saved = engine as? any SavedTrialEngine else { throw .unavailable }
+                return try await saved.requestDeferred(payment)
+            }
+        }
+
         func requestPayment(_ draft: PaymentDraft) async throws(RequestFailure) -> Data {
             try await signRequest(reason: ApprovalPromptReason.payment) {
                 engine throws(TrialFailure) in
