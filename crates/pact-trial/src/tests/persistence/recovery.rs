@@ -280,3 +280,25 @@ fn reexport_keeps_a_historical_block_after_fresh_pairing() {
     assert!(d.open().recovered_data().unwrap().contacts[0].revoked);
     assert_eq!(d.open().contacts().unwrap().len(), 0);
 }
+
+#[test]
+fn export_rejects_history_beyond_the_import_date_limit() {
+    let limit = 253_402_300_799_999;
+    for time in [limit, limit + 1] {
+        let (a, b) = (Phone::new(1), Phone::new(2));
+        let id = a.link(&b).unwrap();
+        a.clock.store(time - 1_800_000_000_000, Ordering::SeqCst);
+        a.open().revoke(id).unwrap();
+        let archive = a.open().export_archive(false);
+        if time == limit {
+            let c = Phone::new(3);
+            restore(&c, &archive.unwrap());
+            assert_eq!(
+                c.open().recovered_data().unwrap().history[0].created_millis,
+                limit
+            );
+        } else {
+            assert!(matches!(archive, Err(TrialError::Rejected)));
+        }
+    }
+}

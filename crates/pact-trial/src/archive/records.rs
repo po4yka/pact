@@ -18,6 +18,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use zeroize::{Zeroize, Zeroizing};
 
 const MAX_ITEMS: u64 = 4096;
+const MAX_UTC_MILLIS: u64 = 253_402_300_799_999;
 const OUTCOMES: [TrialStatus; 6] = [
     TrialStatus::Approved,
     TrialStatus::Declined,
@@ -47,7 +48,7 @@ fn row(r: &mut Reader<'_>) -> Result<(Id, TrialHistory)> {
     let device = r.fixed()?;
     let incoming = flag(r)?;
     let created_millis = r.uint()?;
-    if created_millis > 253_402_300_799_999 {
+    if created_millis > MAX_UTC_MILLIS {
         return Err(Rejected);
     }
     let status = *OUTCOMES
@@ -81,6 +82,9 @@ fn header(w: &mut Writer, class: u64, id: &Id) -> Result<()> {
 }
 
 fn write_row(w: &mut Writer, device: &Id, record: &TrialHistory) -> Result<()> {
+    if record.created_millis > MAX_UTC_MILLIS {
+        return Err(Rejected);
+    }
     w.array(6)?;
     w.bytes(device)?;
     w.uint(u64::from(record.incoming))?;
