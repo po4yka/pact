@@ -30,18 +30,20 @@ def is_variant(identifier: str, entries: set[str]) -> bool:
 def inventory(
     nodes: list[dict], expected: set[str], retried: list[str] | None = None
 ) -> dict[str, list[list[str]]]:
-    """Give the result of each test. A test that passed in its last repetition passed."""
+    """Give the result of each test. A UI test that passed in its last repetition passed."""
     tests: dict[str, list[list[str]]] = {}
+    kind_of: dict[str, str] = {}
 
     def visit(node: dict, bundle: str) -> None:
         kind = node["nodeType"]
         if kind in {"Unit test bundle", "UI test bundle"}:
             bundle = node["name"]
             tests.setdefault(bundle, [])
+            kind_of[bundle] = kind
         if kind == "Test Case":
             result = node["result"]
             runs = [child["result"] for child in node.get("children", []) if child["nodeType"] == "Repetition"]
-            if runs and runs[-1] == "Passed" and result in {"Passed", "Failed"}:
+            if runs and runs[-1] == "Passed" and result in {"Passed", "Failed"} and kind_of[bundle] == "UI test bundle":
                 if any(run != "Passed" for run in runs) and retried is not None:
                     retried.append(f"{bundle}/{node['nodeIdentifier']}")
                 result = "Passed"
@@ -107,6 +109,7 @@ def record(mode: str, plan: str) -> None:
     INVENTORY.mkdir(parents=True, exist_ok=True)
     output = INVENTORY / f"{mode}-{plan}.json"
     output.write_text(json.dumps(tests, sort_keys=True) + "\n", encoding="utf-8")
+    (INVENTORY / f"retried-{mode}-{plan}.json").write_text(json.dumps(sorted(retried)) + "\n", encoding="utf-8")
     elapsed = summary["finishTime"] - summary["startTime"]
     report(f"- {plan} ({MODES[mode]}) in {elapsed:.0f} s. "
            f"{summary['passedTests']} passed, {summary['skippedTests']} skipped.")

@@ -112,6 +112,9 @@ class ResultsTest(unittest.TestCase):
         nodes[0]["children"].append(case("C", "Failed", "Failed", "Failed"))
         with self.assertRaises(ValueError):
             results.inventory(nodes, {"Tests"}, [])
+        unit = [{"nodeType": "Unit test bundle", "name": "Unit", "children": [case("D", "Failed", "Failed", "Passed")]}]
+        with self.assertRaises(ValueError):
+            results.inventory(unit, {"Unit"}, [])
 
     @patch("ios_results.xcresult")
     def test_ui_launch_time_excludes_setup_and_the_next_action(self, read) -> None:
