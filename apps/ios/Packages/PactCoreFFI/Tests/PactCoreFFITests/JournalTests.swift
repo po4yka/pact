@@ -233,6 +233,48 @@
             _ = try await b.review(capsule: parsed.packet)
         }
 
+        @Test func rotateReceiveKeyAndUseBothRoutesAfterRestart() async throws {
+            let a = try await open(true)
+            let b = try await open(false)
+            let id = try await pair(a, b)
+            let initial = try await a.portable(.startRotation(id), deviceName: "A")
+            guard case .rotation(let offer) = initial else {
+                Issue.record("Expected an offer"); return
+            }
+            #expect(offer.phase == .offer)
+            a.lock()
+            let resumed = try await open(true)
+            let saved = try await resumed.portable(.rotation(id), deviceName: "A")
+            guard case .rotation(let step) = saved else { Issue.record("Lost the offer"); return }
+            #expect(step.packet == offer.packet)
+            let answer = try await b.portable(.advanceRotation(id, step.packet), deviceName: "B")
+            guard case .rotation(let challenge) = answer else {
+                Issue.record("Expected a challenge"); return
+            }
+            #expect(challenge.phase == .challenge)
+            let verified = try await resumed.portable(
+                .advanceRotation(id, challenge.packet),
+                deviceName: "A"
+            )
+            guard case .rotation(let proof) = verified else {
+                Issue.record("Expected a proof"); return
+            }
+            #expect(proof.phase == .proof)
+            let result = try await b.portable(.advanceRotation(id, proof.packet), deviceName: "B")
+            guard case .rotation(let change) = result else {
+                Issue.record("Expected completion"); return
+            }
+            #expect(change.phase == .complete)
+            #expect(change.packet.isEmpty)
+            _ = try await resumed.perform(.select(id))
+            _ = try await b.perform(.select(id))
+            let packet = try await b.requestContactCheck()
+            let review = try await resumed.review(capsule: packet)
+            let reply = try await resumed.decide(review.operationID, decision: .approve)
+            let outcome = try await b.accept(reply: reply)
+            #expect(outcome.decision == .approve)
+        }
+
         @Test func linksNeedBothSignaturesAndSurviveReopen() async throws {
             let a = try await open(true)
             let b = try await open(false)
