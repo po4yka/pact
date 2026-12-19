@@ -430,11 +430,7 @@ fn a_full_journal_keeps_capacity_for_revocation() {
     assert_eq!(a.open().history().unwrap().len(), 4096);
 }
 
-#[test]
-fn a_local_revocation_can_use_the_last_reserved_bytes_before_a_signed_event() {
-    let (a, b) = (Phone::new(1), Phone::new(2));
-    let id = a.link(&b).unwrap();
-    let e = a.selected(&id);
+fn fill_to_revocation_reserve(e: &TrialExchange) {
     e.request_payment(draft()).unwrap();
     e.cancel_pending().unwrap();
     e.run(|s| {
@@ -444,7 +440,8 @@ fn a_local_revocation_can_use_the_last_reserved_bytes_before_a_signed_event() {
         payment.beneficiary = "a".repeat(4096);
         payment.purpose = "b".repeat(256);
         journal.rows.resize(900, row);
-        let target = crate::journal::LIMIT.saturating_sub(8192 + 256);
+        let target =
+            crate::journal::LIMIT.saturating_sub(journal.pins.len().saturating_mul(8192 + 256));
         let mut remaining = target.checked_sub(journal.encode()?.len()).unwrap();
         for row in &mut journal.rows {
             let extra = remaining.min(4096 - 256);
@@ -456,13 +453,70 @@ fn a_local_revocation_can_use_the_last_reserved_bytes_before_a_signed_event() {
             remaining = remaining.saturating_sub(extra);
         }
         assert_eq!(journal.encode()?.len(), target);
+        let last = journal.rows.last_mut().unwrap();
+        last.payment.as_mut().unwrap().purpose.push('b');
+        assert!(matches!(journal.encode(), Err(TrialError::Unavailable)));
+        let last = journal.rows.last_mut().unwrap();
+        assert_eq!(last.payment.as_mut().unwrap().purpose.pop(), Some('b'));
         Ok(())
     })
     .unwrap();
-    e.revoke(id.clone()).unwrap();
+}
+
+fn revoke_then_apply_event(a: &Phone, b: &Phone, id: Vec<u8>) {
+    a.open().revoke(id.clone()).unwrap();
     let event = b.open().self_revocation(b.native()).unwrap();
     a.open().apply_revocation(event).unwrap();
     assert!(a.open().select(id).is_err());
+}
+
+#[test]
+fn a_local_revocation_can_use_the_last_reserved_bytes_before_a_signed_event() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let id = a.link(&b).unwrap();
+    let e = a.selected(&id);
+    fill_to_revocation_reserve(&e);
+    revoke_then_apply_event(&a, &b, id);
+}
+
+#[test]
+fn a_retired_key_clock_cannot_consume_the_revocation_reserve() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let id = a.link(&b).unwrap();
+    let offer = a.open().start_rotation(id.clone(), a.native()).unwrap();
+    let challenge = b
+        .open()
+        .advance_rotation(id.clone(), offer.packet, b.native())
+        .unwrap();
+    let proof = a
+        .open()
+        .advance_rotation(id.clone(), challenge.packet, a.native())
+        .unwrap();
+    b.open()
+        .advance_rotation(id.clone(), proof.packet, b.native())
+        .unwrap();
+    fill_to_revocation_reserve(&a.selected(&id));
+    a.clock.store(65_536, Ordering::SeqCst);
+    revoke_then_apply_event(&a, &b, id);
+}
+
+#[test]
+fn an_introduction_clock_cannot_consume_the_revocation_reserve() {
+    let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    let id = a.link(&b).unwrap();
+    let link = a.link(&c).unwrap();
+    let proof = c.open().device_proof(link.clone(), c.native()).unwrap();
+    let event = a
+        .open()
+        .admit_device(link.clone(), proof, a.native())
+        .unwrap();
+    c.open().accept_device(event).unwrap();
+    a.open()
+        .introduce_contact(link, id.clone(), a.native())
+        .unwrap();
+    fill_to_revocation_reserve(&a.selected(&id));
+    a.clock.store(65_536, Ordering::SeqCst);
+    revoke_then_apply_event(&a, &b, id);
 }
 
 #[test]

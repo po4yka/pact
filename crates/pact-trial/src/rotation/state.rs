@@ -122,6 +122,10 @@ impl State {
         matches!(self.phase, Phase::Idle)
     }
 
+    pub(crate) fn retired_clock(&self) -> Option<(u64, u64)> {
+        self.retired.as_ref().map(|old| (old.start, old.last))
+    }
+
     pub(crate) fn conflicts(&self, enrollment: &Enrollment) -> Result<bool> {
         let references = [
             digest(enrollment.route.as_bytes()),

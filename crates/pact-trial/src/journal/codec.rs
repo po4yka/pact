@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
+mod clock;
+
 use super::{
     Card, CriticalText, Journal, LIMIT, Live, MAX_PINS, MAX_ROWS, MAX_SEEN, Pin, Profile, Reader,
     Rejected, Result, Secret, TrialHistory, TrialPayment, TrialStatus, Unavailable, Writer,
@@ -167,13 +169,14 @@ impl Journal {
             w.bytes(id)?;
             w.bytes(request)?;
         }
-        self.write_extra(&mut w, version)?;
+        reserve = reserve.saturating_sub(self.write_extra(&mut w, version)?);
         if w.byte_count().saturating_add(reserve) > LIMIT {
             return Err(Unavailable);
         }
         Ok(Zeroizing::new(w.finish()))
     }
-    fn write_extra(&self, w: &mut Writer, version: u64) -> Result<()> {
+    fn write_extra(&self, w: &mut Writer, version: u64) -> Result<usize> {
+        let mut growth = 0;
         if version >= 2 {
             w.array(size(self.links.len())?)?;
             for link in &self.links {
@@ -182,13 +185,13 @@ impl Journal {
             w.bytes(&self.restored)?;
         }
         if version == 3 {
-            w.bytes(&self.introductions.encode()?)?;
+            growth = clock::write_introductions(w, &self.introductions)?;
             w.array(size(self.circle.len())?)?;
             for id in &self.circle {
                 w.bytes(id)?;
             }
         }
-        Ok(())
+        Ok(growth)
     }
 }
 
@@ -236,9 +239,10 @@ impl Pin {
     }
 
     /// Keep space for the clock readings, a local revocation row and the signed
-    /// event. A row with a 64-byte name and two full-width clocks fits in 254
-    /// bytes. After local revocation only the event needs more space. Its
-    /// 8192-byte payload adds two bytes to the empty CBOR string header.
+    /// event. The 254 bytes cover a row with a 64-byte name, the live and
+    /// device clocks, and growth of their CBOR headers. After local revocation
+    /// only the event needs more space. Its 8192-byte payload adds two bytes
+    /// to the empty CBOR string header.
     fn write(&self, w: &mut Writer) -> Result<usize> {
         let evidence = if self.evidence.is_empty() {
             8192 + 2
@@ -263,7 +267,7 @@ impl Pin {
             w.array(0)?;
         }
         if !self.rotation.is_empty() {
-            w.bytes(&self.rotation.encode()?)?;
+            reserve = reserve.saturating_sub(clock::write_rotation(w, &self.rotation)?);
         }
         Ok(reserve.saturating_add(evidence))
     }
