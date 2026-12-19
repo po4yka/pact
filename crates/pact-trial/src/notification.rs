@@ -7,7 +7,7 @@ use crate::{
 use pact_crypto::portable;
 use zeroize::Zeroizing;
 
-/// A private code for a direct scan. Only the independent tag can leave Pact for CloudKit.
+/// A private code for a direct scan. Only the independent tag can leave Pact for `CloudKit`.
 #[derive(uniffi::Record)]
 pub struct TrialNotificationInvitation {
     /// Show this code only to the paired device.
@@ -35,7 +35,7 @@ impl TrialExchange {
         &self,
         relationship_id: Vec<u8>,
     ) -> Result<TrialNotificationInvitation> {
-        self.run(|session| {
+        self.run(move |session| {
             let start = prefix(&session.journal, &relationship_id, true)?;
             let tag = portable::present(&portable::generate()?)?;
             Ok(TrialNotificationInvitation {
@@ -57,7 +57,7 @@ impl TrialExchange {
         pending_packet: Option<Vec<u8>>,
     ) -> Result<Option<String>> {
         let code = Zeroizing::new(code);
-        self.run(|session| {
+        self.run(move |session| {
             let journal = &session.journal;
             let Ok(pin) = journal.active(&relationship_id) else {
                 return Ok(None);
