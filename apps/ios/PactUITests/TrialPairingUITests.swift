@@ -254,6 +254,28 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         XCTAssertTrue(element(app, "pairing.show.scan").waitForExistence(timeout: Self.timeout))
     }
 
+    /// "Cancel" on the decision closes the sheet and returns to the second
+    /// comparison. Nothing is saved: "Add contact" can still follow.
+    @MainActor
+    func testCancelOnTheDecisionReturnsToTheSecondComparison() throws {
+        let app = launch("pairing")
+        tap(app, "inbox.pair")
+        tap(app, "pairing.start")
+        for _ in 1...2 {
+            tap(app, "pairing.show.scan")
+            tap(app, "pairing.show.done", timeout: Self.pairingTimeout)
+            tap(app, "pairing.compare.match")
+        }
+        let add = element(app, "pairing.confirm.action")
+        XCTAssertTrue(add.waitForExistence(timeout: Self.timeout))
+        tap(app, "pairing.confirm.cancel")
+        XCTAssertTrue(add.waitForNonExistence(timeout: Self.timeout))
+        XCTAssertTrue(text(app, "Compare code 2 of 2").waitForExistence(timeout: Self.timeout))
+        tap(app, "pairing.compare.match")
+        tap(app, "pairing.confirm.action")
+        XCTAssertTrue(element(app, "pairing.waiting.done").waitForExistence(timeout: Self.timeout))
+    }
+
     /// Without the camera, the scan step says why, and offers the settings.
     @MainActor
     func testTheScanWithoutTheCameraOffersTheSettings() throws {

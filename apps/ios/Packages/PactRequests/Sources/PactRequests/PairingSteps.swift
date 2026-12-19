@@ -101,6 +101,7 @@ struct PairingCompareStep: View {
     let titleFocused: AccessibilityFocusState<Bool>.Binding
 
     @State private var marks: Set<Int> = []
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         PairingPage {
@@ -144,16 +145,27 @@ struct PairingCompareStep: View {
         .id(code.position)
     }
 
+    /// One numbered row. At an accessibility text size the group goes below
+    /// the row number. A group stays on one line: a wrap would split it and
+    /// can add a hyphen that is not part of the code.
     private func row(_ number: Int, group: String) -> some View {
         let marked = marks.contains(number)
         return Button {
             if marked { marks.remove(number) } else { marks.insert(number) }
         } label: {
             HStack(spacing: 16) {
-                Text(requestsText("Row \(number)"))
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                Text(verbatim: group)
-                    .font(.title3.monospaced())
+                let layout =
+                    dynamicTypeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+                    : AnyLayout(HStackLayout(spacing: 16))
+                layout {
+                    Text(requestsText("Row \(number)"))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Text(verbatim: group)
+                        .font(.title3.monospaced())
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
+                }
                 Image(systemName: marked ? "checkmark.circle.fill" : "circle")
                     .accessibilityHidden(true)
             }
