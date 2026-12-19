@@ -18,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -49,7 +50,7 @@ internal fun LazyListScope.savedActions(
         return
     }
     if (state.hasContact && !directory) {
-        item { SelectedContactActions(model, state) }
+        item { key(book) { SelectedContactActions(model, book, state) } }
     }
     savedDevices(model, book)
     if (canPair && (state.hasContact || directory)) {
@@ -66,22 +67,24 @@ internal fun LazyListScope.savedActions(
 }
 
 @Composable
-private fun SelectedContactActions(model: InboxModel, state: InboxState) {
+private fun SelectedContactActions(model: InboxModel, book: ContactBook, state: InboxState) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
         if (state.outgoing)
             ConfirmAction(
                 R.string.book_cancel,
                 stringResource(R.string.book_cancel_body),
-                model::cancel,
-            )
+            ) {
+                model.withSelection(book, model::cancel)
+            }
         else if (state.incoming != null)
             ConfirmAction(
                 R.string.book_abandon,
                 stringResource(R.string.book_abandon_body),
-                model::cancel,
-            )
+            ) {
+                model.withSelection(book, model::cancel)
+            }
         else {
-            OutlinedButton(model::payment, Modifier.fillMaxWidth()) {
+            OutlinedButton({ model.withSelection(book, model::payment) }, Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.payment_title))
             }
         }
@@ -95,7 +98,10 @@ private fun LazyListScope.savedDevices(model: InboxModel, book: ContactBook) {
             val device = book.devices[index]
             Column {
                 ListItem(
-                    modifier = Modifier.sensitiveData().clickable { model.select(device) },
+                    modifier =
+                        Modifier.sensitiveData().clickable {
+                            model.withSelection(book) { model.select(device) }
+                        },
                     supportingContent = {
                         Text(device.deviceId, Modifier.sensitiveData(), style = tabular())
                     },

@@ -94,19 +94,10 @@ class InboxModel(
 
     private fun sendRequest(draft: PaymentInput?) {
         dismissMessage()
-        val current = mutableState.value
-        if (
-            !current.hasContact ||
-                contents.capsule(SendKind.Request) != null ||
-                current.incoming != null
-        )
-            return
+        if (!contents.canSend) return
         launchExclusive {
             try {
-                val capsule =
-                    if (draft == null) session.request()
-                    else checkNotNull(persistent).requestPayment(draft)
-                contents.sent(capsule, replaceAnswer = persistent != null)
+                contents.request(session, draft)
                 mutableRoute.value = RequestRoute.Send(SendKind.Request, book.value?.selected)
             } catch (error: RequestException) {
                 fail(error, InboxMessage.RequestFailed)
@@ -129,11 +120,7 @@ class InboxModel(
         launchExclusive {
             try {
                 if (contents.capsule(SendKind.Request) != null) {
-                    val result = session.accept(capsule)
-                    if (result.decision != null || persistent == null) contents.dropOutgoing()
-                    else contents.reload(persistent)
-                    mutableState.update { it.copy(hasContact = true, message = null) }
-                    mutableRoute.value = RequestRoute.Result(result)
+                    mutableRoute.value = RequestRoute.Result(contents.accept(session, capsule))
                 } else {
                     startReview(session.review(capsule), capsule)
                 }
@@ -187,6 +174,7 @@ class InboxModel(
         else if (book.value != null)
             launchExclusive {
                 persistent.beginPairing()
+                mutableBook.value = null
                 contents.clear()
                 openPairing()
             }
@@ -213,23 +201,14 @@ class InboxModel(
 
     /** Recheck the deadline and the exact committed packet before the carrier receives it. */
     internal fun deliver(screen: RequestRoute.Send, share: (String) -> Unit) {
-        if (screen !== route.value || screen.contact?.deviceId != book.value?.selected?.deviceId)
-            return
-        val expected = contents.capsule(screen.kind)?.copyOf() ?: return
+        if (screen !== route.value) return
         launchExclusive {
-            if (persistent != null) contents.reload(persistent)
+            val text = contents.delivery(persistent, screen)
             if (mutableRoute.value !== screen) return@launchExclusive
-            val current = contents.capsule(screen.kind)
-            if (
-                current == null ||
-                    !current.contentEquals(expected) ||
-                    screen.contact?.deviceId != book.value?.selected?.deviceId
-            ) {
+            if (text == null) {
                 mutableRoute.value = RequestRoute.Inbox
                 mutableState.update { it.copy(message = InboxMessage.NotSendable) }
-            } else {
-                share(CapsuleText.encode(current))
-            }
+            } else share(text)
         }
     }
 
@@ -344,9 +323,11 @@ class InboxModel(
     }
 
     private fun finishPairing() {
+        val saved = pairing?.state?.value?.step == PairingStep.Waiting
         stopPairing()
         mutableRoute.value = RequestRoute.Inbox
-        refresh()
+        if (persistent == null) refresh()
+        else if (saved) launchExclusive { contents.reload(persistent) }
     }
 
     private fun stopPairing() {
@@ -385,7 +366,7 @@ class InboxModel(
 
     internal fun payment() {
         val selected = book.value?.selected ?: return
-        if (!busy && route.value == RequestRoute.Inbox)
+        if (!busy && contents.canSend && route.value == RequestRoute.Inbox)
             mutableRoute.value = RequestRoute.Payment(selected)
     }
 

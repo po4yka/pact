@@ -118,16 +118,7 @@ private fun InboxRoute(
     InboxScreen(
         state,
         book?.selected?.label ?: stringResource(R.string.inbox_contact_label),
-        InboxActions(
-            openIncoming = model::openIncoming,
-            sendRequestAgain = { model.send(SendKind.Request) },
-            sendAnswerAgain = { model.send(SendKind.Answer) },
-            sendContactCheck = model::sendContactCheck,
-            paste = model::paste,
-            endSession = onEndSession,
-            pair =
-                if (canPair && (!model.hasDirectory || book != null)) model::startPairing else null,
-        ),
+        model.inboxActions(book, canPair, onEndSession),
         modifier,
         directory,
         model.hasDirectory,
@@ -136,6 +127,26 @@ private fun InboxRoute(
     ) {
         if (model.hasDirectory) savedActions(model, book, state, canPair, directory)
     }
+}
+
+/** A callback can outlive the row that displayed its contact. */
+internal fun InboxModel.inboxActions(
+    displayed: ContactBook?,
+    canPair: Boolean,
+    onEndSession: (() -> Unit)?,
+): InboxActions =
+    InboxActions(
+        openIncoming = { withSelection(displayed) { openIncoming() } },
+        sendRequestAgain = { withSelection(displayed) { send(SendKind.Request) } },
+        sendAnswerAgain = { withSelection(displayed) { send(SendKind.Answer) } },
+        sendContactCheck = { withSelection(displayed) { sendContactCheck() } },
+        paste = { text -> withSelection(displayed) { paste(text) } },
+        endSession = onEndSession,
+        pair = if (canPair && (!hasDirectory || displayed != null)) ::startPairing else null,
+    )
+
+internal fun InboxModel.withSelection(displayed: ContactBook?, action: () -> Unit) {
+    if (route.value == RequestRoute.Inbox && book.value === displayed) action()
 }
 
 /** The two debug-only slots of the pairing flow. */

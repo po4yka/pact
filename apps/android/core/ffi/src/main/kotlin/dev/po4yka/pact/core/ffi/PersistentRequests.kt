@@ -63,8 +63,8 @@ public class ResumedContact(
     public val reply: ByteArray?,
 )
 
-/** Capability of a request engine with durable storage. The UI cannot change trust itself. */
-public interface PersistentRequests : RequestSession {
+/** The local identity, verified contacts and revocations of one journal. */
+public interface SavedDevices {
     public suspend fun hasIdentity(): Boolean
 
     public suspend fun contacts(): ImmutableList<SavedContact>
@@ -75,6 +75,13 @@ public interface PersistentRequests : RequestSession {
 
     public suspend fun revoke(contact: SavedContact)
 
+    public suspend fun selfRevocation(): ByteArray
+
+    public suspend fun applyRevocation(event: ByteArray)
+}
+
+/** Capability of a request engine with durable storage. The UI cannot change trust itself. */
+public interface PersistentRequests : RequestSession, SavedDevices {
     public suspend fun cancelPending()
 
     public suspend fun history(): ImmutableList<RequestRecord>
@@ -84,8 +91,4 @@ public interface PersistentRequests : RequestSession {
     public suspend fun preview(payment: PaymentInput): RequestTerms.ClaimConfirmation
 
     public suspend fun requestPayment(payment: PaymentInput): ByteArray
-
-    public suspend fun selfRevocation(): ByteArray
-
-    public suspend fun applyRevocation(event: ByteArray)
 }

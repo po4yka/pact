@@ -176,6 +176,7 @@ class PersistentRequestsTest {
         model.back()
         model.cancel()
         runCurrent()
+        val oldActions = model.inboxActions(model.book.value, false, null)
         model.payment()
         val oldScreen = model.route.value as RequestRoute.Payment
         assertEquals("Phone · A", oldScreen.contact.label)
@@ -184,6 +185,9 @@ class PersistentRequestsTest {
         runCurrent()
         model.cancel()
         runCurrent()
+        oldActions.sendContactCheck()
+        runCurrent()
+        assertFalse(model.state.value.outgoing)
         model.payment()
         val selected = model.route.value as RequestRoute.Payment
         assertEquals("Phone · B", selected.contact.label)
@@ -254,7 +258,8 @@ class PersistentRequestsTest {
     }
 }
 
-internal class Directory : PersistentRequests, RequestSession by FakeSession() {
+internal class Directory(private val session: RequestSession = FakeSession()) :
+    PersistentRequests, RequestSession by session {
     val first = SavedContact(byteArrayOf(1), "Phone", "A")
     val second = SavedContact(byteArrayOf(2), "Phone", "B")
     private var active: SavedContact? = null
@@ -294,6 +299,7 @@ internal class Directory : PersistentRequests, RequestSession by FakeSession() {
     }
 
     override fun lock() {
+        session.lock()
         active = null
     }
 

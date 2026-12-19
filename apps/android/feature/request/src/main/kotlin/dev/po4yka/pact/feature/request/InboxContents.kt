@@ -2,10 +2,13 @@
 
 package dev.po4yka.pact.feature.request
 
+import dev.po4yka.pact.core.ffi.PaymentInput
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
+import dev.po4yka.pact.core.ffi.RequestSession
+import dev.po4yka.pact.core.ffi.ResponseResult
 import dev.po4yka.pact.core.ffi.ResumedContact
 import dev.po4yka.pact.core.ffi.SavedContact
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -29,8 +32,14 @@ internal class InboxContents(
             SendKind.Answer -> answerCapsule
         }
 
-    fun sent(capsule: ByteArray, replaceAnswer: Boolean) {
-        if (replaceAnswer) {
+    val canSend: Boolean
+        get() = mutableState.value.run { hasContact && outgoingCapsule == null && incoming == null }
+
+    suspend fun request(session: RequestSession, draft: PaymentInput?) {
+        val capsule =
+            if (draft == null) session.request()
+            else (session as PersistentRequests).requestPayment(draft)
+        if (session is PersistentRequests) {
             answerCapsule?.fill(0)
             answerCapsule = null
         }
@@ -65,10 +74,30 @@ internal class InboxContents(
         mutableState.update { it.copy(incoming = null, answer = true) }
     }
 
-    fun dropOutgoing() {
-        outgoingCapsule?.fill(0)
-        outgoingCapsule = null
-        mutableState.update { it.copy(outgoing = false) }
+    suspend fun accept(session: RequestSession, capsule: ByteArray): ResponseResult {
+        val result = session.accept(capsule)
+        if (result.decision != null || session !is PersistentRequests) {
+            outgoingCapsule?.fill(0)
+            outgoingCapsule = null
+            mutableState.update { it.copy(outgoing = false, message = null) }
+        } else reload(session)
+        return result
+    }
+
+    /** Recheck the expiry, recipient and committed bytes before the handoff. */
+    suspend fun delivery(engine: PersistentRequests?, screen: RequestRoute.Send): String? {
+        val device = screen.contact?.deviceId
+        val expected = capsule(screen.kind)?.copyOf() ?: return null
+        return try {
+            if (engine != null) reload(engine)
+            capsule(screen.kind)
+                ?.takeIf {
+                    device == mutableBook.value?.selected?.deviceId && it.contentEquals(expected)
+                }
+                ?.let(CapsuleText::encode)
+        } finally {
+            expected.fill(0)
+        }
     }
 
     fun clear() {
