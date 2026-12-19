@@ -108,3 +108,7 @@ Enter an amount in major units, the currency code, the payee, the account and th
 Open **Contacts** or **Requests** and authenticate. Pair in person, then select the device to resume a request, review, or reply. **All contacts and history** returns to the list. The core allows an open operation for each contact. Cancellation affects this device only. A swipe to the left on a contact offers local revocation.
 
 After pairing, create a signed revocation for your own device. Save it separately. A holder can distribute it to contacts after you lose this device. Each contact must paste and verify the code on their phone. The app does not send it automatically. Use test data only.
+
+### Release builds
+
+The Requests tab has a local preview. The release core checks the profile status and formats sample terms without creating a signing operation. A release build does not include the trial exchange, its journal adapter or its signing keys. The saved inbox uses a separate service interface. It requires a release implementation and admitted profiles before it can serve a production request.

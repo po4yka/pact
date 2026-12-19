@@ -3157,6 +3157,40 @@
           }
         }
       }
+    },
+    "Preview a payment request" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview a payment request"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пример запроса о переводе"
+          }
+        }
+      }
+    },
+    "Local preview only. Use sample data. Pact cannot sign or send this draft." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Local preview only. Use sample data. Pact cannot sign or send this draft."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это предварительный просмотр. Используйте вымышленные данные. Pact не может подписать или отправить этот черновик."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

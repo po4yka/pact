@@ -167,3 +167,34 @@ extension ApprovalOutcome {
         )
     }
 }
+
+extension PaymentDraft {
+    /// Checks the release policy and previews a draft locally. The preview
+    /// has neither a signing key nor an operation token.
+    public func localPreview() async throws(PactCoreError) -> PaymentClaimText {
+        try await BlockingCall<PaymentClaimText>().run(on: CoreQueues.information) {
+            () throws(PactCoreError) in
+            try callCore {
+                let policy = try PactCoreBindings.releaseApprovalPolicy()
+                guard !policy.canExchange, !policy.blockingProfiles.isEmpty else {
+                    throw PactCoreError.unsupportedCapability
+                }
+                let draft = PactCoreBindings.PaymentDraft(
+                    amount: amount,
+                    currency: currency,
+                    beneficiary: beneficiary,
+                    account: account,
+                    purpose: purpose
+                )
+                let claim = try PactCoreBindings.paymentPreview(draft: draft)
+                let terms = ApprovalTerms(
+                    PactCoreBindings.ReviewTerms.claimConfirmation(claim: claim)
+                )
+                guard case .claimConfirmation(let text) = terms else {
+                    throw PactCoreError.internalFailure
+                }
+                return text
+            }
+        }
+    }
+}
