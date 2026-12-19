@@ -221,6 +221,8 @@ pub enum TrialContactLink {
     VerifiedInPerson,
     /// The link is not verified in person.
     NotVerified,
+    /// A linked phone supplied the card. The two endpoints then confirmed their keys directly.
+    Introduced,
 }
 
 /// Candidate of ADR-038, for debug and trial builds only. The intent type of

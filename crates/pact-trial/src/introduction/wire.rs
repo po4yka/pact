@@ -198,6 +198,9 @@ pub(super) fn unique(j: &Journal, bytes: &[u8]) -> Result<()> {
         return Err(Rejected);
     }
     for pin in &j.pins {
+        if pin.rotation.conflicts(&e)? {
+            return Err(Rejected);
+        }
         for raw in [&pin.sent, &pin.received] {
             let other = Enrollment::read(raw)?;
             if [other.route, other.response]

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use super::{Ordering, Phone, TrialDecision, TrialIntent};
-use crate::TrialIntroduction;
+use crate::{TrialContactLink, TrialFactStatus, TrialFactSubject, TrialIntroduction};
 
 struct Circle {
     broker: Phone,
@@ -125,10 +125,16 @@ fn direct_request(f: &Circle) {
     let reply = receiver
         .decide(review.operation_id, TrialDecision::Approve)
         .unwrap();
+    let result = f.secondary.selected(&id).accept(reply).unwrap();
+    assert_eq!(result.decision, Some(TrialDecision::Approve));
+    assert_eq!(result.headline, Some(0));
     assert_eq!(
-        f.secondary.selected(&id).accept(reply).unwrap().decision,
-        Some(TrialDecision::Approve)
+        result.facts[0].subject,
+        TrialFactSubject::ContactLink {
+            link: TrialContactLink::Introduced
+        }
     );
+    assert_eq!(result.facts[0].status, TrialFactStatus::NeedsAttention);
 }
 
 #[test]

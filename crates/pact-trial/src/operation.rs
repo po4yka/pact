@@ -4,7 +4,7 @@
 //! decision, and the result. This is a candidate of ADR-038.
 
 use crate::{
-    TrialReviewTerms,
+    TrialContactLink, TrialFactSubject, TrialReviewTerms,
     capsule::{self, raw_signature},
     error::{
         Result,
@@ -184,8 +184,16 @@ impl Session {
             route: &route,
             payload: &payload,
         };
+        let introduced = self
+            .journal
+            .introductions
+            .was_introduced(route.relationship.as_bytes());
         let facts = ResultContext {
-            contact: ContactLink::VerifiedInPerson,
+            contact: if introduced {
+                ContactLink::NotVerified
+            } else {
+                ContactLink::VerifiedInPerson
+            },
             key_data: KeyDataStatus::Current,
         };
         let pins = self.pairing.ready()?.reply_pins(false);
@@ -193,14 +201,22 @@ impl Session {
             return Err(Stale);
         };
         let result = pins.verify_result(request, now, &received, facts)?;
+        let mut outcome = TrialResult::from(&result);
+        if introduced {
+            for fact in &mut outcome.facts {
+                if let TrialFactSubject::ContactLink { link } = &mut fact.subject {
+                    *link = TrialContactLink::Introduced;
+                }
+            }
+        }
         let Some(decision) = result.accepted() else {
-            return Ok(TrialResult::from(&result));
+            return Ok(outcome);
         };
         request.check_deadline(local_time(e)?)?;
         let status = TrialDecision::from(decision).into();
         self.journal
             .finish(self.pairing.ready()?.relationship.as_bytes(), status, None)?;
         self.operation = Operation::Done;
-        Ok(TrialResult::from(&result))
+        Ok(outcome)
     }
 }

@@ -160,6 +160,12 @@ fn clock(r: &mut Reader<'_>) -> Result<Reading> {
 }
 
 impl Introductions {
+    pub(crate) fn pending_routes(&self) -> impl Iterator<Item = &[u8]> {
+        self.pending
+            .iter()
+            .flat_map(|p| [p.sent.as_slice(), p.received.as_slice()])
+            .filter(|bytes| !bytes.is_empty())
+    }
     pub(crate) fn was_introduced(&self, id: &Id) -> bool {
         self.provenance.contains(id)
     }
