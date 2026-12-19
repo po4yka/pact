@@ -18,6 +18,7 @@ import dagger.hilt.android.HiltAndroidApp
 import dev.po4yka.pact.core.ffi.FfiDispatcher
 import dev.po4yka.pact.core.ffi.requestSession
 import dev.po4yka.pact.core.platform.ApprovalKeyStore
+import dev.po4yka.pact.core.platform.DeviceRequestStore
 import dev.po4yka.pact.core.platform.PromptHost
 import dev.po4yka.pact.feature.request.InboxModel
 import dev.po4yka.pact.feature.request.PromptApprovalSigner
@@ -89,6 +90,7 @@ class PactApplication : Application() {
                 { PromptApprovalSigner(ApprovalKeyStore(), promptHost).also(signer::set) },
                 dispatcher,
                 { deviceNames() },
+                { DeviceRequestStore(this) },
             ) ?: return null
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
         return TrialSession(InboxModel(session, scope)) { signer.get()?.retire() }

@@ -16,6 +16,8 @@ Select **About** to see how Pact uses each profile.
 
 The candidate request store uses one encrypted snapshot of at most 4 MiB in credential-protected, non-backup storage. The store needs a secure screen lock. It uses two Android Keystore slots with hardware AES-256-GCM keys that work only on an unlocked device. Each commit compares the previous bytes under the process lock, writes and syncs a new file, replaces the old file, syncs the directory, verifies the new snapshot, and deletes the old key. A missing file with a key, a missing key, a wrong tag or a stale write causes an error. A failure after the rename can leave a new snapshot and two keys. The next successful commit removes the unused key. The store cannot detect rollback of both Keystore and the file.
 
+The debug adapter calls the persistent Rust engine. It keeps the existing approval and management key pairs in Android Keystore. The system prompt names the action for each signature. The management keys sign only the device revocation. The release adapter does not create a trial engine.
+
 ## Modules
 
 | Module | Content |

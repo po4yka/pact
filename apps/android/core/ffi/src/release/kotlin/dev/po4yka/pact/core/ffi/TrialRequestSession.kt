@@ -13,4 +13,5 @@ public fun requestSession(
     signer: () -> ApprovalSigner,
     dispatcher: CoroutineDispatcher,
     deviceNames: () -> List<String>,
+    store: () -> RequestStore,
 ): RequestSession? = null

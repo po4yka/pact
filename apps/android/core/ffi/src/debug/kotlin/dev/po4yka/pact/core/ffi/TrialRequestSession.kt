@@ -7,13 +7,17 @@ import dev.po4yka.pact.core.ffi.generated.trial.TrialClock
 import dev.po4yka.pact.core.ffi.generated.trial.TrialException
 import dev.po4yka.pact.core.ffi.generated.trial.TrialExchange
 import dev.po4yka.pact.core.ffi.generated.trial.TrialIntent
+import dev.po4yka.pact.core.ffi.generated.trial.TrialManagement
 import dev.po4yka.pact.core.ffi.generated.trial.TrialNative
 import dev.po4yka.pact.core.ffi.generated.trial.TrialPublicKeys
 import dev.po4yka.pact.core.ffi.generated.trial.TrialQrDecoder
 import dev.po4yka.pact.core.ffi.generated.trial.TrialQrEncoder
 import dev.po4yka.pact.core.ffi.generated.trial.TrialStep
 import dev.po4yka.pact.core.ffi.generated.trial.trialDeviceName
+import dev.po4yka.pact.core.ffi.generated.trial.trialPaymentPreview
 import java.util.concurrent.atomic.AtomicReference
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -33,7 +37,11 @@ public fun requestSession(
     signer: () -> ApprovalSigner,
     dispatcher: CoroutineDispatcher,
     deviceNames: () -> List<String>,
-): RequestSession? = TrialRequestSession(signer, dispatcher, deviceNames)
+    store: () -> RequestStore,
+): RequestSession? =
+    TrialRequestSession(signer, dispatcher, deviceNames) { native ->
+        TrialExchange.persistent(native, AUTHORIZATION_PROMPTS, StoreAdapter(store()))
+    }
 
 /** The device name of the offer when the system gives no name that the core accepts. */
 internal const val FALLBACK_DEVICE_NAME: String = "Android"
@@ -59,28 +67,76 @@ internal class TrialRequestSession(
     signerFactory: () -> ApprovalSigner,
     private val dispatcher: CoroutineDispatcher,
     private val deviceNames: () -> List<String>,
-    private val exchangeFactory: (TrialNative) -> TrialExchange = {
-        TrialExchange(it, AUTHORIZATION_PROMPTS)
-    },
-) : RequestSession {
+    private val exchangeFactory: (TrialNative) -> TrialExchange,
+) : PersistentRequests {
     private val signer: ApprovalSigner by lazy(signerFactory)
     private val mutex = Mutex()
     private val current = AtomicReference<TrialExchange?>(null)
     private val signerFailure = AtomicReference<DecisionFailure?>(null)
-    private val activeDecision = AtomicReference<Decision?>(null)
+    private val activeAction = AtomicReference<SigningAction?>(null)
     private val stepListener = AtomicReference<((AuthorizationStep) -> Unit)?>(null)
-    private val native: TrialNative = SignerNative()
+    private val native = SignerNative()
 
-    override suspend fun contact(): String? = mutex.withLock {
-        withContext(dispatcher) {
-            current.get()?.let { open -> guard(open, null) { it.contact()?.deviceId } }
-        }
-    }
+    override suspend fun contact(): String? = call { it.contact()?.deviceId }
 
     override suspend fun request(): ByteArray =
         call(TrialIntent.CONTACT_CHECK) {
-            it.request(TrialIntent.CONTACT_CHECK)
+            signing(SigningAction.Request) { it.request(TrialIntent.CONTACT_CHECK) }
         }
+
+    override suspend fun contacts(): ImmutableList<SavedContact> = call {
+        it.contacts().map { device -> device.toModel() }.toImmutableList()
+    }
+
+    override suspend fun select(contact: SavedContact): ResumedContact = call {
+        val restored = it.select(contact.id())
+        ResumedContact(
+            restored.contact.toModel(),
+            restored.outgoing,
+            restored.review?.toModel(),
+            restored.reply,
+        )
+    }
+
+    override suspend fun beginPairing() = call { it.beginPairing() }
+
+    override suspend fun revoke(contact: SavedContact) = call { it.revoke(contact.id()) }
+
+    override suspend fun cancelPending() = call { it.cancelPending() }
+
+    override suspend fun history(): ImmutableList<RequestRecord> = call {
+        it.history().map { item -> item.toModel() }.toImmutableList()
+    }
+
+    override suspend fun clearHistory() = call { it.clearHistory() }
+
+    override suspend fun preview(payment: PaymentInput): RequestTerms.ClaimConfirmation =
+        withContext(dispatcher) {
+            try {
+                trialPaymentPreview(payment.toTrial()).toModel()
+            } catch (error: TrialException) {
+                throw RequestException(error.toRequestFailure())
+            }
+        }
+
+    override suspend fun requestPayment(payment: PaymentInput): ByteArray = call {
+        signing(SigningAction.Request) { it.requestPayment(payment.toTrial()) }
+    }
+
+    override suspend fun selfRevocation(): ByteArray = call {
+        signing(SigningAction.Revocation) { it.selfRevocation(native) }
+    }
+
+    override suspend fun applyRevocation(event: ByteArray) = call { it.applyRevocation(event) }
+
+    private fun signing(action: SigningAction, block: () -> ByteArray): ByteArray {
+        activeAction.set(action)
+        return try {
+            block()
+        } finally {
+            activeAction.set(null)
+        }
+    }
 
     override suspend fun review(capsule: ByteArray): PreparedRequest = call {
         it.review(capsule).toModel()
@@ -126,7 +182,12 @@ internal class TrialRequestSession(
     ): SignedAnswer = mutex.withLock {
         withContext(dispatcher) {
             signerFailure.set(null)
-            activeDecision.set(decision)
+            activeAction.set(
+                when (decision) {
+                    Decision.Approve -> SigningAction.Approve
+                    Decision.Decline -> SigningAction.Decline
+                },
+            )
             stepListener.set(onStep)
             try {
                 val bytes =
@@ -136,7 +197,7 @@ internal class TrialRequestSession(
                 throw DecisionException(error.toDecisionFailure(signerFailure.get()))
             } finally {
                 stepListener.set(null)
-                activeDecision.set(null)
+                activeAction.set(null)
             }
         }
     }
@@ -182,7 +243,13 @@ internal class TrialRequestSession(
             throw error
         }
 
-    private inner class SignerNative : TrialNative {
+    private inner class SignerNative : TrialNative, TrialManagement {
+        override fun signManagementClassic(message: ByteArray, step: TrialStep): ByteArray =
+            sign(ApprovalKeyKind.Classic, message, step, management = true)
+
+        override fun signManagementQuantum(message: ByteArray, step: TrialStep): ByteArray =
+            sign(ApprovalKeyKind.Quantum, message, step, management = true)
+
         override fun keys(): TrialPublicKeys = fromSigner { signer.approvalKeys().toTrial() }
 
         override fun managementKeys(): TrialPublicKeys = fromSigner {
@@ -201,14 +268,20 @@ internal class TrialRequestSession(
                 System.currentTimeMillis().toULong(),
             )
 
-        private fun sign(kind: ApprovalKeyKind, message: ByteArray, step: TrialStep): ByteArray =
-            fromSigner {
-                val decision =
-                    activeDecision.get() ?: throw DecisionException(DecisionFailure.Unavailable)
-                val prompt = AuthorizationStep(step.position.toInt(), step.total.toInt())
-                stepListener.get()?.invoke(prompt)
-                signer.sign(kind, message, decision, prompt)
+        private fun sign(
+            kind: ApprovalKeyKind,
+            message: ByteArray,
+            step: TrialStep,
+            management: Boolean = false,
+        ): ByteArray = fromSigner {
+            val action = activeAction.get() ?: throw DecisionException(DecisionFailure.Unavailable)
+            if (management != (action == SigningAction.Revocation)) {
+                throw DecisionException(DecisionFailure.Unavailable)
             }
+            val prompt = AuthorizationStep(step.position.toInt(), step.total.toInt())
+            stepListener.get()?.invoke(prompt)
+            signer.sign(kind, message, action, prompt)
+        }
 
         @Suppress("TooGenericExceptionCaught", "SwallowedException")
         private fun <T> fromSigner(block: () -> T): T =

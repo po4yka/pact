@@ -12,6 +12,7 @@ import dev.po4yka.pact.core.ffi.generated.trial.TrialFreshnessProfile
 import dev.po4yka.pact.core.ffi.generated.trial.TrialIntent
 import dev.po4yka.pact.core.ffi.generated.trial.TrialIntentKind
 import dev.po4yka.pact.core.ffi.generated.trial.TrialKeyDataStatus
+import dev.po4yka.pact.core.ffi.generated.trial.TrialPayment
 import dev.po4yka.pact.core.ffi.generated.trial.TrialQrKind
 import dev.po4yka.pact.core.ffi.generated.trial.TrialQrProgress
 import dev.po4yka.pact.core.ffi.generated.trial.TrialResult
@@ -39,7 +40,7 @@ class TrialMappingTest {
                 requester = "A1B2 C3D4",
                 requesterDevice = "Phone",
                 requesterTrust = TrialTrustState.CHANGE_PENDING,
-                terms = TrialReviewTerms.CONTACT_CHECK,
+                terms = TrialReviewTerms.ContactCheck,
                 freshness = TrialFreshnessProfile.DEFERRED,
                 expiresAt = DEADLINE,
                 keyData = TrialKeyDataStatus.NOT_CURRENT,
@@ -62,6 +63,12 @@ class TrialMappingTest {
         assertEquals(listOf(Decision.Approve, Decision.Decline), model.permittedDecisions)
         assertEquals(2, model.authorizationPrompts)
         assertEquals(true, model.firstApprovalCommitted)
+        val payment = TrialPayment("500.00 GEL", "GEL", "Dana", "Ab01 0012", "Rent")
+        val claim = review.copy(terms = TrialReviewTerms.ClaimConfirmation(payment))
+        assertEquals(
+            RequestTerms.ClaimConfirmation("500.00 GEL", "GEL", "Dana", "Ab01 0012", "Rent"),
+            claim.toModel().terms,
+        )
     }
 
     @Test
@@ -73,7 +80,7 @@ class TrialMappingTest {
                         requester = "A",
                         requesterDevice = "D",
                         requesterTrust = state,
-                        terms = TrialReviewTerms.CONTACT_CHECK,
+                        terms = TrialReviewTerms.ContactCheck,
                         freshness = TrialFreshnessProfile.INTERACTIVE,
                         expiresAt = DEADLINE,
                         keyData = TrialKeyDataStatus.CURRENT,

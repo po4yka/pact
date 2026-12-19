@@ -7,9 +7,9 @@ import android.hardware.biometrics.BiometricManager.Authenticators
 import android.hardware.biometrics.BiometricPrompt
 import android.os.CancellationSignal
 import dev.po4yka.pact.core.ffi.AuthorizationStep
-import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.DecisionException
 import dev.po4yka.pact.core.ffi.DecisionFailure
+import dev.po4yka.pact.core.ffi.SigningAction
 import java.security.Signature
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
@@ -18,12 +18,12 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 
 /**
- * The system authorization prompt of one signature of a decision (docs/DESIGN.md §5.2.3).
+ * The system authorization prompt of one signature of a action (docs/DESIGN.md §5.2.3).
  *
- * The title names the decision, and the subtitle names the step when a decision has two prompts.
- * The prompt names no amount, payee, contact, or device, because the screen protection does not
- * cover a system prompt (docs/DESIGN.md §9.1). The key of [Signature] keeps its per-use ACL: each
- * prompt authorizes exactly one signature operation (docs/ARCHITECTURE.md §13.3).
+ * The title names the action, and the subtitle names the step when a action has two prompts. The
+ * prompt names no amount, payee, contact, or device, because the screen protection does not cover a
+ * system prompt (docs/DESIGN.md §9.1). The key of [Signature] keeps its per-use ACL: each prompt
+ * authorizes exactly one signature operation (docs/ARCHITECTURE.md §13.3).
  */
 class AuthorizationPrompt(private val activity: Activity) {
     /**
@@ -31,12 +31,12 @@ class AuthorizationPrompt(private val activity: Activity) {
      *
      * @throws DecisionException if the prompt fails, is cancelled, times out, or is locked out.
      */
-    suspend fun authorize(signature: Signature, decision: Decision, step: AuthorizationStep) {
+    suspend fun authorize(signature: Signature, action: SigningAction, step: AuthorizationStep) {
         withContext(Dispatchers.Main) {
             suspendCancellableCoroutine { continuation ->
                 val cancel = CancellationSignal()
                 continuation.invokeOnCancellation { cancel.cancel() }
-                prompt(decision, step)
+                prompt(action, step)
                     .authenticate(
                         BiometricPrompt.CryptoObject(signature),
                         cancel,
@@ -65,11 +65,13 @@ class AuthorizationPrompt(private val activity: Activity) {
         }
     }
 
-    private fun prompt(decision: Decision, step: AuthorizationStep): BiometricPrompt {
+    private fun prompt(action: SigningAction, step: AuthorizationStep): BiometricPrompt {
         val title =
-            when (decision) {
-                Decision.Approve -> R.string.prompt_approve
-                Decision.Decline -> R.string.prompt_decline
+            when (action) {
+                SigningAction.Request -> R.string.prompt_request
+                SigningAction.Revocation -> R.string.prompt_revocation
+                SigningAction.Approve -> R.string.prompt_approve
+                SigningAction.Decline -> R.string.prompt_decline
             }
         val builder =
             BiometricPrompt.Builder(activity)

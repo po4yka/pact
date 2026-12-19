@@ -13,7 +13,7 @@ internal class TrialSession(val model: InboxModel, val retire: () -> Unit)
 
 /**
  * Keeps the trial session in memory for the whole process, so that a rotation or a new activity
- * does not end it. Nothing of it goes to disk or to a saved state.
+ * does not end it. The request engine saves its own encrypted snapshot. No UI state goes to disk.
  *
  * The vault locks at each background entry. The trial session survives a background stay that is
  * shorter than [limit] (ADR-038, debug and trial builds only). A [limit] of zero ends the session

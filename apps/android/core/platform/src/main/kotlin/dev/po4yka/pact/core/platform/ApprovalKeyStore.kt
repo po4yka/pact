@@ -66,10 +66,15 @@ public class ApprovalKeyStore {
      * A signature, ready for one signing with the approval key [kind]. The caller wraps it in the
      * `CryptoObject` of the system prompt, and the key works after the user authorization.
      */
-    public fun signature(kind: ApprovalKeyKind): Signature = keystoreCall {
+    public fun signature(kind: ApprovalKeyKind, management: Boolean): Signature = keystoreCall {
         val quantum = kind == ApprovalKeyKind.Quantum
-        val alias = if (quantum) APPROVAL_QUANTUM_ALIAS else APPROVAL_CLASSIC_ALIAS
-        ensure(alias, quantum)
+        val alias =
+            when {
+                management && quantum -> MANAGEMENT_QUANTUM_ALIAS
+                management -> MANAGEMENT_CLASSIC_ALIAS
+                quantum -> APPROVAL_QUANTUM_ALIAS
+                else -> APPROVAL_CLASSIC_ALIAS
+            }
         val key = store.getKey(alias, null) as? PrivateKey ?: throw ProviderException()
         val algorithm = if (quantum) KeyProperties.KEY_ALGORITHM_ML_DSA_87 else CLASSIC_ALGORITHM
         Signature.getInstance(algorithm).apply { initSign(key) }

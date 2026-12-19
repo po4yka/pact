@@ -3,8 +3,8 @@
 package dev.po4yka.pact.core.ffi
 
 /**
- * The protected local state of the request engine. Only Rust interprets the bytes. The caller
- * owns the input buffers and clears them after each call.
+ * The protected local state of the request engine. Only Rust interprets the bytes. The caller owns
+ * the input buffers and clears them after each call.
  */
 public interface RequestStore {
     /** Returns an empty array only before the first commit. */
