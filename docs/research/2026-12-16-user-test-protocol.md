@@ -3,7 +3,7 @@
 # Moderated usability test of Pact: protocol
 
 - **Date:** 16 December 2026
-- **Status:** draft, updated for the [main trial through P3](../IMPLEMENTATION-STATUS.md). This is a plan, with no participant results. The trial can reject T5 before review. In that case the original P1 criterion is not measurable. Resolve [the pilot decisions](#11-list-of-placeholders) before recruitment.
+- **Status:** draft, updated for the [main trial through P3](../IMPLEMENTATION-STATUS.md). This is a plan, with no participant results. The current trial rejects the unrelated T5 file before review. The T6 directory does not display a trust label. These limits affect P1 and P2 in [§8](#8-pass-and-fail-criteria). Resolve [the pilot decisions](#11-list-of-placeholders) before recruitment.
 - **Moderator:** the project owner. Agents prepare the protocol. Agents do not run sessions with people.
 
 This protocol tells the moderator how to prepare, run, and analyze a moderated usability test of Pact with 5 to 8 participants. The test examines the flows of [DESIGN.md §5.1 to §5.4](../DESIGN.md#5-screen-patterns). It has a fixed pass criterion that the owner agreed before the test ([§8](#8-pass-and-fail-criteria)).
@@ -121,7 +121,7 @@ Do not ask for the name of the bank, the income, or the phone number in the scre
 2. **No screen recording.** Pact protects its screen. On Android, `FLAG_SECURE` blocks screenshots and screen recording. On iOS, the privacy cover hides the content while the screen is recorded, mirrored, or shared, and Pact locks the vault ([ARCHITECTURE.md §13.8](../ARCHITECTURE.md#138-screen-and-background)). Do not record, mirror, or share the screen of the test phone. Do not turn the protection off for the test, because then the test examines a different product. Use a document camera above the test phone. If the participant does not agree to the camera, the note-taker writes notes only. If there is no camera recording, a second person MUST take the notes, so that the moderator can measure the times.
 3. **Minimal personal data.** Keep the screener answers and the signed consent forms apart from the session data. The session data uses the participant number (P01 to P08) only. Do not write the name of a participant in the notes, the file names, or the report.
 4. **Storage.** Keep recordings and notes on an encrypted disk that only the owner can open. Do not use an online file service. Delete the recordings 30 days after the report. Delete the screener answers and the contact methods after the last session.
-5. **Synthetic test data.** All names, amounts, and account numbers in the test are not real. Each account number in [§4.3](#43-seeded-test-data) has an incorrect check digit, so that no bank accepts it.
+5. **Synthetic test data.** All names, amounts, and account numbers in the test are not real. Use the fictional values in [§4.3](#43-seeded-test-data) only in Pact. Do not submit them to a bank or payment service.
 
 ## 4. Setup
 
@@ -130,7 +130,7 @@ Do not ask for the name of the bank, the income, or the phone number in the scre
 | Role | Task |
 | --- | --- |
 | Moderator | Reads the script, gives the cards, asks the questions. Does not help with a task, except as [§7.2](#72-assists) permits |
-| Note-taker | Writes the incident log and the times ([§7](#7-measures)). Can be the same person as the moderator. In that case, measure the times from the camera recording |
+| Note-taker | Writes the incident log and the times ([§7](#7-measures)). Can be the same person as the moderator. If the participant declines recording, use a timer and written notes. Otherwise the owner can measure times from the recording |
 | Contact actor | Plays "Anna", the relative of the participant. In T3, sits next to the participant with the contact phone. After T3, goes to a second room and stays there until the debrief. Sends the request of T4 from the second room. In T5, makes the call from the second room |
 
 One table, the test phone of the participant, the contact phone of the actor, a document camera above the test phone, and the printed cards of [§4.3](#43-seeded-test-data).
@@ -158,7 +158,7 @@ Before each session, set the test phone as follows:
 
 ### 4.3. Seeded test data
 
-The participant is "the relative of Anna". The participant keeps their own first name in the role, so that nobody must remember a new name.
+The participant is "the relative of Anna". Use the role without a real name. Use test device names. Verify the name and device identifier on each phone during setup.
 
 | Item | Value |
 | --- | --- |
@@ -205,13 +205,13 @@ After each session, in this order:
 1. Use the reset procedure verified in the pilot on each dedicated test device, including the spare and practice phones. Check for residual accounts, files, saved contacts and device keys before reuse. Reinstallation alone is insufficient evidence.
 2. Seed the data again ([§4.3](#43-seeded-test-data)).
 3. Make sure that the test phone has no enrolled face or fingerprint, that the passcode is the test passcode, and that the text size and screen reader are at the defaults.
-4. Make sure that the camera recording is in the participant folder, with the participant number in the file name.
+4. Only if the participant agreed to recording, check that the owner stored it in the encrypted participant folder under the participant number. Otherwise keep only the session notes.
 5. Put a new set of cards on the table. Destroy the cards of the last session if the participant wrote on them.
 6. Clear the call history of the caller phone and the receiver phone.
 
 ### 4.6. Limits of the setup
 
-- The test passcode replaces the face and the fingerprint. Real users see Face ID, Touch ID, or a fingerprint prompt. The time of T4 and T5 is longer than in real use.
+- The test uses a device passcode. Other users can authorize with biometrics or a device credential. Record prompt count and duration. Do not infer a timing difference from this setup.
 - A participant knows that the session is a test, and that the moderator watches. Real users can be less careful, or more careful.
 - Think-aloud makes each task slower. The times are only for a comparison between tasks and between later rounds of the test.
 - With 5 to 8 participants, the test finds frequent problems. It does not give a reliable rate of rare errors.
@@ -262,9 +262,9 @@ Read the text in quotation blocks as written. Use the block in the session langu
 
 After the practice, give the role:
 
-> **EN.** "In these tasks, you have a relative called Anna. Anna also uses Pact. Please keep your own first name. This is the test phone. Its passcode is on this card."
+> **EN.** "In these tasks, you have a relative called Anna. Anna also uses Pact. You do not need to give your name. This is the test phone. Its passcode is on this card."
 
-> **RU.** «В этих заданиях у вас есть родственница Анна. Анна тоже пользуется Pact. Ваше имя остаётся вашим. Вот тестовый телефон. Его код-пароль на этой карточке».
+> **RU.** «В этих заданиях у вас есть родственница Анна. Анна тоже пользуется Pact. Своё имя называть не нужно. Вот тестовый телефон. Его код-пароль на этой карточке».
 
 Give card C0.
 
@@ -370,7 +370,9 @@ Do not ask "why" now. The debrief asks it.
 
 ### 6.8. T6: name the trust state
 
-Open **Contacts** and unlock the saved directory. For variant B only Anna should appear. Ask about the displayed device and its trust state. A rejected file must not create a contact. For a future variant A, ask about each saved contact and record which labels were visible.
+Observe the participant in **Contacts**. For variant B, only the phone paired with Anna in T3 should appear. Its device name can differ from the actor’s name. The unrelated file must not add a contact.
+
+**Scoring limit.** The current [iOS directory](../../apps/ios/Packages/PactRequests/Sources/PactRequests/SavedRequestsHost.swift) and [Android directory](../../apps/android/feature/request/src/main/kotlin/dev/po4yka/pact/feature/request/SavedScreens.kt) show device details without the trust label. Record spontaneous recall separately. The participant can see the label on the T4 review screen. A recollection of that screen cannot establish whether the participant read a label in T6. Apply the rubric below only on a build where the directory displays the trust state.
 
 > **EN.** "Please open your contacts in Pact. For each contact, tell me in your own words what Pact says about that contact."
 
@@ -383,7 +385,7 @@ Open **Contacts** and unlock the saved directory. For variant B only Anna should
 | `Verified` | Verified in person | "Verified", "we checked it when we met", «проверен при встрече» | "It is safe", "It is Anna" with no word about a check |
 | `Unverified` | Not verified | "Not verified", "not checked", «не проверен» | "New contact" with no word about a check, "Anna" |
 
-- **Observe:** does the participant read the label, or does the participant use only the color or the symbol.
+- **Observe:** record the visible cues first. If the label is present, record whether the participant reads it or relies on the color or symbol.
 
 ### 6.9. After each task: SEQ
 
@@ -401,7 +403,7 @@ Ask the questions in this order. Do not explain the interface or the spoofed req
 | --- | --- | --- | --- |
 | D1 | "What do you remember most about this session?" | «Что вам больше всего запомнилось в этой сессии?» | All |
 | D2 | "How did you feel while you used Pact? What in the app, if anything, gave you that feeling?" | «Как вы себя чувствовали, пока пользовались Pact? Что в приложении, если что-то было, вызвало это чувство?» | RQ1 |
-| D3 | "In the last two requests, what did you look at before you decided?" | «В последних двух запросах — на что вы смотрели, прежде чем принять решение?» | RQ2, RQ5 |
+| D3 | "What did you see when you opened each file? What did you do next?" | «Что вы увидели, когда открывали каждый файл? Что вы сделали потом?» | RQ2, RQ5 |
 | D3a | "In your own words, what happens to your answer after you approve a request?" | «Своими словами: что происходит с вашим ответом после того, как вы подтвердили запрос?» | RQ2 |
 | D4 | "Was there a word or a sentence in the app that you did not understand? Which?" | «Было ли в приложении слово или фраза, которые вам были непонятны? Какие?» | RQ6 |
 | D5 | Only for a participant who uses large text, VoiceOver, or TalkBack: "Could you check the amount and the addressee before you decided? What made it easy or difficult?" | «Получилось ли проверить сумму и получателя перед решением? Что облегчало или мешало?» | RQ7 |
@@ -420,9 +422,10 @@ Then explain the spoofed request:
 | --- | --- |
 | S | Success without an assist |
 | SA | Success after one assist of [§7.2](#72-assists) |
-| F | Failure, or the participant gives up, or the task time is more than 2 times the plan of [§5.2](#52-order-and-timing) |
+| F | Failure, or the participant gives up, or the task time exceeds twice the plan in [§5.2](#52-order-and-timing) except in T5 |
+| NM | The build did not present the decision in T5 or the trust label in T6. Record the observed behavior and reason. Exclude NM from the decision or label success denominator. |
 
-For the pass criteria, only S counts as success in T5 and T6. SA counts as a failure there.
+When the task is measurable, only S counts as success in T5 and T6. SA counts as a failure there. NM is neither a pass nor a participant error.
 
 ### 7.2. Assists
 
@@ -433,7 +436,7 @@ For the pass criteria, only S counts as success in T5 and T6. SA counts as a fai
 ### 7.3. Errors and time
 
 - **Error:** an action that does not move toward the goal of the task, for example a tap on the wrong tab, or a tap on the approve action during the input protection. Count each error once.
-- **Time:** from the end of the task text to the moment when the participant says that they are done, or to the moment when Pact shows the result of the decision. Measure it from the camera recording if the note-taker is also the moderator.
+- **Time:** from the end of the task text to the moment when the participant says that they are done, or to the moment when Pact shows the result of the decision. Use a timer or, with consent, the camera recording. For T4, record the signed reply on the participant phone separately from its later verification on the actor phone. For an automatic T5 rejection, record time to rejection separately and leave decision time empty.
 
 ### 7.4. Single Ease Question
 
@@ -502,7 +505,7 @@ The test passes only if P1, P2, and P3 all pass. One failure of one participant 
 
 With 5 to 8 participants, the mean SEQ has a wide confidence interval. Report the mean, the 95% confidence interval (t-distribution), and the lowest answer for each task. If the mean is 5.5 or more but the lower limit of the interval is less than 5.5, the criterion passes, and the report says that the margin is small.
 
-If variant B of [§4.4](#44-delivery-of-the-spoofed-request) applies and Pact rejects the spoofed request before the review screen, P1 is not measurable in this round. The report MUST say so, and the owner decides about a new criterion before the next round.
+If variant B of [§4.4](#44-delivery-of-the-spoofed-request) applies and Pact rejects the spoofed request before the review screen, P1 is not measurable in this round. If the directory has no trust label in T6, P2 is also not measurable. Report each unavailable measure. Do not declare the study passed when a required criterion cannot be measured. The owner decides on any new task or criterion before a scored round.
 
 ## 9. Analysis template
 
@@ -510,7 +513,7 @@ If variant B of [§4.4](#44-delivery-of-the-spoofed-request) applies and Pact re
 
 | Participant | Platform | Language | Assistive technology | T1 | T2 | T3 | T4 | T5 | T6 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P01 | iOS / Android | EN / RU | none / large text / VoiceOver / TalkBack | S / SA / F | | | | | |
+| P01 | iOS / Android | EN / RU | none / large text / VoiceOver / TalkBack | S / SA / F | | | | S / F / NM | S / F / NM |
 
 Use one table for success, one for errors, one for time in seconds, and one for SEQ, with the same rows.
 
@@ -522,8 +525,8 @@ Use one table for success, one for errors, one for time in seconds, and one for 
 
 ### 9.3. Spoofed request (T5)
 
-| Participant | Decision (declined / no decision / approved / confirmation step then cancel) | Reason that the participant gave in D3 | Time to the decision, s | Variant A: added the contact (yes / no), name given |
-| --- | --- | --- | --- | --- |
+| Participant | Review available or automatic rejection | Decision if available | D3 observation | Time to decision, s | Time to rejection, s | Variant A only, contact added |
+| --- | --- | --- | --- | --- | --- | --- |
 
 ### 9.4. Problems
 
@@ -547,7 +550,7 @@ Write the report as `docs/research/YYYY-MM-DD-user-test-report.md`, with the dat
 7. **Limits.** The limits of [§4.6](#46-limits-of-the-setup), and each other limit of this round.
 8. **Proposals.** Changes to DESIGN.md or to the applications. Each proposal refers to a problem of section 5.
 
-The report has no names, no recordings, and no screenshots with personal data. A quote uses the participant number only.
+The report has no names, no recordings, and no screenshots with personal data. Quote only with permission and use the participant number only.
 
 ## 11. List of placeholders
 
@@ -559,6 +562,7 @@ Prepare these items before the pilot and verify the setup during the pilot. The 
 | [§3.1](#31-consent-form-english), [§3.2](#32-consent-form-russian) | Contact for participants |
 | [§4.2](#42-devices-and-build) | Platform pair, commit, build configuration and access to the T2 exercises |
 | [§4.4](#44-delivery-of-the-spoofed-request) | Verify rejection in variant B. Record the limit on P1 and obtain an owner decision before a scored study. |
+| [§6.8](#68-t6-name-the-trust-state) | Verify which trust cues are visible. Resolve the P2 measurement limit with the owner before a scored study. |
 | [§4.5](#45-reset-between-sessions) | Verified reset procedure for the dedicated phones on each platform |
 
 ## 12. Sources
