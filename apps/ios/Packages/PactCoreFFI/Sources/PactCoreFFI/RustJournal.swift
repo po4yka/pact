@@ -297,7 +297,6 @@
                 case .select(let id):
                     let rotation = try DeviceRotation(exchange.currentRotation(relationshipId: id))
                     if rotation.requestsPaused {
-                        // Leave any previous selection without cancelling its saved requests.
                         try exchange.beginPairing()
                         pausedRelationship = id
                         break

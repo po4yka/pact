@@ -111,7 +111,6 @@ internal class TrialRequestSession(
     override suspend fun select(contact: SavedContact): ResumedContact? = call {
         val id = contact.id()
         if (it.currentRotation(id).display().pausesRequests) {
-            // Deselect the old route. The pending exchange stays in the journal.
             it.beginPairing()
             return@call null
         }
