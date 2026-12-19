@@ -190,6 +190,33 @@ private struct DirectoryScreen: View {
         }
     }
 
+    private func contactLabel(_ contact: SavedContact, in snapshot: JournalSnapshot) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(verbatim: contact.name).font(.headline)
+            RemoteVerificationLabel(
+                method: contact.remote,
+                verifiedAt: contact.verifiedAt
+            )
+            Text(verbatim: contact.fingerprint).font(.caption.monospaced())
+                .foregroundStyle(Color(uiColor: .label))
+            #if DEBUG
+                if snapshot.pausedRelationship == contact.id {
+                    Text(
+                        requestsText(
+                            "Requests are paused. Open Link devices, select this phone and choose Change receive key to finish the exchange."
+                        )
+                    )
+                }
+            #endif
+            if let open = snapshot.records.first(where: {
+                $0.relationship == contact.id
+                    && ($0.status == .pending || $0.status == .reviewing)
+            }) {
+                Text(open.status.text(for: open.intent))
+            }
+        }
+    }
+
     private func contacts(_ snapshot: JournalSnapshot) -> some View {
         Section {
             ForEach(snapshot.contacts) { contact in
@@ -199,30 +226,7 @@ private struct DirectoryScreen: View {
                         if model.inbox != nil { showRequests?() }
                     }
                 } label: {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(verbatim: contact.name).font(.headline)
-                        RemoteVerificationLabel(
-                            method: contact.remote,
-                            verifiedAt: contact.verifiedAt
-                        )
-                        Text(verbatim: contact.fingerprint).font(.caption.monospaced())
-                            .foregroundStyle(Color(uiColor: .label))
-                        #if DEBUG
-                            if snapshot.pausedRelationship == contact.id {
-                                Text(
-                                    requestsText(
-                                        "Requests are paused. Open Link devices, select this phone and choose Change receive key to finish the exchange."
-                                    )
-                                )
-                            }
-                        #endif
-                        if let open = snapshot.records.first(where: {
-                            $0.relationship == contact.id
-                                && ($0.status == .pending || $0.status == .reviewing)
-                        }) {
-                            Text(open.status.text(for: open.intent))
-                        }
-                    }
+                    contactLabel(contact, in: snapshot)
                 }
                 .swipeActions {
                     Button(requestsText("Revoke device"), role: .destructive) { revoking = contact }
