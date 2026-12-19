@@ -18,7 +18,8 @@ import javax.crypto.spec.GCMParameterSpec
 /**
  * The request engine stores one bounded snapshot. Two Keystore slots let the old key stay usable
  * until the new ciphertext is durable. The next commit destroys the inactive key before reusing its
- * slot. All app sessions use the same process lock.
+ * slot. A durable empty slot distinguishes an interrupted first write from file loss.
+ * All app sessions use the same process lock.
  */
 internal class DeviceRequestStore(
     private val directory: File,
@@ -58,8 +59,6 @@ internal class DeviceRequestStore(
             } finally {
                 previous.fill(0)
             }
-            // Create a durable empty slot before the first data key. If the process exits
-            // during key creation, the next writer can distinguish first use from file loss.
             if (slot == ABSENT) publish(EMPTY, byteArrayOf())
             val target = if (slot == FIRST) SECOND else FIRST
             publish(target, next)

@@ -41,6 +41,8 @@ impl TrialExchange {
         self.check()
     }
 
+    /// Update the clocks before the operation. A successful clock update alone
+    /// does not mean the user action reached the store.
     pub(crate) fn transact<T>(
         &self,
         s: &mut Session,
@@ -61,7 +63,6 @@ impl TrialExchange {
                 s.operation = Operation::None;
             }
             self.flush(&mut s.journal, committed)?;
-            // A clock update does not commit the user's next action.
             *committed = false;
         }
         let previous = s.selected_window();

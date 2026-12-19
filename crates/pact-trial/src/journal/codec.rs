@@ -182,15 +182,15 @@ impl Pin {
     }
 
     /// Keep space for the clock readings, a local revocation row and the signed
-    /// event. After local revocation only the event needs more space.
+    /// event. A row with a 64-byte name and two full-width clocks fits in 254
+    /// bytes. After local revocation only the event needs more space. Its
+    /// 8192-byte payload adds two bytes to the empty CBOR string header.
     fn write(&self, w: &mut Writer) -> Result<usize> {
-        // An 8192-byte event adds two bytes to the empty CBOR string header.
         let evidence = if self.evidence.is_empty() {
             8192 + 2
         } else {
             0
         };
-        // A row with a 64-byte name and two full-width clocks fits in 254 bytes.
         let mut reserve = if self.revoked { 0usize } else { 254 };
         w.array(8)?;
         w.bytes(&self.head)?;

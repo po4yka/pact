@@ -434,7 +434,6 @@ fn a_local_revocation_can_use_the_last_reserved_bytes_before_a_signed_event() {
         payment.beneficiary = "a".repeat(4096);
         payment.purpose = "b".repeat(256);
         journal.rows.resize(900, row);
-        // Fill the snapshot with valid payment rows right up to the byte reserve.
         let target = crate::journal::LIMIT.saturating_sub(8192 + 256);
         let mut remaining = target.checked_sub(journal.encode()?.len()).unwrap();
         for row in &mut journal.rows {
