@@ -638,6 +638,11 @@ RustBuffer uniffi_pact_trial_fn_func_trial_radio_open(RustBuffer key, RustBuffer
 RustBuffer uniffi_pact_trial_fn_func_trial_radio_seal(RustBuffer key, RustBuffer file, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_FUNC_TRIAL_RADIO_SERVICE
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_FUNC_TRIAL_RADIO_SERVICE
+RustBuffer uniffi_pact_trial_fn_func_trial_radio_service(RustBuffer key, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_FUNC_TRIAL_READ_FILE
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_FUNC_TRIAL_READ_FILE
 RustBuffer uniffi_pact_trial_fn_func_trial_read_file(RustBuffer file, RustCallStatus *_Nonnull out_status
@@ -954,6 +959,12 @@ uint16_t uniffi_pact_trial_checksum_func_trial_radio_open(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_FUNC_TRIAL_RADIO_SEAL
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_FUNC_TRIAL_RADIO_SEAL
 uint16_t uniffi_pact_trial_checksum_func_trial_radio_seal(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_FUNC_TRIAL_RADIO_SERVICE
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_FUNC_TRIAL_RADIO_SERVICE
+uint16_t uniffi_pact_trial_checksum_func_trial_radio_service(void
 
 );
 #endif

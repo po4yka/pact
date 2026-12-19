@@ -43,7 +43,7 @@ mod signer;
 mod transfer;
 pub use transfer::{
     TrialFile, TrialRadioProgress, trial_file, trial_radio_append, trial_radio_frame,
-    trial_radio_key, trial_radio_open, trial_radio_seal, trial_read_file,
+    trial_radio_key, trial_radio_open, trial_radio_seal, trial_radio_service, trial_read_file,
 };
 
 pub use archive::{TrialArchive, TrialRecoveredContact, TrialRecovery, trial_check_archive};

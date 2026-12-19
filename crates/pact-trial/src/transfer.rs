@@ -136,3 +136,33 @@ pub fn trial_radio_append(
         })
     })
 }
+
+/// Returns the public service UUID for discovery in this invitation only.
+///
+/// # Errors
+/// Rejects an invalid invitation key.
+#[uniffi::export]
+pub fn trial_radio_service(key: String) -> Result<String> {
+    use sha2::{Digest, Sha256};
+    use std::fmt::Write;
+    guard(move || {
+        let key = portable::parse(key)?;
+        let digest = Sha256::new()
+            .chain_update(b"Pact/BLE/Service/1")
+            .chain_update(key.expose_secret())
+            .finalize();
+        let mut uuid = String::with_capacity(36);
+        for (i, byte) in digest.iter().copied().take(16).enumerate() {
+            if matches!(i, 4 | 6 | 8 | 10) {
+                uuid.push('-');
+            }
+            let value = match i {
+                6 => (byte & 0x0f) | 0x80,
+                8 => (byte & 0x3f) | 0x80,
+                _ => byte,
+            };
+            write!(uuid, "{value:02x}").map_err(|_| Rejected)?;
+        }
+        Ok(uuid)
+    })
+}

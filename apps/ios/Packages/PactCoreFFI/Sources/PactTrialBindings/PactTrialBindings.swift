@@ -6159,6 +6159,20 @@ public func trialRadioSeal(key: String, file: Data)throws  -> Data  {
 })
 }
 /**
+ * Returns the public service UUID for discovery in this invitation only.
+ *
+ * # Errors
+ * Rejects an invalid invitation key.
+ */
+public func trialRadioService(key: String)throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_func_trial_radio_service(
+        FfiConverterString.lower(key),uniffiCallStatus
+    )
+})
+}
+/**
  * Checks file framing without changing the current exchange.
  *
  * # Errors
@@ -6213,6 +6227,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_func_trial_radio_seal() != 14617) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_func_trial_radio_service() != 3089) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_func_trial_read_file() != 51592) {

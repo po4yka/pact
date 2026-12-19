@@ -861,6 +861,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_trial_checksum_func_trial_radio_seal(
     ): Int
+    external fun uniffi_pact_trial_checksum_func_trial_radio_service(
+    ): Int
     external fun uniffi_pact_trial_checksum_func_trial_read_file(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_clear_recovered_data(
@@ -1103,6 +1105,8 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_func_trial_radio_seal(`key`: RustBuffer.ByValue,`file`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_func_trial_radio_service(`key`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_func_trial_read_file(`file`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun ffi_pact_trial_rustbuffer_alloc(`size`: Long,uniffi_out_err: Pointer,
@@ -1249,6 +1253,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_func_trial_radio_seal() and 0xFFFF) != 14617) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_func_trial_radio_service() and 0xFFFF) != 3089) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_func_trial_read_file() and 0xFFFF) != 51592) {
@@ -6947,6 +6954,24 @@ public object FfiConverterSequenceTypeTrialDecision: FfiConverterRustBuffer<List
 
         FfiConverterString.lower(`key`),
         FfiConverterByteArray.lower(`file`),_status)
+}
+    )
+    }
+
+
+        /**
+         * Returns the public service UUID for discovery in this invitation only.
+         *
+         * # Errors
+         * Rejects an invalid invitation key.
+         */
+    @Throws(TrialException::class) fun `trialRadioService`(`key`: kotlin.String): kotlin.String {
+            return FfiConverterString.lift(
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_func_trial_radio_service(
+
+
+        FfiConverterString.lower(`key`),_status)
 }
     )
     }
