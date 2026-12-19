@@ -14,4 +14,15 @@ internal fun trialTransfers(
     model: InboxModel,
     input: IncomingTransfer?,
     consumed: () -> Unit,
-) = transferSlots(model, input, consumed, ::qrMatrix, checkNotNull(trialScanner))
+    haptics: Boolean,
+    applyHaptics: (Boolean) -> Unit,
+) =
+    transferSlots(
+        model,
+        input,
+        consumed,
+        ::qrMatrix,
+        checkNotNull(trialScanner),
+        haptics,
+        applyHaptics,
+    )

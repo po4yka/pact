@@ -214,4 +214,5 @@
     <string name="prompt_device_proof">Подтвердите владение ключами одобрения</string>
     <string name="prompt_management_proof">Подтвердите владение ключами управления</string>
     <string name="prompt_admission">Привяжите своё второе устройство</string>
+    <string name="archive_restored">Архив восстановлен с новой идентичностью. Снова откройте контакты, чтобы увидеть данные. Выполните сопряжение с каждым контактом заново.</string>
 </resources>

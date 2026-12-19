@@ -133,7 +133,14 @@ class MainActivity : ComponentActivity() {
                         onOpenCameraSettings = { openAppSettings() },
                         haptics = haptics,
                         directory = directory,
-                        transfers = trialTransfers(session.model, incoming, { incoming = null }),
+                        transfers =
+                            trialTransfers(
+                                session.model,
+                                incoming,
+                                { incoming = null },
+                                haptics,
+                                vault::setHapticsEnabled,
+                            ),
                     )
                 }
             }

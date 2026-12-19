@@ -29,6 +29,26 @@ class DirectoryOperationTest {
     }
 
     @Test
+    fun retryAfterRejectedProofResumesTheSameSelectedContact() = runTest {
+        val engine = Directory()
+        val model = InboxModel(engine, this, authorizeDirectory = { true })
+        model.unlock()
+        runCurrent()
+        model.select(engine.first)
+        runCurrent()
+        val action = DirectoryOperation(model, checkNotNull(model.book.value))
+        action.run(1) {
+            engine.lock()
+            throw RequestException(RequestFailure.Rejected)
+        }
+        runCurrent()
+        var resumed: String? = null
+        action.run(1) { resumed = engine.contact() }
+        runCurrent()
+        assertEquals(engine.first.deviceId, resumed)
+    }
+
+    @Test
     fun rejectedFilesAreRetryableButAnUncertainCommitLocksTheDirectory() = runTest {
         val model = InboxModel(Directory(), this, authorizeDirectory = { true })
         model.unlock()

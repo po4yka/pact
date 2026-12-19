@@ -387,6 +387,11 @@ class InboxModel(
         if (book.value != null) persistent?.let { launchExclusive { block(it) } }
     }
 
+    internal fun restored() {
+        lock()
+        mutableState.update { it.copy(message = InboxMessage.Restored) }
+    }
+
     private fun storageFailed() {
         lock()
         mutableState.update { it.copy(message = InboxMessage.StorageFailed) }

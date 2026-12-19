@@ -1,0 +1,39 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.core.ffi
+
+import dev.po4yka.pact.core.ffi.generated.trial.TrialRecovery
+
+/** The recovery key is never part of a document or a saved UI state. */
+public class PortableArchive(public val file: ByteArray, public val recoveryKey: String)
+
+public class HistoricalContact(
+    public val deviceId: String,
+    public val deviceName: String,
+    public val revoked: Boolean,
+)
+
+public class RecoveredData(
+    public val contacts: List<HistoricalContact>,
+    public val history: List<RequestRecord>,
+    public val haptics: Boolean?,
+)
+
+internal fun TrialRecovery.historical(): RecoveredData =
+    RecoveredData(
+        contacts.map { HistoricalContact(it.deviceId, it.deviceName, it.revoked) },
+        history.map { it.toModel() },
+        haptics,
+    )
+
+public interface ArchiveOperations {
+    public suspend fun exportArchive(haptics: Boolean): PortableArchive
+
+    public suspend fun checkArchive(file: ByteArray)
+
+    public suspend fun restoreArchive(file: ByteArray, recoveryKey: String): RecoveredData
+
+    public suspend fun recoveredData(): RecoveredData
+
+    public suspend fun clearRecoveredData()
+}

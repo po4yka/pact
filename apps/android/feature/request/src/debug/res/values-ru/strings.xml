@@ -41,4 +41,24 @@
     <string name="device_failed">Не удалось проверить привязку. Проверьте выбранное устройство, сопряжение и файл.</string>
     <string name="device_save">Сохранить .pactdevice</string>
     <string name="device_share">Поделиться .pactdevice</string>
+    <string name="archive_export">Экспортировать зашифрованный архив</string>
+    <string name="archive_restore">Восстановить архив</string>
+    <string name="archive_warning">Обладатель файла и ключа сможет прочитать контакты, историю и настройки отклика даже после удаления оригиналов. Храните ключ отдельно.</string>
+    <string name="archive_key">Ключ восстановления</string>
+    <string name="archive_store">Файл сохранён. Запишите 64 символа без пробелов и храните их отдельно от файла. Ключ исчезнет при выходе с этого экрана.</string>
+    <string name="archive_recorded">Ключ сохранён</string>
+    <string name="archive_fresh">Введите ключ для восстановления данных в режиме чтения с новой идентичностью. Заново выполните сопряжение с каждым контактом. Ключи устройства и права останутся на старом телефоне.</string>
+    <string name="archive_digits">Введено %1$d из 64 символов. Используйте цифры 0–9 и буквы a–f без пробелов.</string>
+    <string name="archive_records">Восстановленные данные</string>
+    <string name="archive_history">Эти записи не подтверждают устройство и не разрешают операции. Выполните сопряжение заново при личной встрече.</string>
+    <string name="archive_empty">На этом телефоне нет восстановленных данных.</string>
+    <string name="archive_clear">Удалить восстановленные данные</string>
+    <string name="archive_confirm_clear">Удалить все восстановленные контакты, настройки и историю с этого телефона? Текущие сопряжения и внешние архивы сохранятся.</string>
+    <string name="archive_cleared">Восстановленные данные удалены.</string>
+    <string name="archive_haptics_on">Применить настройку из архива · Включить виброотклик</string>
+    <string name="archive_haptics_off">Применить настройку из архива · Выключить виброотклик</string>
+    <string name="archive_applied">Виброотклик настроен для этого сеанса.</string>
+    <string name="archive_unverified">%1$s · %2$s · Не проверено</string>
+    <string name="archive_revoked">%1$s · %2$s · Ранее заблокировано</string>
+    <string name="archive_failed">Не удалось обработать архив. Проверьте файл, размер, ключ и свободное место.</string>
 </resources>

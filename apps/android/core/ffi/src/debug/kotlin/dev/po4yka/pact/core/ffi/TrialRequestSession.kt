@@ -13,6 +13,7 @@ import dev.po4yka.pact.core.ffi.generated.trial.TrialPublicKeys
 import dev.po4yka.pact.core.ffi.generated.trial.TrialQrDecoder
 import dev.po4yka.pact.core.ffi.generated.trial.TrialQrEncoder
 import dev.po4yka.pact.core.ffi.generated.trial.TrialStep
+import dev.po4yka.pact.core.ffi.generated.trial.trialCheckArchive
 import dev.po4yka.pact.core.ffi.generated.trial.trialDeviceName
 import dev.po4yka.pact.core.ffi.generated.trial.trialPaymentPreview
 import java.util.concurrent.atomic.AtomicReference
@@ -80,7 +81,7 @@ internal class TrialRequestSession(
     private val deviceNames: () -> List<String>,
     private val store: RequestStore,
     private val exchangeFactory: (TrialNative) -> TrialExchange,
-) : PersistentRequests, DeviceEnrollment {
+) : PersistentRequests, DeviceEnrollment, ArchiveOperations {
     private val signer = lazy(signerFactory)
     private val mutex = Mutex()
     private val current =
@@ -142,6 +143,25 @@ internal class TrialRequestSession(
     }
 
     override suspend fun applyRevocation(event: ByteArray) = call { it.applyRevocation(event) }
+
+    override suspend fun exportArchive(haptics: Boolean): PortableArchive = call {
+        val archive = it.exportArchive(haptics)
+        PortableArchive(archive.file, archive.recoveryKey)
+    }
+
+    override suspend fun checkArchive(file: ByteArray): Unit =
+        withContext(dispatcher) {
+            trialCall { trialCheckArchive(file) }
+        }
+
+    override suspend fun restoreArchive(file: ByteArray, recoveryKey: String): RecoveredData =
+        call {
+            it.restoreArchive(file, recoveryKey, offerDeviceName(deviceNames())).historical()
+        }
+
+    override suspend fun recoveredData(): RecoveredData = call { it.recoveredData().historical() }
+
+    override suspend fun clearRecoveredData() = call { it.clearRecoveredData() }
 
     override suspend fun deviceProof(primary: SavedContact): ByteArray = call {
         signing(SigningAction.DeviceProof) { it.deviceProof(primary.id(), native) }

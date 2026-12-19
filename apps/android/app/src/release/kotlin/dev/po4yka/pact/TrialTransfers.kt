@@ -14,4 +14,6 @@ internal fun trialTransfers(
     model: InboxModel,
     input: IncomingTransfer?,
     consumed: () -> Unit,
+    haptics: Boolean,
+    applyHaptics: (Boolean) -> Unit,
 ): TransferSlots? = null

@@ -41,4 +41,24 @@ Second %3$s · %4$s</string>
     <string name="device_failed">Could not verify the link. Check the selected device, pairing and file.</string>
     <string name="device_save">Save .pactdevice</string>
     <string name="device_share">Share .pactdevice</string>
+    <string name="archive_export">Export encrypted archive</string>
+    <string name="archive_restore">Restore archive</string>
+    <string name="archive_warning">Anyone with the file and its recovery key can read saved contacts, history and feedback settings, even after you delete the originals. Store the key separately.</string>
+    <string name="archive_key">Recovery key</string>
+    <string name="archive_store">File saved. Record these 64 digits without spaces and keep them separate from the file. This key disappears when you leave this screen.</string>
+    <string name="archive_recorded">I saved the key</string>
+    <string name="archive_fresh">Enter the key to restore read-only data on a new identity. Pair with each contact again. Device keys and permissions stay on the old phone.</string>
+    <string name="archive_digits">%1$d of 64 characters. Use 0–9 and a–f without spaces.</string>
+    <string name="archive_records">Recovered data</string>
+    <string name="archive_history">These historical records cannot verify a device or authorize a request. Pair again in person.</string>
+    <string name="archive_empty">No recovered data on this phone.</string>
+    <string name="archive_clear">Delete recovered data</string>
+    <string name="archive_confirm_clear">Delete all recovered contacts, settings and history from this phone? Current pairings and external archives will stay intact.</string>
+    <string name="archive_cleared">Recovered data deleted.</string>
+    <string name="archive_haptics_on">Use archived setting · Turn on haptics</string>
+    <string name="archive_haptics_off">Use archived setting · Turn off haptics</string>
+    <string name="archive_applied">Haptic feedback set for this session.</string>
+    <string name="archive_unverified">%1$s · %2$s · Unverified</string>
+    <string name="archive_revoked">%1$s · %2$s · Previously blocked</string>
+    <string name="archive_failed">Could not process the archive. Check the file, size, key and available storage.</string>
 </resources>

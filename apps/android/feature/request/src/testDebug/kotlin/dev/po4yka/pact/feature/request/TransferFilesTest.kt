@@ -7,8 +7,10 @@ import android.net.Uri
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -45,8 +47,19 @@ class TransferFilesTest {
     }
 
     @Test
+    fun recoveryKeyMustBeCanonicalAndComplete() {
+        val text = "0123456789abcdef".repeat(4)
+        assertTrue(validRecoveryKey(text))
+        assertFalse(validRecoveryKey(text.uppercase()))
+        assertFalse(validRecoveryKey(text.dropLast(1)))
+        assertFalse(validRecoveryKey(text + "0"))
+        assertFalse(validRecoveryKey(text.replace("0", " ")))
+        assertFalse(validRecoveryKey(text.replace("0", "０")))
+    }
+
+    @Test
     fun fileLimitsApplyToTheStreamEvenWithoutMetadata() {
-        for (kind in listOf(Document.Packet, Document.Device)) {
+        for (kind in Document.entries) {
             val full = ByteArray(kind.limit) { 1 }
             assertArrayEquals(full, full.inputStream().readDocument(kind))
             assertThrows(IllegalArgumentException::class.java) {

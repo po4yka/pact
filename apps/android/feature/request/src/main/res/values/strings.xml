@@ -212,4 +212,5 @@
     <string name="prompt_device_proof">Prove control of the approval keys</string>
     <string name="prompt_management_proof">Prove control of the management keys</string>
     <string name="prompt_admission">Link your other device</string>
+    <string name="archive_restored">Archive restored with a new identity. Open Contacts again to view the recovered data. Pair with each contact again.</string>
 </resources>

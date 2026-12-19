@@ -34,6 +34,8 @@ fun transferSlots(
     consumed: () -> Unit,
     matrix: (String) -> QrMatrix,
     scanner: PairingScanner,
+    haptics: Boolean,
+    applyHaptics: (Boolean) -> Unit,
 ): TransferSlots {
     val radio = RadioUi(matrix, scanner)
     return TransferSlots(
@@ -42,6 +44,7 @@ fun transferSlots(
                 Column(Modifier.padding(horizontal = 16.dp)) {
                     if (directory) {
                         DeviceActions(model, book)
+                        ArchiveActions(model, book, haptics, applyHaptics)
                     } else ReceiveFiles(model, book, input, consumed, radio)
                 }
             }
@@ -101,9 +104,11 @@ internal fun documentPicker(read: (Uri) -> Unit): () -> Unit {
 }
 
 @Composable
-internal fun savePicker(type: Document, write: (Uri) -> Unit): () -> Unit {
+internal fun savePicker(type: Document, cancel: () -> Unit = {}, write: (Uri) -> Unit): () -> Unit {
     val save =
-        rememberLauncherForActivityResult(CreateDocument(type.mime)) { uri -> uri?.let(write) }
+        rememberLauncherForActivityResult(CreateDocument(type.mime)) { uri ->
+            if (uri != null) write(uri) else cancel()
+        }
     return { save.launch("Pact.${type.extension}") }
 }
 

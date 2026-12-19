@@ -96,7 +96,7 @@ class VaultViewModel @Inject constructor(@FfiDispatcher dispatcher: CoroutineDis
     internal val sessionKey: Any
         get() = operations.generation
 
-    internal fun setHapticsEnabled(enabled: Boolean) {
+    fun setHapticsEnabled(enabled: Boolean) {
         operations.haptics.value = enabled
     }
 

@@ -35,6 +35,7 @@ enum class InboxMessage {
     RevocationFailed,
     Cancelled,
     HistoryCleared,
+    Restored,
     NotSendable,
 }
 

@@ -18,6 +18,7 @@ internal class DirectoryOperation(private val model: InboxModel, private val boo
     var notice by mutableStateOf<Int?>(null)
     private var busy by mutableStateOf(false)
 
+    /** Reopen the same pairing after a rejection. A failure to resume must lock the inbox. */
     fun run(failure: Int, block: suspend () -> Unit) {
         model.withSelection(book) {
             model.launchExclusive {
@@ -26,6 +27,9 @@ internal class DirectoryOperation(private val model: InboxModel, private val boo
                     block()
                 } catch (error: RequestException) {
                     if (error.failure == RequestFailure.OutcomeUnknown) throw error
+                    val session = checkNotNull(model.persistent)
+                    val selected = book.selected
+                    if (selected == null) session.hasIdentity() else session.select(selected)
                     if (error.failure != RequestFailure.Cancelled) notice = failure
                 } finally {
                     busy = false
