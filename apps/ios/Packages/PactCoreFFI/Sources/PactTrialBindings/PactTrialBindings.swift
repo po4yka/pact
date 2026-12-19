@@ -674,6 +674,164 @@ fileprivate struct FfiConverterTimestamp: FfiConverterRustBuffer {
 
 
 /**
+ * A sealed archive with a single-use recovery key held by Rust.
+ */
+public protocol TrialArchiveProtocol: AnyObject, Sendable {
+
+    /**
+     * Returns only the authenticated ciphertext and public header.
+     *
+     * # Errors
+     * A closed session cannot start another save.
+     */
+    func file() throws  -> Data
+
+    /**
+     * Shows the key once, separately from the file. Never log the returned text.
+     *
+     * # Errors
+     * Rejects a closed exchange or a repeated read.
+     */
+    func takeRecoveryKey() throws  -> String
+
+}
+/**
+ * A sealed archive with a single-use recovery key held by Rust.
+ */
+open class TrialArchive: TrialArchiveProtocol, @unchecked Sendable {
+    fileprivate let handle: UInt64
+
+    /// Used to instantiate a [FFIObject] without an actual handle, for fakes in tests, mostly.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public struct NoHandle {
+        public init() {}
+    }
+
+    // TODO: We'd like this to be `private` but for Swifty reasons,
+    // we can't implement `FfiConverter` without making this `required` and we can't
+    // make it `required` without making it `public`.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    required public init(unsafeFromHandle handle: UInt64) {
+        self.handle = handle
+    }
+
+    // This constructor can be used to instantiate a fake object.
+    // - Parameter noHandle: Placeholder value so we can have a constructor separate from the default empty one that may be implemented for classes extending [FFIObject].
+    //
+    // - Warning:
+    //     Any object instantiated with this constructor cannot be passed to an actual Rust-backed object. Since there isn't a backing handle the FFI lower functions will crash.
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public init(noHandle: NoHandle) {
+        self.handle = 0
+    }
+
+#if swift(>=5.8)
+    @_documentation(visibility: private)
+#endif
+    public func uniffiCloneHandle() -> UInt64 {
+        return try! rustCall { uniffi_pact_trial_fn_clone_trialarchive(self.handle, $0) }
+    }
+    // No primary constructor declared for this class.
+
+    deinit {
+        if handle == 0 {
+            // Mock objects have handle=0 don't try to free them
+            return
+        }
+
+        try! rustCall { uniffi_pact_trial_fn_free_trialarchive(handle, $0) }
+    }
+
+
+
+
+    /**
+     * Returns only the authenticated ciphertext and public header.
+     *
+     * # Errors
+     * A closed session cannot start another save.
+     */
+open func file()throws  -> Data  {
+    return try  FfiConverterData.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialarchive_file(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Shows the key once, separately from the file. Never log the returned text.
+     *
+     * # Errors
+     * Rejects a closed exchange or a repeated read.
+     */
+open func takeRecoveryKey()throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialarchive_take_recovery_key(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+
+
+
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialArchive: FfiConverter {
+    typealias FfiType = UInt64
+    typealias SwiftType = TrialArchive
+
+    public static func lift(_ handle: UInt64) throws -> TrialArchive {
+        return TrialArchive(unsafeFromHandle: handle)
+    }
+
+    public static func lower(_ value: TrialArchive) -> UInt64 {
+        return value.uniffiCloneHandle()
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialArchive {
+        let handle: UInt64 = try readInt(&buf)
+        return try lift(handle)
+    }
+
+    public static func write(_ value: TrialArchive, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialArchive_lift(_ handle: UInt64) throws -> TrialArchive {
+    return try FfiConverterTypeTrialArchive.lift(handle)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialArchive_lower(_ value: TrialArchive) -> UInt64 {
+    return FfiConverterTypeTrialArchive.lower(value)
+}
+
+
+
+
+
+
+/**
  * Candidate of ADR-038, for debug and trial builds only. The pairing
  * session of two devices. Each error inside a call closes the exchange, and
  * the platform makes a new one. A call that fails before it reaches the
@@ -2060,75 +2218,6 @@ public func FfiConverterTypeTrialQrEncoder_lift(_ handle: UInt64) throws -> Tria
 }
 
 
-
-
-/**
- * Save the ciphertext and show the key to the owner separately.
- */
-public struct TrialArchive: Equatable, Hashable {
-    /**
-     * Authenticated canonical CBOR envelope.
-     */
-    public let file: Data
-    /**
-     * One-use recovery key. Never log or place in the exported file.
-     */
-    public let recoveryKey: String
-
-    // Default memberwise initializers are never public by default, so we
-    // declare one manually.
-    public init(
-        /**
-         * Authenticated canonical CBOR envelope.
-         */file: Data,
-        /**
-         * One-use recovery key. Never log or place in the exported file.
-         */recoveryKey: String) {
-        self.file = file
-        self.recoveryKey = recoveryKey
-    }
-
-
-
-
-}
-
-#if compiler(>=6)
-extension TrialArchive: Sendable {}
-#endif
-
-#if swift(>=5.8)
-@_documentation(visibility: private)
-#endif
-public struct FfiConverterTypeTrialArchive: FfiConverterRustBuffer {
-    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialArchive {
-        return
-            try TrialArchive(
-                file: FfiConverterData.read(from: &buf),
-                recoveryKey: FfiConverterString.read(from: &buf)
-        )
-    }
-
-    public static func write(_ value: TrialArchive, into buf: inout [UInt8]) {
-        FfiConverterData.write(value.file, into: &buf)
-        FfiConverterString.write(value.recoveryKey, into: &buf)
-    }
-}
-
-
-#if swift(>=5.8)
-@_documentation(visibility: private)
-#endif
-public func FfiConverterTypeTrialArchive_lift(_ buf: RustBuffer) throws -> TrialArchive {
-    return try FfiConverterTypeTrialArchive.lift(buf)
-}
-
-#if swift(>=5.8)
-@_documentation(visibility: private)
-#endif
-@Sendable public func FfiConverterTypeTrialArchive_lower(_ value: TrialArchive) -> RustBuffer {
-    return FfiConverterTypeTrialArchive.lower(value)
-}
 
 
 /**
@@ -6235,10 +6324,16 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_func_trial_read_file() != 51592) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_pact_trial_checksum_method_trialarchive_file() != 32473) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialarchive_take_recovery_key() != 41854) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_pact_trial_checksum_method_trialexchange_clear_recovered_data() != 23308) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_method_trialexchange_export_archive() != 11128) {
+    if (uniffi_pact_trial_checksum_method_trialexchange_export_archive() != 9183) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_recovered_data() != 42192) {

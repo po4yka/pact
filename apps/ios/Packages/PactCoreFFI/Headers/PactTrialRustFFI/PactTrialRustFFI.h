@@ -347,6 +347,26 @@ typedef struct UniffiVTableCallbackInterfaceTrialManagement {
 } UniffiVTableCallbackInterfaceTrialManagement;
 
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_CLONE_TRIALARCHIVE
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_CLONE_TRIALARCHIVE
+uint64_t uniffi_pact_trial_fn_clone_trialarchive(uint64_t handle, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_FREE_TRIALARCHIVE
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_FREE_TRIALARCHIVE
+void uniffi_pact_trial_fn_free_trialarchive(uint64_t handle, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALARCHIVE_FILE
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALARCHIVE_FILE
+RustBuffer uniffi_pact_trial_fn_method_trialarchive_file(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALARCHIVE_TAKE_RECOVERY_KEY
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALARCHIVE_TAKE_RECOVERY_KEY
+RustBuffer uniffi_pact_trial_fn_method_trialarchive_take_recovery_key(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_CLONE_TRIALEXCHANGE
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_CLONE_TRIALEXCHANGE
 uint64_t uniffi_pact_trial_fn_clone_trialexchange(uint64_t handle, RustCallStatus *_Nonnull out_status
@@ -374,7 +394,7 @@ void uniffi_pact_trial_fn_method_trialexchange_clear_recovered_data(uint64_t ptr
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_EXPORT_ARCHIVE
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_EXPORT_ARCHIVE
-RustBuffer uniffi_pact_trial_fn_method_trialexchange_export_archive(uint64_t ptr, int8_t haptics, RustCallStatus *_Nonnull out_status
+uint64_t uniffi_pact_trial_fn_method_trialexchange_export_archive(uint64_t ptr, int8_t haptics, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_RECOVERED_DATA
@@ -971,6 +991,18 @@ uint16_t uniffi_pact_trial_checksum_func_trial_radio_service(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_FUNC_TRIAL_READ_FILE
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_FUNC_TRIAL_READ_FILE
 uint16_t uniffi_pact_trial_checksum_func_trial_read_file(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALARCHIVE_FILE
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALARCHIVE_FILE
+uint16_t uniffi_pact_trial_checksum_method_trialarchive_file(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALARCHIVE_TAKE_RECOVERY_KEY
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALARCHIVE_TAKE_RECOVERY_KEY
+uint16_t uniffi_pact_trial_checksum_method_trialarchive_take_recovery_key(void
 
 );
 #endif

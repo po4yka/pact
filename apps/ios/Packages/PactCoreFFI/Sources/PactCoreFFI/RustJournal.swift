@@ -75,7 +75,7 @@
                     return try .links(exchange.deviceLinks().map(DeviceLink.init))
                 case .export(let haptics):
                     let archive = try exchange.exportArchive(haptics: haptics)
-                    return .archive(file: archive.file, key: archive.recoveryKey)
+                    return try .archive(file: archive.file(), key: archive.takeRecoveryKey())
                 case .restore(let file, let key):
                     let data = try exchange.restoreArchive(
                         file: file,

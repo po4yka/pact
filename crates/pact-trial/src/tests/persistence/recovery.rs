@@ -13,18 +13,23 @@ fn export() -> TrialArchive {
     e.export_archive(false).unwrap()
 }
 
-fn restore(phone: &Phone, archive: TrialArchive) {
-    trial_check_archive(archive.file.clone()).unwrap();
+fn restore(phone: &Phone, archive: &TrialArchive) {
+    let file = archive.file().unwrap();
+    trial_check_archive(file.clone()).unwrap();
     phone
         .open()
-        .restore_archive(archive.file, archive.recovery_key, "New phone".into())
+        .restore_archive(
+            file,
+            archive.take_recovery_key().unwrap(),
+            "New phone".into(),
+        )
         .unwrap();
 }
 
 #[test]
 fn restore_reopens_as_history_without_any_pins_or_live_requests() {
     let c = Phone::new(3);
-    restore(&c, export());
+    restore(&c, &export());
     let e = c.open();
     assert!(e.has_identity().unwrap());
     assert_eq!(e.contacts().unwrap().len(), 0);
@@ -41,7 +46,7 @@ fn restore_reopens_as_history_without_any_pins_or_live_requests() {
     assert_eq!(row.device_id, data.contacts[0].device_id);
     let next = e.export_archive(true).unwrap();
     let other = Phone::new(4);
-    restore(&other, next);
+    restore(&other, &next);
     assert_eq!(other.open().recovered_data().unwrap().haptics, Some(true));
     e.clear_recovered_data().unwrap();
     assert_eq!(c.open().recovered_data().unwrap().contacts.len(), 0);
@@ -52,7 +57,7 @@ fn age_is_measured_from_creation_across_export_and_reboot() {
     for offset in [pact_trust::TERMS_MILLIS, pact_trust::TERMS_MILLIS - 1] {
         let c = Phone::new(3);
         c.clock.store(offset, Ordering::SeqCst);
-        restore(&c, export());
+        restore(&c, &export());
         let before = c.open().recovered_data().unwrap();
         assert_eq!(
             before.history[0].payment.is_none(),
@@ -76,7 +81,9 @@ fn age_is_measured_from_creation_across_export_and_reboot() {
 #[test]
 fn no_partial_or_overwriting_import_even_after_a_failed_write() {
     let c = Phone::new(3);
-    let TrialArchive { file, recovery_key } = export();
+    let archive = export();
+    let file = archive.file().unwrap();
+    let recovery_key = archive.take_recovery_key().unwrap();
     let attempt = || {
         c.open()
             .restore_archive(file.clone(), recovery_key.clone(), "C".into())
@@ -96,7 +103,9 @@ fn no_partial_or_overwriting_import_even_after_a_failed_write() {
 #[test]
 fn malformed_files_fail_before_the_prompt_or_before_any_mutation() {
     let c = Phone::new(3);
-    let TrialArchive { file, recovery_key } = export();
+    let archive = export();
+    let file = archive.file().unwrap();
+    let recovery_key = archive.take_recovery_key().unwrap();
     let reject = |bytes, key| {
         assert!(c.open().restore_archive(bytes, key, "C".into()).is_err());
         assert_eq!(c.store.load().unwrap().len(), 0);
@@ -156,7 +165,11 @@ fn terms_cannot_cross_the_retention_boundary_during_import() {
     ));
     let data = c
         .open()
-        .restore_archive(archive.file, archive.recovery_key, "C".into())
+        .restore_archive(
+            archive.file().unwrap(),
+            archive.take_recovery_key().unwrap(),
+            "C".into(),
+        )
         .unwrap();
     assert!(data.history[0].payment.is_none());
     c.clock.store(0, Ordering::SeqCst);
@@ -181,7 +194,7 @@ fn a_clock_before_creation_removes_local_and_exported_terms() {
     assert!(a.open().history().unwrap()[0].payment.is_none());
     let c = Phone::new(3);
     c.clock.store(1000, Ordering::SeqCst);
-    restore(&c, archive);
+    restore(&c, &archive);
     assert!(
         c.open().recovered_data().unwrap().history[0]
             .payment
@@ -199,13 +212,13 @@ fn recovery_neither_transfers_a_device_link_nor_revives_a_revoked_peer() {
         .admit_device(id.clone(), proof, a.native())
         .unwrap();
     let archive = a.open().export_archive(false).unwrap();
-    restore(&c, archive);
+    restore(&c, &archive);
     assert_eq!(c.open().device_links().unwrap().len(), 0);
     assert!(c.open().accept_device(event).is_err());
     assert!(c.open().select(id.clone()).is_err());
     a.open().revoke(id).unwrap();
     let d = Phone::new(4);
-    restore(&d, a.open().export_archive(false).unwrap());
+    restore(&d, &a.open().export_archive(false).unwrap());
     let records = d.open().recovered_data().unwrap();
     assert!(records.contacts[0].revoked);
     assert_eq!(records.history[0].status, TrialStatus::Revoked);
@@ -221,23 +234,36 @@ fn stale_or_locked_restores_do_not_overwrite_a_new_identity() {
     let stale = c.open();
     let locked = c.open();
     let archive = export();
+    let file = archive.file().unwrap();
+    let key = archive.take_recovery_key().unwrap();
     locked.lock();
     assert!(
         locked
-            .restore_archive(
-                archive.file.clone(),
-                archive.recovery_key.clone(),
-                "C".into()
-            )
+            .restore_archive(file.clone(), key.clone(), "C".into())
             .is_err()
     );
     assert_eq!(c.store.load().unwrap().len(), 0);
     c.open().offer(super::name("Carol")).unwrap();
     let committed = c.store.load().unwrap();
-    assert!(
-        stale
-            .restore_archive(archive.file, archive.recovery_key, "C".into())
-            .is_err()
-    );
+    assert!(stale.restore_archive(file, key, "C".into()).is_err());
     assert_eq!(c.store.load().unwrap(), committed);
+}
+
+#[test]
+fn recovery_key_is_single_use_and_lock_cancels_pending_disclosure() {
+    let a = Phone::new(1);
+    let e = a.open();
+    e.offer(super::name("Alice")).unwrap();
+    let first = e.export_archive(true).unwrap();
+    let second = e.export_archive(true).unwrap();
+    let key = first.take_recovery_key().unwrap();
+    assert_eq!(key.len(), 64);
+    assert!(matches!(first.take_recovery_key(), Err(TrialError::Stale)));
+    assert_ne!(first.file().unwrap(), second.file().unwrap());
+    e.lock();
+    assert!(matches!(
+        second.take_recovery_key(),
+        Err(TrialError::Cancelled)
+    ));
+    assert!(matches!(second.file(), Err(TrialError::Cancelled)));
 }

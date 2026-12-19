@@ -155,6 +155,10 @@
             try TrialTransfer.checkArchive(file)
             #expect(throws: (any Error).self) { try TrialTransfer.checkArchive(file.dropLast()) }
             let restore = PortableAction.restore(file: file, key: key)
+            #expect(String(describing: result) == "PortableResult")
+            #expect(String(reflecting: result) == "PortableResult")
+            #expect(String(describing: restore) == "PortableAction")
+            #expect(String(reflecting: restore) == "PortableAction")
             await #expect(throws: TrialFailure.self) {
                 try await b.portable(restore, deviceName: "B")
             }

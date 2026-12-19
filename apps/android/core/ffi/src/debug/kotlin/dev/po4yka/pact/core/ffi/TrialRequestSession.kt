@@ -146,7 +146,12 @@ internal class TrialRequestSession(
 
     override suspend fun exportArchive(haptics: Boolean): PortableArchive = call {
         val archive = it.exportArchive(haptics)
-        PortableArchive(archive.file, archive.recoveryKey)
+        try {
+            PortableArchive(archive.file(), archive)
+        } catch (error: TrialException) {
+            archive.close()
+            throw error
+        }
     }
 
     override suspend fun checkArchive(file: ByteArray): Unit =

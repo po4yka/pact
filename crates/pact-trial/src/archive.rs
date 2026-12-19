@@ -6,7 +6,7 @@ mod envelope;
 mod records;
 
 use crate::{
-    TrialError::{OutcomeUnknown, Rejected, Stale},
+    TrialError::{Cancelled, InternalFailure, OutcomeUnknown, Rejected, Stale},
     TrialExchange, TrialHistory,
     error::Result,
     exchange::guard,
@@ -14,8 +14,12 @@ use crate::{
     name,
     signer::local_time,
 };
-use pact_crypto::portable;
+use pact_crypto::{portable, secret::SecretBytes};
 use records::Records;
+use std::sync::{
+    Arc, Mutex,
+    atomic::{AtomicBool, Ordering},
+};
 use zeroize::{Zeroize, Zeroizing};
 
 #[cfg(test)]
@@ -47,13 +51,47 @@ pub(crate) fn validate(bytes: &[u8]) -> Result<()> {
     Records::read(bytes).map(drop)
 }
 
-/// Save the ciphertext and show the key to the owner separately.
-#[derive(uniffi::Record)]
+/// A sealed archive with a single-use recovery key held by Rust.
+#[derive(uniffi::Object)]
 pub struct TrialArchive {
-    /// Authenticated canonical CBOR envelope.
-    pub file: Vec<u8>,
-    /// One-use recovery key. Never log or place in the exported file.
-    pub recovery_key: String,
+    file: Vec<u8>,
+    key: Mutex<Option<SecretBytes>>,
+    closed: Arc<AtomicBool>,
+}
+
+#[uniffi::export]
+impl TrialArchive {
+    /// Returns only the authenticated ciphertext and public header.
+    ///
+    /// # Errors
+    /// A closed session cannot start another save.
+    pub fn file(&self) -> Result<Vec<u8>> {
+        guard(|| {
+            if self.closed.load(Ordering::Acquire) {
+                return Err(Cancelled);
+            }
+            Ok(self.file.clone())
+        })
+    }
+
+    /// Shows the key once, separately from the file. Never log the returned text.
+    ///
+    /// # Errors
+    /// Rejects a closed exchange or a repeated read.
+    pub fn take_recovery_key(&self) -> Result<String> {
+        guard(|| {
+            let key = self
+                .key
+                .lock()
+                .map_err(|_| InternalFailure)?
+                .take()
+                .ok_or(Stale)?;
+            if self.closed.load(Ordering::Acquire) {
+                return Err(Cancelled);
+            }
+            Ok(portable::present(&key)?)
+        })
+    }
 }
 
 /// Validates the entire envelope before a key prompt. No data is accepted here.
@@ -106,7 +144,8 @@ impl TrialExchange {
             let key = portable::generate()?;
             Ok(TrialArchive {
                 file: envelope::seal(&key, &plaintext)?,
-                recovery_key: portable::present(&key)?,
+                key: Mutex::new(Some(key)),
+                closed: Arc::clone(&self.closed),
             })
         })
     }

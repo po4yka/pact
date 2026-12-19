@@ -4,7 +4,12 @@
     public import Foundation
 
     /// Device enrollment and recovery operations for an unlocked journal.
-    public enum PortableAction: Sendable {
+    public enum PortableAction: Sendable, CustomStringConvertible, CustomDebugStringConvertible {
+        /// Diagnostic text must omit the recovery key and the archive contents.
+        public var description: String { "PortableAction" }
+        /// Debug output has the same restriction.
+        public var debugDescription: String { description }
+
         case links, proof(Data), admit(Data, Data), accept(Data)
         case export(haptics: Bool), restore(file: Data, key: String), recovered, clear
 
@@ -50,7 +55,12 @@
     }
 
     /// A file, a read-only view, or the current enrollment list.
-    public enum PortableResult: Sendable {
+    public enum PortableResult: Sendable, CustomStringConvertible, CustomDebugStringConvertible {
+        /// Diagnostic text must omit the recovery key and the archive contents.
+        public var description: String { "PortableResult" }
+        /// Debug output has the same restriction.
+        public var debugDescription: String { description }
+
         case links([DeviceLink]), proof(Data), admission(Data)
         case archive(file: Data, key: String), recovered(ArchivedData)
     }

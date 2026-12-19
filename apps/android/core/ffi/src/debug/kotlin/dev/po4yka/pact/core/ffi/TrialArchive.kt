@@ -2,10 +2,19 @@
 
 package dev.po4yka.pact.core.ffi
 
+import dev.po4yka.pact.core.ffi.generated.trial.TrialArchive
 import dev.po4yka.pact.core.ffi.generated.trial.TrialRecovery
 
 /** The recovery key is never part of a document or a saved UI state. */
-public class PortableArchive(public val file: ByteArray, public val recoveryKey: String)
+public class PortableArchive
+internal constructor(public val file: ByteArray, private val archive: TrialArchive) :
+    AutoCloseable {
+    public fun takeRecoveryKey(): String = trialCall { archive.takeRecoveryKey() }
+
+    override fun close() {
+        archive.close()
+    }
+}
 
 public class HistoricalContact(
     public val deviceId: String,
