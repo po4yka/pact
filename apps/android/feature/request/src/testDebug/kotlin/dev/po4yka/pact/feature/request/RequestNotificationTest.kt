@@ -52,7 +52,7 @@ class RequestNotificationTest {
         model.receivePacket(byteArrayOf(2))
         runCurrent()
         assertEquals(0, notices)
-        model.receivePacket(byteArrayOf(3))
+        model.receivePacket(session.request())
         runCurrent()
         assertTrue(model.route.value is RequestRoute.Review)
         model.back()

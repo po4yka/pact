@@ -39,16 +39,21 @@ public enum class RecordStatus {
     Invalid,
 }
 
+/** The journal keeps the request kind after the terms expire. */
+internal class RecordedIntent(val kind: RequestKind, val terms: RequestTerms?)
+
 public class RequestRecord
 internal constructor(
     public val deviceName: String,
     public val incoming: Boolean,
     public val created: Instant,
     public val status: RecordStatus,
-    public val kind: RequestKind,
-    public val terms: RequestTerms?,
+    intent: RecordedIntent,
     public val deviceId: String,
-)
+) {
+    public val kind: RequestKind = intent.kind
+    public val terms: RequestTerms? = intent.terms
+}
 
 /** A single active relationship, including the exact committed bytes for redelivery. */
 public class ResumedContact(

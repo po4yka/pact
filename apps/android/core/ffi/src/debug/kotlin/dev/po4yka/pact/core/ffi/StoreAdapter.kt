@@ -51,8 +51,7 @@ internal fun TrialHistory.toModel(): RequestRecord =
             TrialStatus.REVOKED -> RecordStatus.Revoked
             TrialStatus.INVALID -> RecordStatus.Invalid
         },
-        kind.toModel(),
-        extra?.toModel() ?: payment?.toModel(),
+        RecordedIntent(kind.toModel(), extra?.toModel() ?: payment?.toModel()),
         deviceId,
     )
 
