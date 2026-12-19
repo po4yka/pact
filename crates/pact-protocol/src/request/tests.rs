@@ -533,17 +533,21 @@ fn action_and_device_vectors_bind_each_intent_tag_to_its_schema() {
     let action = "a401010263416e610364476174650470323032382d30322d32392030393a3330";
     let device = format!("a2015820{}025840{}", "88".repeat(32), "99".repeat(64));
     for (tag, data) in [(3, action), (4, device.as_str()), (5, device.as_str())] {
-        let bytes =
-            hex(&CONTACT_CHECK.replace("09010a010ba0", &format!("09{tag:02x}0a010b{data}")));
+        let bytes = map(&request_fields(tag, hex(data)));
         let decoded = ApprovalRequest::decode(&bytes).unwrap();
-        assert!(
-            matches!((tag,&decoded.intent),
-                (3,Intent::ActionApproval(a)) if a.kind == crate::ActionKind::CollectChild && a.subject.as_str()=="Ana" && a.place.as_str()=="Gate" && a.at_utc=="2028-02-29 09:30"
-            ) || matches!(
-                (tag, &decoded.intent),
-                (4, Intent::DeviceAdmission(_)) | (5, Intent::DeviceRevocation(_))
-            )
-        );
+        match (tag, &decoded.intent) {
+            (3, Intent::ActionApproval(scope)) => {
+                assert_eq!(scope.kind, crate::ActionKind::CollectChild);
+                assert_eq!(scope.subject.as_str(), "Ana");
+                assert_eq!(scope.place.as_str(), "Gate");
+                assert_eq!(scope.at_utc, "2028-02-29 09:30");
+            }
+            (4, Intent::DeviceAdmission(target)) | (5, Intent::DeviceRevocation(target)) => {
+                assert_eq!(target.device.as_bytes(), &[0x88; 32]);
+                assert_eq!(target.bundle.as_bytes(), &[0x99; 64]);
+            }
+            _ => unreachable!("the intent must match the selected tag"),
+        }
         assert_eq!(decoded.encode().unwrap(), bytes);
     }
     for (tag, data) in [
