@@ -30,7 +30,6 @@ import org.robolectric.annotation.GraphicsMode
 @Config(qualifiers = "w390dp-h880dp-xxhdpi")
 class PersistentScreensTest {
     @get:Rule val compose = createComposeRule()
-    @get:Rule val overlays = GrantHideOverlayWindowsRule()
 
     @Test
     fun directoryRequiresAnExplicitUnlockAndHidesOnLock() {
@@ -60,36 +59,10 @@ class PersistentScreensTest {
         val sensitive = SemanticsMatcher.expectValue(SemanticsProperties.IsSensitiveData, true)
         compose.onNode(hasText("Phone") and hasText("A") and sensitive).assertExists()
         compose.onNode(hasText("A") and sensitive, useUnmergedTree = true).assertExists()
-        compose.mainClock.advanceTimeByFrame()
-        compose.waitForIdle()
         compose.onRoot().captureRoboImage("src/test/screenshots/saved_contacts.png")
         compose.runOnIdle { model.lock() }
         compose.onNodeWithText("Request history").assertDoesNotExist()
         compose.onNodeWithText("Open saved contacts").assertIsDisplayed()
-    }
-
-    @Test
-    fun theLocalIdentityCanStillBeRevokedAfterTheLastPeerIsBlocked() {
-        val directory = Directory()
-        lateinit var model: InboxModel
-        compose.setContent {
-            val scope = rememberCoroutineScope()
-            model = remember(scope) { InboxModel(directory, scope, authorizeDirectory = { true }) }
-            Themed { RequestsHost(model, directory = true) }
-        }
-        compose.onNodeWithText("Open saved contacts").performClick()
-        compose.runOnIdle { model.revoke(directory.first) }
-        compose.runOnIdle { model.revoke(directory.second) }
-        compose.onNodeWithText("Phone").assertDoesNotExist()
-        compose.onNodeWithText("Prepare a revocation code").performClick()
-        compose
-            .onNode(
-                hasText("Prepare a revocation code") and
-                    hasAnyAncestor(isDialog()) and
-                    hasClickAction(),
-            )
-            .performClick()
-        compose.onNodeWithText("Share code for safekeeping").assertIsDisplayed()
     }
 
     @Test
@@ -121,5 +94,36 @@ class PersistentScreensTest {
         compose.onNodeWithText("Edit details").assertIsDisplayed()
         compose.onNodeWithText("Sign payment question").assertDoesNotExist()
         compose.onRoot().captureRoboImage("src/test/screenshots/payment_preview.png")
+    }
+}
+
+@RunWith(AndroidJUnit4::class)
+@Config(qualifiers = "w390dp-h880dp-xxhdpi")
+class RevocationDialogTest {
+    @get:Rule val compose = createComposeRule()
+    @get:Rule val overlays = GrantHideOverlayWindowsRule()
+
+    @Test
+    fun theLocalIdentityCanStillBeRevokedAfterTheLastPeerIsBlocked() {
+        val directory = Directory()
+        lateinit var model: InboxModel
+        compose.setContent {
+            val scope = rememberCoroutineScope()
+            model = remember(scope) { InboxModel(directory, scope, authorizeDirectory = { true }) }
+            Themed { RequestsHost(model, directory = true) }
+        }
+        compose.onNodeWithText("Open saved contacts").performClick()
+        compose.runOnIdle { model.revoke(directory.first) }
+        compose.runOnIdle { model.revoke(directory.second) }
+        compose.onNodeWithText("Phone").assertDoesNotExist()
+        compose.onNodeWithText("Prepare a revocation code").performClick()
+        compose
+            .onNode(
+                hasText("Prepare a revocation code") and
+                    hasAnyAncestor(isDialog()) and
+                    hasClickAction(),
+            )
+            .performClick()
+        compose.onNodeWithText("Share code for safekeeping").assertIsDisplayed()
     }
 }
