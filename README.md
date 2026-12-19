@@ -2,7 +2,9 @@
 
 Pact helps people verify trusted contacts and confirm specific intents. The verification does not depend on a phone number, a voice, a video call, or a messenger account.
 
-> **Status: foundation stage.** Both native applications use the Rust core for an encrypted SQLite vault. The local vault supports device-bound key storage and DEK rotation. Debug and trial builds add [persistent contact checks, payment claims and revocation](docs/adr/0039-persistent-requests.md), [family actions and device proposals](protocol/schemas/approval-request.md#action-approval) and [optional request alerts](docs/adr/0044-request-alerts.md). They also support [offline files, system sharing and Bluetooth LE](docs/adr/0042-offline-carriers.md), [verified links between devices](docs/adr/0041-verified-device-links.md) and [encrypted data recovery](docs/adr/0043-trial-data-recovery.md). The [device workflows](docs/adr/0045-device-continuity.md) add deferred checks and claims, introductions, revocation forwarding, receive key changes and guided replacement. Release builds support [local payment previews](docs/adr/0040-release-payment-preview.md). The contact and intent protocols are still candidates. Use test data only.
+> **Use test data only.** Release builds provide a local encrypted vault, practice exercises and a payment preview. Production exchange is closed. The main apps can exchange signed test requests in Android debug builds and iOS Debug builds with the trial framework.
+
+[User guide](docs/USER-GUIDE.md) · [Features by build](docs/IMPLEMENTATION-STATUS.md) · [Roadmap](docs/ROADMAP.md) · [Release readiness](docs/RELEASE-READINESS.md)
 
 ## What Pact does
 
@@ -21,6 +23,8 @@ A successful verification means this:
 It does not mean that the person on the phone line is Boris, that Boris acts voluntarily, or that the payment is reasonable. Pact does not claim that fraud is impossible, and it does not claim absolute or "unbreakable" security. Pact also does not replace the simple rule: hang up and call back on a known number.
 
 ## How it works
+
+This example uses the [trial exchange](docs/adr/0039-persistent-requests.md) after in-person pairing. The two phones can use different platforms.
 
 ```mermaid
 sequenceDiagram
@@ -41,7 +45,8 @@ sequenceDiagram
 - **Typed intents.** The user confirms a structured action with exact terms, not free text from a remote party.
 - **Two mandatory signatures.** Each approval carries an ECDSA P-256 signature and an ML-DSA-87 signature. The verifier requires both.
 - **End-to-end encrypted capsules.** The candidate profile is HPKE Base with X-Wing (ML-KEM-768 + X25519), HKDF-SHA-256, and AES-256-GCM.
-- **Local devices only.** Pact is two mobile applications and no server, in this version and in later versions. Capsules go through channels that Pact does not operate: QR codes, Bluetooth LE, files, or a third-party messenger. A carrier sees ciphertext only and cannot change a trusted key bundle. Pact can use a free service of the Apple or Google platform, for example for notifications, but no function depends on it. Between two iOS devices, the users can turn on a push through CloudKit. In each other case, a third-party app that carries a capsule shows its own notification.
+- **No Pact server.** Use animated QR codes to pair. Transfer an encrypted request or reply as text, a file or a foreground Bluetooth LE transfer. A carrier can see metadata. A signed self-revocation is public.
+- **Optional alerts.** Either app can show a local alert for a new verified request. Two iPhones with the optional CloudKit build can also use a remote alert. The sender must deliver the request separately.
 - **Commit before release.** A result is durably stored before the UI shows it or the transport sends it.
 
 ## Core decisions
@@ -55,7 +60,7 @@ sequenceDiagram
 | Android client | Native Kotlin and Jetpack Compose, Android Keystore / KeyMint, BiometricPrompt |
 | Local storage | A separate random key, AEAD records, system access protection, explicit session lock |
 | Offline operation | Verification and transfer of capsules between devices that were paired earlier |
-| Recovery | New device keys, and a separate confirmation that links them to the earlier contact |
+| Recovery | Restore history under a new identity, check the separate self-revocation and pair again in person |
 | First version | Small requests and responses; no built-in messenger and no custom ratchet |
 
 The first version does not include messaging with forward secrecy, remote pairing through a short code, group quorum and guardian recovery, an SDK for third-party applications, attachments, or automation of payments. The specification describes their direction only.
@@ -64,6 +69,12 @@ The first version does not include messaging with forward secrecy, remote pairin
 
 | Document | Content |
 | --- | --- |
+| [User guide](docs/USER-GUIDE.md) | Pair, ask, answer, manage devices and recover after loss |
+| [Implementation status](docs/IMPLEMENTATION-STATUS.md) | What Rust and each native app support in trial and release builds |
+| [Roadmap](docs/ROADMAP.md) | Merged work, proposed changes and their dependencies |
+| [Device test plan](docs/DEVICE-TEST-PLAN.md) | Physical checks, expected results and evidence for each build |
+| [Release readiness](docs/RELEASE-READINESS.md) | Current controls and open release conditions |
+| [Protocol index](protocol/README.md) | Candidate schemas, profiles and test material |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Product scope, threat model, components, trust model, pairing, the intent approval protocol, state and storage, recovery, the iOS and Android implementations, the FFI boundary, release conditions, and the roadmap |
 | [docs/CRYPTOGRAPHY.md](docs/CRYPTOGRAPHY.md) | Cryptographic profiles, keys and their lifecycle, deterministic encoding, signed objects, capsule and vault encryption, forward secrecy limits, library selection, and test vectors |
 | [docs/PLATFORM-STACK.md](docs/PLATFORM-STACK.md) | Frameworks, libraries, tools, and versions of the iOS and Android applications: build, UI and design, navigation, dependency injection, tests, module structure, and the excluded technologies |
@@ -83,21 +94,23 @@ crates/      Rust core: types, codec, crypto, protocol, policy, trust, vault, tr
 apps/
   ios/       Native SwiftUI client: one Xcode project and local Swift packages
   android/   Native Kotlin and Jetpack Compose client: one Gradle build with convention plugins
-protocol/    Schemas, profiles, test vectors, threat model (empty until the protocol is frozen)
+protocol/    Candidate schemas and the locations for frozen profiles, vectors and threat analysis
 tools/       Packaging and compatibility tools
-docs/        Specification
+docs/        Guides, specification, decisions, research and test plans
 ```
 
-Each directory exists. [crates/README.md](crates/README.md) gives the content of each crate and the dependency direction. The commands to build, test, and lint each part are in [docs/INVARIANTS.md](docs/INVARIANTS.md#checks).
+See the [iOS](apps/ios/README.md) and [Android](apps/android/README.md) build instructions. [crates/README.md](crates/README.md) gives the content of each crate and the dependency direction. The commands to build, test, and lint each part are in [docs/INVARIANTS.md](docs/INVARIANTS.md#checks).
 
 ## Roadmap
 
-| Stage | Result |
+[P0 to P3](docs/ROADMAP.md) added persistent requests, offline transfers, device links, recovery, family actions, alerts and device changes to the trial. The proposed next work covers trust history, device management, key changes and recovery.
+
+| Architecture stage | Current position |
 | --- | --- |
-| A. Freeze the protocol | Message schemas, the signed object, bundle hashes, key confirmation, frozen profiles, test vectors, and an initial independent review |
-| B. One vertical scenario | On two real devices: pairing in person → request → native screen → hardware authorization → both signatures → response verification |
-| C. Limited first version | Bluetooth LE channel, capsule as a file, a QR image, and text, encrypted state, revocation, multiple devices, data export |
-| D. Public release readiness | Independent audit, platform checks, fault injection, supply chain and update process review |
+| B. Device experiment | Run the [separate test apps](tools/compatibility/approval-exchange/README.md) on real phones before the freeze. Check the main trial separately. |
+| A. Protocol freeze | The schemas and profiles are candidates. The registry, shared vectors, threat analysis and independent review remain open. |
+| C. Limited first version | Trial features cover part of this scope. Production storage and exchange still need approval and integration. |
+| D. Public release | Independent implementation audit, platform checks, fault injection, supply chain and update review remain open. |
 
 The decisions that must be final before production are in [ARCHITECTURE.md §19](docs/ARCHITECTURE.md#19-decisions-to-finalize-before-production).
 
