@@ -32,14 +32,17 @@ class PlanTest(unittest.TestCase):
         self.assertCountEqual(plan["testTargets"], expected)
 
     def test_generated_plans_keep_all_targets_and_only_the_requested_configuration(self) -> None:
+        variants = json.loads((results.IOS / "ui-test-variants.json").read_text())["targets"]
         for plan in results.PLANS:
             original = json.loads((results.IOS / f"{plan}.xctestplan").read_text())
-            for configuration in results.MODES.values():
-                with self.subTest(plan=plan, configuration=configuration), TemporaryDirectory() as folder:
+            for mode, configuration in results.MODES.items():
+                with self.subTest(plan=plan, mode=mode), TemporaryDirectory() as folder:
                     root = Path(folder)
-                    subprocess.run([
-                        sys.executable, results.IOS / "test-workspace.py", plan, configuration, root
-                    ], check=True)
+                    command = [sys.executable, results.IOS / "test-workspace.py", plan, configuration, root, mode]
+                    if mode == "variants" and plan != "Pact":
+                        self.assertNotEqual(subprocess.run(command, capture_output=True).returncode, 0)
+                        continue
+                    subprocess.run(command, check=True)
                     workspace = root / f"{plan}CI.xcworkspace"
                     scheme = ElementTree.parse(workspace / f"xcshareddata/xcschemes/{plan}CI.xcscheme")
                     references = scheme.findall(".//TestPlanReference")
@@ -55,7 +58,19 @@ class PlanTest(unittest.TestCase):
                         target["containerPath"] = "container:" + str(
                             (root / path).resolve().relative_to(results.IOS.resolve())
                         )
-                    self.assertEqual(generated, {**original, "configurations": expected})
+                    targets = json.loads(json.dumps(original["testTargets"]))
+                    if plan == "Pact":
+                        entries = {entry["target"]["name"]: entry for entry in targets}
+                        self.assertTrue(variants.keys() <= entries.keys())
+                        for name, tests in variants.items():
+                            if mode == "variants":
+                                entries[name].pop("skippedTests", None)
+                                entries[name]["selectedTests"] = sorted(tests)
+                            else:
+                                entries[name]["skippedTests"] = sorted(set(entries[name]["skippedTests"]) | set(tests))
+                        if mode == "variants":
+                            targets = [entries[name] for name in sorted(variants)]
+                    self.assertEqual(generated, {**original, "configurations": expected, "testTargets": targets})
                     if plan == "PactPackages":
                         lock = Path("xcshareddata/swiftpm/Package.resolved")
                         source = results.IOS / "PactPackages.xcworkspace" / lock
@@ -84,6 +99,23 @@ class ResultsTest(unittest.TestCase):
         ]}]
         self.assertEqual(results.inventory(nodes, {"Tests"}), {"Tests": [["A", "Passed"], ["B", "Skipped"]]})
 
+    def test_a_test_that_passes_on_the_retry_passes_and_is_listed(self) -> None:
+        def case(name: str, result: str, *runs: str) -> dict:
+            children = [{"nodeType": "Repetition", "result": run} for run in runs]
+            return {"nodeType": "Test Case", "nodeIdentifier": name, "result": result, "children": children}
+        nodes = [{"nodeType": "UI test bundle", "name": "Tests", "children": [
+            case("A", "Failed", "Failed", "Passed"), case("B", "Passed", "Passed"),
+        ]}]
+        retried: list[str] = []
+        self.assertEqual(results.inventory(nodes, {"Tests"}, retried), {"Tests": [["A", "Passed"], ["B", "Passed"]]})
+        self.assertEqual(retried, ["Tests/A"])
+        nodes[0]["children"].append(case("C", "Failed", "Failed", "Failed"))
+        with self.assertRaises(ValueError):
+            results.inventory(nodes, {"Tests"}, [])
+        unit = [{"nodeType": "Unit test bundle", "name": "Unit", "children": [case("D", "Failed", "Failed", "Passed")]}]
+        with self.assertRaises(ValueError):
+            results.inventory(unit, {"Unit"}, [])
+
     @patch("ios_results.xcresult")
     def test_ui_launch_time_excludes_setup_and_the_next_action(self, read) -> None:
         read.return_value = {"testRuns": [{"activities": [
@@ -97,18 +129,40 @@ class ResultsTest(unittest.TestCase):
         self.assertEqual(times, [3.5])
         read.assert_called_once_with(bundle, "activities", "--test-id", "A")
 
+    @patch("ios_results.ui_test_variants", return_value={"Tests": {"V", "C"}})
     @patch("ios_results.report")
-    def test_missing_inventory_or_a_different_test_or_skip_fails(self, report) -> None:
+    def test_missing_inventory_or_a_different_test_or_skip_fails(self, report, _) -> None:
         with TemporaryDirectory() as folder:
             path = Path(folder)
             with self.assertRaises(FileNotFoundError):
                 results.compare(path)
             for plan in results.PLANS:
-                for mode in results.MODES:
+                for mode in results.CONFIGURATIONS:
                     (path / f"{mode}-{plan}.json").write_text('{"Tests":[["A","Passed"]]}')
+            variants = path / "variants-Pact.json"
+            with self.assertRaises(FileNotFoundError):
+                results.compare(path)
+            variants.write_text('{"Tests":[["C/a()","Passed"],["V","Passed"]]}')
             results.compare(path)
             self.assertEqual(report.call_count, 2)
+            self.assertIn("ran 2 more", report.call_args_list[0].args[0])
             for change in ('["B","Passed"]', '["A","Skipped"]'):
                 (path / "thread-PactPackages.json").write_text('{"Tests":[' + change + ']}')
                 with self.assertRaises(ValueError):
                     results.compare(path)
+            (path / "thread-PactPackages.json").write_text('{"Tests":[["A","Passed"]]}')
+            wrong = (
+                '{"Tests":[["V","Passed"]]}',
+                '{"Tests":[["C/a()","Skipped"],["V","Passed"]]}',
+                '{"Tests":[["A","Passed"],["C/a()","Passed"],["V","Passed"]]}',
+                '{"Tests":[["C/a()","Passed"],["V","Passed"]],"Other":[["X","Passed"]]}',
+            )
+            for content in wrong:
+                variants.write_text(content)
+                with self.assertRaises(ValueError):
+                    results.compare(path)
+            variants.write_text('{"Tests":[["C/a()","Passed"],["V","Passed"]]}')
+            for mode in results.CONFIGURATIONS:
+                (path / f"{mode}-Pact.json").write_text('{"Tests":[["A","Passed"],["V","Passed"]]}')
+            with self.assertRaises(ValueError):
+                results.compare(path)

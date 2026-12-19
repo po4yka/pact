@@ -12,7 +12,30 @@ from xml.etree import ElementTree
 IOS = Path(__file__).resolve().parent
 
 
-def prepare(name: str, configuration: str, directory: Path) -> None:
+def ui_test_variants() -> dict[str, list[str]]:
+    """Give the tests that only the variants mode runs. See README.md, section Scripts."""
+    return json.loads((IOS / "ui-test-variants.json").read_text(encoding="utf-8"))["targets"]
+
+
+def select(plan: dict, mode: str) -> None:
+    """Keep only the variants in the variants mode. Skip them in each other mode."""
+    variants = ui_test_variants()
+    entries = {entry["target"]["name"]: entry for entry in plan["testTargets"]}
+    if not variants.keys() <= entries.keys():
+        raise ValueError(f"The plan has no targets {sorted(variants.keys() - entries.keys())}")
+    if mode == "variants":
+        plan["testTargets"] = [entries[name] for name in sorted(variants)]
+        for name, tests in variants.items():
+            entries[name].pop("skippedTests", None)
+            entries[name]["selectedTests"] = sorted(tests)
+        return
+    for name, tests in variants.items():
+        if "selectedTests" in entries[name]:
+            raise ValueError(f"{name} has selected tests, so it cannot also skip the variants")
+        entries[name]["skippedTests"] = sorted(set(entries[name].get("skippedTests", [])) | set(tests))
+
+
+def prepare(name: str, configuration: str, directory: Path, mode: str = "default") -> None:
     directory = directory.resolve()
     if name not in {"Pact", "PactPackages"} or directory == IOS:
         raise ValueError("Expected a test scheme and a separate output directory")
@@ -20,6 +43,10 @@ def prepare(name: str, configuration: str, directory: Path) -> None:
     plan["configurations"] = [item for item in plan["configurations"] if item["name"] == configuration]
     if len(plan["configurations"]) != 1:
         raise ValueError(f"Expected one configuration named {configuration}")
+    if mode == "variants" and (name != "Pact" or configuration != "Default"):
+        raise ValueError("Only the Pact plan in the Default configuration has the variants mode")
+    if name == "Pact":
+        select(plan, mode)
 
     workspace = directory / f"{name}CI.xcworkspace"
     schemes = workspace / "xcshareddata/xcschemes"
@@ -59,4 +86,4 @@ def prepare(name: str, configuration: str, directory: Path) -> None:
 
 
 if __name__ == "__main__":
-    prepare(sys.argv[1], sys.argv[2], Path(sys.argv[3]))
+    prepare(sys.argv[1], sys.argv[2], Path(sys.argv[3]), *sys.argv[4:5])

@@ -15,13 +15,6 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
         continueAfterFailure = false
     }
 
-    private static let configurations = [
-        FlowConfiguration(name: "en"),
-        FlowConfiguration(name: "ru", russian: true),
-        FlowConfiguration(name: "dark", dark: true),
-        FlowConfiguration(name: "ax", largeText: true),
-    ]
-
     @MainActor
     private func launch(
         _ scenario: String,
@@ -33,33 +26,52 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
     }
 
     @MainActor
-    func testAuditOfTheInboxStates() throws {
-        for configuration in Self.configurations {
-            for (scenario, identifier) in [
-                ("noPasscode", "requests.passcode"),
-                ("noContact", "inbox.noContact"),
-                ("paired", "inbox.empty"),
-                ("incoming", "inbox.incoming"),
-            ] {
-                let app = launch(scenario, configuration)
-                if scenario == "incoming" {
-                    let back = app.navigationBars.buttons.firstMatch
-                    XCTAssertTrue(back.waitForExistence(timeout: Self.timeout))
-                    back.tap()
-                }
-                XCTAssertTrue(
-                    element(app, identifier).waitForExistence(timeout: Self.timeout),
-                    "\(scenario) \(configuration.name)"
-                )
-                if scenario == "incoming", configuration.name == "en" {
-                    assertIncomingRowIsOneTarget(app)
-                }
-                capture(app, name: "trial-\(scenario)-\(configuration.name)")
-                try auditInClearView(app) { issue in
-                    Self.isMeasuredClippedReport(issue, app: app, configuration: configuration)
-                }
-                app.terminate()
+    func testAuditOfTheInboxStatesEnglish() throws {
+        try auditInboxStates(FlowConfiguration(name: "en"))
+    }
+
+    @MainActor
+    func testAuditOfTheInboxStatesRussian() throws {
+        try auditInboxStates(FlowConfiguration(name: "ru", russian: true))
+    }
+
+    @MainActor
+    func testAuditOfTheInboxStatesDark() throws {
+        try auditInboxStates(FlowConfiguration(name: "dark", dark: true))
+    }
+
+    @MainActor
+    func testAuditOfTheInboxStatesLargeText() throws {
+        try auditInboxStates(FlowConfiguration(name: "ax", largeText: true))
+    }
+
+    @MainActor
+    private func auditInboxStates(_ configuration: FlowConfiguration) throws {
+        for (scenario, identifier) in [
+            ("noPasscode", "requests.passcode"),
+            ("noContact", "inbox.noContact"),
+            ("paired", "inbox.empty"),
+            ("incoming", "inbox.incoming"),
+        ] {
+            let app = launch(scenario, configuration)
+            if scenario == "incoming" {
+                let back = app.navigationBars.buttons.firstMatch
+                XCTAssertTrue(back.waitForExistence(timeout: Self.timeout))
+                back.tap()
             }
+            XCTAssertTrue(
+                element(app, identifier).waitForExistence(timeout: Self.timeout),
+                "\(scenario) \(configuration.name)"
+            )
+            waitUntilStill(element(app, identifier))
+            if scenario == "incoming", configuration.name == "en" {
+                assertIncomingRowIsOneTarget(app)
+            }
+            capture(app, name: "trial-\(scenario)-\(configuration.name)")
+            try auditInClearView(app) { issue in
+                Self.isMeasuredClippedReport(issue, app: app, configuration: configuration)
+            }
+            app.terminate()
         }
     }
 
@@ -120,38 +132,56 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
     /// screen, then the full explanation before the first share. Cancel
     /// shares nothing.
     @MainActor
-    func testTheSignedAnswerLeadsToTheSendScreenAndTheExplanation() throws {
-        for configuration in Self.configurations {
-            let app = launch("incoming", configuration)
-            XCTAssertTrue(element(app, "review.header").waitForExistence(timeout: Self.timeout))
-            let decline = element(app, "review.decision.decline")
-            scrollTo(decline, in: app)
-            XCTAssertTrue(decline.waitForExistence(timeout: Self.timeout), configuration.name)
-            decline.tap()
-            let send = element(app, "flow.committed.send")
-            XCTAssertTrue(send.waitForExistence(timeout: Self.timeout), configuration.name)
-            waitUntilStill(send)
-            capture(app, name: "trial-signed-\(configuration.name)")
-            try auditInClearView(app)
-            send.tap()
-            let action = element(app, "send.action")
-            XCTAssertTrue(action.waitForExistence(timeout: Self.timeout))
-            capture(app, name: "trial-send-\(configuration.name)")
-            try auditInClearView(app) { issue in
-                Self.isMeasuredClippedReport(issue, app: app, configuration: configuration)
-            }
-            action.tap()
-            let cancel = element(app, "send.explanation.cancel")
-            XCTAssertTrue(cancel.waitForExistence(timeout: Self.timeout))
-            waitUntilStill(cancel)
-            capture(app, name: "trial-explanation-\(configuration.name)")
-            try auditInClearView(app)
-            cancel.tap()
-            XCTAssertTrue(action.waitForExistence(timeout: Self.timeout))
-            app.navigationBars.buttons.firstMatch.tap()
-            XCTAssertTrue(element(app, "inbox.answer").waitForExistence(timeout: Self.timeout))
-            app.terminate()
+    func testTheSignedAnswerLeadsToTheSendScreenAndTheExplanationEnglish() throws {
+        try checkSignedAnswer(FlowConfiguration(name: "en"))
+    }
+
+    @MainActor
+    func testTheSignedAnswerLeadsToTheSendScreenAndTheExplanationRussian() throws {
+        try checkSignedAnswer(FlowConfiguration(name: "ru", russian: true))
+    }
+
+    @MainActor
+    func testTheSignedAnswerLeadsToTheSendScreenAndTheExplanationDark() throws {
+        try checkSignedAnswer(FlowConfiguration(name: "dark", dark: true))
+    }
+
+    @MainActor
+    func testTheSignedAnswerLeadsToTheSendScreenAndTheExplanationLargeText() throws {
+        try checkSignedAnswer(FlowConfiguration(name: "ax", largeText: true))
+    }
+
+    @MainActor
+    private func checkSignedAnswer(_ configuration: FlowConfiguration) throws {
+        let app = launch("incoming", configuration)
+        XCTAssertTrue(element(app, "review.header").waitForExistence(timeout: Self.timeout))
+        let decline = element(app, "review.decision.decline")
+        scrollTo(decline, in: app)
+        XCTAssertTrue(decline.waitForExistence(timeout: Self.timeout), configuration.name)
+        decline.tap()
+        let send = element(app, "flow.committed.send")
+        XCTAssertTrue(send.waitForExistence(timeout: Self.timeout), configuration.name)
+        waitUntilStill(send)
+        capture(app, name: "trial-signed-\(configuration.name)")
+        try auditInClearView(app)
+        send.tap()
+        let action = element(app, "send.action")
+        XCTAssertTrue(action.waitForExistence(timeout: Self.timeout))
+        capture(app, name: "trial-send-\(configuration.name)")
+        try auditInClearView(app) { issue in
+            Self.isMeasuredClippedReport(issue, app: app, configuration: configuration)
         }
+        action.tap()
+        let cancel = element(app, "send.explanation.cancel")
+        XCTAssertTrue(cancel.waitForExistence(timeout: Self.timeout))
+        waitUntilStill(cancel)
+        capture(app, name: "trial-explanation-\(configuration.name)")
+        try auditInClearView(app)
+        cancel.tap()
+        XCTAssertTrue(action.waitForExistence(timeout: Self.timeout))
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(element(app, "inbox.answer").waitForExistence(timeout: Self.timeout))
+        app.terminate()
     }
 
     @MainActor
@@ -267,6 +297,42 @@ nonisolated final class TrialInboxUITests: XCTestCase, RequestFlowTesting {
         outside.origin.y = 940
         XCTAssertFalse(Self.holdsText(format, in: outside, window: window, largeText: false))
         XCTAssertFalse(Self.holdsText("", in: formatFrame, window: window, largeText: false))
+    }
+
+    /// VoiceOver reads the texts of the incoming row as one element, and it reads no chevron
+    /// ("Forward"). CI does not run this test: on the GitHub runner, VoiceOver refuses each
+    /// navigation command. `Pact.xctestplan` skips it, and `apps/ios/voiceover.sh` runs it with
+    /// `PactVoiceOver.xctestplan`.
+    @MainActor
+    func testVoiceOverReadsTheIncomingRowWithoutTheChevron() throws {
+        let app = launch("incoming")
+        let back = app.navigationBars.buttons.firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: Self.timeout))
+        back.tap()
+        XCTAssertTrue(app.buttons["inbox.incoming"].waitForExistence(timeout: Self.timeout))
+        let voiceOver = XCUIDevice.shared.voiceOverService
+        addTeardownBlock { @MainActor in
+            if voiceOver.isEnabled { _ = try? voiceOver.disable() }
+        }
+        try voiceOver.enable()
+
+        var utterances = [(try? voiceOver.currentSpeech())?.utterance].compactMap { $0 }
+        while utterances.count < 25 {
+            let next = try voiceOver.moveForward().utterance
+            if next == utterances.last { break }
+            utterances.append(next)
+        }
+
+        XCTAssertTrue(
+            utterances.contains {
+                $0.hasPrefix("Contact check from") && $0.contains("The request ends")
+            },
+            "VoiceOver did not read the texts of the incoming row as one element: \(utterances)"
+        )
+        XCTAssertFalse(
+            utterances.contains { $0.localizedCaseInsensitiveContains("forward") },
+            "VoiceOver reads the chevron: \(utterances)"
+        )
     }
 
     /// The incoming row is one button. VoiceOver reads the label of the button:

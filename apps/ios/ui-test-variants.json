@@ -1,0 +1,19 @@
+{
+  "rule": "Only apps/ios/test.sh variants runs these tests, in the Default configuration and in the ios-variants CI job. Each one repeats the screens of a test that all configurations run, in another language, appearance or text size. Or it tests the audit helper of the UI tests with the audit probe screen, which only a debug build has. Thus the sanitizer jobs still run all application code, except the audit probe screen of a debug build. See apps/ios/README.md, section Scripts.",
+  "targets": {
+    "PactUITests": [
+      "AuditSupportTests",
+      "RequestFlowAuditUITests/testAuditEnglishDark()",
+      "RequestFlowAuditUITests/testAuditEnglishLargeText()",
+      "RequestFlowAuditUITests/testAuditRussian()",
+      "RequestFlowAuditUITests/testAuditRussianDark()",
+      "RequestFlowAuditUITests/testAuditRussianLargeText()",
+      "TrialInboxUITests/testAuditOfTheInboxStatesDark()",
+      "TrialInboxUITests/testAuditOfTheInboxStatesLargeText()",
+      "TrialInboxUITests/testAuditOfTheInboxStatesRussian()",
+      "TrialInboxUITests/testTheSignedAnswerLeadsToTheSendScreenAndTheExplanationDark()",
+      "TrialInboxUITests/testTheSignedAnswerLeadsToTheSendScreenAndTheExplanationLargeText()",
+      "TrialInboxUITests/testTheSignedAnswerLeadsToTheSendScreenAndTheExplanationRussian()"
+    ]
+  }
+}

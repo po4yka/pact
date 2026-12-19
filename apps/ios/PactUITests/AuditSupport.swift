@@ -34,14 +34,15 @@ extension XCTestCase {
 
     /// Runs the full audit at two scroll positions and gives the issues that fail it. The tab bar
     /// and the navigation bar are Liquid Glass with a scroll edge effect: they blur and fade the
-    /// content below them. The contrast of a text that is partly below a bar thus depends on the
-    /// scroll position of the page. The check ignores a contrast issue only for an element whose
-    /// frame intersects a bar. Then the test scrolls the page and audits it again, so that each
-    /// such element gets an audit in clear view. The page moves once for the elements below the
-    /// tab bar and once for the elements below a navigation bar. After each move, an element of
-    /// that move fails if it is still below a bar. The check ignores a contrast issue below a bar
-    /// only for an element of the other move, which gets its own audit. Two elements with the
-    /// same label thus fail in the safe direction. Each failure is attached with `describe`.
+    /// content below them and the content within `edgeMargin` of them. The contrast of a text
+    /// near a bar thus depends on the scroll position of the page. The check ignores a contrast
+    /// issue only for an element whose frame intersects a bar, with the margin. Then the test
+    /// scrolls the page, waits until the page is still, and audits it again, so that each such
+    /// element gets an audit in clear view. The page moves once for the elements near the tab
+    /// bar and once for the elements near a navigation bar. After each move, an element of that
+    /// move fails if it is still near a bar. The check ignores a contrast issue near a bar only
+    /// for an element of the other move, which gets its own audit. Two elements with the same
+    /// label thus fail in the safe direction. Each failure is attached with `describe`.
     @MainActor
     func auditFailures(
         _ app: XCUIApplication,
@@ -69,6 +70,7 @@ extension XCTestCase {
             let mine = covered[up] ?? []
             let others = covered[!up] ?? []
             Self.dragPage(app, up: up)
+            Self.waitUntilStill(app, mine)
             failures += Self.labelsNotInClearView(app, mine)
             let count = failures.count
             try Self.audit(app, for: types, reset: { failures.removeSubrange(count...) }) { issue in
@@ -89,7 +91,11 @@ extension XCTestCase {
     /// Runs the audit, and runs it again, at most two more times, when it does not complete in
     /// time. A slow run, as under a sanitizer, can go past the time limit of the audit. Before
     /// each new run, `reset` removes what the handler collected in the run that timed out. Each
-    /// other error, and each issue, stays a failure on the first run.
+    /// other error, and each issue, stays a failure on the first run. The Dynamic Type check
+    /// changes the text size of the screen and then sets it back. On a slow run the screen can
+    /// still show the other text size when the contrast check takes its screenshot, and then the
+    /// contrast check measures the pixels of another layout. Thus the Dynamic Type check runs
+    /// last, in a separate audit.
     @MainActor
     static func audit(
         _ app: XCUIApplication,
@@ -97,9 +103,14 @@ extension XCTestCase {
         reset: () -> Void = {},
         _ handler: @escaping (XCUIAccessibilityAuditIssue) throws -> Bool
     ) throws {
+        let parts = [types.subtracting(.dynamicType), types.intersection(.dynamicType)].filter {
+            !$0.isEmpty
+        }
         for attempt in 1...3 {
             do {
-                try app.performAccessibilityAudit(for: types, handler)
+                for part in parts {
+                    try app.performAccessibilityAudit(for: part, handler)
+                }
                 return
             } catch let error as NSError where Self.isAuditTimeout(error) && attempt < 3 {
                 reset()
@@ -112,7 +123,33 @@ extension XCTestCase {
         error.domain == "com.apple.xcode.xctest.accessibilityAudit" && error.code == -56
     }
 
-    /// A failure for each label in `labels` of which an element is outside the window or below a
+    /// The height of the scroll edge effect outside the frame of a bar. In this band the effect
+    /// still fades the content, so the contrast check measures a faded text.
+    static let edgeMargin: CGFloat = 16
+
+    /// The frame of `bar` with the band of its scroll edge effect.
+    @MainActor
+    static func fadedArea(of bar: XCUIElement) -> CGRect {
+        bar.frame.insetBy(dx: 0, dy: -edgeMargin)
+    }
+
+    /// Waits until no element with a label in `labels` moves, for at most 6 s. After a drag, the
+    /// page can still move: it bounces back at the end of a short page. An audit of a moving page
+    /// measures blurred text.
+    @MainActor
+    static func waitUntilStill(_ app: XCUIApplication, _ labels: [String]) {
+        let elements = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label IN %@", labels))
+        var previous = elements.allElementsBoundByIndex.map(\.frame)
+        for _ in 0..<20 {
+            _ = XCTWaiter.wait(for: [XCTestExpectation(description: "still")], timeout: 0.3)
+            let frames = elements.allElementsBoundByIndex.map(\.frame)
+            if frames == previous { return }
+            previous = frames
+        }
+    }
+
+    /// A failure for each label in `labels` of which an element is outside the window or near a
     /// bar. Each element with the label counts, so a twin in clear view cannot clear a covered one.
     @MainActor
     static func labelsNotInClearView(_ app: XCUIApplication, _ labels: [String]) -> [String] {
@@ -125,7 +162,7 @@ extension XCTestCase {
                 .matching(NSPredicate(format: "label == %@", label)).allElementsBoundByIndex
                 .contains { element in
                     !window.contains(element.frame)
-                        || bars.contains { $0.frame.intersects(element.frame) }
+                        || bars.contains { fadedArea(of: $0).intersects(element.frame) }
                 }
         }.map { "\($0) is not in clear view after the scroll" }
     }
@@ -209,14 +246,15 @@ extension XCTestCase {
         }
     }
 
-    /// The tab bar or the navigation bar that intersects the element of a contrast issue.
+    /// The tab bar or the navigation bar whose faded area (`fadedArea`) intersects the element of
+    /// a contrast issue.
     @MainActor
     static func coveringBar(_ app: XCUIApplication, _ issue: XCUIAccessibilityAuditIssue)
         -> XCUIElement?
     {
         guard issue.auditType == .contrast, let frame = issue.element?.frame else { return nil }
         let bars = app.tabBars.allElementsBoundByIndex + app.navigationBars.allElementsBoundByIndex
-        return bars.first { bar in bar.exists && bar.frame.intersects(frame) }
+        return bars.first { bar in bar.exists && fadedArea(of: bar).intersects(frame) }
     }
 
     /// Attaches a screenshot of the app with the name `name`, kept after the run.

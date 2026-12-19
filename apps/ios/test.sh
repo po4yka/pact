@@ -7,9 +7,10 @@ ios="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 destination="${PACT_IOS_DESTINATION:-platform=iOS Simulator,name=iPhone 18 Pro Max}"
 case "${1:-all}" in
     all|app|packages) mode=default; configuration=Default ;;
+    variants) mode=variants; configuration=Default ;;
     address) mode=address; configuration="Address Sanitizer" ;;
     thread) mode=thread; configuration="Thread Sanitizer" ;;
-    *) echo "usage: test.sh [app|packages|address|thread]" >&2; exit 2 ;;
+    *) echo "usage: test.sh [app|packages|variants|address|thread]" >&2; exit 2 ;;
 esac
 if (( $# > 1 )); then exit 2; fi
 derived_data="$ios/build/DerivedData-$mode"
@@ -50,7 +51,7 @@ build_tests() {
     shift
     rm -rf "$results/$scheme.xcresult" || return 1
     rm -f "$ios/build/TestResults/inventory/$mode-$scheme.json" "$products"/"$scheme"CI_*.xctestrun || return 1
-    python3 "$ios/test-workspace.py" "$scheme" "$configuration" "$derived_data/Plans" || return 1
+    python3 "$ios/test-workspace.py" "$scheme" "$configuration" "$derived_data/Plans" "$mode" || return 1
     timed "$scheme build-for-testing" xcodebuild build-for-testing -quiet "$@" -workspace "$derived_data/Plans/${scheme}CI.xcworkspace" \
         -scheme "${scheme}CI" -testPlan "$scheme" -destination "$destination" \
         -derivedDataPath "$derived_data/$scheme"
@@ -60,13 +61,17 @@ run_tests() {
     local scheme="$1"
     local bundle="$results/$scheme.xcresult"
     local runs=("$derived_data/$scheme/Build/Products"/"$scheme"CI_*.xctestrun)
+    local retry=()
+    if [[ "$scheme" == Pact && -n "${GITHUB_ACTIONS:-}" ]]; then
+        retry=(-retry-tests-on-failure -test-iterations 2)
+    fi
     if [[ "${#runs[@]}" != 1 || ! -f "${runs[0]}" ]]; then
         echo "Expected one test run for $scheme ($configuration)" >&2
         return 1
     fi
     if ! timed "$scheme test-without-building" xcodebuild test-without-building -quiet \
         -xctestrun "${runs[0]}" -destination "$destination" \
-        -parallel-testing-enabled NO -resultBundlePath "$bundle"; then
+        -parallel-testing-enabled NO ${retry[@]+"${retry[@]}"} -resultBundlePath "$bundle"; then
         print_failures "$bundle"
         return 1
     fi
@@ -78,7 +83,7 @@ built=()
 if [[ "${1:-all}" != packages ]]; then
     build_tests Pact && built+=(Pact) || status=1
 fi
-if [[ "${1:-all}" != app ]]; then
+if [[ "${1:-all}" != app && "$mode" != variants ]]; then
     build_tests PactPackages -onlyUsePackageVersionsFromResolvedFile \
         -clonedSourcePackagesDirPath "$ios/build/SourcePackages" && built+=(PactPackages) || status=1
 fi

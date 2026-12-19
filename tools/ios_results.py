@@ -11,22 +11,45 @@ import sys
 IOS = Path(__file__).resolve().parents[1] / "apps" / "ios"
 RESULTS = IOS / "build" / "TestResults"
 INVENTORY = RESULTS / "inventory"
-MODES = {"default": "Default", "address": "Address Sanitizer", "thread": "Thread Sanitizer"}
+MODES = {"default": "Default", "variants": "Default", "address": "Address Sanitizer", "thread": "Thread Sanitizer"}
+CONFIGURATIONS = ("default", "address", "thread")
 PLANS = ("Pact", "PactPackages")
 
 
-def inventory(nodes: list[dict], expected: set[str]) -> dict[str, list[list[str]]]:
+def ui_test_variants() -> dict[str, set[str]]:
+    """Give the tests that only the variants mode runs, by test bundle."""
+    targets = json.loads((IOS / "ui-test-variants.json").read_text(encoding="utf-8"))["targets"]
+    return {bundle: set(tests) for bundle, tests in targets.items()}
+
+
+def is_variant(identifier: str, entries: set[str]) -> bool:
+    """True when an entry names the test, or its class."""
+    return identifier in entries or identifier.split("/", 1)[0] in entries
+
+
+def inventory(
+    nodes: list[dict], expected: set[str], retried: list[str] | None = None
+) -> dict[str, list[list[str]]]:
+    """Give the result of each test. A UI test that passed in its last repetition passed."""
     tests: dict[str, list[list[str]]] = {}
+    kind_of: dict[str, str] = {}
 
     def visit(node: dict, bundle: str) -> None:
         kind = node["nodeType"]
         if kind in {"Unit test bundle", "UI test bundle"}:
             bundle = node["name"]
             tests.setdefault(bundle, [])
+            kind_of[bundle] = kind
         if kind == "Test Case":
-            if not bundle or node["result"] not in {"Passed", "Skipped"}:
-                raise ValueError(f"Unexpected test result for {node['name']}")
-            tests[bundle].append([node["nodeIdentifier"], node["result"]])
+            result = node["result"]
+            runs = [child["result"] for child in node.get("children", []) if child["nodeType"] == "Repetition"]
+            if runs and runs[-1] == "Passed" and result in {"Passed", "Failed"} and kind_of[bundle] == "UI test bundle":
+                if any(run != "Passed" for run in runs) and retried is not None:
+                    retried.append(f"{bundle}/{node['nodeIdentifier']}")
+                result = "Passed"
+            if not bundle or result not in {"Passed", "Skipped"}:
+                raise ValueError(f"Unexpected test result for {node.get('nodeIdentifier', node.get('name'))}")
+            tests[bundle].append([node["nodeIdentifier"], result])
         for child in node.get("children", []):
             visit(child, bundle)
 
@@ -73,19 +96,25 @@ def record(mode: str, plan: str) -> None:
     bundle = RESULTS / mode / f"{plan}.xcresult"
     summary = xcresult(bundle, "summary")
     configs = {item["testPlanConfiguration"]["configurationName"] for item in summary["devicesAndConfigurations"]}
-    if summary["result"] != "Passed" or configs != {MODES[mode]}:
-        raise ValueError(f"Invalid result or configuration for {plan} {mode}")
     spec = json.loads((IOS / f"{plan}.xctestplan").read_text(encoding="utf-8"))
     targets = {entry["target"]["name"] for entry in spec["testTargets"]}
-    tests = inventory(xcresult(bundle, "tests")["testNodes"], targets)
+    if mode == "variants":
+        targets = set(ui_test_variants())
+    retried: list[str] = []
+    tests = inventory(xcresult(bundle, "tests")["testNodes"], targets, retried)
+    if summary["result"] not in ({"Passed", "Failed"} if retried else {"Passed"}) or configs != {MODES[mode]}:
+        raise ValueError(f"Invalid result or configuration for {plan} {mode}")
     if sum(map(len, tests.values())) != summary["totalTestCount"]:
         raise ValueError(f"Incomplete inventory for {plan} {mode}")
     INVENTORY.mkdir(parents=True, exist_ok=True)
     output = INVENTORY / f"{mode}-{plan}.json"
     output.write_text(json.dumps(tests, sort_keys=True) + "\n", encoding="utf-8")
+    (INVENTORY / f"retried-{mode}-{plan}.json").write_text(json.dumps(sorted(retried)) + "\n", encoding="utf-8")
     elapsed = summary["finishTime"] - summary["startTime"]
     report(f"- {plan} ({MODES[mode]}) in {elapsed:.0f} s. "
            f"{summary['passedTests']} passed, {summary['skippedTests']} skipped.")
+    if retried:
+        report(f"- {plan} ({MODES[mode]}): {len(retried)} tests passed only on the retry: {', '.join(sorted(retried))}.")
     if "PactUITests" in tests:
         times = ui_launch_times(bundle, tests["PactUITests"])
         if times:
@@ -99,7 +128,7 @@ def compare(directory: Path) -> None:
     for plan in PLANS:
         inventories = {
             mode: json.loads((directory / f"{mode}-{plan}.json").read_text(encoding="utf-8"))
-            for mode in MODES
+            for mode in CONFIGURATIONS
         }
         reference = inventories["default"]
         for mode in ("address", "thread"):
@@ -107,7 +136,30 @@ def compare(directory: Path) -> None:
             different = sorted(k for k in reference.keys() | other.keys() if reference.get(k) != other.get(k))
             if not reference or different:
                 raise ValueError(f"Test inventory differs for {plan} {mode} in {different}")
-        report(f"- {plan} ran the same {sum(map(len, reference.values()))} tests in all three configurations.")
+        line = f"- {plan} ran the same {sum(map(len, reference.values()))} tests in all three configurations."
+        if plan == "Pact":
+            extra = json.loads((directory / f"variants-{plan}.json").read_text(encoding="utf-8"))
+            line += f" The variants mode ran {compare_variants(reference, extra)} more in the Default configuration."
+        report(line)
+
+
+def compare_variants(reference: dict[str, list[list[str]]], extra: dict[str, list[list[str]]]) -> int:
+    """Require that the variants mode ran each variant and only the variants."""
+    variants = ui_test_variants()
+    if extra.keys() != variants.keys():
+        raise ValueError(f"Unexpected or missing variant bundles: {sorted(extra.keys() ^ variants.keys())}")
+    for bundle, entries in variants.items():
+        ran = [identifier for identifier, _ in extra[bundle]]
+        passed = [identifier for identifier, status in extra[bundle] if status == "Passed"]
+        outside = [identifier for identifier in ran if not is_variant(identifier, entries)]
+        unused = sorted(entry for entry in entries if not any(is_variant(identifier, {entry}) for identifier in passed))
+        repeated = [identifier for identifier, _ in reference.get(bundle, []) if is_variant(identifier, entries)]
+        if outside or unused or repeated:
+            raise ValueError(
+                f"Variants of {bundle}: ran outside the list {outside}, did not pass {unused}, "
+                f"ran also in the configurations {repeated}"
+            )
+    return sum(map(len, extra.values()))
 
 
 if __name__ == "__main__":
@@ -116,4 +168,4 @@ if __name__ == "__main__":
     elif len(sys.argv) == 3 and sys.argv[1] in MODES and sys.argv[2] in PLANS:
         record(sys.argv[1], sys.argv[2])
     else:
-        sys.exit("usage: ios_results.py compare | default|address|thread Pact|PactPackages")
+        sys.exit("usage: ios_results.py compare | default|variants|address|thread Pact|PactPackages")

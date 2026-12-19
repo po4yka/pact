@@ -23,6 +23,7 @@ SETUP = re.compile(
     r"""|'?"\$\{ANDROID_HOME\}/cmdline-tools/latest/bin/sdkmanager" --install(?: "[\w;.-]+")+'?"""
     r"|xcodebuild -version|set -euo pipefail|\}|install_tool\(\) \{"
     r'|apps/ios/select-simulator\.sh "iPhone 18 Pro Max" 27\.2'
+    r'|apps/ios/crash-reports\.sh'
     r'|xcrun simctl bootstatus "\$PACT_SIMULATOR_ID" -b'
     r'|test "\$ALL_PASSED" = true'
     r"|sudo xcode-select --switch /Applications/Xcode_[\d.]+\.app"

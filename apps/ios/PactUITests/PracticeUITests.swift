@@ -67,7 +67,7 @@ nonisolated final class PracticeUITests: XCTestCase {
         XCTAssertTrue(start.waitForExistence(timeout: 15))
         XCTAssertFalse(app.tabBars.firstMatch.exists)
         capture(app, name: "welcome")
-        try app.performAccessibilityAudit()
+        try Self.audit(app, for: .all) { _ in false }
         start.tap()
         let pause = app.buttons["Pause"]
         if pause.wait(for: \.isHittable, toEqual: true, timeout: 5) {
@@ -81,7 +81,7 @@ nonisolated final class PracticeUITests: XCTestCase {
         XCTAssertTrue(practice.waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["Read a sample reply"].exists)
         capture(app, name: "practice")
-        try app.performAccessibilityAudit()
+        try Self.audit(app, for: .all) { _ in false }
         practice.tap()
         XCTAssertTrue(app.buttons["All rows match"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.tabBars.buttons["Contacts"].isSelected)
@@ -115,7 +115,7 @@ nonisolated final class PracticeUITests: XCTestCase {
         for (name, title) in scenes {
             XCTAssertTrue(heading(title).waitForExistence(timeout: 5), name)
             capture(app, name: name)
-            try app.performAccessibilityAudit()
+            try Self.audit(app, for: .all) { _ in false }
             forward.tap()
         }
     }
