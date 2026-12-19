@@ -4,6 +4,7 @@ package dev.po4yka.pact.feature.request
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
@@ -32,6 +33,7 @@ import androidx.lifecycle.withResumed
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.ArchiveOperations
 import dev.po4yka.pact.core.ffi.PortableArchive
+import dev.po4yka.pact.core.ffi.RecoveredData
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
@@ -236,13 +238,14 @@ private fun HistoricalData(
     data?.let { guide ->
         val pick = replacementPicker(archive, operation)
         RecoveryDialog(
-            guide,
+            guide.records,
             { data = null },
             { clear = true },
-            pick,
             {
-                data = null
-                pair()
+                replacementSteps(guide, pick) {
+                    data = null
+                    pair()
+                }
             },
         ) { setting ->
             applyHaptics(setting)
@@ -266,20 +269,18 @@ private fun HistoricalData(
 
 @Composable
 private fun RecoveryDialog(
-    guide: RecoveryGuide,
+    records: RecoveredData,
     close: () -> Unit,
     clear: () -> Unit,
-    pick: () -> Unit,
-    pair: () -> Unit,
+    steps: LazyListScope.() -> Unit,
     applyHaptics: (Boolean) -> Unit,
 ) {
-    val records = guide.records
     AlertDialog(
         onDismissRequest = close,
         title = { Text(stringResource(R.string.archive_records)) },
         text = {
             LazyColumn {
-                replacementSteps(guide, pick, pair)
+                steps()
                 item { Text(stringResource(R.string.archive_history)) }
                 records.haptics?.let { value ->
                     item {

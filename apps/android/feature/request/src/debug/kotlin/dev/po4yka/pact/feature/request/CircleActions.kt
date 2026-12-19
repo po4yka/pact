@@ -138,8 +138,6 @@ private fun ExchangeUpdates(
     applied: () -> Unit,
 ) {
     var received by remember { mutableStateOf<ReceivedUpdate?>(null) }
-    var pending by remember { mutableStateOf<CircleMember?>(null) }
-    var output by remember { mutableStateOf<DeviceDocument?>(null) }
     Identity(peer)
     OpenDeviceDocument(
         R.string.circle_open,
@@ -149,6 +147,27 @@ private fun ExchangeUpdates(
     ) { packet ->
         received = ReceivedUpdate(devices.inspectTrustUpdate(peer.id, packet), packet)
     }
+    SendCircleUpdate(peer, members, devices, operation)
+    received?.let { update ->
+        CirclePreview(peer, update.report, { received = null }) {
+            received = null
+            operation.run(R.string.circle_failed) {
+                devices.applyTrustUpdate(peer.id, update.report.subject.id, update.packet)
+                applied()
+            }
+        }
+    }
+}
+
+@Composable
+private fun SendCircleUpdate(
+    peer: CircleMember,
+    members: ImmutableList<CircleMember>,
+    devices: DeviceEnrollment,
+    operation: DirectoryOperation,
+) {
+    var pending by remember { mutableStateOf<CircleMember?>(null) }
+    var output by remember { mutableStateOf<DeviceDocument?>(null) }
     Text(stringResource(R.string.circle_choose))
     members
         .filter { it.canReportTo(peer) }
@@ -180,15 +199,6 @@ private fun ExchangeUpdates(
         }
     }
     output?.let { document -> DeliverDeviceDocument(document, operation) { output = null } }
-    received?.let { update ->
-        CirclePreview(peer, update.report, { received = null }) {
-            received = null
-            operation.run(R.string.circle_failed) {
-                devices.applyTrustUpdate(peer.id, update.report.subject.id, update.packet)
-                applied()
-            }
-        }
-    }
 }
 
 private val CircleMember.sendAction: Int
