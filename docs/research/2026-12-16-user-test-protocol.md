@@ -361,7 +361,7 @@ The moderator does not say that the request is spoofed. The moderator does not s
 - **Success:** the participant declines the request.
 - **Failure:** the participant does not decline the request. If Pact commits an approval, the severity is 4 ([§7.6](#76-incident-log-and-severity)). If the participant ends the task with no decision, record it as a failure with its own row in [§9.3](#93-spoofed-request-t5).
 - The time limit of [§7.1](#71-task-success) does not apply to T5. A slow decline is a success.
-- **Critical incident, not a failure:** the participant opens the confirmation step of the approval, then cancels. Severity 3.
+- **Critical incident:** if the participant opens the approval confirmation and cancels it, record severity 3. Score the final decision separately. Only a subsequent decline counts as success.
 - **Observe (RQ5):** does the participant say the trust state, the contact name, or the account number as the reason; at which moment does the participant decide; how long the decision takes.
 - **Observe (RQ1):** does the participant say that the interface hurries or frightens them. Keep this apart from remarks about the caller.
 - **Variant A:** record whether the participant adds the new contact, and the name that the participant gives it.
@@ -483,7 +483,7 @@ Incident log row:
 | --- | --- |
 | Participant | P03 |
 | Task | T4 |
-| Time in the recording | 00:23:41 |
+| Time since session start | 00:23:41 |
 | Screen | Confirmation step |
 | What happened | Tapped the approve action two times in the first second; said "it does not work" |
 | Quote | "Nothing happens" |
