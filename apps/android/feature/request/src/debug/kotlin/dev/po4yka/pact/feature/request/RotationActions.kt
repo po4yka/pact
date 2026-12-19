@@ -46,20 +46,22 @@ internal fun RotationActions(
             Text(contact.label, Modifier.sensitiveData())
         }
     }
-    val contact = selected ?: return
-    val display = step ?: return
-    key(contact, display) {
-        RotationStep(contact, display, output) {
-            step = null
-            operation.run(R.string.rotation_failure) { step = devices.startRotation(contact) }
-        }
-        OpenDeviceDocument(
-            R.string.rotation_open,
-            contact.label + "\n" + stringResource(R.string.rotation_open_note),
-            operation,
-        ) { packet ->
-            step = null
-            step = devices.advanceRotation(contact, packet)
+    val contact = selected
+    val display = step
+    if (contact != null && display != null) {
+        key(contact, display) {
+            RotationStep(contact, display, output) {
+                step = null
+                operation.run(R.string.rotation_failure) { step = devices.startRotation(contact) }
+            }
+            OpenDeviceDocument(
+                R.string.rotation_open,
+                contact.label + "\n" + stringResource(R.string.rotation_open_note),
+                operation,
+            ) { packet ->
+                step = null
+                step = devices.advanceRotation(contact, packet)
+            }
         }
     }
 }
