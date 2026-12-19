@@ -1,0 +1,58 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.feature.request
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import dev.po4yka.pact.core.ffi.DeviceRotation
+import dev.po4yka.pact.core.ffi.RotationPhase
+import org.junit.Assert.assertArrayEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+
+@RunWith(AndroidJUnit4::class)
+@Config(qualifiers = "w390dp-h880dp-xxhdpi")
+class RotationActionsTest {
+    @get:Rule val overlays = GrantHideOverlayWindowsRule()
+    @get:Rule val compose = createComposeRule()
+
+    @Test
+    fun anOfferNeedsExplicitConfirmationForTheDisplayedPeer() {
+        val peer = Directory().first
+        val step = DeviceRotation(RotationPhase.Idle, byteArrayOf())
+        var started = false
+        compose.setContent {
+            Themed { Column { RotationStep(peer, step, { error("No file") }) { started = true } } }
+        }
+        compose.onNodeWithText("Phone · A").assertIsDisplayed()
+        compose.onNodeWithText("Create a key offer").performClick()
+        assertFalse(started)
+        compose.onNodeWithText("Continue").performClick()
+        assertTrue(started)
+    }
+
+    @Test
+    fun aSavedChallengeIsSharedWithoutStartingANewChange() {
+        val peer = Directory().first
+        val step = DeviceRotation(RotationPhase.Challenge, byteArrayOf(1, 2))
+        var sent: ByteArray? = null
+        compose.setContent {
+            Themed {
+                Column {
+                    RotationStep(peer, step, { sent = it.bytes }) { error("Unexpected new offer") }
+                }
+            }
+        }
+        compose.onNodeWithText("Create a key offer").assertDoesNotExist()
+        compose.onNodeWithText("Save or share key change file").performClick()
+        assertArrayEquals(step.packet, sent)
+    }
+}
