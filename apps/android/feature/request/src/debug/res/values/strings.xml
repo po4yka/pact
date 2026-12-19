@@ -12,4 +12,15 @@
     <string name="transfer_error">Could not transfer or verify this data. Check the file and try again.</string>
     <string name="transfer_saved">File saved.</string>
     <string name="transfer_block">Check the signed revocation? Pact will block the matching saved device on this phone.</string>
+    <string name="radio_denied">Allow nearby devices to use Bluetooth.</string>
+    <string name="radio_failed">Bluetooth transfer stopped. Keep both apps open, check Bluetooth and permissions, and start again.</string>
+    <string name="radio_sent">Transfer ended. This does not confirm a decision.</string>
+    <string name="radio_receive">Receive via Bluetooth · Show code</string>
+    <string name="radio_send">Send via Bluetooth · Show code</string>
+    <string name="radio_scan_send">Send to Android · Scan code</string>
+    <string name="radio_scan_receive">Receive from Android · Scan code</string>
+    <string name="radio_title">Bluetooth transfer</string>
+    <string name="radio_display">Scan on the other phone. With an iPhone, always scan on the iPhone. Keep this code private.</string>
+    <string name="radio_scan">Scan the other Android phone’s Bluetooth code.</string>
+    <string name="radio_wait">Keep both apps open.</string>
 </resources>

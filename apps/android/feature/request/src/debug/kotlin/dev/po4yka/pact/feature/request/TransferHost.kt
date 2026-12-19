@@ -34,20 +34,23 @@ fun TransferHost(
     model: InboxModel,
     input: IncomingTransfer?,
     consumed: () -> Unit,
+    matrix: (String) -> QrMatrix,
+    scanner: PairingScanner,
     content: @Composable () -> Unit,
 ) {
+    val radio = RadioUi(matrix, scanner)
     val tools =
         TransferSlots(
             receive = { book, _ ->
                 key(book) {
                     Column(Modifier.padding(horizontal = 16.dp)) {
-                        ReceiveFiles(model, book, input, consumed)
+                        ReceiveFiles(model, book, input, consumed, radio)
                     }
                 }
             },
             send = { screen ->
                 key(screen) {
-                    SendFiles(model) { send ->
+                    SendFiles(model, radio) { send ->
                         model.deliver(screen) { text ->
                             send(encodeFile(checkNotNull(CapsuleText.decode(text)), false))
                         }
@@ -55,7 +58,7 @@ fun TransferHost(
                 }
             },
             revoke = { text ->
-                SendFiles(model) { send ->
+                SendFiles(model, radio) { send ->
                     send(encodeFile(checkNotNull(RevocationText.decode(text)), true))
                 }
             },
@@ -113,6 +116,7 @@ private fun ReceiveFiles(
     book: ContactBook,
     input: IncomingTransfer?,
     consumed: () -> Unit,
+    radio: RadioUi,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -143,6 +147,7 @@ private fun ReceiveFiles(
     }
     TransferButton(R.string.transfer_open, DocumentPicker() { receive(IncomingTransfer(it, null)) })
     TransferNotice(notice) { notice = null }
+    RadioActions(radio, null) { received = decodeFile(it) }
     received?.let { packet ->
         val selected = book.selected
         when {
@@ -172,7 +177,7 @@ private fun ReceiveFiles(
 }
 
 @Composable
-private fun SendFiles(model: InboxModel, deliver: ((ByteArray) -> Unit) -> Unit) {
+private fun SendFiles(model: InboxModel, radio: RadioUi, deliver: ((ByteArray) -> Unit) -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var notice by remember { mutableStateOf<Int?>(null) }
@@ -202,6 +207,7 @@ private fun SendFiles(model: InboxModel, deliver: ((ByteArray) -> Unit) -> Unit)
             }
         }
     }
+    RadioActions(radio, { send -> explain { deliver(send) } }) {}
     pending?.let { action ->
         CarrierExplanation(
             onContinue = {

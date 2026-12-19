@@ -12,4 +12,15 @@
     <string name="transfer_error">Не удалось передать или проверить данные. Проверьте файл и повторите попытку.</string>
     <string name="transfer_saved">Файл сохранён.</string>
     <string name="transfer_block">Проверить подписанный отзыв? Pact заблокирует соответствующее сохранённое устройство на этом телефоне.</string>
+    <string name="radio_denied">Разрешите доступ к устройствам поблизости для Bluetooth.</string>
+    <string name="radio_failed">Передача прервана. Оставьте оба приложения открытыми, проверьте Bluetooth и разрешения и начните заново.</string>
+    <string name="radio_sent">Передача завершена. Это не подтверждение решения.</string>
+    <string name="radio_receive">Получить по Bluetooth · Показать код</string>
+    <string name="radio_send">Отправить по Bluetooth · Показать код</string>
+    <string name="radio_scan_send">Отправить на Android · Сканировать код</string>
+    <string name="radio_scan_receive">Получить с Android · Сканировать код</string>
+    <string name="radio_title">Передача по Bluetooth</string>
+    <string name="radio_display">Сканируйте на другом телефоне. Если один из телефонов — iPhone, сканируйте на нём. Не показывайте код посторонним.</string>
+    <string name="radio_scan">Сканируйте код Bluetooth с другого телефона Android.</string>
+    <string name="radio_wait">Оставьте оба приложения открытыми.</string>
 </resources>

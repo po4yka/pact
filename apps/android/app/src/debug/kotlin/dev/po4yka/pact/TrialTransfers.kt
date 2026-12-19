@@ -18,5 +18,5 @@ internal fun TrialTransfers(
     consumed: () -> Unit,
     content: @Composable () -> Unit,
 ) {
-    TransferHost(model, input, consumed, content)
+    TransferHost(model, input, consumed, ::qrMatrix, checkNotNull(trialScanner), content)
 }
