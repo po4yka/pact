@@ -58,6 +58,8 @@ fun RequestsHost(
     when (val current = route) {
         RequestRoute.Inbox ->
             InboxRoute(model, onEndSession, pairing != null, modifier, directory, transfers)
+        is RequestRoute.Proposal ->
+            ConsentScreen(current, model, modifier.backPreview(backProgress))
         is RequestRoute.Payment ->
             PaymentScreen(
                 preview = checkNotNull(model.persistent)::preview,
@@ -108,6 +110,7 @@ private val RequestRoute.isTask: Boolean
             is RequestRoute.Review,
             is RequestRoute.Result,
             is RequestRoute.Pairing,
+            is RequestRoute.Proposal,
             is RequestRoute.Payment,
             is RequestRoute.History,
             is RequestRoute.Export -> true

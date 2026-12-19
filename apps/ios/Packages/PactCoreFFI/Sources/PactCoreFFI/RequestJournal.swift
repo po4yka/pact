@@ -31,8 +31,10 @@ public struct JournalRecord: Sendable {
     public let created: Date
     /// The committed state.
     public let status: Status
-    /// True even after the terms have expired.
-    public let isPayment: Bool
+    /// The type of request, even after the terms expire.
+    public let intent: ApprovalIntent
+    /// A proposed family action or device change while the terms are available.
+    public let extra: ApprovalTerms?
     /// The terms that retention rules still allow.
     public let payment: PaymentClaimText?
 }
@@ -94,6 +96,10 @@ public struct JournalSnapshot: Sendable {
 
     /// A session that can resume a persistent pairing.
     public protocol SavedTrialEngine: TrialEngine {
+        /// Resolves the selected card or validates the family action before signing.
+        func previewAction(_ draft: ActionDraft) async throws(TrialFailure) -> ApprovalTerms
+        /// Signs only the action the requester reviewed.
+        func requestAction(_ terms: ApprovalTerms) async throws(TrialFailure) -> Data
         /// Executes the command on the engine queue.
         func perform(_ action: JournalAction) async throws(TrialFailure) -> JournalSnapshot
         /// Serializes enrollment and archive operations with journal mutations.

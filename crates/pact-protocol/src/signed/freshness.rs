@@ -36,8 +36,13 @@ impl Deadline {
         let interactive = request.freshness == FreshnessProfile::Interactive;
         let limit = if interactive {
             Duration::from_mins(5)
-        } else {
+        } else if matches!(
+            request.intent,
+            crate::Intent::ContactCheck | crate::Intent::ClaimConfirmation(_)
+        ) {
             Duration::from_hours(24)
+        } else {
+            return Err(ErrorCategory::InvalidEvidence);
         };
         let duration = request
             .expires_at
@@ -206,6 +211,27 @@ mod tests {
                 })
                 .is_err()
         );
+    }
+
+    #[test]
+    fn proposals_require_an_interactive_deadline() {
+        let target = crate::DeviceTarget {
+            device: pact_types::DeviceId::from_bytes([1; 32]),
+            bundle: pact_types::KeyBundleHash::from_bytes([2; 64]),
+        };
+        for intent in [
+            Intent::DeviceAdmission(target),
+            Intent::DeviceRevocation(target),
+        ] {
+            let mut req = request(intent);
+            let current = now(1_800_000_000);
+            assert!(Deadline::start(&req, current).is_ok());
+            req.freshness = FreshnessProfile::Deferred;
+            assert!(matches!(
+                Deadline::start(&req, current),
+                Err(ErrorCategory::InvalidEvidence)
+            ));
+        }
     }
 
     #[test]

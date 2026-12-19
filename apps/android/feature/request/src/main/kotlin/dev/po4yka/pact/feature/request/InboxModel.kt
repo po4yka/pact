@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.feature.request
 
+import dev.po4yka.pact.core.ffi.Consent
 import dev.po4yka.pact.core.ffi.DecisionFailure
 import dev.po4yka.pact.core.ffi.PaymentInput
 import dev.po4yka.pact.core.ffi.PersistentRequests
@@ -35,6 +36,7 @@ class InboxModel(
     private val session: RequestSession,
     private val scope: CoroutineScope,
     private val carrier: CarrierExplanation = CarrierExplanation.process,
+    private val onNewRequest: () -> Unit = {},
     private val authorizeDirectory: suspend () -> Boolean = { false },
 ) {
     private val mutableState = MutableStateFlow(InboxState())
@@ -86,18 +88,24 @@ class InboxModel(
      * a contact, while a request of this device waits, or while a request of the peer is open: the
      * Rust core allows one operation, and it ends the session when a second one starts.
      */
-    fun sendContactCheck() = sendRequest(null)
+    fun sendContactCheck() = sendRequest { session.request() }
 
     internal fun sendPayment(screen: RequestRoute.Payment, draft: PaymentInput) {
-        if (screen === route.value && screen.contact === book.value?.selected) sendRequest(draft)
+        if (screen === route.value && screen.contact === book.value?.selected)
+            sendRequest { checkNotNull(persistent).requestPayment(draft) }
     }
 
-    private fun sendRequest(draft: PaymentInput?) {
+    internal fun sendConsent(screen: RequestRoute.Proposal, terms: Consent) {
+        if (screen === route.value && screen.contact === book.value?.selected)
+            sendRequest { checkNotNull(persistent).requestConsent(terms) }
+    }
+
+    private fun sendRequest(sign: suspend () -> ByteArray) {
         dismissMessage()
         if (!contents.canSend) return
         launchExclusive {
             try {
-                contents.request(session, draft)
+                contents.request(session, sign())
                 mutableRoute.value = RequestRoute.Send(SendKind.Request, book.value?.selected)
             } catch (error: RequestException) {
                 fail(error, InboxMessage.RequestFailed)
@@ -126,6 +134,7 @@ class InboxModel(
                     mutableRoute.value = RequestRoute.Result(contents.accept(session, capsule))
                 } else {
                     startReview(session.review(capsule), capsule)
+                    if (persistent != null) onNewRequest()
                 }
             } catch (error: RequestException) {
                 fail(error, InboxMessage.CouldNotOpen)
@@ -257,6 +266,7 @@ class InboxModel(
             is RequestRoute.Review ->
                 if (current.flow.state.value !is DecisionState.Authorizing) closeReview()
             is RequestRoute.Pairing -> current.model.back()
+            is RequestRoute.Proposal,
             is RequestRoute.Payment,
             is RequestRoute.History,
             is RequestRoute.Export,
@@ -376,6 +386,13 @@ class InboxModel(
         it.clearHistory()
         mutableRoute.value = RequestRoute.Inbox
         mutableState.update { state -> state.copy(message = InboxMessage.HistoryCleared) }
+    }
+
+    internal fun propose() {
+        val current = book.value ?: return
+        val selected = current.selected ?: return
+        if (!busy && contents.canSend && route.value == RequestRoute.Inbox)
+            mutableRoute.value = RequestRoute.Proposal(selected, current.devices)
     }
 
     internal fun payment() {

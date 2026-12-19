@@ -1679,10 +1679,10 @@ The CloudKit path has these rules:
 2. It is off by default. A user turns it on in the settings, after the application explains the disclosure of rule 6. The sender writes a trigger only for a contact who turned it on.
 3. The sender writes a trigger record into the public database of the Pact container. The recipient device has a `CKQuerySubscription` for each of its notification tags. The push shows one fixed localized text, with no contact name and no request data.
 4. A notification tag is a separate fresh 32-byte value from the system CSPRNG, for each relationship and direction. It MUST NOT be a routing reference ([RECIPIENT-KEY-LIFECYCLE.md](RECIPIENT-KEY-LIFECYCLE.md#routing-references)), because a record in the public database is readable by each user of the application. The parties exchange tags privately, the same as route bindings.
-5. A trigger record has only the tag. It has no capsule content, no request details, and no sender identity. The device still reads the capsule through a carrier, and the full verification applies. A trigger gives no permission.
-6. Disclosure: Apple sees the iCloud accounts that write and subscribe, the time, and the tags. Each user of the application can read the tags and the time of the triggers. A party that knows a tag can send unwanted pushes to its recipient. Such a push opens no request.
+5. The only application field of a trigger record is the tag. Pact adds no capsule content, request details or sender identity. CloudKit sets the creator record ID. The device still reads the capsule through a carrier, and the full verification applies. A trigger gives no permission.
+6. Disclosure: Apple sees the iCloud accounts that write and subscribe, the time, and the tags. Each user of the application can read the tags, the time of the triggers and the creator record ID. A party that knows a tag can send unwanted pushes to its recipient. Such a push opens no request.
 
-The record schema, the deletion of triggers, the rotation of tags, and the rate limits are open in [§19](#19-decisions-to-finalize-before-production).
+[ADR-044](adr/0044-request-alerts.md) defines the trial behavior. Production decisions about the schema, deletion, rotation and rate limits remain open in [§19](#19-decisions-to-finalize-before-production).
 
 A widget or a system shortcut can open a card or start the preparation of a request. It does not approve a critical action on the lock screen. A deep link does not bypass the review, the freshness policy, or the key authorization.
 

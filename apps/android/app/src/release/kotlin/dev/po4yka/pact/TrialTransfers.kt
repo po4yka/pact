@@ -2,10 +2,13 @@
 
 package dev.po4yka.pact
 
+import android.content.Context
 import android.content.Intent
 import dev.po4yka.pact.feature.request.InboxModel
 import dev.po4yka.pact.feature.request.IncomingTransfer
 import dev.po4yka.pact.feature.request.TransferSlots
+
+@Suppress("UNUSED_PARAMETER") internal fun trialNotification(context: Context) = Unit
 
 @Suppress("UNUSED_PARAMETER") internal fun trialInput(intent: Intent?): IncomingTransfer? = null
 

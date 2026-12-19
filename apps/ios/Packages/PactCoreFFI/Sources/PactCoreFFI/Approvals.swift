@@ -74,6 +74,10 @@ public enum ApprovalTerms: Sendable, Equatable {
     case contactCheck
     /// A confirmation that the requester asked for this payment.
     case claimConfirmation(PaymentClaimText)
+    #if DEBUG
+        case family(FamilyAction)
+        case device(DeviceChange, DeviceTarget)
+    #endif
 }
 
 /// The freshness profile of a request.
@@ -86,6 +90,9 @@ public enum ApprovalFreshness: Sendable, Equatable, Hashable {
 public enum ApprovalIntent: Sendable, Equatable, Hashable {
     case contactCheck
     case claimConfirmation
+    #if DEBUG
+        case actionApproval, deviceAdmission, deviceRevocation
+    #endif
 }
 
 /// A request that is ready for the review of the user.

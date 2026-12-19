@@ -9,6 +9,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -59,6 +60,12 @@ class PersistentScreensTest {
         val sensitive = SemanticsMatcher.expectValue(SemanticsProperties.IsSensitiveData, true)
         compose.onNode(hasText("Phone") and hasText("A") and sensitive).assertExists()
         compose.onNode(hasText("A") and sensitive, useUnmergedTree = true).assertExists()
+        listOf("Phone · A", "Phone · B").forEach { target ->
+            compose
+                .onNode(hasContentDescription("Stop trusting this device · $target") and sensitive)
+                .assertIsDisplayed()
+        }
+        compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/saved_contacts.png")
         compose.runOnIdle { model.lock() }
         compose.onNodeWithText("Request history").assertDoesNotExist()

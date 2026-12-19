@@ -16,6 +16,18 @@ Use **Request history** to check or clear completed records. To block a lost pee
 
 Select **About** to see how Pact uses each profile.
 
+### Consent in debug builds
+
+Select a verified contact in **Requests**, then **Ask for approval**. To propose a family action, select **Pick up a child** or **Hand over keys**. Enter the name, place and UTC minute. The requester proposes to do this action. To propose a device change, select **Consent to add a device** or **Consent to revoke a device**. Select the target from your paired devices. Compare the device ID and full key bundle fingerprint with its owner.
+
+Review the exact terms before signing. The recipient can approve or decline. The signed reply records consent only. It cannot complete an action, add a key or block a device. Use the separate device workflows for changes to trust. The request history and recovered records keep the proposal type when the full terms expire.
+
+### Request notifications in debug builds
+
+Open the saved contacts in **Requests**. Select **Enable request notifications** to create a local notification channel and request Android permission. Use **Manage request notifications** to change or disable it in system settings. Pact does not need this permission to receive a request.
+
+After Rust verifies and saves a new incoming request, the notice says only “New Pact request”. Tap it to open Pact with the usual lock checks. A notice cannot sign a response. Reopening a saved request, a rejected packet and a reply do not trigger notices. Android has no remote push or background listener.
+
 ### Offline transfer and recovery in debug builds
 
 In **Requests**, select the paired phone before you open a request or reply. Open a `.pact` file, or share one packet or its text with Pact from another app. Check the sender and the terms before you answer. Use **Save a .pact file** or **Share a .pact file** to send a packet or a signed revocation code. Revocation files are public. A transfer does not approve a request.

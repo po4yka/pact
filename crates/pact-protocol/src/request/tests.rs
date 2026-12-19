@@ -497,11 +497,10 @@ fn rejects_malformed_requests_part_5() {
 
 #[test]
 fn rejects_unsupported_capabilities() {
-    let mut cases = Vec::new();
-    for intent_type in 3..=6 {
-        cases.push(map(&request_fields(intent_type, map(&[]))));
-    }
-    cases.push(claim_request(|c| c[4].1 = Value::Text("XAU")));
+    let cases = [
+        map(&request_fields(6, map(&[]))),
+        claim_request(|c| c[4].1 = Value::Text("XAU")),
+    ];
     for bytes in cases {
         assert_eq!(
             ApprovalRequest::decode(&bytes),
@@ -527,4 +526,79 @@ fn debug_output_has_no_terms() {
     for term in ["Nino", "Rent", "GE29", "50000", "GEL"] {
         assert!(!text.contains(term), "the Debug output contains a term");
     }
+}
+
+#[test]
+fn action_and_device_vectors_bind_each_intent_tag_to_its_schema() {
+    let action = "a401010263416e610364476174650470323032382d30322d32392030393a3330";
+    let device = format!("a2015820{}025840{}", "88".repeat(32), "99".repeat(64));
+    for (tag, data) in [(3, action), (4, device.as_str()), (5, device.as_str())] {
+        let bytes = map(&request_fields(tag, hex(data)));
+        let decoded = ApprovalRequest::decode(&bytes).unwrap();
+        match (tag, &decoded.intent) {
+            (3, Intent::ActionApproval(scope)) => {
+                assert_eq!(scope.kind, crate::ActionKind::CollectChild);
+                assert_eq!(scope.subject.as_str(), "Ana");
+                assert_eq!(scope.place.as_str(), "Gate");
+                assert_eq!(scope.at_utc, "2028-02-29 09:30");
+            }
+            (4, Intent::DeviceAdmission(target)) | (5, Intent::DeviceRevocation(target)) => {
+                assert_eq!(target.device.as_bytes(), &[0x88; 32]);
+                assert_eq!(target.bundle.as_bytes(), &[0x99; 64]);
+            }
+            _ => unreachable!("the intent must match the selected tag"),
+        }
+        assert_eq!(decoded.encode().unwrap(), bytes);
+    }
+    for (tag, data) in [
+        (3, device.clone()),
+        (4, action.into()),
+        (5, action.into()),
+        (3, action.replace("a40101", "a40103")),
+        (3, action.replace("0263416e61", "0263206e61")),
+        (3, action.replace("0263416e61", "0263610a61")),
+        (3, action.replace("036447617465", "026447617465")),
+        (4, device.replace("015820", "01581f")),
+        (5, device.replace("025840", "02583f")),
+        (4, device.replace("88", "00")),
+        (5, device.replace("99", "00")),
+    ] {
+        assert_eq!(
+            ApprovalRequest::decode(&map(&request_fields(tag, hex(&data)))),
+            Err(ErrorCategory::MalformedInput)
+        );
+    }
+}
+
+#[test]
+fn family_action_dates_use_gregorian_minutes_in_utc() {
+    let mut action = crate::FamilyAction {
+        kind: crate::ActionKind::HandOverKeys,
+        subject: CriticalText::new("Sasha".into()).unwrap(),
+        place: CriticalText::new("A".repeat(128)).unwrap(),
+        at_utc: "2000-02-29 23:59".into(),
+    };
+    assert!(action.validate().is_ok());
+    for date in [
+        "1969-12-31 23:59",
+        "2100-02-29 00:00",
+        "2027-04-31 00:00",
+        "2027-00-01 01:00",
+        "2027-01-00 12:00",
+        "2027-01-01 24:00",
+        "2027-01-01 23:60",
+        "2027-01-01T12:00",
+        "2027-01-01 12:00Z",
+        "2027-1-01 12:00",
+        "２０２７-01-01 12:00",
+    ] {
+        action.at_utc = date.to_owned();
+        assert_eq!(action.validate(), Err(ErrorCategory::MalformedInput));
+    }
+    action.at_utc = "2028-02-29 09:30".to_owned();
+    action.place = CriticalText::new("a".repeat(129)).unwrap();
+    assert_eq!(
+        request(Intent::ActionApproval(action)).encode(),
+        Err(ErrorCategory::MalformedInput)
+    );
 }

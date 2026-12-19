@@ -843,6 +843,8 @@ internal object IntegrityCheckingUniffiLib {
     }
 
     internal fun ensureInitialized() = Unit
+    external fun uniffi_pact_trial_checksum_func_trial_action_preview(
+    ): Int
     external fun uniffi_pact_trial_checksum_func_trial_check_archive(
     ): Int
     external fun uniffi_pact_trial_checksum_func_trial_device_name(
@@ -868,6 +870,10 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_pact_trial_checksum_method_trialarchive_file(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialarchive_take_recovery_key(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_device_target(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_request_action(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_clear_recovered_data(
     ): Int
@@ -908,6 +914,10 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_pact_trial_checksum_method_trialexchange_request_payment(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_review(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_notification_invitation(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_notification_tag(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_begin_pairing(
     ): Int
@@ -1009,6 +1019,10 @@ internal object UniffiLib {
     ): Long
     external fun uniffi_pact_trial_fn_constructor_trialexchange_persistent(`native`: Long,`authorizationPrompts`: Byte,`store`: Long,uniffi_out_err: Pointer,
     ): Long
+    external fun uniffi_pact_trial_fn_method_trialexchange_device_target(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_request_action(`ptr`: Long,`terms`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_clear_recovered_data(`ptr`: Long,uniffi_out_err: Pointer,
     ): Unit
     external fun uniffi_pact_trial_fn_method_trialexchange_export_archive(`ptr`: Long,`haptics`: Byte,uniffi_out_err: Pointer,
@@ -1048,6 +1062,10 @@ internal object UniffiLib {
     external fun uniffi_pact_trial_fn_method_trialexchange_request_payment(`ptr`: Long,`payment`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_review(`ptr`: Long,`capsule`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_notification_invitation(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_notification_tag(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,`code`: RustBuffer.ByValue,`pendingPacket`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_begin_pairing(`ptr`: Long,uniffi_out_err: Pointer,
     ): Unit
@@ -1099,6 +1117,8 @@ internal object UniffiLib {
     ): Unit
     external fun uniffi_pact_trial_fn_init_callback_vtable_trialmanagement(`vtable`: UniffiVTableCallbackInterfaceTrialManagement,
     ): Unit
+    external fun uniffi_pact_trial_fn_func_trial_action_preview(`action`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_func_trial_check_archive(`file`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): Unit
     external fun uniffi_pact_trial_fn_func_trial_device_name(`raw`: RustBuffer.ByValue,uniffi_out_err: Pointer,
@@ -1240,6 +1260,9 @@ private fun uniffiCheckContractApiVersion(lib: IntegrityCheckingUniffiLib) {
 }
 @Suppress("UNUSED_PARAMETER")
 private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
+    if ((lib.uniffi_pact_trial_checksum_func_trial_action_preview() and 0xFFFF) != 90) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_pact_trial_checksum_func_trial_check_archive() and 0xFFFF) != 28365) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -1277,6 +1300,12 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialarchive_take_recovery_key() and 0xFFFF) != 41854) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_device_target() and 0xFFFF) != 23962) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_request_action() and 0xFFFF) != 1554) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_clear_recovered_data() and 0xFFFF) != 23308) {
@@ -1337,6 +1366,12 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_review() and 0xFFFF) != 38281) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_notification_invitation() and 0xFFFF) != 8154) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_notification_tag() and 0xFFFF) != 24847) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_begin_pairing() and 0xFFFF) != 31721) {
@@ -2247,6 +2282,24 @@ public object FfiConverterTypeTrialArchive: FfiConverter<TrialArchive, Long> {
 public interface TrialExchangeInterface {
 
     /**
+     * Reads the complete fingerprints of an active paired device for a proposal.
+     *
+     * # Errors
+     *
+     * Rejects an unknown or revoked device or a closed session.
+     */
+    fun `deviceTarget`(`relationshipId`: kotlin.ByteArray): TrialDeviceTarget
+
+    /**
+     * Requests consent for a family action or a device proposal.
+     *
+     * # Errors
+     *
+     * Rejects invalid terms before a signature prompt. A device must still match its pin.
+     */
+    fun `requestAction`(`terms`: TrialReviewTerms): kotlin.ByteArray
+
+    /**
      * Removes all imported records and leaves paired contacts intact.
      *
      * # Errors
@@ -2441,6 +2494,23 @@ public interface TrialExchangeInterface {
      * not fit. `Stale` out of order or after the deadline.
      */
     fun `review`(`capsule`: kotlin.ByteArray): TrialReview
+
+    /**
+     * Creates an unrelated random tag for one direction of one verified relationship.
+     *
+     * # Errors
+     * Rejects an inactive pairing, a locked store or unavailable system entropy.
+     */
+    fun `notificationInvitation`(`relationshipId`: kotlin.ByteArray): TrialNotificationInvitation
+
+    /**
+     * Checks a peer's in-person code at setup and again before a push.
+     * At delivery the exact committed request must still be pending.
+     *
+     * # Errors
+     * Rejects a locked session, inconsistent storage or a clock failure.
+     */
+    fun `notificationTag`(`relationshipId`: kotlin.ByteArray, `code`: kotlin.String, `pendingPacket`: kotlin.ByteArray?): kotlin.String?
 
     /**
      * Leaves the selected contact. Its pending operation stays in the journal.
@@ -2670,6 +2740,50 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
             }
         }
     }
+
+
+    /**
+     * Reads the complete fingerprints of an active paired device for a proposal.
+     *
+     * # Errors
+     *
+     * Rejects an unknown or revoked device or a closed session.
+     */
+    @Throws(TrialException::class)override fun `deviceTarget`(`relationshipId`: kotlin.ByteArray): TrialDeviceTarget {
+            return FfiConverterTypeTrialDeviceTarget.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_device_target(
+        it,
+
+        FfiConverterByteArray.lower(`relationshipId`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Requests consent for a family action or a device proposal.
+     *
+     * # Errors
+     *
+     * Rejects invalid terms before a signature prompt. A device must still match its pin.
+     */
+    @Throws(TrialException::class)override fun `requestAction`(`terms`: TrialReviewTerms): kotlin.ByteArray {
+            return FfiConverterByteArray.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_request_action(
+        it,
+
+        FfiConverterTypeTrialReviewTerms.lower(`terms`),_status)
+}
+    }
+    )
+    }
+
 
 
     /**
@@ -3115,6 +3229,51 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
         it,
 
         FfiConverterByteArray.lower(`capsule`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Creates an unrelated random tag for one direction of one verified relationship.
+     *
+     * # Errors
+     * Rejects an inactive pairing, a locked store or unavailable system entropy.
+     */
+    @Throws(TrialException::class)override fun `notificationInvitation`(`relationshipId`: kotlin.ByteArray): TrialNotificationInvitation {
+            return FfiConverterTypeTrialNotificationInvitation.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_notification_invitation(
+        it,
+
+        FfiConverterByteArray.lower(`relationshipId`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Checks a peer's in-person code at setup and again before a push.
+     * At delivery the exact committed request must still be pending.
+     *
+     * # Errors
+     * Rejects a locked session, inconsistent storage or a clock failure.
+     */
+    @Throws(TrialException::class)override fun `notificationTag`(`relationshipId`: kotlin.ByteArray, `code`: kotlin.String, `pendingPacket`: kotlin.ByteArray?): kotlin.String? {
+            return FfiConverterOptionalString.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_notification_tag(
+        it,
+
+        FfiConverterByteArray.lower(`relationshipId`),
+        FfiConverterString.lower(`code`),
+        FfiConverterOptionalByteArray.lower(`pendingPacket`),_status)
 }
     }
     )
@@ -4130,6 +4289,69 @@ public object FfiConverterTypeTrialQrEncoder: FfiConverter<TrialQrEncoder, Long>
 
 
 /**
+ * A draft or a verified family action.
+ */
+data class TrialAction (
+    /**
+     * The action of the requester.
+     */
+    val `kind`: TrialActionKind
+    ,
+    /**
+     * The name of the child or the person who receives the keys.
+     */
+    val `subject`: kotlin.String
+    ,
+    /**
+     * The location of the action.
+     */
+    val `place`: kotlin.String
+    ,
+    /**
+     * The proposed UTC minute in the form YYYY-MM-DD HH:MM.
+     */
+    val `atUtc`: kotlin.String
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialAction: FfiConverterRustBuffer<TrialAction> {
+    override fun read(buf: ByteBuffer): TrialAction {
+        return TrialAction(
+            FfiConverterTypeTrialActionKind.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialAction) = (
+            FfiConverterTypeTrialActionKind.allocationSize(value.`kind`) +
+            FfiConverterString.allocationSize(value.`subject`) +
+            FfiConverterString.allocationSize(value.`place`) +
+            FfiConverterString.allocationSize(value.`atUtc`)
+    )
+
+    override fun write(value: TrialAction, buf: ByteBuffer) {
+            FfiConverterTypeTrialActionKind.write(value.`kind`, buf)
+            FfiConverterString.write(value.`subject`, buf)
+            FfiConverterString.write(value.`place`, buf)
+            FfiConverterString.write(value.`atUtc`, buf)
+    }
+}
+
+
+
+/**
  * Candidate of ADR-038, for debug and trial builds only. The two clock
  * readings of the device.
  */
@@ -4391,6 +4613,53 @@ public object FfiConverterTypeTrialDeviceLink: FfiConverterRustBuffer<TrialDevic
 
 
 /**
+ * Public fingerprints of the device in a proposal.
+ */
+data class TrialDeviceTarget (
+    /**
+     * The device identifier in groups of four bytes.
+     */
+    val `deviceId`: kotlin.String
+    ,
+    /**
+     * The full hash of the public bundle in groups of four bytes.
+     */
+    val `bundleHash`: kotlin.String
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialDeviceTarget: FfiConverterRustBuffer<TrialDeviceTarget> {
+    override fun read(buf: ByteBuffer): TrialDeviceTarget {
+        return TrialDeviceTarget(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialDeviceTarget) = (
+            FfiConverterString.allocationSize(value.`deviceId`) +
+            FfiConverterString.allocationSize(value.`bundleHash`)
+    )
+
+    override fun write(value: TrialDeviceTarget, buf: ByteBuffer) {
+            FfiConverterString.write(value.`deviceId`, buf)
+            FfiConverterString.write(value.`bundleHash`, buf)
+    }
+}
+
+
+
+/**
  * A structurally valid but still untrusted file.
  */
 data class TrialFile (
@@ -4480,6 +4749,16 @@ data class TrialHistory (
      * The same verified device fingerprint as in the contact list, even after revocation.
      */
     val `deviceId`: kotlin.String
+    ,
+    /**
+     * The signed intent type. A local block has no signed request.
+     */
+    val `kind`: TrialIntentKind
+    ,
+    /**
+     * Retained terms for a family action or a device proposal.
+     */
+    val `extra`: TrialReviewTerms?
 
 ){
 
@@ -4504,6 +4783,8 @@ public object FfiConverterTypeTrialHistory: FfiConverterRustBuffer<TrialHistory>
             FfiConverterOptionalTypeTrialPayment.read(buf),
             FfiConverterBoolean.read(buf),
             FfiConverterString.read(buf),
+            FfiConverterTypeTrialIntentKind.read(buf),
+            FfiConverterOptionalTypeTrialReviewTerms.read(buf),
         )
     }
 
@@ -4515,7 +4796,9 @@ public object FfiConverterTypeTrialHistory: FfiConverterRustBuffer<TrialHistory>
             FfiConverterTypeTrialStatus.allocationSize(value.`status`) +
             FfiConverterOptionalTypeTrialPayment.allocationSize(value.`payment`) +
             FfiConverterBoolean.allocationSize(value.`isPayment`) +
-            FfiConverterString.allocationSize(value.`deviceId`)
+            FfiConverterString.allocationSize(value.`deviceId`) +
+            FfiConverterTypeTrialIntentKind.allocationSize(value.`kind`) +
+            FfiConverterOptionalTypeTrialReviewTerms.allocationSize(value.`extra`)
     )
 
     override fun write(value: TrialHistory, buf: ByteBuffer) {
@@ -4527,6 +4810,55 @@ public object FfiConverterTypeTrialHistory: FfiConverterRustBuffer<TrialHistory>
             FfiConverterOptionalTypeTrialPayment.write(value.`payment`, buf)
             FfiConverterBoolean.write(value.`isPayment`, buf)
             FfiConverterString.write(value.`deviceId`, buf)
+            FfiConverterTypeTrialIntentKind.write(value.`kind`, buf)
+            FfiConverterOptionalTypeTrialReviewTerms.write(value.`extra`, buf)
+    }
+}
+
+
+
+/**
+ * A private code for a direct scan. Only the independent tag can leave Pact for `CloudKit`.
+ */
+data class TrialNotificationInvitation (
+    /**
+     * Show this code only to the paired device.
+     */
+    val `code`: kotlin.String
+    ,
+    /**
+     * Query the public database for this tag.
+     */
+    val `tag`: kotlin.String
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialNotificationInvitation: FfiConverterRustBuffer<TrialNotificationInvitation> {
+    override fun read(buf: ByteBuffer): TrialNotificationInvitation {
+        return TrialNotificationInvitation(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialNotificationInvitation) = (
+            FfiConverterString.allocationSize(value.`code`) +
+            FfiConverterString.allocationSize(value.`tag`)
+    )
+
+    override fun write(value: TrialNotificationInvitation, buf: ByteBuffer) {
+            FfiConverterString.write(value.`code`, buf)
+            FfiConverterString.write(value.`tag`, buf)
     }
 }
 
@@ -5222,6 +5554,49 @@ public object FfiConverterTypeTrialStep: FfiConverterRustBuffer<TrialStep> {
 
 
 /**
+ * The requester asks for permission to do this action.
+ */
+
+enum class TrialActionKind {
+
+    /**
+     * Collect the named child.
+     */
+    COLLECT_CHILD,
+    /**
+     * Hand over the keys to the named person.
+     */
+    HAND_OVER_KEYS;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialActionKind: FfiConverterRustBuffer<TrialActionKind> {
+    override fun read(buf: ByteBuffer) = try {
+        TrialActionKind.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: TrialActionKind) = 4UL
+
+    override fun write(value: TrialActionKind, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
  * Candidate of ADR-038, for debug and trial builds only. How this device
  * verified the link to the contact.
  */
@@ -5825,7 +6200,19 @@ enum class TrialIntentKind {
     /**
      * A confirmation that the requester asked for a payment.
      */
-    CLAIM_CONFIRMATION;
+    CLAIM_CONFIRMATION,
+    /**
+     * Consent for a family action.
+     */
+    ACTION_APPROVAL,
+    /**
+     * Consent for admission of a device.
+     */
+    DEVICE_ADMISSION,
+    /**
+     * Consent for revocation of a device.
+     */
+    DEVICE_REVOCATION;
 
 
 
@@ -5979,6 +6366,51 @@ sealed class TrialReviewTerms {
         companion object
     }
 
+    /**
+     * One scoped family action.
+     */
+    data class ActionApproval(
+        /**
+         * The verified action and its scope.
+         */
+        val `action`: dev.po4yka.pact.core.ffi.generated.trial.TrialAction) : TrialReviewTerms()
+
+    {
+
+
+        companion object
+    }
+
+    /**
+     * Consent to admit one bundle.
+     */
+    data class DeviceAdmission(
+        /**
+         * The proposed device and its complete bundle hash.
+         */
+        val `device`: dev.po4yka.pact.core.ffi.generated.trial.TrialDeviceTarget) : TrialReviewTerms()
+
+    {
+
+
+        companion object
+    }
+
+    /**
+     * Consent to revoke one device.
+     */
+    data class DeviceRevocation(
+        /**
+         * The proposed device and its complete bundle hash.
+         */
+        val `device`: dev.po4yka.pact.core.ffi.generated.trial.TrialDeviceTarget) : TrialReviewTerms()
+
+    {
+
+
+        companion object
+    }
+
 
 
 
@@ -5999,6 +6431,15 @@ public object FfiConverterTypeTrialReviewTerms : FfiConverterRustBuffer<TrialRev
             2 -> TrialReviewTerms.ClaimConfirmation(
                 FfiConverterTypeTrialPayment.read(buf),
                 )
+            3 -> TrialReviewTerms.ActionApproval(
+                FfiConverterTypeTrialAction.read(buf),
+                )
+            4 -> TrialReviewTerms.DeviceAdmission(
+                FfiConverterTypeTrialDeviceTarget.read(buf),
+                )
+            5 -> TrialReviewTerms.DeviceRevocation(
+                FfiConverterTypeTrialDeviceTarget.read(buf),
+                )
             else -> throw RuntimeException("invalid enum value, something is very wrong!!")
         }
     }
@@ -6017,6 +6458,27 @@ public object FfiConverterTypeTrialReviewTerms : FfiConverterRustBuffer<TrialRev
                 + FfiConverterTypeTrialPayment.allocationSize(value.`payment`)
             )
         }
+        is TrialReviewTerms.ActionApproval -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterTypeTrialAction.allocationSize(value.`action`)
+            )
+        }
+        is TrialReviewTerms.DeviceAdmission -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterTypeTrialDeviceTarget.allocationSize(value.`device`)
+            )
+        }
+        is TrialReviewTerms.DeviceRevocation -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterTypeTrialDeviceTarget.allocationSize(value.`device`)
+            )
+        }
     }
 
     override fun write(value: TrialReviewTerms, buf: ByteBuffer) {
@@ -6028,6 +6490,21 @@ public object FfiConverterTypeTrialReviewTerms : FfiConverterRustBuffer<TrialRev
             is TrialReviewTerms.ClaimConfirmation -> {
                 buf.putInt(2)
                 FfiConverterTypeTrialPayment.write(value.`payment`, buf)
+                Unit
+            }
+            is TrialReviewTerms.ActionApproval -> {
+                buf.putInt(3)
+                FfiConverterTypeTrialAction.write(value.`action`, buf)
+                Unit
+            }
+            is TrialReviewTerms.DeviceAdmission -> {
+                buf.putInt(4)
+                FfiConverterTypeTrialDeviceTarget.write(value.`device`, buf)
+                Unit
+            }
+            is TrialReviewTerms.DeviceRevocation -> {
+                buf.putInt(5)
+                FfiConverterTypeTrialDeviceTarget.write(value.`device`, buf)
                 Unit
             }
         }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
@@ -6881,6 +7358,38 @@ public object FfiConverterOptionalTypeTrialDecision: FfiConverterRustBuffer<Tria
 /**
  * @suppress
  */
+public object FfiConverterOptionalTypeTrialReviewTerms: FfiConverterRustBuffer<TrialReviewTerms?> {
+    override fun read(buf: ByteBuffer): TrialReviewTerms? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypeTrialReviewTerms.read(buf)
+    }
+
+    override fun allocationSize(value: TrialReviewTerms?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypeTrialReviewTerms.allocationSize(value)
+        }
+    }
+
+    override fun write(value: TrialReviewTerms?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypeTrialReviewTerms.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterSequenceString: FfiConverterRustBuffer<List<kotlin.String>> {
     override fun read(buf: ByteBuffer): List<kotlin.String> {
         val len = buf.getInt()
@@ -7070,6 +7579,25 @@ public object FfiConverterSequenceTypeTrialDecision: FfiConverterRustBuffer<List
         }
     }
 }
+        /**
+         * Returns the exact terms that the devices will show.
+         *
+         * # Errors
+         *
+         * Rejects an unknown scope or invalid UTC minute.
+         */
+    @Throws(TrialException::class) fun `trialActionPreview`(`action`: TrialAction): TrialAction {
+            return FfiConverterTypeTrialAction.lift(
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_func_trial_action_preview(
+
+
+        FfiConverterTypeTrialAction.lower(`action`),_status)
+}
+    )
+    }
+
+
         /**
          * Validates the entire envelope before a key prompt. No data is accepted here.
          *

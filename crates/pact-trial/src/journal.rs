@@ -5,7 +5,7 @@
 use crate::{
     TrialContact, TrialDecision,
     TrialError::{Rejected, Stale, Unavailable},
-    TrialPayment, TrialReview,
+    TrialIntentKind, TrialPayment, TrialReview, TrialReviewTerms,
     error::Result,
     identity::Card,
     pairing::Pairing,
@@ -99,6 +99,10 @@ pub struct TrialHistory {
     pub is_payment: bool,
     /// The same verified device fingerprint as in the contact list, even after revocation.
     pub device_id: String,
+    /// The signed intent type. A local block has no signed request.
+    pub kind: TrialIntentKind,
+    /// Retained terms for a family action or a device proposal.
+    pub extra: Option<TrialReviewTerms>,
 }
 
 /// The authenticated state to show when the user selects a contact.
@@ -115,13 +119,51 @@ pub struct TrialResume {
 }
 
 impl TrialHistory {
+    fn from_intent(
+        intent: &Intent,
+    ) -> (
+        TrialIntentKind,
+        Option<TrialPayment>,
+        Option<TrialReviewTerms>,
+    ) {
+        match intent {
+            Intent::ContactCheck => (TrialIntentKind::ContactCheck, None, None),
+            Intent::ClaimConfirmation(c) => (
+                TrialIntentKind::ClaimConfirmation,
+                Some(TrialPayment::from(&c.claim)),
+                None,
+            ),
+            Intent::ActionApproval(action) => (
+                TrialIntentKind::ActionApproval,
+                None,
+                Some(TrialReviewTerms::ActionApproval {
+                    action: action.into(),
+                }),
+            ),
+            Intent::DeviceAdmission(device) => (
+                TrialIntentKind::DeviceAdmission,
+                None,
+                Some(TrialReviewTerms::DeviceAdmission {
+                    device: (*device).into(),
+                }),
+            ),
+            Intent::DeviceRevocation(device) => (
+                TrialIntentKind::DeviceRevocation,
+                None,
+                Some(TrialReviewTerms::DeviceRevocation {
+                    device: (*device).into(),
+                }),
+            ),
+        }
+    }
+
     pub(crate) fn expire_terms(&mut self, now: u64) -> bool {
         if self.created_millis == 0
             || now
                 .checked_sub(self.created_millis)
                 .is_none_or(|age| age >= TERMS_MILLIS)
         {
-            return self.payment.take().is_some();
+            return self.payment.take().is_some() | self.extra.take().is_some();
         }
         false
     }
@@ -237,10 +279,7 @@ impl Journal {
         if !self.seen.insert((id, *req.request_id.as_bytes())) {
             return Err(Rejected);
         }
-        let payment = match &req.intent {
-            Intent::ContactCheck => None,
-            Intent::ClaimConfirmation(c) => Some(TrialPayment::from(&c.claim)),
-        };
+        let (kind, payment, extra) = TrialHistory::from_intent(&req.intent);
         let status = if incoming {
             TrialStatus::Reviewing
         } else {
@@ -266,6 +305,8 @@ impl Journal {
             incoming,
             created_millis: start.utc,
             status,
+            kind,
+            extra,
             is_payment: payment.is_some(),
             payment,
         });
@@ -343,6 +384,8 @@ impl Journal {
             created_millis: now.utc,
             status: TrialStatus::Revoked,
             payment: None,
+            kind: TrialIntentKind::ContactCheck,
+            extra: None,
             is_payment: false,
         });
         Ok(())

@@ -13,6 +13,7 @@ import dev.po4yka.pact.core.ffi.FactStatus
 import dev.po4yka.pact.core.ffi.FactSubject
 import dev.po4yka.pact.core.ffi.Freshness
 import dev.po4yka.pact.core.ffi.KeyData
+import dev.po4yka.pact.core.ffi.RequestKind
 import dev.po4yka.pact.core.ffi.ResultFact
 
 /**
@@ -94,8 +95,14 @@ private fun meaningLabel(subject: FactSubject.Meaning, failed: Boolean): String 
         when {
             failed || subject.decision == null -> R.string.fact_meaning_unknown
             subject.decision == Decision.Decline -> R.string.fact_meaning_declined
-            subject.claim -> R.string.fact_meaning_claim
-            else -> R.string.fact_meaning_check
+            else ->
+                when (subject.kind) {
+                    RequestKind.ContactCheck -> R.string.fact_meaning_check
+                    RequestKind.ClaimConfirmation -> R.string.fact_meaning_claim
+                    RequestKind.ActionApproval -> R.string.consent_family_result
+                    RequestKind.DeviceAdmission -> R.string.consent_admit_result
+                    RequestKind.DeviceRevocation -> R.string.consent_revoke_result
+                }
         },
     )
 

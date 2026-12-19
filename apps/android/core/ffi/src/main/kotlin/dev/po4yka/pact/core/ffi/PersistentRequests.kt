@@ -39,8 +39,8 @@ public enum class RecordStatus {
     Invalid,
 }
 
-/** A payment remains a payment when the core removes its terms at the retention deadline. */
-internal class PaymentRecord(val terms: RequestTerms.ClaimConfirmation?)
+/** The journal keeps the request kind after the terms expire. */
+internal class RecordedIntent(val kind: RequestKind, val terms: RequestTerms?)
 
 public class RequestRecord
 internal constructor(
@@ -48,11 +48,11 @@ internal constructor(
     public val incoming: Boolean,
     public val created: Instant,
     public val status: RecordStatus,
-    paymentRecord: PaymentRecord?,
+    intent: RecordedIntent,
     public val deviceId: String,
 ) {
-    public val payment: RequestTerms.ClaimConfirmation? = paymentRecord?.terms
-    public val isPayment: Boolean = paymentRecord != null
+    public val kind: RequestKind = intent.kind
+    public val terms: RequestTerms? = intent.terms
 }
 
 /** A single active relationship, including the exact committed bytes for redelivery. */
@@ -89,6 +89,12 @@ public interface PersistentRequests : RequestSession, SavedDevices {
     public suspend fun clearHistory()
 
     public suspend fun preview(payment: PaymentInput): RequestTerms.ClaimConfirmation
+
+    public suspend fun preview(action: Consent.Family): Consent.Family
+
+    public suspend fun target(contact: SavedContact, change: DeviceChange): Consent.Device
+
+    public suspend fun requestConsent(terms: Consent): ByteArray
 
     public suspend fun requestPayment(payment: PaymentInput): ByteArray
 }

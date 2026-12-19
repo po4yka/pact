@@ -19,6 +19,7 @@
 #![forbid(unsafe_code)]
 #![deny(missing_docs)]
 
+mod action;
 pub mod comparison;
 pub mod confirmation;
 pub mod decision;
@@ -30,6 +31,7 @@ mod review;
 mod signed;
 mod text;
 
+pub use action::{ActionKind, DeviceTarget, FamilyAction};
 pub use money::{Amount, Currency, FormattingRules};
 pub use outcome::{
     ContactLink, Fact, FactStatus, IntentKind, ResponseResult, ResultContext, ResultFact,

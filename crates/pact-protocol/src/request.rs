@@ -38,7 +38,10 @@ const BENEFICIARY_FIELDS: u64 = 3;
 
 const CONTACT_CHECK: u64 = 1;
 const CLAIM_CONFIRMATION: u64 = 2;
-const LAST_INTENT_TYPE: u64 = 6;
+const ACTION_APPROVAL: u64 = 3;
+const DEVICE_ADMISSION: u64 = 4;
+const DEVICE_REVOCATION: u64 = 5;
+const RECOVERY_APPROVAL: u64 = 6;
 
 /// Profiles pinned by fields 18 and 19 of the original request.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -101,6 +104,12 @@ pub enum Intent {
     ContactCheck,
     /// "I requested this transfer". It is not a payment.
     ClaimConfirmation(ClaimIntent),
+    /// Consent for one action in the stated scope.
+    ActionApproval(crate::FamilyAction),
+    /// Consent to admit a specific bundle.
+    DeviceAdmission(crate::DeviceTarget),
+    /// Consent to revoke a specific device and its bundle.
+    DeviceRevocation(crate::DeviceTarget),
 }
 
 /// The terms of a claim confirmation.
@@ -168,6 +177,9 @@ impl ApprovalRequest {
         key(&mut w, 9)?.uint(match self.intent {
             Intent::ContactCheck => CONTACT_CHECK,
             Intent::ClaimConfirmation(_) => CLAIM_CONFIRMATION,
+            Intent::ActionApproval(_) => ACTION_APPROVAL,
+            Intent::DeviceAdmission(_) => DEVICE_ADMISSION,
+            Intent::DeviceRevocation(_) => DEVICE_REVOCATION,
         })?;
         key(&mut w, 10)?.uint(INTENT_SCHEMA_VERSION)?;
         w.uint(11)?;
@@ -256,7 +268,10 @@ fn read_intent(
             Ok(Intent::ContactCheck)
         }
         CLAIM_CONFIRMATION => read_claim(r, responder).map(Intent::ClaimConfirmation),
-        3..=LAST_INTENT_TYPE => Err(ErrorCategory::UnsupportedCapability),
+        ACTION_APPROVAL => crate::FamilyAction::read(r).map(Intent::ActionApproval),
+        DEVICE_ADMISSION => crate::DeviceTarget::read(r).map(Intent::DeviceAdmission),
+        DEVICE_REVOCATION => crate::DeviceTarget::read(r).map(Intent::DeviceRevocation),
+        RECOVERY_APPROVAL => Err(ErrorCategory::UnsupportedCapability),
         _ => Err(ErrorCategory::MalformedInput),
     }
 }
@@ -320,10 +335,20 @@ fn write_intent(
     intent: &Intent,
     responder: MemberReference,
 ) -> Result<(), ErrorCategory> {
-    let ClaimIntent { payer, claim } = match intent {
-        Intent::ContactCheck => return w.map(0),
-        Intent::ClaimConfirmation(claim) => claim,
-    };
+    match intent {
+        Intent::ContactCheck => w.map(0),
+        Intent::ClaimConfirmation(claim) => write_claim(w, claim, responder),
+        Intent::ActionApproval(action) => action.write(w),
+        Intent::DeviceAdmission(device) | Intent::DeviceRevocation(device) => device.write(w),
+    }
+}
+
+fn write_claim(
+    w: &mut Writer,
+    terms: &ClaimIntent,
+    responder: MemberReference,
+) -> Result<(), ErrorCategory> {
+    let ClaimIntent { payer, claim } = terms;
     let FormattingRules::V1 = claim.rules;
     let PaymentDetails::BankAccount(account) = &claim.payment_details;
     w.map(CLAIM_FIELDS)?;

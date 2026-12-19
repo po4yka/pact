@@ -2,7 +2,7 @@
 
 Pact helps people verify trusted contacts and confirm specific intents. The verification does not depend on a phone number, a voice, a video call, or a messenger account.
 
-> **Status: foundation stage.** Both native applications use the Rust core for an encrypted SQLite vault. The local vault supports device-bound key storage and DEK rotation. Debug and trial builds add [persistent contact checks, payment claims and revocation](docs/adr/0039-persistent-requests.md). They also support [offline files, system sharing and Bluetooth LE](docs/adr/0042-offline-carriers.md), [verified links between devices](docs/adr/0041-verified-device-links.md) and [encrypted data recovery](docs/adr/0043-trial-data-recovery.md). Release builds support [local payment previews](docs/adr/0040-release-payment-preview.md). The contact and intent protocols are still candidates. Use test data only.
+> **Status: foundation stage.** Both native applications use the Rust core for an encrypted SQLite vault. The local vault supports device-bound key storage and DEK rotation. Debug and trial builds add [persistent contact checks, payment claims and revocation](docs/adr/0039-persistent-requests.md), [family actions and device proposals](protocol/schemas/approval-request.md#action-approval) and [optional request alerts](docs/adr/0044-request-alerts.md). They also support [offline files, system sharing and Bluetooth LE](docs/adr/0042-offline-carriers.md), [verified links between devices](docs/adr/0041-verified-device-links.md) and [encrypted data recovery](docs/adr/0043-trial-data-recovery.md). Release builds support [local payment previews](docs/adr/0040-release-payment-preview.md). The contact and intent protocols are still candidates. Use test data only.
 
 ## What Pact does
 

@@ -47,48 +47,95 @@
     }
 
     extension RustTrialEngine: SavedTrialEngine {
+        func previewAction(_ draft: ActionDraft) async throws(TrialFailure) -> ApprovalTerms {
+            try await run { exchange in
+                switch draft {
+                case .family(let action):
+                    return .family(FamilyAction(try trialActionPreview(action: action.binding)))
+                case .device(let change, let id):
+                    let target = try exchange.deviceTarget(relationshipId: id)
+                    return .device(change, DeviceTarget(target))
+                }
+            }
+        }
+
+        func requestAction(_ terms: ApprovalTerms) async throws(TrialFailure) -> Data {
+            try await run { exchange in
+                let value: TrialReviewTerms
+                switch terms {
+                case .family(let action): value = .actionApproval(action: action.binding)
+                case .device(.admission, let target):
+                    value = .deviceAdmission(device: target.binding)
+                case .device(.revocation, let target):
+                    value = .deviceRevocation(device: target.binding)
+                case .contactCheck, .claimConfirmation: throw TrialError.Rejected
+                }
+                return try exchange.requestAction(terms: value)
+            }
+        }
+
         func portable(_ action: PortableAction, deviceName: String) async throws(TrialFailure)
             -> PortableResult
         {
             let signer = management
             return try await run { exchange in
-                switch action {
-                case .links:
-                    return try .links(exchange.deviceLinks().map(DeviceLink.init))
-                case .proof(let id):
-                    guard let signer else { throw TrialError.Unavailable }
-                    let proof = try exchange.deviceProof(
+                try Self.resolve(action, deviceName: deviceName, signer: signer, exchange: exchange)
+            }
+        }
+
+        private static func resolve(
+            _ action: PortableAction,
+            deviceName: String,
+            signer: (any TrialManagementSigner)?,
+            exchange: TrialExchange
+        ) throws -> PortableResult {
+            switch action {
+            case .notificationInvitation(let id):
+                let value = try exchange.notificationInvitation(relationshipId: id)
+                return .invitation(code: value.code, tag: value.tag)
+            case .notificationTag(let id, let code, let packet):
+                return try .notificationTag(
+                    exchange.notificationTag(
                         relationshipId: id,
-                        signer: ManagementBridge(signer)
+                        code: code,
+                        pendingPacket: packet
                     )
-                    return .proof(proof)
-                case .admit(let id, let proof):
-                    guard let signer else { throw TrialError.Unavailable }
-                    let event = try exchange.admitDevice(
-                        relationshipId: id,
-                        proof: proof,
-                        signer: ManagementBridge(signer)
-                    )
-                    return .admission(event)
-                case .accept(let event):
-                    try exchange.acceptDevice(event: event)
-                    return try .links(exchange.deviceLinks().map(DeviceLink.init))
-                case .export(let haptics):
-                    let archive = try exchange.exportArchive(haptics: haptics)
-                    return try .archive(file: archive.file(), key: archive.takeRecoveryKey())
-                case .restore(let file, let key):
-                    let data = try exchange.restoreArchive(
-                        file: file,
-                        recoveryKey: key,
-                        deviceName: deviceName
-                    )
-                    return .recovered(ArchivedData(data))
-                case .recovered:
-                    return try .recovered(ArchivedData(exchange.recoveredData()))
-                case .clear:
-                    try exchange.clearRecoveredData()
-                    return try .recovered(ArchivedData(exchange.recoveredData()))
-                }
+                )
+            case .links:
+                return try .links(exchange.deviceLinks().map(DeviceLink.init))
+            case .proof(let id):
+                guard let signer else { throw TrialError.Unavailable }
+                let proof = try exchange.deviceProof(
+                    relationshipId: id,
+                    signer: ManagementBridge(signer)
+                )
+                return .proof(proof)
+            case .admit(let id, let proof):
+                guard let signer else { throw TrialError.Unavailable }
+                let event = try exchange.admitDevice(
+                    relationshipId: id,
+                    proof: proof,
+                    signer: ManagementBridge(signer)
+                )
+                return .admission(event)
+            case .accept(let event):
+                try exchange.acceptDevice(event: event)
+                return try .links(exchange.deviceLinks().map(DeviceLink.init))
+            case .export(let haptics):
+                let archive = try exchange.exportArchive(haptics: haptics)
+                return try .archive(file: archive.file(), key: archive.takeRecoveryKey())
+            case .restore(let file, let key):
+                let data = try exchange.restoreArchive(
+                    file: file,
+                    recoveryKey: key,
+                    deviceName: deviceName
+                )
+                return .recovered(ArchivedData(data))
+            case .recovered:
+                return try .recovered(ArchivedData(exchange.recoveredData()))
+            case .clear:
+                try exchange.clearRecoveredData()
+                return try .recovered(ArchivedData(exchange.recoveredData()))
             }
         }
 
@@ -153,7 +200,8 @@
                 incoming: value.incoming,
                 created: Date(timeIntervalSince1970: Double(value.createdMillis) / 1000),
                 status: state,
-                isPayment: value.isPayment,
+                intent: ApprovalIntent(value.kind),
+                extra: value.extra.map(ApprovalTerms.init),
                 payment: value.payment.map(PaymentClaimText.init)
             )
         }

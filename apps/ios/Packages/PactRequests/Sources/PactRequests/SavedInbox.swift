@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: MPL-2.0
 
-import Foundation
+#if DEBUG
+    public import Foundation
+#else
+    import Foundation
+#endif
 public import Observation
 public import PactCoreFFI
 
@@ -9,6 +13,10 @@ public protocol JournalSession: PairingSession, PaymentSession {
     /// Opens the device journal with user presence.
     func unlock(reason: String) async throws
     #if DEBUG
+        /// Checks the exact action or resolves the selected device.
+        func previewAction(_ draft: ActionDraft) async throws(RequestFailure) -> ApprovalTerms
+        /// Signs the action that the user reviewed.
+        func requestAction(_ terms: ApprovalTerms) async throws(RequestFailure) -> Data
         /// Runs a device or archive operation while the journal is open.
         func portable(_ action: PortableAction, reason: String) async throws -> PortableResult
     #endif
@@ -33,6 +41,34 @@ public final class SavedInbox {
         var invalidFile = false
         var readingFile = false
         var transferGeneration: Int { generation }
+
+        func previewAction(_ draft: ActionDraft, in model: InboxModel) async -> ApprovalTerms? {
+            guard inbox === model else { return nil }
+            do {
+                return try await session.previewAction(draft)
+            } catch {
+                guard inbox === model else { return nil }
+                if case .family = draft, error.reason == nil { return nil }
+                lock()
+                failure = error.reason ?? .unavailable
+                return nil
+            }
+        }
+
+        /// A failed journal transaction closes the exchange. A rejected QR returns a nil tag.
+        func alertOperation(_ action: PortableAction) async -> PortableResult? {
+            guard snapshot != nil else { return nil }
+            let start = generation
+            do {
+                let result = try await session.portable(action, reason: "")
+                return start == generation ? result : nil
+            } catch {
+                guard start == generation else { return nil }
+                lock()
+                failure = error as? ApprovalError ?? .internalFailure
+                return nil
+            }
+        }
 
         func portable(_ action: PortableAction, reason: String = "") async -> PortableResult? {
             guard snapshot != nil, canSwitch else { return nil }
@@ -133,8 +169,18 @@ public final class SavedInbox {
 
     private func apply(_ next: JournalSnapshot, after action: JournalAction) {
         snapshot = next
+        #if DEBUG
+            CloudAlerts.reconcile(contacts: next.contacts)
+        #endif
         if let selection = next.selected {
             let model = InboxModel(session: session)
+            #if DEBUG
+                model.onNewRequest = RequestNotifications.deliver
+                model.onOutgoing = { [weak self] id, packet in
+                    guard let self else { return }
+                    CloudAlerts.notifyIfEnabled(relationshipId: id, packet: packet, directory: self)
+                }
+            #endif
             model.restore(selection, records: next.records)
             inbox = model
         } else if case .pair = action {

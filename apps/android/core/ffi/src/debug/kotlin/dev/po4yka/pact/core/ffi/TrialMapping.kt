@@ -11,14 +11,12 @@ import dev.po4yka.pact.core.ffi.generated.trial.TrialException
 import dev.po4yka.pact.core.ffi.generated.trial.TrialFactStatus
 import dev.po4yka.pact.core.ffi.generated.trial.TrialFactSubject
 import dev.po4yka.pact.core.ffi.generated.trial.TrialFreshnessProfile
-import dev.po4yka.pact.core.ffi.generated.trial.TrialIntentKind
 import dev.po4yka.pact.core.ffi.generated.trial.TrialKeyDataStatus
 import dev.po4yka.pact.core.ffi.generated.trial.TrialPublicKeys
 import dev.po4yka.pact.core.ffi.generated.trial.TrialQrKind
 import dev.po4yka.pact.core.ffi.generated.trial.TrialQrProgress
 import dev.po4yka.pact.core.ffi.generated.trial.TrialResult
 import dev.po4yka.pact.core.ffi.generated.trial.TrialReview
-import dev.po4yka.pact.core.ffi.generated.trial.TrialReviewTerms
 import dev.po4yka.pact.core.ffi.generated.trial.TrialTrustState
 import kotlinx.collections.immutable.toImmutableList
 
@@ -32,11 +30,7 @@ internal fun TrialReview.toModel(): PreparedRequest =
         requester = requester,
         requesterDevice = requesterDevice,
         requesterTrust = requesterTrust.toModel(),
-        terms =
-            when (val value = terms) {
-                TrialReviewTerms.ContactCheck -> RequestTerms.ContactCheck
-                is TrialReviewTerms.ClaimConfirmation -> value.payment.toModel()
-            },
+        terms = terms.toModel(),
         freshness = freshness.toModel(),
         expiresAt = expiresAt,
         keyData = keyData.toModel(),
@@ -126,8 +120,7 @@ private fun TrialFactSubject.toModel(): FactSubject =
         is TrialFactSubject.ContactLink ->
             FactSubject.ContactLink(link == TrialContactLink.VERIFIED_IN_PERSON)
         TrialFactSubject.ResponseOwner -> FactSubject.ResponseOwner
-        is TrialFactSubject.Meaning ->
-            FactSubject.Meaning(intent == TrialIntentKind.CLAIM_CONFIRMATION, decision?.toModel())
+        is TrialFactSubject.Meaning -> FactSubject.Meaning(intent.toModel(), decision?.toModel())
         is TrialFactSubject.Freshness ->
             FactSubject.Fresh(profile.toModel(), delaySeconds?.toLong())
         is TrialFactSubject.KeyData -> FactSubject.Keys(status.toModel())

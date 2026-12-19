@@ -61,4 +61,10 @@ Second %3$s · %4$s</string>
     <string name="archive_unverified">%1$s · %2$s · Unverified</string>
     <string name="archive_revoked">%1$s · %2$s · Previously blocked</string>
     <string name="archive_failed">Could not process the archive. Check the file, size, key and available storage.</string>
+    <string name="notice_text">New Pact request</string>
+    <string name="notice_channel">Request notifications</string>
+    <string name="notice_enable">Enable request notifications</string>
+    <string name="notice_manage">Manage request notifications</string>
+    <string name="notice_explain">Pact can show a notice when it checks and saves a new request on this phone. The notice has no details.</string>
+    <string name="notice_blocked">Notifications are off. You can allow them in Android settings.</string>
 </resources>

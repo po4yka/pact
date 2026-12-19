@@ -34,6 +34,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import dev.po4yka.pact.core.designsystem.sensitiveData
+import dev.po4yka.pact.core.ffi.Consent
 import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.RequestTerms
 import kotlinx.coroutines.delay
@@ -89,6 +90,10 @@ internal fun ConfirmationDialog(model: ReviewModel, approve: () -> Unit, cancel:
 private fun ConfirmationTerms(model: ReviewModel) {
     val request = model.request
     when (val terms = request.terms) {
+        is Consent -> {
+            Text(stringResource(terms.question(), request.requester), Modifier.sensitiveData())
+            ConsentDetails(terms, dialog = true)
+        }
         RequestTerms.ContactCheck ->
             Text(
                 stringResource(R.string.confirm_contact_check, request.requester),
@@ -118,7 +123,7 @@ private fun ConfirmationTerms(model: ReviewModel) {
  * with the name of its currency (docs/DESIGN.md §7).
  */
 @Composable
-private fun DialogTerm(
+internal fun DialogTerm(
     title: String,
     value: String,
     amount: Boolean = false,

@@ -94,6 +94,21 @@ pub enum TrialReviewTerms {
         /// The complete signed terms, formatted for display.
         payment: TrialPayment,
     },
+    /// One scoped family action.
+    ActionApproval {
+        /// The verified action and its scope.
+        action: crate::TrialAction,
+    },
+    /// Consent to admit one bundle.
+    DeviceAdmission {
+        /// The proposed device and its complete bundle hash.
+        device: crate::TrialDeviceTarget,
+    },
+    /// Consent to revoke one device.
+    DeviceRevocation {
+        /// The proposed device and its complete bundle hash.
+        device: crate::TrialDeviceTarget,
+    },
 }
 
 /// Candidate of ADR-038, for debug and trial builds only. A decision of the
@@ -216,6 +231,12 @@ pub enum TrialIntentKind {
     ContactCheck,
     /// A confirmation that the requester asked for a payment.
     ClaimConfirmation,
+    /// Consent for a family action.
+    ActionApproval,
+    /// Consent for admission of a device.
+    DeviceAdmission,
+    /// Consent for revocation of a device.
+    DeviceRevocation,
 }
 
 impl From<protocol::Decision> for TrialDecision {
@@ -279,6 +300,9 @@ impl From<protocol::IntentKind> for TrialIntentKind {
         match kind {
             protocol::IntentKind::ContactCheck => Self::ContactCheck,
             protocol::IntentKind::ClaimConfirmation => Self::ClaimConfirmation,
+            protocol::IntentKind::ActionApproval => Self::ActionApproval,
+            protocol::IntentKind::DeviceAdmission => Self::DeviceAdmission,
+            protocol::IntentKind::DeviceRevocation => Self::DeviceRevocation,
         }
     }
 }
@@ -333,6 +357,15 @@ impl TryFrom<&protocol::PreparedApproval> for TrialReview {
             .ok_or(Rejected)?;
         let terms = match &review.terms {
             protocol::ReviewTerms::ContactCheck => TrialReviewTerms::ContactCheck,
+            protocol::ReviewTerms::ActionApproval(action) => TrialReviewTerms::ActionApproval {
+                action: action.into(),
+            },
+            protocol::ReviewTerms::DeviceAdmission(device) => TrialReviewTerms::DeviceAdmission {
+                device: (*device).into(),
+            },
+            protocol::ReviewTerms::DeviceRevocation(device) => TrialReviewTerms::DeviceRevocation {
+                device: (*device).into(),
+            },
             protocol::ReviewTerms::ClaimConfirmation(claim) => {
                 TrialReviewTerms::ClaimConfirmation {
                     payment: TrialPayment::display(claim),

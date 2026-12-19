@@ -2,6 +2,8 @@
 
 package dev.po4yka.pact.feature.request
 
+import dev.po4yka.pact.core.ffi.Consent
+import dev.po4yka.pact.core.ffi.DeviceChange
 import dev.po4yka.pact.core.ffi.PaymentInput
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.RequestException
@@ -312,6 +314,13 @@ internal class Directory(private val session: RequestSession = FakeSession()) :
     override suspend fun clearHistory() = error("Unexpected clear")
 
     override suspend fun preview(payment: PaymentInput) = error("Unexpected preview")
+
+    override suspend fun preview(action: Consent.Family) = action
+
+    override suspend fun target(contact: SavedContact, change: DeviceChange) =
+        Consent.Device(change, contact.deviceId, "ABCD")
+
+    override suspend fun requestConsent(terms: Consent) = error("Unexpected consent")
 
     override suspend fun requestPayment(payment: PaymentInput) = error("Unexpected payment")
 

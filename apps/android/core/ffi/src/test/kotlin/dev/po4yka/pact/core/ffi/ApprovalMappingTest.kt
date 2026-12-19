@@ -141,7 +141,7 @@ private val EXPECTED_RESULT =
                 ResultFact(FactSubject.ContactLink(false), FactStatus.NeedsAttention),
                 ResultFact(FactSubject.ResponseOwner, FactStatus.Confirmed),
                 ResultFact(
-                    FactSubject.Meaning(false, Decision.Approve),
+                    FactSubject.Meaning(RequestKind.ContactCheck, Decision.Approve),
                     FactStatus.Confirmed,
                 ),
                 ResultFact(

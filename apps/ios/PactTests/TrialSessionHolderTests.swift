@@ -291,6 +291,38 @@
             #expect(!(await local.hasContact()))
         }
 
+        @Test func onlyInvalidFamilyInputCanBeEditedAfterAPreviewFailure() async throws {
+            let local = TrialRequestSession(signer: PromptFreeTrialSigner())
+            _ = try local.currentEngine()
+            var action = FamilyAction()
+            await #expect(throws: RequestFailure()) {
+                try await local.previewAction(.family(action))
+            }
+            action.subject = "Sam"
+            action.place = "School"
+            action.atUTC = "2030-04-15 16:30"
+            let terms = try await local.previewAction(.family(action))
+            #expect(terms == .family(action))
+            await #expect(throws: RequestFailure(.unavailable)) {
+                try await local.previewAction(.device(.admission, relationshipID: Data(count: 32)))
+            }
+        }
+
+        @Test func aLockedJournalCannotPreviewOrSendAnAction() async {
+            let local = TrialRequestSession(signer: PromptFreeTrialSigner(), persistent: true)
+            var action = FamilyAction()
+            action.subject = "Sam"
+            action.place = "School"
+            action.atUTC = "2030-04-15 16:30"
+            await #expect(throws: RequestFailure(.unavailable)) {
+                try await local.previewAction(.family(action))
+            }
+            await #expect(throws: RequestFailure()) {
+                try await local.requestAction(.family(action))
+            }
+            #expect(!(await local.hasContact()))
+        }
+
         @Test func cancellingAnOutgoingSignatureKeepsItsReason() async throws {
             let local = TrialRequestSession(signer: PromptFreeTrialSigner(cancelAt: 2))
             let peer = TrialRequestSession(signer: PromptFreeTrialSigner())

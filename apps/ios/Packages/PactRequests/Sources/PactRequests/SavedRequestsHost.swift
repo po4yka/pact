@@ -79,6 +79,10 @@ private struct DirectoryScreen: View {
                 #endif
                 history(snapshot)
                 lostDevice(snapshot)
+                #if DEBUG
+                    RequestNotificationSettings()
+                    CloudAlertsButton(model: model)
+                #endif
                 Button(requestsText("Lock")) { model.lock() }
             } else {
                 #if DEBUG
@@ -185,7 +189,7 @@ private struct DirectoryScreen: View {
                             $0.relationship == contact.id
                                 && ($0.status == .pending || $0.status == .reviewing)
                         }) {
-                            Text(open.status.text)
+                            Text(open.status.text(for: open.intent))
                         }
                     }
                 }
@@ -219,14 +223,17 @@ private struct DirectoryScreen: View {
                         if let claim = record.payment {
                             PaymentTermsRows(claim: claim)
                         }
+                        #if DEBUG
+                            if let extra = record.extra { ActionTermsRows(terms: extra) }
+                        #endif
                     } label: {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(verbatim: record.device).font(.headline)
                             Text(verbatim: record.fingerprint).font(.caption.monospaced())
-                            if let intent = record.status.intent(isPayment: record.isPayment) {
+                            if let intent = record.status.title(for: record.intent) {
                                 Text(intent)
                             }
-                            Text(record.status.text)
+                            Text(record.status.text(for: record.intent))
                             Text(
                                 record.created,
                                 format: Date.FormatStyle(date: .abbreviated, time: .shortened)
@@ -277,12 +284,11 @@ private struct DirectoryScreen: View {
 }
 
 extension JournalRecord.Status {
-    nonisolated func intent(isPayment: Bool) -> LocalizedStringResource? {
-        guard self != .revoked else { return nil }
-        return isPayment ? requestsText("Payment request") : requestsText("Contact check")
+    func title(for intent: ApprovalIntent) -> LocalizedStringResource? {
+        self == .revoked && intent == .contactCheck ? nil : intent.title
     }
 
-    var text: LocalizedStringResource {
+    func text(for intent: ApprovalIntent) -> LocalizedStringResource {
         switch self {
         case .pending: requestsText("Waiting for an answer")
         case .reviewing: requestsText("Needs review")
@@ -290,7 +296,10 @@ extension JournalRecord.Status {
         case .declined: requestsText("Declined")
         case .cancelled: requestsText("Cancelled")
         case .expired: requestsText("Expired")
-        case .revoked: requestsText("Device revoked")
+        case .revoked:
+            intent == .contactCheck
+                ? requestsText("Device revoked")
+                : requestsText("Request cancelled because the contact’s device was revoked.")
         case .invalid: requestsText("Invalid reply")
         }
     }

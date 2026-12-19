@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MPL-2.0
 
-//! Contact checks and payment claims: the request, the review, the
+//! The request, the review, the
 //! decision, and the result. This is a candidate of ADR-038.
 
 use crate::{
-    TrialPayment,
+    TrialReviewTerms,
     capsule::{self, raw_signature},
     error::{
         Result,
@@ -32,24 +32,26 @@ const fn step(position: u8, total: u8) -> TrialStep {
 }
 
 impl Session {
-    /// Signs a contact check or payment claim and keeps it as pending.
+    /// Signs one typed request and keeps it as pending.
     pub(crate) fn request(
         &mut self,
         e: &TrialExchange,
-        payment: Option<&TrialPayment>,
+        terms: &TrialReviewTerms,
     ) -> Result<Vec<u8>> {
         if !self.operation.is_idle() {
             return Err(Stale);
         }
         let start = local_time(e)?;
         let pair = self.pairing.ready()?;
-        let request = pair.request(start, payment)?;
+        let request = pair.request(start, terms.intent(pair.local.member, &self.journal)?)?;
         let mut deadline = Deadline::start(&request.request, start)?;
         let message = request.to_be_signed()?;
         let total = e.prompts.get();
         let classic = e.callback(|n| n.sign_classic(message.clone(), step(1, total)))?;
+        e.check_snapshot(&self.journal.original)?;
         deadline.check(local_time(e)?)?;
         let quantum = e.callback(|n| n.sign_quantum(message.clone(), step(total, total)))?;
+        e.check_snapshot(&self.journal.original)?;
         deadline.check(local_time(e)?)?;
         let content = capsule::signed(&message, &raw_signature(&classic)?, &quantum, None)?;
         let mut bound = pair.bind(&content, true, start)?;
@@ -130,7 +132,7 @@ impl Session {
             return Err(Stale);
         };
         let Reviewing { request, approval } = &mut **reviewing;
-        let mut signer = NativeSigner::new(e, pair.local.endpoint.epoch);
+        let mut signer = NativeSigner::new(e, pair.local.endpoint.epoch, &self.journal.original);
         let response =
             approval.sign_response(request, &pins, &route, (id, decision), &mut signer)?;
         let content = capsule::signed(

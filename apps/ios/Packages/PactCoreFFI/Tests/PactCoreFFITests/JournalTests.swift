@@ -63,6 +63,88 @@
             return try #require(list.contacts.first?.id)
         }
 
+        @Test(arguments: [FamilyAction.Kind.collectChild, .handOverKeys])
+        func familyActionsKeepTheReviewedTermsAcrossRestart(kind: FamilyAction.Kind) async throws {
+            let a = try await open(true)
+            var b = try await open(false)
+            let id = try await pair(a, b)
+            var action = FamilyAction()
+            action.kind = kind
+            action.subject = "Alice"
+            action.place = "School"
+            action.atUTC = "2027-02-29 15:30"
+            let invalid = ActionDraft.family(action)
+            await #expect(throws: TrialFailure.rejected) { try await a.previewAction(invalid) }
+            #expect(signer.steps.isEmpty)
+            action.atUTC = "2028-02-29 15:30"
+            let checked = try await a.previewAction(.family(action))
+            #expect(checked == .family(action))
+            #expect(!String(reflecting: checked).contains(action.subject))
+            let packet = try await a.requestAction(checked)
+            let incoming = try await b.review(capsule: packet)
+            #expect(incoming.terms == checked)
+            b.lock()
+            b = try await open(false)
+            let selection = try await b.perform(.select(id))
+            let review = try #require(selection.selected?.review)
+            #expect(review.terms == checked)
+            let reply = try await b.decide(review.operationID, decision: .approve)
+            let result = try await a.accept(reply: reply)
+            #expect(result.decision == .approve)
+            #expect(
+                result.facts.contains {
+                    $0.subject == .meaning(intent: .actionApproval, decision: .approve)
+                }
+            )
+            let list = try await a.perform(.list)
+            #expect(list.records.first?.intent == .actionApproval)
+            #expect(list.records.first?.extra == checked)
+        }
+
+        @Test(arguments: [DeviceChange.admission, .revocation])
+        func deviceConsentPreservesThePairing(change: DeviceChange) async throws {
+            let a = try await open(true)
+            let b = try await open(false)
+            let id = try await pair(a, b)
+            let initial = try await a.perform(.list)
+            let terms = try await a.previewAction(.device(change, relationshipID: id))
+            guard case .device(let proposed, let target) = terms else {
+                Issue.record("Missing target"); return
+            }
+            #expect(proposed == change)
+            #expect(target.deviceID == initial.contacts.first?.fingerprint)
+            #expect(target.bundleHash.filter { $0 != " " }.count == 128)
+            #expect(!String(reflecting: terms).contains(target.deviceID))
+            let packet = try await a.requestAction(terms)
+            let review = try await b.review(capsule: packet)
+            #expect(review.terms == terms)
+            let reply = try await b.decide(review.operationID, decision: .approve)
+            let outcome = try await a.accept(reply: reply)
+            #expect(outcome.decision == .approve)
+            let list = try await a.perform(.list)
+            #expect(list.contacts == initial.contacts)
+            #expect(list.records.first?.extra == terms)
+            #expect(
+                list.records.first?.intent
+                    == (change == .admission ? .deviceAdmission : .deviceRevocation)
+            )
+            let export = try await a.portable(.export(haptics: true), deviceName: "A")
+            guard case .archive(let file, let key) = export else {
+                Issue.record("Missing archive"); return
+            }
+            let fresh = try await TrialEngines.persistent(
+                signer: SoftwareTrialSigner(),
+                journal: Storage(),
+                authorizationPrompts: 2
+            )
+            let result = try await fresh.portable(.restore(file: file, key: key), deviceName: "C")
+            guard case .recovered(let recovered) = result else {
+                Issue.record("Missing archive data"); return
+            }
+            #expect(recovered.history.first?.extra == terms)
+            #expect(recovered.history.first?.intent == list.records.first?.intent)
+        }
+
         @Test func pendingReviewAndResponseSurviveReopen() async throws {
             var a = try await open(true)
             var b = try await open(false)

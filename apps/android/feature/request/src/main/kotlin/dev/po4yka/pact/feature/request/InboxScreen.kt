@@ -38,6 +38,8 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.sensitiveData
+import dev.po4yka.pact.core.ffi.Consent
+import dev.po4yka.pact.core.ffi.DeviceChange
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestTerms
 
@@ -189,8 +191,16 @@ private fun IncomingRow(incoming: PreparedRequest, contactLabel: String, onClick
     ) {
         Text(
             stringResource(
-                if (incoming.terms is RequestTerms.ClaimConfirmation) R.string.inbox_payment_from
-                else R.string.inbox_incoming,
+                when (val terms = incoming.terms) {
+                    RequestTerms.ContactCheck -> R.string.inbox_incoming
+                    is RequestTerms.ClaimConfirmation -> R.string.inbox_payment_from
+                    is Consent.Family -> R.string.consent_family_from
+                    is Consent.Device ->
+                        when (terms.change) {
+                            DeviceChange.Admission -> R.string.consent_admit_from
+                            DeviceChange.Revocation -> R.string.consent_revoke_from
+                        }
+                },
                 contactLabel,
             ),
             Modifier.sensitiveData(),

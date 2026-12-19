@@ -61,4 +61,10 @@
     <string name="archive_unverified">%1$s · %2$s · Не проверено</string>
     <string name="archive_revoked">%1$s · %2$s · Ранее заблокировано</string>
     <string name="archive_failed">Не удалось обработать архив. Проверьте файл, размер, ключ и свободное место.</string>
+    <string name="notice_text">Новый запрос Pact</string>
+    <string name="notice_channel">Уведомления о запросах</string>
+    <string name="notice_enable">Включить уведомления о запросах</string>
+    <string name="notice_manage">Настроить уведомления о запросах</string>
+    <string name="notice_explain">Pact может показать уведомление без подробностей, когда проверит и сохранит новый запрос на этом телефоне.</string>
+    <string name="notice_blocked">Уведомления выключены. Их можно разрешить в настройках Android.</string>
 </resources>

@@ -25,10 +25,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.SectionTitle
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.RecordStatus
+import dev.po4yka.pact.core.ffi.RequestKind
 import dev.po4yka.pact.core.ffi.RequestRecord
 import java.text.DateFormat
 import java.util.Date
@@ -89,6 +92,9 @@ private fun SelectedContactActions(model: InboxModel, book: ContactBook, state: 
             OutlinedButton({ model.withSelection(book, model::payment) }, Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.payment_title))
             }
+            OutlinedButton({ model.withSelection(book, model::propose) }, Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.consent_title))
+            }
         }
     }
 }
@@ -117,6 +123,7 @@ private fun LazyListScope.savedDevices(model: InboxModel, book: ContactBook) {
                 ConfirmAction(
                     R.string.book_revoke,
                     stringResource(R.string.book_revoke_body, device.name, device.deviceId),
+                    target = device.label,
                 ) {
                     model.revoke(device)
                 }
@@ -134,7 +141,7 @@ private fun JournalActions(model: InboxModel, book: ContactBook) {
             ConfirmAction(
                 R.string.book_export,
                 stringResource(R.string.book_export_body),
-                model::exportRevocation,
+                action = model::exportRevocation,
             )
         }
         if (book.devices.isNotEmpty()) {
@@ -146,13 +153,17 @@ private fun JournalActions(model: InboxModel, book: ContactBook) {
 }
 
 @Composable
-private fun ConfirmAction(label: Int, body: String, action: () -> Unit) {
+private fun ConfirmAction(label: Int, body: String, target: String? = null, action: () -> Unit) {
     var showing by remember(body) { mutableStateOf(false) }
-    TextButton({ showing = true }) { Text(stringResource(label)) }
+    val title = stringResource(label)
+    val button =
+        if (target == null) Modifier
+        else Modifier.sensitiveData().semantics { contentDescription = "$title · $target" }
+    TextButton({ showing = true }, button) { Text(title) }
     if (showing)
         AlertDialog(
             onDismissRequest = { showing = false },
-            title = { Text(stringResource(label)) },
+            title = { Text(title) },
             text = { Text(body, Modifier.sensitiveData()) },
             confirmButton = {
                 ProtectWindow()
@@ -160,7 +171,7 @@ private fun ConfirmAction(label: Int, body: String, action: () -> Unit) {
                     showing = false
                     action()
                 }) {
-                    Text(stringResource(label))
+                    Text(title)
                 }
             },
             dismissButton = {
@@ -183,12 +194,12 @@ internal fun HistoryScreen(
                     ConfirmAction(
                         R.string.history_clear,
                         stringResource(R.string.history_clear_body),
-                        model::clearHistory,
+                        action = model::clearHistory,
                     )
                 }
             records.forEach { record ->
                 item { HistoryEntry(record) }
-                record.payment?.let { terms(it) }
+                record.terms?.let { terms(it) }
             }
         }
     }
@@ -197,7 +208,6 @@ internal fun HistoryScreen(
 @Composable
 internal fun HistoryEntry(record: RequestRecord) {
     val direction = if (record.incoming) R.string.history_from else R.string.history_to
-    val kind = if (record.isPayment) R.string.history_payment else R.string.history_check
     val time = DateFormat.getDateTimeInstance().format(Date.from(record.created))
     ListItem(
         modifier = Modifier.sensitiveData(),
@@ -213,18 +223,31 @@ internal fun HistoryEntry(record: RequestRecord) {
             )
         },
     ) {
-        val status = stringResource(record.status.label())
-        Text(
-            if (record.status == RecordStatus.Revoked && !record.isPayment) status
-            else
-                stringResource(
-                    R.string.history_status,
-                    stringResource(kind),
-                    status,
-                ),
-            Modifier.sensitiveData(),
-        )
+        HistoryTitle(record.kind, record.status)
     }
+}
+
+@Composable
+internal fun HistoryTitle(kind: RequestKind, status: RecordStatus) {
+    val label =
+        when (kind) {
+            RequestKind.ContactCheck -> R.string.history_check
+            RequestKind.ClaimConfirmation -> R.string.history_payment
+            RequestKind.ActionApproval -> R.string.consent_family
+            RequestKind.DeviceAdmission -> R.string.consent_admit
+            RequestKind.DeviceRevocation -> R.string.consent_revoke
+        }
+    Text(
+        if (status == RecordStatus.Revoked && kind == RequestKind.ContactCheck)
+            stringResource(R.string.history_revoked)
+        else
+            stringResource(
+                R.string.history_status,
+                stringResource(label),
+                stringResource(status.label()),
+            ),
+        Modifier.sensitiveData(),
+    )
 }
 
 private fun RecordStatus.label(): Int =
@@ -235,7 +258,7 @@ private fun RecordStatus.label(): Int =
         RecordStatus.Declined -> R.string.history_declined
         RecordStatus.Cancelled -> R.string.history_cancelled
         RecordStatus.Expired -> R.string.history_expired
-        RecordStatus.Revoked -> R.string.history_revoked
+        RecordStatus.Revoked -> R.string.history_peer_revoked
         RecordStatus.Invalid -> R.string.history_invalid
     }
 

@@ -19,6 +19,7 @@
 
 #![deny(missing_docs)]
 
+mod action;
 mod archive;
 mod capsule;
 mod devices;
@@ -33,6 +34,7 @@ pub use revocation::TrialManagement;
 mod model;
 mod name;
 mod native;
+mod notification;
 mod operation;
 mod pair;
 mod pairing;
@@ -46,6 +48,7 @@ pub use transfer::{
     trial_radio_key, trial_radio_open, trial_radio_seal, trial_radio_service, trial_read_file,
 };
 
+pub use action::{TrialAction, TrialActionKind, TrialDeviceTarget, trial_action_preview};
 pub use archive::{TrialArchive, TrialRecoveredContact, TrialRecovery, trial_check_archive};
 pub use devices::TrialDeviceLink;
 pub use error::TrialError;
@@ -57,6 +60,7 @@ pub use model::{
 };
 pub use name::trial_device_name;
 pub use native::{TrialClock, TrialNative, TrialPublicKeys, TrialStep};
+pub use notification::TrialNotificationInvitation;
 pub use payment::{TrialPayment, trial_payment_preview};
 #[cfg(fuzzing)]
 #[doc(hidden)]

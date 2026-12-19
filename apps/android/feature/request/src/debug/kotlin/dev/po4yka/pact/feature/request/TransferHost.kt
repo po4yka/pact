@@ -48,7 +48,10 @@ fun transferSlots(
                     if (directory) {
                         DeviceActions(model, book)
                         ArchiveActions(model, book, haptics, applyHaptics)
-                    } else ReceiveFiles(model, book, input, consumed, radio)
+                    } else {
+                        ReceiveFiles(model, book, input, consumed, radio)
+                        NotificationPreference()
+                    }
                 }
             }
         },

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 
+mod actions;
 mod devices;
+mod notifications;
 mod recovery;
 mod transfer;
 
@@ -465,7 +467,7 @@ fn a_restart_does_not_forget_time_spent_before_publication() {
     let id = a.link(&b).unwrap();
     let e = a.selected(&id);
     e.run(|s| {
-        let packet = s.request(&e, None)?;
+        let packet = s.request(&e, &crate::TrialReviewTerms::ContactCheck)?;
         a.clock.store(240_000, Ordering::SeqCst);
         Ok(packet)
     })
@@ -482,7 +484,7 @@ fn a_backward_step_during_publication_permanently_closes_the_request() {
     let e = a.selected(&id);
     *a.store.after_commit.lock().unwrap() = Some(AfterCommit::Advance(a.clock.clone(), 120_000));
     let result = e.run(|s| {
-        let packet = s.request(&e, None)?;
+        let packet = s.request(&e, &crate::TrialReviewTerms::ContactCheck)?;
         a.clock.store(240_000, Ordering::SeqCst);
         Ok(packet)
     });

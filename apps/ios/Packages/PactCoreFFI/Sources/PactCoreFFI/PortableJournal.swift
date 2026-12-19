@@ -10,6 +10,7 @@
         /// Debug output has the same restriction.
         public var debugDescription: String { description }
 
+        case notificationInvitation(Data), notificationTag(Data, String, Data?)
         case links, proof(Data), admit(Data, Data), accept(Data)
         case export(haptics: Bool), restore(file: Data, key: String), recovered, clear
 
@@ -61,6 +62,7 @@
         /// Debug output has the same restriction.
         public var debugDescription: String { description }
 
+        case invitation(code: String, tag: String), notificationTag(String?)
         case links([DeviceLink]), proof(Data), admission(Data)
         case archive(file: Data, key: String), recovered(ArchivedData)
     }

@@ -159,3 +159,16 @@ fn keeps_each_trust_state() {
         assert_eq!(TrustState::from(core), ffi);
     }
 }
+
+#[test]
+fn release_mapping_refuses_trial_proposals() {
+    let proposal = CoreTerms::DeviceAdmission(pact_protocol::DeviceTarget {
+        device: pact_types::DeviceId::from_bytes([1; 32]),
+        bundle: pact_types::KeyBundleHash::from_bytes([2; 64]),
+    });
+    let prepared = core(proposal, &[pact_protocol::Decision::Approve]);
+    assert_eq!(
+        PreparedApproval::try_from(&prepared),
+        Err(crate::PactError::UnsupportedCapability)
+    );
+}

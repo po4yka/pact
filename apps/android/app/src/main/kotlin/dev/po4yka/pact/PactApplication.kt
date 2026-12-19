@@ -105,6 +105,7 @@ class PactApplication : Application() {
             InboxModel(
                 session,
                 scope,
+                onNewRequest = { trialNotification(this) },
                 authorizeDirectory = {
                     val open = journal.beginUnlock()
                     withContext(dispatcher) { open() }

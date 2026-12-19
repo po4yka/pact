@@ -63,7 +63,13 @@ fn other_request(sender: &TrialExchange, wrong_payer: bool) -> Vec<u8> {
         .run(|session| {
             let pair = session.pairing.ready()?;
             let now = local_time(sender)?;
-            let mut signed = pair.request(now, Some(&payment("500.11")))?;
+            let mut signed = pair.request(
+                now,
+                Intent::ClaimConfirmation(pact_protocol::ClaimIntent {
+                    payer: pair.local.member,
+                    claim: payment("500.11").claim()?,
+                }),
+            )?;
             if wrong_payer {
                 let Intent::ClaimConfirmation(intent) = &mut signed.request.intent else {
                     panic!("missing payment claim")

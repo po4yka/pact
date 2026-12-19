@@ -21,6 +21,16 @@ use std::time::Duration;
 use zeroize::Zeroizing;
 
 impl TrialExchange {
+    pub(crate) fn check_snapshot(&self, original: &[u8]) -> Result<()> {
+        self.check()?;
+        if let Some(store) = &self.store
+            && Zeroizing::new(store.load()?).as_slice() != original
+        {
+            return Err(Stale);
+        }
+        self.check()
+    }
+
     fn flush(&self, journal: &mut Journal, committed: &mut bool) -> Result<()> {
         let Some(store) = &self.store else {
             return Ok(());
@@ -49,10 +59,8 @@ impl TrialExchange {
         committed: &mut bool,
         operation: impl FnOnce(&mut Session) -> Result<T>,
     ) -> Result<T> {
-        if let Some(store) = &self.store {
-            if Zeroizing::new(store.load()?) != s.journal.original {
-                return Err(Stale);
-            }
+        if self.store.is_some() {
+            self.check_snapshot(&s.journal.original)?;
             let now = reading(local_time(self)?)?;
             s.journal.expire(now);
             crate::archive::expire(&mut s.journal, now.utc)?;

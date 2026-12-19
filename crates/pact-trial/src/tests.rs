@@ -23,6 +23,7 @@ use std::sync::{
 #[derive(Default)]
 struct Hooks {
     lock_on_sign: AtomicBool,
+    revoke_on_sign: OnceLock<(TrialExchange, Vec<u8>)>,
     fail_clock: AtomicBool,
     exchange: OnceLock<Arc<TrialExchange>>,
 }
@@ -65,6 +66,9 @@ impl TrialNative for FakeNative {
             .lock()
             .unwrap()
             .push(('c', step.position, step.total));
+        if let Some((exchange, id)) = self.hooks.revoke_on_sign.get() {
+            exchange.revoke(id.clone())?;
+        }
         if let Some(exchange) = self.hooks.exchange.get()
             && self.hooks.lock_on_sign.load(Ordering::SeqCst)
         {

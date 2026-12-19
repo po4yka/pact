@@ -38,13 +38,27 @@ class TrialMappingTest {
     fun historyKeepsThePaymentKindAfterTheTermsExpire() {
         val payment = TrialPayment("500.00 GEL", "GEL", "Dana", "Ab01 0012", "Rent")
         val history =
-            TrialHistory(id, "Phone", false, 1uL, TrialStatus.APPROVED, payment, true, "A1B2 C3D4")
+            TrialHistory(
+                id,
+                "Phone",
+                false,
+                1uL,
+                TrialStatus.APPROVED,
+                payment,
+                true,
+                "A1B2 C3D4",
+                TrialIntentKind.CLAIM_CONFIRMATION,
+                null,
+            )
         assertEquals("A1B2 C3D4", history.toModel().deviceId)
-        assertEquals(payment.toModel(), history.toModel().payment)
+        assertEquals(payment.toModel(), history.toModel().terms)
         val expired = history.copy(payment = null)
-        assertTrue(expired.toModel().isPayment)
-        assertNull(expired.toModel().payment)
-        assertFalse(expired.copy(isPayment = false).toModel().isPayment)
+        assertEquals(RequestKind.ClaimConfirmation, expired.toModel().kind)
+        assertNull(expired.toModel().terms)
+        assertEquals(
+            RequestKind.ContactCheck,
+            expired.copy(isPayment = false, kind = TrialIntentKind.CONTACT_CHECK).toModel().kind,
+        )
     }
 
     @Test
@@ -148,7 +162,10 @@ class TrialMappingTest {
         listOf(
             ResultFact(FactSubject.ContactLink(true), FactStatus.Confirmed),
             ResultFact(FactSubject.ResponseOwner, FactStatus.Confirmed),
-            ResultFact(FactSubject.Meaning(false, Decision.Approve), FactStatus.NeedsAttention),
+            ResultFact(
+                FactSubject.Meaning(RequestKind.ContactCheck, Decision.Approve),
+                FactStatus.NeedsAttention,
+            ),
             ResultFact(FactSubject.Fresh(Freshness.Deferred, DELAY), FactStatus.Failed),
             ResultFact(FactSubject.Keys(KeyData.Current), FactStatus.NotChecked),
             ResultFact(FactSubject.TrustedDisplay, FactStatus.Confirmed),

@@ -9,6 +9,7 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.res.stringResource
 import dev.po4yka.pact.core.designsystem.TrustStatePresentation
+import dev.po4yka.pact.core.ffi.Consent
 import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestTerms
@@ -100,6 +101,7 @@ internal fun PreparedRequest.decisionLabel(decision: Decision): String =
         Decision.Decline -> stringResource(R.string.decision_decline)
         Decision.Approve ->
             when (val terms = terms) {
+                is Consent -> stringResource(terms.approvalLabel())
                 RequestTerms.ContactCheck -> stringResource(R.string.decision_approve_contact_check)
                 is RequestTerms.ClaimConfirmation ->
                     stringResource(R.string.decision_approve_claim, terms.amount)

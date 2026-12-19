@@ -21,6 +21,11 @@ nonisolated func requestsText(
 
 /// The reason that a system prompt shows (docs/DESIGN.md §5.2.3 item 3).
 public nonisolated enum ApprovalPromptReason {
+    #if DEBUG
+        /// Signs a proposal, with no change to device trust.
+        public static var action: String { String(localized: requestsText("Sign the request")) }
+    #endif
+
     /// The reason of the system prompts that sign a contact check of this
     /// device.
     public static var contactCheck: String {
@@ -80,6 +85,13 @@ extension ApprovalReview {
         switch terms {
         case .contactCheck: requestsText("Answer the contact check")
         case .claimConfirmation(let claim): requestsText("Confirm that I asked for \(claim.amount)")
+        #if DEBUG
+            case .family(let action):
+                action.kind == .collectChild
+                    ? requestsText("Approve child pickup") : requestsText("Approve key handover")
+            case .device(.admission, _): requestsText("Approve the proposal to add a device")
+            case .device(.revocation, _): requestsText("Approve the proposal to revoke a device")
+        #endif
         }
     }
 }

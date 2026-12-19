@@ -49,9 +49,9 @@ Intent type, in the order of [ARCHITECTURE.md §7.1](../../docs/ARCHITECTURE.md#
 | ---: | --- | --- |
 | 1 | `contact_check` | Supported |
 | 2 | `claim_confirmation` | Supported |
-| 3 | `action_approval` | Rejected: not implemented |
-| 4 | `device_admission` | Rejected: not implemented |
-| 5 | `device_revocation` | Rejected: not implemented |
+| 3 | `action_approval` | Supported |
+| 4 | `device_admission` | Supported |
+| 5 | `device_revocation` | Supported |
 | 6 | `recovery_approval` | Rejected: not implemented |
 
 Decision: 1 is `approve`, 2 is `decline`.
@@ -94,3 +94,27 @@ Beneficiary:
 The user enters the amount in major units. Use ASCII digits and one optional decimal separator (a full stop or a comma). The integer part has at least one digit. Only the integer part `0` can start with zero. A separator requires at least one digit after it. The fraction can have at most the number of digits that the currency permits. Pact rejects a sign, grouping, spaces, exponents, zero, and values above the maximum unsigned 64-bit count of minor units. Pact converts the digits to minor units with integer arithmetic. It never rounds.
 
 The user enters the account without spaces. Rust checks the draft before a signature prompt. The preview and the review use the same [formatting rules](../../docs/DESIGN.md#61-languages-and-formats). The account appears in groups of four characters. The name, account case, and purpose stay unchanged. Both devices check that the payer is the member who signed the request. A confirmation records that the responder requested this transfer. It does not execute the transfer.
+
+### Action approval
+
+The requester asks for consent to do one action. Use the interactive profile for each action and device proposal. The time of the action is a term of the proposal. It does not change the five-minute response deadline. Pact does not execute the action.
+
+| Key | Field | Type | Rule |
+| ---: | --- | --- | --- |
+| 1 | `kind` | unsigned integer | 1 to collect a child, 2 to hand over keys |
+| 2 | `subject` | text | The name of the child to collect or the person who receives the keys |
+| 3 | `place` | text | The location of the action |
+| 4 | `at_utc` | text | UTC minute in the exact ASCII format `YYYY-MM-DD HH:MM`, Gregorian years 1970 through 9999, hours 00 through 23, minutes 00 through 59 |
+
+Both labels are critical text. Each must have at most 128 UTF-8 bytes and no initial or final whitespace. Only the application supplies the action text.
+
+### Device admission and revocation proposals
+
+The intent type specifies the change. Both proposals use this map.
+
+| Key | Field | Type | Rule |
+| ---: | --- | --- | --- |
+| 1 | `device` | 32 bytes | Nonzero device identifier |
+| 2 | `bundle` | 64 bytes | Nonzero hash of the device key bundle |
+
+The requester selects an active paired device. The requester and the responder see the full identifier and bundle hash. The responder must compare the target with independent information. A signature records consent to the proposal only. It cannot add a pin, change trust, or replace a signed management event. The [device link](../../docs/adr/0041-verified-device-links.md) and [revocation](../../docs/adr/0039-persistent-requests.md) procedures still apply. Recovery approval requires a separate specification.

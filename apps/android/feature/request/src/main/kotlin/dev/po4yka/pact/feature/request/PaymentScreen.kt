@@ -189,7 +189,7 @@ private fun PaymentFields(input: PaymentInput, enabled: Boolean, change: (Paymen
 }
 
 @Composable
-private fun Field(
+internal fun Field(
     label: Int,
     value: String,
     enabled: Boolean,
