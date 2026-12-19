@@ -10,6 +10,7 @@
     final class RustTrialEngine: TrialEngine {
         let management: (any TrialManagementSigner)?
         private let exchange: TrialExchange
+        private let journal: (any TrialJournal)?
         private let queue = DispatchQueue(label: "dev.po4yka.pact.trial", qos: .userInitiated)
 
         init(signer: any TrialSigner, authorizationPrompts: Int, journal: (any TrialJournal)? = nil)
@@ -17,6 +18,7 @@
         {
             guard let prompts = UInt8(exactly: authorizationPrompts) else { throw .rejected }
             do {
+                self.journal = journal
                 management = signer as? any TrialManagementSigner
                 let native = TrialNativeBridge(signer: signer)
                 if let journal {
@@ -97,6 +99,7 @@
 
         func lock() {
             exchange.lock()
+            journal?.close()
         }
 
         func run<Value: Sendable>(

@@ -2,33 +2,32 @@
 
 #if DEBUG
     import Foundation
-    import LocalAuthentication
     import PactCoreFFI
     import PactRequests
     import Synchronization
 
     nonisolated extension TrialRequestSession: JournalSession {
         func unlock(reason: String) async throws {
-            guard let journal, let management = signer as? any TrialManagementSigner else {
+            guard persistent, let management = signer as? any TrialManagementSigner else {
                 throw TrialFailure.unavailable
             }
-            let prompt = PromptHandle()
+            let prompt = JournalUnlock(reason: reason)
             authorization.withLock { $0 = prompt }
             defer {
                 authorization.withLock { current in
                     if current === prompt { current = nil }
                 }
-                prompt.context.invalidate()
+                prompt.cancel()
             }
+            let journal: DeviceJournal
             do {
-                guard
-                    try await prompt.context.evaluatePolicy(
-                        .deviceOwnerAuthentication,
-                        localizedReason: reason
-                    )
-                else { throw ApprovalError.cancelled }
-            } catch let failure as LAError {
-                throw ApprovalError(failure.code)
+                journal = try await Task.detached { try prompt.open() }.value
+            } catch PactCoreError.cancelled {
+                throw ApprovalError.cancelled
+            }
+            guard authorization.withLock({ $0 === prompt }) else {
+                journal.close()
+                throw ApprovalError.cancelled
             }
             let made = try await TrialEngines.persistent(
                 signer: management,
@@ -87,7 +86,7 @@
                 defer { current = nil }
                 return current
             }
-            prompt?.context.invalidate()
+            prompt?.cancel()
         }
     }
 #endif

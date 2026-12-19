@@ -100,7 +100,7 @@ struct AppComposition {
                     signer: DeviceTrialSigner(),
                     deviceName: TrialDeviceName.normalized(UIDevice.current.name)
                         ?? TrialDeviceName.fallback,
-                    journal: DeviceJournal()
+                    persistent: true
                 )
                 return TrialSession(
                     model: InboxModel(session: requests, pairing: requests),

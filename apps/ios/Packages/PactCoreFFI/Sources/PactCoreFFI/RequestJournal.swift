@@ -78,6 +78,8 @@ public struct JournalSnapshot: Sendable {
         func commit(expected: Data, next: Data) throws
         /// The current boot identifier, with a process fallback.
         func bootID() -> String
+        /// Discards the session key after the exchange closes.
+        func close()
     }
 
     /// The two management keys have a separate purpose from the approval keys.

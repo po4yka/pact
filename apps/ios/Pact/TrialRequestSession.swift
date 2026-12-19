@@ -34,18 +34,18 @@
         let signer: any TrialDecisionSigner
         /// The device name in the pairing offer of this device.
         let deviceName: String
-        let journal: (any TrialJournal)?
-        let authorization = Mutex<PromptHandle?>(nil)
+        let persistent: Bool
+        let authorization = Mutex<JournalUnlock?>(nil)
         let engine = Mutex<(any TrialEngine)?>(nil)
 
         init(
             signer: any TrialDecisionSigner,
             deviceName: String = TrialDeviceName.fallback,
-            journal: (any TrialJournal)? = nil,
+            persistent: Bool = false,
             engine: (any TrialEngine)? = nil
         ) {
             self.signer = signer
-            self.journal = journal
+            self.persistent = persistent
             self.deviceName = deviceName
             self.engine.withLock { $0 = engine }
         }
@@ -57,7 +57,7 @@
         func currentEngine() throws(TrialFailure) -> any TrialEngine {
             try engine.withLock { current throws(TrialFailure) -> any TrialEngine in
                 if let current { return current }
-                guard journal == nil else { throw .cancelled }
+                guard !persistent else { throw .cancelled }
                 let made = try TrialEngines.make(
                     signer: signer,
                     authorizationPrompts: Self.authorizationPrompts
@@ -209,7 +209,7 @@
     /// because the core closes the exchange.
     nonisolated extension TrialRequestSession: PairingSession {
         func offer() async throws(PairingFailure) -> Data {
-            if journal != nil, engine.withLock({ $0 == nil }) {
+            if persistent, engine.withLock({ $0 == nil }) {
                 do { try await unlock(reason: ApprovalPromptReason.openJournal) } catch {
                     throw .failure
                 }

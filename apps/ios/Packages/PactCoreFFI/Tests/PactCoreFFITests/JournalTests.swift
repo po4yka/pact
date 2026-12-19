@@ -10,6 +10,8 @@
     private final class Storage: TrialJournal {
         let state = Mutex(Data())
 
+        let closed = Mutex(false)
+        func close() { closed.withLock { $0 = true } }
         func bootID() -> String { "boot" }
         func load() throws -> Data { state.withLock { $0 } }
 
@@ -67,6 +69,7 @@
             let id = try await pair(a, b)
             let packet = try await a.requestContactCheck()
             a.lock()
+            #expect(first.closed.withLock { $0 })
             a = try await open(true)
             let resumed = try await a.perform(.select(id))
             #expect(resumed.selected?.outgoing == packet)
@@ -102,6 +105,7 @@
             let event = try #require(created.revocation)
             _ = try await a.perform(.applyRevocation(event))
             a.lock()
+            #expect(first.closed.withLock { $0 })
             a = try await open(true)
             let list = try await a.perform(.list)
             #expect(list.contacts.isEmpty)

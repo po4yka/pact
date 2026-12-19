@@ -13,12 +13,25 @@
 
     nonisolated struct DeviceJournalTests {
         @Test func emptyAndOversizeUpdatesFailBeforeStorage() {
-            let journal = DeviceJournal(account: UUID().uuidString)
+            let journal = DeviceJournal(
+                account: UUID().uuidString,
+                wrappingKey: SymmetricKey(size: .bits256)
+            )
             for count in [0, DeviceJournal.maximum + 1] {
                 #expect(throws: TrialFailure.rejected) {
                     try journal.commit(expected: Data(), next: Data(count: count))
                 }
             }
+        }
+
+        @Test func aClosedJournalCannotReadTheAnchorOrOpenAnotherSession() throws {
+            let account = UUID().uuidString
+            let journal = DeviceJournal(account: account, wrappingKey: SymmetricKey(size: .bits256))
+            journal.close()
+            #expect(throws: TrialFailure.cancelled) { try journal.load() }
+            let access = JournalUnlock(reason: "Test", account: account)
+            access.cancel()
+            #expect(throws: PactCoreError.locked) { try access.open() }
         }
 
         @Test func theJournalRejectsWrongKeysAndChangedCiphertext() throws {
@@ -53,9 +66,24 @@
             }
         #endif
 
+        private func checkUpgrade(account: String, key: SymmetricKey, secret: Data) throws {
+            let journal = DeviceJournal(account: account, wrappingKey: key)
+            let other = DeviceJournal(account: account, wrappingKey: SymmetricKey(size: .bits256))
+            #expect(throws: (any Error).self) { try other.load() }
+            let item = DeviceItem(account: account)
+            let wrapped = try #require(try item.read())
+            let legacy = try AES.GCM.open(AES.GCM.SealedBox(combined: wrapped), using: key)
+            try item.replace(legacy)
+            #expect(throws: TrialFailure.rejected) { try journal.load() }
+            try journal.upgrade()
+            #expect(try journal.load() == secret)
+            #expect(try item.read()?.count == 61)
+        }
+
         @Test func theJournalRejectsStaleWritesAndCorruptRecords() throws {
             let account = UUID().uuidString
-            let journal = DeviceJournal(account: account)
+            let key = SymmetricKey(size: .bits256)
+            let journal = DeviceJournal(account: account, wrappingKey: key)
             let secret = Data(repeating: 42, count: 100)
             #if targetEnvironment(simulator)
                 if try !canProtectDirectory() {
@@ -87,7 +115,8 @@
                 return
             }
             try journal.commit(expected: Data(), next: secret)
-            #expect(try DeviceJournal(account: account).load() == secret)
+            #expect(try DeviceJournal(account: account, wrappingKey: key).load() == secret)
+            try checkUpgrade(account: account, key: key, secret: secret)
             #expect(try Data(contentsOf: first).range(of: secret) == nil)
             #expect(throws: TrialFailure.stale) {
                 try journal.commit(expected: Data(), next: secret)
