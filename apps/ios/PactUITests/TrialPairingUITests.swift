@@ -49,6 +49,11 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         target.tap()
     }
 
+    /// Audits a step when its anchor is still. Each step that does not show an
+    /// animated code also waits until the window is drawn: in CI run 50465674761
+    /// the audit of the decision sheet ran while the sheet still dimmed the page
+    /// behind it, and reported that page text as potentially inaccessible. The
+    /// code of a show step changes all the time, so that step does not wait.
     @MainActor
     private func audit(
         _ app: XCUIApplication,
@@ -59,6 +64,9 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         let anchor = element(app, identifier)
         XCTAssertTrue(anchor.waitForExistence(timeout: Self.timeout), identifier)
         waitUntilStill(anchor)
+        if !step.hasPrefix("show-") {
+            Self.waitUntilDrawn(app.windows.firstMatch)
+        }
         capture(app, name: "pairing-\(step)-\(configuration.name)")
         try auditInClearView(app) { issue in
             Self.isMeasuredClippedReport(issue, app: app, configuration: configuration)
