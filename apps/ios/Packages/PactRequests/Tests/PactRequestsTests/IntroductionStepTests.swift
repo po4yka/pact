@@ -81,6 +81,18 @@
             #expect(IntroductionStep.destination(step) == nil)
         }
 
+        @Test func introducedContactNeedsAttentionEvenOnApproval() {
+            let fact = ResultFact(subject: .contactLink(.introduced), status: .needsAttention)
+            let outcome = ApprovalOutcome(facts: [fact], headline: 0, decision: .approve)
+            #expect(ResultPresentation.feedback(for: outcome) == .warning)
+            #expect(
+                ResultPresentation.content(of: fact, locale: Locale(identifier: "en")).label
+                    == requestsText(
+                        "A linked phone introduced this contact. The keys were not compared in person."
+                    )
+            )
+        }
+
         @Test func previewResumeAndCancellationNeverAskForSignature() {
             let id = Data(repeating: 1, count: 32)
             #expect(!PortableAction.currentIntroduction.signs)

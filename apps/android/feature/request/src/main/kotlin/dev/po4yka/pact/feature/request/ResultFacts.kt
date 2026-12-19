@@ -62,8 +62,12 @@ private fun ResultFact.label(): String {
     return when (val subject = subject) {
         is FactSubject.ContactLink ->
             stringResource(
-                if (subject.verifiedInPerson && !failed) R.string.fact_link_verified
-                else R.string.fact_link_not_verified,
+                when {
+                    subject.origin == FactSubject.ContactLink.Origin.Introduced ->
+                        R.string.fact_link_introduced
+                    subject.verifiedInPerson && !failed -> R.string.fact_link_verified
+                    else -> R.string.fact_link_not_verified
+                },
             )
         FactSubject.ResponseOwner ->
             stringResource(

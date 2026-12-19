@@ -174,7 +174,22 @@ public sealed interface FactSubject {
     /**
      * The link to the contact. [verifiedInPerson] is true when the keys were verified in person.
      */
-    public data class ContactLink(public val verifiedInPerson: Boolean) : FactSubject
+    public data class ContactLink(public val origin: Origin) : FactSubject {
+        public enum class Origin {
+            InPerson,
+            Introduced,
+            Unverified,
+        }
+
+        public constructor(
+            verifiedInPerson: Boolean,
+        ) : this(
+            if (verifiedInPerson) Origin.InPerson else Origin.Unverified,
+        )
+
+        public val verifiedInPerson: Boolean
+            get() = origin == Origin.InPerson
+    }
 
     /** The response is from the permitted device of the contact. */
     public data object ResponseOwner : FactSubject

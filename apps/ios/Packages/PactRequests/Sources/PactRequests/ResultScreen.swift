@@ -91,6 +91,10 @@ enum ResultPresentation {
         switch fact.subject {
         case .contactLink(.verifiedInPerson):
             return requestsText("The keys were verified in person")
+        case .contactLink(.introduced):
+            return requestsText(
+                "A linked phone introduced this contact. The keys were not compared in person."
+            )
         case .contactLink(.notVerified):
             return requestsText("The keys were not verified in person")
         case .responseOwner:

@@ -333,6 +333,7 @@
             switch link {
             case .verifiedInPerson: self = .verifiedInPerson
             case .notVerified: self = .notVerified
+            case .introduced: self = .introduced
             }
         }
     }
