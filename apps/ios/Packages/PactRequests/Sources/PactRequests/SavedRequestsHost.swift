@@ -75,7 +75,7 @@ private struct DirectoryScreen: View {
                 #endif
                 contacts(snapshot)
                 #if DEBUG
-                    if !snapshot.contacts.isEmpty {
+                    if snapshot.hasIdentity {
                         Button(requestsText("Trust circle")) { circle = true }
                     }
                     Button(requestsText("Link devices")) { devices = true }

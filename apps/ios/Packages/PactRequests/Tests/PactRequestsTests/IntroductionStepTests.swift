@@ -3,6 +3,7 @@
 #if DEBUG
     import Foundation
     import PactCoreFFI
+    import PactDesign
     import Testing
 
     @testable import PactRequests

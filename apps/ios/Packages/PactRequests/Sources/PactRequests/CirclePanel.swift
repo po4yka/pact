@@ -43,6 +43,13 @@
                     if let peer {
                         updates(peer)
                     }
+                    if members.isEmpty && !model.busy && !failed {
+                        Text(
+                            requestsText(
+                                "Pair with a contact in person to send and receive requests."
+                            )
+                        )
+                    }
                     membership
                 }
                 .disabled(model.busy || reading)
