@@ -70,12 +70,13 @@ impl fmt::Debug for CriticalText {
 }
 
 /// Returns true for a control character (Unicode category Cc), a line or
-/// paragraph separator, each character of the table of invisible
-/// characters, and each code point of the table of code points without an
-/// assigned character.
+/// paragraph separator, U+2800 BRAILLE PATTERN BLANK, each character of the
+/// table of invisible characters, and each code point of the table of code
+/// points without an assigned character. U+2800 is a visible-category symbol
+/// (So) that fonts draw as empty space, so no Unicode property excludes it.
 fn is_prohibited(c: char) -> bool {
     c.is_control()
-        || matches!(c, '\u{2028}' | '\u{2029}')
+        || matches!(c, '\u{2028}' | '\u{2029}' | '\u{2800}')
         || in_table(&invisible::RANGES, c)
         || in_table(&unassigned::RANGES, c)
 }
