@@ -13,6 +13,7 @@ import java.io.InputStream
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 
 internal enum class Document(val mime: String, val extension: String, val limit: Int) {
@@ -68,13 +69,28 @@ internal suspend fun Context.readDocument(uri: Uri, type: Document): ByteArray =
         checkNotNull(contentResolver.openInputStream(uri)).use { it.readDocument(type) }
     }
 
-internal suspend fun Context.writeDocument(uri: Uri, type: Document, bytes: ByteArray) =
+internal suspend fun Context.writeDocument(
+    uri: Uri,
+    type: Document,
+    source: suspend () -> ByteArray,
+) =
     withContext(Dispatchers.IO) {
-        require(contentUri(uri) && bytes.size in 1..type.limit)
-        checkNotNull(contentResolver.openOutputStream(uri, "wt")).use { it.write(bytes) }
+        require(contentUri(uri))
+        checkNotNull(contentResolver.openOutputStream(uri, "wt")).use { stream ->
+            // Opening a provider can block until after a request expires.
+            check(isActive)
+            val bytes = source()
+            check(isActive)
+            require(bytes.size in 1..type.limit)
+            stream.write(bytes)
+        }
     }
 
-internal suspend fun Context.shareDocument(type: Document, bytes: ByteArray) {
+internal suspend fun Context.shareDocument(
+    type: Document,
+    bytes: ByteArray,
+    beforeShare: suspend () -> Unit = {},
+) {
     require(type != Document.Archive && bytes.size in 1..type.limit)
     val uri =
         withContext(Dispatchers.IO) {
@@ -92,6 +108,7 @@ internal suspend fun Context.shareDocument(type: Document, bytes: ByteArray) {
             .putExtra(Intent.EXTRA_STREAM, uri)
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     send.clipData = ClipData.newRawUri(null, uri)
+    beforeShare()
     startActivity(Intent.createChooser(send, null))
 }
 

@@ -124,6 +124,7 @@ class MainActivity : ComponentActivity() {
                 session == null -> null
                 else -> { onTask ->
                     val haptics by vault.hapticsEnabled.collectAsState()
+                    val shared = incoming
                     RequestsHost(
                         session.model,
                         onTask = onTask,
@@ -136,8 +137,8 @@ class MainActivity : ComponentActivity() {
                         transfers =
                             trialTransfers(
                                 session.model,
-                                incoming,
-                                { incoming = null },
+                                shared,
+                                { if (incoming === shared) incoming = null },
                                 haptics,
                                 vault::setHapticsEnabled,
                             ),

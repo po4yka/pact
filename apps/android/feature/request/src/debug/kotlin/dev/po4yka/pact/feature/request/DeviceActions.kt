@@ -182,7 +182,7 @@ private fun DeliverDeviceDocument(
         savePicker(Document.Device) { uri ->
             scope.launch {
                 attemptTransfer({ failed = true }) {
-                    context.writeDocument(uri, Document.Device, document.bytes)
+                    context.writeDocument(uri, Document.Device) { document.bytes }
                     close()
                     operation.notice = R.string.transfer_saved
                 }

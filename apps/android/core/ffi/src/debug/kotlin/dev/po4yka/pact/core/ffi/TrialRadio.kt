@@ -11,10 +11,10 @@ import dev.po4yka.pact.core.ffi.generated.trial.trialRadioService
 import java.util.UUID
 
 /** A single QR-bound packet. The Rust codec rejects gaps, oversized and mixed transfers. */
-public class TrialRadio(private val key: String, file: ByteArray?) {
+public class TrialRadio(private val key: String, private val prepare: (suspend () -> ByteArray)?) {
     public val service: UUID = trialCall { UUID.fromString(trialRadioService(key)) }
-    private val outgoing = file != null
-    private var data = if (file == null) byteArrayOf() else trialCall { trialRadioSeal(key, file) }
+    private val outgoing = prepare != null
+    private var data = byteArrayOf()
     private var total = 0u
     public var offset: Int = 0
         private set
@@ -22,8 +22,10 @@ public class TrialRadio(private val key: String, file: ByteArray?) {
     public val complete: Boolean
         get() = offset > 0 && offset == if (outgoing) data.size else total.toInt()
 
-    public fun read(limit: Int): ByteArray = trialCall {
+    public suspend fun read(limit: Int): ByteArray = trialCall {
         check(outgoing && !complete)
+        // The peer can take time to connect. Check delivery only when the first frame is due.
+        if (offset == 0) data = trialRadioSeal(key, checkNotNull(prepare).invoke())
         trialRadioFrame(data, offset.toUInt(), limit.toUInt()).also { offset += it.size - HEADER }
     }
 

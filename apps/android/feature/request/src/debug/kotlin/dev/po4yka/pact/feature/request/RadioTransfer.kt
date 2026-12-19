@@ -32,7 +32,9 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import dev.po4yka.pact.core.ffi.TrialRadio
 import java.nio.ByteBuffer
 import java.util.UUID
+import kotlin.coroutines.coroutineContext
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
@@ -59,12 +61,35 @@ internal fun invitationKey(text: String, sending: Boolean): String? {
 
 internal class RadioUi(val matrix: (String) -> QrMatrix, val scan: PairingScanner)
 
-private class RadioSession(val central: Boolean, val prepare: (((ByteArray) -> Unit) -> Unit)?)
+internal class RadioSession(
+    val central: Boolean,
+    val source: (suspend () -> ByteArray)?,
+) {
+    private var exchange: Job? = null
+    private var stopped = false
+
+    suspend fun run(block: suspend () -> Unit) {
+        if (stopped) return
+        exchange = coroutineContext[Job]
+        try {
+            block()
+        } finally {
+            exchange = null
+            stopped = true
+        }
+    }
+
+    // Do not wait for a frame or for composition disposal when the app pauses.
+    fun stop() {
+        stopped = true
+        exchange?.cancel()
+    }
+}
 
 @Composable
 internal fun RadioActions(
     ui: RadioUi,
-    prepare: (((ByteArray) -> Unit) -> Unit)?,
+    prepare: (suspend () -> ByteArray)?,
     beforeStart: (() -> Unit) -> Unit = { it() },
     complete: (ByteArray) -> Unit,
 ) {
@@ -97,14 +122,18 @@ internal fun RadioActions(
         RadioDialog(
             ui,
             session,
-            { active = null },
             {
+                session.stop()
+                active = null
+            },
+            {
+                session.stop()
                 notice = R.string.radio_failed
                 active = null
             },
         ) { bytes ->
             active = null
-            if (session.prepare != null) notice = R.string.radio_sent else complete(bytes)
+            if (session.source != null) notice = R.string.radio_sent else complete(bytes)
         }
     }
 }
@@ -117,18 +146,20 @@ private fun RadioDialog(
     fail: () -> Unit,
     complete: (ByteArray) -> Unit,
 ) {
-    val sending = session.prepare != null
+    val sending = session.source != null
     var transferring by remember(session) { mutableStateOf(false) }
-    var file by remember(session) { mutableStateOf<ByteArray?>(null) }
     var key by remember(session) { mutableStateOf<String?>(null) }
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    DisposableEffect(lifecycle) {
+    DisposableEffect(lifecycle, session) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_PAUSE) close()
         }
         lifecycle.addObserver(observer)
-        onDispose { lifecycle.removeObserver(observer) }
+        onDispose {
+            session.stop()
+            lifecycle.removeObserver(observer)
+        }
     }
     LaunchedEffect(session) {
         if (!session.central) attemptTransfer(fail) { key = TrialRadio.newKey() }
@@ -136,21 +167,18 @@ private fun RadioDialog(
         fail()
     }
     LaunchedEffect(session, key) {
-        if (key != null) session.prepare?.invoke { file = it }
-    }
-    LaunchedEffect(session, key, file) {
         val secret = key ?: return@LaunchedEffect
-        val bytes = file
-        if (sending && bytes == null) return@LaunchedEffect
-        attemptTransfer(fail) {
-            check(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
-            val packet =
-                withContext(Dispatchers.IO) {
-                    val radio = TrialRadio(secret, bytes)
-                    context.radioExchange(session, radio) { transferring = true }
-                }
-            check(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
-            complete(packet)
+        session.run {
+            attemptTransfer(fail) {
+                check(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
+                val packet =
+                    withContext(Dispatchers.IO) {
+                        val radio = TrialRadio(secret, session.source)
+                        context.radioExchange(session, radio) { transferring = true }
+                    }
+                check(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
+                complete(packet)
+            }
         }
     }
     AlertDialog(
@@ -160,10 +188,7 @@ private fun RadioDialog(
             Column {
                 val secret = key
                 when {
-                    !session.central &&
-                        secret != null &&
-                        !transferring &&
-                        (!sending || file != null) -> {
+                    !session.central && secret != null && !transferring -> {
                         Text(stringResource(R.string.radio_display))
                         QrImage(
                             rememberQrMatrix(
@@ -206,10 +231,10 @@ private suspend fun Context.radioExchange(
     check(checkSelfPermission(BLUETOOTH_CONNECT) == PERMISSION_GRANTED)
     return if (session.central) {
         check(checkSelfPermission(BLUETOOTH_SCAN) == PERMISSION_GRANTED)
-        CentralTransfer().transfer(manager, radio, session.prepare != null)
+        CentralTransfer().transfer(manager, radio, session.source != null)
     } else {
         check(checkSelfPermission(BLUETOOTH_ADVERTISE) == PERMISSION_GRANTED)
         PeripheralTransfer(radio.service, hide)
-            .transfer(this, manager, radio, session.prepare != null)
+            .transfer(this, manager, radio, session.source != null)
     }
 }

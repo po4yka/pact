@@ -2,12 +2,96 @@
 
 package dev.po4yka.pact.feature.request
 
+import dev.po4yka.pact.core.ffi.PersistentRequests
+import dev.po4yka.pact.core.ffi.ResumedContact
+import dev.po4yka.pact.core.ffi.SavedContact
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class RadioTransferTest {
+    @Test
+    fun stoppingAnInvitationCancelsTheExchangeBeforeDisposalAndPreventsRestart() = runTest {
+        val session = RadioSession(false, null)
+        var started = false
+        val active = launch {
+            session.run {
+                started = true
+                awaitCancellation()
+            }
+        }
+        runCurrent()
+        assertTrue(started)
+        session.stop()
+        assertTrue(active.isCancelled)
+        session.run { error("A stopped invitation started again") }
+    }
+
+    @Test
+    fun expiryWhileWaitingForThePeerPreventsTheFirstFrame() = runTest {
+        val engine = Directory()
+        val model = InboxModel(engine, backgroundScope, authorizeDirectory = { true })
+        model.unlock()
+        runCurrent()
+        model.select(engine.first)
+        runCurrent()
+        model.send(SendKind.Request)
+        val screen = model.route.value as RequestRoute.Send
+        val session =
+            RadioSession(
+                false,
+                { checkNotNull(model.awaitPacket(screen)) },
+            )
+        runCurrent()
+        engine.cancelPending()
+        session.run {
+            val failed = runCatching { checkNotNull(session.source).invoke() }.exceptionOrNull()
+            assertTrue(failed is IllegalStateException)
+        }
+        assertEquals(InboxMessage.NotSendable, model.state.value.message)
+        session.stop()
+    }
+
+    @Test
+    fun fullSizeBinaryFilesDoNotPassThroughTheClipboardLimit() = runTest {
+        val directory = Directory()
+        val full = ByteArray(Document.Packet.limit) { it.toByte() }
+        assertNull(CapsuleText.decode(CapsuleText.encode(full)))
+        var received: ByteArray? = null
+        val engine =
+            object : PersistentRequests by directory {
+                override suspend fun select(contact: SavedContact): ResumedContact {
+                    directory.select(contact)
+                    return ResumedContact(contact, full.copyOf(), null, null)
+                }
+
+                override suspend fun accept(reply: ByteArray) =
+                    directory.accept(reply).also {
+                        received = reply
+                    }
+            }
+        val model = InboxModel(engine, backgroundScope, authorizeDirectory = { true })
+        model.unlock()
+        runCurrent()
+        model.select(directory.first)
+        runCurrent()
+        model.send(SendKind.Request)
+        val sent = model.awaitPacket(model.route.value as RequestRoute.Send)
+        model.back()
+        model.receivePacket(sent)
+        runCurrent()
+        assertArrayEquals(full, sent)
+        assertArrayEquals(full, received)
+    }
+
     @Test
     fun onlyTheOppositeRoleAcceptsACanonicalInvitation() {
         val key = "0123456789abcdef".repeat(4)

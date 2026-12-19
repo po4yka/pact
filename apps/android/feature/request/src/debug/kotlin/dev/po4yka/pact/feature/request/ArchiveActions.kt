@@ -33,6 +33,7 @@ import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.ArchiveOperations
 import dev.po4yka.pact.core.ffi.PortableArchive
 import dev.po4yka.pact.core.ffi.RecoveredData
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 private const val KEY_LENGTH = 64
@@ -70,28 +71,41 @@ private fun ExportArchive(
     var confirm by remember { mutableStateOf(false) }
     var pending by remember { mutableStateOf<PortableArchive?>(null) }
     var key by remember { mutableStateOf<String?>(null) }
+    fun discard() {
+        pending?.close()
+        pending = null
+    }
+    DisposableEffect(operation) { onDispose { discard() } }
     val save =
-        savePicker(Document.Archive, { pending = null }) { uri ->
+        savePicker(Document.Archive, ::discard) { uri ->
             val result = pending
-            pending = null
             if (result != null)
                 scope.launch {
                     attemptTransfer({ operation.notice = R.string.archive_failed }) {
-                        context.writeDocument(uri, Document.Archive, result.file)
-                        lifecycle.withResumed { key = result.recoveryKey }
+                        try {
+                            context.writeDocument(uri, Document.Archive) { result.file }
+                            lifecycle.withResumed { key = result.takeRecoveryKey() }
+                        } finally {
+                            discard()
+                        }
                     }
                 }
         }
-    TransferButton(R.string.archive_export) { confirm = true }
+    TransferButton(R.string.archive_export) { if (pending == null) confirm = true }
     if (confirm)
         TransferConfirm(
             stringResource(R.string.archive_warning),
             {
                 confirm = false
                 operation.run(R.string.archive_failed) {
-                    pending = archive.exportArchive(haptics)
+                    val archiveFile = archive.exportArchive(haptics)
+                    if (!scope.isActive) {
+                        archiveFile.close()
+                        return@run
+                    }
+                    pending = archiveFile
                     attemptTransfer({
-                        pending = null
+                        discard()
                         operation.notice = R.string.archive_failed
                     }) {
                         save()

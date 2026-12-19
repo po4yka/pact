@@ -17,6 +17,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -26,7 +27,9 @@ import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.TransferPacket
 import dev.po4yka.pact.core.ffi.decodeFile
 import dev.po4yka.pact.core.ffi.encodeFile
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 fun transferSlots(
     model: InboxModel,
@@ -51,16 +54,15 @@ fun transferSlots(
         },
         send = { screen ->
             key(screen) {
-                SendFiles(model, radio) { send ->
-                    model.deliver(screen) { text ->
-                        send(encodeFile(checkNotNull(CapsuleText.decode(text)), false))
-                    }
+                SendFiles(model, radio) {
+                    val packet = withContext(Dispatchers.Main) { model.awaitPacket(screen) }
+                    encodeFile(checkNotNull(packet), false)
                 }
             }
         },
         revoke = { text ->
-            SendFiles(model, radio) { send ->
-                send(encodeFile(checkNotNull(RevocationText.decode(text)), true))
+            SendFiles(model, radio) {
+                encodeFile(checkNotNull(RevocationText.decode(text)), true)
             }
         },
     )
@@ -122,6 +124,7 @@ private fun ReceiveFiles(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val latest by rememberUpdatedState(input)
     var received by remember { mutableStateOf<TransferPacket?>(null) }
     var notice by remember { mutableStateOf<Int?>(null) }
     val failed = { notice = R.string.transfer_error }
@@ -135,16 +138,16 @@ private fun ReceiveFiles(
                         val revoke = RevocationText.decode(text)
                         encodeFile(revoke ?: checkNotNull(CapsuleText.decode(text)), revoke != null)
                     }
-                received = decodeFile(file)
+                if (value === input && value !== latest) return@attemptTransfer
+                val packet = decodeFile(file)
+                if (value === input && (packet.revocation || book.selected != null)) consumed()
+                received = packet
             }
         }
     }
     if (input != null) {
         Text(stringResource(R.string.transfer_waiting))
-        TransferButton(R.string.transfer_shared) {
-            consumed()
-            receive(input)
-        }
+        TransferButton(R.string.transfer_shared) { receive(input) }
         TransferButton(R.string.confirm_cancel, consumed)
     }
     TransferButton(R.string.transfer_open, documentPicker() { receive(IncomingTransfer(it, null)) })
@@ -170,7 +173,7 @@ private fun ReceiveFiles(
                     stringResource(R.string.transfer_check, selected.label),
                     {
                         received = null
-                        model.withSelection(book) { model.paste(CapsuleText.encode(packet.packet)) }
+                        model.withSelection(book) { model.receivePacket(packet.packet) }
                     },
                     { received = null },
                 )
@@ -179,7 +182,7 @@ private fun ReceiveFiles(
 }
 
 @Composable
-private fun SendFiles(model: InboxModel, radio: RadioUi, deliver: ((ByteArray) -> Unit) -> Unit) {
+private fun SendFiles(model: InboxModel, radio: RadioUi, deliver: suspend () -> ByteArray) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var notice by remember { mutableStateOf<Int?>(null) }
@@ -190,12 +193,10 @@ private fun SendFiles(model: InboxModel, radio: RadioUi, deliver: ((ByteArray) -
     }
     val save =
         savePicker(Document.Packet) { uri ->
-            deliver { bytes ->
-                scope.launch {
-                    attemptTransfer(failed) {
-                        context.writeDocument(uri, Document.Packet, bytes)
-                        notice = R.string.transfer_saved
-                    }
+            scope.launch {
+                attemptTransfer(failed) {
+                    context.writeDocument(uri, Document.Packet, deliver)
+                    notice = R.string.transfer_saved
                 }
             }
         }
@@ -203,9 +204,12 @@ private fun SendFiles(model: InboxModel, radio: RadioUi, deliver: ((ByteArray) -
         TransferButton(R.string.transfer_save) { explain(save) }
         TransferButton(R.string.transfer_share) {
             explain {
-                deliver { file ->
-                    scope.launch {
-                        attemptTransfer(failed) { context.shareDocument(Document.Packet, file) }
+                scope.launch {
+                    attemptTransfer(failed) {
+                        val file = deliver()
+                        context.shareDocument(Document.Packet, file) {
+                            check(file.contentEquals(deliver()))
+                        }
                     }
                 }
             }
