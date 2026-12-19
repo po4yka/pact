@@ -48,8 +48,10 @@ impl Session {
         let message = request.to_be_signed()?;
         let total = e.prompts.get();
         let classic = e.callback(|n| n.sign_classic(message.clone(), step(1, total)))?;
+        e.check_snapshot(&self.journal.original)?;
         deadline.check(local_time(e)?)?;
         let quantum = e.callback(|n| n.sign_quantum(message.clone(), step(total, total)))?;
+        e.check_snapshot(&self.journal.original)?;
         deadline.check(local_time(e)?)?;
         let content = capsule::signed(&message, &raw_signature(&classic)?, &quantum, None)?;
         let mut bound = pair.bind(&content, true, start)?;
@@ -130,7 +132,7 @@ impl Session {
             return Err(Stale);
         };
         let Reviewing { request, approval } = &mut **reviewing;
-        let mut signer = NativeSigner::new(e, pair.local.endpoint.epoch);
+        let mut signer = NativeSigner::new(e, pair.local.endpoint.epoch, &self.journal.original);
         let response =
             approval.sign_response(request, &pins, &route, (id, decision), &mut signer)?;
         let content = capsule::signed(

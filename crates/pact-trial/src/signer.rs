@@ -57,16 +57,26 @@ impl From<AuthorizationStep> for TrialStep {
 pub(crate) struct NativeSigner<'a> {
     exchange: &'a TrialExchange,
     epoch: DeviceEpoch,
+    original: &'a [u8],
 }
 
 impl<'a> NativeSigner<'a> {
-    pub(crate) const fn new(exchange: &'a TrialExchange, epoch: DeviceEpoch) -> Self {
-        Self { exchange, epoch }
+    pub(crate) const fn new(
+        exchange: &'a TrialExchange,
+        epoch: DeviceEpoch,
+        original: &'a [u8],
+    ) -> Self {
+        Self {
+            exchange,
+            epoch,
+            original,
+        }
     }
 }
 
 impl ResponseSigner for NativeSigner<'_> {
     fn now(&mut self) -> std::result::Result<LocalTime, ErrorCategory> {
+        self.exchange.check_snapshot(self.original)?;
         Ok(local_time(self.exchange)?)
     }
 

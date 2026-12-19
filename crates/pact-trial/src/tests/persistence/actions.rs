@@ -170,3 +170,32 @@ fn a_proposal_requires_the_active_target_and_its_exact_bundle() {
     );
     assert_eq!(a.open().history().unwrap().len(), 1);
 }
+
+#[test]
+fn revocation_during_a_proposal_stops_the_second_signature_on_both_devices() {
+    for incoming in [false, true] {
+        let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+        let id = a.link(&b).unwrap();
+        let target = a.link(&c).unwrap();
+        let device = a.open().device_target(target.clone()).unwrap();
+        let proposal = TrialReviewTerms::DeviceAdmission { device };
+        let phone = if incoming { &b } else { &a };
+        let native = phone.native();
+        let calls = native.log.clone();
+        let hooks = native.hooks.clone();
+        let exchange =
+            crate::TrialExchange::persistent(native, 2, Box::new(phone.store.clone())).unwrap();
+        exchange.select(id.clone()).unwrap();
+        let outcome = if incoming {
+            let packet = a.selected(&id).request_action(proposal).unwrap();
+            let review = exchange.review(packet).unwrap();
+            assert!(hooks.revoke_on_sign.set((phone.open(), id)).is_ok());
+            exchange.decide(review.operation_id, TrialDecision::Approve)
+        } else {
+            assert!(hooks.revoke_on_sign.set((phone.open(), target)).is_ok());
+            exchange.request_action(proposal)
+        };
+        assert_eq!(calls.lock().unwrap().as_slice(), &[('c', 1, 2)]);
+        assert_eq!(outcome, Err(TrialError::Stale));
+    }
+}
