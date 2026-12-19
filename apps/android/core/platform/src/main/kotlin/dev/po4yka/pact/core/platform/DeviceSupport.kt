@@ -39,10 +39,27 @@ public fun readDeviceSupport(context: Context): DeviceSupport? =
             strongBox = packages.hasSystemFeature(PackageManager.FEATURE_STRONGBOX_KEYSTORE),
             hardwareMlDsa =
                 packages.hasSystemFeature(PackageManager.FEATURE_HARDWARE_KEYSTORE, KEYMINT_5),
-            protectedConfirmation = ConfirmationPrompt.isSupported(context),
+            protectedConfirmation =
+                protectedConfirmationSupported { ConfirmationPrompt.isSupported(context) },
         )
     } catch (_: RuntimeException) {
         null
+    }
+
+/**
+ * Whether the device can show a Protected Confirmation prompt (docs/ARCHITECTURE.md §14.4). Few
+ * devices support the feature, and AOSP once deprecated it and then reverted the change. A failure
+ * of [query], also a missing method in a later platform, therefore reports no support. It does not
+ * make the rest of the [DeviceSupport] report unknown, and no other part of the report depends on
+ * it.
+ */
+internal fun protectedConfirmationSupported(query: () -> Boolean): Boolean =
+    try {
+        query()
+    } catch (_: RuntimeException) {
+        false
+    } catch (_: LinkageError) {
+        false
     }
 
 internal fun authenticationSupport(secure: Boolean, check: (Int) -> Int): AuthenticationSupport {
