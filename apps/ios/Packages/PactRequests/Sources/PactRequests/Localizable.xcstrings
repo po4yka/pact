@@ -902,19 +902,19 @@
         }
       }
     },
-    "On the primary phone, select the linked phone. On the other two phones, select the primary phone. Exchange the files within five minutes. Check every fingerprint." : {
+    "On the primary phone, select the linked phone. On the other two phones, select the primary phone. Exchange the files within five minutes. Check each fingerprint. Resume opens the saved introduction even if you selected a different phone. Check the recipient before sharing." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "On the primary phone, select the linked phone. On the other two phones, select the primary phone. Exchange the files within five minutes. Check every fingerprint."
+            "value" : "On the primary phone, select the linked phone. On the other two phones, select the primary phone. Exchange the files within five minutes. Check each fingerprint. Resume opens the saved introduction even if you selected a different phone. Check the recipient before sharing."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На основном телефоне выберите связанный телефон. На двух других выберите основной. Обменяйтесь файлами за пять минут. Сверяйте каждый отпечаток."
+            "value" : "На основном телефоне выберите связанный телефон. На двух других выберите основной. Обменяйтесь файлами за пять минут. Сверяйте каждый отпечаток. Если вы выбрали другой телефон, при возобновлении всё равно откроется сохранённый обмен. Проверьте получателя перед отправкой."
           }
         }
       }
@@ -1191,19 +1191,19 @@
         }
       }
     },
-    "Send this file to the selected contact." : {
+    "Send this file to the contact shown below." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Send this file to the selected contact."
+            "value" : "Send this file to the contact shown below."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отправьте этот файл выбранному контакту."
+            "value" : "Отправьте этот файл контакту, указанному ниже."
           }
         }
       }

@@ -6,46 +6,57 @@
     import PactDesign
     import SwiftUI
 
-    enum IntroductionStep {
-        static func question(_ step: Int) -> LocalizedStringResource? {
-            switch step {
-            case 1:
+    enum IntroductionStep: Int {
+        case consentRequest = 1
+        case consent = 2
+        case disclosure = 3
+        case offer = 4
+        case forwardedOffer = 5
+        case challenge = 6
+        case proof = 7
+        case acknowledgement = 8
+        case complete = 9
+
+        var question: LocalizedStringResource? {
+            switch self {
+            case .consentRequest:
                 requestsText(
                     "Allow the primary phone to share your device card with this linked phone? The card includes your name, device ID and public keys."
                 )
-            case 2:
+            case .consent:
                 requestsText(
                     "The contact agreed. Share only this contact’s card with your linked phone?"
                 )
-            case 3:
+            case .disclosure:
                 requestsText(
                     "Accept the contact introduced by your primary phone and start a direct key check? You have not met in person through this process."
                 )
-            case 4: requestsText("Send your linked phone’s signed offer to this contact?")
-            case 5:
+            case .offer: requestsText("Send your linked phone’s signed offer to this contact?")
+            case .forwardedOffer:
                 requestsText(
                     "Start a direct key check with this linked phone? The primary phone cannot answer for it."
                 )
-            case 6:
+            case .challenge:
                 requestsText("Answer this contact’s key check and ask them to confirm their key?")
-            case 7, 8:
+            case .proof, .acknowledgement:
                 requestsText(
                     "Add this device after direct key confirmation? This introduction does not include an in-person comparison."
                 )
-            default: nil
+            case .complete: nil
             }
         }
 
-        static func destination(_ step: Int) -> LocalizedStringResource? {
-            switch step {
-            case 1, 5, 7: requestsText("Send this file to the selected contact.")
-            case 2, 4: requestsText("Send this file to the primary phone.")
-            case 3, 6: requestsText("Send this file to the linked phone.")
-            case 8:
+        var destination: LocalizedStringResource? {
+            switch self {
+            case .consentRequest, .forwardedOffer, .proof:
+                requestsText("Send this file to the contact shown below.")
+            case .consent, .offer: requestsText("Send this file to the primary phone.")
+            case .disclosure, .challenge: requestsText("Send this file to the linked phone.")
+            case .acknowledgement:
                 requestsText(
                     "Contact added. Send this last file to the linked phone to finish its check."
                 )
-            default: nil
+            case .complete: nil
             }
         }
     }
@@ -73,7 +84,7 @@
                     Section {
                         Text(
                             requestsText(
-                                "On the primary phone, select the linked phone. On the other two phones, select the primary phone. Exchange the files within five minutes. Check every fingerprint."
+                                "On the primary phone, select the linked phone. On the other two phones, select the primary phone. Exchange the files within five minutes. Check each fingerprint. Resume opens the saved introduction even if you selected a different phone. Check the recipient before sharing."
                             )
                         )
                         Text(verbatim: label(contact)).font(.body.monospaced())
@@ -159,9 +170,10 @@
         }
 
         @ViewBuilder private func delivery(_ value: ContactIntroduction) -> some View {
-            if value.step == 9 {
+            let step = IntroductionStep(rawValue: value.step)
+            if step == .complete, value.packet.isEmpty {
                 Text(requestsText("Contact added after direct key confirmation."))
-            } else if let target = IntroductionStep.destination(value.step) {
+            } else if let target = step?.destination, !value.packet.isEmpty {
                 Section {
                     Text(target)
                     Text(verbatim: value.peerName + "\n" + value.peerID).font(.body.monospaced())
@@ -196,7 +208,7 @@
                     case .introduction(let preview?) = await model.portable(
                         .previewIntroduction(contact.id, bytes)
                     ),
-                    let question = IntroductionStep.question(preview.step)
+                    let question = IntroductionStep(rawValue: preview.step)?.question
                 else { failed = true; return }
                 pending = IntroductionReview(
                     action: .advanceIntroduction(contact.id, bytes),
