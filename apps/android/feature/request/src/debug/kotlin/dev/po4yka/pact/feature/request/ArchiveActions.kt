@@ -32,7 +32,6 @@ import androidx.lifecycle.withResumed
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.ArchiveOperations
 import dev.po4yka.pact.core.ffi.PortableArchive
-import dev.po4yka.pact.core.ffi.RecoveredData
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
@@ -53,7 +52,9 @@ internal fun ArchiveActions(
     Column {
         if (book.hasIdentity) {
             ExportArchive(archive, operation, haptics)
-            HistoricalData(archive, operation, applyHaptics)
+            HistoricalData(archive, operation, applyHaptics) {
+                model.withSelection(book, model::startPairing)
+            }
         } else RestoreArchive(archive, operation, model::restored)
     }
     operation.Status()
@@ -222,19 +223,28 @@ private fun HistoricalData(
     archive: ArchiveOperations,
     operation: DirectoryOperation,
     applyHaptics: (Boolean) -> Unit,
+    pair: () -> Unit,
 ) {
-    var data by remember { mutableStateOf<RecoveredData?>(null) }
+    var data by remember { mutableStateOf<RecoveryGuide?>(null) }
     var clear by remember { mutableStateOf(false) }
     TransferButton(R.string.archive_records) {
         operation.run(R.string.archive_failed) {
-            val records = archive.recoveredData()
-            if (records.haptics == null && records.history.isEmpty() && records.contacts.isEmpty())
-                operation.notice = R.string.archive_empty
-            else data = records
+            val guide = RecoveryGuide(archive.recoveredData(), archive.replacementPlan())
+            if (guide.empty) operation.notice = R.string.archive_empty else data = guide
         }
     }
-    data?.let { records ->
-        RecoveryDialog(records, { data = null }, { clear = true }) { setting ->
+    data?.let { guide ->
+        val pick = replacementPicker(archive, operation)
+        RecoveryDialog(
+            guide,
+            { data = null },
+            { clear = true },
+            pick,
+            {
+                data = null
+                pair()
+            },
+        ) { setting ->
             applyHaptics(setting)
             operation.notice = R.string.archive_applied
         }
@@ -256,16 +266,20 @@ private fun HistoricalData(
 
 @Composable
 private fun RecoveryDialog(
-    records: RecoveredData,
+    guide: RecoveryGuide,
     close: () -> Unit,
     clear: () -> Unit,
+    pick: () -> Unit,
+    pair: () -> Unit,
     applyHaptics: (Boolean) -> Unit,
 ) {
+    val records = guide.records
     AlertDialog(
         onDismissRequest = close,
         title = { Text(stringResource(R.string.archive_records)) },
         text = {
             LazyColumn {
+                replacementSteps(guide, pick, pair)
                 item { Text(stringResource(R.string.archive_history)) }
                 records.haptics?.let { value ->
                     item {
