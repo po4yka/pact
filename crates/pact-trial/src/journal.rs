@@ -191,6 +191,7 @@ pub(crate) struct Pin {
     pub(crate) received: Secret,
     pub(crate) revoked: bool,
     pub(crate) evidence: Vec<u8>,
+    pub(crate) rotation: crate::rotation::State,
     pub(crate) live: Option<Live>,
 }
 
@@ -207,6 +208,8 @@ pub(crate) struct Journal {
     pub(crate) pins: Vec<Pin>,
     pub(crate) links: Vec<crate::devices::Link>,
     pub(crate) restored: Secret,
+    pub(crate) introductions: crate::introduction::Introductions,
+    pub(crate) circle: std::collections::BTreeSet<Id>,
     pub(crate) rows: Vec<TrialHistory>,
     seen: std::collections::BTreeSet<(Id, Id)>,
     pub(crate) approved: bool,
@@ -324,6 +327,7 @@ impl Journal {
     }
 
     pub(crate) fn expire(&mut self, now: Reading) {
+        self.introductions.expire(now);
         for pin in &mut self.pins {
             if let Some(live) = &mut pin.live {
                 if let Some(next) = live.window.advance(now) {
@@ -350,6 +354,8 @@ impl Journal {
             .find(|p| p.id == id && !p.revoked)
             .ok_or(Stale)?;
         let device_name = Card::read(&pin.peer)?.name.as_str().to_owned();
+        self.introductions.invalidate(id);
+        pin.rotation = crate::rotation::State::default();
         pin.revoked = true;
         pin.evidence = evidence.to_vec();
         pin.live = None;

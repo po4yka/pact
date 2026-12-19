@@ -1,10 +1,13 @@
 // SPDX-License-Identifier: MPL-2.0
 
 mod actions;
+mod circle;
 mod deferred;
 mod devices;
+mod introduction;
 mod notifications;
 mod recovery;
+mod rotation;
 mod transfer;
 
 use super::{

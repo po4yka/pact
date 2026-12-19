@@ -51,12 +51,13 @@ impl Journal {
             return Err(Rejected);
         }
         let mut r = Reader::new(&original);
-        let extended = match r.array_in(7..=9)? {
-            7 => false,
-            9 => true,
+        let version = match r.array_in(7..=11)? {
+            7 => 1,
+            9 => 2,
+            11 => 3,
             _ => return Err(Rejected),
         };
-        r.require(if extended { 2 } else { 1 })?;
+        r.require(version)?;
         let profile = Profile {
             card: r.bytes(8192)?.to_vec(),
             seed: Zeroizing::new(r.fixed()?),
@@ -85,15 +86,31 @@ impl Journal {
                 return Err(Rejected);
             }
         }
-        if extended {
-            journal.read_extension(&mut r)?;
-        }
+        journal.read_extra(&mut r, version)?;
         r.finish()?;
         if journal.encode()? != original {
             return Err(Rejected);
         }
         journal.original = original;
         Ok(journal)
+    }
+
+    fn read_extra(&mut self, r: &mut Reader<'_>, version: u64) -> Result<()> {
+        if version >= 2 {
+            self.read_extension(r)?;
+        }
+        if version == 3 {
+            self.introductions = crate::introduction::Introductions::decode(
+                r.bytes(crate::introduction::MAX_STATE)?,
+            )?;
+            for _ in 0..r.array_in(0..=MAX_PINS)? {
+                let id = r.fixed()?;
+                if !self.pins.iter().any(|pin| pin.id == id) || !self.circle.insert(id) {
+                    return Err(Rejected);
+                }
+            }
+        }
+        Ok(())
     }
 
     fn read_extension(&mut self, r: &mut Reader<'_>) -> Result<()> {
@@ -120,9 +137,18 @@ impl Journal {
             return Err(Unavailable);
         }
         let mut w = Writer::with_cleanup(zeroize::Zeroize::zeroize);
-        let extended = !self.links.is_empty() || !self.restored.is_empty();
-        w.array(if extended { 9 } else { 7 })?;
-        w.uint(if extended { 2 } else { 1 })?;
+        let continuity = !self.introductions.is_empty()
+            || !self.circle.is_empty()
+            || self.pins.iter().any(|p| !p.rotation.is_empty());
+        let (fields, version) = if continuity {
+            (11, 3)
+        } else if !self.links.is_empty() || !self.restored.is_empty() {
+            (9, 2)
+        } else {
+            (7, 1)
+        };
+        w.array(fields)?;
+        w.uint(version)?;
         w.bytes(&profile.card)?;
         w.bytes(profile.seed.as_slice())?;
         w.uint(u64::from(self.approved))?;
@@ -141,23 +167,34 @@ impl Journal {
             w.bytes(id)?;
             w.bytes(request)?;
         }
-        if extended {
+        self.write_extra(&mut w, version)?;
+        if w.byte_count().saturating_add(reserve) > LIMIT {
+            return Err(Unavailable);
+        }
+        Ok(Zeroizing::new(w.finish()))
+    }
+    fn write_extra(&self, w: &mut Writer, version: u64) -> Result<()> {
+        if version >= 2 {
             w.array(size(self.links.len())?)?;
             for link in &self.links {
                 w.bytes(&link.event)?;
             }
             w.bytes(&self.restored)?;
         }
-        if w.byte_count().saturating_add(reserve) > LIMIT {
-            return Err(Unavailable);
+        if version == 3 {
+            w.bytes(&self.introductions.encode()?)?;
+            w.array(size(self.circle.len())?)?;
+            for id in &self.circle {
+                w.bytes(id)?;
+            }
         }
-        Ok(Zeroizing::new(w.finish()))
+        Ok(())
     }
 }
 
 impl Pin {
     fn read(r: &mut Reader<'_>) -> Result<Self> {
-        r.array(8)?;
+        let rotated = r.array_in(8..=9)? == 9;
         let head = r.fixed()?;
         let id = r.fixed()?;
         let peer = r.bytes(8192)?.to_vec();
@@ -176,6 +213,14 @@ impl Pin {
             }),
             _ => return Err(Rejected),
         };
+        let rotation = if rotated {
+            if revoked {
+                return Err(Rejected);
+            }
+            crate::rotation::State::decode(r.bytes(65_536)?)?
+        } else {
+            crate::rotation::State::default()
+        };
         Ok(Self {
             device,
             id,
@@ -185,6 +230,7 @@ impl Pin {
             received,
             revoked,
             evidence,
+            rotation,
             live,
         })
     }
@@ -200,7 +246,7 @@ impl Pin {
             0
         };
         let mut reserve = if self.revoked { 0usize } else { 254 };
-        w.array(8)?;
+        w.array(if self.rotation.is_empty() { 8 } else { 9 })?;
         w.bytes(&self.head)?;
         w.bytes(&self.id)?;
         w.bytes(&self.peer)?;
@@ -215,6 +261,9 @@ impl Pin {
             w.uint(tag(live.status)?)?;
         } else {
             w.array(0)?;
+        }
+        if !self.rotation.is_empty() {
+            w.bytes(&self.rotation.encode()?)?;
         }
         Ok(reserve.saturating_add(evidence))
     }
