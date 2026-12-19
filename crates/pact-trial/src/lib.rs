@@ -22,6 +22,7 @@
 mod action;
 mod archive;
 mod capsule;
+mod deferred;
 mod devices;
 mod error;
 mod exchange;

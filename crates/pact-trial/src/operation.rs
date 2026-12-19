@@ -19,8 +19,8 @@ use crate::{
 };
 use pact_crypto::vault::SystemEntropy;
 use pact_protocol::{
-    ContactLink, CriticalText, Decision, KeyDataStatus, LocalReview, PreparedApproval,
-    ResultContext, SessionBinding, TrustState,
+    ContactLink, CriticalText, Decision, FreshnessProfile, KeyDataStatus, LocalReview,
+    PreparedApproval, ResultContext, SessionBinding, TrustState,
     binding::{Deadline, Direction},
     response::Received,
 };
@@ -38,12 +38,25 @@ impl Session {
         e: &TrialExchange,
         terms: &TrialReviewTerms,
     ) -> Result<Vec<u8>> {
+        self.request_with_profile(e, terms, FreshnessProfile::Interactive)
+    }
+
+    pub(crate) fn request_with_profile(
+        &mut self,
+        e: &TrialExchange,
+        terms: &TrialReviewTerms,
+        freshness: FreshnessProfile,
+    ) -> Result<Vec<u8>> {
         if !self.operation.is_idle() {
             return Err(Stale);
         }
         let start = local_time(e)?;
         let pair = self.pairing.ready()?;
-        let request = pair.request(start, terms.intent(pair.local.member, &self.journal)?)?;
+        let request = pair.request(
+            start,
+            terms.intent(pair.local.member, &self.journal)?,
+            freshness,
+        )?;
         let mut deadline = Deadline::start(&request.request, start)?;
         let message = request.to_be_signed()?;
         let total = e.prompts.get();
@@ -75,6 +88,9 @@ impl Session {
         let (content, _) = self.pairing.open(&route, packet)?;
         let pair = self.pairing.ready()?;
         let request = pair.bind(&content, false, now)?;
+        if e.store.is_none() && request.get().request.freshness == FreshnessProfile::Deferred {
+            return Err(Rejected);
+        }
         self.journal
             .track(&self.pairing, &request, now, &content, None)?;
         self.prepare(e, request, now)

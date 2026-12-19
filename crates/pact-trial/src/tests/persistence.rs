@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 mod actions;
+mod deferred;
 mod devices;
 mod notifications;
 mod recovery;
