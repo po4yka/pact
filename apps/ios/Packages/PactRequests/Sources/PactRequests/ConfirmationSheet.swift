@@ -10,6 +10,8 @@ import SwiftUI
 /// below it, and "Cancel" in the navigation bar. The action has the destructive role
 /// only when `destructive` is true. The labels use a bold 20 pt font, because
 /// white on the system blue passes the contrast check only as large text.
+/// The action runs before the dismissal, so that the owner of the sheet
+/// knows that this dismissal is not a cancel.
 struct ConfirmationSheet: View {
     let title: LocalizedStringResource
     let message: LocalizedStringResource
@@ -30,8 +32,8 @@ struct ConfirmationSheet: View {
                 Section {
                     VStack(spacing: 12) {
                         Button(role: destructive ? .destructive : nil) {
-                            dismiss()
                             onAction()
+                            dismiss()
                         } label: {
                             Text(action)
                                 .font(.title3.bold())

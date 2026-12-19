@@ -36,6 +36,9 @@ struct PairingFlowView: View {
     let onOpenSettings: () -> Void
 
     @AccessibilityFocusState private var titleFocused: Bool
+    /// True from "Add contact" until the core returns. The dismissal of the
+    /// sheet in this time is not a cancel.
+    @State private var adding = false
 
     /// The device name of the other phone, from the second code.
     private var deviceName: String {
@@ -51,7 +54,7 @@ struct PairingFlowView: View {
                 .interactiveDismissDisabled()
         }
         .onChange(of: model.step) { titleFocused = true }
-        .sheet(isPresented: confirming, onDismiss: { model.cancelConfirm() }) {
+        .sheet(isPresented: confirming) {
             ConfirmationSheet(
                 title: requestsText("Add this contact?"),
                 message: requestsText(
@@ -61,18 +64,26 @@ struct PairingFlowView: View {
                 destructive: false,
                 identifier: "pairing.confirm"
             ) {
-                Task { await model.add() }
+                adding = true
+                Task {
+                    await model.add()
+                    adding = false
+                }
             }
         }
     }
 
+    /// Shown while the step is the decision. "Cancel" and a swipe down set
+    /// it to false, which returns to the second comparison.
     private var confirming: Binding<Bool> {
         Binding(
             get: {
-                if case .confirm = model.step { return true }
+                if case .confirm = model.step { return !adding }
                 return false
             },
-            set: { _ in }
+            set: { presented in
+                if !presented, !adding { model.cancelConfirm() }
+            }
         )
     }
 
