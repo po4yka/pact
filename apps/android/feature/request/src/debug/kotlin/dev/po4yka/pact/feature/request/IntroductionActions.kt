@@ -1,0 +1,187 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.feature.request
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import dev.po4yka.pact.core.designsystem.sensitiveData
+import dev.po4yka.pact.core.ffi.ContactIntroduction
+import dev.po4yka.pact.core.ffi.DeviceEnrollment
+import dev.po4yka.pact.core.ffi.SavedContact
+
+private class ReviewedIntroduction(val summary: ContactIntroduction, val bytes: ByteArray)
+
+internal fun introductionQuestion(step: Int): Int? =
+    when (step) {
+        1 -> R.string.intro_consent
+        2 -> R.string.intro_disclose
+        3 -> R.string.intro_offer
+        4 -> R.string.intro_forward
+        5 -> R.string.intro_challenge
+        6 -> R.string.intro_answer
+        7,
+        8 -> R.string.intro_finish
+        else -> null
+    }
+
+internal fun introductionDestination(step: Int): Int? =
+    when (step) {
+        1,
+        5,
+        7 -> R.string.intro_to_contact
+        2,
+        4 -> R.string.intro_to_primary
+        3,
+        6 -> R.string.intro_to_link
+        8 -> R.string.intro_last
+        else -> null
+    }
+
+@Composable
+internal fun IntroductionActions(
+    book: ContactBook,
+    devices: DeviceEnrollment,
+    operation: DirectoryOperation,
+    output: (DeviceDocument) -> Unit,
+) {
+    var expanded by remember { mutableStateOf(false) }
+    TransferButton(R.string.intro_title) { expanded = !expanded }
+    if (!expanded) return
+    Text(stringResource(R.string.intro_guide))
+    val selected = book.selected
+    val deliver: (ContactIntroduction?) -> Unit = { value ->
+        val message = value?.let { introductionDestination(it.step) }
+        when {
+            value == null -> operation.notice = R.string.intro_empty
+            value.step == 9 && value.packet.isEmpty() -> operation.notice = R.string.intro_done
+            message == null || value.packet.isEmpty() -> operation.notice = R.string.intro_error
+            else -> output(DeviceDocument(message, value.packet))
+        }
+    }
+    if (selected != null) {
+        Text(selected.label, Modifier.sensitiveData())
+        AskContact(book, selected, devices, operation, deliver)
+        ReadIntroduction(selected, devices, operation, deliver)
+    } else Text(stringResource(R.string.device_select))
+    TransferButton(R.string.intro_resume) {
+        operation.run(R.string.intro_error) { deliver(devices.currentIntroduction()) }
+    }
+    var ending by remember { mutableStateOf(false) }
+    TransferButton(R.string.intro_stop) { ending = true }
+    if (ending)
+        TransferConfirm(
+            stringResource(R.string.intro_discard),
+            {
+                ending = false
+                operation.run(R.string.intro_error) {
+                    devices.cancelIntroduction()
+                    expanded = false
+                }
+            },
+            { ending = false },
+        )
+}
+
+@Composable
+private fun AskContact(
+    book: ContactBook,
+    selected: SavedContact,
+    devices: DeviceEnrollment,
+    operation: DirectoryOperation,
+    deliver: (ContactIntroduction) -> Unit,
+) {
+    if (book.devices.size < 2) return
+    var choosing by remember { mutableStateOf(false) }
+    var pending by remember(book) { mutableStateOf<SavedContact?>(null) }
+    TransferButton(R.string.intro_choose) { choosing = !choosing }
+    if (choosing) {
+        book.devices
+            .filter { it.deviceId != selected.deviceId }
+            .forEach { recipient ->
+                TextButton({ pending = recipient }, Modifier.sensitiveData()) {
+                    Text(recipient.label, Modifier.sensitiveData())
+                }
+            }
+    }
+    pending?.let { contact ->
+        IntroductionConfirmation(
+            R.string.intro_start,
+            selected.label,
+            contact.label,
+            { pending = null },
+        ) {
+            pending = null
+            choosing = false
+            operation.run(R.string.intro_error) {
+                deliver(devices.introduceContact(selected, contact))
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReadIntroduction(
+    selected: SavedContact,
+    devices: DeviceEnrollment,
+    operation: DirectoryOperation,
+    deliver: (ContactIntroduction) -> Unit,
+) {
+    var pending by remember(selected) { mutableStateOf<ReviewedIntroduction?>(null) }
+    OpenDeviceDocument(R.string.intro_open, stringResource(R.string.intro_check), operation) { bytes
+        ->
+        val preview = devices.previewIntroduction(selected, bytes)
+        if (introductionQuestion(preview.step) == null) operation.notice = R.string.intro_error
+        else pending = ReviewedIntroduction(preview, bytes)
+    }
+    pending?.let { reviewed ->
+        val preview = reviewed.summary
+        IntroductionConfirmation(
+            introductionQuestion(preview.step) ?: return@let,
+            selected.label,
+            "${preview.peerName} · ${preview.peerId}",
+            { pending = null },
+        ) {
+            pending = null
+            operation.run(R.string.intro_error) {
+                deliver(devices.advanceIntroduction(selected, reviewed.bytes))
+            }
+        }
+    }
+}
+
+@Composable
+internal fun IntroductionConfirmation(
+    question: Int,
+    selected: String,
+    peer: String,
+    cancel: () -> Unit,
+    accept: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = cancel,
+        title = { Text(stringResource(R.string.intro_title)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text(stringResource(question))
+                Text(selected, Modifier.sensitiveData())
+                Text(peer, Modifier.sensitiveData())
+            }
+        },
+        confirmButton = {
+            ProtectWindow()
+            TransferButton(R.string.intro_accept, accept)
+        },
+        dismissButton = { TransferButton(R.string.confirm_cancel, cancel) },
+    )
+}
