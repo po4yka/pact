@@ -1763,6 +1763,8 @@ The protocol does not protect the distribution of the application. The known fac
 
 The first version is distributed through the App Store and Google Play. An APK outside Google Play comes later, under developer verification. The plan for a store removal stays open ([§19](#19-decisions-to-finalize-before-production)).
 
+**Export of encryption.** Pact encrypts the content of the users end to end, so its encryption is not exempt: it is not limited to authentication or to the TLS of the platform. The iOS application target sets `ITSAppUsesNonExemptEncryption` to `YES` in each configuration, and `tools/test_ios_store_compliance.py` keeps the setting. Without the key, App Store Connect holds each uploaded build until the export questions are answered. The key does not answer these questions. The owner of the developer accounts answers them in App Store Connect, files the annual self-classification report of the mass market rule of the U.S. Export Administration Regulations, and gives the French encryption declaration if the application is distributed in France. The same U.S. rules apply to the distribution through Google Play, which has no form for them. Whether the X-Wing KEM, an IETF draft, counts as a standard algorithm in the Apple questions is open ([§19](#19-decisions-to-finalize-before-production)). [Export compliance][s-apple-export], [ITSAppUsesNonExemptEncryption][s-apple-export-key].
+
 ## 17. Security verification and release conditions
 
 ### 17.1. Verification levels
@@ -1983,7 +1985,7 @@ The project owner decided the questions below on 1 December 2026. The section th
 | Self-revocation | The OpenPGP key revocation model: the event covers only `device_bundle_hash`, stays valid for later states, and is printed as several QR codes; a holder can revoke, not impersonate ([§11.9](#119-self-revocation-for-a-user-with-one-device)) | The field layout, the paper layout, and the storage of the event |
 | Duress signal | Not in the first version ([§2.2](#22-functions-that-need-a-separate-specification)) | A research section and a threat analysis for version 2 |
 | App Attest | Optional evidence: an attested key when the network is available, attached to the bundle and verified locally by the contact; enrollment makes proof mandatory for the responder in that session ([§13.7](#137-app-attest)) | The validation rules in the Rust core; device tests |
-| Distribution | The first version uses the App Store and Google Play; an APK outside Google Play comes later under developer verification ([§16.8](#168-distribution-of-the-application)) | The plan for a removal from a store |
+| Distribution | The first version uses the App Store and Google Play; an APK outside Google Play comes later under developer verification ([§16.8](#168-distribution-of-the-application)) | The plan for a removal from a store; the answers to the export questions of App Store Connect, including whether the X-Wing KEM counts as a standard algorithm, and the annual U.S. self-classification report ([§16.8](#168-distribution-of-the-application)) |
 | Voice code mode | Not in the first version; a feature for version 2 ([CRYPTOGRAPHY.md §13](CRYPTOGRAPHY.md#13-research-voice-code-mode)) | Its separate specification and analysis |
 | CBOR codec | The local vault codec in `pact-codec` uses minicbor 2.3.1 with explicit canonical checks. The protocol wire codec uses its own strict encoder and decoder ([CRYPTOGRAPHY.md §5.1](CRYPTOGRAPHY.md#51-deterministic-serialization)) | The implementation, its fuzz targets, and its property tests |
 | External review | The cryptographic analysis of the frozen profile after Stage A; the implementation audit before Stage D ([§17.7](#177-external-review)) | The selection of the reviewers |
@@ -2171,6 +2173,8 @@ The cryptographic standards, drafts, and theoretical sources are listed in [CRYP
 [s-apple-cksubscription]: https://developer.apple.com/documentation/cloudkit/cksubscription.md
 [s-apple-export]: https://developer.apple.com/documentation/security/complying-with-encryption-export-regulations.md
 [s-android-devverify]: https://developer.android.com/developer-verification
+[s-apple-export]: https://developer.apple.com/documentation/security/complying-with-encryption-export-regulations
+[s-apple-export-key]: https://developer.apple.com/documentation/bundleresources/information-property-list/itsappusesnonexemptencryption
 [s-rust-platforms]: https://github.com/rust-lang/rust/blob/master/src/doc/rustc/src/platform-support.md
 [s-uniffi-changelog]: https://github.com/mozilla/uniffi-rs/blob/v0.33.0/CHANGELOG.md
 [s-qr-capacity]: https://www.qrcode.com/en/about/versionPage/versionPage31_40.html
