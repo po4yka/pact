@@ -189,17 +189,17 @@ impl Records {
         for pin in &journal.pins {
             let id = *pin.device.as_bytes();
             let device_name = Card::read(&pin.peer)?.name.as_str().to_owned();
-            if let Some(old) = self.contacts.get(&id)
-                && old.device_name != device_name
-            {
+            let old = self.contacts.get(&id);
+            if old.is_some_and(|contact| contact.device_name != device_name) {
                 return Err(Rejected);
             }
+            let revoked = pin.revoked || old.is_some_and(|contact| contact.revoked);
             self.contacts.insert(
                 id,
                 TrialRecoveredContact {
                     device_id: fingerprint(&id),
                     device_name,
-                    revoked: pin.revoked,
+                    revoked,
                 },
             );
             devices.insert(pin.id, id);

@@ -28,7 +28,7 @@ Use the dedicated picker on an installation with no trial identity. Check framin
 
 Create a fresh local card. Commit the card and the historical records together using the authenticated compare-and-swap of the trial journal. Its 4 MiB limit also applies after import. Reopen after an uncertain write. The production SQLite manifest and migration checks in [the vault design](../VAULT-AND-ARCHIVE.md#complete-import-or-no-change) remain release requirements.
 
-Keep the restored data separate from active contacts. Apply the feedback preference only at the user's request. Pair again in person with each contact. Deleting the restored copy does not change current pairings or recall exported files.
+Keep the restored data separate from active contacts. Apply the feedback preference only at the user's request. Pair again in person with each contact. If you pair with a previously blocked device, keep the historical revocation flag on re-export. This flag does not control the new pairing. Deleting the restored copy does not change current pairings or recall exported files.
 
 ## Device acceptance
 

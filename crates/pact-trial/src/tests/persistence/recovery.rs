@@ -267,3 +267,16 @@ fn recovery_key_is_single_use_and_lock_cancels_pending_disclosure() {
     ));
     assert!(matches!(second.file(), Err(TrialError::Cancelled)));
 }
+
+#[test]
+fn reexport_keeps_a_historical_block_after_fresh_pairing() {
+    let (a, b, c, d) = (Phone::new(1), Phone::new(2), Phone::new(3), Phone::new(4));
+    let id = a.link(&b).unwrap();
+    a.open().revoke(id).unwrap();
+    restore(&c, &a.open().export_archive(false).unwrap());
+    c.link(&b).unwrap();
+    assert_eq!(c.open().contacts().unwrap().len(), 1);
+    restore(&d, &c.open().export_archive(true).unwrap());
+    assert!(d.open().recovered_data().unwrap().contacts[0].revoked);
+    assert_eq!(d.open().contacts().unwrap().len(), 0);
+}
