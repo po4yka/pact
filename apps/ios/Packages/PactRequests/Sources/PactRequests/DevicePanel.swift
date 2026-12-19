@@ -3,6 +3,7 @@
 #if DEBUG
     import Foundation
     import PactCoreFFI
+    import PactDesign
     import SwiftUI
 
     struct DevicePanel: View {
@@ -38,6 +39,7 @@
                     }
                 }
             }
+            .privacyCover()
             .interactiveDismissDisabled(model.busy)
             .task { await perform(.links) }
             .modifier(TransferExport(document: $document))
@@ -49,28 +51,35 @@
                 guard let url = try? result.get() else { failed = true; return }
                 read(url)
             }
-            .confirmationDialog(
-                Text(requestsText("Confirm device link")),
-                isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }),
-                presenting: pending
-            ) { action in
-                Button(title(action)) { Task { await perform(action) } }
-            } message: { action in
-                if action.signs, let selected {
-                    Text(requestsText("Only link a phone you own. Check its fingerprint first."))
-                    Text(verbatim: selected.name + "\n" + selected.fingerprint)
-                } else {
-                    Text(
-                        requestsText(
-                            "Verify the signed link. You must already know both devices or be one of them."
-                        )
-                    )
+            .sheet(
+                isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } })
+            ) {
+                if let pending {
+                    confirmation(pending)
                 }
             }
             .alert(
                 Text(requestsText("Could not verify or save the device link.")),
                 isPresented: $failed
             ) {}
+        }
+
+        private func confirmation(_ action: PortableAction) -> some View {
+            ConfirmationSheet(
+                title: requestsText("Confirm device link"),
+                message: action.signs
+                    ? requestsText("Only link a phone you own. Check its fingerprint first.")
+                    : requestsText(
+                        "Verify the signed link. You must already know both devices or be one of them."
+                    ),
+                detail: action.signs ? selected.map { $0.name + "\n" + $0.fingerprint } : nil,
+                action: title(action),
+                destructive: false,
+                identifier: "devices.confirm"
+            ) {
+                Task { await perform(action) }
+            }
+            .privacyCover()
         }
 
         private func selection(_ contacts: [SavedContact]) -> some View {

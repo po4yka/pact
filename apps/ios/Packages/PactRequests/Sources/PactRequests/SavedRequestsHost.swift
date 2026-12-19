@@ -223,12 +223,8 @@ private struct DirectoryScreen: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(verbatim: record.device).font(.headline)
                             Text(verbatim: record.fingerprint).font(.caption.monospaced())
-                            if record.status != .revoked {
-                                Text(
-                                    record.isPayment
-                                        ? requestsText("Payment request")
-                                        : requestsText("Contact check")
-                                )
+                            if let intent = record.status.intent(isPayment: record.isPayment) {
+                                Text(intent)
                             }
                             Text(record.status.text)
                             Text(
@@ -281,6 +277,11 @@ private struct DirectoryScreen: View {
 }
 
 extension JournalRecord.Status {
+    nonisolated func intent(isPayment: Bool) -> LocalizedStringResource? {
+        guard self != .revoked else { return nil }
+        return isPayment ? requestsText("Payment request") : requestsText("Contact check")
+    }
+
     var text: LocalizedStringResource {
         switch self {
         case .pending: requestsText("Waiting for an answer")

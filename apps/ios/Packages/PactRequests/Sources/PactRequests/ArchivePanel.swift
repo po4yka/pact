@@ -52,6 +52,7 @@
                     }
                 }
             }
+            .privacyCover()
             .interactiveDismissDisabled(model.busy)
             .task {
                 if model.snapshot?.hasIdentity == true { await perform(.recovered) }
@@ -133,7 +134,7 @@
                 if let file {
                     SecureField(text: $key) { Text(requestsText("64-digit recovery key")) }
                         .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
+                        .sensitiveTextEntry()
                         .keyboardType(.asciiCapable)
                         .privacySensitive()
                     Button(requestsText("Restore data and create new identity")) {
@@ -243,10 +244,9 @@
             DisclosureGroup {
                 Text(verbatim: record.fingerprint).font(.caption.monospaced())
                 Text(record.incoming ? requestsText("Incoming") : requestsText("Outgoing"))
-                Text(
-                    record.isPayment
-                        ? requestsText("Payment request") : requestsText("Contact check")
-                )
+                if let intent = record.status.intent(isPayment: record.isPayment) {
+                    Text(intent)
+                }
                 if let payment = record.payment { PaymentTermsRows(claim: payment) }
             } label: {
                 VStack(alignment: .leading) {
