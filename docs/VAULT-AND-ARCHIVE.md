@@ -106,7 +106,8 @@ Check the anchor after the snapshot authenticates and before the vault releases 
 
 | Slot(`v`) | Other slot | Result |
 | --- | --- | --- |
-| Exactly `v` and the digest of the snapshot | Any value | Accept. Delete the other slot. |
+| Exactly `v` and the digest of the snapshot | Absent, or an anchor of a version not greater than `v` | Accept. Delete the other slot. |
+| Exactly `v` and the digest of the snapshot | An anchor of a version greater than `v` | A newer commit wrote its anchor and stopped before it deleted this slot. Reject with invalid evidence. |
 | Absent | An anchor of version `v - 1` | A crash, a cancellation or an error between the commit and the anchor write. Accept, then write the anchor of `v`. |
 | Absent | Absent | Reject as a storage failure. A live vault without its anchor is a loss of state. |
 | Any other value | Any other value | Reject with invalid evidence. |
