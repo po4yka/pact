@@ -19,13 +19,15 @@ import android.content.Context
 import android.os.ParcelUuid
 import androidx.annotation.RequiresPermission
 import dev.po4yka.pact.core.ffi.TrialRadio
+import java.util.UUID
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
 
 private const val DEFAULT_MTU = 23
 
 /** One connection per invitation. A second peer cannot continue a partial packet. */
-internal class PeripheralTransfer : BluetoothGattServerCallback() {
+internal class PeripheralTransfer(private val serviceId: UUID, private val hide: () -> Unit) :
+    BluetoothGattServerCallback() {
     private val ready = CompletableDeferred<Unit>()
     private val requests = Channel<Request>(8)
     private var connected: BluetoothDevice? = null
@@ -48,17 +50,25 @@ internal class PeripheralTransfer : BluetoothGattServerCallback() {
                     requests.close(IllegalStateException())
                 }
             }
+        var advertising = false
         try {
             check(server.addService(service()))
             ready.await()
             val settings = AdvertiseSettings.Builder().setConnectable(true).build()
-            val data = AdvertiseData.Builder().addServiceUuid(ParcelUuid(RADIO_SERVICE)).build()
+            val data = AdvertiseData.Builder().addServiceUuid(ParcelUuid(serviceId)).build()
             advertiser.startAdvertising(settings, data, callback)
-            return exchange(server, radio, sending)
+            advertising = true
+            return exchange(server, radio, sending) {
+                if (advertising) {
+                    hide()
+                    advertiser.stopAdvertising(callback)
+                    advertising = false
+                }
+            }
         } finally {
             requests.close()
             try {
-                advertiser.stopAdvertising(callback)
+                if (advertising) advertiser.stopAdvertising(callback)
             } finally {
                 server.close()
             }
@@ -70,6 +80,7 @@ internal class PeripheralTransfer : BluetoothGattServerCallback() {
         server: BluetoothGattServer,
         radio: TrialRadio,
         sending: Boolean,
+        onTransfer: () -> Unit,
     ): ByteArray {
         var canRead = false
         while (true) {
@@ -83,11 +94,13 @@ internal class PeripheralTransfer : BluetoothGattServerCallback() {
             when {
                 !sending -> {
                     radio.write(checkNotNull(value))
+                    onTransfer()
                     server.reply(request)
                 }
                 value != null -> {
                     check(!canRead && !radio.complete && value.contentEquals(cursor(radio.offset)))
                     canRead = true
+                    onTransfer()
                     server.reply(request)
                 }
                 else -> {
@@ -105,7 +118,7 @@ internal class PeripheralTransfer : BluetoothGattServerCallback() {
     }
 
     private fun service(): BluetoothGattService {
-        val service = BluetoothGattService(RADIO_SERVICE, BluetoothGattService.SERVICE_TYPE_PRIMARY)
+        val service = BluetoothGattService(serviceId, BluetoothGattService.SERVICE_TYPE_PRIMARY)
         val packet =
             BluetoothGattCharacteristic(
                 RADIO_PACKET,
@@ -119,8 +132,7 @@ internal class PeripheralTransfer : BluetoothGattServerCallback() {
     }
 
     override fun onServiceAdded(status: Int, service: BluetoothGattService) {
-        if (status == BluetoothGatt.GATT_SUCCESS && service.uuid == RADIO_SERVICE)
-            ready.complete(Unit)
+        if (status == BluetoothGatt.GATT_SUCCESS && service.uuid == serviceId) ready.complete(Unit)
         else ready.completeExceptionally(IllegalStateException())
     }
 

@@ -7,9 +7,12 @@ import dev.po4yka.pact.core.ffi.generated.trial.trialRadioFrame
 import dev.po4yka.pact.core.ffi.generated.trial.trialRadioKey
 import dev.po4yka.pact.core.ffi.generated.trial.trialRadioOpen
 import dev.po4yka.pact.core.ffi.generated.trial.trialRadioSeal
+import dev.po4yka.pact.core.ffi.generated.trial.trialRadioService
+import java.util.UUID
 
 /** A single QR-bound packet. The Rust codec rejects gaps, oversized and mixed transfers. */
 public class TrialRadio(private val key: String, file: ByteArray?) {
+    public val service: UUID = trialCall { UUID.fromString(trialRadioService(key)) }
     private val outgoing = file != null
     private var data = if (file == null) byteArrayOf() else trialCall { trialRadioSeal(key, file) }
     private var total = 0u

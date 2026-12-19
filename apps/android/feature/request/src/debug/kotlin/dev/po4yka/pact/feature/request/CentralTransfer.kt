@@ -46,7 +46,7 @@ internal class CentralTransfer : BluetoothGattCallback() {
         radio: TrialRadio,
         sending: Boolean,
     ): ByteArray {
-        val device = discover(manager)
+        val device = discover(manager, radio)
         val settings =
             BluetoothGattConnectionSettings.Builder()
                 .setTransport(BluetoothDevice.TRANSPORT_LE)
@@ -61,7 +61,7 @@ internal class CentralTransfer : BluetoothGattCallback() {
             check(gatt.discoverServices())
             check(events.receive() == Event.Discovered)
             val packet =
-                checkNotNull(gatt.getService(RADIO_SERVICE)?.getCharacteristic(RADIO_PACKET))
+                checkNotNull(gatt.getService(radio.service)?.getCharacteristic(RADIO_PACKET))
             while (!radio.complete) {
                 if (sending) write(gatt, packet, radio.read(minOf(FRAME_LIMIT, mtu - MTU_COST)))
                 else {
@@ -80,7 +80,7 @@ internal class CentralTransfer : BluetoothGattCallback() {
     }
 
     @RequiresPermission(BLUETOOTH_SCAN)
-    private suspend fun discover(manager: BluetoothManager): BluetoothDevice {
+    private suspend fun discover(manager: BluetoothManager, radio: TrialRadio): BluetoothDevice {
         val scanner = checkNotNull(manager.adapter.bluetoothLeScanner)
         val device = CompletableDeferred<BluetoothDevice>()
         val callback =
@@ -93,7 +93,7 @@ internal class CentralTransfer : BluetoothGattCallback() {
                     device.completeExceptionally(IllegalStateException())
                 }
             }
-        val filter = ScanFilter.Builder().setServiceUuid(ParcelUuid(RADIO_SERVICE)).build()
+        val filter = ScanFilter.Builder().setServiceUuid(ParcelUuid(radio.service)).build()
         val settings =
             ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY).build()
         scanner.startScan(listOf(filter), settings, callback)

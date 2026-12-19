@@ -205,7 +205,7 @@ private fun SendFiles(model: InboxModel, radio: RadioUi, deliver: ((ByteArray) -
                 }
             }
         }
-        RadioActions(radio, { send -> explain { deliver(send) } }) {}
+        RadioActions(radio, deliver, ::explain) {}
     }
     pending?.let { action ->
         CarrierExplanation(

@@ -33,10 +33,9 @@ import dev.po4yka.pact.core.ffi.TrialRadio
 import java.nio.ByteBuffer
 import java.util.UUID
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
 
-internal val RADIO_SERVICE: UUID = UUID.fromString("a90f7a0d-d650-448b-a830-01a9cda33c70")
 internal val RADIO_PACKET: UUID = UUID.fromString("a90f7a0d-d650-448b-a830-01a9cda33c71")
 internal const val FRAME_LIMIT = 188
 internal const val MTU_COST = 3
@@ -60,12 +59,13 @@ internal fun invitationKey(text: String, sending: Boolean): String? {
 
 internal class RadioUi(val matrix: (String) -> QrMatrix, val scan: PairingScanner)
 
-private class RadioSession(val central: Boolean, val file: ByteArray?)
+private class RadioSession(val central: Boolean, val prepare: (((ByteArray) -> Unit) -> Unit)?)
 
 @Composable
 internal fun RadioActions(
     ui: RadioUi,
     prepare: (((ByteArray) -> Unit) -> Unit)?,
+    beforeStart: (() -> Unit) -> Unit = { it() },
     complete: (ByteArray) -> Unit,
 ) {
     var active by remember { mutableStateOf<RadioSession?>(null) }
@@ -77,8 +77,7 @@ internal fun RadioActions(
             role = null
             if (central == null || grants.isEmpty() || grants.values.any { !it })
                 notice = R.string.radio_denied
-            else if (prepare == null) active = RadioSession(central, null)
-            else prepare { active = RadioSession(central, it) }
+            else active = RadioSession(central, prepare)
         }
     fun start(central: Boolean) {
         role = central
@@ -88,10 +87,10 @@ internal fun RadioActions(
         )
     }
     TransferButton(if (prepare == null) R.string.radio_receive else R.string.radio_send) {
-        start(false)
+        beforeStart { start(false) }
     }
     TransferButton(if (prepare == null) R.string.radio_scan_receive else R.string.radio_scan_send) {
-        start(true)
+        beforeStart { start(true) }
     }
     TransferNotice(notice) { notice = null }
     active?.let { session ->
@@ -105,7 +104,7 @@ internal fun RadioActions(
             },
         ) { bytes ->
             active = null
-            if (session.file != null) notice = R.string.radio_sent else complete(bytes)
+            if (session.prepare != null) notice = R.string.radio_sent else complete(bytes)
         }
     }
 }
@@ -118,7 +117,9 @@ private fun RadioDialog(
     fail: () -> Unit,
     complete: (ByteArray) -> Unit,
 ) {
-    val sending = session.file != null
+    val sending = session.prepare != null
+    var transferring by remember(session) { mutableStateOf(false) }
+    var file by remember(session) { mutableStateOf<ByteArray?>(null) }
     var key by remember(session) { mutableStateOf<String?>(null) }
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -131,17 +132,25 @@ private fun RadioDialog(
     }
     LaunchedEffect(session) {
         if (!session.central) attemptTransfer(fail) { key = TrialRadio.newKey() }
+        delay(TIME_LIMIT)
+        fail()
     }
     LaunchedEffect(session, key) {
+        if (key != null) session.prepare?.invoke { file = it }
+    }
+    LaunchedEffect(session, key, file) {
         val secret = key ?: return@LaunchedEffect
+        val bytes = file
+        if (sending && bytes == null) return@LaunchedEffect
         attemptTransfer(fail) {
             check(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
             val packet =
-                withTimeoutOrNull(TIME_LIMIT) {
-                    withContext(Dispatchers.IO) { context.radioExchange(session, secret) }
+                withContext(Dispatchers.IO) {
+                    val radio = TrialRadio(secret, bytes)
+                    context.radioExchange(session, radio) { transferring = true }
                 }
             check(lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
-            complete(checkNotNull(packet))
+            complete(packet)
         }
     }
     AlertDialog(
@@ -151,7 +160,10 @@ private fun RadioDialog(
             Column {
                 val secret = key
                 when {
-                    !session.central && secret != null -> {
+                    !session.central &&
+                        secret != null &&
+                        !transferring &&
+                        (!sending || file != null) -> {
                         Text(stringResource(R.string.radio_display))
                         QrImage(
                             rememberQrMatrix(
@@ -165,8 +177,10 @@ private fun RadioDialog(
                         Text(stringResource(R.string.radio_scan))
                         ui.scan(
                             { text ->
-                                val candidate = invitationKey(text, sending)
-                                if (candidate != null) key = candidate else fail()
+                                if (key == null) {
+                                    val candidate = invitationKey(text, sending)
+                                    if (candidate != null) key = candidate else fail()
+                                }
                             },
                             fail,
                             Modifier.size(240.dp),
@@ -183,15 +197,19 @@ private fun RadioDialog(
     )
 }
 
-private suspend fun Context.radioExchange(session: RadioSession, key: String): ByteArray {
+private suspend fun Context.radioExchange(
+    session: RadioSession,
+    radio: TrialRadio,
+    hide: () -> Unit,
+): ByteArray {
     val manager = checkNotNull(getSystemService(BluetoothManager::class.java))
-    val radio = TrialRadio(key, session.file)
     check(checkSelfPermission(BLUETOOTH_CONNECT) == PERMISSION_GRANTED)
     return if (session.central) {
         check(checkSelfPermission(BLUETOOTH_SCAN) == PERMISSION_GRANTED)
-        CentralTransfer().transfer(manager, radio, session.file != null)
+        CentralTransfer().transfer(manager, radio, session.prepare != null)
     } else {
         check(checkSelfPermission(BLUETOOTH_ADVERTISE) == PERMISSION_GRANTED)
-        PeripheralTransfer().transfer(this, manager, radio, session.file != null)
+        PeripheralTransfer(radio.service, hide)
+            .transfer(this, manager, radio, session.prepare != null)
     }
 }
