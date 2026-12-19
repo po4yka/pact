@@ -29,7 +29,7 @@ The saved contact identifies a particular device. Check its identifier when two 
 1. Open **Requests**, unlock the saved contacts and select the other phone. Each contact can have one open request. Select the contact again after a lock to resume.
 2. Select **Send a contact check**. Check the recipient, complete the system prompts and send the message. Signing and delivery are separate steps.
 3. On the other phone, open **Requests** and select the sender. [Import the message](#transfer-a-request-or-reply). Open the incoming request. Check the sender, how you met, the deadline and all terms. Decline an unexpected request.
-4. Choose an answer and confirm it. The phone can ask for authorization twice. Both approval and refusal require signatures. Send the signed answer back.
+4. If you approve, check the terms again and confirm. If you decline, the phone goes directly to authorization. The phone can ask for authorization twice. Both approval and refusal require signatures. Send the signed answer back.
 5. On the first phone, open the same contact and import the reply. Read **Result**. Check the device, decision, freshness and key data. A signed refusal is a decision. An invalid or expired reply gives no approval. If the details differ or a warning remains, stop and call the person on a known number.
 
 The usual deadline is five minutes. For a contact check, you can select **Send a 24-hour contact check**. For a payment question, select **Allow 24 hours to reply** before signing. A delayed result depends on the phone clock. Check the delay before you rely on it. A reply cannot extend the deadline.
@@ -89,7 +89,7 @@ Pair the two phones you own in person. In **Contacts**, open **Link devices** on
 
 ### Introduce one contact to the linked phone
 
-The primary phone must have paired with the contact in person. Open the device link menu on each phone. On the primary phone select the linked phone. On the other two phones select the primary phone. Choose **Introduce a linked phone**. Check the recipient and fingerprint for each file. Complete the exchange within five minutes.
+The primary phone must have paired with the contact in person. On the primary phone select the linked phone. On the other two phones select the primary phone. As in [Link your phones](#link-your-phones), make this selection before opening the menu on Android or inside the menu on iPhone. Choose **Introduce a linked phone**. Check the recipient and fingerprint for each file. Complete the exchange within five minutes.
 
 1. On the primary phone, choose one contact and send the request for consent. The contact returns consent to share their name, device identifier and public keys with the linked phone.
 2. Send the contact's card to the linked phone. Return its offer to the primary phone, then forward the offer to the contact.
