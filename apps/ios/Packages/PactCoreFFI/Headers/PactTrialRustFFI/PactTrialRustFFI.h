@@ -356,6 +356,11 @@ void uniffi_pact_trial_fn_method_trialexchange_pair(uint64_t ptr, RustCallStatus
 RustBuffer uniffi_pact_trial_fn_method_trialexchange_request(uint64_t ptr, RustBuffer intent, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_REQUEST_PAYMENT
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_REQUEST_PAYMENT
+RustBuffer uniffi_pact_trial_fn_method_trialexchange_request_payment(uint64_t ptr, RustBuffer payment, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_REVIEW
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_REVIEW
 RustBuffer uniffi_pact_trial_fn_method_trialexchange_review(uint64_t ptr, RustBuffer capsule, RustCallStatus *_Nonnull out_status
@@ -429,6 +434,11 @@ void uniffi_pact_trial_fn_init_callback_vtable_trialnative(const UniffiVTableCal
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_FUNC_TRIAL_DEVICE_NAME
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_FUNC_TRIAL_DEVICE_NAME
 RustBuffer uniffi_pact_trial_fn_func_trial_device_name(RustBuffer raw, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_FUNC_TRIAL_PAYMENT_PREVIEW
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_FUNC_TRIAL_PAYMENT_PREVIEW
+RustBuffer uniffi_pact_trial_fn_func_trial_payment_preview(RustBuffer payment, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_FFI_PACT_TRIAL_RUSTBUFFER_ALLOC
@@ -697,6 +707,12 @@ uint16_t uniffi_pact_trial_checksum_func_trial_device_name(void
 
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_FUNC_TRIAL_PAYMENT_PREVIEW
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_FUNC_TRIAL_PAYMENT_PREVIEW
+uint16_t uniffi_pact_trial_checksum_func_trial_payment_preview(void
+
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_ACCEPT
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_ACCEPT
 uint16_t uniffi_pact_trial_checksum_method_trialexchange_accept(void
@@ -754,6 +770,12 @@ uint16_t uniffi_pact_trial_checksum_method_trialexchange_pair(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_REQUEST
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_REQUEST
 uint16_t uniffi_pact_trial_checksum_method_trialexchange_request(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_REQUEST_PAYMENT
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_REQUEST_PAYMENT
+uint16_t uniffi_pact_trial_checksum_method_trialexchange_request_payment(void
 
 );
 #endif

@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: MPL-2.0
 
-//! The contact check of the trial path: the request, the review, the
+//! Contact checks and payment claims: the request, the review, the
 //! decision, and the result. This is a candidate of ADR-038.
 
 use crate::{
+    TrialPayment,
     capsule::{self, raw_signature},
     error::{
         Result,
@@ -31,14 +32,18 @@ const fn step(position: u8, total: u8) -> TrialStep {
 }
 
 impl Session {
-    /// Signs a contact check for the peer and keeps it as pending.
-    pub(crate) fn request(&mut self, e: &TrialExchange) -> Result<Vec<u8>> {
+    /// Signs a contact check or payment claim and keeps it as pending.
+    pub(crate) fn request(
+        &mut self,
+        e: &TrialExchange,
+        payment: Option<&TrialPayment>,
+    ) -> Result<Vec<u8>> {
         if !self.operation.is_idle() {
             return Err(Stale);
         }
         let start = local_time(e)?;
         let pair = self.pairing.ready()?;
-        let request = pair.request(start)?;
+        let request = pair.request(start, payment)?;
         let mut deadline = Deadline::start(&request.request, start)?;
         let message = request.to_be_signed()?;
         let total = e.prompts.get();

@@ -10,8 +10,9 @@
 //!
 //! The crate copies the contact check of the Stage B crate
 //! (`tools/compatibility/approval-exchange`): the candidate pairing and the
-//! capsules. It does not move the quorum, the second-device admission, the
-//! attestation, or the recipient key rotation. Contacts are in the memory of
+//! capsules. It adds the confirmation of a payment claim. The other Stage B
+//! tests cover quorum, second-device admission, attestation, and recipient
+//! key rotation. Contacts are in the memory of
 //! the session only, so the crate stores nothing that a release build reads.
 //!
 //! The `UniFFI` namespace is `pact_trial`. Each exported name has the prefix
@@ -29,6 +30,7 @@ mod native;
 mod operation;
 mod pair;
 mod pairing;
+mod payment;
 mod qr;
 mod session;
 mod signer;
@@ -42,6 +44,7 @@ pub use model::{
 };
 pub use name::trial_device_name;
 pub use native::{TrialClock, TrialNative, TrialPublicKeys, TrialStep};
+pub use payment::{TrialPayment, trial_payment_preview};
 #[cfg(fuzzing)]
 #[doc(hidden)]
 pub use qr::fuzz_part_text;

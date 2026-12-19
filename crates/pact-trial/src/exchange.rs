@@ -3,6 +3,7 @@
 //! The exchange object of the trial path.
 
 use crate::{
+    TrialPayment,
     error::{
         Result,
         TrialError::{Cancelled, InternalFailure, Rejected, Stale, Unavailable},
@@ -24,13 +25,12 @@ use std::{
 };
 
 /// Candidate of ADR-038, for debug and trial builds only. The intent of a
-/// request. The trial path runs the contact check only.
+/// request. A payment claim needs the terms in `request_payment`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, uniffi::Enum)]
 pub enum TrialIntent {
     /// A check that a trusted device answers.
     ContactCheck,
-    /// A confirmation that the requester asked for a payment. The trial path
-    /// does not run it.
+    /// A confirmation that the responder requested a transfer.
     ClaimConfirmation,
 }
 
@@ -228,14 +228,32 @@ impl TrialExchange {
     ///
     /// # Errors
     ///
-    /// `Unavailable` for an intent that the trial path does not run: this
+    /// `Unavailable` for a payment claim without its terms: this
     /// error does not close the exchange. `Stale` when an operation is open
     /// or the pair is not confirmed.
     pub fn request(&self, intent: TrialIntent) -> Result<Vec<u8>> {
         match intent {
-            TrialIntent::ContactCheck => self.run(|s| s.request(self)),
+            TrialIntent::ContactCheck => self.run(|s| s.request(self, None)),
             TrialIntent::ClaimConfirmation => Err(Unavailable),
         }
+    }
+
+    /// Signs a request to confirm the exact payment terms.
+    ///
+    /// # Errors
+    ///
+    /// Rejects invalid terms before the first prompt. The same session
+    /// remains available for a corrected draft. Other errors match `request`.
+    #[expect(
+        clippy::needless_pass_by_value,
+        reason = "UniFFI passes an owned value"
+    )]
+    pub fn request_payment(&self, payment: TrialPayment) -> Result<Vec<u8>> {
+        guard(|| {
+            self.check()?;
+            payment.claim()?;
+            self.run(|s| s.request(self, Some(&payment)))
+        })
     }
 
     /// Opens a request of the peer and returns the review.

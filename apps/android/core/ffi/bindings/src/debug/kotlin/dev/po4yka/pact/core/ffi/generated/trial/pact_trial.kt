@@ -783,6 +783,8 @@ internal object IntegrityCheckingUniffiLib {
     internal fun ensureInitialized() = Unit
     external fun uniffi_pact_trial_checksum_func_trial_device_name(
     ): Int
+    external fun uniffi_pact_trial_checksum_func_trial_payment_preview(
+    ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_accept(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_compare(
@@ -802,6 +804,8 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_pact_trial_checksum_method_trialexchange_pair(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_request(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_request_payment(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_review(
     ): Int
@@ -881,6 +885,8 @@ internal object UniffiLib {
     ): Unit
     external fun uniffi_pact_trial_fn_method_trialexchange_request(`ptr`: Long,`intent`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_request_payment(`ptr`: Long,`payment`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_review(`ptr`: Long,`capsule`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_clone_trialqrdecoder(`handle`: Long,uniffi_out_err: Pointer,
@@ -910,6 +916,8 @@ internal object UniffiLib {
     external fun uniffi_pact_trial_fn_init_callback_vtable_trialnative(`vtable`: UniffiVTableCallbackInterfaceTrialNative,
     ): Unit
     external fun uniffi_pact_trial_fn_func_trial_device_name(`raw`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_func_trial_payment_preview(`payment`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun ffi_pact_trial_rustbuffer_alloc(`size`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
@@ -1033,6 +1041,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_func_trial_device_name() and 0xFFFF) != 43859) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_pact_trial_checksum_func_trial_payment_preview() and 0xFFFF) != 33054) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_accept() and 0xFFFF) != 13086) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -1060,7 +1071,10 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_pair() and 0xFFFF) != 46590) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_request() and 0xFFFF) != 13383) {
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_request() and 0xFFFF) != 49318) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_request_payment() and 0xFFFF) != 50677) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_review() and 0xFFFF) != 38281) {
@@ -1715,11 +1729,21 @@ public interface TrialExchangeInterface {
      *
      * # Errors
      *
-     * `Unavailable` for an intent that the trial path does not run: this
+     * `Unavailable` for a payment claim without its terms: this
      * error does not close the exchange. `Stale` when an operation is open
      * or the pair is not confirmed.
      */
     fun `request`(`intent`: TrialIntent): kotlin.ByteArray
+
+    /**
+     * Signs a request to confirm the exact payment terms.
+     *
+     * # Errors
+     *
+     * Rejects invalid terms before the first prompt. The same session
+     * remains available for a corrected draft. Other errors match `request`.
+     */
+    fun `requestPayment`(`payment`: TrialPayment): kotlin.ByteArray
 
     /**
      * Opens a request of the peer and returns the review.
@@ -2078,7 +2102,7 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
      *
      * # Errors
      *
-     * `Unavailable` for an intent that the trial path does not run: this
+     * `Unavailable` for a payment claim without its terms: this
      * error does not close the exchange. `Stale` when an operation is open
      * or the pair is not confirmed.
      */
@@ -2090,6 +2114,29 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
         it,
 
         FfiConverterTypeTrialIntent.lower(`intent`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Signs a request to confirm the exact payment terms.
+     *
+     * # Errors
+     *
+     * Rejects invalid terms before the first prompt. The same session
+     * remains available for a corrected draft. Other errors match `request`.
+     */
+    @Throws(TrialException::class)override fun `requestPayment`(`payment`: TrialPayment): kotlin.ByteArray {
+            return FfiConverterByteArray.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_request_payment(
+        it,
+
+        FfiConverterTypeTrialPayment.lower(`payment`),_status)
 }
     }
     )
@@ -3087,6 +3134,78 @@ public object FfiConverterTypeTrialContact: FfiConverterRustBuffer<TrialContact>
 
 
 /**
+ * A draft for a payment request, or the verified terms to show to the user.
+ * A display value includes grouping and is never a draft.
+ */
+data class TrialPayment (
+    /**
+     * Major units in a draft. Display values include the currency code.
+     */
+    val `amount`: kotlin.String
+    ,
+    /**
+     * The three uppercase letters of the ISO 4217 code.
+     */
+    val `currency`: kotlin.String
+    ,
+    /**
+     * The exact name of the beneficiary.
+     */
+    val `beneficiary`: kotlin.String
+    ,
+    /**
+     * The account number. Only a display value has spaces between groups.
+     */
+    val `account`: kotlin.String
+    ,
+    /**
+     * The exact purpose of the transfer.
+     */
+    val `purpose`: kotlin.String
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialPayment: FfiConverterRustBuffer<TrialPayment> {
+    override fun read(buf: ByteBuffer): TrialPayment {
+        return TrialPayment(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialPayment) = (
+            FfiConverterString.allocationSize(value.`amount`) +
+            FfiConverterString.allocationSize(value.`currency`) +
+            FfiConverterString.allocationSize(value.`beneficiary`) +
+            FfiConverterString.allocationSize(value.`account`) +
+            FfiConverterString.allocationSize(value.`purpose`)
+    )
+
+    override fun write(value: TrialPayment, buf: ByteBuffer) {
+            FfiConverterString.write(value.`amount`, buf)
+            FfiConverterString.write(value.`currency`, buf)
+            FfiConverterString.write(value.`beneficiary`, buf)
+            FfiConverterString.write(value.`account`, buf)
+            FfiConverterString.write(value.`purpose`, buf)
+    }
+}
+
+
+
+/**
  * Candidate of ADR-038, for debug and trial builds only. The public keys of
  * one signing key of the device: an ECDSA P-256 key in SEC1 form and an
  * ML-DSA-87 key.
@@ -4023,7 +4142,7 @@ public object FfiConverterTypeTrialFreshnessProfile: FfiConverterRustBuffer<Tria
 
 /**
  * Candidate of ADR-038, for debug and trial builds only. The intent of a
- * request. The trial path runs the contact check only.
+ * request. A payment claim needs the terms in `request_payment`.
  */
 
 enum class TrialIntent {
@@ -4033,8 +4152,7 @@ enum class TrialIntent {
      */
     CONTACT_CHECK,
     /**
-     * A confirmation that the requester asked for a payment. The trial path
-     * does not run it.
+     * A confirmation that the responder requested a transfer.
      */
     CLAIM_CONFIRMATION;
 
@@ -4209,15 +4327,34 @@ public object FfiConverterTypeTrialQrKind: FfiConverterRustBuffer<TrialQrKind> {
 
 /**
  * Candidate of ADR-038, for debug and trial builds only. The terms of the
- * intent. The trial path has the contact check only.
+ * intent as verified by the core.
  */
-
-enum class TrialReviewTerms {
+sealed class TrialReviewTerms {
 
     /**
      * A response of a trusted device to a fresh request. It has no terms.
      */
-    CONTACT_CHECK;
+    object ContactCheck : TrialReviewTerms()
+
+
+    /**
+     * A confirmation that the responder requested the transfer.
+     */
+    data class ClaimConfirmation(
+        /**
+         * The complete signed terms, formatted for display.
+         */
+        val `payment`: dev.po4yka.pact.core.ffi.generated.trial.TrialPayment) : TrialReviewTerms()
+
+    {
+
+
+        companion object
+    }
+
+
+
+
 
 
 
@@ -4225,21 +4362,48 @@ enum class TrialReviewTerms {
     companion object
 }
 
-
 /**
  * @suppress
  */
-public object FfiConverterTypeTrialReviewTerms: FfiConverterRustBuffer<TrialReviewTerms> {
-    override fun read(buf: ByteBuffer) = try {
-        TrialReviewTerms.values()[buf.getInt() - 1]
-    } catch (e: IndexOutOfBoundsException) {
-        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+public object FfiConverterTypeTrialReviewTerms : FfiConverterRustBuffer<TrialReviewTerms>{
+    override fun read(buf: ByteBuffer): TrialReviewTerms {
+        return when(buf.getInt()) {
+            1 -> TrialReviewTerms.ContactCheck
+            2 -> TrialReviewTerms.ClaimConfirmation(
+                FfiConverterTypeTrialPayment.read(buf),
+                )
+            else -> throw RuntimeException("invalid enum value, something is very wrong!!")
+        }
     }
 
-    override fun allocationSize(value: TrialReviewTerms) = 4UL
+    override fun allocationSize(value: TrialReviewTerms): ULong = when(value) {
+        is TrialReviewTerms.ContactCheck -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+            )
+        }
+        is TrialReviewTerms.ClaimConfirmation -> {
+            // Add the size for the Int that specifies the variant plus the size needed for all fields
+            (
+                4UL
+                + FfiConverterTypeTrialPayment.allocationSize(value.`payment`)
+            )
+        }
+    }
 
     override fun write(value: TrialReviewTerms, buf: ByteBuffer) {
-        buf.putInt(value.ordinal + 1)
+        when(value) {
+            is TrialReviewTerms.ContactCheck -> {
+                buf.putInt(1)
+                Unit
+            }
+            is TrialReviewTerms.ClaimConfirmation -> {
+                buf.putInt(2)
+                FfiConverterTypeTrialPayment.write(value.`payment`, buf)
+                Unit
+            }
+        }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
     }
 }
 
@@ -4783,6 +4947,25 @@ public object FfiConverterSequenceTypeTrialDecision: FfiConverterRustBuffer<List
 
 
         FfiConverterString.lower(`raw`),_status)
+}
+    )
+    }
+
+
+        /**
+         * Validates a draft and returns the text that the peer will see.
+         *
+         * # Errors
+         *
+         * Rejects invalid terms and amounts that need rounding or exceed the wire limit.
+         */
+    @Throws(TrialException::class) fun `trialPaymentPreview`(`payment`: TrialPayment): TrialPayment {
+            return FfiConverterTypeTrialPayment.lift(
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_func_trial_payment_preview(
+
+
+        FfiConverterTypeTrialPayment.lower(`payment`),_status)
 }
     )
     }

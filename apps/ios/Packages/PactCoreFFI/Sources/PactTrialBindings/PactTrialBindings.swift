@@ -781,11 +781,21 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
      *
      * # Errors
      *
-     * `Unavailable` for an intent that the trial path does not run: this
+     * `Unavailable` for a payment claim without its terms: this
      * error does not close the exchange. `Stale` when an operation is open
      * or the pair is not confirmed.
      */
     func request(intent: TrialIntent) throws  -> Data
+
+    /**
+     * Signs a request to confirm the exact payment terms.
+     *
+     * # Errors
+     *
+     * Rejects invalid terms before the first prompt. The same session
+     * remains available for a corrected draft. Other errors match `request`.
+     */
+    func requestPayment(payment: TrialPayment) throws  -> Data
 
     /**
      * Opens a request of the peer and returns the review.
@@ -1044,7 +1054,7 @@ open func pair()throws   {try rustCallWithError(FfiConverterTypeTrialError_lift)
      *
      * # Errors
      *
-     * `Unavailable` for an intent that the trial path does not run: this
+     * `Unavailable` for a payment claim without its terms: this
      * error does not close the exchange. `Stale` when an operation is open
      * or the pair is not confirmed.
      */
@@ -1054,6 +1064,24 @@ open func request(intent: TrialIntent)throws  -> Data  {
     uniffi_pact_trial_fn_method_trialexchange_request(
             self.uniffiCloneHandle(),
         FfiConverterTypeTrialIntent_lower(intent),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Signs a request to confirm the exact payment terms.
+     *
+     * # Errors
+     *
+     * Rejects invalid terms before the first prompt. The same session
+     * remains available for a corrected draft. Other errors match `request`.
+     */
+open func requestPayment(payment: TrialPayment)throws  -> Data  {
+    return try  FfiConverterData.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_request_payment(
+            self.uniffiCloneHandle(),
+        FfiConverterTypeTrialPayment_lower(payment),uniffiCallStatus
     )
 })
 }
@@ -1819,6 +1847,106 @@ public func FfiConverterTypeTrialContact_lift(_ buf: RustBuffer) throws -> Trial
 #endif
 @Sendable public func FfiConverterTypeTrialContact_lower(_ value: TrialContact) -> RustBuffer {
     return FfiConverterTypeTrialContact.lower(value)
+}
+
+
+/**
+ * A draft for a payment request, or the verified terms to show to the user.
+ * A display value includes grouping and is never a draft.
+ */
+public struct TrialPayment: Equatable, Hashable {
+    /**
+     * Major units in a draft. Display values include the currency code.
+     */
+    public let amount: String
+    /**
+     * The three uppercase letters of the ISO 4217 code.
+     */
+    public let currency: String
+    /**
+     * The exact name of the beneficiary.
+     */
+    public let beneficiary: String
+    /**
+     * The account number. Only a display value has spaces between groups.
+     */
+    public let account: String
+    /**
+     * The exact purpose of the transfer.
+     */
+    public let purpose: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * Major units in a draft. Display values include the currency code.
+         */amount: String,
+        /**
+         * The three uppercase letters of the ISO 4217 code.
+         */currency: String,
+        /**
+         * The exact name of the beneficiary.
+         */beneficiary: String,
+        /**
+         * The account number. Only a display value has spaces between groups.
+         */account: String,
+        /**
+         * The exact purpose of the transfer.
+         */purpose: String) {
+        self.amount = amount
+        self.currency = currency
+        self.beneficiary = beneficiary
+        self.account = account
+        self.purpose = purpose
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialPayment: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialPayment: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialPayment {
+        return
+            try TrialPayment(
+                amount: FfiConverterString.read(from: &buf),
+                currency: FfiConverterString.read(from: &buf),
+                beneficiary: FfiConverterString.read(from: &buf),
+                account: FfiConverterString.read(from: &buf),
+                purpose: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialPayment, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.amount, into: &buf)
+        FfiConverterString.write(value.currency, into: &buf)
+        FfiConverterString.write(value.beneficiary, into: &buf)
+        FfiConverterString.write(value.account, into: &buf)
+        FfiConverterString.write(value.purpose, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialPayment_lift(_ buf: RustBuffer) throws -> TrialPayment {
+    return try FfiConverterTypeTrialPayment.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialPayment_lower(_ value: TrialPayment) -> RustBuffer {
+    return FfiConverterTypeTrialPayment.lower(value)
 }
 
 
@@ -2969,7 +3097,7 @@ public func FfiConverterTypeTrialFreshnessProfile_lift(_ buf: RustBuffer) throws
 
 /**
  * Candidate of ADR-038, for debug and trial builds only. The intent of a
- * request. The trial path runs the contact check only.
+ * request. A payment claim needs the terms in `request_payment`.
  */
 
 public enum TrialIntent: Equatable, Hashable {
@@ -2979,8 +3107,7 @@ public enum TrialIntent: Equatable, Hashable {
      */
     case contactCheck
     /**
-     * A confirmation that the requester asked for a payment. The trial path
-     * does not run it.
+     * A confirmation that the responder requested a transfer.
      */
     case claimConfirmation
 
@@ -3295,7 +3422,7 @@ public func FfiConverterTypeTrialQrKind_lift(_ buf: RustBuffer) throws -> TrialQ
 
 /**
  * Candidate of ADR-038, for debug and trial builds only. The terms of the
- * intent. The trial path has the contact check only.
+ * intent as verified by the core.
  */
 
 public enum TrialReviewTerms: Equatable, Hashable {
@@ -3304,6 +3431,14 @@ public enum TrialReviewTerms: Equatable, Hashable {
      * A response of a trusted device to a fresh request. It has no terms.
      */
     case contactCheck
+    /**
+     * A confirmation that the responder requested the transfer.
+     */
+    case claimConfirmation(
+        /**
+         * The complete signed terms, formatted for display.
+         */payment: TrialPayment
+    )
 
 
 
@@ -3327,6 +3462,9 @@ public struct FfiConverterTypeTrialReviewTerms: FfiConverterRustBuffer {
 
         case 1: return .contactCheck
 
+        case 2: return .claimConfirmation(payment: try FfiConverterTypeTrialPayment.read(from: &buf)
+        )
+
         default: throw UniffiInternalError.unexpectedEnumCase
         }
     }
@@ -3337,6 +3475,11 @@ public struct FfiConverterTypeTrialReviewTerms: FfiConverterRustBuffer {
 
         case .contactCheck:
             writeInt(&buf, Int32(1))
+
+
+        case let .claimConfirmation(payment):
+            writeInt(&buf, Int32(2))
+            FfiConverterTypeTrialPayment.write(payment, into: &buf)
 
         }
     }
@@ -4010,6 +4153,21 @@ public func trialDeviceName(raw: String) -> String?  {
     )
 })
 }
+/**
+ * Validates a draft and returns the text that the peer will see.
+ *
+ * # Errors
+ *
+ * Rejects invalid terms and amounts that need rounding or exceed the wire limit.
+ */
+public func trialPaymentPreview(payment: TrialPayment)throws  -> TrialPayment  {
+    return try  FfiConverterTypeTrialPayment_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_func_trial_payment_preview(
+        FfiConverterTypeTrialPayment_lower(payment),uniffiCallStatus
+    )
+})
+}
 
 private enum InitializationResult {
     case ok
@@ -4027,6 +4185,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.contractVersionMismatch
     }
     if (uniffi_pact_trial_checksum_func_trial_device_name() != 43859) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_func_trial_payment_preview() != 33054) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_accept() != 13086) {
@@ -4056,7 +4217,10 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_method_trialexchange_pair() != 46590) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_method_trialexchange_request() != 13383) {
+    if (uniffi_pact_trial_checksum_method_trialexchange_request() != 49318) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_request_payment() != 50677) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_review() != 38281) {
