@@ -25,6 +25,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.SectionTitle
 import dev.po4yka.pact.core.designsystem.sensitiveData
@@ -121,6 +123,7 @@ private fun LazyListScope.savedDevices(model: InboxModel, book: ContactBook) {
                 ConfirmAction(
                     R.string.book_revoke,
                     stringResource(R.string.book_revoke_body, device.name, device.deviceId),
+                    target = device.label,
                 ) {
                     model.revoke(device)
                 }
@@ -138,7 +141,7 @@ private fun JournalActions(model: InboxModel, book: ContactBook) {
             ConfirmAction(
                 R.string.book_export,
                 stringResource(R.string.book_export_body),
-                model::exportRevocation,
+                action = model::exportRevocation,
             )
         }
         if (book.devices.isNotEmpty()) {
@@ -150,13 +153,17 @@ private fun JournalActions(model: InboxModel, book: ContactBook) {
 }
 
 @Composable
-private fun ConfirmAction(label: Int, body: String, action: () -> Unit) {
+private fun ConfirmAction(label: Int, body: String, target: String? = null, action: () -> Unit) {
     var showing by remember(body) { mutableStateOf(false) }
-    TextButton({ showing = true }) { Text(stringResource(label)) }
+    val title = stringResource(label)
+    val button =
+        if (target == null) Modifier
+        else Modifier.sensitiveData().semantics { contentDescription = "$title · $target" }
+    TextButton({ showing = true }, button) { Text(title) }
     if (showing)
         AlertDialog(
             onDismissRequest = { showing = false },
-            title = { Text(stringResource(label)) },
+            title = { Text(title) },
             text = { Text(body, Modifier.sensitiveData()) },
             confirmButton = {
                 ProtectWindow()
@@ -164,7 +171,7 @@ private fun ConfirmAction(label: Int, body: String, action: () -> Unit) {
                     showing = false
                     action()
                 }) {
-                    Text(stringResource(label))
+                    Text(title)
                 }
             },
             dismissButton = {
@@ -187,7 +194,7 @@ internal fun HistoryScreen(
                     ConfirmAction(
                         R.string.history_clear,
                         stringResource(R.string.history_clear_body),
-                        model::clearHistory,
+                        action = model::clearHistory,
                     )
                 }
             records.forEach { record ->
