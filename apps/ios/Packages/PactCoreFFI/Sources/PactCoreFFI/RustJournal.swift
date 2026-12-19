@@ -47,6 +47,15 @@
     }
 
     extension RustTrialEngine: SavedTrialEngine {
+        func requestDeferred(_ payment: PaymentDraft?) async throws(TrialFailure) -> Data {
+            try await run { exchange in
+                if let payment {
+                    return try exchange.requestPaymentDeferred(payment: TrialPayment(payment))
+                }
+                return try exchange.requestDeferred()
+            }
+        }
+
         func previewAction(_ draft: ActionDraft) async throws(TrialFailure) -> ApprovalTerms {
             try await run { exchange in
                 switch draft {

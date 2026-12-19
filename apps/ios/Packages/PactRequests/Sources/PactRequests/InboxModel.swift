@@ -465,6 +465,14 @@ extension InboxModel {
     }
 
     #if DEBUG
+        func sendDeferred(_ payment: PaymentDraft? = nil) async {
+            guard let payments, selectedContact != nil else { return }
+            let intent: ApprovalIntent = payment == nil ? .contactCheck : .claimConfirmation
+            await sendRequest(intent: intent) { () throws(RequestFailure) in
+                try await payments.requestDeferred(payment)
+            }
+        }
+
         func sendAction(_ terms: ApprovalTerms, with journal: any JournalSession) async {
             await sendRequest(intent: terms.intent) { () throws(RequestFailure) in
                 try await journal.requestAction(terms)

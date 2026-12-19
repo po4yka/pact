@@ -96,6 +96,8 @@ public struct JournalSnapshot: Sendable {
 
     /// A session that can resume a persistent pairing.
     public protocol SavedTrialEngine: TrialEngine {
+        /// Signs a contact check or an exact payment with a 24-hour deadline.
+        func requestDeferred(_ payment: PaymentDraft?) async throws(TrialFailure) -> Data
         /// Resolves the selected card or validates the family action before signing.
         func previewAction(_ draft: ActionDraft) async throws(TrialFailure) -> ApprovalTerms
         /// Signs only the action the requester reviewed.

@@ -145,6 +145,41 @@
             #expect(recovered.history.first?.intent == list.records.first?.intent)
         }
 
+        @Test(arguments: [false, true])
+        func deferredCheckAndPaymentKeepTheirTermsAfterRestart(payment: Bool) async throws {
+            let a = try await open(true)
+            var b = try await open(false)
+            let id = try await pair(a, b)
+            var draft = PaymentDraft()
+            draft.amount = "500.25"
+            draft.currency = "GEL"
+            draft.account = "ABCD1234"
+            draft.beneficiary = "Ada"
+            draft.purpose = "Rent"
+            let terms: ApprovalTerms =
+                payment ? .claimConfirmation(try await a.preview(draft)) : .contactCheck
+            let packet = try await a.requestDeferred(payment ? draft : nil)
+            let firstReview = try await b.review(capsule: packet)
+            #expect(firstReview.freshness == .deferred)
+            b.lock()
+            b = try await open(false)
+            let snapshot = try await b.perform(.select(id))
+            let review = try #require(snapshot.selected?.review)
+            #expect(review.terms == terms)
+            #expect(review.expiresAt == firstReview.expiresAt)
+            let reply = try await b.decide(review.operationID, decision: .decline)
+            let outcome = try await a.accept(reply: reply)
+            #expect(outcome.decision == .decline)
+            #expect(
+                outcome.facts.contains { fact in
+                    if case .freshness(.deferred, .some) = fact.subject {
+                        return fact.status == .needsAttention
+                    }
+                    return false
+                }
+            )
+        }
+
         @Test func pendingReviewAndResponseSurviveReopen() async throws {
             var a = try await open(true)
             var b = try await open(false)
