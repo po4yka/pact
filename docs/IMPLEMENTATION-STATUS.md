@@ -1,0 +1,50 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+# What works in Pact
+
+This inventory covers the main apps through [PR #185](https://github.com/po4yka/pact/pull/185). Use the [user guide](USER-GUIDE.md) for instructions. See the [roadmap](ROADMAP.md) for proposed work.
+
+## Choose the build
+
+| Build | What you can test |
+| --- | --- |
+| Main app, Release | The local vault, practice screens and a payment preview. The preview has no signature, request ID or send action. |
+| Main app, trial | On iOS use Debug with the trial XCFramework. On Android use debug. Use test data only. The candidate journal is separate from the release vault. |
+| [Stage B apps](../tools/compatibility/approval-exchange/README.md) | Separate development tools for checks on devices. They have their own sessions and formats. A test here does not establish compatibility with the main apps. |
+
+In the tables, **Both** means the feature is in each main app in both build modes. **Trial** means the feature needs the candidate exchange. The entries describe code paths. For observed behavior on hardware, use the [device test plan](DEVICE-TEST-PLAN.md) and record the build and result.
+
+## Local features and requests
+
+| Capability | Rust | iOS | Android | Availability |
+| --- | --- | --- | --- | --- |
+| Local vault and data key rotation | [Encrypted SQLite records](../crates/pact-vault/src) | Keychain and system authentication | Keystore and system authentication | Both |
+| Practice and shortcuts | No signing operation | Exercises, open app, lock vault | Exercises, open app, lock vault | Both |
+| Payment terms | [Shared draft validation](../crates/pact-ffi/src/approval.rs) | Local preview or trial request | Local preview or trial request | Release preview only. Trial can ask for a signed reply. |
+| In-person pairing | [Offers and introductions](../crates/pact-trial/src/pairing.rs) | Animated QR and two comparisons | Animated QR and two comparisons | Trial |
+| Contacts, inbox and history | [Persistent exchange](../crates/pact-trial/src/persistent.rs) | Protected journal files | Protected journal files | Trial. One active request per contact. Full terms for up to 90 days. |
+| Contact check or payment claim | [Deadline checks](../crates/pact-trial/src/deferred.rs) | Five minutes or 24 hours | Five minutes or 24 hours | Trial. The longer window depends on the device clock. |
+| Family action or device proposal | [Typed terms](../crates/pact-protocol/src/action.rs) | Review and reply | Review and reply | Trial. Five minutes. Consent alone cannot change trust or execute an action. |
+| Local alert | A new verified request must commit first | Optional system alert | Optional notification channel | Trial. A tap opens Pact. |
+| Remote alert | [Relationship and direction checks](../crates/pact-trial/src/notification.rs) | Optional CloudKit build, iPhone to iPhone | No remote sender | Trial. The sender must transfer the request separately. |
+
+## Transfer and device changes
+
+| Capability | Rust | iOS | Android | Availability |
+| --- | --- | --- | --- | --- |
+| Request and reply | [Capsule checks](../crates/pact-trial/src/capsule.rs) | Text, file, system share, foreground Bluetooth LE | Text, file, system share, foreground Bluetooth LE | Trial. For a mixed pair, Android shows the Bluetooth invitation and iOS scans it. |
+| QR for a request or reply | [Multipart codec](../crates/pact-trial/src/qr/mod.rs) | No send option | No send option | Codec only. Pairing codes and Bluetooth invitations serve other purposes. |
+| Block or revoke | [Device authority](../crates/pact-trial/src/revocation.rs) | Local block or signed self-revocation | Local block or signed self-revocation | Trial. A peer must receive and verify the event. |
+| Link two phones | [Proof and signed link](../crates/pact-trial/src/devices.rs) | Exchange device files | Exchange device files | Trial. Each phone keeps its own keys and permissions. |
+| Introduce a contact | [Consent and direct confirmation](../crates/pact-trial/src/introduction.rs) | Three-phone exchange | Three-phone exchange | Trial. The primary phone must know the contact in person. The new pair sees the origin of the link. |
+| Local trust circle | [Check and apply evidence](../crates/pact-trial/src/circle.rs) | Select members and exchange files | Select members and exchange files | Trial. One local circle. Manual delivery of self-revocation evidence. |
+| Change a receive key | [Offer, challenge and proof](../crates/pact-trial/src/rotation.rs) | Select one relationship | Select one relationship | Trial. Other relationships keep their routes. |
+| Export, restore and replace a phone | [Archive and replacement](../crates/pact-trial/src/archive/replacement.rs) | Export or import an encrypted file | Export or import an encrypted file | Trial. Restore history under a fresh identity. Check the separate self-revocation and pair again. |
+
+## How to check a change
+
+1. Check the [Rust API](../crates/pact-ffi/src/lib.rs) and the [trial API](../crates/pact-trial/src/lib.rs) separately. A generated binding alone does not make a feature available.
+2. Trace the user action in [PactRequests](../apps/ios/Packages/PactRequests/Sources/PactRequests) and [the Android request module](../apps/android/feature/request/src). Check the [iOS](../apps/ios/README.md) and [Android](../apps/android/README.md) build instructions.
+3. Check the [profile registry](../crates/pact-types/src/profile.rs) and the [admission policy](adr/0040-release-payment-preview.md). Update this table when a build gains or loses a path. Keep the [release evidence](RELEASE-READINESS.md) separate.
+
+A trial update can change the journal or archive format. Older builds can reject newer records. Do not downgrade a trial installation with saved data. Never promote trial contacts or decisions to trusted release data.
