@@ -24,7 +24,29 @@ struct CodeExercise {
         return String(repeating: "0", count: 4 - text.count) + text
     }
 
-    init(difference: Int? = Bool.random() ? Int.random(in: 1...4) : nil) {
+    #if DEBUG
+        /// `-PactUITestPracticeDifference <row>`: the row that differs in each exercise of a
+        /// debug build, so that a UI test always audits the highlighted row.
+        static let differenceArgument = "-PactUITestPracticeDifference"
+    #endif
+
+    /// A random row that differs, or no row. A debug build takes the row from
+    /// ``differenceArgument`` when the launch arguments contain it.
+    static func randomDifference(
+        arguments: [String] = ProcessInfo.processInfo.arguments
+    ) -> Int? {
+        #if DEBUG
+            if let key = arguments.firstIndex(of: differenceArgument),
+                let row = arguments.dropFirst(key + 1).first.flatMap({ Int($0) }),
+                (1...4).contains(row)
+            {
+                return row
+            }
+        #endif
+        return Bool.random() ? Int.random(in: 1...4) : nil
+    }
+
+    init(difference: Int? = randomDifference()) {
         self.difference = difference
         rows = (1...4).map { number in
             let value = UInt16.random(in: .min ... .max)
@@ -115,7 +137,9 @@ struct ContactPractice: View {
     }
 
     /// A code row is a button until the user answers. After the answer, it only shows the codes,
-    /// at full contrast, and the row that differs has a neutral background.
+    /// at full contrast, and the row that differs has a neutral background. The background is an
+    /// opaque system gray: with a translucent fill the contrast audit failed on that row from
+    /// time to time in CI (runs 50448354979 and 50465674761). The cause is not proven.
     private func comparison(_ number: Int, row: CodeExercise.Row) -> some View {
         let highlight = answer != .pending && exercise.difference == number
         return ZStack(alignment: .leading) {
@@ -138,7 +162,7 @@ struct ContactPractice: View {
         }
         .background {
             RoundedRectangle(cornerRadius: 10)
-                .fill(Color.primary.opacity(highlight ? 0.10 : 0))
+                .fill(Color(uiColor: .systemGray5).opacity(highlight ? 1 : 0))
                 .animation(
                     highlight ? PactMotion.fastEffects.animation(reduceMotion: reduceMotion) : nil,
                     value: highlight
