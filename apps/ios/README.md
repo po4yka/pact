@@ -98,3 +98,7 @@ Run `tools/packaging/build-xcframework.sh` before each script that builds or tes
 The debug build with the trial XCFramework uses separate approval and management key pairs. Both pairs require Secure Enclave support and user presence for signing. The passcode-bound, device-only Keychain stores their wrapped handles. A device without these capabilities cannot sign.
 
 The trial journal uses two files with Complete protection in the private vault directory. Both files are excluded from backup. Each update compares the previous state, writes a new AES-GCM ciphertext to the inactive file, synchronizes it, then replaces the Keychain item with a new key and the file number. The app is the only writer. A missing file, a wrong key or a lost Keychain item with existing files stops the operation. A restore of both files and the Keychain to an earlier state is outside this check.
+
+### Payment requests
+
+Enter an amount in major units, the currency code, the payee, the account and the purpose. The core validates the input and shows the exact terms before signing. The contact can approve or decline the claim that they asked for the transfer. Pact does not send money.

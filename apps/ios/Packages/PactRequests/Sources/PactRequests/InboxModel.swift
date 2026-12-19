@@ -69,6 +69,7 @@ public final class InboxModel {
     public private(set) var incoming: ApprovalReview?
     /// True when the request of this device waits for an answer.
     public private(set) var outgoing = false
+    private(set) var paymentOutgoing = false
     /// True when the answer of this device is ready to send again.
     public private(set) var answer = false
     /// The message above the rows.
@@ -104,6 +105,8 @@ public final class InboxModel {
         self.carrier = carrier
     }
 
+    var payments: (any PaymentSession)? { session as? any PaymentSession }
+
     /// True when the inbox shows "Pair with a contact".
     public var canPair: Bool { pairingSession != nil && !hasContact }
 
@@ -136,15 +139,28 @@ public final class InboxModel {
 
     /// Makes a contact check and opens the send screen.
     public func sendContactCheck() async {
+        await sendRequest(payment: false) { () throws(RequestFailure) in
+            try await self.session.request()
+        }
+    }
+
+    func sendPayment(_ draft: PaymentDraft, with payments: any PaymentSession) async {
+        await sendRequest(payment: true) { () throws(RequestFailure) in
+            try await payments.requestPayment(draft)
+        }
+    }
+
+    private func sendRequest(payment: Bool, _ make: () async throws(RequestFailure) -> Data) async {
         message = nil
         guard hasContact, outgoingCapsule == nil, incoming == nil else { return }
         await exclusive {
             let start = self.generation
             do throws(RequestFailure) {
-                let capsule = try await self.session.request()
+                let capsule = try await make()
                 guard start == self.generation else { return }
                 self.outgoingCapsule = capsule
                 self.outgoing = true
+                self.paymentOutgoing = payment
                 self.route = .send(.request)
             } catch {
                 guard start == self.generation else { return }

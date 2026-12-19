@@ -17,6 +17,7 @@ struct InboxScreen: View {
     /// A fixed time for snapshot tests. `nil` uses the timeline.
     var now: Date?
 
+    @State private var composing = false
     @State private var confirmingEnd = false
 
     /// The trial path has no contact name.
@@ -71,6 +72,11 @@ struct InboxScreen: View {
             guard let message else { return }
             AccessibilityNotification.Announcement(String(localized: text(of: message))).post()
         }
+        .sheet(isPresented: $composing) {
+            if let payments = model.payments, model.hasContact {
+                PaymentForm(model: model, contact: label, session: payments)
+            }
+        }
         .sheet(isPresented: $confirmingEnd) {
             ConfirmationSheet(
                 title: requestsText("End the session?"),
@@ -97,7 +103,9 @@ struct InboxScreen: View {
             }
             if model.outgoing {
                 row(
-                    headline: requestsText("Contact check for \(label)"),
+                    headline: model.paymentOutgoing
+                        ? requestsText("Payment request for \(label)")
+                        : requestsText("Contact check for \(label)"),
                     detail: requestsText("Waiting for an answer"),
                     kind: .request,
                     identifier: "inbox.outgoing"
@@ -120,8 +128,12 @@ struct InboxScreen: View {
         } label: {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(requestsText("Contact check from \(label)"))
-                        .font(.headline)
+                    Text(
+                        incoming.terms == .contactCheck
+                            ? requestsText("Contact check from \(label)")
+                            : requestsText("Payment request from \(label)")
+                    )
+                    .font(.headline)
                     DeadlineText(
                         expiresAt: incoming.expiresAt,
                         freshness: incoming.freshness,
@@ -185,6 +197,10 @@ struct InboxScreen: View {
                 .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
                 .listRowSeparator(.hidden)
                 .accessibilityIdentifier("inbox.sendContactCheck")
+                if model.payments != nil {
+                    Button(requestsText("Payment request")) { composing = true }
+                        .accessibilityIdentifier("inbox.payment")
+                }
             }
             PasteButton(payloadType: String.self) { strings in
                 let text = strings.first

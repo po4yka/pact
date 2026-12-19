@@ -55,6 +55,16 @@
             try await run { try $0.request(intent: .contactCheck) }
         }
 
+        func preview(_ draft: PaymentDraft) async throws(TrialFailure) -> PaymentClaimText {
+            try await run { _ in
+                PaymentClaimText(try trialPaymentPreview(payment: TrialPayment(draft)))
+            }
+        }
+
+        func requestPayment(_ draft: PaymentDraft) async throws(TrialFailure) -> Data {
+            try await run { try $0.requestPayment(payment: TrialPayment(draft)) }
+        }
+
         func review(capsule: Data) async throws(TrialFailure) -> ApprovalReview {
             try await run { ApprovalReview(try $0.review(capsule: capsule)) }
         }
@@ -238,10 +248,36 @@
         }
     }
 
+    extension TrialPayment {
+        init(_ draft: PaymentDraft) {
+            self.init(
+                amount: draft.amount,
+                currency: draft.currency,
+                beneficiary: draft.beneficiary,
+                account: draft.account,
+                purpose: draft.purpose
+            )
+        }
+    }
+
+    extension PaymentClaimText {
+        init(_ payment: TrialPayment) {
+            self.init(
+                amount: payment.amount,
+                currencyCode: payment.currency,
+                payeeName: payment.beneficiary,
+                account: payment.account,
+                purpose: payment.purpose
+            )
+        }
+    }
+
     extension ApprovalTerms {
         init(_ terms: TrialReviewTerms) {
             switch terms {
             case .contactCheck: self = .contactCheck
+            case .claimConfirmation(let payment):
+                self = .claimConfirmation(PaymentClaimText(payment))
             }
         }
     }

@@ -26,7 +26,7 @@
     /// The session of the inbox on the trial path (ADR-038). It makes the
     /// engine at the first use. Each failure of the core ends the engine;
     /// the next call makes a new one, which has no contact.
-    nonisolated final class TrialRequestSession: RequestSession {
+    nonisolated final class TrialRequestSession: PaymentSession {
         /// The number of system prompts of a decision: one for each signature,
         /// like the Android application.
         static let authorizationPrompts = 2
@@ -70,7 +70,25 @@
         /// The core signs the request with the approval keys, so the
         /// request also asks for the system authorizations.
         func request() async throws(RequestFailure) -> Data {
-            let reason = ApprovalPromptReason.contactCheck
+            try await signRequest(nil)
+        }
+
+        func preview(_ draft: PaymentDraft) async throws(RequestFailure) -> PaymentClaimText {
+            guard let engine = engine.withLock({ $0 }) else { throw RequestFailure() }
+            do {
+                return try await engine.preview(draft)
+            } catch {
+                throw RequestFailure()
+            }
+        }
+
+        func requestPayment(_ draft: PaymentDraft) async throws(RequestFailure) -> Data {
+            try await signRequest(draft)
+        }
+
+        private func signRequest(_ draft: PaymentDraft?) async throws(RequestFailure) -> Data {
+            let reason =
+                draft == nil ? ApprovalPromptReason.contactCheck : ApprovalPromptReason.payment
             let (_, continuation) = AsyncStream.makeStream(of: AuthorizationStep.self)
             signer.begin(
                 TrialDecisionContext(reasons: [1: reason, 2: reason], steps: continuation)
@@ -80,7 +98,8 @@
                 continuation.finish()
             }
             return try await call { engine throws(TrialFailure) in
-                try await engine.requestContactCheck()
+                if let draft { return try await engine.requestPayment(draft) }
+                return try await engine.requestContactCheck()
             }
         }
 

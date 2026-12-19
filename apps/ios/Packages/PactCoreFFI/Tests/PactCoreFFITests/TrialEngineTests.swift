@@ -115,6 +115,30 @@
             #expect(outcome.facts.allSatisfy { $0.status == .confirmed })
         }
 
+        @Test func exactPaymentTermsReachTheResponder() async throws {
+            try await pair()
+            var draft = PaymentDraft()
+            draft.amount = "500,25"
+            draft.currency = "GEL"
+            draft.account = "ABCD1234"
+            draft.beneficiary = "Ada"
+            draft.purpose = "Rent"
+            let invalid = draft
+            var rounded = invalid
+            rounded.amount = "500.256"
+            await #expect(throws: TrialFailure.rejected) {
+                try await requester.preview(rounded)
+            }
+            let expected = try await requester.preview(draft)
+            #expect(expected.account == "ABCD 1234")
+            let packet = try await requester.requestPayment(draft)
+            let review = try await answerer.review(capsule: packet)
+            #expect(review.terms == .claimConfirmation(expected))
+            let answer = try await answerer.decide(review.operationID, decision: .decline)
+            let outcome = try await requester.accept(reply: answer)
+            #expect(outcome.decision == .decline)
+        }
+
         @Test func aCancelledPromptEndsTheSession() async throws {
             try await pair()
             let capsule = try await requester.requestContactCheck()

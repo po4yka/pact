@@ -27,6 +27,11 @@ public nonisolated enum ApprovalPromptReason {
         String(localized: requestsText("Send a contact check"))
     }
 
+    /// The reason for signing a request to confirm a payment claim.
+    public static var payment: String {
+        String(localized: requestsText("Sign the payment request"))
+    }
+
     /// The localized reason of the prompt for `step` of `decision`. With one
     /// prompt the text has no step. With two prompts it names the step.
     public static func text(for decision: ApprovalDecision, step: AuthorizationStep) -> String {
