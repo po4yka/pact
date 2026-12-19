@@ -144,7 +144,7 @@
     <string name="pairing_compare_match">The codes match</string>
     <string name="pairing_compare_mismatch">The codes are different</string>
     <string name="pairing_confirm_title">Add this contact?</string>
-    <string name="pairing_confirm_text">You add the device %1$s as a contact. You can send it contact checks, and it can send them to you. Add it only if you compared both codes with this person in front of you.</string>
+    <string name="pairing_confirm_text">You add the device “%1$s” as a contact. You can send it contact checks, and it can send them to you. Add it only if you compared both codes with this person in front of you.</string>
     <string name="pairing_confirm_add">Add contact</string>
     <string name="pairing_waiting_title">Waiting for completion</string>
     <string name="pairing_waiting_text">This phone saved the contact. Wait until the other phone also adds you, then tap Done.</string>

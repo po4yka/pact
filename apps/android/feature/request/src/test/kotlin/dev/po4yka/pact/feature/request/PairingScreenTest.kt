@@ -206,7 +206,7 @@ class PairingScreenTest {
         show(PairingStep.Confirm(pairingCode(2)))
         compose.onNodeWithText("Add this contact?").assertIsDisplayed()
         compose
-            .onNodeWithText("You add the device $PEER_DEVICE_NAME as a contact", substring = true)
+            .onNodeWithText("You add the device “$PEER_DEVICE_NAME” as a contact", substring = true)
             .assertIsDisplayed()
         compose.onNode(isDialog()).assertAccessible()
         captureDialog("$SHOTS/pairing_confirm.png")
