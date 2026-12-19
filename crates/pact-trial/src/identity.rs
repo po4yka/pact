@@ -35,6 +35,7 @@ pub(crate) struct Card {
     pub(crate) nonce: [u8; 32],
     pub(crate) encryption: Public,
     pub(crate) hash: [u8; 64],
+    pub(crate) bytes: Vec<u8>,
     signing: CompositeVerifyingKey,
     keys: TrialPublicKeys,
     pub(crate) management: TrialPublicKeys,
@@ -95,6 +96,7 @@ impl Card {
         let name = name::check(r.text(MAX_DEVICE_NAME)?)?;
         r.finish()?;
         Ok(Self {
+            bytes: input.to_vec(),
             management,
             name,
             device,
@@ -106,6 +108,23 @@ impl Card {
                 quantum: quantum.to_vec(),
             },
             hash: digest(input),
+        })
+    }
+
+    pub(crate) fn keys_match(&self, keys: &TrialPublicKeys, management: &TrialPublicKeys) -> bool {
+        self.keys == *keys && self.management == *management
+    }
+
+    pub(crate) fn authority(&self) -> Result<pact_trust::DeviceAuthority> {
+        let bundle = self.bundle()?;
+        Ok(pact_trust::DeviceAuthority {
+            device: self.device,
+            bundle,
+            signing: signing_hash(&self.management, bundle, 1)?,
+            keys: CompositeVerifyingKey::new(
+                P256PublicKey::from_bytes(&self.management.classic)?,
+                MlDsa87PublicKey::from_bytes(&self.management.quantum)?,
+            ),
         })
     }
 
@@ -149,6 +168,7 @@ impl Card {
 
 /// The routing references that a device gives to its peer.
 pub(crate) struct Enrollment {
+    pub(crate) bytes: Zeroizing<Vec<u8>>,
     pub(crate) generation: u64,
     pub(crate) response: RoutingReference,
     pub(crate) route: RoutingReference,
@@ -180,6 +200,7 @@ impl Enrollment {
         }
         r.finish()?;
         Ok(Self {
+            bytes: Zeroizing::new(input.to_vec()),
             route,
             response,
             generation,

@@ -1,0 +1,315 @@
+// SPDX-License-Identifier: MPL-2.0
+
+//! Bounded local records for a candidate exchange. The platform authenticates the snapshot.
+
+use crate::{
+    TrialContact, TrialDecision,
+    TrialError::{Rejected, Stale, Unavailable},
+    TrialPayment, TrialReview,
+    error::Result,
+    identity::Card,
+    pairing::Pairing,
+};
+use pact_codec::{Reader, Writer};
+use pact_protocol::{
+    CriticalText, Intent,
+    binding::{AddressedRequest, LocalTime},
+};
+use pact_trust::{Reading, TERMS_MILLIS};
+use zeroize::Zeroizing;
+
+mod codec;
+
+/// The native store protects one snapshot with device-bound keys outside backups.
+/// A failed read must never be treated as first use.
+#[uniffi::export(callback_interface)]
+pub trait TrialStore: Send + Sync {
+    /// Returns the authenticated state or empty bytes only on first use.
+    ///
+    /// # Errors
+    ///
+    /// Fails on a missing key, corruption or lock.
+    fn load(&self) -> Result<Vec<u8>>;
+    /// Replaces the expected snapshot atomically and durably.
+    ///
+    /// # Errors
+    ///
+    /// Fails on concurrent modification, lock or storage failure.
+    fn commit(&self, expected: Vec<u8>, next: Vec<u8>) -> Result<()>;
+    /// Returns the local boot identifier or a process identifier when unavailable.
+    ///
+    /// # Errors
+    ///
+    /// Fails if there is no reliable identifier.
+    fn boot_id(&self) -> Result<String>;
+}
+
+/// The local state of one authenticated request.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
+pub enum TrialStatus {
+    /// Waiting for a response.
+    Pending,
+    /// Waiting for a local decision.
+    Reviewing,
+    /// The device approved the terms.
+    Approved,
+    /// The device declined the terms.
+    Declined,
+    /// Local cancellation.
+    Cancelled,
+    /// The deadline or boot check failed.
+    Expired,
+    /// The device is no longer trusted.
+    Revoked,
+    /// No usable decision was verified.
+    Invalid,
+}
+
+impl TrialStatus {
+    pub(crate) const fn open(self) -> bool {
+        matches!(self, Self::Pending | Self::Reviewing)
+    }
+}
+
+impl From<TrialDecision> for TrialStatus {
+    fn from(value: TrialDecision) -> Self {
+        match value {
+            TrialDecision::Approve => Self::Approved,
+            TrialDecision::Decline => Self::Declined,
+        }
+    }
+}
+
+/// Local history. Older rows keep the intent kind without its full terms.
+#[derive(Clone, uniffi::Record)]
+pub struct TrialHistory {
+    /// The original relationship.
+    pub relationship_id: Vec<u8>,
+    /// The device name from the verified card.
+    pub device_name: String,
+    /// True for a request from the peer.
+    pub incoming: bool,
+    /// Local time when this device first handled the request.
+    pub created_millis: u64,
+    /// The committed local outcome.
+    pub status: TrialStatus,
+    /// The full terms, if still available.
+    pub payment: Option<TrialPayment>,
+    /// Whether the request concerned a payment.
+    pub is_payment: bool,
+}
+
+/// The authenticated state to show when the user selects a contact.
+#[derive(uniffi::Record)]
+pub struct TrialResume {
+    /// The selected contact.
+    pub contact: TrialContact,
+    /// The original bytes of a pending outbound request.
+    pub outgoing: Option<Vec<u8>>,
+    /// A fresh review token for a request that still needs a decision.
+    pub review: Option<TrialReview>,
+    /// The exact committed bytes of a response.
+    pub reply: Option<Vec<u8>>,
+}
+
+pub(crate) type Secret = Zeroizing<Vec<u8>>;
+pub(crate) type Id = [u8; 32];
+pub(crate) const LIMIT: usize = 4 * 1024 * 1024;
+const MAX_PINS: u64 = 64;
+const MAX_ROWS: u64 = 4096;
+const MAX_SEEN: u64 = 32768;
+
+pub(crate) struct Profile {
+    pub(crate) card: Vec<u8>,
+    pub(crate) seed: Zeroizing<Id>,
+}
+
+pub(crate) struct Pin {
+    pub(crate) id: Id,
+    pub(crate) peer: Vec<u8>,
+    pub(crate) head: [u8; 64],
+    pub(crate) sent: Secret,
+    pub(crate) received: Secret,
+    pub(crate) revoked: bool,
+    pub(crate) evidence: Vec<u8>,
+    pub(crate) live: Option<Live>,
+}
+
+pub(crate) struct Live {
+    pub(crate) start: Reading,
+    pub(crate) expires: u64,
+    pub(crate) content: Secret,
+    pub(crate) packet: Vec<u8>,
+    pub(crate) status: TrialStatus,
+}
+
+#[derive(Default)]
+pub(crate) struct Journal {
+    pub(crate) profile: Option<Profile>,
+    pub(crate) pins: Vec<Pin>,
+    pub(crate) rows: Vec<TrialHistory>,
+    seen: std::collections::BTreeSet<(Id, Id)>,
+    pub(crate) approved: bool,
+    pub(crate) original: Secret,
+}
+
+pub(crate) fn reading(time: LocalTime) -> Result<Reading> {
+    Ok(Reading {
+        utc: u64::try_from(time.utc.since_unix_epoch().as_millis()).map_err(|_| Rejected)?,
+        elapsed: u64::try_from(time.elapsed.since_origin().as_millis()).map_err(|_| Rejected)?,
+        boot: time.boot.ok_or(Stale)?,
+    })
+}
+
+impl Journal {
+    pub(crate) fn active(&self, id: &[u8]) -> Result<&Pin> {
+        self.pins
+            .iter()
+            .find(|p| p.id == id && !p.revoked)
+            .ok_or(Stale)
+    }
+
+    pub(crate) fn add(&mut self, pairing: &Pairing) -> Result<()> {
+        let pin = pairing.record()?;
+        let peer = Card::read(&pin.peer)?;
+        for saved in &self.pins {
+            let old = Card::read(&saved.peer)?;
+            if saved.id == pin.id || peer.device == old.device || peer.shares_signing_key(&old) {
+                return Err(Rejected);
+            }
+        }
+        if self.pins.len() >= 64 {
+            return Err(Unavailable);
+        }
+        self.pins.push(pin);
+        Ok(())
+    }
+
+    pub(crate) fn track(
+        &mut self,
+        pairing: &Pairing,
+        request: &AddressedRequest,
+        time: LocalTime,
+        content: &[u8],
+        outgoing: Option<&[u8]>,
+    ) -> Result<()> {
+        let incoming = outgoing.is_none();
+        let req = &request.get().request;
+        let id = *req.relationship_id.as_bytes();
+        let pin = self
+            .pins
+            .iter_mut()
+            .find(|p| p.id == id && !p.revoked)
+            .ok_or(Stale)?;
+        if pin.live.as_ref().is_some_and(|v| v.status.open()) {
+            return Err(Stale);
+        }
+        if !self.seen.insert((id, *req.request_id.as_bytes())) {
+            return Err(Rejected);
+        }
+        let payment = match &req.intent {
+            Intent::ContactCheck => None,
+            Intent::ClaimConfirmation(c) => Some(TrialPayment::from(&c.claim)),
+        };
+        let status = if incoming {
+            TrialStatus::Reviewing
+        } else {
+            TrialStatus::Pending
+        };
+        let start = reading(time)?;
+        let expires =
+            u64::try_from(req.expires_at.since_unix_epoch().as_millis()).map_err(|_| Rejected)?;
+        pin.live = Some(Live {
+            start,
+            expires,
+            content: Zeroizing::new(content.to_vec()),
+            packet: outgoing.unwrap_or_default().to_vec(),
+            status,
+        });
+        self.rows.push(TrialHistory {
+            relationship_id: id.to_vec(),
+            device_name: pairing.peer_name()?.as_str().to_owned(),
+            incoming,
+            created_millis: start.utc,
+            status,
+            is_payment: payment.is_some(),
+            payment,
+        });
+        Ok(())
+    }
+
+    pub(crate) fn finish(
+        &mut self,
+        id: &[u8],
+        status: TrialStatus,
+        reply: Option<&[u8]>,
+    ) -> Result<()> {
+        let pin = self
+            .pins
+            .iter_mut()
+            .find(|p| p.id == id && !p.revoked)
+            .ok_or(Stale)?;
+        let mut live = pin.live.take().filter(|v| v.status.open()).ok_or(Stale)?;
+        self.rows
+            .iter_mut()
+            .rev()
+            .find(|row| row.relationship_id == id && row.status == live.status)
+            .ok_or(Rejected)?
+            .status = status;
+        if let Some(bytes) = reply {
+            live.content = Zeroizing::default();
+            live.packet = bytes.to_vec();
+            live.status = status;
+            pin.live = Some(live);
+            self.approved |= status == TrialStatus::Approved;
+        }
+        Ok(())
+    }
+
+    pub(crate) fn expire(&mut self, now: Reading) {
+        for pin in &mut self.pins {
+            if let Some(live) = &pin.live
+                && !live.start.permits(now, live.expires)
+            {
+                pin.live = None;
+                for row in &mut self.rows {
+                    if row.relationship_id == pin.id && row.status.open() {
+                        row.status = TrialStatus::Expired;
+                    }
+                }
+            }
+        }
+        for row in &mut self.rows {
+            if now.utc.saturating_sub(row.created_millis) >= TERMS_MILLIS {
+                row.payment = None;
+            }
+        }
+    }
+
+    pub(crate) fn revoke(&mut self, id: &[u8], evidence: &[u8], now: Reading) -> Result<()> {
+        let pin = self
+            .pins
+            .iter_mut()
+            .find(|p| p.id == id && !p.revoked)
+            .ok_or(Stale)?;
+        let device_name = Card::read(&pin.peer)?.name.as_str().to_owned();
+        pin.revoked = true;
+        pin.evidence = evidence.to_vec();
+        pin.live = None;
+        for row in &mut self.rows {
+            if row.relationship_id == id && row.status.open() {
+                row.status = TrialStatus::Revoked;
+            }
+        }
+        self.rows.push(TrialHistory {
+            relationship_id: id.to_vec(),
+            device_name,
+            incoming: !evidence.is_empty(),
+            created_millis: now.utc,
+            status: TrialStatus::Revoked,
+            payment: None,
+            is_payment: false,
+        });
+        Ok(())
+    }
+}

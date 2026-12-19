@@ -1,0 +1,274 @@
+// SPDX-License-Identifier: MPL-2.0
+
+use super::{
+    Arc, AtomicBool, AtomicU64, Clock, FakeNative, Hooks, MlDsa87, Mutex, Ordering, Result,
+    SignLog, SigningKey, TrialDecision, TrialError, TrialExchange, TrialIntent, TrialStep, name,
+    same,
+};
+use crate::{TrialManagement, TrialPayment, TrialStatus, TrialStore, trial_payment_preview};
+use p256::ecdsa::{Signature, signature::Signer};
+
+#[derive(Clone, Default)]
+struct Store {
+    bytes: Arc<Mutex<Vec<u8>>>,
+    fail: Arc<AtomicBool>,
+    boot: Clock,
+}
+
+impl TrialStore for Store {
+    fn load(&self) -> Result<Vec<u8>> {
+        Ok(self.bytes.lock().unwrap().clone())
+    }
+    fn commit(&self, expected: Vec<u8>, next: Vec<u8>) -> Result<()> {
+        let mut state = self.bytes.lock().unwrap();
+        if *state != expected || self.fail.load(Ordering::SeqCst) {
+            return Err(TrialError::Unavailable);
+        }
+        *state = next;
+        Ok(())
+    }
+    fn boot_id(&self) -> Result<String> {
+        Ok(self.boot.load(Ordering::SeqCst).to_string())
+    }
+}
+
+impl TrialManagement for FakeNative {
+    fn sign_management_classic(&self, message: Vec<u8>, _step: TrialStep) -> Result<Vec<u8>> {
+        let signature: Signature = self.management.sign(&message);
+        Ok(signature.to_der().as_bytes().to_vec())
+    }
+    fn sign_management_quantum(&self, message: Vec<u8>, _step: TrialStep) -> Result<Vec<u8>> {
+        Ok(self
+            .management_pq
+            .expanded_key()
+            .sign_deterministic(&message, &[])
+            .unwrap()
+            .encode()
+            .to_vec())
+    }
+}
+
+struct Phone {
+    store: Store,
+    clock: Clock,
+    key: u8,
+}
+
+impl Phone {
+    fn new(key: u8) -> Self {
+        Self {
+            store: Store::default(),
+            clock: Arc::new(AtomicU64::default()),
+            key,
+        }
+    }
+
+    fn native(&self) -> Box<FakeNative> {
+        let i = self.key;
+        Box::new(FakeNative {
+            management: p256::ecdsa::SigningKey::from_slice(&[i.wrapping_add(16); 32]).unwrap(),
+            management_pq: SigningKey::<MlDsa87>::from_seed(&[i.wrapping_add(16); 32].into()),
+            key: p256::ecdsa::SigningKey::from_slice(&[i; 32]).unwrap(),
+            pq: SigningKey::<MlDsa87>::from_seed(&[i; 32].into()),
+            clock: Arc::clone(&self.clock),
+            log: SignLog::default(),
+            hooks: Arc::new(Hooks::default()),
+        })
+    }
+
+    fn open(&self) -> TrialExchange {
+        TrialExchange::persistent(self.native(), 2, Box::new(self.store.clone())).unwrap()
+    }
+
+    fn link(&self, peer: &Self) -> Result<Vec<u8>> {
+        let a = self.open();
+        let b = peer.open();
+        let ac = a.offer(name("Alice"))?;
+        let bc = b.offer(name("Boris"))?;
+        same(&a.compare(bc)?, &b.compare(ac)?);
+        let ai = a.introduce()?;
+        let bi = b.introduce()?;
+        same(&a.inspect(bi)?, &b.inspect(ai)?);
+        a.pair()?;
+        b.pair()?;
+        let id = a.contact()?.unwrap().relationship_id;
+        a.lock();
+        b.lock();
+        Ok(id)
+    }
+
+    fn selected(&self, id: &[u8]) -> TrialExchange {
+        let e = self.open();
+        e.select(id.to_vec()).unwrap();
+        e
+    }
+}
+
+fn draft() -> TrialPayment {
+    TrialPayment {
+        amount: "500.10".into(),
+        currency: "GEL".into(),
+        beneficiary: "Anna".into(),
+        account: "GE123".into(),
+        purpose: "Order 17".into(),
+    }
+}
+
+#[test]
+fn both_devices_restart_between_every_step_of_a_payment() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let id = a.link(&b).unwrap();
+    let contact = a.open().contacts().unwrap().pop().unwrap();
+    assert_eq!(contact.relationship_id, id);
+    let packet = a.selected(&id).request_payment(draft()).unwrap();
+    assert_eq!(
+        a.open().select(id.clone()).unwrap().outgoing,
+        Some(packet.clone())
+    );
+    let old = b.selected(&id).review(packet.clone()).unwrap();
+    let e = b.open();
+    let review = e.select(id.clone()).unwrap().review.unwrap();
+    assert_ne!(old.operation_id, review.operation_id);
+    assert_eq!(review.terms, old.terms);
+    let reply = e
+        .decide(review.operation_id, TrialDecision::Approve)
+        .unwrap();
+    assert_eq!(
+        b.open().select(id.clone()).unwrap().reply,
+        Some(reply.clone())
+    );
+    assert_eq!(
+        a.selected(&id).accept(reply.clone()).unwrap().decision,
+        Some(TrialDecision::Approve)
+    );
+    assert!(a.selected(&id).accept(reply).is_err());
+    for phone in [&a, &b] {
+        let row = phone.open().history().unwrap().pop().unwrap();
+        assert_eq!(row.status, TrialStatus::Approved);
+        assert_eq!(row.payment, Some(trial_payment_preview(draft()).unwrap()));
+    }
+    b.open().clear_history().unwrap();
+    assert!(b.open().history().unwrap().is_empty());
+    assert!(b.selected(&id).review(packet).is_err());
+    a.clock.store(pact_trust::TERMS_MILLIS, Ordering::SeqCst);
+    let row = a.open().history().unwrap().pop().unwrap();
+    assert!(row.is_payment && row.payment.is_none());
+}
+
+#[test]
+fn independent_contacts_keep_pending_and_cancelled_requests_separate() {
+    let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    let ab = a.link(&b).unwrap();
+    let ac = a.link(&c).unwrap();
+    let e = a.selected(&ab);
+    let packet = e.request(TrialIntent::ContactCheck).unwrap();
+    e.select(ac.clone()).unwrap();
+    let second = e.request_payment(draft()).unwrap();
+    assert_eq!(a.open().contacts().unwrap().len(), 2);
+    let receiver = b.selected(&ab);
+    let review = receiver.review(packet).unwrap();
+    let answer = receiver
+        .decide(review.operation_id, TrialDecision::Decline)
+        .unwrap();
+    a.selected(&ab).cancel_pending().unwrap();
+    assert!(a.selected(&ab).accept(answer).is_err());
+    assert_eq!(a.open().select(ac).unwrap().outgoing, Some(second));
+    assert!(
+        a.open()
+            .history()
+            .unwrap()
+            .iter()
+            .any(|r| r.status == TrialStatus::Cancelled)
+    );
+}
+
+#[test]
+fn reboots_and_expiry_end_open_operations_but_keep_pins() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let id = a.link(&b).unwrap();
+    let packet = a.selected(&id).request_payment(draft()).unwrap();
+    b.selected(&id).review(packet).unwrap();
+    a.clock.store(300_000, Ordering::SeqCst);
+    b.store.boot.store(1, Ordering::SeqCst);
+    for phone in [a, b] {
+        let state = phone.open().select(id.clone()).unwrap();
+        assert!(state.review.is_none() && state.outgoing.is_none());
+        assert_eq!(
+            phone.open().history().unwrap().pop().unwrap().status,
+            TrialStatus::Expired
+        );
+    }
+}
+
+#[test]
+fn no_output_after_failed_commit_and_no_overwrite_by_a_stale_session() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let id = a.link(&b).unwrap();
+    let stale = a.selected(&id);
+    a.store.fail.store(true, Ordering::SeqCst);
+    assert!(a.selected(&id).request_payment(draft()).is_err());
+    a.store.fail.store(false, Ordering::SeqCst);
+    assert!(a.open().history().unwrap().is_empty());
+    let packet = a.selected(&id).request_payment(draft()).unwrap();
+    let e = b.selected(&id);
+    let review = e.review(packet).unwrap();
+    b.store.fail.store(true, Ordering::SeqCst);
+    assert!(
+        e.decide(review.operation_id, TrialDecision::Approve)
+            .is_err()
+    );
+    b.store.fail.store(false, Ordering::SeqCst);
+    assert!(b.open().select(id.clone()).unwrap().review.is_some());
+    a.open().revoke(id.clone()).unwrap();
+    assert!(stale.request_payment(draft()).is_err());
+    assert!(a.open().select(id).is_err());
+    assert!(a.link(&b).is_err());
+}
+
+#[test]
+fn offline_revocation_requires_both_management_signatures_and_follows_the_device() {
+    let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    let ab = a.link(&b).unwrap();
+    let ac = a.link(&c).unwrap();
+    let event = a.open().self_revocation(a.native()).unwrap();
+    assert!(a.open().self_revocation(b.native()).is_err());
+    assert!(a.open().apply_revocation(event.clone()).is_err());
+    let mut changed = event.clone();
+    *changed.last_mut().unwrap() ^= 1;
+    assert!(b.open().apply_revocation(changed).is_err());
+    let mut changed = event.clone();
+    let pos = changed.len().checked_sub(4632).unwrap();
+    *changed.get_mut(pos).unwrap() ^= 1;
+    assert!(b.open().apply_revocation(changed).is_err());
+    for (phone, id) in [(b, ab), (c, ac)] {
+        phone.selected(&id).request_payment(draft()).unwrap();
+        phone.open().apply_revocation(event.clone()).unwrap();
+        phone.open().apply_revocation(event.clone()).unwrap();
+        assert_eq!(phone.open().contacts().unwrap().len(), 0);
+        assert!(phone.open().select(id).is_err());
+        assert!(
+            phone
+                .open()
+                .history()
+                .unwrap()
+                .iter()
+                .all(|r| r.status == TrialStatus::Revoked)
+        );
+    }
+}
+
+#[test]
+fn wrong_identity_and_invalid_snapshot_fail_closed() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    a.link(&b).unwrap();
+    assert!(TrialExchange::persistent(b.native(), 2, Box::new(a.store.clone())).is_err());
+    let original = a.store.load().unwrap();
+    for bytes in [
+        vec![0xff],
+        original.get(..100).unwrap().to_vec(),
+        [original, vec![0]].concat(),
+    ] {
+        *a.store.bytes.lock().unwrap() = bytes;
+        assert!(TrialExchange::persistent(a.native(), 2, Box::new(a.store.clone())).is_err());
+    }
+}

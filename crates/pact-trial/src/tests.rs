@@ -3,6 +3,7 @@
 //! Tests of the candidate pairing and capsule of the trial path.
 
 mod payments;
+mod persistence;
 
 use crate::{
     TrialClock, TrialComparison, TrialDecision, TrialError, TrialExchange, TrialFactStatus,

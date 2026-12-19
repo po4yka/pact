@@ -1941,7 +1941,7 @@ This stage verifies the joints with the most risk: Rust/native bytes, ML-DSA par
 
 The separate [test applications](../tools/compatibility/approval-exchange/README.md) implement one interactive contact check. Both users compare two full fingerprints in person. There is no persistent trust. Locking the app retires the session. The mobile applications MUST NOT use these temporary introductions or key descriptors for production approvals. Only the tester who verifies Android evidence can start the optional Google status download on iOS.
 
-The main applications run the same contact check on the trial path of [ADR-038](adr/0038-candidate-decisions-and-trial-path.md), in debug and trial builds only. In these builds the trial session survives background entry for at most 5 minutes, so that a capsule can go through a messenger and back. The vault still locks at background entry. This exception is a candidate, owner review pending ([ADR-038](adr/0038-candidate-decisions-and-trial-path.md#candidate-exception-background-entry-of-the-trial-session)). Release builds do not contain it.
+The main applications use the trial path of [ADR-038](adr/0038-candidate-decisions-and-trial-path.md) in debug and trial builds only. [ADR-039](adr/0039-persistent-requests.md) adds local identity, persistent contacts, payment claims, history and revocation to that path. Release builds have a separate [local draft preview](adr/0040-release-payment-preview.md). In these builds the trial session survives background entry for at most 5 minutes, so that a capsule can go through a messenger and back. The vault still locks at background entry. This exception is a candidate, owner review pending ([ADR-038](adr/0038-candidate-decisions-and-trial-path.md#candidate-exception-background-entry-of-the-trial-session)). Release builds do not contain it.
 
 ### 18.3. Stage C: limited first version
 
@@ -2040,6 +2040,8 @@ A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage
 | [ADR-036](adr/0036-cbor-depth-array-and-evidence-limits.md) | CBOR nesting depth, array limit, and evidence check | Depth counted from the root item, 64 elements for an array without a schema, and the evidence check without a schema. |
 | [ADR-037](adr/0037-core-api-for-review-and-result.md) | Core models for the review, the decision, and the result of an approval | The review model comes from a checked request with a bound token; the decision signs the response through a native signer with checks after each return; the result is a list of separate facts; the comparison codes are full groups; the flows that need open decisions wait. |
 | [ADR-038](adr/0038-candidate-decisions-and-trial-path.md) | Candidate decisions for the open items and the trial path of the main flows | Each open item of §19 gets a candidate option that waits for the review of the owner; the trial path is the crate `pact-trial` behind the feature `trial` of `pact-ffi`, which release builds do not enable. |
+| [ADR-039](adr/0039-persistent-requests.md) | Persistent candidate exchange | Device identity, pins, request journal and self-revocation. |
+| [ADR-040](adr/0040-release-payment-preview.md) | Release preview and admission | Shared input checks and local display of a draft. Candidate profiles block production exchange. |
 
 ## 21. Glossary
 

@@ -52,7 +52,7 @@ pub struct TrialComparison {
 }
 
 /// Candidate of ADR-038, for debug and trial builds only. A paired contact.
-/// The session keeps it in memory only. The `Debug` output does not contain
+/// The `Debug` output does not contain
 /// the device name.
 #[derive(Clone, PartialEq, Eq, uniffi::Record)]
 pub struct TrialContact {
@@ -99,9 +99,10 @@ impl fmt::Debug for TrialContact {
 /// drops the session and the contact.
 #[derive(uniffi::Object)]
 pub struct TrialExchange {
+    pub(crate) store: Option<Box<dyn crate::TrialStore>>,
     native: Box<dyn TrialNative>,
     closed: AtomicBool,
-    session: Mutex<Option<Box<Session>>>,
+    pub(crate) session: Mutex<Option<Box<Session>>>,
     contact: Mutex<Option<TrialContact>>,
     pub(crate) prompts: AuthorizationPrompts,
     pub(crate) boot: [u8; 32],
@@ -133,7 +134,7 @@ impl TrialExchange {
         result
     }
 
-    fn check(&self) -> Result<()> {
+    pub(crate) fn check(&self) -> Result<()> {
         if self.closed.load(Ordering::Acquire) {
             Err(Cancelled)
         } else {
@@ -160,7 +161,7 @@ impl TrialExchange {
                 .map_err(|_| InternalFailure)?
                 .take()
                 .ok_or(Stale)?;
-            let result = operation(&mut session);
+            let result = self.transact(&mut session, operation);
             let mut state = self.session.lock().map_err(|_| InternalFailure)?;
             if result.is_err() {
                 self.close();
@@ -199,6 +200,7 @@ impl TrialExchange {
     #[uniffi::constructor]
     pub fn new(native: Box<dyn TrialNative>, authorization_prompts: u8) -> Result<Self> {
         Ok(Self {
+            store: None,
             native,
             closed: AtomicBool::new(false),
             session: Mutex::new(Some(Box::default())),

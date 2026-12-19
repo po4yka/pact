@@ -11,6 +11,7 @@ use crate::{
     },
     exchange::TrialExchange,
     identity::{Card, Enrollment},
+    journal::{Pin, Profile},
     pair::Pair,
 };
 use pact_codec::{Reader, Writer};
@@ -55,17 +56,70 @@ pub(crate) struct Pairing {
 }
 
 impl Pairing {
-    pub(crate) fn offer(&mut self, e: &TrialExchange, name: &CriticalText) -> Result<Vec<u8>> {
+    pub(crate) fn offer(
+        &mut self,
+        e: &TrialExchange,
+        name: &CriticalText,
+        profile: &mut Option<Profile>,
+    ) -> Result<Vec<u8>> {
         if self.local.is_some() {
             return Err(Stale);
         }
         let keys = e.callback(|n| n.keys())?;
         let management = e.callback(|n| n.management_keys())?;
-        let (private, public) = capsule::generate()?;
-        let bytes = Card::make(&keys, &management, &public, name)?;
-        self.local = Some(Card::read(&bytes)?);
+        if profile.is_none() {
+            let seed = capsule::generate()?;
+            let (_, public) = capsule::derive(&seed);
+            let card = Card::make(&keys, &management, &public, name)?;
+            *profile = Some(Profile { card, seed });
+        }
+        let profile = profile.as_ref().ok_or(Rejected)?;
+        self.attach(profile, &keys, &management)?;
+        Ok(profile.card.clone())
+    }
+
+    pub(crate) fn attach(
+        &mut self,
+        profile: &Profile,
+        keys: &crate::TrialPublicKeys,
+        management: &crate::TrialPublicKeys,
+    ) -> Result<()> {
+        let card = Card::read(&profile.card)?;
+        let (private, public) = capsule::derive(&profile.seed);
+        if public != card.encryption || !card.keys_match(keys, management) {
+            return Err(Rejected);
+        }
+        self.local = Some(card);
         self.key = Some(private);
-        Ok(bytes)
+        Ok(())
+    }
+
+    pub(crate) fn record(&self) -> Result<Pin> {
+        Ok(Pin {
+            head: self.transcript(true)?,
+            id: *self.ready()?.relationship.as_bytes(),
+            peer: self.cards()?.1.bytes.clone(),
+            sent: self.outgoing.as_ref().ok_or(Stale)?.bytes.clone(),
+            received: self.incoming.as_ref().ok_or(Stale)?.bytes.clone(),
+            revoked: false,
+            live: None,
+            evidence: Vec::new(),
+        })
+    }
+
+    pub(crate) fn restore(&mut self, pin: &Pin) -> Result<()> {
+        if pin.revoked {
+            return Err(Rejected);
+        }
+        self.compare(&pin.peer)?;
+        self.outgoing = Some(Enrollment::read(&pin.sent)?);
+        self.incoming = Some(Enrollment::read(&pin.received)?);
+        self.pins = Some(self.pin(self.transcript(true)?)?);
+        self.pair()?;
+        if self.ready()?.relationship.as_bytes() != &pin.id || self.transcript(true)? != pin.head {
+            return Err(Rejected);
+        }
+        Ok(())
     }
 
     fn cards(&self) -> Result<(&Card, &Card)> {

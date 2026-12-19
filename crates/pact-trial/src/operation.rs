@@ -57,6 +57,8 @@ impl Session {
         bound.finish_signing(deadline, local_time(e)?)?;
         let packet = self.pairing.seal(&route, &content)?;
         bound.check_deadline(local_time(e)?)?;
+        self.journal
+            .track(&self.pairing, &bound, start, &content, Some(&packet))?;
         self.operation = Operation::Pending(Box::new(bound));
         Ok(packet)
     }
@@ -70,7 +72,20 @@ impl Session {
         let route = self.pairing.ready()?.route(Direction::Request, false);
         let (content, _) = self.pairing.open(&route, packet)?;
         let pair = self.pairing.ready()?;
-        let mut request = pair.bind(&content, false, now)?;
+        let request = pair.bind(&content, false, now)?;
+        self.journal
+            .track(&self.pairing, &request, now, &content, None)?;
+        self.prepare(e, request, now)
+    }
+
+    pub(crate) fn prepare(
+        &mut self,
+        e: &TrialExchange,
+        mut request: pact_protocol::binding::AddressedRequest,
+        now: pact_protocol::binding::LocalTime,
+    ) -> Result<TrialReview> {
+        let pair = self.pairing.ready()?;
+        let route = pair.route(Direction::Request, false);
         let device = CriticalText::new(fingerprint(route.sender.device.as_bytes()))?;
         let local = LocalReview {
             requester: device,
@@ -125,6 +140,11 @@ impl Session {
             response.evidence.as_deref(),
         )?;
         let reply = self.pairing.seal(&route, &content)?;
+        self.journal.finish(
+            pair.relationship.as_bytes(),
+            TrialDecision::from(decision).into(),
+            Some(&reply),
+        )?;
         self.operation = Operation::Decided(Box::new(Decided::new(id, decision, reply.clone())));
         self.first_approval |= decision == Decision::Approve;
         Ok(reply)
@@ -155,6 +175,12 @@ impl Session {
             return Err(Stale);
         };
         let result = pins.verify_result(request, now, &received, facts)?;
+        let status = result
+            .accepted()
+            .map(TrialDecision::from)
+            .map_or(crate::TrialStatus::Invalid, Into::into);
+        self.journal
+            .finish(self.pairing.ready()?.relationship.as_bytes(), status, None)?;
         self.operation = Operation::Done;
         Ok(TrialResult::from(&result))
     }

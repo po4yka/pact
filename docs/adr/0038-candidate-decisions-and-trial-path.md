@@ -6,6 +6,8 @@
 - Date: 2026-12-16
 - Register: [ARCHITECTURE.md §20](../ARCHITECTURE.md#20-architecture-decision-register)
 
+[ADR-039](0039-persistent-requests.md) supersedes the session-only rules below for the persistent constructor. The original constructor stays in use for isolated tests. [ADR-040](0040-release-payment-preview.md) specifies the release preview.
+
 ## Context
 
 [ADR-037](0037-core-api-for-review-and-result.md) added the release models of the review, the result, the decision, and the comparison codes. The inbox, the pairing, the send of a capsule, and the stores still need open decisions. On 16 December 2026 the project owner asked for two things: release-grade models where no decision is open, and a trial path for the main applications with a candidate choice for each open item. The main applications use the trial path only in debug and trial builds ([§18.2](../ARCHITECTURE.md#182-stage-b-one-vertical-scenario)).
