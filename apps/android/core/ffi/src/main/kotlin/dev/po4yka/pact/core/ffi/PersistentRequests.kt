@@ -1,0 +1,94 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.core.ffi
+
+import java.time.Instant
+import kotlinx.collections.immutable.ImmutableList
+
+/** An authenticated device and the opaque identifier that selects its trust link. */
+public class SavedContact(
+    id: ByteArray,
+    public val name: String,
+    public val deviceId: String,
+) {
+    private val relationship = id.copyOf()
+
+    internal fun id(): ByteArray = relationship.copyOf()
+}
+
+/** Input before verification. Only the core converts the amount and constructs the signed terms. */
+public data class PaymentInput(
+    public val amount: String,
+    public val currency: String,
+    public val beneficiary: String,
+    public val account: String,
+    public val purpose: String,
+) {
+    override fun toString(): String = "PaymentInput(..)"
+}
+
+/** A saved operation, as reported by the core. */
+public enum class RecordStatus {
+    Pending,
+    Reviewing,
+    Approved,
+    Declined,
+    Cancelled,
+    Expired,
+    Revoked,
+    Invalid,
+}
+
+/** A payment remains a payment when the core removes its terms at the retention deadline. */
+internal class PaymentRecord(val terms: RequestTerms.ClaimConfirmation?)
+
+public class RequestRecord
+internal constructor(
+    public val deviceName: String,
+    public val incoming: Boolean,
+    public val created: Instant,
+    public val status: RecordStatus,
+    paymentRecord: PaymentRecord?,
+    public val deviceId: String,
+) {
+    public val payment: RequestTerms.ClaimConfirmation? = paymentRecord?.terms
+    public val isPayment: Boolean = paymentRecord != null
+}
+
+/** A single active relationship, including the exact committed bytes for redelivery. */
+public class ResumedContact(
+    public val contact: SavedContact,
+    public val outgoing: ByteArray?,
+    public val review: PreparedRequest?,
+    public val reply: ByteArray?,
+)
+
+/** The local identity, verified contacts and revocations of one journal. */
+public interface SavedDevices {
+    public suspend fun hasIdentity(): Boolean
+
+    public suspend fun contacts(): ImmutableList<SavedContact>
+
+    public suspend fun select(contact: SavedContact): ResumedContact
+
+    public suspend fun beginPairing()
+
+    public suspend fun revoke(contact: SavedContact)
+
+    public suspend fun selfRevocation(): ByteArray
+
+    public suspend fun applyRevocation(event: ByteArray)
+}
+
+/** Capability of a request engine with durable storage. The UI cannot change trust itself. */
+public interface PersistentRequests : RequestSession, SavedDevices {
+    public suspend fun cancelPending()
+
+    public suspend fun history(): ImmutableList<RequestRecord>
+
+    public suspend fun clearHistory()
+
+    public suspend fun preview(payment: PaymentInput): RequestTerms.ClaimConfirmation
+
+    public suspend fun requestPayment(payment: PaymentInput): ByteArray
+}

@@ -176,6 +176,34 @@ nonisolated final class PracticeUITests: XCTestCase {
     }
 
     @MainActor
+    func testPaymentPreviewCannotSend() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-PactUITestPractice",
+        ]
+        app.launch()
+        openVaultIfNeeded(app)
+        let requests = app.tabBars.buttons["Requests"]
+        XCTAssertTrue(requests.waitForExistence(timeout: 10))
+        requests.tap()
+        let preview = app.buttons["requests.preview"]
+        XCTAssertTrue(preview.waitForExistence(timeout: 8))
+        preview.tap()
+        let review = app.buttons["Review request"]
+        XCTAssertTrue(review.waitForExistence(timeout: 8))
+        capture(app, name: "payment-form")
+        review.tap()
+        let error = app.staticTexts.matching(
+            NSPredicate(format: "label BEGINSWITH %@", "Check all fields.")
+        ).firstMatch
+        XCTAssertTrue(error.waitForExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["Sign the request"].exists)
+        app.buttons["Cancel"].tap()
+        XCTAssertTrue(preview.waitForExistence(timeout: 8))
+    }
+
+    @MainActor
     func testRussianExercisesAndProfileLabels() throws {
         let app = XCUIApplication()
         app.launchArguments = [

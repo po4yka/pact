@@ -78,7 +78,7 @@ private fun question(request: PreparedRequest): String =
             stringResource(R.string.review_question_claim, request.requester)
     }
 
-private fun LazyListScope.terms(terms: RequestTerms) {
+internal fun LazyListScope.terms(terms: RequestTerms) {
     if (terms !is RequestTerms.ClaimConfirmation) return
     item { SectionTitle(stringResource(R.string.review_terms_title)) }
     item {

@@ -835,10 +835,20 @@ dependencies = [
  "pact-codec",
  "pact-crypto",
  "pact-protocol",
+ "pact-trust",
  "pact-types",
  "sha2",
  "uniffi",
  "zeroize",
+]
+
+[[package]]
+name = "pact-trust"
+version = "0.1.0"
+dependencies = [
+ "pact-codec",
+ "pact-crypto",
+ "pact-types",
 ]
 
 [[package]]

@@ -1,0 +1,304 @@
+// SPDX-License-Identifier: MPL-2.0
+
+//! The candidate persistent exchange and the commit boundary.
+
+use crate::{
+    TrialContact,
+    TrialError::{InternalFailure, OutcomeUnknown, Rejected, Stale},
+    TrialExchange, TrialHistory, TrialNative, TrialPayment, TrialResume, TrialStatus, TrialStore,
+    error::Result,
+    exchange::guard,
+    identity::Card,
+    journal::{Journal, Pin, reading},
+    pairing::{Pairing, fingerprint},
+    session::{Operation, Session},
+    signer::local_time,
+};
+use pact_crypto::vault::digest;
+use pact_protocol::binding::LocalTime;
+use pact_types::{MonotonicTime, UtcTime};
+use std::time::Duration;
+use zeroize::Zeroizing;
+
+impl TrialExchange {
+    fn flush(&self, journal: &mut Journal, committed: &mut bool) -> Result<()> {
+        let Some(store) = &self.store else {
+            return Ok(());
+        };
+        self.check()?;
+        let next = journal.encode()?;
+        if next != journal.original {
+            let _publication = self.publication.lock().map_err(|_| InternalFailure)?;
+            self.check()?;
+            store.commit(journal.original.to_vec(), next.to_vec())?;
+            *committed = true;
+            journal.original = next;
+        }
+        self.check()?;
+        if Zeroizing::new(store.load()?) != journal.original {
+            return Err(OutcomeUnknown);
+        }
+        self.check()
+    }
+
+    /// Update the clocks before the operation. A successful clock update alone
+    /// does not mean the user action reached the store.
+    pub(crate) fn transact<T>(
+        &self,
+        s: &mut Session,
+        committed: &mut bool,
+        operation: impl FnOnce(&mut Session) -> Result<T>,
+    ) -> Result<T> {
+        if let Some(store) = &self.store {
+            if Zeroizing::new(store.load()?) != s.journal.original {
+                return Err(Stale);
+            }
+            s.journal.expire(reading(local_time(self)?)?);
+            if let Ok(pair) = s.pairing.ready()
+                && s.journal
+                    .active(pair.relationship.as_bytes())?
+                    .live
+                    .is_none()
+            {
+                s.operation = Operation::None;
+            }
+            self.flush(&mut s.journal, committed)?;
+            *committed = false;
+        }
+        let previous = s.selected_window();
+        let output = operation(s)?;
+        let mut delivery = match s.operation {
+            Operation::Done => previous,
+            _ => s.selected_window(),
+        };
+        if let Some(window) = &mut delivery {
+            let now = reading(local_time(self)?)?;
+            if !window.permits(now) {
+                return Err(Stale);
+            }
+            window.last = now;
+            s.journal.expire(now);
+        }
+        self.flush(&mut s.journal, committed)?;
+        if let Some(window) = delivery {
+            let now = reading(local_time(self)?)?;
+            if !window.permits(now) {
+                s.journal.expire(now);
+                self.flush(&mut s.journal, committed)?;
+                return Err(Stale);
+            }
+        }
+        Ok(output)
+    }
+}
+
+impl Session {
+    fn selected_window(&self) -> Option<crate::journal::Window> {
+        let id = self.pairing.ready().ok()?.relationship.as_bytes();
+        Some(self.journal.active(id).ok()?.live.as_ref()?.window)
+    }
+
+    pub(crate) fn deselect(&mut self) {
+        self.pairing = Pairing::default();
+        self.operation = Operation::None;
+    }
+
+    fn restore(&mut self, e: &TrialExchange, id: &[u8]) -> Result<TrialResume> {
+        self.deselect();
+        let profile = self.journal.profile.as_ref().ok_or(Stale)?;
+        self.pairing.attach(
+            profile,
+            &e.callback(|n| n.keys())?,
+            &e.callback(|n| n.management_keys())?,
+        )?;
+        let pin = self.journal.active(id)?;
+        self.pairing.restore(pin)?;
+        let mut resume = TrialResume {
+            contact: self.contact().ok_or(Rejected)?,
+            outgoing: None,
+            review: None,
+            reply: None,
+        };
+        let Some(live) = &pin.live else {
+            return Ok(resume);
+        };
+        let start = LocalTime {
+            utc: UtcTime::from_unix_epoch(Duration::from_millis(live.window.start.utc)),
+            elapsed: MonotonicTime::from_origin(Duration::from_millis(live.window.start.elapsed)),
+            boot: Some(live.window.start.boot),
+        };
+        let now = local_time(e)?;
+        if !live.window.permits(reading(now)?) {
+            return Err(Stale);
+        }
+        match live.status {
+            TrialStatus::Pending | TrialStatus::Reviewing => {
+                let outbound = live.status == TrialStatus::Pending;
+                let mut request = self.pairing.ready()?.bind(&live.content, outbound, start)?;
+                request.check_deadline(now)?;
+                if outbound {
+                    self.operation = Operation::Pending(Box::new(request));
+                    resume.outgoing = Some(live.packet.clone());
+                } else {
+                    resume.review = Some(self.prepare(e, request, now)?);
+                }
+            }
+            TrialStatus::Approved | TrialStatus::Declined => {
+                resume.reply = Some(live.packet.clone());
+            }
+            _ => return Err(Rejected),
+        }
+        Ok(resume)
+    }
+}
+
+impl Pin {
+    fn contact(&self) -> Result<TrialContact> {
+        let peer = Card::read(&self.peer)?;
+        Ok(TrialContact {
+            device_id: fingerprint(peer.device.as_bytes()),
+            device_name: peer.name.as_str().to_owned(),
+            relationship_id: self.id.to_vec(),
+            trust_version: 1,
+            trust_hash: self.head.to_vec(),
+        })
+    }
+}
+
+#[uniffi::export]
+impl TrialExchange {
+    /// Opens an authenticated store and checks the native signing keys.
+    ///
+    /// # Errors
+    ///
+    /// Rejects a malformed snapshot, unavailable clock, or a changed local identity.
+    #[uniffi::constructor]
+    pub fn persistent(
+        native: Box<dyn TrialNative>,
+        authorization_prompts: u8,
+        store: Box<dyn TrialStore>,
+    ) -> Result<Self> {
+        guard(move || {
+            let mut exchange = Self::new(native, authorization_prompts)?;
+            let boot = store.boot_id()?;
+            if boot.is_empty() || boot.len() > 256 {
+                return Err(Rejected);
+            }
+            exchange.boot = *digest(boot.as_bytes()).first_chunk().ok_or(Rejected)?;
+            let journal = Journal::read(Zeroizing::new(store.load()?))?;
+            if let Some(profile) = &journal.profile {
+                let mut pairing = Pairing::default();
+                pairing.attach(
+                    profile,
+                    &exchange.callback(|n| n.keys())?,
+                    &exchange.callback(|n| n.management_keys())?,
+                )?;
+            }
+            let session = exchange
+                .session
+                .get_mut()
+                .map_err(|_| InternalFailure)?
+                .as_mut()
+                .ok_or(Stale)?;
+            session.first_approval = journal.approved;
+            session.journal = journal;
+            exchange.store = Some(store);
+            Ok(exchange)
+        })
+    }
+
+    /// Whether this device has an identity for a portable self-revocation.
+    /// Local distrust of the last contact does not retire the local identity.
+    ///
+    /// # Errors
+    ///
+    /// Fails on lock or stale storage.
+    pub fn has_identity(&self) -> Result<bool> {
+        self.run(|s| Ok(s.journal.profile.is_some()))
+    }
+
+    /// Lists previously verified active devices.
+    ///
+    /// # Errors
+    ///
+    /// Fails on lock, stale storage or invalid pins.
+    pub fn contacts(&self) -> Result<Vec<TrialContact>> {
+        self.run(|s| {
+            s.journal
+                .pins
+                .iter()
+                .filter(|p| !p.revoked)
+                .map(Pin::contact)
+                .collect()
+        })
+    }
+
+    /// Selects a contact and restores the committed request or reply.
+    ///
+    /// # Errors
+    ///
+    /// Rejects an unknown or revoked contact, or inconsistent state.
+    pub fn select(&self, relationship_id: Vec<u8>) -> Result<TrialResume> {
+        self.run(move |s| s.restore(self, &relationship_id))
+    }
+
+    /// Leaves the selected contact. Its pending operation stays in the journal.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the exchange cannot access the store.
+    pub fn begin_pairing(&self) -> Result<()> {
+        self.run(|s| {
+            s.deselect();
+            Ok(())
+        })
+    }
+
+    /// Cancels the selected operation locally. A delayed response cannot reopen it.
+    ///
+    /// # Errors
+    ///
+    /// Fails if there is no pending request or review.
+    pub fn cancel_pending(&self) -> Result<()> {
+        self.run(|s| {
+            let id = s.pairing.ready()?.relationship.as_bytes();
+            s.journal.finish(id, TrialStatus::Cancelled, None)?;
+            s.operation = Operation::None;
+            Ok(())
+        })
+    }
+
+    /// Returns newest first, with the exact display terms during retention.
+    ///
+    /// # Errors
+    ///
+    /// Fails on a lock or invalid state.
+    pub fn history(&self) -> Result<Vec<TrialHistory>> {
+        self.run(|s| {
+            s.journal
+                .rows
+                .iter()
+                .rev()
+                .cloned()
+                .map(|mut row| {
+                    if let Some(p) = &row.payment {
+                        row.payment = Some(TrialPayment::display(&p.claim()?));
+                    }
+                    Ok(row)
+                })
+                .collect()
+        })
+    }
+
+    /// Deletes completed history. Keeps the replay index, open operations and revoked pins.
+    ///
+    /// # Errors
+    ///
+    /// Fails if the change cannot be committed.
+    pub fn clear_history(&self) -> Result<()> {
+        self.run(|s| {
+            s.journal.rows.retain(|r| r.status.open());
+            Ok(())
+        })
+    }
+}

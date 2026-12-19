@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.designsystem.sensitiveData
 
 /** Opens the system share sheet with [text] as plain text. Pact does not record the chosen app. */
 fun shareText(context: Context, text: String) {
@@ -54,6 +55,7 @@ fun SendScreen(
     close: () -> Unit,
     modifier: Modifier = Modifier,
     explanationShown: Boolean = false,
+    contact: String? = null,
 ) {
     var explaining by remember { mutableStateOf(explanationShown) }
     Scaffold(
@@ -68,6 +70,12 @@ fun SendScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            if (contact != null) {
+                val label =
+                    if (kind == SendKind.Request) R.string.inbox_request_to
+                    else R.string.inbox_answer
+                Text(stringResource(label, contact), Modifier.sensitiveData())
+            }
             Text(
                 stringResource(R.string.send_short_line),
                 style = MaterialTheme.typography.bodyLarge,
@@ -123,6 +131,7 @@ private fun CarrierExplanation(onContinue: () -> Unit, onCancel: () -> Unit) {
         title = { Text(stringResource(R.string.send_explain_title)) },
         text = { Text(stringResource(R.string.send_explain_text)) },
         confirmButton = {
+            ProtectWindow()
             TextButton(onClick = onContinue) {
                 Text(stringResource(R.string.send_explain_continue))
             }

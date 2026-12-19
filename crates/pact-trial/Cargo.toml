@@ -14,6 +14,7 @@ publish.workspace = true
 crate-type = ["lib"]
 
 [dependencies]
+pact-trust.workspace = true
 pact-types.workspace = true
 pact-codec.workspace = true
 pact-crypto.workspace = true

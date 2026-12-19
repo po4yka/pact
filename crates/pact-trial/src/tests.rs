@@ -2,6 +2,9 @@
 
 //! Tests of the candidate pairing and capsule of the trial path.
 
+mod payments;
+mod persistence;
+
 use crate::{
     TrialClock, TrialComparison, TrialDecision, TrialError, TrialExchange, TrialFactStatus,
     TrialFactSubject, TrialIntent, TrialNative, TrialPublicKeys, TrialStep, TrialTrustState,
@@ -492,7 +495,7 @@ fn two_prompts_give_the_steps_one_and_two_of_two() {
 }
 
 #[test]
-fn a_claim_confirmation_is_unavailable_and_keeps_the_exchange_open() {
+fn a_claim_confirmation_without_terms_keeps_the_exchange_open() {
     let f = flow(1);
     assert_eq!(
         f.a.request(TrialIntent::ClaimConfirmation).unwrap_err(),

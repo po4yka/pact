@@ -168,6 +168,23 @@ internal class PairingScanTest : PairingModelHarness() {
     }
 
     @Test
+    fun anUncertainCommitLeavesPairingInsteadOfOfferingARetry() = runModelTest {
+        val pair = started(phone("A"))
+        val other = started(phone("B"))
+        exchange(pair, other, 1)
+        listOf(pair, other).forEach { it.model.codesMatch() }
+        runCurrent()
+        exchange(pair, other, 2)
+        pair.model.codesMatch()
+        pair.session.uncertainCommit = true
+        pair.model.add()
+        runCurrent()
+        assertEquals(1, pair.session.paired)
+        assertEquals(1, pair.exits)
+        assertTrue(pair.session.allPartsClosed)
+    }
+
+    @Test
     fun theCameraDeniedFlagBelongsToTheScanStepOnly() = runModelTest {
         val a = started(phone("A"))
         a.model.cameraDenied()

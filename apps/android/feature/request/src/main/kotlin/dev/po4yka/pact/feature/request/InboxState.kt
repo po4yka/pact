@@ -1,0 +1,99 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.feature.request
+
+import androidx.compose.runtime.Immutable
+import dev.po4yka.pact.core.ffi.PreparedRequest
+import dev.po4yka.pact.core.ffi.RequestRecord
+import dev.po4yka.pact.core.ffi.ResponseResult
+import dev.po4yka.pact.core.ffi.SavedContact
+import kotlinx.collections.immutable.ImmutableList
+
+/** The kind of capsule that the send screen sends. */
+enum class SendKind {
+    /** A request that waits for an answer. */
+    Request,
+
+    /** The signed answer to a request. */
+    Answer,
+}
+
+/** A short message of the inbox. The next action of the user removes it. */
+enum class InboxMessage {
+    /** The clipboard has no text of a Pact capsule. */
+    NothingUsable,
+
+    /** The Rust core did not open the text, and the session with the contact ended. */
+    CouldNotOpen,
+
+    /** The Rust core did not make the request, and the session with the contact ended. */
+    RequestFailed,
+    Locked,
+    StorageFailed,
+    PromptCancelled,
+    Revoked,
+    RevocationFailed,
+    Cancelled,
+    HistoryCleared,
+    NotSendable,
+}
+
+/**
+ * What the inbox shows (ADR-038): one paired device and one operation at a time. The state keeps no
+ * capsule bytes: [InboxModel] keeps them in memory and gives the text of a capsule only to the send
+ * screen.
+ */
+@Immutable
+data class InboxState(
+    /** True when the session has a paired contact. */
+    val hasContact: Boolean = false,
+    /** The request that waits for the decision of the user. */
+    val incoming: PreparedRequest? = null,
+    /** True when the request of this device waits for an answer. */
+    val outgoing: Boolean = false,
+    /** True when a signed answer waits for the send, until the next review. */
+    val answer: Boolean = false,
+    /** The message of the last action, or null. */
+    val message: InboxMessage? = null,
+)
+
+/** The screen of the request flow that the Requests destination shows (local state only). */
+sealed interface RequestRoute {
+    /** The inbox. */
+    data object Inbox : RequestRoute
+
+    class Payment(val contact: SavedContact) : RequestRoute
+
+    class History(val records: ImmutableList<RequestRecord>) : RequestRoute
+
+    class Export(val text: String) : RequestRoute
+
+    /** The review of [request] and its decision [flow]. */
+    class Review(val request: PreparedRequest, val flow: DecisionFlow) : RequestRoute
+
+    /** The result of an answer. */
+    class Result(val result: ResponseResult) : RequestRoute
+
+    /** The send screen of a capsule of [kind]. */
+    data class Send(val kind: SendKind, val contact: SavedContact? = null) : RequestRoute
+
+    /** The pairing flow of [model]. */
+    class Pairing(val model: PairingModel) : RequestRoute
+}
+
+/**
+ * The actions of the inbox. [paste] gets the text of the primary clip, or null. [endSession] ends
+ * the trial session of the process. It is null in a build that has no such action (ADR-038). [pair]
+ * opens the pairing flow. It is null in a build that has no QR scanner, and then the inbox without
+ * a contact shows no pairing action.
+ */
+@Immutable
+data class InboxActions(
+    val openIncoming: () -> Unit,
+    val sendRequestAgain: () -> Unit,
+    val sendAnswerAgain: () -> Unit,
+    val sendContactCheck: () -> Unit,
+    val paste: (String?) -> Unit,
+    val endSession: (() -> Unit)? = null,
+    val pair: (() -> Unit)? = null,
+)

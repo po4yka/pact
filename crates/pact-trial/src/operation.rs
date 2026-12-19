@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: MPL-2.0
 
-//! The contact check of the trial path: the request, the review, the
+//! Contact checks and payment claims: the request, the review, the
 //! decision, and the result. This is a candidate of ADR-038.
 
 use crate::{
+    TrialPayment,
     capsule::{self, raw_signature},
     error::{
         Result,
@@ -31,14 +32,18 @@ const fn step(position: u8, total: u8) -> TrialStep {
 }
 
 impl Session {
-    /// Signs a contact check for the peer and keeps it as pending.
-    pub(crate) fn request(&mut self, e: &TrialExchange) -> Result<Vec<u8>> {
+    /// Signs a contact check or payment claim and keeps it as pending.
+    pub(crate) fn request(
+        &mut self,
+        e: &TrialExchange,
+        payment: Option<&TrialPayment>,
+    ) -> Result<Vec<u8>> {
         if !self.operation.is_idle() {
             return Err(Stale);
         }
         let start = local_time(e)?;
         let pair = self.pairing.ready()?;
-        let request = pair.request(start)?;
+        let request = pair.request(start, payment)?;
         let mut deadline = Deadline::start(&request.request, start)?;
         let message = request.to_be_signed()?;
         let total = e.prompts.get();
@@ -52,6 +57,8 @@ impl Session {
         bound.finish_signing(deadline, local_time(e)?)?;
         let packet = self.pairing.seal(&route, &content)?;
         bound.check_deadline(local_time(e)?)?;
+        self.journal
+            .track(&self.pairing, &bound, start, &content, Some(&packet))?;
         self.operation = Operation::Pending(Box::new(bound));
         Ok(packet)
     }
@@ -65,7 +72,20 @@ impl Session {
         let route = self.pairing.ready()?.route(Direction::Request, false);
         let (content, _) = self.pairing.open(&route, packet)?;
         let pair = self.pairing.ready()?;
-        let mut request = pair.bind(&content, false, now)?;
+        let request = pair.bind(&content, false, now)?;
+        self.journal
+            .track(&self.pairing, &request, now, &content, None)?;
+        self.prepare(e, request, now)
+    }
+
+    pub(crate) fn prepare(
+        &mut self,
+        e: &TrialExchange,
+        mut request: pact_protocol::binding::AddressedRequest,
+        now: pact_protocol::binding::LocalTime,
+    ) -> Result<TrialReview> {
+        let pair = self.pairing.ready()?;
+        let route = pair.route(Direction::Request, false);
         let device = CriticalText::new(fingerprint(route.sender.device.as_bytes()))?;
         let local = LocalReview {
             requester: device,
@@ -120,6 +140,12 @@ impl Session {
             response.evidence.as_deref(),
         )?;
         let reply = self.pairing.seal(&route, &content)?;
+        request.check_deadline(local_time(e)?)?;
+        self.journal.finish(
+            pair.relationship.as_bytes(),
+            TrialDecision::from(decision).into(),
+            Some(&reply),
+        )?;
         self.operation = Operation::Decided(Box::new(Decided::new(id, decision, reply.clone())));
         self.first_approval |= decision == Decision::Approve;
         Ok(reply)
@@ -150,6 +176,13 @@ impl Session {
             return Err(Stale);
         };
         let result = pins.verify_result(request, now, &received, facts)?;
+        let Some(decision) = result.accepted() else {
+            return Ok(TrialResult::from(&result));
+        };
+        request.check_deadline(local_time(e)?)?;
+        let status = TrialDecision::from(decision).into();
+        self.journal
+            .finish(self.pairing.ready()?.relationship.as_bytes(), status, None)?;
         self.operation = Operation::Done;
         Ok(TrialResult::from(&result))
     }

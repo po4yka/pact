@@ -831,6 +831,7 @@ dependencies = [
  "pact-crypto",
  "pact-protocol",
  "pact-trial",
+ "pact-trust",
  "pact-types",
  "pact-vault",
  "uniffi",
@@ -869,6 +870,7 @@ dependencies = [
  "pact-codec",
  "pact-crypto",
  "pact-protocol",
+ "pact-trust",
  "pact-types",
  "sha2",
  "uniffi",
@@ -878,6 +880,11 @@ dependencies = [
 [[package]]
 name = "pact-trust"
 version = "0.1.0"
+dependencies = [
+ "pact-codec",
+ "pact-crypto",
+ "pact-types",
+]
 
 [[package]]
 name = "pact-types"

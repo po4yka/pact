@@ -44,20 +44,30 @@ fun RequestsHost(
     scanner: PairingScanner? = null,
     onOpenCameraSettings: (() -> Unit)? = null,
     haptics: Boolean = true,
+    directory: Boolean = false,
 ) {
     val route by model.route.collectAsState()
     val backProgress = rememberBackProgress()
     val report by rememberUpdatedState(onTask)
-    val task =
-        route is RequestRoute.Review ||
-            route is RequestRoute.Result ||
-            route is RequestRoute.Pairing
+    val task = route.isTask
     val pairing = if (qrMatrix != null && scanner != null) PairingSlots(qrMatrix, scanner) else null
     LaunchedEffect(Unit) { model.refresh() }
     LaunchedEffect(task) { report(task) }
     DisposableEffect(Unit) { onDispose { report(false) } }
     when (val current = route) {
-        RequestRoute.Inbox -> InboxRoute(model, onEndSession, pairing != null, modifier)
+        RequestRoute.Inbox -> InboxRoute(model, onEndSession, pairing != null, modifier, directory)
+        is RequestRoute.Payment ->
+            PaymentScreen(
+                preview = checkNotNull(model.persistent)::preview,
+                close = model::back,
+                modifier = modifier.backPreview(backProgress),
+                contact = current.contact.label,
+                send = { model.sendPayment(current, it) },
+            )
+        is RequestRoute.History ->
+            HistoryScreen(current.records, model, modifier.backPreview(backProgress))
+        is RequestRoute.Export ->
+            ExportRevocation(current.text, model::back, modifier.backPreview(backProgress))
         is RequestRoute.Review -> ReviewRoute(model, current, modifier.backPreview(backProgress))
         is RequestRoute.Result ->
             ResultScreen(
@@ -66,7 +76,7 @@ fun RequestsHost(
                 modifier.backPreview(backProgress),
                 haptics = haptics,
             )
-        is RequestRoute.Send -> SendRoute(model, current.kind, modifier.backPreview(backProgress))
+        is RequestRoute.Send -> SendRoute(model, current, modifier.backPreview(backProgress))
         is RequestRoute.Pairing ->
             if (pairing != null) {
                 PairingRoute(
@@ -82,28 +92,61 @@ fun RequestsHost(
     PaneBackHandler(enabled = route != RequestRoute.Inbox, backProgress, model::back)
 }
 
+private val RequestRoute.isTask: Boolean
+    get() =
+        when (this) {
+            RequestRoute.Inbox,
+            is RequestRoute.Send -> false
+            is RequestRoute.Review,
+            is RequestRoute.Result,
+            is RequestRoute.Pairing,
+            is RequestRoute.Payment,
+            is RequestRoute.History,
+            is RequestRoute.Export -> true
+        }
+
 @Composable
 private fun InboxRoute(
     model: InboxModel,
     onEndSession: (() -> Unit)?,
     canPair: Boolean,
     modifier: Modifier = Modifier,
+    directory: Boolean = false,
 ) {
     val state by model.state.collectAsState()
+    val book by model.book.collectAsState()
     InboxScreen(
         state,
-        stringResource(R.string.inbox_contact_label),
-        InboxActions(
-            openIncoming = model::openIncoming,
-            sendRequestAgain = { model.send(SendKind.Request) },
-            sendAnswerAgain = { model.send(SendKind.Answer) },
-            sendContactCheck = model::sendContactCheck,
-            paste = model::paste,
-            endSession = onEndSession,
-            pair = if (canPair) model::startPairing else null,
-        ),
+        book?.selected?.label ?: stringResource(R.string.inbox_contact_label),
+        model.inboxActions(book, canPair, onEndSession),
         modifier,
+        directory,
+        model.hasDirectory,
+        unlocked = book != null,
+        hasDevices = book?.devices?.isNotEmpty() == true,
+    ) {
+        if (model.hasDirectory) savedActions(model, book, state, canPair, directory)
+    }
+}
+
+/** A callback can outlive the row that displayed its contact. */
+internal fun InboxModel.inboxActions(
+    displayed: ContactBook?,
+    canPair: Boolean,
+    onEndSession: (() -> Unit)?,
+): InboxActions =
+    InboxActions(
+        openIncoming = { withSelection(displayed) { openIncoming() } },
+        sendRequestAgain = { withSelection(displayed) { send(SendKind.Request) } },
+        sendAnswerAgain = { withSelection(displayed) { send(SendKind.Answer) } },
+        sendContactCheck = { withSelection(displayed) { sendContactCheck() } },
+        paste = { text -> withSelection(displayed) { paste(text) } },
+        endSession = onEndSession,
+        pair = if (canPair && (!hasDirectory || displayed != null)) ::startPairing else null,
     )
+
+internal fun InboxModel.withSelection(displayed: ContactBook?, action: () -> Unit) {
+    if (route.value == RequestRoute.Inbox && book.value === displayed) action()
 }
 
 /** The two debug-only slots of the pairing flow. */
@@ -159,13 +202,14 @@ private fun ReviewRoute(
 }
 
 @Composable
-private fun SendRoute(model: InboxModel, kind: SendKind, modifier: Modifier = Modifier) {
+private fun SendRoute(model: InboxModel, screen: RequestRoute.Send, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     SendScreen(
-        kind = kind,
+        kind = screen.kind,
+        contact = screen.contact?.label,
         firstSend = { model.carrierExplanationPending },
         send = {
-            model.textToSend(kind)?.let {
+            model.deliver(screen) {
                 model.markCarrierExplained()
                 shareText(context, it)
             }

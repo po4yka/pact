@@ -78,6 +78,7 @@ impl Operation {
 /// The state of a session. It lives in memory and ends with the exchange.
 #[derive(Default)]
 pub(crate) struct Session {
+    pub(crate) journal: crate::journal::Journal,
     pub(crate) pairing: Pairing,
     pub(crate) operation: Operation,
     /// True after this session committed an approval.
@@ -92,7 +93,7 @@ pub(crate) fn operation_id(bytes: &[u8]) -> Result<OperationId> {
 
 impl Session {
     pub(crate) fn offer(&mut self, e: &TrialExchange, name: &CriticalText) -> Result<Vec<u8>> {
-        self.pairing.offer(e, name)
+        self.pairing.offer(e, name, &mut self.journal.profile)
     }
 
     fn comparison(&self, step: ComparisonStep, digest: &[u8; 64]) -> Result<TrialComparison> {
@@ -120,7 +121,8 @@ impl Session {
     }
 
     pub(crate) fn pair(&mut self) -> Result<()> {
-        self.pairing.pair()
+        self.pairing.pair()?;
+        self.journal.add(&self.pairing)
     }
 
     /// True when the operation is committed and this call differs from it.

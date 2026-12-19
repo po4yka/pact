@@ -33,8 +33,9 @@ internal fun TrialReview.toModel(): PreparedRequest =
         requesterDevice = requesterDevice,
         requesterTrust = requesterTrust.toModel(),
         terms =
-            when (terms) {
-                TrialReviewTerms.CONTACT_CHECK -> RequestTerms.ContactCheck
+            when (val value = terms) {
+                TrialReviewTerms.ContactCheck -> RequestTerms.ContactCheck
+                is TrialReviewTerms.ClaimConfirmation -> value.payment.toModel()
             },
         freshness = freshness.toModel(),
         expiresAt = expiresAt,

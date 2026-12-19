@@ -92,3 +92,25 @@ Run `tools/packaging/build-xcframework.sh` before each script that builds or tes
 - A route contains only opaque identifiers, and the application stores no navigation path (`docs/PLATFORM-STACK.md` §4.5).
 - The application targets iPhone only at this time. `docs/PLATFORM-STACK.md` §4.5 requires a `NavigationSplitView` root on iPad, and the phone uses a tab for each flow. Add iPad to `TARGETED_DEVICE_FAMILY` together with the split-view root.
 - A service with a protocol type goes into the environment through an `@Entry` key. Its default value fails closed (`docs/PLATFORM-STACK.md` §4.6).
+
+### Candidate device identity and journal
+
+The debug build with the trial XCFramework uses separate approval and management key pairs. Both pairs require Secure Enclave support and user presence for signing. The passcode-bound, device-only Keychain stores their wrapped handles. A device without these capabilities cannot sign.
+
+The trial journal uses a separate Keychain service for a device-only wrapping key. The Keychain requires user presence to open the key before the exchange starts. Locking the exchange discards the key. On the first authenticated open of a previous trial journal, Pact checks its file before it wraps the existing key and file number in one Keychain update.
+
+The trial journal uses two files with Complete protection in the private vault directory. Both files are excluded from backup. Each update compares the previous state, writes a new AES-GCM ciphertext to the inactive file, synchronizes it, then replaces the Keychain item with the wrapped new key and file number. The app is the only writer. A missing file, a wrong key or a lost Keychain item with existing files stops the operation. A restore of both files and the Keychain to an earlier state is outside this check.
+
+### Payment requests
+
+Enter an amount in major units, the currency code, the payee, the account and the purpose. The core validates the input and shows the exact terms before signing. The contact can approve or decline the claim that they asked for the transfer. Pact does not send money.
+
+### Saved requests in trial builds
+
+Open **Contacts** or **Requests** and authenticate. Pair in person, then select the device to resume a request, review, or reply. **All contacts and history** returns to the list. The core allows an open operation for each contact. Cancellation affects this device only. A swipe to the left on a contact offers local revocation.
+
+After pairing, create a signed revocation for your own device. Save it separately. A holder can distribute it to contacts after you lose this device. Each contact must paste and verify the code on their phone. The app does not send it automatically. Use test data only.
+
+### Release builds
+
+The Requests tab has a local preview. The release core checks the profile status and formats sample terms without creating a signing operation. A release build does not include the trial exchange, its journal adapter or its signing keys. The saved inbox uses a separate service interface. It requires a release implementation and admitted profiles before it can serve a production request.

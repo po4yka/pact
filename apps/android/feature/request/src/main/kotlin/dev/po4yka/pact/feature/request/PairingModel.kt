@@ -4,6 +4,7 @@ package dev.po4yka.pact.feature.request
 
 import androidx.compose.runtime.Immutable
 import dev.po4yka.pact.core.ffi.PairingCode
+import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.QrKind
 import dev.po4yka.pact.core.ffi.QrParts
 import dev.po4yka.pact.core.ffi.QrProgress
@@ -100,6 +101,7 @@ class PairingModel(
     private val scope: CoroutineScope,
     private val exit: () -> Unit,
     private val partIntervalMillis: Long = PART_INTERVAL_MILLIS,
+    private val uncertain: () -> Unit = exit,
 ) {
     private val mutableState = MutableStateFlow(PairingState())
     private var busy = false
@@ -249,23 +251,23 @@ class PairingModel(
                 session.pair()
                 release()
                 mutableState.value = PairingState(PairingStep.Waiting)
-            } catch (_: RequestException) {
-                stop(StopReason.Failure)
+            } catch (error: RequestException) {
+                stopExchange(error)
             }
         }
     }
 
     /** The user ends the wait: the flow ends and the inbox shows the contact. */
     fun done() {
-        if (mutableState.value.step != PairingStep.Waiting) return
+        if (!scope.isActive || mutableState.value.step != PairingStep.Waiting) return
         release()
         exit()
     }
 
-    /** Starts again from the first screen with a new exchange. The stop locked the session. */
+    /** A persistent journal needs a new unlock before the next pairing attempt. */
     fun startAgain() {
-        if (mutableState.value.step !is PairingStep.Stopped) return
-        mutableState.value = PairingState()
+        if (!scope.isActive || mutableState.value.step !is PairingStep.Stopped) return
+        if (session is PersistentRequests) exit() else mutableState.value = PairingState()
     }
 
     /**
@@ -273,13 +275,13 @@ class PairingModel(
      * session ends and the flow returns to the inbox. While a call runs, it does nothing.
      */
     fun back() {
-        if (busy) return
+        if (busy || !scope.isActive) return
         if (mutableState.value.step == PairingStep.Waiting) {
             done()
             return
         }
         release()
-        session.lock()
+        if (mutableState.value.step !is PairingStep.Stopped) session.lock()
         exit()
     }
 
@@ -303,9 +305,17 @@ class PairingModel(
             release()
             parts = next
             show(exchange, scanned = false)
-        } catch (_: RequestException) {
-            stop(StopReason.Failure)
+        } catch (error: RequestException) {
+            stopExchange(error)
         }
+    }
+
+    private fun stopExchange(error: RequestException) {
+        if (!scope.isActive) return
+        if (error.failure == RequestFailure.OutcomeUnknown) {
+            release()
+            uncertain()
+        } else stop(StopReason.Failure)
     }
 
     private fun show(exchange: Int, scanned: Boolean) {
@@ -355,8 +365,8 @@ class PairingModel(
             pending = code
             show(exchange, scanned = true)
         } catch (error: RequestException) {
-            val rejected = error.failure == RequestFailure.Rejected
-            stop(if (rejected) StopReason.Code else StopReason.Failure)
+            if (error.failure == RequestFailure.Rejected) stop(StopReason.Code)
+            else stopExchange(error)
         } finally {
             bytes.fill(0)
         }
@@ -379,6 +389,7 @@ class PairingModel(
      * so its keys do not stay in memory while the user reads the stop screen.
      */
     private fun stop(reason: StopReason) {
+        if (!scope.isActive) return
         release()
         session.lock()
         mutableState.value = PairingState(PairingStep.Stopped(reason))

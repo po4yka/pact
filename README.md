@@ -2,7 +2,7 @@
 
 Pact helps people verify trusted contacts and confirm specific intents. The verification does not depend on a phone number, a voice, a video call, or a messenger account.
 
-> **Status: foundation stage.** Both native applications use the Rust core for an encrypted SQLite vault. The local vault supports device-bound key storage and DEK rotation. The contact and intent protocols are still candidates.
+> **Status: foundation stage.** Both native applications use the Rust core for an encrypted SQLite vault. The local vault supports device-bound key storage and DEK rotation. Debug and trial builds add [persistent contact checks, payment claims and revocation](docs/adr/0039-persistent-requests.md). Release builds support [local payment previews](docs/adr/0040-release-payment-preview.md). The contact and intent protocols are still candidates. Use test data only.
 
 ## What Pact does
 
@@ -88,7 +88,7 @@ tools/       Packaging and compatibility tools
 docs/        Specification
 ```
 
-Each directory exists. [crates/README.md](crates/README.md) gives the content of each crate and the dependency direction. Most crates have a description only: their content depends on decisions that are not final. The commands to build, test, and lint each part are in [docs/INVARIANTS.md](docs/INVARIANTS.md#checks).
+Each directory exists. [crates/README.md](crates/README.md) gives the content of each crate and the dependency direction. The commands to build, test, and lint each part are in [docs/INVARIANTS.md](docs/INVARIANTS.md#checks).
 
 ## Roadmap
 

@@ -10,10 +10,11 @@ import java.io.IOException
 import java.nio.file.Files
 import java.nio.file.LinkOption
 
-/** Private files and wrapping keys for one vault. Only Stage B selects a second vault. */
+/** Separate files and wrapping keys for each storage domain. */
 internal enum class VaultDomain(val prefix: String) {
     DEFAULT(""),
     ADMISSION("admission-"),
+    REQUESTS("trial-requests-"),
 }
 
 /** All SQLite files for this vault must stay in credential-encrypted, non-backup storage. */

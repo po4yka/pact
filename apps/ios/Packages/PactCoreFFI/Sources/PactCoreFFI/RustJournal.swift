@@ -1,0 +1,116 @@
+// SPDX-License-Identifier: MPL-2.0
+
+#if DEBUG && canImport(PactTrialRustFFI)
+    internal import Foundation
+    internal import PactTrialBindings
+
+    final class JournalBridge: TrialStore {
+        private let journal: any TrialJournal
+
+        init(_ journal: any TrialJournal) {
+            self.journal = journal
+        }
+
+        func load() throws -> Data {
+            do { return try journal.load() } catch { throw TrialError.Unavailable }
+        }
+
+        func commit(expected: Data, next: Data) throws {
+            do {
+                try journal.commit(expected: expected, next: next)
+            } catch let failure as TrialFailure {
+                throw TrialError(failure)
+            } catch {
+                throw TrialError.OutcomeUnknown
+            }
+        }
+
+        func bootId() throws -> String { journal.bootID() }
+    }
+
+    private final class ManagementBridge: TrialManagement {
+        private let signer: any TrialManagementSigner
+
+        init(_ signer: any TrialManagementSigner) {
+            self.signer = signer
+        }
+
+        func signManagementClassic(message: Data, step: TrialStep) throws -> Data {
+            do { return try signer.managementClassic(message, step: AuthorizationStep(step)) } catch
+            { throw TrialError(error) }
+        }
+
+        func signManagementQuantum(message: Data, step: TrialStep) throws -> Data {
+            do { return try signer.managementQuantum(message, step: AuthorizationStep(step)) } catch
+            { throw TrialError(error) }
+        }
+    }
+
+    extension RustTrialEngine: SavedTrialEngine {
+        func perform(_ action: JournalAction) async throws(TrialFailure) -> JournalSnapshot {
+            let signer = management
+            return try await run { exchange in
+                var selected: ResumedContact?
+                var event: Data?
+                switch action {
+                case .list: break
+                case .pair: try exchange.beginPairing()
+                case .select(let id):
+                    let resumed = try exchange.select(relationshipId: id)
+                    selected = ResumedContact(
+                        contact: SavedContact(resumed.contact),
+                        outgoing: resumed.outgoing,
+                        review: resumed.review.map(ApprovalReview.init),
+                        reply: resumed.reply
+                    )
+                case .cancel: try exchange.cancelPending()
+                case .revoke(let id): try exchange.revoke(relationshipId: id)
+                case .clearHistory: try exchange.clearHistory()
+                case .createRevocation:
+                    guard let signer else { throw TrialError.Unavailable }
+                    event = try exchange.selfRevocation(signer: ManagementBridge(signer))
+                case .applyRevocation(let data): try exchange.applyRevocation(event: data)
+                }
+                return JournalSnapshot(
+                    contacts: try exchange.contacts().map(SavedContact.init),
+                    hasIdentity: try exchange.hasIdentity(),
+                    records: try exchange.history().map(JournalRecord.init),
+                    selected: selected,
+                    revocation: event
+                )
+            }
+        }
+    }
+
+    extension SavedContact {
+        init(_ value: TrialContact) {
+            self.init(id: value.relationshipId, name: value.deviceName, fingerprint: value.deviceId)
+        }
+    }
+
+    extension JournalRecord {
+        init(_ value: TrialHistory) {
+            let state: Status =
+                switch value.status {
+                case .pending: .pending
+                case .reviewing: .reviewing
+                case .approved: .approved
+                case .declined: .declined
+                case .cancelled: .cancelled
+                case .expired: .expired
+                case .revoked: .revoked
+                case .invalid: .invalid
+                }
+            self.init(
+                relationship: value.relationshipId,
+                device: value.deviceName,
+                fingerprint: value.deviceId,
+                incoming: value.incoming,
+                created: Date(timeIntervalSince1970: Double(value.createdMillis) / 1000),
+                status: state,
+                isPayment: value.isPayment,
+                payment: value.payment.map(PaymentClaimText.init)
+            )
+        }
+    }
+#endif

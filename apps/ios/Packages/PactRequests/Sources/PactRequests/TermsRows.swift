@@ -10,7 +10,6 @@ import SwiftUI
 /// §4).
 struct TermsSection: View {
     let terms: ApprovalTerms
-    @Environment(\.locale) private var locale
 
     /// The amount as VoiceOver reads it: the text from Rust, with the ISO
     /// 4217 code at its end replaced by the name of the currency in the
@@ -26,20 +25,30 @@ struct TermsSection: View {
     var body: some View {
         if case .claimConfirmation(let claim) = terms {
             Section {
-                TermsRow(
-                    requestsText("Amount"),
-                    value: claim.amount,
-                    style: .amount,
-                    spokenValue: Self.spokenAmount(claim, locale: locale)
-                )
-                TermsRow(requestsText("Payee"), value: claim.payeeName, style: .payee)
-                TermsRow(requestsText("Account"), value: claim.account, style: .tabularFigures)
-                TermsRow(requestsText("Purpose"), value: claim.purpose)
+                PaymentTermsRows(claim: claim)
             } header: {
                 Text(requestsText("Terms"))
                     .foregroundStyle(Color(uiColor: .label))
             }
         }
+    }
+}
+
+/// Use the same fields and accessible amount in history and during review.
+struct PaymentTermsRows: View {
+    let claim: PaymentClaimText
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        TermsRow(
+            requestsText("Amount"),
+            value: claim.amount,
+            style: .amount,
+            spokenValue: TermsSection.spokenAmount(claim, locale: locale)
+        )
+        TermsRow(requestsText("Payee"), value: claim.payeeName, style: .payee)
+        TermsRow(requestsText("Account"), value: claim.account, style: .tabularFigures)
+        TermsRow(requestsText("Purpose"), value: claim.purpose)
     }
 }
 

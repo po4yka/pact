@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: MPL-2.0
 
 //! The review and the result records of the trial path. They copy the shape
-//! of the records of `pact-ffi` (ADR-037) and have the prefix `Trial`. The
-//! trial path has the contact check only, so the terms have no payment claim.
+//! of the records of `pact-ffi` (ADR-037) and have the prefix `Trial`.
 
-use crate::error::{Result, TrialError, TrialError::Rejected};
+use crate::{
+    TrialPayment,
+    error::{Result, TrialError, TrialError::Rejected},
+};
 use pact_protocol as protocol;
 use std::{fmt, time::SystemTime};
 
@@ -82,11 +84,16 @@ impl From<protocol::TrustState> for TrialTrustState {
 }
 
 /// Candidate of ADR-038, for debug and trial builds only. The terms of the
-/// intent. The trial path has the contact check only.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
+/// intent as verified by the core.
+#[derive(Clone, Debug, PartialEq, Eq, uniffi::Enum)]
 pub enum TrialReviewTerms {
     /// A response of a trusted device to a fresh request. It has no terms.
     ContactCheck,
+    /// A confirmation that the responder requested the transfer.
+    ClaimConfirmation {
+        /// The complete signed terms, formatted for display.
+        payment: TrialPayment,
+    },
 }
 
 /// Candidate of ADR-038, for debug and trial builds only. A decision of the
@@ -326,7 +333,11 @@ impl TryFrom<&protocol::PreparedApproval> for TrialReview {
             .ok_or(Rejected)?;
         let terms = match &review.terms {
             protocol::ReviewTerms::ContactCheck => TrialReviewTerms::ContactCheck,
-            protocol::ReviewTerms::ClaimConfirmation(_) => return Err(Rejected),
+            protocol::ReviewTerms::ClaimConfirmation(claim) => {
+                TrialReviewTerms::ClaimConfirmation {
+                    payment: TrialPayment::display(claim),
+                }
+            }
         };
         Ok(Self {
             operation_id: approval.operation_id().as_bytes().to_vec(),

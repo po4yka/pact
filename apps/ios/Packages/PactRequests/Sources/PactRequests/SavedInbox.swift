@@ -1,0 +1,147 @@
+// SPDX-License-Identifier: MPL-2.0
+
+import Foundation
+public import Observation
+public import PactCoreFFI
+
+/// A durable service. Both the saved inbox and the pairing use this session.
+public protocol JournalSession: PairingSession, PaymentSession {
+    /// Opens the device journal with user presence.
+    func unlock(reason: String) async throws
+    /// Serializes a typed command with the other operations of this session.
+    func perform(_ action: JournalAction, reason: String) async throws -> JournalSnapshot
+}
+
+/// Keeps only a view of the committed journal. A lock invalidates late calls.
+@Observable
+public final class SavedInbox {
+    @ObservationIgnored let session: any JournalSession
+    @ObservationIgnored private var generation = 0
+    private(set) var snapshot: JournalSnapshot?
+    private(set) var inbox: InboxModel?
+    private(set) var pairing: PairingModel?
+    private(set) var busy = false
+    private(set) var failure: ApprovalError?
+    private(set) var invalidEvent = false
+
+    /// Creates a locked directory.
+    public init(session: any JournalSession) {
+        self.session = session
+    }
+
+    /// Stops prompts and removes every visible value from memory.
+    public func lock() {
+        generation += 1
+        pairing?.dispose()
+        pairing = nil
+        inbox?.retire()
+        session.lock()
+        inbox = nil
+        snapshot = nil
+        failure = nil
+        invalidEvent = false
+        busy = false
+    }
+
+    var canSwitch: Bool {
+        !busy && pairing == nil && (inbox?.canSwitch ?? true)
+    }
+
+    var needsRefresh: Bool {
+        guard let inbox else { return false }
+        return inbox.journalChanged || !inbox.hasContact
+    }
+
+    func refreshDirectory() async {
+        guard snapshot != nil, needsRefresh, canSwitch else { return }
+        await update(.list)
+    }
+
+    func update(_ action: JournalAction) async {
+        guard canSwitch else { return }
+        let start = generation
+        busy = true
+        failure = nil
+        invalidEvent = false
+        defer { if generation == start { busy = false } }
+        do {
+            if inbox?.hasContact == false {
+                lock()
+                return
+            }
+            inbox?.retire()
+            inbox = nil
+            if snapshot == nil {
+                guard case .list = action else { return }
+                try await session.unlock(
+                    reason: ApprovalPromptReason.openJournal
+                )
+                guard start == generation else { return }
+            }
+            let next = try await session.perform(
+                action,
+                reason: String(localized: requestsText("Create a revocation for this device"))
+            )
+            guard start == generation else { return }
+            apply(next, after: action)
+        } catch {
+            guard start == generation else { return }
+            lock()
+            failure = error as? ApprovalError ?? .internalFailure
+        }
+    }
+
+    private func apply(_ next: JournalSnapshot, after action: JournalAction) {
+        snapshot = next
+        if let selection = next.selected {
+            let model = InboxModel(session: session)
+            model.restore(selection, records: next.records)
+            inbox = model
+        } else if case .pair = action {
+            pairing = PairingModel(session: session) { [weak self] in
+                self?.finishPairing()
+            }
+        }
+    }
+
+    private func finishPairing() {
+        let saved = pairing?.step == .waiting
+        pairing?.dispose()
+        pairing = nil
+        if saved {
+            let start = generation
+            Task {
+                guard generation == start else { return }
+                await update(.list)
+            }
+        } else {
+            lock()
+        }
+    }
+
+    func apply(_ text: String?) async {
+        guard let text, let bytes = RevocationText.decode(text) else {
+            invalidEvent = true
+            return
+        }
+        await update(.applyRevocation(bytes))
+    }
+}
+
+enum RevocationText {
+    static let prefix = "pact-revoke1:"
+
+    static func encode(_ data: Data) -> String {
+        prefix + CapsuleText.encode(data).dropFirst(CapsuleText.prefix.count)
+    }
+
+    static func decode(_ text: String) -> Data? {
+        guard text.utf8.count <= 11_000 else { return nil }
+        let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard clean.hasPrefix(prefix),
+            let data = CapsuleText.decode(CapsuleText.prefix + clean.dropFirst(prefix.count)),
+            (1...8192).contains(data.count), encode(data) == clean
+        else { return nil }
+        return data
+    }
+}

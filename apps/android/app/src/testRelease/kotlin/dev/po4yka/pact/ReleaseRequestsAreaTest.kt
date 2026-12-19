@@ -40,6 +40,27 @@ class ReleaseRequestsAreaTest {
         }
     }
 
+    @Test
+    fun previewOffersNoSigningOrPairingAndClosesInTheBackground() {
+        application.setDeviceSecure(true)
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            compose.onAllNodesWithText("Requests").onFirst().performClick()
+            compose.onNodeWithText("Preview a payment question").performClick()
+            compose.onNodeWithText("Local preview only.", substring = true).assertIsDisplayed()
+            assertEquals(
+                0,
+                compose.onAllNodes(hasText("Sign payment question")).fetchSemanticsNodes().size,
+            )
+            assertEquals(
+                0,
+                compose.onAllNodes(hasText("Pair with a contact")).fetchSemanticsNodes().size,
+            )
+            scenario.moveToState(androidx.lifecycle.Lifecycle.State.CREATED)
+            scenario.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED)
+            compose.onNodeWithText("Preview a payment question").assertIsDisplayed()
+        }
+    }
+
     @Test fun aDeviceWithoutASecureLockStillShowsThePractice() = assertPracticeOnly(secure = false)
 
     @Test fun aDeviceWithASecureLockShowsThePractice() = assertPracticeOnly(secure = true)

@@ -82,10 +82,14 @@ impl TryCryptoRng for Pool {}
 
 /// Makes a new key pair for the receive side of the session. The seed comes
 /// from the entropy provider.
-pub(crate) fn generate() -> Result<(Private, Public)> {
+pub(crate) fn generate() -> Result<Zeroizing<[u8; 32]>> {
     let mut seed = Zeroizing::new([0_u8; 32]);
     SystemEntropy.fill(seed.as_mut_slice())?;
-    Ok(XWing::derive_keypair(seed.as_slice()))
+    Ok(seed)
+}
+
+pub(crate) fn derive(seed: &[u8; 32]) -> (Private, Public) {
+    XWing::derive_keypair(seed)
 }
 
 pub(crate) fn encrypt(

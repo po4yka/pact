@@ -5,6 +5,8 @@ package dev.po4yka.pact.core.platform
 import android.hardware.biometrics.BiometricManager
 import android.hardware.biometrics.BiometricManager.Authenticators
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class DeviceSupportTest {
@@ -59,5 +61,17 @@ class DeviceSupportTest {
             AuthenticationSupport.UNAVAILABLE,
             authenticationSupport(true) { BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE },
         )
+    }
+
+    @Test
+    fun protectedConfirmationReportsTheAnswerOfThePlatform() {
+        assertTrue(protectedConfirmationSupported { true })
+        assertFalse(protectedConfirmationSupported { false })
+    }
+
+    @Test
+    fun aFailureOfProtectedConfirmationReportsNoSupport() {
+        assertFalse(protectedConfirmationSupported { throw SecurityException("no service") })
+        assertFalse(protectedConfirmationSupported { throw NoSuchMethodError("isSupported") })
     }
 }

@@ -11,6 +11,7 @@
     /// session. While a screen capture runs, it shows the practice.
     struct TrialRequestsArea: View {
         let trial: TrialSessionHolder
+        var showRequests: (() -> Void)?
 
         @Environment(\.openURL) private var openURL
 
@@ -25,17 +26,30 @@
             case .practice:
                 RequestPractice()
             case .inbox(let model):
-                RequestsHost(
-                    model: model,
-                    onEndSession: { trial.end() },
-                    scanner: trial.scanner,
-                    onOpenSettings: {
-                        if let url = URL(string: UIApplication.openSettingsURLString) {
-                            openURL(url)
+                if let saved = trial.session?.saved {
+                    SavedRequestsHost(
+                        model: saved,
+                        scanner: trial.scanner,
+                        openSettings: {
+                            if let url = URL(string: UIApplication.openSettingsURLString) {
+                                openURL(url)
+                            }
+                        },
+                        showRequests: showRequests
+                    )
+                } else {
+                    RequestsHost(
+                        model: model,
+                        onEndSession: { trial.end() },
+                        scanner: trial.scanner,
+                        onOpenSettings: {
+                            if let url = URL(string: UIApplication.openSettingsURLString) {
+                                openURL(url)
+                            }
                         }
-                    }
-                )
-                .id(ObjectIdentifier(model))
+                    )
+                    .id(ObjectIdentifier(model))
+                }
             }
         }
     }

@@ -9,15 +9,18 @@ import dev.po4yka.pact.core.ffi.generated.trial.TrialException
 import dev.po4yka.pact.core.ffi.generated.trial.TrialFactStatus
 import dev.po4yka.pact.core.ffi.generated.trial.TrialFactSubject
 import dev.po4yka.pact.core.ffi.generated.trial.TrialFreshnessProfile
+import dev.po4yka.pact.core.ffi.generated.trial.TrialHistory
 import dev.po4yka.pact.core.ffi.generated.trial.TrialIntent
 import dev.po4yka.pact.core.ffi.generated.trial.TrialIntentKind
 import dev.po4yka.pact.core.ffi.generated.trial.TrialKeyDataStatus
+import dev.po4yka.pact.core.ffi.generated.trial.TrialPayment
 import dev.po4yka.pact.core.ffi.generated.trial.TrialQrKind
 import dev.po4yka.pact.core.ffi.generated.trial.TrialQrProgress
 import dev.po4yka.pact.core.ffi.generated.trial.TrialResult
 import dev.po4yka.pact.core.ffi.generated.trial.TrialResultFact
 import dev.po4yka.pact.core.ffi.generated.trial.TrialReview
 import dev.po4yka.pact.core.ffi.generated.trial.TrialReviewTerms
+import dev.po4yka.pact.core.ffi.generated.trial.TrialStatus
 import dev.po4yka.pact.core.ffi.generated.trial.TrialTrustState
 import java.time.Instant
 import java.util.Locale
@@ -32,6 +35,19 @@ class TrialMappingTest {
     private val id = ByteArray(OPERATION_ID_SIZE) { it.toByte() }
 
     @Test
+    fun historyKeepsThePaymentKindAfterTheTermsExpire() {
+        val payment = TrialPayment("500.00 GEL", "GEL", "Dana", "Ab01 0012", "Rent")
+        val history =
+            TrialHistory(id, "Phone", false, 1uL, TrialStatus.APPROVED, payment, true, "A1B2 C3D4")
+        assertEquals("A1B2 C3D4", history.toModel().deviceId)
+        assertEquals(payment.toModel(), history.toModel().payment)
+        val expired = history.copy(payment = null)
+        assertTrue(expired.toModel().isPayment)
+        assertNull(expired.toModel().payment)
+        assertFalse(expired.copy(isPayment = false).toModel().isPayment)
+    }
+
+    @Test
     fun reviewCopiesEachValue() {
         val review =
             TrialReview(
@@ -39,7 +55,7 @@ class TrialMappingTest {
                 requester = "A1B2 C3D4",
                 requesterDevice = "Phone",
                 requesterTrust = TrialTrustState.CHANGE_PENDING,
-                terms = TrialReviewTerms.CONTACT_CHECK,
+                terms = TrialReviewTerms.ContactCheck,
                 freshness = TrialFreshnessProfile.DEFERRED,
                 expiresAt = DEADLINE,
                 keyData = TrialKeyDataStatus.NOT_CURRENT,
@@ -62,6 +78,12 @@ class TrialMappingTest {
         assertEquals(listOf(Decision.Approve, Decision.Decline), model.permittedDecisions)
         assertEquals(2, model.authorizationPrompts)
         assertEquals(true, model.firstApprovalCommitted)
+        val payment = TrialPayment("500.00 GEL", "GEL", "Dana", "Ab01 0012", "Rent")
+        val claim = review.copy(terms = TrialReviewTerms.ClaimConfirmation(payment))
+        assertEquals(
+            RequestTerms.ClaimConfirmation("500.00 GEL", "GEL", "Dana", "Ab01 0012", "Rent"),
+            claim.toModel().terms,
+        )
     }
 
     @Test
@@ -73,7 +95,7 @@ class TrialMappingTest {
                         requester = "A",
                         requesterDevice = "D",
                         requesterTrust = state,
-                        terms = TrialReviewTerms.CONTACT_CHECK,
+                        terms = TrialReviewTerms.ContactCheck,
                         freshness = TrialFreshnessProfile.INTERACTIVE,
                         expiresAt = DEADLINE,
                         keyData = TrialKeyDataStatus.CURRENT,

@@ -6,9 +6,9 @@ import android.app.Activity
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.po4yka.pact.core.ffi.ApprovalKeyKind
 import dev.po4yka.pact.core.ffi.AuthorizationStep
-import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.DecisionException
 import dev.po4yka.pact.core.ffi.DecisionFailure
+import dev.po4yka.pact.core.ffi.SigningAction
 import dev.po4yka.pact.core.platform.ApprovalKeyStore
 import dev.po4yka.pact.core.platform.PromptHost
 import java.security.Signature
@@ -38,7 +38,7 @@ class PromptApprovalSignerTest {
             signer.sign(
                 ApprovalKeyKind.Classic,
                 byteArrayOf(1),
-                Decision.Approve,
+                SigningAction.Approve,
                 AuthorizationStep(position, 2),
             )
             false
@@ -70,7 +70,7 @@ class PromptApprovalSignerTest {
                     override fun authorize(
                         activity: Activity,
                         signature: Signature,
-                        decision: Decision,
+                        action: SigningAction,
                         step: AuthorizationStep,
                     ) = Unit
 
@@ -95,7 +95,7 @@ class PromptApprovalSignerTest {
         val thread = thread {
             cancelled =
                 try {
-                    authorizer.authorize(activity, unusedSignature, Decision.Approve, STEP)
+                    authorizer.authorize(activity, unusedSignature, SigningAction.Approve, STEP)
                     false
                 } catch (_: CancellationException) {
                     true
@@ -114,7 +114,7 @@ class PromptApprovalSignerTest {
             BlockingAuthorizer(isRetired = { true }) { _, _, _, _ -> awaitCancellation() }
         assertTrue(
             try {
-                authorizer.authorize(activity, unusedSignature, Decision.Approve, STEP)
+                authorizer.authorize(activity, unusedSignature, SigningAction.Approve, STEP)
                 false
             } catch (_: CancellationException) {
                 true
@@ -129,7 +129,7 @@ class PromptApprovalSignerTest {
             signer.sign(
                 ApprovalKeyKind.Classic,
                 byteArrayOf(1),
-                Decision.Approve,
+                SigningAction.Approve,
                 AuthorizationStep(1, 2),
             )
             fail("The call must not sign.")
