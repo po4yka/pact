@@ -97,6 +97,8 @@ pub struct TrialHistory {
     pub payment: Option<TrialPayment>,
     /// Whether the request concerned a payment.
     pub is_payment: bool,
+    /// The same verified device fingerprint as in the contact list, even after revocation.
+    pub device_id: String,
 }
 
 /// The authenticated state to show when the user selects a contact.
@@ -125,6 +127,7 @@ pub(crate) struct Profile {
 }
 
 pub(crate) struct Pin {
+    pub(crate) device: pact_types::DeviceId,
     pub(crate) id: Id,
     pub(crate) peer: Vec<u8>,
     pub(crate) head: [u8; 64],
@@ -244,6 +247,7 @@ impl Journal {
         self.rows.push(TrialHistory {
             relationship_id: id.to_vec(),
             device_name: pairing.peer_name()?.as_str().to_owned(),
+            device_id: crate::pairing::fingerprint(pin.device.as_bytes()),
             incoming,
             created_millis: start.utc,
             status,
@@ -321,6 +325,7 @@ impl Journal {
         self.rows.push(TrialHistory {
             relationship_id: id.to_vec(),
             device_name,
+            device_id: crate::pairing::fingerprint(pin.device.as_bytes()),
             incoming: !evidence.is_empty(),
             created_millis: now.utc,
             status: TrialStatus::Revoked,

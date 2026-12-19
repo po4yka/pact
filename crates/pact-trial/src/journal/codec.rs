@@ -70,15 +70,9 @@ impl Journal {
             journal.pins.push(pin);
         }
         for _ in 0..r.array_in(0..=MAX_ROWS)? {
-            let row = TrialHistory::read(&mut r)?;
-            if !journal
-                .pins
-                .iter()
-                .any(|p| p.id == row.relationship_id.as_slice())
-            {
-                return Err(Rejected);
-            }
-            journal.rows.push(row);
+            journal
+                .rows
+                .push(TrialHistory::read(&mut r, &journal.pins)?);
         }
         for _ in 0..r.array_in(0..=MAX_SEEN)? {
             r.array(2)?;
@@ -140,7 +134,7 @@ impl Pin {
         let head = r.fixed()?;
         let id = r.fixed()?;
         let peer = r.bytes(8192)?.to_vec();
-        Card::read(&peer)?;
+        let device = Card::read(&peer)?.device;
         let sent = Zeroizing::new(r.bytes(256)?.to_vec());
         let received = Zeroizing::new(r.bytes(256)?.to_vec());
         let revoked = flag(r)?;
@@ -177,6 +171,7 @@ impl Pin {
         };
         Ok(Self {
             id,
+            device,
             peer,
             head,
             sent,
@@ -215,9 +210,13 @@ impl Pin {
 }
 
 impl TrialHistory {
-    fn read(r: &mut Reader<'_>) -> Result<Self> {
+    fn read(r: &mut Reader<'_>, pins: &[Pin]) -> Result<Self> {
         r.array(7)?;
         let relationship_id = r.fixed::<32>()?.to_vec();
+        let pin = pins
+            .iter()
+            .find(|p| p.id == relationship_id.as_slice())
+            .ok_or(Rejected)?;
         let device_name = crate::name::check(r.text(64)?)?.as_str().to_owned();
         let incoming = flag(r)?;
         let created_millis = r.uint()?;
@@ -240,6 +239,7 @@ impl TrialHistory {
         };
         Ok(Self {
             relationship_id,
+            device_id: crate::pairing::fingerprint(pin.device.as_bytes()),
             device_name,
             incoming,
             created_millis,

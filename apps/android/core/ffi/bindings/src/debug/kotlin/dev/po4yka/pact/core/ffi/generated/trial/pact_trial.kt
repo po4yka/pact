@@ -879,6 +879,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_contacts(
     ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_has_identity(
+    ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_history(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_select(
@@ -993,6 +995,8 @@ internal object UniffiLib {
     ): Unit
     external fun uniffi_pact_trial_fn_method_trialexchange_contacts(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_has_identity(`ptr`: Long,uniffi_out_err: Pointer,
+    ): Byte
     external fun uniffi_pact_trial_fn_method_trialexchange_history(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_select(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,uniffi_out_err: Pointer,
@@ -1208,6 +1212,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_contacts() and 0xFFFF) != 14710) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_has_identity() and 0xFFFF) != 32097) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_history() and 0xFFFF) != 53291) {
@@ -1955,6 +1962,16 @@ public interface TrialExchangeInterface {
     fun `contacts`(): List<TrialContact>
 
     /**
+     * Whether this device has an identity for a portable self-revocation.
+     * Local distrust of the last contact does not retire the local identity.
+     *
+     * # Errors
+     *
+     * Fails on lock or stale storage.
+     */
+    fun `hasIdentity`(): kotlin.Boolean
+
+    /**
      * Returns newest first, with the exact display terms during retention.
      *
      * # Errors
@@ -2483,6 +2500,28 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
     callWithHandle {
     uniffiRustCallWithError(TrialException) { _status ->
     UniffiLib.uniffi_pact_trial_fn_method_trialexchange_contacts(
+        it,
+        _status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Whether this device has an identity for a portable self-revocation.
+     * Local distrust of the last contact does not retire the local identity.
+     *
+     * # Errors
+     *
+     * Fails on lock or stale storage.
+     */
+    @Throws(TrialException::class)override fun `hasIdentity`(): kotlin.Boolean {
+            return FfiConverterBoolean.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_has_identity(
         it,
         _status)
 }
@@ -3623,6 +3662,11 @@ data class TrialHistory (
      * Whether the request concerned a payment.
      */
     val `isPayment`: kotlin.Boolean
+    ,
+    /**
+     * The same verified device fingerprint as in the contact list, even after revocation.
+     */
+    val `deviceId`: kotlin.String
 
 ){
 
@@ -3646,6 +3690,7 @@ public object FfiConverterTypeTrialHistory: FfiConverterRustBuffer<TrialHistory>
             FfiConverterTypeTrialStatus.read(buf),
             FfiConverterOptionalTypeTrialPayment.read(buf),
             FfiConverterBoolean.read(buf),
+            FfiConverterString.read(buf),
         )
     }
 
@@ -3656,7 +3701,8 @@ public object FfiConverterTypeTrialHistory: FfiConverterRustBuffer<TrialHistory>
             FfiConverterULong.allocationSize(value.`createdMillis`) +
             FfiConverterTypeTrialStatus.allocationSize(value.`status`) +
             FfiConverterOptionalTypeTrialPayment.allocationSize(value.`payment`) +
-            FfiConverterBoolean.allocationSize(value.`isPayment`)
+            FfiConverterBoolean.allocationSize(value.`isPayment`) +
+            FfiConverterString.allocationSize(value.`deviceId`)
     )
 
     override fun write(value: TrialHistory, buf: ByteBuffer) {
@@ -3667,6 +3713,7 @@ public object FfiConverterTypeTrialHistory: FfiConverterRustBuffer<TrialHistory>
             FfiConverterTypeTrialStatus.write(value.`status`, buf)
             FfiConverterOptionalTypeTrialPayment.write(value.`payment`, buf)
             FfiConverterBoolean.write(value.`isPayment`, buf)
+            FfiConverterString.write(value.`deviceId`, buf)
     }
 }
 

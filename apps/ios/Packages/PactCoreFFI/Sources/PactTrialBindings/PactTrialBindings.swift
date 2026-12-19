@@ -844,6 +844,16 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
     func contacts() throws  -> [TrialContact]
 
     /**
+     * Whether this device has an identity for a portable self-revocation.
+     * Local distrust of the last contact does not retire the local identity.
+     *
+     * # Errors
+     *
+     * Fails on lock or stale storage.
+     */
+    func hasIdentity() throws  -> Bool
+
+    /**
      * Returns newest first, with the exact display terms during retention.
      *
      * # Errors
@@ -1259,6 +1269,23 @@ open func contacts()throws  -> [TrialContact]  {
     return try  FfiConverterSequenceTypeTrialContact.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
         uniffiCallStatus in
     uniffi_pact_trial_fn_method_trialexchange_contacts(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Whether this device has an identity for a portable self-revocation.
+     * Local distrust of the last contact does not retire the local identity.
+     *
+     * # Errors
+     *
+     * Fails on lock or stale storage.
+     */
+open func hasIdentity()throws  -> Bool  {
+    return try  FfiConverterBool.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_has_identity(
             self.uniffiCloneHandle(),uniffiCallStatus
     )
 })
@@ -2124,6 +2151,10 @@ public struct TrialHistory: Equatable, Hashable {
      * Whether the request concerned a payment.
      */
     public let isPayment: Bool
+    /**
+     * The same verified device fingerprint as in the contact list, even after revocation.
+     */
+    public let deviceId: String
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
@@ -2148,7 +2179,10 @@ public struct TrialHistory: Equatable, Hashable {
          */payment: TrialPayment?,
         /**
          * Whether the request concerned a payment.
-         */isPayment: Bool) {
+         */isPayment: Bool,
+        /**
+         * The same verified device fingerprint as in the contact list, even after revocation.
+         */deviceId: String) {
         self.relationshipId = relationshipId
         self.deviceName = deviceName
         self.incoming = incoming
@@ -2156,6 +2190,7 @@ public struct TrialHistory: Equatable, Hashable {
         self.status = status
         self.payment = payment
         self.isPayment = isPayment
+        self.deviceId = deviceId
     }
 
 
@@ -2180,7 +2215,8 @@ public struct FfiConverterTypeTrialHistory: FfiConverterRustBuffer {
                 createdMillis: FfiConverterUInt64.read(from: &buf),
                 status: FfiConverterTypeTrialStatus.read(from: &buf),
                 payment: FfiConverterOptionTypeTrialPayment.read(from: &buf),
-                isPayment: FfiConverterBool.read(from: &buf)
+                isPayment: FfiConverterBool.read(from: &buf),
+                deviceId: FfiConverterString.read(from: &buf)
         )
     }
 
@@ -2192,6 +2228,7 @@ public struct FfiConverterTypeTrialHistory: FfiConverterRustBuffer {
         FfiConverterTypeTrialStatus.write(value.status, into: &buf)
         FfiConverterOptionTypeTrialPayment.write(value.payment, into: &buf)
         FfiConverterBool.write(value.isPayment, into: &buf)
+        FfiConverterString.write(value.deviceId, into: &buf)
     }
 }
 
@@ -5327,6 +5364,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_contacts() != 14710) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_has_identity() != 32097) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_history() != 53291) {

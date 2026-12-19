@@ -96,6 +96,7 @@ impl Pairing {
 
     pub(crate) fn record(&self) -> Result<Pin> {
         Ok(Pin {
+            device: self.cards()?.1.device,
             head: self.transcript(true)?,
             id: *self.ready()?.relationship.as_bytes(),
             peer: self.cards()?.1.bytes.clone(),

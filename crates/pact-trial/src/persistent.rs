@@ -196,6 +196,16 @@ impl TrialExchange {
         })
     }
 
+    /// Whether this device has an identity for a portable self-revocation.
+    /// Local distrust of the last contact does not retire the local identity.
+    ///
+    /// # Errors
+    ///
+    /// Fails on lock or stale storage.
+    pub fn has_identity(&self) -> Result<bool> {
+        self.run(|s| Ok(s.journal.profile.is_some()))
+    }
+
     /// Lists previously verified active devices.
     ///
     /// # Errors
