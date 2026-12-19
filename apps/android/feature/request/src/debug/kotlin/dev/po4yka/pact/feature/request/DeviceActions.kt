@@ -149,6 +149,7 @@ internal fun OpenDeviceDocument(
     label: Int,
     body: String,
     operation: DirectoryOperation,
+    failure: Int = R.string.device_failed,
     accept: suspend (ByteArray) -> Unit,
 ) {
     val context = LocalContext.current
@@ -156,7 +157,7 @@ internal fun OpenDeviceDocument(
     var input by remember { mutableStateOf<ByteArray?>(null) }
     val open = documentPicker { uri ->
         scope.launch {
-            attemptTransfer({ operation.notice = R.string.device_failed }) {
+            attemptTransfer({ operation.notice = failure }) {
                 input = context.readDocument(uri, Document.Device)
             }
         }
@@ -167,7 +168,7 @@ internal fun OpenDeviceDocument(
             body,
             {
                 input = null
-                operation.run(R.string.device_failed) { accept(bytes) }
+                operation.run(failure) { accept(bytes) }
             },
             { input = null },
         )

@@ -145,6 +145,7 @@ private fun ExchangeUpdates(
         R.string.circle_open,
         stringResource(R.string.circle_inspect, peer.name + "\n" + peer.fingerprint),
         operation,
+        failure = R.string.circle_failed,
     ) { packet ->
         received = ReceivedUpdate(devices.inspectTrustUpdate(peer.id, packet), packet)
     }

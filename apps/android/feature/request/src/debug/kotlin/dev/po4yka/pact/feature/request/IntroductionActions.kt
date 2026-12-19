@@ -138,8 +138,12 @@ private fun ReadIntroduction(
     deliver: (ContactIntroduction) -> Unit,
 ) {
     var pending by remember(selected) { mutableStateOf<ReviewedIntroduction?>(null) }
-    OpenDeviceDocument(R.string.intro_open, stringResource(R.string.intro_check), operation) { bytes
-        ->
+    OpenDeviceDocument(
+        R.string.intro_open,
+        stringResource(R.string.intro_check),
+        operation,
+        failure = R.string.intro_error,
+    ) { bytes ->
         val preview = devices.previewIntroduction(selected, bytes)
         if (introductionQuestion(preview.step) == null) operation.notice = R.string.intro_error
         else pending = ReviewedIntroduction(preview, bytes)
