@@ -385,6 +385,17 @@ void uniffi_pact_ffi_fn_init_callback_vtable_vaultclockprovider(const UniffiVTab
 void uniffi_pact_ffi_fn_init_callback_vtable_vaultfilesprovider(const UniffiVTableCallbackInterfaceVaultFilesProvider* _Nonnull vtable
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_FUNC_PAYMENT_PREVIEW
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_FUNC_PAYMENT_PREVIEW
+RustBuffer uniffi_pact_ffi_fn_func_payment_preview(RustBuffer draft, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_FUNC_RELEASE_APPROVAL_POLICY
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_FUNC_RELEASE_APPROVAL_POLICY
+RustBuffer uniffi_pact_ffi_fn_func_release_approval_policy(RustCallStatus *_Nonnull out_status
+
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_FUNC_CORE_INFO
 #define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_FUNC_CORE_INFO
 RustBuffer uniffi_pact_ffi_fn_func_core_info(RustCallStatus *_Nonnull out_status
@@ -660,6 +671,18 @@ void ffi_pact_ffi_rust_future_free_void(uint64_t handle
 #ifndef UNIFFI_FFIDEF_FFI_PACT_FFI_RUST_FUTURE_COMPLETE_VOID
 #define UNIFFI_FFIDEF_FFI_PACT_FFI_RUST_FUTURE_COMPLETE_VOID
 void ffi_pact_ffi_rust_future_complete_void(uint64_t handle, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_FUNC_PAYMENT_PREVIEW
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_FUNC_PAYMENT_PREVIEW
+uint16_t uniffi_pact_ffi_checksum_func_payment_preview(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_FUNC_RELEASE_APPROVAL_POLICY
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_FUNC_RELEASE_APPROVAL_POLICY
+uint16_t uniffi_pact_ffi_checksum_func_release_approval_policy(void
+
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_FUNC_CORE_INFO

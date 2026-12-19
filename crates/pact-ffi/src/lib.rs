@@ -24,6 +24,7 @@
 
 #![deny(missing_docs)]
 
+mod approval;
 mod boundary;
 mod error;
 mod info;
@@ -36,6 +37,7 @@ pub use vault::{
     VaultBootTime, VaultClockProvider, VaultController, VaultEntry, VaultFilesProvider, VaultStatus,
 };
 
+pub use approval::{PaymentDraft, ReleaseApprovalPolicy, payment_preview, release_approval_policy};
 pub use error::PactError;
 pub use info::{CoreInfo, ProfileDescriptor, ProfilePurpose, ProfileStatus, core_info};
 pub use pairing::ComparisonCode;

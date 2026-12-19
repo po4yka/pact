@@ -819,6 +819,10 @@ internal object IntegrityCheckingUniffiLib {
     }
 
     internal fun ensureInitialized() = Unit
+    external fun uniffi_pact_ffi_checksum_func_payment_preview(
+    ): Int
+    external fun uniffi_pact_ffi_checksum_func_release_approval_policy(
+    ): Int
     external fun uniffi_pact_ffi_checksum_func_core_info(
     ): Int
     external fun uniffi_pact_ffi_checksum_func_probe_secure_storage(
@@ -907,6 +911,10 @@ internal object UniffiLib {
     ): Unit
     external fun uniffi_pact_ffi_fn_init_callback_vtable_vaultfilesprovider(`vtable`: UniffiVTableCallbackInterfaceVaultFilesProvider,
     ): Unit
+    external fun uniffi_pact_ffi_fn_func_payment_preview(`draft`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_ffi_fn_func_release_approval_policy(uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
     external fun uniffi_pact_ffi_fn_func_core_info(uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_ffi_fn_func_probe_secure_storage(`provider`: Long,`policy`: RustBuffer.ByValue,uniffi_out_err: Pointer,
@@ -1032,6 +1040,12 @@ private fun uniffiCheckContractApiVersion(lib: IntegrityCheckingUniffiLib) {
 }
 @Suppress("UNUSED_PARAMETER")
 private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
+    if ((lib.uniffi_pact_ffi_checksum_func_payment_preview() and 0xFFFF) != 5984) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_ffi_checksum_func_release_approval_policy() and 0xFFFF) != 55657) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_pact_ffi_checksum_func_core_info() and 0xFFFF) != 9692) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -2234,6 +2248,77 @@ public object FfiConverterTypePaymentClaim: FfiConverterRustBuffer<PaymentClaim>
 
 
 /**
+ * User input for a local preview. These fields do not grant approval.
+ */
+data class PaymentDraft (
+    /**
+     * Decimal amount in major units, without grouping.
+     */
+    val `amount`: kotlin.String
+    ,
+    /**
+     * The uppercase ISO 4217 code.
+     */
+    val `currency`: kotlin.String
+    ,
+    /**
+     * The exact name of the payee.
+     */
+    val `beneficiary`: kotlin.String
+    ,
+    /**
+     * A bank account without spaces.
+     */
+    val `account`: kotlin.String
+    ,
+    /**
+     * The exact purpose of the payment.
+     */
+    val `purpose`: kotlin.String
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePaymentDraft: FfiConverterRustBuffer<PaymentDraft> {
+    override fun read(buf: ByteBuffer): PaymentDraft {
+        return PaymentDraft(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: PaymentDraft) = (
+            FfiConverterString.allocationSize(value.`amount`) +
+            FfiConverterString.allocationSize(value.`currency`) +
+            FfiConverterString.allocationSize(value.`beneficiary`) +
+            FfiConverterString.allocationSize(value.`account`) +
+            FfiConverterString.allocationSize(value.`purpose`)
+    )
+
+    override fun write(value: PaymentDraft, buf: ByteBuffer) {
+            FfiConverterString.write(value.`amount`, buf)
+            FfiConverterString.write(value.`currency`, buf)
+            FfiConverterString.write(value.`beneficiary`, buf)
+            FfiConverterString.write(value.`account`, buf)
+            FfiConverterString.write(value.`purpose`, buf)
+    }
+}
+
+
+
+/**
  * A request that is ready for the review of the user.
  */
 data class PreparedApproval (
@@ -2456,6 +2541,61 @@ public object FfiConverterTypeProfileDescriptor: FfiConverterRustBuffer<ProfileD
             FfiConverterString.write(value.`name`, buf)
             FfiConverterTypeProfilePurpose.write(value.`purpose`, buf)
             FfiConverterTypeProfileStatus.write(value.`status`, buf)
+    }
+}
+
+
+
+/**
+ * The release policy of this build. The trial feature cannot change it.
+ */
+data class ReleaseApprovalPolicy (
+    /**
+     * Whether this core admits production exchanges.
+     */
+    val `canExchange`: kotlin.Boolean
+    ,
+    /**
+     * The required profiles that still need review.
+     */
+    val `blockingProfiles`: List<ProfileDescriptor>
+    ,
+    /**
+     * Maximum retention of full terms for a committed history entry, in days.
+     */
+    val `termsDays`: kotlin.UInt
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeReleaseApprovalPolicy: FfiConverterRustBuffer<ReleaseApprovalPolicy> {
+    override fun read(buf: ByteBuffer): ReleaseApprovalPolicy {
+        return ReleaseApprovalPolicy(
+            FfiConverterBoolean.read(buf),
+            FfiConverterSequenceTypeProfileDescriptor.read(buf),
+            FfiConverterUInt.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: ReleaseApprovalPolicy) = (
+            FfiConverterBoolean.allocationSize(value.`canExchange`) +
+            FfiConverterSequenceTypeProfileDescriptor.allocationSize(value.`blockingProfiles`) +
+            FfiConverterUInt.allocationSize(value.`termsDays`)
+    )
+
+    override fun write(value: ReleaseApprovalPolicy, buf: ByteBuffer) {
+            FfiConverterBoolean.write(value.`canExchange`, buf)
+            FfiConverterSequenceTypeProfileDescriptor.write(value.`blockingProfiles`, buf)
+            FfiConverterUInt.write(value.`termsDays`, buf)
     }
 }
 
@@ -3630,8 +3770,7 @@ sealed class ReviewTerms {
 
 
     /**
-     * A confirmation that the requester asked for this payment. It is not a
-     * payment.
+     * A confirmation that the responder requested this transfer.
      */
     data class ClaimConfirmation(
         /**
@@ -4463,6 +4602,45 @@ public object FfiConverterSequenceTypeDecision: FfiConverterRustBuffer<List<Deci
         }
     }
 }
+        /**
+         * Checks the draft and formats the exact terms for display. This call
+         * needs no contact or key. It stores nothing and signs nothing.
+         *
+         * # Errors
+         *
+         * Rejects a malformed draft or a currency with no applicable minor unit.
+         */
+    @Throws(PactException::class) fun `paymentPreview`(`draft`: PaymentDraft): PaymentClaim {
+            return FfiConverterTypePaymentClaim.lift(
+    uniffiRustCallWithError(PactException) { _status ->
+    UniffiLib.uniffi_pact_ffi_fn_func_payment_preview(
+
+
+        FfiConverterTypePaymentDraft.lower(`draft`),_status)
+}
+    )
+    }
+
+
+        /**
+         * Returns the release policy from the compiled profile registry.
+         * A local implementation of a candidate does not admit an exchange.
+         *
+         * # Errors
+         *
+         * Returns an internal failure if the retention period is out of range.
+         */
+    @Throws(PactException::class) fun `releaseApprovalPolicy`(): ReleaseApprovalPolicy {
+            return FfiConverterTypeReleaseApprovalPolicy.lift(
+    uniffiRustCallWithError(PactException) { _status ->
+    UniffiLib.uniffi_pact_ffi_fn_func_release_approval_policy(
+
+        _status)
+}
+    )
+    }
+
+
         /**
          * Returns the version of the core and the profiles that it knows.
          *

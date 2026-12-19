@@ -8,9 +8,8 @@
 //! without a change (`docs/DESIGN.md` §6.1). The operation token stays in
 //! Rust: the UI passes back only the operation ID and the decision.
 //!
-//! No exported call returns these records yet: the contact store and the
-//! operation store are open (`docs/adr/0037-core-api-for-review-and-result.md`).
-//! The applications build them directly for previews and tests.
+//! The local draft preview returns a formatted payment claim. It cannot
+//! produce a prepared operation or approve a request.
 //! A later call that takes an operation ID back from the UI checks it again
 //! in Rust: an ID that is not exactly 32 bytes, or that is not the ID of a
 //! prepared operation, is a rejection.
@@ -72,8 +71,7 @@ pub struct PreparedOperationId {
 pub enum ReviewTerms {
     /// A response of a trusted device to a fresh request. It has no terms.
     ContactCheck,
-    /// A confirmation that the requester asked for this payment. It is not a
-    /// payment.
+    /// A confirmation that the responder requested this transfer.
     ClaimConfirmation {
         /// The terms of the payment request.
         claim: PaymentClaim,
@@ -235,18 +233,23 @@ fn terms(terms: &CoreReviewTerms) -> ReviewTerms {
     match terms {
         CoreReviewTerms::ContactCheck => ReviewTerms::ContactCheck,
         CoreReviewTerms::ClaimConfirmation(claim) => ReviewTerms::ClaimConfirmation {
-            claim: PaymentClaim {
-                amount: claim.amount_text(),
-                currency_code: claim.amount.currency().code().to_owned(),
-                payee_name: claim.payee_name.as_str().to_owned(),
-                payment_details: match &claim.payment_details {
-                    CorePaymentDetails::BankAccount(account) => PaymentDetails::BankAccount {
-                        grouped: account.grouped(),
-                    },
-                },
-                purpose: claim.purpose.as_str().to_owned(),
-            },
+            claim: claim.into(),
         },
+    }
+}
+
+impl From<&pact_protocol::PaymentClaim> for PaymentClaim {
+    fn from(claim: &pact_protocol::PaymentClaim) -> Self {
+        let CorePaymentDetails::BankAccount(account) = &claim.payment_details;
+        Self {
+            amount: claim.amount_text(),
+            currency_code: claim.amount.currency().code().to_owned(),
+            payee_name: claim.payee_name.as_str().to_owned(),
+            payment_details: PaymentDetails::BankAccount {
+                grouped: account.grouped(),
+            },
+            purpose: claim.purpose.as_str().to_owned(),
+        }
     }
 }
 
