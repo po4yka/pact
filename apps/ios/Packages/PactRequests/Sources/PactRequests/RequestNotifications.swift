@@ -51,6 +51,8 @@
                             open(url)
                         }
                     }
+                } else {
+                    ProgressView()
                 }
                 if failed { Text(requestsText("Could not request permission. Try again.")) }
             } header: {
