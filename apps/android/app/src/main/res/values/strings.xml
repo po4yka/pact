@@ -10,4 +10,5 @@
     <string name="shortcut_lock_short">Lock vault</string>
     <string name="shortcut_lock_long">Lock the vault</string>
     <string name="preview_payment">Preview a payment question</string>
+    <string name="contacts_prompt_title">Open saved contacts</string>
 </resources>

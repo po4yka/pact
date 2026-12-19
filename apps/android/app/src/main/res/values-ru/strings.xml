@@ -10,4 +10,5 @@
     <string name="shortcut_lock_short">Блокировка</string>
     <string name="shortcut_lock_long">Заблокировать хранилище</string>
     <string name="preview_payment">Пример вопроса о переводе</string>
+    <string name="contacts_prompt_title">Открыть сохранённые контакты</string>
 </resources>

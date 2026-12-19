@@ -7,6 +7,9 @@ package dev.po4yka.pact.core.ffi
  * the input buffers and clears them after each call.
  */
 public interface RequestStore {
+    /** Cancels an unfinished prompt and discards the current session key. */
+    public fun lock()
+
     /** Returns an empty array only before the first commit. */
     public fun load(): ByteArray
 

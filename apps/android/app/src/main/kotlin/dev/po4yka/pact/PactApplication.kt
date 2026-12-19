@@ -18,9 +18,8 @@ import dagger.hilt.android.HiltAndroidApp
 import dev.po4yka.pact.core.ffi.FfiDispatcher
 import dev.po4yka.pact.core.ffi.requestSession
 import dev.po4yka.pact.core.platform.ApprovalKeyStore
-import dev.po4yka.pact.core.platform.DeviceRequestStore
 import dev.po4yka.pact.core.platform.PromptHost
-import dev.po4yka.pact.feature.request.AuthorizationPrompt
+import dev.po4yka.pact.core.platform.RequestJournal
 import dev.po4yka.pact.feature.request.InboxModel
 import dev.po4yka.pact.feature.request.PromptApprovalSigner
 import java.lang.ref.WeakReference
@@ -30,6 +29,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.withContext
 
 /**
  * The application class. It is the root of the Hilt dependency graph. It also holds the trial
@@ -85,13 +85,21 @@ class PactApplication : Application() {
     }
 
     private fun openTrialSession(): TrialSession? {
+        if (!TRIAL_AVAILABLE) return null
         val signer = AtomicReference<PromptApprovalSigner?>(null)
+        val journal =
+            RequestJournal(
+                this,
+                promptHost,
+                getString(R.string.contacts_prompt_title),
+                getString(R.string.vault_prompt_subtitle),
+            )
         val session =
             requestSession(
                 { PromptApprovalSigner(ApprovalKeyStore(), promptHost).also(signer::set) },
                 dispatcher,
                 { deviceNames() },
-                { DeviceRequestStore(this) },
+                journal,
             ) ?: return null
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
         val model =
@@ -99,8 +107,8 @@ class PactApplication : Application() {
                 session,
                 scope,
                 authorizeDirectory = {
-                    val activity = promptHost.foregroundActivity()
-                    activity != null && AuthorizationPrompt(activity).openContacts()
+                    val open = journal.beginUnlock()
+                    withContext(dispatcher) { open() }
                 },
             )
         return TrialSession(model) {

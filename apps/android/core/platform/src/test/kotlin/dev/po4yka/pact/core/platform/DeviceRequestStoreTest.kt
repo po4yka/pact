@@ -37,7 +37,7 @@ internal class DeviceRequestStoreTest : KeystoreFixture() {
         assertThrows(IllegalStateException::class.java) { second.commit(empty, next) }
         first.commit(secret, next)
         assertArrayEquals(next, second.load())
-        assertEquals(listOf(directory, directory), synced)
+        assertEquals(listOf(directory, directory, directory), synced)
         assertEquals(1, keys.keys.size)
         file.writeBytes(previous)
         assertThrows(IllegalStateException::class.java) { first.load() }
@@ -61,7 +61,7 @@ internal class DeviceRequestStoreTest : KeystoreFixture() {
         val store = open()
         assertThrows(IllegalArgumentException::class.java) { store.commit(empty, empty) }
         assertThrows(IllegalArgumentException::class.java) {
-            store.commit(empty, ByteArray(4 * 1024 * 1024 + 1))
+            store.commit(empty, ByteArray(RequestJournal.MAX_ENVELOPE + 1))
         }
         store.commit(empty, secret)
         deviceIsSecure = false
@@ -72,8 +72,30 @@ internal class DeviceRequestStoreTest : KeystoreFixture() {
     }
 
     @Test
+    fun aCrashBeforeTheFirstDataWriteCanResumeOnlyFromTheEmptySlot() {
+        val interrupted =
+            DeviceRequestStore(directory, keys, { true }, { null }) {
+                throw IOException()
+            }
+        assertThrows(IOException::class.java) { interrupted.commit(empty, secret) }
+        keys.create(
+            "pact.trial.requests.v2.2",
+            dev.po4yka.pact.core.ffi.AccessPolicy.UNLOCKED_DEVICE,
+        )
+        val nextStore = open()
+        assertArrayEquals(empty, nextStore.load())
+        nextStore.commit(empty, secret)
+        assertArrayEquals(secret, nextStore.load())
+        assertEquals(1, keys.keys.size)
+    }
+
+    @Test
     fun uncertainCommitDoesNotDeleteThePublishedKey() {
-        val broken = DeviceRequestStore(directory, keys, { true }, { null }) { throw IOException() }
+        var writes = 0
+        val broken =
+            DeviceRequestStore(directory, keys, { true }, { null }) {
+                if (++writes == 2) throw IOException()
+            }
         assertThrows(IOException::class.java) { broken.commit(empty, secret) }
         assertArrayEquals(secret, open().load())
     }

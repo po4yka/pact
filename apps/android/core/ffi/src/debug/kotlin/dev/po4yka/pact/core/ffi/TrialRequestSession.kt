@@ -48,10 +48,10 @@ public fun requestSession(
     signer: () -> ApprovalSigner,
     dispatcher: CoroutineDispatcher,
     deviceNames: () -> List<String>,
-    store: () -> RequestStore,
+    store: RequestStore,
 ): RequestSession? =
-    TrialRequestSession(signer, dispatcher, deviceNames) { native ->
-        TrialExchange.persistent(native, AUTHORIZATION_PROMPTS, StoreAdapter(store()))
+    TrialRequestSession(signer, dispatcher, deviceNames, store) { native ->
+        TrialExchange.persistent(native, AUTHORIZATION_PROMPTS, StoreAdapter(store))
     }
 
 /** The device name of the offer when the system gives no name that the core accepts. */
@@ -78,6 +78,7 @@ internal class TrialRequestSession(
     signerFactory: () -> ApprovalSigner,
     private val dispatcher: CoroutineDispatcher,
     private val deviceNames: () -> List<String>,
+    private val store: RequestStore,
     private val exchangeFactory: (TrialNative) -> TrialExchange,
 ) : PersistentRequests {
     private val signer: ApprovalSigner by lazy(signerFactory)
@@ -210,7 +211,10 @@ internal class TrialRequestSession(
         }
     }
 
-    override fun lock() = current.lock()
+    override fun lock() {
+        current.lock()
+        store.lock()
+    }
 
     private suspend fun <T> call(intent: TrialIntent? = null, block: (TrialExchange) -> T): T {
         val ticket = current.ticket()

@@ -65,34 +65,6 @@ class AuthorizationPrompt(private val activity: Activity) {
         }
     }
 
-    /** The directory prompt never authorizes a signature. It opens the current session only. */
-    suspend fun openContacts(): Boolean =
-        withContext(Dispatchers.Main) {
-            suspendCancellableCoroutine { continuation ->
-                val signal = CancellationSignal()
-                continuation.invokeOnCancellation { signal.cancel() }
-                val callback =
-                    object : BiometricPrompt.AuthenticationCallback() {
-                        override fun onAuthenticationSucceeded(
-                            result: BiometricPrompt.AuthenticationResult,
-                        ) {
-                            continuation.resume(true)
-                        }
-
-                        override fun onAuthenticationError(code: Int, message: CharSequence) {
-                            continuation.resume(false)
-                        }
-                    }
-                try {
-                    builder(R.string.book_open)
-                        .build()
-                        .authenticate(signal, activity.mainExecutor, callback)
-                } catch (_: RuntimeException) {
-                    continuation.resume(false)
-                }
-            }
-        }
-
     private fun builder(title: Int) =
         BiometricPrompt.Builder(activity)
             .setTitle(activity.getString(title))
