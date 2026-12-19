@@ -100,46 +100,42 @@ class MainActivity : ComponentActivity() {
      * Sets the content of the Requests destination. Without a secure screen lock, the holder opens
      * no session and ends the open one, and the destination asks for a lock. Else it shows the
      * inbox of the session. The activity checks at the creation and at each start, so a lock that
-     * the user sets in the settings shows the inbox at the return. A build without a trial session
-     * has no destination.
+     * the user sets in the settings shows the inbox at the return. A release build offers local
+     * preview only.
      */
     private fun refreshRequests() {
         val (secure, session) = trial.secureSession()
         val key = secure to session
         if (key == requestsKey) return
         requestsKey = key
-        requests = area(secure, session, false)
-        contacts = if (session?.model?.hasDirectory == true) area(secure, session, true) else null
-    }
+        fun area(directory: Boolean): (@Composable (onTask: (Boolean) -> Unit) -> Unit)? =
+            when {
+                !TRIAL_AVAILABLE -> { onTask ->
+                    if (!recording) LocalRequests(dispatcher, previewEpoch, onTask)
+                    else RequestPractice()
+                }
+                !secure -> { _ ->
+                    SetLockRequests()
+                }
+                session == null -> null
+                else -> { onTask ->
+                    val haptics by vault.hapticsEnabled.collectAsState()
+                    RequestsHost(
+                        session.model,
+                        onTask = onTask,
+                        onEndSession = { trial.end() },
+                        qrMatrix = trialQrMatrix,
+                        scanner = trialScanner,
+                        onOpenCameraSettings = { openAppSettings() },
+                        haptics = haptics,
+                        directory = directory,
+                    )
+                }
+            }
 
-    private fun area(
-        secure: Boolean,
-        session: TrialSession?,
-        directory: Boolean,
-    ): (@Composable (onTask: (Boolean) -> Unit) -> Unit)? =
-        when {
-            !TRIAL_AVAILABLE -> { onTask ->
-                if (!recording) LocalRequests(dispatcher, previewEpoch, onTask)
-                else RequestPractice()
-            }
-            !secure -> { _ ->
-                SetLockRequests()
-            }
-            session == null -> null
-            else -> { onTask ->
-                val haptics by vault.hapticsEnabled.collectAsState()
-                RequestsHost(
-                    session.model,
-                    onTask = onTask,
-                    onEndSession = { trial.end() },
-                    qrMatrix = trialQrMatrix,
-                    scanner = trialScanner,
-                    onOpenCameraSettings = { openAppSettings() },
-                    haptics = haptics,
-                    directory = directory,
-                )
-            }
-        }
+        requests = area(false)
+        contacts = if (session?.model?.hasDirectory == true) area(true) else null
+    }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
