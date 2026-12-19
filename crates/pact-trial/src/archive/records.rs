@@ -54,8 +54,8 @@ fn row(r: &mut Reader<'_>) -> Result<(Id, TrialHistory)> {
     let status = *OUTCOMES
         .get(usize::try_from(r.uint()?).map_err(|_| Rejected)?)
         .ok_or(Rejected)?;
-    let is_payment = flag(r)?;
-    let payment = TrialHistory::read_payment(r, is_payment)?;
+    let (kind, payment, extra) = TrialHistory::read_terms(r)?;
+    let is_payment = kind == crate::TrialIntentKind::ClaimConfirmation;
     Ok((
         device,
         TrialHistory {
@@ -67,6 +67,8 @@ fn row(r: &mut Reader<'_>) -> Result<(Id, TrialHistory)> {
             status,
             is_payment,
             payment,
+            kind,
+            extra,
         },
     ))
 }
@@ -94,8 +96,7 @@ fn write_row(w: &mut Writer, device: &Id, record: &TrialHistory) -> Result<()> {
         .position(|s| *s == record.status)
         .ok_or(Rejected)?;
     w.uint(u64::try_from(index).map_err(|_| Rejected)?)?;
-    w.uint(u64::from(record.is_payment))?;
-    record.write_payment(w)
+    record.write_terms(w)
 }
 
 impl Records {

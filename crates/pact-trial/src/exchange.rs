@@ -250,7 +250,9 @@ impl TrialExchange {
     /// or the pair is not confirmed.
     pub fn request(&self, intent: TrialIntent) -> Result<Vec<u8>> {
         match intent {
-            TrialIntent::ContactCheck => self.run(|s| s.request(self, None)),
+            TrialIntent::ContactCheck => {
+                self.run(|s| s.request(self, &crate::TrialReviewTerms::ContactCheck))
+            }
             TrialIntent::ClaimConfirmation => Err(Unavailable),
         }
     }
@@ -261,15 +263,16 @@ impl TrialExchange {
     ///
     /// Rejects invalid terms before the first prompt. The same session
     /// remains available for a corrected draft. Other errors match `request`.
-    #[expect(
-        clippy::needless_pass_by_value,
-        reason = "UniFFI passes an owned value"
-    )]
     pub fn request_payment(&self, payment: TrialPayment) -> Result<Vec<u8>> {
         guard(|| {
             self.check()?;
             payment.claim()?;
-            self.run(|s| s.request(self, Some(&payment)))
+            self.run(|s| {
+                s.request(
+                    self,
+                    &crate::TrialReviewTerms::ClaimConfirmation { payment },
+                )
+            })
         })
     }
 

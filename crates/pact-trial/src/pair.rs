@@ -4,13 +4,13 @@
 //! pins of the pair. This is a candidate of ADR-038.
 
 use crate::{
-    TrialPayment, capsule,
+    capsule,
     error::{Result, TrialError::Rejected},
 };
 use pact_crypto::vault::SystemEntropy;
 use pact_protocol::{
-    ApprovalRequest, ClaimIntent, Decision, FreshnessProfile, Intent, PermittedDecisions,
-    PinnedSigningBundle, RequiredProfiles, SignedRequest, TrustHead,
+    ApprovalRequest, Decision, FreshnessProfile, Intent, PermittedDecisions, PinnedSigningBundle,
+    RequiredProfiles, SignedRequest, TrustHead,
     binding::{
         AddressedRequest, ApprovalPolicy, CapsuleBinding, Direction, Endpoint, LocalTime,
         Responder, Route,
@@ -74,12 +74,8 @@ impl Pair {
         }
     }
 
-    /// Binds the payer of a payment claim to the local member.
-    pub(crate) fn request(
-        &self,
-        now: LocalTime,
-        payment: Option<&TrialPayment>,
-    ) -> Result<SignedRequest> {
+    /// Binds a typed request to the selected pair.
+    pub(crate) fn request(&self, now: LocalTime, intent: Intent) -> Result<SignedRequest> {
         let start = Duration::from_secs(now.utc.since_unix_epoch().as_secs());
         let request = ApprovalRequest {
             request_id: RequestId::from_bytes(SystemEntropy::public_bytes()?),
@@ -91,13 +87,7 @@ impl Pair {
                 *self.peer.bundle.as_bytes(),
             ),
             relationship_id: self.relationship,
-            intent: match payment {
-                Some(draft) => Intent::ClaimConfirmation(ClaimIntent {
-                    payer: self.local.member,
-                    claim: draft.claim()?,
-                }),
-                None => Intent::ContactCheck,
-            },
+            intent,
             allowed_decisions: PermittedDecisions::new(&[Decision::Approve, Decision::Decline])?,
             issued_at: UtcTime::from_unix_epoch(start),
             expires_at: UtcTime::from_unix_epoch(
@@ -151,7 +141,10 @@ impl Pair {
         let bound = verified.bind(route.capsule, &route, &responder, policy, now)?;
         let req = &bound.get().request;
         let sender_matches = match &req.intent {
-            Intent::ContactCheck => true,
+            Intent::ContactCheck
+            | Intent::ActionApproval(_)
+            | Intent::DeviceAdmission(_)
+            | Intent::DeviceRevocation(_) => true,
             Intent::ClaimConfirmation(claim) => claim.payer == sender.member,
         };
         if bound.get().sender_trust_head != sender.head

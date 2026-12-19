@@ -16,15 +16,15 @@ The plaintext is an array of 1 to 4,096 maps of the form `{0: class, 1: id, 2: v
 | --- | --- | --- |
 | 1 | All zero bytes | One-element array with the haptic feedback preference |
 | 2 | Historical device ID | Device name and revocation flag in an array |
-| 3 | Random record ID | Array with the historical device ID, incoming flag, original UTC time in milliseconds, outcome, payment flag and terms |
+| 3 | Random record ID | Array with the historical device ID, incoming flag, original UTC time in milliseconds, outcome, intent code and terms |
 
-The outcome codes 0 through 5 mean approved, declined, cancelled, expired, revoked and invalid. The terms array is empty or contains the five validated payment fields in journal order. Remove terms when the original time is unknown, in the future or at least 90 days old. Check on export, import and subsequent access. Re-export preserves the original time.
+The outcome codes 0 through 5 mean approved, declined, cancelled, expired, revoked and invalid. The intent codes in the journal and archive are 0 for a contact check or a block, 1 for a payment claim, 2 for a family action, 3 for device admission and 4 for device revocation. Codes 0 and 1 preserve the previous payment flag. The terms array is empty after removal and for code 0. For code 1 it can contain the five validated payment fields in journal order. For codes 2 through 4 it can contain one [structured intent map](../../protocol/schemas/approval-request.md#action-approval) of the corresponding type. Earlier trial builds reject records with the new codes. A historical proposal gives no authority to change a device. Remove terms when the original time is unknown, in the future or at least 90 days old. Check on export, import and subsequent access. Re-export preserves the original time.
 
 Never copy a private key, authorization token, pending request, route, replay index, signed self-revocation or raw journal into an archive. The trial has no class 4 event that can be verified independently after recovery. A [device endorsement](0041-verified-device-links.md) requires independently pinned cards. Exclude those events and reject unsupported classes on import. Fail before publication if the limits would omit records.
 
 ## Import
 
-Use the dedicated picker on an installation with no trial identity. Check framing, version, algorithm and key mode before the key prompt. Authenticate the complete file before decoding records. Reject extra fields, unknown outcomes, invalid payment terms and history without a contact. Do not stage plaintext on disk.
+Use the dedicated picker on an installation with no trial identity. Check framing, version, algorithm and key mode before the key prompt. Authenticate the complete file before decoding records. Reject extra fields, unknown outcomes, invalid intent terms and history without a contact. Do not stage plaintext on disk.
 
 Create a fresh local card. Commit the card and the historical records together using the authenticated compare-and-swap of the trial journal. Its 4 MiB limit also applies after import. Reopen after an uncertain write. The production SQLite manifest and migration checks in [the vault design](../VAULT-AND-ARCHIVE.md#complete-import-or-no-change) remain release requirements.
 

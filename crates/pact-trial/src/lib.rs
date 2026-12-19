@@ -19,6 +19,7 @@
 
 #![deny(missing_docs)]
 
+mod action;
 mod archive;
 mod capsule;
 mod devices;
@@ -47,6 +48,7 @@ pub use transfer::{
     trial_radio_key, trial_radio_open, trial_radio_seal, trial_radio_service, trial_read_file,
 };
 
+pub use action::{TrialAction, TrialActionKind, TrialDeviceTarget, trial_action_preview};
 pub use archive::{TrialArchive, TrialRecoveredContact, TrialRecovery, trial_check_archive};
 pub use devices::TrialDeviceLink;
 pub use error::TrialError;

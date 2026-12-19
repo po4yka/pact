@@ -843,6 +843,24 @@ public func FfiConverterTypeTrialArchive_lift(_ handle: UInt64) throws -> TrialA
 public protocol TrialExchangeProtocol: AnyObject, Sendable {
 
     /**
+     * Reads the complete fingerprints of an active paired device for a proposal.
+     *
+     * # Errors
+     *
+     * Rejects an unknown or revoked device or a closed session.
+     */
+    func deviceTarget(relationshipId: Data) throws  -> TrialDeviceTarget
+
+    /**
+     * Requests consent for a family action or a device proposal.
+     *
+     * # Errors
+     *
+     * Rejects invalid terms before a signature prompt. A device must still match its pin.
+     */
+    func requestAction(terms: TrialReviewTerms) throws  -> Data
+
+    /**
      * Removes all imported records and leaves paired contacts intact.
      *
      * # Errors
@@ -1039,6 +1057,23 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
     func review(capsule: Data) throws  -> TrialReview
 
     /**
+     * Creates an unrelated random tag for one direction of one verified relationship.
+     *
+     * # Errors
+     * Rejects an inactive pairing, a locked store or unavailable system entropy.
+     */
+    func notificationInvitation(relationshipId: Data) throws  -> TrialNotificationInvitation
+
+    /**
+     * Checks a peer's in-person code at setup and again before a push.
+     * At delivery the exact committed request must still be pending.
+     *
+     * # Errors
+     * Rejects a locked session, inconsistent storage or a clock failure.
+     */
+    func notificationTag(relationshipId: Data, code: String, pendingPacket: Data?) throws  -> String?
+
+    /**
      * Leaves the selected contact. Its pending operation stays in the journal.
      *
      * # Errors
@@ -1229,6 +1264,40 @@ public static func persistent(native: TrialNative, authorizationPrompts: UInt8, 
 }
 
 
+
+    /**
+     * Reads the complete fingerprints of an active paired device for a proposal.
+     *
+     * # Errors
+     *
+     * Rejects an unknown or revoked device or a closed session.
+     */
+open func deviceTarget(relationshipId: Data)throws  -> TrialDeviceTarget  {
+    return try  FfiConverterTypeTrialDeviceTarget_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_device_target(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(relationshipId),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Requests consent for a family action or a device proposal.
+     *
+     * # Errors
+     *
+     * Rejects invalid terms before a signature prompt. A device must still match its pin.
+     */
+open func requestAction(terms: TrialReviewTerms)throws  -> Data  {
+    return try  FfiConverterData.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_request_action(
+            self.uniffiCloneHandle(),
+        FfiConverterTypeTrialReviewTerms_lower(terms),uniffiCallStatus
+    )
+})
+}
 
     /**
      * Removes all imported records and leaves paired contacts intact.
@@ -1577,6 +1646,41 @@ open func review(capsule: Data)throws  -> TrialReview  {
     uniffi_pact_trial_fn_method_trialexchange_review(
             self.uniffiCloneHandle(),
         FfiConverterData.lower(capsule),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Creates an unrelated random tag for one direction of one verified relationship.
+     *
+     * # Errors
+     * Rejects an inactive pairing, a locked store or unavailable system entropy.
+     */
+open func notificationInvitation(relationshipId: Data)throws  -> TrialNotificationInvitation  {
+    return try  FfiConverterTypeTrialNotificationInvitation_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_notification_invitation(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(relationshipId),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Checks a peer's in-person code at setup and again before a push.
+     * At delivery the exact committed request must still be pending.
+     *
+     * # Errors
+     * Rejects a locked session, inconsistent storage or a clock failure.
+     */
+open func notificationTag(relationshipId: Data, code: String, pendingPacket: Data?)throws  -> String?  {
+    return try  FfiConverterOptionString.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_notification_tag(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(relationshipId),
+        FfiConverterString.lower(code),
+        FfiConverterOptionData.lower(pendingPacket),uniffiCallStatus
     )
 })
 }
@@ -2221,6 +2325,95 @@ public func FfiConverterTypeTrialQrEncoder_lift(_ handle: UInt64) throws -> Tria
 
 
 /**
+ * A draft or a verified family action.
+ */
+public struct TrialAction: Equatable, Hashable {
+    /**
+     * The action of the requester.
+     */
+    public let kind: TrialActionKind
+    /**
+     * The name of the child or the person who receives the keys.
+     */
+    public let subject: String
+    /**
+     * The location of the action.
+     */
+    public let place: String
+    /**
+     * The proposed UTC minute in the form YYYY-MM-DD HH:MM.
+     */
+    public let atUtc: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * The action of the requester.
+         */kind: TrialActionKind,
+        /**
+         * The name of the child or the person who receives the keys.
+         */subject: String,
+        /**
+         * The location of the action.
+         */place: String,
+        /**
+         * The proposed UTC minute in the form YYYY-MM-DD HH:MM.
+         */atUtc: String) {
+        self.kind = kind
+        self.subject = subject
+        self.place = place
+        self.atUtc = atUtc
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialAction: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialAction: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialAction {
+        return
+            try TrialAction(
+                kind: FfiConverterTypeTrialActionKind.read(from: &buf),
+                subject: FfiConverterString.read(from: &buf),
+                place: FfiConverterString.read(from: &buf),
+                atUtc: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialAction, into buf: inout [UInt8]) {
+        FfiConverterTypeTrialActionKind.write(value.kind, into: &buf)
+        FfiConverterString.write(value.subject, into: &buf)
+        FfiConverterString.write(value.place, into: &buf)
+        FfiConverterString.write(value.atUtc, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialAction_lift(_ buf: RustBuffer) throws -> TrialAction {
+    return try FfiConverterTypeTrialAction.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialAction_lower(_ value: TrialAction) -> RustBuffer {
+    return FfiConverterTypeTrialAction.lower(value)
+}
+
+
+/**
  * Candidate of ADR-038, for debug and trial builds only. The two clock
  * readings of the device.
  */
@@ -2588,6 +2781,75 @@ public func FfiConverterTypeTrialDeviceLink_lift(_ buf: RustBuffer) throws -> Tr
 
 
 /**
+ * Public fingerprints of the device in a proposal.
+ */
+public struct TrialDeviceTarget: Equatable, Hashable {
+    /**
+     * The device identifier in groups of four bytes.
+     */
+    public let deviceId: String
+    /**
+     * The full hash of the public bundle in groups of four bytes.
+     */
+    public let bundleHash: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * The device identifier in groups of four bytes.
+         */deviceId: String,
+        /**
+         * The full hash of the public bundle in groups of four bytes.
+         */bundleHash: String) {
+        self.deviceId = deviceId
+        self.bundleHash = bundleHash
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialDeviceTarget: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialDeviceTarget: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialDeviceTarget {
+        return
+            try TrialDeviceTarget(
+                deviceId: FfiConverterString.read(from: &buf),
+                bundleHash: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialDeviceTarget, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.deviceId, into: &buf)
+        FfiConverterString.write(value.bundleHash, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialDeviceTarget_lift(_ buf: RustBuffer) throws -> TrialDeviceTarget {
+    return try FfiConverterTypeTrialDeviceTarget.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialDeviceTarget_lower(_ value: TrialDeviceTarget) -> RustBuffer {
+    return FfiConverterTypeTrialDeviceTarget.lower(value)
+}
+
+
+/**
  * A structurally valid but still untrusted file.
  */
 public struct TrialFile: Equatable, Hashable {
@@ -2692,6 +2954,14 @@ public struct TrialHistory: Equatable, Hashable {
      * The same verified device fingerprint as in the contact list, even after revocation.
      */
     public let deviceId: String
+    /**
+     * The signed intent type. A local block has no signed request.
+     */
+    public let kind: TrialIntentKind
+    /**
+     * Retained terms for a family action or a device proposal.
+     */
+    public let extra: TrialReviewTerms?
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
@@ -2719,7 +2989,13 @@ public struct TrialHistory: Equatable, Hashable {
          */isPayment: Bool,
         /**
          * The same verified device fingerprint as in the contact list, even after revocation.
-         */deviceId: String) {
+         */deviceId: String,
+        /**
+         * The signed intent type. A local block has no signed request.
+         */kind: TrialIntentKind,
+        /**
+         * Retained terms for a family action or a device proposal.
+         */extra: TrialReviewTerms?) {
         self.relationshipId = relationshipId
         self.deviceName = deviceName
         self.incoming = incoming
@@ -2728,6 +3004,8 @@ public struct TrialHistory: Equatable, Hashable {
         self.payment = payment
         self.isPayment = isPayment
         self.deviceId = deviceId
+        self.kind = kind
+        self.extra = extra
     }
 
 
@@ -2753,7 +3031,9 @@ public struct FfiConverterTypeTrialHistory: FfiConverterRustBuffer {
                 status: FfiConverterTypeTrialStatus.read(from: &buf),
                 payment: FfiConverterOptionTypeTrialPayment.read(from: &buf),
                 isPayment: FfiConverterBool.read(from: &buf),
-                deviceId: FfiConverterString.read(from: &buf)
+                deviceId: FfiConverterString.read(from: &buf),
+                kind: FfiConverterTypeTrialIntentKind.read(from: &buf),
+                extra: FfiConverterOptionTypeTrialReviewTerms.read(from: &buf)
         )
     }
 
@@ -2766,6 +3046,8 @@ public struct FfiConverterTypeTrialHistory: FfiConverterRustBuffer {
         FfiConverterOptionTypeTrialPayment.write(value.payment, into: &buf)
         FfiConverterBool.write(value.isPayment, into: &buf)
         FfiConverterString.write(value.deviceId, into: &buf)
+        FfiConverterTypeTrialIntentKind.write(value.kind, into: &buf)
+        FfiConverterOptionTypeTrialReviewTerms.write(value.extra, into: &buf)
     }
 }
 
@@ -2782,6 +3064,75 @@ public func FfiConverterTypeTrialHistory_lift(_ buf: RustBuffer) throws -> Trial
 #endif
 @Sendable public func FfiConverterTypeTrialHistory_lower(_ value: TrialHistory) -> RustBuffer {
     return FfiConverterTypeTrialHistory.lower(value)
+}
+
+
+/**
+ * A private code for a direct scan. Only the independent tag can leave Pact for `CloudKit`.
+ */
+public struct TrialNotificationInvitation: Equatable, Hashable {
+    /**
+     * Show this code only to the paired device.
+     */
+    public let code: String
+    /**
+     * Query the public database for this tag.
+     */
+    public let tag: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * Show this code only to the paired device.
+         */code: String,
+        /**
+         * Query the public database for this tag.
+         */tag: String) {
+        self.code = code
+        self.tag = tag
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialNotificationInvitation: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialNotificationInvitation: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialNotificationInvitation {
+        return
+            try TrialNotificationInvitation(
+                code: FfiConverterString.read(from: &buf),
+                tag: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialNotificationInvitation, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.code, into: &buf)
+        FfiConverterString.write(value.tag, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialNotificationInvitation_lift(_ buf: RustBuffer) throws -> TrialNotificationInvitation {
+    return try FfiConverterTypeTrialNotificationInvitation.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialNotificationInvitation_lower(_ value: TrialNotificationInvitation) -> RustBuffer {
+    return FfiConverterTypeTrialNotificationInvitation.lower(value)
 }
 
 
@@ -3760,6 +4111,81 @@ public func FfiConverterTypeTrialStep_lift(_ buf: RustBuffer) throws -> TrialSte
 
 
 /**
+ * The requester asks for permission to do this action.
+ */
+
+public enum TrialActionKind: Equatable, Hashable {
+
+    /**
+     * Collect the named child.
+     */
+    case collectChild
+    /**
+     * Hand over the keys to the named person.
+     */
+    case handOverKeys
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialActionKind: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialActionKind: FfiConverterRustBuffer {
+    typealias SwiftType = TrialActionKind
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialActionKind {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .collectChild
+
+        case 2: return .handOverKeys
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: TrialActionKind, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case .collectChild:
+            writeInt(&buf, Int32(1))
+
+
+        case .handOverKeys:
+            writeInt(&buf, Int32(2))
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialActionKind_lift(_ buf: RustBuffer) throws -> TrialActionKind {
+    return try FfiConverterTypeTrialActionKind.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialActionKind_lower(_ value: TrialActionKind) -> RustBuffer {
+    return FfiConverterTypeTrialActionKind.lower(value)
+}
+
+
+
+/**
  * Candidate of ADR-038, for debug and trial builds only. How this device
  * verified the link to the contact.
  */
@@ -4447,6 +4873,18 @@ public enum TrialIntentKind: Equatable, Hashable {
      * A confirmation that the requester asked for a payment.
      */
     case claimConfirmation
+    /**
+     * Consent for a family action.
+     */
+    case actionApproval
+    /**
+     * Consent for admission of a device.
+     */
+    case deviceAdmission
+    /**
+     * Consent for revocation of a device.
+     */
+    case deviceRevocation
 
 
 
@@ -4472,6 +4910,12 @@ public struct FfiConverterTypeTrialIntentKind: FfiConverterRustBuffer {
 
         case 2: return .claimConfirmation
 
+        case 3: return .actionApproval
+
+        case 4: return .deviceAdmission
+
+        case 5: return .deviceRevocation
+
         default: throw UniffiInternalError.unexpectedEnumCase
         }
     }
@@ -4486,6 +4930,18 @@ public struct FfiConverterTypeTrialIntentKind: FfiConverterRustBuffer {
 
         case .claimConfirmation:
             writeInt(&buf, Int32(2))
+
+
+        case .actionApproval:
+            writeInt(&buf, Int32(3))
+
+
+        case .deviceAdmission:
+            writeInt(&buf, Int32(4))
+
+
+        case .deviceRevocation:
+            writeInt(&buf, Int32(5))
 
         }
     }
@@ -4700,6 +5156,30 @@ public enum TrialReviewTerms: Equatable, Hashable {
          * The complete signed terms, formatted for display.
          */payment: TrialPayment
     )
+    /**
+     * One scoped family action.
+     */
+    case actionApproval(
+        /**
+         * The verified action and its scope.
+         */action: TrialAction
+    )
+    /**
+     * Consent to admit one bundle.
+     */
+    case deviceAdmission(
+        /**
+         * The proposed device and its complete bundle hash.
+         */device: TrialDeviceTarget
+    )
+    /**
+     * Consent to revoke one device.
+     */
+    case deviceRevocation(
+        /**
+         * The proposed device and its complete bundle hash.
+         */device: TrialDeviceTarget
+    )
 
 
 
@@ -4726,6 +5206,15 @@ public struct FfiConverterTypeTrialReviewTerms: FfiConverterRustBuffer {
         case 2: return .claimConfirmation(payment: try FfiConverterTypeTrialPayment.read(from: &buf)
         )
 
+        case 3: return .actionApproval(action: try FfiConverterTypeTrialAction.read(from: &buf)
+        )
+
+        case 4: return .deviceAdmission(device: try FfiConverterTypeTrialDeviceTarget.read(from: &buf)
+        )
+
+        case 5: return .deviceRevocation(device: try FfiConverterTypeTrialDeviceTarget.read(from: &buf)
+        )
+
         default: throw UniffiInternalError.unexpectedEnumCase
         }
     }
@@ -4741,6 +5230,21 @@ public struct FfiConverterTypeTrialReviewTerms: FfiConverterRustBuffer {
         case let .claimConfirmation(payment):
             writeInt(&buf, Int32(2))
             FfiConverterTypeTrialPayment.write(payment, into: &buf)
+
+
+        case let .actionApproval(action):
+            writeInt(&buf, Int32(3))
+            FfiConverterTypeTrialAction.write(action, into: &buf)
+
+
+        case let .deviceAdmission(device):
+            writeInt(&buf, Int32(4))
+            FfiConverterTypeTrialDeviceTarget.write(device, into: &buf)
+
+
+        case let .deviceRevocation(device):
+            writeInt(&buf, Int32(5))
+            FfiConverterTypeTrialDeviceTarget.write(device, into: &buf)
 
         }
     }
@@ -5944,6 +6448,30 @@ fileprivate struct FfiConverterOptionTypeTrialDecision: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterOptionTypeTrialReviewTerms: FfiConverterRustBuffer {
+    typealias SwiftType = TrialReviewTerms?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypeTrialReviewTerms.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypeTrialReviewTerms.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceString: FfiConverterRustBuffer {
     typealias SwiftType = [String]
 
@@ -6114,6 +6642,21 @@ fileprivate struct FfiConverterSequenceTypeTrialDecision: FfiConverterRustBuffer
         }
         return seq
     }
+}
+/**
+ * Returns the exact terms that the devices will show.
+ *
+ * # Errors
+ *
+ * Rejects an unknown scope or invalid UTC minute.
+ */
+public func trialActionPreview(action: TrialAction)throws  -> TrialAction  {
+    return try  FfiConverterTypeTrialAction_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_func_trial_action_preview(
+        FfiConverterTypeTrialAction_lower(action),uniffiCallStatus
+    )
+})
 }
 /**
  * Validates the entire envelope before a key prompt. No data is accepted here.
@@ -6291,6 +6834,9 @@ private let initializationResult: InitializationResult = {
     if bindings_contract_version != scaffolding_contract_version {
         return InitializationResult.contractVersionMismatch
     }
+    if (uniffi_pact_trial_checksum_func_trial_action_preview() != 90) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_pact_trial_checksum_func_trial_check_archive() != 28365) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -6328,6 +6874,12 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialarchive_take_recovery_key() != 41854) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_device_target() != 23962) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_request_action() != 1554) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_clear_recovered_data() != 23308) {
@@ -6388,6 +6940,12 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_review() != 38281) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_notification_invitation() != 8154) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_notification_tag() != 24847) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_begin_pairing() != 31721) {
