@@ -33,6 +33,7 @@ pub use revocation::TrialManagement;
 mod model;
 mod name;
 mod native;
+mod notification;
 mod operation;
 mod pair;
 mod pairing;
@@ -57,6 +58,7 @@ pub use model::{
 };
 pub use name::trial_device_name;
 pub use native::{TrialClock, TrialNative, TrialPublicKeys, TrialStep};
+pub use notification::TrialNotificationInvitation;
 pub use payment::{TrialPayment, trial_payment_preview};
 #[cfg(fuzzing)]
 #[doc(hidden)]
