@@ -227,12 +227,13 @@ nonisolated final class PracticeUITests: XCTestCase {
     /// Runs the full audit. The text-clipped check measures a wrapped text at its own frame width,
     /// so it can report a text in the feedback that the screen shows in full. The feedback element
     /// combines these texts, and the test reads its full label. The check ignores a text only if
-    /// its label is part of that label and its frame is inside the feedback element.
+    /// its label is part of that label and its frame is inside the feedback element. The answer
+    /// starts the animation of the background of the row that differs. Under a sanitizer the
+    /// contrast check measured a frame of it (CI run 50448354979), so the audit waits until the
+    /// window is drawn.
     @MainActor
     private func audit(_ app: XCUIApplication, feedback: XCUIElement) throws {
         let label = feedback.label
-        // The answer starts the animation of the background of the row that differs. Under
-        // a sanitizer the contrast check measured a frame of it (CI run 50448354979).
         Self.waitUntilDrawn(app.windows.firstMatch)
         try auditInClearView(app) { issue in
             guard issue.auditType == .textClipped, let element = issue.element else {

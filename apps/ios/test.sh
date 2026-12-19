@@ -57,9 +57,6 @@ build_tests() {
         -derivedDataPath "$derived_data/$scheme"
 }
 
-# The warm-up launch of a CI job (docs/STATIC-ANALYSIS.md, section 7). It launches the
-# application once before the UI tests and makes no other assertion. Its result and its time
-# go to the job summary. A failed warm-up does not fail the job: the UI tests run after it.
 warm_up() {
     local bundle="$results/WarmUp.xcresult" start=$SECONDS rc=0
     rm -rf "$bundle" || return 1

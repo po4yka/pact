@@ -133,7 +133,9 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
 
     /// The negative probe of the measured exclusion: a frame that is too
     /// short, a frame for a smaller text size, a frame out of the window and
-    /// an empty label are not excluded.
+    /// an empty label are not excluded. The probe also uses the frames that the
+    /// audit reported on iOS 27.2 in CI run 50448354979. Each of these texts
+    /// shows in full on 3 lines in the screenshot of that run.
     func testTheMeasuredExclusionKeepsRealClipping() {
         let window = CGRect(x: 0, y: 0, width: 440, height: 956)
         let text =
@@ -164,8 +166,6 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         var wide = frame
         wide.size.width = 380
         XCTAssertFalse(holds(text, wide, false))
-        // The frames that the audit reported on iOS 27.2 in CI run 50448354979.
-        // Each text shows in full on 3 lines in the screenshot of that run.
         let reported: [(String, CGRect)] = [
             (
                 "Встретьтесь с человеком. Каждый телефон покажет код и отсканирует код на другом телефоне, затем вы сверите два кода.",

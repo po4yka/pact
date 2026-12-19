@@ -102,7 +102,7 @@ class ResultsTest(unittest.TestCase):
         self.assertEqual(results.inventory(nodes, {"Tests"}), {"Tests": [["A", "Passed"], ["B", "Skipped"]]})
 
     def test_a_test_that_passes_on_the_retry_passes_and_is_listed(self) -> None:
-        # The structure of a retried test in the xcresult of CI run 50448354979.
+        """The nodes have the structure of a retried test in the xcresult of CI run 50448354979."""
         def case(name: str, result: str, *runs: str) -> dict:
             children = [
                 {
