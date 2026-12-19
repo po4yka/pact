@@ -53,6 +53,17 @@
             let signer = management
             return try await run { exchange in
                 switch action {
+                case .notificationInvitation(let id):
+                    let value = try exchange.notificationInvitation(relationshipId: id)
+                    return .invitation(code: value.code, tag: value.tag)
+                case .notificationTag(let id, let code, let packet):
+                    return try .notificationTag(
+                        exchange.notificationTag(
+                            relationshipId: id,
+                            code: code,
+                            pendingPacket: packet
+                        )
+                    )
                 case .links:
                     return try .links(exchange.deviceLinks().map(DeviceLink.init))
                 case .proof(let id):
