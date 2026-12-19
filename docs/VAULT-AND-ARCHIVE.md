@@ -120,6 +120,8 @@ The anchor does not detect a rollback of the database together with the platform
 
 ## Archive envelope
 
+The [trial export and import](adr/0043-trial-data-recovery.md) use this envelope with key mode 1. Their item registry differs from the proposed vault import below. The trial supports classes 1 to 3 and a class 5 public device card for [replacement](adr/0045-device-continuity.md#replace-a-lost-phone). It rejects class 4. Keep the signed self-revocation separate from the archive.
+
 The default export uses a fresh random 32-byte recovery key per archive. Give the key to the user separately from the archive. Never derive it from the vault DEK, device keys or a device PIN. A holder of the archive and its recovery key can read exported history, including after deletion on the device.
 
 ```text
@@ -139,6 +141,8 @@ Field 0 of the header is the version. Field 2 selects XChaCha20-Poly1305-IETF. E
 For mode 2, encode the password as UTF-8 without trimming, case conversion or normalization. Reject empty input or more than 1,024 bytes. Require the exact tuple above before any KDF work. This permits neither an attacker-selected cost nor a weaker setting. Permit only one password derivation at a time. A strong user secret is required to resist offline guessing. Enable this optional mode only after peak memory, latency and cancellation have been measured on the supported phones. [RFC 9106, §4](https://www.rfc-editor.org/rfc/rfc9106.html#section-4)
 
 ## Complete import or no change
+
+The following rules describe the proposed SQLite import. The current trial commits a fresh identity and historical records together to its separate [journal](adr/0039-persistent-requests.md#candidate-snapshot). The restored journal must fit its 4 MiB limit. Restored records grant no trust or signing rights.
 
 For this candidate the file limit is 16 MiB, including its header and tag. `items` is an array of at most 4,096 typed maps. Each has shape `{0: class, 1: id, 2: value}`, where `id` has 32 bytes. The encoded item is at most 256 KiB. Reject duplicate `(class, id)` pairs. Measure the limits on the target devices before freeze. The exporter MUST report overflow before publishing a file. It MUST NOT truncate history silently.
 

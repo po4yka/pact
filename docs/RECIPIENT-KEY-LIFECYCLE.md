@@ -73,6 +73,10 @@ A planned rotation stages the successor in a free slot before durable activation
 
 ## Implementation scope
 
+The main trial applications use a [separate encrypted journal](adr/0039-persistent-requests.md#candidate-snapshot). A [receive key change](adr/0045-device-continuity.md#change-a-receive-key) applies to one relationship. The old key can serve an existing operation only within its original deadline and the same boot, for less than 24 hours. Another local rotation of that relationship ends the overlap. This path does not enforce a common cutover or a two-key limit across all contacts.
+
+The [trial introduction](adr/0045-device-continuity.md#introduce-one-linked-phone) requires fresh consent from the selected contact. It uses a separate format from the Stage B admission procedure above.
+
 The [schema 2 vault](VAULT-AND-ARCHIVE.md#recipient-index) implements planned local cutover. It samples the boot clock just before activation. Time spent committing cannot extend the window. Closure removes the previous binding and all its inbound routes in an anchored transaction before seed deletion. An authenticated unlock retries cleanup. A lock or restart cannot restore a closed binding.
 
 A successful old-key open stores the clock reading taken after decryption. The same session also remembers the final reading after commit. A restart uses the stored reading and the original cutover time.

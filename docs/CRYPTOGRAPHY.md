@@ -7,7 +7,7 @@
 - **Status:** detailed draft of the technical specification; the basis for implementation and independent analysis
 - **Platforms:** iOS 27+ and Android 17 / API 37+
 
-> The cryptographic primitives follow published standards. The Pact composition in this document is an application protocol design. It has not passed formal analysis, an external audit, or implementation tests. The document explicitly marks the decisions that must be final before the release of a compatible wire format.
+> The cryptographic primitives follow published standards. The Pact composition in this document is an application protocol design. Tests cover individual implementations. Formal analysis, external review and acceptance of the complete profile remain open. The document explicitly marks the decisions that must be final before the release of a compatible wire format.
 
 This document describes the algorithms, keys, encodings, and the objects that Pact signs and encrypts. The companion document [ARCHITECTURE.md](ARCHITECTURE.md) describes the system: components, trust model, protocols, state, storage, platforms, and release conditions.
 
@@ -36,6 +36,8 @@ This document describes the algorithms, keys, encodings, and the objects that Pa
 [ARCHITECTURE.md](ARCHITECTURE.md#how-to-read-this-document) defines the reading conventions: the four kinds of statement (platform or standard fact, Pact decision, release condition, research direction) and the requirement keywords **MUST**, **MUST NOT**, and **SHOULD**. The keywords state requirements for the future implementation. They do not mean that an implementation exists or that it passed a check.
 
 The pseudocode, profile names, and data structures explain the design. They are not a finished cryptographic library and not the final binary specification. The exact field numbers, the message registry, the test vectors, and the migration format are separate conditions for the protocol freeze.
+
+See the [implementation status](IMPLEMENTATION-STATUS.md) for the release vault, main trial exchange and separate Stage B applications. The [schema index](../protocol/schemas/README.md) links the candidate registries to the Rust implementation.
 
 The proposed identifiers `Pact-Sign-1`, `Pact-Seal-2`, and `Pact-Vault-1` are local profile names of this project. They are not registered standard names.
 
@@ -413,6 +415,10 @@ A component key of a composite signing bundle signs only `ToBeSigned` objects of
 
 `sender_trust_head` is the version and the hash of the sender's canonical trust state in the identity scope: the device set and the permissions of the sender ([ARCHITECTURE.md §11.2](ARCHITECTURE.md#112-governing-events)). It is a candidate field. The identity scope exists from the setup of the device, so an object that is signed during pairing also has a head. An endorsement of a trust event carries the state before the event. The head shows a recipient that a newer state exists or that two states conflict. Its limits are in [ARCHITECTURE.md §11.4](ARCHITECTURE.md#114-limit-of-offline-revocation).
 
+The main trial exchange pins [version 1](../crates/pact-trial/src/identity.rs) and [checks for a matching head](../crates/pact-trial/src/pair.rs). A [circle report](adr/0045-device-continuity.md#exchange-evidence-in-a-trust-circle) can carry a signed self-revocation. It cannot establish that the recipient has all events.
+
+The [introduction](../crates/pact-trial/src/introduction/wire.rs) and [circle](../crates/pact-trial/src/circle.rs) procedures in the main trial use separate management statements with the labels `Pact/Trial/Introduction/1` and `Pact/Trial/Circle/1`. These experimental inputs are outside the candidate `ToBeSigned` registry. They do not satisfy the production signing rule above.
+
 Hash of the request reference:
 
 ```text
@@ -562,7 +568,7 @@ On Android, a hardware AES key protects the DEK at rest, and this key needs user
 
 ## 10. Archive encryption and password export
 
-The content of the archive and the import rules are in [ARCHITECTURE.md §11.6](ARCHITECTURE.md#116-data-archive).
+The content of the archive and the import rules are in [ARCHITECTURE.md §11.6](ARCHITECTURE.md#116-data-archive). The [trial archive](adr/0043-trial-data-recovery.md) supports the recovery key mode only.
 
 ### 10.1. Recovery key
 
@@ -738,7 +744,7 @@ The first version does not contain this mode. Version 2 can add it after its sep
 
 For local vault keys, use RustCrypto x-wing 0.1.1 with zeroization enabled. The library clears owned private keys. It does not explicitly clear all temporary buffers used for key expansion. The stored 32 bytes are the private X-Wing seed. Import them directly. Do not apply HPKE `DeriveKeyPair` to an existing seed. Compare the derived public key with its authenticated commitment at each use. Stage B checks this import against its draft-05 vector and opens a sealed response with the previous seed. The approval covers local key management only. It grants no production transport or signing authority.
 
-The [Stage B test](../tools/compatibility/approval-exchange/README.md) uses hpke 0.15.1 for X-Wing and tests the draft-05 key derivation against the Go and Apple check. It uses rustls-webpki 0.103.17, ring 0.17.14, rustls-pki-types 1.16.0 and der 0.8.3 for Android key attestation. These versions are candidates for this isolated test only. Their use does not complete the evaluation for production.
+The [Stage B crate](../tools/compatibility/approval-exchange/Cargo.toml) and [main trial crate](../crates/pact-trial/Cargo.toml) pin hpke 0.15.3 for X-Wing. The [Stage B test](../tools/compatibility/approval-exchange/README.md) checks the draft-05 key derivation against the Go and Apple check. Only Stage B uses rustls-webpki 0.103.17, ring 0.17.14, rustls-pki-types 1.16.0 and der 0.8.3 for Android key attestation. These tests do not complete the evaluation for production.
 
 A candidate MUST pass an evaluation of the specific version and the specific modules:
 
@@ -827,6 +833,8 @@ The RustCrypto AEAD enables explicit cipher key erasure. Pact clears the extract
 | 10. Native providers | The native adapter clears the temporary transfer buffers that it controls. It does not clear the Keychain `NSData` and `CFData` copies, the intermediate buffers of the Keystore cipher, or the wrapped bytes of the secret file ([ARCHITECTURE.md §15.2](ARCHITECTURE.md#152-native-interfaces), [§15.3](ARCHITECTURE.md#153-uniffi)) |
 
 ## 15. Mandatory cross-platform vectors
+
+These are acceptance requirements. The [protocol inventory](../protocol/README.md) distinguishes the available test inputs from the planned common suite.
 
 - Pairing rejects swapped or substituted directional routing references in the signed transcript.
 - A contact verifies a second device's admission under the preceding policy. The contact and the device use fresh directional references and prove access to their own X-Wing keys (§4.5). A broker's signature alone MUST NOT activate either route.
