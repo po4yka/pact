@@ -135,9 +135,21 @@ pub(crate) struct Pin {
     pub(crate) live: Option<Live>,
 }
 
-pub(crate) struct Live {
+#[derive(Clone, Copy)]
+pub(crate) struct Window {
     pub(crate) start: Reading,
+    pub(crate) last: Reading,
     pub(crate) expires: u64,
+}
+
+impl Window {
+    pub(crate) fn permits(self, now: Reading) -> bool {
+        self.start.permits(now, self.expires) && self.last.permits(now, self.expires)
+    }
+}
+
+pub(crate) struct Live {
+    pub(crate) window: Window,
     pub(crate) content: Secret,
     pub(crate) packet: Vec<u8>,
     pub(crate) status: TrialStatus,
@@ -220,8 +232,11 @@ impl Journal {
         let expires =
             u64::try_from(req.expires_at.since_unix_epoch().as_millis()).map_err(|_| Rejected)?;
         pin.live = Some(Live {
-            start,
-            expires,
+            window: Window {
+                start,
+                last: start,
+                expires,
+            },
             content: Zeroizing::new(content.to_vec()),
             packet: outgoing.unwrap_or_default().to_vec(),
             status,
@@ -268,9 +283,11 @@ impl Journal {
 
     pub(crate) fn expire(&mut self, now: Reading) {
         for pin in &mut self.pins {
-            if let Some(live) = &pin.live
-                && !live.start.permits(now, live.expires)
-            {
+            if let Some(live) = &mut pin.live {
+                if live.window.permits(now) {
+                    live.window.last = now;
+                    continue;
+                }
                 pin.live = None;
                 for row in &mut self.rows {
                     if row.relationship_id == pin.id && row.status.open() {

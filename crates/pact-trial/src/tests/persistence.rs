@@ -13,6 +13,7 @@ struct Store {
     bytes: Arc<Mutex<Vec<u8>>>,
     fail: Arc<AtomicBool>,
     boot: Clock,
+    advance: Arc<Mutex<Option<Clock>>>,
 }
 
 impl TrialStore for Store {
@@ -25,6 +26,9 @@ impl TrialStore for Store {
             return Err(TrialError::Unavailable);
         }
         *state = next;
+        if let Some(clock) = self.advance.lock().unwrap().take() {
+            clock.store(300_000, Ordering::SeqCst);
+        }
         Ok(())
     }
     fn boot_id(&self) -> Result<String> {
@@ -271,4 +275,70 @@ fn wrong_identity_and_invalid_snapshot_fail_closed() {
         *a.store.bytes.lock().unwrap() = bytes;
         assert!(TrialExchange::persistent(a.native(), 2, Box::new(a.store.clone())).is_err());
     }
+}
+
+#[test]
+fn delayed_answer_does_not_consume_a_different_payment() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let id = a.link(&b).unwrap();
+    let request = a.selected(&id).request_payment(draft()).unwrap();
+    let e = b.selected(&id);
+    let review = e.review(request).unwrap();
+    let delayed = e
+        .decide(review.operation_id, TrialDecision::Approve)
+        .unwrap();
+    a.selected(&id).cancel_pending().unwrap();
+    let second = a.selected(&id).request_payment(draft()).unwrap();
+    let review = e.review(second.clone()).unwrap();
+    let answer = e
+        .decide(review.operation_id, TrialDecision::Decline)
+        .unwrap();
+    assert_eq!(a.selected(&id).accept(delayed).unwrap().decision, None);
+    assert_eq!(a.open().select(id.clone()).unwrap().outgoing, Some(second));
+    assert_eq!(
+        a.selected(&id).accept(answer).unwrap().decision,
+        Some(TrialDecision::Decline)
+    );
+}
+
+#[test]
+fn the_last_observation_survives_restart_and_expiry_during_commit_blocks_delivery() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let id = a.link(&b).unwrap();
+    let packet = a.selected(&id).request_payment(draft()).unwrap();
+    a.clock.store(240_000, Ordering::SeqCst);
+    assert_eq!(
+        a.open().select(id.clone()).unwrap().outgoing,
+        Some(packet.clone())
+    );
+    a.clock.store(120_000, Ordering::SeqCst);
+    assert!(a.open().select(id.clone()).unwrap().outgoing.is_none());
+    let e = b.selected(&id);
+    let review = e.review(packet).unwrap();
+    *b.store.advance.lock().unwrap() = Some(b.clock.clone());
+    assert_eq!(
+        e.decide(review.operation_id, TrialDecision::Approve),
+        Err(TrialError::Stale)
+    );
+    assert!(b.open().select(id).unwrap().reply.is_none());
+}
+
+#[test]
+fn a_full_journal_keeps_capacity_for_revocation() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let id = a.link(&b).unwrap();
+    let e = a.selected(&id);
+    e.request(TrialIntent::ContactCheck).unwrap();
+    e.cancel_pending().unwrap();
+    e.run(|s| {
+        let row = s.journal.rows.last().unwrap().clone();
+        s.journal.rows.resize(4095, row);
+        Ok(())
+    })
+    .unwrap();
+    assert!(e.request(TrialIntent::ContactCheck).is_err());
+    let event = b.open().self_revocation(b.native()).unwrap();
+    a.open().apply_revocation(event).unwrap();
+    assert!(a.open().select(id).is_err());
+    assert_eq!(a.open().history().unwrap().len(), 4096);
 }

@@ -140,6 +140,7 @@ impl Session {
             response.evidence.as_deref(),
         )?;
         let reply = self.pairing.seal(&route, &content)?;
+        request.check_deadline(local_time(e)?)?;
         self.journal.finish(
             pair.relationship.as_bytes(),
             TrialDecision::from(decision).into(),
@@ -175,10 +176,11 @@ impl Session {
             return Err(Stale);
         };
         let result = pins.verify_result(request, now, &received, facts)?;
-        let status = result
-            .accepted()
-            .map(TrialDecision::from)
-            .map_or(crate::TrialStatus::Invalid, Into::into);
+        let Some(decision) = result.accepted() else {
+            return Ok(TrialResult::from(&result));
+        };
+        request.check_deadline(local_time(e)?)?;
+        let status = TrialDecision::from(decision).into();
         self.journal
             .finish(self.pairing.ready()?.relationship.as_bytes(), status, None)?;
         self.operation = Operation::Done;

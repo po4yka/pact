@@ -101,6 +101,7 @@ impl fmt::Debug for TrialContact {
 pub struct TrialExchange {
     pub(crate) store: Option<Box<dyn crate::TrialStore>>,
     native: Box<dyn TrialNative>,
+    pub(crate) publication: Mutex<()>,
     closed: AtomicBool,
     pub(crate) session: Mutex<Option<Box<Session>>>,
     contact: Mutex<Option<TrialContact>>,
@@ -202,6 +203,7 @@ impl TrialExchange {
         Ok(Self {
             store: None,
             native,
+            publication: Mutex::new(()),
             closed: AtomicBool::new(false),
             session: Mutex::new(Some(Box::default())),
             contact: Mutex::new(None),
@@ -216,6 +218,10 @@ impl TrialExchange {
     /// the session and the contact. A call after the lock gives `Cancelled`,
     /// and so does a native return after the lock.
     pub fn lock(&self) {
+        let _publication = self
+            .publication
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         self.generation.fetch_add(1, Ordering::AcqRel);
         self.closed.store(true, Ordering::Release);
         let _ = guard(|| {

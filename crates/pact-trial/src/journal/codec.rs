@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
+use super::Window;
 use super::{
     Card, CriticalText, Journal, LIMIT, Live, MAX_PINS, MAX_ROWS, MAX_SEEN, Pin, Profile, Reader,
     Reading, Rejected, Result, Secret, TrialHistory, TrialPayment, TrialStatus, Unavailable,
@@ -97,8 +98,10 @@ impl Journal {
         let Some(profile) = &self.profile else {
             return Ok(Zeroizing::default());
         };
+        let active = self.pins.iter().filter(|p| !p.revoked).count();
+        let unsigned = self.pins.iter().filter(|p| p.evidence.is_empty()).count();
         if size(self.pins.len())? > MAX_PINS
-            || size(self.rows.len())? > MAX_ROWS
+            || size(self.rows.len().saturating_add(active))? > MAX_ROWS
             || size(self.seen.len())? > MAX_SEEN
         {
             return Err(Unavailable);
@@ -123,7 +126,8 @@ impl Journal {
             w.bytes(id)?;
             w.bytes(request)?;
         }
-        if w.byte_count() > LIMIT {
+        let reserve = unsigned.saturating_mul(8192 + 256);
+        if w.byte_count().saturating_add(reserve) > LIMIT {
             return Err(Unavailable);
         }
         Ok(Zeroizing::new(w.finish()))
@@ -141,15 +145,30 @@ impl Pin {
         let received = Zeroizing::new(r.bytes(256)?.to_vec());
         let revoked = flag(r)?;
         let evidence = r.bytes(8192)?.to_vec();
-        let live = match r.array_in(0..=7)? {
+        let live = match r.array_in(0..=9)? {
             0 => None,
-            7 if !revoked => Some(Live {
-                start: Reading {
-                    utc: r.uint()?,
-                    elapsed: r.uint()?,
-                    boot: r.fixed()?,
+            9 if !revoked => Some(Live {
+                window: {
+                    let start = Reading {
+                        utc: r.uint()?,
+                        elapsed: r.uint()?,
+                        boot: r.fixed()?,
+                    };
+                    let last = Reading {
+                        utc: r.uint()?,
+                        elapsed: r.uint()?,
+                        boot: start.boot,
+                    };
+                    let expires = r.uint()?;
+                    if !start.permits(last, expires) {
+                        return Err(Rejected);
+                    }
+                    Window {
+                        start,
+                        last,
+                        expires,
+                    }
                 },
-                expires: r.uint()?,
                 content: Zeroizing::new(r.bytes(65_538)?.to_vec()),
                 packet: r.bytes(70_000)?.to_vec(),
                 status: status(r)?,
@@ -178,11 +197,13 @@ impl Pin {
         w.uint(u64::from(self.revoked))?;
         w.bytes(&self.evidence)?;
         if let Some(live) = &self.live {
-            w.array(7)?;
-            w.uint(live.start.utc)?;
-            w.uint(live.start.elapsed)?;
-            w.bytes(&live.start.boot)?;
-            w.uint(live.expires)?;
+            w.array(9)?;
+            w.uint(live.window.start.utc)?;
+            w.uint(live.window.start.elapsed)?;
+            w.bytes(&live.window.start.boot)?;
+            w.uint(live.window.last.utc)?;
+            w.uint(live.window.last.elapsed)?;
+            w.uint(live.window.expires)?;
             w.bytes(&live.content)?;
             w.bytes(&live.packet)?;
             w.uint(tag(live.status)?)?;

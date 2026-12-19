@@ -28,6 +28,8 @@ impl TrialExchange {
         self.check()?;
         let next = journal.encode()?;
         if next != journal.original {
+            let _publication = self.publication.lock().map_err(|_| InternalFailure)?;
+            self.check()?;
             store.commit(journal.original.to_vec(), next.to_vec())?;
             journal.original = next;
         }
@@ -58,13 +60,33 @@ impl TrialExchange {
             }
             self.flush(&mut s.journal)?;
         }
+        let previous = s.selected_window();
         let output = operation(s)?;
+        let delivery = match s.operation {
+            Operation::Done => previous,
+            _ => s.selected_window(),
+        };
+        if let Some(window) = delivery
+            && !window.permits(reading(local_time(self)?)?)
+        {
+            return Err(Stale);
+        }
         self.flush(&mut s.journal)?;
+        if let Some(window) = delivery
+            && !window.permits(reading(local_time(self)?)?)
+        {
+            return Err(Stale);
+        }
         Ok(output)
     }
 }
 
 impl Session {
+    fn selected_window(&self) -> Option<crate::journal::Window> {
+        let id = self.pairing.ready().ok()?.relationship.as_bytes();
+        Some(self.journal.active(id).ok()?.live.as_ref()?.window)
+    }
+
     pub(crate) fn deselect(&mut self) {
         self.pairing = Pairing::default();
         self.operation = Operation::None;
@@ -90,12 +112,12 @@ impl Session {
             return Ok(resume);
         };
         let start = LocalTime {
-            utc: UtcTime::from_unix_epoch(Duration::from_millis(live.start.utc)),
-            elapsed: MonotonicTime::from_origin(Duration::from_millis(live.start.elapsed)),
-            boot: Some(live.start.boot),
+            utc: UtcTime::from_unix_epoch(Duration::from_millis(live.window.start.utc)),
+            elapsed: MonotonicTime::from_origin(Duration::from_millis(live.window.start.elapsed)),
+            boot: Some(live.window.start.boot),
         };
         let now = local_time(e)?;
-        if !live.start.permits(reading(now)?, live.expires) {
+        if !live.window.permits(reading(now)?) {
             return Err(Stale);
         }
         match live.status {
