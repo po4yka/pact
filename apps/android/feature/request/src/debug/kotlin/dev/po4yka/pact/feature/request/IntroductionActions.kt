@@ -59,8 +59,8 @@ internal fun introductionDestination(step: Int): Int? =
     }
 
 internal fun ContactIntroduction.document(): DeviceDocument? {
-    val message = introductionDestination(step) ?: return null
-    if (packet.isEmpty()) return null
+    val message = introductionDestination(step)
+    if (message == null || packet.isEmpty()) return null
     return DeviceDocument(message, packet, "$peerName · $peerId")
 }
 
