@@ -104,7 +104,6 @@
             do {
                 return try await engine.previewAction(draft)
             } catch {
-                // Only family validation runs outside the journal transaction.
                 if case .family = draft, error == .rejected { throw RequestFailure() }
                 throw RequestFailure(error == .stale ? .unavailable : ApprovalError(error))
             }

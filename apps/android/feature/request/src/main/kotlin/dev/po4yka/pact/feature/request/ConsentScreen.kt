@@ -68,7 +68,6 @@ internal class ConsentEditor {
                 }
             if (draft === current) checked = result
         } catch (exception: RequestException) {
-            // Only a rejected local draft leaves the exchange open.
             if (current !is ProposalDraft.Action || exception.failure != RequestFailure.Rejected)
                 throw exception
             if (draft === current) error = true

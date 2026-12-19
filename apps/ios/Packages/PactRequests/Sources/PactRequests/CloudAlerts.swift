@@ -14,7 +14,6 @@
         {
             let owner: String
             let code: String
-            // A callback from a previous opt-in must fail even after a scan of the same code.
             var revision: UUID? = UUID()
             nonisolated var description: String { "Destination" }
             nonisolated var debugDescription: String { description }
@@ -52,7 +51,6 @@
         }
 
         mutating func queueSubscription(id: Data, resource: Resource) throws {
-            // Leave space to remove every active subscription while offline.
             guard receiving[id] == nil, subscriptions.count + receiving.count < 64 else {
                 throw CloudAlerts.Failure.unavailable
             }
@@ -80,7 +78,9 @@
             now: Date,
             record: Resource
         ) throws {
-            guard target == sending[id], target.owner == record.owner,
+            guard let active = sending[id], active.revision == target.revision,
+                active.code == target.code, active.owner == target.owner,
+                target.owner == record.owner,
                 attempts?[id].map({ now.timeIntervalSince($0) >= 60 }) ?? true,
                 triggers.count < 64
             else { throw CloudAlerts.Failure.unavailable }
