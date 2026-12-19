@@ -53,7 +53,9 @@ impl TrialExchange {
             if Zeroizing::new(store.load()?) != s.journal.original {
                 return Err(Stale);
             }
-            s.journal.expire(reading(local_time(self)?)?);
+            let now = reading(local_time(self)?)?;
+            s.journal.expire(now);
+            crate::archive::expire(&mut s.journal, now.utc)?;
             if let Ok(pair) = s.pairing.ready()
                 && s.journal
                     .active(pair.relationship.as_bytes())?

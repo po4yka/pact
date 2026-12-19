@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 
 mod devices;
+mod recovery;
+mod transfer;
 
 use super::{
     Arc, AtomicBool, AtomicU64, Clock, FakeNative, Hooks, MlDsa87, Mutex, Ordering, Result,

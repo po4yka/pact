@@ -114,6 +114,19 @@ pub struct TrialResume {
     pub reply: Option<Vec<u8>>,
 }
 
+impl TrialHistory {
+    pub(crate) fn expire_terms(&mut self, now: u64) -> bool {
+        if self.created_millis == 0
+            || now
+                .checked_sub(self.created_millis)
+                .is_none_or(|age| age >= TERMS_MILLIS)
+        {
+            return self.payment.take().is_some();
+        }
+        false
+    }
+}
+
 pub(crate) type Secret = Zeroizing<Vec<u8>>;
 pub(crate) type Id = [u8; 32];
 pub(crate) const LIMIT: usize = 4 * 1024 * 1024;
@@ -163,6 +176,7 @@ pub(crate) struct Journal {
     pub(crate) profile: Option<Profile>,
     pub(crate) pins: Vec<Pin>,
     pub(crate) links: Vec<crate::devices::Link>,
+    pub(crate) restored: Secret,
     pub(crate) rows: Vec<TrialHistory>,
     seen: std::collections::BTreeSet<(Id, Id)>,
     pub(crate) approved: bool,
@@ -302,9 +316,7 @@ impl Journal {
             }
         }
         for row in &mut self.rows {
-            if now.utc.saturating_sub(row.created_millis) >= TERMS_MILLIS {
-                row.payment = None;
-            }
+            row.expire_terms(now.utc);
         }
     }
 
