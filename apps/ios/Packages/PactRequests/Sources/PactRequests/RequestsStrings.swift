@@ -67,6 +67,12 @@ extension RequesterTrust {
     var presentation: StatusContent {
         switch self {
         case .verified: TrustStatePresentation.verified.content
+        case .remote:
+            StatusContent(
+                role: .attention,
+                symbolName: "exclamationmark.triangle",
+                label: requestsText("Remote · Contact checks only")
+            )
         case .introduced:
             StatusContent(
                 role: .attention,

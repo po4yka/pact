@@ -137,9 +137,8 @@ struct ContactPractice: View {
     }
 
     /// A code row is a button until the user answers. After the answer, it only shows the codes,
-    /// at full contrast, and the row that differs has a neutral background. The background is an
-    /// opaque system gray: with a translucent fill the contrast audit failed on that row from
-    /// time to time in CI (runs 50448354979 and 50465674761). The cause is not proven.
+    /// at full contrast. Invert the system colors on the row that differs.
+    /// Only the edges move so that the text has full contrast from the first frame.
     private func comparison(_ number: Int, row: CodeExercise.Row) -> some View {
         let highlight = answer != .pending && exercise.difference == number
         return ZStack(alignment: .leading) {
@@ -155,6 +154,7 @@ struct ContactPractice: View {
             } else {
                 let label = String(localized: "Row \(number)")
                 comparisonContent(number, row: row)
+                    .foregroundStyle(Color(uiColor: highlight ? .systemBackground : .label))
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(Text(verbatim: label + ", " + row.reading))
                     .accessibilityAddTraits(.isStaticText)
@@ -162,11 +162,13 @@ struct ContactPractice: View {
         }
         .background {
             RoundedRectangle(cornerRadius: 10)
-                .fill(Color(uiColor: .systemGray5).opacity(highlight ? 1 : 0))
+                .fill(Color(uiColor: .label))
+                .padding(.horizontal, highlight ? -8 : -4)
                 .animation(
                     highlight ? PactMotion.fastEffects.animation(reduceMotion: reduceMotion) : nil,
                     value: highlight
                 )
+                .opacity(highlight ? 1 : 0)
                 .accessibilityHidden(true)
         }
     }

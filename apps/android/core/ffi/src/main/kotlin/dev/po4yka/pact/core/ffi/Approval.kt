@@ -81,6 +81,9 @@ public enum class TrustState {
 
     /** A linked phone introduced the contact without an in-person comparison (trial only). */
     Introduced,
+
+    /** The devices completed the remote contact check only. */
+    Remote,
 }
 
 /** The terms of a request, by intent type (docs/ARCHITECTURE.md §7.1). */

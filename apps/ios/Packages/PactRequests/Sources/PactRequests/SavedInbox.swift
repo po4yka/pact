@@ -37,6 +37,7 @@ public final class SavedInbox {
     private(set) var invalidEvent = false
 
     #if DEBUG
+        var invitation: Data?
         var pending: TrialTransfer?
         var invalidFile = false
         var readingFile = false
@@ -107,6 +108,7 @@ public final class SavedInbox {
     public func lock() {
         generation += 1
         #if DEBUG
+            invitation = nil
             pending = nil
             invalidFile = false
             readingFile = false

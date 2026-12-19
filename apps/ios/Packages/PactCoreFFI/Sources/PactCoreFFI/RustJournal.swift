@@ -104,12 +104,12 @@
                 return .invitation(code: value.code, tag: value.tag)
             case .notificationTag(let id, let code, let packet):
                 return try .notificationTag(
-                    exchange.notificationTag(
-                        relationshipId: id,
-                        code: code,
-                        pendingPacket: packet
-                    )
+                    exchange.notificationTag(relationshipId: id, code: code, pendingPacket: packet)
                 )
+            case .remote(let command, let input, let channel, let witness):
+                guard let signer else { throw TrialError.Unavailable }
+                let name = command == .create || command == .open ? deviceName : channel
+                return try command.apply(exchange, input, name, witness, signer)
             case .rotation, .startRotation, .advanceRotation:
                 return try rotation(action, signer: signer, exchange: exchange)
             case .introduceContact, .previewIntroduction, .advanceIntroduction,
@@ -330,7 +330,15 @@
 
     extension SavedContact {
         init(_ value: TrialContact) {
-            self.init(id: value.relationshipId, name: value.deviceName, fingerprint: value.deviceId)
+            self.init(
+                id: value.relationshipId,
+                name: value.deviceName,
+                fingerprint: value.deviceId,
+                remote: value.remote?.method,
+                verifiedAt: value.remote.map {
+                    Date(timeIntervalSince1970: Double($0.verifiedMillis) / 1000)
+                }
+            )
         }
     }
 
@@ -356,7 +364,8 @@
                 status: state,
                 intent: ApprovalIntent(value.kind),
                 extra: value.extra.map(ApprovalTerms.init),
-                payment: value.payment.map(PaymentClaimText.init)
+                payment: value.payment.map(PaymentClaimText.init),
+                remote: value.remote?.method
             )
         }
     }

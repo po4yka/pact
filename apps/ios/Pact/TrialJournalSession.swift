@@ -62,6 +62,26 @@
             return try await signRevocation(saved, reason: reason)
         }
 
+        func previewAction(_ draft: ActionDraft) async throws(RequestFailure) -> ApprovalTerms {
+            guard let engine = engine.withLock({ $0 as? any SavedTrialEngine }) else {
+                throw RequestFailure(.unavailable)
+            }
+            do {
+                return try await engine.previewAction(draft)
+            } catch {
+                if case .family = draft, error == .rejected { throw RequestFailure() }
+                throw RequestFailure(error == .stale ? .unavailable : ApprovalError(error))
+            }
+        }
+
+        func requestAction(_ terms: ApprovalTerms) async throws(RequestFailure) -> Data {
+            try await signRequest(reason: ApprovalPromptReason.action) {
+                engine throws(TrialFailure) in
+                guard let saved = engine as? any SavedTrialEngine else { throw .unavailable }
+                return try await saved.requestAction(terms)
+            }
+        }
+
         func portable(_ action: PortableAction, reason: String) async throws -> PortableResult {
             guard let saved = engine.withLock({ $0 as? any SavedTrialEngine }) else {
                 throw ApprovalError.cancelled

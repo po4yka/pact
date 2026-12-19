@@ -88,6 +88,17 @@ class ReviewScreenTest {
     }
 
     @Test
+    fun aRemoteCheckDoesNotClaimInPersonVerification() {
+        val request = request(requesterTrust = TrustState.Remote)
+        show(
+            model(request, ReviewContact(request.requesterDevice, request.requesterTrust)),
+            DecisionState.Reviewing,
+        )
+        compose.onNodeWithText("Remote · Contact checks only").assertIsDisplayed()
+        compose.onNodeWithText("Verified in person").assertDoesNotExist()
+    }
+
+    @Test
     fun anIntroducedRequesterHasNoInPersonVerificationBeforePaymentApproval() {
         val request = request(terms = CLAIM, requesterTrust = TrustState.Introduced)
         show(

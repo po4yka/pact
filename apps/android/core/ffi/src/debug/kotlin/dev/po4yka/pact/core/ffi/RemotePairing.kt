@@ -1,0 +1,40 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.core.ffi
+
+import dev.po4yka.pact.core.ffi.generated.trial.TrialRemoteAction
+import dev.po4yka.pact.core.ffi.generated.trial.TrialRemoteView
+import java.util.Date
+
+public enum class RemoteCommand {
+    RESUME,
+    CREATE,
+    OPEN,
+    COMPARE,
+    PREVIEW,
+    ENDORSE,
+    DELEGATE,
+    SIGN,
+    CLOSE;
+
+    internal fun trial(): TrialRemoteAction = TrialRemoteAction.valueOf(name)
+}
+
+public class RemoteProgress internal constructor(view: TrialRemoteView) {
+    public val stage: String = view.stage
+    public val peer: String = view.peer
+    public val packet: ByteArray = view.packet
+    public val reference: ByteArray = view.reference
+    public val code: String = view.code
+    public val method: String = view.method
+    public val expires: Date = Date(view.expires.toLong())
+}
+
+public interface RemotePairing {
+    public suspend fun remote(
+        command: RemoteCommand,
+        bytes: ByteArray = byteArrayOf(),
+        text: String = "",
+        witness: SavedContact? = null,
+    ): RemoteProgress
+}

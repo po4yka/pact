@@ -1273,6 +1273,15 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
     func select(relationshipId: Data) throws  -> TrialResume
 
     /**
+     * Applies one user action to the encrypted journal. The witness id is local.
+     *
+     * # Errors
+     * Rejects an expired, reflected, mismatched or out-of-order packet, unknown
+     * channel, stale witness, failed authorization or failed publication.
+     */
+    func remotePair(action: TrialRemoteAction, input: Data, text: String, witness: Data, signer: TrialManagement) throws  -> TrialRemoteView
+
+    /**
      * Applies a portable revocation to the matching verified device.
      *
      * # Errors
@@ -2209,6 +2218,27 @@ open func select(relationshipId: Data)throws  -> TrialResume  {
     uniffi_pact_trial_fn_method_trialexchange_select(
             self.uniffiCloneHandle(),
         FfiConverterData.lower(relationshipId),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Applies one user action to the encrypted journal. The witness id is local.
+     *
+     * # Errors
+     * Rejects an expired, reflected, mismatched or out-of-order packet, unknown
+     * channel, stale witness, failed authorization or failed publication.
+     */
+open func remotePair(action: TrialRemoteAction, input: Data, text: String, witness: Data, signer: TrialManagement)throws  -> TrialRemoteView  {
+    return try  FfiConverterTypeTrialRemoteView_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_remote_pair(
+            self.uniffiCloneHandle(),
+        FfiConverterTypeTrialRemoteAction_lower(action),
+        FfiConverterData.lower(input),
+        FfiConverterString.lower(text),
+        FfiConverterData.lower(witness),
+        FfiConverterCallbackInterfaceTrialManagement_lower(signer),uniffiCallStatus
     )
 })
 }
@@ -3162,6 +3192,10 @@ public func FfiConverterTypeTrialComparison_lift(_ buf: RustBuffer) throws -> Tr
  */
 public struct TrialContact: Equatable, Hashable {
     /**
+     * The remote verification channel or witness. Absent for an in-person pair.
+     */
+    public let remote: TrialRemoteVerification?
+    /**
      * The device identifier of the peer as groups of four bytes.
      */
     public let deviceId: String
@@ -3187,6 +3221,9 @@ public struct TrialContact: Equatable, Hashable {
     // declare one manually.
     public init(
         /**
+         * The remote verification channel or witness. Absent for an in-person pair.
+         */remote: TrialRemoteVerification?,
+        /**
          * The device identifier of the peer as groups of four bytes.
          */deviceId: String,
         /**
@@ -3202,6 +3239,7 @@ public struct TrialContact: Equatable, Hashable {
         /**
          * The hash of the trust head of the peer (64 bytes).
          */trustHash: Data) {
+        self.remote = remote
         self.deviceId = deviceId
         self.deviceName = deviceName
         self.relationshipId = relationshipId
@@ -3225,6 +3263,7 @@ public struct FfiConverterTypeTrialContact: FfiConverterRustBuffer {
     public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialContact {
         return
             try TrialContact(
+                remote: FfiConverterOptionTypeTrialRemoteVerification.read(from: &buf),
                 deviceId: FfiConverterString.read(from: &buf),
                 deviceName: FfiConverterString.read(from: &buf),
                 relationshipId: FfiConverterData.read(from: &buf),
@@ -3234,6 +3273,7 @@ public struct FfiConverterTypeTrialContact: FfiConverterRustBuffer {
     }
 
     public static func write(_ value: TrialContact, into buf: inout [UInt8]) {
+        FfiConverterOptionTypeTrialRemoteVerification.write(value.remote, into: &buf)
         FfiConverterString.write(value.deviceId, into: &buf)
         FfiConverterString.write(value.deviceName, into: &buf)
         FfiConverterData.write(value.relationshipId, into: &buf)
@@ -3501,6 +3541,10 @@ public func FfiConverterTypeTrialFile_lift(_ buf: RustBuffer) throws -> TrialFil
  */
 public struct TrialHistory: Equatable, Hashable {
     /**
+     * The original remote check, when available in the local journal.
+     */
+    public let remote: TrialRemoteVerification?
+    /**
      * The original relationship.
      */
     public let relationshipId: Data
@@ -3545,6 +3589,9 @@ public struct TrialHistory: Equatable, Hashable {
     // declare one manually.
     public init(
         /**
+         * The original remote check, when available in the local journal.
+         */remote: TrialRemoteVerification?,
+        /**
          * The original relationship.
          */relationshipId: Data,
         /**
@@ -3574,6 +3621,7 @@ public struct TrialHistory: Equatable, Hashable {
         /**
          * Retained terms for a family action or a device proposal.
          */extra: TrialReviewTerms?) {
+        self.remote = remote
         self.relationshipId = relationshipId
         self.deviceName = deviceName
         self.incoming = incoming
@@ -3602,6 +3650,7 @@ public struct FfiConverterTypeTrialHistory: FfiConverterRustBuffer {
     public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialHistory {
         return
             try TrialHistory(
+                remote: FfiConverterOptionTypeTrialRemoteVerification.read(from: &buf),
                 relationshipId: FfiConverterData.read(from: &buf),
                 deviceName: FfiConverterString.read(from: &buf),
                 incoming: FfiConverterBool.read(from: &buf),
@@ -3616,6 +3665,7 @@ public struct FfiConverterTypeTrialHistory: FfiConverterRustBuffer {
     }
 
     public static func write(_ value: TrialHistory, into buf: inout [UInt8]) {
+        FfiConverterOptionTypeTrialRemoteVerification.write(value.remote, into: &buf)
         FfiConverterData.write(value.relationshipId, into: &buf)
         FfiConverterString.write(value.deviceName, into: &buf)
         FfiConverterBool.write(value.incoming, into: &buf)
@@ -4288,6 +4338,194 @@ public func FfiConverterTypeTrialRecovery_lift(_ buf: RustBuffer) throws -> Tria
 #endif
 @Sendable public func FfiConverterTypeTrialRecovery_lower(_ value: TrialRecovery) -> RustBuffer {
     return FfiConverterTypeTrialRecovery.lower(value)
+}
+
+
+/**
+ * The local record of a completed remote check. It grants no other privileges.
+ */
+public struct TrialRemoteVerification: Equatable, Hashable {
+    /**
+     * User-selected channel or the name and fingerprint of the witness.
+     */
+    public let method: String
+    /**
+     * Local time of acceptance of the peer receipt in UTC milliseconds.
+     */
+    public let verifiedMillis: UInt64
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * User-selected channel or the name and fingerprint of the witness.
+         */method: String,
+        /**
+         * Local time of acceptance of the peer receipt in UTC milliseconds.
+         */verifiedMillis: UInt64) {
+        self.method = method
+        self.verifiedMillis = verifiedMillis
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialRemoteVerification: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialRemoteVerification: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialRemoteVerification {
+        return
+            try TrialRemoteVerification(
+                method: FfiConverterString.read(from: &buf),
+                verifiedMillis: FfiConverterUInt64.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialRemoteVerification, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.method, into: &buf)
+        FfiConverterUInt64.write(value.verifiedMillis, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialRemoteVerification_lift(_ buf: RustBuffer) throws -> TrialRemoteVerification {
+    return try FfiConverterTypeTrialRemoteVerification.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialRemoteVerification_lower(_ value: TrialRemoteVerification) -> RustBuffer {
+    return FfiConverterTypeTrialRemoteVerification.lower(value)
+}
+
+
+/**
+ * Only committed public data. The codes are directional.
+ */
+public struct TrialRemoteView: Equatable, Hashable {
+    /**
+     * Empty, offer, first, introduction, second, confirm, receipt, saved, preview or endorsed.
+     */
+    public let stage: String
+    /**
+     * Display name and fingerprint, or both verified contacts in a witness preview.
+     */
+    public let peer: String
+    /**
+     * Current packet for the other participant.
+     */
+    public let packet: Data
+    /**
+     * Request for an independent witness.
+     */
+    public let reference: Data
+    /**
+     * Send this text only through a separate verified channel.
+     */
+    public let code: String
+    /**
+     * User-declared channel or verified witness fingerprint.
+     */
+    public let method: String
+    /**
+     * Absolute UTC deadline in milliseconds.
+     */
+    public let expires: UInt64
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * Empty, offer, first, introduction, second, confirm, receipt, saved, preview or endorsed.
+         */stage: String,
+        /**
+         * Display name and fingerprint, or both verified contacts in a witness preview.
+         */peer: String,
+        /**
+         * Current packet for the other participant.
+         */packet: Data,
+        /**
+         * Request for an independent witness.
+         */reference: Data,
+        /**
+         * Send this text only through a separate verified channel.
+         */code: String,
+        /**
+         * User-declared channel or verified witness fingerprint.
+         */method: String,
+        /**
+         * Absolute UTC deadline in milliseconds.
+         */expires: UInt64) {
+        self.stage = stage
+        self.peer = peer
+        self.packet = packet
+        self.reference = reference
+        self.code = code
+        self.method = method
+        self.expires = expires
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialRemoteView: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialRemoteView: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialRemoteView {
+        return
+            try TrialRemoteView(
+                stage: FfiConverterString.read(from: &buf),
+                peer: FfiConverterString.read(from: &buf),
+                packet: FfiConverterData.read(from: &buf),
+                reference: FfiConverterData.read(from: &buf),
+                code: FfiConverterString.read(from: &buf),
+                method: FfiConverterString.read(from: &buf),
+                expires: FfiConverterUInt64.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialRemoteView, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.stage, into: &buf)
+        FfiConverterString.write(value.peer, into: &buf)
+        FfiConverterData.write(value.packet, into: &buf)
+        FfiConverterData.write(value.reference, into: &buf)
+        FfiConverterString.write(value.code, into: &buf)
+        FfiConverterString.write(value.method, into: &buf)
+        FfiConverterUInt64.write(value.expires, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialRemoteView_lift(_ buf: RustBuffer) throws -> TrialRemoteView {
+    return try FfiConverterTypeTrialRemoteView.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialRemoteView_lower(_ value: TrialRemoteView) -> RustBuffer {
+    return FfiConverterTypeTrialRemoteView.lower(value)
 }
 
 
@@ -6138,6 +6376,151 @@ public func FfiConverterTypeTrialQrKind_lift(_ buf: RustBuffer) throws -> TrialQ
 
 
 /**
+ * An explicit step. Only Sign and Endorse can prompt for signatures.
+ */
+
+public enum TrialRemoteAction: Equatable, Hashable {
+
+    /**
+     * Resume the current invitation.
+     */
+    case resume
+    /**
+     * Issue a new invitation.
+     */
+    case create
+    /**
+     * Import an invitation, answer, introduction, or signed receipt.
+     */
+    case `open`
+    /**
+     * Compare the complete peer code from an independently checked channel.
+     */
+    case compare
+    /**
+     * Preview both local pins before endorsing them.
+     */
+    case preview
+    /**
+     * Endorse exactly the reviewed file.
+     */
+    case endorse
+    /**
+     * Use the selected in-person witness.
+     */
+    case delegate
+    /**
+     * Confirm the displayed peer and sign the transcript.
+     */
+    case sign
+    /**
+     * Forget the pending session, leaving saved contacts intact.
+     */
+    case close
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialRemoteAction: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialRemoteAction: FfiConverterRustBuffer {
+    typealias SwiftType = TrialRemoteAction
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialRemoteAction {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .resume
+
+        case 2: return .create
+
+        case 3: return .`open`
+
+        case 4: return .compare
+
+        case 5: return .preview
+
+        case 6: return .endorse
+
+        case 7: return .delegate
+
+        case 8: return .sign
+
+        case 9: return .close
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: TrialRemoteAction, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case .resume:
+            writeInt(&buf, Int32(1))
+
+
+        case .create:
+            writeInt(&buf, Int32(2))
+
+
+        case .`open`:
+            writeInt(&buf, Int32(3))
+
+
+        case .compare:
+            writeInt(&buf, Int32(4))
+
+
+        case .preview:
+            writeInt(&buf, Int32(5))
+
+
+        case .endorse:
+            writeInt(&buf, Int32(6))
+
+
+        case .delegate:
+            writeInt(&buf, Int32(7))
+
+
+        case .sign:
+            writeInt(&buf, Int32(8))
+
+
+        case .close:
+            writeInt(&buf, Int32(9))
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialRemoteAction_lift(_ buf: RustBuffer) throws -> TrialRemoteAction {
+    return try FfiConverterTypeTrialRemoteAction.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialRemoteAction_lower(_ value: TrialRemoteAction) -> RustBuffer {
+    return FfiConverterTypeTrialRemoteAction.lower(value)
+}
+
+
+
+/**
  * Candidate of ADR-038, for debug and trial builds only. The terms of the
  * intent as verified by the core.
  */
@@ -6547,6 +6930,10 @@ public enum TrialTrustState: Equatable, Hashable {
      * A linked phone introduced the devices without an in-person comparison.
      */
     case introduced
+    /**
+     * The devices completed the remote contact check only.
+     */
+    case remote
 
 
 
@@ -6583,6 +6970,8 @@ public struct FfiConverterTypeTrialTrustState: FfiConverterRustBuffer {
         case 7: return .recoveryPending
 
         case 8: return .introduced
+
+        case 9: return .remote
 
         default: throw UniffiInternalError.unexpectedEnumCase
         }
@@ -6622,6 +7011,10 @@ public struct FfiConverterTypeTrialTrustState: FfiConverterRustBuffer {
 
         case .introduced:
             writeInt(&buf, Int32(8))
+
+
+        case .remote:
+            writeInt(&buf, Int32(9))
 
         }
     }
@@ -7539,6 +7932,30 @@ fileprivate struct FfiConverterOptionTypeTrialPayment: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterOptionTypeTrialRemoteVerification: FfiConverterRustBuffer {
+    typealias SwiftType = TrialRemoteVerification?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypeTrialRemoteVerification.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypeTrialRemoteVerification.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterOptionTypeTrialReplacement: FfiConverterRustBuffer {
     typealias SwiftType = TrialReplacement?
 
@@ -8225,6 +8642,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_select() != 36176) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_remote_pair() != 54483) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_apply_revocation() != 59401) {

@@ -189,13 +189,15 @@ enum ResultPresentation {
 /// off. Put it in a `NavigationStack`.
 public struct ResultScreen: View {
     private let outcome: ApprovalOutcome
+    private let remote: String?
 
     @Environment(\.locale) private var locale
     @Environment(\.hapticFeedbackEnabled) private var hapticFeedbackEnabled
     @State private var appeared = false
 
     /// Creates the screen of `outcome`.
-    public init(outcome: ApprovalOutcome) {
+    public init(outcome: ApprovalOutcome, remote: String? = nil) {
+        self.remote = remote
         self.outcome = outcome
     }
 
@@ -209,6 +211,12 @@ public struct ResultScreen: View {
     /// The headline and the facts.
     public var body: some View {
         List {
+            if let remote {
+                Section {
+                    Text(requestsText("Remote · Contact checks only"))
+                    Text(verbatim: remote)
+                }
+            }
             if let headline {
                 Section {
                 } header: {

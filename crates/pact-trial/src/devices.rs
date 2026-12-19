@@ -5,7 +5,7 @@
 //! or management privilege is inherited from the other device.
 
 mod event;
-mod proof;
+pub(crate) mod proof;
 
 use crate::{
     TrialError::{Rejected, Stale, Unavailable},

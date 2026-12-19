@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
+import PactCoreFFI
 public import SwiftUI
 
 /// The requests area of the trial path (ADR-038): the inbox, the flow of a
@@ -85,7 +86,7 @@ public struct RequestsHost: View {
             }
         case .result:
             if let outcome = model.outcome {
-                ResultScreen(outcome: outcome)
+                ResultScreen(outcome: outcome, remote: model.selectedContact?.remote)
                     .toolbarVisibility(.hidden, for: .tabBar)
             }
         case .send(let kind):

@@ -82,6 +82,12 @@ import Testing
         )
     }
 
+    /// The light navigation bar uses different glyphs on the iOS 27.0 simulator.
+    private func confirmationName(_ name: String, _ variant: SnapshotVariant) -> String {
+        if #unavailable(iOS 27.1), !variant.dark { return "\(name)-ios27_0" }
+        return name
+    }
+
     @Test(arguments: SnapshotVariant.appearances + [.russianLight])
     func theProtectedConfirmation(variant: SnapshotVariant) {
         let sheet = ApprovalConfirmationContent(
@@ -90,7 +96,7 @@ import Testing
             onApprove: {},
             onCancel: {}
         )
-        assertScreen(sheet, variant, named: "confirm-protected")
+        assertScreen(sheet, variant, named: confirmationName("confirm-protected", variant))
     }
 
     @Test(arguments: SnapshotVariant.appearances + [.russianLight])
@@ -101,6 +107,6 @@ import Testing
             onApprove: {},
             onCancel: {}
         )
-        assertScreen(sheet, variant, named: "confirm-enabled")
+        assertScreen(sheet, variant, named: confirmationName("confirm-enabled", variant))
     }
 }

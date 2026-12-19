@@ -9,12 +9,14 @@
     nonisolated enum TransferType: String, Sendable {
         case capsule = "pact"
         case device = "pactdevice"
+        case invite = "pactinvite"
         case archive = "pactarchive"
 
         var limit: Int {
             switch self {
             case .capsule: 65_536
             case .device: 65_536
+            case .invite: 32_768
             case .archive: 16 * 1024 * 1024
             }
         }
@@ -22,6 +24,7 @@
         var content: UTType {
             switch self {
             case .capsule: UTType(exportedAs: "dev.po4yka.pact.capsule", conformingTo: .data)
+            case .invite: UTType(exportedAs: "dev.po4yka.pact.invite", conformingTo: .data)
             case .device: UTType(exportedAs: "dev.po4yka.pact.device", conformingTo: .data)
             case .archive: UTType(exportedAs: "dev.po4yka.pact.archive", conformingTo: .data)
             }
@@ -62,7 +65,7 @@
         static var writableContentTypes: [UTType] {
             [
                 TransferType.capsule.content, TransferType.archive.content,
-                TransferType.device.content,
+                TransferType.device.content, TransferType.invite.content,
             ]
         }
 

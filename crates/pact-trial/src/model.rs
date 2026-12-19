@@ -69,6 +69,8 @@ pub enum TrialTrustState {
     RecoveryPending,
     /// A linked phone introduced the devices without an in-person comparison.
     Introduced,
+    /// The devices completed the remote contact check only.
+    Remote,
 }
 
 impl From<protocol::TrustState> for TrialTrustState {

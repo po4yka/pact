@@ -84,6 +84,8 @@ impl From<TrialDecision> for TrialStatus {
 /// Local history. Older rows keep the intent kind without its full terms.
 #[derive(Clone, uniffi::Record)]
 pub struct TrialHistory {
+    /// The original remote check, when available in the local journal.
+    pub remote: Option<crate::TrialRemoteVerification>,
     /// The original relationship.
     pub relationship_id: Vec<u8>,
     /// The device name from the verified card.
@@ -183,6 +185,8 @@ pub(crate) struct Profile {
 }
 
 pub(crate) struct Pin {
+    pub(crate) remote: Option<crate::TrialRemoteVerification>,
+    pub(crate) previous: Option<(Id, crate::TrialRemoteVerification)>,
     pub(crate) device: pact_types::DeviceId,
     pub(crate) id: Id,
     pub(crate) peer: Vec<u8>,
@@ -205,13 +209,14 @@ pub(crate) struct Live {
 #[derive(Default)]
 pub(crate) struct Journal {
     pub(crate) profile: Option<Profile>,
+    pub(crate) remote: Secret,
     pub(crate) pins: Vec<Pin>,
     pub(crate) links: Vec<crate::devices::Link>,
     pub(crate) restored: Secret,
     pub(crate) introductions: crate::introduction::Introductions,
     pub(crate) circle: std::collections::BTreeSet<Id>,
     pub(crate) rows: Vec<TrialHistory>,
-    seen: std::collections::BTreeSet<(Id, Id)>,
+    pub(crate) seen: std::collections::BTreeSet<(Id, Id)>,
     pub(crate) approved: bool,
     pub(crate) original: Secret,
 }
@@ -230,6 +235,28 @@ impl Journal {
             .iter()
             .find(|p| p.id == id && !p.revoked)
             .ok_or(Stale)
+    }
+
+    /// Only the in-person path can replace a remote route. The complete
+    /// card must match. Keep the old id for history but never for routing.
+    pub(crate) fn add_in_person(&mut self, pairing: &Pairing) -> Result<()> {
+        let mut next = pairing.record()?;
+        if !self.remote.is_empty() && crate::remote::involves(&self.remote, &next.peer, &next.id)? {
+            self.remote = Secret::default();
+        }
+        let Some(old) = self
+            .pins
+            .iter_mut()
+            .find(|p| p.peer == next.peer && p.remote.is_some())
+        else {
+            return self.add(pairing);
+        };
+        if old.revoked || old.live.as_ref().is_some_and(|l| l.status.open()) || old.id == next.id {
+            return Err(Stale);
+        }
+        next.previous = Some((old.id, old.remote.take().ok_or(Stale)?));
+        *old = next;
+        Ok(())
     }
 
     pub(crate) fn add(&mut self, pairing: &Pairing) -> Result<()> {
@@ -284,6 +311,7 @@ impl Journal {
             status,
         });
         self.rows.push(TrialHistory {
+            remote: pin.remote.clone(),
             relationship_id: id.to_vec(),
             device_name: pairing.peer_name()?.as_str().to_owned(),
             device_id: crate::pairing::fingerprint(pin.device.as_bytes()),
@@ -356,6 +384,9 @@ impl Journal {
         let device_name = Card::read(&pin.peer)?.name.as_str().to_owned();
         self.introductions.invalidate(id);
         pin.rotation = crate::rotation::State::default();
+        if !self.remote.is_empty() && crate::remote::involves(&self.remote, &pin.peer, id)? {
+            self.remote = Secret::default();
+        }
         pin.revoked = true;
         pin.evidence = evidence.to_vec();
         pin.live = None;
@@ -365,6 +396,7 @@ impl Journal {
             }
         }
         self.rows.push(TrialHistory {
+            remote: pin.remote.clone(),
             relationship_id: id.to_vec(),
             device_name,
             device_id: crate::pairing::fingerprint(pin.device.as_bytes()),

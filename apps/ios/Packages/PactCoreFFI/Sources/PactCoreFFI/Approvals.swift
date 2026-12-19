@@ -32,6 +32,7 @@ public enum RequesterLink: Sendable, Equatable, Hashable {
 public enum RequesterTrust: Sendable, Equatable, Hashable {
     case verified
     case introduced
+    case remote
     case unverified
     case changePending
     case stale

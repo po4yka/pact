@@ -179,6 +179,7 @@ import Testing
 
     #if DEBUG && canImport(PactTrialRustFFI)
         @Test func anIntroductionIsDistinctFromAnInPersonPairing() {
+            #expect(RequesterTrust(TrialTrustState.remote) == .remote)
             #expect(RequesterTrust(TrialTrustState.introduced) == .introduced)
             #expect(RequesterTrust(TrialTrustState.verified) == .verified)
         }

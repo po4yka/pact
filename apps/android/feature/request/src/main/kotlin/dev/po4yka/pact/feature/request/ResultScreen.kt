@@ -45,6 +45,7 @@ fun ResultScreen(
     close: () -> Unit,
     modifier: Modifier = Modifier,
     haptics: Boolean = true,
+    remote: String? = null,
 ) {
     val facts = result.facts.map { it.content() }.toImmutableList()
     val headline = result.headline?.let { facts.getOrNull(it) }
@@ -67,6 +68,8 @@ fun ResultScreen(
         },
     ) { padding ->
         LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {
+            if (remote != null)
+                item { SectionTitle(stringResource(R.string.remote_status, remote)) }
             if (headline != null) {
                 item { FactHeadline(headline) }
             }

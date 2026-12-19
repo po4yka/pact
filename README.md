@@ -4,7 +4,7 @@ Pact helps people verify trusted contacts and confirm specific intents. The veri
 
 > **Use test data only.** Release builds provide a local encrypted vault, practice exercises and a payment preview. Production exchange is closed. The main apps can exchange signed test requests in Android debug builds and iOS Debug builds with the trial framework.
 
-[User guide](docs/USER-GUIDE.md) · [Features by build](docs/IMPLEMENTATION-STATUS.md) · [Roadmap](docs/ROADMAP.md) · [Release readiness](docs/RELEASE-READINESS.md)
+[User guide](docs/USER-GUIDE.md) · [Features by build](docs/IMPLEMENTATION-STATUS.md) · [Roadmap](docs/ROADMAP.md) · [Release readiness](docs/RELEASE-READINESS.md) · [Remote contact checks](docs/adr/0046-remote-contacts.md)
 
 ## What Pact does
 

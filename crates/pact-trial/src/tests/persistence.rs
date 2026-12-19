@@ -7,6 +7,7 @@ mod devices;
 mod introduction;
 mod notifications;
 mod recovery;
+mod remote;
 mod rotation;
 mod transfer;
 

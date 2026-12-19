@@ -62,6 +62,7 @@ private struct DirectoryScreen: View {
     #if DEBUG
         @State private var circle = false
         @State private var devices = false
+        @State private var remote = false
         @State private var archive = false
     #endif
 
@@ -78,6 +79,11 @@ private struct DirectoryScreen: View {
                     if snapshot.hasIdentity {
                         Button(requestsText("Trust circle")) { circle = true }
                     }
+                    Button(
+                        model.invitation == nil
+                            ? requestsText("Add a contact remotely")
+                            : requestsText("Open shared invitation")
+                    ) { remote = true }
                     Button(requestsText("Link devices")) { devices = true }
                     Button(requestsText("Encrypted archive")) { archive = true }
                 #endif
@@ -90,7 +96,9 @@ private struct DirectoryScreen: View {
                 Button(requestsText("Lock")) { model.lock() }
             } else {
                 #if DEBUG
-                    if model.pending != nil { Text(requestsText("Unlock to review the file.")) }
+                    if model.pending != nil || model.invitation != nil {
+                        Text(requestsText("Unlock to review the file."))
+                    }
                     if model.invalidFile { Text(requestsText("Could not open the Pact file.")) }
                 #endif
                 if let failure = model.failure {
@@ -167,15 +175,45 @@ private struct DirectoryScreen: View {
             .sheet(isPresented: $circle) {
                 if model.snapshot != nil { CirclePanel(model: model) }
             }
+            .sheet(isPresented: $remote) {
+                if model.snapshot != nil { RemotePanel(model: model) }
+            }
             .sheet(isPresented: $devices) {
                 if model.snapshot != nil { DevicePanel(model: model) }
             }
         #endif
         .onChange(of: model.snapshot == nil) { _, locked in
             #if DEBUG
-                if locked { devices = false; archive = false; circle = false }
+                if locked { remote = false; devices = false; archive = false; circle = false }
             #endif
             if locked { event = nil; revoking = nil; confirmCreate = false; confirmClear = false }
+        }
+    }
+
+    private func contactLabel(_ contact: SavedContact, in snapshot: JournalSnapshot) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(verbatim: contact.name).font(.headline)
+            RemoteVerificationLabel(
+                method: contact.remote,
+                verifiedAt: contact.verifiedAt
+            )
+            Text(verbatim: contact.fingerprint).font(.caption.monospaced())
+                .foregroundStyle(Color(uiColor: .label))
+            #if DEBUG
+                if snapshot.pausedRelationship == contact.id {
+                    Text(
+                        requestsText(
+                            "Requests are paused. Open Link devices, select this phone and choose Change receive key to finish the exchange."
+                        )
+                    )
+                }
+            #endif
+            if let open = snapshot.records.first(where: {
+                $0.relationship == contact.id
+                    && ($0.status == .pending || $0.status == .reviewing)
+            }) {
+                Text(open.status.text(for: open.intent))
+            }
         }
     }
 
@@ -188,26 +226,7 @@ private struct DirectoryScreen: View {
                         if model.inbox != nil { showRequests?() }
                     }
                 } label: {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(verbatim: contact.name).font(.headline)
-                        Text(verbatim: contact.fingerprint).font(.caption.monospaced())
-                            .foregroundStyle(Color(uiColor: .label))
-                        #if DEBUG
-                            if snapshot.pausedRelationship == contact.id {
-                                Text(
-                                    requestsText(
-                                        "Requests are paused. Open Link devices, select this phone and choose Change receive key to finish the exchange."
-                                    )
-                                )
-                            }
-                        #endif
-                        if let open = snapshot.records.first(where: {
-                            $0.relationship == contact.id
-                                && ($0.status == .pending || $0.status == .reviewing)
-                        }) {
-                            Text(open.status.text(for: open.intent))
-                        }
-                    }
+                    contactLabel(contact, in: snapshot)
                 }
                 .swipeActions {
                     Button(requestsText("Revoke device"), role: .destructive) { revoking = contact }
@@ -236,6 +255,7 @@ private struct DirectoryScreen: View {
                     let record = snapshot.records[index]
                     DisclosureGroup {
                         Text(record.incoming ? requestsText("Incoming") : requestsText("Outgoing"))
+                        RemoteVerificationLabel(method: record.remote)
                         if let claim = record.payment {
                             PaymentTermsRows(claim: claim)
                         }
@@ -317,6 +337,19 @@ extension JournalRecord.Status {
                 ? requestsText("Device revoked")
                 : requestsText("Request cancelled because the contact’s device was revoked.")
         case .invalid: requestsText("Invalid reply")
+        }
+    }
+}
+
+struct RemoteVerificationLabel: View {
+    let method: String?
+    var verifiedAt: Date?
+
+    var body: some View {
+        if let method {
+            Text(requestsText("Remote · Contact checks only"))
+            Text(verbatim: method)
+            if let verifiedAt { Text(verifiedAt, format: .dateTime) }
         }
     }
 }

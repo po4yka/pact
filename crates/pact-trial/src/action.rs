@@ -129,7 +129,7 @@ impl TrialDeviceTarget {
         let pin = journal
             .pins
             .iter()
-            .find(|p| !p.revoked && p.device == target.device)
+            .find(|p| !p.revoked && p.remote.is_none() && p.device == target.device)
             .ok_or(Stale)?;
         if Card::read(&pin.peer)?.bundle()? != target.bundle {
             return Err(Rejected);
@@ -176,6 +176,9 @@ impl TrialExchange {
     pub fn device_target(&self, relationship_id: Vec<u8>) -> Result<TrialDeviceTarget> {
         self.run(move |s| {
             let pin = s.journal.active(&relationship_id)?;
+            if pin.remote.is_some() {
+                return Err(Rejected);
+            }
             let card = Card::read(&pin.peer)?;
             Ok(DeviceTarget {
                 device: card.device,

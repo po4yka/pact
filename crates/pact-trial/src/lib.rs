@@ -33,6 +33,8 @@ mod introduction;
 pub use introduction::TrialIntroduction;
 mod journal;
 mod persistent;
+mod remote;
+pub use remote::{TrialRemoteAction, TrialRemoteVerification, TrialRemoteView};
 mod revocation;
 mod rotation;
 pub use journal::{TrialHistory, TrialResume, TrialStatus, TrialStore};

@@ -60,6 +60,7 @@ fn row(r: &mut Reader<'_>) -> Result<(Id, TrialHistory)> {
     Ok((
         device,
         TrialHistory {
+            remote: None,
             relationship_id: Vec::new(),
             device_name: String::new(),
             device_id: fingerprint(&device),
@@ -227,6 +228,9 @@ impl Records {
                 },
             );
             devices.insert(pin.id, id);
+            if let Some((previous, _)) = &pin.previous {
+                devices.insert(*previous, id);
+            }
         }
         let mut ids: BTreeSet<_> = self.rows.iter().map(|(id, _, _)| *id).collect();
         for record in journal.rows.iter().filter(|row| !row.status.open()) {
