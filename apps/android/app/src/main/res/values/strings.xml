@@ -9,4 +9,5 @@
     <string name="shortcut_open">Open Pact</string>
     <string name="shortcut_lock_short">Lock vault</string>
     <string name="shortcut_lock_long">Lock the vault</string>
+    <string name="preview_payment">Preview a payment question</string>
 </resources>

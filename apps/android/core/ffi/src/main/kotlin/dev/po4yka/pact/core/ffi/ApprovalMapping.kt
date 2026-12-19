@@ -10,6 +10,7 @@ import dev.po4yka.pact.core.ffi.generated.FactSubject as FfiFactSubject
 import dev.po4yka.pact.core.ffi.generated.FreshnessProfile as FfiFreshness
 import dev.po4yka.pact.core.ffi.generated.IntentKind as FfiIntentKind
 import dev.po4yka.pact.core.ffi.generated.KeyDataStatus as FfiKeyData
+import dev.po4yka.pact.core.ffi.generated.PaymentClaim
 import dev.po4yka.pact.core.ffi.generated.PaymentDetails as FfiPaymentDetails
 import dev.po4yka.pact.core.ffi.generated.PreparedApproval as FfiPreparedApproval
 import dev.po4yka.pact.core.ffi.generated.ReviewTerms as FfiReviewTerms
@@ -53,18 +54,20 @@ internal fun FfiDecision.toModel(): Decision =
 private fun FfiReviewTerms.toModel(): RequestTerms =
     when (this) {
         FfiReviewTerms.ContactCheck -> RequestTerms.ContactCheck
-        is FfiReviewTerms.ClaimConfirmation ->
-            RequestTerms.ClaimConfirmation(
-                amount = claim.amount,
-                currencyCode = claim.currencyCode,
-                payeeName = claim.payeeName,
-                account =
-                    when (val details = claim.paymentDetails) {
-                        is FfiPaymentDetails.BankAccount -> details.grouped
-                    },
-                purpose = claim.purpose,
-            )
+        is FfiReviewTerms.ClaimConfirmation -> claim.toModel()
     }
+
+internal fun PaymentClaim.toModel(): RequestTerms.ClaimConfirmation =
+    RequestTerms.ClaimConfirmation(
+        amount = amount,
+        currencyCode = currencyCode,
+        payeeName = payeeName,
+        account =
+            when (val details = paymentDetails) {
+                is FfiPaymentDetails.BankAccount -> details.grouped
+            },
+        purpose = purpose,
+    )
 
 private fun FfiFreshness.toModel(): Freshness =
     when (this) {

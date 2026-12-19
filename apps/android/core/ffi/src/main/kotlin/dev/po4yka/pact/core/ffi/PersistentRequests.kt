@@ -17,13 +17,15 @@ public class SavedContact(
 }
 
 /** Input before verification. Only the core converts the amount and constructs the signed terms. */
-public class PaymentInput(
+public data class PaymentInput(
     public val amount: String,
     public val currency: String,
     public val beneficiary: String,
     public val account: String,
     public val purpose: String,
-)
+) {
+    override fun toString(): String = "PaymentInput(..)"
+}
 
 /** A saved operation, as reported by the core. */
 public enum class RecordStatus {

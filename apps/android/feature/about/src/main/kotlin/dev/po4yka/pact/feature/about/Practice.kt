@@ -41,6 +41,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object ContactsKey : NavKey
 
+@Serializable data object CodesKey : NavKey
+
 @Serializable data object RequestsKey : NavKey
 
 private enum class Lesson(
@@ -60,7 +62,7 @@ private val answerOrder =
     listOf(Lesson.APPROVE, Lesson.DECLINE, Lesson.INVALID, Lesson.EXPIRED, Lesson.UNKNOWN)
 
 @Composable
-internal fun RequestPractice() {
+fun RequestPractice(content: (@Composable () -> Unit)? = null) {
     var index by rememberSaveable { mutableIntStateOf(0) }
     var choice by rememberSaveable { mutableStateOf<Lesson?>(null) }
     val current = Lesson.entries[index]
@@ -71,6 +73,7 @@ internal fun RequestPractice() {
         R.string.request_notice,
         answered = choice != null,
     ) { summary ->
+        content?.invoke()
         RequestExample(index, current)
         val chosen = choice
         if (chosen == null) {
