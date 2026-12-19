@@ -9,7 +9,7 @@
 
 ## 1. Motion acceptance
 
-Physical devices and frame timing reports are optional for motion acceptance. Use the automated tests, screenshots, Android emulator, and iOS Simulator to check the behavior in [DESIGN.md](DESIGN.md). Check the layout, interaction, accessibility, and behavior when motion is off. A missing device or timing result does not block acceptance.
+Physical devices and frame timing reports are optional for motion acceptance. Use the automated tests, screenshots, Android emulator, and iOS Simulator to check the behavior in [DESIGN.md](DESIGN.md). Check the layout, interaction, accessibility, and behavior when motion is off. A missing device or timing result does not block motion acceptance. The separate [device test plan](DEVICE-TEST-PLAN.md) covers hardware authorization and interoperation between phones. Motion benchmarks cannot replace those checks.
 
 ### Optional device benchmarks
 

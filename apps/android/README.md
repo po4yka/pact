@@ -50,7 +50,7 @@ Select **Export encrypted archive** in **Contacts** to save a `.pactarchive` fil
 
 Select a saved contact in **Requests**. A contact check or payment question can allow 24 hours for a reply. Family and device proposals keep the five-minute deadline.
 
-In **Contacts**, open **Link my devices** to [introduce a linked phone](../../docs/USER-GUIDE.md#introduce-one-contact-to-the-linked-phone) or [change a receive key](../../docs/USER-GUIDE.md#change-a-receive-key) for one contact. In **Trust circle**, include only people who know one another. A member can ask for a signed revocation or forward one. Delivery is manual.
+For an [introduction](../../docs/USER-GUIDE.md#introduce-one-contact-to-the-linked-phone), select the phone in **Contacts** before opening **Link my devices**. For a [receive key change](../../docs/USER-GUIDE.md#change-a-receive-key), select the contact inside **Change receive key**. In **Trust circle**, include only people who know one another. A member can ask for a signed revocation or forward one. Delivery is manual.
 
 After a restore, check the separate revocation file against the old phone's card before you share it. Pair again in person. See the [steps, limits and device checks](../../docs/adr/0045-device-continuity.md).
 
@@ -69,7 +69,7 @@ The debug adapter calls the persistent Rust engine. It keeps the existing approv
 | `:app` | `PactApplication`, the single activity and the screen protection of its window, and the top-level navigation display |
 | `:core:ffi` | The dispatcher of the calls into Rust, the mapping of the typed errors, and the hand-written provider interfaces |
 | `:core:ffi:bindings` | The generated UniFFI bindings and the `.so` files of the Rust core. Only `:core:ffi` depends on it |
-| `:core:platform` | The native adapters: `KeystoreSecureStorage` (Keystore key, system biometric prompt, files in `noBackupFilesDir`) |
+| `:core:platform` | [Keystore, biometric prompts, device capabilities, clock and journal storage](core/platform/README.md) |
 | `:core:designsystem` | The theme, the fixed status colors, the Material Symbols that it uses, the shared components of `docs/DESIGN.md` §4 (status view, fact list, terms row, contact header), and the presentation of the trust states with its string resources |
 | `:feature:vault` | The local vault screen and its foreground session |
 | `:feature:request` | The contact directory, payment form, pairing, decisions, history, transfers, alerts, device changes and recovery |
