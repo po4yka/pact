@@ -62,6 +62,28 @@
             return try await signRevocation(saved, reason: reason)
         }
 
+        func portable(_ action: PortableAction, reason: String) async throws -> PortableResult {
+            guard let saved = engine.withLock({ $0 as? any SavedTrialEngine }) else {
+                throw ApprovalError.cancelled
+            }
+            let (_, continuation) = AsyncStream.makeStream(of: AuthorizationStep.self)
+            defer { continuation.finish() }
+            if action.signs {
+                signer.begin(
+                    TrialDecisionContext(reasons: [1: reason, 2: reason], steps: continuation)
+                )
+            }
+            do throws(TrialFailure) {
+                let result = try await saved.portable(action, deviceName: deviceName)
+                if action.signs { _ = signer.finish() }
+                return result
+            } catch {
+                let failure = action.signs ? signer.finish() : nil
+                if error == .outcomeUnknown { throw ApprovalError.outcomeUnknown }
+                throw failure ?? ApprovalError(error)
+            }
+        }
+
         private func signRevocation(_ saved: any SavedTrialEngine, reason: String) async throws
             -> JournalSnapshot
         {

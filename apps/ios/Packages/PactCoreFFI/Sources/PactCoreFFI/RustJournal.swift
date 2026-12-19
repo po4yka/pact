@@ -28,7 +28,7 @@
         func bootId() throws -> String { journal.bootID() }
     }
 
-    private final class ManagementBridge: TrialManagement {
+    final class ManagementBridge: TrialManagement {
         private let signer: any TrialManagementSigner
 
         init(_ signer: any TrialManagementSigner) {

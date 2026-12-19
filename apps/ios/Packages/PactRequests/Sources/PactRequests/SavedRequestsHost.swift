@@ -59,6 +59,9 @@ private struct DirectoryScreen: View {
     @State private var confirmCreate = false
     @State private var confirmClear = false
     @State private var event: String?
+    #if DEBUG
+        @State private var devices = false
+    #endif
 
     var body: some View {
         List {
@@ -69,6 +72,9 @@ private struct DirectoryScreen: View {
                     FileActions(directory: model)
                 #endif
                 contacts(snapshot)
+                #if DEBUG
+                    Button(requestsText("Link devices")) { devices = true }
+                #endif
                 history(snapshot)
                 lostDevice(snapshot)
                 Button(requestsText("Lock")) { model.lock() }
@@ -144,7 +150,15 @@ private struct DirectoryScreen: View {
                 Task { await model.apply(text) }
             }
         }
+        #if DEBUG
+            .sheet(isPresented: $devices) {
+                if model.snapshot != nil { DevicePanel(model: model) }
+            }
+        #endif
         .onChange(of: model.snapshot == nil) { _, locked in
+            #if DEBUG
+                if locked { devices = false }
+            #endif
             if locked { event = nil; revoking = nil; confirmCreate = false; confirmClear = false }
         }
     }

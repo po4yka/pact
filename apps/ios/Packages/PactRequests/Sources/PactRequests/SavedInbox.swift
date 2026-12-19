@@ -8,6 +8,10 @@ public import PactCoreFFI
 public protocol JournalSession: PairingSession, PaymentSession {
     /// Opens the device journal with user presence.
     func unlock(reason: String) async throws
+    #if DEBUG
+        /// Runs a device or archive operation while the journal is open.
+        func portable(_ action: PortableAction, reason: String) async throws -> PortableResult
+    #endif
     /// Serializes a typed command with the other operations of this session.
     func perform(_ action: JournalAction, reason: String) async throws -> JournalSnapshot
 }
@@ -29,6 +33,30 @@ public final class SavedInbox {
         var invalidFile = false
         var readingFile = false
         var transferGeneration: Int { generation }
+
+        func portable(_ action: PortableAction, reason: String = "") async -> PortableResult? {
+            guard snapshot != nil, canSwitch else { return nil }
+            let start = generation
+            busy = true
+            defer { if generation == start { busy = false } }
+            inbox?.retire()
+            inbox = nil
+            do {
+                let result = try await session.portable(action, reason: reason)
+                guard generation == start else { return nil }
+                if case .restore = action {
+                    let refreshed = try await session.perform(.list, reason: "")
+                    guard generation == start else { return nil }
+                    snapshot = refreshed
+                }
+                return result
+            } catch {
+                guard generation == start else { return nil }
+                lock()
+                failure = error as? ApprovalError ?? .internalFailure
+                return nil
+            }
+        }
     #endif
 
     /// Creates a locked directory.

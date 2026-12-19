@@ -116,6 +116,32 @@
             _ = try await b.review(capsule: parsed.packet)
         }
 
+        @Test func linksNeedBothSignaturesAndSurviveReopen() async throws {
+            let a = try await open(true)
+            let b = try await open(false)
+            let id = try await pair(a, b)
+            let peers = try await b.perform(.list)
+            let peer = try #require(peers.contacts.first)
+            let result = try await b.portable(.proof(peer.id), deviceName: "B")
+            guard case .proof(let proof) = result else { Issue.record("No proof"); return }
+            await #expect(throws: TrialFailure.self) {
+                try await a.portable(.admit(id, proof.dropLast()), deviceName: "A")
+            }
+            #expect(signer.steps.isEmpty)
+            a.lock()
+            let primary = try await open(true)
+            let signed = try await primary.portable(.admit(id, proof), deviceName: "A")
+            guard case .admission(let event) = signed else { Issue.record("No link"); return }
+            _ = try await b.portable(.accept(event), deviceName: "B")
+            b.lock()
+            let reopened = try await open(false)
+            let stored = try await reopened.portable(.links, deviceName: "B")
+            guard case .links(let links) = stored else { Issue.record("No list"); return }
+            #expect(links.count == 1)
+            #expect(links.first?.event == event)
+            #expect(try await reopened.perform(.list).contacts.count == 1)
+        }
+
         @Test func cancelAndSignedRevocationSurviveReopen() async throws {
             var a = try await open(true)
             let b = try await open(false)
