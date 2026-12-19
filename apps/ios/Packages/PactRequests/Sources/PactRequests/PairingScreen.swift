@@ -272,16 +272,27 @@ struct PairingLiveCode: View {
 /// A page of the pairing: a scroll view on the grouped background. The
 /// large buttons are not rows of a list, because the accessibility audit
 /// reports partial Dynamic Type for such a button in a list row (the same
-/// layout as ``DecisionFailureView``).
+/// layout as ``DecisionFailureView``). The cards and the buttons have the
+/// edges of the cards of an inset-grouped `List`, as on the inbox and in
+/// the decision sheet.
 struct PairingPage<Content: View>: View {
     @ViewBuilder let content: Content
+
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    /// The horizontal margin of the sections of an inset-grouped `List`:
+    /// the system layout margin, 16 pt in a compact width and 20 pt in a
+    /// regular width.
+    static func margin(_ sizeClass: UserInterfaceSizeClass?) -> CGFloat {
+        sizeClass == .regular ? 20 : 16
+    }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 content
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, Self.margin(sizeClass))
             .padding(.vertical, 24)
             .frame(maxWidth: .infinity, alignment: .leading)
         }

@@ -8,11 +8,13 @@ import UIKit
 
 /// A group of a comparison is read character by character, so it must show
 /// in full at each text size. The narrowest phone of iOS 27 is 375 pt wide
-/// (iPhone SE 3rd generation). `PairingPage` and `PairingCard` each have a
-/// horizontal inset of 20 pt, so the text of a card has 295 pt.
+/// (iPhone SE 3rd generation). In a compact width `PairingPage` has a
+/// horizontal inset of 16 pt and `PairingCard` of 20 pt, so the text of a
+/// card has 303 pt.
 @MainActor
 struct PairingRowLabelTests {
-    private static let narrowestCardText: CGFloat = 375 - 2 * 20 - 2 * 20
+    private static let narrowestCardText: CGFloat =
+        375 - 2 * PairingPage<EmptyView>.margin(.compact) - 2 * 20
     /// A group of the core has 8 hexadecimal characters.
     private static let group = "ffffffff"
 
