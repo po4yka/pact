@@ -9,6 +9,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test
 
+private const val VERIFIED_AT_MILLIS = 124_000L
+
 class TrialDevicesTest {
     @Test
     fun pendingOffersAndChallengesPauseRequestsEvenWithoutASavedPacket() {
@@ -20,11 +22,11 @@ class TrialDevicesTest {
 
     @Test
     fun keepTheChannelAndVerificationTimeOnlyForRemoteContacts() {
-        val checked = TrialRemoteVerification("Telegram", 124000uL)
+        val checked = TrialRemoteVerification("Telegram", VERIFIED_AT_MILLIS.toULong())
         val contact = TrialContact(checked, "id", "Phone", ByteArray(32), 1uL, ByteArray(64))
         val remote = contact.toModel()
         assertEquals("Telegram", remote.remote)
-        assertEquals(Instant.ofEpochMilli(124000), remote.verifiedAt)
+        assertEquals(Instant.ofEpochMilli(VERIFIED_AT_MILLIS), remote.verifiedAt)
         val inPerson = contact.copy(remote = null).toModel()
         assertEquals(null, inPerson.remote)
         assertEquals(null, inPerson.verifiedAt)

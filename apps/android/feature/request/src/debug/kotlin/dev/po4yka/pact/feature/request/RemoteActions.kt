@@ -86,24 +86,10 @@ internal fun RemoteActions(
             text = {
                 key(state) {
                     Column(Modifier.verticalScroll(rememberScrollState()).sensitiveData()) {
-                        Text(stringResource(remoteInstruction(state.stage)))
-                        if (state.peer.isNotEmpty()) Text(state.peer)
-                        if (state.method.isNotEmpty()) Text(state.method)
-                        if (state.expires.time > 0)
-                            Text(
-                                stringResource(R.string.remote_expires) +
-                                    " " +
-                                    DateFormat.getDateTimeInstance().format(state.expires),
-                            )
+                        RemoteSummary(state)
                         RemoteGuides()
                         RemoteFiles(book, exchange, state, input?.uri, consumed)
-                        if (state.code.isNotEmpty()) Comparison(exchange, state)
-                        if (state.stage == "confirm")
-                            TransferButton(R.string.remote_sign) {
-                                exchange.run(RemoteCommand.SIGN)
-                            }
-                        if (state.stage == "preview")
-                            TransferButton(R.string.remote_endorse, exchange::endorse)
+                        RemoteConfirmation(exchange, state)
                         EndInvitation(state.stage, exchange)
                     }
                 }
@@ -114,6 +100,29 @@ internal fun RemoteActions(
             },
         )
     operation.Status()
+}
+
+@Composable
+private fun RemoteSummary(state: RemoteProgress) {
+    Text(stringResource(remoteInstruction(state.stage)))
+    if (state.peer.isNotEmpty()) Text(state.peer)
+    if (state.method.isNotEmpty()) Text(state.method)
+    if (state.expires.time > 0)
+        Text(
+            stringResource(R.string.remote_expires) +
+                " " +
+                DateFormat.getDateTimeInstance().format(state.expires),
+        )
+}
+
+@Composable
+private fun RemoteConfirmation(exchange: Exchange, state: RemoteProgress) {
+    if (state.code.isNotEmpty()) Comparison(exchange, state)
+    if (state.stage == "confirm")
+        TransferButton(R.string.remote_sign) {
+            exchange.run(RemoteCommand.SIGN)
+        }
+    if (state.stage == "preview") TransferButton(R.string.remote_endorse, exchange::endorse)
 }
 
 internal fun remoteInstruction(stage: String): Int =
@@ -157,10 +166,11 @@ private fun RemoteFiles(
     var failed by remember { mutableStateOf(false) }
     fun read(uri: Uri) {
         val command = exchange.pick
+        val onSuccess: () -> Unit = if (uri == shared) consumed else ({})
         scope.launch {
             attemptTransfer({ failed = true }) {
                 val bytes = context.readDocument(uri, Document.Invite)
-                exchange.run(command, bytes) { if (uri == shared) consumed() }
+                exchange.run(command, bytes, completed = onSuccess)
             }
         }
     }
@@ -197,15 +207,27 @@ private fun RemoteFiles(
         }
     }
     if (state.stage == "first") {
-        Text(stringResource(R.string.remote_help))
-        TransferButton(R.string.remote_witness) { send(state.reference) }
-        val known = book.devices.filter { it.remote == null }
-        if (known.isNotEmpty()) Text(stringResource(R.string.remote_select))
-        known.forEach { contact ->
-            TextButton({ open(RemoteCommand.DELEGATE, contact) }) { Text(contact.label) }
-        }
+        WitnessSelection(book, { send(state.reference) }) { open(RemoteCommand.DELEGATE, it) }
     }
     TransferNotice(if (failed) R.string.remote_failed else null) { failed = false }
+}
+
+@Composable
+private fun WitnessSelection(book: ContactBook, share: () -> Unit, select: (SavedContact) -> Unit) {
+    Text(stringResource(R.string.remote_help))
+    TransferButton(R.string.remote_witness, share)
+    val known = book.devices.filter { it.remote == null }
+    if (known.isNotEmpty()) Text(stringResource(R.string.remote_select))
+    known.forEach { contact ->
+        TextButton({ select(contact) }) { Text(contact.label) }
+    }
+}
+
+@Composable
+private fun ChannelSelection(channel: String, select: (String) -> Unit) {
+    listOf("Signal", "Telegram", "iMessage").forEach { name ->
+        TextButton({ select(name) }) { Text(if (name == channel) "✓ $name" else name) }
+    }
 }
 
 @Composable
@@ -218,9 +240,7 @@ private fun Comparison(exchange: Exchange, state: RemoteProgress) {
     if (!first && state.stage != "second") return
     Text(stringResource(R.string.remote_channel))
     if (first) {
-        listOf("Signal", "Telegram", "iMessage").forEach { name ->
-            TextButton({ channel = name }) { Text(if (name == channel) "✓ $name" else name) }
-        }
+        ChannelSelection(channel) { channel = it }
     }
     OutlinedTextField(
         value = code,
