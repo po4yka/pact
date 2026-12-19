@@ -67,6 +67,8 @@ pub enum TrialTrustState {
     Revoked,
     /// New keys are in verification after loss of access.
     RecoveryPending,
+    /// A linked phone introduced the devices without an in-person comparison.
+    Introduced,
 }
 
 impl From<protocol::TrustState> for TrialTrustState {

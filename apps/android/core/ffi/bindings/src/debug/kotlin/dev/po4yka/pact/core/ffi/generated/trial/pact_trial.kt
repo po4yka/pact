@@ -7716,7 +7716,11 @@ enum class TrialTrustState {
     /**
      * New keys are in verification after loss of access.
      */
-    RECOVERY_PENDING;
+    RECOVERY_PENDING,
+    /**
+     * A linked phone introduced the devices without an in-person comparison.
+     */
+    INTRODUCED;
 
 
 

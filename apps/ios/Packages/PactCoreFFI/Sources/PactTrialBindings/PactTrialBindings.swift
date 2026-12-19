@@ -6543,6 +6543,10 @@ public enum TrialTrustState: Equatable, Hashable {
      * New keys are in verification after loss of access.
      */
     case recoveryPending
+    /**
+     * A linked phone introduced the devices without an in-person comparison.
+     */
+    case introduced
 
 
 
@@ -6578,6 +6582,8 @@ public struct FfiConverterTypeTrialTrustState: FfiConverterRustBuffer {
 
         case 7: return .recoveryPending
 
+        case 8: return .introduced
+
         default: throw UniffiInternalError.unexpectedEnumCase
         }
     }
@@ -6612,6 +6618,10 @@ public struct FfiConverterTypeTrialTrustState: FfiConverterRustBuffer {
 
         case .recoveryPending:
             writeInt(&buf, Int32(7))
+
+
+        case .introduced:
+            writeInt(&buf, Int32(8))
 
         }
     }

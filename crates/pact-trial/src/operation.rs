@@ -121,7 +121,14 @@ impl Session {
             ),
         };
         let approval = PreparedApproval::for_request(&mut request, now, local, binding)?;
-        let review = TrialReview::try_from(&approval)?;
+        let mut review = TrialReview::try_from(&approval)?;
+        if self
+            .journal
+            .introductions
+            .was_introduced(pair.relationship.as_bytes())
+        {
+            review.requester_trust = crate::TrialTrustState::Introduced;
+        }
         self.operation = Operation::Reviewing(Box::new(Reviewing { request, approval }));
         Ok(review)
     }
