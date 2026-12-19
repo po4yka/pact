@@ -4415,6 +4415,261 @@
           }
         }
       }
+    },
+    "iCloud alerts between iPhones" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud alerts between iPhones"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уведомления iCloud между iPhone"
+          }
+        }
+      }
+    },
+    "Choose the paired iPhone. Both people need iCloud. Each direction is optional." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the paired iPhone. Both people need iCloud. Each direction is optional."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите сопряжённый iPhone. Обоим участникам нужен iCloud. Каждое направление можно включить отдельно."
+          }
+        }
+      }
+    },
+    "Apple sees the accounts, times and tags. Other app users can read public tags, times and the creator ID. They could send unwanted alerts." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple sees the accounts, times and tags. Other app users can read public tags, times and the creator ID. They could send unwanted alerts."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple видит учётные записи, время и метки. Другим пользователям приложения доступны публичные метки, время и идентификатор автора. Они могут присылать нежелательные уведомления."
+          }
+        }
+      }
+    },
+    "An alert has no request details. Transfer the request separately and verify it in Pact." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An alert has no request details. Transfer the request separately and verify it in Pact."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В уведомлении нет сведений о запросе. Передайте запрос отдельно и проверьте его в Pact."
+          }
+        }
+      }
+    },
+    "Receive alerts and show code" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Receive alerts and show code"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Получать уведомления и показать код"
+          }
+        }
+      }
+    },
+    "Stop receiving alerts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop receiving alerts"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отключить получение уведомлений"
+          }
+        }
+      }
+    },
+    "Scan to send alerts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan to send alerts"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сканировать код для отправки уведомлений"
+          }
+        }
+      }
+    },
+    "Stop sending alerts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop sending alerts"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отключить отправку уведомлений"
+          }
+        }
+      }
+    },
+    "Show this code only to the selected person in private. To replace it, stop receiving alerts and enable them again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show this code only to the selected person in private. To replace it, stop receiving alerts and enable them again."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Покажите код только выбранному человеку наедине. Чтобы заменить код, отключите получение уведомлений и включите его снова."
+          }
+        }
+      }
+    },
+    "Scan the code on the selected iPhone in person. This lets Pact send an alert when you create a request." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan the code on the selected iPhone in person. This lets Pact send an alert when you create a request."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лично отсканируйте код с выбранного iPhone. После этого Pact сможет отправлять уведомление при создании запроса."
+          }
+        }
+      }
+    },
+    "Allow notifications in Settings first." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow notifications in Settings first."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сначала разрешите уведомления в настройках."
+          }
+        }
+      }
+    },
+    "Could not update alerts. Check iCloud, the connection and the selected device." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not update alerts. Check iCloud, the connection and the selected device."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось обновить уведомления. Проверьте iCloud, подключение и выбранное устройство."
+          }
+        }
+      }
+    },
+    "Some alerts may still arrive. Retry removal with the original iCloud account." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some alerts may still arrive. Retry removal with the original iCloud account."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уведомления могут по-прежнему приходить. Повторите удаление с исходной учётной записью iCloud."
+          }
+        }
+      }
+    },
+    "Retry removal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retry removal"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторить удаление"
+          }
+        }
+      }
+    },
+    "Ask the other person to stop sending alerts too." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask the other person to stop sending alerts too."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попросите второго участника также отключить отправку уведомлений."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
