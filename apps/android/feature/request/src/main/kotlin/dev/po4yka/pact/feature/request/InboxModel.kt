@@ -2,10 +2,12 @@
 
 package dev.po4yka.pact.feature.request
 
+import dev.po4yka.pact.core.ffi.DecisionFailure
 import dev.po4yka.pact.core.ffi.PaymentInput
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestException
+import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RequestSession
 import dev.po4yka.pact.core.ffi.SavedContact
 import kotlinx.coroutines.CoroutineScope
@@ -16,6 +18,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 /**
@@ -101,8 +104,8 @@ class InboxModel(
                     else checkNotNull(persistent).requestPayment(draft)
                 contents.sent(capsule, replaceAnswer = persistent != null)
                 mutableRoute.value = RequestRoute.Send(SendKind.Request)
-            } catch (_: RequestException) {
-                fail(InboxMessage.RequestFailed)
+            } catch (error: RequestException) {
+                fail(error, InboxMessage.RequestFailed)
             }
         }
     }
@@ -130,8 +133,8 @@ class InboxModel(
                 } else {
                     startReview(session.review(capsule), capsule)
                 }
-            } catch (_: RequestException) {
-                fail(InboxMessage.CouldNotOpen)
+            } catch (error: RequestException) {
+                fail(error, InboxMessage.CouldNotOpen)
             }
         }
     }
@@ -163,8 +166,8 @@ class InboxModel(
         launchExclusive {
             try {
                 startReview(session.review(capsule), capsule)
-            } catch (_: RequestException) {
-                fail(InboxMessage.CouldNotOpen)
+            } catch (error: RequestException) {
+                fail(error, InboxMessage.CouldNotOpen)
             }
         }
     }
@@ -189,7 +192,8 @@ class InboxModel(
         if (mutableState.value.hasContact || mutableRoute.value != RequestRoute.Inbox) return
         val parent = scope.coroutineContext[Job]
         val flowScope = CoroutineScope(scope.coroutineContext + SupervisorJob(parent))
-        val flow = PairingModel(session, flowScope, exit = ::finishPairing)
+        val flow =
+            PairingModel(session, flowScope, exit = ::finishPairing, uncertain = ::storageFailed)
         pairingScope = flowScope
         pairing = flow
         mutableRoute.value = RequestRoute.Pairing(flow)
@@ -281,11 +285,15 @@ class InboxModel(
         }
     }
 
-    private suspend fun fail(message: InboxMessage) {
+    private suspend fun fail(error: RequestException, message: InboxMessage) {
+        if (error.failure == RequestFailure.OutcomeUnknown) throw error
+        if (persistent != null && book.value == null) return
         stopReview()
         mutableRoute.value = RequestRoute.Inbox
         if (persistent == null) sync() else contents.reload(persistent, book.value?.selected)
-        mutableState.update { it.copy(message = message) }
+        val notice =
+            if (error.failure == RequestFailure.Cancelled) InboxMessage.PromptCancelled else message
+        mutableState.update { it.copy(message = notice) }
     }
 
     private fun startReview(request: PreparedRequest, capsule: ByteArray) {
@@ -309,7 +317,11 @@ class InboxModel(
             is DecisionState.Failed -> {
                 contents.incomingOpen = false
                 if (persistent == null) scope.launch { sync(leaveRoute = false) }
-                else launchExclusive { contents.reload(persistent, book.value?.selected) }
+                else if (state.failure == DecisionFailure.OutcomeUnknown) {
+                    session.lock()
+                    contents.clear()
+                    mutableBook.value = null
+                } else launchExclusive { contents.reload(persistent, book.value?.selected) }
             }
             else -> Unit
         }
@@ -365,7 +377,12 @@ class InboxModel(
     }
 
     internal fun exportRevocation() = withBook {
-        mutableRoute.value = RequestRoute.Export(RevocationText.encode(it.selfRevocation()))
+        try {
+            mutableRoute.value = RequestRoute.Export(RevocationText.encode(it.selfRevocation()))
+        } catch (error: RequestException) {
+            if (error.failure != RequestFailure.Cancelled) throw error
+            fail(error, InboxMessage.PromptCancelled)
+        }
     }
 
     internal fun applyRevocation(text: String?) = withBook {
@@ -376,6 +393,11 @@ class InboxModel(
         if (book.value != null) persistent?.let { launchExclusive { block(it) } }
     }
 
+    private fun storageFailed() {
+        lock()
+        mutableState.update { it.copy(message = InboxMessage.StorageFailed) }
+    }
+
     private fun launchExclusive(block: suspend () -> Unit) {
         if (busy) return
         busy = true
@@ -383,11 +405,7 @@ class InboxModel(
             try {
                 block()
             } catch (_: RequestException) {
-                session.lock()
-                contents.clear()
-                mutableBook.value = null
-                mutableRoute.value = RequestRoute.Inbox
-                mutableState.update { it.copy(message = InboxMessage.StorageFailed) }
+                if (isActive) storageFailed()
             } finally {
                 if (coroutineContext[Job]?.isActive == true) busy = false
             }

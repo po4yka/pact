@@ -185,6 +185,8 @@
     <string name="book_import">Применить код отзыва</string>
     <string name="book_import_body">Прочитать код из буфера обмена? Если подписи принадлежат сохранённому устройству, Pact заблокирует его на этом телефоне.</string>
     <string name="book_save">Передать код на хранение</string>
+    <string name="book_paste_rejected">Pact не удалось открыть сообщение. Проверьте выбранное устройство и сообщение.</string>
+    <string name="book_request_failed">Pact не удалось создать запрос. Проверьте выбранное устройство и его текущие запросы.</string>
     <string name="book_failed">Pact не смог подтвердить изменение. Откройте сохранённые контакты и проверьте их состояние.</string>
     <string name="book_revoked">Pact заблокировал устройство на этом телефоне.</string>
     <string name="book_invalid">Pact не смог подтвердить отзыв. Проверьте код и список контактов.</string>

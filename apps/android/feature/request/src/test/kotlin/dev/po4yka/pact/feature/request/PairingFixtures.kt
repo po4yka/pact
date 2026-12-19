@@ -135,6 +135,7 @@ internal class PairingSession(private val id: String) : RequestSession {
     var contact: String? = null
     var rejectPeer = false
     var failOn: String? = null
+    var uncertainCommit = false
     var readersMade = 0
     var failReaderProgress = false
     val readerResets: Int
@@ -214,6 +215,7 @@ internal class PairingSession(private val id: String) : RequestSession {
         paired++
         contact = peer
         stage = 0
+        if (uncertainCommit) throw RequestException(RequestFailure.OutcomeUnknown)
     }
 
     override fun qrParts(kind: QrKind, bytes: ByteArray): QrParts =

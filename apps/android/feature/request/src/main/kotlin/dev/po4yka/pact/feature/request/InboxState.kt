@@ -29,6 +29,7 @@ enum class InboxMessage {
     RequestFailed,
     Locked,
     StorageFailed,
+    PromptCancelled,
     Revoked,
     RevocationFailed,
     Cancelled,

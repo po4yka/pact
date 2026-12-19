@@ -183,6 +183,8 @@
     <string name="book_import">Apply a revocation code</string>
     <string name="book_import_body">Read the code from the clipboard? If the signatures match a saved device, Pact will block it on this phone.</string>
     <string name="book_save">Share code for safekeeping</string>
+    <string name="book_paste_rejected">Pact could not open this message. Check the selected device and the message.</string>
+    <string name="book_request_failed">Pact could not create the request. Check the selected device and its current requests.</string>
     <string name="book_failed">Pact could not confirm the change. Open saved contacts to check the current state.</string>
     <string name="book_revoked">Pact blocked the device on this phone.</string>
     <string name="book_invalid">Pact could not confirm the revocation. Check the code and the contact list.</string>

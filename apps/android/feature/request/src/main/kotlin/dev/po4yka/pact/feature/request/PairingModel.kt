@@ -100,6 +100,7 @@ class PairingModel(
     private val scope: CoroutineScope,
     private val exit: () -> Unit,
     private val partIntervalMillis: Long = PART_INTERVAL_MILLIS,
+    private val uncertain: () -> Unit = exit,
 ) {
     private val mutableState = MutableStateFlow(PairingState())
     private var busy = false
@@ -249,8 +250,8 @@ class PairingModel(
                 session.pair()
                 release()
                 mutableState.value = PairingState(PairingStep.Waiting)
-            } catch (_: RequestException) {
-                stop(StopReason.Failure)
+            } catch (error: RequestException) {
+                stopExchange(error)
             }
         }
     }
@@ -303,9 +304,17 @@ class PairingModel(
             release()
             parts = next
             show(exchange, scanned = false)
-        } catch (_: RequestException) {
-            stop(StopReason.Failure)
+        } catch (error: RequestException) {
+            stopExchange(error)
         }
+    }
+
+    private fun stopExchange(error: RequestException) {
+        if (!scope.isActive) return
+        if (error.failure == RequestFailure.OutcomeUnknown) {
+            release()
+            uncertain()
+        } else stop(StopReason.Failure)
     }
 
     private fun show(exchange: Int, scanned: Boolean) {
@@ -355,8 +364,8 @@ class PairingModel(
             pending = code
             show(exchange, scanned = true)
         } catch (error: RequestException) {
-            val rejected = error.failure == RequestFailure.Rejected
-            stop(if (rejected) StopReason.Code else StopReason.Failure)
+            if (error.failure == RequestFailure.Rejected) stop(StopReason.Code)
+            else stopExchange(error)
         } finally {
             bytes.fill(0)
         }

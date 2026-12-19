@@ -5,6 +5,7 @@ package dev.po4yka.pact.feature.request
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestException
+import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.ResumedContact
 import dev.po4yka.pact.core.ffi.SavedContact
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -90,7 +91,8 @@ internal class InboxContents(
                 try {
                     engine.applyRevocation(bytes)
                     InboxMessage.Revoked
-                } catch (_: RequestException) {
+                } catch (error: RequestException) {
+                    if (error.failure == RequestFailure.OutcomeUnknown) throw error
                     InboxMessage.RevocationFailed
                 }
             reload(engine)

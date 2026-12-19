@@ -87,7 +87,7 @@ fun InboxScreen(
             contentPadding = padding,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            state.message?.let { item { MessageText(it, contactLabel) } }
+            state.message?.let { item { MessageText(it, contactLabel, durable) } }
             when {
                 directory -> directorySelection(state, contactLabel)
                 !state.hasContact -> noContact(actions, !durable || unlocked, hasDevices)
@@ -253,20 +253,24 @@ private fun InfoText(text: String) {
 }
 
 @Composable
-private fun MessageText(message: InboxMessage, contactLabel: String) {
+private fun MessageText(message: InboxMessage, contactLabel: String, durable: Boolean) {
     val text =
         when (message) {
             InboxMessage.NotSendable -> stringResource(R.string.book_not_sendable)
             InboxMessage.Locked -> stringResource(R.string.book_locked)
+            InboxMessage.PromptCancelled -> stringResource(R.string.failure_cancelled)
             InboxMessage.StorageFailed -> stringResource(R.string.book_failed)
             InboxMessage.Revoked -> stringResource(R.string.book_revoked)
             InboxMessage.RevocationFailed -> stringResource(R.string.book_invalid)
             InboxMessage.Cancelled -> stringResource(R.string.book_cancelled)
             InboxMessage.HistoryCleared -> stringResource(R.string.history_cleared)
             InboxMessage.NothingUsable -> stringResource(R.string.inbox_paste_nothing)
-            InboxMessage.CouldNotOpen -> stringResource(R.string.inbox_paste_rejected, contactLabel)
+            InboxMessage.CouldNotOpen ->
+                if (durable) stringResource(R.string.book_paste_rejected)
+                else stringResource(R.string.inbox_paste_rejected, contactLabel)
             InboxMessage.RequestFailed ->
-                stringResource(R.string.inbox_request_failed, contactLabel)
+                if (durable) stringResource(R.string.book_request_failed)
+                else stringResource(R.string.inbox_request_failed, contactLabel)
         }
     Text(
         text,

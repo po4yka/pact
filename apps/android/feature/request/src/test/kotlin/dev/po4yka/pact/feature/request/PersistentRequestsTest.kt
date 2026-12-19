@@ -4,6 +4,8 @@ package dev.po4yka.pact.feature.request
 
 import dev.po4yka.pact.core.ffi.PaymentInput
 import dev.po4yka.pact.core.ffi.PersistentRequests
+import dev.po4yka.pact.core.ffi.RequestException
+import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RequestRecord
 import dev.po4yka.pact.core.ffi.RequestSession
 import dev.po4yka.pact.core.ffi.ResumedContact
@@ -58,6 +60,55 @@ class PersistentRequestsTest {
         assertEquals(1, prompts)
         assertNull(model.book.value)
         assertEquals(InboxMessage.Locked, model.state.value.message)
+    }
+
+    @Test
+    fun anUncertainRequestOrRevocationClosesTheDirectoryUntilAnotherUnlock() = runTest {
+        val directory = Directory()
+        val engine =
+            object : PersistentRequests by directory {
+                override suspend fun request(): ByteArray =
+                    throw RequestException(RequestFailure.OutcomeUnknown)
+
+                override suspend fun applyRevocation(event: ByteArray): Unit =
+                    throw RequestException(RequestFailure.OutcomeUnknown)
+            }
+        val model = InboxModel(engine, backgroundScope, authorizeDirectory = { true })
+        model.unlock()
+        runCurrent()
+        model.select(directory.first)
+        runCurrent()
+        model.cancel()
+        runCurrent()
+        model.sendContactCheck()
+        runCurrent()
+        assertEquals(InboxMessage.StorageFailed, model.state.value.message)
+        assertNull(model.book.value)
+        assertNull(model.textToSend(SendKind.Request))
+        model.unlock()
+        runCurrent()
+        assertTrue(model.book.value != null)
+        model.applyRevocation(RevocationText.encode(byteArrayOf(1)))
+        runCurrent()
+        assertEquals(InboxMessage.StorageFailed, model.state.value.message)
+        assertNull(model.book.value)
+    }
+
+    @Test
+    fun cancellingTheRevocationPromptReportsNoStorageFailure() = runTest {
+        val engine =
+            object : PersistentRequests by Directory() {
+                override suspend fun selfRevocation(): ByteArray =
+                    throw RequestException(RequestFailure.Cancelled)
+            }
+        val model = InboxModel(engine, backgroundScope, authorizeDirectory = { true })
+        model.unlock()
+        runCurrent()
+        model.exportRevocation()
+        runCurrent()
+        assertEquals(InboxMessage.PromptCancelled, model.state.value.message)
+        assertTrue(model.book.value != null)
+        assertEquals(RequestRoute.Inbox, model.route.value)
     }
 
     @Test
