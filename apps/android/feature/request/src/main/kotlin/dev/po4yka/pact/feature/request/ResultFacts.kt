@@ -116,9 +116,9 @@ private fun freshLabel(subject: FactSubject.Fresh, status: FactStatus): String {
     val delay = subject.delaySeconds
     return when {
         status == FactStatus.Failed -> stringResource(R.string.fact_fresh_failed)
-        status == FactStatus.NeedsAttention -> stringResource(R.string.fact_fresh_check)
         subject.profile == Freshness.Deferred && delay != null ->
             stringResource(R.string.fact_fresh_delay, delayText(delay))
+        status == FactStatus.NeedsAttention -> stringResource(R.string.fact_fresh_check)
         else -> stringResource(R.string.fact_fresh_current)
     }
 }

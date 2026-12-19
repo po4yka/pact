@@ -36,6 +36,7 @@ import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.Freshness
 import dev.po4yka.pact.core.ffi.KeyData
 import dev.po4yka.pact.core.ffi.SignedAnswer
+import dev.po4yka.pact.core.ffi.TrustState
 import java.time.Duration
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -84,6 +85,20 @@ class ReviewScreenTest {
         compose.onNodeWithText("Decline request").assertIsEnabled()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/review_contact_check.png")
+    }
+
+    @Test
+    fun anIntroducedRequesterHasNoInPersonVerificationBeforePaymentApproval() {
+        val request = request(terms = CLAIM, requesterTrust = TrustState.Introduced)
+        show(
+            model(request, ReviewContact(request.requesterDevice, request.requesterTrust)),
+            DecisionState.Reviewing,
+        )
+        compose
+            .onNodeWithText("A linked phone introduced this contact.", substring = true)
+            .assertIsDisplayed()
+        compose.onNodeWithText("Verified in person").assertDoesNotExist()
+        compose.onNodeWithText(APPROVE_CLAIM).performScrollTo().assertIsEnabled()
     }
 
     @Test
@@ -205,10 +220,7 @@ class ReviewScreenTest {
         val review =
             ReviewModel(
                 SPOOFED_REQUEST,
-                ReviewContact(
-                    SPOOFED_REQUEST.requesterDevice,
-                    SPOOFED_REQUEST.requesterTrust.presentation(),
-                ),
+                ReviewContact(SPOOFED_REQUEST.requesterDevice, SPOOFED_REQUEST.requesterTrust),
             )
         compose.setContent {
             Themed {

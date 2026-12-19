@@ -58,6 +58,7 @@ internal fun RotationActions(
                 R.string.rotation_open,
                 contact.label + "\n" + stringResource(R.string.rotation_open_note),
                 operation,
+                failure = R.string.rotation_failure,
             ) { packet ->
                 step = null
                 step = devices.advanceRotation(contact, packet)
@@ -87,7 +88,7 @@ internal fun RotationStep(
     Text(contact.label, Modifier.sensitiveData())
     if (step.packet.isNotEmpty()) {
         TransferButton(R.string.rotation_deliver) {
-            output(DeviceDocument(instructions, step.packet))
+            output(DeviceDocument(instructions, step.packet, contact.label))
         }
     }
     if (step.phase != RotationPhase.Offer && step.phase != RotationPhase.Challenge) {

@@ -10,6 +10,8 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import dev.po4yka.pact.core.ffi.ContactIntroduction
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -62,6 +64,14 @@ class IntroductionActionsTest {
             )
         val steps = 1..recipients.size
         assertEquals(recipients, steps.map(::introductionDestination))
+        for (step in steps) {
+            val packet = byteArrayOf(step.toByte())
+            val saved = ContactIntroduction("Phone", "ID-$step", step, packet)
+            val document = checkNotNull(saved.document())
+            assertEquals("Phone · ID-$step", document.recipient)
+            assertArrayEquals(packet, document.bytes)
+            assertNull(ContactIntroduction("Phone", "ID-$step", step, byteArrayOf()).document())
+        }
         assertEquals(R.string.intro_consent, introductionQuestion(steps.first))
         assertEquals(R.string.intro_finish, introductionQuestion(steps.last))
         for (step in listOf(0, steps.last + 1, Int.MAX_VALUE)) {

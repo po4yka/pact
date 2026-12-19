@@ -96,7 +96,8 @@ class ApprovalMappingTest {
                     .toModel()
                     .requesterTrust
             }
-        assertEquals(TrustState.entries, mapped)
+        // Only the trial adapter supports introductions.
+        assertEquals(TrustState.entries - TrustState.Introduced, mapped)
     }
 
     @Test

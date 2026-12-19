@@ -195,8 +195,9 @@ internal fun DeliverDeviceDocument(
     AlertDialog(
         onDismissRequest = close,
         text = {
-            Column {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
                 Text(stringResource(document.body))
+                document.recipient?.let { Text(it, Modifier.sensitiveData()) }
                 TransferButton(R.string.device_save, save)
                 TransferButton(R.string.device_share) {
                     scope.launch {

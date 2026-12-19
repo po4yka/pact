@@ -58,6 +58,12 @@ internal fun introductionDestination(step: Int): Int? =
         else -> null
     }
 
+internal fun ContactIntroduction.document(): DeviceDocument? {
+    val message = introductionDestination(step) ?: return null
+    if (packet.isEmpty()) return null
+    return DeviceDocument(message, packet, "$peerName · $peerId")
+}
+
 @Composable
 internal fun IntroductionActions(
     book: ContactBook,
@@ -71,13 +77,13 @@ internal fun IntroductionActions(
     Text(stringResource(R.string.intro_guide))
     val selected = book.selected
     val deliver: (ContactIntroduction?) -> Unit = { value ->
-        val message = value?.let { introductionDestination(it.step) }
+        val document = value?.document()
         when {
             value == null -> operation.notice = R.string.intro_empty
             value.step == INTRODUCTION_COMPLETE && value.packet.isEmpty() ->
                 operation.notice = R.string.intro_done
-            message == null || value.packet.isEmpty() -> operation.notice = R.string.intro_error
-            else -> output(DeviceDocument(message, value.packet))
+            document == null -> operation.notice = R.string.intro_error
+            else -> output(document)
         }
     }
     if (selected != null) {

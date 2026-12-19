@@ -78,6 +78,9 @@ public enum class TrustState {
 
     /** New keys are in verification after loss of access. */
     RecoveryPending,
+
+    /** A linked phone introduced the contact without an in-person comparison (trial only). */
+    Introduced,
 }
 
 /** The terms of a request, by intent type (docs/ARCHITECTURE.md §7.1). */

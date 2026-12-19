@@ -150,4 +150,5 @@ private fun TrialTrustState.toModel(): TrustState =
         TrialTrustState.SUSPENDED -> TrustState.Suspended
         TrialTrustState.REVOKED -> TrustState.Revoked
         TrialTrustState.RECOVERY_PENDING -> TrustState.RecoveryPending
+        TrialTrustState.INTRODUCED -> TrustState.Introduced
     }

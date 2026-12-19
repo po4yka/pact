@@ -2,4 +2,4 @@
 
 package dev.po4yka.pact.feature.request
 
-internal class DeviceDocument(val body: Int, val bytes: ByteArray)
+internal class DeviceDocument(val body: Int, val bytes: ByteArray, val recipient: String? = null)

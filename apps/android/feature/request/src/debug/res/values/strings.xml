@@ -125,7 +125,7 @@ Second %3$s · %4$s</string>
     <string name="intro_challenge">Start a direct key check with this linked phone? The primary phone cannot answer for it.</string>
     <string name="intro_answer">Answer this contact’s key check and ask them to confirm their key?</string>
     <string name="intro_finish">Add this device after direct key confirmation? This introduction does not include an in-person comparison.</string>
-    <string name="intro_to_contact">Send this file to the selected contact.</string>
+    <string name="intro_to_contact">Send this file directly to the contact below.</string>
     <string name="intro_to_primary">Send this file to the primary phone.</string>
     <string name="intro_to_link">Send this file to the linked phone.</string>
     <string name="intro_last">Contact added. Send this last file to the linked phone to finish its check.</string>

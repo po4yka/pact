@@ -11,6 +11,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.po4yka.pact.core.ffi.DeviceRotation
 import dev.po4yka.pact.core.ffi.RotationPhase
 import org.junit.Assert.assertArrayEquals
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -43,16 +44,17 @@ class RotationActionsTest {
     fun aSavedChallengeIsSharedWithoutStartingANewChange() {
         val peer = Directory().first
         val step = DeviceRotation(RotationPhase.Challenge, byteArrayOf(1, 2))
-        var sent: ByteArray? = null
+        var sent: DeviceDocument? = null
         compose.setContent {
             Themed {
                 Column {
-                    RotationStep(peer, step, { sent = it.bytes }) { error("Unexpected new offer") }
+                    RotationStep(peer, step, { sent = it }) { error("Unexpected new offer") }
                 }
             }
         }
         compose.onNodeWithText("Create a key offer").assertDoesNotExist()
         compose.onNodeWithText("Save or share key change file").performClick()
-        assertArrayEquals(step.packet, sent)
+        assertArrayEquals(step.packet, sent?.bytes)
+        assertEquals(peer.label, sent?.recipient)
     }
 }
