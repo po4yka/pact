@@ -96,10 +96,10 @@ internal constructor(
     private fun migrate(key: ByteArray) {
         val previous = files.load()
         try {
-            if (previous.firstOrNull() == LEGACY) {
-                files.commit(previous, seal(SecretKeySpec(key, "AES"), previous))
+            if (previous.firstOrNull() == Envelope.LEGACY) {
+                files.commit(previous, Envelope.seal(SecretKeySpec(key, "AES"), previous))
             } else if (previous.isNotEmpty()) {
-                open(SecretKeySpec(key, "AES"), previous).fill(0)
+                Envelope.open(SecretKeySpec(key, "AES"), previous).fill(0)
                 files.finishRecovery(previous)
             }
         } finally {
@@ -115,18 +115,18 @@ internal constructor(
 
     private fun sessionKey() = checkNotNull(active.get()).key()
 
-    override fun load(): ByteArray = open(sessionKey(), files.load())
+    override fun load(): ByteArray = Envelope.open(sessionKey(), files.load())
 
     override fun commit(expected: ByteArray, next: ByteArray) {
         val key = sessionKey()
         val old = files.load()
-        val plain = open(key, old)
+        val plain = Envelope.open(key, old)
         try {
             check(MessageDigest.isEqual(plain, expected))
         } finally {
             plain.fill(0)
         }
-        files.commit(old, seal(key, next))
+        files.commit(old, Envelope.seal(key, next))
     }
 
     private class Access {
@@ -161,9 +161,9 @@ internal constructor(
         }
     }
 
-    internal companion object {
+    private object Envelope {
         private const val TRANSFORMATION = "AES/GCM/NoPadding"
-        private const val LEGACY = 0x87.toByte()
+        const val LEGACY = 0x87.toByte()
         private const val VERSION: Byte = 1
         private const val IV_BYTES = 12
         private const val HEADER = 1 + IV_BYTES
@@ -171,7 +171,7 @@ internal constructor(
         private const val MAX_BYTES = 4 * 1024 * 1024
         const val MAX_ENVELOPE = MAX_BYTES + HEADER + TAG_BYTES
 
-        private fun seal(key: SecretKeySpec, bytes: ByteArray): ByteArray {
+        fun seal(key: SecretKeySpec, bytes: ByteArray): ByteArray {
             require(bytes.size in 1..MAX_BYTES)
             val cipher = Cipher.getInstance(TRANSFORMATION)
             cipher.init(Cipher.ENCRYPT_MODE, key)
@@ -179,7 +179,7 @@ internal constructor(
             return byteArrayOf(VERSION) + cipher.iv + cipher.doFinal(bytes)
         }
 
-        private fun open(key: SecretKeySpec, bytes: ByteArray): ByteArray {
+        fun open(key: SecretKeySpec, bytes: ByteArray): ByteArray {
             if (bytes.isEmpty()) return bytes
             check(bytes.first() == VERSION && bytes.size in (HEADER + TAG_BYTES + 1)..MAX_ENVELOPE)
             val cipher = Cipher.getInstance(TRANSFORMATION)
@@ -190,5 +190,9 @@ internal constructor(
             )
             return cipher.doFinal(bytes, HEADER, bytes.size - HEADER)
         }
+    }
+
+    internal companion object {
+        const val MAX_ENVELOPE = Envelope.MAX_ENVELOPE
     }
 }

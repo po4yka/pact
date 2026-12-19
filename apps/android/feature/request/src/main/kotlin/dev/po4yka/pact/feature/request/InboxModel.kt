@@ -401,7 +401,7 @@ class InboxModel(
             } catch (_: RequestException) {
                 if (isActive) storageFailed()
             } finally {
-                if (coroutineContext[Job]?.isActive == true) busy = false
+                if (isActive) busy = false
             }
         }
     }
