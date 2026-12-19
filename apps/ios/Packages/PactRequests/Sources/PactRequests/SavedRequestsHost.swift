@@ -2,7 +2,6 @@
 
 import Foundation
 import PactCoreFFI
-import PactDesign
 public import SwiftUI
 
 /// The directory, with the selected inbox in the Requests tab.
