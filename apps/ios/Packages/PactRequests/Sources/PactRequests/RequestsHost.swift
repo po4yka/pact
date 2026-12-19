@@ -40,7 +40,7 @@ public struct RequestsHost: View {
             InboxScreen(
                 model: model,
                 onEndSession: onEndSession,
-                canPair: scanner != nil,
+                canPair: scanner != nil && directory == nil,
                 directory: directory
             )
             .navigationDestination(for: InboxRoute.self) { route in

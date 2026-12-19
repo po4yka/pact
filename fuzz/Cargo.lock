@@ -827,6 +827,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "pact-transport"
+version = "0.1.0"
+dependencies = [
+ "pact-codec",
+ "pact-crypto",
+ "pact-types",
+]
+
+[[package]]
 name = "pact-trial"
 version = "0.1.0"
 dependencies = [
@@ -835,6 +844,7 @@ dependencies = [
  "pact-codec",
  "pact-crypto",
  "pact-protocol",
+ "pact-transport",
  "pact-trust",
  "pact-types",
  "sha2",

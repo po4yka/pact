@@ -15,6 +15,7 @@ import SwiftUI
 struct ConfirmationSheet: View {
     let title: LocalizedStringResource
     let message: LocalizedStringResource
+    var detail: String? = nil
     let action: LocalizedStringResource
     let destructive: Bool
     let identifier: String
@@ -28,6 +29,7 @@ struct ConfirmationSheet: View {
                 Section {
                     Text(message)
                         .accessibilityIdentifier("\(identifier).message")
+                    if let detail { Text(verbatim: detail).font(.body.monospaced()) }
                 }
                 Section {
                     VStack(spacing: 12) {

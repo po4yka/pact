@@ -14,6 +14,7 @@
 
 #![forbid(unsafe_code)]
 
+pub mod portable;
 pub mod provider;
 pub mod secret;
 pub mod secure_storage;

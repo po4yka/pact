@@ -843,9 +843,47 @@ internal object IntegrityCheckingUniffiLib {
     }
 
     internal fun ensureInitialized() = Unit
+    external fun uniffi_pact_trial_checksum_func_trial_check_archive(
+    ): Int
     external fun uniffi_pact_trial_checksum_func_trial_device_name(
     ): Int
     external fun uniffi_pact_trial_checksum_func_trial_payment_preview(
+    ): Int
+    external fun uniffi_pact_trial_checksum_func_trial_file(
+    ): Int
+    external fun uniffi_pact_trial_checksum_func_trial_radio_append(
+    ): Int
+    external fun uniffi_pact_trial_checksum_func_trial_radio_frame(
+    ): Int
+    external fun uniffi_pact_trial_checksum_func_trial_radio_key(
+    ): Int
+    external fun uniffi_pact_trial_checksum_func_trial_radio_open(
+    ): Int
+    external fun uniffi_pact_trial_checksum_func_trial_radio_seal(
+    ): Int
+    external fun uniffi_pact_trial_checksum_func_trial_radio_service(
+    ): Int
+    external fun uniffi_pact_trial_checksum_func_trial_read_file(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialarchive_file(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialarchive_take_recovery_key(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_clear_recovered_data(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_export_archive(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_recovered_data(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_restore_archive(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_accept_device(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_admit_device(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_device_links(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_device_proof(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_accept(
     ): Int
@@ -955,6 +993,14 @@ internal object UniffiLib {
     }
 
     internal fun ensureInitialized() = Unit
+    external fun uniffi_pact_trial_fn_clone_trialarchive(`handle`: Long,uniffi_out_err: Pointer,
+    ): Long
+    external fun uniffi_pact_trial_fn_free_trialarchive(`handle`: Long,uniffi_out_err: Pointer,
+    ): Unit
+    external fun uniffi_pact_trial_fn_method_trialarchive_file(`ptr`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialarchive_take_recovery_key(`ptr`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_clone_trialexchange(`handle`: Long,uniffi_out_err: Pointer,
     ): Long
     external fun uniffi_pact_trial_fn_free_trialexchange(`handle`: Long,uniffi_out_err: Pointer,
@@ -963,6 +1009,22 @@ internal object UniffiLib {
     ): Long
     external fun uniffi_pact_trial_fn_constructor_trialexchange_persistent(`native`: Long,`authorizationPrompts`: Byte,`store`: Long,uniffi_out_err: Pointer,
     ): Long
+    external fun uniffi_pact_trial_fn_method_trialexchange_clear_recovered_data(`ptr`: Long,uniffi_out_err: Pointer,
+    ): Unit
+    external fun uniffi_pact_trial_fn_method_trialexchange_export_archive(`ptr`: Long,`haptics`: Byte,uniffi_out_err: Pointer,
+    ): Long
+    external fun uniffi_pact_trial_fn_method_trialexchange_recovered_data(`ptr`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_restore_archive(`ptr`: Long,`file`: RustBuffer.ByValue,`recoveryKey`: RustBuffer.ByValue,`deviceName`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_accept_device(`ptr`: Long,`event`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): Unit
+    external fun uniffi_pact_trial_fn_method_trialexchange_admit_device(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,`proof`: RustBuffer.ByValue,`signer`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_device_links(`ptr`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_device_proof(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,`signer`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_accept(`ptr`: Long,`reply`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_compare(`ptr`: Long,`peer`: RustBuffer.ByValue,uniffi_out_err: Pointer,
@@ -1037,9 +1099,27 @@ internal object UniffiLib {
     ): Unit
     external fun uniffi_pact_trial_fn_init_callback_vtable_trialmanagement(`vtable`: UniffiVTableCallbackInterfaceTrialManagement,
     ): Unit
+    external fun uniffi_pact_trial_fn_func_trial_check_archive(`file`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): Unit
     external fun uniffi_pact_trial_fn_func_trial_device_name(`raw`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_func_trial_payment_preview(`payment`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_func_trial_file(`packet`: RustBuffer.ByValue,`revocation`: Byte,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_func_trial_radio_append(`partial`: RustBuffer.ByValue,`frame`: RustBuffer.ByValue,`total`: Int,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_func_trial_radio_frame(`sealed`: RustBuffer.ByValue,`offset`: Int,`limit`: Int,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_func_trial_radio_key(uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_func_trial_radio_open(`key`: RustBuffer.ByValue,`sealed`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_func_trial_radio_seal(`key`: RustBuffer.ByValue,`file`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_func_trial_radio_service(`key`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_func_trial_read_file(`file`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun ffi_pact_trial_rustbuffer_alloc(`size`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
@@ -1160,10 +1240,67 @@ private fun uniffiCheckContractApiVersion(lib: IntegrityCheckingUniffiLib) {
 }
 @Suppress("UNUSED_PARAMETER")
 private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
+    if ((lib.uniffi_pact_trial_checksum_func_trial_check_archive() and 0xFFFF) != 28365) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_pact_trial_checksum_func_trial_device_name() and 0xFFFF) != 43859) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_func_trial_payment_preview() and 0xFFFF) != 33054) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_func_trial_file() and 0xFFFF) != 64541) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_func_trial_radio_append() and 0xFFFF) != 28710) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_func_trial_radio_frame() and 0xFFFF) != 49947) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_func_trial_radio_key() and 0xFFFF) != 34403) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_func_trial_radio_open() and 0xFFFF) != 13483) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_func_trial_radio_seal() and 0xFFFF) != 14617) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_func_trial_radio_service() and 0xFFFF) != 3089) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_func_trial_read_file() and 0xFFFF) != 51592) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialarchive_file() and 0xFFFF) != 32473) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialarchive_take_recovery_key() and 0xFFFF) != 41854) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_clear_recovered_data() and 0xFFFF) != 23308) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_export_archive() and 0xFFFF) != 9183) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_recovered_data() and 0xFFFF) != 42192) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_restore_archive() and 0xFFFF) != 16529) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_accept_device() and 0xFFFF) != 54868) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_admit_device() and 0xFFFF) != 44006) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_device_links() and 0xFFFF) != 15534) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_device_proof() and 0xFFFF) != 53271) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_accept() and 0xFFFF) != 13086) {
@@ -1792,6 +1929,313 @@ public object FfiConverterTimestamp: FfiConverterRustBuffer<java.time.Instant> {
 
 
 /**
+ * A sealed archive with a single-use recovery key held by Rust.
+ */
+public interface TrialArchiveInterface {
+
+    /**
+     * Returns only the authenticated ciphertext and public header.
+     *
+     * # Errors
+     * A closed session cannot start another save.
+     */
+    fun `file`(): kotlin.ByteArray
+
+    /**
+     * Shows the key once, separately from the file. Never log the returned text.
+     *
+     * # Errors
+     * Rejects a closed exchange or a repeated read.
+     */
+    fun `takeRecoveryKey`(): kotlin.String
+
+    companion object
+}
+
+/**
+ * A sealed archive with a single-use recovery key held by Rust.
+ */
+open class TrialArchive: Disposable, AutoCloseable, TrialArchiveInterface
+{
+
+    @Suppress("UNUSED_PARAMETER")
+    /**
+     * @suppress
+     */
+    constructor(withHandle: UniffiWithHandle, handle: Long) {
+        this.handle = handle
+        this.cleanable = UniffiLib.CLEANER.register(this, UniffiCleanAction(handle))
+    }
+
+    /**
+     * @suppress
+     *
+     * This constructor can be used to instantiate a fake object. Only used for tests. Any
+     * attempt to actually use an object constructed this way will fail as there is no
+     * connected Rust object.
+     */
+    @Suppress("UNUSED_PARAMETER")
+    constructor(noHandle: NoHandle) {
+        this.handle = 0
+        this.cleanable = null
+    }
+
+    protected val handle: Long
+    protected val cleanable: UniffiCleaner.Cleanable?
+
+    private val wasDestroyed = AtomicBoolean(false)
+    private val callCounter = AtomicLong(1)
+
+    /**
+     * Whether the current object has been destroyed and its reference is gone in the Rust side.
+     */
+    val uniffiIsDestroyed: Boolean get() = wasDestroyed.get()
+
+    override fun destroy() {
+        // Only allow a single call to this method.
+        // TODO: maybe we should log a warning if called more than once?
+        if (this.wasDestroyed.compareAndSet(false, true)) {
+            // This decrement always matches the initial count of 1 given at creation time.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    @Synchronized
+    override fun close() {
+        this.destroy()
+    }
+
+    internal inline fun <R> callWithHandle(block: (handle: Long) -> R): R {
+        // Check and increment the call counter, to keep the object alive.
+        // This needs a compare-and-set retry loop in case of concurrent updates.
+        do {
+            val c = this.callCounter.get()
+            if (c == 0L) {
+                throw IllegalStateException("${this.javaClass.simpleName} object has already been destroyed")
+            }
+            if (c == Long.MAX_VALUE) {
+                throw IllegalStateException("${this.javaClass.simpleName} call counter would overflow")
+            }
+        } while (! this.callCounter.compareAndSet(c, c + 1L))
+        // Now we can safely do the method call without the handle being freed concurrently.
+        try {
+            return block(this.uniffiCloneHandle())
+        } finally {
+            // This decrement always matches the increment we performed above.
+            if (this.callCounter.decrementAndGet() == 0L) {
+                cleanable?.clean()
+            }
+        }
+    }
+
+    // Use a static inner class instead of a closure so as not to accidentally
+    // capture `this` as part of the cleanable's action.
+    private class UniffiCleanAction(private val handle: Long) : Runnable {
+        override fun run() {
+            if (handle == 0.toLong()) {
+                // Fake object created with `NoHandle`, don't try to free.
+                return;
+            }
+            uniffiRustCall { status ->
+                UniffiLib.uniffi_pact_trial_fn_free_trialarchive(handle, status)
+            }
+        }
+    }
+
+    /**
+     * @suppress
+     */
+    fun uniffiCloneHandle(): Long {
+        if (handle == 0.toLong()) {
+            throw InternalException("uniffiCloneHandle() called on NoHandle object");
+        }
+        return uniffiRustCall() { status ->
+            UniffiLib.uniffi_pact_trial_fn_clone_trialarchive(handle, status).also {
+                // Use a reachability fence to ensure this object isn't finalized while `handle` is
+                // "in-flight" to the Rust side of things.  Otherwise, it's possible that the GC could
+                // finalize this object and free the handle before Rust can clone it.
+                java.lang.ref.Reference.reachabilityFence(this)
+            }
+        }
+    }
+
+
+    /**
+     * Returns only the authenticated ciphertext and public header.
+     *
+     * # Errors
+     * A closed session cannot start another save.
+     */
+    @Throws(TrialException::class)override fun `file`(): kotlin.ByteArray {
+            return FfiConverterByteArray.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialarchive_file(
+        it,
+        _status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Shows the key once, separately from the file. Never log the returned text.
+     *
+     * # Errors
+     * Rejects a closed exchange or a repeated read.
+     */
+    @Throws(TrialException::class)override fun `takeRecoveryKey`(): kotlin.String {
+            return FfiConverterString.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialarchive_take_recovery_key(
+        it,
+        _status)
+}
+    }
+    )
+    }
+
+
+
+
+
+
+
+
+
+    /**
+     * @suppress
+     */
+    companion object
+
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialArchive: FfiConverter<TrialArchive, Long> {
+    override fun lower(value: TrialArchive): Long {
+        return value.uniffiCloneHandle()
+    }
+
+    override fun lift(value: Long): TrialArchive {
+        return TrialArchive(UniffiWithHandle, value)
+    }
+
+    override fun read(buf: ByteBuffer): TrialArchive {
+        return lift(buf.getLong())
+    }
+
+    override fun allocationSize(value: TrialArchive) = 8UL
+
+    override fun write(value: TrialArchive, buf: ByteBuffer) {
+        buf.putLong(lower(value))
+    }
+}
+
+
+// This template implements a class for working with a Rust struct via a handle
+// to the live Rust struct on the other side of the FFI.
+//
+// There's some subtlety here, because we have to be careful not to operate on a Rust
+// struct after it has been dropped, and because we must expose a public API for freeing
+// theq Kotlin wrapper object in lieu of reliable finalizers. The core requirements are:
+//
+//   * Each instance holds an opaque handle to the underlying Rust struct.
+//     Method calls need to read this handle from the object's state and pass it in to
+//     the Rust FFI.
+//
+//   * When an instance is no longer needed, its handle should be passed to a
+//     special destructor function provided by the Rust FFI, which will drop the
+//     underlying Rust struct.
+//
+//   * Given an instance, calling code is expected to call the special
+//     `destroy` method in order to free it after use, either by calling it explicitly
+//     or by using a higher-level helper like the `use` method. Failing to do so risks
+//     leaking the underlying Rust struct.
+//
+//   * We can't assume that calling code will do the right thing, and must be prepared
+//     to handle Kotlin method calls executing concurrently with or even after a call to
+//     `destroy`, and to handle multiple (possibly concurrent!) calls to `destroy`.
+//
+//   * We must never allow Rust code to operate on the underlying Rust struct after
+//     the destructor has been called, and must never call the destructor more than once.
+//     Doing so may trigger memory unsafety.
+//
+//   * To mitigate many of the risks of leaking memory and use-after-free unsafety, a `Cleaner`
+//     is implemented to call the destructor when the Kotlin object becomes unreachable.
+//     This is done in a background thread. This is not a panacea, and client code should be aware that
+//      1. the thread may starve if some there are objects that have poorly performing
+//     `drop` methods or do significant work in their `drop` methods.
+//      2. the thread is shared across the whole library. This can be tuned by using `android_cleaner = true`,
+//         or `android = true` in the [`kotlin` section of the `uniffi.toml` file](https://mozilla.github.io/uniffi-rs/kotlin/configuration.html).
+//
+// If we try to implement this with mutual exclusion on access to the handle, there is the
+// possibility of a race between a method call and a concurrent call to `destroy`:
+//
+//    * Thread A starts a method call, reads the value of the handle, but is interrupted
+//      before it can pass the handle over the FFI to Rust.
+//    * Thread B calls `destroy` and frees the underlying Rust struct.
+//    * Thread A resumes, passing the already-read handle value to Rust and triggering
+//      a use-after-free.
+//
+// One possible solution would be to use a `ReadWriteLock`, with each method call taking
+// a read lock (and thus allowed to run concurrently) and the special `destroy` method
+// taking a write lock (and thus blocking on live method calls). However, we aim not to
+// generate methods with any hidden blocking semantics, and a `destroy` method that might
+// block if called incorrectly seems to meet that bar.
+//
+// So, we achieve our goals by giving each instance an associated `AtomicLong` counter to track
+// the number of in-flight method calls, and an `AtomicBoolean` flag to indicate whether `destroy`
+// has been called. These are updated according to the following rules:
+//
+//    * The initial value of the counter is 1, indicating a live object with no in-flight calls.
+//      The initial value for the flag is false.
+//
+//    * At the start of each method call, we atomically check the counter.
+//      If it is 0 then the underlying Rust struct has already been destroyed and the call is aborted.
+//      If it is nonzero them we atomically increment it by 1 and proceed with the method call.
+//
+//    * At the end of each method call, we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+//    * When `destroy` is called, we atomically flip the flag from false to true.
+//      If the flag was already true we silently fail.
+//      Otherwise we atomically decrement and check the counter.
+//      If it has reached zero then we destroy the underlying Rust struct.
+//
+// Astute readers may observe that this all sounds very similar to the way that Rust's `Arc<T>` works,
+// and indeed it is, with the addition of a flag to guard against multiple calls to `destroy`.
+//
+// The overall effect is that the underlying Rust struct is destroyed only when `destroy` has been
+// called *and* all in-flight method calls have completed, avoiding violating any of the expectations
+// of the underlying Rust code.
+//
+// This makes a cleaner a better alternative to _not_ calling `destroy()` as
+// and when the object is finished with, but the abstraction is not perfect: if the Rust object's `drop`
+// method is slow, and/or there are many objects to cleanup, and it's on a low end Android device, then the cleaner
+// thread may be starved, and the app will leak memory.
+//
+// In this case, `destroy`ing manually may be a better solution.
+//
+// The cleaner can live side by side with the manual calling of `destroy`. In the order of responsiveness, uniffi objects
+// with Rust peers are reclaimed:
+//
+// 1. By calling the `destroy` method of the object, which calls `rustObject.free()`. If that doesn't happen:
+// 2. When the object becomes unreachable, AND the Cleaner thread gets to call `rustObject.free()`. If the thread is starved then:
+// 3. The memory is reclaimed when the process terminates.
+//
+// [1] https://stackoverflow.com/questions/24376768/can-java-finalize-an-object-when-it-is-still-in-scope/24380219
+//
+
+
+/**
  * Candidate of ADR-038, for debug and trial builds only. The pairing
  * session of two devices. Each error inside a call closes the exchange, and
  * the platform makes a new one. A call that fails before it reaches the
@@ -1801,6 +2245,78 @@ public object FfiConverterTimestamp: FfiConverterRustBuffer<java.time.Instant> {
  * drops the session and the contact.
  */
 public interface TrialExchangeInterface {
+
+    /**
+     * Removes all imported records and leaves paired contacts intact.
+     *
+     * # Errors
+     * Fails on storage, clock or session errors.
+     */
+    fun `clearRecoveredData`()
+
+    /**
+     * Exports completed history, settings and contact descriptions after explicit consent.
+     *
+     * # Errors
+     * Fails on invalid state, size limits, entropy failure, lock or a stale journal.
+     */
+    fun `exportArchive`(`haptics`: kotlin.Boolean): TrialArchive
+
+    /**
+     * Reads historical data without selecting a contact or granting authority.
+     *
+     * # Errors
+     * Fails on storage, clock or session errors.
+     */
+    fun `recoveredData`(): TrialRecovery
+
+    /**
+     * Restores all records together under a newly created local identity.
+     * The original device cannot authorize actions on this installation.
+     *
+     * # Errors
+     * Rejects an existing identity, wrong key, invalid records or failed commit.
+     */
+    fun `restoreArchive`(`file`: kotlin.ByteArray, `recoveryKey`: kotlin.String, `deviceName`: kotlin.String): TrialRecovery
+
+    /**
+     * Record a public admission between two locally verified devices.
+     * A repeat of the same event does not create a second record.
+     *
+     * # Errors
+     *
+     * Fails on missing pins, invalid endorsements, revoked devices or conflicts.
+     */
+    fun `acceptDevice`(`event`: kotlin.ByteArray)
+
+    /**
+     * On the primary, verify the new device's proof and authorize a single
+     * admission. The caller confirms the selected fingerprint before signing.
+     *
+     * # Errors
+     *
+     * Rejects a mismatched proof, a conflicting link or unsuccessful storage.
+     */
+    fun `admitDevice`(`relationshipId`: kotlin.ByteArray, `proof`: kotlin.ByteArray, `signer`: TrialManagement): kotlin.ByteArray
+
+    /**
+     * List verified associations with two active endpoints.
+     *
+     * # Errors
+     *
+     * Fails when the store is stale, locked or invalid.
+     */
+    fun `deviceLinks`(): List<TrialDeviceLink>
+
+    /**
+     * On the new device, prove possession of both signing pairs to the
+     * selected primary, bound to the already confirmed setup transcript.
+     *
+     * # Errors
+     *
+     * Rejects unpaired, revoked or already linked devices and failed signatures.
+     */
+    fun `deviceProof`(`relationshipId`: kotlin.ByteArray, `signer`: TrialManagement): kotlin.ByteArray
 
     /**
      * Opens the reply of the peer and returns the result.
@@ -2154,6 +2670,182 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
             }
         }
     }
+
+
+    /**
+     * Removes all imported records and leaves paired contacts intact.
+     *
+     * # Errors
+     * Fails on storage, clock or session errors.
+     */
+    @Throws(TrialException::class)override fun `clearRecoveredData`()
+        =
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_clear_recovered_data(
+        it,
+        _status)
+}
+    }
+
+
+
+
+    /**
+     * Exports completed history, settings and contact descriptions after explicit consent.
+     *
+     * # Errors
+     * Fails on invalid state, size limits, entropy failure, lock or a stale journal.
+     */
+    @Throws(TrialException::class)override fun `exportArchive`(`haptics`: kotlin.Boolean): TrialArchive {
+            return FfiConverterTypeTrialArchive.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_export_archive(
+        it,
+
+        FfiConverterBoolean.lower(`haptics`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Reads historical data without selecting a contact or granting authority.
+     *
+     * # Errors
+     * Fails on storage, clock or session errors.
+     */
+    @Throws(TrialException::class)override fun `recoveredData`(): TrialRecovery {
+            return FfiConverterTypeTrialRecovery.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_recovered_data(
+        it,
+        _status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Restores all records together under a newly created local identity.
+     * The original device cannot authorize actions on this installation.
+     *
+     * # Errors
+     * Rejects an existing identity, wrong key, invalid records or failed commit.
+     */
+    @Throws(TrialException::class)override fun `restoreArchive`(`file`: kotlin.ByteArray, `recoveryKey`: kotlin.String, `deviceName`: kotlin.String): TrialRecovery {
+            return FfiConverterTypeTrialRecovery.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_restore_archive(
+        it,
+
+        FfiConverterByteArray.lower(`file`),
+        FfiConverterString.lower(`recoveryKey`),
+        FfiConverterString.lower(`deviceName`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Record a public admission between two locally verified devices.
+     * A repeat of the same event does not create a second record.
+     *
+     * # Errors
+     *
+     * Fails on missing pins, invalid endorsements, revoked devices or conflicts.
+     */
+    @Throws(TrialException::class)override fun `acceptDevice`(`event`: kotlin.ByteArray)
+        =
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_accept_device(
+        it,
+
+        FfiConverterByteArray.lower(`event`),_status)
+}
+    }
+
+
+
+
+    /**
+     * On the primary, verify the new device's proof and authorize a single
+     * admission. The caller confirms the selected fingerprint before signing.
+     *
+     * # Errors
+     *
+     * Rejects a mismatched proof, a conflicting link or unsuccessful storage.
+     */
+    @Throws(TrialException::class)override fun `admitDevice`(`relationshipId`: kotlin.ByteArray, `proof`: kotlin.ByteArray, `signer`: TrialManagement): kotlin.ByteArray {
+            return FfiConverterByteArray.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_admit_device(
+        it,
+
+        FfiConverterByteArray.lower(`relationshipId`),
+        FfiConverterByteArray.lower(`proof`),
+        FfiConverterTypeTrialManagement.lower(`signer`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * List verified associations with two active endpoints.
+     *
+     * # Errors
+     *
+     * Fails when the store is stale, locked or invalid.
+     */
+    @Throws(TrialException::class)override fun `deviceLinks`(): List<TrialDeviceLink> {
+            return FfiConverterSequenceTypeTrialDeviceLink.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_device_links(
+        it,
+        _status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * On the new device, prove possession of both signing pairs to the
+     * selected primary, bound to the already confirmed setup transcript.
+     *
+     * # Errors
+     *
+     * Rejects unpaired, revoked or already linked devices and failed signatures.
+     */
+    @Throws(TrialException::class)override fun `deviceProof`(`relationshipId`: kotlin.ByteArray, `signer`: TrialManagement): kotlin.ByteArray {
+            return FfiConverterByteArray.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_device_proof(
+        it,
+
+        FfiConverterByteArray.lower(`relationshipId`),
+        FfiConverterTypeTrialManagement.lower(`signer`),_status)
+}
+    }
+    )
+    }
+
 
 
     /**
@@ -3627,6 +4319,125 @@ public object FfiConverterTypeTrialContact: FfiConverterRustBuffer<TrialContact>
 
 
 /**
+ * A signed device association verified against local keys. The event
+ * contains public identifiers and a public device card.
+ */
+data class TrialDeviceLink (
+    /**
+     * The name from the primary's pinned card.
+     */
+    val `primaryName`: kotlin.String
+    ,
+    /**
+     * The fingerprint of the managing device.
+     */
+    val `primaryId`: kotlin.String
+    ,
+    /**
+     * The name from the secondary's pinned card.
+     */
+    val `secondaryName`: kotlin.String
+    ,
+    /**
+     * The fingerprint of the new device.
+     */
+    val `secondaryId`: kotlin.String
+    ,
+    /**
+     * The exact public admission event, for redelivery to a paired device.
+     */
+    val `event`: kotlin.ByteArray
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialDeviceLink: FfiConverterRustBuffer<TrialDeviceLink> {
+    override fun read(buf: ByteBuffer): TrialDeviceLink {
+        return TrialDeviceLink(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterByteArray.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialDeviceLink) = (
+            FfiConverterString.allocationSize(value.`primaryName`) +
+            FfiConverterString.allocationSize(value.`primaryId`) +
+            FfiConverterString.allocationSize(value.`secondaryName`) +
+            FfiConverterString.allocationSize(value.`secondaryId`) +
+            FfiConverterByteArray.allocationSize(value.`event`)
+    )
+
+    override fun write(value: TrialDeviceLink, buf: ByteBuffer) {
+            FfiConverterString.write(value.`primaryName`, buf)
+            FfiConverterString.write(value.`primaryId`, buf)
+            FfiConverterString.write(value.`secondaryName`, buf)
+            FfiConverterString.write(value.`secondaryId`, buf)
+            FfiConverterByteArray.write(value.`event`, buf)
+    }
+}
+
+
+
+/**
+ * A structurally valid but still untrusted file.
+ */
+data class TrialFile (
+    /**
+     * Original bytes for the normal verification path.
+     */
+    val `packet`: kotlin.ByteArray
+    ,
+    /**
+     * True for an open management event.
+     */
+    val `revocation`: kotlin.Boolean
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialFile: FfiConverterRustBuffer<TrialFile> {
+    override fun read(buf: ByteBuffer): TrialFile {
+        return TrialFile(
+            FfiConverterByteArray.read(buf),
+            FfiConverterBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialFile) = (
+            FfiConverterByteArray.allocationSize(value.`packet`) +
+            FfiConverterBoolean.allocationSize(value.`revocation`)
+    )
+
+    override fun write(value: TrialFile, buf: ByteBuffer) {
+            FfiConverterByteArray.write(value.`packet`, buf)
+            FfiConverterBoolean.write(value.`revocation`, buf)
+    }
+}
+
+
+
+/**
  * Local history. Older rows keep the intent kind without its full terms.
  */
 data class TrialHistory (
@@ -3893,6 +4704,171 @@ public object FfiConverterTypeTrialQrProgress: FfiConverterRustBuffer<TrialQrPro
             FfiConverterUInt.write(value.`read`, buf)
             FfiConverterUInt.write(value.`total`, buf)
             FfiConverterBoolean.write(value.`complete`, buf)
+    }
+}
+
+
+
+/**
+ * State for one ordered transfer, cleared on disconnect.
+ */
+data class TrialRadioProgress (
+    /**
+     * Sealed bytes received so far.
+     */
+    val `partial`: kotlin.ByteArray
+    ,
+    /**
+     * Declared size including nonce and tag.
+     */
+    val `total`: kotlin.UInt
+    ,
+    /**
+     * True when the whole buffer is ready for authentication.
+     */
+    val `complete`: kotlin.Boolean
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialRadioProgress: FfiConverterRustBuffer<TrialRadioProgress> {
+    override fun read(buf: ByteBuffer): TrialRadioProgress {
+        return TrialRadioProgress(
+            FfiConverterByteArray.read(buf),
+            FfiConverterUInt.read(buf),
+            FfiConverterBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialRadioProgress) = (
+            FfiConverterByteArray.allocationSize(value.`partial`) +
+            FfiConverterUInt.allocationSize(value.`total`) +
+            FfiConverterBoolean.allocationSize(value.`complete`)
+    )
+
+    override fun write(value: TrialRadioProgress, buf: ByteBuffer) {
+            FfiConverterByteArray.write(value.`partial`, buf)
+            FfiConverterUInt.write(value.`total`, buf)
+            FfiConverterBoolean.write(value.`complete`, buf)
+    }
+}
+
+
+
+/**
+ * An unverified entry that requires fresh in-person pairing.
+ */
+data class TrialRecoveredContact (
+    /**
+     * Historical device fingerprint. It cannot select a route.
+     */
+    val `deviceId`: kotlin.String
+    ,
+    /**
+     * Name as it appeared on the archived device.
+     */
+    val `deviceName`: kotlin.String
+    ,
+    /**
+     * Whether the device had been blocked before export.
+     */
+    val `revoked`: kotlin.Boolean
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialRecoveredContact: FfiConverterRustBuffer<TrialRecoveredContact> {
+    override fun read(buf: ByteBuffer): TrialRecoveredContact {
+        return TrialRecoveredContact(
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialRecoveredContact) = (
+            FfiConverterString.allocationSize(value.`deviceId`) +
+            FfiConverterString.allocationSize(value.`deviceName`) +
+            FfiConverterBoolean.allocationSize(value.`revoked`)
+    )
+
+    override fun write(value: TrialRecoveredContact, buf: ByteBuffer) {
+            FfiConverterString.write(value.`deviceId`, buf)
+            FfiConverterString.write(value.`deviceName`, buf)
+            FfiConverterBoolean.write(value.`revoked`, buf)
+    }
+}
+
+
+
+/**
+ * Historical evidence separate from this installation's active contacts.
+ */
+data class TrialRecovery (
+    /**
+     * Restored contact descriptions.
+     */
+    val `contacts`: List<TrialRecoveredContact>
+    ,
+    /**
+     * Completed operations without relationship identifiers.
+     */
+    val `history`: List<TrialHistory>
+    ,
+    /**
+     * The archived feedback setting, if present.
+     */
+    val `haptics`: kotlin.Boolean?
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialRecovery: FfiConverterRustBuffer<TrialRecovery> {
+    override fun read(buf: ByteBuffer): TrialRecovery {
+        return TrialRecovery(
+            FfiConverterSequenceTypeTrialRecoveredContact.read(buf),
+            FfiConverterSequenceTypeTrialHistory.read(buf),
+            FfiConverterOptionalBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialRecovery) = (
+            FfiConverterSequenceTypeTrialRecoveredContact.allocationSize(value.`contacts`) +
+            FfiConverterSequenceTypeTrialHistory.allocationSize(value.`history`) +
+            FfiConverterOptionalBoolean.allocationSize(value.`haptics`)
+    )
+
+    override fun write(value: TrialRecovery, buf: ByteBuffer) {
+            FfiConverterSequenceTypeTrialRecoveredContact.write(value.`contacts`, buf)
+            FfiConverterSequenceTypeTrialHistory.write(value.`history`, buf)
+            FfiConverterOptionalBoolean.write(value.`haptics`, buf)
     }
 }
 
@@ -5681,6 +6657,38 @@ public object FfiConverterOptionalULong: FfiConverterRustBuffer<kotlin.ULong?> {
 /**
  * @suppress
  */
+public object FfiConverterOptionalBoolean: FfiConverterRustBuffer<kotlin.Boolean?> {
+    override fun read(buf: ByteBuffer): kotlin.Boolean? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterBoolean.read(buf)
+    }
+
+    override fun allocationSize(value: kotlin.Boolean?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterBoolean.allocationSize(value)
+        }
+    }
+
+    override fun write(value: kotlin.Boolean?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterBoolean.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterOptionalString: FfiConverterRustBuffer<kotlin.String?> {
     override fun read(buf: ByteBuffer): kotlin.String? {
         if (buf.get().toInt() == 0) {
@@ -5929,6 +6937,34 @@ public object FfiConverterSequenceTypeTrialContact: FfiConverterRustBuffer<List<
 /**
  * @suppress
  */
+public object FfiConverterSequenceTypeTrialDeviceLink: FfiConverterRustBuffer<List<TrialDeviceLink>> {
+    override fun read(buf: ByteBuffer): List<TrialDeviceLink> {
+        val len = buf.getInt()
+        return List<TrialDeviceLink>(len) {
+            FfiConverterTypeTrialDeviceLink.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<TrialDeviceLink>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeTrialDeviceLink.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<TrialDeviceLink>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeTrialDeviceLink.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterSequenceTypeTrialHistory: FfiConverterRustBuffer<List<TrialHistory>> {
     override fun read(buf: ByteBuffer): List<TrialHistory> {
         val len = buf.getInt()
@@ -5947,6 +6983,34 @@ public object FfiConverterSequenceTypeTrialHistory: FfiConverterRustBuffer<List<
         buf.putInt(value.size)
         value.iterator().forEach {
             FfiConverterTypeTrialHistory.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeTrialRecoveredContact: FfiConverterRustBuffer<List<TrialRecoveredContact>> {
+    override fun read(buf: ByteBuffer): List<TrialRecoveredContact> {
+        val len = buf.getInt()
+        return List<TrialRecoveredContact>(len) {
+            FfiConverterTypeTrialRecoveredContact.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<TrialRecoveredContact>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeTrialRecoveredContact.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<TrialRecoveredContact>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeTrialRecoveredContact.write(it, buf)
         }
     }
 }
@@ -6007,6 +7071,23 @@ public object FfiConverterSequenceTypeTrialDecision: FfiConverterRustBuffer<List
     }
 }
         /**
+         * Validates the entire envelope before a key prompt. No data is accepted here.
+         *
+         * # Errors
+         * Refuses password mode, unknown versions, unsupported algorithms or malformed files.
+         */
+    @Throws(TrialException::class) fun `trialCheckArchive`(`file`: kotlin.ByteArray)
+        =
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_func_trial_check_archive(
+
+
+        FfiConverterByteArray.lower(`file`),_status)
+}
+
+
+
+        /**
          * Candidate of ADR-038, for debug and trial builds only. Returns the normal
          * form of a device name that `TrialExchange::offer` accepts, or nothing when
          * no valid name remains. The platform calls it to select a name from the
@@ -6037,6 +7118,156 @@ public object FfiConverterSequenceTypeTrialDecision: FfiConverterRustBuffer<List
 
 
         FfiConverterTypeTrialPayment.lower(`payment`),_status)
+}
+    )
+    }
+
+
+        /**
+         * Preserves the complete bytes of a capsule or a signed revocation.
+         *
+         * # Errors
+         * Rejects the wrong type or malformed framing.
+         */
+    @Throws(TrialException::class) fun `trialFile`(`packet`: kotlin.ByteArray, `revocation`: kotlin.Boolean): kotlin.ByteArray {
+            return FfiConverterByteArray.lift(
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_func_trial_file(
+
+
+        FfiConverterByteArray.lower(`packet`),
+        FfiConverterBoolean.lower(`revocation`),_status)
+}
+    )
+    }
+
+
+        /**
+         * Checks and appends one GATT value. Start with an empty buffer and total zero.
+         *
+         * # Errors
+         * Rejects repeated or skipped frames, invalid sizes and overflow.
+         */
+    @Throws(TrialException::class) fun `trialRadioAppend`(`partial`: kotlin.ByteArray, `frame`: kotlin.ByteArray, `total`: kotlin.UInt): TrialRadioProgress {
+            return FfiConverterTypeTrialRadioProgress.lift(
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_func_trial_radio_append(
+
+
+        FfiConverterByteArray.lower(`partial`),
+        FfiConverterByteArray.lower(`frame`),
+        FfiConverterUInt.lower(`total`),_status)
+}
+    )
+    }
+
+
+        /**
+         * Returns one value within the negotiated GATT limit, including the frame header.
+         *
+         * # Errors
+         * Rejects invalid lengths and offsets.
+         */
+    @Throws(TrialException::class) fun `trialRadioFrame`(`sealed`: kotlin.ByteArray, `offset`: kotlin.UInt, `limit`: kotlin.UInt): kotlin.ByteArray {
+            return FfiConverterByteArray.lift(
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_func_trial_radio_frame(
+
+
+        FfiConverterByteArray.lower(`sealed`),
+        FfiConverterUInt.lower(`offset`),
+        FfiConverterUInt.lower(`limit`),_status)
+}
+    )
+    }
+
+
+        /**
+         * Generates a new one-transfer QR secret.
+         *
+         * # Errors
+         * Rejects an unavailable entropy source.
+         */
+    @Throws(TrialException::class) fun `trialRadioKey`(): kotlin.String {
+            return FfiConverterString.lift(
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_func_trial_radio_key(
+
+        _status)
+}
+    )
+    }
+
+
+        /**
+         * Authenticates the transfer before passing it to file import.
+         *
+         * # Errors
+         * Rejects the wrong session, malformed content or damage.
+         */
+    @Throws(TrialException::class) fun `trialRadioOpen`(`key`: kotlin.String, `sealed`: kotlin.ByteArray): kotlin.ByteArray {
+            return FfiConverterByteArray.lift(
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_func_trial_radio_open(
+
+
+        FfiConverterString.lower(`key`),
+        FfiConverterByteArray.lower(`sealed`),_status)
+}
+    )
+    }
+
+
+        /**
+         * Encrypts a complete file for a new foreground transfer.
+         *
+         * # Errors
+         * Rejects a wrong key format, bad file or provider failure.
+         */
+    @Throws(TrialException::class) fun `trialRadioSeal`(`key`: kotlin.String, `file`: kotlin.ByteArray): kotlin.ByteArray {
+            return FfiConverterByteArray.lift(
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_func_trial_radio_seal(
+
+
+        FfiConverterString.lower(`key`),
+        FfiConverterByteArray.lower(`file`),_status)
+}
+    )
+    }
+
+
+        /**
+         * Returns the public service UUID for discovery in this invitation only.
+         *
+         * # Errors
+         * Rejects an invalid invitation key.
+         */
+    @Throws(TrialException::class) fun `trialRadioService`(`key`: kotlin.String): kotlin.String {
+            return FfiConverterString.lift(
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_func_trial_radio_service(
+
+
+        FfiConverterString.lower(`key`),_status)
+}
+    )
+    }
+
+
+        /**
+         * Checks file framing without changing the current exchange.
+         *
+         * # Errors
+         * Rejects oversized and malformed files.
+         */
+    @Throws(TrialException::class) fun `trialReadFile`(`file`: kotlin.ByteArray): TrialFile {
+            return FfiConverterTypeTrialFile.lift(
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_func_trial_read_file(
+
+
+        FfiConverterByteArray.lower(`file`),_status)
 }
     )
     }

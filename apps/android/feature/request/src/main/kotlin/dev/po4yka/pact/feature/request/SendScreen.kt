@@ -56,6 +56,7 @@ fun SendScreen(
     modifier: Modifier = Modifier,
     explanationShown: Boolean = false,
     contact: String? = null,
+    content: (@Composable () -> Unit)? = null,
 ) {
     var explaining by remember { mutableStateOf(explanationShown) }
     Scaffold(
@@ -90,6 +91,7 @@ fun SendScreen(
             ) {
                 Text(stringResource(R.string.send_action))
             }
+            content?.invoke()
         }
         if (explaining) {
             CarrierExplanation(
@@ -125,7 +127,7 @@ private fun SendTopBar(kind: SendKind, close: () -> Unit) {
 }
 
 @Composable
-private fun CarrierExplanation(onContinue: () -> Unit, onCancel: () -> Unit) {
+internal fun CarrierExplanation(onContinue: () -> Unit, onCancel: () -> Unit) {
     AlertDialog(
         onDismissRequest = onCancel,
         title = { Text(stringResource(R.string.send_explain_title)) },

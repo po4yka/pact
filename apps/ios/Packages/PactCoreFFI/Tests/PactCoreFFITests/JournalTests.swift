@@ -91,6 +91,105 @@
             #expect(cleared.records.isEmpty)
         }
 
+        @Test(arguments: [20, 188])
+        func radioAndFileKeepTheOriginalSignedPacket(limit: Int) async throws {
+            let a = try await open(true)
+            let b = try await open(false)
+            _ = try await pair(a, b)
+            let packet = try await a.requestContactCheck()
+            let file = try TrialTransfer.file(packet, revocation: false)
+            #expect(throws: (any Error).self) {
+                try TrialTransfer.file(packet, revocation: true)
+            }
+            let key = try TrialRadio.key()
+            let sealed = try TrialRadio.seal(file, key: key)
+            var radio = TrialRadio()
+            while !radio.complete {
+                let frame = try TrialRadio.frame(sealed, offset: radio.partial.count, limit: limit)
+                #expect(frame.count <= limit)
+                try radio.append(frame)
+            }
+            #expect(throws: (any Error).self) { try radio.open(key: TrialRadio.key()) }
+            let parsed = try TrialTransfer(file: radio.open(key: key))
+            #expect(parsed.packet == packet)
+            #expect(!parsed.revocation)
+            _ = try await b.review(capsule: parsed.packet)
+        }
+
+        @Test func linksNeedBothSignaturesAndSurviveReopen() async throws {
+            let a = try await open(true)
+            let b = try await open(false)
+            let id = try await pair(a, b)
+            let peers = try await b.perform(.list)
+            let peer = try #require(peers.contacts.first)
+            let result = try await b.portable(.proof(peer.id), deviceName: "B")
+            guard case .proof(let proof) = result else { Issue.record("No proof"); return }
+            await #expect(throws: TrialFailure.self) {
+                try await a.portable(.admit(id, proof.dropLast()), deviceName: "A")
+            }
+            #expect(signer.steps.isEmpty)
+            a.lock()
+            let primary = try await open(true)
+            let signed = try await primary.portable(.admit(id, proof), deviceName: "A")
+            guard case .admission(let event) = signed else { Issue.record("No link"); return }
+            _ = try await b.portable(.accept(event), deviceName: "B")
+            b.lock()
+            let reopened = try await open(false)
+            let stored = try await reopened.portable(.links, deviceName: "B")
+            guard case .links(let links) = stored else { Issue.record("No list"); return }
+            #expect(links.count == 1)
+            #expect(links.first?.event == event)
+            #expect(try await reopened.perform(.list).contacts.count == 1)
+        }
+
+        @Test func archiveRestoresOnlyRecordsAndDoesNotTransferTrust() async throws {
+            let a = try await open(true)
+            let b = try await open(false)
+            _ = try await pair(a, b)
+            _ = try await a.requestContactCheck()
+            _ = try await a.perform(.cancel)
+            let result = try await a.portable(.export(haptics: false), deviceName: "A")
+            guard case .archive(let file, let key) = result else {
+                Issue.record("No archive"); return
+            }
+            try TrialTransfer.checkArchive(file)
+            #expect(throws: (any Error).self) { try TrialTransfer.checkArchive(file.dropLast()) }
+            let restore = PortableAction.restore(file: file, key: key)
+            #expect(String(describing: result) == "PortableResult")
+            #expect(String(reflecting: result) == "PortableResult")
+            #expect(String(describing: restore) == "PortableAction")
+            #expect(String(reflecting: restore) == "PortableAction")
+            await #expect(throws: TrialFailure.self) {
+                try await b.portable(restore, deviceName: "B")
+            }
+            let storage = Storage()
+            let fresh = try SoftwareTrialSigner()
+            let target = try await TrialEngines.persistent(
+                signer: fresh,
+                journal: storage,
+                authorizationPrompts: 2
+            )
+            let imported = try await target.portable(restore, deviceName: "C")
+            guard case .recovered(let rows) = imported else { Issue.record("No rows"); return }
+            #expect(rows.contacts.first?.name == "B")
+            #expect(rows.history.first?.status == .cancelled)
+            #expect(rows.haptics == .disabled)
+            let snapshot = try await target.perform(.list)
+            #expect(snapshot.hasIdentity)
+            #expect(snapshot.contacts.isEmpty)
+            #expect(snapshot.records.isEmpty)
+            target.lock()
+            let reopened = try await TrialEngines.persistent(
+                signer: fresh,
+                journal: storage,
+                authorizationPrompts: 2
+            )
+            let cleared = try await reopened.portable(.clear, deviceName: "C")
+            guard case .recovered(let empty) = cleared else { Issue.record("No result"); return }
+            #expect(empty.contacts.isEmpty && empty.history.isEmpty && empty.haptics == nil)
+            #expect(try await reopened.perform(.list).hasIdentity)
+        }
+
         @Test func cancelAndSignedRevocationSurviveReopen() async throws {
             var a = try await open(true)
             let b = try await open(false)
@@ -103,7 +202,10 @@
             #expect(cancelled.records.first?.status == .cancelled)
             let created = try await b.perform(.createRevocation)
             let event = try #require(created.revocation)
-            _ = try await a.perform(.applyRevocation(event))
+            let file = try TrialTransfer.file(event, revocation: true)
+            let parsed = try TrialTransfer(file: file)
+            #expect(parsed.revocation)
+            _ = try await a.perform(.applyRevocation(parsed.packet))
             a.lock()
             #expect(first.closed.withLock { $0 })
             a = try await open(true)

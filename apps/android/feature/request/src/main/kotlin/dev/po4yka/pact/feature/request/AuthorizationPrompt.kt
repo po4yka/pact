@@ -77,6 +77,9 @@ class AuthorizationPrompt(private val activity: Activity) {
             when (action) {
                 SigningAction.Request -> R.string.prompt_request
                 SigningAction.Revocation -> R.string.prompt_revocation
+                SigningAction.DeviceProof -> R.string.prompt_device_proof
+                SigningAction.ManagementProof -> R.string.prompt_management_proof
+                SigningAction.Admission -> R.string.prompt_admission
                 SigningAction.Approve -> R.string.prompt_approve
                 SigningAction.Decline -> R.string.prompt_decline
             }

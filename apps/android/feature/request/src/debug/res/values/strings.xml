@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<resources>
+    <string name="transfer_close">Close</string>
+    <string name="transfer_open">Open a .pact file</string>
+    <string name="transfer_share">Share a .pact file</string>
+    <string name="transfer_save">Save a .pact file</string>
+    <string name="transfer_waiting">Another app sent data to Pact. Select the contact for a request or reply before opening it.</string>
+    <string name="transfer_shared">Open shared data</string>
+    <string name="transfer_check">Check this packet against the selected device %1$s? This does not sign an answer.</string>
+    <string name="transfer_select">Select the contact first, then open the file again.</string>
+    <string name="transfer_error">Could not transfer or verify this data. Check the file and try again.</string>
+    <string name="transfer_saved">File saved.</string>
+    <string name="transfer_block">Check the signed revocation? Pact will block the matching saved device on this phone.</string>
+    <string name="radio_denied">Allow nearby devices to use Bluetooth.</string>
+    <string name="radio_failed">Bluetooth transfer stopped. Keep both apps open, check Bluetooth and permissions, and start again.</string>
+    <string name="radio_sent">Transfer ended. This does not confirm a decision.</string>
+    <string name="radio_receive">Receive via Bluetooth · Show code</string>
+    <string name="radio_send">Send via Bluetooth · Show code</string>
+    <string name="radio_scan_send">Send to Android · Scan code</string>
+    <string name="radio_scan_receive">Receive from Android · Scan code</string>
+    <string name="radio_title">Bluetooth transfer</string>
+    <string name="radio_display">Scan on the other phone. With an iPhone, always scan on the iPhone. Keep this code private.</string>
+    <string name="radio_scan">Scan the other Android phone’s Bluetooth code.</string>
+    <string name="radio_wait">Keep both apps open.</string>
+    <string name="device_links">Link my devices</string>
+    <string name="device_steps">Pair both phones in person and compare both codes. On the new phone, send a proof. On the primary phone, sign the link and return it to the new phone.</string>
+    <string name="device_link">Primary %1$s · %2$s
+Second %3$s · %4$s</string>
+    <string name="device_resend">Send signed link again</string>
+    <string name="device_select">Select your other phone in Contacts first.</string>
+    <string name="device_proof">New phone · Create proof</string>
+    <string name="device_proof_confirm">Prove control of both pairs of keys to %1$s? Continue only if you own both phones. Expect two prompts for each pair.</string>
+    <string name="device_proof_ready">Send this proof to your primary phone. The file identifies both devices.</string>
+    <string name="device_admit">Primary phone · Open proof</string>
+    <string name="device_admit_confirm">Sign a link to %1$s? Link only your own phone. It keeps its own keys and must pair separately with each contact.</string>
+    <string name="device_event_ready">Send this signed file to the new phone. It identifies both phones. Each recipient must pair with both phones separately.</string>
+    <string name="device_accept">Open a signed link</string>
+    <string name="device_accept_confirm">Check the signed link against the devices already paired here? This grants no permissions.</string>
+    <string name="device_accepted">Signed link verified and saved.</string>
+    <string name="device_failed">Could not verify the link. Check the selected device, pairing and file.</string>
+    <string name="device_save">Save .pactdevice</string>
+    <string name="device_share">Share .pactdevice</string>
+    <string name="archive_export">Export encrypted archive</string>
+    <string name="archive_restore">Restore archive</string>
+    <string name="archive_warning">Anyone with the file and its recovery key can read saved contacts, history and feedback settings, even after you delete the originals. Store the key separately.</string>
+    <string name="archive_key">Recovery key</string>
+    <string name="archive_store">File saved. Record these 64 digits without spaces and keep them separate from the file. This key disappears when you leave this screen.</string>
+    <string name="archive_recorded">I saved the key</string>
+    <string name="archive_fresh">Enter the key to restore read-only data on a new identity. Pair with each contact again. Device keys and permissions stay on the old phone.</string>
+    <string name="archive_digits">%1$d of 64 characters. Use 0–9 and a–f without spaces.</string>
+    <string name="archive_records">Recovered data</string>
+    <string name="archive_history">These historical records cannot verify a device or authorize a request. Pair again in person.</string>
+    <string name="archive_empty">No recovered data on this phone.</string>
+    <string name="archive_clear">Delete recovered data</string>
+    <string name="archive_confirm_clear">Delete all recovered contacts, settings and history from this phone? Current pairings and external archives will stay intact.</string>
+    <string name="archive_cleared">Recovered data deleted.</string>
+    <string name="archive_haptics_on">Use archived setting · Turn on haptics</string>
+    <string name="archive_haptics_off">Use archived setting · Turn off haptics</string>
+    <string name="archive_applied">Haptic feedback set for this session.</string>
+    <string name="archive_unverified">%1$s · %2$s · Unverified</string>
+    <string name="archive_revoked">%1$s · %2$s · Previously blocked</string>
+    <string name="archive_failed">Could not process the archive. Check the file, size, key and available storage.</string>
+</resources>

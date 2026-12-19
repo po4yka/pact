@@ -72,7 +72,11 @@ private fun Context.cameraAllowed(): Boolean =
  * [onDenied]: the pairing screen then shows the way to the settings.
  */
 @Composable
-private fun CameraQrScanner(onText: (String) -> Unit, onDenied: () -> Unit, modifier: Modifier) {
+private fun CameraQrScanner(
+    onText: (String) -> Unit,
+    onDenied: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val context = LocalContext.current
     var allowed by remember { mutableStateOf(context.cameraAllowed()) }
     var asked by rememberSaveable { mutableStateOf(false) }
@@ -91,7 +95,7 @@ private fun CameraQrScanner(onText: (String) -> Unit, onDenied: () -> Unit, modi
 }
 
 @Composable
-private fun CameraPreview(onText: (String) -> Unit, modifier: Modifier) {
+private fun CameraPreview(onText: (String) -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
     val text by rememberUpdatedState(onText)

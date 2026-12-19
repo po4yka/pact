@@ -1,0 +1,125 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.feature.request
+
+import android.content.ClipData
+import android.content.ContentResolver
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import androidx.core.content.FileProvider
+import java.io.File
+import java.io.InputStream
+import java.util.UUID
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.withContext
+
+internal enum class Document(val mime: String, val extension: String, val limit: Int) {
+    Packet("application/vnd.pact.capsule", "pact", 65536),
+    Device("application/vnd.pact.device", "pactdevice", 32768),
+    Archive("application/vnd.pact.archive", "pactarchive", 16 * 1024 * 1024),
+}
+
+class TransferProvider : FileProvider() {
+    override fun getType(uri: Uri): String =
+        Document.entries.find { uri.lastPathSegment?.endsWith(".${it.extension}") == true }?.mime
+            ?: "application/octet-stream"
+}
+
+private const val KEEP_MILLIS = 15 * 60 * 1000L
+
+/** Do not open an unsolicited stream or use a path supplied by another process. */
+@Suppress("SwallowedException")
+fun readSharedTransfer(intent: Intent?): IncomingTransfer? =
+    try {
+        when {
+            intent?.action == Intent.ACTION_SEND && intent.type == "text/plain" -> {
+                val text = CapsuleText.bounded(intent.getStringExtra(Intent.EXTRA_TEXT))
+                text
+                    ?.takeIf {
+                        it.trimStart().startsWith(CapsuleText.PREFIX) ||
+                            it.startsWith("pact-revoke1:")
+                    }
+                    ?.let { IncomingTransfer(null, it) }
+            }
+            intent?.type != Document.Packet.mime -> null
+            intent.action == Intent.ACTION_VIEW -> sharedFile(intent.data)
+            intent.action == Intent.ACTION_SEND ->
+                sharedFile(intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java))
+            else -> null
+        }
+    } catch (_: RuntimeException) {
+        null
+    }
+
+private fun sharedFile(uri: Uri?): IncomingTransfer? =
+    uri?.takeIf(::contentUri)?.let { IncomingTransfer(it, null) }
+
+internal fun contentUri(uri: Uri): Boolean =
+    uri.scheme == ContentResolver.SCHEME_CONTENT && !uri.authority.isNullOrEmpty()
+
+internal fun InputStream.readDocument(type: Document): ByteArray =
+    readNBytes(type.limit + 1).also { require(it.size in 1..type.limit) }
+
+internal suspend fun Context.readDocument(uri: Uri, type: Document): ByteArray =
+    withContext(Dispatchers.IO) {
+        require(contentUri(uri))
+        checkNotNull(contentResolver.openInputStream(uri)).use { it.readDocument(type) }
+    }
+
+/** Calls [source] after the provider opens the stream so it can reject an expired request. */
+internal suspend fun Context.writeDocument(
+    uri: Uri,
+    type: Document,
+    source: suspend () -> ByteArray,
+) =
+    withContext(Dispatchers.IO) {
+        require(contentUri(uri))
+        checkNotNull(contentResolver.openOutputStream(uri, "wt")).use { stream ->
+            check(isActive)
+            val bytes = source()
+            check(isActive)
+            require(bytes.size in 1..type.limit)
+            stream.write(bytes)
+        }
+    }
+
+internal suspend fun Context.shareDocument(
+    type: Document,
+    bytes: ByteArray,
+    beforeShare: suspend () -> Unit = {},
+) {
+    require(type != Document.Archive && bytes.size in 1..type.limit)
+    val uri =
+        withContext(Dispatchers.IO) {
+            val directory = File(cacheDir, "trial-transfer")
+            check(directory.isDirectory || directory.mkdirs())
+            val cutoff = System.currentTimeMillis() - KEEP_MILLIS
+            directory.listFiles()?.filter { it.lastModified() < cutoff }?.forEach { it.delete() }
+            val file = File(directory, "${UUID.randomUUID()}.${type.extension}")
+            file.writeBytes(bytes)
+            FileProvider.getUriForFile(this@shareDocument, "$packageName.transfer", file)
+        }
+    val send =
+        Intent(Intent.ACTION_SEND)
+            .setType(type.mime)
+            .putExtra(Intent.EXTRA_STREAM, uri)
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    send.clipData = ClipData.newRawUri(null, uri)
+    beforeShare()
+    startActivity(Intent.createChooser(send, null))
+}
+
+/** Never put provider diagnostics, URIs or file contents in a message or log. */
+@Suppress("TooGenericExceptionCaught", "SwallowedException")
+internal suspend fun attemptTransfer(failed: () -> Unit, block: suspend () -> Unit) {
+    try {
+        block()
+    } catch (cancel: CancellationException) {
+        throw cancel
+    } catch (_: Exception) {
+        failed()
+    }
+}

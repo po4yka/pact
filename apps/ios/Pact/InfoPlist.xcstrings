@@ -34,6 +34,23 @@
           }
         }
       }
+    },
+    "NSBluetoothAlwaysUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact uses Bluetooth to transfer a file between nearby phones while both apps are open."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact использует Bluetooth для передачи файла между телефонами поблизости, пока оба приложения открыты."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

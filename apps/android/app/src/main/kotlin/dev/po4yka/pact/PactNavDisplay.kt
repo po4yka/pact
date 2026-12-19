@@ -119,6 +119,7 @@ fun PactNavDisplay(
     onLeaveVault: () -> Unit,
     modifier: Modifier = Modifier,
     vaultRequests: Int = 0,
+    transferRequests: Int = 0,
     contacts: (@Composable (onTask: (Boolean) -> Unit) -> Unit)? = null,
     requests: (@Composable (onTask: (Boolean) -> Unit) -> Unit)? = null,
     content: @Composable (welcome: WelcomeActions) -> Unit,
@@ -135,6 +136,7 @@ fun PactNavDisplay(
             visible = { visible -> welcomeVisible = visible },
         )
     VaultRequestEffect(vaultRequests) { openDestination(backStack, VaultKey, onLeaveVault) }
+    VaultRequestEffect(transferRequests) { openDestination(backStack, RequestsKey, onLeaveVault) }
     val current = backStack.last().destination
     PactDestinations(
         current,

@@ -19,7 +19,7 @@ use std::{
     fmt,
     panic::{AssertUnwindSafe, catch_unwind},
     sync::{
-        Mutex,
+        Arc, Mutex,
         atomic::{AtomicBool, AtomicU64, Ordering},
     },
 };
@@ -102,7 +102,7 @@ pub struct TrialExchange {
     pub(crate) store: Option<Box<dyn crate::TrialStore>>,
     native: Box<dyn TrialNative>,
     pub(crate) publication: Mutex<()>,
-    closed: AtomicBool,
+    pub(crate) closed: Arc<AtomicBool>,
     pub(crate) session: Mutex<Option<Box<Session>>>,
     contact: Mutex<Option<TrialContact>>,
     pub(crate) prompts: AuthorizationPrompts,
@@ -213,7 +213,7 @@ impl TrialExchange {
             store: None,
             native,
             publication: Mutex::new(()),
-            closed: AtomicBool::new(false),
+            closed: Arc::new(AtomicBool::new(false)),
             session: Mutex::new(Some(Box::default())),
             contact: Mutex::new(None),
             prompts: AuthorizationPrompts::new(authorization_prompts)?,

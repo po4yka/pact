@@ -128,7 +128,15 @@ impl Card {
         })
     }
 
-    fn bundle(&self) -> Result<KeyBundleHash> {
+    pub(crate) fn approval_bundle_hash(&self) -> Result<KeyBundleHash> {
+        signing_hash(&self.keys, self.bundle()?, 2)
+    }
+
+    pub(crate) const fn approval_verifier(&self) -> &CompositeVerifyingKey {
+        &self.signing
+    }
+
+    pub(crate) fn bundle(&self) -> Result<KeyBundleHash> {
         let mut w = Writer::default();
         w.array(2)?;
         w.text("Pact/DeviceKeyBundle/1")?;
