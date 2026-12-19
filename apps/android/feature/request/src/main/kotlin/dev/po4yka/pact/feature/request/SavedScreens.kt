@@ -89,8 +89,14 @@ private fun SelectedContactActions(model: InboxModel, book: ContactBook, state: 
                 model.withSelection(book, model::cancel)
             }
         else {
-            ConfirmAction(R.string.deferred_check, stringResource(R.string.deferred_limit)) {
-                model.sendDeferredCheck(book)
+            book.selected?.let { contact ->
+                ConfirmAction(
+                    R.string.deferred_check,
+                    contact.label + "\n\n" + stringResource(R.string.deferred_limit),
+                    target = contact.label,
+                ) {
+                    model.sendDeferredCheck(book)
+                }
             }
             OutlinedButton({ model.withSelection(book, model::payment) }, Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.payment_title))
