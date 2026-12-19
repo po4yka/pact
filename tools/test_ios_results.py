@@ -66,6 +66,8 @@ class PlanTest(unittest.TestCase):
                             if mode == "variants":
                                 entries[name].pop("skippedTests", None)
                                 entries[name]["selectedTests"] = sorted(tests)
+                                if name == "PactUITests":
+                                    entries[name]["selectedTests"] = sorted([*tests, "WarmUpUITests"])
                             else:
                                 entries[name]["skippedTests"] = sorted(set(entries[name]["skippedTests"]) | set(tests))
                         if mode == "variants":
@@ -100,8 +102,18 @@ class ResultsTest(unittest.TestCase):
         self.assertEqual(results.inventory(nodes, {"Tests"}), {"Tests": [["A", "Passed"], ["B", "Skipped"]]})
 
     def test_a_test_that_passes_on_the_retry_passes_and_is_listed(self) -> None:
+        """The nodes have the structure of a retried test in the xcresult of CI run 50448354979."""
         def case(name: str, result: str, *runs: str) -> dict:
-            children = [{"nodeType": "Repetition", "result": run} for run in runs]
+            children = [
+                {
+                    "nodeType": "Repetition",
+                    "name": "First Run" if index == 0 else f"Retry {index}",
+                    "nodeIdentifier": str(index + 1),
+                    "result": run,
+                    "children": [{"nodeType": "Failure Message", "name": "Failed"}] if run == "Failed" else [],
+                }
+                for index, run in enumerate(runs)
+            ]
             return {"nodeType": "Test Case", "nodeIdentifier": name, "result": result, "children": children}
         nodes = [{"nodeType": "UI test bundle", "name": "Tests", "children": [
             case("A", "Failed", "Failed", "Passed"), case("B", "Passed", "Passed"),
@@ -115,6 +127,21 @@ class ResultsTest(unittest.TestCase):
         unit = [{"nodeType": "Unit test bundle", "name": "Unit", "children": [case("D", "Failed", "Failed", "Passed")]}]
         with self.assertRaises(ValueError):
             results.inventory(unit, {"Unit"}, [])
+
+    def test_the_warm_up_line_gives_the_result_and_the_launch_time(self) -> None:
+        def nodes(result: str) -> list[dict]:
+            return [{"nodeType": "UI test bundle", "name": "PactUITests", "children": [{
+                "nodeType": "Test Case", "nodeIdentifier": results.WARM_UP, "result": result,
+                "durationInSeconds": 61.25,
+            }]}]
+        passed = results.warm_up_line("thread", 75, 0, nodes("Passed"))
+        self.assertEqual(passed, "- Warm-up launch (Thread Sanitizer): Passed in 75 s, the launch took 61.2 s.")
+        failed = results.warm_up_line("default", 70, 65, nodes("Failed"))
+        self.assertTrue(failed.startswith("- Warm-up launch (Default): Failed in 70 s"))
+        self.assertIn("The UI tests run after it.", failed)
+        missing = results.warm_up_line("variants", 3, 70, None)
+        self.assertTrue(missing.startswith("- Warm-up launch (Default): not run in 3 s."))
+        self.assertIn("The UI tests run after it.", missing)
 
     @patch("ios_results.xcresult")
     def test_ui_launch_time_excludes_setup_and_the_next_action(self, read) -> None:

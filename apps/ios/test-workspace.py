@@ -10,6 +10,8 @@ import sys
 from xml.etree import ElementTree
 
 IOS = Path(__file__).resolve().parent
+WARM_UP_TARGET = "PactUITests"
+WARM_UP = "WarmUpUITests"
 
 
 def ui_test_variants() -> dict[str, list[str]]:
@@ -18,7 +20,10 @@ def ui_test_variants() -> dict[str, list[str]]:
 
 
 def select(plan: dict, mode: str) -> None:
-    """Keep only the variants in the variants mode. Skip them in each other mode."""
+    """Keep only the variants in the variants mode. Skip them in each other mode.
+
+    The variants mode also selects the warm-up launch, which test.sh runs alone before the variants.
+    """
     variants = ui_test_variants()
     entries = {entry["target"]["name"]: entry for entry in plan["testTargets"]}
     if not variants.keys() <= entries.keys():
@@ -28,6 +33,7 @@ def select(plan: dict, mode: str) -> None:
         for name, tests in variants.items():
             entries[name].pop("skippedTests", None)
             entries[name]["selectedTests"] = sorted(tests)
+        entries[WARM_UP_TARGET]["selectedTests"] = sorted({*entries[WARM_UP_TARGET]["selectedTests"], WARM_UP})
         return
     for name, tests in variants.items():
         if "selectedTests" in entries[name]:

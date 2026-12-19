@@ -124,6 +124,36 @@ def record(mode: str, plan: str) -> None:
             report("- Xcode did not record the launch intervals.")
 
 
+WARM_UP = "WarmUpUITests/testTheApplicationLaunches()"
+
+def warm_up_line(mode: str, seconds: int, code: int, nodes: list[dict] | None) -> str:
+    """Give the job-summary line of the warm-up launch. A failed warm-up does not fail the job."""
+    case: dict | None = None
+
+    def visit(node: dict) -> None:
+        nonlocal case
+        if node.get("nodeIdentifier") == WARM_UP:
+            case = node
+        for child in node.get("children", []):
+            visit(child)
+
+    for node in nodes or []:
+        visit(node)
+    result = case["result"] if case else "not run"
+    launch = f", the launch took {case['durationInSeconds']:.1f} s" if case and "durationInSeconds" in case else ""
+    line = f"- Warm-up launch ({MODES[mode]}): {result} in {seconds} s{launch}."
+    if code != 0 or result != "Passed":
+        line += " The UI tests run after it. Read WarmUp.xcresult if the first UI test also fails."
+    return line
+
+def warm_up(mode: str, seconds: int, code: int) -> None:
+    bundle = RESULTS / mode / "WarmUp.xcresult"
+    try:
+        nodes = xcresult(bundle, "tests")["testNodes"]
+    except (OSError, subprocess.CalledProcessError, ValueError, KeyError):
+        nodes = None
+    report(warm_up_line(mode, seconds, code, nodes))
+
 def compare(directory: Path) -> None:
     for plan in PLANS:
         inventories = {
@@ -165,7 +195,9 @@ def compare_variants(reference: dict[str, list[list[str]]], extra: dict[str, lis
 if __name__ == "__main__":
     if sys.argv[1:] == ["compare"]:
         compare(INVENTORY)
+    elif len(sys.argv) == 5 and sys.argv[1] == "warm-up" and sys.argv[2] in MODES:
+        warm_up(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]))
     elif len(sys.argv) == 3 and sys.argv[1] in MODES and sys.argv[2] in PLANS:
         record(sys.argv[1], sys.argv[2])
     else:
-        sys.exit("usage: ios_results.py compare | default|variants|address|thread Pact|PactPackages")
+        sys.exit("usage: ios_results.py compare | warm-up MODE SECONDS CODE | MODE Pact|PactPackages (MODE: default|variants|address|thread)")

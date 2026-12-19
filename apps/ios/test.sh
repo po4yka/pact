@@ -57,11 +57,23 @@ build_tests() {
         -derivedDataPath "$derived_data/$scheme"
 }
 
+warm_up() {
+    local bundle="$results/WarmUp.xcresult" start=$SECONDS rc=0
+    rm -rf "$bundle" || return 1
+    TEST_RUNNER_PACT_UI_WARM_UP=1 xcodebuild test-without-building -quiet -xctestrun "$1" \
+        -destination "$destination" -parallel-testing-enabled NO \
+        -only-testing:PactUITests/WarmUpUITests -resultBundlePath "$bundle" || rc=$?
+    python3 "$ios/../../tools/ios_results.py" warm-up "$mode" "$((SECONDS - start))" "$rc" || true
+}
+
 run_tests() {
     local scheme="$1"
     local bundle="$results/$scheme.xcresult"
     local runs=("$derived_data/$scheme/Build/Products"/"$scheme"CI_*.xctestrun)
-    local retry=()
+    local retry=() skip=()
+    if [[ "$scheme" == Pact ]]; then
+        skip=(-skip-testing:PactUITests/WarmUpUITests)
+    fi
     if [[ "$scheme" == Pact && -n "${GITHUB_ACTIONS:-}" ]]; then
         retry=(-retry-tests-on-failure -test-iterations 2)
     fi
@@ -69,9 +81,12 @@ run_tests() {
         echo "Expected one test run for $scheme ($configuration)" >&2
         return 1
     fi
+    if [[ "$scheme" == Pact && -n "${GITHUB_ACTIONS:-}" ]]; then
+        warm_up "${runs[0]}"
+    fi
     if ! timed "$scheme test-without-building" xcodebuild test-without-building -quiet \
-        -xctestrun "${runs[0]}" -destination "$destination" \
-        -parallel-testing-enabled NO ${retry[@]+"${retry[@]}"} -resultBundlePath "$bundle"; then
+        -xctestrun "${runs[0]}" -destination "$destination" -parallel-testing-enabled NO \
+        ${skip[@]+"${skip[@]}"} ${retry[@]+"${retry[@]}"} -resultBundlePath "$bundle"; then
         print_failures "$bundle"
         return 1
     fi

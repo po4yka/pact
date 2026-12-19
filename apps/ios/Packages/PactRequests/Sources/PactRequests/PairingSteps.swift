@@ -129,6 +129,7 @@ struct PairingCompareStep: View {
                     )
                 )
                 .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("pairing.compare.text")
                 SplitDisc(stage: code.position)
                     .frame(width: 96, height: 96)
                     .frame(maxWidth: .infinity)

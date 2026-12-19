@@ -149,6 +149,21 @@ extension XCTestCase {
         }
     }
 
+    /// Waits until two screenshots of `element`, 0.3 s apart, are equal, for at most 6 s. An
+    /// animation of a color does not move an element, thus `waitUntilStill` does not see it.
+    /// Under a sanitizer the app draws slowly, and the contrast check of the audit can measure a
+    /// frame of the animation.
+    @MainActor
+    static func waitUntilDrawn(_ element: XCUIElement) {
+        var previous = element.screenshot().pngRepresentation
+        for _ in 0..<20 {
+            _ = XCTWaiter.wait(for: [XCTestExpectation(description: "drawn")], timeout: 0.3)
+            let current = element.screenshot().pngRepresentation
+            if current == previous { return }
+            previous = current
+        }
+    }
+
     /// A failure for each label in `labels` of which an element is outside the window or near a
     /// bar. Each element with the label counts, so a twin in clear view cannot clear a covered one.
     @MainActor

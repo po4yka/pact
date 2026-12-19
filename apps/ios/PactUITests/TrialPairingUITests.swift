@@ -76,6 +76,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
     /// simulator in Russian, while the screenshot shows each one in full.
     static let measuredClippedTexts: Set<String> = [
         "pairing.text", "pairing.stopped.text", "pairing.camera.denied",
+        "pairing.compare.text",
     ]
 
     /// The inset of a pairing text from each edge of the window in a compact
@@ -132,7 +133,9 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
 
     /// The negative probe of the measured exclusion: a frame that is too
     /// short, a frame for a smaller text size, a frame out of the window and
-    /// an empty label are not excluded.
+    /// an empty label are not excluded. The probe also uses the frames that the
+    /// audit reported on iOS 27.2 in CI run 50448354979. Each of these texts
+    /// shows in full on 3 lines in the screenshot of that run.
     func testTheMeasuredExclusionKeepsRealClipping() {
         let window = CGRect(x: 0, y: 0, width: 440, height: 956)
         let text =
@@ -143,7 +146,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         )
         let needed: CGRect = (text as NSString).boundingRect(
             with: CGSize(width: 360, height: CGFloat.greatestFiniteMagnitude),
-            options: [.usesLineFragmentOrigin, .usesFontLeading],
+            options: [.usesLineFragmentOrigin],
             attributes: [.font: font],
             context: nil
         )
@@ -163,6 +166,23 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         var wide = frame
         wide.size.width = 380
         XCTAssertFalse(holds(text, wide, false))
+        let reported: [(String, CGRect)] = [
+            (
+                "Встретьтесь с человеком. Каждый телефон покажет код и отсканирует код на другом телефоне, затем вы сверите два кода.",
+                CGRect(x: 40, y: 198.33, width: 351, height: 64.33)
+            ),
+            (text, CGRect(x: 40, y: 198.33, width: 345, height: 64.33)),
+            (
+                "Pact нужна камера, чтобы отсканировать код. Разрешите доступ к камере в настройках.",
+                CGRect(x: 40, y: 226.33, width: 352.67, height: 64.33)
+            ),
+        ]
+        for (label, frame) in reported {
+            XCTAssertTrue(holds(label, frame, false), label)
+            var twoLines = frame
+            twoLines.size.height = 42.89
+            XCTAssertFalse(holds(label, twoLines, false), label)
+        }
     }
 
     @MainActor
