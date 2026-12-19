@@ -81,6 +81,7 @@ private struct DirectoryScreen: View {
                 lostDevice(snapshot)
                 #if DEBUG
                     RequestNotificationSettings()
+                    CloudAlertsButton(model: model)
                 #endif
                 Button(requestsText("Lock")) { model.lock() }
             } else {
@@ -222,11 +223,14 @@ private struct DirectoryScreen: View {
                         if let claim = record.payment {
                             PaymentTermsRows(claim: claim)
                         }
+                        #if DEBUG
+                            if let extra = record.extra { ActionTermsRows(terms: extra) }
+                        #endif
                     } label: {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(verbatim: record.device).font(.headline)
                             Text(verbatim: record.fingerprint).font(.caption.monospaced())
-                            if let intent = record.status.intent(isPayment: record.isPayment) {
+                            if let intent = record.status.title(for: record.intent) {
                                 Text(intent)
                             }
                             Text(record.status.text)
@@ -280,9 +284,8 @@ private struct DirectoryScreen: View {
 }
 
 extension JournalRecord.Status {
-    nonisolated func intent(isPayment: Bool) -> LocalizedStringResource? {
-        guard self != .revoked else { return nil }
-        return isPayment ? requestsText("Payment request") : requestsText("Contact check")
+    func title(for intent: ApprovalIntent) -> LocalizedStringResource? {
+        self == .revoked ? nil : intent.title
     }
 
     var text: LocalizedStringResource {

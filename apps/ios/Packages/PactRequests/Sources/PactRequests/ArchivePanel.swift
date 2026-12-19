@@ -244,10 +244,11 @@
             DisclosureGroup {
                 Text(verbatim: record.fingerprint).font(.caption.monospaced())
                 Text(record.incoming ? requestsText("Incoming") : requestsText("Outgoing"))
-                if let intent = record.status.intent(isPayment: record.isPayment) {
+                if let intent = record.status.title(for: record.intent) {
                     Text(intent)
                 }
                 if let payment = record.payment { PaymentTermsRows(claim: payment) }
+                if let extra = record.extra { ActionTermsRows(terms: extra) }
             } label: {
                 VStack(alignment: .leading) {
                     Text(verbatim: record.device)

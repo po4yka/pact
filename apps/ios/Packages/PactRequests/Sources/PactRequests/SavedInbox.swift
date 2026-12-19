@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: MPL-2.0
 
-import Foundation
+#if DEBUG
+    public import Foundation
+#else
+    import Foundation
+#endif
 public import Observation
 public import PactCoreFFI
 
@@ -9,6 +13,10 @@ public protocol JournalSession: PairingSession, PaymentSession {
     /// Opens the device journal with user presence.
     func unlock(reason: String) async throws
     #if DEBUG
+        /// Checks the exact action or resolves the selected device.
+        func previewAction(_ draft: ActionDraft) async throws(RequestFailure) -> ApprovalTerms
+        /// Signs the action that the user reviewed.
+        func requestAction(_ terms: ApprovalTerms) async throws(RequestFailure) -> Data
         /// Runs a device or archive operation while the journal is open.
         func portable(_ action: PortableAction, reason: String) async throws -> PortableResult
     #endif
@@ -133,6 +141,9 @@ public final class SavedInbox {
 
     private func apply(_ next: JournalSnapshot, after action: JournalAction) {
         snapshot = next
+        #if DEBUG
+            CloudAlerts.reconcile(contacts: next.contacts)
+        #endif
         if let selection = next.selected {
             let model = InboxModel(session: session)
             #if DEBUG

@@ -23,9 +23,14 @@ struct TermsSection: View {
     }
 
     var body: some View {
-        if case .claimConfirmation(let claim) = terms {
+        if terms != .contactCheck {
             Section {
-                PaymentTermsRows(claim: claim)
+                if case .claimConfirmation(let claim) = terms {
+                    PaymentTermsRows(claim: claim)
+                }
+                #if DEBUG
+                    ActionTermsRows(terms: terms)
+                #endif
             } header: {
                 Text(requestsText("Terms"))
                     .foregroundStyle(Color(uiColor: .label))

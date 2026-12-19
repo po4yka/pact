@@ -135,3 +135,12 @@ The Requests tab has a local preview. The release core checks the profile status
 ## Request notifications in the trial
 
 Open the saved directory and select **Allow request notifications**. The system permission controls local alerts. Change it in **Open notification settings**. A new request that passes verification and commits to the journal can show one fixed alert. A reply, failed import, restored session or repeat review does not send an alert. The alert contains no contact, terms, identifier of the request, badge or decision action. Opening it follows the usual app access checks. The exchange works without notification permission.
+
+## Action proposals in the trial
+
+Open a saved contact and select **Propose an action**. Use test data only.
+
+- For a family action, the requester will pick up a child or hand over keys. Enter the name of the child or the person who will receive the keys, the place and the UTC date and time. Use the 24-hour format `YYYY-MM-DD HH:MM`. The proposal time does not extend the five-minute window for an answer.
+- For a device proposal, select an active paired device. Compare the full device and key bundle fingerprints with an independent source. A signed answer to a proposal gives consent or declines it. To change trust, use the separate device link or revocation procedure.
+
+Review the recipient and all terms before you sign. On the other phone, check the requester, action and exact terms before you answer. Open completed history to see the decision. After the retention period, the entry keeps its request type without the full terms.

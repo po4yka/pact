@@ -71,6 +71,14 @@ struct ApprovalConfirmationContent: View {
             requestsText(
                 "You confirm that you asked \(review.requester) for this payment. This is not a payment."
             )
+        #if DEBUG
+            case .family:
+                requestsText("You agree that \(review.requester) can perform this action.")
+            case .device(.admission, _):
+                requestsText("You agree that \(review.requester) can add this device.")
+            case .device(.revocation, _):
+                requestsText("You agree that \(review.requester) can revoke this device.")
+        #endif
         }
     }
 

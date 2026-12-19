@@ -16,14 +16,55 @@ import Testing
     private let confirmed = ResultFact(subject: .responseOwner, status: .confirmed)
 
     @Test func aDeviceRevocationIsNotAContactCheckInHistory() {
-        #expect(JournalRecord.Status.revoked.intent(isPayment: false) == nil)
+        #expect(JournalRecord.Status.revoked.title(for: .contactCheck) == nil)
         #expect(
-            JournalRecord.Status.approved.intent(isPayment: false) == requestsText("Contact check")
+            JournalRecord.Status.approved.title(for: .contactCheck) == requestsText("Contact check")
         )
         #expect(
-            JournalRecord.Status.declined.intent(isPayment: true) == requestsText("Payment request")
+            JournalRecord.Status.declined.title(for: .claimConfirmation)
+                == requestsText("Payment request")
         )
     }
+
+    #if DEBUG
+        @Test func familyApprovalLabelsNameTheAction() {
+            var action = FamilyAction()
+            action.kind = .collectChild
+            let first = sampleReview(terms: .family(action))
+            action.kind = .handOverKeys
+            let second = sampleReview(terms: .family(action))
+            #expect(first.approveLabel == requestsText("Approve child pickup"))
+            #expect(second.approveLabel == requestsText("Approve key handover"))
+            #expect(first.terms.intent == .actionApproval)
+            #expect(second.terms.intent == .actionApproval)
+        }
+
+        @Test func aDecisionOnAProposalIsNotAChangeOfTrust() {
+            let admission = ResultFact(
+                subject: .meaning(intent: .deviceAdmission, decision: .approve),
+                status: .confirmed
+            )
+            let revocation = ResultFact(
+                subject: .meaning(intent: .deviceRevocation, decision: .approve),
+                status: .confirmed
+            )
+            let locale = Locale(identifier: "en")
+            #expect(
+                ResultPresentation.content(of: admission, locale: locale).label
+                    == requestsText("The device approved the proposal. Pact did not add a device.")
+            )
+            #expect(
+                ResultPresentation.content(of: revocation, locale: locale).label
+                    == requestsText(
+                        "The device approved the proposal. Pact did not revoke a device."
+                    )
+            )
+            #expect(
+                JournalRecord.Status.approved.title(for: .deviceRevocation)
+                    == requestsText("Proposal to revoke a device")
+            )
+        }
+    #endif
 
     @Test func laterEditsCannotChangeTheInputOfAPaymentSignature() {
         var draft = PaymentDraft()

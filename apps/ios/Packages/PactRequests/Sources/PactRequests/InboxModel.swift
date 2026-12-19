@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
-public import Foundation
+import Foundation
 public import Observation
 public import PactCoreFFI
 import Synchronization
@@ -72,7 +72,7 @@ public final class InboxModel {
     public private(set) var incoming: ApprovalReview?
     /// True when the request of this device waits for an answer.
     public private(set) var outgoing = false
-    private(set) var paymentOutgoing = false
+    private(set) var outgoingIntent = ApprovalIntent.contactCheck
     /// True when the answer of this device is ready to send again.
     public private(set) var answer = false
     /// The message above the rows.
@@ -132,9 +132,9 @@ public final class InboxModel {
         incomingOpen = incoming != nil
         answerCapsule = selection.reply
         answer = selection.reply != nil
-        paymentOutgoing =
+        outgoingIntent =
             records.first { $0.relationship == selection.contact.id && $0.status == .pending }?
-            .isPayment ?? false
+            .intent ?? .contactCheck
     }
 
     var payments: (any PaymentSession)? { session as? any PaymentSession }
@@ -167,41 +167,6 @@ public final class InboxModel {
     /// Reads whether the session has a contact.
     public func refresh() async {
         await exclusive { await self.sync(leaveRoute: true) }
-    }
-
-    /// Makes a contact check and opens the send screen.
-    public func sendContactCheck() async {
-        await sendRequest(payment: false) { () throws(RequestFailure) in
-            try await self.session.request()
-        }
-    }
-
-    func sendPayment(_ draft: PaymentDraft, with payments: any PaymentSession) async {
-        await sendRequest(payment: true) { () throws(RequestFailure) in
-            try await payments.requestPayment(draft)
-        }
-    }
-
-    private func sendRequest(payment: Bool, _ make: () async throws(RequestFailure) -> Data) async {
-        message = nil
-        guard hasContact, outgoingCapsule == nil, incoming == nil else { return }
-        await exclusive {
-            let start = self.generation
-            do throws(RequestFailure) {
-                let capsule = try await make()
-                guard start == self.generation else { return }
-                Self.erase(&self.answerCapsule)
-                self.answer = false
-                self.outgoingCapsule = capsule
-                self.outgoing = true
-                self.journalChanged = true
-                self.paymentOutgoing = payment
-                self.route = .send(.request)
-            } catch {
-                guard start == self.generation else { return }
-                await self.fail(error.reason.map(InboxMessage.failed) ?? .requestFailed)
-            }
-        }
     }
 
     /// Reads a pasted text. With a request of this device that waits, it is
@@ -441,34 +406,6 @@ public final class InboxModel {
     }
 }
 
-/// Passes the decision of the flow to the session and the result to the
-/// inbox.
-private nonisolated struct InboxApprovalService: ApprovalService {
-    let session: any RequestSession
-    let onSigned: @MainActor @Sendable (Data) -> Void
-    let onFailed: @MainActor @Sendable () async -> Void
-
-    func decide(
-        _ review: ApprovalReview,
-        decision: ApprovalDecision,
-        reason: @Sendable (AuthorizationStep) -> String,
-        progress: @Sendable (AuthorizationStep) async -> Void
-    ) async throws(ApprovalError) {
-        do throws(ApprovalError) {
-            let answer = try await session.decide(
-                review,
-                decision: decision,
-                reason: reason,
-                progress: progress
-            )
-            await onSigned(answer)
-        } catch {
-            await onFailed()
-            throw error
-        }
-    }
-}
-
 extension InboxModel {
     /// A delayed action of the old screen cannot use a later selection of the same engine.
     func retire() {
@@ -510,4 +447,63 @@ extension InboxModel {
         }
     }
 
+}
+
+extension InboxModel {
+    /// Makes a contact check and opens the send screen.
+    public func sendContactCheck() async {
+        await sendRequest(intent: .contactCheck) { () throws(RequestFailure) in
+            try await self.session.request()
+        }
+    }
+
+    func sendPayment(_ draft: PaymentDraft, with payments: any PaymentSession) async {
+        await sendRequest(intent: .claimConfirmation) { () throws(RequestFailure) in
+            try await payments.requestPayment(draft)
+        }
+    }
+
+    #if DEBUG
+        func sendAction(_ terms: ApprovalTerms, with journal: any JournalSession) async {
+            await sendRequest(intent: terms.intent) { () throws(RequestFailure) in
+                try await journal.requestAction(terms)
+            }
+        }
+    #endif
+
+    private func sendRequest(
+        intent: ApprovalIntent,
+        _ make: () async throws(RequestFailure) -> Data
+    ) async {
+        message = nil
+        guard hasContact, outgoingCapsule == nil, incoming == nil else { return }
+        await exclusive {
+            let start = self.generation
+            do throws(RequestFailure) {
+                let capsule = try await make()
+                guard start == self.generation else { return }
+                Self.erase(&self.answerCapsule)
+                self.answer = false
+                self.outgoingCapsule = capsule
+                self.outgoing = true
+                self.journalChanged = true
+                self.outgoingIntent = intent
+                self.route = .send(.request)
+                #if DEBUG
+                    if let contact = self.selectedContact,
+                        let journal = self.session as? any JournalSession
+                    {
+                        CloudAlerts.notifyIfEnabled(
+                            relationshipId: contact.id,
+                            packet: capsule,
+                            session: journal
+                        )
+                    }
+                #endif
+            } catch {
+                guard start == self.generation else { return }
+                await self.fail(error.reason.map(InboxMessage.failed) ?? .requestFailed)
+            }
+        }
+    }
 }

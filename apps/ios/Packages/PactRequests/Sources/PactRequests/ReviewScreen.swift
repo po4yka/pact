@@ -73,6 +73,14 @@ struct ReviewContent: View {
             requestsText("\(review.requester) asks this device to answer a contact check.")
         case .claimConfirmation:
             requestsText("\(review.requester) asks whether you asked for this payment.")
+        #if DEBUG
+            case .family:
+                requestsText("\(review.requester) asks for your approval to perform this action.")
+            case .device(.admission, _):
+                requestsText("\(review.requester) asks to add this device.")
+            case .device(.revocation, _):
+                requestsText("\(review.requester) asks to revoke this device.")
+        #endif
         }
     }
 

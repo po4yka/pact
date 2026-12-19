@@ -20,6 +20,9 @@ struct InboxScreen: View {
 
     @State private var cancelling = false
     @State private var composing = false
+    #if DEBUG
+        @State private var proposing = false
+    #endif
     @State private var confirmingEnd = false
 
     private var label: String {
@@ -87,6 +90,13 @@ struct InboxScreen: View {
                 PaymentForm(model: model, contact: label, session: payments)
             }
         }
+        #if DEBUG
+            .sheet(isPresented: $proposing) {
+                if let directory, directory.inbox === model {
+                    ActionForm(model: model, directory: directory)
+                }
+            }
+        #endif
         .sheet(isPresented: $confirmingEnd) {
             ConfirmationSheet(
                 title: requestsText("End the session?"),
@@ -149,9 +159,7 @@ struct InboxScreen: View {
             }
             if model.outgoing {
                 row(
-                    headline: model.paymentOutgoing
-                        ? requestsText("Payment request for \(label)")
-                        : requestsText("Contact check for \(label)"),
+                    headline: model.outgoingIntent.headline(label, incoming: false),
                     detail: requestsText("Waiting for an answer"),
                     kind: .request,
                     identifier: "inbox.outgoing"
@@ -175,9 +183,7 @@ struct InboxScreen: View {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(
-                        incoming.terms == .contactCheck
-                            ? requestsText("Contact check from \(label)")
-                            : requestsText("Payment request from \(label)")
+                        incoming.terms.intent.headline(label, incoming: true)
                     )
                     .font(.headline)
                     DeadlineText(
@@ -247,6 +253,12 @@ struct InboxScreen: View {
                     Button(requestsText("Payment request")) { composing = true }
                         .accessibilityIdentifier("inbox.payment")
                 }
+                #if DEBUG
+                    if directory != nil {
+                        Button(requestsText("Propose an action")) { proposing = true }
+                            .accessibilityIdentifier("inbox.action")
+                    }
+                #endif
             }
             PasteButton(payloadType: String.self) { strings in
                 let text = strings.first

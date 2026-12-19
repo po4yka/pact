@@ -291,6 +291,9 @@
             case .contactCheck: self = .contactCheck
             case .claimConfirmation(let payment):
                 self = .claimConfirmation(PaymentClaimText(payment))
+            case .actionApproval(let action): self = .family(FamilyAction(action))
+            case .deviceAdmission(let device): self = .device(.admission, DeviceTarget(device))
+            case .deviceRevocation(let device): self = .device(.revocation, DeviceTarget(device))
             }
         }
     }
@@ -318,6 +321,9 @@
             switch intent {
             case .contactCheck: self = .contactCheck
             case .claimConfirmation: self = .claimConfirmation
+            case .actionApproval: self = .actionApproval
+            case .deviceAdmission: self = .deviceAdmission
+            case .deviceRevocation: self = .deviceRevocation
             }
         }
     }

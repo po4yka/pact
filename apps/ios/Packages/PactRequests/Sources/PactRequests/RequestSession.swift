@@ -35,3 +35,31 @@ public protocol RequestSession: AnyObject, Sendable {
     /// Ends the session at once. An open prompt is cancelled.
     func lock()
 }
+
+/// Passes the decision of the flow to the session and the result to the
+/// inbox.
+nonisolated struct InboxApprovalService: ApprovalService {
+    let session: any RequestSession
+    let onSigned: @MainActor @Sendable (Data) -> Void
+    let onFailed: @MainActor @Sendable () async -> Void
+
+    func decide(
+        _ review: ApprovalReview,
+        decision: ApprovalDecision,
+        reason: @Sendable (AuthorizationStep) -> String,
+        progress: @Sendable (AuthorizationStep) async -> Void
+    ) async throws(ApprovalError) {
+        do throws(ApprovalError) {
+            let answer = try await session.decide(
+                review,
+                decision: decision,
+                reason: reason,
+                progress: progress
+            )
+            await onSigned(answer)
+        } catch {
+            await onFailed()
+            throw error
+        }
+    }
+}

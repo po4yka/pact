@@ -75,7 +75,10 @@
         /// The core signs the request with the approval keys, so the
         /// request also asks for the system authorizations.
         func request() async throws(RequestFailure) -> Data {
-            try await signRequest(nil)
+            try await signRequest(reason: ApprovalPromptReason.contactCheck) {
+                engine throws(TrialFailure) in
+                try await engine.requestContactCheck()
+            }
         }
 
         func preview(_ draft: PaymentDraft) async throws(RequestFailure) -> PaymentClaimText {
@@ -88,22 +91,42 @@
         }
 
         func requestPayment(_ draft: PaymentDraft) async throws(RequestFailure) -> Data {
-            try await signRequest(draft)
+            try await signRequest(reason: ApprovalPromptReason.payment) {
+                engine throws(TrialFailure) in
+                try await engine.requestPayment(draft)
+            }
         }
 
-        private func signRequest(_ draft: PaymentDraft?) async throws(RequestFailure) -> Data {
-            let reason =
-                draft == nil ? ApprovalPromptReason.contactCheck : ApprovalPromptReason.payment
+        func previewAction(_ draft: ActionDraft) async throws(RequestFailure) -> ApprovalTerms {
+            guard let engine = engine.withLock({ $0 as? any SavedTrialEngine }) else {
+                throw RequestFailure()
+            }
+            do {
+                return try await engine.previewAction(draft)
+            } catch {
+                throw RequestFailure(ApprovalError(error))
+            }
+        }
+
+        func requestAction(_ terms: ApprovalTerms) async throws(RequestFailure) -> Data {
+            try await signRequest(reason: ApprovalPromptReason.action) {
+                engine throws(TrialFailure) in
+                guard let saved = engine as? any SavedTrialEngine else { throw .unavailable }
+                return try await saved.requestAction(terms)
+            }
+        }
+
+        private func signRequest(
+            reason: String,
+            _ make: (any TrialEngine) async throws(TrialFailure) -> Data
+        ) async throws(RequestFailure) -> Data {
             let (_, continuation) = AsyncStream.makeStream(of: AuthorizationStep.self)
             signer.begin(
                 TrialDecisionContext(reasons: [1: reason, 2: reason], steps: continuation)
             )
             defer { continuation.finish() }
             do throws(RequestFailure) {
-                let packet = try await call { engine throws(TrialFailure) in
-                    if let draft { return try await engine.requestPayment(draft) }
-                    return try await engine.requestContactCheck()
-                }
+                let packet = try await call(make)
                 _ = signer.finish()
                 return packet
             } catch {

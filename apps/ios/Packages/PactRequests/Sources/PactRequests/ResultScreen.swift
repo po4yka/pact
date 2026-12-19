@@ -136,6 +136,16 @@ enum ResultPresentation {
         case (.approve, .contactCheck): return requestsText("The device answered the contact check")
         case (.approve, .claimConfirmation):
             return requestsText("The device confirmed the payment request. This is not a payment.")
+        #if DEBUG
+            case (.approve, .actionApproval):
+                return requestsText("The device approved the proposed family action.")
+            case (.approve, .deviceAdmission):
+                return requestsText("The device approved the proposal. Pact did not add a device.")
+            case (.approve, .deviceRevocation):
+                return requestsText(
+                    "The device approved the proposal. Pact did not revoke a device."
+                )
+        #endif
         }
     }
 
