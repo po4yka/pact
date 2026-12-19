@@ -188,3 +188,56 @@ fn a_clock_before_creation_removes_local_and_exported_terms() {
             .is_none()
     );
 }
+
+#[test]
+fn recovery_neither_transfers_a_device_link_nor_revives_a_revoked_peer() {
+    let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    let id = a.link(&b).unwrap();
+    let proof = b.open().device_proof(id.clone(), b.native()).unwrap();
+    let event = a
+        .open()
+        .admit_device(id.clone(), proof, a.native())
+        .unwrap();
+    let archive = a.open().export_archive(false).unwrap();
+    restore(&c, archive);
+    assert_eq!(c.open().device_links().unwrap().len(), 0);
+    assert!(c.open().accept_device(event).is_err());
+    assert!(c.open().select(id.clone()).is_err());
+    a.open().revoke(id).unwrap();
+    let d = Phone::new(4);
+    restore(&d, a.open().export_archive(false).unwrap());
+    let records = d.open().recovered_data().unwrap();
+    assert!(records.contacts[0].revoked);
+    assert_eq!(records.history[0].status, TrialStatus::Revoked);
+    assert_eq!(d.open().contacts().unwrap().len(), 0);
+    let pairing = d.link(&b).unwrap();
+    d.open().clear_recovered_data().unwrap();
+    assert_eq!(d.open().contacts().unwrap()[0].relationship_id, pairing);
+}
+
+#[test]
+fn stale_or_locked_restores_do_not_overwrite_a_new_identity() {
+    let c = Phone::new(3);
+    let stale = c.open();
+    let locked = c.open();
+    let archive = export();
+    locked.lock();
+    assert!(
+        locked
+            .restore_archive(
+                archive.file.clone(),
+                archive.recovery_key.clone(),
+                "C".into()
+            )
+            .is_err()
+    );
+    assert_eq!(c.store.load().unwrap().len(), 0);
+    c.open().offer(super::name("Carol")).unwrap();
+    let committed = c.store.load().unwrap();
+    assert!(
+        stale
+            .restore_archive(archive.file, archive.recovery_key, "C".into())
+            .is_err()
+    );
+    assert_eq!(c.store.load().unwrap(), committed);
+}
