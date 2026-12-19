@@ -49,7 +49,7 @@ class PactApplication : Application() {
             limit = trialBackgroundLimit(),
             clock = SystemClock::elapsedRealtime,
             schedule = ::postOnMainThread,
-            open = ::openTrialSession,
+            open = { if (TRIAL_AVAILABLE) openTrialSession() else null },
             watchScreenOff = ::watchScreenOff,
             deviceSecure = { getSystemService(KeyguardManager::class.java).isDeviceSecure },
         )
@@ -85,7 +85,6 @@ class PactApplication : Application() {
     }
 
     private fun openTrialSession(): TrialSession? {
-        if (!TRIAL_AVAILABLE) return null
         val signer = AtomicReference<PromptApprovalSigner?>(null)
         val journal =
             RequestJournal(

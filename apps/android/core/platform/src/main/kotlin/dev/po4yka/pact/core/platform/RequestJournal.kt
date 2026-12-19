@@ -129,26 +129,6 @@ internal constructor(
         files.commit(old, seal(key, next))
     }
 
-    private fun seal(key: SecretKeySpec, bytes: ByteArray): ByteArray {
-        require(bytes.size in 1..MAX_BYTES)
-        val cipher = Cipher.getInstance(TRANSFORMATION)
-        cipher.init(Cipher.ENCRYPT_MODE, key)
-        check(cipher.iv.size == IV_BYTES)
-        return byteArrayOf(VERSION) + cipher.iv + cipher.doFinal(bytes)
-    }
-
-    private fun open(key: SecretKeySpec, bytes: ByteArray): ByteArray {
-        if (bytes.isEmpty()) return bytes
-        check(bytes.first() == VERSION && bytes.size in (HEADER + TAG_BYTES + 1)..MAX_ENVELOPE)
-        val cipher = Cipher.getInstance(TRANSFORMATION)
-        cipher.init(
-            Cipher.DECRYPT_MODE,
-            key,
-            GCMParameterSpec(TAG_BYTES * Byte.SIZE_BITS, bytes, 1, IV_BYTES),
-        )
-        return cipher.doFinal(bytes, HEADER, bytes.size - HEADER)
-    }
-
     private class Access {
         private var retired = false
         private var provider: KeystoreSecureStorage? = null
@@ -190,5 +170,25 @@ internal constructor(
         private const val TAG_BYTES = 16
         private const val MAX_BYTES = 4 * 1024 * 1024
         const val MAX_ENVELOPE = MAX_BYTES + HEADER + TAG_BYTES
+
+        private fun seal(key: SecretKeySpec, bytes: ByteArray): ByteArray {
+            require(bytes.size in 1..MAX_BYTES)
+            val cipher = Cipher.getInstance(TRANSFORMATION)
+            cipher.init(Cipher.ENCRYPT_MODE, key)
+            check(cipher.iv.size == IV_BYTES)
+            return byteArrayOf(VERSION) + cipher.iv + cipher.doFinal(bytes)
+        }
+
+        private fun open(key: SecretKeySpec, bytes: ByteArray): ByteArray {
+            if (bytes.isEmpty()) return bytes
+            check(bytes.first() == VERSION && bytes.size in (HEADER + TAG_BYTES + 1)..MAX_ENVELOPE)
+            val cipher = Cipher.getInstance(TRANSFORMATION)
+            cipher.init(
+                Cipher.DECRYPT_MODE,
+                key,
+                GCMParameterSpec(TAG_BYTES * Byte.SIZE_BITS, bytes, 1, IV_BYTES),
+            )
+            return cipher.doFinal(bytes, HEADER, bytes.size - HEADER)
+        }
     }
 }
