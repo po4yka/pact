@@ -1377,6 +1377,8 @@ ML-DSA support for the confirmation key cannot be assumed. If the proof uses P-2
 
 If the full critical terms do not fit into the trusted prompt, Pact cannot claim that the user confirmed all of them. The policy selects a different scenario or refuses this confirmation level.
 
+Few devices support Protected Confirmation, and no source lists them. An AOSP change once deprecated the API "given the lack of devices supporting the feature", and a later change reverted it ([technology review, part 3](research/2026-11-30-technology-review.md#334-android-protected-confirmation)). Thus no default policy requires the proof, and the support check of the device reports no support when `ConfirmationPrompt.isSupported()` fails or is missing, without a change of the rest of the report (`protectedConfirmationSupported` in `:core:platform`). A deprecation or a removal of the API removes the optional proof only: it changes no other result, and a responder that cannot show the prompt does not enroll a confirmation key.
+
 ### 14.5. Verification of hardware attestation
 
 The verifier checks the challenge binding, the chain to a permitted root, certificate revocation, the real key parameters, the security level, the boot state, and the application binding. A check on the same possibly compromised device is not independent proof. [Key attestation][s-android-attestation].
@@ -1763,6 +1765,8 @@ The protocol does not protect the distribution of the application. The known fac
 
 The first version is distributed through the App Store and Google Play. An APK outside Google Play comes later, under developer verification. The plan for a store removal stays open ([§19](#19-decisions-to-finalize-before-production)).
 
+**Export of encryption.** Pact encrypts the content of the users end to end, so its encryption is not exempt: it is not limited to authentication or to the TLS of the platform. The iOS application target sets `ITSAppUsesNonExemptEncryption` to `YES` in each configuration, and `tools/test_ios_store_compliance.py` keeps the setting. Without the key, App Store Connect holds each uploaded build until the export questions are answered. The key does not answer these questions. The owner of the developer accounts answers them in App Store Connect, files the annual self-classification report of the mass market rule of the U.S. Export Administration Regulations, and gives the French encryption declaration if the application is distributed in France. The same U.S. rules apply to the distribution through Google Play, which has no form for them. Whether the X-Wing KEM, an IETF draft, counts as a standard algorithm in the Apple questions is open ([§19](#19-decisions-to-finalize-before-production)). [Export compliance][s-apple-export], [ITSAppUsesNonExemptEncryption][s-apple-export-key].
+
 ## 17. Security verification and release conditions
 
 ### 17.1. Verification levels
@@ -1972,7 +1976,7 @@ The project owner decided the questions below on 1 December 2026. The section th
 | Freshness | Interactive profile: 5 minutes on a monotonic clock, closed after a reboot ([§9.3](#93-time-and-freshness)) | The boot identifier on each platform needs a device test |
 | Recovery | In the first version: a new identity, a restore of the archive, and a new pairing in person; no continuity of trust is claimed ([§11.5](#115-four-different-kinds-of-recovery)) | Guardian recovery, with permissions, conflicts, and quorum, gets its own specification later |
 | Attestation | On Android, a separate attested key during pairing, with a challenge from the nonce of the contact; it shows the device state at pairing and does not attest the long-term keys again ([§14.5](#145-verification-of-hardware-attestation)) | Trust roots, rotation, revocation, the offline rule for certificates that are no longer valid, and privacy |
-| Protected Confirmation | Optional on the devices that support it; the result shows the extra proof; enrollment makes proof mandatory for the responder in that session ([§14.4](#144-protected-confirmation)) | Stage B uses the v1 proof, a separate P-256 key and the contact nonce. Production enrollment, other intents, and device tests remain open |
+| Protected Confirmation | Optional on the devices that support it; the result shows the extra proof; enrollment makes proof mandatory for the responder in that session; no default policy requires the proof, because few devices support it and AOSP once deprecated the API ([§14.4](#144-protected-confirmation)) | Stage B uses the v1 proof, a separate P-256 key and the contact nonce. Production enrollment, other intents, device tests, and the device coverage remain open |
 | Remote SAS | Not in the first version; a later version gets a remote pairing based on CPace, after CPace is an RFC ([§6.3](#63-short-codes)) | The separate specification and its analysis |
 | History | Full terms for 90 days, then a minimal journal (type, parties, time, decision); the user can delete the history before the 90 days end; the UI explains that signed approvals are transferable ([§16.4](#164-history-and-transferability-of-proofs)) | None for the text: [DESIGN.md §5.2.1](DESIGN.md#521-transferability-explanation) states it, decided on the delegation of the owner on 3 December 2026 |
 | Updates | A vulnerable profile is withdrawn only by an app update; an updated device rejects each object in the withdrawn profile; no central signing key ([CRYPTOGRAPHY.md §3.6](CRYPTOGRAPHY.md#36-cryptographic-agility)) | Peer notification without an application version in the trust head; the transition encoding and the recovery of lost confirmations in [§11.2.1](#1121-profile-changes); the checks in [§17.5.1](#1751-rust-acceptance-criteria-for-profile-changes) |
@@ -1983,7 +1987,7 @@ The project owner decided the questions below on 1 December 2026. The section th
 | Self-revocation | The OpenPGP key revocation model: the event covers only `device_bundle_hash`, stays valid for later states, and is printed as several QR codes; a holder can revoke, not impersonate ([§11.9](#119-self-revocation-for-a-user-with-one-device)) | The field layout, the paper layout, and the storage of the event |
 | Duress signal | Not in the first version ([§2.2](#22-functions-that-need-a-separate-specification)) | A research section and a threat analysis for version 2 |
 | App Attest | Optional evidence: an attested key when the network is available, attached to the bundle and verified locally by the contact; enrollment makes proof mandatory for the responder in that session ([§13.7](#137-app-attest)) | The validation rules in the Rust core; device tests |
-| Distribution | The first version uses the App Store and Google Play; an APK outside Google Play comes later under developer verification ([§16.8](#168-distribution-of-the-application)) | The plan for a removal from a store |
+| Distribution | The first version uses the App Store and Google Play; an APK outside Google Play comes later under developer verification ([§16.8](#168-distribution-of-the-application)) | The plan for a removal from a store; the answers to the export questions of App Store Connect, including whether the X-Wing KEM counts as a standard algorithm, and the annual U.S. self-classification report ([§16.8](#168-distribution-of-the-application)) |
 | Voice code mode | Not in the first version; a feature for version 2 ([CRYPTOGRAPHY.md §13](CRYPTOGRAPHY.md#13-research-voice-code-mode)) | Its separate specification and analysis |
 | CBOR codec | The local vault codec in `pact-codec` uses minicbor 2.3.1 with explicit canonical checks. The protocol wire codec uses its own strict encoder and decoder ([CRYPTOGRAPHY.md §5.1](CRYPTOGRAPHY.md#51-deterministic-serialization)) | The implementation, its fuzz targets, and its property tests |
 | External review | The cryptographic analysis of the frozen profile after Stage A; the implementation audit before Stage D ([§17.7](#177-external-review)) | The selection of the reviewers |
@@ -2171,6 +2175,8 @@ The cryptographic standards, drafts, and theoretical sources are listed in [CRYP
 [s-apple-cksubscription]: https://developer.apple.com/documentation/cloudkit/cksubscription.md
 [s-apple-export]: https://developer.apple.com/documentation/security/complying-with-encryption-export-regulations.md
 [s-android-devverify]: https://developer.android.com/developer-verification
+[s-apple-export]: https://developer.apple.com/documentation/security/complying-with-encryption-export-regulations
+[s-apple-export-key]: https://developer.apple.com/documentation/bundleresources/information-property-list/itsappusesnonexemptencryption
 [s-rust-platforms]: https://github.com/rust-lang/rust/blob/master/src/doc/rustc/src/platform-support.md
 [s-uniffi-changelog]: https://github.com/mozilla/uniffi-rs/blob/v0.33.0/CHANGELOG.md
 [s-qr-capacity]: https://www.qrcode.com/en/about/versionPage/versionPage31_40.html

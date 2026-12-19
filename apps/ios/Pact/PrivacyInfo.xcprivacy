@@ -15,6 +15,13 @@
 		timestamp category. Reason C617.1: Pact reads the metadata of files
 		in its own container only. The full list of the Rust library is an
 		open item (docs/PLATFORM-STACK.md §6).
+
+		The SQLite library that rusqlite bundles into the Rust core calls
+		statfs and fstatfs on Apple platforms when it opens a database file
+		(the APPLE branch of os_unix.c, also with SQLITE_ENABLE_LOCKING_STYLE
+		set to 0). They are required-reason APIs of the disk space category.
+		Reason E174.1: SQLite reads the file system of the vault before it
+		writes to it. No value leaves the device.
 	-->
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array>
@@ -24,6 +31,14 @@
 			<key>NSPrivacyAccessedAPITypeReasons</key>
 			<array>
 				<string>C617.1</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryDiskSpace</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>E174.1</string>
 			</array>
 		</dict>
 		<dict>
