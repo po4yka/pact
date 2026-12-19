@@ -34,7 +34,9 @@ Exchange files manually. A report without an event cannot clear a block, prove f
 
 Select one paired relationship. Send the signed offer, return the challenge and deliver the proof. Resume by sending the saved packet again. If the challenge is suspended, import the same offer again. Do not start a new request over an unconfirmed route. The original device card remains the anchor for links and revocation.
 
-Limit the previous local key to an existing exchange within its original deadline and less than 24 hours of overlap on the same boot. A reboot or another local rotation ends that overlap. This trial rotates one relationship at a time. It does not enforce a single cutoff or a two-key limit across all relationships on a device. Review those requirements against the [recipient key lifecycle](../RECIPIENT-KEY-LIFECYCLE.md) before release.
+When phone B accepts an offer from phone A, B cancels open operations for A and stops exports from the old outbox. This cannot recall a packet that B already sent. After A activates its new key, A can still receive a [delayed request or reply](../../crates/pact-trial/src/tests/persistence/rotation.rs) on the previous route. A can see the request for the first time. A reply must match a pending request on A.
+
+Keep the original deadline. End the overlap at 24 hours from activation, on reboot, on a backward step of the elapsed clock or at the next local activation for this relationship. This trial rotates one relationship at a time. It does not enforce a single cutoff or a two-key limit across all relationships on a device. Review those requirements against the [recipient key lifecycle](../RECIPIENT-KEY-LIFECYCLE.md) before release.
 
 ## Replace a lost phone
 
@@ -44,6 +46,6 @@ Pair again in person. The list omits blocked and already paired contacts. An emp
 
 ## Storage and acceptance
 
-Journal version 3 extends the nine fields of version 2 with introduction state and circle membership. A pin can carry rotation state. A deferred window adds two fields. Older builds can reject the extended journal and archives. Do not downgrade an installation with trial data.
+The [journal writer](../../crates/pact-trial/src/journal/codec.rs) selects version 3 when it stores introduction state, circle membership or a pin with rotation state. The eleven fields include the nine fields of [version 2](0041-verified-device-links.md#verification-and-storage), introduction state and circle membership. A deferred window adds two fields inside a live operation. The outer version alone cannot establish compatibility. Older builds can reject the extended journal and archives. Do not downgrade an installation with trial data.
 
 On physical iOS and Android devices, repeat the five workflows in both directions. Check restart, reboot, delayed delivery, wrong file, lock during approval and interrupted storage. Verify a rejected introduction, removal from a circle, duplicate evidence, a late reply across a key change and a revocation for a different restored phone. Confirm that a fresh installation cannot use the lost phone's permissions.

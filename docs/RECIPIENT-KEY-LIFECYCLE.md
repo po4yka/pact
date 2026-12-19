@@ -73,6 +73,10 @@ A planned rotation stages the successor in a free slot before durable activation
 
 ## Implementation scope
 
+The main trial applications use a [separate encrypted journal](adr/0039-persistent-requests.md#candidate-snapshot). A [receive key change](adr/0045-device-continuity.md#change-a-receive-key) applies to one relationship. The rotating phone can [receive a request for the first time](../crates/pact-trial/src/rotation/receive.rs) on the previous route. It can also accept a reply on that route for a request that is still pending. Both cases require the original deadline to remain valid. The [overlap](../crates/pact-trial/src/rotation/state.rs) requires the same boot, a clock that has not moved backwards and less than 24 hours since activation. Another local activation for that relationship ends the overlap. This path does not enforce a common cutover or a two-key limit across all contacts.
+
+The [trial introduction](adr/0045-device-continuity.md#introduce-one-linked-phone) requires fresh consent from the selected contact. It uses a separate format from the Stage B admission procedure above.
+
 The [schema 2 vault](VAULT-AND-ARCHIVE.md#recipient-index) implements planned local cutover. It samples the boot clock just before activation. Time spent committing cannot extend the window. Closure removes the previous binding and all its inbound routes in an anchored transaction before seed deletion. An authenticated unlock retries cleanup. A lock or restart cannot restore a closed binding.
 
 A successful old-key open stores the clock reading taken after decryption. The same session also remembers the final reading after commit. A restart uses the stored reading and the original cutover time.

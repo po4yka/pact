@@ -143,6 +143,8 @@ A status view is a container. In a list it has the same leading and trailing edg
 
 ### 3.2. Trust states
 
+In the [main trial](IMPLEMENTATION-STATUS.md), two devices can also meet through an [introduction](adr/0045-device-continuity.md#introduce-one-linked-phone). The review and result identify that path. Do not use **Verified in person** for this pair. The primary phone checked each endpoint in person. The endpoints did not compare codes with each other.
+
 The table maps the trust states of [ARCHITECTURE.md §5.5](ARCHITECTURE.md#55-trust-states) to the status roles, the English labels, and the symbols ([§10.3](#103-decisions-of-the-owner)). The Rust core decides the state. `TrustStatePresentation` in `PactDesign` and in `:core:designsystem` maps a state to this row and takes no decision ([INVARIANTS.md](INVARIANTS.md#invariants), invariant 1). The labels are string resources ([§6.1](#61-languages-and-formats)).
 
 | Trust state | Role | Label | SF Symbol | Material Symbol |
@@ -221,7 +223,9 @@ Keep the question and the four code rows in place. After a choice, remove the ac
 
 Show the answer and its text immediately. Use the fast effects token only for the row background, the line, or the background of a vault completion message. Reveal the answer if it lies outside the visible area. Only an explicit action starts the next example. Do not replay the emphasis when the screen restores an answer.
 
-The application icon shows a badge with the count of pending requests only when the user turns on this option in the settings. The option is off by default. The application updates the count only while it runs, also when the CloudKit push on iOS is on, so the count can be out of date ([ARCHITECTURE.md §16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)). A tab or a navigation destination never shows a badge.
+The proposed setting for the application icon shows a badge with the count of pending requests only when the user turns on this option in the settings. The option is off by default. The application updates the count only while it runs, also when the CloudKit push on iOS is on, so the count can be out of date ([ARCHITECTURE.md §16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)). A tab or a navigation destination never shows a badge.
+
+In the main trial, opening **Contacts** or **Requests** gives access to the saved directory. The user authenticates and selects a phone to resume its request. A notification opens the app without a decision or any request details. See the [user guide](USER-GUIDE.md) for the exercises and the separate Release path.
 
 ### 5.2. Review
 
@@ -328,7 +332,9 @@ Each typed error of [ARCHITECTURE.md §15.6](ARCHITECTURE.md#156-errors-and-pani
 
 ### Local recipient key rotation
 
-The quorum trial shows the role, scope, two fingerprint checks and the permission change before signing. Distinguish a single vote, a committed change, a duplicate, a conflict and an export.
+In the [main trial](adr/0045-device-continuity.md#change-a-receive-key), show which contact the offer, challenge or proof is for. If a route needs confirmation, show how to resume that change. Other contacts remain available. The receive key is separate from the key that protects local data.
+
+The separate Stage B quorum trial shows the role, scope, two fingerprint checks and the permission change before signing. Distinguish a single vote, a committed change, a duplicate, a conflict and an export.
 
 In Stage B, warn that a new session replaces the previous test key and routes. Describe an export as a local handoff. The app cannot confirm delivery or recall a copy.
 
@@ -486,9 +492,9 @@ The mapping names the standard component that each shared component uses.
 | --- | --- |
 | Two system prompts: measurement | The device spike measures the number of authorization prompts of each decision on each platform, the time that they take, and whether users understand the step text of [§5.2.3](#523-system-authorization-prompts) ([ARCHITECTURE.md §13.3](ARCHITECTURE.md#133-keychain-and-biometrics), [§14.3](ARCHITECTURE.md#143-authorization-of-each-operation)) |
 | Formatting rules in the protocol | The identifier of the formatting rules of version 1 ([§6.1](#61-languages-and-formats)) and their test vectors. The Rust core has a candidate formatter and the ISO 4217 table of 2026-09-17 ([ARCHITECTURE.md §15.5](ARCHITECTURE.md#155-ui-model)). Stage A freezes the identifier, the table, and the vectors |
-| Record of the first approval | The vault record of the fact that the user committed an approval, which selects the full or the short transferability text ([§5.2.1](#521-transferability-explanation)), and its place in the local schema. Candidate, owner review pending: a record of a local schema 3 with the manifest version of the commit that stored the first approve response ([ADR-038](adr/0038-candidate-decisions-and-trial-path.md)) |
-| Badge of pending requests | The option of [§5.1](#51-lock-and-start) counts pending requests. The current applications have no inbox: **Requests** is a practice screen. A count of zero or a count of practice items is not the count that §5.1 permits. Thus the applications have no badge and no badge setting. Add the setting, off by default, and the badge with the inbox of requests |
-| A test with users | The decisions of [§10.3](#103-decisions-of-the-owner) on the trust state labels, the transferability text, and the input protection had no test with users. A test with users can change the labels of [§3.2](#32-trust-states), the text of [§5.2.1](#521-transferability-explanation), and the time of [§5.2.2](#522-input-protection-of-the-approve-action) |
+| Record of the first approval | The [trial journal](adr/0039-persistent-requests.md#candidate-snapshot) retains the first approval flag after history deletion. The production record for the [transferability text](#521-transferability-explanation) still needs schema review under [ADR-038](adr/0038-candidate-decisions-and-trial-path.md). |
+| Badge of pending requests | The trial now has a saved inbox. Neither main app offers the [optional icon count](#51-lock-and-start). Review platform support and count only pending requests. Keep the option off by default. An [alert](adr/0044-request-alerts.md) contains no count. |
+| A test with users | The [moderated test protocol](research/2026-12-16-user-test-protocol.md) is a draft. Verify the tasks on the selected builds before recruiting. Record results separately for the trust labels, transferability text and input protection. |
 
 ### 10.2. Candidate rules
 

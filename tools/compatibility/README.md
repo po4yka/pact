@@ -2,6 +2,8 @@
 
 # Compatibility
 
+For a device experiment, use the [Stage B exchange](approval-exchange/README.md) and the [hardware cases](../../docs/DEVICE-TEST-PLAN.md#stage-b). The main apps use a separate [trial journal](../../docs/adr/0039-persistent-requests.md). A host check below does not establish that either app can authorize a key on a physical device.
+
 The [Pact-Seal-2 capsule check](../../docs/CAPSULE-FORMAT.md#reproduce-the-reference-capsule) checks the candidate format with the Go standard library and Apple CryptoKit. Run the host check with Go 1.27.4 from the repository root:
 
 ```sh

@@ -32,12 +32,14 @@ Pact never claims absolute security. Text such as "unbreakable", "fraud is impos
 - **Layout:** new directories use the names in ARCHITECTURE §4.5.
 - **Dependencies:** a new dependency or a change of a pin needs the approval of the project owner. A cryptographic dependency also needs the evaluation in CRYPTOGRAPHY §14.1. `tools/check_pins.py` rejects a version that is not exact.
 - **`unsafe`:** `unsafe` outside `pact-ffi` needs the approval of the project owner. Each block has a `// SAFETY:` comment that proves its preconditions.
-- **Comments:** `tools/check_comments.py` rejects them. A decision goes into an ADR in `docs/adr/`, and a workaround goes into an issue.
+- **Comments:** `tools/check_comments.py` rejects ordinary comments. See the [permitted comments](STATIC-ANALYSIS.md#67-comments). A decision goes into an ADR in `docs/adr/`, and a workaround goes into an issue.
 - **Specification text:** short declarative sentences in Simplified Technical English. `MUST`, `MUST NOT`, and `SHOULD` are requirement keywords.
 
 ## Checks
 
 `python3 tools/check.py` runs the checks of each area that a change touches, from the same list as CI. `--list` prints the commands, `--area <name>` selects an area, and `--slow` adds the checks that need a pinned nightly, a simulator, Go, or a long build: Miri, fuzzing, the Go reference exchanges, the simulator tests, the Stage B applications, detekt, and the release builds. The setup of each toolchain is in `apps/android/README.md`, `apps/ios/README.md`, and `tools/README.md`. Each workflow pins its tool versions, and CI decides when a local version gives a different result.
+
+When a change affects a user action, check the [user guide](USER-GUIDE.md) and [implementation status](IMPLEMENTATION-STATUS.md) for both builds. The [device test plan](DEVICE-TEST-PLAN.md) records the physical checks separately from CI. Use the [release checklist](RELEASE-READINESS.md) to distinguish a candidate path from production approval.
 
 The checks cannot decide these rules:
 

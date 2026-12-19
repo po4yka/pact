@@ -4,12 +4,12 @@
 
 - **Document version:** 0.1
 - **Date:** 30 November 2026
-- **Status:** selected stack of the native applications; the application skeletons in `apps/` use it
+- **Status:** selected stack of the native applications. See [implementation status](IMPLEMENTATION-STATUS.md) for the build that uses each feature.
 - **Platforms:** iOS 27+ and Android 17 / API 37+
 
 This document selects the frameworks, libraries, tools, and versions of the iOS and Android applications. [ARCHITECTURE.md](ARCHITECTURE.md) describes what the applications do. [CRYPTOGRAPHY.md](CRYPTOGRAPHY.md) selects the cryptographic libraries ([CRYPTOGRAPHY.md §14](CRYPTOGRAPHY.md#14-cryptographic-libraries-and-trusted-code-base)). This document does not select a cryptographic library.
 
-The versions were checked against primary sources on the date of this document. The change that adds the build system pins each version in a lock file or a version catalog. A later update of a version is a dependency change ([INVARIANTS.md](INVARIANTS.md#conventions)).
+The versions were checked against primary sources on the date of this document. For the current pins, see the [Android catalog](../apps/android/gradle/libs.versions.toml), the [iOS build instructions](../apps/ios/README.md) and the manifests of the local packages. A later update of a version is a dependency change ([INVARIANTS.md](INVARIANTS.md#conventions)).
 
 ## Contents
 
@@ -128,9 +128,9 @@ The Android project is in `apps/android/` ([ARCHITECTURE.md §4.5](ARCHITECTURE.
 | `:app` | `Application`, the single `Activity` and the screen protection of its window, the top-level `NavDisplay`, the Hilt entry point |
 | `:core:ffi` | The dispatcher, the mapping of typed errors, the hand-written provider interfaces |
 | `:core:ffi:bindings` | The generated UniFFI bindings and the `.so` files. Only `:core:ffi` depends on it |
-| `:core:platform` | Keystore, biometric prompt, Protected Confirmation, lifecycle, clock, Bluetooth LE, and file adapters |
+| `:core:platform` | Keystore, biometric prompt, device capability checks, lifecycle and clock. The [Stage B app](../tools/compatibility/approval-exchange/ATTESTATION.md) tests Protected Confirmation. |
 | `:core:designsystem` | Theme, status colors, typography, shared components |
-| `:feature:<name>` | One module for each feature: the screens, the `ViewModel` types, and the navigation keys |
+| `:feature:about`, `:feature:vault`, `:feature:request` | Feature screens and state. The request module includes the debug exchange, file and Bluetooth LE adapters. |
 
 A feature module depends on `:core:*` modules only. It does not depend on another feature module.
 
@@ -151,6 +151,8 @@ A feature module depends on `:core:*` modules only. It does not depend on anothe
 `androidx.biometric` is not used. With `minSdk` 37, the platform `BiometricPrompt` has all the necessary functions. The last stable `androidx.biometric` release is 1.1.0, and its Compose API is a release candidate only.
 
 ### 3.9. Camera and QR decoding
+
+The table and the byte checks below describe the selected release design. The current release has no pairing scanner. The debug scanner uses CameraX and ZXing as described below.
 
 | Library | Coordinates | Version |
 | --- | --- | --- |
@@ -181,7 +183,7 @@ Release conditions:
 4. The 16 KB alignment check of [§3.2](#32-build) and the MTE device tests ([ARCHITECTURE.md §14.10](ARCHITECTURE.md#1410-parser-and-mte), [§17.4](ARCHITECTURE.md#174-device-tests)) include `libbarhopper_v3.so`.
 5. A crash of the scanner does not change the state of the vault. The scanner gives bytes only; it calls no Rust operation that commits a state.
 
-On Android, ML Kit gives the decoded payload bytes. On iOS, the platform gives the error-corrected codewords, and Rust decodes the segments ([§4.8](#48-camera-and-qr-decoding)). The cross-platform vectors therefore contain both forms. In both cases, the Rust core parses the payload with its limits ([CRYPTOGRAPHY.md §5](CRYPTOGRAPHY.md#5-data-format)). The QR framing of a capsule is an open decision ([ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production), "Capsule representations").
+For the proposed binary capsule path, ML Kit gives the decoded payload bytes on Android. On iOS, the platform gives the error-corrected codewords, and Rust decodes the segments ([§4.8](#48-camera-and-qr-decoding)). The cross-platform vectors for this path must cover both forms. In both cases, the Rust core parses the payload with its limits ([CRYPTOGRAPHY.md §5](CRYPTOGRAPHY.md#5-data-format)). The QR framing of a capsule is an open decision ([ARCHITECTURE.md §19](ARCHITECTURE.md#19-decisions-to-finalize-before-production), "Capsule representations").
 
 ### 3.10. Tests
 
@@ -229,16 +231,16 @@ The iOS project is in `apps/ios/` ([ARCHITECTURE.md §4.5](ARCHITECTURE.md#45-na
 | Package or target | Content |
 | --- | --- |
 | `Pact` (application target) | `App`, the scenes, the composition root, the top-level navigation |
-| `PactCoreFFI` | A package with three targets: the `binaryTarget` with the Rust XCFramework, a target with only the generated UniFFI Swift file, and a target with the hand-written wrapper ([STATIC-ANALYSIS.md §5.2](STATIC-ANALYSIS.md#52-swift-compiler)) |
+| `PactCoreFFI` | The [package](../apps/ios/Packages/PactCoreFFI/Package.swift) includes the Rust XCFramework, separate generated targets for the core and trial bindings, the hand-written wrapper and tests ([STATIC-ANALYSIS.md §5.2](STATIC-ANALYSIS.md#52-swift-compiler)) |
 | `PactPlatform` | Secure Enclave, Keychain, `LAContext`, lifecycle, clock, Core Bluetooth, and file adapters |
 | `PactDesign` | Colors, typography, status views, shared components, the privacy cover ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)) |
-| `Pact<Feature>` | One package for each feature: the views and the models |
+| `PactAbout`, `PactVault`, `PactRequests` | Feature views and models. The app supplies the trial session and camera. |
 
 `PactPlatform` depends on `PactCoreFFI` for the hand-written provider protocols, such as `SecureStorage`. It does not import `PactCoreBindings`.
 
 The project uses no project generator such as Tuist or XcodeGen. Synchronized folders remove most merge conflicts in the project file.
 
-The application target enables Enhanced Security and signs with `Pact/Pact.entitlements` in each configuration ([ARCHITECTURE.md §13.5](ARCHITECTURE.md#135-process-protection)). The file has the `com.apple.security.hardened-process` keys with enforced memory tagging and no soft mode. Other sections that need an entitlement add their keys to the same file. The build settings are in `apps/ios/Pact.xcodeproj/project.pbxproj`. Pointer authentication is off, because the Rust XCFramework has no `arm64e` slice. `apps/ios/check-enhanced-security.sh` checks this configuration ([STATIC-ANALYSIS.md §5.6](STATIC-ANALYSIS.md#56-enhanced-security)).
+The application target enables Enhanced Security and signs with `Pact/Pact.entitlements` in each configuration ([ARCHITECTURE.md §13.5](ARCHITECTURE.md#135-process-protection)). The file has the `com.apple.security.hardened-process` keys with enforced memory tagging and no soft mode. The [optional iCloud trial](../apps/ios/README.md#optional-icloud-trial) uses a separate entitlement file for a provisioned Debug build. The build settings are in `apps/ios/Pact.xcodeproj/project.pbxproj`. Pointer authentication is off, because the Rust XCFramework has no `arm64e` slice. `apps/ios/check-enhanced-security.sh` checks this configuration ([STATIC-ANALYSIS.md §5.6](STATIC-ANALYSIS.md#56-enhanced-security)).
 
 ### 4.3. Language and concurrency
 
@@ -288,14 +290,18 @@ Pact uses no DI library. The composition root in the application target creates 
 | File protection | `FileProtectionType`. The entitlement `com.apple.developer.default-data-protection` sets the default class to Complete ([ARCHITECTURE.md §13.4](ARCHITECTURE.md#134-data-protection)) |
 | Screen capture state | `UITraitCollection.sceneCaptureState`, read by a UIKit view of the privacy cover and of the sensitive text field in `PactDesign` ([ARCHITECTURE.md §13.8](ARCHITECTURE.md#138-screen-and-background)) |
 | Remote push | CloudKit `CKQuerySubscription` on the public database of the Pact container, opt-in, between two iOS devices only; no capsule content in a record ([ARCHITECTURE.md §16.3](ARCHITECTURE.md#163-notifications-widgets-and-shortcuts)) |
-| Attestation | DeviceCheck `DCAppAttestService` ([ARCHITECTURE.md §13.7](ARCHITECTURE.md#137-app-attest)) |
+| Attestation | Proposed for release. DeviceCheck `DCAppAttestService` ([ARCHITECTURE.md §13.7](ARCHITECTURE.md#137-app-attest)) |
 | Logging | `os.Logger` with private interpolation; release builds log no request data |
 
 ### 4.8. Camera and QR decoding
 
+The [Debug scanner](../apps/ios/Pact/PairingCamera.swift) uses VisionKit `DataScannerViewController` to read QR text on supported devices. [Core Image](../apps/ios/Packages/PactRequests/Sources/PactRequests/PairingQrImage.swift) draws the pairing frames. Rust assembles the multipart text. The main app does not scan binary request capsules.
+
+The following rules describe the proposed release path for binary payloads. Device verification is open.
+
 - The scanner uses AVFoundation: an `AVCaptureSession` with an `AVCaptureMetadataOutput` for the `.qr` type. VisionKit `DataScannerViewController` is not used, because it adds a device support check and gives no more control of the payload.
 - A capsule is binary data, so the scanner does not use `stringValue`. It reads `descriptor` as `CIQRCodeDescriptor`. If `descriptor` is nil, the scan is rejected. The scanner gives `errorCorrectedPayload` and `symbolVersion` to Rust, because the length of a character-count field depends on the symbol version.
-- Rust decodes the QR segments with its limits. The segment decoder is a new parser of untrusted input. It is fuzzed ([ARCHITECTURE.md §17.5](ARCHITECTURE.md#175-fuzzing-and-negative-tests)). Its source (own code or a crate) is an open item ([§6](#6-open-items)).
+- Rust decodes the QR segments with its limits. The segment decoder is a new parser of untrusted input. It is fuzzed ([ARCHITECTURE.md §17.5](ARCHITECTURE.md#175-fuzzing-and-negative-tests)). The choice of implementation is an open item ([§6](#6-open-items)).
 - Apple does not document this path for byte-mode capsules. A device test MUST confirm the bytes against the cross-platform vectors before the QR carrier is released on iOS.
 
 ### 4.9. Tests

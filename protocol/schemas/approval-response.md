@@ -26,6 +26,8 @@ Key 13 and the signed evidence binding MUST be identical. If both are null, the 
 
 ## Android proof v1
 
+The separate [Stage B test applications](../../tools/compatibility/approval-exchange/ATTESTATION.md) can use this proof. The [main trial exchange](../../crates/pact-trial/src/pair.rs) has no confirmation key.
+
 The proof is the canonical array `[system, signature]`. Both values are byte strings. The first holds the original Android CBOR. The second holds the DER ECDSA P-256 signature with SHA-256. The evidence cannot supply a different verification key or trust anchor.
 
 The `extra` byte string in the system map holds a canonical array of four fields.

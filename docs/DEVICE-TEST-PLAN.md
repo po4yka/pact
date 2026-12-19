@@ -1,0 +1,81 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+# Physical device test plan
+
+Use this plan to collect evidence for [release readiness](RELEASE-READINESS.md). It contains no test results. Check the [implementation status](IMPLEMENTATION-STATUS.md) before you select the build. A host test with software keys, a simulator test or an emulator test cannot establish a hardware property.
+
+## Prepare the run
+
+1. Use dedicated test phones, test accounts and invented data. Use the same source revision on all phones. Keep a screen lock on each phone. Use a separate test installation for a restore, a credential removal or a storage fault. Do not downgrade an installation with trial data.
+2. Record the build and roles before each run. Use an iPhone with iOS 27 or later and a phone with Android 17 (API 37) or later. For a two-party trial, send from iOS to Android, then from Android to iOS. Return the reply in each run. Repeat the carrier tests with two iPhones and with two Android phones. Record each direction separately.
+3. For three-phone tests, use a primary phone (D1), a second phone (D2) and a contact (C). Repeat with the platforms of D2 and C reversed. For a replacement, use a fresh installation. Do not reuse a pairing from another test application.
+4. Start with the normal build settings. Follow the [iOS](../apps/ios/README.md) and [Android](../apps/android/README.md) instructions. For Release, install signed test copies. Use the normal iOS framework. The default Android Release APK is unsigned. Test offline first. Use a network only for a case that needs one. Record unavailable capabilities separately.
+
+| Installation | What to test | Limit |
+| --- | --- | --- |
+| Main app, Release | Vault, practice and payment preview | Production exchange is closed under [ADR-040](adr/0040-release-payment-preview.md). |
+| Main app, Debug with trial support | Persistent contacts and requests, P0 through P3 | Use the trial XCFramework on iOS. The [optional iCloud build](../apps/ios/README.md#optional-icloud-trial) needs separate provisioning. |
+| Separate Stage B Exchange apps | Device compatibility and candidate protocol tests | Use the [Stage B setup](../tools/compatibility/approval-exchange/README.md) and a trusted USB host. Keep these files and results separate from the main app. |
+
+## Device and release checks
+
+| ID | Procedure | Expected result |
+| --- | --- | --- |
+| H1 | Create a test vault. Save a name, lock, unlock, change the data encryption key and restart. Repeat with cancellation and with a lock during an operation. | The same vault opens after authentication. A cancelled authorization releases no data. A failed open does not offer to replace an existing vault. |
+| H2 | On Android run the [hardware KeyMint probe and manual vault check](ARCHITECTURE.md#1741-android-biometric-enrollment-and-the-vault-wrapping-key) on the same device and commit. | Both tests and the manual check pass with the original vault. Record the result in the architecture table. A skip is incomplete. See [issue 60](https://github.com/po4yka/pact/issues/60). |
+| H3 | On iOS check Secure Enclave support and key access rules. On Android record the KeyMint version and security level. Test supported and unsupported configurations. Change biometric enrollment and the device credential. Test credential removal separately. | Record which keys remain available after each change. No operation bypasses its access rule. Unsupported hardware does not produce a claim of hardware protection. |
+| H4 | With a sensitive field in focus on iOS, start recording or mirroring. Separately, switch apps. On Android, try a screenshot, recording and an application overlay. Check recent apps on both phones. | No sensitive content or keyboard appears in the app preview. On iOS, check the cover and keyboard dismissal after capture detection. Record any exposure before dismissal. [iOS cannot prevent screenshots](ARCHITECTURE.md#138-screen-and-background). Android hides the secure window in captures and excludes ordinary app overlays. |
+| H4a | In the trial, review a request and open approval confirmation. Interrupt authorization with a lock. Resume. Repeat with VoiceOver or TalkBack, large text, English and Russian. | No interrupted decision is committed or released. The user can read all terms and distinguish approval from refusal. |
+| H5 | Run Release practice and preview. Enter valid test terms, edit them, then try an invalid amount. Try a trial file. | The preview clears on edit. Invalid terms cannot produce a preview. No signing operation, trusted contact or exchange results from any step. |
+| H6 | In both builds unlock **Vault**. Record the data and recipient key generations. Under **Incoming requests**, select **Check recipient key storage**, then **Rotate recipient key**. Confirm, restart, unlock and check storage again. | The check alone changes neither generation. After rotation only the recipient generation advances. The new generation persists and the check succeeds. |
+
+Use the [platform matrix](ARCHITECTURE.md#174-device-tests) for the remaining device coverage. Record file protection and backup exclusions, reboot and restore, native page sizes, memory tagging and attestation separately. Mark a planned feature without an implementation as blocked. Keep [motion measurements](PERFORMANCE.md) separate from protocol results.
+
+## Stage B
+
+| ID | Procedure | Expected result |
+| --- | --- | --- |
+| B1 | Run the [contact check](../tools/compatibility/approval-exchange/README.md#run-one-check) both ways. Compare both full fingerprints. Test approval, decline, a mismatch, a cancelled prompt, a lock and an expired reply in separate sessions. | Only a matching pair proceeds. Check both signatures per decision, the bound terms and timing. Record prompt count and duration on each phone. Lock ends the contact check session. |
+| B2 | With a supported Android responder and iOS verifier, follow [Protected Confirmation](../tools/compatibility/approval-exchange/ATTESTATION.md). Repeat with unavailable or stale evidence. | Record the proof status. A failed required proof cannot yield a trusted decision. Record a run without enrollment separately. |
+| B3 | Hold a signed reply on the host. Follow the [recipient key change](../tools/compatibility/approval-exchange/README.md#change-a-recipient-key). | The sender stops exports to the old route. A previously exported reply can pass only within its original deadline and the permitted overlap. |
+| B4 | Run [admission](../tools/compatibility/approval-exchange/ADMISSION.md) with three installations. Restart before direct confirmation and resume. Run [quorum](../tools/compatibility/approval-exchange/QUORUM.md) separately with four participants. | D2 cannot send an ordinary request before direct confirmation. One vote cannot complete the two-vote change. A duplicate cannot count twice. Record these separate experiments independently of the main app. |
+
+## Main app trial
+
+Follow the [user guide](USER-GUIDE.md) for the normal path. Start each negative case from the last valid state or repeat setup with fresh test data. Check the displayed recipient, device fingerprint and terms before each signature. Verify the saved result after reopening the directory.
+
+| ID | Procedure | Expected result |
+| --- | --- | --- |
+| P0.1 | [Pair in person](adr/0039-persistent-requests.md) with the animated QR codes. Reject a mismatch at each comparison. Pair again, send a check and restart on the same boot before signing. | A mismatch leaves no trusted contact. The saved request keeps its original five-minute limit when boot evidence is available. A reboot closes it. |
+| P0.2 | Send a payment claim. Compare currency, amount, account, payee and purpose. In separate runs approve, decline, cancel locally and deliver a late reply. Clear completed history and replay a request. | The signed decision matches the displayed terms. A refusal differs from an invalid reply. Cancellation and expiry prevent acceptance. Clearing history cannot enable a second decision. |
+| P0.3 | Block one device locally. With fresh pairs, import a signed self-revocation. Cancel, then confirm. Test an unknown signer and a different paired signer while another contact is selected. | A local block affects only this installation. Cancellation and an unknown signer leave trust unchanged. A valid confirmed event blocks the matching device and closes its open operation, regardless of selection. |
+| P1.1 | [Link D1 and D2](adr/0041-verified-device-links.md). Exchange the proof and signed event. Restart and deliver it again. Select a wrong phone in a separate run. | The saved association survives restart. A repeat creates no new link. A wrong proof fails. Each phone retains its own keys and permissions. |
+| P1.2 | Transfer a check and reply by text and by [file or Bluetooth LE](adr/0042-offline-carriers.md). Try a public revocation by file and Bluetooth. For a mixed pair, show the Bluetooth code on Android and scan on iOS. | The decoded content agrees across carriers. Delivery alone cannot approve or revoke. A duplicate request over a second carrier gives no second authorization. |
+| P1.3 | Try a truncated file and mixed pairing QR streams. Test Bluetooth with denied access, the wrong direction, two nearby invitations, the minimum MTU, a disconnect, a damaged final frame, a timeout, screen lock and background entry. | No partial or wrong packet is accepted. Neither phone advertises in the background. A new radio attempt uses a fresh invitation. A later valid packet can still pass. |
+| P1.4 | [Export and restore](adr/0043-trial-data-recovery.md) across platforms. Try a wrong key, truncated archive, lock and full storage. Reopen after each attempt. | Import is complete or makes no change. Compare history, names, fingerprints and settings. No old key, live request or trusted route transfers. |
+| P2.1 | Send each [family action and device proposal](../protocol/schemas/approval-request.md#action-approval). Check the subject, place and UTC minute or the target ID and bundle. Decline and approve in separate runs. | Consent matches one proposal. It does not change device trust or perform an external action. |
+| P2.2 | Test [local alerts](adr/0044-request-alerts.md) with permission denied and granted. Tap a notice while locked. Import a reply, a duplicate and a damaged request. | Exchange works without permission. Only a newly saved incoming request can raise a local alert. The notice reveals no terms. Opening it preserves the lock checks. |
+| P2.3 | On two provisioned iPhones with different iCloud test accounts, have the receiver enable alerts and the sender scan the code. Test the reverse direction before and after separate opt-in. Inspect public fields. Test delivery in English and Russian, delay, lock and tag rotation. | Each direction requires consent. Only the tag is an application field. No push imports a capsule. Record delivery separately from cleanup. |
+| P2.3a | Switch accounts. Test revocation and failed subscription removal followed by restart. Restore the original account. Exchange files offline with alerts off. | The new account cannot use the previous settings. Check cleanup retries under the original account. Exchange still works offline. |
+
+### P3 device changes
+
+Use [ADR-045](adr/0045-device-continuity.md) for the packet order and limits. Repeat with restart, wrong files, lock during authorization and interrupted writes. For storage faults use the [interruption points](ARCHITECTURE.md#173-fault-injection). Reopen after an uncertain write. Check for a committed result before any retry. No partial state can authorize a new decision.
+
+| ID | Procedure | Expected result |
+| --- | --- | --- |
+| P3.1 | Choose 24 hours for a saved check and a payment. Test delayed delivery, reboot before expiry, a backward UTC reading and delivery at the deadline in separate runs. | The remaining time cannot increase. The result shows the delay and clock dependence. Backward UTC or expiry closes the request. Actions and device proposals stay interactive. |
+| P3.2 | Pair D1 in person with C and separately with D2. Link D1 and D2. Refuse disclosure, then retry with consent. Lose the last file and retry before and after expiry. After success, exchange a request between C and D2. | Refusal stops disclosure. After expiry, fresh consent and challenges are required. Check the introduction in the request review and result. Neither side can use that link as an in-person pairing for a new introduction. |
+| P3.3 | On each phone, add the other participant and the subject to the local circle. Ask for a missing event and relay a signed self-revocation. Repeat after member removal and with duplicate evidence. | A report alone cannot clear a block. Applying a verified event needs a separate decision. Missing membership blocks exchange. A repeat has no second effect. |
+| P3.4 | Have A send a request to B. Export B's reply and hold it outside the app. Have A send a key change offer to B. Return the challenge. Pause before proof and test a different contact. Complete the exchange, then deliver the reply to A. | B stops exports to the previous route. The unconfirmed route blocks new requests only for that contact. A can accept the saved reply for its pending request within the original deadline and overlap. |
+| P3.4a | In a separate run, hold a request from B to A before A sends the offer. Deliver it to A for the first time after the change. Repeat both cases with a deferred request after reboot, after a second rotation by A and at expiry, in separate runs. | A can review a delayed request on the previous route. Both cases require the same boot, less than 24 hours since activation and an unexpired request. The second activation ends the first overlap. |
+| P3.5 | Restore on a fresh phone. Compare the old and new IDs. Try the wrong self-revocation, then the correct separate file. Pair again. | The wrong file fails. The new phone cannot use the lost phone's permissions. Each contact must apply the old revocation separately. An empty replacement list proves no delivery. |
+
+## Evidence for each run
+
+Record one line per case, direction and variant. Use **Pass**, **Fail**, **Blocked** or **Not run**. For a failure, give the first unexpected step and a link to the issue. For a blocked case, give the missing prerequisite. Preserve the previous result when you retest.
+
+| Date and commit | Build and case | Roles, models, OS and hardware level | Direction and carrier | Expected and observed behavior | Result and evidence reference |
+| --- | --- | --- | --- | --- | --- |
+
+Use role labels in place of account names or device identifiers. Keep credentials, keys, biometric data, fingerprints, tags, QR images, files, request terms and raw logs out of the report. Store any required restricted evidence separately. After the run, remove test subscriptions and temporary files. Confirm cleanup of test enrollment changes.
