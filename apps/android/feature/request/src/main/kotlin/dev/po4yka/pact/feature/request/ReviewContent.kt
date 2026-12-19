@@ -27,6 +27,7 @@ import dev.po4yka.pact.core.designsystem.TermsRow
 import dev.po4yka.pact.core.designsystem.TermsValueStyle
 import dev.po4yka.pact.core.designsystem.content
 import dev.po4yka.pact.core.designsystem.sensitiveData
+import dev.po4yka.pact.core.ffi.Consent
 import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.Freshness
 import dev.po4yka.pact.core.ffi.KeyData
@@ -71,7 +72,8 @@ internal fun ReviewContent(model: ReviewModel, select: (Decision) -> Unit, paddi
 @Composable
 @ReadOnlyComposable
 private fun question(request: PreparedRequest): String =
-    when (request.terms) {
+    when (val terms = request.terms) {
+        is Consent -> stringResource(terms.question(), request.requester)
         RequestTerms.ContactCheck ->
             stringResource(R.string.review_question_contact_check, request.requester)
         is RequestTerms.ClaimConfirmation ->
@@ -79,6 +81,11 @@ private fun question(request: PreparedRequest): String =
     }
 
 internal fun LazyListScope.terms(terms: RequestTerms) {
+    if (terms is Consent) {
+        item { SectionTitle(stringResource(R.string.review_terms_title)) }
+        item { ConsentDetails(terms) }
+        return
+    }
     if (terms !is RequestTerms.ClaimConfirmation) return
     item { SectionTitle(stringResource(R.string.review_terms_title)) }
     item {

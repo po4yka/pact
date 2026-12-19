@@ -63,6 +63,9 @@ sealed interface RequestRoute {
     /** The inbox. */
     data object Inbox : RequestRoute
 
+    class Proposal(val contact: SavedContact, val devices: ImmutableList<SavedContact>) :
+        RequestRoute
+
     class Payment(val contact: SavedContact) : RequestRoute
 
     class History(val records: ImmutableList<RequestRecord>) : RequestRoute

@@ -13,6 +13,7 @@ import dev.po4yka.pact.core.ffi.Freshness
 import dev.po4yka.pact.core.ffi.KeyData
 import dev.po4yka.pact.core.ffi.OperationId
 import dev.po4yka.pact.core.ffi.PreparedRequest
+import dev.po4yka.pact.core.ffi.RequestKind
 import dev.po4yka.pact.core.ffi.RequestTerms
 import dev.po4yka.pact.core.ffi.ResponseResult
 import dev.po4yka.pact.core.ffi.ResultFact
@@ -89,7 +90,13 @@ internal fun confirmedResult(claim: Boolean = false): ResponseResult =
             persistentListOf(
                 ResultFact(FactSubject.ContactLink(verifiedInPerson = true), FactStatus.Confirmed),
                 ResultFact(FactSubject.ResponseOwner, FactStatus.Confirmed),
-                ResultFact(FactSubject.Meaning(claim, Decision.Approve), FactStatus.Confirmed),
+                ResultFact(
+                    FactSubject.Meaning(
+                        if (claim) RequestKind.ClaimConfirmation else RequestKind.ContactCheck,
+                        Decision.Approve,
+                    ),
+                    FactStatus.Confirmed,
+                ),
                 ResultFact(FactSubject.Fresh(Freshness.Interactive, null), FactStatus.Confirmed),
                 ResultFact(FactSubject.Keys(KeyData.Current), FactStatus.Confirmed),
             ),
@@ -104,7 +111,10 @@ internal val REJECTED_RESULT =
             persistentListOf(
                 ResultFact(FactSubject.ContactLink(verifiedInPerson = true), FactStatus.Confirmed),
                 ResultFact(FactSubject.ResponseOwner, FactStatus.Failed),
-                ResultFact(FactSubject.Meaning(false, null), FactStatus.NotChecked),
+                ResultFact(
+                    FactSubject.Meaning(RequestKind.ContactCheck, null),
+                    FactStatus.NotChecked,
+                ),
                 ResultFact(FactSubject.Fresh(Freshness.Interactive, null), FactStatus.NotChecked),
                 ResultFact(FactSubject.Keys(KeyData.Current), FactStatus.NotChecked),
             ),
@@ -119,7 +129,10 @@ internal val DEFERRED_DECLINED_RESULT =
             persistentListOf(
                 ResultFact(FactSubject.ContactLink(verifiedInPerson = true), FactStatus.Confirmed),
                 ResultFact(FactSubject.ResponseOwner, FactStatus.Confirmed),
-                ResultFact(FactSubject.Meaning(true, Decision.Decline), FactStatus.Confirmed),
+                ResultFact(
+                    FactSubject.Meaning(RequestKind.ClaimConfirmation, Decision.Decline),
+                    FactStatus.Confirmed,
+                ),
                 ResultFact(
                     FactSubject.Fresh(Freshness.Deferred, 3L * 3600 + 300),
                     FactStatus.Confirmed,

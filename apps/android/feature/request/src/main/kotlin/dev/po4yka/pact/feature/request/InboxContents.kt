@@ -2,7 +2,6 @@
 
 package dev.po4yka.pact.feature.request
 
-import dev.po4yka.pact.core.ffi.PaymentInput
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestException
@@ -35,10 +34,7 @@ internal class InboxContents(
     val canSend: Boolean
         get() = mutableState.value.run { hasContact && outgoingCapsule == null && incoming == null }
 
-    suspend fun request(session: RequestSession, draft: PaymentInput?) {
-        val capsule =
-            if (draft == null) session.request()
-            else (session as PersistentRequests).requestPayment(draft)
+    fun request(session: RequestSession, capsule: ByteArray) {
         if (session is PersistentRequests) {
             answerCapsule?.fill(0)
             answerCapsule = null

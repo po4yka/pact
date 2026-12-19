@@ -180,7 +180,7 @@ public sealed interface FactSubject {
     public data object ResponseOwner : FactSubject
 
     /** The decision for the intent. [decision] is null when Rust did not accept the binding. */
-    public data class Meaning(public val claim: Boolean, public val decision: Decision?) :
+    public data class Meaning(public val kind: RequestKind, public val decision: Decision?) :
         FactSubject
 
     /** The freshness. Only the deferred profile has [delaySeconds]. */

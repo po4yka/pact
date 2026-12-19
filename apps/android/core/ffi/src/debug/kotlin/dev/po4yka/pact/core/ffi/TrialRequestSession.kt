@@ -13,6 +13,7 @@ import dev.po4yka.pact.core.ffi.generated.trial.TrialPublicKeys
 import dev.po4yka.pact.core.ffi.generated.trial.TrialQrDecoder
 import dev.po4yka.pact.core.ffi.generated.trial.TrialQrEncoder
 import dev.po4yka.pact.core.ffi.generated.trial.TrialStep
+import dev.po4yka.pact.core.ffi.generated.trial.trialActionPreview
 import dev.po4yka.pact.core.ffi.generated.trial.trialCheckArchive
 import dev.po4yka.pact.core.ffi.generated.trial.trialDeviceName
 import dev.po4yka.pact.core.ffi.generated.trial.trialPaymentPreview
@@ -133,6 +134,20 @@ internal class TrialRequestSession(
         withContext(dispatcher) {
             trialCall { trialPaymentPreview(payment.toTrial()).toModel() }
         }
+
+    override suspend fun preview(action: Consent.Family): Consent.Family =
+        withContext(dispatcher) {
+            trialCall { trialActionPreview(action.action()).toModel() }
+        }
+
+    override suspend fun target(contact: SavedContact, change: DeviceChange): Consent.Device =
+        call {
+            it.deviceTarget(contact.id()).toModel(change)
+        }
+
+    override suspend fun requestConsent(terms: Consent): ByteArray = call {
+        signing(SigningAction.Request) { it.requestAction(terms.toTrial()) }
+    }
 
     override suspend fun requestPayment(payment: PaymentInput): ByteArray = call {
         signing(SigningAction.Request) { it.requestPayment(payment.toTrial()) }

@@ -1,0 +1,224 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.feature.request
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import dev.po4yka.pact.core.designsystem.sensitiveData
+import dev.po4yka.pact.core.ffi.Consent
+import dev.po4yka.pact.core.ffi.DeviceChange
+import dev.po4yka.pact.core.ffi.FamilyTask
+import dev.po4yka.pact.core.ffi.PersistentRequests
+import dev.po4yka.pact.core.ffi.RequestException
+import dev.po4yka.pact.core.ffi.SavedContact
+import kotlinx.coroutines.launch
+
+internal sealed interface ProposalDraft {
+    class Action(val input: Consent.Family) : ProposalDraft
+
+    class Device(val change: DeviceChange) : ProposalDraft
+}
+
+internal class ConsentEditor {
+    var draft by mutableStateOf<ProposalDraft?>(null)
+        private set
+
+    var checked by mutableStateOf<Consent?>(null)
+        private set
+
+    var waiting by mutableStateOf(false)
+        private set
+
+    var error by mutableStateOf(false)
+        private set
+
+    fun edit(value: ProposalDraft?) {
+        draft = value
+        checked = null
+        error = false
+    }
+
+    suspend fun check(api: PersistentRequests, current: ProposalDraft, device: SavedContact?) {
+        if (draft !== current || waiting || checked != null) return
+        waiting = true
+        try {
+            val result =
+                when (current) {
+                    is ProposalDraft.Action -> api.preview(current.input)
+                    is ProposalDraft.Device -> api.target(checkNotNull(device), current.change)
+                }
+            if (draft === current) checked = result
+        } catch (_: RequestException) {
+            if (draft === current) error = true
+        } finally {
+            waiting = false
+        }
+    }
+}
+
+@Composable
+internal fun ConsentScreen(
+    route: RequestRoute.Proposal,
+    api: PersistentRequests,
+    close: () -> Unit,
+    send: (Consent) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val scope = rememberCoroutineScope()
+    val editor = remember(route) { ConsentEditor() }
+    RequestScaffold(stringResource(R.string.consent_title), close, modifier) { padding ->
+        val result = editor.checked
+        val draft = editor.draft
+        LazyColumn(
+            Modifier.fillMaxSize().imePadding(),
+            contentPadding = padding,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            item {
+                Paragraph(
+                    stringResource(R.string.consent_to, route.contact.label),
+                    Modifier.sensitiveData(),
+                )
+            }
+            when {
+                result != null -> consentPreview(editor, result, send)
+                draft == null -> proposalChoices(editor)
+                else ->
+                    proposalInput(route, editor, draft) { device ->
+                        scope.launch { editor.check(api, draft, device) }
+                    }
+            }
+        }
+    }
+}
+
+private fun LazyListScope.proposalChoices(editor: ConsentEditor) {
+    FamilyTask.entries.forEach { task ->
+        item {
+            Choice(task.label()) {
+                editor.edit(ProposalDraft.Action(Consent.Family(task, "", "", "")))
+            }
+        }
+    }
+    DeviceChange.entries.forEach { change ->
+        item { Choice(change.label()) { editor.edit(ProposalDraft.Device(change)) } }
+    }
+}
+
+@Composable
+private fun Choice(label: Int, choose: () -> Unit) {
+    OutlinedButton(choose, Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+        Text(stringResource(label))
+    }
+}
+
+private fun LazyListScope.proposalInput(
+    route: RequestRoute.Proposal,
+    editor: ConsentEditor,
+    draft: ProposalDraft,
+    check: (SavedContact?) -> Unit,
+) {
+    if (editor.error)
+        item {
+            Text(
+                stringResource(
+                    if (draft is ProposalDraft.Action) R.string.consent_error
+                    else R.string.consent_unavailable,
+                ),
+                Modifier.padding(horizontal = 16.dp),
+                color = MaterialTheme.colorScheme.error,
+            )
+        }
+    when (draft) {
+        is ProposalDraft.Action ->
+            item {
+                ActionFields(draft.input, !editor.waiting) { value ->
+                    if (draft === editor.draft) editor.edit(ProposalDraft.Action(value))
+                }
+                Button(
+                    { check(null) },
+                    Modifier.fillMaxWidth().padding(16.dp),
+                    enabled = !editor.waiting,
+                ) {
+                    Text(stringResource(R.string.payment_check))
+                }
+            }
+        is ProposalDraft.Device -> {
+            item {
+                Paragraph(stringResource(draft.change.label()))
+                Paragraph(stringResource(R.string.consent_select))
+            }
+            items(route.devices.size) { index ->
+                val device = route.devices[index]
+                OutlinedButton(
+                    { check(device) },
+                    Modifier.fillMaxWidth().padding(horizontal = 16.dp).sensitiveData(),
+                    enabled = !editor.waiting,
+                ) {
+                    Text(device.label, Modifier.sensitiveData())
+                }
+            }
+        }
+    }
+    item {
+        TextButton({ editor.edit(null) }, Modifier.fillMaxWidth(), enabled = !editor.waiting) {
+            Text(stringResource(R.string.consent_choose))
+        }
+    }
+}
+
+@Composable
+private fun ActionFields(input: Consent.Family, enabled: Boolean, edit: (Consent.Family) -> Unit) {
+    Column(
+        Modifier.padding(horizontal = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(stringResource(input.task.label()))
+        Field(input.task.subjectLabel(), input.subject, enabled) { edit(input.copy(subject = it)) }
+        Field(R.string.consent_place, input.place, enabled) { edit(input.copy(place = it)) }
+        Field(R.string.consent_at, input.atUtc, enabled) { edit(input.copy(atUtc = it)) }
+        Text(stringResource(R.string.consent_format))
+    }
+}
+
+private fun LazyListScope.consentPreview(
+    editor: ConsentEditor,
+    result: Consent,
+    send: (Consent) -> Unit,
+) {
+    terms(result)
+    item { Paragraph(stringResource(R.string.prompts_two)) }
+    item {
+        Button(
+            { if (editor.checked === result) send(result) },
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+        ) {
+            Text(stringResource(R.string.prompt_request))
+        }
+    }
+    item {
+        TextButton({ editor.edit(editor.draft) }, Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.payment_edit))
+        }
+    }
+}

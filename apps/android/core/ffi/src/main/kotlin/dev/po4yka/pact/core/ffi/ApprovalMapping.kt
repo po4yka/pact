@@ -87,7 +87,13 @@ private fun FfiFactSubject.toModel(): FactSubject =
             FactSubject.ContactLink(link == FfiContactLink.VERIFIED_IN_PERSON)
         FfiFactSubject.ResponseOwner -> FactSubject.ResponseOwner
         is FfiFactSubject.Meaning ->
-            FactSubject.Meaning(intent == FfiIntentKind.CLAIM_CONFIRMATION, decision?.toModel())
+            FactSubject.Meaning(
+                when (intent) {
+                    FfiIntentKind.CONTACT_CHECK -> RequestKind.ContactCheck
+                    FfiIntentKind.CLAIM_CONFIRMATION -> RequestKind.ClaimConfirmation
+                },
+                decision?.toModel(),
+            )
         is FfiFactSubject.Freshness -> FactSubject.Fresh(profile.toModel(), delaySeconds?.toLong())
         is FfiFactSubject.KeyData -> FactSubject.Keys(status.toModel())
         FfiFactSubject.TrustedDisplay -> FactSubject.TrustedDisplay

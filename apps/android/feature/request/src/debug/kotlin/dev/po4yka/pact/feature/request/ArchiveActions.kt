@@ -292,7 +292,7 @@ private fun RecoveryDialog(
                 }
                 records.history.forEach { record ->
                     item { HistoryEntry(record) }
-                    record.payment?.let { terms(it) }
+                    record.terms?.let { terms(it) }
                 }
             }
         },

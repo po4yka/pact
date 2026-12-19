@@ -39,21 +39,16 @@ public enum class RecordStatus {
     Invalid,
 }
 
-/** A payment remains a payment when the core removes its terms at the retention deadline. */
-internal class PaymentRecord(val terms: RequestTerms.ClaimConfirmation?)
-
 public class RequestRecord
 internal constructor(
     public val deviceName: String,
     public val incoming: Boolean,
     public val created: Instant,
     public val status: RecordStatus,
-    paymentRecord: PaymentRecord?,
+    public val kind: RequestKind,
+    public val terms: RequestTerms?,
     public val deviceId: String,
-) {
-    public val payment: RequestTerms.ClaimConfirmation? = paymentRecord?.terms
-    public val isPayment: Boolean = paymentRecord != null
-}
+)
 
 /** A single active relationship, including the exact committed bytes for redelivery. */
 public class ResumedContact(
@@ -89,6 +84,12 @@ public interface PersistentRequests : RequestSession, SavedDevices {
     public suspend fun clearHistory()
 
     public suspend fun preview(payment: PaymentInput): RequestTerms.ClaimConfirmation
+
+    public suspend fun preview(action: Consent.Family): Consent.Family
+
+    public suspend fun target(contact: SavedContact, change: DeviceChange): Consent.Device
+
+    public suspend fun requestConsent(terms: Consent): ByteArray
 
     public suspend fun requestPayment(payment: PaymentInput): ByteArray
 }

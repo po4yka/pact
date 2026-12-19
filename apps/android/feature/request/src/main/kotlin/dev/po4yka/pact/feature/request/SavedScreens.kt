@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.SectionTitle
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.RecordStatus
+import dev.po4yka.pact.core.ffi.RequestKind
 import dev.po4yka.pact.core.ffi.RequestRecord
 import java.text.DateFormat
 import java.util.Date
@@ -88,6 +89,9 @@ private fun SelectedContactActions(model: InboxModel, book: ContactBook, state: 
         else {
             OutlinedButton({ model.withSelection(book, model::payment) }, Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.payment_title))
+            }
+            OutlinedButton({ model.withSelection(book, model::propose) }, Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.consent_title))
             }
         }
     }
@@ -188,7 +192,7 @@ internal fun HistoryScreen(
                 }
             records.forEach { record ->
                 item { HistoryEntry(record) }
-                record.payment?.let { terms(it) }
+                record.terms?.let { terms(it) }
             }
         }
     }
@@ -197,7 +201,14 @@ internal fun HistoryScreen(
 @Composable
 internal fun HistoryEntry(record: RequestRecord) {
     val direction = if (record.incoming) R.string.history_from else R.string.history_to
-    val kind = if (record.isPayment) R.string.history_payment else R.string.history_check
+    val kind =
+        when (record.kind) {
+            RequestKind.ContactCheck -> R.string.history_check
+            RequestKind.ClaimConfirmation -> R.string.history_payment
+            RequestKind.ActionApproval -> R.string.consent_family
+            RequestKind.DeviceAdmission -> R.string.consent_admit
+            RequestKind.DeviceRevocation -> R.string.consent_revoke
+        }
     val time = DateFormat.getDateTimeInstance().format(Date.from(record.created))
     ListItem(
         modifier = Modifier.sensitiveData(),
@@ -215,7 +226,8 @@ internal fun HistoryEntry(record: RequestRecord) {
     ) {
         val status = stringResource(record.status.label())
         Text(
-            if (record.status == RecordStatus.Revoked && !record.isPayment) status
+            if (record.status == RecordStatus.Revoked && record.kind == RequestKind.ContactCheck)
+                status
             else
                 stringResource(
                     R.string.history_status,
