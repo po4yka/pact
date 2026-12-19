@@ -1,0 +1,196 @@
+// SPDX-License-Identifier: MPL-2.0
+
+use super::{Ordering, Phone, TrialDecision, TrialIntent};
+use crate::TrialIntroduction;
+
+struct Circle {
+    broker: Phone,
+    secondary: Phone,
+    contact: Phone,
+    link: Vec<u8>,
+    original: Vec<u8>,
+}
+
+impl Circle {
+    fn paired() -> Self {
+        let (broker, secondary, contact) = (Phone::new(1), Phone::new(2), Phone::new(3));
+        let link = broker.link(&secondary).unwrap();
+        let original = broker.link(&contact).unwrap();
+        Self {
+            broker,
+            secondary,
+            contact,
+            link,
+            original,
+        }
+    }
+    fn admit(&self) {
+        let proof = self
+            .secondary
+            .open()
+            .device_proof(self.link.clone(), self.secondary.native())
+            .unwrap();
+        let event = self
+            .broker
+            .open()
+            .admit_device(self.link.clone(), proof, self.broker.native())
+            .unwrap();
+        self.secondary.open().accept_device(event).unwrap();
+    }
+    fn start(&self) -> crate::error::Result<TrialIntroduction> {
+        self.broker.open().introduce_contact(
+            self.link.clone(),
+            self.original.clone(),
+            self.broker.native(),
+        )
+    }
+}
+
+fn accept(phone: &Phone, id: &[u8], input: TrialIntroduction, step: u32) -> TrialIntroduction {
+    assert_eq!(input.step, step);
+    assert!(!input.packet.is_empty() && input.packet.len() <= 65_536);
+    let preview = phone
+        .open()
+        .preview_introduction(id.to_vec(), input.packet.clone())
+        .unwrap();
+    assert_eq!(preview.step, step);
+    assert_eq!(preview.packet.len(), 0);
+    let output = phone
+        .open()
+        .advance_introduction(id.to_vec(), input.packet.clone(), phone.native())
+        .unwrap();
+    let retry = phone
+        .open()
+        .advance_introduction(id.to_vec(), input.packet, phone.native())
+        .unwrap();
+    assert_eq!(output.packet, retry.packet);
+    assert_eq!(
+        output.packet,
+        phone.open().current_introduction().unwrap().unwrap().packet
+    );
+    output
+}
+
+#[test]
+fn introduced_contacts_activate_only_after_direct_challenges_and_work_after_restart() {
+    let f = Circle::paired();
+    assert!(f.start().is_err());
+    f.admit();
+    let request = f.start().unwrap();
+    assert_eq!(f.start().unwrap().packet, request.packet);
+    let consent = accept(&f.contact, &f.original, request, 1);
+    let disclosure = accept(&f.broker, &f.link, consent, 2);
+    let offer = accept(&f.secondary, &f.link, disclosure, 3);
+    let forward = accept(&f.broker, &f.link, offer, 4);
+    let reply = accept(&f.contact, &f.original, forward, 5);
+    let proof = accept(&f.secondary, &f.link, reply, 6);
+    for phone in [&f.secondary, &f.contact] {
+        assert_eq!(phone.open().contacts().unwrap().len(), 1);
+        assert_eq!(phone.open().introduced_contacts().unwrap().len(), 0);
+    }
+    let ack = accept(&f.contact, &f.original, proof, 7);
+    assert_eq!(f.contact.open().device_links().unwrap().len(), 1);
+    assert_eq!(f.secondary.open().introduced_contacts().unwrap().len(), 0);
+    let done = accept(&f.secondary, &f.link, ack, 8);
+    assert_eq!(done.step, 9);
+    assert_eq!(done.packet.len(), 0);
+    for phone in [&f.secondary, &f.contact, &f.broker] {
+        phone.open().cancel_introduction().unwrap();
+        assert!(phone.open().current_introduction().unwrap().is_none());
+        assert_eq!(phone.open().contacts().unwrap().len(), 2);
+    }
+    direct_request(&f);
+}
+
+fn direct_request(f: &Circle) {
+    let id = f
+        .secondary
+        .open()
+        .introduced_contacts()
+        .unwrap()
+        .pop()
+        .unwrap();
+    assert_eq!(
+        f.contact.open().introduced_contacts().unwrap(),
+        vec![id.clone()]
+    );
+    assert_ne!(id, f.original);
+    let packet = f
+        .secondary
+        .selected(&id)
+        .request(TrialIntent::ContactCheck)
+        .unwrap();
+    let receiver = f.contact.selected(&id);
+    let review = receiver.review(packet).unwrap();
+    let reply = receiver
+        .decide(review.operation_id, TrialDecision::Approve)
+        .unwrap();
+    assert_eq!(
+        f.secondary.selected(&id).accept(reply).unwrap().decision,
+        Some(TrialDecision::Approve)
+    );
+}
+
+#[test]
+fn introduction_rejects_changed_packets_wrong_recipient_and_cancelled_consent() {
+    let f = Circle::paired();
+    f.admit();
+    let request = f.start().unwrap().packet;
+    let mut bad = request.clone();
+    *bad.last_mut().unwrap() ^= 1;
+    assert!(
+        f.contact
+            .open()
+            .preview_introduction(f.original.clone(), bad)
+            .is_err()
+    );
+    assert!(
+        f.secondary
+            .open()
+            .advance_introduction(f.link.clone(), request.clone(), f.secondary.native())
+            .is_err()
+    );
+    let consent = f
+        .contact
+        .open()
+        .advance_introduction(f.original.clone(), request.clone(), f.contact.native())
+        .unwrap();
+    f.contact.open().cancel_introduction().unwrap();
+    assert!(
+        f.contact
+            .open()
+            .advance_introduction(f.original.clone(), request, f.contact.native())
+            .is_err()
+    );
+    f.broker.open().revoke(f.original.clone()).unwrap();
+    assert!(f.broker.open().current_introduction().unwrap().is_none());
+    assert!(
+        f.broker
+            .open()
+            .advance_introduction(f.link, consent.packet, f.broker.native())
+            .is_err()
+    );
+    assert_eq!(f.secondary.open().contacts().unwrap().len(), 1);
+}
+
+#[test]
+fn introduction_expires_on_either_clock_or_boot_and_failed_commit_returns_no_packet() {
+    let f = Circle::paired();
+    f.admit();
+    f.broker.store.fail.store(true, Ordering::SeqCst);
+    assert!(f.start().is_err());
+    f.broker.store.fail.store(false, Ordering::SeqCst);
+    assert!(f.broker.open().current_introduction().unwrap().is_none());
+    let request = f.start().unwrap();
+    let consent = accept(&f.contact, &f.original, request, 1);
+    f.contact.store.boot.store(1, Ordering::SeqCst);
+    assert!(f.contact.open().current_introduction().unwrap().is_none());
+    f.broker.clock.store(300_000, Ordering::SeqCst);
+    assert!(f.broker.open().current_introduction().unwrap().is_none());
+    assert!(
+        f.broker
+            .open()
+            .advance_introduction(f.link, consent.packet, f.broker.native())
+            .is_err()
+    );
+}
