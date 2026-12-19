@@ -57,7 +57,7 @@
             }
             .task(id: checking) {
                 guard checking, let input = draft else { return }
-                let terms = try? await directory.session.previewAction(input)
+                let terms = await directory.previewAction(input, in: model)
                 guard !Task.isCancelled, directory.inbox === model else { return }
                 checking = false
                 guard input == draft else { return }
@@ -100,7 +100,7 @@
             }
             Section {
                 if invalid {
-                    Text(requestsText("Check the fields and the selected device. Try again."))
+                    Text(requestsText("Check the name, place and UTC time. Try again."))
                 }
                 Button(requestsText("Review request")) {
                     invalid = false

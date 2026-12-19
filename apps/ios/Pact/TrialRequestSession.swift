@@ -99,12 +99,14 @@
 
         func previewAction(_ draft: ActionDraft) async throws(RequestFailure) -> ApprovalTerms {
             guard let engine = engine.withLock({ $0 as? any SavedTrialEngine }) else {
-                throw RequestFailure()
+                throw RequestFailure(.unavailable)
             }
             do {
                 return try await engine.previewAction(draft)
             } catch {
-                throw RequestFailure(ApprovalError(error))
+                // Only family validation runs outside the journal transaction.
+                if case .family = draft, error == .rejected { throw RequestFailure() }
+                throw RequestFailure(error == .stale ? .unavailable : ApprovalError(error))
             }
         }
 

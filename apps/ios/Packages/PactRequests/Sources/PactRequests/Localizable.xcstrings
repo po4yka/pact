@@ -3039,6 +3039,40 @@
         }
       }
     },
+    "Request cancelled because the contact’s device was revoked." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Request cancelled because the contact’s device was revoked."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запрос отменён из-за отзыва устройства контакта."
+          }
+        }
+      }
+    },
+    "Some alerts belong to another iCloud account. Use the original account or turn them off here." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some alerts belong to another iCloud account. Use the original account or turn them off here."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Часть уведомлений связана с другой учётной записью iCloud. Вернитесь в неё или отключите эти уведомления здесь."
+          }
+        }
+      }
+    },
     "Device revoked" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4960,19 +4994,19 @@
         }
       }
     },
-    "Compare both fingerprints. Your answer records your decision. It does not change trust." : {
+    "Check both fingerprints against an independent source. Your answer records your decision. It does not change trust." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Compare both fingerprints. Your answer records your decision. It does not change trust."
+            "value" : "Check both fingerprints against an independent source. Your answer records your decision. It does not change trust."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сверьте оба отпечатка. Подписанный ответ фиксирует ваше решение. Уровень доверия не изменится."
+            "value" : "Сверьте оба отпечатка с независимым источником. Подписанный ответ фиксирует ваше решение. Уровень доверия не изменится."
           }
         }
       }
@@ -5028,19 +5062,19 @@
         }
       }
     },
-    "Check the fields and the selected device. Try again." : {
+    "Check the name, place and UTC time. Try again." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Check the fields and the selected device. Try again."
+            "value" : "Check the name, place and UTC time. Try again."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Проверьте поля и выбранное устройство. Повторите попытку."
+            "value" : "Проверьте имя, место и время по UTC. Повторите попытку."
           }
         }
       }

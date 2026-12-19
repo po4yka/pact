@@ -18,6 +18,9 @@ import Testing
     @Test func aDeviceRevocationIsNotAContactCheckInHistory() {
         #expect(JournalRecord.Status.revoked.title(for: .contactCheck) == nil)
         #expect(
+            JournalRecord.Status.revoked.text(for: .contactCheck) == requestsText("Device revoked")
+        )
+        #expect(
             JournalRecord.Status.approved.title(for: .contactCheck) == requestsText("Contact check")
         )
         #expect(
@@ -27,6 +30,18 @@ import Testing
     }
 
     #if DEBUG
+        @Test(arguments: [
+            ApprovalIntent.claimConfirmation, .actionApproval, .deviceAdmission, .deviceRevocation,
+        ])
+        func aRequestClosedByRevocationKeepsItsTypeWithoutTerms(_ intent: ApprovalIntent) {
+            let status = JournalRecord.Status.revoked
+            #expect(status.title(for: intent) == intent.title)
+            #expect(
+                status.text(for: intent)
+                    == requestsText("Request cancelled because the contact’s device was revoked.")
+            )
+        }
+
         @Test func familyApprovalLabelsNameTheAction() {
             var action = FamilyAction()
             action.kind = .collectChild

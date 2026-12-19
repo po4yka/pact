@@ -42,6 +42,19 @@ public final class SavedInbox {
         var readingFile = false
         var transferGeneration: Int { generation }
 
+        func previewAction(_ draft: ActionDraft, in model: InboxModel) async -> ApprovalTerms? {
+            guard inbox === model else { return nil }
+            do {
+                return try await session.previewAction(draft)
+            } catch {
+                guard inbox === model else { return nil }
+                if case .family = draft, error.reason == nil { return nil }
+                lock()
+                failure = error.reason ?? .unavailable
+                return nil
+            }
+        }
+
         func portable(_ action: PortableAction, reason: String = "") async -> PortableResult? {
             guard snapshot != nil, canSwitch else { return nil }
             let start = generation

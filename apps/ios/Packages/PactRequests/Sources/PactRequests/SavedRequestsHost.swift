@@ -189,7 +189,7 @@ private struct DirectoryScreen: View {
                             $0.relationship == contact.id
                                 && ($0.status == .pending || $0.status == .reviewing)
                         }) {
-                            Text(open.status.text)
+                            Text(open.status.text(for: open.intent))
                         }
                     }
                 }
@@ -233,7 +233,7 @@ private struct DirectoryScreen: View {
                             if let intent = record.status.title(for: record.intent) {
                                 Text(intent)
                             }
-                            Text(record.status.text)
+                            Text(record.status.text(for: record.intent))
                             Text(
                                 record.created,
                                 format: Date.FormatStyle(date: .abbreviated, time: .shortened)
@@ -285,10 +285,10 @@ private struct DirectoryScreen: View {
 
 extension JournalRecord.Status {
     func title(for intent: ApprovalIntent) -> LocalizedStringResource? {
-        self == .revoked ? nil : intent.title
+        self == .revoked && intent == .contactCheck ? nil : intent.title
     }
 
-    var text: LocalizedStringResource {
+    func text(for intent: ApprovalIntent) -> LocalizedStringResource {
         switch self {
         case .pending: requestsText("Waiting for an answer")
         case .reviewing: requestsText("Needs review")
@@ -296,7 +296,10 @@ extension JournalRecord.Status {
         case .declined: requestsText("Declined")
         case .cancelled: requestsText("Cancelled")
         case .expired: requestsText("Expired")
-        case .revoked: requestsText("Device revoked")
+        case .revoked:
+            intent == .contactCheck
+                ? requestsText("Device revoked")
+                : requestsText("Request cancelled because the contact’s device was revoked.")
         case .invalid: requestsText("Invalid reply")
         }
     }

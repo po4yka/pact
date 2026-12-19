@@ -252,7 +252,7 @@
             } label: {
                 VStack(alignment: .leading) {
                     Text(verbatim: record.device)
-                    Text(record.status.text)
+                    Text(record.status.text(for: record.intent))
                     Text(
                         record.created,
                         format: Date.FormatStyle(date: .abbreviated, time: .shortened)

@@ -100,7 +100,7 @@ extension ApprovalIntent {
                 )
                 Text(
                     requestsText(
-                        "Compare both fingerprints. Your answer records your decision. It does not change trust."
+                        "Check both fingerprints against an independent source. Your answer records your decision. It does not change trust."
                     )
                 )
             case .contactCheck, .claimConfirmation: EmptyView()
