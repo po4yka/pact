@@ -36,7 +36,9 @@
                             ProgressView()
                         } else if snapshot.hasIdentity {
                             export
-                            if let recovered { ArchivedRows(data: recovered, clear: $clearConsent) }
+                            if let recovered {
+                                ArchivedRows(data: recovered) { clearConsent = true }
+                            }
                         } else {
                             restore
                         }
@@ -194,7 +196,7 @@
 
     private struct ArchivedRows: View {
         let data: ArchivedData
-        @Binding var clear: Bool
+        let requestDeletion: () -> Void
         @Environment(\.archiveHaptics) private var preference
 
         var body: some View {
@@ -229,7 +231,7 @@
                         archivedRecord(data.history[index])
                     }
                     Button(requestsText("Delete restored data"), role: .destructive) {
-                        clear = true
+                        requestDeletion()
                     }
                 } header: {
                     Text(requestsText("Restored data"))
