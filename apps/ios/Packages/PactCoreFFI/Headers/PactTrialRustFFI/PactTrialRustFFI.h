@@ -243,6 +243,27 @@ typedef void (*UniffiForeignFutureCompleteVoid)(uint64_t, UniffiForeignFutureRes
     );
 
 #endif
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_TRIAL_STORE_METHOD0
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_TRIAL_STORE_METHOD0
+typedef void (*UniffiCallbackInterfaceTrialStoreMethod0)(uint64_t, RustBuffer* _Nonnull,
+        RustCallStatus *_Nonnull uniffiCallStatus
+    );
+
+#endif
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_TRIAL_STORE_METHOD1
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_TRIAL_STORE_METHOD1
+typedef void (*UniffiCallbackInterfaceTrialStoreMethod1)(uint64_t, RustBuffer, RustBuffer, void* _Nonnull,
+        RustCallStatus *_Nonnull uniffiCallStatus
+    );
+
+#endif
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_TRIAL_STORE_METHOD2
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_TRIAL_STORE_METHOD2
+typedef void (*UniffiCallbackInterfaceTrialStoreMethod2)(uint64_t, RustBuffer* _Nonnull,
+        RustCallStatus *_Nonnull uniffiCallStatus
+    );
+
+#endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_TRIAL_NATIVE_METHOD0
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_TRIAL_NATIVE_METHOD0
 typedef void (*UniffiCallbackInterfaceTrialNativeMethod0)(uint64_t, RustBuffer* _Nonnull,
@@ -278,6 +299,31 @@ typedef void (*UniffiCallbackInterfaceTrialNativeMethod4)(uint64_t, RustBuffer* 
     );
 
 #endif
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_TRIAL_MANAGEMENT_METHOD0
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_TRIAL_MANAGEMENT_METHOD0
+typedef void (*UniffiCallbackInterfaceTrialManagementMethod0)(uint64_t, RustBuffer, RustBuffer, RustBuffer* _Nonnull,
+        RustCallStatus *_Nonnull uniffiCallStatus
+    );
+
+#endif
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_TRIAL_MANAGEMENT_METHOD1
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_TRIAL_MANAGEMENT_METHOD1
+typedef void (*UniffiCallbackInterfaceTrialManagementMethod1)(uint64_t, RustBuffer, RustBuffer, RustBuffer* _Nonnull,
+        RustCallStatus *_Nonnull uniffiCallStatus
+    );
+
+#endif
+#ifndef UNIFFI_FFIDEF_V_TABLE_CALLBACK_INTERFACE_TRIAL_STORE
+#define UNIFFI_FFIDEF_V_TABLE_CALLBACK_INTERFACE_TRIAL_STORE
+typedef struct UniffiVTableCallbackInterfaceTrialStore {
+    UniffiCallbackInterfaceFree _Nonnull uniffiFree;
+    UniffiCallbackInterfaceClone _Nonnull uniffiClone;
+    UniffiCallbackInterfaceTrialStoreMethod0 _Nonnull load;
+    UniffiCallbackInterfaceTrialStoreMethod1 _Nonnull commit;
+    UniffiCallbackInterfaceTrialStoreMethod2 _Nonnull bootId;
+} UniffiVTableCallbackInterfaceTrialStore;
+
+#endif
 #ifndef UNIFFI_FFIDEF_V_TABLE_CALLBACK_INTERFACE_TRIAL_NATIVE
 #define UNIFFI_FFIDEF_V_TABLE_CALLBACK_INTERFACE_TRIAL_NATIVE
 typedef struct UniffiVTableCallbackInterfaceTrialNative {
@@ -289,6 +335,16 @@ typedef struct UniffiVTableCallbackInterfaceTrialNative {
     UniffiCallbackInterfaceTrialNativeMethod3 _Nonnull signQuantum;
     UniffiCallbackInterfaceTrialNativeMethod4 _Nonnull clock;
 } UniffiVTableCallbackInterfaceTrialNative;
+
+#endif
+#ifndef UNIFFI_FFIDEF_V_TABLE_CALLBACK_INTERFACE_TRIAL_MANAGEMENT
+#define UNIFFI_FFIDEF_V_TABLE_CALLBACK_INTERFACE_TRIAL_MANAGEMENT
+typedef struct UniffiVTableCallbackInterfaceTrialManagement {
+    UniffiCallbackInterfaceFree _Nonnull uniffiFree;
+    UniffiCallbackInterfaceClone _Nonnull uniffiClone;
+    UniffiCallbackInterfaceTrialManagementMethod0 _Nonnull signManagementClassic;
+    UniffiCallbackInterfaceTrialManagementMethod1 _Nonnull signManagementQuantum;
+} UniffiVTableCallbackInterfaceTrialManagement;
 
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_CLONE_TRIALEXCHANGE
@@ -304,6 +360,11 @@ void uniffi_pact_trial_fn_free_trialexchange(uint64_t handle, RustCallStatus *_N
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_CONSTRUCTOR_TRIALEXCHANGE_NEW
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_CONSTRUCTOR_TRIALEXCHANGE_NEW
 uint64_t uniffi_pact_trial_fn_constructor_trialexchange_new(uint64_t native, uint8_t authorization_prompts, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_CONSTRUCTOR_TRIALEXCHANGE_PERSISTENT
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_CONSTRUCTOR_TRIALEXCHANGE_PERSISTENT
+uint64_t uniffi_pact_trial_fn_constructor_trialexchange_persistent(uint64_t native, uint8_t authorization_prompts, uint64_t store, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_ACCEPT
@@ -356,9 +417,64 @@ void uniffi_pact_trial_fn_method_trialexchange_pair(uint64_t ptr, RustCallStatus
 RustBuffer uniffi_pact_trial_fn_method_trialexchange_request(uint64_t ptr, RustBuffer intent, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_REQUEST_PAYMENT
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_REQUEST_PAYMENT
+RustBuffer uniffi_pact_trial_fn_method_trialexchange_request_payment(uint64_t ptr, RustBuffer payment, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_REVIEW
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_REVIEW
 RustBuffer uniffi_pact_trial_fn_method_trialexchange_review(uint64_t ptr, RustBuffer capsule, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_BEGIN_PAIRING
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_BEGIN_PAIRING
+void uniffi_pact_trial_fn_method_trialexchange_begin_pairing(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_CANCEL_PENDING
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_CANCEL_PENDING
+void uniffi_pact_trial_fn_method_trialexchange_cancel_pending(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_CLEAR_HISTORY
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_CLEAR_HISTORY
+void uniffi_pact_trial_fn_method_trialexchange_clear_history(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_CONTACTS
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_CONTACTS
+RustBuffer uniffi_pact_trial_fn_method_trialexchange_contacts(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_HAS_IDENTITY
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_HAS_IDENTITY
+int8_t uniffi_pact_trial_fn_method_trialexchange_has_identity(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_HISTORY
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_HISTORY
+RustBuffer uniffi_pact_trial_fn_method_trialexchange_history(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_SELECT
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_SELECT
+RustBuffer uniffi_pact_trial_fn_method_trialexchange_select(uint64_t ptr, RustBuffer relationship_id, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_APPLY_REVOCATION
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_APPLY_REVOCATION
+void uniffi_pact_trial_fn_method_trialexchange_apply_revocation(uint64_t ptr, RustBuffer event, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_REVOKE
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_REVOKE
+void uniffi_pact_trial_fn_method_trialexchange_revoke(uint64_t ptr, RustBuffer relationship_id, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_SELF_REVOCATION
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_SELF_REVOCATION
+RustBuffer uniffi_pact_trial_fn_method_trialexchange_self_revocation(uint64_t ptr, uint64_t signer, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_CLONE_TRIALQRDECODER
@@ -421,14 +537,29 @@ RustBuffer uniffi_pact_trial_fn_method_trialqrencoder_next_part(uint64_t ptr, Ru
 uint32_t uniffi_pact_trial_fn_method_trialqrencoder_total(uint64_t ptr, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_INIT_CALLBACK_VTABLE_TRIALSTORE
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_INIT_CALLBACK_VTABLE_TRIALSTORE
+void uniffi_pact_trial_fn_init_callback_vtable_trialstore(const UniffiVTableCallbackInterfaceTrialStore* _Nonnull vtable
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_INIT_CALLBACK_VTABLE_TRIALNATIVE
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_INIT_CALLBACK_VTABLE_TRIALNATIVE
 void uniffi_pact_trial_fn_init_callback_vtable_trialnative(const UniffiVTableCallbackInterfaceTrialNative* _Nonnull vtable
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_INIT_CALLBACK_VTABLE_TRIALMANAGEMENT
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_INIT_CALLBACK_VTABLE_TRIALMANAGEMENT
+void uniffi_pact_trial_fn_init_callback_vtable_trialmanagement(const UniffiVTableCallbackInterfaceTrialManagement* _Nonnull vtable
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_FUNC_TRIAL_DEVICE_NAME
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_FUNC_TRIAL_DEVICE_NAME
 RustBuffer uniffi_pact_trial_fn_func_trial_device_name(RustBuffer raw, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_FUNC_TRIAL_PAYMENT_PREVIEW
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_FUNC_TRIAL_PAYMENT_PREVIEW
+RustBuffer uniffi_pact_trial_fn_func_trial_payment_preview(RustBuffer payment, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_FFI_PACT_TRIAL_RUSTBUFFER_ALLOC
@@ -697,6 +828,12 @@ uint16_t uniffi_pact_trial_checksum_func_trial_device_name(void
 
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_FUNC_TRIAL_PAYMENT_PREVIEW
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_FUNC_TRIAL_PAYMENT_PREVIEW
+uint16_t uniffi_pact_trial_checksum_func_trial_payment_preview(void
+
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_ACCEPT
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_ACCEPT
 uint16_t uniffi_pact_trial_checksum_method_trialexchange_accept(void
@@ -757,9 +894,75 @@ uint16_t uniffi_pact_trial_checksum_method_trialexchange_request(void
 
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_REQUEST_PAYMENT
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_REQUEST_PAYMENT
+uint16_t uniffi_pact_trial_checksum_method_trialexchange_request_payment(void
+
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_REVIEW
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_REVIEW
 uint16_t uniffi_pact_trial_checksum_method_trialexchange_review(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_BEGIN_PAIRING
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_BEGIN_PAIRING
+uint16_t uniffi_pact_trial_checksum_method_trialexchange_begin_pairing(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_CANCEL_PENDING
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_CANCEL_PENDING
+uint16_t uniffi_pact_trial_checksum_method_trialexchange_cancel_pending(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_CLEAR_HISTORY
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_CLEAR_HISTORY
+uint16_t uniffi_pact_trial_checksum_method_trialexchange_clear_history(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_CONTACTS
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_CONTACTS
+uint16_t uniffi_pact_trial_checksum_method_trialexchange_contacts(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_HAS_IDENTITY
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_HAS_IDENTITY
+uint16_t uniffi_pact_trial_checksum_method_trialexchange_has_identity(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_HISTORY
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_HISTORY
+uint16_t uniffi_pact_trial_checksum_method_trialexchange_history(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_SELECT
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_SELECT
+uint16_t uniffi_pact_trial_checksum_method_trialexchange_select(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_APPLY_REVOCATION
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_APPLY_REVOCATION
+uint16_t uniffi_pact_trial_checksum_method_trialexchange_apply_revocation(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_REVOKE
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_REVOKE
+uint16_t uniffi_pact_trial_checksum_method_trialexchange_revoke(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_SELF_REVOCATION
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_SELF_REVOCATION
+uint16_t uniffi_pact_trial_checksum_method_trialexchange_self_revocation(void
 
 );
 #endif
@@ -805,6 +1008,12 @@ uint16_t uniffi_pact_trial_checksum_constructor_trialexchange_new(void
 
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_CONSTRUCTOR_TRIALEXCHANGE_PERSISTENT
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_CONSTRUCTOR_TRIALEXCHANGE_PERSISTENT
+uint16_t uniffi_pact_trial_checksum_constructor_trialexchange_persistent(void
+
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_CONSTRUCTOR_TRIALQRDECODER_NEW
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_CONSTRUCTOR_TRIALQRDECODER_NEW
 uint16_t uniffi_pact_trial_checksum_constructor_trialqrdecoder_new(void
@@ -814,6 +1023,24 @@ uint16_t uniffi_pact_trial_checksum_constructor_trialqrdecoder_new(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_CONSTRUCTOR_TRIALQRENCODER_NEW
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_CONSTRUCTOR_TRIALQRENCODER_NEW
 uint16_t uniffi_pact_trial_checksum_constructor_trialqrencoder_new(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALSTORE_LOAD
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALSTORE_LOAD
+uint16_t uniffi_pact_trial_checksum_method_trialstore_load(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALSTORE_COMMIT
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALSTORE_COMMIT
+uint16_t uniffi_pact_trial_checksum_method_trialstore_commit(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALSTORE_BOOT_ID
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALSTORE_BOOT_ID
+uint16_t uniffi_pact_trial_checksum_method_trialstore_boot_id(void
 
 );
 #endif
@@ -844,6 +1071,18 @@ uint16_t uniffi_pact_trial_checksum_method_trialnative_sign_quantum(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALNATIVE_CLOCK
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALNATIVE_CLOCK
 uint16_t uniffi_pact_trial_checksum_method_trialnative_clock(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALMANAGEMENT_SIGN_MANAGEMENT_CLASSIC
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALMANAGEMENT_SIGN_MANAGEMENT_CLASSIC
+uint16_t uniffi_pact_trial_checksum_method_trialmanagement_sign_management_classic(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALMANAGEMENT_SIGN_MANAGEMENT_QUANTUM
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALMANAGEMENT_SIGN_MANAGEMENT_QUANTUM
+uint16_t uniffi_pact_trial_checksum_method_trialmanagement_sign_management_quantum(void
 
 );
 #endif

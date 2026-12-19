@@ -47,6 +47,7 @@ private val FULL =
 @Config(qualifiers = "w390dp-h1200dp-xxhdpi")
 class InboxScreenTest {
     @get:Rule val compose = createComposeRule()
+    @get:Rule val overlays = GrantHideOverlayWindowsRule()
 
     private var pasted: List<String?> = emptyList()
     private var contactChecks = 0

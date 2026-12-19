@@ -11,6 +11,7 @@ public import SwiftUI
 public struct RequestsHost: View {
     private let model: InboxModel
     private let onEndSession: (() -> Void)?
+    private let directory: SavedInbox?
     private let scanner: PairingScanner?
     private let onOpenSettings: () -> Void
 
@@ -23,21 +24,28 @@ public struct RequestsHost: View {
         model: InboxModel,
         onEndSession: (() -> Void)?,
         scanner: PairingScanner? = nil,
+        directory: SavedInbox? = nil,
         onOpenSettings: @escaping () -> Void = {}
     ) {
         self.model = model
         self.onEndSession = onEndSession
         self.scanner = scanner
+        self.directory = directory
         self.onOpenSettings = onOpenSettings
     }
 
     /// The navigation stack of the area.
     public var body: some View {
         NavigationStack(path: path) {
-            InboxScreen(model: model, onEndSession: onEndSession, canPair: scanner != nil)
-                .navigationDestination(for: InboxRoute.self) { route in
-                    destination(route)
-                }
+            InboxScreen(
+                model: model,
+                onEndSession: onEndSession,
+                canPair: scanner != nil,
+                directory: directory
+            )
+            .navigationDestination(for: InboxRoute.self) { route in
+                destination(route)
+            }
         }
         .task { await model.refresh() }
         .fullScreenCover(isPresented: pairing) {

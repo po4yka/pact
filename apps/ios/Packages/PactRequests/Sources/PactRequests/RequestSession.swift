@@ -3,11 +3,13 @@
 public import Foundation
 public import PactCoreFFI
 
-/// A request call of the session failed. The inbox shows one message for
-/// each kind, so the failure has no detail. The session usually ended.
+/// A request failed. Keep authorization and uncertain commit outcomes distinct.
 public nonisolated struct RequestFailure: Error, Sendable, Equatable {
+    /// The reason when the session has more than an operation failure.
+    public let reason: ApprovalError?
+
     /// Creates the failure.
-    public init() {}
+    public init(_ reason: ApprovalError? = nil) { self.reason = reason }
 }
 
 /// The session behind the inbox: one paired contact and one operation at a

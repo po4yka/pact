@@ -23,6 +23,14 @@ public class ApprovalPublicKeys(classic: ByteArray, quantum: ByteArray) {
     override fun toString(): String = "ApprovalPublicKeys(..)"
 }
 
+/** The exact user action that each system prompt authorizes. */
+public enum class SigningAction {
+    Request,
+    Approve,
+    Decline,
+    Revocation,
+}
+
 /** The kind of a signing key of the device. */
 public enum class ApprovalKeyKind {
     /** The ECDSA P-256 key. */
@@ -52,7 +60,7 @@ public interface ApprovalSigner {
     public fun managementKeys(): ApprovalPublicKeys
 
     /**
-     * Signs [message] with the key [kind] of [decision]. This call blocks the calling (FFI) thread
+     * Signs [message] with the key [kind] for [action]. This call blocks the calling (FFI) thread
      * until the user authorizes one signature in the system prompt [step].
      *
      * @throws DecisionException if the signature fails or the user cancels.
@@ -60,7 +68,7 @@ public interface ApprovalSigner {
     public fun sign(
         kind: ApprovalKeyKind,
         message: ByteArray,
-        decision: Decision,
+        action: SigningAction,
         step: AuthorizationStep,
     ): ByteArray
 }

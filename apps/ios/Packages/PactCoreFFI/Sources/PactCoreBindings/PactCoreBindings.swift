@@ -1336,6 +1336,105 @@ public func FfiConverterTypePaymentClaim_lift(_ buf: RustBuffer) throws -> Payme
 
 
 /**
+ * User input for a local preview. These fields do not grant approval.
+ */
+public struct PaymentDraft: Equatable, Hashable {
+    /**
+     * Decimal amount in major units, without grouping.
+     */
+    public let amount: String
+    /**
+     * The uppercase ISO 4217 code.
+     */
+    public let currency: String
+    /**
+     * The exact name of the payee.
+     */
+    public let beneficiary: String
+    /**
+     * A bank account without spaces.
+     */
+    public let account: String
+    /**
+     * The exact purpose of the payment.
+     */
+    public let purpose: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * Decimal amount in major units, without grouping.
+         */amount: String,
+        /**
+         * The uppercase ISO 4217 code.
+         */currency: String,
+        /**
+         * The exact name of the payee.
+         */beneficiary: String,
+        /**
+         * A bank account without spaces.
+         */account: String,
+        /**
+         * The exact purpose of the payment.
+         */purpose: String) {
+        self.amount = amount
+        self.currency = currency
+        self.beneficiary = beneficiary
+        self.account = account
+        self.purpose = purpose
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension PaymentDraft: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypePaymentDraft: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> PaymentDraft {
+        return
+            try PaymentDraft(
+                amount: FfiConverterString.read(from: &buf),
+                currency: FfiConverterString.read(from: &buf),
+                beneficiary: FfiConverterString.read(from: &buf),
+                account: FfiConverterString.read(from: &buf),
+                purpose: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: PaymentDraft, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.amount, into: &buf)
+        FfiConverterString.write(value.currency, into: &buf)
+        FfiConverterString.write(value.beneficiary, into: &buf)
+        FfiConverterString.write(value.account, into: &buf)
+        FfiConverterString.write(value.purpose, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypePaymentDraft_lift(_ buf: RustBuffer) throws -> PaymentDraft {
+    return try FfiConverterTypePaymentDraft.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypePaymentDraft_lower(_ value: PaymentDraft) -> RustBuffer {
+    return FfiConverterTypePaymentDraft.lower(value)
+}
+
+
+/**
  * A request that is ready for the review of the user.
  */
 public struct PreparedApproval: Equatable, Hashable {
@@ -1653,6 +1752,85 @@ public func FfiConverterTypeProfileDescriptor_lift(_ buf: RustBuffer) throws -> 
 #endif
 @Sendable public func FfiConverterTypeProfileDescriptor_lower(_ value: ProfileDescriptor) -> RustBuffer {
     return FfiConverterTypeProfileDescriptor.lower(value)
+}
+
+
+/**
+ * The release policy of this build. The trial feature cannot change it.
+ */
+public struct ReleaseApprovalPolicy: Equatable, Hashable {
+    /**
+     * Whether this core admits production exchanges.
+     */
+    public let canExchange: Bool
+    /**
+     * The required profiles that still need review.
+     */
+    public let blockingProfiles: [ProfileDescriptor]
+    /**
+     * Maximum retention of full terms for a committed history entry, in days.
+     */
+    public let termsDays: UInt32
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * Whether this core admits production exchanges.
+         */canExchange: Bool,
+        /**
+         * The required profiles that still need review.
+         */blockingProfiles: [ProfileDescriptor],
+        /**
+         * Maximum retention of full terms for a committed history entry, in days.
+         */termsDays: UInt32) {
+        self.canExchange = canExchange
+        self.blockingProfiles = blockingProfiles
+        self.termsDays = termsDays
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension ReleaseApprovalPolicy: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeReleaseApprovalPolicy: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ReleaseApprovalPolicy {
+        return
+            try ReleaseApprovalPolicy(
+                canExchange: FfiConverterBool.read(from: &buf),
+                blockingProfiles: FfiConverterSequenceTypeProfileDescriptor.read(from: &buf),
+                termsDays: FfiConverterUInt32.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ReleaseApprovalPolicy, into buf: inout [UInt8]) {
+        FfiConverterBool.write(value.canExchange, into: &buf)
+        FfiConverterSequenceTypeProfileDescriptor.write(value.blockingProfiles, into: &buf)
+        FfiConverterUInt32.write(value.termsDays, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeReleaseApprovalPolicy_lift(_ buf: RustBuffer) throws -> ReleaseApprovalPolicy {
+    return try FfiConverterTypeReleaseApprovalPolicy.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeReleaseApprovalPolicy_lower(_ value: ReleaseApprovalPolicy) -> RustBuffer {
+    return FfiConverterTypeReleaseApprovalPolicy.lower(value)
 }
 
 
@@ -3159,8 +3337,7 @@ public enum ReviewTerms: Equatable, Hashable {
      */
     case contactCheck
     /**
-     * A confirmation that the requester asked for this payment. It is not a
-     * payment.
+     * A confirmation that the responder requested this transfer.
      */
     case claimConfirmation(
         /**
@@ -4354,6 +4531,37 @@ fileprivate struct FfiConverterSequenceTypeDecision: FfiConverterRustBuffer {
     }
 }
 /**
+ * Checks the draft and formats the exact terms for display. This call
+ * needs no contact or key. It stores nothing and signs nothing.
+ *
+ * # Errors
+ *
+ * Rejects a malformed draft or a currency with no applicable minor unit.
+ */
+public func paymentPreview(draft: PaymentDraft)throws  -> PaymentClaim  {
+    return try  FfiConverterTypePaymentClaim_lift(try rustCallWithError(FfiConverterTypePactError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_ffi_fn_func_payment_preview(
+        FfiConverterTypePaymentDraft_lower(draft),uniffiCallStatus
+    )
+})
+}
+/**
+ * Returns the release policy from the compiled profile registry.
+ * A local implementation of a candidate does not admit an exchange.
+ *
+ * # Errors
+ *
+ * Returns an internal failure if the retention period is out of range.
+ */
+public func releaseApprovalPolicy()throws  -> ReleaseApprovalPolicy  {
+    return try  FfiConverterTypeReleaseApprovalPolicy_lift(try rustCallWithError(FfiConverterTypePactError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_ffi_fn_func_release_approval_policy(uniffiCallStatus
+    )
+})
+}
+/**
  * Returns the version of the core and the profiles that it knows.
  *
  * The call reads no state and needs no provider.
@@ -4424,6 +4632,12 @@ private let initializationResult: InitializationResult = {
     let scaffolding_contract_version = ffi_pact_ffi_uniffi_contract_version()
     if bindings_contract_version != scaffolding_contract_version {
         return InitializationResult.contractVersionMismatch
+    }
+    if (uniffi_pact_ffi_checksum_func_payment_preview() != 5984) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_ffi_checksum_func_release_approval_policy() != 55657) {
+        return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_ffi_checksum_func_core_info() != 9692) {
         return InitializationResult.apiChecksumMismatch

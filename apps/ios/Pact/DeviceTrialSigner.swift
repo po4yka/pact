@@ -9,27 +9,20 @@
     import Security
     import Synchronization
 
-    /// The signer of the trial path (ADR-038). The keys live in memory for
-    /// the session only; nothing goes to disk. With the Secure Enclave, the
+    /// The signer of the trial path (ADR-038). The Keychain holds the wrapped
+    /// handles for both signing purposes. On the device the
     /// approval keys are Secure Enclave keys that need the user
     /// (`kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly`, `.userPresence`).
     /// Each signature asks the system for one authorization.
-    nonisolated final class DeviceTrialSigner: TrialSigner, TrialDecisionSigner {
+    nonisolated final class DeviceTrialSigner: TrialManagementSigner, TrialDecisionSigner {
         private enum ApprovalKeys {
             case enclave(
                 classic: SecureEnclave.P256.Signing.PrivateKey,
                 quantum: SecureEnclave.MLDSA87.PrivateKey
             )
-            case software(classic: P256.Signing.PrivateKey, quantum: MLDSA87.PrivateKey)
-
             var publicKeys: TrialKeys {
                 switch self {
                 case .enclave(let classic, let quantum):
-                    TrialKeys(
-                        classic: classic.publicKey.x963Representation,
-                        quantum: quantum.publicKey.rawRepresentation
-                    )
-                case .software(let classic, let quantum):
                     TrialKeys(
                         classic: classic.publicKey.x963Representation,
                         quantum: quantum.publicKey.rawRepresentation
@@ -40,7 +33,7 @@
 
         private struct State {
             var approval: ApprovalKeys?
-            var management: TrialKeys?
+            var management: ApprovalKeys?
             var decision: TrialDecisionContext?
             var prompt: PromptHandle?
             var retired = false
@@ -54,31 +47,31 @@
         }
 
         func managementKeys() throws(TrialFailure) -> TrialKeys {
-            if let keys = state.withLock({ $0.management }) { return keys }
-            do {
-                let keys = TrialKeys(
-                    classic: P256.Signing.PrivateKey().publicKey.x963Representation,
-                    quantum: try MLDSA87.PrivateKey().publicKey.rawRepresentation
-                )
-                state.withLock { $0.management = keys }
-                return keys
-            } catch {
-                throw .unavailable
-            }
+            try keys(management: true).publicKeys
         }
 
         func signClassic(_ message: Data, step: AuthorizationStep) throws(TrialFailure) -> Data {
+            try performClassic(message, step: step, management: false)
+        }
+
+        func managementClassic(_ message: Data, step: AuthorizationStep) throws(TrialFailure)
+            -> Data
+        {
+            try performClassic(message, step: step, management: true)
+        }
+
+        private func performClassic(_ message: Data, step: AuthorizationStep, management: Bool)
+            throws(TrialFailure) -> Data
+        {
             let context = try authorize(step)
             do {
-                switch try keys() {
+                switch try keys(management: management) {
                 case .enclave(let classic, _):
                     let key = try SecureEnclave.P256.Signing.PrivateKey(
                         dataRepresentation: classic.dataRepresentation,
                         authenticationContext: context
                     )
                     return try key.signature(for: message).derRepresentation
-                case .software(let classic, _):
-                    return try classic.signature(for: message).derRepresentation
                 }
             } catch {
                 throw record(.authorizationUnavailable, as: .unavailable)
@@ -86,17 +79,27 @@
         }
 
         func signQuantum(_ message: Data, step: AuthorizationStep) throws(TrialFailure) -> Data {
+            try performQuantum(message, step: step, management: false)
+        }
+
+        func managementQuantum(_ message: Data, step: AuthorizationStep) throws(TrialFailure)
+            -> Data
+        {
+            try performQuantum(message, step: step, management: true)
+        }
+
+        private func performQuantum(_ message: Data, step: AuthorizationStep, management: Bool)
+            throws(TrialFailure) -> Data
+        {
             let context = try authorize(step)
             do {
-                switch try keys() {
+                switch try keys(management: management) {
                 case .enclave(_, let quantum):
                     let key = try SecureEnclave.MLDSA87.PrivateKey(
                         dataRepresentation: quantum.dataRepresentation,
                         authenticationContext: context
                     )
                     return try key.signature(for: message)
-                case .software(_, let quantum):
-                    return try quantum.signature(for: message)
                 }
             } catch {
                 throw record(.authorizationUnavailable, as: .unavailable)
@@ -130,35 +133,59 @@
             prompt?.context.invalidate()
         }
 
-        private func keys() throws(TrialFailure) -> ApprovalKeys {
-            if let keys = state.withLock({ $0.approval }) { return keys }
-            let keys: ApprovalKeys
+        private struct Handles: Codable {
+            let classic: Data
+            let quantum: Data
+        }
+
+        private func keys(management: Bool = false) throws(TrialFailure) -> ApprovalKeys {
+            if let cached = state.withLock({ management ? $0.management : $0.approval }) {
+                return cached
+            }
+            guard SecureEnclave.isAvailable else { throw .unavailable }
+            let item = DeviceItem(account: management ? "management-v1" : "approval-v1")
             do {
-                if SecureEnclave.isAvailable {
-                    var error: Unmanaged<CFError>?
-                    guard
-                        let access = unsafe SecAccessControlCreateWithFlags(
-                            nil,
-                            kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly,
-                            [.privateKeyUsage, .userPresence],
-                            &error
-                        )
-                    else { throw TrialFailure.unavailable }
+                let keys: ApprovalKeys
+                if let saved = try item.read() {
+                    let handles = try PropertyListDecoder().decode(Handles.self, from: saved)
                     keys = .enclave(
-                        classic: try SecureEnclave.P256.Signing.PrivateKey(accessControl: access),
-                        quantum: try SecureEnclave.MLDSA87.PrivateKey(accessControl: access)
+                        classic: try SecureEnclave.P256.Signing.PrivateKey(
+                            dataRepresentation: handles.classic
+                        ),
+                        quantum: try SecureEnclave.MLDSA87.PrivateKey(
+                            dataRepresentation: handles.quantum
+                        )
                     )
                 } else {
-                    keys = .software(
-                        classic: P256.Signing.PrivateKey(),
-                        quantum: try MLDSA87.PrivateKey()
-                    )
+                    keys = try Self.create(item)
                 }
+                state.withLock {
+                    if management { $0.management = keys } else { $0.approval = keys }
+                }
+                return keys
             } catch {
                 throw .unavailable
             }
-            state.withLock { $0.approval = keys }
-            return keys
+        }
+
+        private static func create(_ item: DeviceItem) throws -> ApprovalKeys {
+            var error: Unmanaged<CFError>?
+            guard
+                let access = unsafe SecAccessControlCreateWithFlags(
+                    nil,
+                    kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly,
+                    [.privateKeyUsage, .userPresence],
+                    &error
+                )
+            else { throw TrialFailure.unavailable }
+            let classic = try SecureEnclave.P256.Signing.PrivateKey(accessControl: access)
+            let quantum = try SecureEnclave.MLDSA87.PrivateKey(accessControl: access)
+            let handles = Handles(
+                classic: classic.dataRepresentation,
+                quantum: quantum.dataRepresentation
+            )
+            try item.add(PropertyListEncoder().encode(handles))
+            return .enclave(classic: classic, quantum: quantum)
         }
 
         /// Shows the step, then one system prompt. It blocks the worker

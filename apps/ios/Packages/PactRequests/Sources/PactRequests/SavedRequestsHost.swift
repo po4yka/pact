@@ -1,0 +1,264 @@
+// SPDX-License-Identifier: MPL-2.0
+
+import Foundation
+import PactCoreFFI
+public import SwiftUI
+
+/// The directory, with the selected inbox in the Requests tab.
+public struct SavedRequestsHost: View {
+    let model: SavedInbox
+    let scanner: PairingScanner
+    let openSettings: () -> Void
+    let showRequests: (() -> Void)?
+
+    /// The Contacts tab supplies the callback that opens the Requests tab.
+    public init(
+        model: SavedInbox,
+        scanner: PairingScanner,
+        openSettings: @escaping () -> Void,
+        showRequests: (() -> Void)? = nil
+    ) {
+        self.model = model
+        self.scanner = scanner
+        self.openSettings = openSettings
+        self.showRequests = showRequests
+    }
+
+    /// Shows an explicit unlock action until the user opens the journal.
+    public var body: some View {
+        Group {
+            if let inbox = model.inbox, showRequests == nil {
+                RequestsHost(model: inbox, onEndSession: nil, directory: model)
+                    .id(ObjectIdentifier(inbox))
+            } else {
+                NavigationStack {
+                    DirectoryScreen(model: model, showRequests: showRequests)
+                }
+            }
+        }
+        .fullScreenCover(
+            isPresented: Binding(
+                get: { model.pairing != nil && showRequests == nil },
+                set: { _ in }
+            )
+        ) {
+            if let pairing = model.pairing {
+                PairingFlowView(model: pairing, scanner: scanner, onOpenSettings: openSettings)
+            }
+        }
+    }
+}
+
+private struct DirectoryScreen: View {
+    let model: SavedInbox
+    let showRequests: (() -> Void)?
+    @State private var revoking: SavedContact?
+    @State private var confirmCreate = false
+    @State private var confirmClear = false
+    @State private var event: String?
+
+    var body: some View {
+        List {
+            if model.busy || model.needsRefresh {
+                ProgressView()
+            } else if let snapshot = model.snapshot {
+                contacts(snapshot)
+                history(snapshot)
+                lostDevice(snapshot)
+                Button(requestsText("Lock")) { model.lock() }
+            } else {
+                if let failure = model.failure {
+                    Text(failure.journalMessage)
+                }
+                Button(requestsText("Open saved contacts and requests")) {
+                    Task { await model.update(.list) }
+                }
+            }
+        }
+        .navigationTitle(
+            Text(showRequests == nil ? requestsText("Requests") : requestsText("Contacts"))
+        )
+        .navigationBarTitleDisplayMode(.inline)
+        .disabled(!model.canSwitch)
+        .task(id: model.needsRefresh && model.canSwitch) {
+            guard !Task.isCancelled else { return }
+            await model.refreshDirectory()
+        }
+        .confirmationDialog(
+            Text(requestsText("Revoke this device here?")),
+            isPresented: Binding(get: { revoking != nil }, set: { if !$0 { revoking = nil } }),
+            presenting: revoking
+        ) { contact in
+            Button(requestsText("Revoke device"), role: .destructive) {
+                Task { await model.update(.revoke(contact.id)) }
+            }
+        } message: { contact in
+            Text(verbatim: contact.fingerprint)
+            Text(
+                requestsText(
+                    "Pact will reject new requests and replies from \(contact.name) on this phone."
+                )
+            )
+        }
+        .confirmationDialog(
+            Text(requestsText("Delete all completed history?")),
+            isPresented: $confirmClear
+        ) {
+            Button(requestsText("Delete completed history"), role: .destructive) {
+                Task { await model.update(.clearHistory) }
+            }
+        }
+        .confirmationDialog(
+            Text(requestsText("Create a signed revocation for this device?")),
+            isPresented: $confirmCreate
+        ) {
+            Button(requestsText("Create revocation")) {
+                Task { await model.update(.createRevocation) }
+            }
+        } message: {
+            Text(
+                requestsText(
+                    "Anyone with this code can revoke this device. Keep it in a safe place on another device."
+                )
+            )
+        }
+        .confirmationDialog(
+            Text(requestsText("Apply this signed revocation?")),
+            isPresented: Binding(
+                get: { event != nil },
+                set: { if !$0 { event = nil } }
+            ),
+            presenting: event
+        ) { text in
+            Button(requestsText("Verify and revoke"), role: .destructive) {
+                Task { await model.apply(text) }
+            }
+        }
+        .onChange(of: model.snapshot == nil) { _, locked in
+            if locked { event = nil; revoking = nil; confirmCreate = false; confirmClear = false }
+        }
+    }
+
+    private func contacts(_ snapshot: JournalSnapshot) -> some View {
+        Section {
+            ForEach(snapshot.contacts) { contact in
+                Button {
+                    Task {
+                        await model.update(.select(contact.id))
+                        if model.inbox != nil { showRequests?() }
+                    }
+                } label: {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(verbatim: contact.name).font(.headline)
+                        Text(verbatim: contact.fingerprint).font(.caption.monospaced())
+                            .foregroundStyle(Color(uiColor: .label))
+                        if let open = snapshot.records.first(where: {
+                            $0.relationship == contact.id
+                                && ($0.status == .pending || $0.status == .reviewing)
+                        }) {
+                            Text(open.status.text)
+                        }
+                    }
+                }
+                .swipeActions {
+                    Button(requestsText("Revoke device"), role: .destructive) { revoking = contact }
+                }
+                .accessibilityAction(named: Text(requestsText("Revoke device"))) {
+                    revoking = contact
+                }
+            }
+            Button(requestsText("Pair with a contact")) {
+                showRequests?()
+                Task { await model.update(.pair) }
+            }
+        } header: {
+            Text(requestsText("Contacts"))
+        } footer: {
+            Text(
+                requestsText("Select a device to open its requests. Swipe left to revoke it here.")
+            )
+        }
+    }
+
+    @ViewBuilder private func history(_ snapshot: JournalSnapshot) -> some View {
+        if !snapshot.records.isEmpty {
+            Section {
+                ForEach(snapshot.records.indices, id: \.self) { index in
+                    let record = snapshot.records[index]
+                    DisclosureGroup {
+                        Text(record.incoming ? requestsText("Incoming") : requestsText("Outgoing"))
+                        if let claim = record.payment {
+                            PaymentTermsRows(claim: claim)
+                        }
+                    } label: {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(verbatim: record.device).font(.headline)
+                            Text(verbatim: record.fingerprint).font(.caption.monospaced())
+                            if record.status != .revoked {
+                                Text(
+                                    record.isPayment
+                                        ? requestsText("Payment request")
+                                        : requestsText("Contact check")
+                                )
+                            }
+                            Text(record.status.text)
+                            Text(
+                                record.created,
+                                format: Date.FormatStyle(date: .abbreviated, time: .shortened)
+                            )
+                            .font(.subheadline).monospacedDigit()
+                        }
+                    }
+                }
+                Button(requestsText("Delete completed history"), role: .destructive) {
+                    confirmClear = true
+                }
+            } header: {
+                Text(requestsText("History"))
+            }
+        }
+    }
+
+    private func lostDevice(_ snapshot: JournalSnapshot) -> some View {
+        Section {
+            if let data = snapshot.revocation {
+                Button(requestsText("Save revocation elsewhere")) {
+                    SharePresenter.present(RevocationText.encode(data))
+                }
+            } else if snapshot.hasIdentity {
+                Button(requestsText("Create a revocation for this device")) { confirmCreate = true }
+            }
+            if model.invalidEvent {
+                Text(requestsText("This is not a Pact revocation code."))
+            }
+            Text(requestsText("Paste a signed revocation for a lost device."))
+            PasteButton(payloadType: String.self) { values in
+                let text = values.first
+                Task { @MainActor in
+                    if let text, RevocationText.decode(text) != nil {
+                        event = text
+                    } else {
+                        await model.apply(nil)
+                    }
+                }
+            }
+        } header: {
+            Text(requestsText("Lost device"))
+        }
+    }
+}
+
+extension JournalRecord.Status {
+    var text: LocalizedStringResource {
+        switch self {
+        case .pending: requestsText("Waiting for an answer")
+        case .reviewing: requestsText("Needs review")
+        case .approved: requestsText("Approved")
+        case .declined: requestsText("Declined")
+        case .cancelled: requestsText("Cancelled")
+        case .expired: requestsText("Expired")
+        case .revoked: requestsText("Device revoked")
+        case .invalid: requestsText("Invalid reply")
+        }
+    }
+}

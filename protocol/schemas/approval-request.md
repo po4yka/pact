@@ -88,3 +88,9 @@ Beneficiary:
 | 1 | `kind` | unsigned integer | Exactly 1, a bank account |
 | 2 | `account` | text | 1 to 34 ASCII letters and digits |
 | 3 | `display_name` | text | Critical text |
+
+### Payment entry in the trial applications
+
+The user enters the amount in major units. Use ASCII digits and one optional decimal separator (a full stop or a comma). The integer part has at least one digit. Only the integer part `0` can start with zero. A separator requires at least one digit after it. The fraction can have at most the number of digits that the currency permits. Pact rejects a sign, grouping, spaces, exponents, zero, and values above the maximum unsigned 64-bit count of minor units. Pact converts the digits to minor units with integer arithmetic. It never rounds.
+
+The user enters the account without spaces. Rust checks the draft before a signature prompt. The preview and the review use the same [formatting rules](../../docs/DESIGN.md#61-languages-and-formats). The account appears in groups of four characters. The name, account case, and purpose stay unchanged. Both devices check that the payer is the member who signed the request. A confirmation records that the responder requested this transfer. It does not execute the transfer.

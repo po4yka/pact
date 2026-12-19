@@ -79,7 +79,7 @@ private const val TOP_BAR_AFTER_CONTENT: Float = 1f
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun RequestScaffold(
+internal fun RequestScaffold(
     title: String,
     close: (() -> Unit)?,
     modifier: Modifier = Modifier,

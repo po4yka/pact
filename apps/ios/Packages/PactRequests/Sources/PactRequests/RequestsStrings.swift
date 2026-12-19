@@ -27,6 +27,16 @@ public nonisolated enum ApprovalPromptReason {
         String(localized: requestsText("Send a contact check"))
     }
 
+    /// The unlock prompt for the authenticated contact journal.
+    public static var openJournal: String {
+        String(localized: requestsText("Open saved contacts and requests"))
+    }
+
+    /// The reason for signing a request to confirm a payment claim.
+    public static var payment: String {
+        String(localized: requestsText("Sign the payment request"))
+    }
+
     /// The localized reason of the prompt for `step` of `decision`. With one
     /// prompt the text has no step. With two prompts it names the step.
     public static func text(for decision: ApprovalDecision, step: AuthorizationStep) -> String {
@@ -70,6 +80,22 @@ extension ApprovalReview {
         switch terms {
         case .contactCheck: requestsText("Answer the contact check")
         case .claimConfirmation(let claim): requestsText("Confirm that I asked for \(claim.amount)")
+        }
+    }
+}
+
+extension ApprovalError {
+    var journalMessage: LocalizedStringResource {
+        switch self {
+        case .outcomeUnknown: requestsText("Result unknown. Unlock and check the saved state.")
+        case .cancelled: requestsText("Authorization cancelled")
+        case .timedOut: requestsText("Authorization timed out")
+        case .authorizationUnavailable: requestsText("Authorization is not available")
+        case .authenticationFailed: requestsText("Authorization failed")
+        case .lockedOut: requestsText("Authorization is locked")
+        case .expired: requestsText("The request or answer is no longer available.")
+        case .internalFailure, .unavailable:
+            requestsText("The operation failed. Unlock and check the saved state.")
         }
     }
 }

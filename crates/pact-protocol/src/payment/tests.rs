@@ -47,3 +47,33 @@ fn debug_output_has_no_value() {
     let account = BankAccount::new("GE29NB0000000101904917".to_owned()).unwrap();
     assert_eq!(format!("{account:?}"), "BankAccount(..)");
 }
+
+#[test]
+fn a_decimal_draft_has_the_exact_wire_amount() {
+    for (input, currency, minor) in [
+        ("0,01", "GEL", 1),
+        ("1", "JPY", 1),
+        ("12.5", "KWD", 12_500),
+        ("184467440737095516.15", "USD", u64::MAX),
+    ] {
+        let claim =
+            crate::PaymentClaim::from_draft(input, currency, "Anna", "GE99", "Books").unwrap();
+        assert_eq!(claim.amount.minor(), minor);
+    }
+}
+
+#[test]
+fn a_decimal_draft_never_rounds_or_wraps() {
+    for (input, currency) in [
+        ("0", "GEL"),
+        ("1.0", "JPY"),
+        ("1,000", "USD"),
+        ("184467440737095516.16", "USD"),
+        ("18446744073709551616", "JPY"),
+    ] {
+        assert_eq!(
+            crate::PaymentClaim::from_draft(input, currency, "Anna", "GE99", "Books"),
+            Err(ErrorCategory::MalformedInput)
+        );
+    }
+}

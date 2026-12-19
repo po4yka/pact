@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import PactDesign
+import PactRequests
 import SwiftUI
 
 enum PracticeAnchor { case start, feedback }
@@ -202,6 +203,9 @@ struct RequestPractice: View {
                 }
             }
             .navigationTitle("Requests")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) { LocalPaymentPreview() }
+            }
         }
     }
 

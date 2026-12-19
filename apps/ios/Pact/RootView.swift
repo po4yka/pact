@@ -25,9 +25,11 @@ struct RootView: View {
     #endif
     @State private var tab = RootTab.vault
     @State private var replyExercise = false
+    @State private var codeExercise = false
 
     var body: some View {
         let selection = Binding(get: { tab }) { next in
+            if next != .contacts { codeExercise = false }
             if next != .requests { replyExercise = false }
             tab.select(next, vault: vault)
         }
@@ -35,11 +37,25 @@ struct RootView: View {
             Tab("Vault", systemImage: "lock", value: RootTab.vault) {
                 VaultScreen(model: vault) { exercise in
                     replyExercise = exercise == .replies
+                    codeExercise = exercise == .codes
                     selection.wrappedValue = exercise == .codes ? .contacts : .requests
                 }
             }
             Tab("Requests", systemImage: "tray", value: RootTab.requests) { requestsRoot }
-            Tab("Contacts", systemImage: "person.2", value: RootTab.contacts) { ContactPractice() }
+            Tab("Contacts", systemImage: "person.2", value: RootTab.contacts) {
+                #if DEBUG
+                    if let trial, trial.session?.saved != nil, !codeExercise {
+                        TrialRequestsArea(
+                            trial: trial,
+                            showRequests: { selection.wrappedValue = .requests }
+                        )
+                    } else {
+                        ContactPractice()
+                    }
+                #else
+                    ContactPractice()
+                #endif
+            }
             Tab("About", systemImage: "info.circle", value: RootTab.about) { AboutFlow() }
         }
         .environment(\.hapticFeedbackEnabled, vault.hapticsEnabled)

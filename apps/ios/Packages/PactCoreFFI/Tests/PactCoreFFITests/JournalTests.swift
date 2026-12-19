@@ -1,0 +1,120 @@
+// SPDX-License-Identifier: MPL-2.0
+
+#if DEBUG
+    import Foundation
+    import Synchronization
+    import Testing
+
+    @testable import PactCoreFFI
+
+    private final class Storage: TrialJournal {
+        let state = Mutex(Data())
+
+        let closed = Mutex(false)
+        func close() { closed.withLock { $0 = true } }
+        func bootID() -> String { "boot" }
+        func load() throws -> Data { state.withLock { $0 } }
+
+        func commit(expected: Data, next: Data) throws {
+            try state.withLock {
+                guard $0 == expected else { throw TrialFailure.stale }
+                $0 = next
+            }
+        }
+    }
+
+    @Suite(.enabled(if: TrialEngines.isCompiled, "Needs the trial XCFramework"))
+    struct JournalTests {
+        private let first = Storage()
+        private let second = Storage()
+        private let signer: SoftwareTrialSigner
+        private let other: SoftwareTrialSigner
+
+        init() throws {
+            signer = try SoftwareTrialSigner()
+            other = try SoftwareTrialSigner()
+        }
+
+        private func open(_ isFirst: Bool) async throws -> any SavedTrialEngine {
+            try await TrialEngines.persistent(
+                signer: isFirst ? signer : other,
+                journal: isFirst ? first : second,
+                authorizationPrompts: 2
+            )
+        }
+
+        private func pair(_ a: any SavedTrialEngine, _ b: any SavedTrialEngine) async throws -> Data
+        {
+            _ = try await a.perform(.pair)
+            _ = try await b.perform(.pair)
+            let offerA = try await a.offer(deviceName: "A")
+            let offerB = try await b.offer(deviceName: "B")
+            let codeA = try await a.compare(peer: offerB)
+            let codeB = try await b.compare(peer: offerA)
+            #expect(codeA.groups == codeB.groups)
+            let introA = try await a.introduce()
+            let introB = try await b.introduce()
+            let secondA = try await a.inspect(introduction: introB)
+            let secondB = try await b.inspect(introduction: introA)
+            #expect(secondA.groups == secondB.groups)
+            try await a.pair()
+            try await b.pair()
+            let list = try await a.perform(.list)
+            return try #require(list.contacts.first?.id)
+        }
+
+        @Test func pendingReviewAndResponseSurviveReopen() async throws {
+            var a = try await open(true)
+            var b = try await open(false)
+            let id = try await pair(a, b)
+            let packet = try await a.requestContactCheck()
+            a.lock()
+            #expect(first.closed.withLock { $0 })
+            a = try await open(true)
+            let resumed = try await a.perform(.select(id))
+            #expect(resumed.selected?.outgoing == packet)
+            _ = try await b.review(capsule: packet)
+            b.lock()
+            b = try await open(false)
+            let review = try await b.perform(.select(id))
+            let operation = try #require(review.selected?.review?.operationID)
+            let reply = try await b.decide(operation, decision: .approve)
+            b.lock()
+            b = try await open(false)
+            let committed = try await b.perform(.select(id))
+            #expect(committed.selected?.reply == reply)
+            let outcome = try await a.accept(reply: reply)
+            #expect(outcome.decision == .approve)
+            let log = try await a.perform(.list)
+            #expect(log.records.first?.status == .approved)
+            let cleared = try await a.perform(.clearHistory)
+            #expect(cleared.records.isEmpty)
+        }
+
+        @Test func cancelAndSignedRevocationSurviveReopen() async throws {
+            var a = try await open(true)
+            let b = try await open(false)
+            #expect(try await !a.perform(.list).hasIdentity)
+            let id = try await pair(a, b)
+            let saved = try await a.perform(.list)
+            let fingerprint = try #require(saved.contacts.first?.fingerprint)
+            _ = try await a.requestContactCheck()
+            let cancelled = try await a.perform(.cancel)
+            #expect(cancelled.records.first?.status == .cancelled)
+            let created = try await b.perform(.createRevocation)
+            let event = try #require(created.revocation)
+            _ = try await a.perform(.applyRevocation(event))
+            a.lock()
+            #expect(first.closed.withLock { $0 })
+            a = try await open(true)
+            let list = try await a.perform(.list)
+            #expect(list.contacts.isEmpty)
+            #expect(list.hasIdentity)
+            #expect(list.records.first?.status == .revoked)
+            #expect(list.records.allSatisfy { $0.fingerprint == fingerprint })
+            let own = try await a.perform(.createRevocation)
+            #expect(own.revocation != nil)
+            await #expect(throws: TrialFailure.self) { try await a.perform(.select(id)) }
+        }
+    }
+#endif

@@ -3,10 +3,12 @@
 import Foundation
 public import Observation
 
-/// Why a pairing stopped. In each case nothing was saved.
+/// Why a pairing stopped.
 public nonisolated enum PairingStopReason: Sendable, Equatable {
     /// The user said that the two codes are different.
     case mismatch
+    /// The device may already have been saved.
+    case outcomeUnknown
     /// The core did not accept the code that this phone scanned.
     case code
     /// A call failed for another reason.
@@ -204,7 +206,7 @@ public final class PairingModel {
                 self.release()
                 self.step = .waiting
             } catch {
-                self.stop(.failure)
+                self.stop(error == .outcomeUnknown ? .outcomeUnknown : .failure)
             }
         }
     }
@@ -218,7 +220,7 @@ public final class PairingModel {
 
     /// "Start again" after a stop. The stop locked the session already.
     public func startAgain() {
-        guard case .stopped = step else { return }
+        guard case .stopped(let reason) = step, reason != .outcomeUnknown else { return }
         step = .start
     }
 

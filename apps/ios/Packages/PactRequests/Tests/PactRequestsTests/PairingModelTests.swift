@@ -344,6 +344,16 @@ struct PairingModelTests {
         #expect(session.locks == 1)
     }
 
+    @Test func anUncertainCommitRequiresCheckingTheSavedContactBeforeRetry() async {
+        session.state.withLock { $0.pairResult = .failure(.outcomeUnknown) }
+        let model = makeModel()
+        await reachTheDecision(model)
+        await model.add()
+        model.startAgain()
+        #expect(model.step == .stopped(.outcomeUnknown))
+        #expect(session.locks == 1)
+    }
+
     @Test func cancellingTheDecisionReturnsToTheSecondComparison() async {
         let model = makeModel()
         await reachTheDecision(model)

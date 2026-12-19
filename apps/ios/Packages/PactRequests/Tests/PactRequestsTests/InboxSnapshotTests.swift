@@ -46,17 +46,21 @@ import Testing
     }
 
     @Test(arguments: SnapshotVariant.all)
-    func theRowsKeepTheOrderIncomingOutgoingAnswer(variant: SnapshotVariant) async {
-        let model = await inbox { model, session in
+    func aNewRequestReplacesTheSavedAnswer(variant: SnapshotVariant) async {
+        let model = await inbox { model, _ in
             await model.paste("pact1:AQID")
             await model.flow?.decline()
-            model.back()
-            await model.sendContactCheck()
-            session.state.withLock {
-                $0.reviewResult = .success(sampleReview(terms: .contactCheck))
-            }
         }
-        assertScreen(screen(model), variant, named: "inbox-rows")
+        #expect(model.answer)
+        #expect(model.textToSend(.answer) != nil)
+        assertScreen(screen(model), variant, named: "inbox-answer")
+
+        await model.sendContactCheck()
+        model.back()
+        #expect(model.outgoing)
+        #expect(!model.answer)
+        #expect(model.textToSend(.answer) == nil)
+        assertScreen(screen(model), variant, named: "inbox-outgoing")
     }
 
     @Test(arguments: [SnapshotVariant.light, .russianDark])

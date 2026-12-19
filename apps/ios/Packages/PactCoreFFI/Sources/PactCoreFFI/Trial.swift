@@ -109,6 +109,10 @@
         func hasContact() async -> Bool
         /// Signs a contact check for the contact.
         func requestContactCheck() async throws(TrialFailure) -> Data
+        /// Validates and formats the exact input in Rust.
+        func preview(_ draft: PaymentDraft) async throws(TrialFailure) -> PaymentClaimText
+        /// Signs and commits the payment request.
+        func requestPayment(_ draft: PaymentDraft) async throws(TrialFailure) -> Data
         /// Opens a request of the contact for the review of the user.
         func review(capsule: Data) async throws(TrialFailure) -> ApprovalReview
         /// Signs the decision of the user and gives the answer.

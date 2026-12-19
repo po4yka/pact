@@ -159,8 +159,14 @@ struct PairingFlowView: View {
                 heading(requestsText("Pairing stopped"))
                 paragraph(stopText(reason), identifier: "pairing.stopped.text")
             } actions: {
-                primary(requestsText("Start again"), identifier: "pairing.stopped.again") {
-                    model.startAgain()
+                if reason == .outcomeUnknown {
+                    primary(requestsText("Done"), identifier: "pairing.stopped.done") {
+                        model.close()
+                    }
+                } else {
+                    primary(requestsText("Start again"), identifier: "pairing.stopped.again") {
+                        model.startAgain()
+                    }
                 }
             }
         }
@@ -242,6 +248,7 @@ struct PairingFlowView: View {
 
     private func stopText(_ reason: PairingStopReason) -> LocalizedStringResource {
         switch reason {
+        case .outcomeUnknown: requestsText("Result unknown. Unlock and check the saved state.")
         case .mismatch:
             requestsText(
                 "The codes are different. Nothing was saved. Start again when you are together, and scan the code directly from the other phone."

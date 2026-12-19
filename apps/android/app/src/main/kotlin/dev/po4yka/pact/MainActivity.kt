@@ -30,6 +30,7 @@ import dev.po4yka.pact.core.platform.KeystoreSecureStorage
 import dev.po4yka.pact.core.platform.PromptHost
 import dev.po4yka.pact.core.platform.VaultDirectory
 import dev.po4yka.pact.core.platform.readVaultBootTime
+import dev.po4yka.pact.feature.about.RequestPractice
 import dev.po4yka.pact.feature.request.RequestsHost
 import dev.po4yka.pact.feature.request.SetLockRequests
 import dev.po4yka.pact.feature.vault.VaultScreen
@@ -46,7 +47,10 @@ class MainActivity : ComponentActivity() {
     @Inject @FfiDispatcher lateinit var dispatcher: CoroutineDispatcher
     private val vault by lazy { ViewModelProvider(this)[VaultViewModel::class.java] }
     @Volatile private var foreground = false
+    private var previewEpoch by mutableIntStateOf(0)
+    private var recording by mutableStateOf(false)
     private var vaultRequests by mutableIntStateOf(0)
+    private var contacts: (@Composable (onTask: (Boolean) -> Unit) -> Unit)? by mutableStateOf(null)
     private var requests: (@Composable (onTask: (Boolean) -> Unit) -> Unit)? by mutableStateOf(null)
     private var requestsKey: Pair<Boolean, TrialSession?>? = null
 
@@ -82,6 +86,7 @@ class MainActivity : ComponentActivity() {
                 PactNavDisplay(
                     onLeaveVault = vault::lock,
                     vaultRequests = vaultRequests,
+                    contacts = contacts,
                     requests = requests,
                 ) { welcome ->
                     VaultScreen(vault, onManualLock = { trial.end() }, welcomeActions = welcome)
@@ -95,17 +100,20 @@ class MainActivity : ComponentActivity() {
      * Sets the content of the Requests destination. Without a secure screen lock, the holder opens
      * no session and ends the open one, and the destination asks for a lock. Else it shows the
      * inbox of the session. The activity checks at the creation and at each start, so a lock that
-     * the user sets in the settings shows the inbox at the return. A build without a trial session
-     * has no destination.
+     * the user sets in the settings shows the inbox at the return. A release build offers local
+     * preview only.
      */
     private fun refreshRequests() {
         val (secure, session) = trial.secureSession()
         val key = secure to session
         if (key == requestsKey) return
         requestsKey = key
-        requests =
+        fun area(directory: Boolean): (@Composable (onTask: (Boolean) -> Unit) -> Unit)? =
             when {
-                !TRIAL_AVAILABLE -> null
+                !TRIAL_AVAILABLE -> { onTask ->
+                    if (!recording) LocalRequests(dispatcher, previewEpoch, onTask)
+                    else RequestPractice()
+                }
                 !secure -> { _ ->
                     SetLockRequests()
                 }
@@ -120,9 +128,13 @@ class MainActivity : ComponentActivity() {
                         scanner = trialScanner,
                         onOpenCameraSettings = { openAppSettings() },
                         haptics = haptics,
+                        directory = directory,
                     )
                 }
             }
+
+        requests = area(false)
+        contacts = if (session?.model?.hasDirectory == true) area(true) else null
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -154,8 +166,15 @@ class MainActivity : ComponentActivity() {
         stopWatchingCapture =
             pactApplication.captureWatcher(
                 this,
-                { trial.end() },
-                { if (trial.setRecording(it)) refreshRequests() },
+                {
+                    previewEpoch++
+                    trial.end()
+                },
+                {
+                    recording = it
+                    if (it) previewEpoch++
+                    if (trial.setRecording(it)) refreshRequests()
+                },
             )
         refreshRequests()
     }
@@ -211,6 +230,7 @@ class MainActivity : ComponentActivity() {
      */
     internal fun lockForBackground() {
         foreground = false
+        previewEpoch++
         vault.leaveForeground()
     }
 

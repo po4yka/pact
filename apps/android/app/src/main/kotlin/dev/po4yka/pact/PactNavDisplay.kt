@@ -36,6 +36,7 @@ import dev.po4yka.pact.core.designsystem.PaneBackHandler
 import dev.po4yka.pact.core.designsystem.backPreview
 import dev.po4yka.pact.core.designsystem.rememberBackProgress
 import dev.po4yka.pact.feature.about.AboutKey
+import dev.po4yka.pact.feature.about.CodesKey
 import dev.po4yka.pact.feature.about.ContactsKey
 import dev.po4yka.pact.feature.about.ProfileKey
 import dev.po4yka.pact.feature.about.ReplyPracticeKey
@@ -73,6 +74,7 @@ internal fun openDestination(stack: MutableList<NavKey>, key: NavKey, onLeaveVau
         VaultKey -> stack.subList(1, stack.size).clear()
         AboutKey,
         ContactsKey,
+        CodesKey,
         ReplyPracticeKey,
         RequestsKey -> {
             if (stack.last() == VaultKey) onLeaveVault()
@@ -98,7 +100,7 @@ private fun MutableList<NavKey>.popDestination() {
 private val WelcomePractice.destination: NavKey
     get() =
         when (this) {
-            WelcomePractice.Codes -> ContactsKey
+            WelcomePractice.Codes -> CodesKey
             WelcomePractice.Replies -> ReplyPracticeKey
         }
 
@@ -106,6 +108,7 @@ private val NavKey.destination: NavKey
     get() =
         when (this) {
             is ProfileKey -> AboutKey
+            CodesKey -> ContactsKey
             ReplyPracticeKey -> RequestsKey
             else -> this
         }
@@ -116,11 +119,13 @@ fun PactNavDisplay(
     onLeaveVault: () -> Unit,
     modifier: Modifier = Modifier,
     vaultRequests: Int = 0,
+    contacts: (@Composable (onTask: (Boolean) -> Unit) -> Unit)? = null,
     requests: (@Composable (onTask: (Boolean) -> Unit) -> Unit)? = null,
     content: @Composable (welcome: WelcomeActions) -> Unit,
 ) {
     var taskScreen by remember { mutableStateOf(false) }
     var welcomeVisible by remember { mutableStateOf(false) }
+    val contactsHost by rememberUpdatedState(contacts)
     val requestsHost by rememberUpdatedState(requests)
     val backStack = rememberNavBackStack(navigationStateConfiguration, VaultKey)
     val select: (NavKey) -> Unit = { openDestination(backStack, it, onLeaveVault) }
@@ -173,6 +178,9 @@ fun PactNavDisplay(
                                 paneModifier = Modifier.backPreview(backProgress),
                                 onOpenProfile = select,
                                 onBack = backStack::closeProfile,
+                                contacts = {
+                                    contactsHost?.let { host -> { host { taskScreen = it } } }
+                                },
                                 requests = {
                                     requestsHost?.let { host -> { host { taskScreen = it } } }
                                 },

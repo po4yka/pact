@@ -7,9 +7,9 @@ import dev.po4yka.pact.core.ffi.ApprovalKeyKind
 import dev.po4yka.pact.core.ffi.ApprovalPublicKeys
 import dev.po4yka.pact.core.ffi.ApprovalSigner
 import dev.po4yka.pact.core.ffi.AuthorizationStep
-import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.DecisionException
 import dev.po4yka.pact.core.ffi.DecisionFailure
+import dev.po4yka.pact.core.ffi.SigningAction
 import dev.po4yka.pact.core.platform.ApprovalKeyStore
 import dev.po4yka.pact.core.platform.PromptHost
 import java.security.GeneralSecurityException
@@ -27,7 +27,7 @@ internal fun interface PromptAuthorizer {
     fun authorize(
         activity: Activity,
         signature: Signature,
-        decision: Decision,
+        action: SigningAction,
         step: AuthorizationStep,
     )
 
@@ -42,9 +42,9 @@ internal fun interface PromptAuthorizer {
  */
 internal class BlockingAuthorizer(
     private val isRetired: () -> Boolean,
-    private val prompt: suspend (Activity, Signature, Decision, AuthorizationStep) -> Unit =
-        { activity, signature, decision, step ->
-            AuthorizationPrompt(activity).authorize(signature, decision, step)
+    private val prompt: suspend (Activity, Signature, SigningAction, AuthorizationStep) -> Unit =
+        { activity, signature, action, step ->
+            AuthorizationPrompt(activity).authorize(signature, action, step)
         },
 ) : PromptAuthorizer {
     private val active = AtomicReference<Job?>(null)
@@ -52,7 +52,7 @@ internal class BlockingAuthorizer(
     override fun authorize(
         activity: Activity,
         signature: Signature,
-        decision: Decision,
+        action: SigningAction,
         step: AuthorizationStep,
     ) {
         runBlocking {
@@ -60,7 +60,7 @@ internal class BlockingAuthorizer(
             active.set(job)
             try {
                 if (isRetired()) job?.cancel()
-                prompt(activity, signature, decision, step)
+                prompt(activity, signature, action, step)
             } finally {
                 active.set(null)
             }
@@ -81,8 +81,8 @@ internal class BlockingAuthorizer(
  * start.
  *
  * [retire] cancels the active prompt, so the blocked thread returns with
- * `DecisionException(Cancelled)`. After [retire], a signature of a later step of a decision fails
- * with `Cancelled` at once. A signature of the first step starts a new decision, and it ends the
+ * `DecisionException(Cancelled)`. After [retire], a signature of a later step of a action fails
+ * with `Cancelled` at once. A signature of the first step starts a new action, and it ends the
  * retirement: the session is in use again.
  */
 class PromptApprovalSigner
@@ -126,7 +126,7 @@ internal constructor(
     override fun sign(
         kind: ApprovalKeyKind,
         message: ByteArray,
-        decision: Decision,
+        action: SigningAction,
         step: AuthorizationStep,
     ): ByteArray {
         if (step.position == FIRST_STEP) {
@@ -138,7 +138,7 @@ internal constructor(
             host.foregroundActivity() ?: throw DecisionException(DecisionFailure.Cancelled)
         val copy = message.copyOf()
         try {
-            return signAuthorized(activity, kind, copy, decision, step)
+            return signAuthorized(activity, kind, copy, action, step)
         } finally {
             copy.fill(0)
         }
@@ -149,12 +149,13 @@ internal constructor(
         activity: Activity,
         kind: ApprovalKeyKind,
         message: ByteArray,
-        decision: Decision,
+        action: SigningAction,
         step: AuthorizationStep,
     ): ByteArray =
         try {
-            val signature = keyStore.signature(kind)
-            authorizer.authorize(activity, signature, decision, step)
+            val signature =
+                keyStore.signature(kind, management = action == SigningAction.Revocation)
+            authorizer.authorize(activity, signature, action, step)
             signature.update(message)
             signature.sign()
         } catch (failure: GeneralSecurityException) {

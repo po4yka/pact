@@ -1,0 +1,128 @@
+// SPDX-License-Identifier: MPL-2.0
+
+public import Foundation
+
+/// A contact whose pairing the device has verified.
+public struct SavedContact: Sendable, Identifiable, Equatable {
+    /// The opaque relationship identifier.
+    public let id: Data
+    /// The device name covered by both comparison codes.
+    public let name: String
+    /// The device fingerprint.
+    public let fingerprint: String
+}
+
+/// Local facts about a request or a device revocation.
+public struct JournalRecord: Sendable {
+    /// The state committed by the core.
+    public enum Status: Sendable {
+        case pending, reviewing, approved, declined, cancelled, expired, revoked, invalid
+    }
+
+    /// The pinned relationship.
+    public let relationship: Data
+    /// The name from the verified card.
+    public let device: String
+    /// The verified device identifier, also after revocation.
+    public let fingerprint: String
+    /// Whether the peer sent the request.
+    public let incoming: Bool
+    /// The local time of receipt or creation.
+    public let created: Date
+    /// The committed state.
+    public let status: Status
+    /// True even after the terms have expired.
+    public let isPayment: Bool
+    /// The terms that retention rules still allow.
+    public let payment: PaymentClaimText?
+}
+
+/// A selected contact and its pending or committed data.
+public struct ResumedContact: Sendable {
+    /// The contact that owns this inbox.
+    public let contact: SavedContact
+    /// The original request for redelivery.
+    public let outgoing: Data?
+    /// A fresh review from the core.
+    public let review: ApprovalReview?
+    /// The committed response for redelivery.
+    public let reply: Data?
+}
+
+/// Local journal operations that have no arbitrary signing API.
+public enum JournalAction: Sendable {
+    case list, pair, select(Data), cancel, revoke(Data), clearHistory
+    case createRevocation, applyRevocation(Data)
+}
+
+/// The state the core returns after the operation has committed.
+public struct JournalSnapshot: Sendable {
+    /// All contacts that can still answer.
+    public let contacts: [SavedContact]
+    /// The device has a card for self-revocation.
+    public let hasIdentity: Bool
+    /// The permitted history.
+    public let records: [JournalRecord]
+    /// The current selection when the user opens an inbox.
+    public let selected: ResumedContact?
+    /// The signed event for the user to save separately.
+    public let revocation: Data?
+}
+
+#if DEBUG
+    /// The native side of the authenticated candidate journal.
+    public protocol TrialJournal: Sendable {
+        /// Reads the current state, or empty bytes on first use.
+        func load() throws -> Data
+        /// Commits only on an exact match.
+        func commit(expected: Data, next: Data) throws
+        /// The current boot identifier, with a process fallback.
+        func bootID() -> String
+        /// Discards the session key after the exchange closes.
+        func close()
+    }
+
+    /// The two management keys have a separate purpose from the approval keys.
+    public protocol TrialManagementSigner: TrialSigner {
+        /// Signs the event with the classic management key.
+        func managementClassic(_ message: Data, step: AuthorizationStep) throws(TrialFailure)
+            -> Data
+        /// Signs the event with the quantum management key.
+        func managementQuantum(_ message: Data, step: AuthorizationStep) throws(TrialFailure)
+            -> Data
+    }
+
+    /// A session that can resume a persistent pairing.
+    public protocol SavedTrialEngine: TrialEngine {
+        /// Executes the command on the engine queue.
+        func perform(_ action: JournalAction) async throws(TrialFailure) -> JournalSnapshot
+    }
+
+    extension TrialEngines {
+        /// Opens an authenticated persistent session off the main thread.
+        public static func persistent(
+            signer: any TrialManagementSigner,
+            journal: any TrialJournal,
+            authorizationPrompts: Int
+        ) async throws(TrialFailure) -> any SavedTrialEngine {
+            #if canImport(PactTrialRustFFI)
+                let result = await Task.detached { () -> Result<RustTrialEngine, TrialFailure> in
+                    do throws(TrialFailure) {
+                        return .success(
+                            try RustTrialEngine(
+                                signer: signer,
+                                authorizationPrompts: authorizationPrompts,
+                                journal: journal
+                            )
+                        )
+                    } catch {
+                        return .failure(error)
+                    }
+                }.value
+                return try result.get()
+            #else
+                throw .unavailable
+            #endif
+        }
+    }
+#endif

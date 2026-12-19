@@ -8,16 +8,28 @@
     /// The trial session of the Rust core. A serial queue runs each call, so
     /// a blocking authorization prompt never blocks the main thread.
     final class RustTrialEngine: TrialEngine {
+        let management: (any TrialManagementSigner)?
         private let exchange: TrialExchange
+        private let journal: (any TrialJournal)?
         private let queue = DispatchQueue(label: "dev.po4yka.pact.trial", qos: .userInitiated)
 
-        init(signer: any TrialSigner, authorizationPrompts: Int) throws(TrialFailure) {
+        init(signer: any TrialSigner, authorizationPrompts: Int, journal: (any TrialJournal)? = nil)
+            throws(TrialFailure)
+        {
             guard let prompts = UInt8(exactly: authorizationPrompts) else { throw .rejected }
             do {
-                exchange = try TrialExchange(
-                    native: TrialNativeBridge(signer: signer),
-                    authorizationPrompts: prompts
-                )
+                self.journal = journal
+                management = signer as? any TrialManagementSigner
+                let native = TrialNativeBridge(signer: signer)
+                if let journal {
+                    exchange = try TrialExchange.persistent(
+                        native: native,
+                        authorizationPrompts: prompts,
+                        store: JournalBridge(journal)
+                    )
+                } else {
+                    exchange = try TrialExchange(native: native, authorizationPrompts: prompts)
+                }
             } catch {
                 throw TrialFailure(error)
             }
@@ -55,6 +67,16 @@
             try await run { try $0.request(intent: .contactCheck) }
         }
 
+        func preview(_ draft: PaymentDraft) async throws(TrialFailure) -> PaymentClaimText {
+            try await run { _ in
+                PaymentClaimText(try trialPaymentPreview(payment: TrialPayment(draft)))
+            }
+        }
+
+        func requestPayment(_ draft: PaymentDraft) async throws(TrialFailure) -> Data {
+            try await run { try $0.requestPayment(payment: TrialPayment(draft)) }
+        }
+
         func review(capsule: Data) async throws(TrialFailure) -> ApprovalReview {
             try await run { ApprovalReview(try $0.review(capsule: capsule)) }
         }
@@ -77,9 +99,10 @@
 
         func lock() {
             exchange.lock()
+            journal?.close()
         }
 
-        private func run<Value: Sendable>(
+        func run<Value: Sendable>(
             _ call: @escaping @Sendable (TrialExchange) throws -> Value
         ) async throws(TrialFailure) -> Value {
             let exchange = exchange
@@ -238,10 +261,36 @@
         }
     }
 
+    extension TrialPayment {
+        init(_ draft: PaymentDraft) {
+            self.init(
+                amount: draft.amount,
+                currency: draft.currency,
+                beneficiary: draft.beneficiary,
+                account: draft.account,
+                purpose: draft.purpose
+            )
+        }
+    }
+
+    extension PaymentClaimText {
+        init(_ payment: TrialPayment) {
+            self.init(
+                amount: payment.amount,
+                currencyCode: payment.currency,
+                payeeName: payment.beneficiary,
+                account: payment.account,
+                purpose: payment.purpose
+            )
+        }
+    }
+
     extension ApprovalTerms {
         init(_ terms: TrialReviewTerms) {
             switch terms {
             case .contactCheck: self = .contactCheck
+            case .claimConfirmation(let payment):
+                self = .claimConfirmation(PaymentClaimText(payment))
             }
         }
     }

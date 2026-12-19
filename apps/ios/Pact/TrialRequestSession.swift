@@ -26,7 +26,7 @@
     /// The session of the inbox on the trial path (ADR-038). It makes the
     /// engine at the first use. Each failure of the core ends the engine;
     /// the next call makes a new one, which has no contact.
-    nonisolated final class TrialRequestSession: RequestSession {
+    nonisolated final class TrialRequestSession: PaymentSession {
         /// The number of system prompts of a decision: one for each signature,
         /// like the Android application.
         static let authorizationPrompts = 2
@@ -34,14 +34,18 @@
         let signer: any TrialDecisionSigner
         /// The device name in the pairing offer of this device.
         let deviceName: String
-        private let engine = Mutex<(any TrialEngine)?>(nil)
+        let persistent: Bool
+        let authorization = Mutex<JournalUnlock?>(nil)
+        let engine = Mutex<(any TrialEngine)?>(nil)
 
         init(
             signer: any TrialDecisionSigner,
             deviceName: String = TrialDeviceName.fallback,
+            persistent: Bool = false,
             engine: (any TrialEngine)? = nil
         ) {
             self.signer = signer
+            self.persistent = persistent
             self.deviceName = deviceName
             self.engine.withLock { $0 = engine }
         }
@@ -53,6 +57,7 @@
         func currentEngine() throws(TrialFailure) -> any TrialEngine {
             try engine.withLock { current throws(TrialFailure) -> any TrialEngine in
                 if let current { return current }
+                guard !persistent else { throw .cancelled }
                 let made = try TrialEngines.make(
                     signer: signer,
                     authorizationPrompts: Self.authorizationPrompts
@@ -70,17 +75,41 @@
         /// The core signs the request with the approval keys, so the
         /// request also asks for the system authorizations.
         func request() async throws(RequestFailure) -> Data {
-            let reason = ApprovalPromptReason.contactCheck
+            try await signRequest(nil)
+        }
+
+        func preview(_ draft: PaymentDraft) async throws(RequestFailure) -> PaymentClaimText {
+            guard let engine = engine.withLock({ $0 }) else { throw RequestFailure() }
+            do {
+                return try await engine.preview(draft)
+            } catch {
+                throw RequestFailure()
+            }
+        }
+
+        func requestPayment(_ draft: PaymentDraft) async throws(RequestFailure) -> Data {
+            try await signRequest(draft)
+        }
+
+        private func signRequest(_ draft: PaymentDraft?) async throws(RequestFailure) -> Data {
+            let reason =
+                draft == nil ? ApprovalPromptReason.contactCheck : ApprovalPromptReason.payment
             let (_, continuation) = AsyncStream.makeStream(of: AuthorizationStep.self)
             signer.begin(
                 TrialDecisionContext(reasons: [1: reason, 2: reason], steps: continuation)
             )
-            defer {
+            defer { continuation.finish() }
+            do throws(RequestFailure) {
+                let packet = try await call { engine throws(TrialFailure) in
+                    if let draft { return try await engine.requestPayment(draft) }
+                    return try await engine.requestContactCheck()
+                }
                 _ = signer.finish()
-                continuation.finish()
-            }
-            return try await call { engine throws(TrialFailure) in
-                try await engine.requestContactCheck()
+                return packet
+            } catch {
+                let failure = signer.finish()
+                if error.reason == .outcomeUnknown { throw error }
+                throw RequestFailure(failure ?? error.reason)
             }
         }
 
@@ -132,6 +161,7 @@
                 return answer
             case .failure(let failure):
                 drop(engine)
+                if failure == .outcomeUnknown { throw .outcomeUnknown }
                 throw signerFailure ?? ApprovalError(failure)
             }
         }
@@ -139,6 +169,7 @@
         /// Ends the session: the open prompt is cancelled, and the engine
         /// forgets the contact.
         func lock() {
+            cancelUnlock()
             signer.retire()
             let current = engine.withLock { current in
                 defer { current = nil }
@@ -160,13 +191,11 @@
                 return try await body(engine)
             } catch {
                 drop(engine)
-                throw RequestFailure()
+                throw RequestFailure(ApprovalError(error))
             }
         }
 
-        /// The core closes the exchange on each error of these calls. Only an
-        /// unavailable claim confirmation keeps it open, and iOS sends no claim.
-        /// The next call makes a new engine.
+        /// A failed exchange must be opened again before another request.
         fileprivate func drop(_ failed: any TrialEngine) {
             engine.withLock { current in
                 if current === failed { current = nil }
@@ -180,6 +209,11 @@
     /// because the core closes the exchange.
     nonisolated extension TrialRequestSession: PairingSession {
         func offer() async throws(PairingFailure) -> Data {
+            if persistent, engine.withLock({ $0 == nil }) {
+                do { try await unlock(reason: ApprovalPromptReason.openJournal) } catch {
+                    throw .failure
+                }
+            }
             let name = deviceName
             return try await pairing { engine throws(TrialFailure) in
                 try await engine.offer(deviceName: name)
@@ -299,9 +333,12 @@
     }
 
     nonisolated extension PairingFailure {
-        /// Only a rejected message has its own stop text.
         init(_ failure: TrialFailure) {
-            self = failure == .rejected ? .rejected : .failure
+            switch failure {
+            case .rejected: self = .rejected
+            case .outcomeUnknown: self = .outcomeUnknown
+            default: self = .failure
+            }
         }
     }
 

@@ -3,12 +3,14 @@
 package dev.po4yka.pact.core.platform
 
 import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyInfo
 import android.security.keystore.KeyProperties
 import dev.po4yka.pact.core.ffi.ApprovalKeyKind
 import dev.po4yka.pact.core.ffi.ApprovalPublicKeys
 import dev.po4yka.pact.core.ffi.DecisionException
 import dev.po4yka.pact.core.ffi.DecisionFailure
 import java.security.GeneralSecurityException
+import java.security.KeyFactory
 import java.security.KeyPairGenerator
 import java.security.KeyStore
 import java.security.PrivateKey
@@ -46,8 +48,8 @@ internal fun rawApprovalPublicKey(quantum: Boolean, encoded: ByteArray): ByteArr
  * The four Keystore keys of the approval path of the trial build (ADR-038): a classic and a quantum
  * key for approvals, and a classic and a quantum key for management. The store makes each key at
  * its first use. Each key needs one user authorization for each signature, with a strong biometric
- * or the device credential, and works only while the device is unlocked. The store does not require
- * StrongBox or the trusted execution environment, so emulators can run the trial.
+ * or the device credential, and works only while the device is unlocked. The store requires
+ * StrongBox or the trusted execution environment for both key pairs.
  *
  * A Keystore failure becomes a [DecisionException] with [DecisionFailure.Unavailable].
  */
@@ -66,11 +68,16 @@ public class ApprovalKeyStore {
      * A signature, ready for one signing with the approval key [kind]. The caller wraps it in the
      * `CryptoObject` of the system prompt, and the key works after the user authorization.
      */
-    public fun signature(kind: ApprovalKeyKind): Signature = keystoreCall {
+    public fun signature(kind: ApprovalKeyKind, management: Boolean): Signature = keystoreCall {
         val quantum = kind == ApprovalKeyKind.Quantum
-        val alias = if (quantum) APPROVAL_QUANTUM_ALIAS else APPROVAL_CLASSIC_ALIAS
-        ensure(alias, quantum)
-        val key = store.getKey(alias, null) as? PrivateKey ?: throw ProviderException()
+        val alias =
+            when {
+                management && quantum -> MANAGEMENT_QUANTUM_ALIAS
+                management -> MANAGEMENT_CLASSIC_ALIAS
+                quantum -> APPROVAL_QUANTUM_ALIAS
+                else -> APPROVAL_CLASSIC_ALIAS
+            }
+        val key = checkedKey(alias, quantum)
         val algorithm = if (quantum) KeyProperties.KEY_ALGORITHM_ML_DSA_87 else CLASSIC_ALGORITHM
         Signature.getInstance(algorithm).apply { initSign(key) }
     }
@@ -85,8 +92,35 @@ public class ApprovalKeyStore {
 
     private fun rawKey(alias: String, quantum: Boolean): ByteArray {
         ensure(alias, quantum)
+        checkedKey(alias, quantum)
         val certificate = store.getCertificate(alias) ?: throw ProviderException()
         return rawApprovalPublicKey(quantum, certificate.publicKey.encoded)
+    }
+
+    private fun checkedKey(alias: String, quantum: Boolean): PrivateKey {
+        val key = store.getKey(alias, null) as? PrivateKey ?: throw ProviderException()
+        val info =
+            KeyFactory.getInstance(key.algorithm, KEYSTORE).getKeySpec(key, KeyInfo::class.java)
+        val digest = if (quantum) KeyProperties.DIGEST_NONE else KeyProperties.DIGEST_SHA256
+        require(
+            info.securityLevel == KeyProperties.SECURITY_LEVEL_TRUSTED_ENVIRONMENT ||
+                info.securityLevel == KeyProperties.SECURITY_LEVEL_STRONGBOX,
+        )
+        require(
+            info.isUserAuthenticationRequired &&
+                info.isUserAuthenticationRequirementEnforcedBySecureHardware &&
+                info.userAuthenticationValidityDurationSeconds in -1..0 &&
+                info.userAuthenticationType == AUTHENTICATORS &&
+                !info.isInvalidatedByBiometricEnrollment &&
+                info.isUnlockedDeviceRequired,
+        )
+        require(
+            info.keystoreAlias == alias &&
+                info.digests.singleOrNull() == digest &&
+                info.origin == KeyProperties.ORIGIN_GENERATED &&
+                info.purposes == KeyProperties.PURPOSE_SIGN,
+        )
+        return key
     }
 
     @Synchronized

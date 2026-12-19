@@ -15,6 +15,16 @@ import Testing
 
     private let confirmed = ResultFact(subject: .responseOwner, status: .confirmed)
 
+    @Test func laterEditsCannotChangeTheInputOfAPaymentSignature() {
+        var draft = PaymentDraft()
+        draft.amount = "120.00"
+        let checked = ReviewedPayment(input: draft, terms: claimText)
+        #expect(checked.reviewedInput(for: draft) == draft)
+        draft.amount = "1200.00"
+        #expect(checked.reviewedInput(for: draft) == nil)
+        #expect(checked.input.amount == "120.00")
+    }
+
     @Test func voiceOverReadsTheAmountWithTheNameOfItsCurrency() {
         let spoken = TermsSection.spokenAmount(claimText, locale: Locale(identifier: "en"))
         #expect(spoken.hasPrefix("120.00\u{00A0}"))

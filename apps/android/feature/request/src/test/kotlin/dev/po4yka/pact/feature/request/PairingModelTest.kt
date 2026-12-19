@@ -231,6 +231,70 @@ internal class PairingModelTest : PairingModelHarness() {
     }
 
     @Test
+    fun aPersistentPairingNeedsAnExplicitUnlockAfterBackOrFailure() = runModelTest {
+        val session = PairingSession("A")
+        var unlocks = 0
+        val inbox =
+            InboxModel(
+                Directory(session),
+                scope,
+                authorizeDirectory = {
+                    unlocks++
+                    true
+                },
+            )
+        inbox.unlock()
+        runCurrent()
+        inbox.startPairing()
+        runCurrent()
+        inbox.back()
+        runCurrent()
+        assertNull(inbox.book.value)
+        assertEquals(1, session.locks)
+        assertEquals(1, unlocks)
+
+        inbox.unlock()
+        runCurrent()
+        inbox.startPairing()
+        runCurrent()
+        val pairing = (inbox.route.value as RequestRoute.Pairing).model
+        session.failOn = "offer"
+        pairing.start()
+        runCurrent()
+        assertEquals(PairingStep.Stopped(StopReason.Failure), pairing.state.value.step)
+        pairing.startAgain()
+        runCurrent()
+        assertEquals(RequestRoute.Inbox, inbox.route.value)
+        assertNull(inbox.book.value)
+        assertEquals(2, session.locks)
+        assertEquals(2, unlocks)
+        inbox.unlock()
+        runCurrent()
+        pairing.back()
+        pairing.startAgain()
+        runCurrent()
+        assertTrue(inbox.book.value != null)
+        assertEquals(2, session.locks)
+    }
+
+    @Test
+    fun aSuccessfulPersistentPairingKeepsTheJournalOpen() = runModelTest {
+        val session = PairingSession("A")
+        val inbox = InboxModel(Directory(session), scope, authorizeDirectory = { true })
+        inbox.unlock()
+        runCurrent()
+        inbox.startPairing()
+        runCurrent()
+        val pairing = (inbox.route.value as RequestRoute.Pairing).model
+        pairBoth(Phone(session, pairing), phone("B"))
+        pairing.done()
+        runCurrent()
+        assertEquals(RequestRoute.Inbox, inbox.route.value)
+        assertTrue(inbox.book.value != null)
+        assertEquals(0, session.locks)
+    }
+
+    @Test
     fun theInboxDoesNotStartAPairingWithAContact() = runModelTest {
         val session = PairingSession("A").apply { contact = "device" }
         val inbox = InboxModel(session, scope)

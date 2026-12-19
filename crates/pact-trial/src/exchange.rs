@@ -3,6 +3,7 @@
 //! The exchange object of the trial path.
 
 use crate::{
+    TrialPayment,
     error::{
         Result,
         TrialError::{Cancelled, InternalFailure, Rejected, Stale, Unavailable},
@@ -24,13 +25,12 @@ use std::{
 };
 
 /// Candidate of ADR-038, for debug and trial builds only. The intent of a
-/// request. The trial path runs the contact check only.
+/// request. A payment claim needs the terms in `request_payment`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, uniffi::Enum)]
 pub enum TrialIntent {
     /// A check that a trusted device answers.
     ContactCheck,
-    /// A confirmation that the requester asked for a payment. The trial path
-    /// does not run it.
+    /// A confirmation that the responder requested a transfer.
     ClaimConfirmation,
 }
 
@@ -52,7 +52,7 @@ pub struct TrialComparison {
 }
 
 /// Candidate of ADR-038, for debug and trial builds only. A paired contact.
-/// The session keeps it in memory only. The `Debug` output does not contain
+/// The `Debug` output does not contain
 /// the device name.
 #[derive(Clone, PartialEq, Eq, uniffi::Record)]
 pub struct TrialContact {
@@ -99,9 +99,11 @@ impl fmt::Debug for TrialContact {
 /// drops the session and the contact.
 #[derive(uniffi::Object)]
 pub struct TrialExchange {
+    pub(crate) store: Option<Box<dyn crate::TrialStore>>,
     native: Box<dyn TrialNative>,
+    pub(crate) publication: Mutex<()>,
     closed: AtomicBool,
-    session: Mutex<Option<Box<Session>>>,
+    pub(crate) session: Mutex<Option<Box<Session>>>,
     contact: Mutex<Option<TrialContact>>,
     pub(crate) prompts: AuthorizationPrompts,
     pub(crate) boot: [u8; 32],
@@ -133,7 +135,7 @@ impl TrialExchange {
         result
     }
 
-    fn check(&self) -> Result<()> {
+    pub(crate) fn check(&self) -> Result<()> {
         if self.closed.load(Ordering::Acquire) {
             Err(Cancelled)
         } else {
@@ -150,8 +152,10 @@ impl TrialExchange {
     }
 
     /// Runs one operation on the session. Each error closes the exchange. A
-    /// lock during the operation drops the session and gives `Cancelled`.
+    /// lock after a durable commit gives `OutcomeUnknown`. An earlier lock
+    /// gives `Cancelled`.
     pub(crate) fn run<T>(&self, operation: impl FnOnce(&mut Session) -> Result<T>) -> Result<T> {
+        let mut committed = false;
         guard(|| {
             self.check()?;
             let mut session = self
@@ -160,7 +164,7 @@ impl TrialExchange {
                 .map_err(|_| InternalFailure)?
                 .take()
                 .ok_or(Stale)?;
-            let result = operation(&mut session);
+            let result = guard(|| self.transact(&mut session, &mut committed, operation));
             let mut state = self.session.lock().map_err(|_| InternalFailure)?;
             if result.is_err() {
                 self.close();
@@ -170,6 +174,13 @@ impl TrialExchange {
             *self.contact.lock().map_err(|_| InternalFailure)? = session.contact();
             *state = Some(session);
             result
+        })
+        .map_err(|error| {
+            if committed {
+                crate::TrialError::OutcomeUnknown
+            } else {
+                error
+            }
         })
     }
 
@@ -199,7 +210,9 @@ impl TrialExchange {
     #[uniffi::constructor]
     pub fn new(native: Box<dyn TrialNative>, authorization_prompts: u8) -> Result<Self> {
         Ok(Self {
+            store: None,
             native,
+            publication: Mutex::new(()),
             closed: AtomicBool::new(false),
             session: Mutex::new(Some(Box::default())),
             contact: Mutex::new(None),
@@ -211,9 +224,13 @@ impl TrialExchange {
     }
 
     /// Locks the app: the session ends. The exchange closes, and it drops
-    /// the session and the contact. A call after the lock gives `Cancelled`,
-    /// and so does a native return after the lock.
+    /// the session and the contact. A call after the lock gives `Cancelled`.
+    /// A call that already committed its change gives `OutcomeUnknown`.
     pub fn lock(&self) {
+        let _publication = self
+            .publication
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         self.generation.fetch_add(1, Ordering::AcqRel);
         self.closed.store(true, Ordering::Release);
         let _ = guard(|| {
@@ -228,14 +245,32 @@ impl TrialExchange {
     ///
     /// # Errors
     ///
-    /// `Unavailable` for an intent that the trial path does not run: this
+    /// `Unavailable` for a payment claim without its terms: this
     /// error does not close the exchange. `Stale` when an operation is open
     /// or the pair is not confirmed.
     pub fn request(&self, intent: TrialIntent) -> Result<Vec<u8>> {
         match intent {
-            TrialIntent::ContactCheck => self.run(|s| s.request(self)),
+            TrialIntent::ContactCheck => self.run(|s| s.request(self, None)),
             TrialIntent::ClaimConfirmation => Err(Unavailable),
         }
+    }
+
+    /// Signs a request to confirm the exact payment terms.
+    ///
+    /// # Errors
+    ///
+    /// Rejects invalid terms before the first prompt. The same session
+    /// remains available for a corrected draft. Other errors match `request`.
+    #[expect(
+        clippy::needless_pass_by_value,
+        reason = "UniFFI passes an owned value"
+    )]
+    pub fn request_payment(&self, payment: TrialPayment) -> Result<Vec<u8>> {
+        guard(|| {
+            self.check()?;
+            payment.claim()?;
+            self.run(|s| s.request(self, Some(&payment)))
+        })
     }
 
     /// Opens a request of the peer and returns the review.
@@ -262,7 +297,8 @@ impl TrialExchange {
     /// error does not close the exchange, and the same call as before still
     /// returns the committed reply. `Rejected` for an identifier that is not
     /// 32 bytes. `Stale` for another operation or a passed deadline.
-    /// `Cancelled` when the user cancels or the app locks.
+    /// `Cancelled` when the user cancels or the app locks before the commit.
+    /// `OutcomeUnknown` when the reply was stored but the final check failed.
     #[expect(
         clippy::needless_pass_by_value,
         reason = "UniFFI passes an owned value"

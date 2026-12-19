@@ -14,16 +14,21 @@ struct InboxScreen: View {
     let onEndSession: (() -> Void)?
     /// True when the application gives a camera for the pairing.
     var canPair = false
+    var directory: SavedInbox?
     /// A fixed time for snapshot tests. `nil` uses the timeline.
     var now: Date?
 
+    @State private var cancelling = false
+    @State private var composing = false
     @State private var confirmingEnd = false
 
-    /// The trial path has no contact name.
-    private var label: String { String(localized: requestsText("Paired device")) }
+    private var label: String {
+        model.selectedContact?.name ?? String(localized: requestsText("Paired device"))
+    }
 
     var body: some View {
         List {
+            selection
             if let message = model.message {
                 Section {
                     Text(text(of: message))
@@ -33,7 +38,7 @@ struct InboxScreen: View {
             if model.hasContact {
                 rows
                 actions
-            } else {
+            } else if directory == nil {
                 Section {
                 } footer: {
                     Text(
@@ -53,23 +58,31 @@ struct InboxScreen: View {
                     }
                 }
             }
-            if onEndSession != nil, model.hasSessionState {
-                Section {
-                    Button(role: .destructive) {
-                        confirmingEnd = true
-                    } label: {
-                        Text(requestsText("End session"))
-                            .foregroundStyle(Color(uiColor: .label))
-                    }
-                    .accessibilityIdentifier("inbox.endSession")
-                }
-            }
+            endSessionButton
         }
         .navigationTitle(Text(requestsText("Requests")))
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: model.message) { _, message in
             guard let message else { return }
             AccessibilityNotification.Announcement(String(localized: text(of: message))).post()
+        }
+        .confirmationDialog(
+            Text(requestsText("Cancel this request locally?")),
+            isPresented: $cancelling
+        ) {
+            Button(requestsText("Cancel request locally"), role: .destructive) {
+                Task {
+                    guard let directory, directory.inbox === model else { return }
+                    await directory.update(.cancel)
+                }
+            }
+        } message: {
+            Text(requestsText("The other device will not receive a cancellation."))
+        }
+        .sheet(isPresented: $composing) {
+            if let payments = model.payments, model.hasContact {
+                PaymentForm(model: model, contact: label, session: payments)
+            }
         }
         .sheet(isPresented: $confirmingEnd) {
             ConfirmationSheet(
@@ -86,6 +99,42 @@ struct InboxScreen: View {
         }
     }
 
+    @ViewBuilder private var endSessionButton: some View {
+        if onEndSession != nil, model.hasSessionState {
+            Section {
+                Button(role: .destructive) {
+                    confirmingEnd = true
+                } label: {
+                    Text(requestsText("End session"))
+                        .foregroundStyle(Color(uiColor: .label))
+                }
+                .accessibilityIdentifier("inbox.endSession")
+            }
+        }
+    }
+
+    @ViewBuilder private var selection: some View {
+        if let directory {
+            Section {
+                Button(requestsText("All contacts and history")) {
+                    Task {
+                        guard directory.inbox === model else { return }
+                        await directory.update(.list)
+                    }
+                }
+                if let selected = model.selectedContact {
+                    Text(verbatim: selected.name).font(.headline)
+                    Text(verbatim: selected.fingerprint).font(.caption.monospaced())
+                }
+                if model.outgoing || model.incoming != nil {
+                    Button(requestsText("Cancel request locally"), role: .destructive) {
+                        cancelling = true
+                    }
+                }
+            }
+        }
+    }
+
     @ViewBuilder private var rows: some View {
         Section {
             if model.incoming == nil, !model.outgoing, !model.answer {
@@ -97,7 +146,9 @@ struct InboxScreen: View {
             }
             if model.outgoing {
                 row(
-                    headline: requestsText("Contact check for \(label)"),
+                    headline: model.paymentOutgoing
+                        ? requestsText("Payment request for \(label)")
+                        : requestsText("Contact check for \(label)"),
                     detail: requestsText("Waiting for an answer"),
                     kind: .request,
                     identifier: "inbox.outgoing"
@@ -120,8 +171,12 @@ struct InboxScreen: View {
         } label: {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(requestsText("Contact check from \(label)"))
-                        .font(.headline)
+                    Text(
+                        incoming.terms == .contactCheck
+                            ? requestsText("Contact check from \(label)")
+                            : requestsText("Payment request from \(label)")
+                    )
+                    .font(.headline)
                     DeadlineText(
                         expiresAt: incoming.expiresAt,
                         freshness: incoming.freshness,
@@ -185,6 +240,10 @@ struct InboxScreen: View {
                 .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
                 .listRowSeparator(.hidden)
                 .accessibilityIdentifier("inbox.sendContactCheck")
+                if model.payments != nil {
+                    Button(requestsText("Payment request")) { composing = true }
+                        .accessibilityIdentifier("inbox.payment")
+                }
             }
             PasteButton(payloadType: String.self) { strings in
                 let text = strings.first
@@ -202,6 +261,9 @@ struct InboxScreen: View {
 
     private func text(of message: InboxMessage) -> LocalizedStringResource {
         switch message {
+        case .failed(let failure): failure.journalMessage
+        case .expired:
+            requestsText("The request or answer is no longer available.")
         case .nothingUsable:
             requestsText("The clipboard has no Pact request or answer.")
         case .couldNotOpen:

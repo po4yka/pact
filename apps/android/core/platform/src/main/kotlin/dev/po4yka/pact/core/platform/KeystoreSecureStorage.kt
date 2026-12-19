@@ -87,6 +87,17 @@ internal constructor(
             wrapped
         }
 
+    /** A process exit during the first prompt can leave an alias without a wrapped item. */
+    internal fun recoverUnpublishedJournalKey(canInitialize: () -> Boolean) {
+        check(domain == VaultDomain.REQUESTS)
+        val item = SecretItem.VAULT_DEK_A
+        withItem(item) {
+            if (!files.exists(item) && keys.contains(alias(item)) && canInitialize()) {
+                keys.delete(alias(item))
+            }
+        }
+    }
+
     override fun protect(
         item: SecretItem,
         policy: AccessPolicy,

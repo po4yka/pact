@@ -19,6 +19,7 @@ import dev.po4yka.pact.core.ffi.FfiDispatcher
 import dev.po4yka.pact.core.ffi.requestSession
 import dev.po4yka.pact.core.platform.ApprovalKeyStore
 import dev.po4yka.pact.core.platform.PromptHost
+import dev.po4yka.pact.core.platform.RequestJournal
 import dev.po4yka.pact.feature.request.InboxModel
 import dev.po4yka.pact.feature.request.PromptApprovalSigner
 import java.lang.ref.WeakReference
@@ -28,6 +29,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.withContext
 
 /**
  * The application class. It is the root of the Hilt dependency graph. It also holds the trial
@@ -47,7 +49,7 @@ class PactApplication : Application() {
             limit = trialBackgroundLimit(),
             clock = SystemClock::elapsedRealtime,
             schedule = ::postOnMainThread,
-            open = ::openTrialSession,
+            open = { if (TRIAL_AVAILABLE) openTrialSession() else null },
             watchScreenOff = ::watchScreenOff,
             deviceSecure = { getSystemService(KeyguardManager::class.java).isDeviceSecure },
         )
@@ -84,14 +86,34 @@ class PactApplication : Application() {
 
     private fun openTrialSession(): TrialSession? {
         val signer = AtomicReference<PromptApprovalSigner?>(null)
+        val journal =
+            RequestJournal(
+                this,
+                promptHost,
+                getString(R.string.contacts_prompt_title),
+                getString(R.string.vault_prompt_subtitle),
+            )
         val session =
             requestSession(
                 { PromptApprovalSigner(ApprovalKeyStore(), promptHost).also(signer::set) },
                 dispatcher,
                 { deviceNames() },
+                journal,
             ) ?: return null
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-        return TrialSession(InboxModel(session, scope)) { signer.get()?.retire() }
+        val model =
+            InboxModel(
+                session,
+                scope,
+                authorizeDirectory = {
+                    val open = journal.beginUnlock()
+                    withContext(dispatcher) { open() }
+                },
+            )
+        return TrialSession(model) {
+            model.cancelUnlock()
+            signer.get()?.retire()
+        }
     }
 }
 
