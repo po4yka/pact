@@ -4,8 +4,10 @@ import PactDesign
 import SwiftUI
 
 /// The scan step: the camera fills the top of the screen, and the texts
-/// and the progress are below it, not over it. "Show my code" in the
-/// navigation bar goes back to the code of this phone.
+/// and the progress are below it, not over it. The order of the texts is
+/// the same as on Android: the title, the scan text, the keep text, then
+/// the progress. "Show my code" in the navigation bar goes back to the
+/// code of this phone.
 struct PairingScanStep: View {
     let model: PairingModel
     let exchange: Int
@@ -18,6 +20,9 @@ struct PairingScanStep: View {
             PairingPage {
                 PairingCard {
                     title
+                    scanText
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     Text(
                         requestsText(
                             "Pact needs the camera to scan the code. Allow camera access in Settings."
@@ -47,17 +52,13 @@ struct PairingScanStep: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 12) {
                         title
-                        Text(
-                            requestsText(
-                                "Scan the code directly from the screen of the other phone, not from a photo or a forwarded image."
-                            )
-                        )
+                        scanText
+                        Text(requestsText("Keep the camera on the code."))
                         ScanProgress(
                             accepted: Set(0..<(model.progress?.read ?? 0)),
                             total: model.progress?.total
                         )
                         .accessibilityIdentifier("pairing.progress")
-                        Text(requestsText("Keep the camera on the code."))
                     }
                     .font(.body)
                     .foregroundStyle(Color(uiColor: .label))
@@ -79,6 +80,17 @@ struct PairingScanStep: View {
             onText: { text in Task { await model.scanned(text) } },
             onCameraDenied: { model.setCameraDenied($0) }
         )
+    }
+
+    /// The same text on the scan step and on the camera-denied step, as on
+    /// Android.
+    private var scanText: some View {
+        Text(
+            requestsText(
+                "Scan the code directly from the screen of the other phone, not from a photo or a forwarded image."
+            )
+        )
+        .accessibilityIdentifier("pairing.text")
     }
 
     private var title: some View {

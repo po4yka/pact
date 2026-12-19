@@ -171,7 +171,7 @@ internal fun ColumnScope.ScanStep(
         CameraRecheck(actions.cameraAllowed)
         StepText(stringResource(R.string.pairing_camera_denied))
         actions.openSettings?.let { open ->
-            OutlinedButton(open, Modifier.fillMaxWidth()) {
+            Button(open, Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.pairing_camera_settings))
             }
         }

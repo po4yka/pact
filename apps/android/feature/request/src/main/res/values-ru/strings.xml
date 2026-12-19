@@ -146,7 +146,7 @@
     <string name="pairing_compare_match">Коды совпадают</string>
     <string name="pairing_compare_mismatch">Коды различаются</string>
     <string name="pairing_confirm_title">Добавить контакт?</string>
-    <string name="pairing_confirm_text">Вы добавляете устройство %1$s как контакт. Вы сможете отправлять ему проверки связи, а оно — вам. Добавляйте его, только если сверили оба кода при личной встрече с этим человеком.</string>
+    <string name="pairing_confirm_text">Вы добавляете устройство «%1$s» как контакт. Вы сможете отправлять ему проверки связи, а оно — вам. Добавляйте его, только если сверили оба кода при личной встрече с этим человеком.</string>
     <string name="pairing_confirm_add">Добавить контакт</string>
     <string name="pairing_waiting_title">Ожидание завершения</string>
     <string name="pairing_waiting_text">Этот телефон сохранил контакт. Дождитесь, пока другой телефон тоже добавит вас, затем нажмите «Готово».</string>

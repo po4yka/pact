@@ -78,9 +78,11 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
         "pairing.text", "pairing.stopped.text", "pairing.camera.denied",
     ]
 
-    /// The inset of a pairing text from each edge of the window: 20 points
-    /// of the page and 20 points of the card.
-    static let columnInset: CGFloat = 40
+    /// The inset of a pairing text from each edge of the window in a compact
+    /// width: 16 points of the page (`PairingPage.margin`, the edge of an
+    /// inset-grouped list) and 20 points of the card. The UI tests run on
+    /// iPhone simulators only, which have a compact width in portrait.
+    static let columnInset: CGFloat = 36
 
     /// True for a "Text clipped" report on a text of `measuredClippedTexts`
     /// that its frame holds in full. The audit gives the frame of the lines,

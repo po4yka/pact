@@ -2246,13 +2246,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You add the device %@ as a contact. You can send it contact checks, and it can send them to you. Add it only if you compared both codes with this person in front of you."
+            "value" : "You add the device “%@” as a contact. You can send it contact checks, and it can send them to you. Add it only if you compared both codes with this person in front of you."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вы добавляете устройство %@ как контакт. Вы сможете отправлять ему проверки связи, а оно — вам. Добавляйте его, только если сверили оба кода при личной встрече с этим человеком."
+            "value" : "Вы добавляете устройство «%@» как контакт. Вы сможете отправлять ему проверки связи, а оно — вам. Добавляйте его, только если сверили оба кода при личной встрече с этим человеком."
           }
         }
       }
