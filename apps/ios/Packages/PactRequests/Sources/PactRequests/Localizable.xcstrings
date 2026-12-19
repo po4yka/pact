@@ -3939,6 +3939,346 @@
           }
         }
       }
+    },
+    "Encrypted archive" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encrypted archive"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зашифрованный архив"
+          }
+        }
+      }
+    },
+    "Delete the restored copy here?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete the restored copy here?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить восстановленную копию на этом устройстве?"
+          }
+        }
+      }
+    },
+    "Delete restored data" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete restored data"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить восстановленные данные"
+          }
+        }
+      }
+    },
+    "Could not open or save the archive. Check the file and key." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not open or save the archive. Check the file and key."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось открыть или сохранить архив. Проверьте файл и ключ."
+          }
+        }
+      }
+    },
+    "Write down this key and store it separately from the file. Pact cannot show it again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write down this key and store it separately from the file. Pact cannot show it again."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запишите ключ и храните его отдельно от файла. Pact не сможет показать его повторно."
+          }
+        }
+      }
+    },
+    "Save encrypted archive" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save encrypted archive"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить зашифрованный архив"
+          }
+        }
+      }
+    },
+    "Hide key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide key"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скрыть ключ"
+          }
+        }
+      }
+    },
+    "Create encrypted archive" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create encrypted archive"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создать зашифрованный архив"
+          }
+        }
+      }
+    },
+    "Export contacts, history and settings?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export contacts, history and settings?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экспортировать контакты, историю и настройки?"
+          }
+        }
+      }
+    },
+    "Anyone with the file and key can read this history, even after you delete it here." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anyone with the file and key can read this history, even after you delete it here."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Любой, у кого есть файл и ключ, сможет прочитать историю даже после её удаления здесь."
+          }
+        }
+      }
+    },
+    "An archive cannot restore signing keys or permissions. Restore only on a new installation before you pair." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An archive cannot restore signing keys or permissions. Restore only on a new installation before you pair."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Архив не восстанавливает ключи подписи и разрешения. Восстановление доступно только после новой установки до первого сопряжения."
+          }
+        }
+      }
+    },
+    "Restore creates a new identity. Pair again with every contact before you exchange requests." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore creates a new identity. Pair again with every contact before you exchange requests."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "При восстановлении создаётся новый идентификатор. Для обмена запросами повторите сопряжение с каждым контактом."
+          }
+        }
+      }
+    },
+    "Open encrypted archive" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open encrypted archive"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть зашифрованный архив"
+          }
+        }
+      }
+    },
+    "64-digit recovery key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "64-digit recovery key"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ключ восстановления из 64 символов"
+          }
+        }
+      }
+    },
+    "Restore data and create new identity" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore data and create new identity"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстановить данные и создать новый идентификатор"
+          }
+        }
+      }
+    },
+    "These entries are unverified and read-only. They cannot authorize requests." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These entries are unverified and read-only. They cannot authorize requests."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эти записи не проверены и доступны только для чтения. По ним нельзя подтверждать запросы."
+          }
+        }
+      }
+    },
+    "Haptics were on." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haptics were on."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тактильный отклик был включён."
+          }
+        }
+      }
+    },
+    "Haptics were off." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haptics were off."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тактильный отклик был выключен."
+          }
+        }
+      }
+    },
+    "Apply this setting until restart" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply this setting until restart"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Применить настройку до перезапуска"
+          }
+        }
+      }
+    },
+    "Restored data" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restored data"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Восстановленные данные"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

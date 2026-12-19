@@ -61,6 +61,7 @@ private struct DirectoryScreen: View {
     @State private var event: String?
     #if DEBUG
         @State private var devices = false
+        @State private var archive = false
     #endif
 
     var body: some View {
@@ -74,6 +75,7 @@ private struct DirectoryScreen: View {
                 contacts(snapshot)
                 #if DEBUG
                     Button(requestsText("Link devices")) { devices = true }
+                    Button(requestsText("Encrypted archive")) { archive = true }
                 #endif
                 history(snapshot)
                 lostDevice(snapshot)
@@ -151,13 +153,16 @@ private struct DirectoryScreen: View {
             }
         }
         #if DEBUG
+            .sheet(isPresented: $archive) {
+                if model.snapshot != nil { ArchivePanel(model: model) }
+            }
             .sheet(isPresented: $devices) {
                 if model.snapshot != nil { DevicePanel(model: model) }
             }
         #endif
         .onChange(of: model.snapshot == nil) { _, locked in
             #if DEBUG
-                if locked { devices = false }
+                if locked { devices = false; archive = false }
             #endif
             if locked { event = nil; revoking = nil; confirmCreate = false; confirmClear = false }
         }

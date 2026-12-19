@@ -4,6 +4,9 @@ import Foundation
 import PactAbout
 import PactCoreFFI
 import PactDesign
+#if DEBUG
+    import PactRequests
+#endif
 import PactVault
 import SwiftUI
 
@@ -60,6 +63,10 @@ struct RootView: View {
         }
         .environment(\.hapticFeedbackEnabled, vault.hapticsEnabled)
         #if DEBUG
+            .environment(
+                \.archiveHaptics,
+                Binding(get: { vault.hapticsEnabled }, set: { vault.hapticsEnabled = $0 })
+            )
             .onOpenURL { url in
                 guard url.isFileURL, let directory = trial?.session?.saved else { return }
                 selection.wrappedValue = .requests

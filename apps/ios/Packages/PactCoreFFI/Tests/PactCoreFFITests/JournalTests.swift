@@ -142,6 +142,50 @@
             #expect(try await reopened.perform(.list).contacts.count == 1)
         }
 
+        @Test func archiveRestoresOnlyRecordsAndDoesNotTransferTrust() async throws {
+            let a = try await open(true)
+            let b = try await open(false)
+            _ = try await pair(a, b)
+            _ = try await a.requestContactCheck()
+            _ = try await a.perform(.cancel)
+            let result = try await a.portable(.export(haptics: false), deviceName: "A")
+            guard case .archive(let file, let key) = result else {
+                Issue.record("No archive"); return
+            }
+            try TrialTransfer.checkArchive(file)
+            #expect(throws: (any Error).self) { try TrialTransfer.checkArchive(file.dropLast()) }
+            let restore = PortableAction.restore(file: file, key: key)
+            await #expect(throws: TrialFailure.self) {
+                try await b.portable(restore, deviceName: "B")
+            }
+            let storage = Storage()
+            let fresh = try SoftwareTrialSigner()
+            let target = try await TrialEngines.persistent(
+                signer: fresh,
+                journal: storage,
+                authorizationPrompts: 2
+            )
+            let imported = try await target.portable(restore, deviceName: "C")
+            guard case .recovered(let rows) = imported else { Issue.record("No rows"); return }
+            #expect(rows.contacts.first?.name == "B")
+            #expect(rows.history.first?.status == .cancelled)
+            #expect(rows.haptics == .disabled)
+            let snapshot = try await target.perform(.list)
+            #expect(snapshot.hasIdentity)
+            #expect(snapshot.contacts.isEmpty)
+            #expect(snapshot.records.isEmpty)
+            target.lock()
+            let reopened = try await TrialEngines.persistent(
+                signer: fresh,
+                journal: storage,
+                authorizationPrompts: 2
+            )
+            let cleared = try await reopened.portable(.clear, deviceName: "C")
+            guard case .recovered(let empty) = cleared else { Issue.record("No result"); return }
+            #expect(empty.contacts.isEmpty && empty.history.isEmpty && empty.haptics == nil)
+            #expect(try await reopened.perform(.list).hasIdentity)
+        }
+
         @Test func cancelAndSignedRevocationSurviveReopen() async throws {
             var a = try await open(true)
             let b = try await open(false)
