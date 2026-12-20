@@ -271,3 +271,12 @@ impl Command<'_> {
         Ok(view)
     }
 }
+
+pub(crate) fn resumable(exchange: &TrialExchange, journal: &Journal) -> Result<bool> {
+    if journal.remote.is_empty() {
+        return Ok(false);
+    }
+    let pending = Pending::load(&journal.remote)?;
+    let time = now(exchange)?;
+    Ok(!pending.finished && time >= pending.last && read(&pending.offer, time).is_ok())
+}

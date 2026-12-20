@@ -72,6 +72,10 @@ fn finish(a: &Phone, b: &Phone, left: &View, right: &View) -> Vec<u8> {
 fn restart_each_step_and_restrict_pins_before_signing() {
     let (a, b) = (Phone::new(1), Phone::new(2));
     let (first, answer) = begin(&a, &b);
+    let tasks = a.open().recovery_tasks().unwrap();
+    assert_eq!(tasks.len(), 1);
+    assert_eq!(tasks[0].kind, crate::TrialRecoveryKind::RemotePairing);
+    assert!(tasks[0].relationship_id.is_empty());
     assert!(
         a.remote(Act::Compare, first.code.as_bytes(), "Signal", &[])
             .is_err()
@@ -82,6 +86,7 @@ fn restart_each_step_and_restrict_pins_before_signing() {
     assert_eq!(first.code, left.code);
     assert!(a.remote(Act::Open, &left.packet, "", &[]).is_err());
     let id = finish(&a, &b, &left, &right);
+    assert!(a.open().recovery_tasks().unwrap().is_empty());
     assert_eq!(
         a.open().contacts().unwrap()[0]
             .remote
