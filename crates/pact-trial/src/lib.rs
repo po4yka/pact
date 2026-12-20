@@ -41,7 +41,7 @@ mod revocation;
 mod rotation;
 pub use journal::{TrialHistory, TrialResume, TrialStatus, TrialStore};
 pub use revocation::TrialManagement;
-pub use rotation::{TrialRotation, TrialRotationPhase};
+pub use rotation::{TrialDeviceRotation, TrialRotation, TrialRotationPhase};
 mod model;
 mod name;
 mod native;

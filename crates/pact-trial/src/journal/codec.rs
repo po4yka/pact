@@ -54,11 +54,12 @@ impl Journal {
             return Err(Rejected);
         }
         let mut r = Reader::new(&original);
-        let version = match r.array_in(7..=12)? {
+        let version = match r.array_in(7..=13)? {
             7 => 1,
             9 => 2,
             11 => 3,
             12 => 4,
+            13 => 5,
             _ => return Err(Rejected),
         };
         r.require(version)?;
@@ -114,8 +115,11 @@ impl Journal {
                 }
             }
         }
-        if version == 4 {
+        if version >= 4 {
             self.remote = Zeroizing::new(r.bytes(65_536)?.to_vec());
+        }
+        if version >= 5 {
+            self.device_keys = crate::rotation::DeviceKeys::decode(r.bytes(256)?)?;
         }
         Ok(())
     }
@@ -136,7 +140,9 @@ impl Journal {
         let continuity = !self.introductions.is_empty()
             || !self.circle.is_empty()
             || self.pins.iter().any(|p| !p.rotation.is_empty());
-        if !self.remote.is_empty()
+        if !self.device_keys.is_empty() {
+            (13, 5)
+        } else if !self.remote.is_empty()
             || self
                 .pins
                 .iter()
@@ -207,8 +213,12 @@ impl Journal {
                 w.bytes(id)?;
             }
         }
-        if version == 4 {
+        if version >= 4 {
             w.bytes(&self.remote)?;
+        }
+        if version >= 5 {
+            w.bytes(&self.device_keys.encode()?)?;
+            growth = growth.saturating_add(8);
         }
         Ok(growth)
     }

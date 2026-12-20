@@ -62,6 +62,11 @@ impl TrialExchange {
         if self.store.is_some() {
             self.check_snapshot(&s.journal.original)?;
             let now = reading(local_time(self)?)?;
+            if let Ok(pair) = s.pairing.ready()
+                && s.journal.active(pair.relationship.as_bytes())?.rotation.blocked()
+            {
+                s.deselect();
+            }
             s.journal.expire(now);
             s.journal.tick_rotation(now)?;
             crate::archive::expire(&mut s.journal, now.utc)?;
