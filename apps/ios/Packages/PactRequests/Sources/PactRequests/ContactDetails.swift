@@ -6,6 +6,15 @@
     import PactDesign
     import SwiftUI
 
+    extension JournalSnapshot {
+        func rotating(_ contact: SavedContact) -> Bool {
+            pausedRelationship == contact.id
+                || recoveryTasks.contains {
+                    $0.kind == .rotation && $0.relationship == contact.id
+                }
+        }
+    }
+
     enum DirectoryFilter: CaseIterable {
         case all, ordinary, checksOnly, paused
 
@@ -18,10 +27,10 @@
             }
         }
 
-        func includes(_ contact: SavedContact, trust: ContactTrust, paused: Data?, query: String)
+        func includes(_ contact: SavedContact, trust: ContactTrust, paused: Bool, query: String)
             -> Bool
         {
-            let restricted = paused == contact.id || trust.paused(contact)
+            let restricted = paused || trust.paused(contact)
             let matches =
                 switch self {
                 case .all: true
@@ -67,7 +76,7 @@
                     filter.includes(
                         $0,
                         trust: model.trust,
-                        paused: snapshot.pausedRelationship,
+                        paused: snapshot.rotating($0),
                         query: query
                     )
                 }
@@ -86,7 +95,7 @@
 
         var body: some View {
             DisclosureGroup {
-                if model.trust.paused(contact) || snapshot.pausedRelationship == contact.id {
+                if model.trust.paused(contact) || snapshot.rotating(contact) {
                     Text(requestsText("Requests paused"))
                 } else {
                     Text(
@@ -138,11 +147,14 @@
             Button(
                 alias.isEmpty ? requestsText("Remove local name") : requestsText("Save local name")
             ) {
+                let session = model.transferGeneration
                 let value = alias.isEmpty ? nil : alias
                 editing = false
                 alias = ""
                 Task {
-                    guard model.snapshot?.contacts.contains(contact) == true else { return }
+                    guard model.transferGeneration == session,
+                        model.snapshot?.contacts.contains(contact) == true
+                    else { return }
                     await model.update(.setAlias(contact.id, value))
                 }
             }

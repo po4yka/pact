@@ -22,7 +22,7 @@
                     DirectoryFilter.checksOnly.includes(
                         contact,
                         trust: .empty,
-                        paused: nil,
+                        paused: false,
                         query: query
                     )
                 )
@@ -31,7 +31,7 @@
                 !DirectoryFilter.ordinary.includes(
                     contact,
                     trust: .empty,
-                    paused: nil,
+                    paused: false,
                     query: "Phone"
                 )
             )
@@ -39,16 +39,41 @@
                 !DirectoryFilter.checksOnly.includes(
                     contact,
                     trust: .empty,
-                    paused: id,
+                    paused: true,
                     query: "Иван"
                 )
             )
             #expect(
-                DirectoryFilter.paused.includes(contact, trust: .empty, paused: id, query: "42")
+                DirectoryFilter.paused.includes(contact, trust: .empty, paused: true, query: "42")
             )
             #expect(
-                !DirectoryFilter.all.includes(contact, trust: .empty, paused: nil, query: "missing")
+                !DirectoryFilter.all.includes(
+                    contact,
+                    trust: .empty,
+                    paused: false,
+                    query: "missing"
+                )
             )
+        }
+
+        @Test func aPendingKeyChangePausesOnlyTheAffectedContactBeforeSelection() {
+            let first = SavedContact(id: Data([1]), name: "A", fingerprint: "11")
+            let second = SavedContact(id: Data([2]), name: "B", fingerprint: "22")
+            let snapshot = JournalSnapshot(
+                contacts: [first, second],
+                hasIdentity: true,
+                records: [],
+                selected: nil,
+                pausedRelationship: nil,
+                recoveryTasks: [
+                    RecoveryTask(relationship: first.id, kind: .rotation),
+                    RecoveryTask(relationship: second.id, kind: .review),
+                ],
+                revocation: nil,
+                revocationPreview: nil
+            )
+            #expect(snapshot.rotating(first))
+            #expect(!snapshot.rotating(second))
         }
 
         private func history(

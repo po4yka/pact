@@ -254,7 +254,7 @@ private struct DirectoryScreen: View {
             )
             #if DEBUG
                 ContactTrustLabel(contact: contact, trust: model.trust)
-                if snapshot.pausedRelationship == contact.id {
+                if snapshot.rotating(contact) {
                     Text(
                         requestsText(
                             "Requests are paused. Open Link devices → Receive keys and select this phone to finish the exchange."
@@ -275,7 +275,7 @@ private struct DirectoryScreen: View {
         -> some View
     {
         #if DEBUG
-            if model.trust.paused(contact) {
+            if model.trust.paused(contact) || snapshot.rotating(contact) {
                 contactLabel(contact, in: snapshot)
             } else {
                 openContact(contact, in: snapshot)
