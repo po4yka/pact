@@ -65,7 +65,7 @@ fun transferSlots(
         },
         send = { screen ->
             key(screen) {
-                SendFiles(model, radio) {
+                SendFiles(model, radio, screen) {
                     val packet = withContext(Dispatchers.Main) { model.awaitPacket(screen) }
                     encodeFile(checkNotNull(packet), false)
                 }
@@ -163,6 +163,7 @@ private fun ReceiveFiles(
     }
     TransferButton(R.string.transfer_open, documentPicker() { receive(IncomingTransfer(it, null)) })
     TransferNotice(notice) { notice = null }
+    if (book.selected != null) ReceiveQr(model, radio) { received = TransferPacket(it, false) }
     RadioActions(radio, null) { received = decodeFile(it) }
     received?.let { packet ->
         val selected = book.selected
@@ -193,7 +194,12 @@ private fun ReceiveFiles(
 }
 
 @Composable
-private fun SendFiles(model: InboxModel, radio: RadioUi, deliver: suspend () -> ByteArray) {
+private fun SendFiles(
+    model: InboxModel,
+    radio: RadioUi,
+    screen: RequestRoute.Send? = null,
+    deliver: suspend () -> ByteArray,
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var notice by remember { mutableStateOf<Int?>(null) }
@@ -225,6 +231,7 @@ private fun SendFiles(model: InboxModel, radio: RadioUi, deliver: suspend () -> 
                 }
             }
         }
+        if (screen != null) ShowPacket(model, screen, radio, ::explain)
         RadioActions(radio, deliver, ::explain) {}
     }
     pending?.let { action ->

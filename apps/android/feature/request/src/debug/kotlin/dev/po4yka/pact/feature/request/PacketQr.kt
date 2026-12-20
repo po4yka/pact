@@ -1,0 +1,158 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.feature.request
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleStartEffect
+import dev.po4yka.pact.core.ffi.QrKind
+import dev.po4yka.pact.core.ffi.QrProgress
+import dev.po4yka.pact.core.ffi.RequestSession
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
+
+private const val FRAME_MILLIS = 220L
+private const val RECHECK_FRAMES = 10
+
+internal val SendKind.qrKind: QrKind
+    get() = if (this == SendKind.Request) QrKind.Capsule else QrKind.Reply
+
+internal val InboxState.receiveKind: QrKind?
+    get() =
+        when {
+            !hasContact || incoming != null -> null
+            outgoing -> QrKind.Reply
+            else -> QrKind.Capsule
+        }
+
+@Composable
+internal fun ReceiveQr(model: InboxModel, radio: RadioUi, complete: (ByteArray) -> Unit) {
+    val state by model.state.collectAsState()
+    val kind = state.receiveKind ?: return
+    val session = model.persistent ?: return
+    val action = if (kind == QrKind.Reply) R.string.qr_scan_reply else R.string.qr_scan_request
+    ScanPacket(session, radio, kind, action, complete)
+}
+
+@Composable
+internal fun ScanPacket(
+    session: RequestSession,
+    radio: RadioUi,
+    kind: QrKind,
+    action: Int,
+    complete: (ByteArray) -> Unit,
+) {
+    var scanning by remember(kind) { mutableStateOf(false) }
+    var notice by remember { mutableStateOf<Int?>(null) }
+    TransferButton(action) { scanning = true }
+    TransferNotice(notice) { notice = null }
+    if (!scanning) return
+    val frames = remember(kind) { Channel<String>(Channel.CONFLATED) }
+    var progress by remember(kind) { mutableStateOf<QrProgress?>(null) }
+    var rejected by remember(kind) { mutableStateOf(false) }
+    LaunchedEffect(frames) {
+        attemptTransfer({
+            scanning = false
+            notice = R.string.qr_failed
+        }) {
+            session.qrReader(kind).use { reader ->
+                for (frame in frames) {
+                    val accepted = withContext(Dispatchers.Default) { reader.receive(frame) }
+                    rejected = accepted == null
+                    progress = accepted ?: reader.progress()
+                    if (accepted?.complete == true) {
+                        val packet = checkNotNull(reader.message())
+                        if (scanning) complete(packet)
+                        scanning = false
+                        break
+                    }
+                }
+            }
+        }
+    }
+    PacketDialog(action, { scanning = false }) {
+        radio.scan(
+            { frames.trySend(it) },
+            {
+                scanning = false
+                notice = R.string.pairing_camera_denied
+            },
+            Modifier.size(240.dp),
+        )
+        val current = progress
+        if (current != null && current.total > 0)
+            Text(stringResource(R.string.qr_progress, current.read, current.total))
+        Text(stringResource(if (rejected) R.string.qr_ignored else R.string.qr_keep))
+    }
+}
+
+@Composable
+internal fun ShowPacket(
+    model: InboxModel,
+    screen: RequestRoute.Send,
+    radio: RadioUi,
+    explain: (() -> Unit) -> Unit,
+) {
+    val session = model.persistent ?: return
+    var showing by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<Int?>(null) }
+    TransferButton(R.string.qr_show) { explain { showing = true } }
+    TransferNotice(error) { error = null }
+    if (!showing) return
+    var image by remember { mutableStateOf<QrMatrix?>(null) }
+    LaunchedEffect(screen) {
+        attemptTransfer({
+            showing = false
+            error = R.string.qr_failed
+        }) {
+            val packet = checkNotNull(model.awaitPacket(screen))
+            session.qrParts(screen.kind.qrKind, packet).use { parts ->
+                var sent = 0
+                while (showing) {
+                    if (sent == RECHECK_FRAMES) {
+                        check(packet.contentEquals(model.awaitPacket(screen)))
+                        sent = 0
+                    }
+                    val next = withContext(Dispatchers.Default) { radio.matrix(parts.next()) }
+                    image = next
+                    sent++
+                    delay(FRAME_MILLIS)
+                }
+            }
+        }
+    }
+    PacketDialog(R.string.qr_show, { showing = false }) {
+        QrImage(image, Modifier.size(240.dp))
+        Text(stringResource(R.string.qr_send_help))
+    }
+}
+
+@Composable
+private fun PacketDialog(action: Int, close: () -> Unit, content: @Composable () -> Unit) {
+    LifecycleStartEffect(Unit) { onStopOrDispose { close() } }
+    AlertDialog(
+        onDismissRequest = close,
+        title = { Text(stringResource(action)) },
+        text = { Column(Modifier.verticalScroll(rememberScrollState())) { content() } },
+        confirmButton = {
+            ProtectWindow()
+            TransferButton(R.string.transfer_close, close)
+        },
+    )
+}

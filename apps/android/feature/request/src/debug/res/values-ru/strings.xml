@@ -182,4 +182,12 @@
     <string name="remote_done">Завершить отправку</string>
     <string name="remote_later">Продолжить позже</string>
     <string name="remote_failed">Не удалось проверить этот шаг. Проверьте файл, код и контакт. Если коды различаются, остановитесь и свяжитесь с человеком независимо.</string>
+    <string name="qr_scan_reply">Сканировать QR-код ответа</string>
+    <string name="qr_scan_request">Сканировать QR-код запроса</string>
+    <string name="qr_show">Показать QR-код</string>
+    <string name="qr_progress">Считано частей: %1$d из %2$d</string>
+    <string name="qr_ignored">Код пропущен. Проверьте устройство и тип сообщения. Для другого сообщения закройте сканер и начните снова.</string>
+    <string name="qr_failed">Не удалось передать сообщение. Проверьте контакт и срок действия. Попробуйте передать файл.</string>
+    <string name="qr_keep">Сканируйте один набор до получения всех частей. При закрытии сканера прогресс сбросится.</string>
+    <string name="qr_send_help">Покажите код только выбранному контакту. Оставьте его открытым, пока другой телефон не считает все части.</string>
 </resources>

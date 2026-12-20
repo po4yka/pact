@@ -182,4 +182,12 @@ Second %3$s · %4$s</string>
     <string name="remote_done">Finish sharing</string>
     <string name="remote_later">Continue later</string>
     <string name="remote_failed">Cannot verify this step. Check the file, code, and selected contact. If the codes differ, stop and contact the person independently.</string>
+    <string name="qr_scan_reply">Scan the reply QR code</string>
+    <string name="qr_scan_request">Scan the request QR code</string>
+    <string name="qr_show">Show QR code</string>
+    <string name="qr_progress">Read %1$d of %2$d parts</string>
+    <string name="qr_ignored">Pact skipped a code. Check the device and message type. To change messages, close the scanner and start again.</string>
+    <string name="qr_failed">Could not transfer the message. Check the selected contact and the deadline. Try again with a file.</string>
+    <string name="qr_keep">Keep scanning the same set until all parts arrive. Closing the scanner clears all parts.</string>
+    <string name="qr_send_help">Show this code only to the selected contact. Keep it open until the other phone has read all parts.</string>
 </resources>
