@@ -8,6 +8,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsNotSelected
@@ -103,6 +104,9 @@ class PersistentScreensTest {
             .onNodeWithText("Review details")
             .performScrollTo()
             .performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("Review details").assertIsEnabled()
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
         compose.onNodeWithText("Account").assertIsFocused()
         compose.onNodeWithText("Enter 1 to 34", substring = true).assertIsDisplayed()
         compose.onNodeWithText("Dana").assertExists()
