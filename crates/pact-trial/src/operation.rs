@@ -61,6 +61,11 @@ impl Session {
         {
             return Err(Rejected);
         }
+        self.journal.check_operation(
+            pair.local.endpoint.device,
+            pair.peer.endpoint.device,
+            matches!(terms, TrialReviewTerms::ContactCheck),
+        )?;
         let request = pair.request(
             start,
             terms.intent(pair.local.member, &self.journal)?,
@@ -116,15 +121,19 @@ impl Session {
             .active(pair.relationship.as_bytes())?
             .remote
             .is_some();
-        if remote
-            && !matches!(
-                request.get().request.intent,
-                pact_protocol::Intent::ContactCheck
-            )
-        {
+        let check = matches!(
+            request.get().request.intent,
+            pact_protocol::Intent::ContactCheck
+        );
+        if remote && !check {
             return Err(Rejected);
         }
         let route = pair.route(Direction::Request, false);
+        self.journal.check_operation(
+            pair.local.endpoint.device,
+            pair.peer.endpoint.device,
+            check,
+        )?;
         let device = CriticalText::new(fingerprint(route.sender.device.as_bytes()))?;
         let local = LocalReview {
             requester: device,

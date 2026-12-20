@@ -11,6 +11,7 @@ mod recovery;
 mod remote;
 mod rotation;
 mod transfer;
+mod trust;
 
 use super::{
     Arc, AtomicBool, AtomicU64, Clock, FakeNative, Hooks, MlDsa87, Mutex, Ordering, Result,

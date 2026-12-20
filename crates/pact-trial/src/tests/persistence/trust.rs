@@ -1,0 +1,202 @@
+// SPDX-License-Identifier: MPL-2.0
+
+use super::{Ordering, Phone, TrialIntent, TrialStore, draft};
+use crate::TrialTrustHistory;
+
+struct Family {
+    primary: Phone,
+    secondary: Phone,
+    observer: Phone,
+    peer: Vec<u8>,
+}
+
+impl Family {
+    fn setup() -> Self {
+        let primary = Phone::new(1);
+        let secondary = Phone::new(2);
+        let observer = Phone::new(3);
+        observer.open().offer(super::name("Carol")).unwrap();
+        let id = primary.link(&secondary).unwrap();
+        primary.link(&observer).unwrap();
+        let peer = secondary.link(&observer).unwrap();
+        let proof = secondary
+            .open()
+            .device_proof(id.clone(), secondary.native())
+            .unwrap();
+        let event = primary
+            .open()
+            .admit_device(id, proof, primary.native())
+            .unwrap();
+        secondary.open().accept_device(event.clone()).unwrap();
+        observer.open().accept_device(event).unwrap();
+        Self {
+            primary,
+            secondary,
+            observer,
+            peer,
+        }
+    }
+
+    fn change(&self, permission: &str) -> Vec<u8> {
+        let h = history(&self.primary);
+        self.primary
+            .open()
+            .change_trust(
+                h.primary_id,
+                h.secondary_id,
+                permission.into(),
+                self.primary.native(),
+            )
+            .unwrap()
+    }
+}
+
+fn history(phone: &Phone) -> TrialTrustHistory {
+    phone.open().trust_history().unwrap().pop().unwrap()
+}
+
+#[test]
+fn update_pair_is_verified_before_commit_and_cannot_self_authorize() {
+    let f = Family::setup();
+    assert!(history(&f.secondary).local_secondary);
+    assert!(!history(&f.observer).can_manage);
+    let link = history(&f.primary);
+    let attempt = |phone: &Phone, signer: &Phone| {
+        phone.open().change_trust(
+            link.primary_id.clone(),
+            link.secondary_id.clone(),
+            "checks".into(),
+            signer.native(),
+        )
+    };
+    assert!(attempt(&f.secondary, &f.secondary).is_err());
+    assert!(attempt(&f.primary, &f.secondary).is_err());
+    f.primary.store.fail.store(true, Ordering::SeqCst);
+    assert!(attempt(&f.primary, &f.primary).is_err());
+    f.primary.store.fail.store(false, Ordering::SeqCst);
+    assert_eq!(history(&f.primary).version, 2);
+    let signed = f.change("checks");
+    let other = Phone::new(4);
+    other.open().offer(super::name("David")).unwrap();
+    f.primary.link(&other).unwrap();
+    f.secondary.link(&other).unwrap();
+    assert!(other.open().apply_trust(signed.clone()).is_err());
+    for idx in [0, 80, 150, signed.len() - 1] {
+        let mut bad = signed.clone();
+        bad[idx] ^= 1;
+        assert!(f.observer.open().apply_trust(bad).is_err());
+    }
+    let preview = f.observer.open().inspect_trust(signed.clone()).unwrap();
+    assert_eq!(preview.events.last().unwrap().permission, "checks");
+    assert_eq!(history(&f.observer).version, 2);
+    f.observer.open().apply_trust(signed.clone()).unwrap();
+    let saved = f.observer.store.load().unwrap();
+    f.observer.open().apply_trust(signed).unwrap();
+    assert_eq!(f.observer.store.load().unwrap(), saved);
+}
+
+#[test]
+fn gaps_suspend_operations_until_the_exact_missing_event_arrives() {
+    let f = Family::setup();
+    let checks = f.change("checks");
+    let full = f.change("full");
+    let status = f.observer.open().apply_trust(full.clone()).unwrap();
+    assert_eq!(status.status, "missing");
+    assert_eq!(status.version, 2);
+    assert!(
+        f.observer
+            .selected(&f.peer)
+            .request_payment(draft())
+            .is_err()
+    );
+    let status = f.observer.open().apply_trust(checks.clone()).unwrap();
+    assert_eq!(status.version, 4);
+    assert_eq!(status.status, "current");
+    assert_eq!(
+        f.observer
+            .open()
+            .apply_trust(checks.clone())
+            .unwrap()
+            .status,
+        "older"
+    );
+    f.secondary.open().apply_trust(checks).unwrap();
+    assert!(
+        f.secondary
+            .selected(&f.peer)
+            .request_payment(draft())
+            .is_err()
+    );
+    f.secondary.open().apply_trust(full).unwrap();
+    let sent = f
+        .observer
+        .selected(&f.peer)
+        .request_payment(draft())
+        .unwrap();
+    f.secondary.selected(&f.peer).review(sent).unwrap();
+}
+
+#[test]
+fn prior_authority_revokes_a_lost_secondary_and_ends_pending_requests() {
+    let f = Family::setup();
+    let checks = f.change("checks");
+    f.observer.open().apply_trust(checks.clone()).unwrap();
+    assert!(
+        f.observer
+            .selected(&f.peer)
+            .request_payment(draft())
+            .is_err()
+    );
+    let forbidden = f
+        .secondary
+        .selected(&f.peer)
+        .request_payment(draft())
+        .unwrap();
+    assert!(f.observer.selected(&f.peer).review(forbidden).is_err());
+    f.secondary.open().apply_trust(checks).unwrap();
+    let request = f
+        .observer
+        .selected(&f.peer)
+        .request(TrialIntent::ContactCheck)
+        .unwrap();
+    f.secondary.selected(&f.peer).review(request).unwrap();
+    let packet = f.change("revoked");
+    assert!(!history(&f.primary).can_manage);
+    let applied = f.observer.open().apply_trust(packet.clone()).unwrap();
+    assert_eq!(applied.status, "blocked");
+    assert!(f.observer.open().select(f.peer.clone()).is_err());
+    assert_eq!(
+        f.observer.open().history().unwrap().first().unwrap().status,
+        crate::TrialStatus::Revoked
+    );
+    f.secondary.open().apply_trust(packet).unwrap();
+    assert!(
+        f.secondary
+            .selected(&f.peer)
+            .request(TrialIntent::ContactCheck)
+            .is_err()
+    );
+}
+
+#[test]
+fn same_version_conflicts_and_divergent_earlier_branches_are_sticky() {
+    for rollback in [false, true] {
+        let f = Family::setup();
+        let snapshot = f.primary.store.load().unwrap();
+        f.observer.open().apply_trust(f.change("checks")).unwrap();
+        if rollback {
+            f.observer.open().apply_trust(f.change("full")).unwrap();
+        }
+        *f.primary.store.bytes.lock().unwrap() = snapshot;
+        let fork = f.change("full");
+        let view = f.observer.open().apply_trust(fork).unwrap();
+        assert_eq!(view.status, if rollback { "rollback" } else { "conflict" });
+        assert_eq!(history(&f.observer).status, view.status);
+        assert!(
+            f.observer
+                .selected(&f.peer)
+                .request_payment(draft())
+                .is_err()
+        );
+    }
+}
