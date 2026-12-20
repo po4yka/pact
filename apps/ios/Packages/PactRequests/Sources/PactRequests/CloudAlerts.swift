@@ -187,7 +187,12 @@
         ) async throws {
             let start = generation
             let settings = await UNUserNotificationCenter.current().notificationSettings()
-            guard settings.authorizationStatus == .authorized else { throw Failure.permission }
+            guard
+                RequestNotifications.alertStatus(
+                    settings.authorizationStatus,
+                    settings.alertSetting
+                ) == .authorized
+            else { throw Failure.permission }
             let owner = try await account()
             guard current(), start == generation else { throw Failure.unavailable }
             let resource = AlertBook.Resource(owner: owner, name: UUID().uuidString)
@@ -231,7 +236,7 @@
                 else { return }
                 let action = PortableAction.notificationTag(id, target.code, packet)
                 guard
-                    case .notificationTag(let tag?) = await directory.alertOperation(action),
+                    case .notificationTag(let tag?) = await directory.readOperation(action),
                     start == generation, UIApplication.shared.applicationState == .active
                 else { return }
                 let record = AlertBook.Resource(owner: owner, name: UUID().uuidString)

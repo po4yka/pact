@@ -2,7 +2,63 @@
 
 package dev.po4yka.pact.core.ffi
 
+import dev.po4yka.pact.core.ffi.generated.trial.TrialDeviceLink
+import dev.po4yka.pact.core.ffi.generated.trial.TrialExchange
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
+
+internal fun TrialExchange.savedContacts(): ImmutableList<SavedContact> {
+    val members = circleMembers()
+    val links = trustHistory().map { link -> link.display() }
+    return contacts()
+        .map { device ->
+            val origin = members.firstOrNull { member ->
+                member.id.contentEquals(device.relationshipId)
+            }
+            device.toModel(origin?.introduced, links.accessFor(device.deviceId))
+        }
+        .toImmutableList()
+}
+
+internal fun TrialExchange.resumeContact(contact: SavedContact): ResumedContact? {
+    val id = contact.id()
+    if (
+        contact.access == ContactAccess.Paused ||
+            deviceRotation().pending.any { peer -> peer.contentEquals(id) } ||
+            currentRotation(id).display().pausesRequests
+    ) {
+        beginPairing()
+        return null
+    }
+    val restored = select(id)
+    return ResumedContact(
+        restored.contact.toModel(contact.introduced, contact.access),
+        restored.outgoing,
+        restored.review?.toModel(),
+        restored.reply,
+        restored.pending,
+    )
+}
+
+public class DeviceGeneration
+internal constructor(
+    public val generation: ULong,
+    private val pending: List<ByteArray>,
+    public val overlap: Boolean,
+) {
+    public val count: Int
+        get() = pending.size
+
+    public fun needsOffer(contact: SavedContact): Boolean = pending.any {
+        it.contentEquals(contact.id())
+    }
+}
+
 public interface DeviceRotations {
+    public suspend fun deviceRotation(): DeviceGeneration
+
+    public suspend fun startDeviceRotation(emergency: Boolean): DeviceGeneration
+
     public suspend fun currentRotation(contact: SavedContact): DeviceRotation
 
     public suspend fun startRotation(contact: SavedContact): DeviceRotation
@@ -44,15 +100,21 @@ public interface TrustCircle {
 }
 
 /** Both devices must already have verified their pairing on this installation. */
-public interface DeviceEnrollment : DeviceRotations, ContactIntroductions, TrustCircle {
+public interface DeviceEnrollment :
+    DeviceRotations, ContactIntroductions, TrustCircle, TrustHistoryReader {
     public suspend fun deviceProof(primary: SavedContact): ByteArray
 
     public suspend fun admitDevice(secondary: SavedContact, proof: ByteArray): ByteArray
+
+    public suspend fun inspectDevice(event: ByteArray): DeviceAssociation
 
     public suspend fun acceptDevice(event: ByteArray)
 
     public suspend fun deviceLinks(): List<DeviceAssociation>
 }
+
+internal fun TrialDeviceLink.display(): DeviceAssociation =
+    DeviceAssociation(primaryName, primaryId, secondaryName, secondaryId, event)
 
 public class DeviceAssociation(
     public val primaryName: String,

@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: MPL-2.0
 
-//! A recipient-key change for one confirmed relationship. The device card
+//! Device-wide and single-contact receive key changes. The device card
 //! stays the anchor for independent links, revocation and new introductions.
 
+mod device;
+pub(crate) use device::DeviceKeys;
+pub use device::TrialDeviceRotation;
 mod message;
 mod receive;
 mod state;
@@ -69,7 +72,7 @@ enum Phase {
     #[default]
     Idle,
     Offer(Key, [u8; 64]),
-    Suspended,
+    Suspended(u64),
     Challenge(Key, Secret),
     Proof,
     Complete,
@@ -77,6 +80,8 @@ enum Phase {
 
 #[derive(Default)]
 pub(crate) struct State {
+    pending: bool,
+    retain: bool,
     local: Option<Key>,
     peer: Option<Key>,
     retired: Option<Retired>,
@@ -88,9 +93,15 @@ pub(crate) struct State {
 }
 
 impl State {
+    /// Each key change records the public key and both route references.
+    fn has_route_capacity(&self, changes: usize) -> bool {
+        self.used.len().saturating_add(changes.saturating_mul(3)) <= MAX_HASHES
+    }
+
     /// The first outgoing offer has not changed either route. A retry must preserve that offer.
     pub(crate) fn original_routes(&self) -> bool {
-        self.local.is_none()
+        !self.pending
+            && self.local.is_none()
             && self.peer.is_none()
             && matches!(self.phase, Phase::Idle | Phase::Offer(..))
     }
@@ -114,7 +125,7 @@ impl Pairing {
     }
 
     fn for_update(e: &TrialExchange, journal: &Journal, id: &[u8], previous: bool) -> Result<Self> {
-        let pin = journal.active(id)?;
+        let pin = journal.confirmable(id)?;
         let mut p = Self::default();
         p.attach(
             journal.profile.as_ref().ok_or(Stale)?,
@@ -124,6 +135,15 @@ impl Pairing {
         p.load_pin(pin)?;
         p.apply_rotation(pin, previous)?;
         Ok(p)
+    }
+}
+
+impl Journal {
+    /// Allows route confirmation under a checks-only policy. A gap or revocation blocks it.
+    fn confirmable(&self, id: &[u8]) -> Result<&Pin> {
+        let pin = self.active(id)?;
+        self.check_operation(self.local_card()?.device, pin.device, true)?;
+        Ok(pin)
     }
 }
 
@@ -150,14 +170,13 @@ fn clear_outbox(journal: &mut Journal, id: &[u8]) -> Result<()> {
 }
 
 impl TrialExchange {
+    /// Accepts a replacement offer during a challenge only for a later generation
+    /// with the same confirmed predecessor.
     fn suspend(&self, journal: &mut Journal, id: &[u8], packet: &[u8]) -> Result<()> {
         let pairing = Pairing::for_update(self, journal, id, false)?;
         let state = &journal.active(id)?.rotation;
-        if state.input == digest(packet) || matches!(state.phase, Phase::Challenge(..)) {
+        if state.input == digest(packet) {
             return Ok(());
-        }
-        if matches!(state.phase, Phase::Suspended) || state.used.len() >= MAX_HASHES {
-            return Err(Stale);
         }
         if matches!(state.phase, Phase::Offer(..)) {
             let pair = pairing.ready()?;
@@ -169,12 +188,26 @@ impl TrialExchange {
                 return Err(Stale);
             }
         }
-        update::proposal(pairing, packet, journal)?;
+        let offered = match update::proposal(pairing, packet, journal) {
+            Ok((key, _)) => key,
+            Err(_) if matches!(state.phase, Phase::Challenge(..)) => return Ok(()),
+            Err(error) => return Err(error),
+        };
+        let waiting = match &state.phase {
+            Phase::Challenge(key, _) => key.generation,
+            Phase::Suspended(generation) => *generation,
+            _ => 0,
+        };
+        if offered.generation <= waiting
+            || !state.has_route_capacity(if state.pending { 2 } else { 1 })
+        {
+            return Err(Stale);
+        }
         clear_outbox(journal, id)?;
         journal.introductions.invalidate(id);
         let state = &mut pin_mut(journal, id)?.rotation;
         state.previous_proof.clear();
-        state.phase = Phase::Suspended;
+        state.phase = Phase::Suspended(offered.generation);
         state.input = digest(packet).to_vec();
         state.packet.clear();
         Ok(())
@@ -189,12 +222,12 @@ impl TrialExchange {
     ) -> Result<TrialRotation> {
         let pairing = Pairing::for_update(self, journal, id, false)?;
         let state = &journal.active(id)?.rotation;
-        if state.input == digest(packet) && !matches!(state.phase, Phase::Suspended) {
+        if state.input == digest(packet) && !matches!(state.phase, Phase::Suspended(_)) {
             return Ok(state.retry());
         }
         let mut auth = Authorization::new(self, signer, &journal.original)?;
         let next = match &state.phase {
-            Phase::Suspended if state.input == digest(packet) => {
+            Phase::Suspended(_) if state.input == digest(packet) => {
                 let (key, hash) = update::proposal(pairing, packet, journal)?;
                 let pairing = Pairing::for_update(self, journal, id, false)?;
                 update::challenge(&pairing, key, &hash, &mut auth)?
@@ -231,7 +264,7 @@ impl TrialExchange {
     /// # Errors
     /// Fails if the journal or contact is unavailable.
     pub fn current_rotation(&self, relationship_id: Vec<u8>) -> Result<TrialRotation> {
-        self.run(move |s| Ok(s.journal.active(&relationship_id)?.rotation.display()))
+        self.run(move |s| Ok(s.journal.confirmable(&relationship_id)?.rotation.display()))
     }
 
     /// Reserve a new recipient key and both references for a paired device.
@@ -247,8 +280,9 @@ impl TrialExchange {
             let journal = &mut s.journal;
             let id = &relationship_id;
             let pairing = Pairing::for_update(self, journal, id, false)?;
-            if journal.active(id)?.rotation.blocked()
-                || journal.active(id)?.rotation.used.len() >= MAX_HASHES
+            if journal.active(id)?.rotation.busy()
+                || !journal.device_keys.is_empty() && !journal.active(id)?.rotation.pending
+                || !journal.active(id)?.rotation.has_route_capacity(1)
             {
                 return Err(Stale);
             }

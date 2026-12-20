@@ -14,6 +14,8 @@
         case capsule
         /// The answer to a request.
         case reply
+        /// A signed emergency copy with its device card.
+        case emergency
     }
 
     /// Candidate of ADR-038. The progress of one QR reader.

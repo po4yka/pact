@@ -61,6 +61,11 @@ impl Session {
         {
             return Err(Rejected);
         }
+        self.journal.check_operation(
+            pair.local.endpoint.device,
+            pair.peer.endpoint.device,
+            matches!(terms, TrialReviewTerms::ContactCheck),
+        )?;
         let request = pair.request(
             start,
             terms.intent(pair.local.member, &self.journal)?,
@@ -116,15 +121,19 @@ impl Session {
             .active(pair.relationship.as_bytes())?
             .remote
             .is_some();
-        if remote
-            && !matches!(
-                request.get().request.intent,
-                pact_protocol::Intent::ContactCheck
-            )
-        {
+        let check = matches!(
+            request.get().request.intent,
+            pact_protocol::Intent::ContactCheck
+        );
+        if remote && !check {
             return Err(Rejected);
         }
         let route = pair.route(Direction::Request, false);
+        self.journal.check_operation(
+            pair.local.endpoint.device,
+            pair.peer.endpoint.device,
+            check,
+        )?;
         let device = CriticalText::new(fingerprint(route.sender.device.as_bytes()))?;
         let local = LocalReview {
             requester: device,
@@ -178,7 +187,19 @@ impl Session {
             return Err(Stale);
         };
         let Reviewing { request, approval } = &mut **reviewing;
-        let mut signer = NativeSigner::new(e, pair.local.endpoint.epoch, &self.journal.original);
+        let pin = self.journal.active(pair.relationship.as_bytes())?;
+        let previous = pin
+            .live
+            .as_ref()
+            .filter(|live| pin.rotation.retired_operation(&live.content))
+            .map(|_| &pin.rotation);
+        let retired = previous.is_some();
+        let mut signer = NativeSigner::new(
+            e,
+            pair.local.endpoint.epoch,
+            &self.journal.original,
+            previous,
+        );
         let response =
             approval.sign_response(request, &pins, &route, (id, decision), &mut signer)?;
         let content = capsule::signed(
@@ -194,6 +215,7 @@ impl Session {
             TrialDecision::from(decision).into(),
             Some(&reply),
         )?;
+        self.pairing.used_previous = retired;
         self.operation = Operation::Decided(Box::new(Decided::new(id, decision, reply.clone())));
         self.first_approval |= decision == Decision::Approve;
         Ok(reply)

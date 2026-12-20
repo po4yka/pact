@@ -65,7 +65,7 @@ pub struct TrialContact {
     pub device_name: String,
     /// The identifier of the relationship (32 bytes).
     pub relationship_id: Vec<u8>,
-    /// The version of the trust head of the peer: 1 in the trial path.
+    /// The peer trust version. It starts at 1 and can advance for linked devices.
     pub trust_version: u64,
     /// The hash of the trust head of the peer (64 bytes).
     pub trust_hash: Vec<u8>,

@@ -129,8 +129,8 @@ CHECKS: tuple[Check, ...] = (
           ci=_same("./gradlew -Ppact.ktfmt=true ktfmtCheck")),
     Check(
         "android", "build, lint, module rules",
-        "./gradlew --warning-mode=fail assembleDebug :core:platform:assembleDebugAndroidTest :app:lintRelease checkModuleRules", cwd="apps/android",
-        ci=_same("./gradlew --warning-mode=fail assembleDebug :core:platform:assembleDebugAndroidTest :app:lintRelease checkModuleRules"),
+        "./gradlew --warning-mode=fail assembleDebug :app:assembleDebugAndroidTest :core:platform:assembleDebugAndroidTest :app:lintRelease checkModuleRules", cwd="apps/android",
+        ci=_same("./gradlew --warning-mode=fail assembleDebug :app:assembleDebugAndroidTest :core:platform:assembleDebugAndroidTest :app:lintRelease checkModuleRules"),
     ),
     Check("android", "Lint SARIF paths", "python3 ../../tools/android_sarif.py", cwd="apps/android",
           ci=_same("python3 ../../tools/android_sarif.py")),

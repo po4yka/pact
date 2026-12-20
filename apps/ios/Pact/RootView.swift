@@ -67,6 +67,13 @@ struct RootView: View {
                 \.archiveHaptics,
                 Binding(get: { vault.hapticsEnabled }, set: { vault.hapticsEnabled = $0 })
             )
+            .onChange(of: RequestPreparation.shared.pending, initial: true) { _, open in
+                guard open else { return }
+                RequestPreparation.shared.pending = false
+                guard let trial, !trial.captured else { return }
+                replyExercise = false
+                selection.wrappedValue = .requests
+            }
             .onOpenURL { url in
                 guard url.isFileURL, let trial, !trial.captured else { return }
                 if trial.session == nil { trial.prepare() }

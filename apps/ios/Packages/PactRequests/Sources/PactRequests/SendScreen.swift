@@ -22,6 +22,7 @@ struct SendScreen: View {
     #if DEBUG
         @State private var document: TransferFile?
         @State private var nearby = false
+        @State private var showingQR = false
         @Environment(\.nearbyScanner) private var scanner
     #endif
     @State private var explaining = false
@@ -57,6 +58,7 @@ struct SendScreen: View {
             #if DEBUG
                 if model.selectedContact != nil {
                     Section {
+                        Button(requestsText("Show QR codes")) { showingQR = true }
                         Button(requestsText("Share Pact file")) { send(.share) }
                         Button(requestsText("Save Pact file")) { send(.save) }
                         if scanner != nil {
@@ -68,6 +70,7 @@ struct SendScreen: View {
         }
         #if DEBUG
             .modifier(TransferExport(document: $document))
+            .sheet(isPresented: $showingQR) { QrSend(model: model, kind: kind) }
             .sheet(isPresented: $nearby) {
                 if let scanner {
                     NearbyTransfer(

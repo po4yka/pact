@@ -7,6 +7,7 @@ import dev.po4yka.pact.core.ffi.DecisionFailure
 import dev.po4yka.pact.core.ffi.PaymentInput
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.PreparedRequest
+import dev.po4yka.pact.core.ffi.RecordStatus
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RequestSession
@@ -53,6 +54,26 @@ class InboxModel(
     private var reviewScope: CoroutineScope? = null
     private var pairingScope: CoroutineScope? = null
     private var pairing: PairingModel? = null
+    internal var pendingBadge: ((Int, Boolean) -> Unit)? = null
+        private set
+
+    internal fun badgeForSession(post: ((Int, Boolean) -> Unit)?) {
+        if (post == null) pendingBadge?.invoke(0, false)
+        pendingBadge = post
+    }
+
+    private suspend fun notifyReview() {
+        if (persistent == null) return
+        if (pendingBadge == null) onNewRequest() else refreshBadge(true)
+    }
+
+    private suspend fun refreshBadge(newRequest: Boolean) {
+        val post = pendingBadge ?: return
+        val engine = persistent
+        if (engine == null || book.value == null) return
+        val pending = engine.history().count { it.incoming && it.status == RecordStatus.Reviewing }
+        if (post === pendingBadge) post(pending, newRequest)
+    }
 
     /** The state of the inbox. */
     val state: StateFlow<InboxState> = mutableState.asStateFlow()
@@ -144,11 +165,11 @@ class InboxModel(
         }
         launchExclusive {
             try {
-                if (contents.capsule(SendKind.Request) != null) {
+                if (state.value.outgoing) {
                     mutableRoute.value = RequestRoute.Result(contents.accept(session, capsule))
                 } else {
                     startReview(session.review(capsule), capsule)
-                    if (persistent != null) onNewRequest()
+                    notifyReview()
                 }
             } catch (error: RequestException) {
                 fail(error, InboxMessage.CouldNotOpen)
@@ -212,7 +233,13 @@ class InboxModel(
         val parent = scope.coroutineContext[Job]
         val flowScope = CoroutineScope(scope.coroutineContext + SupervisorJob(parent))
         val flow =
-            PairingModel(session, flowScope, exit = ::finishPairing, uncertain = ::storageFailed)
+            PairingModel(
+                session,
+                flowScope,
+                exit = ::finishPairing,
+                uncertain = ::storageFailed,
+                lockSession = ::lockSession,
+            )
         pairingScope = flowScope
         pairing = flow
         mutableRoute.value = RequestRoute.Pairing(flow)
@@ -299,9 +326,14 @@ class InboxModel(
         mutableBook.value = null
         stopReview()
         stopPairing()
-        session.lock()
+        lockSession()
         contents.clear()
         mutableRoute.value = RequestRoute.Inbox
+    }
+
+    private fun lockSession() {
+        badgeForSession(null)
+        session.lock()
     }
 
     private suspend fun sync(leaveRoute: Boolean = true) {
@@ -341,12 +373,15 @@ class InboxModel(
 
     private fun onDecision(state: DecisionState) {
         when (state) {
-            is DecisionState.Signed -> contents.signed(state.answer.bytes)
+            is DecisionState.Signed -> {
+                contents.signed(state.answer.bytes)
+                if (pendingBadge != null) launchExclusive { refreshBadge(false) }
+            }
             is DecisionState.Failed -> {
                 contents.incomingOpen = false
                 if (persistent == null) scope.launch { sync(leaveRoute = false) }
                 else if (state.failure == DecisionFailure.OutcomeUnknown) {
-                    session.lock()
+                    lockSession()
                     contents.clear()
                     mutableBook.value = null
                 } else launchExclusive { contents.reload(persistent, book.value?.selected) }
@@ -458,6 +493,7 @@ class InboxModel(
         task = scope.launch {
             try {
                 block()
+                if (route.value == RequestRoute.Inbox) refreshBadge(false)
             } catch (_: RequestException) {
                 if (isActive) storageFailed()
             } finally {

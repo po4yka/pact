@@ -37,6 +37,8 @@ public final class SavedInbox {
     private(set) var invalidEvent = false
 
     #if DEBUG
+        let badge = PendingBadge()
+        private(set) var trust = ContactTrust.empty
         var invitation: Data?
         var pending: TrialTransfer?
         var invalidFile = false
@@ -56,8 +58,8 @@ public final class SavedInbox {
             }
         }
 
-        /// A failed journal transaction closes the exchange. A rejected QR returns a nil tag.
-        func alertOperation(_ action: PortableAction) async -> PortableResult? {
+        /// A failed journal transaction closes the exchange. Read-only operations keep the selected inbox.
+        func readOperation(_ action: PortableAction) async -> PortableResult? {
             guard snapshot != nil else { return nil }
             let start = generation
             do {
@@ -82,10 +84,17 @@ public final class SavedInbox {
                 let result = try await session.portable(action, reason: reason)
                 guard generation == start else { return nil }
                 switch action {
-                case .restore, .advanceIntroduction, .applyReport, .startRotation, .advanceRotation:
+                case .changeTrust, .accept, .admit, .applyTrust, .rotateDevice, .restore,
+                    .advanceIntroduction, .applyReport,
+                    .startRotation,
+                    .advanceRotation:
                     let refreshed = try await session.perform(.list, reason: "")
                     guard generation == start else { return nil }
+                    let nextTrust = try await ContactTrust.read(session)
+                    guard generation == start else { return nil }
+                    trust = nextTrust
                     snapshot = refreshed
+                    badge.refresh(self)
                     CloudAlerts.reconcile(contacts: refreshed.contacts)
                 default: break
                 }
@@ -108,6 +117,8 @@ public final class SavedInbox {
     public func lock() {
         generation += 1
         #if DEBUG
+            badge.stop()
+            trust = .empty
             invitation = nil
             pending = nil
             invalidFile = false
@@ -164,7 +175,7 @@ public final class SavedInbox {
                 reason: String(localized: requestsText("Create a revocation for this device"))
             )
             guard start == generation else { return }
-            apply(next, after: action)
+            try await loadPolicy(next, after: action)
         } catch {
             guard start == generation else { return }
             lock()
@@ -172,15 +183,35 @@ public final class SavedInbox {
         }
     }
 
+    private func loadPolicy(_ next: JournalSnapshot, after action: JournalAction) async throws {
+        #if DEBUG
+            let start = generation
+            if next.hasIdentity, next.selected == nil {
+                let nextTrust = try await ContactTrust.read(session)
+                guard generation == start else { return }
+                trust = nextTrust
+            }
+        #endif
+        apply(next, after: action)
+    }
+
     private func apply(_ next: JournalSnapshot, after action: JournalAction) {
         snapshot = next
         #if DEBUG
+            badge.refresh(self)
             CloudAlerts.reconcile(contacts: next.contacts)
         #endif
         if let selection = next.selected {
             let model = InboxModel(session: session)
             #if DEBUG
-                model.onNewRequest = RequestNotifications.deliver
+                model.onSessionLost = { [weak self] in self?.badge.stop() }
+                model.onNewRequest = { [weak self] in
+                    RequestNotifications.deliver()
+                    if let self { badge.refresh(self) }
+                }
+                model.onDecisionSaved = { [weak self] in
+                    if let self { badge.refresh(self) }
+                }
                 model.onOutgoing = { [weak self] id, packet in
                     guard let self else { return }
                     CloudAlerts.notifyIfEnabled(relationshipId: id, packet: packet, directory: self)

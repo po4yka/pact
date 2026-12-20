@@ -240,7 +240,7 @@
         }
 
         private func receive(_ id: Data) async throws {
-            let result = await model.alertOperation(.notificationInvitation(id))
+            let result = await model.readOperation(.notificationInvitation(id))
             guard current, case .invitation(let text, let tag) = result else {
                 throw CloudAlerts.Failure.unavailable
             }
@@ -254,7 +254,7 @@
             run {
                 let check = PortableAction.notificationTag(id, text, nil)
                 guard text.utf8.count <= 256,
-                    case .notificationTag(.some) = await model.alertOperation(check),
+                    case .notificationTag(.some) = await model.readOperation(check),
                     current
                 else { throw CloudAlerts.Failure.unavailable }
                 try await CloudAlerts.enableSending(id: id, code: text) { current }

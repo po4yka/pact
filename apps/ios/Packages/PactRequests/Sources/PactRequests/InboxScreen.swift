@@ -44,9 +44,13 @@ struct InboxScreen: View {
             }
             if model.hasContact {
                 rows
-                actions
                 #if DEBUG
-                    if let directory { FileActions(directory: directory, inbox: model) }
+                    if !paused {
+                        actions
+                        if let directory { FileActions(directory: directory, inbox: model) }
+                    }
+                #else
+                    actions
                 #endif
             } else if directory == nil {
                 Section {
@@ -161,6 +165,9 @@ struct InboxScreen: View {
                 if let selected = model.selectedContact {
                     Text(verbatim: selected.name).font(.headline)
                     RemoteVerificationLabel(method: selected.remote)
+                    #if DEBUG
+                        ContactTrustLabel(contact: selected, trust: directory.trust)
+                    #endif
                     Text(verbatim: selected.fingerprint).font(.caption.monospaced())
                 }
                 if model.outgoing || model.incoming != nil {
@@ -243,14 +250,16 @@ struct InboxScreen: View {
                     .font(.subheadline)
                     .foregroundStyle(Color(uiColor: .label))
             }
-            Button(requestsText("Send again")) { model.send(kind) }
-                .buttonStyle(.borderless)
-                .accessibilityLabel(
-                    Text(
-                        "\(String(localized: requestsText("Send again"))). \(String(localized: headline))"
+            if model.canResend(kind) {
+                Button(requestsText("Send again")) { model.send(kind) }
+                    .buttonStyle(.borderless)
+                    .accessibilityLabel(
+                        Text(
+                            "\(String(localized: requestsText("Send again"))). \(String(localized: headline))"
+                        )
                     )
-                )
-                .accessibilityIdentifier("\(identifier).sendAgain")
+                    .accessibilityIdentifier("\(identifier).sendAgain")
+            }
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier(identifier)
@@ -273,6 +282,25 @@ struct InboxScreen: View {
         .accessibilityIdentifier("inbox.sendContactCheck")
     }
 
+}
+
+extension InboxScreen {
+    #if DEBUG
+        private var paused: Bool {
+            guard let contact = model.selectedContact, let directory else { return false }
+            return directory.trust.paused(contact)
+        }
+    #endif
+
+    private var permitsProposals: Bool {
+        #if DEBUG
+            if let contact = model.selectedContact, let directory {
+                return !directory.trust.checksOnly(contact)
+            }
+        #endif
+        return model.selectedContact?.remote == nil
+    }
+
     @ViewBuilder private var actions: some View {
         Section {
             if !model.outgoing, model.incoming == nil {
@@ -285,13 +313,13 @@ struct InboxScreen: View {
                         .accessibilityIdentifier("inbox.deferred")
                     }
                 #endif
-                if model.payments != nil, model.selectedContact?.remote == nil {
+                if model.payments != nil, permitsProposals {
                     Button(requestsText("Payment request")) { composing = true }
                         .tint(Color(uiColor: .label))
                         .accessibilityIdentifier("inbox.payment")
                 }
                 #if DEBUG
-                    if directory != nil, model.selectedContact?.remote == nil {
+                    if directory != nil, permitsProposals {
                         Button(requestsText("Propose an action")) { proposing = true }
                             .accessibilityIdentifier("inbox.action")
                     }

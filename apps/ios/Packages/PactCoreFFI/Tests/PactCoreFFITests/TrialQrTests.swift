@@ -35,6 +35,21 @@
             #expect(try reader.message() == nil)
         }
 
+        @Test func aRequestAndReplyUseDifferentFrameTypes() throws {
+            for kind in [TrialQrKind.capsule, .reply] {
+                let parts = try TrialQr.parts(kind, bytes: bytes)
+                let reader = try TrialQr.reader(kind)
+                let wrong = try TrialQr.reader(kind == .capsule ? .reply : .capsule)
+                for _ in 0..<parts.total {
+                    let frame = try parts.next()
+                    #expect(try wrong.receive(frame) == nil)
+                    _ = try reader.receive(frame)
+                }
+                #expect(try reader.message() == bytes)
+                #expect(try wrong.message() == nil)
+            }
+        }
+
         @Test func resetDropsTheParts() throws {
             let parts = try TrialQr.parts(.offer, bytes: bytes)
             let reader = try TrialQr.reader(.offer)

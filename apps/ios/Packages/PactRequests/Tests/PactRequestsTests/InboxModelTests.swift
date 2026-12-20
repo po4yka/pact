@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import Foundation
-import PactCoreFFI
 import Synchronization
 import Testing
 
+@testable import PactCoreFFI
 @testable import PactRequests
 
 /// A session that answers from a script and records each call.
@@ -121,6 +121,33 @@ nonisolated final class FakeRequestSession: RequestSession {
         #expect(model.route == .result)
         #expect(!model.outgoing)
     }
+
+    #if DEBUG
+        @Test func aRetiredRequestCanReceiveAReplyButCannotBeSentAgain() async {
+            let model = model
+            let contact = SavedContact(id: Data([1]), name: "A", fingerprint: "A")
+            let selection = ResumedContact(
+                contact: contact,
+                pending: true,
+                outgoing: nil,
+                review: nil,
+                reply: nil
+            )
+            model.restore(selection, records: [])
+            #expect(model.outgoing)
+            #expect(model.scanKind == .reply)
+            #expect(!model.canResend(.request))
+            model.send(.request)
+            await model.sendContactCheck()
+            #expect(model.route == .inbox)
+            #expect(session.calls.isEmpty)
+            await model.verify(Data([1, 2, 3]))
+            #expect(session.calls == ["accept 1,2,3"])
+            #expect(model.route == .result)
+            #expect(!model.outgoing)
+            #expect(model.scanKind == .capsule)
+        }
+    #endif
 
     @Test func aContactCheckKeepsTheBytesForTheSendScreen() async {
         let model = await ready()

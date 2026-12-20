@@ -1,0 +1,55 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.feature.request
+
+import dev.po4yka.pact.core.ffi.PersistentRequests
+import dev.po4yka.pact.core.ffi.QrKind
+import dev.po4yka.pact.core.ffi.ResumedContact
+import dev.po4yka.pact.core.ffi.SavedContact
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class PacketQrTest {
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun aRetiredRequestCanReceiveAReplyButCannotBeSentAgain() = runTest {
+        val directory = Directory()
+        val session = FakeSession()
+        val engine =
+            object : PersistentRequests by directory {
+                override suspend fun select(contact: SavedContact) =
+                    ResumedContact(contact, null, null, null, pending = true)
+
+                override suspend fun accept(reply: ByteArray) = session.accept(reply)
+            }
+        val model = InboxModel(engine, backgroundScope, authorizeDirectory = { true })
+        model.unlock()
+        runCurrent()
+        model.select(directory.first)
+        runCurrent()
+        assertEquals(QrKind.Reply, model.state.value.receiveKind)
+        assertNull(model.textToSend(SendKind.Request))
+        model.send(SendKind.Request)
+        model.sendContactCheck()
+        runCurrent()
+        assertEquals(RequestRoute.Inbox, model.route.value)
+        model.receivePacket(byteArrayOf(1))
+        runCurrent()
+        assertEquals(listOf("accept"), session.calls)
+        assertEquals(QrKind.Capsule, model.state.value.receiveKind)
+    }
+
+    @Test
+    fun onlyAnOutgoingRequestExpectsAReply() {
+        assertNull(InboxState().receiveKind)
+        val paired = InboxState(hasContact = true)
+        assertEquals(QrKind.Capsule, paired.receiveKind)
+        assertEquals(SendKind.Request.qrKind, paired.copy(answer = true).receiveKind)
+        assertEquals(QrKind.Reply, SendKind.Answer.qrKind)
+        assertEquals(SendKind.Answer.qrKind, paired.copy(outgoing = true).receiveKind)
+    }
+}

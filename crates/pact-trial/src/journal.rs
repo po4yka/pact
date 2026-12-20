@@ -113,7 +113,9 @@ pub struct TrialHistory {
 pub struct TrialResume {
     /// The selected contact.
     pub contact: TrialContact,
-    /// The original bytes of a pending outbound request.
+    /// An outbound request still needs a reply, even if its route has retired.
+    pub pending: bool,
+    /// The original request bytes, only while the sender can transfer them.
     pub outgoing: Option<Vec<u8>>,
     /// A fresh review token for a request that still needs a decision.
     pub review: Option<TrialReview>,
@@ -208,6 +210,9 @@ pub(crate) struct Live {
 
 #[derive(Default)]
 pub(crate) struct Journal {
+    /// A pre-policy snapshot can already occupy the new event reserve.
+    pub(crate) legacy_excess: usize,
+    pub(crate) device_keys: crate::rotation::DeviceKeys,
     pub(crate) profile: Option<Profile>,
     pub(crate) remote: Secret,
     pub(crate) pins: Vec<Pin>,
@@ -241,6 +246,7 @@ impl Journal {
     /// card must match. Keep the old id for history but never for routing.
     pub(crate) fn add_in_person(&mut self, pairing: &Pairing) -> Result<()> {
         let mut next = pairing.record()?;
+        self.prepare_new_route(&mut next)?;
         if !self.remote.is_empty() && crate::remote::involves(&self.remote, &next.peer, &next.id)? {
             self.remote = Secret::default();
         }
@@ -260,7 +266,8 @@ impl Journal {
     }
 
     pub(crate) fn add(&mut self, pairing: &Pairing) -> Result<()> {
-        let pin = pairing.record()?;
+        let mut pin = pairing.record()?;
+        self.prepare_new_route(&mut pin)?;
         let peer = Card::read(&pin.peer)?;
         for saved in &self.pins {
             let old = Card::read(&saved.peer)?;

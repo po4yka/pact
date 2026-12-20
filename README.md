@@ -45,7 +45,7 @@ sequenceDiagram
 - **Typed intents.** The user confirms a structured action with exact terms, not free text from a remote party.
 - **Two mandatory signatures.** Each approval carries an ECDSA P-256 signature and an ML-DSA-87 signature. The verifier requires both.
 - **End-to-end encrypted capsules.** The candidate profile is HPKE Base with X-Wing (ML-KEM-768 + X25519), HKDF-SHA-256, and AES-256-GCM.
-- **No Pact server.** Use animated QR codes to pair. Transfer an encrypted request or reply as text, a file or a foreground Bluetooth LE transfer. A carrier can see metadata. A signed self-revocation is public.
+- **No Pact server.** Use animated QR codes to pair. Transfer an encrypted request or reply by animated QR, text, file or foreground Bluetooth LE. A carrier can see metadata. A signed self-revocation is public.
 - **Optional alerts.** Either app can show a local alert for a new verified request. Two iPhones with the optional CloudKit build can also use a remote alert. The sender must deliver the request separately.
 - **Commit before release.** A result is durably stored before the UI shows it or the transport sends it.
 
@@ -83,6 +83,7 @@ The first version does not include messaging with forward secrecy, remote pairin
 | [docs/DESIGN.md](docs/DESIGN.md) | Interface design of the two applications: principles, color, typography, status presentation, components, screen patterns, writing rules, accessibility, and the excluded patterns |
 | [docs/research/2026-11-30-technology-review.md](docs/research/2026-11-30-technology-review.md) | Review of the standards, platform interfaces, libraries, carriers, and prior art against primary sources, with proposed changes to the specification |
 | [docs/research/2026-12-02-minimalist-app-design-review.md](docs/research/2026-12-02-minimalist-app-design-review.md) | Review of the interface patterns of minimalist and focus applications, and their relevance to Pact |
+| [docs/PRIVACY-POLICY.md](docs/PRIVACY-POLICY.md) | Draft of the privacy policy that the App Store and Google Play require, and the store privacy answers of the current release build |
 | [docs/INVARIANTS.md](docs/INVARIANTS.md) | The invariants, the rules for claims, the conventions, and the rules that the checks cannot decide |
 | [AGENTS.md](AGENTS.md) | The root instructions for coding agents: what Pact is and the command that runs the checks |
 | [.claude/settings.json](.claude/settings.json) | Shared Claude Code settings: the hooks that protect the test vectors and profiles and log each subagent |
@@ -103,7 +104,7 @@ See the [iOS](apps/ios/README.md) and [Android](apps/android/README.md) build in
 
 ## Roadmap
 
-[P0 to P3](docs/ROADMAP.md) added persistent requests, offline transfers, device links, recovery, family actions, alerts and device changes to the trial. The proposed next work covers trust history, device management, key changes and recovery.
+[P0 to P4](docs/ROADMAP.md) cover persistent requests, transfers, alerts, trust history, device management and offline recovery in the trial. [Production exchange](docs/RELEASE-READINESS.md) remains closed.
 
 | Architecture stage | Current position |
 | --- | --- |

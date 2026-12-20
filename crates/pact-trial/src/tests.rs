@@ -23,6 +23,7 @@ use std::sync::{
 #[derive(Default)]
 struct Hooks {
     lock_on_sign: AtomicBool,
+    advance_on_sign: OnceLock<u64>,
     revoke_on_sign: OnceLock<(TrialExchange, Vec<u8>)>,
     fail_clock: AtomicBool,
     exchange: OnceLock<Arc<TrialExchange>>,
@@ -62,10 +63,11 @@ impl TrialNative for FakeNative {
         Ok(public(&self.management, &self.management_pq))
     }
     fn sign_classic(&self, message: Vec<u8>, step: TrialStep) -> Result<Vec<u8>> {
-        self.log
-            .lock()
-            .unwrap()
-            .push(('c', step.position, step.total));
+        let prompt = ('c', step.position, step.total);
+        self.log.lock().unwrap().push(prompt);
+        if let Some(time) = self.hooks.advance_on_sign.get() {
+            self.clock.store(*time, Ordering::SeqCst);
+        }
         if let Some((exchange, id)) = self.hooks.revoke_on_sign.get() {
             exchange.revoke(id.clone())?;
         }
@@ -78,10 +80,8 @@ impl TrialNative for FakeNative {
         Ok(signature.to_der().as_bytes().to_vec())
     }
     fn sign_quantum(&self, message: Vec<u8>, step: TrialStep) -> Result<Vec<u8>> {
-        self.log
-            .lock()
-            .unwrap()
-            .push(('q', step.position, step.total));
+        let prompt = ('q', step.position, step.total);
+        self.log.lock().unwrap().push(prompt);
         let signature = self
             .pq
             .expanded_key()

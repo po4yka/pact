@@ -41,6 +41,18 @@ class RotationActionsTest {
     }
 
     @Test
+    fun emergencyReplacementRequiresItsOwnConfirmation() {
+        var emergency: Boolean? = null
+        compose.setContent {
+            Themed { Column { GenerationControls(2u, 1, true) { emergency = it } } }
+        }
+        compose.onNodeWithText("Emergency key change").performClick()
+        assertEquals(null, emergency)
+        compose.onNodeWithText("Continue").performClick()
+        assertEquals(true, emergency)
+    }
+
+    @Test
     fun aSavedChallengeIsSharedWithoutStartingANewChange() {
         val peer = Directory().first
         val step = DeviceRotation(RotationPhase.Challenge, byteArrayOf(1, 2))

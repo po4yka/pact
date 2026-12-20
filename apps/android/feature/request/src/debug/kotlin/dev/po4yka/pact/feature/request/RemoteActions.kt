@@ -236,29 +236,29 @@ private fun Comparison(exchange: Exchange, state: RemoteProgress) {
     var channel by remember { mutableStateOf(state.method) }
     var code by remember { mutableStateOf("") }
     val first = state.stage == "first"
-    TransferButton(R.string.remote_code) { shareText(context, state.code) }
-    if (!first && state.stage != "second") return
-    Text(stringResource(R.string.remote_channel))
-    if (first) {
-        ChannelSelection(channel) { channel = it }
-    }
-    OutlinedTextField(
-        value = code,
-        onValueChange = { if (it.length <= 256) code = it },
-        label = { Text(stringResource(R.string.remote_paste)) },
-        modifier = Modifier.sensitiveData(),
-    )
-    TextButton(
-        onClick = {
-            exchange.run(
-                if (first) RemoteCommand.COMPARE else RemoteCommand.SIGN,
-                code.toByteArray(),
-                channel,
-            )
-        },
-        enabled = channel.isNotEmpty() && code.isNotEmpty(),
-    ) {
-        Text(stringResource(if (first) R.string.remote_check else R.string.remote_sign))
+    val command = if (first) RemoteCommand.COMPARE else RemoteCommand.SIGN
+    val action = if (first) R.string.remote_check else R.string.remote_sign
+    Column {
+        TransferButton(R.string.remote_code) { shareText(context, state.code) }
+        if (!first && state.stage != "second") return@Column
+        Text(stringResource(R.string.remote_channel))
+        if (first) {
+            ChannelSelection(channel) { channel = it }
+        }
+        OutlinedTextField(
+            value = code,
+            onValueChange = { if (it.length <= 256) code = it },
+            label = { Text(stringResource(R.string.remote_paste)) },
+            modifier = Modifier.sensitiveData(),
+        )
+        TextButton(
+            onClick = {
+                exchange.run(command, code.toByteArray(), channel)
+            },
+            enabled = channel.isNotEmpty() && code.isNotEmpty(),
+        ) {
+            Text(stringResource(action))
+        }
     }
 }
 

@@ -99,6 +99,10 @@
             exchange: TrialExchange
         ) throws -> PortableResult {
             switch action {
+            case .pendingCount, .changeTrust, .trustHistory, .inspectTrust, .applyTrust:
+                return try trustAction(action, signer: signer, exchange: exchange)
+            case .emergencyCopy(let event):
+                return try .emergency(exchange.emergencyCopy(event: event))
             case .notificationInvitation(let id):
                 let value = try exchange.notificationInvitation(relationshipId: id)
                 return .invitation(code: value.code, tag: value.tag)
@@ -110,14 +114,14 @@
                 guard let signer else { throw TrialError.Unavailable }
                 let name = command == .create || command == .open ? deviceName : channel
                 return try command.apply(exchange, input, name, witness, signer)
-            case .rotation, .startRotation, .advanceRotation:
+            case .deviceKeys, .rotateDevice, .rotation, .startRotation, .advanceRotation:
                 return try rotation(action, signer: signer, exchange: exchange)
             case .introduceContact, .previewIntroduction, .advanceIntroduction,
                 .currentIntroduction, .cancelIntroduction:
                 return try introduction(action, signer: signer, exchange: exchange)
             case .circle, .membership, .report, .inspectReport, .applyReport:
                 return try circle(action, signer: signer, exchange: exchange)
-            case .links, .proof, .admit, .accept:
+            case .inspectDevice, .links, .proof, .admit, .accept:
                 return try enrollment(action, signer: signer, exchange: exchange)
             case .checkLostDevice(let event):
                 return try .checkedLostDevice(exchange.checkLostDevice(event: event))
@@ -152,6 +156,12 @@
             exchange: TrialExchange
         ) throws -> PortableResult {
             switch action {
+            case .deviceKeys:
+                return try .deviceKeys(ReceiveGeneration(exchange.deviceRotation()))
+            case .rotateDevice(let emergency):
+                return try .deviceKeys(
+                    ReceiveGeneration(exchange.startDeviceRotation(emergency: emergency))
+                )
             case .rotation(let id):
                 return try .rotation(DeviceRotation(exchange.currentRotation(relationshipId: id)))
             case .startRotation(let id):
@@ -278,6 +288,8 @@
                     signer: ManagementBridge(signer)
                 )
                 return .admission(event)
+            case .inspectDevice(let event):
+                return try .linkPreview(DeviceLink(exchange.inspectDevice(event: event)))
             case .accept(let event):
                 try exchange.acceptDevice(event: event)
                 return try .links(exchange.deviceLinks().map(DeviceLink.init))
@@ -296,7 +308,8 @@
                 case .pair: try exchange.beginPairing()
                 case .select(let id):
                     let rotation = try DeviceRotation(exchange.currentRotation(relationshipId: id))
-                    if rotation.requestsPaused {
+                    let waiting = try exchange.deviceRotation().pending.contains(id)
+                    if rotation.requestsPaused || waiting {
                         try exchange.beginPairing()
                         pausedRelationship = id
                         break
@@ -304,6 +317,7 @@
                     let resumed = try exchange.select(relationshipId: id)
                     selected = ResumedContact(
                         contact: SavedContact(resumed.contact),
+                        pending: resumed.pending,
                         outgoing: resumed.outgoing,
                         review: resumed.review.map(ApprovalReview.init),
                         reply: resumed.reply
