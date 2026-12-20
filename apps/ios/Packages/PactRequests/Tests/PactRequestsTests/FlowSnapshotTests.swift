@@ -70,7 +70,7 @@ import Testing
     func theCommittedAnswer(variant: SnapshotVariant) {
         for (name, decision) in [("approved", ApprovalDecision.approve), ("declined", .decline)] {
             let screen = NavigationStack {
-                AnswerCommittedView(requester: "Boris", decision: decision, onDone: {})
+                AnswerCommittedView(review: sampleReview(), decision: decision, onDone: {})
             }
             assertScreen(screen, variant, named: "committed-\(name)")
         }

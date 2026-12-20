@@ -25,6 +25,9 @@ sealed interface DecisionState {
     /** The confirmation step of an approval shows the terms again. */
     data object Confirming : DecisionState
 
+    /** The deadline passed before the user started a decision. */
+    data object Expired : DecisionState
+
     /** The system prompts run. [step] is null until the Rust core asks for the first prompt. */
     data class Authorizing(val decision: Decision, val step: AuthorizationStep?) : DecisionState
 
@@ -65,6 +68,15 @@ class DecisionFlow(
             }
         } else {
             sign(decision, from = DecisionState.Reviewing)
+        }
+    }
+
+    /** Only an idle review can expire here. Rust checks a decision already in progress. */
+    internal fun expire() {
+        mutableState.update {
+            if (it == DecisionState.Reviewing || it == DecisionState.Confirming) {
+                DecisionState.Expired
+            } else it
         }
     }
 

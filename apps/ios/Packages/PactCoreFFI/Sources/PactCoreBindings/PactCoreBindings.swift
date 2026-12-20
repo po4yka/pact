@@ -3472,6 +3472,111 @@ public func FfiConverterTypePaymentDetails_lift(_ buf: RustBuffer) throws -> Pay
 
 
 /**
+ * The invalid field of a local payment draft. Contains no input values.
+ */
+
+public enum PaymentField: Equatable, Hashable {
+
+    /**
+     * Decimal amount.
+     */
+    case amount
+    /**
+     * ISO 4217 code.
+     */
+    case currency
+    /**
+     * Payee name.
+     */
+    case beneficiary
+    /**
+     * Bank account.
+     */
+    case account
+    /**
+     * Payment purpose.
+     */
+    case purpose
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension PaymentField: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypePaymentField: FfiConverterRustBuffer {
+    typealias SwiftType = PaymentField
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> PaymentField {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .amount
+
+        case 2: return .currency
+
+        case 3: return .beneficiary
+
+        case 4: return .account
+
+        case 5: return .purpose
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: PaymentField, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case .amount:
+            writeInt(&buf, Int32(1))
+
+
+        case .currency:
+            writeInt(&buf, Int32(2))
+
+
+        case .beneficiary:
+            writeInt(&buf, Int32(3))
+
+
+        case .account:
+            writeInt(&buf, Int32(4))
+
+
+        case .purpose:
+            writeInt(&buf, Int32(5))
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypePaymentField_lift(_ buf: RustBuffer) throws -> PaymentField {
+    return try FfiConverterTypePaymentField.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypePaymentField_lower(_ value: PaymentField) -> RustBuffer {
+    return FfiConverterTypePaymentField.lower(value)
+}
+
+
+
+/**
  * The task of a profile.
  */
 
@@ -4845,6 +4950,30 @@ fileprivate struct FfiConverterOptionTypeDecision: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterOptionTypePaymentField: FfiConverterRustBuffer {
+    typealias SwiftType = PaymentField?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypePaymentField.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypePaymentField.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterOptionSequenceTypeJournalContact: FfiConverterRustBuffer {
     typealias SwiftType = [JournalContact]?
 
@@ -5041,6 +5170,21 @@ fileprivate struct FfiConverterSequenceTypeDecision: FfiConverterRustBuffer {
     }
 }
 /**
+ * Checks the same draft as the payment preview. Returns no field on success.
+ *
+ * # Errors
+ *
+ * A core failure is separate from an invalid field.
+ */
+public func invalidPaymentField(draft: PaymentDraft)throws  -> PaymentField?  {
+    return try  FfiConverterOptionTypePaymentField.lift(try rustCallWithError(FfiConverterTypePactError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_ffi_fn_func_invalid_payment_field(
+        FfiConverterTypePaymentDraft_lower(draft),uniffiCallStatus
+    )
+})
+}
+/**
  * Checks the draft and formats the exact terms for display. This call
  * needs no contact or key. It stores nothing and signs nothing.
  *
@@ -5142,6 +5286,9 @@ private let initializationResult: InitializationResult = {
     let scaffolding_contract_version = ffi_pact_ffi_uniffi_contract_version()
     if bindings_contract_version != scaffolding_contract_version {
         return InitializationResult.contractVersionMismatch
+    }
+    if (uniffi_pact_ffi_checksum_func_invalid_payment_field() != 18673) {
+        return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_ffi_checksum_func_payment_preview() != 5984) {
         return InitializationResult.apiChecksumMismatch

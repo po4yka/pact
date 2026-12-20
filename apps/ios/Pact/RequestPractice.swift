@@ -166,6 +166,7 @@ enum ReplyLesson: CaseIterable {
 }
 
 struct RequestPractice: View {
+    var finish: (() -> Void)?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var index = 0
     @State private var choice: ReplyLesson?
@@ -203,6 +204,16 @@ struct RequestPractice: View {
                 }
             }
             .navigationTitle("Requests")
+            .toolbar {
+                if let finish {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(action: finish) {
+                            Label("Finish practice", systemImage: "xmark")
+                        }
+                        .accessibilityIdentifier("practice.finish")
+                    }
+                }
+            }
             .toolbar {
                 ToolbarItem(placement: .primaryAction) { LocalPaymentPreview() }
             }

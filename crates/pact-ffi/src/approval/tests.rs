@@ -64,6 +64,33 @@ fn release_preview_reports_typed_errors_without_echoing_the_input() {
 }
 
 #[test]
+fn field_errors_match_the_canonical_payment_parser() {
+    assert_eq!(invalid_payment_field(draft()), Ok(None));
+    for (field, value) in [
+        (PaymentField::Currency, "XAU"),
+        (PaymentField::Currency, "gel"),
+        (PaymentField::Amount, "0"),
+        (PaymentField::Amount, "5.001"),
+        (PaymentField::Amount, "184467440737095516.16"),
+        (PaymentField::Beneficiary, ""),
+        (PaymentField::Account, "AB 99"),
+        (PaymentField::Purpose, "bad\u{202e}text"),
+    ] {
+        let mut input = draft();
+        let slot = match field {
+            PaymentField::Currency => &mut input.currency,
+            PaymentField::Amount => &mut input.amount,
+            PaymentField::Beneficiary => &mut input.beneficiary,
+            PaymentField::Account => &mut input.account,
+            PaymentField::Purpose => &mut input.purpose,
+        };
+        *slot = value.to_owned();
+        assert!(payment_preview(input.clone()).is_err());
+        assert_eq!(invalid_payment_field(input), Ok(Some(field)));
+    }
+}
+
+#[test]
 fn a_local_preview_cannot_admit_production_exchange() {
     let before = release_approval_policy().unwrap();
     assert!(!before.can_exchange);

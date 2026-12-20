@@ -113,6 +113,14 @@ private fun InboxRoute(
 ) {
     val state by model.state.collectAsState()
     val book by model.book.collectAsState()
+    state.incoming?.let { request ->
+        val now = rememberMinuteNow(request.expiresAt)
+        if (now >= request.expiresAt) {
+            LaunchedEffect(request) { model.expireIncoming(request, now) }
+        }
+    }
+    val target by model.revocation.collectAsState()
+    target?.let { RevocationDialog(it, model) }
     InboxScreen(
         state,
         book?.selected?.label ?: stringResource(R.string.inbox_contact_label),
@@ -169,21 +177,6 @@ private fun PairingRoute(
 }
 
 @Composable
-private fun PaymentRoute(
-    model: InboxModel,
-    current: RequestRoute.Payment,
-    modifier: Modifier = Modifier,
-) {
-    PaymentScreen(
-        preview = checkNotNull(model.persistent)::preview,
-        close = model::back,
-        modifier = modifier,
-        contact = current.contact.label,
-        send = { draft, deferred -> model.sendPayment(current, draft, deferred) },
-    )
-}
-
-@Composable
 private fun ResultRoute(
     model: InboxModel,
     current: RequestRoute.Result,
@@ -229,6 +222,23 @@ private fun ReviewRoute(
 }
 
 @Composable
+private fun PaymentRoute(
+    model: InboxModel,
+    screen: RequestRoute.Payment,
+    modifier: Modifier = Modifier,
+) {
+    val session = checkNotNull(model.persistent)
+    PaymentScreen(
+        preview = session::preview,
+        diagnose = session::diagnosePayment,
+        close = model::back,
+        modifier = modifier,
+        contact = screen.contact.label,
+        send = { draft, deferred -> model.sendPayment(screen, draft, deferred) },
+    )
+}
+
+@Composable
 private fun SendRoute(
     model: InboxModel,
     screen: RequestRoute.Send,
@@ -238,7 +248,7 @@ private fun SendRoute(
     val context = LocalContext.current
     SendScreen(
         kind = screen.kind,
-        contact = screen.contact?.label,
+        contact = screen.contact,
         content = { tools?.send?.invoke(screen) },
         firstSend = { model.carrierExplanationPending },
         send = {

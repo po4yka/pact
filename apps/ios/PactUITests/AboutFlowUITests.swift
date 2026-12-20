@@ -71,8 +71,8 @@ nonisolated final class AboutFlowUITests: XCTestCase {
             XCTAssertFalse(app.buttons["Create vault"].exists)
         }
         XCTAssertFalse(app.buttons["Rotate encryption key"].exists)
-        app.tabBars.buttons["About"].tap()
-        XCTAssertTrue(app.navigationBars["About Pact"].waitForExistence(timeout: Self.timeout))
+        app.tabBars.buttons["Settings"].tap()
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: Self.timeout))
         tab.tap()
         XCTAssertTrue(app.buttons[title].waitForExistence(timeout: Self.timeout))
     }
@@ -134,9 +134,9 @@ nonisolated final class AboutFlowUITests: XCTestCase {
     func testTheAboutAndProfileScreensPassTheAccessibilityAudit() throws {
         let app = launchWithFakeCore()
         let version = app.staticTexts[Self.versionLabel]
-        let tabBar = app.tabBars.firstMatch
-        XCTAssertTrue(tabBar.waitForExistence(timeout: Self.timeout))
-        XCTAssertLessThanOrEqual(version.frame.maxY, tabBar.frame.minY)
+        let done = app.buttons["Done"]
+        XCTAssertTrue(done.waitForExistence(timeout: Self.timeout))
+        XCTAssertLessThanOrEqual(version.frame.maxY, done.frame.minY)
         try Self.audit(app, for: .all) { _ in false }
 
         profileRow("Pact-Sign-1", in: app).tap()
@@ -189,9 +189,10 @@ nonisolated final class AboutFlowUITests: XCTestCase {
         app.launchArguments = [Self.fakeCoreArgument]
         app.launch()
         openVaultIfNeeded(app)
-        let about = app.tabBars.buttons["About"]
+        let about = app.tabBars.buttons["Settings"]
         XCTAssertTrue(about.waitForExistence(timeout: Self.timeout))
         about.tap()
+        app.buttons["About Pact"].tap()
         XCTAssertTrue(app.navigationBars["About Pact"].waitForExistence(timeout: Self.timeout))
         XCTAssertTrue(app.staticTexts[Self.versionLabel].waitForExistence(timeout: Self.timeout))
         return app

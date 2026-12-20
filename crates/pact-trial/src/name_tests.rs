@@ -95,6 +95,51 @@ fn the_device_name_is_normalized_and_limited() {
     assert_eq!(normal(words).as_deref(), Some("a".repeat(63).as_str()));
 }
 
+/// Names that show as empty space. U+2800 BRAILLE PATTERN BLANK is a
+/// visible-category symbol, and the other characters are invisible.
+const BLANK_NAMES: [&str; 14] = [
+    "\u{2800}",
+    "\u{2800}\u{2800}",
+    " \u{2800} ",
+    "\u{3000}\u{2800}\t",
+    "\u{2800}\u{200d}",
+    "\u{200c}\u{200d}",
+    "\u{3164}",
+    "\u{115f}\u{1160}",
+    "\u{ffa0}",
+    "\u{200b}",
+    "\u{2060}",
+    "\u{feff}",
+    "\u{ad}",
+    "\u{180e}",
+];
+
+#[test]
+fn a_name_that_shows_as_empty_space_is_blank() {
+    for blank in BLANK_NAMES {
+        assert_eq!(crate::trial_device_name(blank.into()), None, "{blank:?}");
+        let a = device(1);
+        assert_eq!(
+            a.offer(blank.into()).unwrap_err(),
+            TrialError::Rejected,
+            "{blank:?}"
+        );
+    }
+}
+
+#[test]
+fn the_receiver_rejects_a_name_that_shows_as_empty_space() {
+    let a = device(1);
+    let b = device(2);
+    a.offer(name("a")).unwrap();
+    let bc = b.offer(name("b")).unwrap();
+    let blank = "\u{2800}\u{2800}";
+    assert_eq!(
+        a.compare(with_name(&bc, &[0x66], blank)).unwrap_err(),
+        TrialError::Rejected
+    );
+}
+
 #[test]
 fn an_offer_needs_a_valid_name_and_a_bad_name_does_not_close() {
     let a = device(1);

@@ -12,7 +12,7 @@ enum VaultPanel: Hashable, CaseIterable {
         switch self {
         case .name: vaultText("Vault name")
         case .data: vaultText("Stored data")
-        case .incoming: vaultText("Incoming requests")
+        case .incoming: vaultText("Key for incoming requests")
         }
     }
 

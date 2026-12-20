@@ -8,6 +8,7 @@ public import SwiftUI
 /// The controls for the local encrypted vault.
 public struct VaultScreen: View {
     private let model: VaultModel
+    private let mode: String?
     private let practice: (WelcomePractice) -> Void
     @Environment(\.scenePhase) private var phase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -15,8 +16,13 @@ public struct VaultScreen: View {
     @State private var help: WelcomeStep?
 
     /// Shows the vault session from the composition root.
-    public init(model: VaultModel, practice: @escaping (WelcomePractice) -> Void) {
+    public init(
+        model: VaultModel,
+        mode: String? = nil,
+        practice: @escaping (WelcomePractice) -> Void
+    ) {
         self.model = model
+        self.mode = mode
         self.practice = practice
     }
 
@@ -36,7 +42,8 @@ public struct VaultScreen: View {
                     step: step,
                     progress: model.welcomePlayback,
                     select: selectStep,
-                    practice: practice
+                    practice: practice,
+                    mode: mode
                 )
             } else {
                 NavigationStack {

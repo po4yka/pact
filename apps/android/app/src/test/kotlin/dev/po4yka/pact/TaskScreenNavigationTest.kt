@@ -42,6 +42,34 @@ class TaskScreenNavigationTest {
     @Config(qualifiers = "w840dp-h720dp")
     fun theNavigationRailHidesOnATaskScreenAndShowsOnTheInbox() = checkHiding()
 
+    @Test
+    @Config(qualifiers = "w360dp-h800dp")
+    fun settingsExercisesReturnToTheLiveDestinationWithoutOpeningTheVault() {
+        compose.setContent {
+            PactTheme {
+                PactNavDisplay(
+                    onLeaveVault = {},
+                    requests = { Text("Live inbox") },
+                    contacts = { Text("Locked contacts") },
+                ) {
+                    Text("Locked vault")
+                }
+            }
+        }
+        fun tap(text: String) {
+            compose.onNodeWithText(text).performSemanticsAction(SemanticsActions.OnClick)
+        }
+        tap("Settings")
+        tap("Read a sample reply")
+        tap("Finish practice")
+        compose.onNodeWithText("Live inbox").assertIsDisplayed()
+        tap("Settings")
+        tap("Compare sample codes")
+        tap("Finish practice")
+        compose.onNodeWithText("Locked contacts").assertIsDisplayed()
+        compose.onNodeWithText("Locked vault").assertDoesNotExist()
+    }
+
     private fun checkHiding() {
         val task = mutableStateOf(false)
         compose.setContent {

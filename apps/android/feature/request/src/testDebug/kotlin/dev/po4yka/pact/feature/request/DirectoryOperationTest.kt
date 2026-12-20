@@ -7,6 +7,7 @@ import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.ResumedContact
 import dev.po4yka.pact.core.ffi.SavedContact
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -26,9 +27,43 @@ class DirectoryOperationTest {
         val action = DirectoryOperation(model, checkNotNull(model.book.value))
         model.select(engine.first)
         runCurrent()
+        val selected = model.book.value
         action.run(1) { error("A stale prompt ran") }
+        action.refreshOnClose()
         runCurrent()
+        assertEquals(selected, model.book.value)
         assertEquals(engine.first, model.book.value?.selected)
+    }
+
+    @Test
+    fun closingADeviceTaskReloadsTheDirectoryAfterItsFinalWrite() = runTest {
+        val directory = Directory()
+        val introduced = SavedContact(byteArrayOf(3), "Phone", "C")
+        var devices = directory.contacts()
+        val engine =
+            object : PersistentRequests by directory {
+                override suspend fun contacts() = devices
+            }
+        val model = InboxModel(engine, this, authorizeDirectory = { true })
+        model.unlock()
+        runCurrent()
+        model.select(directory.first)
+        runCurrent()
+        val operation = DirectoryOperation(model, checkNotNull(model.book.value))
+        val write = CompletableDeferred<Unit>()
+        operation.run(1) {
+            write.await()
+            devices = devices.adding(introduced)
+            directory.beginPairing()
+        }
+        operation.refreshOnClose()
+        runCurrent()
+        assertEquals(directory.first, model.book.value?.selected)
+        write.complete(Unit)
+        runCurrent()
+        assertEquals(devices, model.book.value?.devices)
+        assertNull(checkNotNull(model.book.value).selected)
+        assertNull(model.textToSend(SendKind.Request))
     }
 
     @Test

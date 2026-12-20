@@ -73,7 +73,24 @@ internal fun IntroductionActions(
 ) {
     var expanded by remember { mutableStateOf(false) }
     TransferButton(R.string.intro_title) { expanded = !expanded }
-    if (!expanded) return
+    fun close() {
+        expanded = false
+        operation.refreshOnClose()
+    }
+    if (expanded)
+        DeviceTask(R.string.intro_title, ::close) {
+            IntroductionContent(book, devices, operation, output, ::close)
+        }
+}
+
+@Composable
+private fun IntroductionContent(
+    book: ContactBook,
+    devices: DeviceEnrollment,
+    operation: DirectoryOperation,
+    output: (DeviceDocument) -> Unit,
+    close: () -> Unit,
+) {
     Text(stringResource(R.string.intro_guide))
     val selected = book.selected
     val deliver: (ContactIntroduction?) -> Unit = { value ->
@@ -103,7 +120,7 @@ internal fun IntroductionActions(
                 ending = false
                 operation.run(R.string.intro_error) {
                     devices.cancelIntroduction()
-                    expanded = false
+                    close()
                 }
             },
             { ending = false },
@@ -181,6 +198,19 @@ private fun ReadIntroduction(
     }
 }
 
+internal fun introductionAction(question: Int): Int =
+    when (question) {
+        R.string.intro_start -> R.string.intro_action_start
+        R.string.intro_consent -> R.string.intro_action_consent
+        R.string.intro_disclose -> R.string.intro_action_disclose
+        R.string.intro_offer -> R.string.intro_action_offer
+        R.string.intro_forward -> R.string.intro_action_forward
+        R.string.intro_challenge -> R.string.intro_action_challenge
+        R.string.intro_answer -> R.string.intro_action_answer
+        R.string.intro_finish -> R.string.intro_action_finish
+        else -> error("Unexpected introduction question")
+    }
+
 @Composable
 internal fun IntroductionConfirmation(
     question: Int,
@@ -201,7 +231,7 @@ internal fun IntroductionConfirmation(
         },
         confirmButton = {
             ProtectWindow()
-            TransferButton(R.string.intro_accept, accept)
+            TransferButton(introductionAction(question), accept)
         },
         dismissButton = { TransferButton(R.string.confirm_cancel, cancel) },
     )

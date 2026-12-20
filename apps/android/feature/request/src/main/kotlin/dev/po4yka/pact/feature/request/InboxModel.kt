@@ -10,7 +10,9 @@ import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RequestSession
+import dev.po4yka.pact.core.ffi.RevocationPreview
 import dev.po4yka.pact.core.ffi.SavedContact
+import java.time.Instant
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -70,6 +72,14 @@ class InboxModel(
         if (persistent != null && book.value == null && busy) lock()
     }
 
+    /** A device task can close while its last journal write is still running. */
+    internal fun refreshAfterTask(displayed: ContactBook) {
+        scope.launch {
+            task?.join()
+            withSelection(displayed, ::refresh)
+        }
+    }
+
     /** A tab switch cannot unlock the directory or start a prompt. */
     fun refresh() {
         if (persistent != null && book.value == null) return
@@ -119,7 +129,9 @@ class InboxModel(
                 mutableRoute.value = RequestRoute.Send(SendKind.Request, book.value?.selected)
             } catch (error: RequestException) {
                 fail(error, InboxMessage.RequestFailed)
+                return@launchExclusive
             }
+            directory.refreshHistory()
         }
     }
 
@@ -144,7 +156,7 @@ class InboxModel(
                     mutableRoute.value = RequestRoute.Result(contents.accept(session, capsule))
                 } else {
                     startReview(session.review(capsule), capsule)
-                    directory.refreshBadge(onNewRequest)
+                    directory.refreshHistory(onNewRequest)
                 }
             } catch (error: RequestException) {
                 fail(error, InboxMessage.CouldNotOpen)
@@ -260,8 +272,7 @@ class InboxModel(
     fun back() {
         when (val current = mutableRoute.value) {
             RequestRoute.Inbox -> Unit
-            is RequestRoute.Review ->
-                if (current.flow.state.value !is DecisionState.Authorizing) closeReview()
+            is RequestRoute.Review -> closeReview(current.flow.state.value)
             is RequestRoute.Pairing -> current.model.back()
             is RequestRoute.Proposal,
             is RequestRoute.Payment,
@@ -325,7 +336,7 @@ class InboxModel(
         when (state) {
             is DecisionState.Signed -> {
                 contents.signed(state.answer.bytes)
-                if (pendingBadge != null) launchExclusive { directory.refreshBadge() }
+                if (persistent != null) launchExclusive { directory.refreshHistory() }
             }
             is DecisionState.Failed -> {
                 contents.incomingOpen = false
@@ -340,9 +351,21 @@ class InboxModel(
         }
     }
 
-    private fun closeReview() {
+    private fun closeReview(state: DecisionState) {
+        if (state is DecisionState.Authorizing) return
         flows.stopReview()
         mutableRoute.value = RequestRoute.Inbox
+        if (state == DecisionState.Expired) clearExpiredRequest()
+    }
+
+    internal fun expireIncoming(request: PreparedRequest, now: Instant) {
+        if (route.value != RequestRoute.Inbox || state.value.incoming !== request) return
+        if (now >= request.expiresAt) clearExpiredRequest()
+    }
+
+    private fun clearExpiredRequest() {
+        contents.clear(mutableState.value.historyCount)
+        if (persistent == null) refresh() else book.value?.let(::refreshAfterTask)
     }
 
     private fun finishPairing() {
@@ -388,7 +411,20 @@ class InboxModel(
         }
     }
 
-    internal fun applyRevocation(text: String?) = directory.applyRevocation(text)
+    internal val revocation = contents.revocation.asStateFlow()
+
+    internal fun previewRevocation(event: ByteArray?) = directory.withBook {
+        dismissMessage()
+        directory.previewRevocation(it, event)
+    }
+
+    internal fun dismissRevocation(preview: RevocationPreview) {
+        contents.revocation.compareAndSet(preview, null)
+    }
+
+    internal fun applyRevocation(preview: RevocationPreview) = directory.withBook {
+        contents.applyRevocation(it, preview)
+    }
 
     internal fun restored() {
         lock()
@@ -406,7 +442,7 @@ class InboxModel(
         task = scope.launch {
             try {
                 block()
-                if (route.value == RequestRoute.Inbox) directory.refreshBadge()
+                if (route.value == RequestRoute.Inbox) directory.refreshHistory()
             } catch (_: RequestException) {
                 if (isActive) storageFailed()
             } finally {

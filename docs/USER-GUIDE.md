@@ -11,11 +11,13 @@ Use test data only. Pact checks whether a device that you trust signed an answer
 | Try Pact on one phone | In a release build, open **Contacts** to compare sample codes or **Requests** to check a sample reply. The payment preview checks a draft locally. These exercises create no trusted contact or signed request. |
 | Exchange a test request | Use the main app on two phones with compatible trial builds. On Android, use a debug build. On iPhone, use a debug build with the trial framework. The separate Stage B test app uses a different procedure. |
 
-For an exchange, set a screen lock on both phones. The device must support the signing keys. The local **Vault** and the saved contacts have separate locks. If a practice screen opens from the welcome guide, leave that tab and open it again. A release build cannot exchange requests.
+For an exchange, set a screen lock on both phones. The device must support the signing keys. The local **Vault** and the saved contacts have separate locks. The welcome guide and **Settings** show the build mode. In **Settings**, you can change haptic feedback for this run, repeat an exercise or open **About Pact**. Select **Finish practice** to leave a guided exercise. This action cannot unlock your saved contacts. In local mode, open **Requests** to preview a draft. A release build cannot exchange requests.
 
-In either build, open **Vault** and select **Incoming requests** to check the local recipient key. Use **Check recipient key storage** to check that it matches the vault. **Rotate recipient key** changes that local key. It does not change the key that protects stored data or update a trial contact. For a paired phone, use [Change a receive key](#change-a-receive-key).
+In either build, open **Vault** and select **Key for incoming requests** to check the local recipient key. Use **Check recipient key storage** to check that it matches the vault. **Rotate recipient key** changes that local key. It does not change the key that protects stored data or update a trial contact. For a paired phone, use [Change a receive key](#change-a-receive-key).
 
 For the build steps, see [iOS](../apps/ios/README.md) or [Android](../apps/android/README.md). The rest of this guide describes the trial. Use the same trial version on both phones. Older builds can reject newer saved data. Do not downgrade a phone with trial data.
+
+If you open an invitation without a screen lock, set the lock and open the invitation again. If screen recording is on, stop it first. Pact does not queue blocked imports for the next session.
 
 ## Pair two phones in person
 
@@ -57,11 +59,13 @@ Family and device proposals always have a five-minute window. A future date in a
 ### Transfer a request or reply
 
 - **QR.** Show the QR codes on the send screen. On the other phone, select the sender in **Requests**. Scan the request or, if you have a pending request, scan the reply. Keep the screens in view until all parts arrive. If you start a different message, close the scanner first. You must still review a request and sign your decision.
-- **Text.** Use **Send** and choose a messenger. On the receiving phone, copy the whole message. In Pact, use the paste button on iPhone or **Paste from a message** on Android.
+- **Text.** Check the device name and fingerprint. Select **Send as text** on iPhone or **Share text** on Android and choose a messenger. This step does not confirm delivery. On the receiving phone, copy the whole message. In Pact, use the paste button on iPhone or **Paste from a message** on Android.
 - **File.** Share or save a `.pact` file. Select the paired device to verify a request or reply. A file of the same type can contain a public signed revocation. If Pact asks to apply a revocation when you expect a request, discard the file. After you confirm a revocation, Pact looks for a matching device card in the saved contacts. The signed event determines which device to block, regardless of the current selection.
 - **Bluetooth.** Select send on one phone and receive on the other. Show the Bluetooth code on Android and scan it on iPhone. With two phones on the same platform, either phone can show it. Keep the code private and both apps open. If the transfer stops, start again with a new code.
 
 A messenger can see who exchanged a message and when. Keep signed answers private. A recipient can share them with others. Cancelling a request stops acceptance on your phone. It cannot recall a copy you sent.
+
+Before you apply a signed revocation, compare the device name and full identifier on the confirmation screen with the device you want to block. Cancel if they differ. Pact checks the signed data and the saved contact again when you confirm. A preview alone does not change trust.
 
 ### Notifications and history
 

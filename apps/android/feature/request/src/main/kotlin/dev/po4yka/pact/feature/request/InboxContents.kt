@@ -10,6 +10,7 @@ import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RequestSession
 import dev.po4yka.pact.core.ffi.ResponseResult
 import dev.po4yka.pact.core.ffi.ResumedContact
+import dev.po4yka.pact.core.ffi.RevocationPreview
 import dev.po4yka.pact.core.ffi.SavedContact
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
@@ -114,7 +115,8 @@ internal class InboxContents(
         }
     }
 
-    fun clear() {
+    fun clear(historyCount: Int? = null) {
+        revocation.value = null
         outgoingCapsule?.fill(0)
         answerCapsule?.fill(0)
         incomingCapsule?.fill(0)
@@ -122,25 +124,23 @@ internal class InboxContents(
         answerCapsule = null
         incomingCapsule = null
         incomingOpen = false
-        mutableState.value = InboxState()
+        mutableState.value = InboxState(historyCount = historyCount)
     }
 
-    suspend fun applyRevocation(engine: PersistentRequests, text: String?) {
-        val bytes = RevocationText.decode(text)
-        if (bytes == null) {
-            mutableState.update { state -> state.copy(message = InboxMessage.RevocationFailed) }
-        } else {
-            val message =
-                try {
-                    engine.applyRevocation(bytes)
-                    InboxMessage.Revoked
-                } catch (error: RequestException) {
-                    if (error.failure == RequestFailure.OutcomeUnknown) throw error
-                    InboxMessage.RevocationFailed
-                }
-            reload(engine)
-            mutableState.update { state -> state.copy(message = message) }
-        }
+    val revocation = MutableStateFlow<RevocationPreview?>(null)
+
+    suspend fun applyRevocation(engine: PersistentRequests, preview: RevocationPreview) {
+        if (!revocation.compareAndSet(preview, null)) return
+        val message =
+            try {
+                engine.applyRevocation(preview)
+                InboxMessage.Revoked
+            } catch (error: RequestException) {
+                if (error.failure == RequestFailure.OutcomeUnknown) throw error
+                InboxMessage.RevocationFailed
+            }
+        reload(engine)
+        mutableState.update { it.copy(message = message) }
     }
 
     suspend fun reload(engine: PersistentRequests, requested: SavedContact? = null) {
@@ -151,7 +151,7 @@ internal class InboxContents(
             it.deviceId == (requested?.deviceId ?: current) && it.access != ContactAccess.Paused
         }
         val active = selected?.let { engine.select(it) }
-        clear()
+        clear(mutableState.value.historyCount)
         mutableBook.value = ContactBook(devices, active?.contact, hasIdentity)
         if (active != null) resume(active)
         else if (selected != null)
@@ -163,7 +163,7 @@ internal class InboxContents(
         answerCapsule = active.reply
         incomingOpen = active.review != null
         mutableState.value =
-            InboxState(
+            mutableState.value.copy(
                 hasContact = true,
                 incoming = active.review,
                 outgoing = active.pending,

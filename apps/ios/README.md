@@ -25,7 +25,7 @@ The system tab bar and toolbar use Liquid Glass. When you leave **Vault**, Pact 
 
 The welcome guide opens practice exercises in **Requests** and **Contacts** in English and Russian. Try to distinguish a signed refusal from an invalid reply. Compare pairs of short codes and find the different row. These exercises do not send data, sign decisions, or create a trusted contact. In a trial build, leave the exercise tab and return to open saved contacts.
 
-Select **About** to see how Pact uses each profile.
+Select **Settings** → **About Pact** to see how Pact uses each profile.
 
 ## Structure
 

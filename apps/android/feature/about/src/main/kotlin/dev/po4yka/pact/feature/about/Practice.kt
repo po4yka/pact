@@ -196,7 +196,10 @@ private val exerciseSaver =
     )
 
 @Composable
-internal fun ContactPractice(newExercise: () -> CodeExercise = { CodeExercise() }) {
+internal fun ContactPractice(
+    newExercise: () -> CodeExercise = { CodeExercise() },
+    content: (@Composable () -> Unit)? = null,
+) {
     var exercise by rememberSaveable(stateSaver = exerciseSaver) { mutableStateOf(newExercise()) }
     var chosen by rememberSaveable { mutableStateOf<Int?>(null) }
     val accent = rememberEmphasis(chosen != null)
@@ -206,6 +209,7 @@ internal fun ContactPractice(newExercise: () -> CodeExercise = { CodeExercise() 
         R.string.contact_notice,
         answered = chosen != null,
     ) { summary ->
+        content?.invoke()
         val answer = chosen
         Text(
             stringResource(R.string.contact_instruction),
@@ -240,6 +244,7 @@ private fun CodeChoices(
     accent: State<Float>,
     onChoose: (Int) -> Unit,
 ) {
+    val surface = practiceGroupColor()
     val highlight = MaterialTheme.colorScheme.secondaryContainer
     PracticeGroup {
         exercise.rows.forEachIndexed { index, row ->
@@ -249,7 +254,11 @@ private fun CodeChoices(
                 onClick = if (answer == null) ({ onChoose(number) }) else null,
                 modifier =
                     if (answer != null && number == exercise.difference)
-                        Modifier.drawBehind { drawRect(highlight, alpha = accent.value) }
+                        Modifier.drawBehind {
+                            drawRect(
+                                practiceHighlight(surface, highlight, accent.value),
+                            )
+                        }
                     else Modifier,
             ) {
                 CodeRow(number, row)

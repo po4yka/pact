@@ -18,6 +18,8 @@ internal class DirectoryOperation(private val model: InboxModel, private val boo
     var notice by mutableStateOf<Int?>(null)
     private var busy by mutableStateOf(false)
 
+    fun refreshOnClose() = model.refreshAfterTask(book)
+
     /** Reopen the same pairing after a rejection. A failure to resume must lock the inbox. */
     fun run(failure: Int, block: suspend () -> Unit) {
         model.withSelection(book) {

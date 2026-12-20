@@ -4,8 +4,13 @@ package dev.po4yka.pact
 
 import android.content.ComponentName
 import androidx.activity.ComponentActivity
+import androidx.compose.material3.adaptive.Posture
+import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
@@ -20,6 +25,8 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.window.core.layout.WindowSizeClass
+import androidx.window.core.layout.computeWindowSizeClass
 import com.github.takahirom.roborazzi.captureRoboImage
 import dev.po4yka.pact.core.designsystem.PactTheme
 import org.junit.Assert.assertEquals
@@ -78,6 +85,42 @@ class NavigationLayoutTest {
         compose.assertNavigationSuite(NavigationSuiteType.NavigationBar)
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/navigation_compact_height.png")
+    }
+
+    /** A phone in landscape: the width is expanded, but the compact height gives a bar (#172). */
+    @Test
+    @Config(qualifiers = "w891dp-h411dp")
+    fun landscapePhoneShowsTheNavigationBar() {
+        compose.setContent { PactTheme(darkTheme = false) { PactNavDisplay(onLeaveVault = {}) {} } }
+        compose.waitForIdle()
+        compose.assertNavigationSuite(NavigationSuiteType.NavigationBar)
+        compose.onRoot().assertAccessible()
+    }
+
+    /**
+     * A foldable in the tabletop posture gets a bar. The same window without the posture gets a
+     * rail.
+     */
+    @Test
+    @Config(qualifiers = "w841dp-h673dp")
+    fun tabletopPostureShowsTheNavigationBar() {
+        val window = WindowSizeClass.BREAKPOINTS_V2.computeWindowSizeClass(841f, 673f)
+        var tabletop by mutableStateOf(true)
+        compose.setContent {
+            PactTheme(darkTheme = false) {
+                PactNavDisplay(
+                    onLeaveVault = {},
+                    adaptiveInfo = WindowAdaptiveInfo(window, Posture(isTabletop = tabletop)),
+                ) {}
+            }
+        }
+        compose.waitForIdle()
+        compose.assertNavigationSuite(NavigationSuiteType.NavigationBar)
+        compose.onRoot().assertAccessible()
+
+        tabletop = false
+        compose.waitForIdle()
+        compose.assertNavigationSuite(NavigationSuiteType.NavigationRail)
     }
 
     @Test

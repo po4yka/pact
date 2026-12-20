@@ -13,6 +13,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.po4yka.pact.core.ffi.HistoricalContact
 import dev.po4yka.pact.core.ffi.RecoveredData
@@ -24,6 +25,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+
+private const val RECOVERY_KEY_LENGTH = 64
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -83,6 +86,23 @@ class RecoveryDialogTest {
         compose.onNodeWithText("Blocked").assertDoesNotExist()
         compose.onNodeWithText("Check the old revocation file").performClick()
         assertEquals(true, opened)
+    }
+
+    @Test
+    fun invalidKeyNeverSubmitsThePreviousSecret() {
+        compose.setContent { Themed { RecoveryKeyDialog({}) { error("Unexpected restore") } } }
+        val entry = compose.onNode(hasSetTextAction())
+        val confirm = compose.onNode(hasClickAction() and hasText("Restore archive"))
+        entry.performTextReplacement("a".repeat(RECOVERY_KEY_LENGTH))
+        confirm.assertIsEnabled()
+        entry.performTextReplacement("b".repeat(RECOVERY_KEY_LENGTH + 1))
+        compose.onNodeWithText("The key is too long.", substring = true).assertIsDisplayed()
+        confirm.assertIsNotEnabled()
+        listOf("A", " ", "ы").forEach {
+            entry.performTextReplacement("0".repeat(RECOVERY_KEY_LENGTH - 1) + it)
+            compose.onNodeWithText("Use only digits", substring = true).assertIsDisplayed()
+            confirm.assertIsNotEnabled()
+        }
     }
 
     @Test

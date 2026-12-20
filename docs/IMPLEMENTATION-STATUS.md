@@ -20,7 +20,7 @@ In the tables, **Both** means the feature is in each main app in both build mode
 | --- | --- | --- | --- | --- |
 | Local vault and data key rotation | [Encrypted SQLite records](../crates/pact-vault/src) | Keychain and system authentication | Keystore and system authentication | Both |
 | Local release journal | [Atomic schema upgrade](adr/0048-release-journal.md) | Vault session API | Vault session API | Local storage only. No public exchange or transfer of trial authority. |
-| Local recipient key | [Verify or rotate the vault recipient seed](../crates/pact-ffi/src/vault.rs) | Vault → Incoming requests | Vault → Incoming requests | Both. This key is separate from the data encryption key and the trial journal. |
+| Local recipient key | [Verify or rotate the vault recipient seed](../crates/pact-ffi/src/vault.rs) | Vault → Key for incoming requests | Vault → Key for incoming requests | Both. This key is separate from the data encryption key and the trial journal. |
 | Practice and shortcuts | No signing operation | Exercises, open app, lock vault | Exercises, open app, lock vault | Both |
 | Payment terms | [Shared draft validation](../crates/pact-ffi/src/approval.rs) | Local preview or trial request | Local preview or trial request | Release preview only. Trial can ask for a signed reply. |
 | Remote pairing | [Invitation and confirmation files](../crates/pact-trial/src/remote.rs) | Contacts → Add a contact remotely | Contacts → Add a contact remotely | Trial. [Contact checks only](USER-GUIDE.md#add-a-contact-remotely). |

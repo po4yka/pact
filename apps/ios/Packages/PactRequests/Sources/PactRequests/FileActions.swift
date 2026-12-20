@@ -44,11 +44,6 @@
             await inbox.verify(pending.packet)
         }
 
-        func verifyRevocation() async {
-            guard let pending, pending.revocation, canSwitch else { return }
-            self.pending = nil
-            await update(.applyRevocation(pending.packet))
-        }
     }
 
     extension InboxModel {
@@ -66,7 +61,7 @@
         @State private var nearby = false
         @State private var scan = false
         @State private var importing = false
-        @State private var confirmation = false
+        @State private var preview: RevocationPreview?
 
         var body: some View {
             Section {
@@ -77,9 +72,13 @@
                     ProgressView()
                 } else if let pending = directory.pending {
                     if pending.revocation {
-                        Button(requestsText("Apply this signed revocation?")) {
-                            confirmation = true
+                        Button(requestsText("Check signed revocation")) {
+                            Task {
+                                guard directory.pending?.packet == pending.packet else { return }
+                                preview = await directory.previewRevocation(pending.packet)
+                            }
                         }
+                        .accessibilityIdentifier("revocation.check")
                     } else if let inbox, let contact = inbox.selectedContact {
                         Text(verbatim: contact.name).font(.headline)
                         Text(verbatim: contact.fingerprint).font(.caption.monospaced())
@@ -143,14 +142,11 @@
                 case .failure: directory.invalidFile = true
                 }
             }
-            .confirmationDialog(
-                Text(requestsText("Apply this signed revocation?")),
-                isPresented: $confirmation
-            ) {
-                Button(requestsText("Verify and revoke"), role: .destructive) {
-                    Task { await directory.verifyRevocation() }
+            .modifier(
+                RevocationConfirmation(model: directory, preview: $preview) {
+                    directory.pending = nil
                 }
-            }
+            )
         }
     }
 #endif

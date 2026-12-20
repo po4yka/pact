@@ -4,7 +4,11 @@ package dev.po4yka.pact.feature.request
 
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.RecordStatus
+import dev.po4yka.pact.core.ffi.RequestException
+import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.SavedContact
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -26,15 +30,17 @@ internal class InboxDirectory(
         pendingBadge = post
     }
 
-    suspend fun refreshBadge(onNewRequest: (() -> Unit)? = null) {
+    suspend fun refreshHistory(onNewRequest: (() -> Unit)? = null) {
         val engine = persistent ?: return
+        if (book.value == null) return
         val post = pendingBadge
-        if (post == null) {
-            onNewRequest?.invoke()
-        } else if (book.value != null) {
-            val pending =
-                engine.history().count { it.incoming && it.status == RecordStatus.Reviewing }
-            if (post === pendingBadge) post(pending, onNewRequest != null)
+        if (post == null) onNewRequest?.invoke()
+        val history = engine.history()
+        currentCoroutineContext().ensureActive()
+        mutableState.update { it.copy(historyCount = history.size) }
+        if (post != null && post === pendingBadge) {
+            val pending = history.count { it.incoming && it.status == RecordStatus.Reviewing }
+            post(pending, onNewRequest != null)
         }
     }
 
@@ -79,8 +85,21 @@ internal class InboxDirectory(
         mutableState.update { state -> state.copy(message = InboxMessage.HistoryCleared) }
     }
 
-    fun applyRevocation(text: String?) = withBook {
-        contents.applyRevocation(it, text)
+    suspend fun previewRevocation(engine: PersistentRequests, bytes: ByteArray?) {
+        contents.revocation.value = null
+        val target =
+            try {
+                bytes?.let { engine.previewRevocation(it) }
+            } catch (error: RequestException) {
+                if (error.failure == RequestFailure.OutcomeUnknown) throw error
+                null
+            }
+        currentCoroutineContext().ensureActive()
+        if (target == null) {
+            mutableState.update { it.copy(message = InboxMessage.RevocationFailed) }
+        } else {
+            contents.revocation.value = target
+        }
     }
 
     fun withBook(block: suspend (PersistentRequests) -> Unit) {

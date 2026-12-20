@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 The Pact contributors -->
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources>
     <string name="transfer_close">Закрыть</string>
@@ -11,7 +12,7 @@
     <string name="transfer_select">Сначала выберите контакт и откройте файл снова.</string>
     <string name="transfer_error">Не удалось передать или проверить данные. Проверьте файл и повторите попытку.</string>
     <string name="transfer_saved">Файл сохранён.</string>
-    <string name="transfer_block">Проверить подписанный отзыв? Pact заблокирует соответствующее сохранённое устройство на этом телефоне.</string>
+    <string name="transfer_block">Проверить подпись отзыва и показать найденное устройство?</string>
     <string name="radio_denied">Разрешите доступ к устройствам поблизости для Bluetooth.</string>
     <string name="radio_failed">Передача прервана. Оставьте оба приложения открытыми, проверьте Bluetooth и разрешения и начните заново.</string>
     <string name="radio_sent">Передача завершена. Это не подтверждение решения.</string>
@@ -115,7 +116,14 @@
     <string name="intro_empty">Нет текущего знакомства. Если прошло пять минут, начните заново.</string>
     <string name="intro_stop">Завершить знакомство</string>
     <string name="intro_discard">Сбросить текущий обмен и его сохранённый файл? Уже добавленные контакты останутся.</string>
-    <string name="intro_accept">Подтвердить шаг</string>
+    <string name="intro_action_start">Запросить согласие</string>
+    <string name="intro_action_consent">Разрешить передачу карточки</string>
+    <string name="intro_action_disclose">Передать карточку устройства</string>
+    <string name="intro_action_offer">Начать проверку ключа</string>
+    <string name="intro_action_forward">Переслать подписанное предложение</string>
+    <string name="intro_action_challenge">Проверить связанный телефон</string>
+    <string name="intro_action_answer">Ответить на проверку ключа</string>
+    <string name="intro_action_finish">Добавить это устройство</string>
     <string name="intro_error">Не удалось проверить знакомство. Проверьте выбранный телефон, файл и срок действия.</string>
     <string name="intro_consent">Разрешить основному телефону передать связанному телефону вашу карточку? Она содержит имя, идентификатор устройства и открытые ключи.</string>
     <string name="intro_disclose">Контакт дал согласие. Передать связанному телефону карточку только этого контакта?</string>
@@ -237,4 +245,19 @@
     <string name="radio_background">Приложение приостановлено. Создайте новое приглашение Bluetooth и оставьте оба приложения открытыми.</string>
     <string name="radio_timeout">Время передачи по Bluetooth истекло. Поместите телефоны рядом и повторите с новым кодом.</string>
     <string name="radio_mismatch">Код не соответствует передаче. Один телефон должен отправлять, другой — принимать. Используйте новый код Bluetooth.</string>
+    <string name="device_manage">Устройства и восстановление</string>
+    <string name="device_hide">Скрыть управление устройствами и восстановление</string>
+    <string name="policy_update">Применить подписанное изменение</string>
+    <string name="policy_limit">Разрешить только проверки связи</string>
+    <string name="policy_permit">Разрешить действия по условиям пары</string>
+    <string name="policy_revoke_phone">Отозвать телефон навсегда</string>
+    <string name="device_save_link">Сохранить подписанную связь</string>
+    <string name="generation_confirm">Сменить ключ сейчас</string>
+    <string name="remote_hide">Свернуть инструкцию</string>
+    <string name="remote_collapsed">Свёрнуто</string>
+    <string name="remote_expanded">Развёрнуто</string>
+    <string name="remote_reference">Выберите инструкцию. Этот выбор не подтверждает проверку чата.</string>
+    <string name="remote_length">Код слишком длинный. Введите не более 256 символов.</string>
+    <string name="archive_invalid_digit">Допустимы только цифры 0–9 и строчные латинские буквы a–f. Уберите пробелы.</string>
+    <string name="archive_extra">Ключ слишком длинный. Введите ровно 64 символа.</string>
 </resources>

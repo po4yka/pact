@@ -66,18 +66,18 @@ struct ApprovalConfirmationContent: View {
     private var sentence: LocalizedStringResource {
         switch review.terms {
         case .contactCheck:
-            requestsText("You answer the contact check of \(review.requester).")
+            requestsText("You are about to answer the contact check.")
         case .claimConfirmation:
             requestsText(
-                "You confirm that you asked \(review.requester) for this payment. This is not a payment."
+                "You confirm that you asked for this payment. Pact does not transfer money."
             )
         #if DEBUG
             case .family:
-                requestsText("You agree that \(review.requester) can perform this action.")
+                requestsText("You approve this action.")
             case .device(.admission, _):
-                requestsText("You agree that \(review.requester) can add this device.")
+                requestsText("You approve adding this device.")
             case .device(.revocation, _):
-                requestsText("You agree that \(review.requester) can revoke this device.")
+                requestsText("You approve revoking this device.")
         #endif
         }
     }
@@ -86,6 +86,8 @@ struct ApprovalConfirmationContent: View {
         NavigationStack {
             List {
                 Section {
+                    RequesterIdentity(review: review)
+                        .accessibilityIdentifier("confirm.requester")
                     Text(sentence)
                     PromptCountLine(prompts: review.authorizationPrompts)
                 }

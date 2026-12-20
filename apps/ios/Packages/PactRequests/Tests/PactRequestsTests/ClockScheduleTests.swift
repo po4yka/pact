@@ -96,6 +96,25 @@ private final class SetClock {
         #expect(DeadlineText.minutesRemaining(until: deadline, now: start) == 10)
     }
 
+    @Test func aReturnFromTheBackgroundReadsTheClockAtOnce() async {
+        let deadline = start.addingTimeInterval(600)
+        let clock = SetClock(start)
+        let center = NotificationCenter()
+        let running = run(clock: clock, center: center) { from in
+            RequestFlowView.failureUpdates(until: deadline, from: from)
+        }
+        var iterator = running.iterator
+        defer { running.stop() }
+        #expect(await iterator.next(isolation: #isolation) == start)
+        clock.now = deadline
+        let read = await post(
+            UIApplication.didBecomeActiveNotification,
+            to: center,
+            until: &iterator
+        )
+        #expect(read == deadline)
+    }
+
     @Test func aTimeZoneChangeReadsTheClock() async {
         let clock = SetClock(start)
         let center = NotificationCenter()

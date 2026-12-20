@@ -27,7 +27,8 @@ import kotlinx.collections.immutable.toImmutableList
 internal fun TrialReview.toModel(): PreparedRequest =
     PreparedRequest(
         operationId = OperationId(operationId),
-        requester = requester,
+        requester = requesterFingerprint,
+        requesterFingerprint = requesterFingerprint,
         requesterDevice = requesterDevice,
         requesterTrust = requesterTrust.toModel(),
         terms = terms.toModel(),

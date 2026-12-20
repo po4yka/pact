@@ -103,7 +103,7 @@ class PracticeScreenTest {
 
     @Test
     fun rowsKeepTheirPositionAndTheirValuesDuringTheHighlight() {
-        composeRule.setContent { PactTheme { ContactPractice { sampleExercise } } }
+        composeRule.setContent { PactTheme { ContactPractice(newExercise = { sampleExercise }) } }
         val rows =
             (1..4).map { composeRule.onNodeWithContentDescription("Row $it", substring = true) }
         val bounds = rows.map { it.fetchSemanticsNode().boundsInRoot }
@@ -132,7 +132,7 @@ class PracticeScreenTest {
     @Test
     @Config(qualifiers = "w320dp-h470dp")
     fun smallWindowShowsTheExplanationAndReturnsToTheQuestion() {
-        composeRule.setContent { PactTheme { ContactPractice { sampleExercise } } }
+        composeRule.setContent { PactTheme { ContactPractice(newExercise = { sampleExercise }) } }
         composeRule
             .onNodeWithContentDescription("Row 1", substring = true)
             .performScrollTo()
@@ -172,7 +172,9 @@ class PracticeScreenTest {
     fun eachPossibleMismatchAndEqualCodesStartWithAFreshChoice() {
         val cases = listOf(1, 2, 3, 4, null)
         var index = 0
-        composeRule.setContent { PactTheme { ContactPractice { CodeExercise(cases[index]) } } }
+        composeRule.setContent {
+            PactTheme { ContactPractice(newExercise = { CodeExercise(cases[index]) }) }
+        }
         cases.forEachIndexed { position, row ->
             composeRule.onNodeWithText("Correct").assertDoesNotExist()
             if (row == null) composeRule.onNodeWithText("All rows match").performClick()
@@ -192,7 +194,7 @@ class PracticeScreenTest {
     @Config(qualifiers = "ru-rRU-w320dp-h470dp")
     fun largeTypeKeepsTheFeedbackReachable() {
         RuntimeEnvironment.setFontScale(2f)
-        composeRule.setContent { PactTheme { ContactPractice { sampleExercise } } }
+        composeRule.setContent { PactTheme { ContactPractice(newExercise = { sampleExercise }) } }
         composeRule.onNodeWithText("Все строки совпадают").performScrollTo().performClick()
         composeRule.onNodeWithText("Посмотрите пояснение").assertIsDisplayed()
         composeRule.onNodeWithText("Новые коды").performScrollTo().performClick()

@@ -177,6 +177,8 @@ private fun RestoreArchive(
 @Composable
 internal fun RecoveryKeyDialog(close: () -> Unit, restore: (String) -> Unit) {
     val key = remember { TextFieldState() }
+    var tooLong by remember { mutableStateOf(false) }
+    val badDigit = key.text.any { it !in '0'..'9' && it !in 'a'..'f' }
     ClearOnPause(close)
     AlertDialog(
         onDismissRequest = close,
@@ -188,7 +190,22 @@ internal fun RecoveryKeyDialog(close: () -> Unit, restore: (String) -> Unit) {
                     state = key,
                     label = { Text(stringResource(R.string.archive_key)) },
                     inputTransformation =
-                        InputTransformation { if (length > KEY_LENGTH) revertAllChanges() },
+                        InputTransformation {
+                            tooLong = length > KEY_LENGTH
+                            if (tooLong) revertAllChanges()
+                        },
+                    isError = tooLong || badDigit,
+                    supportingText =
+                        if (tooLong || badDigit)
+                            ({
+                                Text(
+                                    stringResource(
+                                        if (tooLong) R.string.archive_extra
+                                        else R.string.archive_invalid_digit,
+                                    ),
+                                )
+                            })
+                        else null,
                     modifier = Modifier.sensitiveData(),
                     keyboardOptions =
                         KeyboardOptions(
@@ -203,7 +220,7 @@ internal fun RecoveryKeyDialog(close: () -> Unit, restore: (String) -> Unit) {
             ProtectWindow()
             TextButton(
                 onClick = { restore(key.text.toString()) },
-                enabled = validRecoveryKey(key.text),
+                enabled = !tooLong && validRecoveryKey(key.text),
             ) {
                 Text(stringResource(R.string.archive_restore))
             }

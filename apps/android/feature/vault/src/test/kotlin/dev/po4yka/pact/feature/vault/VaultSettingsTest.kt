@@ -360,7 +360,7 @@ class VaultSettingsTest {
         assertSensitive("Encryption key generation 4")
         compose.onRoot().assertAccessible()
         goBack()
-        open("Incoming requests")
+        open("Key for incoming requests")
         assertSensitive("Recipient key generation 3")
         assertSensitive("At the last check, Pact retained recipient key generation 2.")
         compose.onRoot().assertAccessible()
@@ -405,7 +405,7 @@ class VaultSettingsTest {
                 }
             }
         }
-        open("Incoming requests")
+        open("Key for incoming requests")
         val rotate = compose.onNodeWithText("Rotate recipient key")
         compose.onRoot().assertAccessible()
         val confirm = compose.onNodeWithText("Confirm recipient key rotation")

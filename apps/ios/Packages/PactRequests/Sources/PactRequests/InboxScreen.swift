@@ -74,6 +74,25 @@ struct InboxScreen: View {
             }
             endSessionButton
         }
+        .toolbar {
+            if let directory { LockJournal(model: directory) }
+        }
+        .disabled(directory?.busy == true)
+        .task(id: model.route == .inbox ? model.incoming?.expiresAt : nil) {
+            guard model.route == .inbox, let deadline = model.incoming?.expiresAt else { return }
+            if let now {
+                model.expireIncomingIfNeeded(at: now)
+                return
+            }
+            await ClockSchedule.run(
+                updates: { RequestFlowView.failureUpdates(until: deadline, from: $0) },
+                clockChanges: ClockSchedule.clockChanges(),
+                publish: { model.expireIncomingIfNeeded(at: $0) }
+            )
+        }
+        .onChange(of: model.incoming == nil && !model.outgoing) { _, empty in
+            if empty { cancelling = false }
+        }
         .navigationTitle(Text(requestsText("Requests")))
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: model.message) { _, message in

@@ -89,19 +89,20 @@ internal fun ConfirmationDialog(model: ReviewModel, approve: () -> Unit, cancel:
 @Composable
 private fun ConfirmationTerms(model: ReviewModel) {
     val request = model.request
+    RequestIdentity(model)
     when (val terms = request.terms) {
         is Consent -> {
-            Text(stringResource(terms.question(), request.requester), Modifier.sensitiveData())
+            Text(stringResource(terms.question()), Modifier.sensitiveData())
             ConsentDetails(terms, dialog = true)
         }
         RequestTerms.ContactCheck ->
             Text(
-                stringResource(R.string.confirm_contact_check, request.requester),
+                stringResource(R.string.confirm_contact_check),
                 Modifier.sensitiveData(),
             )
         is RequestTerms.ClaimConfirmation -> {
             Text(
-                stringResource(R.string.confirm_claim, request.requester),
+                stringResource(R.string.confirm_claim),
                 Modifier.sensitiveData(),
             )
             DialogTerm(
@@ -115,6 +116,16 @@ private fun ConfirmationTerms(model: ReviewModel) {
             DialogTerm(stringResource(R.string.terms_purpose), terms.purpose)
         }
     }
+}
+
+@Composable
+internal fun RequestIdentity(model: ReviewModel) {
+    val id = model.request.requesterFingerprint
+    if (id == null) {
+        DialogTerm(stringResource(R.string.request_origin), model.request.requester)
+    }
+    DialogTerm(stringResource(R.string.device_reported), model.contact.deviceName)
+    if (id != null) DialogTerm(stringResource(R.string.device_fingerprint), id)
 }
 
 /**

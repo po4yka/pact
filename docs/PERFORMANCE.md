@@ -31,8 +31,8 @@ The module `apps/android/benchmark` has the Macrobenchmark tests. The class `Mot
 | `aboutDiscDragAndRelease` | On About, two fast drags of the disc, then two taps. The release spring uses the drag velocity. |
 | `vaultEntry` | On the Welcome lesson, tap "Go to vault". The vault entry disc plays its entrance on the screen that creates the vault. The measure block also contains the exit of the lesson and the entrance of the navigation bar. Each iteration starts a new process in the setup block, because the disc plays the entrance once for each vault view model. |
 | `profileOpenAndPredictiveBack` | On About, open the "Digital signatures" profile, then close it with a back swipe from the left edge. |
-| `predictiveBackFromAbout` | On About, go back to Vault with a back swipe from the left edge. |
-| `tabSwitches` | Select Requests, Contacts, About, and Vault in the navigation bar. |
+| `predictiveBackFromAbout` | On About, go back to Settings with a back swipe from the left edge. |
+| `tabSwitches` | Select Requests, Contacts, Settings, and Vault in the navigation bar. |
 | `codeComparison` | In Contacts, choose "All rows match", read the result, and select "New codes". |
 | `replyPractice` | In Requests, choose "Request declined" for all five examples and start again. |
 
@@ -89,7 +89,7 @@ The class `MotionPerformanceUITests` in `apps/ios/PactUITests` measures the two 
 | `testAboutDiscDragAndRelease` | `XCTHitchMetric` | On About, two fast drags of the disc, then two taps. |
 | `testVaultEntry` | `XCTHitchMetric` | On the Welcome lesson, tap "Go to vault". The vault entry disc plays its entrance on the screen that creates the vault. The measured interval also contains the exit of the lesson and the entrance of the tab bar. Each iteration launches the application again; the launch is not in the measured interval. |
 | `testProfileZoomAndBackSwipe` | `XCTHitchMetric`, `XCTOSSignpostMetric.navigationTransitionMetric`, `XCTOSSignpostMetric.customNavigationTransitionMetric` | On About, open the "Digital signatures" profile with the zoom transition, then close it with a swipe from the leading edge. |
-| `testTabSwitches` | `XCTHitchMetric` | Select Requests, Contacts, About, and Vault in the tab bar. |
+| `testTabSwitches` | `XCTHitchMetric` | Select Requests, Contacts, Settings, and Vault in the tab bar. |
 | `testCodeComparison` | `XCTHitchMetric` | In Contacts, choose "All rows match", read the result, and select "New codes". |
 | `testReplyPractice` | `XCTHitchMetric` | In Requests, choose "Request declined" for all five examples and start again. |
 

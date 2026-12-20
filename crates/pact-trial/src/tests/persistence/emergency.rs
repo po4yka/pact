@@ -36,7 +36,7 @@ fn another_phone_can_recover_only_the_signed_event_from_paper() {
         copy.device_id,
         b.open().select(id.clone()).unwrap().contact.device_id
     );
-    b.open().apply_revocation(copy.event).unwrap();
+    b.apply_revocation(copy.event).unwrap();
     assert!(b.open().select(id).is_err());
     for i in [0, 12, bytes.len() - 1] {
         let mut damaged = bytes.clone();

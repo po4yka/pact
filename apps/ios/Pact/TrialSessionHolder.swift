@@ -98,6 +98,19 @@
             session = open()
         }
 
+        enum ImportRoute {
+            case requests, contacts, needsLock, unavailable
+        }
+
+        func receive(_ url: URL) -> ImportRoute {
+            guard !captured else { return .unavailable }
+            prepare()
+            guard secure else { return .needsLock }
+            guard let saved = session?.saved else { return .unavailable }
+            saved.receive(url)
+            return url.pathExtension.lowercased() == "pactinvite" ? .contacts : .requests
+        }
+
         /// The process entered the background. An open prompt is cancelled
         /// even when the session survives.
         func enterBackground() {

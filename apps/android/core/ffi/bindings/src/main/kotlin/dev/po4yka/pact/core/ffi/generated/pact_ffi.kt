@@ -825,6 +825,8 @@ internal object IntegrityCheckingUniffiLib {
     }
 
     internal fun ensureInitialized() = Unit
+    external fun uniffi_pact_ffi_checksum_func_invalid_payment_field(
+    ): Int
     external fun uniffi_pact_ffi_checksum_func_payment_preview(
     ): Int
     external fun uniffi_pact_ffi_checksum_func_release_approval_policy(
@@ -923,6 +925,8 @@ internal object UniffiLib {
     ): Unit
     external fun uniffi_pact_ffi_fn_init_callback_vtable_vaultfilesprovider(`vtable`: UniffiVTableCallbackInterfaceVaultFilesProvider,
     ): Unit
+    external fun uniffi_pact_ffi_fn_func_invalid_payment_field(`draft`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
     external fun uniffi_pact_ffi_fn_func_payment_preview(`draft`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_ffi_fn_func_release_approval_policy(uniffi_out_err: Pointer,
@@ -1052,6 +1056,9 @@ private fun uniffiCheckContractApiVersion(lib: IntegrityCheckingUniffiLib) {
 }
 @Suppress("UNUSED_PARAMETER")
 private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
+    if ((lib.uniffi_pact_ffi_checksum_func_invalid_payment_field() and 0xFFFF) != 18673) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_pact_ffi_checksum_func_payment_preview() and 0xFFFF) != 5984) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -3891,6 +3898,61 @@ public object FfiConverterTypePaymentDetails : FfiConverterRustBuffer<PaymentDet
 
 
 /**
+ * The invalid field of a local payment draft. Contains no input values.
+ */
+
+enum class PaymentField {
+
+    /**
+     * Decimal amount.
+     */
+    AMOUNT,
+    /**
+     * ISO 4217 code.
+     */
+    CURRENCY,
+    /**
+     * Payee name.
+     */
+    BENEFICIARY,
+    /**
+     * Bank account.
+     */
+    ACCOUNT,
+    /**
+     * Payment purpose.
+     */
+    PURPOSE;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePaymentField: FfiConverterRustBuffer<PaymentField> {
+    override fun read(buf: ByteBuffer) = try {
+        PaymentField.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: PaymentField) = 4UL
+
+    override fun write(value: PaymentField, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
  * The task of a profile.
  */
 
@@ -4771,6 +4833,38 @@ public object FfiConverterOptionalTypeDecision: FfiConverterRustBuffer<Decision?
 /**
  * @suppress
  */
+public object FfiConverterOptionalTypePaymentField: FfiConverterRustBuffer<PaymentField?> {
+    override fun read(buf: ByteBuffer): PaymentField? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypePaymentField.read(buf)
+    }
+
+    override fun allocationSize(value: PaymentField?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypePaymentField.allocationSize(value)
+        }
+    }
+
+    override fun write(value: PaymentField?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypePaymentField.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterOptionalSequenceTypeJournalContact: FfiConverterRustBuffer<List<JournalContact>?> {
     override fun read(buf: ByteBuffer): List<JournalContact>? {
         if (buf.get().toInt() == 0) {
@@ -4992,6 +5086,25 @@ public object FfiConverterSequenceTypeDecision: FfiConverterRustBuffer<List<Deci
         }
     }
 }
+        /**
+         * Checks the same draft as the payment preview. Returns no field on success.
+         *
+         * # Errors
+         *
+         * A core failure is separate from an invalid field.
+         */
+    @Throws(PactException::class) fun `invalidPaymentField`(`draft`: PaymentDraft): PaymentField? {
+            return FfiConverterOptionalTypePaymentField.lift(
+    uniffiRustCallWithError(PactException) { _status ->
+    UniffiLib.uniffi_pact_ffi_fn_func_invalid_payment_field(
+
+
+        FfiConverterTypePaymentDraft.lower(`draft`),_status)
+}
+    )
+    }
+
+
         /**
          * Checks the draft and formats the exact terms for display. This call
          * needs no contact or key. It stores nothing and signs nothing.

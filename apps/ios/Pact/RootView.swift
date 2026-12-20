@@ -25,10 +25,31 @@ struct RootView: View {
     let approvals: any ApprovalService
     #if DEBUG
         var trial: TrialSessionHolder?
+        @State private var importNotice: String?
     #endif
     @State private var tab = RootTab.vault
     @State private var replyExercise = false
     @State private var codeExercise = false
+
+    @State private var showingAbout = false
+    @Environment(\.openURL) private var openURL
+
+    private var trialEnabled: Bool {
+        #if DEBUG
+            trial != nil
+        #else
+            false
+        #endif
+    }
+
+    private var mode: String {
+        if trialEnabled {
+            return String(localized: "Trial build. Use test requests only.")
+        }
+        return String(
+            localized: "Local mode. You can practise and preview a draft. Exchange is off."
+        )
+    }
 
     var body: some View {
         let selection = Binding(get: { tab }) { next in
@@ -36,13 +57,14 @@ struct RootView: View {
             if next != .requests { replyExercise = false }
             tab.select(next, vault: vault)
         }
+        let practice: (WelcomePractice) -> Void = { exercise in
+            replyExercise = exercise == .replies
+            codeExercise = exercise == .codes
+            selection.wrappedValue = exercise == .codes ? .contacts : .requests
+        }
         TabView(selection: selection) {
             Tab("Vault", systemImage: "lock", value: RootTab.vault) {
-                VaultScreen(model: vault) { exercise in
-                    replyExercise = exercise == .replies
-                    codeExercise = exercise == .codes
-                    selection.wrappedValue = exercise == .codes ? .contacts : .requests
-                }
+                VaultScreen(model: vault, mode: mode, practice: practice)
             }
             Tab("Requests", systemImage: "tray", value: RootTab.requests) { requestsRoot }
             Tab("Contacts", systemImage: "person.2", value: RootTab.contacts) {
@@ -53,13 +75,15 @@ struct RootView: View {
                             showRequests: { selection.wrappedValue = .requests }
                         )
                     } else {
-                        ContactPractice()
+                        ContactPractice(finish: finishCodes)
                     }
                 #else
-                    ContactPractice()
+                    ContactPractice(finish: finishCodes)
                 #endif
             }
-            Tab("About", systemImage: "info.circle", value: RootTab.about) { AboutFlow() }
+            Tab("Settings", systemImage: "gearshape", value: RootTab.about) {
+                settings(practice: practice)
+            }
         }
         .environment(\.hapticFeedbackEnabled, vault.hapticsEnabled)
         #if DEBUG
@@ -71,19 +95,94 @@ struct RootView: View {
                 guard open else { return }
                 RequestPreparation.shared.pending = false
                 guard let trial, !trial.captured else { return }
+                showingAbout = false
                 replyExercise = false
                 selection.wrappedValue = .requests
             }
             .onOpenURL { url in
-                guard url.isFileURL, let trial, !trial.captured else { return }
-                if trial.session == nil { trial.prepare() }
+                guard url.isFileURL, let trial else { return }
+                showingAbout = false
                 replyExercise = false
                 codeExercise = false
-                selection.wrappedValue =
-                    url.pathExtension.lowercased() == "pactinvite" ? .contacts : .requests
-                trial.session?.saved?.receive(url)
+                importNotice = nil
+                switch trial.receive(url) {
+                case .contacts: selection.wrappedValue = .contacts
+                case .requests: selection.wrappedValue = .requests
+                case .needsLock:
+                    selection.wrappedValue = .requests
+                    importNotice = String(
+                        localized: "Set a screen lock, then open the shared item again."
+                    )
+                case .unavailable:
+                    importNotice = String(
+                        localized:
+                            "Pact could not open this item. Stop screen recording if active, then open the item again."
+                    )
+                }
+            }
+            .alert(
+                "Open again",
+                isPresented: Binding(
+                    get: { importNotice != nil },
+                    set: { if !$0 { importNotice = nil } }
+                )
+            ) {
+                Button("Close", role: .cancel) { importNotice = nil }
+            } message: {
+                Text(verbatim: importNotice ?? "")
             }
         #endif
+    }
+
+    private func finishCodes() {
+        codeExercise = false
+        #if DEBUG
+            if trial?.session?.saved != nil { return }
+        #endif
+        tab = .vault
+    }
+
+    private func finishReplies() {
+        replyExercise = false
+        if !trialEnabled { tab = .vault }
+    }
+
+    private func settings(practice: @escaping (WelcomePractice) -> Void) -> some View {
+        @Bindable var vault = vault
+        return NavigationStack {
+            List {
+                Section {
+                    Text(verbatim: mode)
+                    Toggle(isOn: $vault.hapticsEnabled) {
+                        Text("Haptic feedback")
+                        Text("This setting applies until you restart Pact.")
+                    }
+                    if trialEnabled {
+                        Button("System settings for Pact") {
+                            if let url = URL(string: UIApplication.openSettingsURLString) {
+                                openURL(url)
+                            }
+                        }
+                    }
+                }
+                Section("Practice") {
+                    Button("Compare sample codes") { practice(.codes) }
+                    Button("Read a sample reply") { practice(.replies) }
+                }
+                Button("About Pact") { showingAbout = true }
+            }
+            .navigationTitle("Settings")
+            .sheet(isPresented: $showingAbout) {
+                AboutFlow()
+                    .safeAreaInset(edge: .bottom) {
+                        Button("Done") { showingAbout = false }
+                            .buttonStyle(.borderedProminent)
+                            .tint(Color(uiColor: .label))
+                            .foregroundStyle(Color(uiColor: .systemBackground))
+                            .controlSize(.large)
+                    }
+            }
+        }
     }
 
     /// The practice. A debug build with the fake core can show a request
@@ -91,7 +190,7 @@ struct RootView: View {
     @ViewBuilder private var requestsRoot: some View {
         #if DEBUG
             if replyExercise {
-                RequestPractice()
+                RequestPractice(finish: finishReplies)
             } else if let layout = UITestAuditProbeLayout.layout(
                 arguments: ProcessInfo.processInfo.arguments
             ) {
@@ -103,10 +202,10 @@ struct RootView: View {
             } else if let trial {
                 TrialRequestsArea(trial: trial)
             } else {
-                RequestPractice()
+                RequestPractice(finish: finishReplies)
             }
         #else
-            RequestPractice()
+            RequestPractice(finish: finishReplies)
         #endif
     }
 }

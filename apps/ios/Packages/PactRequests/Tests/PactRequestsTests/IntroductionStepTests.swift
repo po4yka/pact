@@ -9,6 +9,18 @@
     @testable import PactRequests
 
     @Suite struct IntroductionStepTests {
+        @Test func confirmationNamesTheActionBeforeEachTransfer() {
+            let steps: [IntroductionStep] = [
+                .consentRequest, .consent, .disclosure, .offer, .forwardedOffer, .challenge,
+                .proof, .acknowledgement,
+            ]
+            let actions = steps.compactMap(\.confirmation)
+            #expect(actions.count == steps.count)
+            #expect(actions.first == requestsText("Allow card sharing"))
+            #expect(actions.last == requestsText("Add this device"))
+            #expect(IntroductionStep.complete.confirmation == nil)
+        }
+
         @Test func consentPrecedesDisclosureAndTheDirectExchangeBypassesThePrimary() {
             #expect(
                 IntroductionStep(rawValue: 1)?.question

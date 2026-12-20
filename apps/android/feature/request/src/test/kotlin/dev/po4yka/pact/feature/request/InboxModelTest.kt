@@ -8,6 +8,7 @@ import dev.po4yka.pact.core.ffi.DecisionException
 import dev.po4yka.pact.core.ffi.DecisionFailure
 import dev.po4yka.pact.core.ffi.OperationId
 import dev.po4yka.pact.core.ffi.PairingCode
+import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.QrKind
 import dev.po4yka.pact.core.ffi.QrParts
@@ -17,6 +18,7 @@ import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RequestSession
 import dev.po4yka.pact.core.ffi.ResponseResult
 import dev.po4yka.pact.core.ffi.SignedAnswer
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -260,6 +262,56 @@ class InboxModelTest {
         model.openIncoming()
         assertTrue(model.route.value is RequestRoute.Review)
         assertEquals(listOf("review"), session.calls)
+    }
+
+    @Test
+    fun onlyTheDisplayedInboxRequestExpiresAtItsDeadline() = runModelTest {
+        val model = model(FakeSession())
+        model.paste(CapsuleText.encode(REQUEST_BYTES))
+        advanceUntilIdle()
+        val incoming = checkNotNull(model.state.value.incoming)
+        model.expireIncoming(incoming, incoming.expiresAt)
+        assertTrue(model.route.value is RequestRoute.Review)
+        model.back()
+        model.expireIncoming(incoming, incoming.expiresAt.minusMillis(1))
+        assertEquals(incoming, model.state.value.incoming)
+        model.expireIncoming(incoming, incoming.expiresAt)
+        advanceUntilIdle()
+        assertNull(model.state.value.incoming)
+        assertTrue(model.state.value.hasContact)
+    }
+
+    @Test
+    fun closingAnExpiredReviewReadsTheSavedContactBeforeTheNextRequest() = runModelTest {
+        val session = FakeSession()
+        val directory = Directory(session)
+        val historyReady = CompletableDeferred<Unit>()
+        val engine =
+            object : PersistentRequests by directory {
+                override suspend fun history() =
+                    directory.history().also { if ("review" in session.calls) historyReady.await() }
+            }
+        val model = InboxModel(engine, scope, authorizeDirectory = { true })
+        model.unlock()
+        advanceUntilIdle()
+        model.select(directory.first)
+        advanceUntilIdle()
+        model.cancel()
+        advanceUntilIdle()
+        model.receivePacket(REQUEST_BYTES.copyOf())
+        advanceUntilIdle()
+        val review = model.route.value as RequestRoute.Review
+        review.flow.expire()
+        model.back()
+        advanceUntilIdle()
+        assertEquals(RequestRoute.Inbox, model.route.value)
+        assertNull(model.state.value.incoming)
+        historyReady.complete(Unit)
+        advanceUntilIdle()
+        assertEquals(directory.first, model.book.value?.selected)
+        model.sendContactCheck()
+        advanceUntilIdle()
+        assertEquals(listOf("review", "request"), session.calls)
     }
 
     @Test

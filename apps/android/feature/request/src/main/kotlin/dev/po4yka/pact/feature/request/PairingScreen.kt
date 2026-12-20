@@ -156,7 +156,16 @@ fun PairingScreen(
 @Composable
 private fun PairingTopBar(step: PairingStep, close: (() -> Unit)?) {
     TopAppBar(
-        title = {},
+        title = {
+            if (step is PairingStep.Compare || step is PairingStep.Confirm) {
+                val code = step.comparedCode()
+                Text(
+                    stringResource(R.string.pairing_compare_title, code.position, code.total),
+                    Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            }
+        },
         navigationIcon = {
             if (close != null && step != PairingStep.Waiting) {
                 IconButton(onClick = close) {
@@ -207,7 +216,6 @@ private fun ColumnScope.CompareStep(
     actions: PairingActions,
 ) {
     var marks by rememberSaveable(code.position) { mutableStateOf<Set<Int>>(HashSet(initialMarks)) }
-    StepTitle(stringResource(R.string.pairing_compare_title, code.position, code.total))
     StepText(stringResource(R.string.pairing_compare_text))
     SplitDisc(code.position, Modifier.size(COMPARE_DISC_SIDE).align(Alignment.CenterHorizontally))
     Column {

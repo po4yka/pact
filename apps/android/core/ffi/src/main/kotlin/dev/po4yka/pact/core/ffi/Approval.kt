@@ -135,7 +135,7 @@ public sealed interface RequestTerms {
 public data class PreparedRequest(
     /** The identifier of the prepared operation. */
     public val operationId: OperationId,
-    /** The local name of the contact who asks. */
+    /** The contact label, or the device fingerprint for a trial request. */
     public val requester: String,
     /** The name of the device of the requester, as the core gives it. */
     public val requesterDevice: String,
@@ -155,6 +155,8 @@ public data class PreparedRequest(
     public val authorizationPrompts: Int,
     /** True if the user committed an approval before (docs/DESIGN.md §5.2.1). */
     public val firstApprovalCommitted: Boolean,
+    /** The full verified device fingerprint when the core supplies it separately. */
+    public val requesterFingerprint: String? = null,
 ) {
     override fun toString(): String = "PreparedRequest(..)"
 }

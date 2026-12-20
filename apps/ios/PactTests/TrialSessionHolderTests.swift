@@ -116,6 +116,21 @@
             if case .inbox(let model) = holder.content { model } else { nil }
         }
 
+        @Test func aBlockedFileDoesNotOpenAContactOrARequestSession() {
+            secure.value = false
+            let trial = holder()
+            let url = URL(fileURLWithPath: "/tmp/blocked.pactinvite")
+            #expect(trial.receive(url) == .needsLock)
+            #expect(opened.value == 0)
+            trial.setCaptured(true)
+            secure.value = true
+            #expect(trial.receive(url) == .unavailable)
+            #expect(opened.value == 0)
+            trial.setCaptured(false)
+            #expect(trial.receive(url) == .unavailable)
+            #expect(opened.value == 1)
+        }
+
         @Test func theLimitIsFiveMinutes() {
             #expect(TrialSessionHolder.backgroundIdleLimit == .seconds(300))
         }

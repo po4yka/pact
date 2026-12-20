@@ -142,6 +142,27 @@ import Testing
         )
     }
 
+    @Test func aDecisionSummaryNeedsAConfirmedMatchingFactAndNoWarning() {
+        let answer = ResultFact(
+            subject: .meaning(intent: .contactCheck, decision: .decline),
+            status: .confirmed
+        )
+        let stale = ResultFact(subject: .keyData(current: false), status: .needsAttention)
+        #expect(
+            ResultPresentation.decisionSummary(for: outcome([answer], decision: .decline)) == answer
+        )
+        #expect(
+            ResultPresentation.decisionSummary(for: outcome([answer], decision: .approve)) == nil
+        )
+        #expect(
+            ResultPresentation.decisionSummary(for: outcome([answer, stale], decision: .decline))
+                == nil
+        )
+        #expect(
+            ResultPresentation.decisionSummary(for: outcome([confirmed], decision: .decline)) == nil
+        )
+    }
+
     @Test func aProblemOutranksAnApproval() {
         let attention = ResultFact(subject: .keyData(current: false), status: .needsAttention)
         let failed = ResultFact(subject: .responseOwner, status: .failed)
@@ -297,4 +318,52 @@ import Testing
         #expect(RequestFlowView.failureUpdates(until: deadline, from: now) == [deadline])
         #expect(RequestFlowView.failureUpdates(until: now, from: deadline).isEmpty)
     }
+}
+
+@Suite struct RequestInputTests {
+    @Test func paymentExamplesUseTheLocalDecimalSeparator() throws {
+        for (language, amount) in [("en", "1200.50"), ("ru", "1200,50")] {
+            var example = try #require(PaymentField.amount.hint)
+            var account = try #require(PaymentField.account.hint)
+            example.locale = Locale(identifier: language)
+            account.locale = example.locale
+            #expect(String(localized: example).contains(amount))
+            #expect(String(localized: account).contains("34"))
+        }
+    }
+
+    @Test func eachInvalidPaymentFieldHasDistinctAdviceInBothLanguages() {
+        let fields: [PaymentField] = [.amount, .currency, .beneficiary, .account, .purpose]
+        for language in ["en", "ru"] {
+            let messages = fields.map { field in
+                var text = field.correction
+                text.locale = Locale(identifier: language)
+                return String(localized: text)
+            }
+            #expect(Set(messages).count == fields.count)
+            #expect(messages.allSatisfy { !$0.isEmpty })
+        }
+    }
+
+    #if DEBUG
+        @Test func archiveEntryKeepsDisplaySeparatorsOutOfTheSubmittedKey() {
+            let key = String(repeating: "0a23b45f", count: 8)
+            #expect(ArchiveKeyEntry.canSubmit(key))
+            let grouped = ArchiveKeyEntry.grouped(key)
+            #expect(grouped.split(separator: " ").count == 8)
+            #expect(grouped.replacingOccurrences(of: " ", with: "") == key)
+            for invalid in [
+                grouped, String(key.dropLast()), key + "f", key.uppercased(),
+                String(key.dropLast()) + "g", String(key.dropLast(2)) + "а",
+            ] {
+                #expect(!ArchiveKeyEntry.canSubmit(invalid))
+            }
+        }
+
+        @Test func remoteInputLimitCountsBytesWithoutChangingTheCode() {
+            #expect(!RemotePanel.codeTooLong(String(repeating: "a", count: 256)))
+            #expect(RemotePanel.codeTooLong(String(repeating: "a", count: 257)))
+            #expect(RemotePanel.codeTooLong(String(repeating: "я", count: 129)))
+        }
+    #endif
 }

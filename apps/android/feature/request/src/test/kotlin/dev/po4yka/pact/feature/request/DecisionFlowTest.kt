@@ -66,6 +66,23 @@ class DecisionFlowTest {
         }
 
     @Test
+    fun expiryStopsAnIdleDecisionAndCannotInterruptAPrompt() = runTest {
+        val decider = FakeDecider()
+        val confirming = flow(decider)
+        confirming.select(Decision.Approve)
+        confirming.expire()
+        confirming.confirm()
+        assertEquals(DecisionState.Expired, confirming.state.value)
+        val signing = flow(decider)
+        signing.select(Decision.Decline)
+        signing.expire()
+        decider.steps.complete(Unit)
+        advanceUntilIdle()
+        assertTrue(signing.state.value is DecisionState.Signed)
+        assertEquals(listOf(OPERATION to Decision.Decline), decider.calls)
+    }
+
+    @Test
     fun aDeclineGoesToTheSystemPromptDirectly() =
         runTest(StandardTestDispatcher()) {
             val decider = FakeDecider()

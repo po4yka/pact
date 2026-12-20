@@ -22,6 +22,18 @@ import Testing
         assertScreen(screen(sampleReview()), variant, named: "claim-first")
     }
 
+    @Test(arguments: SnapshotVariant.all)
+    func aTrialContactCheck(variant: SnapshotVariant) {
+        let fingerprint = "01234567 89abcdef 12345678 9abcdef0 23456789 abcdef01 3456789a bcdef012"
+        let review = sampleReview(
+            terms: .contactCheck,
+            requester: fingerprint,
+            device: "Boris",
+            fingerprint: fingerprint
+        )
+        assertScreen(screen(review), variant, named: "trial-contact")
+    }
+
     @Test(arguments: SnapshotVariant.appearances)
     func theLaterApprovalOfAClaim(variant: SnapshotVariant) {
         assertScreen(

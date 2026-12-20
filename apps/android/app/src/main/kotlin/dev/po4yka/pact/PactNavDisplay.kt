@@ -41,6 +41,7 @@ import dev.po4yka.pact.feature.about.ContactsKey
 import dev.po4yka.pact.feature.about.ProfileKey
 import dev.po4yka.pact.feature.about.ReplyPracticeKey
 import dev.po4yka.pact.feature.about.RequestsKey
+import dev.po4yka.pact.feature.about.SettingsKey
 import dev.po4yka.pact.feature.about.aboutEntries
 import dev.po4yka.pact.feature.about.aboutNavKeys
 import dev.po4yka.pact.feature.about.profilePaneWidth
@@ -72,7 +73,12 @@ internal fun openDestination(stack: MutableList<NavKey>, key: NavKey, onLeaveVau
     if (stack.last() == key) return
     when (key) {
         VaultKey -> stack.subList(1, stack.size).clear()
-        AboutKey,
+        AboutKey -> {
+            if (stack.last() == VaultKey) onLeaveVault()
+            if (stack.last() != SettingsKey) stack.subList(1, stack.size).clear()
+            stack.add(key)
+        }
+        SettingsKey,
         ContactsKey,
         CodesKey,
         ReplyPracticeKey,
@@ -107,19 +113,29 @@ private val WelcomePractice.destination: NavKey
 private val NavKey.destination: NavKey
     get() =
         when (this) {
-            is ProfileKey -> AboutKey
+            AboutKey,
+            is ProfileKey -> SettingsKey
             CodesKey -> ContactsKey
             ReplyPracticeKey -> RequestsKey
             else -> this
         }
 
+/**
+ * Shows the destinations of the app in a navigation suite. [adaptiveInfo] selects the type of the
+ * suite ([navigationSuiteType]). A test sets it to give a posture, for example the tabletop
+ * posture.
+ */
 @Suppress("LongMethod")
 @Composable
 fun PactNavDisplay(
     onLeaveVault: () -> Unit,
     modifier: Modifier = Modifier,
+    haptics: Boolean = true,
+    setHaptics: (Boolean) -> Unit = {},
+    openSystem: () -> Unit = {},
     vaultRequests: Int = 0,
     transferRequests: Int = 0,
+    adaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfoV2(),
     contacts: (@Composable (onTask: (Boolean) -> Unit) -> Unit)? = null,
     requests: (@Composable (onTask: (Boolean) -> Unit) -> Unit)? = null,
     content: @Composable (welcome: WelcomeActions) -> Unit,
@@ -130,10 +146,13 @@ fun PactNavDisplay(
     val requestsHost by rememberUpdatedState(requests)
     val backStack = rememberNavBackStack(navigationStateConfiguration, VaultKey)
     val select: (NavKey) -> Unit = { openDestination(backStack, it, onLeaveVault) }
+    val mode = stringResource(if (TRIAL_AVAILABLE) R.string.mode_trial else R.string.mode_local)
+    val currentHaptics by rememberUpdatedState(haptics)
     val welcome =
         WelcomeActions(
             practice = { exercise -> select(exercise.destination) },
             visible = { visible -> welcomeVisible = visible },
+            mode = mode,
         )
     VaultRequestEffect(vaultRequests) { openDestination(backStack, VaultKey, onLeaveVault) }
     VaultRequestEffect(transferRequests) { openDestination(backStack, RequestsKey, onLeaveVault) }
@@ -141,6 +160,7 @@ fun PactNavDisplay(
     PactDestinations(
         current,
         select,
+        adaptiveInfo,
         modifier,
         showNavigation = !taskScreen && !(current == VaultKey && welcomeVisible),
     ) { split ->
@@ -174,7 +194,20 @@ fun PactNavDisplay(
                     entryProvider =
                         entryProvider {
                             entry<VaultKey> { content(welcome) }
+                            entry<SettingsKey> {
+                                PactSettings(mode, currentHaptics, setHaptics, openSystem, select)
+                            }
                             aboutEntries(
+                                finishCodes = {
+                                    FinishPractice {
+                                        select(if (contactsHost == null) VaultKey else ContactsKey)
+                                    }
+                                },
+                                finishReplies = {
+                                    FinishPractice {
+                                        select(if (requestsHost == null) VaultKey else RequestsKey)
+                                    }
+                                },
                                 paneSelection = pane,
                                 bounds = bounds,
                                 paneModifier = Modifier.backPreview(backProgress),
@@ -219,11 +252,12 @@ internal fun navigationSuiteType(adaptiveInfo: WindowAdaptiveInfo): NavigationSu
 private fun PactDestinations(
     current: NavKey,
     select: (NavKey) -> Unit,
+    adaptiveInfo: WindowAdaptiveInfo,
     modifier: Modifier = Modifier,
     showNavigation: Boolean = true,
     content: @Composable (Boolean) -> Unit,
 ) {
-    val suiteType = navigationSuiteType(currentWindowAdaptiveInfoV2())
+    val suiteType = navigationSuiteType(adaptiveInfo)
     NavigationSuiteScaffold(
         navigationSuiteItems = {
             destinations.forEach { item ->
@@ -249,7 +283,7 @@ private val destinations =
         Destination(VaultKey, R.string.tab_vault, R.drawable.tab_vault),
         Destination(RequestsKey, R.string.tab_requests, R.drawable.tab_requests),
         Destination(ContactsKey, R.string.tab_contacts, R.drawable.tab_contacts),
-        Destination(AboutKey, R.string.tab_about, R.drawable.tab_about),
+        Destination(SettingsKey, R.string.tab_settings, R.drawable.tab_settings),
     )
 
 @Composable
