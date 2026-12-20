@@ -52,7 +52,7 @@ A remote contact can exchange contact checks only. To enable other requests, fin
 
 Unlock saved contacts. Search by device name, fingerprint or private alias. Filter the list by the requests that each device can receive. A paused device needs attention before you can use it again.
 
-Open the device details to check how you added it. Compare the original name and fingerprint before you select a device. A private alias can help you distinguish two similar names. Use up to 64 UTF-8 bytes. Clear the alias to remove it. An alias stays in the local trial journal. It does not change the signed name, permissions or fingerprint.
+Check the pairing method in the contact list. Compare the original name and fingerprint before you select a device. Open the details to set a private alias if two names look similar. Use up to 64 UTF-8 bytes. Clear the alias to remove it. An alias stays in the local trial journal. It does not change the signed name, permissions or fingerprint.
 
 Check the list of saved operations after a restart. Open an item to review the request, check an available reply or continue a device procedure. A saved reply does not prove delivery. Send the original packet again only if the other person needs it and Pact still permits the transfer. If the old route can only receive a reply, wait for that reply. Cancelling on your phone does not cancel a review on another phone.
 
