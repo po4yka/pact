@@ -22,6 +22,7 @@ func sampleReview(
     terms: ApprovalTerms = .claimConfirmation(claimText),
     requester: String = "Boris",
     device: String = "iPhone of Boris",
+    fingerprint: String? = nil,
     trust: RequesterTrust = .verified,
     freshness: ApprovalFreshness = .interactive,
     expiresIn: TimeInterval = 14 * 60 + 30,
@@ -42,7 +43,8 @@ func sampleReview(
         permittedDecisions: decisions,
         authorizationPrompts: prompts,
         firstApprovalCommitted: firstApprovalCommitted,
-        trustedConfirmationRequired: false
+        trustedConfirmationRequired: false,
+        requesterFingerprint: fingerprint
     )
 }
 

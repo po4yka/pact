@@ -30,6 +30,14 @@ struct SendScreen: View {
 
     var body: some View {
         List {
+            if let recipient = model.selectedContact {
+                Section {
+                    DeviceIdentity(name: recipient.name, fingerprint: recipient.fingerprint)
+                        .accessibilityIdentifier("send.recipient")
+                } header: {
+                    Text(requestsText("Recipient"))
+                }
+            }
             Section {
                 Text(
                     requestsText(
@@ -45,7 +53,7 @@ struct SendScreen: View {
                 Button {
                     send(.text)
                 } label: {
-                    Text(requestsText("Send"))
+                    Text(requestsText("Send as text"))
                         .font(.title3.bold())
                         .frame(maxWidth: .infinity)
                 }

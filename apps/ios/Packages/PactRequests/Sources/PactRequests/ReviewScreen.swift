@@ -70,16 +70,16 @@ struct ReviewContent: View {
     private var question: LocalizedStringResource {
         switch review.terms {
         case .contactCheck:
-            requestsText("\(review.requester) asks this device to answer a contact check.")
+            requestsText("Answer this contact check?")
         case .claimConfirmation:
-            requestsText("\(review.requester) asks whether you asked for this payment.")
+            requestsText("Did you ask for this payment?")
         #if DEBUG
             case .family:
-                requestsText("\(review.requester) asks for your approval to perform this action.")
+                requestsText("Do you approve this action?")
             case .device(.admission, _):
-                requestsText("\(review.requester) asks to add this device.")
+                requestsText("Do you approve adding this device?")
             case .device(.revocation, _):
-                requestsText("\(review.requester) asks to revoke this device.")
+                requestsText("Do you approve revoking this device?")
         #endif
         }
     }
@@ -95,7 +95,7 @@ struct ReviewContent: View {
                     .statusRow()
                     .accessibilityIdentifier("review.trust")
             } header: {
-                ContactNames(localName: review.requester, deviceName: review.requesterDevice)
+                RequesterIdentity(review: review)
                     .accessibilityFocused($headerFocused)
                     .accessibilityIdentifier("review.header")
             }

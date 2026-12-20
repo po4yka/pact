@@ -2483,40 +2483,6 @@
         }
       }
     },
-    "%@ asks this device to answer a contact check." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ asks this device to answer a contact check."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ просит это устройство ответить на проверку связи."
-          }
-        }
-      }
-    },
-    "%@ asks whether you asked for this payment." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ asks whether you asked for this payment."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ спрашивает, просили ли вы об этом платеже."
-          }
-        }
-      }
-    },
     "Terms" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2853,40 +2819,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Подтвердите согласие"
-          }
-        }
-      }
-    },
-    "You answer the contact check of %@." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You answer the contact check of %@."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вы отвечаете на проверку связи от %1$@."
-          }
-        }
-      }
-    },
-    "You confirm that you asked %@ for this payment. This is not a payment." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You confirm that you asked %@ for this payment. This is not a payment."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вы подтверждаете, что просили %1$@ об этом платеже. Это не платёж."
           }
         }
       }
@@ -3397,23 +3329,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вы отклонили запрос"
-          }
-        }
-      }
-    },
-    "Send the answer to %@ to complete the check." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Send the answer to %@ to complete the check."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Отправьте ответ контакту %1$@, чтобы завершить проверку."
           }
         }
       }
@@ -7612,108 +7527,6 @@
         }
       }
     },
-    "%@ asks for your approval to perform this action." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ asks for your approval to perform this action."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ просит вашего согласия на это действие."
-          }
-        }
-      }
-    },
-    "%@ asks to add this device." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ asks to add this device."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ просит разрешить добавить это устройство."
-          }
-        }
-      }
-    },
-    "%@ asks to revoke this device." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ asks to revoke this device."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ просит разрешить отозвать доверие к этому устройству."
-          }
-        }
-      }
-    },
-    "You agree that %@ can perform this action." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You agree that %@ can perform this action."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вы согласны, что %@ может выполнить это действие."
-          }
-        }
-      }
-    },
-    "You agree that %@ can add this device." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You agree that %@ can add this device."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вы согласны, что %@ может добавить это устройство."
-          }
-        }
-      }
-    },
-    "You agree that %@ can revoke this device." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You agree that %@ can revoke this device."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вы согласны, что %@ может отозвать доверие к этому устройству."
-          }
-        }
-      }
-    },
     "The device approved the proposed family action." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8509,6 +8322,227 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Не удалось проверить этот шаг. Проверьте файл, код и контакт. Если коды различаются, остановитесь и свяжитесь с человеком независимо."
+          }
+        }
+      }
+    },
+    "Answer this contact check?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Answer this contact check?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ответить на запрос проверки контакта?"
+          }
+        }
+      }
+    },
+    "Did you ask for this payment?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Did you ask for this payment?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы просили об этом платеже?"
+          }
+        }
+      }
+    },
+    "Do you approve this action?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do you approve this action?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы одобряете это действие?"
+          }
+        }
+      }
+    },
+    "Do you approve adding this device?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do you approve adding this device?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы одобряете добавление этого устройства?"
+          }
+        }
+      }
+    },
+    "Do you approve revoking this device?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do you approve revoking this device?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы одобряете отзыв этого устройства?"
+          }
+        }
+      }
+    },
+    "You answer this contact check." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You answer this contact check."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы отвечаете на запрос проверки контакта."
+          }
+        }
+      }
+    },
+    "You confirm that you asked for this payment. This is not a payment." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You confirm that you asked for this payment. This is not a payment."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы подтверждаете, что просили об этом платеже. Это не платёж."
+          }
+        }
+      }
+    },
+    "You approve this action." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You approve this action."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы одобряете это действие."
+          }
+        }
+      }
+    },
+    "You approve adding this device." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You approve adding this device."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы одобряете добавление этого устройства."
+          }
+        }
+      }
+    },
+    "You approve revoking this device." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You approve revoking this device."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы одобряете отзыв этого устройства."
+          }
+        }
+      }
+    },
+    "Send the signed answer to the requester to complete the check." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send the signed answer to the requester to complete the check."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы завершить проверку, отправьте подписанный ответ автору запроса."
+          }
+        }
+      }
+    },
+    "Send as text" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send as text"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправить как текст"
+          }
+        }
+      }
+    },
+    "Recipient" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recipient"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Получатель"
           }
         }
       }
