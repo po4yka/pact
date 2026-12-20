@@ -104,7 +104,9 @@ private fun ResponseResult.verifiedAnswer(): Decision? = decision?.takeIf { answ
     facts.any { fact ->
         fact.status == FactStatus.Confirmed &&
             (fact.subject as? FactSubject.Meaning)?.decision == answer
-    } && facts.none { it.status == FactStatus.Failed }
+    } &&
+        headline == null &&
+        facts.none { it.status == FactStatus.Failed || it.status == FactStatus.NeedsAttention }
 }
 
 /**
