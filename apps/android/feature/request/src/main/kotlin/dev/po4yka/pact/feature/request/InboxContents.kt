@@ -5,7 +5,6 @@ package dev.po4yka.pact.feature.request
 import dev.po4yka.pact.core.ffi.ContactAccess
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.PreparedRequest
-import dev.po4yka.pact.core.ffi.RecordStatus
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RequestSession
@@ -13,8 +12,6 @@ import dev.po4yka.pact.core.ffi.ResponseResult
 import dev.po4yka.pact.core.ffi.ResumedContact
 import dev.po4yka.pact.core.ffi.RevocationPreview
 import dev.po4yka.pact.core.ffi.SavedContact
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 
@@ -29,27 +26,6 @@ internal class InboxContents(
         private set
 
     var incomingOpen = false
-
-    var pendingBadge: ((Int, Boolean) -> Unit)? = null
-        private set
-
-    fun badgeForSession(post: ((Int, Boolean) -> Unit)?) {
-        if (post == null) pendingBadge?.invoke(0, false)
-        pendingBadge = post
-    }
-
-    suspend fun refreshHistory(engine: PersistentRequests?, onNewRequest: (() -> Unit)? = null) {
-        if (engine == null || mutableBook.value == null) return
-        val post = pendingBadge
-        if (post == null) onNewRequest?.invoke()
-        val history = engine.history()
-        currentCoroutineContext().ensureActive()
-        mutableState.update { it.copy(historyCount = history.size) }
-        if (post != null && post === pendingBadge) {
-            val pending = history.count { it.incoming && it.status == RecordStatus.Reviewing }
-            post(pending, onNewRequest != null)
-        }
-    }
 
     fun capsule(kind: SendKind): ByteArray? =
         when (kind) {
@@ -107,7 +83,24 @@ internal class InboxContents(
     }
 
     /** Recheck the expiry, recipient and committed bytes before the handoff. */
-    suspend fun delivery(engine: PersistentRequests?, screen: RequestRoute.Send): ByteArray? {
+    suspend fun deliver(
+        engine: PersistentRequests?,
+        route: MutableStateFlow<RequestRoute>,
+        screen: RequestRoute.Send,
+        share: (ByteArray) -> Unit,
+    ) {
+        val packet = delivery(engine, screen)
+        if (route.value !== screen) return
+        if (packet == null) {
+            route.value = RequestRoute.Inbox
+            mutableState.update { it.copy(message = InboxMessage.NotSendable) }
+        } else share(packet)
+    }
+
+    private suspend fun delivery(
+        engine: PersistentRequests?,
+        screen: RequestRoute.Send,
+    ): ByteArray? {
         val device = screen.contact?.deviceId
         val expected = capsule(screen.kind)?.copyOf() ?: return null
         return try {
@@ -136,23 +129,6 @@ internal class InboxContents(
 
     val revocation = MutableStateFlow<RevocationPreview?>(null)
 
-    suspend fun previewRevocation(engine: PersistentRequests, bytes: ByteArray?) {
-        revocation.value = null
-        val target =
-            try {
-                bytes?.let { engine.previewRevocation(it) }
-            } catch (error: RequestException) {
-                if (error.failure == RequestFailure.OutcomeUnknown) throw error
-                null
-            }
-        currentCoroutineContext().ensureActive()
-        if (target == null) {
-            mutableState.update { it.copy(message = InboxMessage.RevocationFailed) }
-        } else {
-            revocation.value = target
-        }
-    }
-
     suspend fun applyRevocation(engine: PersistentRequests, preview: RevocationPreview) {
         if (!revocation.compareAndSet(preview, null)) return
         val message =
@@ -165,27 +141,6 @@ internal class InboxContents(
             }
         reload(engine)
         mutableState.update { it.copy(message = message) }
-    }
-
-    /** A cancelled signature can leave the old route suspended in the journal. */
-    suspend fun resumeDirectory(engine: PersistentRequests, selected: SavedContact?) {
-        if (selected == null) engine.hasIdentity()
-        else if (engine.select(selected) == null) {
-            reload(engine)
-            mutableState.update { it.copy(message = InboxMessage.RotationPending) }
-        }
-    }
-
-    suspend fun revoke(engine: PersistentRequests, contact: SavedContact) {
-        engine.revoke(contact)
-        reload(engine)
-        mutableState.update { state -> state.copy(message = InboxMessage.Revoked) }
-    }
-
-    suspend fun cancel(engine: PersistentRequests) {
-        engine.cancelPending()
-        reload(engine)
-        mutableState.update { state -> state.copy(message = InboxMessage.Cancelled) }
     }
 
     suspend fun reload(engine: PersistentRequests, requested: SavedContact? = null) {

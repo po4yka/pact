@@ -38,6 +38,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 private const val KEY_LENGTH = 64
+private const val KEY_GROUP_SIZE = 8
 
 internal fun validRecoveryKey(text: CharSequence): Boolean =
     text.length == KEY_LENGTH && text.all { it in '0'..'9' || it in 'a'..'f' }
@@ -117,27 +118,30 @@ private fun ExportArchive(
             },
             { confirm = false },
         )
-    key?.let { secret ->
-        ClearOnPause { key = null }
-        AlertDialog(
-            onDismissRequest = {},
-            title = { Text(stringResource(R.string.archive_key)) },
-            text = {
-                Column(Modifier.verticalScroll(rememberScrollState())) {
-                    Text(stringResource(R.string.archive_store))
-                    Text(
-                        secret.chunked(8).joinToString(" "),
-                        Modifier.sensitiveData(),
-                        fontFamily = FontFamily.Monospace,
-                    )
-                }
-            },
-            confirmButton = {
-                ProtectWindow()
-                TransferButton(R.string.archive_recorded) { key = null }
-            },
-        )
-    }
+    key?.let { secret -> RecoveryKeyNotice(secret) { key = null } }
+}
+
+@Composable
+private fun RecoveryKeyNotice(secret: String, clear: () -> Unit) {
+    ClearOnPause(clear)
+    AlertDialog(
+        onDismissRequest = {},
+        title = { Text(stringResource(R.string.archive_key)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text(stringResource(R.string.archive_store))
+                Text(
+                    secret.chunked(KEY_GROUP_SIZE).joinToString(" "),
+                    Modifier.sensitiveData(),
+                    fontFamily = FontFamily.Monospace,
+                )
+            }
+        },
+        confirmButton = {
+            ProtectWindow()
+            TransferButton(R.string.archive_recorded, clear)
+        },
+    )
 }
 
 @Composable
@@ -174,7 +178,12 @@ private fun RestoreArchive(
 internal fun RecoveryKeyDialog(close: () -> Unit, restore: (String) -> Unit) {
     val key = remember { TextFieldState() }
     var tooLong by remember { mutableStateOf(false) }
-    val badDigit = key.text.any { it !in '0'..'9' && it !in 'a'..'f' }
+    val error =
+        when {
+            tooLong -> R.string.archive_extra
+            key.text.any { it !in '0'..'9' && it !in 'a'..'f' } -> R.string.archive_invalid_digit
+            else -> null
+        }
     ClearOnPause(close)
     AlertDialog(
         onDismissRequest = close,
@@ -190,18 +199,8 @@ internal fun RecoveryKeyDialog(close: () -> Unit, restore: (String) -> Unit) {
                             tooLong = length > KEY_LENGTH
                             if (tooLong) revertAllChanges()
                         },
-                    isError = tooLong || badDigit,
-                    supportingText =
-                        if (tooLong || badDigit)
-                            ({
-                                Text(
-                                    stringResource(
-                                        if (tooLong) R.string.archive_extra
-                                        else R.string.archive_invalid_digit,
-                                    ),
-                                )
-                            })
-                        else null,
+                    isError = error != null,
+                    supportingText = error?.let { message -> { Text(stringResource(message)) } },
                     modifier = Modifier.sensitiveData(),
                     keyboardOptions =
                         KeyboardOptions(

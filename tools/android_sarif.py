@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""Make Android Lint source paths relative to the Git checkout for code scanning."""
+"""Prepare Android Lint and detekt reports for GitHub code scanning."""
 
+import argparse
 import json
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ANDROID = Path("apps/android")
-REPORTS = Path(__file__).resolve().parents[1] / ANDROID / "app/build/reports"
+ROOT = Path(__file__).resolve().parents[1] / ANDROID
 
 
 def rebase(location: dict) -> None:
@@ -43,7 +44,30 @@ def rebase_report(report: dict) -> None:
         visit(run)
 
 
+def deduplicate_detekt(report: dict) -> None:
+    """Keep the first copy of each identical result within a single SARIF run."""
+    for run in report["runs"]:
+        seen = set()
+        unique = []
+        for result in run["results"]:
+            key = json.dumps(result, sort_keys=True)
+            if key not in seen:
+                seen.add(key)
+                unique.append(result)
+        run["results"] = unique
+
+
 if __name__ == "__main__":
-    report = json.loads((REPORTS / "lint-results-release.sarif").read_text(encoding="utf-8"))
-    rebase_report(report)
-    (REPORTS / "lint-github.sarif").write_text(json.dumps(report) + "\n", encoding="utf-8")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--detekt", action="store_true", help="Process detekt instead of Android Lint.")
+    if parser.parse_args().detekt:
+        directory = ROOT / "build/reports/detekt"
+        source, output = "detekt.sarif", "detekt-github.sarif"
+        transform = deduplicate_detekt
+    else:
+        directory = ROOT / "app/build/reports"
+        source, output = "lint-results-release.sarif", "lint-github.sarif"
+        transform = rebase_report
+    report = json.loads((directory / source).read_text(encoding="utf-8"))
+    transform(report)
+    (directory / output).write_text(json.dumps(report) + "\n", encoding="utf-8")

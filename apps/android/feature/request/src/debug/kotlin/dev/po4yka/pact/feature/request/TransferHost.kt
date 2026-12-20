@@ -3,6 +3,7 @@
 package dev.po4yka.pact.feature.request
 
 import android.app.Activity
+import android.content.Context
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.CreateDocument
@@ -32,24 +33,31 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+class TransferPlatform(
+    matrix: (String) -> QrMatrix,
+    scanner: PairingScanner,
+    internal val activity: Class<out Activity>,
+) {
+    internal val radio = RadioUi(matrix, scanner)
+}
+
+class TransferHaptics(internal val enabled: Boolean, internal val apply: (Boolean) -> Unit)
+
 fun transferSlots(
     model: InboxModel,
     input: IncomingTransfer?,
     consumed: () -> Unit,
-    matrix: (String) -> QrMatrix,
-    scanner: PairingScanner,
-    haptics: Boolean,
-    applyHaptics: (Boolean) -> Unit,
-    activity: Class<out Activity>,
+    platform: TransferPlatform,
+    haptics: TransferHaptics,
 ): TransferSlots {
-    val radio = RadioUi(matrix, scanner)
+    val radio = platform.radio
     return TransferSlots(
         receive = { book, directory ->
             key(book) {
                 Column(Modifier.padding(horizontal = 16.dp)) {
                     RemoteActions(model, book, input?.takeIf { it.invitation }, consumed, directory)
                     if (directory) {
-                        ManagementTools(model, book, radio, haptics, applyHaptics)
+                        ManagementTools(model, book, radio, haptics)
                     } else {
                         RecoveryActions(model, book)
                         ReceiveFiles(
@@ -59,7 +67,7 @@ fun transferSlots(
                             consumed,
                             radio,
                         )
-                        NotificationPreference(model, activity)
+                        NotificationPreference(model, platform.activity)
                     }
                 }
             }
@@ -86,8 +94,7 @@ private fun ManagementTools(
     model: InboxModel,
     book: ContactBook,
     radio: RadioUi,
-    haptics: Boolean,
-    applyHaptics: (Boolean) -> Unit,
+    haptics: TransferHaptics,
 ) {
     var managing by remember { mutableStateOf(false) }
     TransferButton(
@@ -98,7 +105,7 @@ private fun ManagementTools(
     if (managing) {
         DeviceActions(model, book)
         CircleActions(model, book)
-        ArchiveActions(model, book, haptics, applyHaptics)
+        ArchiveActions(model, book, haptics.enabled, haptics.apply)
         ScanEmergency(model, radio)
     }
 }
@@ -166,13 +173,7 @@ private fun ReceiveFiles(
     fun receive(value: IncomingTransfer) {
         scope.launch {
             attemptTransfer(failed) {
-                val file =
-                    if (value.uri != null) context.readDocument(value.uri, Document.Packet)
-                    else {
-                        val text = checkNotNull(value.text)
-                        val revoke = RevocationText.decode(text)
-                        encodeFile(revoke ?: checkNotNull(CapsuleText.decode(text)), revoke != null)
-                    }
+                val file = context.packetFile(value)
                 if (value === input && value !== latest) return@attemptTransfer
                 val packet = decodeFile(file)
                 if (value === input && (packet.revocation || book.selected != null)) consumed()
@@ -189,31 +190,46 @@ private fun ReceiveFiles(
     TransferNotice(notice) { notice = null }
     if (book.selected != null) ReceiveQr(model, radio) { received = TransferPacket(it, false) }
     RadioActions(radio, null) { received = decodeFile(it) }
-    received?.let { packet ->
-        val selected = book.selected
-        when {
-            packet.revocation ->
-                TransferConfirm(
-                    stringResource(R.string.transfer_block),
-                    {
-                        received = null
-                        model.withSelection(book) {
-                            model.previewRevocation(packet.packet)
-                        }
-                    },
-                    { received = null },
-                )
-            selected == null -> TransferNotice(R.string.transfer_select) { received = null }
-            else ->
-                TransferConfirm(
-                    stringResource(R.string.transfer_check, selected.label),
-                    {
-                        received = null
-                        model.withSelection(book) { model.receivePacket(packet.packet) }
-                    },
-                    { received = null },
-                )
-        }
+    received?.let { packet -> ConfirmPacket(model, book, packet) { received = null } }
+}
+
+private suspend fun Context.packetFile(value: IncomingTransfer): ByteArray {
+    if (value.uri != null) return readDocument(value.uri, Document.Packet)
+    val text = checkNotNull(value.text)
+    val revoke = RevocationText.decode(text)
+    return encodeFile(revoke ?: checkNotNull(CapsuleText.decode(text)), revoke != null)
+}
+
+@Composable
+private fun ConfirmPacket(
+    model: InboxModel,
+    book: ContactBook,
+    packet: TransferPacket,
+    clear: () -> Unit,
+) {
+    val selected = book.selected
+    when {
+        packet.revocation ->
+            TransferConfirm(
+                stringResource(R.string.transfer_block),
+                {
+                    clear()
+                    model.withSelection(book) {
+                        model.previewRevocation(packet.packet)
+                    }
+                },
+                clear,
+            )
+        selected == null -> TransferNotice(R.string.transfer_select, clear)
+        else ->
+            TransferConfirm(
+                stringResource(R.string.transfer_check, selected.label),
+                {
+                    clear()
+                    model.withSelection(book) { model.receivePacket(packet.packet) }
+                },
+                clear,
+            )
     }
 }
 
@@ -236,7 +252,7 @@ private fun SendFiles(
         savePicker(Document.Packet) { uri ->
             scope.launch {
                 attemptTransfer(failed) {
-                    context.writeDocument(uri, Document.Packet, deliver)
+                    context.writeDocument(uri, Document.Packet, source = deliver)
                     notice = R.string.transfer_saved
                 }
             }

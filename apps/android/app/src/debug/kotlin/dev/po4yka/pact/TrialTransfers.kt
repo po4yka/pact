@@ -6,6 +6,8 @@ import android.content.Context
 import android.content.Intent
 import dev.po4yka.pact.feature.request.InboxModel
 import dev.po4yka.pact.feature.request.IncomingTransfer
+import dev.po4yka.pact.feature.request.TransferHaptics
+import dev.po4yka.pact.feature.request.TransferPlatform
 import dev.po4yka.pact.feature.request.notifyNewRequest
 import dev.po4yka.pact.feature.request.readSharedTransfer
 import dev.po4yka.pact.feature.request.transferSlots
@@ -26,9 +28,6 @@ internal fun trialTransfers(
         model,
         input,
         consumed,
-        ::qrMatrix,
-        checkNotNull(trialScanner),
-        haptics,
-        applyHaptics,
-        MainActivity::class.java,
+        TransferPlatform(::qrMatrix, checkNotNull(trialScanner), MainActivity::class.java),
+        TransferHaptics(haptics, applyHaptics),
     )

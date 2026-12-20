@@ -1,0 +1,117 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.feature.request
+
+import dev.po4yka.pact.core.ffi.PersistentRequests
+import dev.po4yka.pact.core.ffi.RecordStatus
+import dev.po4yka.pact.core.ffi.RequestException
+import dev.po4yka.pact.core.ffi.RequestFailure
+import dev.po4yka.pact.core.ffi.SavedContact
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
+
+/** Directory actions share the exclusive operation and lock state of the inbox. */
+internal class InboxDirectory(
+    private val persistent: PersistentRequests?,
+    private val contents: InboxContents,
+    private val mutableState: MutableStateFlow<InboxState>,
+    private val mutableRoute: MutableStateFlow<RequestRoute>,
+    private val book: StateFlow<ContactBook?>,
+    private val launchExclusive: (suspend () -> Unit) -> Unit,
+) {
+    var pendingBadge: ((Int, Boolean) -> Unit)? = null
+        private set
+
+    fun badgeForSession(post: ((Int, Boolean) -> Unit)?) {
+        if (post == null) pendingBadge?.invoke(0, false)
+        pendingBadge = post
+    }
+
+    suspend fun refreshHistory(onNewRequest: (() -> Unit)? = null) {
+        val engine = persistent ?: return
+        if (book.value == null) return
+        val post = pendingBadge
+        if (post == null) onNewRequest?.invoke()
+        val history = engine.history()
+        currentCoroutineContext().ensureActive()
+        mutableState.update { it.copy(historyCount = history.size) }
+        if (post != null && post === pendingBadge) {
+            val pending = history.count { it.incoming && it.status == RecordStatus.Reviewing }
+            post(pending, onNewRequest != null)
+        }
+    }
+
+    fun unlock(authorizeDirectory: suspend () -> Boolean) {
+        val engine = persistent ?: return
+        if (book.value == null)
+            launchExclusive {
+                if (authorizeDirectory()) contents.reload(engine)
+                else mutableState.update { it.copy(message = InboxMessage.Locked) }
+            }
+    }
+
+    fun select(contact: SavedContact) = withBook { contents.reload(it, contact) }
+
+    /** A cancelled signature can leave the old route suspended in the journal. */
+    suspend fun resumeDirectory(selected: SavedContact?) {
+        val engine = checkNotNull(persistent)
+        if (selected == null) engine.hasIdentity()
+        else if (engine.select(selected) == null) {
+            contents.reload(engine)
+            mutableState.update { it.copy(message = InboxMessage.RotationPending) }
+        }
+    }
+
+    fun revoke(contact: SavedContact) = withBook {
+        it.revoke(contact)
+        contents.reload(it)
+        mutableState.update { state -> state.copy(message = InboxMessage.Revoked) }
+    }
+
+    fun cancel() = withBook {
+        it.cancelPending()
+        contents.reload(it)
+        mutableState.update { state -> state.copy(message = InboxMessage.Cancelled) }
+    }
+
+    fun journal(contact: SavedContact?) {
+        val displayed = book.value ?: return
+        if (contact != null && contact !in displayed.devices) return
+        withBook {
+            val records = it.history()
+            currentCoroutineContext().ensureActive()
+            if (mutableRoute.value == RequestRoute.Inbox && book.value === displayed)
+                mutableRoute.value = RequestRoute.History(records, contact)
+        }
+    }
+
+    fun clearHistory() = withBook {
+        it.clearHistory()
+        mutableRoute.value = RequestRoute.Inbox
+        mutableState.update { state -> state.copy(message = InboxMessage.HistoryCleared) }
+    }
+
+    suspend fun previewRevocation(engine: PersistentRequests, bytes: ByteArray?) {
+        contents.revocation.value = null
+        val target =
+            try {
+                bytes?.let { engine.previewRevocation(it) }
+            } catch (error: RequestException) {
+                if (error.failure == RequestFailure.OutcomeUnknown) throw error
+                null
+            }
+        currentCoroutineContext().ensureActive()
+        if (target == null) {
+            mutableState.update { it.copy(message = InboxMessage.RevocationFailed) }
+        } else {
+            contents.revocation.value = target
+        }
+    }
+
+    fun withBook(block: suspend (PersistentRequests) -> Unit) {
+        if (book.value != null) persistent?.let { launchExclusive { block(it) } }
+    }
+}

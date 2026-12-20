@@ -47,7 +47,7 @@ internal class PeripheralTransfer(private val serviceId: UUID, private val hide:
         val callback =
             object : AdvertiseCallback() {
                 override fun onStartFailure(errorCode: Int) {
-                    requests.close(IllegalStateException())
+                    requests.close(IllegalStateException("BLE advertising failed"))
                 }
             }
         var advertising = false
@@ -133,7 +133,7 @@ internal class PeripheralTransfer(private val serviceId: UUID, private val hide:
 
     override fun onServiceAdded(status: Int, service: BluetoothGattService) {
         if (status == BluetoothGatt.GATT_SUCCESS && service.uuid == serviceId) ready.complete(Unit)
-        else ready.completeExceptionally(IllegalStateException())
+        else ready.completeExceptionally(IllegalStateException("GATT service registration failed"))
     }
 
     @Synchronized
@@ -145,7 +145,7 @@ internal class PeripheralTransfer(private val serviceId: UUID, private val hide:
         )
             connected = device
         else if (connected == device && newState != BluetoothProfile.STATE_CONNECTED)
-            requests.close(IllegalStateException())
+            requests.close(IllegalStateException("BLE peer disconnected"))
     }
 
     @Synchronized
@@ -185,7 +185,12 @@ internal class PeripheralTransfer(private val serviceId: UUID, private val hide:
         valid: Boolean,
     ) {
         if (request.device != connected) return
-        if (!valid || characteristic.uuid != RADIO_PACKET || requests.trySend(request).isFailure)
-            requests.close(IllegalStateException())
+        when {
+            !valid -> requests.close(IllegalStateException("Invalid GATT request"))
+            characteristic.uuid != RADIO_PACKET ->
+                requests.close(IllegalStateException("Unexpected GATT characteristic"))
+            requests.trySend(request).isFailure ->
+                requests.close(IllegalStateException("Cannot queue the GATT request"))
+        }
     }
 }
