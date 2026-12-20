@@ -12,6 +12,12 @@ These tools give the Rust core to the two applications (`docs/ARCHITECTURE.md` Â
 
 The Android application does not use a script of this directory to build the native libraries. The Gradle tasks `:core:ffi:bindings:cargoNdkBuildDebug` and `:core:ffi:bindings:cargoNdkBuildRelease` call `cargo ndk` and fill the generated `jniLibs` directory of each build type. The debug build adds the feature `trial`. The release build has no feature, and it fails when the library exports a symbol with the prefix `uniffi_pact_trial_`.
 
+## Release products
+
+After the Android release build, run `python3 tools/check_release_artifacts.py --android apps/android/app/build/outputs` from the repository root. The check requires both the APK and the AAB. It reads the contents of each archive and requires the core for both ABIs. On iOS, `apps/ios/check-enhanced-security.sh` checks the unsigned Release app, including embedded files. CI and `python3 tools/check.py --all --slow` run these checks.
+
+The [artifact check](../check_release_artifacts.py) looks for known markers of the trial, Stage B, test builds of the vault, and test assets. The production core must have the expected FFI identifiers. A marker scan cannot detect arbitrary changes to a binary. Keep the [feature graph check](../check_release_features.py) and the platform symbol checks.
+
 ## Generated files
 
 `generate-bindings.sh --write` writes these files. They are committed. Do not edit them by hand, and commit them together with the Rust change that causes them.

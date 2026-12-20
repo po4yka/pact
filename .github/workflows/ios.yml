@@ -55,6 +55,9 @@ jobs:
           rustup toolchain install
           tools/packaging/build-xcframework.sh
 
+      - name: Check the unsigned app with the release XCFramework
+        run: apps/ios/check-enhanced-security.sh
+
       - name: Share both checked release slices with this run
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

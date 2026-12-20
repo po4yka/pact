@@ -87,7 +87,7 @@ CI selects one simulator by ID. It downloads the dependencies and calls `build-f
 
 Select the [framework for the build](#select-a-build) before running the scripts. Use `--trial` for the Debug test and sanitizer plans. A build without that flag replaces the framework and excludes the trial tests. Scripts that use a simulator accept `PACT_IOS_DESTINATION`.
 
-The [CI lint job](../../.github/workflows/ios.yml) checks a Release executable with the trial framework present. The [local slow checks](../../tools/check.py) also build the trial framework last. This tests the exclusion of trial symbols from the executable. For a separate check of the normal Release configuration, run both commands below from the repository root. They replace the trial framework and build an unsigned app for a generic device.
+The [CI framework and lint jobs](../../.github/workflows/ios.yml) and [local slow checks](../../tools/check.py) check the unsigned Release app twice. The first build uses the release framework. The second uses the trial framework to test the exclusion of trial symbols from the executable. Both checks inspect the contents of the app bundle. To check the normal Release configuration, run both commands below from the repository root. They replace the trial framework and build an unsigned app for a generic device.
 
 ```bash
 tools/packaging/build-xcframework.sh

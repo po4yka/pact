@@ -129,6 +129,9 @@ jobs:
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: ./gradlew --warning-mode=fail assembleRelease bundleRelease
 
+      - name: Check the release APK and bundle for trial and test code
+        run: python3 ../../tools/check_release_artifacts.py --android app/build/outputs
+
   android-detekt:
     name: android-detekt
     runs-on: ubuntu-24.04
