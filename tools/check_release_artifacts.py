@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import plistlib
+import re
 import sys
 import zipfile
 from collections.abc import Iterator
@@ -31,8 +32,8 @@ FORBIDDEN = (
     b"dev/po4yka/pact/core/ffi/generated/trial/",
     b"dev.po4yka.pact.core.ffi.generated.trial.",
     b"trial_qr_offer_parts.json",
-    b"assets/payments.txt",
-    b"assets/deadlines.txt",
+    b"payments.txt",
+    b"deadlines.txt",
     b"-PactUITest",
     b"TrialRequestSession",
     b"TrialExchange",
@@ -68,6 +69,7 @@ def check_android(package: Path) -> None:
     else:
         raise InvalidArtifact(f"{package}: expected an APK or AAB")
     libraries = {f"{root}lib/{abi}/libpact_ffi.so": machine for abi, machine in ANDROID_ABIS.items()}
+    app_dex = re.compile(re.escape(dex.removesuffix(".dex")) + r"(?:[2-9]|[1-9][0-9]+)?\.dex")
     names: set[str] = set()
     core_call = False
     with zipfile.ZipFile(package) as archive:
@@ -83,7 +85,7 @@ def check_android(package: Path) -> None:
             if name.endswith(".dex"):
                 if not data.startswith(b"dex\n"):
                     raise InvalidArtifact(f"{name}: invalid DEX header")
-                if name.startswith(dex.removesuffix(".dex")) and CORE[0] in data:
+                if app_dex.fullmatch(name) and CORE[0] in data:
                     core_call = True
             if name.rsplit("/", 1)[-1] == "libpact_ffi.so":
                 if (

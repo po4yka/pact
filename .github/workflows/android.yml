@@ -126,10 +126,12 @@ jobs:
         run: ./gradlew --warning-mode=fail verifyRoborazziDebug
 
       - name: Release build
+        id: release
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: ./gradlew --warning-mode=fail assembleRelease bundleRelease
 
       - name: Check the release APK and bundle for trial and test code
+        if: ${{ !cancelled() && steps.release.outcome == 'success' }}
         run: python3 ../../tools/check_release_artifacts.py --android app/build/outputs
 
   android-detekt:

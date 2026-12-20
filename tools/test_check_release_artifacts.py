@@ -60,6 +60,19 @@ class ReleaseProductsTest(unittest.TestCase):
                 with self.assertRaises(check.InvalidArtifact):
                     check.check_android(self.apk)
 
+    def test_binding_must_be_in_an_app_dex(self) -> None:
+        for package, root in ((self.apk, ""), (self.aab, "base/dex/")):
+            with self.subTest(package=package):
+                self.package(package, omit="binding")
+                body = b"dex\n039\0" + check.CORE[0]
+                with zipfile.ZipFile(package, "a") as archive:
+                    archive.writestr(root + "classes-backup.dex", body)
+                with self.assertRaisesRegex(check.InvalidArtifact, "no binding"):
+                    check.check_android(package)
+                with zipfile.ZipFile(package, "a") as archive:
+                    archive.writestr(root + "classes2.dex", body)
+                check.check_android(package)
+
     def test_second_abi_in_a_bundle(self) -> None:
         for marker in (b"uniffi_pact_trial_fn_constructor", b"Pact/test-only-vault/1"):
             with self.subTest(marker=marker):
@@ -109,6 +122,16 @@ class ReleaseProductsTest(unittest.TestCase):
         (self.app / "Info.plist").write_bytes(plistlib.dumps({"CFBundleExecutable": "Other"}))
         with self.assertRaisesRegex(check.InvalidArtifact, "unexpected bundle executable"):
             check.check_ios(self.app)
+
+    def test_ios_test_vectors_in_bundle_resources(self) -> None:
+        for name in ("payments.txt", "Resources/vectors/deadlines.txt"):
+            with self.subTest(name=name):
+                asset = self.app / name
+                asset.parent.mkdir(parents=True, exist_ok=True)
+                asset.write_bytes(b"")
+                with self.assertRaisesRegex(check.InvalidArtifact, "contains"):
+                    check.check_ios(self.app)
+                asset.unlink()
 
     def test_nested_ios_libraries(self) -> None:
         library = self.app / "Frameworks/Unexpected.framework/Unexpected"
