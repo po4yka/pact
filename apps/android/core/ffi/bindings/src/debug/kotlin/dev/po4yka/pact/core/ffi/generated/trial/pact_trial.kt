@@ -6889,9 +6889,9 @@ data class TrialReview (
     val `operationId`: kotlin.ByteArray
     ,
     /**
-     * The name of the contact who asks: the fingerprint of its device.
+     * Full fingerprint of the verified device that sent the request.
      */
-    val `requester`: kotlin.String
+    val `requesterFingerprint`: kotlin.String
     ,
     /**
      * The name of the device of the contact who asks: the device name from
@@ -6977,7 +6977,7 @@ public object FfiConverterTypeTrialReview: FfiConverterRustBuffer<TrialReview> {
 
     override fun allocationSize(value: TrialReview) = (
             FfiConverterByteArray.allocationSize(value.`operationId`) +
-            FfiConverterString.allocationSize(value.`requester`) +
+            FfiConverterString.allocationSize(value.`requesterFingerprint`) +
             FfiConverterString.allocationSize(value.`requesterDevice`) +
             FfiConverterTypeTrialTrustState.allocationSize(value.`requesterTrust`) +
             FfiConverterTypeTrialReviewTerms.allocationSize(value.`terms`) +
@@ -6992,7 +6992,7 @@ public object FfiConverterTypeTrialReview: FfiConverterRustBuffer<TrialReview> {
 
     override fun write(value: TrialReview, buf: ByteBuffer) {
             FfiConverterByteArray.write(value.`operationId`, buf)
-            FfiConverterString.write(value.`requester`, buf)
+            FfiConverterString.write(value.`requesterFingerprint`, buf)
             FfiConverterString.write(value.`requesterDevice`, buf)
             FfiConverterTypeTrialTrustState.write(value.`requesterTrust`, buf)
             FfiConverterTypeTrialReviewTerms.write(value.`terms`, buf)

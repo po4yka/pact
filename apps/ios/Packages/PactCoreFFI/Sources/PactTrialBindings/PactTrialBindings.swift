@@ -5236,9 +5236,9 @@ public struct TrialReview: Equatable, Hashable {
      */
     public let operationId: Data
     /**
-     * The name of the contact who asks: the fingerprint of its device.
+     * Full fingerprint of the verified device that sent the request.
      */
-    public let requester: String
+    public let requesterFingerprint: String
     /**
      * The name of the device of the contact who asks: the device name from
      * its offer, which the pairing confirmed.
@@ -5289,8 +5289,8 @@ public struct TrialReview: Equatable, Hashable {
          * The identifier of the prepared operation (32 bytes).
          */operationId: Data,
         /**
-         * The name of the contact who asks: the fingerprint of its device.
-         */requester: String,
+         * Full fingerprint of the verified device that sent the request.
+         */requesterFingerprint: String,
         /**
          * The name of the device of the contact who asks: the device name from
          * its offer, which the pairing confirmed.
@@ -5324,7 +5324,7 @@ public struct TrialReview: Equatable, Hashable {
          * True if the pinned policy requires a trusted confirmation proof.
          */trustedConfirmationRequired: Bool) {
         self.operationId = operationId
-        self.requester = requester
+        self.requesterFingerprint = requesterFingerprint
         self.requesterDevice = requesterDevice
         self.requesterTrust = requesterTrust
         self.terms = terms
@@ -5354,7 +5354,7 @@ public struct FfiConverterTypeTrialReview: FfiConverterRustBuffer {
         return
             try TrialReview(
                 operationId: FfiConverterData.read(from: &buf),
-                requester: FfiConverterString.read(from: &buf),
+                requesterFingerprint: FfiConverterString.read(from: &buf),
                 requesterDevice: FfiConverterString.read(from: &buf),
                 requesterTrust: FfiConverterTypeTrialTrustState.read(from: &buf),
                 terms: FfiConverterTypeTrialReviewTerms.read(from: &buf),
@@ -5370,7 +5370,7 @@ public struct FfiConverterTypeTrialReview: FfiConverterRustBuffer {
 
     public static func write(_ value: TrialReview, into buf: inout [UInt8]) {
         FfiConverterData.write(value.operationId, into: &buf)
-        FfiConverterString.write(value.requester, into: &buf)
+        FfiConverterString.write(value.requesterFingerprint, into: &buf)
         FfiConverterString.write(value.requesterDevice, into: &buf)
         FfiConverterTypeTrialTrustState.write(value.requesterTrust, into: &buf)
         FfiConverterTypeTrialReviewTerms.write(value.terms, into: &buf)

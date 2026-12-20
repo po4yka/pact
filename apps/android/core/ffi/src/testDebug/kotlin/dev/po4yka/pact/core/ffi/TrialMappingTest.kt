@@ -73,7 +73,7 @@ class TrialMappingTest {
         val review =
             TrialReview(
                 operationId = id,
-                requester = "A1B2 C3D4",
+                requesterFingerprint = "A1B2 C3D4",
                 requesterDevice = "Phone",
                 requesterTrust = TrialTrustState.CHANGE_PENDING,
                 terms = TrialReviewTerms.ContactCheck,
@@ -90,6 +90,7 @@ class TrialMappingTest {
 
         assertEquals(OperationId(id), model.operationId)
         assertEquals("A1B2 C3D4", model.requester)
+        assertEquals("A1B2 C3D4", model.requesterFingerprint)
         assertEquals("Phone", model.requesterDevice)
         assertEquals(TrustState.ChangePending, model.requesterTrust)
         assertEquals(RequestTerms.ContactCheck, model.terms)
@@ -113,7 +114,7 @@ class TrialMappingTest {
             TrialTrustState.entries.map { state ->
                 TrialReview(
                         operationId = id,
-                        requester = "A",
+                        requesterFingerprint = "A",
                         requesterDevice = "D",
                         requesterTrust = state,
                         terms = TrialReviewTerms.ContactCheck,
