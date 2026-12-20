@@ -114,8 +114,9 @@ private val NavKey.destination: NavKey
         }
 
 /**
- * The destinations of the app in a navigation suite. [adaptiveInfo] selects the type of the suite
- * ([navigationSuiteType]). A test sets it to give a posture, for example the tabletop posture.
+ * Shows the destinations of the app in a navigation suite. [adaptiveInfo] selects the type of the
+ * suite ([navigationSuiteType]). A test sets it to give a posture, for example the tabletop
+ * posture.
  */
 @Suppress("LongMethod")
 @Composable

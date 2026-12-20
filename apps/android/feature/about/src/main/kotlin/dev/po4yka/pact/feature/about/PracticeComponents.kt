@@ -36,6 +36,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -129,11 +130,16 @@ private fun PracticeHeading(@StringRes title: Int) {
 internal fun PracticeGroup(content: @Composable ColumnScope.() -> Unit) {
     Surface(
         shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surfaceContainer,
+        color = practiceGroupColor(),
     ) {
         Column(Modifier.fillMaxWidth(), content = content)
     }
 }
+
+/** The color of a [PracticeGroup]. */
+@Composable
+@ReadOnlyComposable
+internal fun practiceGroupColor(): Color = MaterialTheme.colorScheme.surfaceContainer
 
 /**
  * The fill of a highlighted row in a [PracticeGroup] at [fraction] (0 to 1) of its emphasis:
@@ -142,7 +148,7 @@ internal fun PracticeGroup(content: @Composable ColumnScope.() -> Unit) {
  * contrast on [surface] and the contrast on [highlight]. Use neutral colors only (DESIGN.md §2.1).
  */
 internal fun practiceHighlight(surface: Color, highlight: Color, fraction: Float): Color =
-    highlight.copy(alpha = fraction.coerceIn(0f, 1f)).compositeOver(surface)
+    highlight.copy(alpha = highlight.alpha * fraction.coerceIn(0f, 1f)).compositeOver(surface)
 
 /**
  * One row of an answer list. The row is a button while [onClick] is not null. After the answer, the

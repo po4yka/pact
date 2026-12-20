@@ -4,6 +4,7 @@ package dev.po4yka.pact.feature.about
 
 import android.graphics.Bitmap
 import android.graphics.Rect
+import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.graphics.Color
@@ -24,7 +25,6 @@ import com.google.android.apps.common.testing.accessibility.framework.utils.cont
 import dev.po4yka.pact.core.designsystem.PactTheme
 import java.util.Locale
 import kotlin.math.abs
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -54,7 +54,7 @@ class PracticeAccessibilityDeviceTest {
                 ContactPractice(newExercise = { CodeExercise(DIFFERENCE) })
             }
         }
-        compose.onNodeWithText("All rows match").performClick()
+        compose.onNodeWithText("All rows match").performScrollTo().performClick()
         compose.onNodeWithText("Correct answer: Row $DIFFERENCE").assertExists()
         compose.waitForIdle()
 
@@ -62,12 +62,15 @@ class PracticeAccessibilityDeviceTest {
         compose.onNodeWithContentDescription(label, substring = true).performScrollTo()
         compose.waitForIdle()
 
-        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
-        val screenshot =
-            checkNotNull(automation.takeScreenshot()).copy(Bitmap.Config.ARGB_8888, false)
-        val root = checkNotNull(automation.rootInActiveWindow)
-        val row = Rect().also { checkNotNull(root.find(label)).getBoundsInScreen(it) }
-        assertSameColor(highlight, screenshot, row.left - EDGE, row.centerY())
+        val (root, node) = waitForNode(label)
+        val row = Rect().also { node.getBoundsInScreen(it) }
+        val x = row.left - EDGE
+        val y = row.centerY()
+        val screenshot = screenshotWhere(x, y) { sameColor(highlight, it) }
+        assertTrue(
+            "pixel ${Integer.toHexString(screenshot.getPixel(x, y))} at $x, $y",
+            sameColor(highlight, screenshot.getPixel(x, y)),
+        )
         val contrast = textContrast(screenshot, row)
         assertTrue("text contrast $contrast", contrast >= MINIMUM_TEXT_CONTRAST)
 
@@ -91,16 +94,47 @@ class PracticeAccessibilityDeviceTest {
         )
     }
 
-    /** Asserts that the pixel at [x], [y] of [screenshot] is [expected], with a small tolerance. */
-    private fun assertSameColor(expected: Color, screenshot: Bitmap, x: Int, y: Int) {
-        val pixel = screenshot.getPixel(x, y)
-        val argb = expected.toArgb()
-        val message = "pixel ${Integer.toHexString(pixel)} at $x, $y"
-        for (shift in listOf(RED, GREEN, BLUE)) {
-            val difference = abs((pixel shr shift and BYTE) - (argb shr shift and BYTE))
-            assertTrue(message, difference <= TOLERANCE)
+    /**
+     * Takes screenshots until the pixel at [x], [y] satisfies [ready], for at most 5 seconds. The
+     * last frame can arrive on the display after Compose is idle.
+     */
+    private fun screenshotWhere(x: Int, y: Int, ready: (Int) -> Boolean): Bitmap {
+        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
+        val end = SystemClock.uptimeMillis() + SCREENSHOT_TIMEOUT_MS
+        while (true) {
+            val screenshot =
+                checkNotNull(automation.takeScreenshot()).copy(Bitmap.Config.ARGB_8888, false)
+            if (ready(screenshot.getPixel(x, y)) || SystemClock.uptimeMillis() > end) {
+                return screenshot
+            }
+            SystemClock.sleep(SCREENSHOT_INTERVAL_MS)
         }
-        assertEquals(message, BYTE, pixel ushr ALPHA)
+    }
+
+    /**
+     * Returns the root of the active window and the first node in it with a content description
+     * that starts with [prefix]. The node tree of the window can arrive after Compose is idle, so
+     * the function tries again for at most 5 seconds.
+     */
+    private fun waitForNode(prefix: String): Pair<AccessibilityNodeInfo, AccessibilityNodeInfo> {
+        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
+        val end = SystemClock.uptimeMillis() + SCREENSHOT_TIMEOUT_MS
+        while (true) {
+            val root = automation.rootInActiveWindow
+            val node = root?.find(prefix)
+            if (root != null && node != null) return root to node
+            check(SystemClock.uptimeMillis() < end) { "No node with the description $prefix" }
+            SystemClock.sleep(SCREENSHOT_INTERVAL_MS)
+        }
+    }
+
+    /** Returns true when [pixel] is opaque and [expected], with a small tolerance. */
+    private fun sameColor(expected: Color, pixel: Int): Boolean {
+        val argb = expected.toArgb()
+        return pixel ushr ALPHA == BYTE &&
+            listOf(RED, GREEN, BLUE).all {
+                abs((pixel shr it and BYTE) - (argb shr it and BYTE)) <= TOLERANCE
+            }
     }
 
     /**
@@ -142,6 +176,8 @@ class PracticeAccessibilityDeviceTest {
         const val ALPHA = 24
         const val BYTE = 0xFF
         const val TOLERANCE = 2
+        const val SCREENSHOT_TIMEOUT_MS = 5000L
+        const val SCREENSHOT_INTERVAL_MS = 100L
         const val CONTRAST_OFFSET = 0.05f
         const val MINIMUM_TEXT_CONTRAST = 4.5f
     }
