@@ -398,6 +398,7 @@ impl Journal {
         if !self.remote.is_empty() && crate::remote::involves(&self.remote, &pin.peer, id)? {
             self.remote = Secret::default();
         }
+        self.aliases.remove(&pin.id);
         pin.revoked = true;
         pin.evidence = evidence.to_vec();
         pin.live = None;

@@ -57,3 +57,24 @@ fn reject_ambiguous_names_unknown_pins_and_stale_writers() {
             .is_err()
     );
 }
+
+#[test]
+fn revocation_removes_only_the_inaccessible_private_label() {
+    let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    let first = a.link(&b).unwrap();
+    let second = a.link(&c).unwrap();
+    let book = a.open();
+    book.set_contact_alias(first.clone(), Some("Old alias".into()))
+        .unwrap();
+    book.set_contact_alias(second.clone(), Some("Work".into()))
+        .unwrap();
+    book.revoke(first.clone()).unwrap();
+    let saved =
+        crate::journal::Journal::read(zeroize::Zeroizing::new(a.store.load().unwrap())).unwrap();
+    assert!(!saved.aliases.contains_key(first.as_slice()));
+    assert_eq!(
+        saved.aliases.get(second.as_slice()).map(String::as_str),
+        Some("Work")
+    );
+    assert!(a.open().select(first).is_err());
+}
