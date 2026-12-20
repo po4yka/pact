@@ -103,6 +103,23 @@
         }
       }
     },
+    "How can you check a request for money? This example does not link phones or send requests." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How can you check a request for money? This example does not link phones or send requests."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Как проверить просьбу о переводе денег? В учебном примере телефоны не связываются и запросы не отправляются."
+          }
+        }
+      }
+    },
     "The answer is no." : {
       "extractionState" : "manual",
       "localizations" : {

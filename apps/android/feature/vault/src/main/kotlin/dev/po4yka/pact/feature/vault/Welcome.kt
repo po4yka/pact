@@ -32,6 +32,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -213,6 +215,17 @@ internal fun Welcome(
         Spacer(Modifier.weight(1f).heightIn(min = 28.dp))
         WelcomeDrawing(page, if (manual) null else press) { frame.value }
         WelcomeText(type)
+        if (page <= WelcomeStep.Ready) {
+            val ready = page == WelcomeStep.Ready
+            Text(
+                stringResource(R.string.welcome_example),
+                modifier =
+                    Modifier.padding(top = 16.dp)
+                        .then(if (ready) Modifier else Modifier.clearAndSetSemantics {}),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onBackground.copy(alpha = if (ready) 1f else 0f),
+            )
+        }
         if (page == WelcomeStep.Ready && mode != null) {
             Text(mode, Modifier.padding(top = 12.dp), style = MaterialTheme.typography.bodyMedium)
         }

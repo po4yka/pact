@@ -153,6 +153,22 @@ internal data class WelcomeFrame(
         return if (start == end) a else a.toward(end.device(right), t)
     }
 
+    private val paperWeight
+        get() = (if (start.sheet) 1f - t else 0f) + (if (end.sheet) t else 0f)
+
+    val sceneOpacity
+        get() = (1f - 2f * paperWeight).coerceAtLeast(0f)
+
+    val paperOpacity
+        get() = paperWeight * paperWeight
+
+    val paperTravel: Float
+        get() {
+            val a = if (start.page == WelcomeStep.Decide) 1f - start.beat(2) else 0f
+            val b = if (end.page == WelcomeStep.Decide) 1f - end.beat(2) else 0f
+            return 0.72f * (a + (b - a) * t)
+        }
+
     val outgoing
         get() = if (start.sheet && end.sheet) 1f else (1 - 2 * t).coerceAtLeast(0f)
 

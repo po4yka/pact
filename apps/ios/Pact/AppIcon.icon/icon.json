@@ -1,45 +1,52 @@
 {
   "fill": {
-    "solid": "srgb:0.74118,0.73725,0.71373,1.00000"
+    "solid": "srgb:0.733333,0.784314,0.835294,1.000000"
   },
   "fill-specializations": [
     {
       "appearance": "dark",
       "value": {
-        "solid": "srgb:0.13333,0.13333,0.13333,1.00000"
+        "solid": "srgb:0.125490,0.172549,0.227451,1.000000"
       }
     },
     {
       "appearance": "tinted",
       "value": {
-        "solid": "srgb:0.13333,0.13333,0.13333,1.00000"
+        "solid": "srgb:0.000000,0.000000,0.000000,1.000000"
       }
     }
   ],
   "groups": [
     {
+      "name": "Impression",
       "layers": [
         {
+          "name": "North Ink",
+          "image-name": "NorthInk.png",
+          "glass": false,
           "fill-specializations": [
-            {
-              "appearance": "dark",
-              "value": {
-                "solid": "srgb:0.72549,0.71373,0.67451,1.00000"
-              }
-            },
             {
               "appearance": "tinted",
               "value": {
-                "solid": "srgb:0.46275,0.45490,0.43137,1.00000"
+                "solid": "srgb:0.000000,0.000000,0.000000,1.000000"
               }
             }
-          ],
+          ]
+        },
+        {
+          "name": "South Ink",
+          "image-name": "SouthInk.png",
           "glass": false,
-          "image-name": "engraving.svg",
-          "name": "engraving"
+          "fill-specializations": [
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "srgb:0.000000,0.000000,0.000000,1.000000"
+              }
+            }
+          ]
         }
       ],
-      "name": "Engraving",
       "shadow": {
         "kind": "none",
         "opacity": 0.5
@@ -51,69 +58,57 @@
       }
     },
     {
+      "name": "South",
       "layers": [
         {
+          "glass": true,
+          "name": "South",
+          "image-name": "South.png",
           "fill-specializations": [
-            {
-              "appearance": "dark",
-              "value": {
-                "solid": "srgb:0.94510,0.94510,0.94118,1.00000"
-              }
-            },
             {
               "appearance": "tinted",
               "value": {
-                "solid": "srgb:0.94510,0.94510,0.94118,1.00000"
+                "solid": "srgb:1.000000,1.000000,1.000000,1.000000"
               }
             }
-          ],
-          "glass": true,
-          "image-name": "face.svg",
-          "name": "face"
+          ]
         }
       ],
-      "name": "Face",
       "shadow": {
         "kind": "neutral",
-        "opacity": 0.5
+        "opacity": 0.38
       },
       "specular": true,
       "translucency": {
-        "enabled": false,
-        "value": 0.5
+        "enabled": true,
+        "value": 0.18
       }
     },
     {
+      "name": "North",
       "layers": [
         {
+          "glass": true,
+          "name": "North",
+          "image-name": "North.png",
           "fill-specializations": [
-            {
-              "appearance": "dark",
-              "value": {
-                "solid": "srgb:0.43529,0.43529,0.44706,1.00000"
-              }
-            },
             {
               "appearance": "tinted",
               "value": {
-                "solid": "srgb:0.43529,0.43529,0.44706,1.00000"
+                "solid": "srgb:1.000000,1.000000,1.000000,1.000000"
               }
             }
-          ],
-          "glass": false,
-          "image-name": "edge.svg",
-          "name": "edge"
+          ]
         }
       ],
-      "name": "Edge",
       "shadow": {
-        "kind": "none",
-        "opacity": 0.5
+        "kind": "neutral",
+        "opacity": 0.38
       },
-      "specular": false,
+      "specular": true,
       "translucency": {
-        "enabled": false,
-        "value": 0.5
+        "enabled": true,
+        "value": 0.18
       }
     }
   ],

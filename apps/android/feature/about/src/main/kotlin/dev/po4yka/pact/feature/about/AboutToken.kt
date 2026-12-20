@@ -90,8 +90,8 @@ private fun TokenInteraction(motion: Boolean) {
 }
 
 /**
- * A tap shows a ripple in the surface color, which is visible on the disc face. A horizontal drag
- * moves the halves when motion is on.
+ * A tap shows a ripple in the surface color, which is visible on the seal. A horizontal drag moves
+ * the halves when motion is on.
  */
 @Composable
 private fun Modifier.tokenGestures(token: TokenMotion, motion: Boolean, action: String): Modifier {

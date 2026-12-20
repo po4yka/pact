@@ -60,14 +60,14 @@ class AboutTokenTest {
                 }
             }
         }
-        val token = composeRule.onNodeWithContentDescription("Split Pact token")
+        val token = composeRule.onNodeWithContentDescription("Split Pact seal")
         fun gap(): Int {
             val pixels = token.captureToImage().toPixelMap()
-            val center = pixels.width / 2
-            fun inside(x: Int) = pixels[x, pixels.height / 2].red < 0.5f
-            val left = (center downTo 0).first(::inside)
-            val right = (center until pixels.width).first(::inside)
-            return right - left - 1
+            val center = pixels.height / 2
+            fun inside(y: Int) = pixels[pixels.width / 2, y].red < 0.9f
+            val upper = (center downTo 0).first(::inside)
+            val lower = (center until pixels.height).first(::inside)
+            return lower - upper - 1
         }
         composeRule.mainClock.autoAdvance = false
         val before = gap()
@@ -93,7 +93,7 @@ class AboutTokenTest {
     fun removingMotionClosesAnActiveGestureOrAnInterruptedTap() {
         val motion = mutableStateOf(true)
         composeRule.setContent { PactTheme { AboutToken(motion = motion.value) } }
-        val token = composeRule.onNodeWithContentDescription("Split Pact token")
+        val token = composeRule.onNodeWithContentDescription("Split Pact seal")
         composeRule.mainClock.autoAdvance = false
         fun expectClosed() {
             composeRule.runOnIdle {
@@ -133,9 +133,9 @@ class AboutTokenTest {
     @Config(qualifiers = "ru-rRU-w390dp-h800dp")
     fun theTokenHasAnAccessibleAlternativeToDraggingWithMotionDisabled() {
         composeRule.setContent { PactTheme { AboutToken(motion = false) } }
-        val token = composeRule.onNodeWithContentDescription("Разделённый жетон Pact")
+        val token = composeRule.onNodeWithContentDescription("Разделённая печать Pact")
         token.performSemanticsAction(SemanticsActions.OnClick)
-        composeRule.onNodeWithText("Знак Pact", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("По срезу и печати", substring = true).assertIsDisplayed()
         composeRule.onRoot().assertAccessible()
         assertEquals(
             "Половинки раздвинуты",
@@ -167,7 +167,7 @@ class AboutContentTest {
     }
 
     private fun captureLoadedScreen(variant: String) {
-        val token = composeRule.onNodeWithContentDescription("Split Pact token")
+        val token = composeRule.onNodeWithContentDescription("Split Pact seal")
         token.assertIsDisplayed()
         composeRule.waitUntil(timeoutMillis = 2_000) {
             val pixels = token.captureToImage().toPixelMap()

@@ -23,15 +23,15 @@ struct AboutDisc: View {
             }
             .buttonStyle(DiscPressStyle())
             .simultaneousGesture(horizontalDrag, isEnabled: !reduceMotion)
-            .accessibilityLabel(Text("Split disc", bundle: .module))
+            .accessibilityLabel(Text("Split Pact seal", bundle: .module))
             .accessibilityHint(hint)
             .accessibilityValue(
                 expanded
                     ? Text("Halves apart", bundle: .module)
-                    : Text("Halves side by side", bundle: .module)
+                    : Text("Halves aligned", bundle: .module)
             )
             Text(
-                "The Pact symbol is a split token. Each person keeps one half. The lines match when the halves are side by side.",
+                "The cut and the seal show how the two halves of an agreement fit together. In Pact, you and your contact compare codes.",
                 bundle: .module
             )
             .fixedSize(horizontal: false, vertical: true)
@@ -53,7 +53,7 @@ struct AboutDisc: View {
     }
 
     private var instruction: Text {
-        if !reduceMotion { return Text("Tap or drag the disc sideways.", bundle: .module) }
+        if !reduceMotion { return Text("Tap the seal or drag it sideways.", bundle: .module) }
         return expanded
             ? Text("Tap to bring the halves back.", bundle: .module)
             : Text("Tap to move the halves apart.", bundle: .module)
@@ -67,7 +67,7 @@ struct AboutDisc: View {
     }
 
     /// The finger moves the halves directly. The release continues its speed.
-    /// A drag that ends on the disc does not also count as a tap: `moved`
+    /// A drag that ends on the seal does not also count as a tap: `moved`
     /// stays set until the button has handled the same touch. Each new drag
     /// clears `released`, whatever order the two end callbacks have.
     private var horizontalDrag: some Gesture {
@@ -145,8 +145,8 @@ struct AboutDisc: View {
     }
 }
 
-/// The disc sinks slightly while the finger is on it, as a system button
-/// highlights. With Reduce Motion on, the disc dims instead.
+/// The seal sinks slightly while the finger is on it, as a system button
+/// highlights. With Reduce Motion on, the seal dims instead.
 private struct DiscPressStyle: ButtonStyle {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 

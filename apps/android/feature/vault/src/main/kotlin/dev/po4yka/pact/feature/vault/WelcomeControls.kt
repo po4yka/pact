@@ -41,7 +41,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
-import dev.po4yka.pact.core.designsystem.PactMark
 import kotlin.math.abs
 import kotlinx.coroutines.delay
 
@@ -122,19 +121,13 @@ internal fun WelcomeControls(
                 }
             }
         } else if (brand > 0f) {
-            Row(
-                Modifier.controlMotion(brand, offset = -6f),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                PactMark(Modifier.size(28.dp))
-                Text(
-                    stringResource(R.string.welcome_brand),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onBackground,
-                )
-            }
+            Text(
+                stringResource(R.string.welcome_brand),
+                modifier = Modifier.controlMotion(brand, offset = -6f),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onBackground,
+            )
         }
         Spacer(Modifier.weight(1f))
         if (skip > 0f) {

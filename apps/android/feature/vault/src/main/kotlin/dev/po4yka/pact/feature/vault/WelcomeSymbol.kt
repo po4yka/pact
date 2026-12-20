@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.PactMark
+import dev.po4yka.pact.core.designsystem.TokenDisc
 import kotlinx.coroutines.delay
 
 private const val VIEWPORT_WIDTH = 208
@@ -155,7 +156,12 @@ internal fun WelcomeDrawing(
             Modifier.semantics { contentDescription = code }
         } else Modifier
     Box(Modifier.size(VIEWPORT_WIDTH.dp, VIEWPORT_HEIGHT.dp).then(description)) {
-        Canvas(Modifier.matchParentSize()) {
+        TokenDisc(
+            separation = { frame().paperTravel },
+            modifier =
+                Modifier.size(VIEWPORT_HEIGHT.dp).graphicsLayer { alpha = frame().paperOpacity },
+        )
+        Canvas(Modifier.matchParentSize().graphicsLayer { alpha = frame().sceneOpacity }) {
             scale(size.width / VIEWPORT_WIDTH, size.height / VIEWPORT_HEIGHT, pivot = Offset.Zero) {
                 WelcomeInk(this, ink, paper).draw(frame(), emphasis)
             }
