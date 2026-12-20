@@ -18,4 +18,8 @@
     <string name="about_pact">About Pact</string>
     <string name="mode_trial">Trial build. Use test requests only.</string>
     <string name="mode_local">Local mode. You can practise and preview a draft. Exchange is off.</string>
+    <string name="import_lock">Set a screen lock, then open the shared item again.</string>
+    <string name="import_unavailable">Pact could not open this item. Stop screen recording if active, then open the item again.</string>
+    <string name="import_retry">Open again</string>
+    <string name="import_close">Close</string>
 </resources>

@@ -25,6 +25,7 @@ struct RootView: View {
     let approvals: any ApprovalService
     #if DEBUG
         var trial: TrialSessionHolder?
+        @State private var importNotice: String?
     #endif
     @State private var tab = RootTab.vault
     @State private var replyExercise = false
@@ -98,13 +99,36 @@ struct RootView: View {
                 selection.wrappedValue = .requests
             }
             .onOpenURL { url in
-                guard url.isFileURL, let trial, !trial.captured else { return }
-                if trial.session == nil { trial.prepare() }
+                guard url.isFileURL, let trial else { return }
+                showingAbout = false
                 replyExercise = false
                 codeExercise = false
-                selection.wrappedValue =
-                    url.pathExtension.lowercased() == "pactinvite" ? .contacts : .requests
-                trial.session?.saved?.receive(url)
+                importNotice = nil
+                switch trial.receive(url) {
+                case .contacts: selection.wrappedValue = .contacts
+                case .requests: selection.wrappedValue = .requests
+                case .needsLock:
+                    selection.wrappedValue = .requests
+                    importNotice = String(
+                        localized: "Set a screen lock, then open the shared item again."
+                    )
+                case .unavailable:
+                    importNotice = String(
+                        localized:
+                            "Pact could not open this item. Stop screen recording if active, then open the item again."
+                    )
+                }
+            }
+            .alert(
+                "Open again",
+                isPresented: Binding(
+                    get: { importNotice != nil },
+                    set: { if !$0 { importNotice = nil } }
+                )
+            ) {
+                Button("Close", role: .cancel) { importNotice = nil }
+            } message: {
+                Text(verbatim: importNotice ?? "")
             }
         #endif
     }
@@ -152,6 +176,8 @@ struct RootView: View {
                     .safeAreaInset(edge: .bottom) {
                         Button("Done") { showingAbout = false }
                             .buttonStyle(.borderedProminent)
+                            .tint(Color(uiColor: .label))
+                            .foregroundStyle(Color(uiColor: .systemBackground))
                             .controlSize(.large)
                     }
             }

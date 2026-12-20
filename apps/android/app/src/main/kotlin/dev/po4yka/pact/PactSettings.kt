@@ -60,7 +60,10 @@ internal fun PactSettings(
         ) {
             Column(Modifier.weight(1f)) {
                 Text(stringResource(VaultResources.string.vault_haptics))
-                Text(stringResource(VaultResources.string.vault_haptics_help), style = MaterialTheme.typography.bodySmall)
+                Text(
+                    stringResource(VaultResources.string.vault_haptics_help),
+                    style = MaterialTheme.typography.bodySmall,
+                )
             }
             Switch(enabled, onCheckedChange = null)
         }

@@ -3,6 +3,8 @@
 package dev.po4yka.pact
 
 import android.app.Activity
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
@@ -57,6 +59,27 @@ class RequestsAreaTest {
             openRequests()
             compose.onNodeWithText(SET_LOCK).assertIsDisplayed()
             assertEquals(0, compose.onAllNodes(hasText(NO_CONTACT)).fetchSemanticsNodes().size)
+            assertEquals(0, fixture.opens)
+        }
+    }
+
+    @Test
+    fun anInvitationNeedsALockAndAnExplicitRetry() {
+        fixture.secure = false
+        val intent =
+            Intent(application, MainActivity::class.java).apply {
+                action = Intent.ACTION_VIEW
+                setDataAndType(
+                    Uri.parse("content://example/test.pactinvite"),
+                    "application/vnd.pact.invite",
+                )
+            }
+        ActivityScenario.launch<MainActivity>(intent).use {
+            compose
+                .onNodeWithText("Set a screen lock, then open the shared item again.")
+                .assertIsDisplayed()
+            compose.onNodeWithText("Close").performClick()
+            compose.onNodeWithText(SET_LOCK).assertIsDisplayed()
             assertEquals(0, fixture.opens)
         }
     }

@@ -18,4 +18,8 @@
     <string name="about_pact">О Pact</string>
     <string name="mode_trial">Пробная сборка. Используйте только тестовые запросы.</string>
     <string name="mode_local">Локальный режим. Доступны тренировки и просмотр черновика. Обмен отключён.</string>
+    <string name="import_lock">Настройте блокировку экрана и снова откройте полученный файл или текст.</string>
+    <string name="import_unavailable">Не удалось открыть файл или текст. Остановите запись экрана, если она идёт, и повторите попытку.</string>
+    <string name="import_retry">Откройте повторно</string>
+    <string name="import_close">Закрыть</string>
 </resources>
