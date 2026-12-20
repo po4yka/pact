@@ -57,13 +57,7 @@ fun ResultScreen(
 ) {
     val facts = result.facts.map { it.content() }.toImmutableList()
     val headline = result.headline?.let { facts.getOrNull(it) }
-    val decision =
-        result.decision?.takeIf { answer ->
-            result.facts.any { fact ->
-                fact.status == FactStatus.Confirmed &&
-                    (fact.subject as? FactSubject.Meaning)?.decision == answer
-            } && result.facts.none { it.status == FactStatus.Failed }
-        }
+    val decision = result.verifiedAnswer()
     ResultFeedback(result, facts, haptics)
     Scaffold(
         modifier = modifier,
@@ -104,6 +98,13 @@ fun ResultScreen(
             items(facts) { FactListItem(it) }
         }
     }
+}
+
+private fun ResponseResult.verifiedAnswer(): Decision? = decision?.takeIf { answer ->
+    facts.any { fact ->
+        fact.status == FactStatus.Confirmed &&
+            (fact.subject as? FactSubject.Meaning)?.decision == answer
+    } && facts.none { it.status == FactStatus.Failed }
 }
 
 /**

@@ -3,10 +3,6 @@
 package dev.po4yka.pact.feature.request
 
 import android.provider.Settings
-import org.robolectric.RuntimeEnvironment
-import org.robolectric.Shadows.shadowOf
-import org.junit.Rule
-import org.junit.runner.RunWith
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -20,7 +16,11 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Rule
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 
 class PacketQrTest {
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -77,5 +77,4 @@ class PacketCameraTest {
         assertEquals(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, intent.action)
         assertEquals("package:" + app.packageName, intent.dataString)
     }
-
 }

@@ -7,16 +7,16 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsSelected
-import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasSetTextAction
-import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextReplacement
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Rule
@@ -30,9 +30,12 @@ import org.robolectric.annotation.GraphicsMode
 @Config(qualifiers = "ru-rRU-w390dp-h1200dp-xxhdpi")
 class RemoteGuidesTest {
     @get:Rule val compose = createComposeRule()
+
     @Test
     fun overlongPasteCannotSubmitAnEarlierCode() {
-        compose.setContent { Themed { ComparisonCode("Signal", R.string.remote_check) { error("Unexpected check") } } }
+        compose.setContent {
+            Themed { ComparisonCode("Signal", R.string.remote_check) { error("Unexpected check") } }
+        }
         val field = compose.onNode(hasSetTextAction())
         val check = compose.onNodeWithText("Сверить код целиком")
         field.performTextReplacement("abcd")
@@ -63,7 +66,10 @@ class RemoteGuidesTest {
         toggle.performClick()
         for (name in listOf("Signal", "Telegram", "iMessage")) {
             compose.onNodeWithText(name).performScrollTo().performClick().assertIsSelected()
-            compose.onNodeWithText("$name ·", substring = true).performScrollTo().assertIsDisplayed()
+            compose
+                .onNodeWithText("$name ·", substring = true)
+                .performScrollTo()
+                .assertIsDisplayed()
         }
         compose.onNodeWithText("Свернуть инструкцию").performScrollTo().performClick()
         compose.onNodeWithText("Telegram", substring = true).assertDoesNotExist()

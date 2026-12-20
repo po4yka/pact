@@ -8,6 +8,8 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -21,9 +23,13 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
+import dev.po4yka.pact.core.ffi.ContactAccess
 import dev.po4yka.pact.core.ffi.PaymentField
+import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
+import dev.po4yka.pact.core.ffi.SavedContact
+import kotlinx.collections.immutable.toImmutableList
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -135,6 +141,58 @@ class PersistentScreensTest {
 class RevocationDialogTest {
     @get:Rule val compose = createComposeRule()
     @get:Rule val overlays = GrantHideOverlayWindowsRule()
+
+    @Test
+    fun theVerifiedTargetIsShownBeforeBlockingEitherPhone() {
+        val directory = Directory()
+        lateinit var model: InboxModel
+        compose.setContent {
+            val scope = rememberCoroutineScope()
+            model = remember(scope) { InboxModel(directory, scope, authorizeDirectory = { true }) }
+            Themed { RequestsHost(model, directory = true) }
+        }
+        compose.runOnIdle { model.unlock() }
+        compose.runOnIdle { model.previewRevocation(byteArrayOf(1)) }
+        val dialog = hasAnyAncestor(isDialog())
+        compose.onNode(dialog and hasText("Phone")).assertIsDisplayed()
+        compose.onNode(dialog and hasText("B")).assertIsDisplayed()
+        compose.onNode(dialog and hasText("A")).assertDoesNotExist()
+        compose.onNode(dialog and hasText("Cancel")).performClick()
+        compose.runOnIdle { assertEquals(2, model.book.value?.devices?.size) }
+        compose.runOnIdle { model.previewRevocation(byteArrayOf(1)) }
+        compose.onNode(dialog and hasText("Stop trusting this device")).performClick()
+        compose.runOnIdle { assertEquals(listOf(directory.first), model.book.value?.devices) }
+    }
+
+    @Test
+    fun aLargeDirectoryKeepsTheLockVisibleAndPausedContactsUnavailable() {
+        val directory =
+            object : PersistentRequests by Directory() {
+                override suspend fun contacts() =
+                    List(100) {
+                            SavedContact(
+                                byteArrayOf(it.toByte()),
+                                "Phone",
+                                it.toString(),
+                                access =
+                                    if (it == 0) ContactAccess.Paused else ContactAccess.Ordinary,
+                            )
+                        }
+                        .toImmutableList()
+            }
+        lateinit var model: InboxModel
+        compose.setContent {
+            val scope = rememberCoroutineScope()
+            model = remember(scope) { InboxModel(directory, scope, authorizeDirectory = { true }) }
+            Themed { RequestsHost(model, directory = true, onEndSession = model::lock) }
+        }
+        compose.runOnIdle { model.unlock() }
+        compose.onNode(hasText("Phone") and hasText("0")).assertIsNotEnabled()
+        compose.onNode(hasText("Phone") and hasText("1")).assertIsNotSelected()
+        compose.onNodeWithText("Lock contacts").assertIsDisplayed().performClick()
+        compose.onNode(hasAnyAncestor(isDialog()) and hasText("Lock contacts")).performClick()
+        compose.onNodeWithText("Open saved contacts").assertIsDisplayed()
+    }
 
     @Test
     fun theDeferredPromptNamesTheSelectedDeviceAndClosesOnSelectionChange() {

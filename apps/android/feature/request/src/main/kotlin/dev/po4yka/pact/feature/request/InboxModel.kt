@@ -75,9 +75,10 @@ class InboxModel(
         val history = engine.history()
         if (!kotlinx.coroutines.currentCoroutineContext().isActive) return
         mutableState.update { it.copy(historyCount = history.size) }
-        if (post == null) return
-        val pending = history.count { it.incoming && it.status == RecordStatus.Reviewing }
-        if (post === pendingBadge) post(pending, newRequest)
+        if (post != null && post === pendingBadge) {
+            val pending = history.count { it.incoming && it.status == RecordStatus.Reviewing }
+            post(pending, newRequest)
+        }
     }
 
     /** The state of the inbox. */
@@ -380,7 +381,7 @@ class InboxModel(
         when (state) {
             is DecisionState.Signed -> {
                 contents.signed(state.answer.bytes)
-                if (pendingBadge != null) launchExclusive { refreshBadge(false) }
+                if (persistent != null) launchExclusive { refreshBadge(false) }
             }
             is DecisionState.Failed -> {
                 contents.incomingOpen = false

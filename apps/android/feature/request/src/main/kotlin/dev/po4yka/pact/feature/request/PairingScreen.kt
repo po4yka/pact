@@ -159,7 +159,11 @@ private fun PairingTopBar(step: PairingStep, close: (() -> Unit)?) {
         title = {
             if (step is PairingStep.Compare || step is PairingStep.Confirm) {
                 val code = step.comparedCode()
-                Text(stringResource(R.string.pairing_compare_title, code.position, code.total), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.pairing_compare_title, code.position, code.total),
+                    Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.titleMedium,
+                )
             }
         },
         navigationIcon = {
