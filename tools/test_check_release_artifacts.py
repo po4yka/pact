@@ -124,7 +124,7 @@ class ReleaseProductsTest(unittest.TestCase):
             check.check_ios(self.app)
 
     def test_ios_test_vectors_in_bundle_resources(self) -> None:
-        for name in ("payments.txt", "Resources/vectors/deadlines.txt"):
+        for name in ("payments.txt", "lifecycle.txt", "Resources/vectors/deadlines.txt"):
             with self.subTest(name=name):
                 asset = self.app / name
                 asset.parent.mkdir(parents=True, exist_ok=True)

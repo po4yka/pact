@@ -34,6 +34,7 @@ FORBIDDEN = (
     b"trial_qr_offer_parts.json",
     b"payments.txt",
     b"deadlines.txt",
+    b"lifecycle.txt",
     b"-PactUITest",
     b"TrialRequestSession",
     b"TrialExchange",
