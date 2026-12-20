@@ -74,6 +74,7 @@ struct InboxScreen: View {
             }
             endSessionButton
         }
+        .disabled(directory?.busy == true)
         .navigationTitle(Text(requestsText("Requests")))
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: model.message) { _, message in

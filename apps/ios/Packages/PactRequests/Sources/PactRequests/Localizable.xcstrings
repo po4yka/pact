@@ -5164,23 +5164,6 @@
         }
       }
     },
-    "Verify and revoke" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verify and revoke"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Проверить и отозвать доверие"
-          }
-        }
-      }
-    },
     "Select a device to open its requests. Swipe left to revoke it here." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8543,6 +8526,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Получатель"
+          }
+        }
+      }
+    },
+    "Check signed revocation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check signed revocation"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверить подписанный отзыв"
+          }
+        }
+      }
+    },
+    "Pact could not verify the signed revocation for a saved device." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact could not verify the signed revocation for a saved device."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact не удалось проверить подписанный отзыв для сохранённого устройства."
+          }
+        }
+      }
+    },
+    "Pact verified the signature. This phone will block the device below and cancel open requests with it." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact verified the signature. This phone will block the device below and cancel open requests with it."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact проверил подпись. Этот телефон заблокирует указанное ниже устройство и отменит все открытые запросы с ним."
           }
         }
       }

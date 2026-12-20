@@ -58,7 +58,7 @@ private struct DirectoryScreen: View {
     @State private var revoking: SavedContact?
     @State private var confirmCreate = false
     @State private var confirmClear = false
-    @State private var event: String?
+    @State private var preview: RevocationPreview?
     #if DEBUG
         @Environment(\.nearbyScanner) private var scanner
         @State private var circle = false
@@ -69,7 +69,7 @@ private struct DirectoryScreen: View {
 
     var body: some View {
         List {
-            if model.busy || model.needsRefresh {
+            if (model.busy && model.snapshot == nil) || model.needsRefresh {
                 ProgressView()
             } else if let snapshot = model.snapshot {
                 #if DEBUG
@@ -149,18 +149,7 @@ private struct DirectoryScreen: View {
                 )
             )
         }
-        .confirmationDialog(
-            Text(requestsText("Apply this signed revocation?")),
-            isPresented: Binding(
-                get: { event != nil },
-                set: { if !$0 { event = nil } }
-            ),
-            presenting: event
-        ) { text in
-            Button(requestsText("Verify and revoke"), role: .destructive) {
-                Task { await model.apply(text) }
-            }
-        }
+        .modifier(RevocationConfirmation(model: model, preview: $preview))
         #if DEBUG
             .sheet(isPresented: $archive) {
                 if model.snapshot != nil { ArchivePanel(model: model, showRequests: showRequests) }
@@ -179,7 +168,7 @@ private struct DirectoryScreen: View {
             #if DEBUG
                 if locked { remote = false; devices = false; archive = false; circle = false }
             #endif
-            if locked { event = nil; revoking = nil; confirmCreate = false; confirmClear = false }
+            if locked { revoking = nil; confirmCreate = false; confirmClear = false }
         }
     }
 
@@ -340,11 +329,7 @@ private struct DirectoryScreen: View {
             PasteButton(payloadType: String.self) { values in
                 let text = values.first
                 Task { @MainActor in
-                    if let text, RevocationText.decode(text) != nil {
-                        event = text
-                    } else {
-                        await model.apply(nil)
-                    }
+                    preview = await model.previewRevocation(text.flatMap(RevocationText.decode))
                 }
             }
         } header: {
