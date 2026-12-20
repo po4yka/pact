@@ -1,9 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
+import PactCoreFFI
 import SwiftUI
-#if DEBUG
-    import PactCoreFFI
-#endif
 import UIKit
 
 /// The send screen (docs/DESIGN.md §5.5): the carrier line, the candidate
