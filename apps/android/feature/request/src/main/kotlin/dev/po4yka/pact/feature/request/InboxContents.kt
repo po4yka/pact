@@ -82,7 +82,24 @@ internal class InboxContents(
     }
 
     /** Recheck the expiry, recipient and committed bytes before the handoff. */
-    suspend fun delivery(engine: PersistentRequests?, screen: RequestRoute.Send): ByteArray? {
+    suspend fun deliver(
+        engine: PersistentRequests?,
+        route: MutableStateFlow<RequestRoute>,
+        screen: RequestRoute.Send,
+        share: (ByteArray) -> Unit,
+    ) {
+        val packet = delivery(engine, screen)
+        if (route.value !== screen) return
+        if (packet == null) {
+            route.value = RequestRoute.Inbox
+            mutableState.update { it.copy(message = InboxMessage.NotSendable) }
+        } else share(packet)
+    }
+
+    private suspend fun delivery(
+        engine: PersistentRequests?,
+        screen: RequestRoute.Send,
+    ): ByteArray? {
         val device = screen.contact?.deviceId
         val expected = capsule(screen.kind)?.copyOf() ?: return null
         return try {
