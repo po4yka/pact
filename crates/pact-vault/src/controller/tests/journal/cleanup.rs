@@ -37,7 +37,7 @@ fn manual_cleanup_shrinks_multiple_indexes_and_keeps_replay_protection() -> Test
             .all(|op| op.bodies_removed && op.phase == Phase::Approved)
     );
     assert_eq!(
-        next.record(begin(false), 5).err(),
+        next.legacy_begin(begin(false), 5).err(),
         Some(ErrorCategory::StaleState)
     );
     next.unlock()?;
@@ -54,7 +54,7 @@ fn cleanup_cannot_close_a_live_request_or_prevent_a_reply() -> TestResult {
     let core = vault(&dir.0, "")?;
     core.create()?;
     core.record(pair(), 1)?;
-    core.record(begin(true), 2)?;
+    core.legacy_begin(begin(true), 2)?;
     let open = core
         .clean_journal()?
         .journal_capacity
@@ -92,7 +92,7 @@ fn automatic_retention_runs_at_the_exact_boundary_after_restart() -> TestResult 
     let core = vault(&dir.0, "")?;
     core.create()?;
     core.record(pair(), 1)?;
-    core.record(begin(true), 2)?;
+    core.legacy_begin(begin(true), 2)?;
     core.record(answer(false), 3)?;
     core.lock()?;
     let next = vault(&dir.0, "")?;
@@ -125,7 +125,7 @@ fn save_large_history(core: &crate::Vault) -> TestResult {
         };
         request.id = RequestId::from_bytes([n; 32]);
         let key = request.id;
-        core.record(Entry::Begin(request), 2)?;
+        core.legacy_begin(Entry::Begin(request), 2)?;
         let Entry::Finish(_, result) = answer(true) else {
             return Err("no reply".into());
         };

@@ -12,6 +12,8 @@ mod codec;
 mod delivery;
 mod retention;
 pub use retention::{Capacity, RETENTION_DAYS};
+mod timing;
+pub use timing::Timing;
 mod view;
 pub use view::{ContactView, OperationView};
 
@@ -109,6 +111,7 @@ pub struct OperationState<'a> {
 #[derive(Default)]
 pub struct Journal {
     events: Vec<Entry>,
+    clocks: Vec<timing::Checkpoint>,
     /// Latest observed reply deadline. Closing delivery preserves the decision in history.
     closed_through: u64,
 }
@@ -325,7 +328,9 @@ impl Journal {
     pub(crate) fn expire(&mut self, now: u64) -> Result<bool> {
         let due: Vec<_> = self
             .operations()
-            .filter(|op| op.is_pending() && op.pending.deadline <= now)
+            .filter(|op| {
+                op.is_pending() && (op.pending.deadline <= now || self.timed_out(op.pending.id))
+            })
             .map(|op| op.pending.id)
             .collect();
         for id in &due {
@@ -354,7 +359,8 @@ impl Journal {
             .find(|o| o.pending.id == id)
             .ok_or(STALE)?;
         let contact = self.contact(op.pending.relationship)?;
-        if now.max(self.closed_through) >= op.pending.deadline
+        if self.timed_out(id)
+            || now.max(self.closed_through) >= op.pending.deadline
             || contact.access != Access::Active
             || contact.head != op.pending.head
         {

@@ -58,7 +58,7 @@ pub(super) fn save_request(core: &Vault) -> Result<Vec<u8>, ErrorCategory> {
     let outbound = route(Direction::Request);
     confirm(core, outbound)?;
     let packet = capsule(outbound.capsule)?;
-    core.record(begin_with_request(false, packet.clone()), 2)?;
+    core.legacy_begin(begin_with_request(false, packet.clone()), 2)?;
     Ok(packet)
 }
 
@@ -70,7 +70,7 @@ fn peer_cutover_blocks_a_saved_reply_without_a_trust_change() -> TestResult {
     first.record(pair(), 1)?;
     let original = route(Direction::Response);
     confirm(&first, original)?;
-    first.record(begin(true), 2)?;
+    first.legacy_begin(begin(true), 2)?;
     let packet = capsule(original.capsule)?;
     let answer = Outcome::Answer {
         approved: true,
@@ -126,7 +126,7 @@ fn a_saved_request_requires_the_confirmed_outbound_binding_and_contact() -> Test
         core.create()?;
         core.record(pair(), 1)?;
         confirm(&core, mismatch)?;
-        core.record(begin_with_request(false, packet.clone()), 2)?;
+        core.legacy_begin(begin_with_request(false, packet.clone()), 2)?;
         assert_eq!(core.saved_output(id(), 3), Err(ErrorCategory::StaleState));
     }
     Ok(())
@@ -140,7 +140,7 @@ fn a_receive_only_route_cannot_release_a_request() -> TestResult {
     core.record(pair(), 1)?;
     let inbound = route(Direction::Request);
     let packet = capsule(inbound.capsule)?;
-    core.record(begin_with_request(false, packet), 2)?;
+    core.legacy_begin(begin_with_request(false, packet), 2)?;
     assert_eq!(core.saved_output(id(), 3), Err(ErrorCategory::StaleState));
     core.unlock()?;
     core.confirm_route(inbound, Side::Incoming, &core.recipient_public()?.1)?;
@@ -158,7 +158,7 @@ fn trailing_bytes_prevent_release_even_with_a_live_route() -> TestResult {
     confirm(&core, outbound)?;
     let mut bytes = capsule(outbound.capsule)?;
     bytes.push(0);
-    core.record(begin_with_request(false, bytes), 2)?;
+    core.legacy_begin(begin_with_request(false, bytes), 2)?;
     assert_eq!(
         core.saved_output(id(), 3),
         Err(ErrorCategory::MalformedInput)
@@ -176,7 +176,7 @@ fn a_clock_rollback_cannot_reopen_request_or_reply_delivery() -> TestResult {
         if incoming {
             let response = route(Direction::Response);
             confirm(&core, response)?;
-            core.record(begin(true), 2)?;
+            core.legacy_begin(begin(true), 2)?;
             core.record(
                 Entry::Finish(
                     id(),
@@ -237,7 +237,7 @@ fn another_deadline_can_pass_while_confirming_the_first_expiry() -> TestResult {
                 reply: Zeroizing::new(capsule(response.capsule)?),
             },
         );
-        core.record(Entry::Begin(request), 2)?;
+        core.legacy_begin(Entry::Begin(request), 2)?;
         core.record(reply, 3)?;
     }
     core.saved_output(id(), 198)?;
@@ -250,5 +250,37 @@ fn another_deadline_can_pass_while_confirming_the_first_expiry() -> TestResult {
         reopened.saved_output(id(), 199),
         Err(ErrorCategory::StaleState)
     );
+    Ok(())
+}
+
+#[test]
+fn elapsed_deadline_during_commit_blocks_an_otherwise_valid_route() -> TestResult {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    let dir = Directory::new()?;
+    let mut core = vault(&dir.0, "")?;
+    let sample = |millis| {
+        Ok(Some(crate::BootTime {
+            boot: [1; 32],
+            millis,
+        }))
+    };
+    core.clock = Box::new(move || sample(1_000));
+    core.create()?;
+    core.record(pair(), 1)?;
+    let outbound = route(Direction::Request);
+    confirm(&core, outbound)?;
+    let packet = capsule(outbound.capsule)?;
+    core.record(begin_with_request(false, packet.clone()), 2)?;
+    assert_eq!(core.saved_output(id(), 2)?.as_slice(), packet);
+    let millis = AtomicU64::new(198_999);
+    core.clock = Box::new(move || sample(millis.fetch_add(1, Ordering::SeqCst)));
+    assert_eq!(core.saved_output(id(), 2), Err(ErrorCategory::StaleState));
+    let reopened = vault(&dir.0, "")?;
+    let rows = reopened.unlock_at(2)?.journal.ok_or("missing journal")?;
+    let op = rows
+        .first()
+        .and_then(|c| c.operations.first())
+        .ok_or("missing request")?;
+    assert_eq!(op.phase, Phase::Expired);
     Ok(())
 }

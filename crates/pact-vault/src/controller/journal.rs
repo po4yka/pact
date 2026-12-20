@@ -3,7 +3,7 @@
 use super::{
     Bootstrap, ErrorCategory, PayloadHash, Result, Snapshot, Vault, VaultStatus, digest, tx,
 };
-use crate::journal::{Entry, Journal};
+use crate::journal::{Entry, Journal, Pending, Timing};
 use pact_types::RequestId;
 use zeroize::Zeroizing;
 
@@ -13,10 +13,30 @@ enum Command {
     Prepare,
     Recover,
     Clean,
-    Append(Box<Entry>),
+    Append(Box<Entry>, Option<Timing>),
 }
 
 impl Command {
+    fn apply(
+        self,
+        journal: &mut Journal,
+        time: u64,
+        boot: Option<crate::BootTime>,
+        legacy: bool,
+    ) -> Result<bool> {
+        match self {
+            Command::Append(event, timing) => match (*event, timing) {
+                (Entry::Begin(pending), Some(policy)) => {
+                    journal.begin_timed(pending, policy, time, boot)
+                }
+                (event, None) => journal.apply(event, time),
+                _ => Err(ErrorCategory::InvalidEvidence),
+            },
+            Command::Prepare => Ok(legacy),
+            _ => Ok(false),
+        }
+    }
+
     fn hash(&self, now: u64) -> Result<PayloadHash> {
         let mut payload = pact_codec::Writer::with_cleanup(zeroize::Zeroize::zeroize);
         payload.array(3)?;
@@ -32,7 +52,14 @@ impl Command {
             Self::Prepare => payload.null()?,
             Self::Recover => payload.text("recover")?,
             Self::Clean => payload.text("clean")?,
-            Self::Append(event) => {
+            Self::Append(event, timing) => {
+                if let Some(profile) = timing {
+                    payload.array(2)?;
+                    payload.text(match profile {
+                        Timing::Interactive => "interactive",
+                        Timing::Deferred => "deferred",
+                    })?;
+                }
                 event.check_size()?;
                 payload.bytes(&event.encoded()?)?;
             }
@@ -91,13 +118,38 @@ impl Vault {
     }
 
     /// Stores an entry validated by the core. The caller supplies the current
-    /// time on the same time base as the request deadline.
+    /// time on the same time base as the request deadline. A new request
+    /// uses the interactive rule unless the caller selects a verified deferred profile.
     ///
     /// # Errors
     /// Rejects a conflict, an expired decision or an unconfirmed transaction.
     pub fn record(&self, entry: Entry, now: u64) -> Result<Journal> {
-        self.write_journal(Command::Append(Box::new(entry)), now)
+        if let Entry::Begin(pending) = entry {
+            return self.begin_timed(pending, Timing::Interactive, now);
+        }
+        self.write_journal(Command::Append(Box::new(entry), None), now)
             .map(|(_, journal)| journal)
+    }
+
+    /// Create a pre-checkpoint journal for migration and compatibility tests.
+    #[cfg(test)]
+    pub(super) fn legacy_begin(&self, entry: Entry, now: u64) -> Result<Journal> {
+        assert!(matches!(entry, Entry::Begin(_)));
+        self.write_journal(Command::Append(Box::new(entry), None), now)
+            .map(|(_, journal)| journal)
+    }
+
+    /// Record the first observation of a verified request with its exact time policy.
+    /// The caller must check that the signed request permits this profile.
+    ///
+    /// # Errors
+    /// Rejects missing boot evidence, an expired or conflicting request or a failed write.
+    pub fn begin_timed(&self, pending: Pending, timing: Timing, now: u64) -> Result<Journal> {
+        self.write_journal(
+            Command::Append(Box::new(Entry::Begin(pending)), Some(timing)),
+            now,
+        )
+        .map(|(_, journal)| journal)
     }
 
     /// Close expired operations after a restart. A live request stays
@@ -154,17 +206,17 @@ impl Vault {
             let mut journal = original.unwrap_or_default();
             let clock = || op.callback(|| (self.unix_time)()).map(|read| read.max(now));
             let mut time = match entry {
-                Command::Prepare => now,
-                Command::Unlock if legacy => now,
+                Command::Prepare | Command::Unlock if legacy => now,
                 _ => clock()?,
             };
-            let expired = journal.expire(time)?;
-            let pruned = journal.prune(time, matches!(entry, Command::Clean));
-            let change = match entry {
-                Command::Append(event) => journal.apply(*event, time),
-                Command::Prepare => Ok(legacy),
-                _ => Ok(false),
+            let boot = if journal.timed() || matches!(entry, Command::Append(_, Some(_))) {
+                op.clock()?
+            } else {
+                None
             };
+            let expired = journal.observe(time, boot, true)?;
+            let pruned = journal.prune(time, matches!(entry, Command::Clean));
+            let change = entry.apply(&mut journal, time, boot, legacy);
             let mut changed = expired || pruned || matches!(change, Ok(true));
             while changed {
                 op.commit_journal(lease, &mut snapshot, &key, &journal)?;
@@ -174,8 +226,9 @@ impl Vault {
                 if !output {
                     break;
                 }
-                time = clock()?.max(time);
-                changed = journal.expire(time)?;
+                time = clock()?;
+                let boot = if journal.timed() { op.clock()? } else { None };
+                changed = journal.observe(time, boot, false)?;
             }
             change?;
             let result = finish(&snapshot, journal, time)?;

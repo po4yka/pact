@@ -23,10 +23,11 @@ pub struct Capacity {
 }
 
 impl OperationState<'_> {
-    fn removable(&self, cutoff: u64) -> bool {
+    fn removable(&self, journal: &Journal) -> bool {
         let live_reply = self.pending.incoming
             && matches!(self.outcome, Some(Outcome::Answer { .. }))
-            && self.pending.deadline > cutoff;
+            && self.pending.deadline > journal.closed_through
+            && !journal.timed_out(self.pending.id);
         !self.pending.request.is_empty() && !self.is_pending() && !live_reply
     }
 
@@ -65,7 +66,7 @@ impl Journal {
         }
         let removable = self
             .operations()
-            .filter(|op| op.removable(self.closed_through))
+            .filter(|op| op.removable(self))
             .fold(0usize, |n, op| n.saturating_add(op.removable_bytes()));
         Ok(Capacity {
             events: count(events)?,
@@ -87,7 +88,7 @@ impl Journal {
     }
 
     pub(super) fn extended(&self) -> bool {
-        self.closed_through != 0 || self.compacted()
+        self.closed_through != 0 || self.compacted() || self.timed()
     }
 
     pub(super) fn validate_bodies(&self) -> Result<()> {
@@ -100,7 +101,8 @@ impl Journal {
                 && (removed != reply.is_empty()
                     || (removed
                         && op.pending.incoming
-                        && op.pending.deadline > self.closed_through))
+                        && op.pending.deadline > self.closed_through
+                        && !self.timed_out(op.pending.id)))
             {
                 return Err(INVALID);
             }
@@ -113,7 +115,7 @@ impl Journal {
         let ids: Vec<_> = self
             .operations()
             .filter(|op| {
-                op.removable(self.closed_through)
+                op.removable(self)
                     && (manual || now.saturating_sub(op.pending.deadline) >= lifetime)
             })
             .map(|op| op.pending.id)

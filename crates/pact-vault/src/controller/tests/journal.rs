@@ -11,6 +11,7 @@ use zeroize::Zeroizing;
 
 mod cleanup;
 mod delivery;
+mod timing;
 
 const LABEL: &str = "private contact label";
 fn peer() -> RelationshipId {
@@ -124,7 +125,7 @@ fn reject_missing_page(kind: u64) -> TestResult {
     let core = vault(&dir.0, "")?;
     core.create()?;
     core.record(pair(), 1)?;
-    core.record(begin(true), 2)?;
+    core.legacy_begin(begin(true), 2)?;
     let hash = PayloadHash::from_bytes(digest(b"test-journal-page-id"));
     let (_, page_id) = core.perform(hash, false, false, |op, lease| {
         let (_, snapshot, _) = op.authenticated(lease, false)?;
@@ -157,7 +158,7 @@ fn committed_response_recovers_after_restart_without_another_write() -> TestResu
     let core = vault(&dir.0, "")?;
     core.create()?;
     core.record(pair(), 1)?;
-    core.record(begin(true), 10)?;
+    core.legacy_begin(begin(true), 10)?;
     let saved = core.record(answer(false), 11)?;
     assert_eq!(saved.outgoing(id(), 12)?, vec![42; 16_384]);
     let committed = version(&dir)?;
@@ -165,7 +166,7 @@ fn committed_response_recovers_after_restart_without_another_write() -> TestResu
     let reopened = vault(&dir.0, "")?;
     reopened.unlock()?;
     reopened.record(pair(), 15)?;
-    reopened.record(begin(true), 15)?;
+    reopened.legacy_begin(begin(true), 15)?;
     let replay = reopened.record(answer(false), 15)?;
     assert_eq!(version(&dir)?, committed);
     assert_eq!(
@@ -258,7 +259,7 @@ fn death_during_reply_releases_only_a_committed_result_after_anchor_recovery() -
         core.create()?;
         core.set_label("saved")?;
         core.record(pair(), 1)?;
-        core.record(begin(true), 10)?;
+        core.legacy_begin(begin(true), 10)?;
         core.lock()?;
         interrupt(&dir, "answer", committed)?;
         let restart = vault(&dir.0, "")?;
@@ -299,7 +300,7 @@ fn multiple_index_pages_survive_rotation_and_detect_schema_downgrade() -> TestRe
         };
         op.id = RequestId::from_bytes([n; 32]);
         let key = op.id;
-        core.record(Entry::Begin(op), 10)?;
+        core.legacy_begin(Entry::Begin(op), 10)?;
         let Entry::Finish(_, result) = answer(true) else {
             return Err("missing reply".into());
         };
@@ -370,7 +371,7 @@ fn recovery_expires_once_and_cannot_resume_an_authorization() -> TestResult {
     let first = vault(&dir.0, "")?;
     first.create()?;
     first.record(pair(), 1)?;
-    first.record(begin(true), 2)?;
+    first.legacy_begin(begin(true), 2)?;
     first.lock()?;
     let next = vault(&dir.0, "")?;
     next.unlock()?;
@@ -389,7 +390,7 @@ fn recovery_expires_once_and_cannot_resume_an_authorization() -> TestResult {
     let final_version = version(&dir)?;
     assert_ne!(original, final_version);
     next.recover_journal(201)?;
-    next.record(begin(true), 203)?;
+    next.legacy_begin(begin(true), 203)?;
     assert_eq!(version(&dir)?, final_version);
     assert!(matches!(
         next.record(answer(true), 199),
@@ -409,7 +410,7 @@ fn request_id_collision_never_replaces_the_first_packet() -> TestResult {
     let mut changed = packet.clone();
     *changed.last_mut().ok_or("empty packet")? ^= 1;
     assert!(matches!(
-        core.record(begin_with_request(false, changed), 3),
+        core.legacy_begin(begin_with_request(false, changed), 3),
         Err(ErrorCategory::StaleState)
     ));
     assert_eq!(version(&dir)?, before);
@@ -427,7 +428,7 @@ fn native_unlock_commits_due_operations_without_upgrading_legacy_data() -> TestR
     assert!(core.unlock_at(10)?.journal.is_none());
     assert_eq!(old, version(&dir)?);
     core.record(pair(), 10)?;
-    core.record(begin(false), 11)?;
+    core.legacy_begin(begin(false), 11)?;
     core.lock()?;
     let reopened = vault(&dir.0, "")?;
     let states = reopened.unlock_at(200)?.journal.ok_or("journal")?;
@@ -454,7 +455,7 @@ fn the_deadline_can_pass_while_the_key_prompt_is_open() -> TestResult {
     let first = vault(&dir.0, "")?;
     first.create()?;
     first.record(pair(), 1)?;
-    first.record(begin(true), 2)?;
+    first.legacy_begin(begin(true), 2)?;
     first.lock()?;
 
     let clock = Arc::new(AtomicU64::new(199));
@@ -502,7 +503,7 @@ fn failure_to_read_the_clock_refuses_recovery_without_a_write() -> TestResult {
     let mut core = vault(&dir.0, "")?;
     core.create()?;
     core.record(pair(), 1)?;
-    core.record(begin(false), 2)?;
+    core.legacy_begin(begin(false), 2)?;
     let before = version(&dir)?;
     core.unix_time = Box::new(|| Err(ErrorCategory::UnsupportedCapability));
     assert_eq!(
@@ -520,7 +521,7 @@ fn projection_preserves_restrictions_and_checks_the_outbound_route() -> TestResu
     let core = vault(&dir.0, "")?;
     core.create()?;
     core.record(pair(), 1)?;
-    core.record(begin(true), 2)?;
+    core.legacy_begin(begin(true), 2)?;
     core.record(answer(true), 3)?;
     core.record(change(1, 2, Access::Suspended), 4)?;
     core.record(change(2, 3, Access::Active), 5)?;
