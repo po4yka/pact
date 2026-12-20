@@ -2,14 +2,7 @@
 
 package dev.po4yka.pact
 
-import android.graphics.ImageFormat
-import android.graphics.Rect
-import android.media.Image
-import androidx.camera.core.ExperimentalGetImage
-import androidx.camera.core.ImageInfo
-import androidx.camera.core.ImageProxy
 import java.io.File
-import java.nio.ByteBuffer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -72,9 +65,35 @@ class TrialQrScanTest {
         ZxingQrDecoder().use { assertEquals(null, it.decode(blank)) }
     }
 
+    @Test
+    fun theAnalyzerOpensTheDecoderOnceAtTheFirstFrame() {
+        val part = jvmVectorParts().first()
+        var opened = 0
+        val analyzer = QrAnalyzer({ ZxingQrDecoder().also { opened++ } }) {}
+        assertEquals(0, opened)
+
+        repeat(2) { analyzer.analyze(FrameProxy(qrLumaFrame(part, padding = 0))) }
+
+        assertEquals(1, opened)
+    }
+
+    @Test
+    fun aClosedAnalyzerReadsNoFrame() {
+        val part = jvmVectorParts().first()
+        val texts = mutableListOf<String>()
+        val analyzer = QrAnalyzer(::ZxingQrDecoder) { texts += it }
+        val frame = FrameProxy(qrLumaFrame(part, padding = 0))
+
+        analyzer.close()
+        analyzer.analyze(frame)
+
+        assertEquals(emptyList<String>(), texts)
+        assertTrue(frame.closed)
+    }
+
     private fun scan(frames: List<LumaFrame>): List<String> {
         val texts = mutableListOf<String>()
-        val analyzer = QrAnalyzer(ZxingQrDecoder()) { texts += it }
+        val analyzer = QrAnalyzer(::ZxingQrDecoder) { texts += it }
         val proxies = frames.map(::FrameProxy)
         proxies.forEach(analyzer::analyze)
         assertTrue(proxies.all { it.closed })
@@ -88,35 +107,5 @@ class TrialQrScanTest {
                 .map { File(it, VECTORS) }
                 .firstOrNull { it.isFile } ?: error("$VECTORS is not in a parent of $start.")
         return vectorParts(file.readText())
-    }
-}
-
-private class FramePlane(frame: LumaFrame) : ImageProxy.PlaneProxy {
-    override val rowStride: Int = frame.rowStride
-    override val pixelStride: Int = 1
-    override val buffer: ByteBuffer = ByteBuffer.wrap(frame.bytes)
-}
-
-/** A camera frame of CameraX with the luminance plane [frame]. */
-private class FrameProxy(private val frame: LumaFrame) : ImageProxy {
-    var closed = false
-
-    override val format: Int = ImageFormat.YUV_420_888
-    override val height: Int = frame.height
-    override val width: Int = frame.width
-
-    override val cropRect: Rect
-        get() = error("The analyzer does not read the crop.")
-
-    override fun setCropRect(rect: Rect?) = error("The analyzer does not set the crop.")
-
-    override fun getPlanes(): Array<ImageProxy.PlaneProxy> = arrayOf(FramePlane(frame))
-
-    override fun getImageInfo(): ImageInfo = error("The analyzer does not read the image info.")
-
-    @ExperimentalGetImage override fun getImage(): Image? = null
-
-    override fun close() {
-        closed = true
     }
 }

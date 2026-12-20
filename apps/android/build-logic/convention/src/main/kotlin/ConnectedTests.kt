@@ -42,7 +42,7 @@ internal object ConnectedTests {
             ":app" to
                 mapOf(
                     "$APP.AccessibilityRestrictionDeviceTest" to 3,
-                    "$APP.TrialQrDecoderDeviceTest" to 4,
+                    "$APP.TrialQrDecoderDeviceTest" to 5,
                 ),
             ":exchange" to
                 mapOf(

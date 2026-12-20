@@ -6,6 +6,8 @@ import android.content.Context
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -54,6 +56,34 @@ class TrialQrDecoderDeviceTest {
     }
 
     @Test
+    fun theAnalyzerOpensTheDecoderOfTheDeviceOnItsThread() {
+        val expected = qrDecoderKind(app.hasPlayServices())
+        val worker = Executors.newSingleThreadExecutor()
+        var kind: QrDecoderKind? = null
+        val texts = mutableListOf<String>()
+        val analyzer =
+            QrAnalyzer({
+                app.openQrDecoder().also {
+                    kind = (it as? FallbackQrDecoder)?.kind ?: QrDecoderKind.Zxing
+                }
+            }) {
+                texts += it
+            }
+
+        worker
+            .submit {
+                analyzer.analyze(FrameProxy(qrLumaFrame(parts.first(), padding = 0)))
+                analyzer.close()
+            }
+            .get(SCAN_SECONDS, TimeUnit.SECONDS)
+        worker.shutdown()
+
+        Log.i(TAG, "Analyzer decoder: $kind")
+        assertEquals(expected, kind)
+        assertEquals(listOf(parts.first()), texts)
+    }
+
+    @Test
     fun theDeviceDecoderFollowsPlayServices() {
         val expected = qrDecoderKind(app.hasPlayServices())
 
@@ -67,3 +97,5 @@ class TrialQrDecoderDeviceTest {
 }
 
 private const val TAG = "TrialQrDecoderTest"
+
+private const val SCAN_SECONDS = 20L

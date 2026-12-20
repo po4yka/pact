@@ -107,8 +107,9 @@ private fun CameraPreview(onText: (String) -> Unit, modifier: Modifier = Modifie
                 .build()
         val worker = Executors.newSingleThreadExecutor()
         val main = context.mainExecutor
-        val decoder = context.openQrDecoder()
-        analysis.setAnalyzer(worker, QrAnalyzer(decoder) { found -> main.execute { text(found) } })
+        val app = context.applicationContext
+        val analyzer = QrAnalyzer(app::openQrDecoder) { found -> main.execute { text(found) } }
+        analysis.setAnalyzer(worker, analyzer)
         try {
             provider.bindToLifecycle(owner, provider.selector(), preview, analysis)
             awaitCancellation()
@@ -123,7 +124,7 @@ private fun CameraPreview(onText: (String) -> Unit, modifier: Modifier = Modifie
         } finally {
             provider.unbind(preview, analysis)
             analysis.clearAnalyzer()
-            worker.execute(decoder::close)
+            worker.execute(analyzer::close)
             worker.shutdown()
             request = null
         }
@@ -158,16 +159,30 @@ private fun ProcessCameraProvider.selector(): CameraSelector =
     }
 
 /**
- * Reads the QR codes in the luminance plane of each frame with [decoder]. A text that is the same
- * as the text of the frame before it is not given again.
+ * Reads the QR codes in the luminance plane of each frame with the decoder of [open]. A text that
+ * is the same as the text of the frame before it is not given again.
+ *
+ * The analyzer opens the decoder at the first frame, on the thread of the analysis: ML Kit waits
+ * for a scan when it opens, and it cannot wait on the main thread. Call [close] on the same thread.
  */
-internal class QrAnalyzer(private val decoder: QrDecoder, private val onText: (String) -> Unit) :
+internal class QrAnalyzer(private val open: () -> QrDecoder, private val onText: (String) -> Unit) :
     ImageAnalysis.Analyzer {
     private var buffer = ByteArray(0)
     private var last: String? = null
+    private var decoder: QrDecoder? = null
+    private var closed = false
 
     override fun analyze(image: ImageProxy) {
-        image.use { decode(it)?.takeIf { text -> text != last }?.let(::emit) }
+        image.use {
+            if (!closed) decode(it)?.takeIf { text -> text != last }?.let(::emit)
+        }
+    }
+
+    /** Closes the decoder. The analyzer reads no frame after this. */
+    fun close() {
+        closed = true
+        decoder?.close()
+        decoder = null
     }
 
     private fun emit(text: String) {
@@ -185,7 +200,8 @@ internal class QrAnalyzer(private val decoder: QrDecoder, private val onText: (S
         data.rewind()
         data.get(buffer, 0, minOf(data.remaining(), size))
         return try {
-            decoder.decode(LumaFrame(buffer, stride, image.width, image.height))
+            val current = decoder ?: open().also { decoder = it }
+            current.decode(LumaFrame(buffer, stride, image.width, image.height))
         } catch (_: QrDecoderUnavailable) {
             null
         }

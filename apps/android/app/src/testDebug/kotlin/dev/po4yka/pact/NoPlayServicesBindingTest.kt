@@ -10,10 +10,9 @@ import android.content.ServiceConnection
 import android.os.IBinder
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import java.util.concurrent.Executor
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame
-import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -30,19 +29,15 @@ class NoPlayServicesBindingTest {
         }
 
     @Test
-    fun theTelemetryServiceOfPlayServicesIsRefused() {
+    fun eachBindingToPlayServicesIsRefused() {
         val telemetry =
             Intent("com.google.android.gms.common.telemetry.service.START")
                 .setPackage("com.google.android.gms")
+        val component = Intent().setComponent(ComponentName("com.google.android.gms", "Service"))
 
-        assertFalse(context.bindService(telemetry, connection, Context.BIND_AUTO_CREATE))
-        assertFalse(
-            context.bindService(
-                Intent().setComponent(ComponentName("com.google.android.gms", "Service")),
-                connection,
-                Context.BIND_AUTO_CREATE,
-            ),
-        )
+        for (intent in listOf(telemetry, component)) {
+            assertEquals(listOf(false, false, false, false), bindAllWays(intent))
+        }
         assertEquals(0, base.bindings)
     }
 
@@ -50,8 +45,18 @@ class NoPlayServicesBindingTest {
     fun otherServicesAreBound() {
         val other = Intent("action").setPackage("dev.po4yka.pact")
 
-        assertTrue(context.bindService(other, connection, Context.BIND_AUTO_CREATE))
-        assertEquals(1, base.bindings)
+        assertEquals(listOf(true, true, true, true), bindAllWays(other))
+        assertEquals(4, base.bindings)
+    }
+
+    private fun bindAllWays(intent: Intent): List<Boolean> {
+        val flags = Context.BindServiceFlags.of(Context.BIND_AUTO_CREATE.toLong())
+        return listOf(
+            context.bindService(intent, connection, Context.BIND_AUTO_CREATE),
+            context.bindService(intent, connection, flags),
+            context.bindService(intent, Context.BIND_AUTO_CREATE, Runnable::run, connection),
+            context.bindService(intent, flags, Runnable::run, connection),
+        )
     }
 
     @Test
@@ -62,7 +67,30 @@ class NoPlayServicesBindingTest {
     private class RecordingContext(base: Context) : ContextWrapper(base) {
         var bindings = 0
 
-        override fun bindService(service: Intent, conn: ServiceConnection, flags: Int): Boolean {
+        override fun bindService(service: Intent, conn: ServiceConnection, flags: Int): Boolean =
+            record()
+
+        override fun bindService(
+            service: Intent,
+            conn: ServiceConnection,
+            flags: BindServiceFlags,
+        ): Boolean = record()
+
+        override fun bindService(
+            service: Intent,
+            flags: Int,
+            executor: Executor,
+            conn: ServiceConnection,
+        ): Boolean = record()
+
+        override fun bindService(
+            service: Intent,
+            flags: BindServiceFlags,
+            executor: Executor,
+            conn: ServiceConnection,
+        ): Boolean = record()
+
+        private fun record(): Boolean {
             bindings++
             return true
         }

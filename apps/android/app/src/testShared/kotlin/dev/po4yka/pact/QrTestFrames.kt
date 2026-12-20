@@ -2,6 +2,14 @@
 
 package dev.po4yka.pact
 
+import android.graphics.ImageFormat
+import android.graphics.Rect
+import android.media.Image
+import androidx.camera.core.ExperimentalGetImage
+import androidx.camera.core.ImageInfo
+import androidx.camera.core.ImageProxy
+import java.nio.ByteBuffer
+
 /** The vector file of the core: the parts of an offer, as the screen of the other phone shows them. */
 internal const val QR_VECTORS = "trial_qr_offer_parts.json"
 
@@ -41,4 +49,34 @@ internal fun qrLumaFrame(text: String, padding: Int): LumaFrame {
         }
     }
     return LumaFrame(bytes, stride, side, side)
+}
+
+private class FramePlane(frame: LumaFrame) : ImageProxy.PlaneProxy {
+    override val rowStride: Int = frame.rowStride
+    override val pixelStride: Int = 1
+    override val buffer: ByteBuffer = ByteBuffer.wrap(frame.bytes)
+}
+
+/** A camera frame of CameraX with the luminance plane [frame]. */
+internal class FrameProxy(private val frame: LumaFrame) : ImageProxy {
+    var closed = false
+
+    override val format: Int = ImageFormat.YUV_420_888
+    override val height: Int = frame.height
+    override val width: Int = frame.width
+
+    override val cropRect: Rect
+        get() = error("The analyzer does not read the crop.")
+
+    override fun setCropRect(rect: Rect?) = error("The analyzer does not set the crop.")
+
+    override fun getPlanes(): Array<ImageProxy.PlaneProxy> = arrayOf(FramePlane(frame))
+
+    override fun getImageInfo(): ImageInfo = error("The analyzer does not read the image info.")
+
+    @ExperimentalGetImage override fun getImage(): Image? = null
+
+    override fun close() {
+        closed = true
+    }
 }

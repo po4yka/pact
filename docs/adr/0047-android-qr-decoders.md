@@ -17,7 +17,7 @@ The scanner selects the decoder when the camera starts:
 
 1. If `GoogleApiAvailabilityLight` reports Google Play Services as available, the scanner uses ML Kit.
 2. If Google Play Services is missing, disabled, or out of date, the scanner uses ZXing. ML Kit does not start.
-3. If ML Kit cannot start, or a scan in ML Kit fails or takes more than 5 seconds, the scanner continues with ZXing until the camera stops. When ML Kit opens, it scans a blank image, so a failure to load its native library or model occurs at this time.
+3. If ML Kit cannot start, or a scan in ML Kit fails or takes more than 5 seconds, the scanner continues with ZXing until the camera stops. When ML Kit opens, it scans a blank image, so a failure to load its native library or model occurs at this time. ML Kit cannot wait for a scan on the main thread, so the analyzer opens the decoder at the first frame, on the thread of the analysis.
 
 The bundled model does not need Google Play Services. The selection keeps the closed-source library away from devices that have no Google services, for example a device with an operating system that has no Google applications. These devices use only open-source code.
 
@@ -43,7 +43,7 @@ The debug build blocks both channels:
 
 On the emulator (API 37, Google APIs image), the log of the application process shows `Transport backend 'cct' is not registered`, `unable to connect to service: com.google.android.gms.common.telemetry.service.START`, and `Selected local version of com.google.mlkit.dynamite.barcode`. The Google Play Services process logged no binding to its telemetry service during the scans. Before the change to the context, it logged one. The scan does not download a model.
 
-`NoPlayServicesBinding` depends on how ML Kit 17.3.0 gets its context. A new ML Kit version can change this. Before an update of ML Kit, do the emulator check of `apps/android/README.md` again.
+`NoPlayServicesBinding` depends on how ML Kit 17.3.0 gets its context. It also depends on the order of the clients: the binding helper of Google Play Services (`GmsClientSupervisor`) keeps the first context that it gets in the process. Pact has no other client of Google Play Services, so ML Kit gives the first context. `GoogleApiAvailabilityLight` does not bind a service. A new ML Kit version can change this. Before an update of ML Kit, do the emulator check of `apps/android/README.md` again.
 
 ## Size
 
