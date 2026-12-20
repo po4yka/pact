@@ -74,6 +74,9 @@ struct InboxScreen: View {
             }
             endSessionButton
         }
+        .toolbar {
+            if let directory { LockJournal(model: directory) }
+        }
         .disabled(directory?.busy == true)
         .navigationTitle(Text(requestsText("Requests")))
         .navigationBarTitleDisplayMode(.inline)

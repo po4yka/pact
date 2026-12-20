@@ -5164,23 +5164,6 @@
         }
       }
     },
-    "Select a device to open its requests. Swipe left to revoke it here." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Select a device to open its requests. Swipe left to revoke it here."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выберите устройство, чтобы открыть запросы. Смахните влево, чтобы отозвать доверие на этом телефоне."
-          }
-        }
-      }
-    },
     "History" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8577,6 +8560,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pact проверил подпись. Этот телефон заблокирует указанное ниже устройство и отменит все открытые запросы с ним."
+          }
+        }
+      }
+    },
+    "Open requests" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open requests"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть запросы"
+          }
+        }
+      }
+    },
+    "Pair with a contact before you send your first request." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pair with a contact before you send your first request."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы отправить первый запрос, создайте пару с контактом."
+          }
+        }
+      }
+    },
+    "Devices and settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Devices and settings"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Устройства и настройки"
+          }
+        }
+      }
+    },
+    "Notifications" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уведомления"
           }
         }
       }

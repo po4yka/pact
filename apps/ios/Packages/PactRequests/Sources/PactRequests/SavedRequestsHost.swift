@@ -57,7 +57,8 @@ private struct DirectoryScreen: View {
     let showRequests: (() -> Void)?
     @State private var revoking: SavedContact?
     @State private var confirmCreate = false
-    @State private var confirmClear = false
+    @State private var history = false
+    @State private var notifications = false
     @State private var preview: RevocationPreview?
     #if DEBUG
         @Environment(\.nearbyScanner) private var scanner
@@ -73,20 +74,42 @@ private struct DirectoryScreen: View {
                 ProgressView()
             } else if let snapshot = model.snapshot {
                 #if DEBUG
-                    FileActions(directory: model)
+                    if model.pending != nil || model.readingFile || model.invalidFile {
+                        FileActions(directory: model)
+                    }
                 #endif
+                Section {
+                    Button {
+                        history = true
+                    } label: {
+                        Label {
+                            Text(requestsText("History"))
+                        } icon: {
+                            Image(systemName: "clock.arrow.circlepath")
+                        }
+                        .badge(snapshot.records.count)
+                    }
+                    .accessibilityIdentifier("directory.history")
+                    Button(requestsText("Pair with a contact")) {
+                        showRequests?()
+                        Task { await model.update(.pair) }
+                    }
+                    #if DEBUG
+                        Button(
+                            model.invitation == nil
+                                ? requestsText("Add a contact remotely")
+                                : requestsText("Open shared invitation")
+                        ) { remote = true }
+                    #endif
+                }
                 contacts(snapshot)
                 #if DEBUG
+                    if model.pending == nil && !model.readingFile && !model.invalidFile {
+                        FileActions(directory: model)
+                    }
                     directoryActions(snapshot)
                 #endif
-                history(snapshot)
                 lostDevice(snapshot)
-                #if DEBUG
-                    RequestNotificationSettings()
-                    PendingBadgeSetting(model: model)
-                    CloudAlertsButton(model: model)
-                #endif
-                Button(requestsText("Lock")) { model.lock() }
             } else {
                 #if DEBUG
                     if model.pending != nil || model.invitation != nil {
@@ -106,7 +129,23 @@ private struct DirectoryScreen: View {
             Text(showRequests == nil ? requestsText("Requests") : requestsText("Contacts"))
         )
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar { LockJournal(model: model) }
         .disabled(!model.canSwitch)
+        .navigationDestination(isPresented: $history) { RequestHistory(model: model) }
+        #if DEBUG
+            .navigationDestination(isPresented: $notifications) {
+                List {
+                    if model.snapshot != nil {
+                        RequestNotificationSettings()
+                        PendingBadgeSetting(model: model)
+                        CloudAlertsButton(model: model)
+                    }
+                }
+                .navigationTitle(Text(requestsText("Notifications")))
+                .toolbar { LockJournal(model: model) }
+                .disabled(!model.canSwitch)
+            }
+        #endif
         .task(id: model.needsRefresh && model.canSwitch) {
             guard !Task.isCancelled else { return }
             await model.refreshDirectory()
@@ -126,14 +165,6 @@ private struct DirectoryScreen: View {
                     "Pact will reject new requests and replies from \(contact.name) on this phone."
                 )
             )
-        }
-        .confirmationDialog(
-            Text(requestsText("Delete all completed history?")),
-            isPresented: $confirmClear
-        ) {
-            Button(requestsText("Delete completed history"), role: .destructive) {
-                Task { await model.update(.clearHistory) }
-            }
         }
         .confirmationDialog(
             Text(requestsText("Create a signed revocation for this device?")),
@@ -168,34 +199,34 @@ private struct DirectoryScreen: View {
             #if DEBUG
                 if locked { remote = false; devices = false; archive = false; circle = false }
             #endif
-            if locked { revoking = nil; confirmCreate = false; confirmClear = false }
+            if locked {
+                revoking = nil; confirmCreate = false; history = false; notifications = false
+            }
         }
     }
 
     #if DEBUG
         @ViewBuilder private func directoryActions(_ snapshot: JournalSnapshot) -> some View {
-            if snapshot.hasIdentity {
-                Button(requestsText("Trust circle")) { circle = true }
+            Section {
+                if snapshot.hasIdentity {
+                    Button(requestsText("Trust circle")) { circle = true }
+                }
+                Button(requestsText("Link devices")) { devices = true }
+                Button(requestsText("Encrypted archive")) { archive = true }
+                Button(requestsText("Notifications")) { notifications = true }
+            } header: {
+                Text(requestsText("Devices and settings"))
             }
-            Button(
-                model.invitation == nil
-                    ? requestsText("Add a contact remotely")
-                    : requestsText("Open shared invitation")
-            ) { remote = true }
-            Button(requestsText("Link devices")) { devices = true }
-            Button(requestsText("Encrypted archive")) { archive = true }
         }
     #endif
 
     private func contactLabel(_ contact: SavedContact, in snapshot: JournalSnapshot) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(verbatim: contact.name).font(.headline)
+            DeviceIdentity(name: contact.name, fingerprint: contact.fingerprint)
             RemoteVerificationLabel(
                 method: contact.remote,
                 verifiedAt: contact.verifiedAt
             )
-            Text(verbatim: contact.fingerprint).font(.caption.monospaced())
-                .foregroundStyle(Color(uiColor: .label))
             #if DEBUG
                 ContactTrustLabel(contact: contact, trust: model.trust)
                 if snapshot.pausedRelationship == contact.id {
@@ -236,13 +267,26 @@ private struct DirectoryScreen: View {
                 if model.inbox != nil { showRequests?() }
             }
         } label: {
-            contactLabel(contact, in: snapshot)
+            VStack(alignment: .leading, spacing: 10) {
+                contactLabel(contact, in: snapshot)
+                    .foregroundStyle(Color(uiColor: .label))
+                Label {
+                    Text(requestsText("Open requests"))
+                } icon: {
+                    Image(systemName: "arrow.forward.circle")
+                }
+                .font(.headline)
+            }
         }
+        .accessibilityIdentifier("directory.openContact")
     }
 
-    private func contacts(_ snapshot: JournalSnapshot) -> some View {
-        Section {
-            ForEach(snapshot.contacts) { contact in
+    @ViewBuilder private func contacts(_ snapshot: JournalSnapshot) -> some View {
+        if snapshot.contacts.isEmpty {
+            Text(requestsText("Pair with a contact before you send your first request."))
+        }
+        ForEach(snapshot.contacts) { contact in
+            Section {
                 contactRow(contact, in: snapshot)
                     .swipeActions {
                         Button(requestsText("Revoke device"), role: .destructive) {
@@ -252,55 +296,11 @@ private struct DirectoryScreen: View {
                     .accessibilityAction(named: Text(requestsText("Revoke device"))) {
                         revoking = contact
                     }
-            }
-            Button(requestsText("Pair with a contact")) {
-                showRequests?()
-                Task { await model.update(.pair) }
-            }
-        } header: {
-            Text(requestsText("Contacts"))
-        } footer: {
-            Text(
-                requestsText("Select a device to open its requests. Swipe left to revoke it here.")
-            )
-        }
-    }
-
-    @ViewBuilder private func history(_ snapshot: JournalSnapshot) -> some View {
-        if !snapshot.records.isEmpty {
-            Section {
-                ForEach(snapshot.records.indices, id: \.self) { index in
-                    let record = snapshot.records[index]
-                    DisclosureGroup {
-                        Text(record.incoming ? requestsText("Incoming") : requestsText("Outgoing"))
-                        RemoteVerificationLabel(method: record.remote)
-                        if let claim = record.payment {
-                            PaymentTermsRows(claim: claim)
-                        }
-                        #if DEBUG
-                            if let extra = record.extra { ActionTermsRows(terms: extra) }
-                        #endif
-                    } label: {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(verbatim: record.device).font(.headline)
-                            Text(verbatim: record.fingerprint).font(.caption.monospaced())
-                            if let intent = record.status.title(for: record.intent) {
-                                Text(intent)
-                            }
-                            Text(record.status.text(for: record.intent))
-                            Text(
-                                record.created,
-                                format: Date.FormatStyle(date: .abbreviated, time: .shortened)
-                            )
-                            .font(.subheadline).monospacedDigit()
+                    .contextMenu {
+                        Button(requestsText("Revoke device"), role: .destructive) {
+                            revoking = contact
                         }
                     }
-                }
-                Button(requestsText("Delete completed history"), role: .destructive) {
-                    confirmClear = true
-                }
-            } header: {
-                Text(requestsText("History"))
             }
         }
     }
