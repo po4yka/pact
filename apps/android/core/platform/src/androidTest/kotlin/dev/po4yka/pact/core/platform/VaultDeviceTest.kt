@@ -68,7 +68,10 @@ class VaultDeviceTest {
                 try {
                     runBlocking {
                         assertEquals(VaultEntry.CREATE, first.entry())
-                        assertEquals(1uL, first.createVault().keyGeneration)
+                        val created = first.createVault()
+                        assertEquals(1uL, created.keyGeneration)
+                        assertEquals(null, created.journal)
+                        assertEquals(0, first.prepareJournal().journal?.size)
                         assertEquals("Device test", first.setVaultLabel("Device test").label)
                         assertEquals(2uL, first.rotateDek().keyGeneration)
                         val rotated = first.rotateRecipientSeed()
@@ -83,6 +86,7 @@ class VaultDeviceTest {
                     runBlocking {
                         assertEquals(VaultEntry.UNLOCK, next.entry())
                         val status = next.unlockVault()
+                        assertEquals(0, status.journal?.size)
                         assertEquals(2uL, status.keyGeneration)
                         assertEquals(2uL, status.recipientGeneration)
                         assertEquals(1uL, status.retiringGeneration)

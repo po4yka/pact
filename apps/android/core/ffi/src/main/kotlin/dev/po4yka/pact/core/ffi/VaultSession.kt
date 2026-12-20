@@ -10,6 +10,8 @@ import dev.po4yka.pact.core.ffi.generated.VaultFilesProvider
 import dev.po4yka.pact.core.ffi.generated.VaultStatus as GeneratedVaultStatus
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CancellableContinuation
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
@@ -21,6 +23,7 @@ public class VaultStatus(
     public val label: String,
     public val recipientGeneration: ULong,
     public val retiringGeneration: ULong?,
+    public val journal: ImmutableList<VaultContact>? = null,
 )
 
 /** Device boot identity and milliseconds since that boot, including sleep. */
@@ -39,6 +42,8 @@ public interface VaultSession {
     public suspend fun createVault(): VaultStatus
 
     public suspend fun unlockVault(): VaultStatus
+
+    public suspend fun prepareJournal(): VaultStatus
 
     public suspend fun setVaultLabel(label: String): VaultStatus
 
@@ -193,8 +198,11 @@ private class RustVaultSession(private val handle: VaultHandle) : VaultSession {
                 status.label,
                 status.recipientGeneration,
                 status.retiringGeneration,
+                status.journal?.map { it.toVaultContact() }?.toImmutableList(),
             )
         }
+
+    override suspend fun prepareJournal(): VaultStatus = execute { it.prepareJournal() }
 
     override suspend fun createVault(): VaultStatus = execute { it.createVault() }
 
