@@ -31,7 +31,7 @@ private const val ALIAS_BYTES = 64
 internal val SavedContact.effectiveAccess: ContactAccess
     get() =
         when {
-            access == ContactAccess.Paused -> ContactAccess.Paused
+            access == ContactAccess.Paused || rotationPending -> ContactAccess.Paused
             remote != null -> ContactAccess.Checks
             else -> access
         }
@@ -167,7 +167,7 @@ private fun ContactProfile(contact: SavedContact, editor: AliasEditor, history: 
         Text(contact.name, Modifier.sensitiveData())
         Text(stringResource(R.string.device_fingerprint))
         Text(contact.deviceId, Modifier.sensitiveData(), style = tabular())
-        Text(stringResource(contact.effectiveAccess.filterLabel()))
+        Text(stringResource(contact.effectiveAccess.filterLabel()), Modifier.sensitiveData())
         TextButton(onClick = history, enabled = !editor.saving) {
             Text(stringResource(R.string.directory_history))
         }
@@ -199,6 +199,7 @@ internal fun InboxModel.saveAlias(
                 refreshAfterTask(displayed)
             } catch (failure: RequestException) {
                 if (failure.failure != RequestFailure.Rejected) throw failure
+                if (book.value !== displayed) return@launchExclusive
                 resumeDirectory(displayed.selected)
                 rejected()
             } finally {

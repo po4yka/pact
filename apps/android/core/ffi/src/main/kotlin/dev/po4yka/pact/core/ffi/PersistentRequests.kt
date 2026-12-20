@@ -22,6 +22,7 @@ public class SavedContact(
     public val introduced: Boolean? = null,
     public val access: ContactAccess = ContactAccess.Ordinary,
     public val localAlias: String? = null,
+    public val rotationPending: Boolean = false,
 ) {
     private val relationship = id.copyOf()
 

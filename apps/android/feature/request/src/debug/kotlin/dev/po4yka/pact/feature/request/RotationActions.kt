@@ -26,6 +26,7 @@ internal fun RotationActions(
     book: ContactBook,
     devices: DeviceEnrollment,
     operation: DirectoryOperation,
+    resume: SavedContact? = null,
     output: (DeviceDocument) -> Unit,
 ) {
     var generation by remember(book) { mutableStateOf<DeviceGeneration?>(null) }
@@ -35,7 +36,15 @@ internal fun RotationActions(
         step = null
         selected = null
         if (generation != null) generation = null
-        else operation.run(R.string.rotation_failure) { generation = devices.deviceRotation() }
+        else
+            operation.run(R.string.rotation_failure) {
+                val keys = devices.deviceRotation()
+                if (resume != null) {
+                    step = devices.currentRotation(resume)
+                    selected = resume
+                }
+                generation = keys
+            }
     }
     val keys = generation ?: return
     fun close() {
@@ -43,17 +52,19 @@ internal fun RotationActions(
         operation.refreshOnClose()
     }
     DeviceTask(R.string.rotation_title, ::close) {
-        GenerationControls(keys.generation, keys.count, keys.overlap) { emergency ->
-            operation.run(R.string.rotation_failure) {
-                step = null
-                generation = devices.startDeviceRotation(emergency)
+        if (resume == null) {
+            GenerationControls(keys.generation, keys.count, keys.overlap) { emergency ->
+                operation.run(R.string.rotation_failure) {
+                    step = null
+                    generation = devices.startDeviceRotation(emergency)
+                }
             }
-        }
-        RotationTargets(book, keys) { contact ->
-            step = null
-            operation.run(R.string.rotation_failure) {
-                step = devices.currentRotation(contact)
-                selected = contact
+            RotationTargets(book, keys) { contact ->
+                step = null
+                operation.run(R.string.rotation_failure) {
+                    step = devices.currentRotation(contact)
+                    selected = contact
+                }
             }
         }
         val contact = selected

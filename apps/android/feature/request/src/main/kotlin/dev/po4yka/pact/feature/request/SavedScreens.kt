@@ -245,7 +245,7 @@ internal fun HistoryScreen(
         if (contact == null) records else records.filter { it.deviceId == contact.deviceId }
     RequestScaffold(stringResource(R.string.book_history), model::back, modifier) { padding ->
         LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {
-            if (contact != null) item { Paragraph(contact.label) }
+            if (contact != null) item { Paragraph(contact.label, Modifier.sensitiveData()) }
             if (displayed.isEmpty()) item { Paragraph(stringResource(R.string.history_empty)) }
             else if (contact == null)
                 item {

@@ -66,16 +66,18 @@ private fun RecoveryItem(
 ) {
     val contact = task.contact
     if (contact != null) Text(contact.label, Modifier.sensitiveData())
-    Text(stringResource(task.action.description()))
+    Text(stringResource(task.action.description()), Modifier.sensitiveData())
     when {
         task.action == RecoveryAction.RemotePairing -> RemoteActions(model, book, null, {}, true)
-        contact?.access == ContactAccess.Paused -> Text(stringResource(R.string.pending_trust))
+        contact?.access == ContactAccess.Paused ->
+            Text(stringResource(R.string.pending_trust), Modifier.sensitiveData())
         task.action == RecoveryAction.Introduction || task.action == RecoveryAction.Rotation -> {
             val devices = model.persistent as? DeviceEnrollment ?: return
             var output by remember { mutableStateOf<DeviceDocument?>(null) }
             if (task.action == RecoveryAction.Introduction)
                 IntroductionActions(book, devices, operation) { output = it }
-            else RotationActions(book, devices, operation) { output = it }
+            else if (contact != null)
+                RotationActions(book, devices, operation, contact) { output = it }
             output?.let { document ->
                 DeliverDeviceDocument(document, operation) { output = null }
             }

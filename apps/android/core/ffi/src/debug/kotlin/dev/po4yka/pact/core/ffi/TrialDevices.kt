@@ -10,12 +10,13 @@ import kotlinx.collections.immutable.toImmutableList
 internal fun TrialExchange.savedContacts(): ImmutableList<SavedContact> {
     val members = circleMembers()
     val links = trustHistory().map { link -> link.display() }
+    val tasks = recoveryTasks()
     return contacts()
         .map { device ->
             val origin = members.firstOrNull { member ->
                 member.id.contentEquals(device.relationshipId)
             }
-            device.toModel(origin?.introduced, links.accessFor(device.deviceId))
+            device.toModel(origin?.introduced, links.accessFor(device.deviceId), tasks)
         }
         .toImmutableList()
 }

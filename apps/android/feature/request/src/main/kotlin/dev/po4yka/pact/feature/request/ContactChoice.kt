@@ -19,7 +19,7 @@ import java.util.Date
 
 @Composable
 internal fun ContactChoice(device: SavedContact, selected: Boolean, onSelect: () -> Unit) {
-    val available = device.access != ContactAccess.Paused
+    val available = device.effectiveAccess != ContactAccess.Paused
     ListItem(
         modifier =
             Modifier.sensitiveData().selectable(
@@ -37,6 +37,7 @@ internal fun ContactChoice(device: SavedContact, selected: Boolean, onSelect: ()
                         stringResource(
                             if (selected) R.string.book_selected else R.string.book_choose,
                         ),
+                        Modifier.sensitiveData(),
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary,
                     )
@@ -59,12 +60,14 @@ internal fun DeviceTrust(device: SavedContact) {
             val origin = if (introduced) R.string.contact_introduced else R.string.contact_person
             Text(stringResource(origin), Modifier.sensitiveData())
         }
-        if (device.access != ContactAccess.Ordinary) {
-            val status =
-                if (device.access == ContactAccess.Paused) R.string.contact_paused
-                else R.string.contact_checks
-            Text(stringResource(status), Modifier.sensitiveData())
-        }
+        val status =
+            when {
+                device.access == ContactAccess.Paused -> R.string.contact_paused
+                device.rotationPending -> R.string.book_rotation_pending
+                device.access == ContactAccess.Checks -> R.string.contact_checks
+                else -> null
+            }
+        if (status != null) Text(stringResource(status), Modifier.sensitiveData())
         device.remote?.let {
             Text(
                 stringResource(R.string.remote_status, it) +
