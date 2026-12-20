@@ -116,16 +116,22 @@ internal fun ContactDetails(model: InboxModel, book: ContactBook, contact: Saved
             ProtectWindow()
             TextButton(
                 onClick = {
-                    model.saveAlias(book, contact, alias, { editor.saving = it }) { editor.rejected = true }
+                    model.saveAlias(book, contact, alias, { editor.saving = it }) {
+                        editor.rejected = true
+                    }
                 },
                 enabled = !editor.saving && !editor.invalid && alias != contact.localAlias,
             ) {
-                val label = if (alias == null && contact.localAlias != null) R.string.alias_clear else R.string.alias_save
+                val label =
+                    if (alias == null && contact.localAlias != null) R.string.alias_clear
+                    else R.string.alias_save
                 Text(stringResource(label))
             }
         },
         dismissButton = {
-            TextButton(::close, enabled = !editor.saving) { Text(stringResource(R.string.confirm_cancel)) }
+            TextButton(::close, enabled = !editor.saving) {
+                Text(stringResource(R.string.confirm_cancel))
+            }
         },
     )
 }
@@ -133,10 +139,12 @@ internal fun ContactDetails(model: InboxModel, book: ContactBook, contact: Saved
 internal class AliasEditor(initial: String?) {
     var value by mutableStateOf(initial.orEmpty())
         private set
+
     var rejected by mutableStateOf(false)
     var saving by mutableStateOf(false)
     val alias: String?
         get() = value.trim().ifEmpty { null }
+
     val invalid: Boolean
         get() = rejected || (alias?.toByteArray()?.size ?: 0) > ALIAS_BYTES
 

@@ -30,7 +30,11 @@ internal fun RecoveryActions(model: InboxModel, book: ContactBook) {
     }
     tasks?.let { list ->
         DeviceTask(R.string.pending_title, { tasks = null }) {
-            Text(stringResource(if (list.isEmpty()) R.string.pending_empty else R.string.pending_note))
+            Text(
+                stringResource(
+                    if (list.isEmpty()) R.string.pending_empty else R.string.pending_note,
+                ),
+            )
             list.forEach { task ->
                 key(task) {
                     HorizontalDivider()
@@ -42,15 +46,16 @@ internal fun RecoveryActions(model: InboxModel, book: ContactBook) {
     operation.Status()
 }
 
-private fun RecoveryAction.description(): Int = when (this) {
-    RecoveryAction.Review -> R.string.pending_review
-    RecoveryAction.AwaitReply -> R.string.pending_await
-    RecoveryAction.ResendRequest -> R.string.pending_request
-    RecoveryAction.ResendReply -> R.string.pending_reply
-    RecoveryAction.RemotePairing -> R.string.pending_remote
-    RecoveryAction.Rotation -> R.string.pending_rotation
-    RecoveryAction.Introduction -> R.string.pending_intro
-}
+private fun RecoveryAction.description(): Int =
+    when (this) {
+        RecoveryAction.Review -> R.string.pending_review
+        RecoveryAction.AwaitReply -> R.string.pending_await
+        RecoveryAction.ResendRequest -> R.string.pending_request
+        RecoveryAction.ResendReply -> R.string.pending_reply
+        RecoveryAction.RemotePairing -> R.string.pending_remote
+        RecoveryAction.Rotation -> R.string.pending_rotation
+        RecoveryAction.Introduction -> R.string.pending_intro
+    }
 
 @Composable
 private fun RecoveryItem(
@@ -75,8 +80,9 @@ private fun RecoveryItem(
                 DeliverDeviceDocument(document, operation) { output = null }
             }
         }
-        contact != null -> TransferButton(R.string.pending_open) {
-            model.withSelection(book) { model.select(contact) }
-        }
+        contact != null ->
+            TransferButton(R.string.pending_open) {
+                model.withSelection(book) { model.select(contact) }
+            }
     }
 }

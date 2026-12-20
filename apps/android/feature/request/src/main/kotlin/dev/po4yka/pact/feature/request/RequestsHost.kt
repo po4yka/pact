@@ -60,7 +60,12 @@ fun RequestsHost(
             ConsentScreen(current, model, modifier.backPreview(backProgress))
         is RequestRoute.Payment -> PaymentRoute(model, current, modifier.backPreview(backProgress))
         is RequestRoute.History ->
-            HistoryScreen(current.records, model, modifier.backPreview(backProgress), current.contact)
+            HistoryScreen(
+                current.records,
+                model,
+                modifier.backPreview(backProgress),
+                current.contact,
+            )
         is RequestRoute.Export ->
             ExportRevocation(
                 current.text,

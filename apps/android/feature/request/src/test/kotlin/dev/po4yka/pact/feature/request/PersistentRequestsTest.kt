@@ -371,7 +371,13 @@ internal class Directory(private val session: RequestSession = FakeSession()) :
 
     override suspend fun setAlias(contact: SavedContact, alias: String?) {
         val index = devices.indexOf(contact)
-        val renamed = SavedContact(byteArrayOf((index + 1).toByte()), contact.name, contact.deviceId, localAlias = alias)
+        val renamed =
+            SavedContact(
+                byteArrayOf((index + 1).toByte()),
+                contact.name,
+                contact.deviceId,
+                localAlias = alias,
+            )
         devices = devices.mutate { it[index] = renamed }
     }
 

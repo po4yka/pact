@@ -32,7 +32,9 @@ class JournalSettingsTest {
         val start = compose.onNodeWithText("Prepare local journal")
         val confirm = compose.onNodeWithText("Upgrade to format 3")
         start.performClick()
-        compose.onNodeWithText("This upgrade cannot be undone.", substring = true).assertIsDisplayed()
+        compose
+            .onNodeWithText("This upgrade cannot be undone.", substring = true)
+            .assertIsDisplayed()
         compose.onNodeWithText("Cancel").performClick()
         start.performClick()
         compose.runOnIdle { status.value = VaultStatus(2uL, "Home", 1uL, null) }

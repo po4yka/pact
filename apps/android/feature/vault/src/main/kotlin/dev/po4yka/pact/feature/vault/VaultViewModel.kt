@@ -136,7 +136,10 @@ class VaultViewModel @Inject constructor(@FfiDispatcher dispatcher: CoroutineDis
     }
 
     internal fun clean(reviewed: VaultStatus) {
-        if (uiState.value.status === reviewed && (reviewed.journalCapacity?.removableBytes ?: 0u) > 0u)
+        if (
+            uiState.value.status === reviewed &&
+                (reviewed.journalCapacity?.removableBytes ?: 0u) > 0u
+        )
             operations.run(VaultOperation.CLEAN_JOURNAL) { cleanJournal() }
     }
 

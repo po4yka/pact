@@ -59,7 +59,15 @@ internal fun JournalContact.toVaultContact(): VaultContact =
         label,
         access.toAccess(),
         operations
-            .map { VaultRecord(it.incoming, it.deadline, it.phase.toPhase(), it.nextAction.toAction(), it.bodiesRemoved) }
+            .map {
+                VaultRecord(
+                    it.incoming,
+                    it.deadline,
+                    it.phase.toPhase(),
+                    it.nextAction.toAction(),
+                    it.bodiesRemoved,
+                )
+            }
             .toImmutableList(),
         trustHistory.map { it.toAccess() }.toImmutableList(),
     )
@@ -74,7 +82,6 @@ private fun JournalPhase.toPhase(): VaultRecord.Phase =
         JournalPhase.EXPIRED -> VaultRecord.Phase.Expired
         JournalPhase.INVALIDATED -> VaultRecord.Phase.Invalidated
     }
-
 
 private fun JournalAccess.toAccess(): VaultContact.Access =
     when (this) {

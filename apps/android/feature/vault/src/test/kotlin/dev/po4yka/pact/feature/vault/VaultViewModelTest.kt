@@ -415,6 +415,7 @@ private class RecordingVault : VaultSession {
     override suspend fun createVault() = unlockVault()
 
     var migrations = 0
+
     override suspend fun prepareJournal(): VaultStatus {
         migrations++
         return answer.await()
