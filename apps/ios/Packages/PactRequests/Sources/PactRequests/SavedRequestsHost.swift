@@ -77,21 +77,13 @@ private struct DirectoryScreen: View {
                 #endif
                 contacts(snapshot)
                 #if DEBUG
-                    if snapshot.hasIdentity {
-                        Button(requestsText("Trust circle")) { circle = true }
-                    }
-                    Button(
-                        model.invitation == nil
-                            ? requestsText("Add a contact remotely")
-                            : requestsText("Open shared invitation")
-                    ) { remote = true }
-                    Button(requestsText("Link devices")) { devices = true }
-                    Button(requestsText("Encrypted archive")) { archive = true }
+                    directoryActions(snapshot)
                 #endif
                 history(snapshot)
                 lostDevice(snapshot)
                 #if DEBUG
                     RequestNotificationSettings()
+                    PendingBadgeSetting(model: model)
                     CloudAlertsButton(model: model)
                 #endif
                 Button(requestsText("Lock")) { model.lock() }
@@ -190,6 +182,21 @@ private struct DirectoryScreen: View {
             if locked { event = nil; revoking = nil; confirmCreate = false; confirmClear = false }
         }
     }
+
+    #if DEBUG
+        @ViewBuilder private func directoryActions(_ snapshot: JournalSnapshot) -> some View {
+            if snapshot.hasIdentity {
+                Button(requestsText("Trust circle")) { circle = true }
+            }
+            Button(
+                model.invitation == nil
+                    ? requestsText("Add a contact remotely")
+                    : requestsText("Open shared invitation")
+            ) { remote = true }
+            Button(requestsText("Link devices")) { devices = true }
+            Button(requestsText("Encrypted archive")) { archive = true }
+        }
+    #endif
 
     private func contactLabel(_ contact: SavedContact, in snapshot: JournalSnapshot) -> some View {
         VStack(alignment: .leading, spacing: 6) {

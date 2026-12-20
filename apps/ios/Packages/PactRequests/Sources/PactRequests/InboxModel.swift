@@ -90,6 +90,7 @@ public final class InboxModel {
     @ObservationIgnored private let carrier: CarrierExplanation
     @ObservationIgnored private let pairingSession: (any PairingSession)?
     #if DEBUG
+        @ObservationIgnored var onDecisionSaved: (() -> Void)?
         @ObservationIgnored var onNewRequest: (() -> Void)?
         @ObservationIgnored var onOutgoing: ((Data, Data) -> Void)?
     #endif
@@ -257,10 +258,7 @@ public final class InboxModel {
     }
 
     private func packetToSend(_ kind: SendKind) -> Data? {
-        switch kind {
-        case .request: outgoingCapsule
-        case .answer: answerCapsule
-        }
+        kind == .request ? outgoingCapsule : answerCapsule
     }
 
     /// Records the first send of this process.
@@ -373,6 +371,9 @@ public final class InboxModel {
         guard start == generation else { return }
         Self.erase(&answerCapsule)
         journalChanged = true
+        #if DEBUG
+            onDecisionSaved?()
+        #endif
         answerCapsule = capsule
         Self.erase(&incomingCapsule)
         incomingOpen = false

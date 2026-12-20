@@ -78,6 +78,9 @@
             -> PortableResult
         {
             switch action {
+            case .pendingCount:
+                let entries = try exchange.history()
+                return .pendingCount(entries.count { $0.incoming && $0.status == .reviewing })
             case .changeTrust(let primary, let secondary, let permission):
                 guard let signer else { throw TrialError.Unavailable }
                 return try .signedTrust(

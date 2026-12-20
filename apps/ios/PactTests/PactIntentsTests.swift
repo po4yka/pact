@@ -11,8 +11,12 @@ import UIKit
 /// The system interfaces of Pact carry no request or contact data (docs/ARCHITECTURE.md §16.3).
 /// Two tests change the global ``VaultLocker/lock``, so the tests run one at a time.
 @Suite(.serialized) struct PactIntentsTests {
-    @Test func pactHasOnlyTheOpenAndLockShortcuts() {
-        #expect(PactShortcuts.appShortcuts.count == 2)
+    @Test func shortcutsMatchTheBuild() {
+        #if DEBUG
+            #expect(PactShortcuts.appShortcuts.count == 3)
+        #else
+            #expect(PactShortcuts.appShortcuts.count == 2)
+        #endif
     }
 
     @Test func theIntentsHaveNoParameters() {
@@ -24,7 +28,7 @@ import UIKit
         }
     }
 
-    @Test func onlyTheOpenIntentOpensPact() {
+    @Test func theLockIntentStaysInTheBackground() {
         #expect(OpenPactIntent.supportedModes == .foreground(.immediate))
         #expect(LockVaultIntent.supportedModes == .background)
     }
@@ -52,6 +56,17 @@ import UIKit
     }
 
     #if DEBUG
+        @MainActor @Test func prepareOnlyAsksToOpenTheInbox() async throws {
+            let request = RequestPreparation.shared
+            let before = request.pending
+            defer { request.pending = before }
+            request.pending = false
+            #expect(PrepareRequestIntent.supportedModes == .foreground(.immediate))
+            #expect(Mirror(reflecting: PrepareRequestIntent()).children.isEmpty)
+            _ = try await PrepareRequestIntent().perform()
+            #expect(request.pending)
+        }
+
         /// The launch path sets the lock hook. The lock intent then locks the
         /// vault that the scenes share, not a copy.
         @MainActor

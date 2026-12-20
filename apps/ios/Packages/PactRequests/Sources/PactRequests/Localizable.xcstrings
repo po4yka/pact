@@ -1,6 +1,57 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Show requests awaiting review on the app icon" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show requests awaiting review on the app icon"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывать число ожидающих ответа запросов на значке"
+          }
+        }
+      }
+    },
+    "Allow badges in notification settings." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow badges in notification settings."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешите наклейки в настройках уведомлений."
+          }
+        }
+      }
+    },
+    "The count is visible outside Pact until the journal locks. It includes only requests you need to answer." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The count is visible outside Pact until the journal locks. It includes only requests you need to answer."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "До блокировки журнала число видно за пределами Pact. Учитываются только запросы, на которые вам нужно ответить."
+          }
+        }
+      }
+    },
     "Link only your own phones. The primary phone can sign restrictions or revoke the linked phone. Check the ID first." : {
       "extractionState" : "manual",
       "localizations" : {

@@ -83,12 +83,17 @@
             let packet = try await a.requestAction(checked)
             let incoming = try await b.review(capsule: packet)
             #expect(incoming.terms == checked)
+            guard case .pendingCount(1) = try await b.portable(.pendingCount, deviceName: "B"),
+                case .pendingCount(0) = try await a.portable(.pendingCount, deviceName: "A")
+            else { Issue.record("Count only incoming reviews"); return }
             b.lock()
             b = try await open(false)
             let selection = try await b.perform(.select(id))
             let review = try #require(selection.selected?.review)
             #expect(review.terms == checked)
             let reply = try await b.decide(review.operationID, decision: .approve)
+            guard case .pendingCount(0) = try await b.portable(.pendingCount, deviceName: "B")
+            else { Issue.record("Completed review retained"); return }
             let result = try await a.accept(reply: reply)
             #expect(result.decision == .approve)
             #expect(

@@ -19,7 +19,8 @@
             Task {
                 let center = UNUserNotificationCenter.current()
                 let settings = await center.notificationSettings()
-                guard settings.authorizationStatus == .authorized else { return }
+                guard settings.authorizationStatus == .authorized, settings.alertSetting == .enabled
+                else { return }
                 try? await center.add(request())
             }
         }
@@ -81,7 +82,7 @@
             failed = false
             do {
                 _ = try await UNUserNotificationCenter.current().requestAuthorization(
-                    options: .alert
+                    options: [.alert, .badge]
                 )
             } catch {
                 failed = true

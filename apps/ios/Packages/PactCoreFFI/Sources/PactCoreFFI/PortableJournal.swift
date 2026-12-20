@@ -21,6 +21,7 @@
         case inspectReport(Data, Data), applyReport(Data, Data, Data)
         case remote(RemoteCommand, Data, String, Data)
         case links, proof(Data), admit(Data, Data), accept(Data)
+        case pendingCount
         case inspectDevice(Data), changeTrust(String, String, TrustEvent.Permission)
         case trustHistory, inspectTrust(Data), applyTrust(Data)
         case deviceKeys, rotateDevice(emergency: Bool)
@@ -96,6 +97,7 @@
         case rotation(DeviceRotation), introduction(ContactIntroduction?)
         case circle([CircleMember]), report(Data), inspected(CircleReport)
         case remote(RemoteProgress)
+        case pendingCount(Int)
         case linkPreview(DeviceLink), signedTrust(Data)
         case links([DeviceLink]), proof(Data), admission(Data)
         case archive(file: Data, key: String), recovered(ArchivedData)
