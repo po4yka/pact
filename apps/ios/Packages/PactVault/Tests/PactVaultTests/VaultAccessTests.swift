@@ -96,6 +96,32 @@ import UIKit
         verify(detail, name: "incoming", dark: true, russian: true)
     }
 
+    @Test func journalPreparationRequiresAnExplicitUpgrade() async throws {
+        let handle = DelayedVault()
+        let model = VaultModel(cancelProbes: {}) { handle }
+        model.setScreenVisible(true)
+        #expect(model.start(.prepareJournal) == nil)
+        let open = try #require(model.start(.unlock))
+        await handle.waitForRequest()
+        await handle.finish()
+        await open.value
+        let status = try #require(model.status)
+        let screen = NavigationStack {
+            VaultDetail(model: model, status: status, panel: .journal)
+        }.environment(\.scenePhase, .active)
+        verify(screen, name: "prepare")
+        verify(screen, name: "prepare-ru", dark: true, russian: true)
+        let action = try #require(model.start(.prepareJournal))
+        await handle.waitForRequest()
+        #expect(model.start(.prepareJournal) == nil)
+        await handle.finish(journal: [])
+        await action.value
+        #expect(model.status?.journal == [])
+        #expect(model.start(.prepareJournal) == nil)
+        model.lock()
+        #expect(model.status == nil)
+    }
+
     private func verify<Screen: View>(
         _ screen: Screen,
         name: String,

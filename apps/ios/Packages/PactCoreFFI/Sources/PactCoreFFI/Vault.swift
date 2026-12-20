@@ -10,6 +10,7 @@ public enum VaultAction: Sendable {
     case rotateRecipientSeed
     case verifyRecipientSeed
     case setLabel(String)
+    case prepareJournal
 }
 
 /// The immutable values that Rust returns after it verifies the committed vault.

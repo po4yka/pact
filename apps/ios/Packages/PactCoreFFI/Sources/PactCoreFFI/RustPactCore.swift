@@ -350,6 +350,7 @@ public final class RustPactVault: PactVault {
         try callCore {
             let result: PactCoreBindings.VaultStatus
             switch action {
+            case .prepareJournal: result = try controller.prepareJournal()
             case .create: result = try controller.createVault()
             case .unlock: result = try controller.unlockVault()
             case .rotateDataKey: result = try controller.rotateDek()
