@@ -33,7 +33,7 @@ pub struct TrialDeviceLink {
     pub secondary_name: String,
     /// The fingerprint of the new device.
     pub secondary_id: String,
-    /// The exact public admission event, for redelivery to a paired device.
+    /// Original bytes during inspection or for a linked endpoint. Empty for other readers.
     pub event: Vec<u8>,
 }
 
@@ -62,7 +62,11 @@ impl Link {
             primary_id: fingerprint(self.primary.as_bytes()),
             secondary_name: journal.device(&self.secondary)?.name.as_str().to_owned(),
             secondary_id: fingerprint(self.secondary.as_bytes()),
-            event: self.event.clone(),
+            event: if self.has(journal.local_card()?.device) {
+                self.event.clone()
+            } else {
+                Vec::new()
+            },
         })
     }
 }
@@ -224,7 +228,9 @@ impl TrialExchange {
             if !journal.links.iter().any(|l| l.event == link.event) {
                 journal.check_unlinked(link.primary, link.secondary)?;
             }
-            link.display(journal)
+            let mut preview = link.display(journal)?;
+            preview.event = link.event;
+            Ok(preview)
         })
     }
 

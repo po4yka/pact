@@ -54,7 +54,7 @@ pub struct TrialTrustEvent {
     pub version: u64,
     /// One of linked, checks, full and revoked.
     pub permission: String,
-    /// Original evidence. Transfer only to a contact who knows both devices.
+    /// Original evidence for inspection or authorized delivery. Empty for other readers.
     pub packet: Vec<u8>,
 }
 
@@ -71,22 +71,28 @@ pub struct TrialTrustHistory {
     pub secondary_name: String,
     /// Only the primary can issue a successor under this policy.
     pub can_manage: bool,
+    /// A managing primary can only revoke a blocked device or use its last slot to revoke.
+    pub revocation_only: bool,
     /// True if the local phone is subject to the restrictions of this policy.
     pub local_secondary: bool,
     /// Current, missing, older, conflict, rollback or blocked in lower case.
     pub status: String,
-    /// Highest contiguous accepted version. Never advances across a gap.
+    /// Highest contiguous version after this action. During inspection this is a preview.
     pub version: u64,
     /// Link followed by updates. Inspection puts the incoming change last.
     pub events: Vec<TrialTrustEvent>,
 }
 
 impl Event {
-    fn view(&self) -> TrialTrustEvent {
+    fn view(&self, include_packet: bool) -> TrialTrustEvent {
         TrialTrustEvent {
             version: self.version,
             permission: self.permission.label().into(),
-            packet: self.packet.clone(),
+            packet: if include_packet {
+                self.packet.clone()
+            } else {
+                Vec::new()
+            },
         }
     }
 }
@@ -143,14 +149,18 @@ impl Journal {
 
     fn display_trust(&self, index: usize) -> Result<TrialTrustHistory> {
         let link = self.links.get(index).ok_or(Rejected)?;
-        let state = link.state(self)?;
+        self.trust_view(link, &link.state(self)?)
+    }
+
+    fn trust_view(&self, link: &Link, state: &policy::State) -> Result<TrialTrustHistory> {
         let info = link.display(self)?;
+        let local = self.local_card()?.device;
         let mut events = vec![TrialTrustEvent {
             version: 2,
             permission: "linked".into(),
             packet: info.event,
         }];
-        events.extend(link.log.0.iter().map(Event::view));
+        events.extend(link.log.0.iter().map(|e| e.view(local == link.primary)));
         let blocked = !link.active(self) || state.permission == Permission::Revoked;
         Ok(TrialTrustHistory {
             primary_id: info.primary_id,
@@ -158,11 +168,17 @@ impl Journal {
             primary_name: info.primary_name,
             secondary_name: info.secondary_name,
             version: state.version,
-            status: if blocked { "blocked" } else { state.status }.into(),
+            status: if blocked && matches!(state.status, "current" | "older") {
+                "blocked"
+            } else {
+                state.status
+            }
+            .into(),
             can_manage: state.permission != Permission::Revoked
                 && state.status == "current"
-                && self.local_card()?.device == link.primary,
-            local_secondary: self.local_card()?.device == link.secondary,
+                && local == link.primary,
+            revocation_only: blocked || state.version >= event::MAX_VERSION - 1,
+            local_secondary: local == link.secondary,
             events,
         })
     }
@@ -170,14 +186,8 @@ impl Journal {
     fn preview(&self, packet: Vec<u8>) -> Result<(usize, Event, TrialTrustHistory)> {
         let (idx, event) = Event::read(self, packet)?;
         let link = self.links.get(idx).ok_or(Rejected)?;
-        let mut view = self.display_trust(idx)?;
-        if !link.active(self) && !link.log.contains(&event) {
-            return Err(Stale);
-        }
-        if view.status != "blocked" {
-            view.status = link.assess(self, &event)?.into();
-        }
-        view.events.push(event.view());
+        let mut view = self.trust_view(link, &link.assess(self, &event)?)?;
+        view.events.push(event.view(true));
         Ok((idx, event, view))
     }
 }
@@ -211,7 +221,7 @@ impl TrialExchange {
     /// Rejects unverified evidence and failures to commit.
     pub fn apply_trust(&self, packet: Vec<u8>) -> Result<TrialTrustHistory> {
         self.run(move |s| {
-            let (idx, event, preview) = s.journal.preview(packet)?;
+            let (idx, event, _) = s.journal.preview(packet)?;
             if s.journal
                 .links
                 .get(idx)
@@ -219,9 +229,7 @@ impl TrialExchange {
                 .log
                 .contains(&event)
             {
-                let mut view = s.journal.display_trust(idx)?;
-                view.status = preview.status;
-                return Ok(view);
+                return s.journal.display_trust(idx);
             }
             s.journal
                 .commit_change(idx, event, reading(local_time(self)?)?)?;
@@ -253,7 +261,8 @@ impl TrialExchange {
                         && fingerprint(l.secondary.as_bytes()) == secondary_id
                 })
                 .ok_or(Rejected)?;
-            if !journal.display_trust(idx)?.can_manage {
+            let current = journal.display_trust(idx)?;
+            if !current.can_manage {
                 return Err(Stale);
             }
             let state = link.state(journal)?;
@@ -264,7 +273,7 @@ impl TrialExchange {
                 _ => return Err(Rejected),
             };
             if state.permission == permission
-                || (!link.active(journal) && permission != Permission::Revoked)
+                || (current.revocation_only && permission != Permission::Revoked)
             {
                 return Err(Stale);
             }

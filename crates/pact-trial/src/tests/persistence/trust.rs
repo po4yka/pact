@@ -124,11 +124,13 @@ fn gaps_suspend_operations_until_the_exact_missing_event_arrives() {
     assert_eq!(
         f.observer
             .open()
-            .apply_trust(checks.clone())
+            .inspect_trust(checks.clone())
             .unwrap()
             .status,
         "older"
     );
+    let replay = f.observer.open().apply_trust(checks.clone()).unwrap();
+    assert_eq!((replay.status.as_str(), replay.version), ("current", 4));
     f.secondary.open().apply_trust(checks).unwrap();
     assert!(
         f.secondary
@@ -267,6 +269,7 @@ fn a_full_primary_can_still_revoke_after_local_block() {
     let local = history(&f.primary);
     assert!(local.can_manage);
     assert_eq!(local.status, "blocked");
+    assert!(local.revocation_only);
     assert!(
         f.primary
             .open()
@@ -314,4 +317,94 @@ fn filling_a_gap_previews_a_mismatched_successor_before_commit() {
     assert_eq!(history(&f.observer).status, "missing");
     f.observer.open().apply_trust(fork).unwrap();
     assert_eq!(history(&f.observer).status, "conflict");
+}
+
+#[test]
+fn preview_advances_to_the_next_gap_without_changing_the_saved_head() {
+    let f = Family::setup();
+    let third = f.change("checks");
+    let fourth = f.change("full");
+    let _fifth = f.change("checks");
+    let sixth = f.change("full");
+    let reader = f.observer.open();
+    reader.apply_trust(sixth).unwrap();
+    reader.apply_trust(fourth).unwrap();
+    let preview = reader.inspect_trust(third.clone()).unwrap();
+    assert_eq!((preview.status.as_str(), preview.version), ("missing", 4));
+    assert_eq!(history(&f.observer).version, 2);
+    assert_eq!(reader.apply_trust(third).unwrap().version, preview.version);
+}
+
+#[test]
+fn blocking_the_primary_preserves_a_gap_that_suspends_the_secondary() {
+    let f = Family::setup();
+    let _first = f.change("checks");
+    let later = f.change("full");
+    let id = f
+        .observer
+        .open()
+        .contacts()
+        .unwrap()
+        .into_iter()
+        .find(|pin| pin.relationship_id != f.peer)
+        .unwrap()
+        .relationship_id;
+    f.observer.open().apply_trust(later.clone()).unwrap();
+    f.observer.open().revoke(id).unwrap();
+    assert_eq!(history(&f.observer).status, "missing");
+    assert_eq!(
+        f.observer.open().inspect_trust(later).unwrap().status,
+        "missing"
+    );
+    assert!(
+        f.observer
+            .selected(&f.peer)
+            .request(TrialIntent::ContactCheck)
+            .is_err()
+    );
+}
+
+#[test]
+fn history_restricts_delivery_without_hiding_the_preview_or_status() {
+    let f = Family::setup();
+    let change = f.change("checks");
+    let publisher = history(&f.primary);
+    assert!(!publisher.revocation_only);
+    assert_ne!(publisher.events[0].packet, Vec::<u8>::new());
+    assert_eq!(publisher.events[1].packet, change);
+    for reader in [&f.observer, &f.secondary] {
+        let preview = reader.open().inspect_trust(change.clone()).unwrap();
+        assert_eq!(preview.events.last().unwrap().packet, change);
+        reader.open().apply_trust(change.clone()).unwrap();
+        let saved = history(reader);
+        assert_eq!(saved.events[0].packet.is_empty(), !saved.local_secondary);
+        assert_eq!(saved.events[1].packet, Vec::<u8>::new());
+        assert_eq!(saved.events[1].permission, "checks");
+    }
+}
+
+#[test]
+fn only_revocation_is_available_in_the_last_slot() {
+    let f = Family::setup();
+    let writer = f.primary.open();
+    let original = history(&f.primary);
+    let change = |permission: &str| {
+        writer.change_trust(
+            original.primary_id.clone(),
+            original.secondary_id.clone(),
+            permission.into(),
+            f.primary.native(),
+        )
+    };
+    for version in 3..=65 {
+        change(if version % 2 == 0 { "full" } else { "checks" }).unwrap();
+    }
+    let last = writer.trust_history().unwrap().pop().unwrap();
+    assert!(last.can_manage && last.revocation_only);
+    assert_eq!(last.version, 65);
+    assert!(change("full").is_err());
+    f.change("revoked");
+    let closed = history(&f.primary);
+    assert_eq!(closed.version, 66);
+    assert!(!closed.can_manage);
 }

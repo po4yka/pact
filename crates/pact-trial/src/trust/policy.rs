@@ -73,23 +73,21 @@ impl Link {
         Ok(state)
     }
 
-    pub(super) fn assess(&self, j: &Journal, incoming: &Event) -> Result<&'static str> {
-        let current = self.state(j)?;
+    pub(super) fn assess(&self, j: &Journal, incoming: &Event) -> Result<State> {
+        let mut current = self.state(j)?;
         if self.log.contains(incoming) {
-            return Ok(
-                if incoming.version < current.version && current.status == "current" {
-                    "older"
-                } else {
-                    current.status
-                },
-            );
+            if incoming.version < current.version && current.status == "current" {
+                current.status = "older";
+            }
+            return Ok(current);
         }
-        if matches!(current.status, "conflict" | "rollback")
+        if !self.active(j)
+            || matches!(current.status, "conflict" | "rollback")
             || current.permission == Permission::Revoked
         {
             return Err(Stale);
         }
-        Ok(self.evaluate(j, Some(incoming))?.status)
+        self.evaluate(j, Some(incoming))
     }
 }
 
