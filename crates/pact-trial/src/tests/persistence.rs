@@ -179,6 +179,14 @@ fn the_identity_and_peer_fingerprint_survive_revocation() {
     assert_eq!(history[1].device_id, peer.device_id);
 }
 
+fn check_approved_payments(phones: [&Phone; 2]) {
+    for phone in phones {
+        let row = phone.open().history().unwrap().pop().unwrap();
+        assert_eq!(row.status, TrialStatus::Approved);
+        assert_eq!(row.payment, Some(trial_payment_preview(draft()).unwrap()));
+    }
+}
+
 #[test]
 fn both_devices_restart_between_every_step_of_a_payment() {
     let (a, b) = (Phone::new(1), Phone::new(2));
@@ -211,11 +219,7 @@ fn both_devices_restart_between_every_step_of_a_payment() {
         Some(TrialDecision::Approve)
     );
     assert!(a.selected(&id).accept(reply).is_err());
-    for phone in [&a, &b] {
-        let row = phone.open().history().unwrap().pop().unwrap();
-        assert_eq!(row.status, TrialStatus::Approved);
-        assert_eq!(row.payment, Some(trial_payment_preview(draft()).unwrap()));
-    }
+    check_approved_payments([&a, &b]);
     b.open().clear_history().unwrap();
     assert!(b.open().history().unwrap().is_empty());
     assert!(b.selected(&id).review(packet).is_err());
