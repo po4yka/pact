@@ -13,6 +13,7 @@ import dev.po4yka.pact.core.ffi.RequestSession
 import dev.po4yka.pact.core.ffi.ResumedContact
 import dev.po4yka.pact.core.ffi.RevocationPreview
 import dev.po4yka.pact.core.ffi.SavedContact
+import kotlinx.collections.immutable.mutate
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runCurrent
@@ -366,6 +367,12 @@ internal class Directory(private val session: RequestSession = FakeSession()) :
                 null,
             )
         }
+    }
+
+    override suspend fun setAlias(contact: SavedContact, alias: String?) {
+        val index = devices.indexOf(contact)
+        val renamed = SavedContact(byteArrayOf((index + 1).toByte()), contact.name, contact.deviceId, localAlias = alias)
+        devices = devices.mutate { it[index] = renamed }
     }
 
     override suspend fun revoke(contact: SavedContact) {

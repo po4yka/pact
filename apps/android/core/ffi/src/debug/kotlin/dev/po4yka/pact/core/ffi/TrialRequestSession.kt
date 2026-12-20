@@ -106,6 +106,10 @@ internal class TrialRequestSession(
         it.resumeContact(contact)
     }
 
+    override suspend fun setAlias(contact: SavedContact, alias: String?) = call {
+        it.setContactAlias(contact.id(), alias)
+    }
+
     override suspend fun beginPairing() = call { it.beginPairing() }
 
     override suspend fun revoke(contact: SavedContact) = call { it.revoke(contact.id()) }

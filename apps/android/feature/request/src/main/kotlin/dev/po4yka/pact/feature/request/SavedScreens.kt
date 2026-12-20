@@ -4,6 +4,7 @@ package dev.po4yka.pact.feature.request
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -52,6 +53,7 @@ internal fun LazyListScope.savedActions(
     canPair: Boolean,
     directory: Boolean,
     tools: TransferSlots?,
+    filter: DirectoryFilter,
 ) {
     if (book == null) {
         item {
@@ -77,7 +79,7 @@ internal fun LazyListScope.savedActions(
         }
     }
     if (directory && tools != null) item { tools.receive(book, true) }
-    savedDevices(model, book)
+    savedDevices(model, book, if (directory) filter else null)
     if (!directory) item { HistoryAction(model, state.historyCount) }
     item { JournalActions(model, book) }
 }
@@ -119,11 +121,13 @@ private fun SelectedContactActions(model: InboxModel, book: ContactBook, state: 
     }
 }
 
-private fun LazyListScope.savedDevices(model: InboxModel, book: ContactBook) {
+private fun LazyListScope.savedDevices(model: InboxModel, book: ContactBook, filter: DirectoryFilter?) {
     if (book.devices.isNotEmpty()) {
         item { SectionTitle(stringResource(R.string.book_devices)) }
-        items(book.devices.size) { index ->
-            val device = book.devices[index]
+        val visible = filter?.matching(book.devices) ?: book.devices
+        if (filter != null) item { SearchDevices(filter, visible.isEmpty()) }
+        items(visible.size) { index ->
+            val device = visible[index]
             val selected = book.selected?.deviceId == device.deviceId
             val available = device.access != ContactAccess.Paused
             OutlinedCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
@@ -154,12 +158,15 @@ private fun LazyListScope.savedDevices(model: InboxModel, book: ContactBook) {
                 ) {
                     DeviceTrust(device)
                 }
-                ConfirmAction(
-                    R.string.book_revoke,
-                    stringResource(R.string.book_revoke_body, device.name, device.deviceId),
-                    target = device.label,
-                ) {
-                    model.withSelection(book) { model.revoke(device) }
+                Row {
+                    if (filter != null) key(book, device) { ContactDetails(model, book, device) }
+                    ConfirmAction(
+                        R.string.book_revoke,
+                        stringResource(R.string.book_revoke_body, device.name, device.deviceId),
+                        target = device.label,
+                    ) {
+                        model.withSelection(book) { model.revoke(device) }
+                    }
                 }
             }
         }
@@ -167,8 +174,9 @@ private fun LazyListScope.savedDevices(model: InboxModel, book: ContactBook) {
 }
 
 @Composable
-private fun DeviceTrust(device: SavedContact) {
+internal fun DeviceTrust(device: SavedContact) {
     Column {
+        device.localAlias?.let { Text(stringResource(R.string.alias_label, it), Modifier.sensitiveData()) }
         Text(device.name, Modifier.sensitiveData())
         device.introduced?.let { introduced ->
             val origin = if (introduced) R.string.contact_introduced else R.string.contact_person
@@ -196,7 +204,7 @@ private fun DeviceTrust(device: SavedContact) {
 
 @Composable
 private fun HistoryAction(model: InboxModel, count: Int?) {
-    TextButton(model::journal, Modifier.padding(horizontal = 16.dp)) {
+    TextButton({ model.journal() }, Modifier.padding(horizontal = 16.dp)) {
         Text(
             if (count == null) stringResource(R.string.book_history)
             else stringResource(R.string.book_count, count),
@@ -284,11 +292,14 @@ internal fun HistoryScreen(
     records: ImmutableList<RequestRecord>,
     model: InboxModel,
     modifier: Modifier = Modifier,
+    contact: SavedContact? = null,
 ) {
+    val displayed = if (contact == null) records else records.filter { it.deviceId == contact.deviceId }
     RequestScaffold(stringResource(R.string.book_history), model::back, modifier) { padding ->
         LazyColumn(Modifier.fillMaxSize(), contentPadding = padding) {
-            if (records.isEmpty()) item { Paragraph(stringResource(R.string.history_empty)) }
-            else
+            if (contact != null) item { Paragraph(contact.label) }
+            if (displayed.isEmpty()) item { Paragraph(stringResource(R.string.history_empty)) }
+            else if (contact == null)
                 item {
                     ConfirmAction(
                         R.string.history_clear,
@@ -296,7 +307,7 @@ internal fun HistoryScreen(
                         action = model::clearHistory,
                     )
                 }
-            records.forEach { record ->
+            displayed.forEach { record ->
                 item { HistoryEntry(record) }
                 record.terms?.let { terms(it) }
             }

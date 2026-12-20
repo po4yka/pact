@@ -45,6 +45,7 @@ internal fun TrialContact.toModel(
         remote?.let { Instant.ofEpochMilli(it.verifiedMillis.toLong()) },
         introduced,
         access,
+        localAlias,
     )
 
 internal fun TrialHistory.toModel(): RequestRecord =

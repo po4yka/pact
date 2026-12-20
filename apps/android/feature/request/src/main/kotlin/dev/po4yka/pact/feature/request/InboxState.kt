@@ -72,7 +72,7 @@ sealed interface RequestRoute {
 
     class Payment(val contact: SavedContact) : RequestRoute
 
-    class History(val records: ImmutableList<RequestRecord>) : RequestRoute
+    class History(val records: ImmutableList<RequestRecord>, val contact: SavedContact? = null) : RequestRoute
 
     class Export(val text: String) : RequestRoute
 

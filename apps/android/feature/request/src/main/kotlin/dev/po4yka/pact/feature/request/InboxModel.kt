@@ -431,7 +431,9 @@ class InboxModel(
 
     internal fun cancel() = withBook { contents.cancel(it) }
 
-    internal fun journal() = withBook { mutableRoute.value = RequestRoute.History(it.history()) }
+    internal fun journal(contact: SavedContact? = null) = withBook {
+        mutableRoute.value = RequestRoute.History(it.history(), contact)
+    }
 
     internal fun clearHistory() = withBook {
         it.clearHistory()
