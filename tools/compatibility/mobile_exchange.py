@@ -7,10 +7,14 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+from ios_results import inventory, xcresult  # noqa: E402
+
 PACKAGE = "dev.po4yka.pact.core.ffi"
 APP = PACKAGE + ".test"
 APK = ROOT / "apps/android/core/ffi/build/outputs/apk/androidTest/debug/ffi-debug-androidTest.apk"
@@ -36,6 +40,37 @@ def targets(serial, udid):
     return adb
 
 
+def check_android_cases(output):
+    expected = sorted([
+        (PACKAGE + ".OperationCompatibilityTest", "guidanceMatchesTheCommonCases"),
+        (PACKAGE + ".TrialCarrierTest", "checkFileFraming"),
+    ])
+    results = []
+    fields = {}
+    lines = output.decode(errors="replace").splitlines()
+    for line in lines:
+        if line.startswith("INSTRUMENTATION_STATUS: "):
+            key, _, value = line.removeprefix("INSTRUMENTATION_STATUS: ").partition("=")
+            fields[key] = value
+        elif line.startswith("INSTRUMENTATION_STATUS_CODE: "):
+            if line.endswith(": 0"):
+                results.append((fields.get("class", ""), fields.get("test", "")))
+            elif not line.endswith(": 1"):
+                raise ValueError("An Android relay test failed or did not run")
+            fields.clear()
+    if sorted(results) != expected or "INSTRUMENTATION_CODE: -1" not in lines or "OK (2 tests)" not in lines:
+        raise ValueError("Expected both Android relay tests to pass once")
+
+
+def check_ios_cases(nodes):
+    tests = inventory(nodes, {"PactCoreFFITests"})
+    if tests["PactCoreFFITests"] != [
+        ["OperationCompatibilityTests/guidanceMatchesTheCommonCases()", "Passed"],
+        ["TrialCarrierTests/checkFileFraming()", "Passed"],
+    ]:
+        raise ValueError("Expected both iOS relay tests to pass once")
+
+
 def android(adb, packet):
     private = ("run-as", APP)
     returned = "cache/returned.pact"
@@ -45,23 +80,24 @@ def android(adb, packet):
         run(*adb, "shell", "-T", f"run-as {APP} sh -c 'cat > {source}'", input=packet)
         if run(*adb, "exec-out", *private, "cat", source) != packet:
             raise ValueError("The transfer to the emulator was incomplete")
-        output = run(*adb, "shell", "am", "instrument", "-w", "-e", "class",
+        output = run(*adb, "shell", "am", "instrument", "-w", "-r", "-e", "class",
                      PACKAGE + ".OperationCompatibilityTest," + PACKAGE + ".TrialCarrierTest",
                      "-e", "pactRelay", "1", APP + "/androidx.test.runner.AndroidJUnitRunner")
-        if b"OK (2 tests)" not in output:
-            raise RuntimeError(output.decode(errors="replace"))
+        check_android_cases(output)
         return run(*adb, "exec-out", *private, "cat", returned)
     finally:
         run(*adb, "shell", *private, "rm", "-f", source, returned)
 
 
 def ios(udid, plan, source, packet):
+    bundle = source.with_suffix(".xcresult")
     source.write_bytes(packet)
-    run("xcodebuild", "test-without-building", "-quiet", "-xctestrun", plan,
+    run("xcodebuild", "test-without-building", "-quiet", "-xctestrun", plan, "-resultBundlePath", bundle,
         "-destination", "platform=iOS Simulator,id=" + udid, "-parallel-testing-enabled", "NO",
         "-only-testing:PactCoreFFITests/OperationCompatibilityTests",
         "-only-testing:PactCoreFFITests/TrialCarrierTests",
         env={**os.environ, "TEST_RUNNER_PACT_TEST_FILE": str(source)})
+    check_ios_cases(xcresult(bundle, "tests")["testNodes"])
     return source.with_suffix(".pact.ios").read_bytes()
 
 
