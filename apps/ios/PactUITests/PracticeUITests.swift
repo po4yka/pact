@@ -199,6 +199,9 @@ nonisolated final class PracticeUITests: XCTestCase {
             error.label,
             "Enter a supported three-letter currency code in uppercase, such as GEL."
         )
+        app.typeText("GEL")
+        XCTAssertEqual(app.textFields["Currency code"].value as? String, "GEL")
+        XCTAssertFalse(error.exists)
         XCTAssertFalse(app.buttons["Sign the request"].exists)
         app.buttons["Cancel"].tap()
         XCTAssertTrue(preview.waitForExistence(timeout: 8))

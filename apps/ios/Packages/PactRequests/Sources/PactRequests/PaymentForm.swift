@@ -56,6 +56,7 @@ struct PaymentForm: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var invalid = false
     @State private var invalidField: PaymentField?
+    @FocusState private var focusedField: PaymentField?
     @AccessibilityFocusState private var errorFocused: PaymentField?
     @Environment(\.dismiss) private var dismiss
 
@@ -74,6 +75,7 @@ struct PaymentForm: View {
                 .onChange(of: invalidField) { _, field in
                     guard let field else { return }
                     scroll.scrollTo(field, anchor: .center)
+                    focusedField = field
                     errorFocused = field
                 }
             }
@@ -218,6 +220,7 @@ struct PaymentForm: View {
     ) -> some View {
         LabeledContent {
             TextField("", text: text, axis: axis)
+                .focused($focusedField, equals: field)
                 .accessibilityLabel(Text(title))
                 .multilineTextAlignment(.trailing)
                 .sensitiveTextEntry()
@@ -229,11 +232,21 @@ struct PaymentForm: View {
             Text(field.correction)
                 .accessibilityFocused($errorFocused, equals: field)
                 .accessibilityIdentifier("payment.error.\(field)")
+        } else if let hint = field.hint {
+            Text(hint).font(.subheadline)
         }
     }
 }
 
 extension PaymentField {
+    var hint: LocalizedStringResource? {
+        switch self {
+        case .amount: requestsText("For example, 1200.50. Do not group thousands.")
+        case .account: requestsText("Up to 34 Latin letters and digits, without spaces.")
+        case .currency, .beneficiary, .purpose: nil
+        }
+    }
+
     var correction: LocalizedStringResource {
         switch self {
         case .amount:

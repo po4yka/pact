@@ -23,6 +23,8 @@ struct DeviceIdentity: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
+            Text(requestsText("Device name (self-reported)"))
+                .font(.subheadline)
             Text(verbatim: name)
                 .font(.title3.bold())
                 .accessibilityAddTraits(.isHeader)

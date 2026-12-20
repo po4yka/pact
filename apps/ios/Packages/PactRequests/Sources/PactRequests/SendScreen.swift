@@ -101,6 +101,11 @@ struct SendScreen: View {
 
     private var sendText: some View {
         Section {
+            Text(
+                requestsText(
+                    "Choose the correct chat in the other app. Opening the share sheet does not confirm delivery."
+                )
+            )
             Button {
                 send(.text)
             } label: {

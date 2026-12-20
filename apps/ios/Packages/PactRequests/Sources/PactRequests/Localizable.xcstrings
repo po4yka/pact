@@ -8971,6 +8971,74 @@
           }
         }
       }
+    },
+    "Device name (self-reported)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device name (self-reported)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Имя, указанное устройством"
+          }
+        }
+      }
+    },
+    "Choose the correct chat in the other app. Opening the share sheet does not confirm delivery." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the correct chat in the other app. Opening the share sheet does not confirm delivery."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите нужный чат в другом приложении. Открытие меню отправки не подтверждает доставку."
+          }
+        }
+      }
+    },
+    "For example, 1200.50. Do not group thousands." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For example, 1200.50. Do not group thousands."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Например, 1200,50. Без разделителей тысяч."
+          }
+        }
+      }
+    },
+    "Up to 34 Latin letters and digits, without spaces." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up to 34 Latin letters and digits, without spaces."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "До 34 латинских букв и цифр без пробелов."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

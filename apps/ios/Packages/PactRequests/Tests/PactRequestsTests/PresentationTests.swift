@@ -321,6 +321,17 @@ import Testing
 }
 
 @Suite struct RequestInputTests {
+    @Test func paymentExamplesUseTheLocalDecimalSeparator() throws {
+        for (language, amount) in [("en", "1200.50"), ("ru", "1200,50")] {
+            var example = try #require(PaymentField.amount.hint)
+            var account = try #require(PaymentField.account.hint)
+            example.locale = Locale(identifier: language)
+            account.locale = example.locale
+            #expect(String(localized: example).contains(amount))
+            #expect(String(localized: account).contains("34"))
+        }
+    }
+
     @Test func eachInvalidPaymentFieldHasDistinctAdviceInBothLanguages() {
         let fields: [PaymentField] = [.amount, .currency, .beneficiary, .account, .purpose]
         for language in ["en", "ru"] {
