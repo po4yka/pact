@@ -23,6 +23,8 @@ import dev.po4yka.pact.core.ffi.DeviceEnrollment
 import dev.po4yka.pact.core.ffi.TrustEvent
 import dev.po4yka.pact.core.ffi.TrustHistory
 import dev.po4yka.pact.core.ffi.TrustPermission
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.launch
 
 internal val TrustPermission.label: Int
@@ -72,7 +74,7 @@ internal fun TrustActions(
     close: () -> Unit,
     output: (DeviceDocument) -> Unit,
 ) {
-    var history by remember { mutableStateOf<List<TrustHistory>?>(null) }
+    var history by remember { mutableStateOf<ImmutableList<TrustHistory>?>(null) }
     var preview by remember { mutableStateOf<ProposedChange?>(null) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -87,11 +89,11 @@ internal fun TrustActions(
         }
     }
     TransferButton(R.string.policy_history) {
-        operation.run(R.string.policy_failed) { history = devices.trustHistory() }
+        operation.run(R.string.policy_failed) { history = devices.trustHistory().toImmutableList() }
     }
     val links = history ?: return
     HistoryDialog(links, open, close) { link ->
-        TrustEntry(devices, operation, link, output) { history = it }
+        TrustEntry(devices, operation, link, output) { history = it.toImmutableList() }
     }
     preview?.let { change ->
         TrustConfirmation(
@@ -101,11 +103,17 @@ internal fun TrustActions(
             preview = null
             operation.run(R.string.policy_failed) {
                 val updated = devices.applyTrust(change.packet)
-                history = links.map {
-                    if (it.primaryId == updated.primaryId && it.secondaryId == updated.secondaryId)
-                        updated
-                    else it
-                }
+                history =
+                    links
+                        .map {
+                            if (
+                                it.primaryId == updated.primaryId &&
+                                    it.secondaryId == updated.secondaryId
+                            )
+                                updated
+                            else it
+                        }
+                        .toImmutableList()
             }
         }
     }
@@ -113,7 +121,7 @@ internal fun TrustActions(
 
 @Composable
 private fun HistoryDialog(
-    links: List<TrustHistory>,
+    links: ImmutableList<TrustHistory>,
     open: () -> Unit,
     close: () -> Unit,
     content: @Composable (TrustHistory) -> Unit,
