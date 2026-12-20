@@ -118,6 +118,21 @@ public struct JournalSnapshot: Sendable {
         public let kind: Kind
     }
 
+    extension ResumedContact {
+        /// Each Rust read can close the time window after selection. A later hint
+        /// can discard a saved packet or review, but cannot supply one.
+        func checked(against tasks: [RecoveryTask]) -> Self {
+            let kind = tasks.first { $0.relationship == contact.id }?.kind
+            return Self(
+                contact: contact,
+                pending: pending && (kind == .resendRequest || kind == .awaitReply),
+                outgoing: kind == .resendRequest ? outgoing : nil,
+                review: kind == .review ? review : nil,
+                reply: kind == .resendReply ? reply : nil
+            )
+        }
+    }
+
     /// The native side of the authenticated candidate journal.
     public protocol TrialJournal: Sendable {
         /// Reads the current state, or empty bytes on first use.
