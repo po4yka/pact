@@ -26,7 +26,7 @@ public fun Modifier.sensitiveData(): Modifier = semantics { isSensitiveData = tr
 
 /** The activity window cannot protect the separate window of a Compose dialog. */
 @Composable
-public fun ProtectDialogWindow(): Unit {
+public fun ProtectDialogWindow() {
     val window = (LocalView.current.parent as DialogWindowProvider).window
     SideEffect { window.protect() }
 }
