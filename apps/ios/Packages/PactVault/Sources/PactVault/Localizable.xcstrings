@@ -2398,23 +2398,6 @@
         }
       }
     },
-    "Expired content removed." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Expired content removed."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Данные с истёкшим сроком хранения удалены."
-          }
-        }
-      }
-    },
     "Access history" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2619,23 +2602,6 @@
         }
       }
     },
-    "Retention in days" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Retention in days"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Срок хранения в днях"
-          }
-        }
-      }
-    },
     "Bytes eligible for removal" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2649,23 +2615,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Можно удалить, байт"
-          }
-        }
-      }
-    },
-    "Remove expired content" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove expired content"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Удалить устаревшие данные"
           }
         }
       }
@@ -2700,40 +2649,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "При очистке история решений сохраняется. Число записей не изменится."
-          }
-        }
-      }
-    },
-    "Remove expired content?" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove expired content?"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Удалить устаревшие данные?"
-          }
-        }
-      }
-    },
-    "You cannot restore the removed request and reply data." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You cannot restore the removed request and reply data."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Восстановить удалённые данные запросов и ответов нельзя."
           }
         }
       }
@@ -2870,6 +2785,91 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Передаётся только текст из этого раздела. Результаты проверок устройства остаются на этом телефоне."
+          }
+        }
+      }
+    },
+    "Remove stored packets?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove stored packets?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить сохранённые пакеты?"
+          }
+        }
+      }
+    },
+    "Clean up closed entries" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clean up closed entries"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистить завершённые операции"
+          }
+        }
+      }
+    },
+    "Stored packets removed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stored packets removed."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранённые пакеты удалены."
+          }
+        }
+      }
+    },
+    "Days after deadline before automatic cleanup" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Days after deadline before automatic cleanup"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дней после истечения срока до автоматической очистки"
+          }
+        }
+      }
+    },
+    "This permanently removes request and reply data for closed entries, even recent ones. Pending operations and replies still available for delivery are kept." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This permanently removes request and reply data for closed entries, even recent ones. Pending operations and replies still available for delivery are kept."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Данные запросов и ответов завершённых операций, даже недавних, будут удалены безвозвратно. Незавершённые операции и доступные для доставки ответы сохранятся."
           }
         }
       }

@@ -83,7 +83,7 @@ struct VaultJournalView: View {
     private func operation(_ record: VaultRecord) -> some View {
         DisclosureGroup {
             if let guidance = record.next.guidance { Text(guidance) }
-            if record.bodiesRemoved { Text(vaultText("Expired content removed.")) }
+            if record.bodiesRemoved { Text(vaultText("Stored packets removed.")) }
             Text(record.incoming ? vaultText("Received request") : vaultText("Sent request"))
             LabeledContent {
                 Text(
@@ -155,25 +155,29 @@ private struct JournalUsage: View {
             count(vaultText("Bytes"), capacity.bytes, capacity.byteLimit)
             count(vaultText("Reserved events"), capacity.reservedEvents)
             count(vaultText("Reserved bytes"), capacity.reservedBytes)
-            count(vaultText("Retention in days"), capacity.retentionDays)
+            count(vaultText("Days after deadline before automatic cleanup"), capacity.retentionDays)
             count(vaultText("Bytes eligible for removal"), capacity.removableBytes)
             if capacity.removableBytes > 0 {
-                Button(vaultText("Remove expired content")) { cleaning = true }
+                Button(vaultText("Clean up closed entries")) { cleaning = true }
             }
-            if model.completed == .cleanJournal { Text(vaultText("Expired content removed.")) }
+            if model.completed == .cleanJournal { Text(vaultText("Stored packets removed.")) }
         } header: {
             Text(vaultText("Journal capacity"))
         } footer: {
             Text(vaultText("Cleanup keeps the history of decisions and does not free event slots."))
         }
-        .alert(Text(vaultText("Remove expired content?")), isPresented: $cleaning) {
+        .alert(Text(vaultText("Remove stored packets?")), isPresented: $cleaning) {
             Button(vaultText("Cancel"), role: .cancel) {}
-            Button(vaultText("Remove expired content"), role: .destructive) {
+            Button(vaultText("Clean up closed entries"), role: .destructive) {
                 guard phase == .active, model.status == status else { return }
                 model.start(.cleanJournal)
             }
         } message: {
-            Text(vaultText("You cannot restore the removed request and reply data."))
+            Text(
+                vaultText(
+                    "This permanently removes request and reply data for closed entries, even recent ones. Pending operations and replies still available for delivery are kept."
+                )
+            )
         }
         .onChange(of: phase) { cleaning = false }
     }
