@@ -192,7 +192,11 @@ fn both_devices_restart_between_every_step_of_a_payment() {
     );
     let old = b.selected(&id).review(packet.clone()).unwrap();
     let e = b.open();
-    let review = e.select(id.clone()).unwrap().review.unwrap();
+    let resumed = e.select(id.clone()).unwrap();
+    let review = resumed.review.unwrap();
+    assert_eq!(review.requester_fingerprint, resumed.contact.device_id);
+    assert_eq!(review.requester_device, resumed.contact.device_name);
+    assert_eq!(review.requester_fingerprint, old.requester_fingerprint);
     assert_ne!(old.operation_id, review.operation_id);
     assert_eq!(review.terms, old.terms);
     let reply = e
