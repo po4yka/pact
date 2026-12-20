@@ -66,10 +66,10 @@ struct ApprovalConfirmationContent: View {
     private var sentence: LocalizedStringResource {
         switch review.terms {
         case .contactCheck:
-            requestsText("You answer this contact check.")
+            requestsText("You are about to answer the contact check.")
         case .claimConfirmation:
             requestsText(
-                "You confirm that you asked for this payment. This is not a payment."
+                "You confirm that you asked for this payment. Pact does not transfer money."
             )
         #if DEBUG
             case .family:

@@ -251,7 +251,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Только проверки контакта"
+            "value" : "Только проверки связи"
           }
         }
       }
@@ -2461,7 +2461,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Отправить запрос на проверку контакта на 24 часа"
+            "value" : "Отправить запрос на проверку связи на 24 часа"
           }
         }
       }
@@ -8241,19 +8241,19 @@
         }
       }
     },
-    "Answer this contact check?" : {
+    "This device asks for a contact check. Do you want to answer?" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Answer this contact check?"
+            "value" : "This device asks for a contact check. Do you want to answer?"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ответить на запрос проверки контакта?"
+            "value" : "Это устройство просит проверить связь. Ответить?"
           }
         }
       }
@@ -8326,36 +8326,36 @@
         }
       }
     },
-    "You answer this contact check." : {
+    "You are about to answer the contact check." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You answer this contact check."
+            "value" : "You are about to answer the contact check."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вы отвечаете на запрос проверки контакта."
+            "value" : "Вы отвечаете на проверку связи."
           }
         }
       }
     },
-    "You confirm that you asked for this payment. This is not a payment." : {
+    "You confirm that you asked for this payment. Pact does not transfer money." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You confirm that you asked for this payment. This is not a payment."
+            "value" : "You confirm that you asked for this payment. Pact does not transfer money."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вы подтверждаете, что просили об этом платеже. Это не платёж."
+            "value" : "Вы подтверждаете, что просили об этом платеже. Pact не переводит деньги."
           }
         }
       }
