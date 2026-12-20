@@ -175,6 +175,7 @@ class RevocationDialogTest {
     }
 
     @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
     fun contactHistoryAndTheAccessLabelStayPrivateUntilLock() {
         val directory = Directory()
         lateinit var model: InboxModel
