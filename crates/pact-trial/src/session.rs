@@ -135,6 +135,11 @@ impl Session {
     pub(crate) fn contact(&self) -> Option<TrialContact> {
         let pair = self.pairing.ready().ok()?;
         Some(TrialContact {
+            local_alias: self
+                .journal
+                .aliases
+                .get(pair.relationship.as_bytes())
+                .cloned(),
             remote: self
                 .journal
                 .active(pair.relationship.as_bytes())

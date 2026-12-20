@@ -10,6 +10,11 @@ use zeroize::Zeroizing;
 
 mod codec;
 mod delivery;
+mod retention;
+pub use retention::{Capacity, RETENTION_DAYS};
+mod timing;
+pub(crate) use timing::Observation;
+pub use timing::Timing;
 mod view;
 pub use view::{ContactView, OperationView};
 
@@ -107,6 +112,7 @@ pub struct OperationState<'a> {
 #[derive(Default)]
 pub struct Journal {
     events: Vec<Entry>,
+    clocks: Vec<timing::Checkpoint>,
     /// Latest observed reply deadline. Closing delivery preserves the decision in history.
     closed_through: u64,
 }
@@ -210,7 +216,7 @@ impl Journal {
         Ok(())
     }
 
-    fn check(&self, entry: &Entry) -> Result<()> {
+    fn check(&self, entry: &Entry, compacted: bool) -> Result<()> {
         match entry {
             Entry::Pair(c) => self.check_pair(c)?,
             Entry::Change(change) => {
@@ -225,7 +231,7 @@ impl Journal {
                 if c.head != p.head
                     || c.access != Access::Active
                     || p.deadline == 0
-                    || p.request.is_empty()
+                    || (!compacted && p.request.is_empty())
                     || p.request.len() > MAX_BODY
                 {
                     return Err(INVALID);
@@ -245,7 +251,7 @@ impl Journal {
                     return Err(STALE);
                 }
                 if let Outcome::Answer { reply, .. } = outcome
-                    && (reply.is_empty() || reply.len() > MAX_BODY)
+                    && ((!compacted && reply.is_empty()) || reply.len() > MAX_BODY)
                 {
                     return Err(INVALID);
                 }
@@ -255,10 +261,14 @@ impl Journal {
     }
 
     fn append(&mut self, entry: Entry) -> Result<()> {
+        self.insert(entry, false)
+    }
+
+    fn insert(&mut self, entry: Entry, compacted: bool) -> Result<()> {
         if u64::try_from(self.events.len()).map_err(|_| INVALID)? >= MAX_EVENTS {
             return Err(ErrorCategory::StorageFailure);
         }
-        self.check(&entry)?;
+        self.check(&entry, compacted)?;
         self.events.push(entry);
         Ok(())
     }
@@ -286,6 +296,11 @@ impl Entry {
 
 impl Journal {
     pub(crate) fn apply(&mut self, entry: Entry, now: u64) -> Result<bool> {
+        if matches!(&entry, Entry::Begin(p) if p.request.is_empty())
+            || matches!(&entry, Entry::Finish(_, Outcome::Answer {reply, ..}) if reply.is_empty())
+        {
+            return Err(INVALID);
+        }
         if self.events.contains(&entry) {
             return Ok(false);
         }
@@ -304,42 +319,19 @@ impl Journal {
             _ => {}
         }
         self.append(entry)?;
-        if let Err(error) = self.check_capacity() {
+        if let Err(error) = self.capacity() {
             self.events.pop();
             return Err(error);
         }
         Ok(true)
     }
 
-    fn check_capacity(&self) -> Result<()> {
-        let pending = self.operations().filter(OperationState::is_pending).count();
-        let revocable = self
-            .contacts()
-            .filter(|s| s.access != Access::Revoked)
-            .count();
-        let reserve = pending
-            .saturating_mul(MAX_BODY + 64)
-            .saturating_add(revocable.saturating_mul(176))
-            .saturating_add(if self.closed_through == 0 { 9 } else { 0 });
-        if self.encode()?.len().saturating_add(reserve) > crate::snapshot::journal::CAPACITY
-            || u64::try_from(
-                self.events
-                    .len()
-                    .saturating_add(pending)
-                    .saturating_add(revocable),
-            )
-            .map_err(|_| INVALID)?
-                > MAX_EVENTS
-        {
-            return Err(ErrorCategory::StorageFailure);
-        }
-        Ok(())
-    }
-
     pub(crate) fn expire(&mut self, now: u64) -> Result<bool> {
         let due: Vec<_> = self
             .operations()
-            .filter(|op| op.is_pending() && op.pending.deadline <= now)
+            .filter(|op| {
+                op.is_pending() && (op.pending.deadline <= now || self.timed_out(op.pending.id))
+            })
             .map(|op| op.pending.id)
             .collect();
         for id in &due {
@@ -368,7 +360,8 @@ impl Journal {
             .find(|o| o.pending.id == id)
             .ok_or(STALE)?;
         let contact = self.contact(op.pending.relationship)?;
-        if now.max(self.closed_through) >= op.pending.deadline
+        if self.timed_out(id)
+            || now.max(self.closed_through) >= op.pending.deadline
             || contact.access != Access::Active
             || contact.head != op.pending.head
         {
@@ -379,6 +372,9 @@ impl Journal {
             (true, _, Some(Outcome::Answer { reply, .. })) => reply,
             _ => return Err(STALE),
         };
+        if packet.is_empty() {
+            return Err(STALE);
+        }
         Ok((packet, op.pending, contact.contact))
     }
 

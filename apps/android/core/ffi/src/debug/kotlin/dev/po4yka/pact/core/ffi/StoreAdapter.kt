@@ -6,6 +6,8 @@ import dev.po4yka.pact.core.ffi.generated.trial.TrialContact
 import dev.po4yka.pact.core.ffi.generated.trial.TrialException
 import dev.po4yka.pact.core.ffi.generated.trial.TrialHistory
 import dev.po4yka.pact.core.ffi.generated.trial.TrialPayment
+import dev.po4yka.pact.core.ffi.generated.trial.TrialRecoveryKind
+import dev.po4yka.pact.core.ffi.generated.trial.TrialRecoveryTask
 import dev.po4yka.pact.core.ffi.generated.trial.TrialStatus
 import dev.po4yka.pact.core.ffi.generated.trial.TrialStore
 import java.time.Instant
@@ -36,6 +38,7 @@ internal class StoreAdapter(private val store: RequestStore) : TrialStore {
 internal fun TrialContact.toModel(
     introduced: Boolean? = null,
     access: ContactAccess = ContactAccess.Ordinary,
+    tasks: List<TrialRecoveryTask> = emptyList(),
 ): SavedContact =
     SavedContact(
         relationshipId,
@@ -45,6 +48,12 @@ internal fun TrialContact.toModel(
         remote?.let { Instant.ofEpochMilli(it.verifiedMillis.toLong()) },
         introduced,
         access,
+        localAlias,
+        rotationPending =
+            tasks.any {
+                it.kind == TrialRecoveryKind.ROTATION &&
+                    it.relationshipId.contentEquals(relationshipId)
+            },
     )
 
 internal fun TrialHistory.toModel(): RequestRecord =

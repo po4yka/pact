@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
+mod aliases;
 mod clock;
 mod pin;
 
@@ -116,7 +117,10 @@ impl Journal {
             self.device_keys = crate::rotation::DeviceKeys::decode(r.bytes(256)?)?;
         }
         if version >= 6 {
-            self.read_events(r)?;
+            self.read_events(r, version)?;
+        }
+        if version >= 7 {
+            self.read_aliases(r)?;
         }
         Ok(())
     }
@@ -137,7 +141,9 @@ impl Journal {
         let continuity = !self.introductions.is_empty()
             || !self.circle.is_empty()
             || self.pins.iter().any(|p| !p.rotation.is_empty());
-        if self.has_events() {
+        if !self.aliases.is_empty() {
+            (15, 7)
+        } else if self.has_events() {
             (14, 6)
         } else if !self.device_keys.is_empty() {
             (13, 5)
@@ -238,6 +244,9 @@ impl Journal {
         }
         if version >= 6 {
             self.write_events(w)?;
+        }
+        if version >= 7 {
+            self.write_aliases(w)?;
         }
         Ok(growth)
     }
@@ -395,13 +404,14 @@ impl TrialHistory {
 }
 
 fn read_layout(r: &mut Reader<'_>) -> Result<u64> {
-    let version = match r.array_in(7..=14)? {
+    let version = match r.array_in(7..=15)? {
         7 => 1,
         9 => 2,
         11 => 3,
         12 => 4,
         13 => 5,
         14 => 6,
+        15 => 7,
         _ => return Err(Rejected),
     };
     r.require(version)?;

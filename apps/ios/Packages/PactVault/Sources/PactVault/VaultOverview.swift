@@ -6,12 +6,13 @@ import PactDesign
 import SwiftUI
 
 enum VaultPanel: Hashable, CaseIterable {
-    case name, data, incoming
+    case name, data, incoming, journal
 
     var title: LocalizedStringResource {
         switch self {
         case .name: vaultText("Vault name")
         case .data: vaultText("Stored data")
+        case .journal: vaultText("Local journal")
         case .incoming: vaultText("Key for incoming requests")
         }
     }
@@ -21,6 +22,7 @@ enum VaultPanel: Hashable, CaseIterable {
         case .name: "tag"
         case .data: "externaldrive"
         case .incoming: "envelope"
+        case .journal: "book.closed"
         }
     }
 }
@@ -138,6 +140,9 @@ struct VaultOverview: View {
                     if model.draft != nil {
                         Text(vaultText("Unsaved change")).font(.subheadline)
                     }
+                case .journal:
+                    Text(status.journal == nil ? vaultText("Not prepared") : vaultText("Prepared"))
+                        .font(.subheadline)
                 case .data: generation(status.keyGeneration)
                 case .incoming: generation(status.recipientGeneration)
                 }

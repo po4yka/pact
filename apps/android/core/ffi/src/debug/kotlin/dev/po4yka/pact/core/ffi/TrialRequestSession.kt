@@ -78,7 +78,13 @@ internal class TrialRequestSession(
     private val deviceNames: () -> List<String>,
     private val store: RequestStore,
     private val exchangeFactory: (TrialNative) -> TrialExchange,
-) : PersistentRequests, DeviceEnrollment, ArchiveOperations, RemotePairing, EmergencyExport {
+) :
+    PersistentRequests,
+    DeviceEnrollment,
+    ArchiveOperations,
+    RemotePairing,
+    EmergencyExport,
+    RecoveryJournal {
     private val signer = lazy(signerFactory)
     private val mutex = Mutex()
     private val current =
@@ -106,6 +112,16 @@ internal class TrialRequestSession(
 
     override suspend fun select(contact: SavedContact): ResumedContact? = call {
         it.resumeContact(contact)
+    }
+
+    override suspend fun recoveryTasks(
+        contacts: ImmutableList<SavedContact>,
+    ): ImmutableList<RecoveryTask> = call { exchange ->
+        exchange.recoveryTasks().map { it.resolve(contacts) }.toImmutableList()
+    }
+
+    override suspend fun setAlias(contact: SavedContact, alias: String?) = call {
+        it.setContactAlias(contact.id(), alias)
     }
 
     override suspend fun beginPairing() = call { it.beginPairing() }

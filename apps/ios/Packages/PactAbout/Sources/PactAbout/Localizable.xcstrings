@@ -171,19 +171,19 @@
         }
       }
     },
-    "Halves side by side" : {
+    "Halves aligned" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Halves side by side"
+            "value" : "Halves aligned"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Половинки рядом"
+            "value" : "Половинки совмещены"
           }
         }
       }
@@ -426,19 +426,19 @@
         }
       }
     },
-    "Split disc" : {
+    "Split Pact seal" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Split disc"
+            "value" : "Split Pact seal"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Разделённый диск"
+            "value" : "Разделённая печать Pact"
           }
         }
       }
@@ -460,19 +460,19 @@
         }
       }
     },
-    "Tap or drag the disc sideways." : {
+    "Tap the seal or drag it sideways." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap or drag the disc sideways."
+            "value" : "Tap the seal or drag it sideways."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Коснитесь диска или потяните его в сторону."
+            "value" : "Коснитесь печати или потяните её в сторону."
           }
         }
       }
@@ -489,7 +489,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Коснитесь диска, чтобы вернуть половинки."
+            "value" : "Коснитесь печати, чтобы вернуть половинки."
           }
         }
       }
@@ -506,7 +506,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Коснитесь диска, чтобы раздвинуть половинки."
+            "value" : "Коснитесь печати, чтобы раздвинуть половинки."
           }
         }
       }
@@ -528,19 +528,19 @@
         }
       }
     },
-    "The Pact symbol is a split token. Each person keeps one half. The lines match when the halves are side by side." : {
+    "The cut and the seal show how the two halves of an agreement fit together. In Pact, you and your contact compare codes." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The Pact symbol is a split token. Each person keeps one half. The lines match when the halves are side by side."
+            "value" : "The cut and the seal show how the two halves of an agreement fit together. In Pact, you and your contact compare codes."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Знак Pact — разделённый жетон. Каждый хранит свою половину. Линии совпадают, когда половинки рядом."
+            "value" : "По срезу и печати можно сверить две части договора. В Pact вы с собеседником сверяете коды."
           }
         }
       }

@@ -72,3 +72,34 @@ fn the_core_stops_at_the_deadline_shown_by_both_clients() {
         assert_eq!(!allowed, label == "The request expired");
     }
 }
+
+#[test]
+fn lifecycle_guidance_matches_both_clients() {
+    use pact_ffi::{OperationStage as Stage, operation_guidance};
+    let stages = [
+        Stage::Draft,
+        Stage::Prepared,
+        Stage::AwaitingAuthorization,
+        Stage::Committed,
+        Stage::AwaitingDelivery,
+        Stage::AwaitingReview,
+        Stage::AwaitingReply,
+        Stage::Completed,
+        Stage::Declined,
+        Stage::Cancelled,
+        Stage::Expired,
+        Stage::Revoked,
+        Stage::Suspended,
+        Stage::OutcomeUnknown,
+    ];
+    let cases = rows::<2>(pact_test_vectors::LIFECYCLE).unwrap();
+    assert_eq!(cases.len(), stages.len());
+    for ([name, expected], stage) in cases.into_iter().zip(stages) {
+        assert_eq!(format!("{stage:?}").to_uppercase(), name.replace('_', ""));
+        let actual = operation_guidance(stage).unwrap();
+        assert_eq!(
+            format!("{actual:?}").to_uppercase(),
+            expected.replace('_', "")
+        );
+    }
+}

@@ -12,11 +12,20 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 
+internal enum class VaultSection(val title: Int) {
+    NAME(R.string.vault_label),
+    DATA(R.string.vault_data),
+    INCOMING(R.string.vault_incoming),
+    JOURNAL(R.string.journal_title),
+}
+
 internal class VaultActions(
     val save: (String) -> Unit,
     val rotate: () -> Unit,
     val verify: () -> Unit,
     val rotateRecipient: () -> Unit,
+    val prepare: () -> Unit = {},
+    val clean: () -> Unit = {},
 )
 
 @Composable

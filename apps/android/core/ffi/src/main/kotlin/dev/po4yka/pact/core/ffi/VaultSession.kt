@@ -25,6 +25,7 @@ public class VaultStatus(
     public val recipientGeneration: ULong,
     public val retiringGeneration: ULong?,
     public val journal: ImmutableList<VaultContact>? = null,
+    public val journalCapacity: VaultCapacity? = null,
 )
 
 /** Device boot identity and milliseconds since that boot, including sleep. */
@@ -57,6 +58,8 @@ public interface VaultSession {
     public suspend fun unlockVault(): VaultStatus
 
     public suspend fun prepareJournal(): VaultStatus
+
+    public suspend fun cleanJournal(): VaultStatus
 
     public suspend fun setVaultLabel(label: String): VaultStatus
 
@@ -207,10 +210,13 @@ private class RustVaultSession(private val handle: VaultHandle) : VaultSession {
                 status.recipientGeneration,
                 status.retiringGeneration,
                 status.journal?.map { it.toVaultContact() }?.toImmutableList(),
+                status.journalCapacity?.let(::VaultCapacity),
             )
         }
 
     override suspend fun prepareJournal(): VaultStatus = execute { it.prepareJournal() }
+
+    override suspend fun cleanJournal(): VaultStatus = execute { it.cleanJournal() }
 
     override suspend fun createVault(): VaultStatus = execute { it.createVault() }
 

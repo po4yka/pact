@@ -21,6 +21,8 @@ public class SavedContact(
     public val verifiedAt: Instant? = null,
     public val introduced: Boolean? = null,
     public val access: ContactAccess = ContactAccess.Ordinary,
+    public val localAlias: String? = null,
+    public val rotationPending: Boolean = false,
 ) {
     private val relationship = id.copyOf()
 
@@ -96,6 +98,8 @@ public interface SavedDevices {
 
     /** Returns null and clears the selection while a receive key change pauses requests. */
     public suspend fun select(contact: SavedContact): ResumedContact?
+
+    public suspend fun setAlias(contact: SavedContact, alias: String?)
 
     public suspend fun beginPairing()
 

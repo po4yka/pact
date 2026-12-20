@@ -338,6 +338,11 @@ void uniffi_pact_ffi_fn_free_vaultcontroller(uint64_t handle, RustCallStatus *_N
 uint64_t uniffi_pact_ffi_fn_constructor_vaultcontroller_new(RustBuffer directory, uint64_t storage, uint64_t files, uint64_t clock, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_CLEAN_JOURNAL
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_CLEAN_JOURNAL
+RustBuffer uniffi_pact_ffi_fn_method_vaultcontroller_clean_journal(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_CREATE_VAULT
 #define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_CREATE_VAULT
 RustBuffer uniffi_pact_ffi_fn_method_vaultcontroller_create_vault(uint64_t ptr, RustCallStatus *_Nonnull out_status
@@ -418,6 +423,11 @@ RustBuffer uniffi_pact_ffi_fn_func_release_approval_policy(RustCallStatus *_Nonn
 #define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_FUNC_CORE_INFO
 RustBuffer uniffi_pact_ffi_fn_func_core_info(RustCallStatus *_Nonnull out_status
 
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_FUNC_OPERATION_GUIDANCE
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_FUNC_OPERATION_GUIDANCE
+RustBuffer uniffi_pact_ffi_fn_func_operation_guidance(RustBuffer stage, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_FUNC_PROBE_SECURE_STORAGE
@@ -715,6 +725,12 @@ uint16_t uniffi_pact_ffi_checksum_func_core_info(void
 
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_FUNC_OPERATION_GUIDANCE
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_FUNC_OPERATION_GUIDANCE
+uint16_t uniffi_pact_ffi_checksum_func_operation_guidance(void
+
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_FUNC_PROBE_SECURE_STORAGE
 #define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_FUNC_PROBE_SECURE_STORAGE
 uint16_t uniffi_pact_ffi_checksum_func_probe_secure_storage(void
@@ -724,6 +740,12 @@ uint16_t uniffi_pact_ffi_checksum_func_probe_secure_storage(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_FUNC_SECRET_ITEM_LENGTHS
 #define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_FUNC_SECRET_ITEM_LENGTHS
 uint16_t uniffi_pact_ffi_checksum_func_secret_item_lengths(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCONTROLLER_CLEAN_JOURNAL
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCONTROLLER_CLEAN_JOURNAL
+uint16_t uniffi_pact_ffi_checksum_method_vaultcontroller_clean_journal(void
 
 );
 #endif

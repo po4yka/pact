@@ -33,16 +33,17 @@ class SplitDiscMotionTest {
         val pixels = compose.onRoot().captureToImage().toPixelMap()
         val y = pixels.height / 2
         assertTrue("The cut closed", pixels[pixels.width / 2, y].red > 0.9f)
-        assertEquals(
-            pixels[pixels.width * 2 / 5, y].red,
-            pixels[pixels.width * 3 / 5, y].red,
-            0.01f,
-        )
-        return (0 until pixels.width).map { pixels[it, y].toArgb() }
+        val x = pixels.width / 2
+        fun darkest(rows: IntRange) = rows.minOf { pixels[x, it].red }
+        val top = darkest(0 until y)
+        val bottom = darkest(y until pixels.height)
+        assertTrue("Missing seal", top < 0.5f && bottom < 0.5f)
+        assertEquals(top, bottom, 0.02f)
+        return (0 until pixels.height).map { pixels[x, it].toArgb() }
     }
 
     @Test
-    fun theCompactHeaderNeverMovesAndHigherContrastChangesOnlyTheEngraving() {
+    fun theCompactHeaderNeverMovesAndHigherContrastChangesTheImpression() {
         val contrast = mutableStateOf(false)
         compose.mainClock.autoAdvance = false
         compose.setContent {
@@ -146,9 +147,13 @@ class SplitDiscMotionTest {
         val disc = compose.onRoot()
         fun tone(): Float {
             val pixels = disc.captureToImage().toPixelMap()
-            val center = pixels.height / 2
-            return pixels[pixels.width * 2 / 5, center].red -
-                pixels[pixels.width * 3 / 5, center].red
+            val x = pixels.width / 2
+            val y = pixels.height / 2
+            val upper = (0 until y).minOf { pixels[x, it].red }
+            val lower = (y until pixels.height).minOf { pixels[x, it].red }
+            val background = pixels[0, 0].red
+            val ink = minOf(upper, lower)
+            return (upper - lower) / (background - ink)
         }
         fun advanceFrame(): Float {
             compose.mainClock.advanceTimeBy(32)
@@ -159,10 +164,14 @@ class SplitDiscMotionTest {
         compose.runOnIdle { stage.intValue = 2 }
         val transition = List(20) { advanceFrame() }
         val last = transition.last()
-        assertTrue("Expected opposite emphasis, got $first and $last", first < 0 && last > 0)
+        assertEquals(-0.48f, first, 0.02f)
+        assertEquals(0.48f, last, 0.02f)
         assertTrue(
             "Expected an intermediate tone, got $transition",
             transition.any { it > first && it < last },
         )
+        compose.runOnIdle { stage.intValue = 0 }
+        repeat(20) { advanceFrame() }
+        assertEquals(0f, tone(), 0.02f)
     }
 }

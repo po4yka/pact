@@ -326,6 +326,8 @@
                 var preview: RevocationPreview?
                 switch action {
                 case .list: break
+                case .setAlias(let id, let alias):
+                    try exchange.setContactAlias(relationshipId: id, alias: alias)
                 case .pair: try exchange.beginPairing()
                 case .select(let id):
                     (selected, pausedRelationship) = try Self.select(id, exchange: exchange)
@@ -337,22 +339,22 @@
                     event = try exchange.selfRevocation(signer: ManagementBridge(signer))
                 case .previewRevocation(let data):
                     let target = try exchange.previewRevocation(event: data)
-                    preview = RevocationPreview(
-                        event: data,
-                        relationship: target.relationshipId,
-                        name: target.deviceName,
-                        fingerprint: target.deviceId
-                    )
+                    preview = RevocationPreview(event: data, target: target)
                 case .applyRevocation(let reviewed):
                     try exchange.applyRevocation(event: reviewed.event, target: reviewed.target)
                 }
+                let contacts = try exchange.contacts().map(SavedContact.init)
+                let hasIdentity = try exchange.hasIdentity()
+                let records = try exchange.history().map(JournalRecord.init)
+                let tasks = try exchange.recoveryTasks().map(RecoveryTask.init)
                 return JournalSnapshot(
-                    contacts: try exchange.contacts().map(SavedContact.init),
-                    hasIdentity: try exchange.hasIdentity(),
-                    records: try exchange.history().map(JournalRecord.init),
-                    selected: selected,
+                    contacts: contacts,
+                    hasIdentity: hasIdentity,
+                    records: records,
+                    selected: selected?.checked(against: tasks),
                     pausedRelationship: pausedRelationship,
                     remoteStage: try exchange.remoteStage(),
+                    recoveryTasks: tasks,
                     revocation: event,
                     revocationPreview: preview
                 )
@@ -361,6 +363,15 @@
     }
 
     private extension RevocationPreview {
+        init(event: Data, target: TrialRevocationTarget) {
+            self.init(
+                event: event,
+                relationship: target.relationshipId,
+                name: target.deviceName,
+                fingerprint: target.deviceId
+            )
+        }
+
         var target: TrialRevocationTarget {
             TrialRevocationTarget(
                 relationshipId: relationship,
@@ -379,7 +390,8 @@
                 remote: value.remote?.method,
                 verifiedAt: value.remote.map {
                     Date(timeIntervalSince1970: Double($0.verifiedMillis) / 1000)
-                }
+                },
+                localAlias: value.localAlias
             )
         }
     }

@@ -120,6 +120,8 @@ fun VaultScreen(
                         rotate = model::rotate,
                         verify = model::verifySeed,
                         rotateRecipient = { model.rotateRecipient(status) },
+                        prepare = { model.prepare(status) },
+                        clean = { model.clean(status) },
                     ),
                     reconciled = state.reconciled,
                     compression = compression,

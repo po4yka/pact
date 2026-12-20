@@ -37,6 +37,7 @@ fn a_full_event_log_can_still_revoke_the_contact() -> Result<()> {
     for n in 1..=510 {
         journal.apply(change(n, Access::Active), n)?;
     }
+    assert!(journal.capacity()?.near_limit);
     let encoded = journal.encode()?;
     assert_eq!(
         journal.apply(change(511, Access::Suspended), 511),
@@ -115,5 +116,37 @@ fn a_delivery_cutoff_must_name_a_saved_reply_and_close_all_due_requests() -> Res
     let mut recovered = Journal::decode(&closed)?;
     assert_eq!(recovered.encode()?, closed);
     assert_eq!(recovered.apply(begin(3), 5), Err(STALE));
+    Ok(())
+}
+
+#[test]
+fn compacted_records_require_a_terminal_phase_and_no_partial_payload() -> Result<()> {
+    let mut journal = Journal::default();
+    journal.apply(pair(), 1)?;
+    let id = RequestId::from_bytes([1; 32]);
+    journal.apply(
+        Entry::Begin(Pending {
+            relationship: peer(),
+            head: head(0),
+            id,
+            incoming: true,
+            deadline: 100,
+            request: Zeroizing::new(vec![1]),
+        }),
+        2,
+    )?;
+    let Some(Entry::Begin(op)) = journal.events.last_mut() else {
+        return Err(INVALID);
+    };
+    op.request.clear();
+    assert!(Journal::decode(&journal.encode()?).is_err());
+    journal.append(Entry::Finish(
+        id,
+        Outcome::Answer {
+            approved: true,
+            reply: Zeroizing::new(vec![2]),
+        },
+    ))?;
+    assert!(Journal::decode(&journal.encode()?).is_err());
     Ok(())
 }

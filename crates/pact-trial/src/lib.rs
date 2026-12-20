@@ -35,6 +35,8 @@ mod introduction;
 pub use introduction::TrialIntroduction;
 mod journal;
 mod persistent;
+mod recovery;
+pub use recovery::{TrialRecoveryKind, TrialRecoveryTask};
 mod remote;
 pub use remote::{TrialRemoteAction, TrialRemoteVerification, TrialRemoteView};
 mod revocation;

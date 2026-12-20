@@ -175,6 +175,29 @@ class RevocationDialogTest {
     }
 
     @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun contactHistoryAndTheAccessLabelStayPrivateUntilLock() {
+        val directory = Directory()
+        lateinit var model: InboxModel
+        compose.setContent {
+            val scope = rememberCoroutineScope()
+            model = remember(scope) { InboxModel(directory, scope, authorizeDirectory = { true }) }
+            Themed { RequestsHost(model, directory = true) }
+        }
+        compose.runOnIdle { model.unlock() }
+        val sensitive = SemanticsMatcher.expectValue(SemanticsProperties.IsSensitiveData, true)
+        compose.onNode(hasContentDescription("Details · Phone · A") and sensitive).performClick()
+        compose
+            .onNode(hasText("Standard requests") and sensitive, useUnmergedTree = true)
+            .assertExists()
+        compose.onNodeWithText("History for this device").performClick()
+        compose.onNode(hasText("Phone · A") and sensitive, useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("Clear completed entries").assertDoesNotExist()
+        compose.runOnIdle { model.lock() }
+        compose.onNodeWithText("Phone · A", useUnmergedTree = true).assertDoesNotExist()
+    }
+
+    @Test
     fun aLargeDirectoryKeepsTheLockVisibleAndPausedContactsUnavailable() {
         val directory =
             object : PersistentRequests by Directory() {
@@ -186,6 +209,7 @@ class RevocationDialogTest {
                                 it.toString(),
                                 access =
                                     if (it == 0) ContactAccess.Paused else ContactAccess.Ordinary,
+                                rotationPending = it == 1,
                             )
                         }
                         .toImmutableList()
@@ -198,7 +222,7 @@ class RevocationDialogTest {
         }
         compose.runOnIdle { model.unlock() }
         compose.onNode(hasText("Phone") and hasText("0")).assertIsNotEnabled()
-        compose.onNode(hasText("Phone") and hasText("1")).assertIsNotSelected()
+        compose.onNode(hasText("Phone") and hasText("1")).assertIsNotEnabled().assertIsNotSelected()
         compose.onNodeWithText("Lock contacts").assertIsDisplayed().performClick()
         compose.onNode(hasAnyAncestor(isDialog()) and hasText("Lock contacts")).performClick()
         compose.onNodeWithText("Open saved contacts").assertIsDisplayed()

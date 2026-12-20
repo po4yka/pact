@@ -216,6 +216,7 @@ pub(crate) struct Journal {
     pub(crate) profile: Option<Profile>,
     pub(crate) remote: Secret,
     pub(crate) pins: Vec<Pin>,
+    pub(crate) aliases: std::collections::BTreeMap<Id, String>,
     pub(crate) links: Vec<crate::devices::Link>,
     pub(crate) restored: Secret,
     pub(crate) introductions: crate::introduction::Introductions,
@@ -261,6 +262,9 @@ impl Journal {
             return Err(Stale);
         }
         next.previous = Some((old.id, old.remote.take().ok_or(Stale)?));
+        if let Some(alias) = self.aliases.remove(&old.id) {
+            self.aliases.insert(next.id, alias);
+        }
         *old = next;
         Ok(())
     }
@@ -394,6 +398,7 @@ impl Journal {
         if !self.remote.is_empty() && crate::remote::involves(&self.remote, &pin.peer, id)? {
             self.remote = Secret::default();
         }
+        self.aliases.remove(&pin.id);
         pin.revoked = true;
         pin.evidence = evidence.to_vec();
         pin.live = None;

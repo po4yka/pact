@@ -329,3 +329,23 @@ impl TrialRemoteView {
         Ok(())
     }
 }
+
+pub(crate) fn resumable(exchange: &TrialExchange, journal: &mut Journal) -> Result<bool> {
+    if journal.remote.is_empty() {
+        return Ok(false);
+    }
+    let mut pending = Pending::load(&journal.remote)?;
+    if pending.finished {
+        return Ok(false);
+    }
+    let time = now(exchange)?;
+    if time < pending.last || read(&pending.offer, time).is_err() {
+        journal.remote = Secret::default();
+        return Ok(false);
+    }
+    if time != pending.last {
+        pending.last = time;
+        journal.remote = pending.store()?;
+    }
+    Ok(true)
+}

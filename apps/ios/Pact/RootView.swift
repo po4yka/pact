@@ -169,6 +169,7 @@ struct RootView: View {
                     Button("Compare sample codes") { practice(.codes) }
                     Button("Read a sample reply") { practice(.replies) }
                 }
+                NavigationLink("Diagnostics") { VaultDiagnostics(trial: trialEnabled) }
                 Button("About Pact") { showingAbout = true }
             }
             .navigationTitle("Settings")

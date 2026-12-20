@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: MPL-2.0 -->
 <resources>
-    <color name="splash_face">@color/launcher_face</color>
-    <color name="splash_engraving">@color/launcher_edge</color>
+    <color name="shortcut_ink">#FFF7F6F2</color>
     <color name="window_background">#FF131313</color>
     <color name="window_accent">#FFC6C6C6</color>
 </resources>

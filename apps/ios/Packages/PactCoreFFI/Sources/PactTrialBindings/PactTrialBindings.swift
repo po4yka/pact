@@ -1291,6 +1291,24 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
     func select(relationshipId: Data) throws  -> TrialResume
 
     /**
+     * Changes a private display label. Pass no label to remove it.
+     *
+     * # Errors
+     *
+     * Rejects unknown and revoked contacts, invalid names and failed commits.
+     */
+    func setContactAlias(relationshipId: Data, alias: String?) throws
+
+    /**
+     * Lists only live work after the normal clock and storage checks.
+     * The caller must reselect the relationship before any transfer.
+     *
+     * # Errors
+     * Fails on a lock, a stale journal or an invalid operation.
+     */
+    func recoveryTasks() throws  -> [TrialRecoveryTask]
+
+    /**
      * Applies one user action to the encrypted journal. The witness id is local.
      *
      * # Errors
@@ -2340,6 +2358,39 @@ open func select(relationshipId: Data)throws  -> TrialResume  {
     uniffi_pact_trial_fn_method_trialexchange_select(
             self.uniffiCloneHandle(),
         FfiConverterData.lower(relationshipId),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Changes a private display label. Pass no label to remove it.
+     *
+     * # Errors
+     *
+     * Rejects unknown and revoked contacts, invalid names and failed commits.
+     */
+open func setContactAlias(relationshipId: Data, alias: String?)throws   {try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_set_contact_alias(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(relationshipId),
+        FfiConverterOptionString.lower(alias),uniffiCallStatus
+    )
+}
+}
+
+    /**
+     * Lists only live work after the normal clock and storage checks.
+     * The caller must reselect the relationship before any transfer.
+     *
+     * # Errors
+     * Fails on a lock, a stale journal or an invalid operation.
+     */
+open func recoveryTasks()throws  -> [TrialRecoveryTask]  {
+    return try  FfiConverterSequenceTypeTrialRecoveryTask.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_recovery_tasks(
+            self.uniffiCloneHandle(),uniffiCallStatus
     )
 })
 }
@@ -3473,6 +3524,10 @@ public struct TrialContact: Equatable, Hashable {
      * The hash of the trust head of the peer (64 bytes).
      */
     public let trustHash: Data
+    /**
+     * A local label. Never part of a signed card or a peer identity.
+     */
+    public let localAlias: String?
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
@@ -3495,13 +3550,17 @@ public struct TrialContact: Equatable, Hashable {
          */trustVersion: UInt64,
         /**
          * The hash of the trust head of the peer (64 bytes).
-         */trustHash: Data) {
+         */trustHash: Data,
+        /**
+         * A local label. Never part of a signed card or a peer identity.
+         */localAlias: String?) {
         self.remote = remote
         self.deviceId = deviceId
         self.deviceName = deviceName
         self.relationshipId = relationshipId
         self.trustVersion = trustVersion
         self.trustHash = trustHash
+        self.localAlias = localAlias
     }
 
 
@@ -3525,7 +3584,8 @@ public struct FfiConverterTypeTrialContact: FfiConverterRustBuffer {
                 deviceName: FfiConverterString.read(from: &buf),
                 relationshipId: FfiConverterData.read(from: &buf),
                 trustVersion: FfiConverterUInt64.read(from: &buf),
-                trustHash: FfiConverterData.read(from: &buf)
+                trustHash: FfiConverterData.read(from: &buf),
+                localAlias: FfiConverterOptionString.read(from: &buf)
         )
     }
 
@@ -3536,6 +3596,7 @@ public struct FfiConverterTypeTrialContact: FfiConverterRustBuffer {
         FfiConverterData.write(value.relationshipId, into: &buf)
         FfiConverterUInt64.write(value.trustVersion, into: &buf)
         FfiConverterData.write(value.trustHash, into: &buf)
+        FfiConverterOptionString.write(value.localAlias, into: &buf)
     }
 }
 
@@ -4745,6 +4806,75 @@ public func FfiConverterTypeTrialRecovery_lift(_ buf: RustBuffer) throws -> Tria
 #endif
 @Sendable public func FfiConverterTypeTrialRecovery_lower(_ value: TrialRecovery) -> RustBuffer {
     return FfiConverterTypeTrialRecovery.lower(value)
+}
+
+
+/**
+ * A recovery hint without terms, packets, keys or authority.
+ */
+public struct TrialRecoveryTask: Equatable, Hashable {
+    /**
+     * Pinned relationship. Empty for a directory-wide task.
+     */
+    public let relationshipId: Data
+    /**
+     * What to inspect after another check of the current state.
+     */
+    public let kind: TrialRecoveryKind
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * Pinned relationship. Empty for a directory-wide task.
+         */relationshipId: Data,
+        /**
+         * What to inspect after another check of the current state.
+         */kind: TrialRecoveryKind) {
+        self.relationshipId = relationshipId
+        self.kind = kind
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialRecoveryTask: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialRecoveryTask: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialRecoveryTask {
+        return
+            try TrialRecoveryTask(
+                relationshipId: FfiConverterData.read(from: &buf),
+                kind: FfiConverterTypeTrialRecoveryKind.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialRecoveryTask, into buf: inout [UInt8]) {
+        FfiConverterData.write(value.relationshipId, into: &buf)
+        FfiConverterTypeTrialRecoveryKind.write(value.kind, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialRecoveryTask_lift(_ buf: RustBuffer) throws -> TrialRecoveryTask {
+    return try FfiConverterTypeTrialRecoveryTask.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialRecoveryTask_lower(_ value: TrialRecoveryTask) -> RustBuffer {
+    return FfiConverterTypeTrialRecoveryTask.lower(value)
 }
 
 
@@ -7140,6 +7270,131 @@ public func FfiConverterTypeTrialQrKind_lift(_ buf: RustBuffer) throws -> TrialQ
 
 
 /**
+ * A destination in the unlocked trial. It does not authorize an operation.
+ */
+
+public enum TrialRecoveryKind: Equatable, Hashable {
+
+    /**
+     * Review the saved incoming request.
+     */
+    case review
+    /**
+     * Only a response can use the old route.
+     */
+    case awaitReply
+    /**
+     * Check the original request before another handoff.
+     */
+    case resendRequest
+    /**
+     * Check the original signed answer before another handoff.
+     */
+    case resendReply
+    /**
+     * Resume the current remote invitation.
+     */
+    case remotePairing
+    /**
+     * Inspect a pending key generation or challenge.
+     */
+    case rotation
+    /**
+     * Resume the introduction procedure.
+     */
+    case introduction
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialRecoveryKind: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialRecoveryKind: FfiConverterRustBuffer {
+    typealias SwiftType = TrialRecoveryKind
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialRecoveryKind {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .review
+
+        case 2: return .awaitReply
+
+        case 3: return .resendRequest
+
+        case 4: return .resendReply
+
+        case 5: return .remotePairing
+
+        case 6: return .rotation
+
+        case 7: return .introduction
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: TrialRecoveryKind, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case .review:
+            writeInt(&buf, Int32(1))
+
+
+        case .awaitReply:
+            writeInt(&buf, Int32(2))
+
+
+        case .resendRequest:
+            writeInt(&buf, Int32(3))
+
+
+        case .resendReply:
+            writeInt(&buf, Int32(4))
+
+
+        case .remotePairing:
+            writeInt(&buf, Int32(5))
+
+
+        case .rotation:
+            writeInt(&buf, Int32(6))
+
+
+        case .introduction:
+            writeInt(&buf, Int32(7))
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialRecoveryKind_lift(_ buf: RustBuffer) throws -> TrialRecoveryKind {
+    return try FfiConverterTypeTrialRecoveryKind.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialRecoveryKind_lower(_ value: TrialRecoveryKind) -> RustBuffer {
+    return FfiConverterTypeTrialRecoveryKind.lower(value)
+}
+
+
+
+/**
  * An explicit step. Only Sign and Endorse can prompt for signatures.
  */
 
@@ -9011,6 +9266,31 @@ fileprivate struct FfiConverterSequenceTypeTrialRecoveredContact: FfiConverterRu
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterSequenceTypeTrialRecoveryTask: FfiConverterRustBuffer {
+    typealias SwiftType = [TrialRecoveryTask]
+
+    public static func write(_ value: [TrialRecoveryTask], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeTrialRecoveryTask.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [TrialRecoveryTask] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [TrialRecoveryTask]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeTrialRecoveryTask.read(from: &buf))
+        }
+        return seq
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterSequenceTypeTrialResultFact: FfiConverterRustBuffer {
     typealias SwiftType = [TrialResultFact]
 
@@ -9500,6 +9780,12 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_select() != 36176) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_set_contact_alias() != 24893) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_recovery_tasks() != 18492) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_remote_pair() != 54483) {

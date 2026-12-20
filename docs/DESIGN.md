@@ -73,7 +73,7 @@ The content color of each role has a contrast ratio of at least 7:1 with its con
 
 Controls use SF Symbols on iOS and Material Symbols on Android ([PLATFORM-STACK.md §3.4](PLATFORM-STACK.md#34-ui-and-design), [§4.4](PLATFORM-STACK.md#44-ui-and-design)). An icon next to a status always has a text label. An icon-only button has an accessibility label.
 
-The welcome guide uses short vector sequences in the primary text color. The small Pact mark uses the outlines of the two halves of the application icon. It omits the engraving. The mark and the other symbols use round strokes.
+The welcome guide uses the Pact mark from [§2.6](#26-application-icon). The other illustrations use the primary text color.
 
 ### 2.4. Layout
 
@@ -83,10 +83,10 @@ The welcome guide uses short vector sequences in the primary text color. The sma
 
 ### 2.5. Motion and haptics
 
-- Use the platform transitions for navigation and dialogs ([§2.5.1](#251-motion-tokens)). When a tab changes, replace the text in one frame. Keep the disc in a fixed drawing area. The small disc in a practice heading stays still.
-- When the vault first offers access, the two halves settle into position. The engraving aligns last. During access the disc scales down slightly. The overview keeps the same symbol. Locking the vault removes private content immediately.
+- Use the platform transitions for navigation and dialogs ([§2.5.1](#251-motion-tokens)). When a tab changes, replace the text in one frame. Keep the mark in a fixed drawing area. The small mark in a practice heading stays still.
+- When the vault first offers access, the two halves settle into position. Use 34% of the full travel. During access the mark scales down slightly. The overview keeps the same symbol. Locking the vault removes private content immediately.
 - Open **Settings** to check the build mode, change haptic feedback, repeat an exercise or open **About Pact**. The start screen is **Vault**. The local vault and the directory have separate locks.
-- In About, tap the disc or drag it horizontally to separate the halves. Release it to let them return. With motion off, a tap switches between the two positions immediately. The vertical gesture still scrolls the page.
+- In About, tap the mark or drag it horizontally to separate the halves. Release it to let them return. With motion off, a tap switches between the two positions immediately. The vertical gesture still scrolls the page.
 - Keep the heading and the action area in place during vault access. Show an indicator and the current operation. A disclosure can reverse direction. Replace codes and amounts immediately. Hide private content immediately on lock.
 - A result appears without an animation that suggests success, for example a check mark that draws itself or confetti.
 - When the system setting Reduce Motion (iOS) or Remove animations (Android) is on, Pact uses no custom motion.
@@ -105,7 +105,7 @@ Each token is a spring. The values are those of the standard motion scheme of Ma
 | --- | --- | --- | --- | --- | --- |
 | Fast spatial | Position, size, or scale of a small element; a press response | 1400 | 0.9 | `fastSpatialSpec()` | `.fastSpatial` |
 | Spatial | Position, size, or scale of screen content; a screen transition; a release | 700 | 0.9 | `defaultSpatialSpec()` | `.spatial` |
-| Slow spatial | Only the entrance of the vault disc | 300 | 0.9 | `slowSpatialSpec()` | `.slowSpatial` |
+| Slow spatial | Only the entrance of the vault mark | 300 | 0.9 | `slowSpatialSpec()` | `.slowSpatial` |
 | Fast effects | Opacity or color of a small element | 3800 | 1 | `fastEffectsSpec()` | `.fastEffects` |
 | Effects | Opacity or color of screen content; a count | 1600 | 1 | `defaultEffectsSpec()` | `.effects` |
 | Slow effects | Opacity of a large area | 800 | 1 | `slowEffectsSpec()` | `.slowEffects` |
@@ -116,23 +116,14 @@ Screen transitions use the platform pattern. On iOS, `NavigationStack` uses the 
 
 ### 2.6. Application icon
 
-The application icon shows one disc that a cut divides into two halves. An engraved line pattern continues across the cut. The picture refers to a token that two parties divide: each party keeps one half, and only these two halves fit each other.
+The B4 mark (“Взмах”) shows a sheet of paper with a split seal. The seal has two open pen strokes. Rotate the upper stroke by 180 degrees to get the lower stroke. The paper refers to an agreement that two people can check by matching its edges. The seal does not indicate trust, a signature, or a successful check.
 
-- The icon uses neutral colors only. It has no status color ([§2.1](#21-color)).
-- The engraved pattern is decoration. Principle 5 of [§1](#1-principles) applies to a screen, and the icon is not a screen.
-- The icon has a light and a dark appearance (sRGB):
-
-| Part | Light | Dark |
-| --- | --- | --- |
-| Background | `#BDBCB6` | `#222222` |
-| Disc | `#F7F6F2` | `#F1F1F0` |
-| Edge of the disc | `#7C7B77` | `#6F6F72` |
-| Engraved lines | `#BEBBB1` | `#B9B6AC` |
-
-- The two halves share a 100 × 100 grid. Rotate the left half by 180 degrees around the center to get the right half. Leave the cut open in every frame. Use eight ellipses for the icon and for discs up to 68 points or dp. Use twelve for larger discs in the app.
-- On iOS, the Icon Composer document `apps/ios/Pact/AppIcon.icon` has separate layers for the engraved lines, the face and the edge. The face uses the system glass effect. The monochrome variant uses darker lines so that the engraving remains visible in Clear and Tinted. The launch screen uses the system grouped background color.
-- On Android, the icon is an adaptive icon. The foreground layer has the same three parts. It uses the colors of the light appearance in each system theme: a launcher draws the icon when the application is installed or updated, and it does not draw the icon again when the system theme changes. The monochrome layer has the disc only. A launcher that shows themed icons colors this layer, and the themed icon follows the system theme.
-- The Android disc is 54 dp wide on the 108 dp grid. The system launch screen uses a separate vector with a dark face on a light background and a light face on a dark background.
+- Use muted blue only in the artwork. Keep the system controls and status colors of [§2.1](#21-color).
+- On iOS, use the Icon Composer document `apps/ios/Pact/AppIcon.icon`. The paper and ink have separate layers. The upper and lower pieces in `PactDesign/Mark.xcassets` have light and dark variants. The paper tilts 8 degrees. In the tinted appearance, use white for the paper and black for the ink and background before the system applies the tint. Check both strokes at 20 pt at 2× and 3×.
+- On Android, the paper tilts 5 degrees. The adaptive icon has a white background, two paper colors (`#C0D4EB` and `#A6C2E0`), and a blue seal (`#476F9E`). Keep the artwork inside the 66 dp circle on the 108 dp grid. Use the monochrome cut for themed icons, the open shortcut, and the request notification.
+- During code comparison, show the active half at full opacity and the other half at 52% opacity. At rest, show both halves at full opacity.
+- Keep the cut open at rest and in motion. Use a narrower gap on dark screens. Move the paper and its ink together. On Android, start the horizontal movement more slowly than the vertical movement.
+- On the first screen of the guide, show the mark with the last word of the heading. At the end of the guide, use the small mark for the vault. Keep the code and reply illustrations in the example.
 
 ## 3. Status presentation
 
@@ -309,9 +300,9 @@ The result screen shows the fact list in the order of [ARCHITECTURE.md §16.5](A
 
 In the USB test, put the device decision before the device identifier. A valid signature can cover a refusal. Keep the verification facts separate from the decision.
 
-In the USB test, label the offer as comparison 1 of 2 and the introduction as comparison 2 of 2. Show the mismatch action with each code. Number each full group in the same order on both platforms. Users can mark a row while they compare it. This action has no effect on verification. The split disc is a visual aid. The text gives the same information.
+In the USB test, label the offer as comparison 1 of 2 and the introduction as comparison 2 of 2. Show the mismatch action with each code. Number each full group in the same order on both platforms. Users can mark a row while they compare it. This action has no effect on verification. The split seal is a visual aid. The text gives the same information.
 
-Use equal tones for the two halves during transfer and while an operation runs. Highlight the left half only for the first code and the right half only for the second code. Keep the step label with the code. The disc cannot indicate success.
+Use equal tones for the two halves during transfer and while an operation runs. Highlight the upper half only for the first code and the lower half only for the second code. Keep the step label with the code. The seal cannot indicate success.
 
 For multipart QR input, count unique accepted parts for the current code only. Show an indeterminate indicator if the total is unknown. A complete scan does not establish trust.
 
@@ -537,7 +528,7 @@ The named sections state the rules.
 | Status color on glass | A status color can tint glass only on an element that also shows the text label of the status | Owner | [§9.2](#92-ios-27-and-liquid-glass) |
 | Empty state | A calm illustration without status colors is permitted | Owner | [§4](#4-components), [§9.4](#94-component-mapping) |
 | Flexible app bars | Permitted on each Android screen except the review screen | Owner | [§9.3](#93-android-and-material-3) |
-| Application icon | A disc that a cut divides into two halves, with an engraved pattern; neutral colors only; ivory on gray in the light appearance and ivory on graphite in the dark appearance; on Android, ivory on gray in each system theme, and the themed icon follows the theme | Owner, 5 December 2026 | [§2.6](#26-application-icon) |
+| Application icon | A split agreement with a blue seal. Use Mist K on iOS and Denim B on Android. | Owner, 20 December 2026 | [§2.6](#26-application-icon) |
 
 ## 11. Sources
 
