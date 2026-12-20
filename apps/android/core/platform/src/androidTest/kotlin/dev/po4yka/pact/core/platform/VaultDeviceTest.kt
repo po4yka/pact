@@ -64,43 +64,49 @@ class VaultDeviceTest {
                         storage::retire,
                     )
                 }
-                val first = newSession()
-                try {
-                    runBlocking {
-                        assertEquals(VaultEntry.CREATE, first.entry())
-                        val created = first.createVault()
-                        assertEquals(1uL, created.keyGeneration)
-                        assertEquals(null, created.journal)
-                        assertEquals(0, first.prepareJournal().journal?.size)
-                        assertEquals("Device test", first.setVaultLabel("Device test").label)
-                        assertEquals(2uL, first.rotateDek().keyGeneration)
-                        val rotated = first.rotateRecipientSeed()
-                        assertEquals(2uL, rotated.recipientGeneration)
-                        assertEquals(1uL, rotated.retiringGeneration)
-                    }
-                } finally {
-                    first.lockVault()
-                }
-                val next = newSession()
-                try {
-                    runBlocking {
-                        assertEquals(VaultEntry.UNLOCK, next.entry())
-                        val status = next.unlockVault()
-                        assertEquals(0, status.journal?.size)
-                        assertEquals(2uL, status.keyGeneration)
-                        assertEquals(2uL, status.recipientGeneration)
-                        assertEquals(1uL, status.retiringGeneration)
-                        assertEquals("Device test", status.label)
-                        assertEquals(status.keyGeneration, next.verifyRecipientSeed().keyGeneration)
-                    }
-                } finally {
-                    next.lockVault()
-                }
+                createAndRotate(newSession())
+                verifyAfterReopen(newSession())
             }
         } finally {
             dispatcher.close()
             keys.removeTestKeys()
             assertTrue(root.deleteRecursively())
+        }
+    }
+
+    private fun createAndRotate(first: VaultSession) {
+        try {
+            runBlocking {
+                assertEquals(VaultEntry.CREATE, first.entry())
+                val created = first.createVault()
+                assertEquals(1uL, created.keyGeneration)
+                assertEquals(null, created.journal)
+                assertEquals(0, first.prepareJournal().journal?.size)
+                assertEquals("Device test", first.setVaultLabel("Device test").label)
+                assertEquals(2uL, first.rotateDek().keyGeneration)
+                val rotated = first.rotateRecipientSeed()
+                assertEquals(2uL, rotated.recipientGeneration)
+                assertEquals(1uL, rotated.retiringGeneration)
+            }
+        } finally {
+            first.lockVault()
+        }
+    }
+
+    private fun verifyAfterReopen(next: VaultSession) {
+        try {
+            runBlocking {
+                assertEquals(VaultEntry.UNLOCK, next.entry())
+                val status = next.unlockVault()
+                assertEquals(0, status.journal?.size)
+                assertEquals(2uL, status.keyGeneration)
+                assertEquals(2uL, status.recipientGeneration)
+                assertEquals(1uL, status.retiringGeneration)
+                assertEquals("Device test", status.label)
+                assertEquals(status.keyGeneration, next.verifyRecipientSeed().keyGeneration)
+            }
+        } finally {
+            next.lockVault()
         }
     }
 
