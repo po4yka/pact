@@ -72,9 +72,11 @@ struct PaymentForm: View {
                     }
                 }
                 .disabled(checking)
-                .onChange(of: invalidField) { _, field in
-                    guard let field else { return }
+                .task(id: invalidField) {
+                    guard let field = invalidField else { return }
                     scroll.scrollTo(field, anchor: .center)
+                    await Task.yield()
+                    guard !Task.isCancelled, scenePhase == .active else { return }
                     focusedField = field
                     errorFocused = field
                 }
@@ -220,10 +222,10 @@ struct PaymentForm: View {
     ) -> some View {
         LabeledContent {
             TextField("", text: text, axis: axis)
-                .focused($focusedField, equals: field)
                 .accessibilityLabel(Text(title))
                 .multilineTextAlignment(.trailing)
                 .sensitiveTextEntry()
+                .focused($focusedField, equals: field)
         } label: {
             Text(title)
         }
