@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MPL-2.0
 
 public import Foundation
+#if DEBUG && canImport(PactTrialRustFFI)
+    internal import PactTrialBindings
+#endif
 
 /// A contact whose pairing the device has verified.
 public struct SavedContact: Sendable, Identifiable, Equatable {
@@ -177,6 +180,24 @@ public struct JournalSnapshot: Sendable {
             #else
                 throw .unavailable
             #endif
+        }
+    }
+#endif
+
+#if DEBUG && canImport(PactTrialRustFFI)
+    extension RecoveryTask {
+        init(_ value: TrialRecoveryTask) {
+            relationship = value.relationshipId
+            kind =
+                switch value.kind {
+                case .review: .review
+                case .awaitReply: .awaitReply
+                case .resendRequest: .resendRequest
+                case .resendReply: .resendReply
+                case .remotePairing: .remotePairing
+                case .rotation: .rotation
+                case .introduction: .introduction
+                }
         }
     }
 #endif
