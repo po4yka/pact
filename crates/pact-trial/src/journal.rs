@@ -113,7 +113,9 @@ pub struct TrialHistory {
 pub struct TrialResume {
     /// The selected contact.
     pub contact: TrialContact,
-    /// The original bytes of a pending outbound request.
+    /// An outbound request still needs a reply, even if its route has retired.
+    pub pending: bool,
+    /// The original request bytes, only while the sender can transfer them.
     pub outgoing: Option<Vec<u8>>,
     /// A fresh review token for a request that still needs a decision.
     pub review: Option<TrialReview>,

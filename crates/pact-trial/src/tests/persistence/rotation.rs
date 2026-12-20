@@ -444,12 +444,15 @@ fn managed_change_allows_only_the_delayed_reply_for_an_old_pending_request() {
         .unwrap();
     a.open().start_device_rotation(false).unwrap();
     rotate(&a, &b, &ab);
-    assert!(a.open().select(ab.clone()).unwrap().outgoing.is_none());
-    assert!(b.open().select(ab.clone()).unwrap().reply.is_none());
+    let waiting = a.open().select(ab.clone()).unwrap();
+    assert!(waiting.pending && waiting.outgoing.is_none());
+    let recipient = b.open().select(ab.clone()).unwrap();
+    assert!(!recipient.pending && recipient.reply.is_none());
     assert_eq!(
         a.selected(&ab).accept(delayed).unwrap().decision,
         Some(TrialDecision::Approve)
     );
+    assert!(!a.open().select(ab).unwrap().pending);
 }
 
 #[test]

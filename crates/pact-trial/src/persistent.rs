@@ -121,6 +121,7 @@ impl Session {
         self.pairing.bind_link(&self.journal)?;
         let mut resume = TrialResume {
             contact: self.contact().ok_or(Rejected)?,
+            pending: false,
             outgoing: None,
             review: None,
             reply: None,
@@ -143,6 +144,7 @@ impl Session {
                 request.check_deadline(now)?;
                 if outbound {
                     self.operation = Operation::Pending(Box::new(request));
+                    resume.pending = true;
                     if !pin.rotation.retired_operation(&live.content) {
                         resume.outgoing = Some(live.packet.clone());
                     }
