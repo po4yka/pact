@@ -24,6 +24,7 @@ type TestResult = Result<(), Box<dyn Error>>;
 
 mod anchor;
 mod faults;
+mod journal;
 mod recipient;
 mod setup;
 
@@ -295,22 +296,8 @@ fn child_process() -> TestResult {
     };
     let fault = std::env::var("PACT_TEST_VAULT_FAULT")?;
     let core = vault(Path::new(&dir), &fault)?;
-    if let Some(action) = std::env::var_os("PACT_TEST_JOURNAL_ACTION") {
-        core.unlock()?;
-        journal::write_in_child(&core, action.to_str().ok_or("invalid action")?)?;
-    } else if fault == "setup" {
-        core.create()?;
-    } else if fault == "uncommitted-wal" {
-        core.unlock()?;
-        faults::flush_and_stop(&core)?;
-    } else if fault.starts_with("seed-") {
-        core.unlock()?;
-        core.rotate_recipient()?;
-    } else {
-        core.unlock()?;
-        core.rotate()?;
-    }
-    Err("the process did not reach its injection point".into())
+    let action = std::env::var_os("PACT_TEST_JOURNAL_ACTION");
+    faults::run_child(&core, &fault, action.as_deref())
 }
 
 #[test]
@@ -651,5 +638,3 @@ fn setup_rejects_an_unknown_staged_schema_before_it_opens_a_key() -> TestResult 
     assert!(!opened.lock().unwrap().contains(&SecretItem::VaultDekA));
     Ok(())
 }
-
-mod journal;

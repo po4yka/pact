@@ -90,7 +90,7 @@ fn inaccessible_wal_does_not_create_a_second_vault_or_replace_keys() -> TestResu
     Ok(())
 }
 
-pub(super) fn flush_and_stop(core: &Vault) -> TestResult {
+fn flush_and_stop(core: &Vault) -> TestResult {
     core.perform::<()>(
         Action::Label("lost").payload_hash()?,
         false,
@@ -128,4 +128,23 @@ fn death_with_flushed_uncommitted_wal_frames_recovers_only_the_previous_label() 
     assert_eq!(reopened.set_label("retry")?.label, "retry");
     assert_eq!(vault(&dir.0, "")?.unlock()?.label, "retry");
     Ok(())
+}
+
+pub(super) fn run_child(core: &Vault, fault: &str, action: Option<&std::ffi::OsStr>) -> TestResult {
+    if let Some(action) = action {
+        core.unlock()?;
+        super::journal::write_in_child(core, action.to_str().ok_or("invalid action")?)?;
+    } else if fault == "setup" {
+        core.create()?;
+    } else if fault == "uncommitted-wal" {
+        core.unlock()?;
+        flush_and_stop(core)?;
+    } else if fault.starts_with("seed-") {
+        core.unlock()?;
+        core.rotate_recipient()?;
+    } else {
+        core.unlock()?;
+        core.rotate()?;
+    }
+    Err("the process did not reach its injection point".into())
 }

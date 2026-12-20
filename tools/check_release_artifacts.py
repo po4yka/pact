@@ -16,7 +16,7 @@ import zipfile
 from collections.abc import Iterator
 from pathlib import Path
 
-ANDROID_ABIS = {"arm64-v8a": 183, "x86_64": 62}  # ELF e_machine
+ANDROID_ABIS = {"arm64-v8a": 183, "x86_64": 62}
 CORE = (
     b"uniffi_pact_ffi_fn_func_core_info",
     b"pact_slot_read_v1",
