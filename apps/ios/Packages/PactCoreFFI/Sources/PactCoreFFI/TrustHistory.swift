@@ -70,10 +70,24 @@
     }
 
     extension RustTrialEngine {
-        static func trustAction(_ action: PortableAction, exchange: TrialExchange) throws
+        static func trustAction(
+            _ action: PortableAction,
+            signer: (any TrialManagementSigner)?,
+            exchange: TrialExchange
+        ) throws
             -> PortableResult
         {
             switch action {
+            case .changeTrust(let primary, let secondary, let permission):
+                guard let signer else { throw TrialError.Unavailable }
+                return try .signedTrust(
+                    exchange.changeTrust(
+                        primaryId: primary,
+                        secondaryId: secondary,
+                        permission: permission.rawValue,
+                        signer: ManagementBridge(signer)
+                    )
+                )
             case .trustHistory:
                 return try .trustHistory(exchange.trustHistory().map(TrustHistory.init))
             case .inspectTrust(let data):

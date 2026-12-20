@@ -13,6 +13,7 @@
         @State private var selected: SavedContact?
         @State private var importing = false
         @State private var admission = false
+        @State private var inspected: DeviceLink?
         @State private var reading = false
         @State private var pending: PortableAction?
         @State private var output: TransferFile?
@@ -69,11 +70,15 @@
             ConfirmationSheet(
                 title: requestsText("Confirm device link"),
                 message: action.signs
-                    ? requestsText("Only link a phone you own. Check its fingerprint first.")
+                    ? requestsText(
+                        "Link only your own phones. The primary phone can sign restrictions or revoke the linked phone. Check the ID first."
+                    )
                     : requestsText(
-                        "Verify the signed link. You must already know both devices or be one of them."
+                        "Check the primary phone first, then the linked phone. The primary phone can restrict or revoke the linked phone. You review each update separately."
                     ),
-                detail: action.signs ? selected.map { $0.name + "\n" + $0.fingerprint } : nil,
+                detail: action.signs
+                    ? selected.map { $0.name + "\n" + $0.fingerprint }
+                    : inspected.map { $0.primary + "\n\n" + $0.secondary },
                 action: title(action),
                 destructive: false,
                 identifier: "devices.confirm"
@@ -191,7 +196,10 @@
                 if admission, let selected {
                     pending = .admit(selected.id, bytes)
                 } else if !admission {
-                    pending = .accept(bytes)
+                    if case .linkPreview(let link) = await model.portable(.inspectDevice(bytes)) {
+                        inspected = link
+                        pending = .accept(bytes)
+                    }
                 }
             }
         }

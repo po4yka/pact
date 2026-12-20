@@ -37,9 +37,16 @@
         var applied: TrustEvent.Permission? { events.first { $0.version == version }?.permission }
     }
 
+    private struct TrustChoice: Identifiable {
+        let id = UUID()
+        let record: TrustHistory
+        let permission: TrustEvent.Permission
+    }
+
     struct TrustPanel: View {
         let model: SavedInbox
         @State private var records: [TrustHistory] = []
+        @State private var change: TrustChoice?
         @State private var importing = false
         @State private var reading = false
         @State private var preview: TrustHistory?
@@ -79,12 +86,47 @@
                 guard let url = try? result.get() else { failed = true; return }
                 read(url)
             }
+            .sheet(item: $change) { choice in
+                confirmation(choice)
+            }
             .sheet(isPresented: Binding(get: { preview != nil }, set: { if !$0 { preview = nil } }))
             {
                 if let preview, let event = preview.events.last {
                     confirmation(preview, event)
                 }
             }
+        }
+
+        private func confirmation(_ choice: TrustChoice) -> some View {
+            ConfirmationSheet(
+                title: requestsText("Primary and linked phone"),
+                message: requestsText(
+                    "This affects the second phone and can close open requests. Revocation is permanent. Send the signed update to each contact."
+                ),
+                detail: choice.record.participants,
+                action: choice.permission.title,
+                destructive: true,
+                identifier: "trust.change"
+            ) {
+                Task {
+                    saved = nil
+                    let record = choice.record
+                    let action = PortableAction.changeTrust(
+                        record.primaryID,
+                        record.secondaryID,
+                        choice.permission
+                    )
+                    if case .signedTrust = await model.portable(
+                        action,
+                        reason: String(localized: choice.permission.title)
+                    ) {
+                        await reload()
+                        saved = records.first {
+                            $0.primaryID == record.primaryID && $0.secondaryID == record.secondaryID
+                        }
+                    }
+                }
+            }.privacyCover()
         }
 
         private func history(_ record: TrustHistory) -> some View {
@@ -95,6 +137,16 @@
                     Text(requestsText("This policy applies to this phone."))
                 }
                 Text(requestsText("Last consecutive version \(record.version.formatted())"))
+                if record.canManage {
+                    ForEach([TrustEvent.Permission.checks, .full, .revoked], id: \.rawValue) {
+                        value in
+                        if record.applied != value {
+                            Button(value.title, role: value == .revoked ? .destructive : nil) {
+                                change = TrustChoice(record: record, permission: value)
+                            }
+                        }
+                    }
+                }
                 ForEach(record.events.indices, id: \.self) { index in
                     let event = record.events[index]
                     DisclosureGroup {

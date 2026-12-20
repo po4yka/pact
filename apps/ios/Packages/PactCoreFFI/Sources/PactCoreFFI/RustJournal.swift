@@ -99,8 +99,8 @@
             exchange: TrialExchange
         ) throws -> PortableResult {
             switch action {
-            case .trustHistory, .inspectTrust, .applyTrust:
-                return try trustAction(action, exchange: exchange)
+            case .changeTrust, .trustHistory, .inspectTrust, .applyTrust:
+                return try trustAction(action, signer: signer, exchange: exchange)
             case .emergencyCopy(let event):
                 return try .emergency(exchange.emergencyCopy(event: event))
             case .notificationInvitation(let id):
@@ -121,7 +121,7 @@
                 return try introduction(action, signer: signer, exchange: exchange)
             case .circle, .membership, .report, .inspectReport, .applyReport:
                 return try circle(action, signer: signer, exchange: exchange)
-            case .links, .proof, .admit, .accept:
+            case .inspectDevice, .links, .proof, .admit, .accept:
                 return try enrollment(action, signer: signer, exchange: exchange)
             case .checkLostDevice(let event):
                 return try .checkedLostDevice(exchange.checkLostDevice(event: event))
@@ -288,6 +288,8 @@
                     signer: ManagementBridge(signer)
                 )
                 return .admission(event)
+            case .inspectDevice(let event):
+                return try .linkPreview(DeviceLink(exchange.inspectDevice(event: event)))
             case .accept(let event):
                 try exchange.acceptDevice(event: event)
                 return try .links(exchange.deviceLinks().map(DeviceLink.init))

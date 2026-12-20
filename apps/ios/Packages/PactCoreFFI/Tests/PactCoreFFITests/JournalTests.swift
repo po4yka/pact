@@ -324,6 +324,11 @@
             let primary = try await open(true)
             let signed = try await primary.portable(.admit(id, proof), deviceName: "A")
             guard case .admission(let event) = signed else { Issue.record("No link"); return }
+            let check = try await b.portable(.inspectDevice(event), deviceName: "B")
+            guard case .linkPreview(let shown) = check else {
+                Issue.record("Missing preview"); return
+            }
+            #expect(shown.event == event)
             _ = try await b.portable(.accept(event), deviceName: "B")
             b.lock()
             let reopened = try await open(false)
@@ -340,7 +345,33 @@
             #expect(entry.status == .current)
             #expect(!entry.canManage && entry.localSecondary)
             #expect(entry.events.first?.packet == event)
+            try await restrictDevice(primary, reopened, entry)
             #expect(try await reopened.perform(.list).contacts.count == 1)
+        }
+
+        private func restrictDevice(
+            _ a: any SavedTrialEngine,
+            _ b: any SavedTrialEngine,
+            _ link: TrustHistory
+        ) async throws {
+            let command = PortableAction.changeTrust(link.primaryID, link.secondaryID, .checks)
+            #expect(command.signs)
+            let signed = try await a.portable(command, deviceName: "A")
+            guard case .signedTrust(let bytes) = signed else {
+                Issue.record("Missing update"); return
+            }
+            let preview = try await b.portable(.inspectTrust(bytes), deviceName: "B")
+            guard case .trustChange(let change) = preview else {
+                Issue.record("Missing preview"); return
+            }
+            #expect(change.version == 2)
+            #expect(change.events.last?.permission == .checks)
+            let accepted = try await b.portable(.applyTrust(bytes), deviceName: "B")
+            guard case .trustChange(let state) = accepted else {
+                Issue.record("Missing state"); return
+            }
+            #expect(state.version == 3)
+            #expect(state.status == .current)
         }
 
         @Test func replacementChecksOnlyTheOldPhonesRevocation() async throws {

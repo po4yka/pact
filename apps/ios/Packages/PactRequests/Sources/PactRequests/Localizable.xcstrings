@@ -1,6 +1,57 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Link only your own phones. The primary phone can sign restrictions or revoke the linked phone. Check the ID first." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link only your own phones. The primary phone can sign restrictions or revoke the linked phone. Check the ID first."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Связывайте только свои телефоны. Основной телефон может ограничить права или отозвать связанный телефон. Сначала проверьте идентификатор."
+          }
+        }
+      }
+    },
+    "Check the primary phone first, then the linked phone. The primary phone can restrict or revoke the linked phone. You review each update separately." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check the primary phone first, then the linked phone. The primary phone can restrict or revoke the linked phone. You review each update separately."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверьте сначала основной телефон, затем связанный. Основной телефон может ограничить права или отозвать связанный телефон. Каждое обновление проверяется отдельно."
+          }
+        }
+      }
+    },
+    "This affects the second phone and can close open requests. Revocation is permanent. Send the signed update to each contact." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This affects the second phone and can close open requests. Revocation is permanent. Send the signed update to each contact."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменение касается второго телефона и может закрыть текущие запросы. Отзыв необратим. Отправьте подписанное обновление каждому контакту."
+          }
+        }
+      }
+    },
     "Device link" : {
       "extractionState" : "manual",
       "localizations" : {

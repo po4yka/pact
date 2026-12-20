@@ -21,6 +21,7 @@
         case inspectReport(Data, Data), applyReport(Data, Data, Data)
         case remote(RemoteCommand, Data, String, Data)
         case links, proof(Data), admit(Data, Data), accept(Data)
+        case inspectDevice(Data), changeTrust(String, String, TrustEvent.Permission)
         case trustHistory, inspectTrust(Data), applyTrust(Data)
         case deviceKeys, rotateDevice(emergency: Bool)
         case emergencyCopy(Data)
@@ -30,7 +31,7 @@
         /// The app sets an authorization reason before any signing operation.
         public var signs: Bool {
             switch self {
-            case .proof, .admit, .startRotation, .advanceRotation, .introduceContact,
+            case .changeTrust, .proof, .admit, .startRotation, .advanceRotation, .introduceContact,
                 .advanceIntroduction, .report, .remote(.sign, _, _, _), .remote(.endorse, _, _, _):
                 true
             default: false
@@ -95,6 +96,7 @@
         case rotation(DeviceRotation), introduction(ContactIntroduction?)
         case circle([CircleMember]), report(Data), inspected(CircleReport)
         case remote(RemoteProgress)
+        case linkPreview(DeviceLink), signedTrust(Data)
         case links([DeviceLink]), proof(Data), admission(Data)
         case archive(file: Data, key: String), recovered(ArchivedData)
         case trustHistory([TrustHistory]), trustChange(TrustHistory)
