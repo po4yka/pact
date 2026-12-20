@@ -53,8 +53,7 @@ internal fun DeviceActions(model: InboxModel, book: ContactBook) {
             ) {
                 output = it
             }
-            if (book.devices.isNotEmpty())
-                RotationActions(book, devices, operation) { output = it }
+            if (book.devices.isNotEmpty()) RotationActions(book, devices, operation) { output = it }
             IntroductionActions(book, devices, operation) { output = it }
             EnrollmentActions(book, devices, operation, { output = it }) {
                 links = it
