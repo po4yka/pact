@@ -14,6 +14,8 @@ public struct SavedContact: Sendable, Identifiable, Equatable {
     public internal(set) var remote: String?
     /// When this device accepted the remote confirmation.
     public internal(set) var verifiedAt: Date?
+    /// Local annotation. Display it separately from the signed name.
+    public internal(set) var localAlias: String?
 }
 
 /// Local facts about a request or a device revocation.
@@ -72,6 +74,7 @@ public struct RevocationPreview: Sendable, Equatable {
 /// Local journal operations that have no arbitrary signing API.
 public enum JournalAction: Sendable {
     case list, pair, select(Data), cancel, revoke(Data), clearHistory
+    case setAlias(Data, String?)
     case createRevocation, previewRevocation(Data), applyRevocation(RevocationPreview)
 }
 

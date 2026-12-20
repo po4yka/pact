@@ -326,6 +326,8 @@
                 var preview: RevocationPreview?
                 switch action {
                 case .list: break
+                case .setAlias(let id, let alias):
+                    try exchange.setContactAlias(relationshipId: id, alias: alias)
                 case .pair: try exchange.beginPairing()
                 case .select(let id):
                     (selected, pausedRelationship) = try Self.select(id, exchange: exchange)
@@ -344,12 +346,7 @@
                         fingerprint: target.deviceId
                     )
                 case .applyRevocation(let reviewed):
-                    let target = TrialRevocationTarget(
-                        relationshipId: reviewed.relationship,
-                        deviceName: reviewed.name,
-                        deviceId: reviewed.fingerprint
-                    )
-                    try exchange.applyRevocation(event: reviewed.event, target: target)
+                    try exchange.applyRevocation(event: reviewed.event, target: reviewed.target)
                 }
                 return JournalSnapshot(
                     contacts: try exchange.contacts().map(SavedContact.init),
@@ -364,6 +361,16 @@
         }
     }
 
+    private extension RevocationPreview {
+        var target: TrialRevocationTarget {
+            TrialRevocationTarget(
+                relationshipId: relationship,
+                deviceName: name,
+                deviceId: fingerprint
+            )
+        }
+    }
+
     extension SavedContact {
         init(_ value: TrialContact) {
             self.init(
@@ -373,7 +380,8 @@
                 remote: value.remote?.method,
                 verifiedAt: value.remote.map {
                     Date(timeIntervalSince1970: Double($0.verifiedMillis) / 1000)
-                }
+                },
+                localAlias: value.localAlias
             )
         }
     }

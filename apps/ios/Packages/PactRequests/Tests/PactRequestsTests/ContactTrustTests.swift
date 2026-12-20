@@ -8,6 +8,49 @@
     @testable import PactRequests
 
     struct ContactTrustTests {
+        @Test func searchUsesNamesAndFullFingerprintsButDoesNotBypassAccess() {
+            let id = Data([1])
+            let contact = SavedContact(
+                id: id,
+                name: "Phone",
+                fingerprint: "AB CD 42",
+                remote: "Chat",
+                localAlias: "Иван"
+            )
+            for query in ["phone", "ивАН", "abcd42"] {
+                #expect(
+                    DirectoryFilter.checksOnly.includes(
+                        contact,
+                        trust: .empty,
+                        paused: nil,
+                        query: query
+                    )
+                )
+            }
+            #expect(
+                !DirectoryFilter.ordinary.includes(
+                    contact,
+                    trust: .empty,
+                    paused: nil,
+                    query: "Phone"
+                )
+            )
+            #expect(
+                !DirectoryFilter.checksOnly.includes(
+                    contact,
+                    trust: .empty,
+                    paused: id,
+                    query: "Иван"
+                )
+            )
+            #expect(
+                DirectoryFilter.paused.includes(contact, trust: .empty, paused: id, query: "42")
+            )
+            #expect(
+                !DirectoryFilter.all.includes(contact, trust: .empty, paused: nil, query: "missing")
+            )
+        }
+
         private func history(
             version: UInt64,
             revocationOnly: Bool = false,

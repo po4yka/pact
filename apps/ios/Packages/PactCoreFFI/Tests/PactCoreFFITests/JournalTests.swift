@@ -62,6 +62,24 @@
             return try #require(list.contacts.first?.id)
         }
 
+        @Test func localAliasDoesNotReplaceTheNameOrChangeThePeer() async throws {
+            let a = try await open(true)
+            let b = try await open(false)
+            let id = try await pair(a, b)
+            let annotated = try await a.perform(.setAlias(id, "Личный"))
+            #expect(annotated.contacts.first?.localAlias == "Личный")
+            #expect(annotated.contacts.first?.name == "B")
+            #expect(try await b.perform(.list).contacts.first?.localAlias == nil)
+            a.lock()
+            let reopened = try await open(true)
+            #expect(
+                try await reopened.perform(.select(id)).selected?.contact.localAlias == "Личный"
+            )
+            #expect(
+                try await reopened.perform(.setAlias(id, nil)).contacts.first?.localAlias == nil
+            )
+        }
+
         @Test(arguments: [FamilyAction.Kind.collectChild, .handOverKeys])
         func familyActionsKeepTheReviewedTermsAcrossRestart(kind: FamilyAction.Kind) async throws {
             let a = try await open(true)

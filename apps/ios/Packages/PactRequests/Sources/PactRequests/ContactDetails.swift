@@ -1,0 +1,155 @@
+// SPDX-License-Identifier: MPL-2.0
+
+#if DEBUG
+    import Foundation
+    import PactCoreFFI
+    import PactDesign
+    import SwiftUI
+
+    enum DirectoryFilter: CaseIterable {
+        case all, ordinary, checksOnly, paused
+
+        var title: LocalizedStringResource {
+            switch self {
+            case .all: requestsText("All contacts")
+            case .ordinary: requestsText("Ordinary requests")
+            case .checksOnly: requestsText("Contact checks only")
+            case .paused: requestsText("Requests paused")
+            }
+        }
+
+        func includes(_ contact: SavedContact, trust: ContactTrust, paused: Data?, query: String)
+            -> Bool
+        {
+            let restricted = paused == contact.id || trust.paused(contact)
+            let matches =
+                switch self {
+                case .all: true
+                case .ordinary: !restricted && !trust.checksOnly(contact)
+                case .checksOnly: !restricted && trust.checksOnly(contact)
+                case .paused: restricted
+                }
+            guard matches, !query.isEmpty else { return matches }
+            let normalized = query.filter { !$0.isWhitespace }.lowercased()
+            if normalized.isEmpty { return true }
+            return [contact.name, contact.localAlias ?? "", contact.fingerprint].contains {
+                $0.filter { !$0.isWhitespace }.lowercased().contains(normalized)
+            }
+        }
+    }
+
+    struct FilteredContacts<Row: View>: View {
+        let model: SavedInbox
+        let snapshot: JournalSnapshot
+        @ViewBuilder var row: (SavedContact) -> Row
+        @State private var query = ""
+        @State private var filter = DirectoryFilter.all
+
+        var body: some View {
+            if snapshot.contacts.isEmpty {
+                Text(requestsText("Pair with a contact before you send your first request."))
+            } else {
+                Section {
+                    TextField(text: $query) {
+                        Text(requestsText("Name or fingerprint"))
+                    }
+                    .sensitiveTextEntry()
+                    .accessibilityIdentifier("directory.search")
+                    Picker(selection: $filter) {
+                        ForEach(DirectoryFilter.allCases, id: \.self) { item in
+                            Text(item.title).tag(item)
+                        }
+                    } label: {
+                        Text(requestsText("Access"))
+                    }
+                }
+                let shown = snapshot.contacts.filter {
+                    filter.includes(
+                        $0,
+                        trust: model.trust,
+                        paused: snapshot.pausedRelationship,
+                        query: query
+                    )
+                }
+                if shown.isEmpty { Text(requestsText("No matching contacts.")) }
+                ForEach(shown, content: row)
+            }
+        }
+    }
+
+    struct ContactDetails: View {
+        let contact: SavedContact
+        let model: SavedInbox
+        let snapshot: JournalSnapshot
+        @State private var editing = false
+        @State private var alias = ""
+
+        var body: some View {
+            DisclosureGroup {
+                if model.trust.paused(contact) || snapshot.pausedRelationship == contact.id {
+                    Text(requestsText("Requests paused"))
+                } else {
+                    Text(
+                        model.trust.checksOnly(contact)
+                            ? DirectoryFilter.checksOnly.title : DirectoryFilter.ordinary.title
+                    )
+                }
+                if editing {
+                    editor
+                } else {
+                    Button(requestsText("Edit local name")) {
+                        alias = contact.localAlias ?? ""
+                        editing = true
+                    }
+                }
+                let records = snapshot.records.filter { $0.relationship == contact.id }
+                if records.isEmpty { Text(requestsText("No requests.")) }
+                ForEach(records.indices, id: \.self) { index in
+                    let record = records[index]
+                    VStack(alignment: .leading) {
+                        Text(record.incoming ? requestsText("Incoming") : requestsText("Outgoing"))
+                        Text(record.status.text(for: record.intent))
+                        Text(
+                            record.created,
+                            format: Date.FormatStyle(date: .abbreviated, time: .shortened)
+                        )
+                        .font(.subheadline)
+                    }
+                }
+            } label: {
+                Text(requestsText("Contact details and history"))
+            }
+            .privacySensitive()
+        }
+
+        @ViewBuilder private var editor: some View {
+            TextField(text: $alias) { Text(requestsText("Local name")) }
+                .sensitiveTextEntry()
+                .accessibilityIdentifier("directory.alias")
+            Text(requestsText("Only you see this name. It cannot verify the device."))
+            let valid =
+                alias.isEmpty
+                || (alias.utf8.count <= 64 && TrialDeviceName.normalized(alias) == alias)
+            if !valid {
+                Text(
+                    requestsText("Use up to 64 UTF-8 bytes, single spaces and visible characters.")
+                )
+            }
+            Button(
+                alias.isEmpty ? requestsText("Remove local name") : requestsText("Save local name")
+            ) {
+                let value = alias.isEmpty ? nil : alias
+                editing = false
+                alias = ""
+                Task {
+                    guard model.snapshot?.contacts.contains(contact) == true else { return }
+                    await model.update(.setAlias(contact.id, value))
+                }
+            }
+            .disabled(!valid || alias == (contact.localAlias ?? ""))
+            Button(requestsText("Cancel"), role: .cancel) {
+                alias = ""; editing = false
+            }
+        }
+    }
+#endif
