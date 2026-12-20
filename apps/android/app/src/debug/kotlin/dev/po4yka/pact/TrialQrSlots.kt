@@ -31,11 +31,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.google.zxing.BinaryBitmap
-import com.google.zxing.PlanarYUVLuminanceSource
-import com.google.zxing.ReaderException
-import com.google.zxing.common.HybridBinarizer
-import com.google.zxing.qrcode.QRCodeReader
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
 import com.google.zxing.qrcode.encoder.Encoder
 import dev.po4yka.pact.feature.request.PairingScanner
@@ -51,8 +46,9 @@ import kotlinx.coroutines.awaitCancellation
 internal val trialQrMatrix: ((String) -> QrMatrix)? = { text -> qrMatrix(text) }
 
 /**
- * The camera slot of the pairing scan step (ADR-038, debug builds only): a CameraX preview and a
- * ZXing QR decoder. It draws no overlay and no blur over the camera.
+ * The camera slot of the pairing scan step (ADR-038, debug builds only): a CameraX preview and a QR
+ * decoder, ML Kit with Google Play Services and ZXing without them (ADR-047). It draws no overlay
+ * and no blur over the camera.
  */
 internal val trialScanner: PairingScanner? = { onText, onDenied, modifier ->
     CameraQrScanner(onText, onDenied, modifier)
@@ -111,7 +107,8 @@ private fun CameraPreview(onText: (String) -> Unit, modifier: Modifier = Modifie
                 .build()
         val worker = Executors.newSingleThreadExecutor()
         val main = context.mainExecutor
-        analysis.setAnalyzer(worker, QrAnalyzer { found -> main.execute { text(found) } })
+        val decoder = context.openQrDecoder()
+        analysis.setAnalyzer(worker, QrAnalyzer(decoder) { found -> main.execute { text(found) } })
         try {
             provider.bindToLifecycle(owner, provider.selector(), preview, analysis)
             awaitCancellation()
@@ -126,6 +123,7 @@ private fun CameraPreview(onText: (String) -> Unit, modifier: Modifier = Modifie
         } finally {
             provider.unbind(preview, analysis)
             analysis.clearAnalyzer()
+            worker.execute(decoder::close)
             worker.shutdown()
             request = null
         }
@@ -160,11 +158,11 @@ private fun ProcessCameraProvider.selector(): CameraSelector =
     }
 
 /**
- * Reads the QR codes in the luminance plane of each frame. A text that is the same as the text of
- * the frame before it is not given again.
+ * Reads the QR codes in the luminance plane of each frame with [decoder]. A text that is the same
+ * as the text of the frame before it is not given again.
  */
-internal class QrAnalyzer(private val onText: (String) -> Unit) : ImageAnalysis.Analyzer {
-    private val reader = QRCodeReader()
+internal class QrAnalyzer(private val decoder: QrDecoder, private val onText: (String) -> Unit) :
+    ImageAnalysis.Analyzer {
     private var buffer = ByteArray(0)
     private var last: String? = null
 
@@ -186,23 +184,10 @@ internal class QrAnalyzer(private val onText: (String) -> Unit) : ImageAnalysis.
         if (buffer.size != size) buffer = ByteArray(size)
         data.rewind()
         data.get(buffer, 0, minOf(data.remaining(), size))
-        val source =
-            PlanarYUVLuminanceSource(
-                buffer,
-                stride,
-                image.height,
-                0,
-                0,
-                image.width,
-                image.height,
-                false,
-            )
         return try {
-            reader.decode(BinaryBitmap(HybridBinarizer(source))).text
-        } catch (_: ReaderException) {
+            decoder.decode(LumaFrame(buffer, stride, image.width, image.height))
+        } catch (_: QrDecoderUnavailable) {
             null
-        } finally {
-            reader.reset()
         }
     }
 }
