@@ -322,6 +322,7 @@
                     records: try exchange.history().map(JournalRecord.init),
                     selected: selected,
                     pausedRelationship: pausedRelationship,
+                    remoteStage: try exchange.remoteStage(),
                     revocation: event
                 )
             }

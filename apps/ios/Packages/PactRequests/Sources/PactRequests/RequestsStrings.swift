@@ -153,6 +153,14 @@ extension ApprovalError {
                 return (error as? ApprovalError ?? .internalFailure).journalMessage
             }
             switch self {
+            case .remote(.compare, _, _, _), .remote(.sign, _, _, _):
+                return requestsText(
+                    "Verification failed. Stop and contact the person independently. Do not approve the contact."
+                )
+            case .remote:
+                return requestsText(
+                    "Check the file and step. Unlock again if necessary. Ask for the original attachment."
+                )
             case .previewIntroduction, .advanceIntroduction:
                 return DeviceFileFailure.introduction.message
             case .advanceRotation: return DeviceFileFailure.rotation.message

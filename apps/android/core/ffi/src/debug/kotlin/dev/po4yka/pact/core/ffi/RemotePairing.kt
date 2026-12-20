@@ -15,13 +15,24 @@ public enum class RemoteCommand {
     ENDORSE,
     DELEGATE,
     SIGN,
-    CLOSE;
+    CLOSE,
+    PLAN,
+    REPLY_SENT;
 
     internal fun trial(): TrialRemoteAction = TrialRemoteAction.valueOf(name)
 }
 
 public class RemoteProgress internal constructor(view: TrialRemoteView) {
-    public val stage: String = view.stage
+    public val delivery: String = view.delivery
+    public val verification: String = view.verification
+    public val stage: String =
+        if (delivery.isEmpty() && view.stage in listOf("offer", "first")) "plan" else view.stage
+    private val witnesses = view.witnesses
+
+    public fun canWitness(contact: SavedContact): Boolean = witnesses.any {
+        it.contentEquals(contact.id())
+    }
+
     public val peer: String = view.peer
     public val packet: ByteArray = view.packet
     public val reference: ByteArray = view.reference

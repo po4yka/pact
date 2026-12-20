@@ -8,6 +8,51 @@ use pact_crypto::vault::digest;
 use wire::{ANSWER, ENDORSED, INTRO, RECEIPT, sign_pair, verify_pair};
 
 impl Pending {
+    pub(super) fn screen(&self) -> &'static str {
+        if self.finished {
+            "saved"
+        } else if !self.receipt.is_empty() {
+            "receipt"
+        } else if !self.received.is_empty() {
+            if self.witness.is_empty() {
+                "second"
+            } else {
+                "confirm"
+            }
+        } else if !self.sent.is_empty() {
+            "introduction"
+        } else if self.delivery.is_empty() {
+            "plan"
+        } else if self.answer.is_empty() {
+            "offer"
+        } else if !self.initiator && !self.reply_sent {
+            "reply"
+        } else {
+            "first"
+        }
+    }
+
+    pub(super) fn choose(&mut self, action: Act, delivery: &str, input: &[u8]) -> Result<()> {
+        if action == Act::ReplySent {
+            if self.screen() != "reply" {
+                return Err(Stale);
+            }
+            self.reply_sent = true;
+            return Ok(());
+        }
+        let verification = core::str::from_utf8(input).map_err(|_| Rejected)?;
+        if !self.sent.is_empty()
+            || delivery == verification
+            || !matches!(delivery, "Telegram" | "Signal" | "iMessage" | "Other")
+            || !matches!(verification, "Telegram" | "Signal" | "iMessage" | "Witness")
+        {
+            return Err(Rejected);
+        }
+        self.delivery = delivery.into();
+        self.verification = verification.into();
+        Ok(())
+    }
+
     fn delegate(&mut self, j: &Journal, id: &[u8], input: &[u8], time: u64) -> Result<()> {
         let pin = j.active(id)?;
         let card = Card::read(&pin.peer)?;
@@ -99,6 +144,18 @@ impl Pending {
         first: &[u8; 64],
         view: &mut TrialRemoteView,
     ) -> Result<bool> {
+        if !self.delivery.is_empty()
+            && matches!(cmd.action, Act::Compare | Act::Delegate)
+            && (self.screen() != "first"
+                || self.verification
+                    != if cmd.action == Act::Delegate {
+                        "Witness"
+                    } else {
+                        cmd.text
+                    })
+        {
+            return Err(Rejected);
+        }
         match cmd.action {
             Act::Compare => {
                 if !matches!(cmd.text, "Signal" | "Telegram" | "iMessage" | "Other")

@@ -965,6 +965,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_remote_pair(
     ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_remote_stage(
+    ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_apply_revocation(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_revoke(
@@ -1150,6 +1152,8 @@ internal object UniffiLib {
     external fun uniffi_pact_trial_fn_method_trialexchange_select(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_remote_pair(`ptr`: Long,`action`: RustBuffer.ByValue,`input`: RustBuffer.ByValue,`text`: RustBuffer.ByValue,`witness`: RustBuffer.ByValue,`signer`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_remote_stage(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_apply_revocation(`ptr`: Long,`event`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): Unit
@@ -1517,6 +1521,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_remote_pair() and 0xFFFF) != 54483) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_remote_stage() and 0xFFFF) != 29271) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_apply_revocation() and 0xFFFF) != 59401) {
@@ -2854,6 +2861,14 @@ public interface TrialExchangeInterface {
     fun `remotePair`(`action`: TrialRemoteAction, `input`: kotlin.ByteArray, `text`: kotlin.String, `witness`: kotlin.ByteArray, `signer`: TrialManagement): TrialRemoteView
 
     /**
+     * Directory hint without exporting any packet or changing a pending exchange.
+     *
+     * # Errors
+     * A locked or unreadable journal cannot supply progress.
+     */
+    fun `remoteStage`(): kotlin.String
+
+    /**
      * Applies a portable revocation to the matching verified device.
      *
      * # Errors
@@ -4080,6 +4095,26 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
         FfiConverterString.lower(`text`),
         FfiConverterByteArray.lower(`witness`),
         FfiConverterTypeTrialManagement.lower(`signer`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Directory hint without exporting any packet or changing a pending exchange.
+     *
+     * # Errors
+     * A locked or unreadable journal cannot supply progress.
+     */
+    @Throws(TrialException::class)override fun `remoteStage`(): kotlin.String {
+            return FfiConverterString.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_remote_stage(
+        it,
+        _status)
 }
     }
     )
@@ -6143,9 +6178,24 @@ public object FfiConverterTypeTrialRemoteVerification: FfiConverterRustBuffer<Tr
  */
 data class TrialRemoteView (
     /**
-     * Empty, offer, first, introduction, second, confirm, receipt, saved, preview or endorsed.
+     * Empty, offer, reply, first, introduction, second, confirm, receipt, saved, preview, endorsed or expired.
      */
     val `stage`: kotlin.String
+    ,
+    /**
+     * Local routing hints. Never sent on the wire or used as authentication.
+     */
+    val `delivery`: kotlin.String
+    ,
+    /**
+     * Planned independent chat or the witness path.
+     */
+    val `verification`: kotlin.String
+    ,
+    /**
+     * Eligible local relationships. The core checks eligibility again on import.
+     */
+    val `witnesses`: List<kotlin.ByteArray>
     ,
     /**
      * Display name and fingerprint, or both verified contacts in a witness preview.
@@ -6194,6 +6244,9 @@ public object FfiConverterTypeTrialRemoteView: FfiConverterRustBuffer<TrialRemot
         return TrialRemoteView(
             FfiConverterString.read(buf),
             FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterSequenceByteArray.read(buf),
+            FfiConverterString.read(buf),
             FfiConverterByteArray.read(buf),
             FfiConverterByteArray.read(buf),
             FfiConverterString.read(buf),
@@ -6204,6 +6257,9 @@ public object FfiConverterTypeTrialRemoteView: FfiConverterRustBuffer<TrialRemot
 
     override fun allocationSize(value: TrialRemoteView) = (
             FfiConverterString.allocationSize(value.`stage`) +
+            FfiConverterString.allocationSize(value.`delivery`) +
+            FfiConverterString.allocationSize(value.`verification`) +
+            FfiConverterSequenceByteArray.allocationSize(value.`witnesses`) +
             FfiConverterString.allocationSize(value.`peer`) +
             FfiConverterByteArray.allocationSize(value.`packet`) +
             FfiConverterByteArray.allocationSize(value.`reference`) +
@@ -6214,6 +6270,9 @@ public object FfiConverterTypeTrialRemoteView: FfiConverterRustBuffer<TrialRemot
 
     override fun write(value: TrialRemoteView, buf: ByteBuffer) {
             FfiConverterString.write(value.`stage`, buf)
+            FfiConverterString.write(value.`delivery`, buf)
+            FfiConverterString.write(value.`verification`, buf)
+            FfiConverterSequenceByteArray.write(value.`witnesses`, buf)
             FfiConverterString.write(value.`peer`, buf)
             FfiConverterByteArray.write(value.`packet`, buf)
             FfiConverterByteArray.write(value.`reference`, buf)
@@ -7616,7 +7675,15 @@ enum class TrialRemoteAction {
     /**
      * Forget the pending session, leaving saved contacts intact.
      */
-    CLOSE;
+    CLOSE,
+    /**
+     * Remember the local delivery and verification choices.
+     */
+    PLAN,
+    /**
+     * The recipient explicitly advances from reply delivery to verification.
+     */
+    REPLY_SENT;
 
 
 

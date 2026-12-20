@@ -1282,6 +1282,14 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
     func remotePair(action: TrialRemoteAction, input: Data, text: String, witness: Data, signer: TrialManagement) throws  -> TrialRemoteView
 
     /**
+     * Directory hint without exporting any packet or changing a pending exchange.
+     *
+     * # Errors
+     * A locked or unreadable journal cannot supply progress.
+     */
+    func remoteStage() throws  -> String
+
+    /**
      * Applies a portable revocation to the matching verified device.
      *
      * # Errors
@@ -2239,6 +2247,21 @@ open func remotePair(action: TrialRemoteAction, input: Data, text: String, witne
         FfiConverterString.lower(text),
         FfiConverterData.lower(witness),
         FfiConverterCallbackInterfaceTrialManagement_lower(signer),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Directory hint without exporting any packet or changing a pending exchange.
+     *
+     * # Errors
+     * A locked or unreadable journal cannot supply progress.
+     */
+open func remoteStage()throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_remote_stage(
+            self.uniffiCloneHandle(),uniffiCallStatus
     )
 })
 }
@@ -4415,9 +4438,21 @@ public func FfiConverterTypeTrialRemoteVerification_lift(_ buf: RustBuffer) thro
  */
 public struct TrialRemoteView: Equatable, Hashable {
     /**
-     * Empty, offer, first, introduction, second, confirm, receipt, saved, preview or endorsed.
+     * Empty, offer, reply, first, introduction, second, confirm, receipt, saved, preview, endorsed or expired.
      */
     public let stage: String
+    /**
+     * Local routing hints. Never sent on the wire or used as authentication.
+     */
+    public let delivery: String
+    /**
+     * Planned independent chat or the witness path.
+     */
+    public let verification: String
+    /**
+     * Eligible local relationships. The core checks eligibility again on import.
+     */
+    public let witnesses: [Data]
     /**
      * Display name and fingerprint, or both verified contacts in a witness preview.
      */
@@ -4447,8 +4482,17 @@ public struct TrialRemoteView: Equatable, Hashable {
     // declare one manually.
     public init(
         /**
-         * Empty, offer, first, introduction, second, confirm, receipt, saved, preview or endorsed.
+         * Empty, offer, reply, first, introduction, second, confirm, receipt, saved, preview, endorsed or expired.
          */stage: String,
+        /**
+         * Local routing hints. Never sent on the wire or used as authentication.
+         */delivery: String,
+        /**
+         * Planned independent chat or the witness path.
+         */verification: String,
+        /**
+         * Eligible local relationships. The core checks eligibility again on import.
+         */witnesses: [Data],
         /**
          * Display name and fingerprint, or both verified contacts in a witness preview.
          */peer: String,
@@ -4468,6 +4512,9 @@ public struct TrialRemoteView: Equatable, Hashable {
          * Absolute UTC deadline in milliseconds.
          */expires: UInt64) {
         self.stage = stage
+        self.delivery = delivery
+        self.verification = verification
+        self.witnesses = witnesses
         self.peer = peer
         self.packet = packet
         self.reference = reference
@@ -4493,6 +4540,9 @@ public struct FfiConverterTypeTrialRemoteView: FfiConverterRustBuffer {
         return
             try TrialRemoteView(
                 stage: FfiConverterString.read(from: &buf),
+                delivery: FfiConverterString.read(from: &buf),
+                verification: FfiConverterString.read(from: &buf),
+                witnesses: FfiConverterSequenceData.read(from: &buf),
                 peer: FfiConverterString.read(from: &buf),
                 packet: FfiConverterData.read(from: &buf),
                 reference: FfiConverterData.read(from: &buf),
@@ -4504,6 +4554,9 @@ public struct FfiConverterTypeTrialRemoteView: FfiConverterRustBuffer {
 
     public static func write(_ value: TrialRemoteView, into buf: inout [UInt8]) {
         FfiConverterString.write(value.stage, into: &buf)
+        FfiConverterString.write(value.delivery, into: &buf)
+        FfiConverterString.write(value.verification, into: &buf)
+        FfiConverterSequenceData.write(value.witnesses, into: &buf)
         FfiConverterString.write(value.peer, into: &buf)
         FfiConverterData.write(value.packet, into: &buf)
         FfiConverterData.write(value.reference, into: &buf)
@@ -6417,6 +6470,14 @@ public enum TrialRemoteAction: Equatable, Hashable {
      * Forget the pending session, leaving saved contacts intact.
      */
     case close
+    /**
+     * Remember the local delivery and verification choices.
+     */
+    case plan
+    /**
+     * The recipient explicitly advances from reply delivery to verification.
+     */
+    case replySent
 
 
 
@@ -6455,6 +6516,10 @@ public struct FfiConverterTypeTrialRemoteAction: FfiConverterRustBuffer {
         case 8: return .sign
 
         case 9: return .close
+
+        case 10: return .plan
+
+        case 11: return .replySent
 
         default: throw UniffiInternalError.unexpectedEnumCase
         }
@@ -6498,6 +6563,14 @@ public struct FfiConverterTypeTrialRemoteAction: FfiConverterRustBuffer {
 
         case .close:
             writeInt(&buf, Int32(9))
+
+
+        case .plan:
+            writeInt(&buf, Int32(10))
+
+
+        case .replySent:
+            writeInt(&buf, Int32(11))
 
         }
     }
@@ -8645,6 +8718,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_remote_pair() != 54483) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_remote_stage() != 29271) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_apply_revocation() != 59401) {

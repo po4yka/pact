@@ -48,7 +48,7 @@
 
         @Test func onlyExplicitRemoteConfirmationsCanSign() {
             for command: RemoteCommand in [
-                .create, .resume, .open, .compare, .delegate, .preview, .close,
+                .create, .resume, .plan, .replySent, .open, .compare, .delegate, .preview, .close,
             ] {
                 let action = PortableAction.remote(command, Data(), "", Data())
                 #expect(!action.signs)

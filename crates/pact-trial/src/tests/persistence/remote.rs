@@ -251,3 +251,64 @@ fn in_person_upgrade_rotates_only_a_matching_active_remote_route() {
     let request = a.selected(&new).request_payment(draft()).unwrap();
     b.selected(&new).review(request).unwrap();
 }
+
+fn plan_exchange(a: &Phone, b: &Phone) -> (View, View) {
+    let offer = a.step(Act::Create, &[]);
+    assert_eq!(a.open().remote_stage().unwrap(), "plan");
+    assert!(a.remote(Act::Plan, b"Signal", "Signal", &[]).is_err());
+    assert!(a.remote(Act::Plan, b"unknown", "Telegram", &[]).is_err());
+    let planned = a.remote(Act::Plan, b"Signal", "Telegram", &[]).unwrap();
+    assert_eq!(offer.packet, planned.packet);
+    assert_eq!(a.open().remote_stage().unwrap(), "offer");
+    let original = b.step(Act::Open, &planned.packet);
+    let answer = b.remote(Act::Plan, b"Signal", "Telegram", &[]).unwrap();
+    assert_eq!(original.packet, answer.packet);
+    assert_eq!(b.step(Act::Resume, &[]).stage, "reply");
+    let first = a.step(Act::Open, &answer.packet);
+    assert_eq!(first.delivery, "Telegram");
+    assert_eq!(first.verification, "Signal");
+    assert!(
+        b.remote(Act::Compare, first.code.as_bytes(), "Signal", &[])
+            .is_err()
+    );
+    let ready = b.step(Act::ReplySent, &[]);
+    assert_eq!(ready.stage, "first");
+    assert_eq!(ready.packet, answer.packet);
+    assert_eq!(b.open().remote_stage().unwrap(), "first");
+    assert!(
+        b.remote(Act::Compare, first.code.as_bytes(), "iMessage", &[])
+            .is_err()
+    );
+    (first, ready)
+}
+
+#[test]
+fn route_is_local_and_reply_requires_an_explicit_transition() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let (first, ready) = plan_exchange(&a, &b);
+    let left = a.code(Act::Compare, &ready);
+    let right = b.code(Act::Compare, &first);
+    assert!(a.remote(Act::Plan, b"Signal", "Other", &[]).is_err());
+    assert_eq!(b.step(Act::Resume, &[]).delivery, "Telegram");
+    finish(&a, &b, &left, &right);
+    assert_eq!(a.open().remote_stage().unwrap(), "");
+    assert_eq!(b.open().remote_stage().unwrap(), "saved");
+}
+
+#[test]
+fn planned_witness_uses_only_local_eligible_relationships() {
+    let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    let ac = a.link(&c).unwrap();
+    b.link(&c).unwrap();
+    let (first, answer) = begin(&a, &b);
+    let view = a.remote(Act::Plan, b"Witness", "Signal", &[]).unwrap();
+    assert_eq!(view.witnesses, vec![ac.clone()]);
+    assert!(
+        a.remote(Act::Compare, answer.code.as_bytes(), "Signal", &[])
+            .is_err()
+    );
+    let proof = c.step(Act::Endorse, &first.reference);
+    let next = a.remote(Act::Delegate, &proof.packet, "", &ac).unwrap();
+    assert_eq!(next.stage, "introduction");
+    assert_eq!(next.code, "");
+}

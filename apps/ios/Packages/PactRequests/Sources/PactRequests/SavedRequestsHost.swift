@@ -72,6 +72,7 @@ private struct DirectoryScreen: View {
                 ProgressView()
             } else if let snapshot = model.snapshot {
                 #if DEBUG
+                    remoteEntry(snapshot)
                     FileActions(directory: model)
                 #endif
                 contacts(snapshot)
@@ -79,11 +80,6 @@ private struct DirectoryScreen: View {
                     if snapshot.hasIdentity {
                         Button(requestsText("Trust circle")) { circle = true }
                     }
-                    Button(
-                        model.invitation == nil
-                            ? requestsText("Add a contact remotely")
-                            : requestsText("Open shared invitation")
-                    ) { remote = true }
                     Button(requestsText("Link devices")) { devices = true }
                     Button(requestsText("Encrypted archive")) { archive = true }
                 #endif
@@ -175,7 +171,12 @@ private struct DirectoryScreen: View {
             .sheet(isPresented: $circle) {
                 if model.snapshot != nil { CirclePanel(model: model) }
             }
-            .sheet(isPresented: $remote) {
+            .sheet(
+                isPresented: $remote,
+                onDismiss: {
+                    if model.snapshot != nil { Task { await model.update(.list) } }
+                }
+            ) {
                 if model.snapshot != nil { RemotePanel(model: model) }
             }
             .sheet(isPresented: $devices) {
@@ -189,6 +190,25 @@ private struct DirectoryScreen: View {
             if locked { event = nil; revoking = nil; confirmCreate = false; confirmClear = false }
         }
     }
+
+    #if DEBUG
+        private func remoteEntry(_ snapshot: JournalSnapshot) -> some View {
+            Button {
+                remote = true
+            } label: {
+                if model.invitation != nil {
+                    Text(requestsText("Review received file"))
+                } else if !snapshot.remoteStage.isEmpty {
+                    VStack(alignment: .leading) {
+                        Text(requestsText("Continue exchange"))
+                        Text(RemoteStep(snapshot.remoteStage).title).font(.caption)
+                    }
+                } else {
+                    Text(requestsText("Add a contact remotely"))
+                }
+            }
+        }
+    #endif
 
     private func contactLabel(_ contact: SavedContact, in snapshot: JournalSnapshot) -> some View {
         VStack(alignment: .leading, spacing: 6) {

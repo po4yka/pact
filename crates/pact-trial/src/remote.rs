@@ -40,6 +40,10 @@ pub enum TrialRemoteAction {
     Sign,
     /// Forget the pending session, leaving saved contacts intact.
     Close,
+    /// Remember the local delivery and verification choices.
+    Plan,
+    /// The recipient explicitly advances from reply delivery to verification.
+    ReplySent,
 }
 
 /// The local record of a completed remote check. It grants no other privileges.
@@ -54,8 +58,14 @@ pub struct TrialRemoteVerification {
 /// Only committed public data. The codes are directional.
 #[derive(Default, uniffi::Record)]
 pub struct TrialRemoteView {
-    /// Empty, offer, first, introduction, second, confirm, receipt, saved, preview or endorsed.
+    /// Empty, offer, reply, first, introduction, second, confirm, receipt, saved, preview, endorsed or expired.
     pub stage: String,
+    /// Local routing hints. Never sent on the wire or used as authentication.
+    pub delivery: String,
+    /// Planned independent chat or the witness path.
+    pub verification: String,
+    /// Eligible local relationships. The core checks eligibility again on import.
+    pub witnesses: Vec<Vec<u8>>,
     /// Display name and fingerprint, or both verified contacts in a witness preview.
     pub peer: String,
     /// Current packet for the other participant.
@@ -179,6 +189,24 @@ struct Command<'a> {
 
 #[uniffi::export]
 impl TrialExchange {
+    /// Directory hint without exporting any packet or changing a pending exchange.
+    ///
+    /// # Errors
+    /// A locked or unreadable journal cannot supply progress.
+    pub fn remote_stage(&self) -> Result<String> {
+        self.run(|s| {
+            if s.journal.remote.is_empty() {
+                return Ok(String::new());
+            }
+            let p = Pending::load(&s.journal.remote)?;
+            let time = now(self)?;
+            if time < p.last || read(&p.offer, time).is_err() {
+                return Ok("expired".into());
+            }
+            Ok(p.screen().into())
+        })
+    }
+
     /// Applies one user action to the encrypted journal. The witness id is local.
     ///
     /// # Errors
@@ -262,12 +290,37 @@ impl Command<'_> {
         if j.remote.is_empty() {
             self.action = Act::Resume;
         }
-        let view = pending.process(e, j, &self, time)?;
+        if matches!(action, Act::Plan | Act::ReplySent) {
+            pending.choose(action, text, input)?;
+            self.action = Act::Resume;
+        }
+        let mut view = pending.process(e, j, &self, time)?;
+        view.add_local_choices(&pending, j);
         pending.last = now(e)?;
         if pending.last < time || pending.last >= view.expires {
             return Err(Stale);
         }
         j.remote = pending.store()?;
         Ok(view)
+    }
+}
+
+impl TrialRemoteView {
+    fn add_local_choices(&mut self, pending: &Pending, j: &Journal) {
+        self.delivery.clone_from(&pending.delivery);
+        self.verification.clone_from(&pending.verification);
+        if !pending.delivery.is_empty() {
+            self.stage = pending.screen().into();
+        }
+        if self.stage == "first" || self.stage == "plan" {
+            self.witnesses = j
+                .pins
+                .iter()
+                .filter(|p| {
+                    !p.revoked && p.remote.is_none() && !j.introductions.was_introduced(&p.id)
+                })
+                .map(|p| p.id.to_vec())
+                .collect();
+        }
     }
 }

@@ -11,6 +11,7 @@ internal class ContactBook(
     val devices: ImmutableList<SavedContact>,
     val selected: SavedContact?,
     val hasIdentity: Boolean,
+    val remoteStage: String = "",
 )
 
 internal val SavedContact.label: String

@@ -86,6 +86,8 @@ public interface SavedDevices {
 
 /** Capability of a request engine with durable storage. The UI cannot change trust itself. */
 public interface PersistentRequests : RequestSession, SavedDevices {
+    public suspend fun remoteStage(): String = ""
+
     public suspend fun cancelPending()
 
     public suspend fun history(): ImmutableList<RequestRecord>
