@@ -9,12 +9,12 @@ import XCTest
 /// screen state, so that a person can review the screens.
 nonisolated final class RequestFlowUITests: XCTestCase, RequestFlowTesting {
     @MainActor
-    override func setUp() async throws {
+    override func setUp() {
         continueAfterFailure = false
     }
 
     @MainActor
-    override func tearDown() async throws {
+    override func tearDown() {
         XCUIDevice.shared.appearance = .light
     }
 

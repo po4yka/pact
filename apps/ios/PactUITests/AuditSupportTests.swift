@@ -9,7 +9,7 @@ nonisolated final class AuditSupportTests: XCTestCase {
     private static let timeout: TimeInterval = 15
 
     @MainActor
-    override func setUp() async throws {
+    override func setUp() {
         continueAfterFailure = false
     }
 

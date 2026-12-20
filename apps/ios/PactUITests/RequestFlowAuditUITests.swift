@@ -6,12 +6,12 @@ import XCTest
 /// default and the largest accessibility text size, and in dark mode.
 nonisolated final class RequestFlowAuditUITests: XCTestCase, RequestFlowTesting {
     @MainActor
-    override func setUp() async throws {
+    override func setUp() {
         continueAfterFailure = false
     }
 
     @MainActor
-    override func tearDown() async throws {
+    override func tearDown() {
         XCUIDevice.shared.appearance = .light
     }
 

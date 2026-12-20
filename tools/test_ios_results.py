@@ -3,6 +3,7 @@
 
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -85,6 +86,21 @@ class PlanTest(unittest.TestCase):
             self.assertEqual(set(options), set(results.MODES.values()))
             self.assertIs(options["Address Sanitizer"]["addressSanitizer"]["enabled"], True)
             self.assertIs(options["Thread Sanitizer"]["threadSanitizerEnabled"], True)
+
+    def test_ui_tests_have_no_async_test_or_set_up_or_tear_down(self) -> None:
+        """Keep each failed UI test available for the retry of test.sh.
+
+        From Xcode 26, XCTest stops the test runner after the first failure of a Swift test that sets
+        continueAfterFailure to false and is async or overrides the async setUp or tearDown. Then
+        xcodebuild does not retry the test and does not run the tests after it (CI run 50465674761).
+        """
+        pattern = re.compile(r"func (?:setUp|tearDown|test\w*)\([^)]*\)\s*async")
+        found = [
+            f"{path.name}: {match.group(0)}"
+            for path in sorted((results.IOS / "PactUITests").glob("*.swift"))
+            for match in pattern.finditer(path.read_text(encoding="utf-8"))
+        ]
+        self.assertEqual(found, [])
 
 
 class ResultsTest(unittest.TestCase):
