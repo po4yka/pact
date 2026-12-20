@@ -9,6 +9,7 @@ import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -64,17 +65,18 @@ private fun TokenInteraction(motion: Boolean) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        TokenDisc(
-            separation = { token.separation },
-            modifier =
-                Modifier.size(144.dp)
+        Box(Modifier.size(144.dp)) {
+            TokenDisc(separation = { token.separation }, modifier = Modifier.matchParentSize())
+            Box(
+                Modifier.matchParentSize()
                     .clip(CircleShape)
                     .semantics {
                         contentDescription = description
                         if (!motion) stateDescription = position
                     }
                     .tokenGestures(token, motion, action),
-        )
+            )
+        }
         Text(
             stringResource(R.string.about_token_story),
             style = MaterialTheme.typography.bodyLarge,

@@ -49,7 +49,9 @@ class RequestsAreaTest {
     }
 
     private fun openRequests() {
-        compose.onAllNodesWithText("Requests").onFirst().performClick()
+        val requests = compose.onAllNodesWithText("Requests")
+        compose.waitUntil(timeoutMillis = 5000) { requests.fetchSemanticsNodes().isNotEmpty() }
+        requests.onFirst().performClick()
     }
 
     @Test

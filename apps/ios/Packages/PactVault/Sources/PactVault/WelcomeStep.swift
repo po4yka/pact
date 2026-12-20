@@ -20,9 +20,9 @@ enum WelcomeStep: Int, CaseIterable {
     /// Reading beats. The spring tokens control the movement between beats.
     var beat: Duration? {
         switch self {
-        case .meet: .milliseconds(1_080)
-        case .compare: .milliseconds(940)
-        case .decide: .milliseconds(760)
+        case .meet: .milliseconds(650)
+        case .compare: .milliseconds(1_100)
+        case .decide: .milliseconds(650)
         default: nil
         }
     }
@@ -46,8 +46,8 @@ enum WelcomeStep: Int, CaseIterable {
                 focus: vaultText("in person."),
                 body: vaultText(
                     """
-                    Anna and Boris linked their phones when they met. They compared both codes, \
-                    character by character. If one differs, stop.
+                    Anna and Boris met to link their phones. The edges of a split agreement fit \
+                    together. Both codes must match on both phones. If one character differs, stop.
                     """
                 )
             )

@@ -22,7 +22,8 @@ nonisolated final class PracticeUITests: XCTestCase {
                 XCTAssertTrue(app.staticTexts["Vault unavailable"].exists)
             }
             help.tap()
-            XCTAssertTrue(app.buttons["See an example"].waitForExistence(timeout: 8))
+            XCTAssertTrue(app.buttons["See an example"].waitForExistence(timeout: 2))
+            XCTAssertTrue(app.buttons["Go to vault"].isHittable)
             app.terminate()
         }
         let app = guide("unlock")

@@ -58,6 +58,7 @@ class VaultViewModelTest {
         val setup = VaultUiState(entry = VaultEntry.RESUME)
         model.welcome.select(null)
         model.welcome.openHelp()
+        assertEquals(WelcomeStep.Ready, model.welcome.current.value?.step)
         model.welcome.select(WelcomeStep.Pair)
         model.leaveForeground()
         model.enterForeground { RecordingVault() }

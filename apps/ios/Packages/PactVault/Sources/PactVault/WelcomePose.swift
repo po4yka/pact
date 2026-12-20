@@ -90,7 +90,7 @@ struct WelcomePose: Equatable {
             if right { return WelcomeOutline(70, 52, 44, 44, 22) }
             return WelcomeOutline(26, 40, 46, 60, 7)
         case .practice:
-            if right { return WelcomeOutline(90, 42, 43, 43, 21.5) }
+            if right { return WelcomeOutline(96, 42, 44, 34, 9) }
             return WelcomeOutline(32, 42, 45, 34, 7)
         }
     }

@@ -134,6 +134,7 @@ fun PactNavDisplay(
     haptics: Boolean = true,
     setHaptics: (Boolean) -> Unit = {},
     openSystem: () -> Unit = {},
+    awaitVaultEntry: Boolean = false,
     vaultRequests: Int = 0,
     transferRequests: Int = 0,
     adaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfoV2(),
@@ -142,7 +143,7 @@ fun PactNavDisplay(
     content: @Composable (welcome: WelcomeActions) -> Unit,
 ) {
     var taskScreen by remember { mutableStateOf(false) }
-    var welcomeVisible by remember { mutableStateOf(false) }
+    var welcomeVisible by remember { mutableStateOf(awaitVaultEntry) }
     val contactsHost by rememberUpdatedState(contacts)
     val requestsHost by rememberUpdatedState(requests)
     val backStack = rememberNavBackStack(navigationStateConfiguration, VaultKey)

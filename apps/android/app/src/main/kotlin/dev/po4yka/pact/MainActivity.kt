@@ -104,6 +104,7 @@ class MainActivity : ComponentActivity() {
                 }
                 val feedback by vault.hapticsEnabled.collectAsState()
                 PactNavDisplay(
+                    awaitVaultEntry = true,
                     haptics = feedback,
                     setHaptics = vault::setHapticsEnabled,
                     openSystem = { openAppSettings() },

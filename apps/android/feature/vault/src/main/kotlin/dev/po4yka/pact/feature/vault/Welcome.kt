@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -46,6 +47,7 @@ import dev.po4yka.pact.core.designsystem.rememberBackProgress
 import dev.po4yka.pact.core.ffi.VaultEntry
 import kotlinx.coroutines.delay
 
+private const val SHOW_PROGRESS_MS = 350L
 private const val WAIT_SLICE_MS = 20L
 
 enum class WelcomePractice {
@@ -59,7 +61,8 @@ class WelcomeActions(
     val mode: String? = null,
 )
 
-private val greetingCues = listOf(60L, 330L)
+private val greetingCues = listOf(60L, 290L)
+private val comparisonCues = listOf(50L, 370L, 180L, 170L, 140L)
 private val decisionCues = listOf(50L, 260L)
 private val callCues = listOf(120L, 260L, 270L, 260L, 350L, 320L)
 private val pairCues = listOf(200L, 430L, 330L, 330L, 480L)
@@ -70,9 +73,9 @@ private val practiceCues = listOf(180L, 340L)
 
 /** Each cue gives the time in milliseconds to read a pose before the spring moves. */
 internal enum class WelcomeStep(val cues: List<Long>, val beat: Long? = null) {
-    Meet(greetingCues, beat = 1080),
-    Compare(greetingCues, beat = 940),
-    Decide(decisionCues, beat = 760),
+    Meet(greetingCues, beat = 650),
+    Compare(comparisonCues, beat = 1_100),
+    Decide(decisionCues, beat = 650),
     Ready(decisionCues),
     Call(callCues),
     Pair(pairCues),
@@ -157,14 +160,37 @@ internal fun WelcomeOrVault(
 ) {
     val lesson = guide.current.collectAsStateWithLifecycle().value
     val page = lesson?.visibleIn(state)
-    if (page == null || state.status != null || state.busy) {
-        content(modifier)
-    } else {
-        DisposableEffect(Unit) {
-            actions.visible(true)
-            onDispose { actions.visible(false) }
+    val pending = state.entry == null && state.error == null && lesson?.step == WelcomeStep.Meet
+    val fullScreen = (pending || page != null) && state.status == null && !state.busy
+    DisposableEffect(fullScreen) {
+        actions.visible(fullScreen)
+        onDispose { actions.visible(false) }
+    }
+    when {
+        !fullScreen -> content(modifier)
+        page == null -> InitialVaultCheck(modifier)
+        else ->
+            Welcome(page, lesson.playback, guide::select, actions.practice, modifier, actions.mode)
+    }
+}
+
+@Composable
+private fun InitialVaultCheck(modifier: Modifier = Modifier) {
+    var waiting by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(SHOW_PROGRESS_MS)
+        waiting = true
+    }
+    Box(
+        modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (waiting) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                ProgressIcon()
+                Text(stringResource(R.string.vault_checking))
+            }
         }
-        Welcome(page, lesson.playback, guide::select, actions.practice, modifier, actions.mode)
     }
 }
 
@@ -242,8 +268,14 @@ private fun WelcomeIntroduction(page: WelcomeStep, mode: String?) {
         style = MaterialTheme.typography.bodyLarge,
         color = MaterialTheme.colorScheme.onBackground.copy(alpha = if (ready) 1f else 0f),
     )
-    if (ready && mode != null) {
-        Text(mode, Modifier.padding(top = 12.dp), style = MaterialTheme.typography.bodyMedium)
+    if (mode != null) {
+        Text(
+            mode,
+            Modifier.padding(top = 12.dp)
+                .then(if (ready) Modifier else Modifier.clearAndSetSemantics {}),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onBackground.copy(alpha = if (ready) 1f else 0f),
+        )
     }
 }
 

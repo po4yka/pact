@@ -14,6 +14,7 @@ public struct VaultScreen: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var readiness: VaultReadiness?
     @State private var help: WelcomeStep?
+    @State private var resolvedEntry = false
 
     /// Shows the vault session from the composition root.
     public init(
@@ -45,6 +46,8 @@ public struct VaultScreen: View {
                     practice: practice,
                     mode: mode
                 )
+            } else if !resolvedEntry, model.entry == nil, model.error == nil, !model.isBusy {
+                InitialVaultCheck()
             } else {
                 NavigationStack {
                     access
@@ -56,13 +59,7 @@ public struct VaultScreen: View {
                                 }
                             } else if model.offersHelp {
                                 ToolbarItem(placement: .topBarTrailing) {
-                                    Button {
-                                        model.welcomePlayback = WelcomePlayback()
-                                        help = .meet
-                                    } label: {
-                                        Image(systemName: "questionmark.circle")
-                                    }
-                                    .accessibilityLabel(Text(vaultText("How Pact works")))
+                                    helpButton
                                 }
                             }
                         }
@@ -102,6 +99,16 @@ public struct VaultScreen: View {
             }
             return error == .outcomeUnknown ? .warning : .error
         }
+    }
+
+    private var helpButton: some View {
+        Button {
+            model.welcomePlayback = WelcomePlayback()
+            help = .ready
+        } label: {
+            Image(systemName: "questionmark.circle")
+        }
+        .accessibilityLabel(Text(vaultText("How Pact works")))
     }
 
     private var visible: Bool { phase == .active && model.screenVisible }
@@ -153,11 +160,29 @@ public struct VaultScreen: View {
         readiness = result
         let tryUnlock = retry && (model.error == .outcomeUnknown || model.error == .cancelled)
         if retry || model.error == nil { await model.checkEntry() }
+        if model.entry != nil || model.error != nil { resolvedEntry = true }
         if tryUnlock, visible, !Task.isCancelled, model.entry == .unlock,
             !result.authentication.requiresAction
         {
             model.start(.unlock)
         }
+    }
+}
+
+private struct InitialVaultCheck: View {
+    @State private var waiting = false
+
+    var body: some View {
+        Color(uiColor: .systemBackground)
+            .ignoresSafeArea()
+            .toolbar(.hidden, for: .tabBar)
+            .overlay {
+                if waiting { ProgressView { Text(vaultText("Checking vault")) } }
+            }
+            .task {
+                try? await Task.sleep(for: .milliseconds(350))
+                if !Task.isCancelled { waiting = true }
+            }
     }
 }
 

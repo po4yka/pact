@@ -8,6 +8,19 @@ import org.junit.Test
 
 class WelcomeMotionTest {
     @Test
+    fun bothPhonesFinishTheComparisonBeforeThePaperArrives() {
+        val page = WelcomeStep.Compare
+        assertEquals(5, page.cues.size)
+        assertTrue(page.cues.sum() < checkNotNull(page.beat))
+        val last = WelcomePose(page, page.cues.size.toFloat())
+        assertEquals(1f, last.beat(5))
+        assertEquals(0f, WelcomeFrame(last).paperOpacity)
+        val choice = WelcomeFrame(WelcomePose(WelcomeStep.Practice, 2f))
+        assertEquals(1f, choice.mark)
+        assertTrue(choice.device(false).x < 60 && choice.device(true).x > 60)
+    }
+
+    @Test
     fun adjacentScenesShareTheirOutlinesAndCanReverseInFlight() {
         for (page in WelcomeStep.entries.dropLast(1)) {
             val a = WelcomePose(page, page.cues.size.toFloat())
