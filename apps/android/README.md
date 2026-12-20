@@ -64,6 +64,14 @@ For an [introduction](../../docs/USER-GUIDE.md#introduce-one-contact-to-the-link
 
 After a restore, open **Contacts** → **Recovered data**. If the archive includes the old device card, follow [Replace a lost phone](../../docs/USER-GUIDE.md#replace-a-lost-phone) to check the separate revocation file before you share it. Pair again in person.
 
+### QR scanner in debug builds
+
+The pairing scanner of debug builds reads QR codes with ML Kit barcode scanning (bundled model) on a device with Google Play Services, and with ZXing on all other devices. If ML Kit fails, the scanner continues with ZXing ([ADR-047](../../docs/adr/0047-android-qr-decoders.md)). The debug manifest removes the network permissions and the upload components of the ML Kit analytics transport, so the scan does not use the network. A release build has no scanner.
+
+To check the telemetry block on an emulator with Google APIs, run `TrialQrDecoderDeviceTest` and read the log: the application process must show `unable to connect to service: com.google.android.gms.common.telemetry.service.START`, and no `BoundBrokerSvc` line of the Google Play Services process may name `telemetry.service`.
+
+`TrialQrDecoderDeviceTest` reads the core vectors with both decoders on a device. To test the ZXing path on an emulator with Google APIs, disable Google Play Services before the test with `adb shell pm disable-user --user 0 com.google.android.gms`, and enable it again after the test with `adb shell pm enable com.google.android.gms`.
+
 ### Local request storage
 
 The candidate request store accepts up to 4 MiB of snapshot data in credential-protected, non-backup storage. Each session uses a separate journal key. The system prompt authorizes a Keystore cipher operation that protects or opens this key. A lock cancels the prompt and clears the key from the session. The first authorized open of an earlier trial snapshot adds this protection through the same atomic file update. If a protected snapshot loses its key, Pact does not create a replacement.

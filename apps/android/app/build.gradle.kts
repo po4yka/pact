@@ -29,7 +29,14 @@ android {
             isProfileable = true
         }
     }
-    sourceSets { getByName("benchmark") { kotlin.directories += "src/release/kotlin" } }
+    sourceSets {
+        getByName("benchmark") { kotlin.directories += "src/release/kotlin" }
+        getByName("testDebug") { kotlin.directories += "src/testShared/kotlin" }
+        getByName("androidTest") {
+            kotlin.directories += "src/testShared/kotlin"
+            assets.directories += "../../../crates/pact-trial/vectors"
+        }
+    }
 }
 
 dependencies {
@@ -53,6 +60,7 @@ dependencies {
     debugImplementation(libs.androidx.camera.lifecycle)
     debugImplementation(libs.androidx.camera.compose)
     debugImplementation(libs.zxing.core)
+    debugImplementation(libs.mlkit.barcode.scanning)
     debugImplementation(libs.androidx.lifecycle.runtime.compose)
 
     androidTestImplementation(libs.androidx.test.runner)

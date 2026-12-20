@@ -152,7 +152,7 @@ A feature module depends on `:core:*` modules only. It does not depend on anothe
 
 ### 3.9. Camera and QR decoding
 
-The table and the byte checks below describe the selected release design. The current release has no pairing scanner. The debug scanner uses CameraX and ZXing as described below.
+The table and the byte checks below describe the selected release design. The current release has no pairing scanner. The debug scanner uses CameraX, ML Kit, and ZXing as described below.
 
 | Library | Coordinates | Version |
 | --- | --- | --- |
@@ -162,7 +162,7 @@ The table and the byte checks below describe the selected release design. The cu
 
 The preview uses `CameraXViewfinder` from `camera-compose`. An `ImageAnalysis` use case with `MlKitAnalyzer` gives the frames to the ML Kit barcode scanner. The scanner accepts only the QR format.
 
-The trial path of [ADR-038](adr/0038-candidate-decisions-and-trial-path.md) does not use ML Kit. Its scanner, in debug builds only, is CameraX 1.7.0 (`camera-core`, `camera-camera2`, `camera-lifecycle`, `camera-compose`) and ZXing core 3.5.4 (`com.google.zxing:core`, Java, Apache-2.0). ZXing also makes the QR image of a part (level M); the pairing screen draws it with a quiet zone of 4 modules, dark on light in each theme. A release build has neither library and no `CAMERA` permission. No build has the `INTERNET` permission: the build checks the merged manifest of each variant.
+The debug scanner of the trial path of [ADR-038](adr/0038-candidate-decisions-and-trial-path.md) is CameraX 1.7.0 (`camera-core`, `camera-camera2`, `camera-lifecycle`, `camera-compose`) with two decoders ([ADR-047](adr/0047-android-qr-decoders.md)): ML Kit barcode scanning 17.3.0 with the bundled model on a device with Google Play Services, and ZXing core 3.5.4 (`com.google.zxing:core`, Java, Apache-2.0) on all other devices and when ML Kit fails. It does not use `camera-mlkit-vision`: both decoders read the luminance plane of an `ImageAnalysis` frame. The debug manifest removes the network permissions and the upload components of the ML Kit analytics transport, and ML Kit gets a context that refuses each binding to Google Play Services, so the telemetry of ML Kit is not sent. ZXing also makes the QR image of a part (level M); the pairing screen draws it with a quiet zone of 4 modules, dark on light in each theme. A release build has none of these libraries and no `CAMERA` permission. No build has the `INTERNET` permission: the build checks the merged manifest of each variant.
 
 **Decision of the user:** Pact uses the bundled ML Kit model. The other candidates were the Rust crates rxing 0.9.4 and rqrr 0.11.0, ZXing core 3.5.4 (Java), and zxing-cpp 3.2.0 (C++). The unbundled model and Google Code Scanner are not used, because they need Google Play Services on the device.
 
@@ -197,6 +197,7 @@ The versions of JUnit 4, AndroidX Test, Robolectric, Roborazzi, the coroutines t
 - Keystore, biometric, Protected Confirmation, and backup behavior need real devices ([ARCHITECTURE.md §17.4](ARCHITECTURE.md#174-device-tests)). Robolectric does not replace these tests.
 - The instrumented tests of `:core:platform` use the real Keystore and the system prompt on a device or an emulator with a secure lock screen. A person or a script answers each prompt, so the CI test jobs do not run them.
 - The instrumented test of `:app`, `AccessibilityRestrictionDeviceTest`, proves the accessibility restriction of [ARCHITECTURE.md §14.9](ARCHITECTURE.md#149-screen-overlay-and-accessibility) on a device or an emulator. Its automation service is not an accessibility tool. The test shows no prompt. The CI test jobs have no device, so they do not run it.
+- The instrumented test of `:app`, `TrialQrDecoderDeviceTest`, reads each part of the core QR vectors with the ML Kit decoder and the ZXing decoder of the debug scanner, and checks the selection of the decoder on the device ([ADR-047](adr/0047-android-qr-decoders.md)). The CI builds it but does not run it.
 
 ### 3.11. Static analysis and supply chain
 
@@ -348,7 +349,7 @@ Swift Testing comes with the Swift 6.4.2 toolchain. XCTest and XCUITest come wit
 | Item | What must be decided or checked |
 | --- | --- |
 | ML Kit byte fidelity | The device tests of [§3.9](#39-camera-and-qr-decoding), release condition 1; if they fail, select a different decoder |
-| ML Kit without network | Scanning with no network and with the telemetry blocked; not verified |
+| ML Kit without network | Scanning with no network permission and with the telemetry transport blocked: verified on the emulator for the debug build ([ADR-047](adr/0047-android-qr-decoders.md)); not verified on a physical device |
 | ML Kit in an isolated process | If the scanner can run in the isolated parser process of [ARCHITECTURE.md §14.10](ARCHITECTURE.md#1410-parser-and-mte); not verified |
 | iOS QR payload | The device test of [§4.8](#48-camera-and-qr-decoding); the Rust segment decoder (own code or a crate) and its fuzzing; not verified |
 | Revocation data download | Which native interface of [ARCHITECTURE.md §15.2](ARCHITECTURE.md#152-native-interfaces) downloads the revocation data of [§14.5](ARCHITECTURE.md#145-verification-of-hardware-attestation) |
