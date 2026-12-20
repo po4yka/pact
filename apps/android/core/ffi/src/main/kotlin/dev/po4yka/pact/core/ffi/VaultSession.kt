@@ -30,6 +30,18 @@ public class VaultStatus(
 /** Device boot identity and milliseconds since that boot, including sleep. */
 public class VaultBootTime(public val bootId: String, public val elapsedMillis: ULong)
 
+internal class VaultClockBridge(private val sample: () -> VaultBootTime?) : VaultClockProvider {
+    override fun readBootTime(): GeneratedVaultBootTime? = bridged {
+        sample()?.let { GeneratedVaultBootTime(it.bootId, it.elapsedMillis) }
+    }
+
+    override fun readUnixSeconds(): ULong = bridged {
+        val seconds = Instant.now().epochSecond
+        if (seconds < 0) throw PactCoreException(PactErrorCategory.STALE_STATE)
+        seconds.toULong()
+    }
+}
+
 public enum class VaultEntry {
     CREATE,
     RESUME,
@@ -100,12 +112,7 @@ private class VaultHandle(
             object : VaultFilesProvider {
                 override fun protectFiles(): Unit = bridged { access.protectFiles() }
             }
-        val clock =
-            object : VaultClockProvider {
-                override fun readBootTime(): GeneratedVaultBootTime? = bridged {
-                    bootTime()?.let { GeneratedVaultBootTime(it.bootId, it.elapsedMillis) }
-                }
-            }
+        val clock = VaultClockBridge(bootTime)
         val path = access.directory()
         val fresh = callCore { VaultController(path, SecureStorageBridge(storage), files, clock) }
         return synchronized(monitor) {
@@ -207,9 +214,7 @@ private class RustVaultSession(private val handle: VaultHandle) : VaultSession {
 
     override suspend fun createVault(): VaultStatus = execute { it.createVault() }
 
-    override suspend fun unlockVault(): VaultStatus = execute {
-        it.unlockVault(Instant.now().epochSecond.coerceAtLeast(0).toULong())
-    }
+    override suspend fun unlockVault(): VaultStatus = execute { it.unlockVault() }
 
     override suspend fun rotateDek(): VaultStatus = execute { it.rotateDek() }
 

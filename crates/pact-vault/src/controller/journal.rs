@@ -7,20 +7,26 @@ use crate::journal::{Entry, Journal};
 use pact_types::RequestId;
 use zeroize::Zeroizing;
 
-enum Write {
+enum Command {
+    Output(RequestId),
     Unlock,
     Prepare,
     Recover,
     Append(Box<Entry>),
 }
 
-impl Write {
+impl Command {
     fn hash(&self, now: u64) -> Result<PayloadHash> {
         let mut payload = pact_codec::Writer::with_cleanup(zeroize::Zeroize::zeroize);
         payload.array(3)?;
         payload.text("vault-journal")?;
         payload.uint(now)?;
         match self {
+            Self::Output(id) => {
+                payload.array(2)?;
+                payload.text("output")?;
+                payload.bytes(id.as_bytes())?;
+            }
             Self::Unlock => payload.text("unlock")?,
             Self::Prepare => payload.null()?,
             Self::Recover => payload.text("recover")?,
@@ -54,13 +60,13 @@ impl Vault {
         .map(|(_, journal)| journal)
     }
 
-    /// Opens the vault and commits any deadlines reached at the start of
-    /// unlock. A legacy manifest remains unchanged. No second prompt is needed.
+    /// Opens the vault and commits expiry after authorization. Use the supplied
+    /// Unix second as a lower bound. A legacy manifest remains unchanged. No second prompt is needed.
     ///
     /// # Errors
     /// Rejects a failed authorization or an unconfirmed recovery write.
     pub fn unlock_at(&self, now: u64) -> Result<VaultStatus> {
-        self.write_journal(Write::Unlock, now)
+        self.write_journal(Command::Unlock, now)
             .map(|(status, _)| status)
     }
 
@@ -69,7 +75,7 @@ impl Vault {
     /// # Errors
     /// Rejects a locked session, a conflicting snapshot or an incomplete commit.
     pub fn migrate_journal(&self) -> Result<VaultStatus> {
-        self.write_journal(Write::Prepare, 0)
+        self.write_journal(Command::Prepare, 0)
             .map(|(status, _)| status)
     }
 
@@ -79,7 +85,7 @@ impl Vault {
     /// # Errors
     /// Rejects a conflict, an expired decision or an unconfirmed transaction.
     pub fn record(&self, entry: Entry, now: u64) -> Result<Journal> {
-        self.write_journal(Write::Append(Box::new(entry)), now)
+        self.write_journal(Command::Append(Box::new(entry)), now)
             .map(|(_, journal)| journal)
     }
 
@@ -89,7 +95,7 @@ impl Vault {
     /// # Errors
     /// Requires an unlocked, migrated vault and a confirmed commit.
     pub fn recover_journal(&self, now: u64) -> Result<Journal> {
-        self.write_journal(Write::Recover, now)
+        self.write_journal(Command::Recover, now)
             .map(|(_, journal)| journal)
     }
 
@@ -99,24 +105,26 @@ impl Vault {
     /// # Errors
     /// Rejects revoked, expired or completed outgoing requests and missing replies.
     pub fn saved_output(&self, id: RequestId, now: u64) -> Result<Zeroizing<Vec<u8>>> {
-        let mut payload = pact_codec::Writer::default();
-        payload.array(3)?;
-        payload.text("vault-output")?;
-        payload.bytes(id.as_bytes())?;
-        payload.uint(now)?;
-        let hash = PayloadHash::from_bytes(digest(&payload.finish()));
-        self.perform(hash, false, false, |op, lease| {
-            let (_, snapshot, _) = op.authenticated(lease, false)?;
-            let journal = snapshot.journal()?.ok_or(ErrorCategory::StaleState)?;
-            let output = journal.outgoing(id, now)?;
-            Ok((snapshot, Zeroizing::new(output.to_vec())))
+        self.with_journal(Command::Output(id), now, |snapshot, journal, time| {
+            let bytes = journal.routed_output(id, time, &snapshot.index()?)?;
+            Ok(Zeroizing::new(bytes.to_vec()))
         })
         .map(|(_, bytes)| bytes)
     }
 
-    fn write_journal(&self, entry: Write, now: u64) -> Result<(VaultStatus, Journal)> {
+    fn write_journal(&self, entry: Command, now: u64) -> Result<(VaultStatus, Journal)> {
+        self.with_journal(entry, now, |_, journal, _| Ok(journal))
+    }
+
+    fn with_journal<T>(
+        &self,
+        entry: Command,
+        now: u64,
+        finish: impl FnOnce(&Snapshot, Journal, u64) -> Result<T>,
+    ) -> Result<(VaultStatus, T)> {
         let hash = entry.hash(now)?;
-        let unlock = matches!(entry, Write::Unlock);
+        let unlock = matches!(entry, Command::Unlock);
+        let output = matches!(entry, Command::Output(_));
         self.perform(hash, unlock, false, |op, lease| {
             let (db, mut snapshot, key) = op.authenticated(lease, unlock)?;
             if unlock {
@@ -124,33 +132,62 @@ impl Vault {
             }
             let original = snapshot.journal()?;
             let legacy = original.is_none();
-            let mut journal = original.unwrap_or_default();
-            let changed = match entry {
-                Write::Append(event) => journal.apply(*event, now)?,
-                Write::Prepare => legacy,
-                Write::Recover if legacy => return Err(ErrorCategory::StaleState),
-                Write::Unlock | Write::Recover => journal.expire(now)?,
-            };
-            if !changed {
-                return Ok((snapshot, journal));
-            }
-            let transaction = tx(&db)?;
-            op.files()?;
-            let current = Bootstrap::read(&transaction)?;
-            if !snapshot.boot.matches(&current) {
+            if legacy && matches!(entry, Command::Recover | Command::Output(_)) {
                 return Err(ErrorCategory::StaleState);
             }
-            snapshot = Snapshot::read(&transaction, current, &key)?;
-            snapshot.set_journal(&journal)?;
-            snapshot.write(&transaction, &key)?;
-            Snapshot::read(&transaction, Bootstrap::read(&transaction)?, &key)?;
-            op.commit(transaction)?;
-            op.index_committed.set(true);
-            drop(db);
-            let confirmed = op
-                .release(lease, &snapshot.boot, &key, None)
-                .map_err(|_| ErrorCategory::OutcomeUnknown)?;
-            Ok((confirmed, journal))
+            let mut journal = original.unwrap_or_default();
+            let clock = || op.callback(|| (self.unix_time)()).map(|read| read.max(now));
+            let time = match entry {
+                Command::Prepare => now,
+                Command::Unlock if legacy => now,
+                _ => clock()?,
+            };
+            let expired = journal.expire(time)?;
+            let change = match entry {
+                Command::Append(event) => journal.apply(*event, time),
+                Command::Prepare => Ok(legacy),
+                _ => Ok(false),
+            };
+            // Preserve expiry even if the requested decision or delivery is now stale.
+            if expired || matches!(change, Ok(true)) {
+                op.commit_journal(&db, &mut snapshot, &key, &journal)?;
+                drop(db);
+                snapshot = op
+                    .release(lease, &snapshot.boot, &key, None)
+                    .map_err(|_| ErrorCategory::OutcomeUnknown)?;
+            }
+            change?;
+            let time = if output && expired {
+                clock()?.max(time)
+            } else {
+                time
+            };
+            let result = finish(&snapshot, journal, time)?;
+            Ok((snapshot, result))
         })
+    }
+}
+
+impl super::Operation<'_> {
+    fn commit_journal(
+        &self,
+        db: &super::Connection,
+        snapshot: &mut Snapshot,
+        key: &super::SecretBytes,
+        journal: &Journal,
+    ) -> Result<()> {
+        let transaction = tx(db)?;
+        self.files()?;
+        let current = Bootstrap::read(&transaction)?;
+        if !snapshot.boot.matches(&current) {
+            return Err(ErrorCategory::StaleState);
+        }
+        *snapshot = Snapshot::read(&transaction, current, key)?;
+        snapshot.set_journal(journal)?;
+        snapshot.write(&transaction, key)?;
+        Snapshot::read(&transaction, Bootstrap::read(&transaction)?, key)?;
+        self.commit(transaction)?;
+        self.index_committed.set(true);
+        Ok(())
     }
 }

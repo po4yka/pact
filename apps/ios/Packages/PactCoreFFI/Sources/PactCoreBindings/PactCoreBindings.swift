@@ -732,13 +732,13 @@ public protocol VaultControllerProtocol: AnyObject, Sendable {
     func setVaultLabel(label: String) throws  -> VaultStatus
 
     /**
-     * Opens the snapshot and closes requests due at the supplied Unix second.
+     * Opens the snapshot and closes requests due after authorization.
      *
      * # Errors
      *
      * Returns the typed authorization, cancellation or integrity failure.
      */
-    func unlockVault(now: UInt64) throws  -> VaultStatus
+    func unlockVault() throws  -> VaultStatus
 
     /**
      * Checks local metadata without requesting user presence.
@@ -931,18 +931,17 @@ open func setVaultLabel(label: String)throws  -> VaultStatus  {
 }
 
     /**
-     * Opens the snapshot and closes requests due at the supplied Unix second.
+     * Opens the snapshot and closes requests due after authorization.
      *
      * # Errors
      *
      * Returns the typed authorization, cancellation or integrity failure.
      */
-open func unlockVault(now: UInt64)throws  -> VaultStatus  {
+open func unlockVault()throws  -> VaultStatus  {
     return try  FfiConverterTypeVaultStatus_lift(try rustCallWithError(FfiConverterTypePactError_lift) {
         uniffiCallStatus in
     uniffi_pact_ffi_fn_method_vaultcontroller_unlock_vault(
-            self.uniffiCloneHandle(),
-        FfiConverterUInt64.lower(now),uniffiCallStatus
+            self.uniffiCloneHandle(),uniffiCallStatus
     )
 })
 }
@@ -4428,7 +4427,7 @@ public func FfiConverterCallbackInterfaceSecureStorageProvider_lift(_ handle: UI
 
 
 /**
- * Supplies time evidence for previous recipient key use.
+ * Supplies deadline and previous recipient key time readings.
  */
 public protocol VaultClockProvider: AnyObject, Sendable {
 
@@ -4440,6 +4439,15 @@ public protocol VaultClockProvider: AnyObject, Sendable {
      * A provider error aborts the operation.
      */
     func readBootTime() throws  -> VaultBootTime?
+
+    /**
+     * Reads the current Unix second after authorization.
+     *
+     * # Errors
+     *
+     * Refuses a missing or invalid clock reading.
+     */
+    func readUnixSeconds() throws  -> UInt64
 
 }
 
@@ -4483,6 +4491,30 @@ fileprivate struct UniffiCallbackInterfaceVaultClockProvider {
 
 
             let writeReturn = { uniffiOutReturn.pointee = FfiConverterOptionTypeVaultBootTime.lower($0) }
+            uniffiTraitInterfaceCallWithError(
+                callStatus: uniffiCallStatus,
+                makeCall: makeCall,
+                writeReturn: writeReturn,
+                lowerError: FfiConverterTypePactError_lower
+            )
+        },
+        readUnixSeconds: { (
+            uniffiHandle: UInt64,
+            uniffiOutReturn: UnsafeMutablePointer<UInt64>,
+            uniffiCallStatus: UnsafeMutablePointer<RustCallStatus>
+        ) in
+
+            let makeCall: @Sendable () throws -> UInt64 = {
+                () throws -> UInt64 in
+                guard let uniffiObj = try? FfiConverterCallbackInterfaceVaultClockProvider.handleMap.get(handle: uniffiHandle) else {
+                    throw UniffiInternalError.unexpectedStaleHandle
+                }
+                return try uniffiObj.readUnixSeconds(
+                )
+            }
+
+
+            let writeReturn = { uniffiOutReturn.pointee = FfiConverterUInt64.lower($0) }
             uniffiTraitInterfaceCallWithError(
                 callStatus: uniffiCallStatus,
                 makeCall: makeCall,
@@ -5144,7 +5176,7 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_ffi_checksum_method_vaultcontroller_set_vault_label() != 25421) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_ffi_checksum_method_vaultcontroller_unlock_vault() != 10796) {
+    if (uniffi_pact_ffi_checksum_method_vaultcontroller_unlock_vault() != 8439) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_ffi_checksum_method_vaultcontroller_vault_entry() != 40764) {
@@ -5169,6 +5201,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_ffi_checksum_method_vaultclockprovider_read_boot_time() != 53888) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_ffi_checksum_method_vaultclockprovider_read_unix_seconds() != 13508) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_ffi_checksum_method_vaultfilesprovider_protect_files() != 31911) {

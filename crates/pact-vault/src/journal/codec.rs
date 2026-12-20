@@ -126,8 +126,12 @@ impl Entry {
 impl Journal {
     pub(crate) fn encode(&self) -> Result<Zeroizing<Vec<u8>>> {
         let mut w = writer();
-        w.array(2)?;
-        w.uint(1)?;
+        let closed = self.closed_through != 0;
+        w.array(if closed { 3 } else { 2 })?;
+        w.uint(if closed { 2 } else { 1 })?;
+        if closed {
+            w.bytes(&self.closed_through.to_be_bytes())?;
+        }
         w.array(u64::try_from(self.events.len()).map_err(|_| INVALID)?)?;
         for event in &self.events {
             event.write(&mut w)?;
@@ -137,14 +141,30 @@ impl Journal {
 
     pub(crate) fn decode(bytes: &[u8]) -> Result<Self> {
         let mut r = Reader::new(bytes);
-        r.array(2)?;
-        r.require(1)?;
+        let cutoff = match (r.array_in(2..=3)?, r.uint()?) {
+            (2, 1) => None,
+            (3, 2) => Some(u64::from_be_bytes(r.fixed()?)),
+            _ => return Err(INVALID),
+        };
         let count = r.array_in(0..=MAX_EVENTS)?;
         let mut state = Self::default();
         for _ in 0..count {
             state.append(Entry::read(&mut r)?)?;
         }
         r.finish()?;
+        if let Some(deadline) = cutoff {
+            if !state.operations().any(|op| {
+                op.pending.deadline == deadline
+                    && op.pending.incoming
+                    && matches!(op.outcome, Some(Outcome::Answer { .. }))
+            }) || state
+                .operations()
+                .any(|op| op.is_pending() && op.pending.deadline <= deadline)
+            {
+                return Err(INVALID);
+            }
+            state.closed_through = deadline;
+        }
         state.check_capacity()?;
         Ok(state)
     }

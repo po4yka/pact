@@ -725,6 +725,9 @@ internal interface UniffiCallbackInterfaceSecureStorageProviderMethod3 : com.sun
 internal interface UniffiCallbackInterfaceVaultClockProviderMethod0 : com.sun.jna.Callback {
     fun callback(`uniffiHandle`: Long,`uniffiOutReturn`: RustBuffer,uniffiCallStatus: UniffiRustCallStatus,)
 }
+internal interface UniffiCallbackInterfaceVaultClockProviderMethod1 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`uniffiOutReturn`: LongByReference,uniffiCallStatus: UniffiRustCallStatus,)
+}
 internal interface UniffiCallbackInterfaceVaultFilesProviderMethod0 : com.sun.jna.Callback {
     fun callback(`uniffiHandle`: Long,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
@@ -756,22 +759,25 @@ internal open class UniffiVTableCallbackInterfaceSecureStorageProvider(
     }
 
 }
-@Structure.FieldOrder("uniffiFree", "uniffiClone", "readBootTime")
+@Structure.FieldOrder("uniffiFree", "uniffiClone", "readBootTime", "readUnixSeconds")
 internal open class UniffiVTableCallbackInterfaceVaultClockProvider(
     @JvmField internal var `uniffiFree`: UniffiCallbackInterfaceFree? = null,
     @JvmField internal var `uniffiClone`: UniffiCallbackInterfaceClone? = null,
     @JvmField internal var `readBootTime`: UniffiCallbackInterfaceVaultClockProviderMethod0? = null,
+    @JvmField internal var `readUnixSeconds`: UniffiCallbackInterfaceVaultClockProviderMethod1? = null,
 ) : Structure() {
     class UniffiByValue(
         `uniffiFree`: UniffiCallbackInterfaceFree? = null,
         `uniffiClone`: UniffiCallbackInterfaceClone? = null,
         `readBootTime`: UniffiCallbackInterfaceVaultClockProviderMethod0? = null,
-    ): UniffiVTableCallbackInterfaceVaultClockProvider(`uniffiFree`,`uniffiClone`,`readBootTime`,), Structure.ByValue
+        `readUnixSeconds`: UniffiCallbackInterfaceVaultClockProviderMethod1? = null,
+    ): UniffiVTableCallbackInterfaceVaultClockProvider(`uniffiFree`,`uniffiClone`,`readBootTime`,`readUnixSeconds`,), Structure.ByValue
 
    internal fun uniffiSetValue(other: UniffiVTableCallbackInterfaceVaultClockProvider) {
         `uniffiFree` = other.`uniffiFree`
         `uniffiClone` = other.`uniffiClone`
         `readBootTime` = other.`readBootTime`
+        `readUnixSeconds` = other.`readUnixSeconds`
     }
 
 }
@@ -859,6 +865,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_ffi_checksum_method_vaultclockprovider_read_boot_time(
     ): Int
+    external fun uniffi_pact_ffi_checksum_method_vaultclockprovider_read_unix_seconds(
+    ): Int
     external fun uniffi_pact_ffi_checksum_method_vaultfilesprovider_protect_files(
     ): Int
     external fun ffi_pact_ffi_uniffi_contract_version(
@@ -903,7 +911,7 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_pact_ffi_fn_method_vaultcontroller_set_vault_label(`ptr`: Long,`label`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
-    external fun uniffi_pact_ffi_fn_method_vaultcontroller_unlock_vault(`ptr`: Long,`now`: Long,uniffi_out_err: Pointer,
+    external fun uniffi_pact_ffi_fn_method_vaultcontroller_unlock_vault(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_ffi_fn_method_vaultcontroller_vault_entry(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
@@ -1077,7 +1085,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_set_vault_label() and 0xFFFF) != 25421) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_unlock_vault() and 0xFFFF) != 10796) {
+    if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_unlock_vault() and 0xFFFF) != 8439) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_vault_entry() and 0xFFFF) != 40764) {
@@ -1102,6 +1110,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_ffi_checksum_method_vaultclockprovider_read_boot_time() and 0xFFFF) != 53888) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_ffi_checksum_method_vaultclockprovider_read_unix_seconds() and 0xFFFF) != 13508) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_ffi_checksum_method_vaultfilesprovider_protect_files() and 0xFFFF) != 31911) {
@@ -1666,13 +1677,13 @@ public interface VaultControllerInterface {
     fun `setVaultLabel`(`label`: kotlin.String): VaultStatus
 
     /**
-     * Opens the snapshot and closes requests due at the supplied Unix second.
+     * Opens the snapshot and closes requests due after authorization.
      *
      * # Errors
      *
      * Returns the typed authorization, cancellation or integrity failure.
      */
-    fun `unlockVault`(`now`: kotlin.ULong): VaultStatus
+    fun `unlockVault`(): VaultStatus
 
     /**
      * Checks local metadata without requesting user presence.
@@ -1951,20 +1962,19 @@ open class VaultController: Disposable, AutoCloseable, VaultControllerInterface
 
 
     /**
-     * Opens the snapshot and closes requests due at the supplied Unix second.
+     * Opens the snapshot and closes requests due after authorization.
      *
      * # Errors
      *
      * Returns the typed authorization, cancellation or integrity failure.
      */
-    @Throws(PactException::class)override fun `unlockVault`(`now`: kotlin.ULong): VaultStatus {
+    @Throws(PactException::class)override fun `unlockVault`(): VaultStatus {
             return FfiConverterTypeVaultStatus.lift(
     callWithHandle {
     uniffiRustCallWithError(PactException) { _status ->
     UniffiLib.uniffi_pact_ffi_fn_method_vaultcontroller_unlock_vault(
         it,
-
-        FfiConverterULong.lower(`now`),_status)
+        _status)
 }
     }
     )
@@ -4458,7 +4468,7 @@ public object FfiConverterTypeSecureStorageProvider: FfiConverterCallbackInterfa
 
 
 /**
- * Supplies time evidence for previous recipient key use.
+ * Supplies deadline and previous recipient key time readings.
  */
 public interface VaultClockProvider {
 
@@ -4470,6 +4480,15 @@ public interface VaultClockProvider {
      * A provider error aborts the operation.
      */
     fun `readBootTime`(): VaultBootTime?
+
+    /**
+     * Reads the current Unix second after authorization.
+     *
+     * # Errors
+     *
+     * Refuses a missing or invalid clock reading.
+     */
+    fun `readUnixSeconds`(): kotlin.ULong
 
     companion object
 }
@@ -4486,6 +4505,22 @@ internal object uniffiCallbackInterfaceVaultClockProvider {
                 )
             }
             val writeReturn = { value: VaultBootTime? -> uniffiOutReturn.setValue(FfiConverterOptionalTypeVaultBootTime.lower(value)) }
+            uniffiTraitInterfaceCallWithError(
+                uniffiCallStatus,
+                makeCall,
+                writeReturn,
+                { e: PactException -> FfiConverterTypePactError.lower(e) }
+            )
+        }
+    }
+    internal object `readUnixSeconds`: UniffiCallbackInterfaceVaultClockProviderMethod1 {
+        override fun callback(`uniffiHandle`: Long,`uniffiOutReturn`: LongByReference,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeVaultClockProvider.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`readUnixSeconds`(
+                )
+            }
+            val writeReturn = { value: kotlin.ULong -> uniffiOutReturn.setValue(FfiConverterULong.lower(value)) }
             uniffiTraitInterfaceCallWithError(
                 uniffiCallStatus,
                 makeCall,
@@ -4511,6 +4546,7 @@ internal object uniffiCallbackInterfaceVaultClockProvider {
         uniffiFree,
         uniffiClone,
         `readBootTime`,
+        `readUnixSeconds`,
     )
 
     // Registers the foreign callback with the Rust side.

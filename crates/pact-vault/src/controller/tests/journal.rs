@@ -1,13 +1,15 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use super::{Directory, TestResult, vault};
-use crate::controller::Action;
+use crate::controller::{PayloadHash, digest};
 use crate::journal::{Access, Contact, Entry, Outcome, Pending, Phase, TrustChange};
 use pact_types::{
     DeviceId, ErrorCategory, KeyBundleHash, RelationshipId, RequestId, TrustStateHash,
 };
 use rusqlite::Connection;
 use zeroize::Zeroizing;
+
+mod delivery;
 
 const LABEL: &str = "private contact label";
 fn peer() -> RelationshipId {
@@ -37,13 +39,16 @@ fn change(previous: u8, next: u8, access: Access) -> Entry {
     })
 }
 fn begin(incoming: bool) -> Entry {
+    begin_with_request(incoming, vec![17; 16_384])
+}
+fn begin_with_request(incoming: bool, request: Vec<u8>) -> Entry {
     Entry::Begin(Pending {
         relationship: peer(),
         head: head(1),
         id: id(),
         incoming,
         deadline: 200,
-        request: Zeroizing::new(vec![17; 16_384]),
+        request: Zeroizing::new(request),
     })
 }
 fn answer(approved: bool) -> Entry {
@@ -119,8 +124,9 @@ fn reject_missing_page(kind: u64) -> TestResult {
     core.create()?;
     core.record(pair(), 1)?;
     core.record(begin(true), 2)?;
-    let (_, page_id) = core.perform(Action::Unlock.payload_hash()?, true, false, |op, lease| {
-        let (_, snapshot, _) = op.authenticated(lease, true)?;
+    let hash = PayloadHash::from_bytes(digest(b"test-journal-page-id"));
+    let (_, page_id) = core.perform(hash, false, false, |op, lease| {
+        let (_, snapshot, _) = op.authenticated(lease, false)?;
         let id = snapshot.record_id(kind)?;
         Ok((snapshot, id))
     })?;
@@ -337,8 +343,8 @@ fn resend_checks_current_trust_after_another_session_commits() -> TestResult {
     let first = vault(&dir.0, "")?;
     first.create()?;
     first.record(pair(), 1)?;
-    first.record(begin(false), 2)?;
-    assert_eq!(first.saved_output(id(), 3)?.as_slice(), vec![17; 16_384]);
+    let packet = delivery::save_request(&first)?;
+    assert_eq!(first.saved_output(id(), 3)?.as_slice(), packet);
     let second = vault(&dir.0, "")?;
     second.unlock()?;
     let revoked = second.record(change(1, 2, Access::Revoked), 4)?;
@@ -397,19 +403,17 @@ fn request_id_collision_never_replaces_the_first_packet() -> TestResult {
     let core = vault(&dir.0, "")?;
     core.create()?;
     core.record(pair(), 1)?;
-    core.record(begin(false), 2)?;
+    let packet = delivery::save_request(&core)?;
     let before = version(&dir)?;
-    let Entry::Begin(mut changed) = begin(false) else {
-        return Err("missing request".into());
-    };
-    changed.request.fill(77);
+    let mut changed = packet.clone();
+    *changed.last_mut().ok_or("empty packet")? ^= 1;
     assert!(matches!(
-        core.record(Entry::Begin(changed), 3),
+        core.record(begin_with_request(false, changed), 3),
         Err(ErrorCategory::StaleState)
     ));
     assert_eq!(version(&dir)?, before);
     core.unlock()?;
-    assert_eq!(core.saved_output(id(), 4)?.as_slice(), vec![17; 16_384]);
+    assert_eq!(core.saved_output(id(), 4)?.as_slice(), packet);
     Ok(())
 }
 
@@ -437,5 +441,74 @@ fn native_unlock_commits_due_operations_without_upgrading_legacy_data() -> TestR
     next.unlock_at(199)?;
     assert_eq!(version(&dir)?, saved);
     assert!(next.saved_output(id(), 199).is_err());
+    Ok(())
+}
+
+#[test]
+fn the_deadline_can_pass_while_the_key_prompt_is_open() -> TestResult {
+    use super::{Arc, CheckedStorage, SecretItem, TestSlots, Vault};
+    use std::sync::atomic::{AtomicU64, Ordering};
+
+    let dir = Directory::new()?;
+    let first = vault(&dir.0, "")?;
+    first.create()?;
+    first.record(pair(), 1)?;
+    first.record(begin(true), 2)?;
+    first.lock()?;
+
+    let clock = Arc::new(AtomicU64::new(199));
+    let prompt = clock.clone();
+    let read = clock.clone();
+    let slots = TestSlots {
+        root: dir.0.clone(),
+        fault: String::new(),
+        on_open: Some(Box::new(move |item| {
+            if item == SecretItem::VaultDekA {
+                prompt.fetch_add(1, Ordering::SeqCst);
+            }
+        })),
+        on_protect: None,
+    };
+    let core = Vault::new(
+        Box::new(move || Ok(read.load(Ordering::SeqCst))),
+        Box::new(|| Ok(None)),
+        dir.0.clone(),
+        CheckedStorage::new(Arc::new(slots)),
+        Box::new(|| Ok(())),
+    )?;
+    clock.store(198, Ordering::SeqCst);
+    core.unlock()?;
+    assert_eq!(clock.load(Ordering::SeqCst), 199);
+    assert_eq!(
+        core.record(answer(true), 199).err(),
+        Some(ErrorCategory::StaleState)
+    );
+    assert_eq!(clock.load(Ordering::SeqCst), 200);
+
+    let restarted = vault(&dir.0, "")?;
+    let rows = restarted.unlock_at(199)?.journal.ok_or("journal")?;
+    let state = rows
+        .first()
+        .and_then(|row| row.operations.first())
+        .ok_or("missing")?;
+    assert_eq!(state.phase, Phase::Expired);
+    Ok(())
+}
+
+#[test]
+fn failure_to_read_the_clock_refuses_recovery_without_a_write() -> TestResult {
+    let dir = Directory::new()?;
+    let mut core = vault(&dir.0, "")?;
+    core.create()?;
+    core.record(pair(), 1)?;
+    core.record(begin(false), 2)?;
+    let before = version(&dir)?;
+    core.unix_time = Box::new(|| Err(ErrorCategory::UnsupportedCapability));
+    assert_eq!(
+        core.unlock().err(),
+        Some(ErrorCategory::UnsupportedCapability)
+    );
+    assert_eq!(version(&dir)?, before);
+    assert_eq!(core.read_journal().err(), Some(ErrorCategory::Locked));
     Ok(())
 }

@@ -32,7 +32,7 @@ pub struct VaultBootTime {
     pub elapsed_millis: u64,
 }
 
-/// Supplies time evidence for previous recipient key use.
+/// Supplies deadline and previous recipient key time readings.
 #[uniffi::export(callback_interface)]
 pub trait VaultClockProvider: Send + Sync {
     /// Returns no evidence when the boot identity cannot be established.
@@ -41,6 +41,13 @@ pub trait VaultClockProvider: Send + Sync {
     ///
     /// A provider error aborts the operation.
     fn read_boot_time(&self) -> Result<Option<VaultBootTime>, PactError>;
+
+    /// Reads the current Unix second after authorization.
+    ///
+    /// # Errors
+    ///
+    /// Refuses a missing or invalid clock reading.
+    fn read_unix_seconds(&self) -> Result<u64, PactError>;
 }
 
 fn clock(
@@ -122,12 +129,19 @@ impl VaultController {
         clock: Box<dyn VaultClockProvider>,
     ) -> Result<Arc<Self>, PactError> {
         guard(AssertUnwindSafe(move || {
-            Ok(Arc::new(Self(Arc::new(pact_vault::Vault::new(
-                Box::new(move || self::clock(clock.as_ref())),
+            let wall: Arc<dyn VaultClockProvider> = Arc::from(clock);
+            let boot = wall.clone();
+            let vault = pact_vault::Vault::new(
+                Box::new(move || {
+                    wall.read_unix_seconds()
+                        .map_err(PactError::provider_category)
+                }),
+                Box::new(move || self::clock(boot.as_ref())),
                 PathBuf::from(directory),
                 CheckedStorage::new(Arc::new(ForeignSecureStorage::new(storage))),
                 Box::new(move || files.protect_files().map_err(PactError::provider_category)),
-            )?))))
+            )?;
+            Ok(Arc::new(Self(Arc::new(vault))))
         }))
     }
     /// Checks local metadata without requesting user presence.
@@ -153,13 +167,13 @@ impl VaultController {
     pub fn create_vault(&self) -> Result<VaultStatus, PactError> {
         self.call(pact_vault::Vault::create)
     }
-    /// Opens the snapshot and closes requests due at the supplied Unix second.
+    /// Opens the snapshot and closes requests due after authorization.
     ///
     /// # Errors
     ///
     /// Returns the typed authorization, cancellation or integrity failure.
-    pub fn unlock_vault(&self, now: u64) -> Result<VaultStatus, PactError> {
-        self.call(|v| v.unlock_at(now))
+    pub fn unlock_vault(&self) -> Result<VaultStatus, PactError> {
+        self.call(pact_vault::Vault::unlock)
     }
     /// Rotates the DEK of an unlocked vault.
     ///

@@ -9,6 +9,7 @@ use pact_types::{
 use zeroize::Zeroizing;
 
 mod codec;
+mod delivery;
 mod view;
 pub use view::{ContactView, OperationView};
 
@@ -106,6 +107,8 @@ pub struct OperationState<'a> {
 #[derive(Default)]
 pub struct Journal {
     events: Vec<Entry>,
+    // A delivered decision stays in history after its resend window closes.
+    closed_through: u64,
 }
 
 impl Journal {
@@ -287,7 +290,7 @@ impl Journal {
             return Ok(false);
         }
         match &entry {
-            Entry::Begin(p) if p.deadline <= now => return Err(STALE),
+            Entry::Begin(p) if p.deadline <= now.max(self.closed_through) => return Err(STALE),
             Entry::Finish(id, result) => {
                 let op = self
                     .operations()
@@ -316,7 +319,8 @@ impl Journal {
             .count();
         let reserve = pending
             .saturating_mul(MAX_BODY + 64)
-            .saturating_add(revocable.saturating_mul(176));
+            .saturating_add(revocable.saturating_mul(176))
+            .saturating_add(if self.closed_through == 0 { 9 } else { 0 });
         if self.encode()?.len().saturating_add(reserve) > crate::snapshot::journal::CAPACITY
             || u64::try_from(
                 self.events
@@ -341,31 +345,46 @@ impl Journal {
         for id in &due {
             self.append(Entry::Finish(*id, Outcome::Expired))?;
         }
-        Ok(!due.is_empty())
+        let closed = self
+            .operations()
+            .filter(|op| op.pending.incoming && matches!(op.outcome, Some(Outcome::Answer { .. })))
+            .map(|op| op.pending.deadline)
+            .filter(|deadline| *deadline <= now && *deadline > self.closed_through)
+            .max();
+        if let Some(deadline) = closed {
+            self.closed_through = deadline;
+        }
+        Ok(!due.is_empty() || closed.is_some())
     }
 
     /// Returns only previously committed output, with a current trust head and a live deadline.
     /// The caller must check the profile gate and obtain a fresh snapshot before transport.
     ///
     /// # Errors
-    /// Refuses a stale route, a closed request or an incoming request without an answer.
-    pub(crate) fn outgoing(&self, id: RequestId, now: u64) -> Result<&[u8]> {
+    /// Refuses a stale trust head, a closed request or an incoming request without an answer.
+    fn checked_output(&self, id: RequestId, now: u64) -> Result<(&[u8], &Pending, &Contact)> {
         let op = self
             .operations()
             .find(|o| o.pending.id == id)
             .ok_or(STALE)?;
         let contact = self.contact(op.pending.relationship)?;
-        if now >= op.pending.deadline
+        if now.max(self.closed_through) >= op.pending.deadline
             || contact.access != Access::Active
             || contact.head != op.pending.head
         {
             return Err(STALE);
         }
-        match (op.pending.incoming, op.phase, op.outcome) {
-            (false, Phase::AwaitingReply, None) => Ok(&op.pending.request),
-            (true, _, Some(Outcome::Answer { reply, .. })) => Ok(reply),
-            _ => Err(STALE),
-        }
+        let packet = match (op.pending.incoming, op.phase, op.outcome) {
+            (false, Phase::AwaitingReply, None) => &op.pending.request,
+            (true, _, Some(Outcome::Answer { reply, .. })) => reply,
+            _ => return Err(STALE),
+        };
+        Ok((packet, op.pending, contact.contact))
+    }
+
+    #[cfg(test)]
+    pub(crate) fn outgoing(&self, id: RequestId, now: u64) -> Result<&[u8]> {
+        self.checked_output(id, now).map(|(bytes, _, _)| bytes)
     }
 }
 

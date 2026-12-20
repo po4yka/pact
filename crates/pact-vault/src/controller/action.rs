@@ -21,7 +21,6 @@ impl super::Session {
 #[derive(Clone, Copy)]
 pub(super) enum Action<'a> {
     Create,
-    Unlock,
     Rotate,
     VerifySeed,
     Label(&'a str),
@@ -32,7 +31,6 @@ impl Action<'_> {
         let mut encoded = pact_codec::Writer::default();
         let (name, argument) = match self {
             Self::Create => ("create", ""),
-            Self::Unlock => ("unlock", ""),
             Self::Rotate => ("rotate", ""),
             Self::VerifySeed => ("verify-seed", ""),
             Self::Label(label) => ("set-label", label),

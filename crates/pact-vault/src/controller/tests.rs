@@ -167,6 +167,7 @@ impl PlatformSecureStorage for TestSlots {
 
 fn vault(dir: &Path, fault: &str) -> Result<Vault, ErrorCategory> {
     Vault::new(
+        Box::new(|| Ok(0)),
         Box::new(|| Ok(None)),
         dir.to_owned(),
         CheckedStorage::new(Arc::new(TestSlots {
@@ -458,6 +459,7 @@ fn create_with_lost(
     });
     let storage: Arc<dyn PlatformSecureStorage> = slots.clone();
     let created = Vault::new(
+        Box::new(|| Ok(0)),
         Box::new(|| Ok(None)),
         dir.to_owned(),
         CheckedStorage::new(storage),
@@ -591,6 +593,7 @@ fn a_lock_during_a_seed_prompt_rejects_its_result() -> TestResult {
         on_protect: None,
     };
     let core = Arc::new(Vault::new(
+        Box::new(|| Ok(0)),
         Box::new(|| Ok(None)),
         dir.0.clone(),
         CheckedStorage::new(Arc::new(slots)),
@@ -629,6 +632,7 @@ fn setup_rejects_an_unknown_staged_schema_before_it_opens_a_key() -> TestResult 
         on_protect: None,
     };
     let core = Vault::new(
+        Box::new(|| Ok(0)),
         Box::new(|| Ok(None)),
         dir.0.clone(),
         CheckedStorage::new(Arc::new(slots)),

@@ -351,9 +351,7 @@ public final class RustPactVault: PactVault {
             let result: PactCoreBindings.VaultStatus
             switch action {
             case .create: result = try controller.createVault()
-            case .unlock:
-                let now = UInt64(max(0, Date().timeIntervalSince1970))
-                result = try controller.unlockVault(now: now)
+            case .unlock: result = try controller.unlockVault()
             case .rotateDataKey: result = try controller.rotateDek()
             case .rotateRecipientSeed: result = try controller.rotateRecipientSeed()
             case .verifyRecipientSeed: result = try controller.verifyRecipientSeed()
@@ -390,6 +388,13 @@ private final class VaultClockBridge: PactCoreBindings.VaultClockProvider {
         sample().map {
             PactCoreBindings.VaultBootTime(bootId: $0.bootID, elapsedMillis: $0.elapsedMillis)
         }
+    }
+
+    func readUnixSeconds() throws -> UInt64 {
+        guard let seconds = UInt64(exactly: Date().timeIntervalSince1970.rounded(.down)) else {
+            throw PactCoreBindings.PactError.StaleState
+        }
+        return seconds
     }
 }
 

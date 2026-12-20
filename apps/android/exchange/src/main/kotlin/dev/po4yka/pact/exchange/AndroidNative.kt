@@ -5,9 +5,8 @@ package dev.po4yka.pact.exchange
 import android.os.SystemClock
 import android.security.ConfirmationPrompt
 import dev.po4yka.pact.core.ffi.SecureStorageBridge
+import dev.po4yka.pact.core.ffi.VaultClockBridge
 import dev.po4yka.pact.core.ffi.bridged
-import dev.po4yka.pact.core.ffi.generated.VaultBootTime
-import dev.po4yka.pact.core.ffi.generated.VaultClockProvider
 import dev.po4yka.pact.core.ffi.generated.VaultController
 import dev.po4yka.pact.core.ffi.generated.VaultFilesProvider
 import dev.po4yka.pact.core.platform.KeystoreSecureStorage
@@ -75,14 +74,7 @@ internal class AndroidNative(
             object : VaultFilesProvider {
                 override fun protectFiles(): Unit = bridged { directory.protectFiles() }
             }
-        val clock =
-            object : VaultClockProvider {
-                override fun readBootTime(): VaultBootTime? = bridged {
-                    readVaultBootTime(activity.applicationContext)?.let {
-                        VaultBootTime(it.bootId, it.elapsedMillis)
-                    }
-                }
-            }
+        val clock = VaultClockBridge { readVaultBootTime(activity.applicationContext) }
         VaultController(
             directory.prepare().absolutePath,
             SecureStorageBridge(storage),

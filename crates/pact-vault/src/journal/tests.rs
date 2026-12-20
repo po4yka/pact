@@ -75,3 +75,45 @@ fn malformed_history_cannot_install_a_new_head() -> Result<()> {
     assert!(Journal::decode(&[0x82, 1, 0x9f, 0xff]).is_err());
     Ok(())
 }
+
+#[test]
+fn a_delivery_cutoff_must_name_a_saved_reply_and_close_all_due_requests() -> Result<()> {
+    let mut state = Journal::default();
+    state.apply(pair(), 1)?;
+    let begin = |n| {
+        Entry::Begin(Pending {
+            relationship: peer(),
+            head: head(0),
+            id: RequestId::from_bytes([n; 32]),
+            incoming: true,
+            deadline: 100,
+            request: Zeroizing::new(vec![n]),
+        })
+    };
+    state.apply(begin(1), 2)?;
+    state.apply(
+        Entry::Finish(
+            RequestId::from_bytes([1; 32]),
+            Outcome::Answer {
+                approved: true,
+                reply: Zeroizing::new(vec![42]),
+            },
+        ),
+        3,
+    )?;
+    let original = state.encode()?;
+    assert_eq!(Journal::decode(&original)?.encode()?, original);
+    state.closed_through = 99;
+    assert_eq!(Journal::decode(&state.encode()?).err(), Some(INVALID));
+    state.closed_through = 0;
+    state.apply(begin(2), 4)?;
+    state.closed_through = 100;
+    assert_eq!(Journal::decode(&state.encode()?).err(), Some(INVALID));
+    state.closed_through = 0;
+    assert!(state.expire(100)?);
+    let closed = state.encode()?;
+    let mut recovered = Journal::decode(&closed)?;
+    assert_eq!(recovered.encode()?, closed);
+    assert_eq!(recovered.apply(begin(3), 5), Err(STALE));
+    Ok(())
+}

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use pact_crypto::{secure_storage::SecretItem, vault::digest};
-use pact_types::{ErrorCategory, Route};
+use pact_types::{CapsuleBinding, ErrorCategory, Route};
 
 mod codec;
 mod route_codec;
@@ -139,11 +139,15 @@ impl Index {
         })
     }
 
-    pub(crate) fn lookup(&self, header: pact_types::CapsuleBinding) -> Result<Route> {
+    pub(crate) fn lookup(&self, header: CapsuleBinding) -> Result<Route> {
+        self.lookup_on_side(header, Side::Incoming)
+    }
+
+    pub(crate) fn lookup_on_side(&self, header: CapsuleBinding, side: Side) -> Result<Route> {
         self.routes
             .0
             .iter()
-            .find(|e| e.side == Side::Incoming && e.route.capsule == header)
+            .find(|e| e.side == side && e.route.capsule == header)
             .map(|e| e.route)
             .ok_or(STALE)
     }
