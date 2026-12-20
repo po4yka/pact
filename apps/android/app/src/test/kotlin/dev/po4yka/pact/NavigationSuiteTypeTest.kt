@@ -29,6 +29,7 @@ class NavigationSuiteTypeTest {
     @Test
     fun compactHeightUsesTheNavigationBar() {
         assertEquals(NavigationSuiteType.NavigationBar, typeFor(width = 800f, height = 360f))
+        assertEquals(NavigationSuiteType.NavigationBar, typeFor(width = 891f, height = 411f))
     }
 
     @Test
