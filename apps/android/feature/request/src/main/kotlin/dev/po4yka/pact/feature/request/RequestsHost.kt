@@ -70,7 +70,7 @@ fun RequestsHost(
             )
         is RequestRoute.Review -> ReviewRoute(model, current, modifier.backPreview(backProgress))
         is RequestRoute.Result ->
-            ResultRoute(model, current, modifier.backPreview(backProgress), haptics)
+            ResultRoute(model, current, haptics, modifier.backPreview(backProgress))
         is RequestRoute.Send ->
             SendRoute(model, current, transfers, modifier.backPreview(backProgress))
         is RequestRoute.Pairing ->
@@ -169,7 +169,11 @@ private fun PairingRoute(
 }
 
 @Composable
-private fun PaymentRoute(model: InboxModel, current: RequestRoute.Payment, modifier: Modifier) {
+private fun PaymentRoute(
+    model: InboxModel,
+    current: RequestRoute.Payment,
+    modifier: Modifier = Modifier,
+) {
     PaymentScreen(
         preview = checkNotNull(model.persistent)::preview,
         close = model::back,
@@ -183,8 +187,8 @@ private fun PaymentRoute(model: InboxModel, current: RequestRoute.Payment, modif
 private fun ResultRoute(
     model: InboxModel,
     current: RequestRoute.Result,
-    modifier: Modifier,
     haptics: Boolean,
+    modifier: Modifier = Modifier,
 ) {
     ResultScreen(
         current.result,
