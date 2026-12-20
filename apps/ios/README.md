@@ -81,7 +81,7 @@ CI selects one simulator by ID. It downloads the dependencies and calls `build-f
       -destination 'platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.2'
   ```
 
-  For the components, run the same command in `apps/ios/Packages/PactDesign` with `-scheme PactDesign`. For the vault, use `apps/ios/Packages/PactVault` with `-scheme PactVault`. `xcodebuild` gives a variable with the prefix `TEST_RUNNER_` to the test process without the prefix.
+  For the components, run the same command in `apps/ios/Packages/PactDesign` with `-scheme PactDesign`. For the vault, use `apps/ios/Packages/PactVault` with `-scheme PactVault`. `xcodebuild` gives a variable with the prefix `TEST_RUNNER_` to the test process without the prefix. When a snapshot test of the package plan fails, `test.sh` keeps the new image in `build/TestResults/<mode>/Snapshots/<test class>/`, and CI adds this folder to the artifact `ios-failed-results-<job>-<attempt>`. Only these CI images are correct references for iOS 27.2. Compare each image with its old reference before you commit it.
 
 ## Scripts
 
