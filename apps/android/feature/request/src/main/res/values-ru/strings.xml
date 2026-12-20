@@ -164,7 +164,7 @@
     <string name="payment_title">Проверить просьбу о переводе</string>
     <string name="payment_local">Только предварительный просмотр. Используйте вымышленные данные. В этой сборке нельзя подписать или отправить запрос.</string>
     <string name="payment_question">Уточните у %1$s, просили ли они об этом переводе. Pact не переводит деньги. Используйте только тестовые данные.</string>
-    <string name="payment_error">Проверьте сумму, код валюты заглавными буквами, получателя, счёт и назначение. Введите счёт без пробелов.</string>
+    <string name="payment_error">Pact не удалось проверить реквизиты. Проверьте черновик и повторите попытку.</string>
     <string name="payment_currency">Код валюты (например, GEL)</string>
     <string name="payment_sign">Подписать вопрос о переводе</string>
     <string name="payment_check">Проверить данные</string>
@@ -280,4 +280,11 @@
     <string name="book_lock_title">Заблокировать контакты и запросы?</string>
     <string name="book_choose">Выбрать устройство</string>
     <string name="book_count">История запросов (%1$d)</string>
+    <string name="payment_hint_amount">Например, 1200,50. Без разделителей тысяч.</string>
+    <string name="payment_hint_account">До 34 латинских букв и цифр без пробелов.</string>
+    <string name="payment_bad_amount">Проверьте сумму и число знаков после запятой для этой валюты. Уберите разделители тысяч.</string>
+    <string name="payment_bad_currency">Введите код поддерживаемой валюты заглавными латинскими буквами.</string>
+    <string name="payment_bad_beneficiary">Введите имя получателя. Проверьте, нет ли скрытых символов.</string>
+    <string name="payment_bad_account">Введите от 1 до 34 латинских букв и цифр без пробелов.</string>
+    <string name="payment_bad_purpose">Введите назначение. Проверьте, нет ли скрытых символов.</string>
 </resources>

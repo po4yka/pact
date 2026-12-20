@@ -20,27 +20,38 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.sensitiveData
+import dev.po4yka.pact.core.ffi.PaymentField
 import dev.po4yka.pact.core.ffi.PaymentInput
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestTerms
+import dev.po4yka.pact.core.ffi.invalidPaymentField
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 internal class PaymentPreview(val draft: PaymentInput, val terms: RequestTerms.ClaimConfirmation)
 
 /** A late keyboard change invalidates both the pending check and any visible terms. */
-internal class PaymentEditor {
+internal class PaymentEditor(
+    private val diagnose: suspend (PaymentInput) -> PaymentField? = ::diagnoseDraft,
+) {
+    var invalid by mutableStateOf<PaymentField?>(null)
+        private set
+
     var input by mutableStateOf(PaymentInput("", "", "", "", ""))
         private set
 
@@ -58,6 +69,7 @@ internal class PaymentEditor {
     fun edit(value: PaymentInput) {
         checked = null
         error = false
+        invalid = null
         input = value
     }
 
@@ -69,12 +81,26 @@ internal class PaymentEditor {
             val terms = preview(draft)
             if (input === draft) checked = PaymentPreview(draft, terms)
         } catch (_: RequestException) {
-            if (input === draft) error = true
+            if (input === draft) {
+                val field =
+                    try {
+                        diagnose(draft)
+                    } catch (_: RequestException) {
+                        null
+                    }
+                if (input === draft) {
+                    invalid = field
+                    error = field == null
+                }
+            }
         } finally {
             waiting = false
         }
     }
 }
+
+private suspend fun diagnoseDraft(input: PaymentInput): PaymentField? =
+    invalidPaymentField(Dispatchers.Default, input)
 
 /** Only an exchange with a selected peer can supply a signing action. */
 @Composable
@@ -84,9 +110,10 @@ fun PaymentScreen(
     modifier: Modifier = Modifier,
     contact: String? = null,
     send: ((PaymentInput, Boolean) -> Unit)? = null,
+    diagnose: suspend (PaymentInput) -> PaymentField? = ::diagnoseDraft,
 ) {
     val scope = rememberCoroutineScope()
-    val editor = remember(contact) { PaymentEditor() }
+    val editor = remember(contact) { PaymentEditor(diagnose) }
     val check: () -> Unit = { scope.launch { editor.check(preview) } }
     RequestScaffold(stringResource(R.string.payment_title), close, modifier) { padding ->
         val result = editor.checked
@@ -97,7 +124,7 @@ fun PaymentScreen(
         ) {
             item { PaymentQuestion(contact) }
             if (result == null) {
-                paymentDraft(editor.input, editor.waiting, editor.error, check, editor::edit)
+                paymentDraft(editor, check)
             } else {
                 paymentActions(result, contact, send, editor)
             }
@@ -112,14 +139,11 @@ private fun PaymentQuestion(contact: String?) {
 }
 
 private fun LazyListScope.paymentDraft(
-    input: PaymentInput,
-    waiting: Boolean,
-    error: Boolean,
+    editor: PaymentEditor,
     check: () -> Unit,
-    change: (PaymentInput) -> Unit,
 ) {
-    item { PaymentFields(input, enabled = !waiting, change = change) }
-    if (error) {
+    item { PaymentFields(editor.input, enabled = !editor.waiting, editor.invalid, editor::edit) }
+    if (editor.error) {
         item {
             Text(
                 stringResource(R.string.payment_error),
@@ -131,7 +155,7 @@ private fun LazyListScope.paymentDraft(
     item {
         Button(
             onClick = check,
-            enabled = !waiting,
+            enabled = !editor.waiting,
             modifier = Modifier.fillMaxWidth().padding(16.dp),
         ) {
             Text(stringResource(R.string.payment_check))
@@ -177,12 +201,24 @@ private fun LazyListScope.paymentActions(
 }
 
 @Composable
-private fun PaymentFields(input: PaymentInput, enabled: Boolean, change: (PaymentInput) -> Unit) {
+private fun PaymentFields(
+    input: PaymentInput,
+    enabled: Boolean,
+    invalid: PaymentField?,
+    change: (PaymentInput) -> Unit,
+) {
     Column(
         Modifier.fillMaxWidth().padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Field(R.string.terms_amount, input.amount, enabled, KeyboardType.Decimal) {
+        Field(
+            R.string.terms_amount,
+            input.amount,
+            enabled,
+            KeyboardType.Decimal,
+            hint = R.string.payment_hint_amount,
+            error = R.string.payment_bad_amount.takeIf { invalid == PaymentField.Amount },
+        ) {
             change(input.copy(amount = it))
         }
         Field(
@@ -191,16 +227,34 @@ private fun PaymentFields(input: PaymentInput, enabled: Boolean, change: (Paymen
             enabled,
             KeyboardType.Ascii,
             capitals = true,
+            error = R.string.payment_bad_currency.takeIf { invalid == PaymentField.Currency },
         ) {
             change(input.copy(currency = it))
         }
-        Field(R.string.terms_payee, input.beneficiary, enabled) {
+        Field(
+            R.string.terms_payee,
+            input.beneficiary,
+            enabled,
+            error = R.string.payment_bad_beneficiary.takeIf { invalid == PaymentField.Beneficiary },
+        ) {
             change(input.copy(beneficiary = it))
         }
-        Field(R.string.terms_account, input.account, enabled, KeyboardType.Ascii) {
+        Field(
+            R.string.terms_account,
+            input.account,
+            enabled,
+            KeyboardType.Ascii,
+            hint = R.string.payment_hint_account,
+            error = R.string.payment_bad_account.takeIf { invalid == PaymentField.Account },
+        ) {
             change(input.copy(account = it))
         }
-        Field(R.string.terms_purpose, input.purpose, enabled) {
+        Field(
+            R.string.terms_purpose,
+            input.purpose,
+            enabled,
+            error = R.string.payment_bad_purpose.takeIf { invalid == PaymentField.Purpose },
+        ) {
             change(input.copy(purpose = it))
         }
     }
@@ -213,12 +267,21 @@ internal fun Field(
     enabled: Boolean,
     type: KeyboardType = KeyboardType.Text,
     capitals: Boolean = false,
+    hint: Int? = null,
+    error: Int? = null,
     change: (String) -> Unit,
 ) {
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(error, enabled) {
+        if (error != null && enabled) focus.requestFocus()
+    }
+    val support = error ?: hint
     OutlinedTextField(
         value = value,
         onValueChange = change,
-        modifier = Modifier.fillMaxWidth().sensitiveData(),
+        modifier = Modifier.fillMaxWidth().focusRequester(focus).sensitiveData(),
+        isError = error != null,
+        supportingText = if (support == null) null else ({ Text(stringResource(support)) }),
         label = { Text(stringResource(label)) },
         singleLine = true,
         enabled = enabled,

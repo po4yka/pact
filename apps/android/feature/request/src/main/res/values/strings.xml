@@ -162,7 +162,7 @@
     <string name="payment_title">Check a payment request</string>
     <string name="payment_local">Local preview only. Use example details. This device cannot send or sign a request in this build.</string>
     <string name="payment_question">Ask %1$s to confirm that they requested this transfer. Pact does not move money. Use test data only.</string>
-    <string name="payment_error">Check the amount, uppercase currency code, payee, account and purpose. Enter the account without spaces.</string>
+    <string name="payment_error">Pact could not check the details. Review the draft and try again.</string>
     <string name="payment_currency">Currency code (for example, GEL)</string>
     <string name="payment_sign">Sign payment question</string>
     <string name="payment_check">Review details</string>
@@ -278,4 +278,11 @@
     <string name="book_lock_title">Lock contacts and requests?</string>
     <string name="book_choose">Select device</string>
     <string name="book_count">Request history (%1$d)</string>
+    <string name="payment_hint_amount">For example, 1200.50. Do not group thousands.</string>
+    <string name="payment_hint_account">Up to 34 Latin letters and digits, without spaces.</string>
+    <string name="payment_bad_amount">Check the amount and decimal places for this currency. Do not group thousands.</string>
+    <string name="payment_bad_currency">Enter a supported currency code in uppercase Latin letters.</string>
+    <string name="payment_bad_beneficiary">Enter a valid payee name. Check for hidden characters.</string>
+    <string name="payment_bad_account">Enter 1 to 34 Latin letters and digits without spaces.</string>
+    <string name="payment_bad_purpose">Enter the purpose. Check for hidden characters.</string>
 </resources>

@@ -7,6 +7,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -16,9 +17,13 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
+import dev.po4yka.pact.core.ffi.PaymentField
+import dev.po4yka.pact.core.ffi.RequestException
+import dev.po4yka.pact.core.ffi.RequestFailure
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -71,6 +76,26 @@ class PersistentScreensTest {
         compose.runOnIdle { model.lock() }
         compose.onNodeWithText("Request history", substring = true).assertDoesNotExist()
         compose.onNodeWithText("Open saved contacts").assertIsDisplayed()
+    }
+
+    @Test
+    fun rejectedPaymentMovesFocusToTheReportedFieldWithoutClearingOtherFields() {
+        compose.setContent {
+            Themed {
+                PaymentScreen(
+                    preview = { throw RequestException(RequestFailure.Rejected) },
+                    diagnose = { PaymentField.Account },
+                    close = {},
+                )
+            }
+        }
+        compose.onNodeWithText("Payee").performTextInput("Dana")
+        compose.onNodeWithText("Account").performTextInput("GE 29")
+        compose.onNodeWithText("Review details").performScrollTo().performClick()
+        compose.onNodeWithText("Account").assertIsFocused()
+        compose.onNodeWithText("Enter 1 to 34", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Dana").assertExists()
+        compose.onRoot().captureRoboImage("src/test/screenshots/payment_account_error.png")
     }
 
     @Test

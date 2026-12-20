@@ -250,4 +250,6 @@
     <string name="remote_expanded">Развёрнуто</string>
     <string name="remote_reference">Выберите инструкцию. Этот выбор не подтверждает проверку чата.</string>
     <string name="remote_length">Код слишком длинный. Введите не более 256 символов.</string>
+    <string name="archive_invalid_digit">Допустимы только цифры 0–9 и строчные латинские буквы a–f. Уберите пробелы.</string>
+    <string name="archive_extra">Ключ слишком длинный. Введите ровно 64 символа.</string>
 </resources>
