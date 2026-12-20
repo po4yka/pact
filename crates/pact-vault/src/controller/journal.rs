@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 
-use super::{Bootstrap, ErrorCategory, PayloadHash, Result, Snapshot, Vault, digest, tx};
+use super::{
+    Bootstrap, ErrorCategory, PayloadHash, Result, Snapshot, Vault, VaultStatus, digest, tx,
+};
 use crate::journal::{Entry, Journal};
 
 impl Vault {
@@ -26,8 +28,8 @@ impl Vault {
     ///
     /// # Errors
     /// Rejects a locked session, a conflicting snapshot or an incomplete commit.
-    pub fn migrate_journal(&self) -> Result<Journal> {
-        self.write_journal(None, 0)
+    pub fn migrate_journal(&self) -> Result<VaultStatus> {
+        self.write_journal(None, 0).map(|(status, _)| status)
     }
 
     /// Stores an entry validated by the core. The caller supplies the current
@@ -37,10 +39,11 @@ impl Vault {
     /// Rejects a conflict, an expired decision or an unconfirmed transaction.
     pub fn record(&self, entry: Entry, now: u64) -> Result<Journal> {
         self.write_journal(Some(entry), now)
+            .map(|(_, journal)| journal)
     }
 
-    fn write_journal(&self, entry: Option<Entry>, now: u64) -> Result<Journal> {
-        let mut payload = pact_codec::Writer::with_cleanup(|b| zeroize::Zeroize::zeroize(b));
+    fn write_journal(&self, entry: Option<Entry>, now: u64) -> Result<(VaultStatus, Journal)> {
+        let mut payload = pact_codec::Writer::with_cleanup(zeroize::Zeroize::zeroize);
         payload.array(3)?;
         payload.text("vault-journal")?;
         payload.uint(now)?;
@@ -81,6 +84,5 @@ impl Vault {
                 .map_err(|_| ErrorCategory::OutcomeUnknown)?;
             Ok((confirmed, journal))
         })
-        .map(|(_, journal)| journal)
     }
 }

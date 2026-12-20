@@ -833,6 +833,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_ffi_checksum_method_vaultcontroller_lock_vault(
     ): Int
+    external fun uniffi_pact_ffi_checksum_method_vaultcontroller_prepare_journal(
+    ): Int
     external fun uniffi_pact_ffi_checksum_method_vaultcontroller_rotate_dek(
     ): Int
     external fun uniffi_pact_ffi_checksum_method_vaultcontroller_rotate_recipient_seed(
@@ -893,6 +895,8 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_pact_ffi_fn_method_vaultcontroller_lock_vault(`ptr`: Long,uniffi_out_err: Pointer,
     ): Unit
+    external fun uniffi_pact_ffi_fn_method_vaultcontroller_prepare_journal(`ptr`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
     external fun uniffi_pact_ffi_fn_method_vaultcontroller_rotate_dek(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_ffi_fn_method_vaultcontroller_rotate_recipient_seed(`ptr`: Long,uniffi_out_err: Pointer,
@@ -1059,6 +1063,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_lock_vault() and 0xFFFF) != 36255) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_prepare_journal() and 0xFFFF) != 3022) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_rotate_dek() and 0xFFFF) != 34095) {
@@ -1623,6 +1630,15 @@ public interface VaultControllerInterface {
     fun `lockVault`()
 
     /**
+     * Upgrades the local manifest. No trial data enters the vault.
+     *
+     * # Errors
+     *
+     * Rejects an inactive session, invalid snapshot or failed write.
+     */
+    fun `prepareJournal`(): VaultStatus
+
+    /**
      * Rotates the DEK of an unlocked vault.
      *
      * # Errors
@@ -1846,6 +1862,27 @@ open class VaultController: Disposable, AutoCloseable, VaultControllerInterface
 }
     }
 
+
+
+
+    /**
+     * Upgrades the local manifest. No trial data enters the vault.
+     *
+     * # Errors
+     *
+     * Rejects an inactive session, invalid snapshot or failed write.
+     */
+    @Throws(PactException::class)override fun `prepareJournal`(): VaultStatus {
+            return FfiConverterTypeVaultStatus.lift(
+    callWithHandle {
+    uniffiRustCallWithError(PactException) { _status ->
+    UniffiLib.uniffi_pact_ffi_fn_method_vaultcontroller_prepare_journal(
+        it,
+        _status)
+}
+    }
+    )
+    }
 
 
 
@@ -2170,6 +2207,116 @@ public object FfiConverterTypeCoreInfo: FfiConverterRustBuffer<CoreInfo> {
     override fun write(value: CoreInfo, buf: ByteBuffer) {
             FfiConverterString.write(value.`coreVersion`, buf)
             FfiConverterSequenceTypeProfileDescriptor.write(value.`profiles`, buf)
+    }
+}
+
+
+
+/**
+ * One contact with operations in commit order.
+ */
+data class JournalContact (
+    /**
+     * Local label. Never an identifier.
+     */
+    val `label`: kotlin.String
+    ,
+    /**
+     * Current restriction.
+     */
+    val `access`: JournalAccess
+    ,
+    /**
+     * Private operation states.
+     */
+    val `operations`: List<JournalOperation>
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeJournalContact: FfiConverterRustBuffer<JournalContact> {
+    override fun read(buf: ByteBuffer): JournalContact {
+        return JournalContact(
+            FfiConverterString.read(buf),
+            FfiConverterTypeJournalAccess.read(buf),
+            FfiConverterSequenceTypeJournalOperation.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: JournalContact) = (
+            FfiConverterString.allocationSize(value.`label`) +
+            FfiConverterTypeJournalAccess.allocationSize(value.`access`) +
+            FfiConverterSequenceTypeJournalOperation.allocationSize(value.`operations`)
+    )
+
+    override fun write(value: JournalContact, buf: ByteBuffer) {
+            FfiConverterString.write(value.`label`, buf)
+            FfiConverterTypeJournalAccess.write(value.`access`, buf)
+            FfiConverterSequenceTypeJournalOperation.write(value.`operations`, buf)
+    }
+}
+
+
+
+/**
+ * The fields that the application can display after authorization.
+ */
+data class JournalOperation (
+    /**
+     * True when this device received the request.
+     */
+    val `incoming`: kotlin.Boolean
+    ,
+    /**
+     * Request deadline in Unix seconds.
+     */
+    val `deadline`: kotlin.ULong
+    ,
+    /**
+     * Last committed transition.
+     */
+    val `phase`: JournalPhase
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeJournalOperation: FfiConverterRustBuffer<JournalOperation> {
+    override fun read(buf: ByteBuffer): JournalOperation {
+        return JournalOperation(
+            FfiConverterBoolean.read(buf),
+            FfiConverterULong.read(buf),
+            FfiConverterTypeJournalPhase.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: JournalOperation) = (
+            FfiConverterBoolean.allocationSize(value.`incoming`) +
+            FfiConverterULong.allocationSize(value.`deadline`) +
+            FfiConverterTypeJournalPhase.allocationSize(value.`phase`)
+    )
+
+    override fun write(value: JournalOperation, buf: ByteBuffer) {
+            FfiConverterBoolean.write(value.`incoming`, buf)
+            FfiConverterULong.write(value.`deadline`, buf)
+            FfiConverterTypeJournalPhase.write(value.`phase`, buf)
     }
 }
 
@@ -2747,6 +2894,11 @@ public object FfiConverterTypeVaultBootTime: FfiConverterRustBuffer<VaultBootTim
  */
 data class VaultStatus (
     /**
+     * Private contact states. Absent until the manifest upgrade.
+     */
+    val `journal`: List<JournalContact>?
+    ,
+    /**
      * The data encryption key generation.
      */
     val `keyGeneration`: kotlin.ULong
@@ -2781,6 +2933,7 @@ data class VaultStatus (
 public object FfiConverterTypeVaultStatus: FfiConverterRustBuffer<VaultStatus> {
     override fun read(buf: ByteBuffer): VaultStatus {
         return VaultStatus(
+            FfiConverterOptionalSequenceTypeJournalContact.read(buf),
             FfiConverterULong.read(buf),
             FfiConverterString.read(buf),
             FfiConverterULong.read(buf),
@@ -2789,6 +2942,7 @@ public object FfiConverterTypeVaultStatus: FfiConverterRustBuffer<VaultStatus> {
     }
 
     override fun allocationSize(value: VaultStatus) = (
+            FfiConverterOptionalSequenceTypeJournalContact.allocationSize(value.`journal`) +
             FfiConverterULong.allocationSize(value.`keyGeneration`) +
             FfiConverterString.allocationSize(value.`label`) +
             FfiConverterULong.allocationSize(value.`recipientGeneration`) +
@@ -2796,6 +2950,7 @@ public object FfiConverterTypeVaultStatus: FfiConverterRustBuffer<VaultStatus> {
     )
 
     override fun write(value: VaultStatus, buf: ByteBuffer) {
+            FfiConverterOptionalSequenceTypeJournalContact.write(value.`journal`, buf)
             FfiConverterULong.write(value.`keyGeneration`, buf)
             FfiConverterString.write(value.`label`, buf)
             FfiConverterULong.write(value.`recipientGeneration`, buf)
@@ -3283,6 +3438,116 @@ public object FfiConverterTypeIntentKind: FfiConverterRustBuffer<IntentKind> {
     override fun allocationSize(value: IntentKind) = 4UL
 
     override fun write(value: IntentKind, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
+ * Current local access restriction, independent of a verification claim.
+ */
+
+enum class JournalAccess {
+
+    /**
+     * No local restriction.
+     */
+    ACTIVE,
+    /**
+     * Operations are on hold.
+     */
+    SUSPENDED,
+    /**
+     * Permanent revocation.
+     */
+    REVOKED;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeJournalAccess: FfiConverterRustBuffer<JournalAccess> {
+    override fun read(buf: ByteBuffer) = try {
+        JournalAccess.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: JournalAccess) = 4UL
+
+    override fun write(value: JournalAccess, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
+ * Last committed state of an operation. No state permits signing by itself.
+ */
+
+enum class JournalPhase {
+
+    /**
+     * Incoming request with no saved decision.
+     */
+    AWAITING_REVIEW,
+    /**
+     * Outgoing request with no saved answer.
+     */
+    AWAITING_REPLY,
+    /**
+     * Approval committed.
+     */
+    APPROVED,
+    /**
+     * Refusal committed.
+     */
+    DECLINED,
+    /**
+     * Cancelled before a decision.
+     */
+    CANCELLED,
+    /**
+     * Expiration committed.
+     */
+    EXPIRED,
+    /**
+     * A trust change ended this operation.
+     */
+    INVALIDATED;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeJournalPhase: FfiConverterRustBuffer<JournalPhase> {
+    override fun read(buf: ByteBuffer) = try {
+        JournalPhase.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: JournalPhase) = 4UL
+
+    override fun write(value: JournalPhase, buf: ByteBuffer) {
         buf.putInt(value.ordinal + 1)
     }
 }
@@ -4469,6 +4734,38 @@ public object FfiConverterOptionalTypeDecision: FfiConverterRustBuffer<Decision?
 /**
  * @suppress
  */
+public object FfiConverterOptionalSequenceTypeJournalContact: FfiConverterRustBuffer<List<JournalContact>?> {
+    override fun read(buf: ByteBuffer): List<JournalContact>? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterSequenceTypeJournalContact.read(buf)
+    }
+
+    override fun allocationSize(value: List<JournalContact>?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterSequenceTypeJournalContact.allocationSize(value)
+        }
+    }
+
+    override fun write(value: List<JournalContact>?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterSequenceTypeJournalContact.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterSequenceString: FfiConverterRustBuffer<List<kotlin.String>> {
     override fun read(buf: ByteBuffer): List<kotlin.String> {
         val len = buf.getInt()
@@ -4487,6 +4784,62 @@ public object FfiConverterSequenceString: FfiConverterRustBuffer<List<kotlin.Str
         buf.putInt(value.size)
         value.iterator().forEach {
             FfiConverterString.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeJournalContact: FfiConverterRustBuffer<List<JournalContact>> {
+    override fun read(buf: ByteBuffer): List<JournalContact> {
+        val len = buf.getInt()
+        return List<JournalContact>(len) {
+            FfiConverterTypeJournalContact.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<JournalContact>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeJournalContact.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<JournalContact>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeJournalContact.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeJournalOperation: FfiConverterRustBuffer<List<JournalOperation>> {
+    override fun read(buf: ByteBuffer): List<JournalOperation> {
+        val len = buf.getInt()
+        return List<JournalOperation>(len) {
+            FfiConverterTypeJournalOperation.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<JournalOperation>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeJournalOperation.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<JournalOperation>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeJournalOperation.write(it, buf)
         }
     }
 }

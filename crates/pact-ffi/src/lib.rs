@@ -28,6 +28,8 @@ mod approval;
 mod boundary;
 mod error;
 mod info;
+mod journal;
+pub use journal::{JournalAccess, JournalContact, JournalOperation, JournalPhase};
 mod pairing;
 mod result;
 mod review;

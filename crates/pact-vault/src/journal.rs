@@ -9,6 +9,8 @@ use pact_types::{
 use zeroize::Zeroizing;
 
 mod codec;
+mod view;
+pub use view::{ContactView, OperationView};
 
 type Result<T> = std::result::Result<T, ErrorCategory>;
 const INVALID: ErrorCategory = ErrorCategory::InvalidEvidence;
@@ -65,7 +67,7 @@ pub enum Outcome {
     },
 }
 
-/// Only the Rust storage layer receives these commands. They are absent from UniFFI.
+/// Only the Rust storage layer receives these commands. They are absent from `UniFFI`.
 #[derive(PartialEq, Eq)]
 pub enum Entry {
     Pair(Contact),
@@ -107,6 +109,7 @@ pub struct Journal {
 }
 
 impl Journal {
+    #[must_use]
     pub fn entries(&self) -> &[Entry] {
         &self.events
     }
@@ -189,23 +192,24 @@ impl Journal {
         Ok(())
     }
 
+    fn check_pair(&self, c: &Contact) -> Result<()> {
+        if c.label.trim().is_empty() || c.label.len() > 128 || c.label.chars().any(char::is_control)
+        {
+            return Err(INVALID);
+        }
+        if self.contacts().any(|s| {
+            s.contact.relationship == c.relationship
+                || s.contact.device == c.device
+                || s.contact.pin == c.pin
+        }) {
+            return Err(STALE);
+        }
+        Ok(())
+    }
+
     fn check(&self, entry: &Entry) -> Result<()> {
         match entry {
-            Entry::Pair(c) => {
-                if c.label.trim().is_empty()
-                    || c.label.len() > 128
-                    || c.label.chars().any(char::is_control)
-                {
-                    return Err(INVALID);
-                }
-                if self.contacts().any(|s| {
-                    s.contact.relationship == c.relationship
-                        || s.contact.device == c.device
-                        || s.contact.pin == c.pin
-                }) {
-                    return Err(STALE);
-                }
-            }
+            Entry::Pair(c) => self.check_pair(c)?,
             Entry::Change(change) => {
                 let current = self.contact(change.relationship)?;
                 if current.access == Access::Revoked || current.head != change.previous {
@@ -258,6 +262,7 @@ impl Journal {
 }
 
 impl OperationState<'_> {
+    #[must_use]
     pub fn is_pending(&self) -> bool {
         matches!(self.phase, Phase::AwaitingReview | Phase::AwaitingReply)
     }

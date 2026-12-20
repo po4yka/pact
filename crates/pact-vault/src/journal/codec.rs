@@ -9,7 +9,7 @@ use pact_types::{DeviceId, KeyBundleHash, RelationshipId, RequestId, TrustStateH
 use zeroize::{Zeroize, Zeroizing};
 
 fn writer() -> Writer {
-    Writer::with_cleanup(|bytes| bytes.zeroize())
+    Writer::with_cleanup(Zeroize::zeroize)
 }
 
 impl Entry {

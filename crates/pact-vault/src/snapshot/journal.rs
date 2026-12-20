@@ -52,7 +52,7 @@ impl Snapshot {
         let version = self.boot.version.checked_add(1).ok_or(STORAGE)?;
         let mut pages = 5;
         for (kind, chunk) in (6..=LAST_KIND).zip(bytes.chunks(PAGE)) {
-            let mut w = Writer::with_cleanup(|b| b.zeroize());
+            let mut w = Writer::with_cleanup(Zeroize::zeroize);
             w.bytes(chunk)?;
             let value = Zeroizing::new(w.finish());
             if let Some(rec) = self.records.iter_mut().find(|rec| rec.kind == kind) {

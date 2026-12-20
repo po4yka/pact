@@ -67,6 +67,8 @@ fn clock(
 /// The authenticated projection of the open vault.
 #[derive(uniffi::Record)]
 pub struct VaultStatus {
+    /// Private contact states. Absent until the manifest upgrade.
+    pub journal: Option<Vec<crate::JournalContact>>,
     /// The data encryption key generation.
     pub key_generation: u64,
     /// The local vault name.
@@ -79,6 +81,9 @@ pub struct VaultStatus {
 impl From<pact_vault::VaultStatus> for VaultStatus {
     fn from(status: pact_vault::VaultStatus) -> Self {
         Self {
+            journal: status
+                .journal
+                .map(|rows| rows.into_iter().map(Into::into).collect()),
             key_generation: status.key_generation,
             label: status.label,
             recipient_generation: status.recipient_generation,
@@ -187,6 +192,14 @@ impl VaultController {
     /// Rejects an oversize name, an inactive session or a failed commit.
     pub fn set_vault_label(&self, label: &str) -> Result<VaultStatus, PactError> {
         self.call(|v| v.set_label(label))
+    }
+    /// Upgrades the local manifest. No trial data enters the vault.
+    ///
+    /// # Errors
+    ///
+    /// Rejects an inactive session, invalid snapshot or failed write.
+    pub fn prepare_journal(&self) -> Result<VaultStatus, PactError> {
+        self.call(pact_vault::Vault::migrate_journal)
     }
     /// Permanently invalidates this foreground handle.
     ///

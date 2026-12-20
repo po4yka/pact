@@ -22,6 +22,8 @@ const ANCHOR: AccessPolicy = AccessPolicy::UnlockedDevice;
 
 /// The authenticated values that the unlocked application can display.
 pub struct VaultStatus {
+    /// Absent for the original manifest. Contains no transfer bytes.
+    pub journal: Option<Vec<crate::journal::ContactView>>,
     /// The DEK generation of the committed snapshot.
     pub key_generation: u64,
     /// The local name of the vault.
