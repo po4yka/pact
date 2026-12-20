@@ -94,6 +94,7 @@ internal fun VaultSettings(
             VaultSection.NAME -> NameSettings(details, current, actions.save) { draft = it }
             VaultSection.DATA -> DataSettings(details, actions.rotate)
             VaultSection.INCOMING -> IncomingSettings(details, actions)
+            VaultSection.JOURNAL -> JournalSettings(status, operation, completed, actions)
         }
     }
 }

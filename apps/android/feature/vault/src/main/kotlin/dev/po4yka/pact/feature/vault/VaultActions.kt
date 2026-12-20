@@ -17,6 +17,8 @@ internal class VaultActions(
     val rotate: () -> Unit,
     val verify: () -> Unit,
     val rotateRecipient: () -> Unit,
+    val prepare: () -> Unit = {},
+    val clean: () -> Unit = {},
 )
 
 @Composable

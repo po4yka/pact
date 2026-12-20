@@ -35,6 +35,8 @@ internal enum class VaultOperation {
     ROTATE_DATA,
     VERIFY,
     ROTATE_RECIPIENT,
+    PREPARE_JOURNAL,
+    CLEAN_JOURNAL,
 }
 
 internal enum class VaultFeedback {
@@ -126,6 +128,16 @@ class VaultViewModel @Inject constructor(@FfiDispatcher dispatcher: CoroutineDis
     internal fun rotateRecipient(reviewed: VaultStatus) {
         if (uiState.value.status === reviewed)
             operations.run(VaultOperation.ROTATE_RECIPIENT) { rotateRecipientSeed() }
+    }
+
+    internal fun prepare(reviewed: VaultStatus) {
+        if (uiState.value.status === reviewed && reviewed.journal == null)
+            operations.run(VaultOperation.PREPARE_JOURNAL) { prepareJournal() }
+    }
+
+    internal fun clean(reviewed: VaultStatus) {
+        if (uiState.value.status === reviewed && (reviewed.journalCapacity?.removableBytes ?: 0u) > 0u)
+            operations.run(VaultOperation.CLEAN_JOURNAL) { cleanJournal() }
     }
 
     internal fun verifySeed() = operations.run(VaultOperation.VERIFY) { verifyRecipientSeed() }

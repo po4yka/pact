@@ -24,6 +24,34 @@ import org.junit.Test
 @OptIn(ExperimentalCoroutinesApi::class)
 class VaultViewModelTest {
     @Test
+    fun journalPreparationIsExplicitAndBoundToOneSnapshot() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        Dispatchers.setMain(dispatcher)
+        try {
+            val session = RecordingVault()
+            val model = VaultViewModel(dispatcher)
+            val snapshot = VaultStatus(1uL, "Home", 1uL, null)
+            session.answer.complete(snapshot)
+            model.enterForeground { session }
+            model.unlock()
+            testScheduler.runCurrent()
+            model.prepare(VaultStatus(1uL, "Home", 1uL, null))
+            testScheduler.runCurrent()
+            assertEquals(0, session.migrations)
+            model.prepare(snapshot)
+            model.prepare(snapshot)
+            testScheduler.runCurrent()
+            model.lock()
+            model.prepare(snapshot)
+            testScheduler.runCurrent()
+            assertEquals(1, session.migrations)
+            assertNull(model.uiState.value.status)
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
+    @Test
     fun reopenedLessonSurvivesActivityReplacementUntilClosed() = runTest {
         val model = VaultViewModel(StandardTestDispatcher(testScheduler))
         val setup = VaultUiState(entry = VaultEntry.RESUME)
@@ -386,7 +414,11 @@ private class RecordingVault : VaultSession {
 
     override suspend fun createVault() = unlockVault()
 
-    override suspend fun prepareJournal() = answer.await()
+    var migrations = 0
+    override suspend fun prepareJournal(): VaultStatus {
+        migrations++
+        return answer.await()
+    }
 
     override suspend fun cleanJournal() = answer.await()
 

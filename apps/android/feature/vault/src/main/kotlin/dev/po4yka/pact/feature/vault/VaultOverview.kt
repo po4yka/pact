@@ -74,6 +74,7 @@ internal enum class VaultSection(val title: Int) {
     NAME(R.string.vault_label),
     DATA(R.string.vault_data),
     INCOMING(R.string.vault_incoming),
+    JOURNAL(R.string.journal_title),
 }
 
 private const val OVERVIEW_WIDTH_FRACTION = 0.46f
@@ -272,6 +273,13 @@ private fun Overview(
             KeyLink(active, VaultSection.INCOMING, state.status.recipientGeneration, open)
         }
         HapticPreferences(state.hapticsEnabled, state.onHapticsChange)
+        OverviewLink(active, VaultSection.JOURNAL, open) {
+            Text(
+                stringResource(R.string.journal_title),
+                Modifier.weight(1f),
+                style = MaterialTheme.typography.titleMedium,
+            )
+        }
     }
 }
 
@@ -381,7 +389,7 @@ private fun OverviewLink(
         onClick = { open(section) },
         shape =
             when (section) {
-                VaultSection.NAME -> shape
+                VaultSection.NAME, VaultSection.JOURNAL -> shape
                 VaultSection.DATA ->
                     shape.copy(bottomStart = CornerSize(6.dp), bottomEnd = CornerSize(6.dp))
                 VaultSection.INCOMING ->
