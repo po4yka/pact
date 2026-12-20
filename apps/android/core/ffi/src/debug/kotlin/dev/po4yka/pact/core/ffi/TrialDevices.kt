@@ -2,6 +2,8 @@
 
 package dev.po4yka.pact.core.ffi
 
+import dev.po4yka.pact.core.ffi.generated.trial.TrialDeviceLink
+
 public interface DeviceRotations {
     public suspend fun currentRotation(contact: SavedContact): DeviceRotation
 
@@ -50,10 +52,15 @@ public interface DeviceEnrollment :
 
     public suspend fun admitDevice(secondary: SavedContact, proof: ByteArray): ByteArray
 
+    public suspend fun inspectDevice(event: ByteArray): DeviceAssociation
+
     public suspend fun acceptDevice(event: ByteArray)
 
     public suspend fun deviceLinks(): List<DeviceAssociation>
 }
+
+internal fun TrialDeviceLink.display(): DeviceAssociation =
+    DeviceAssociation(primaryName, primaryId, secondaryName, secondaryId, event)
 
 public class DeviceAssociation(
     public val primaryName: String,

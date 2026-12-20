@@ -35,6 +35,7 @@ public enum class SigningAction(public val management: Boolean = false) {
     Introduction(true),
     Rotation(true),
     TrustUpdate(true),
+    TrustPolicy(true),
     RemoteProof,
     RemoteManagement(true),
     Witness(true),

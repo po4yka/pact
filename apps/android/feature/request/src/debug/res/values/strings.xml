@@ -30,13 +30,13 @@ Second %3$s · %4$s</string>
     <string name="device_resend">Send signed link again</string>
     <string name="device_select">Select your other phone in Contacts first.</string>
     <string name="device_proof">New phone · Create proof</string>
-    <string name="device_proof_confirm">Prove control of both pairs of keys to %1$s? Continue only if you own both phones. Expect two prompts for each pair.</string>
+    <string name="device_proof_confirm">Prove control of both pairs of keys to %1$s? This primary phone will be able to restrict or revoke this phone after linking. Continue only if you own both phones. Expect two prompts for each pair.</string>
     <string name="device_proof_ready">Send this proof to your primary phone. The file identifies both devices.</string>
     <string name="device_admit">Primary phone · Open proof</string>
-    <string name="device_admit_confirm">Sign a link to %1$s? Link only your own phone. It keeps its own keys and must pair separately with each contact.</string>
+    <string name="device_admit_confirm">Sign a link to %1$s? Link only your own phone. You can then restrict or revoke it. Each contact must still pair separately.</string>
     <string name="device_event_ready">Send this signed file to the new phone. It identifies both phones. Each recipient must pair with both phones separately.</string>
     <string name="device_accept">Open a signed link</string>
-    <string name="device_accept_confirm">Check the signed link against the devices already paired here? This grants no permissions.</string>
+    <string name="device_accept_confirm">Check both IDs. The primary phone can restrict or permanently revoke the second phone through signed updates. Each contact must verify these updates separately. Save this link?</string>
     <string name="device_accepted">Signed link verified and saved.</string>
     <string name="device_failed">Could not verify the link. Check the selected device, pairing and file.</string>
     <string name="device_save">Save .pactdevice</string>
@@ -221,4 +221,6 @@ Second %3$s · %4$s</string>
     <string name="policy_failed">Could not verify the change. Check both devices, the signed link and the selected file.</string>
     <string name="policy_queued">Filling a gap can also activate these saved changes:</string>
     <string name="policy_confirm">Save this signed update? A new change ends affected requests and can restrict or permanently block the second phone.</string>
+    <string name="policy_sign">Sign this change? It ends affected requests. Send the signed file to the second phone and each contact that knows both phones.</string>
+    <string name="policy_remove">This cannot be undone. It ends affected requests. Sign only if this is the phone to revoke. Send the file to each contact that knows both phones.</string>
 </resources>

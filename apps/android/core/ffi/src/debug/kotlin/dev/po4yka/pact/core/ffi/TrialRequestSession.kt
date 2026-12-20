@@ -217,16 +217,19 @@ internal class TrialRequestSession(
     }
 
     override suspend fun deviceLinks(): List<DeviceAssociation> = call {
-        it.deviceLinks().map { link ->
-            DeviceAssociation(
-                link.primaryName,
-                link.primaryId,
-                link.secondaryName,
-                link.secondaryId,
-                link.event,
-            )
-        }
+        it.deviceLinks().map { link -> link.display() }
     }
+
+    override suspend fun inspectDevice(event: ByteArray): DeviceAssociation = call {
+        it.inspectDevice(event).display()
+    }
+
+    override suspend fun changeTrust(link: TrustHistory, permission: TrustPermission): ByteArray =
+        call {
+            signing(SigningAction.TrustPolicy) {
+                it.changeTrust(link.primaryId, link.secondaryId, permission.wire, native)
+            }
+        }
 
     override suspend fun replacementPlan(): ReplacementPlan? = call {
         it.replacementPlan()?.let { plan ->

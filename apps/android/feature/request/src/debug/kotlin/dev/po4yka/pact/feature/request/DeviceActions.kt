@@ -141,14 +141,40 @@ private fun EnrollmentActions(
             output(DeviceDocument(R.string.device_event_ready, event))
         }
     } else Text(stringResource(R.string.device_select))
-    OpenDeviceDocument(
-        R.string.device_accept,
-        stringResource(R.string.device_accept_confirm),
-        operation,
-    ) { event ->
-        devices.acceptDevice(event)
-        updated(devices.deviceLinks())
-        operation.notice = R.string.device_accepted
+    var candidate by remember { mutableStateOf<DeviceAssociation?>(null) }
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val open = documentPicker { uri ->
+        scope.launch {
+            attemptTransfer({ operation.notice = R.string.device_failed }) {
+                val file = context.readDocument(uri, Document.Device)
+                operation.run(R.string.device_failed) {
+                    candidate = devices.inspectDevice(file)
+                }
+            }
+        }
+    }
+    TransferButton(R.string.device_accept, open)
+    candidate?.let { link ->
+        val phones =
+            stringResource(
+                R.string.policy_devices,
+                link.primaryName,
+                link.primaryId,
+                link.secondaryName,
+                link.secondaryId,
+            )
+        TrustConfirmation(
+            phones + "\n" + stringResource(R.string.device_accept_confirm),
+            { candidate = null },
+        ) {
+            candidate = null
+            operation.run(R.string.device_failed) {
+                devices.acceptDevice(link.event)
+                updated(devices.deviceLinks())
+                operation.notice = R.string.device_accepted
+            }
+        }
     }
 }
 

@@ -7,6 +7,8 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 
 public interface TrustHistoryReader {
+    public suspend fun changeTrust(link: TrustHistory, permission: TrustPermission): ByteArray
+
     public suspend fun trustHistory(): List<TrustHistory>
 
     public suspend fun inspectTrust(packet: ByteArray): TrustHistory

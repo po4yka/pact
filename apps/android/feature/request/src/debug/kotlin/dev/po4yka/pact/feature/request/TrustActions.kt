@@ -104,6 +104,10 @@ internal fun TrustActions(
                         if (link.localSecondary)
                             Text(stringResource(R.string.policy_this), Modifier.sensitiveData())
                         Text(status(link), Modifier.sensitiveData())
+                        ManageTrust(devices, operation, link) { packet, refreshed ->
+                            history = refreshed
+                            output(DeviceDocument(R.string.policy_share, packet))
+                        }
                         link.events.forEach { event ->
                             Text(summary(event), Modifier.sensitiveData())
                             TransferButton(R.string.policy_send) {
@@ -147,7 +151,7 @@ internal fun TrustActions(
 }
 
 @Composable
-private fun TrustConfirmation(body: String, cancel: () -> Unit, accept: () -> Unit) {
+internal fun TrustConfirmation(body: String, cancel: () -> Unit, accept: () -> Unit) {
     AlertDialog(
         onDismissRequest = cancel,
         text = { Text(body, Modifier.verticalScroll(rememberScrollState()).sensitiveData()) },
@@ -157,4 +161,40 @@ private fun TrustConfirmation(body: String, cancel: () -> Unit, accept: () -> Un
         },
         dismissButton = { TransferButton(R.string.confirm_cancel, cancel) },
     )
+}
+
+@Composable
+private fun ManageTrust(
+    devices: DeviceEnrollment,
+    operation: DirectoryOperation,
+    link: TrustHistory,
+    changed: (ByteArray, List<TrustHistory>) -> Unit,
+) {
+    if (!link.canManage) return
+    var choice by remember(link) { mutableStateOf<TrustPermission?>(null) }
+    val active = link.events.last().permission
+    TrustPermission.entries
+        .filter { it != TrustPermission.Linked && it != active }
+        .forEach { permission ->
+            TransferButton(permission.label) { choice = permission }
+        }
+    choice?.let { permission ->
+        val warning =
+            if (permission == TrustPermission.Revoked) R.string.policy_remove
+            else R.string.policy_sign
+        TrustConfirmation(
+            identity(link) +
+                "\n" +
+                stringResource(permission.label) +
+                "\n" +
+                stringResource(warning),
+            { choice = null },
+        ) {
+            choice = null
+            operation.run(R.string.policy_failed) {
+                val packet = devices.changeTrust(link, permission)
+                changed(packet, devices.trustHistory())
+            }
+        }
+    }
 }
