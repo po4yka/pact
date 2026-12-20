@@ -362,7 +362,7 @@ class InboxModel(
 
     internal fun cancel() = directory.cancel()
 
-    internal fun journal() = directory.journal()
+    internal fun journal(contact: SavedContact? = null) = directory.journal(contact)
 
     internal fun clearHistory() = directory.clearHistory()
 

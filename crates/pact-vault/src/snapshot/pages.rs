@@ -11,6 +11,17 @@ const FIRST_INDEX: u64 = 306;
 pub(super) const LAST_KIND: u64 = 320;
 
 impl Record {
+    pub(super) fn remove(&self, db: &Connection) -> Result<()> {
+        if db
+            .execute("DELETE FROM records WHERE id=?1", params![self.id])
+            .map_err(|_| STORAGE)?
+            != 1
+        {
+            return Err(INVALID);
+        }
+        Ok(())
+    }
+
     fn store(
         &self,
         db: &Connection,
@@ -152,8 +163,8 @@ impl Snapshot {
                 value: Zeroizing::new(index.finish()),
             });
         }
-        if indexes.len() < self.pages.len() {
-            return Err(INVALID);
+        for old in self.pages.iter().skip(indexes.len()) {
+            old.remove(db)?;
         }
         self.pages = indexes;
         let mut roots: Vec<_> = self

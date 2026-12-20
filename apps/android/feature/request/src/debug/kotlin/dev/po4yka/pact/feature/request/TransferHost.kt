@@ -59,6 +59,7 @@ fun transferSlots(
                     if (directory) {
                         ManagementTools(model, book, radio, haptics)
                     } else {
+                        RecoveryActions(model, book)
                         ReceiveFiles(
                             model,
                             book,

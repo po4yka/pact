@@ -85,12 +85,14 @@ public final class SavedInbox {
                 guard generation == start else { return nil }
                 switch action {
                 case .changeTrust, .accept, .admit, .applyTrust, .rotateDevice, .restore,
-                    .advanceIntroduction, .applyReport,
+                    .introduceContact, .advanceIntroduction, .cancelIntroduction, .applyReport,
+                    .remote,
                     .startRotation,
                     .advanceRotation:
                     let refreshed = try await session.perform(.list, reason: "")
                     guard generation == start else { return nil }
-                    let nextTrust = try await ContactTrust.read(session)
+                    let nextTrust =
+                        refreshed.hasIdentity ? try await ContactTrust.read(session) : .empty
                     guard generation == start else { return nil }
                     trust = nextTrust
                     snapshot = refreshed

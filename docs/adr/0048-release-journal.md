@@ -2,38 +2,60 @@
 
 # 48. Local journal for the release vault
 
-Status: implemented storage candidate for P5-A. The [release conditions](../RELEASE-READINESS.md) stay open. This change does not admit any protocol profile.
+Status: implemented storage candidate through P7. The [release conditions](../RELEASE-READINESS.md) stay open. This change does not admit any protocol profile.
 
 ## Boundary
 
-The [vault controller](../../crates/pact-vault/src/controller/journal.rs) owns the transaction. It takes a typed contact pin, trust change, request or outcome from Rust. Validation of the wire evidence, user consent, clock continuity and profile admission remain the responsibility of the exchange layer. The release clients have no call to submit these entries. Never use this store as proof that a signature was verified.
+The [vault controller](../../crates/pact-vault/src/controller/journal.rs) owns the transaction. It takes a typed contact pin, trust change, request or outcome from Rust. The exchange layer must verify the wire evidence, signed time profile, user consent and profile admission. The vault checks the local time budget for new requests. The release clients have no call to submit these entries. Never use this store as proof that a signature was verified.
 
-On iOS and Android the caller can explicitly prepare the local journal in an unlocked session. The clients receive a view of the committed restrictions and operation phases with the vault status. An absent journal means schema 2. An empty list means schema 3 with no contacts. A label is for display only. The view contains no packet, key, grant or resume token. There is no automatic upgrade on unlock or user interface to start production exchange.
+On iOS and Android the caller can prepare or clean the local journal in an unlocked session. [UniFFI](../../crates/pact-ffi/src/journal.rs) returns the restrictions in commit order, operation phases, suggested next actions, packet removal flags and capacity in the vault status. An absent journal means schema 2. An empty list means schema 3 with no contacts. A label is for display only. The view contains no packet, key, grant or resume token. There is no automatic upgrade on unlock or user interface to start production exchange.
 
 ## Atomic upgrade
 
 1. Authenticate [schema 2](../VAULT-AND-ARCHIVE.md#local-schema-version-2), the recipient index and the rollback anchor. Refuse a nonempty Stage B root. Do not read a trial file.
 2. On explicit preparation or the first entry, acquire the immediate transaction and compare the complete bootstrap again. Preserve the five existing records. Write the journal pages, manifest version 3 and SQLite user version 3 in that transaction. Increment the snapshot counter once. Reopen the snapshot before commit.
-3. After commit, read the database again. Verify the expected bootstrap and update the anchor before returning any result. After an uncertain outcome, reopen the vault and inspect the durable state. Repeat delivery with the original entry.
-4. A second preparation does not rewrite the journal. An older app cannot read the upgraded database. Do not downgrade the schema number, reset the vault or delete a key after a failed open.
+3. After commit, read the database again. Verify the expected bootstrap and update the anchor before returning any result. After an uncertain outcome, reopen the vault and inspect the durable state. Use only the original packet for a permitted retry.
+4. A second preparation does not repeat the migration. It can save time progress, expiry or cleanup. An older app cannot read the upgraded database. Do not downgrade the schema number, reset the vault or delete a key after a failed open.
 
-## State and limits
+## State and recovery
 
 The [journal codec](../../crates/pact-vault/src/journal/codec.rs) stores a version and an ordered event list in canonical CBOR. Decoding replays each transition. A relationship pins one device and bundle. A trust change must name the previous head and a new head. A new head ends pending operations and blocks delivery under the old head. Revocation is final.
 
-Each contact has at most one pending operation. The request ID is unique across the vault. An exact duplicate returns the current state without another event. Reuse with different bytes, a second decision or an answer at the deadline fails.
+Each contact has at most one pending operation. The request ID is unique across the vault. While the exact bytes and time policy are available, a duplicate returns the current state without another event. After cleanup the retained ID still prevents replay. Reuse with different bytes, a second decision or an answer at the deadline fails.
 
-After authorization, Rust reads the current Unix second from the platform clock on unlock, recovery, entry submission and repeat delivery. A time from the caller sets a lower bound. A failed time reading stops the operation. Rust saves expiry even when the requested action fails because its deadline has passed. If confirmation crosses another deadline during repeat delivery, Rust saves that expiry before it returns a result. Each additional write closes at least one more request or reply. A live incoming request needs a new review. The exchange layer must still verify clock continuity.
+[Operation guidance](../../crates/pact-ffi/src/lifecycle.rs) is available to both clients. A draft, prepared terms or an interrupted authorization need a new review. An uncertain write requires the user to reopen the vault. A suspension requires a trust check. Transient stages carry no durable grant. A pending incoming request needs review. An outgoing request without a decision waits for a reply. A decision with a saved, routable reply can suggest a delivery retry. This suggestion cannot authorize a transfer. The caller must check again under a fresh lease.
+
+## Clock continuity
+
+After authorization, Rust reads the Unix second on journal preparation, unlock, cleanup, recovery, entry submission and repeat delivery. Unlock and preparation of schema 2 need no journal clock. Rust uses the platform UTC reading to check for clock rollback. A later time from the caller can only shorten the remaining time. A failed time callback stops the operation. If the callback fails after a commit during repeat delivery, Rust reports an unknown outcome. Rust saves expiry even when the requested action fails because its deadline has passed. During repeat delivery it checks again after a write and saves any further expiry before it returns a result.
+
+For new requests, `Vault::record` uses the interactive rule. Only Rust can call `Vault::begin_timed` with an explicit [time policy](../../crates/pact-vault/src/journal/timing.rs). The caller must verify that the signed terms allow the policy. The local budget cannot exceed five minutes for an interactive request or 24 hours for a deferred request. The two limits do not admit a release profile.
+
+The first observation requires a nonzero boot identifier. Each checkpoint stores the request ID, policy, UTC second, boot identifier, monotonic milliseconds and remaining milliseconds. On the same boot subtract elapsed time from the saved budget. On a new boot close an interactive operation. For a deferred operation subtract elapsed UTC seconds from the previous budget. In both cases cap the result at the time to the UTC deadline. A backward UTC reading, a decrease in monotonic time on the same boot or missing boot evidence closes the window. Expiry closes a pending operation and blocks repeat delivery of a saved reply. It keeps the decision. An exact retry cannot reset the budget.
 
 For repeat delivery, Rust reads the saved packet and outbound route index under the same vault lease. The capsule reference, profile, direction, relationship, device and bundle must match the current outbound route and contact. Rust also checks the deadline and trust head. It never signs a second answer. A committed decision stays in history after the delivery window closes.
 
-The journal keeps the original format `[1, events]` until a saved reply reaches its deadline. It then uses `[2, cutoff, events]`. The cutoff is an eight-byte, big-endian Unix second. It records the latest observed deadline of a saved incoming request with a reply. Reserve nine encoded bytes for this field. Reject a cutoff without a matching reply or with an open request due at or before the cutoff. A clock rollback cannot reopen delivery through that cutoff. Both formats use manifest version 3.
+## Local formats and limits
 
-A journal has at most 512 events and 1,200,000 encoded bytes. The storage limit per request or reply is 16,384 bytes. These are local bounds, not wire limits. The writer reserves one reply per open operation and one revocation per non-revoked contact. On exhaustion it rejects the write. It does not evict old IDs or reuse a slot. History pruning, the retention policy and the final capacity for production traffic need review before Stage C.
+All four journal formats use manifest version 3. A reader must support the format before it can open the journal.
+
+| Local CBOR array | Use |
+| --- | --- |
+| `[1, events]` | Original journal without a closed reply deadline. |
+| `[2, cutoff, events]` | A reply to an incoming request has reached its deadline. |
+| `[3, cutoff, events]` | Cleanup removed one or more packet bodies. |
+| `[4, cutoff, events, clocks]` | One or more requests have time checkpoints. This format also supports cleanup. |
+
+The cutoff is an eight-byte, big-endian Unix second. It records the latest observed deadline of a saved incoming request with a reply. In formats 3 and 4 zero means no cutoff. Reject a nonzero cutoff without a matching reply or with an open request due at or before the cutoff. A clock rollback cannot reopen delivery through that cutoff. Existing requests without a checkpoint retain their UTC deadline. Reading them cannot establish boot continuity. The exchange layer must reject any use that requires missing evidence. The vault never infers a signed time profile from a stored deadline.
+
+A journal has at most 512 events and 1,200,000 encoded bytes. The local storage limit per request or reply is 16,384 bytes. The writer reserves one reply per open operation, one revocation per non-revoked contact and space for the cutoff. The capacity report shows used and reserved events and bytes. The warning starts when either total reaches 90 percent of its limit. A write that would exceed a limit fails.
+
+[Retention](../../crates/pact-vault/src/journal/retention.rs) removes closed packet bodies at the first journal update or unlock at least 90 days after the request deadline. There is no background timer. Explicit cleanup removes eligible bodies earlier. It preserves pending requests and replies whose delivery window remains open. The transaction removes unused pages and keeps contact pins, trust changes, request IDs, deadlines and outcomes. Cleanup can release encoded bytes. It never frees event slots or permits reuse of an ID. The estimate counts removable packet bytes only. It cannot predict the physical file size or prove erasure of old storage blocks. Production capacity and retention still need review before Stage C.
 
 ## Verification
 
 - [Database tests](../../crates/pact-vault/src/controller/tests/journal.rs) cover migration, key rotation, replay, stale trust, schema mismatch and process exit on either side of commit. [Storage failures](../../crates/pact-vault/src/controller/tests/faults.rs) cover a full SQLite database, a blocked WAL and an interrupted write.
+- [Clock tests](../../crates/pact-vault/src/controller/tests/journal/timing.rs) cover process restart, reboot, a missing clock, rollback and an exact retry. [Cleanup tests](../../crates/pact-vault/src/controller/tests/journal/cleanup.rs) check replay protection, live replies, the retention deadline and page removal.
 - [Trial compatibility](../../crates/pact-trial/src/tests/persistence/compatibility.rs) concerns only the trial journal and archive. It does not import old authority into the release vault.
 - [Shared display cases](../../crates/pact-test-vectors/src/lib.rs) exercise payment terms and deadlines. They do not freeze protocol vectors.
 - The [packaging checks](../../tools/packaging/README.md) inspect the final unsigned products and the Rust feature graph. A marker scan can detect known inclusions. It cannot certify the absence of all test code.

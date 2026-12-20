@@ -969,6 +969,10 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_select(
     ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_set_contact_alias(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_recovery_tasks(
+    ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_remote_pair(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_apply_revocation(
@@ -1172,6 +1176,10 @@ internal object UniffiLib {
     external fun uniffi_pact_trial_fn_method_trialexchange_history(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_select(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_set_contact_alias(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,`alias`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): Unit
+    external fun uniffi_pact_trial_fn_method_trialexchange_recovery_tasks(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_remote_pair(`ptr`: Long,`action`: RustBuffer.ByValue,`input`: RustBuffer.ByValue,`text`: RustBuffer.ByValue,`witness`: RustBuffer.ByValue,`signer`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
@@ -1563,6 +1571,12 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_select() and 0xFFFF) != 36176) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_set_contact_alias() and 0xFFFF) != 24893) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_recovery_tasks() and 0xFFFF) != 18492) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_remote_pair() and 0xFFFF) != 54483) {
@@ -2933,6 +2947,24 @@ public interface TrialExchangeInterface {
     fun `select`(`relationshipId`: kotlin.ByteArray): TrialResume
 
     /**
+     * Changes a private display label. Pass no label to remove it.
+     *
+     * # Errors
+     *
+     * Rejects unknown and revoked contacts, invalid names and failed commits.
+     */
+    fun `setContactAlias`(`relationshipId`: kotlin.ByteArray, `alias`: kotlin.String?)
+
+    /**
+     * Lists only live work after the normal clock and storage checks.
+     * The caller must reselect the relationship before any transfer.
+     *
+     * # Errors
+     * Fails on a lock, a stale journal or an invalid operation.
+     */
+    fun `recoveryTasks`(): List<TrialRecoveryTask>
+
+    /**
      * Applies one user action to the encrypted journal. The witness id is local.
      *
      * # Errors
@@ -4248,6 +4280,49 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
         it,
 
         FfiConverterByteArray.lower(`relationshipId`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Changes a private display label. Pass no label to remove it.
+     *
+     * # Errors
+     *
+     * Rejects unknown and revoked contacts, invalid names and failed commits.
+     */
+    @Throws(TrialException::class)override fun `setContactAlias`(`relationshipId`: kotlin.ByteArray, `alias`: kotlin.String?)
+        =
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_set_contact_alias(
+        it,
+
+        FfiConverterByteArray.lower(`relationshipId`),
+        FfiConverterOptionalString.lower(`alias`),_status)
+}
+    }
+
+
+
+
+    /**
+     * Lists only live work after the normal clock and storage checks.
+     * The caller must reselect the relationship before any transfer.
+     *
+     * # Errors
+     * Fails on a lock, a stale journal or an invalid operation.
+     */
+    @Throws(TrialException::class)override fun `recoveryTasks`(): List<TrialRecoveryTask> {
+            return FfiConverterSequenceTypeTrialRecoveryTask.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_recovery_tasks(
+        it,
+        _status)
 }
     }
     )
@@ -5657,6 +5732,11 @@ data class TrialContact (
      * The hash of the trust head of the peer (64 bytes).
      */
     val `trustHash`: kotlin.ByteArray
+    ,
+    /**
+     * A local label. Never part of a signed card or a peer identity.
+     */
+    val `localAlias`: kotlin.String?
 
 ){
 
@@ -5679,6 +5759,7 @@ public object FfiConverterTypeTrialContact: FfiConverterRustBuffer<TrialContact>
             FfiConverterByteArray.read(buf),
             FfiConverterULong.read(buf),
             FfiConverterByteArray.read(buf),
+            FfiConverterOptionalString.read(buf),
         )
     }
 
@@ -5688,7 +5769,8 @@ public object FfiConverterTypeTrialContact: FfiConverterRustBuffer<TrialContact>
             FfiConverterString.allocationSize(value.`deviceName`) +
             FfiConverterByteArray.allocationSize(value.`relationshipId`) +
             FfiConverterULong.allocationSize(value.`trustVersion`) +
-            FfiConverterByteArray.allocationSize(value.`trustHash`)
+            FfiConverterByteArray.allocationSize(value.`trustHash`) +
+            FfiConverterOptionalString.allocationSize(value.`localAlias`)
     )
 
     override fun write(value: TrialContact, buf: ByteBuffer) {
@@ -5698,6 +5780,7 @@ public object FfiConverterTypeTrialContact: FfiConverterRustBuffer<TrialContact>
             FfiConverterByteArray.write(value.`relationshipId`, buf)
             FfiConverterULong.write(value.`trustVersion`, buf)
             FfiConverterByteArray.write(value.`trustHash`, buf)
+            FfiConverterOptionalString.write(value.`localAlias`, buf)
     }
 }
 
@@ -6539,6 +6622,53 @@ public object FfiConverterTypeTrialRecovery: FfiConverterRustBuffer<TrialRecover
             FfiConverterSequenceTypeTrialRecoveredContact.write(value.`contacts`, buf)
             FfiConverterSequenceTypeTrialHistory.write(value.`history`, buf)
             FfiConverterOptionalBoolean.write(value.`haptics`, buf)
+    }
+}
+
+
+
+/**
+ * A recovery hint without terms, packets, keys or authority.
+ */
+data class TrialRecoveryTask (
+    /**
+     * Pinned relationship. Empty for a directory-wide task.
+     */
+    val `relationshipId`: kotlin.ByteArray
+    ,
+    /**
+     * What to inspect after another check of the current state.
+     */
+    val `kind`: TrialRecoveryKind
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialRecoveryTask: FfiConverterRustBuffer<TrialRecoveryTask> {
+    override fun read(buf: ByteBuffer): TrialRecoveryTask {
+        return TrialRecoveryTask(
+            FfiConverterByteArray.read(buf),
+            FfiConverterTypeTrialRecoveryKind.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialRecoveryTask) = (
+            FfiConverterByteArray.allocationSize(value.`relationshipId`) +
+            FfiConverterTypeTrialRecoveryKind.allocationSize(value.`kind`)
+    )
+
+    override fun write(value: TrialRecoveryTask, buf: ByteBuffer) {
+            FfiConverterByteArray.write(value.`relationshipId`, buf)
+            FfiConverterTypeTrialRecoveryKind.write(value.`kind`, buf)
     }
 }
 
@@ -8262,6 +8392,69 @@ public object FfiConverterTypeTrialQrKind: FfiConverterRustBuffer<TrialQrKind> {
 
 
 /**
+ * A destination in the unlocked trial. It does not authorize an operation.
+ */
+
+enum class TrialRecoveryKind {
+
+    /**
+     * Review the saved incoming request.
+     */
+    REVIEW,
+    /**
+     * Only a response can use the old route.
+     */
+    AWAIT_REPLY,
+    /**
+     * Check the original request before another handoff.
+     */
+    RESEND_REQUEST,
+    /**
+     * Check the original signed answer before another handoff.
+     */
+    RESEND_REPLY,
+    /**
+     * Resume the current remote invitation.
+     */
+    REMOTE_PAIRING,
+    /**
+     * Inspect a pending key generation or challenge.
+     */
+    ROTATION,
+    /**
+     * Resume the introduction procedure.
+     */
+    INTRODUCTION;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialRecoveryKind: FfiConverterRustBuffer<TrialRecoveryKind> {
+    override fun read(buf: ByteBuffer) = try {
+        TrialRecoveryKind.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: TrialRecoveryKind) = 4UL
+
+    override fun write(value: TrialRecoveryKind, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
  * An explicit step. Only Sign and Endorse can prompt for signatures.
  */
 
@@ -9728,6 +9921,34 @@ public object FfiConverterSequenceTypeTrialRecoveredContact: FfiConverterRustBuf
         buf.putInt(value.size)
         value.iterator().forEach {
             FfiConverterTypeTrialRecoveredContact.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeTrialRecoveryTask: FfiConverterRustBuffer<List<TrialRecoveryTask>> {
+    override fun read(buf: ByteBuffer): List<TrialRecoveryTask> {
+        val len = buf.getInt()
+        return List<TrialRecoveryTask>(len) {
+            FfiConverterTypeTrialRecoveryTask.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<TrialRecoveryTask>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeTrialRecoveryTask.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<TrialRecoveryTask>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeTrialRecoveryTask.write(it, buf)
         }
     }
 }

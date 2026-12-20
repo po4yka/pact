@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 mod actions;
+mod aliases;
 mod circle;
 mod compatibility;
 mod deferred;
@@ -9,8 +10,10 @@ mod emergency;
 mod introduction;
 mod notifications;
 mod recovery;
+mod relay;
 mod remote;
 mod rotation;
+mod tasks;
 mod transfer;
 mod trust;
 

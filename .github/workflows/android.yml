@@ -57,7 +57,7 @@ jobs:
         run: ./gradlew -Ppact.ktfmt=true ktfmtCheck
 
       - name: Build, Android Lint, and module rules
-        run: ./gradlew --warning-mode=fail assembleDebug :app:assembleDebugAndroidTest :core:platform:assembleDebugAndroidTest :app:lintRelease checkModuleRules
+        run: ./gradlew --warning-mode=fail assembleDebug :app:assembleDebugAndroidTest :core:ffi:assembleDebugAndroidTest :core:platform:assembleDebugAndroidTest :app:lintRelease checkModuleRules
 
       - name: Build and test the separate Stage B application
         run: |

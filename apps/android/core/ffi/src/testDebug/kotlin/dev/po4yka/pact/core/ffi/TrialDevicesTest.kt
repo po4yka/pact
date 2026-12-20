@@ -3,6 +3,8 @@
 package dev.po4yka.pact.core.ffi
 
 import dev.po4yka.pact.core.ffi.generated.trial.TrialContact
+import dev.po4yka.pact.core.ffi.generated.trial.TrialRecoveryKind
+import dev.po4yka.pact.core.ffi.generated.trial.TrialRecoveryTask
 import dev.po4yka.pact.core.ffi.generated.trial.TrialRemoteVerification
 import java.time.Instant
 import org.junit.Assert.assertEquals
@@ -23,13 +25,26 @@ class TrialDevicesTest {
     @Test
     fun keepTheChannelAndVerificationTimeOnlyForRemoteContacts() {
         val checked = TrialRemoteVerification("Telegram", VERIFIED_AT_MILLIS.toULong())
-        val contact = TrialContact(checked, "id", "Phone", ByteArray(32), 1uL, ByteArray(64))
+        val contact = TrialContact(checked, "id", "Phone", ByteArray(32), 1uL, ByteArray(64), null)
         val remote = contact.toModel()
+        assertEquals("Desk", contact.copy(localAlias = "Desk").toModel().localAlias)
         assertEquals("Telegram", remote.remote)
         assertEquals(Instant.ofEpochMilli(VERIFIED_AT_MILLIS), remote.verifiedAt)
         val inPerson = contact.copy(remote = null).toModel()
         assertEquals(null, inPerson.remote)
         assertEquals(null, inPerson.verifiedAt)
+    }
+
+    @Test
+    fun rotationPausesOnlyTheMatchingContactWithoutChangingTrust() {
+        val contact = TrialContact(null, "id", "Phone", byteArrayOf(1), 1uL, ByteArray(64), null)
+        val task = TrialRecoveryTask(byteArrayOf(1), TrialRecoveryKind.ROTATION)
+        val pending = contact.toModel(tasks = listOf(task))
+        assertEquals(true, pending.rotationPending)
+        assertEquals(ContactAccess.Ordinary, pending.access)
+        val other = task.copy(relationshipId = byteArrayOf(2))
+        val review = task.copy(kind = TrialRecoveryKind.REVIEW)
+        assertEquals(false, contact.toModel(tasks = listOf(other, review)).rotationPending)
     }
 
     @Test

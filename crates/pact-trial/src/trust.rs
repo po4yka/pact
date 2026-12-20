@@ -124,8 +124,9 @@ impl Journal {
         Ok(())
     }
 
-    pub(crate) fn read_events(&mut self, r: &mut Reader<'_>) -> Result<()> {
-        for _ in 0..r.array_up_to(32 * event::MAX_VERSION)? {
+    pub(crate) fn read_events(&mut self, r: &mut Reader<'_>, version: u64) -> Result<()> {
+        let minimum = u64::from(version == 6);
+        for _ in 0..r.array_in(minimum..=32 * event::MAX_VERSION)? {
             let (index, event) = Event::read(self, r.bytes(event::MAX_PACKET)?.to_vec())?;
             self.links
                 .get_mut(index)

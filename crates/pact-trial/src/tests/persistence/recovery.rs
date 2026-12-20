@@ -6,6 +6,9 @@ use crate::{TrialArchive, trial_check_archive, trial_payment_preview};
 fn export() -> TrialArchive {
     let (a, b) = (Phone::new(1), Phone::new(2));
     let id = a.link(&b).unwrap();
+    a.open()
+        .set_contact_alias(id.clone(), Some("Local only".into()))
+        .unwrap();
     let e = a.selected(&id);
     e.request_payment(draft()).unwrap();
     e.cancel_pending().unwrap();

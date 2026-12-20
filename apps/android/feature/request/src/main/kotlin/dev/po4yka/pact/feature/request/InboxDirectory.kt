@@ -77,7 +77,16 @@ internal class InboxDirectory(
         mutableState.update { state -> state.copy(message = InboxMessage.Cancelled) }
     }
 
-    fun journal() = withBook { mutableRoute.value = RequestRoute.History(it.history()) }
+    fun journal(contact: SavedContact?) {
+        val displayed = book.value ?: return
+        if (contact != null && contact !in displayed.devices) return
+        withBook {
+            val records = it.history()
+            currentCoroutineContext().ensureActive()
+            if (mutableRoute.value == RequestRoute.Inbox && book.value === displayed)
+                mutableRoute.value = RequestRoute.History(records, contact)
+        }
+    }
 
     fun clearHistory() = withBook {
         it.clearHistory()

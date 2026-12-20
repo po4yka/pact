@@ -46,7 +46,7 @@ impl Vault {
 }
 
 impl Operation<'_> {
-    fn clock(&self) -> Result<Option<BootTime>> {
+    pub(super) fn clock(&self) -> Result<Option<BootTime>> {
         let Some(now) = self.callback(|| (self.vault.clock)())? else {
             return Ok(None);
         };

@@ -31,3 +31,6 @@ pub fn rows<const N: usize>(text: &str) -> Result<Vec<[&str; N]>, usize> {
     }
     Ok(result)
 }
+
+/// Transient and committed states, with safe navigation after an interruption.
+pub const LIFECYCLE: &str = include_str!("../vectors/lifecycle.txt");

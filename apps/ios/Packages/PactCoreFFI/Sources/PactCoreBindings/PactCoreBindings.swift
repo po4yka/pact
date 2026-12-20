@@ -678,6 +678,14 @@ fileprivate struct FfiConverterTimestamp: FfiConverterRustBuffer {
 public protocol VaultControllerProtocol: AnyObject, Sendable {
 
     /**
+     * Remove closed packet bodies. Keep decisions and replay protection.
+     *
+     * # Errors
+     * Rejects a locked vault, absent journal or failed commit.
+     */
+    func cleanJournal() throws  -> VaultStatus
+
+    /**
      * Creates the first vault or completes authenticated initial setup after interruption.
      *
      * # Errors
@@ -833,6 +841,21 @@ public convenience init(directory: String, storage: SecureStorageProvider, files
 
 
 
+
+    /**
+     * Remove closed packet bodies. Keep decisions and replay protection.
+     *
+     * # Errors
+     * Rejects a locked vault, absent journal or failed commit.
+     */
+open func cleanJournal()throws  -> VaultStatus  {
+    return try  FfiConverterTypeVaultStatus_lift(try rustCallWithError(FfiConverterTypePactError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_ffi_fn_method_vaultcontroller_clean_journal(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
 
     /**
      * Creates the first vault or completes authenticated initial setup after interruption.
@@ -1260,6 +1283,145 @@ public func FfiConverterTypeCoreInfo_lift(_ buf: RustBuffer) throws -> CoreInfo 
 
 
 /**
+ * Storage counts include local event data only. They disclose no identifiers.
+ */
+public struct JournalCapacity: Equatable, Hashable {
+    /**
+     * Stored events, including replay evidence.
+     */
+    public let events: UInt32
+    /**
+     * Maximum number of committed events.
+     */
+    public let eventLimit: UInt32
+    /**
+     * Additional slots held for answers and revocations.
+     */
+    public let reservedEvents: UInt32
+    /**
+     * Encoded bytes before encryption.
+     */
+    public let bytes: UInt32
+    /**
+     * Maximum encoded bytes.
+     */
+    public let byteLimit: UInt32
+    /**
+     * Additional bytes held for completion and revocation.
+     */
+    public let reservedBytes: UInt32
+    /**
+     * Packet bytes available for manual removal.
+     */
+    public let removableBytes: UInt32
+    /**
+     * Retention in days after a packet deadline.
+     */
+    public let retentionDays: UInt32
+    /**
+     * Either count, with reservations, reached 90 percent.
+     */
+    public let nearLimit: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * Stored events, including replay evidence.
+         */events: UInt32,
+        /**
+         * Maximum number of committed events.
+         */eventLimit: UInt32,
+        /**
+         * Additional slots held for answers and revocations.
+         */reservedEvents: UInt32,
+        /**
+         * Encoded bytes before encryption.
+         */bytes: UInt32,
+        /**
+         * Maximum encoded bytes.
+         */byteLimit: UInt32,
+        /**
+         * Additional bytes held for completion and revocation.
+         */reservedBytes: UInt32,
+        /**
+         * Packet bytes available for manual removal.
+         */removableBytes: UInt32,
+        /**
+         * Retention in days after a packet deadline.
+         */retentionDays: UInt32,
+        /**
+         * Either count, with reservations, reached 90 percent.
+         */nearLimit: Bool) {
+        self.events = events
+        self.eventLimit = eventLimit
+        self.reservedEvents = reservedEvents
+        self.bytes = bytes
+        self.byteLimit = byteLimit
+        self.reservedBytes = reservedBytes
+        self.removableBytes = removableBytes
+        self.retentionDays = retentionDays
+        self.nearLimit = nearLimit
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension JournalCapacity: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeJournalCapacity: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> JournalCapacity {
+        return
+            try JournalCapacity(
+                events: FfiConverterUInt32.read(from: &buf),
+                eventLimit: FfiConverterUInt32.read(from: &buf),
+                reservedEvents: FfiConverterUInt32.read(from: &buf),
+                bytes: FfiConverterUInt32.read(from: &buf),
+                byteLimit: FfiConverterUInt32.read(from: &buf),
+                reservedBytes: FfiConverterUInt32.read(from: &buf),
+                removableBytes: FfiConverterUInt32.read(from: &buf),
+                retentionDays: FfiConverterUInt32.read(from: &buf),
+                nearLimit: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: JournalCapacity, into buf: inout [UInt8]) {
+        FfiConverterUInt32.write(value.events, into: &buf)
+        FfiConverterUInt32.write(value.eventLimit, into: &buf)
+        FfiConverterUInt32.write(value.reservedEvents, into: &buf)
+        FfiConverterUInt32.write(value.bytes, into: &buf)
+        FfiConverterUInt32.write(value.byteLimit, into: &buf)
+        FfiConverterUInt32.write(value.reservedBytes, into: &buf)
+        FfiConverterUInt32.write(value.removableBytes, into: &buf)
+        FfiConverterUInt32.write(value.retentionDays, into: &buf)
+        FfiConverterBool.write(value.nearLimit, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeJournalCapacity_lift(_ buf: RustBuffer) throws -> JournalCapacity {
+    return try FfiConverterTypeJournalCapacity.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeJournalCapacity_lower(_ value: JournalCapacity) -> RustBuffer {
+    return FfiConverterTypeJournalCapacity.lower(value)
+}
+
+
+/**
  * One contact with operations in commit order.
  */
 public struct JournalContact: Equatable, Hashable {
@@ -1271,6 +1433,10 @@ public struct JournalContact: Equatable, Hashable {
      * Current restriction.
      */
     public let access: JournalAccess
+    /**
+     * Ordered restrictions since the initial pin.
+     */
+    public let trustHistory: [JournalAccess]
     /**
      * Private operation states.
      */
@@ -1286,10 +1452,14 @@ public struct JournalContact: Equatable, Hashable {
          * Current restriction.
          */access: JournalAccess,
         /**
+         * Ordered restrictions since the initial pin.
+         */trustHistory: [JournalAccess],
+        /**
          * Private operation states.
          */operations: [JournalOperation]) {
         self.label = label
         self.access = access
+        self.trustHistory = trustHistory
         self.operations = operations
     }
 
@@ -1311,6 +1481,7 @@ public struct FfiConverterTypeJournalContact: FfiConverterRustBuffer {
             try JournalContact(
                 label: FfiConverterString.read(from: &buf),
                 access: FfiConverterTypeJournalAccess.read(from: &buf),
+                trustHistory: FfiConverterSequenceTypeJournalAccess.read(from: &buf),
                 operations: FfiConverterSequenceTypeJournalOperation.read(from: &buf)
         )
     }
@@ -1318,6 +1489,7 @@ public struct FfiConverterTypeJournalContact: FfiConverterRustBuffer {
     public static func write(_ value: JournalContact, into buf: inout [UInt8]) {
         FfiConverterString.write(value.label, into: &buf)
         FfiConverterTypeJournalAccess.write(value.access, into: &buf)
+        FfiConverterSequenceTypeJournalAccess.write(value.trustHistory, into: &buf)
         FfiConverterSequenceTypeJournalOperation.write(value.operations, into: &buf)
     }
 }
@@ -1354,6 +1526,14 @@ public struct JournalOperation: Equatable, Hashable {
      * Last committed transition.
      */
     public let phase: JournalPhase
+    /**
+     * Suggested navigation. A transfer still requires authorization and a fresh check.
+     */
+    public let nextAction: JournalNextAction
+    /**
+     * Cleanup removed the private packet bodies and kept the request ID.
+     */
+    public let bodiesRemoved: Bool
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
@@ -1366,10 +1546,18 @@ public struct JournalOperation: Equatable, Hashable {
          */deadline: UInt64,
         /**
          * Last committed transition.
-         */phase: JournalPhase) {
+         */phase: JournalPhase,
+        /**
+         * Suggested navigation. A transfer still requires authorization and a fresh check.
+         */nextAction: JournalNextAction,
+        /**
+         * Cleanup removed the private packet bodies and kept the request ID.
+         */bodiesRemoved: Bool) {
         self.incoming = incoming
         self.deadline = deadline
         self.phase = phase
+        self.nextAction = nextAction
+        self.bodiesRemoved = bodiesRemoved
     }
 
 
@@ -1390,7 +1578,9 @@ public struct FfiConverterTypeJournalOperation: FfiConverterRustBuffer {
             try JournalOperation(
                 incoming: FfiConverterBool.read(from: &buf),
                 deadline: FfiConverterUInt64.read(from: &buf),
-                phase: FfiConverterTypeJournalPhase.read(from: &buf)
+                phase: FfiConverterTypeJournalPhase.read(from: &buf),
+                nextAction: FfiConverterTypeJournalNextAction.read(from: &buf),
+                bodiesRemoved: FfiConverterBool.read(from: &buf)
         )
     }
 
@@ -1398,6 +1588,8 @@ public struct FfiConverterTypeJournalOperation: FfiConverterRustBuffer {
         FfiConverterBool.write(value.incoming, into: &buf)
         FfiConverterUInt64.write(value.deadline, into: &buf)
         FfiConverterTypeJournalPhase.write(value.phase, into: &buf)
+        FfiConverterTypeJournalNextAction.write(value.nextAction, into: &buf)
+        FfiConverterBool.write(value.bodiesRemoved, into: &buf)
     }
 }
 
@@ -2233,6 +2425,10 @@ public struct VaultStatus: Equatable, Hashable {
      */
     public let journal: [JournalContact]?
     /**
+     * Absent until the journal has been prepared.
+     */
+    public let journalCapacity: JournalCapacity?
+    /**
      * The data encryption key generation.
      */
     public let keyGeneration: UInt64
@@ -2256,6 +2452,9 @@ public struct VaultStatus: Equatable, Hashable {
          * Private contact states. Absent until the manifest upgrade.
          */journal: [JournalContact]?,
         /**
+         * Absent until the journal has been prepared.
+         */journalCapacity: JournalCapacity?,
+        /**
          * The data encryption key generation.
          */keyGeneration: UInt64,
         /**
@@ -2268,6 +2467,7 @@ public struct VaultStatus: Equatable, Hashable {
          * Stored previous generation, subject to the receive deadline.
          */retiringGeneration: UInt64?) {
         self.journal = journal
+        self.journalCapacity = journalCapacity
         self.keyGeneration = keyGeneration
         self.label = label
         self.recipientGeneration = recipientGeneration
@@ -2291,6 +2491,7 @@ public struct FfiConverterTypeVaultStatus: FfiConverterRustBuffer {
         return
             try VaultStatus(
                 journal: FfiConverterOptionSequenceTypeJournalContact.read(from: &buf),
+                journalCapacity: FfiConverterOptionTypeJournalCapacity.read(from: &buf),
                 keyGeneration: FfiConverterUInt64.read(from: &buf),
                 label: FfiConverterString.read(from: &buf),
                 recipientGeneration: FfiConverterUInt64.read(from: &buf),
@@ -2300,6 +2501,7 @@ public struct FfiConverterTypeVaultStatus: FfiConverterRustBuffer {
 
     public static func write(_ value: VaultStatus, into buf: inout [UInt8]) {
         FfiConverterOptionSequenceTypeJournalContact.write(value.journal, into: &buf)
+        FfiConverterOptionTypeJournalCapacity.write(value.journalCapacity, into: &buf)
         FfiConverterUInt64.write(value.keyGeneration, into: &buf)
         FfiConverterString.write(value.label, into: &buf)
         FfiConverterUInt64.write(value.recipientGeneration, into: &buf)
@@ -3046,6 +3248,131 @@ public func FfiConverterTypeJournalAccess_lift(_ buf: RustBuffer) throws -> Jour
 
 
 /**
+ * Navigation guidance only. It grants no permission to sign, trust or send.
+ */
+
+public enum JournalNextAction: Equatable, Hashable {
+
+    /**
+     * Review the terms from the start.
+     */
+    case review
+    /**
+     * Check for a reply.
+     */
+    case waitForReply
+    /**
+     * Recheck the saved transfer without creating another decision.
+     */
+    case retryDelivery
+    /**
+     * Read the saved result.
+     */
+    case inspect
+    /**
+     * No follow-up is available.
+     */
+    case none
+    /**
+     * Read the durable state under a new lease.
+     */
+    case reopenVault
+    /**
+     * Check the trust history.
+     */
+    case resolveTrust
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension JournalNextAction: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeJournalNextAction: FfiConverterRustBuffer {
+    typealias SwiftType = JournalNextAction
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> JournalNextAction {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .review
+
+        case 2: return .waitForReply
+
+        case 3: return .retryDelivery
+
+        case 4: return .inspect
+
+        case 5: return .none
+
+        case 6: return .reopenVault
+
+        case 7: return .resolveTrust
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: JournalNextAction, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case .review:
+            writeInt(&buf, Int32(1))
+
+
+        case .waitForReply:
+            writeInt(&buf, Int32(2))
+
+
+        case .retryDelivery:
+            writeInt(&buf, Int32(3))
+
+
+        case .inspect:
+            writeInt(&buf, Int32(4))
+
+
+        case .none:
+            writeInt(&buf, Int32(5))
+
+
+        case .reopenVault:
+            writeInt(&buf, Int32(6))
+
+
+        case .resolveTrust:
+            writeInt(&buf, Int32(7))
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeJournalNextAction_lift(_ buf: RustBuffer) throws -> JournalNextAction {
+    return try FfiConverterTypeJournalNextAction.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeJournalNextAction_lower(_ value: JournalNextAction) -> RustBuffer {
+    return FfiConverterTypeJournalNextAction.lower(value)
+}
+
+
+
+/**
  * Last committed state of an operation. No state permits signing by itself.
  */
 
@@ -3241,6 +3568,202 @@ public func FfiConverterTypeKeyDataStatus_lift(_ buf: RustBuffer) throws -> KeyD
 #endif
 @Sendable public func FfiConverterTypeKeyDataStatus_lower(_ value: KeyDataStatus) -> RustBuffer {
     return FfiConverterTypeKeyDataStatus.lower(value)
+}
+
+
+
+/**
+ * The native flow may have transient stages in addition to durable journal phases.
+ * An interrupted authorization always requires another review.
+ */
+
+public enum OperationStage: Equatable, Hashable {
+
+    /**
+     * Local terms under construction.
+     */
+    case draft
+    /**
+     * Terms available for review.
+     */
+    case prepared
+    /**
+     * A system prompt has no durable result yet.
+     */
+    case awaitingAuthorization
+    /**
+     * The decision has a durable result. Delivery is a separate check.
+     */
+    case committed
+    /**
+     * The transfer still needs a live route and deadline check.
+     */
+    case awaitingDelivery
+    /**
+     * A saved incoming request needs a review.
+     */
+    case awaitingReview
+    /**
+     * A submitted request has no response yet.
+     */
+    case awaitingReply
+    /**
+     * The operation has a confirmed result.
+     */
+    case completed
+    /**
+     * A signed refusal is a final decision.
+     */
+    case declined
+    /**
+     * The user stopped the operation.
+     */
+    case cancelled
+    /**
+     * The deadline has passed.
+     */
+    case expired
+    /**
+     * The authority has been revoked.
+     */
+    case revoked
+    /**
+     * Resolve the trust state before a new operation.
+     */
+    case suspended
+    /**
+     * A write might have committed. Inspect storage before continuing.
+     */
+    case outcomeUnknown
+
+
+
+
+
+}
+
+#if compiler(>=6)
+extension OperationStage: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeOperationStage: FfiConverterRustBuffer {
+    typealias SwiftType = OperationStage
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> OperationStage {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+
+        case 1: return .draft
+
+        case 2: return .prepared
+
+        case 3: return .awaitingAuthorization
+
+        case 4: return .committed
+
+        case 5: return .awaitingDelivery
+
+        case 6: return .awaitingReview
+
+        case 7: return .awaitingReply
+
+        case 8: return .completed
+
+        case 9: return .declined
+
+        case 10: return .cancelled
+
+        case 11: return .expired
+
+        case 12: return .revoked
+
+        case 13: return .suspended
+
+        case 14: return .outcomeUnknown
+
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: OperationStage, into buf: inout [UInt8]) {
+        switch value {
+
+
+        case .draft:
+            writeInt(&buf, Int32(1))
+
+
+        case .prepared:
+            writeInt(&buf, Int32(2))
+
+
+        case .awaitingAuthorization:
+            writeInt(&buf, Int32(3))
+
+
+        case .committed:
+            writeInt(&buf, Int32(4))
+
+
+        case .awaitingDelivery:
+            writeInt(&buf, Int32(5))
+
+
+        case .awaitingReview:
+            writeInt(&buf, Int32(6))
+
+
+        case .awaitingReply:
+            writeInt(&buf, Int32(7))
+
+
+        case .completed:
+            writeInt(&buf, Int32(8))
+
+
+        case .declined:
+            writeInt(&buf, Int32(9))
+
+
+        case .cancelled:
+            writeInt(&buf, Int32(10))
+
+
+        case .expired:
+            writeInt(&buf, Int32(11))
+
+
+        case .revoked:
+            writeInt(&buf, Int32(12))
+
+
+        case .suspended:
+            writeInt(&buf, Int32(13))
+
+
+        case .outcomeUnknown:
+            writeInt(&buf, Int32(14))
+
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeOperationStage_lift(_ buf: RustBuffer) throws -> OperationStage {
+    return try FfiConverterTypeOperationStage.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeOperationStage_lower(_ value: OperationStage) -> RustBuffer {
+    return FfiConverterTypeOperationStage.lower(value)
 }
 
 
@@ -4902,6 +5425,30 @@ fileprivate struct FfiConverterOptionUInt64: FfiConverterRustBuffer {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterOptionTypeJournalCapacity: FfiConverterRustBuffer {
+    typealias SwiftType = JournalCapacity?
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        guard let value = value else {
+            writeInt(&buf, Int8(0))
+            return
+        }
+        writeInt(&buf, Int8(1))
+        FfiConverterTypeJournalCapacity.write(value, into: &buf)
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> SwiftType {
+        switch try readInt(&buf) as Int8 {
+        case 0: return nil
+        case 1: return try FfiConverterTypeJournalCapacity.read(from: &buf)
+        default: throw UniffiInternalError.unexpectedOptionalTag
+        }
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterOptionTypeVaultBootTime: FfiConverterRustBuffer {
     typealias SwiftType = VaultBootTime?
 
@@ -5169,6 +5716,31 @@ fileprivate struct FfiConverterSequenceTypeDecision: FfiConverterRustBuffer {
         return seq
     }
 }
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+fileprivate struct FfiConverterSequenceTypeJournalAccess: FfiConverterRustBuffer {
+    typealias SwiftType = [JournalAccess]
+
+    public static func write(_ value: [JournalAccess], into buf: inout [UInt8]) {
+        let len = Int32(value.count)
+        writeInt(&buf, len)
+        for item in value {
+            FfiConverterTypeJournalAccess.write(item, into: &buf)
+        }
+    }
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> [JournalAccess] {
+        let len: Int32 = try readInt(&buf)
+        var seq = [JournalAccess]()
+        seq.reserveCapacity(Int(len))
+        for _ in 0 ..< len {
+            seq.append(try FfiConverterTypeJournalAccess.read(from: &buf))
+        }
+        return seq
+    }
+}
 /**
  * Checks the same draft as the payment preview. Returns no field on success.
  *
@@ -5228,6 +5800,20 @@ public func coreInfo()throws  -> CoreInfo  {
     return try  FfiConverterTypeCoreInfo_lift(try rustCallWithError(FfiConverterTypePactError_lift) {
         uniffiCallStatus in
     uniffi_pact_ffi_fn_func_core_info(uniffiCallStatus
+    )
+})
+}
+/**
+ * Returns the next screen for an interrupted or saved operation.
+ *
+ * # Errors
+ * Returns a typed failure if the FFI boundary cannot complete the call.
+ */
+public func operationGuidance(stage: OperationStage)throws  -> JournalNextAction  {
+    return try  FfiConverterTypeJournalNextAction_lift(try rustCallWithError(FfiConverterTypePactError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_ffi_fn_func_operation_guidance(
+        FfiConverterTypeOperationStage_lower(stage),uniffiCallStatus
     )
 })
 }
@@ -5299,10 +5885,16 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_ffi_checksum_func_core_info() != 9692) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_pact_ffi_checksum_func_operation_guidance() != 55124) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_pact_ffi_checksum_func_probe_secure_storage() != 10373) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_ffi_checksum_func_secret_item_lengths() != 210) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_ffi_checksum_method_vaultcontroller_clean_journal() != 60120) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_ffi_checksum_method_vaultcontroller_create_vault() != 31635) {

@@ -62,6 +62,24 @@
             return try #require(list.contacts.first?.id)
         }
 
+        @Test func localAliasDoesNotReplaceTheNameOrChangeThePeer() async throws {
+            let a = try await open(true)
+            let b = try await open(false)
+            let id = try await pair(a, b)
+            let annotated = try await a.perform(.setAlias(id, "Личный"))
+            #expect(annotated.contacts.first?.localAlias == "Личный")
+            #expect(annotated.contacts.first?.name == "B")
+            #expect(try await b.perform(.list).contacts.first?.localAlias == nil)
+            a.lock()
+            let reopened = try await open(true)
+            #expect(
+                try await reopened.perform(.select(id)).selected?.contact.localAlias == "Личный"
+            )
+            #expect(
+                try await reopened.perform(.setAlias(id, nil)).contacts.first?.localAlias == nil
+            )
+        }
+
         @Test(arguments: [FamilyAction.Kind.collectChild, .handOverKeys])
         func familyActionsKeepTheReviewedTermsAcrossRestart(kind: FamilyAction.Kind) async throws {
             let a = try await open(true)
@@ -184,6 +202,33 @@
             )
         }
 
+        @Test func aLaterJournalReadCanInvalidateAnEarlierSelection() async throws {
+            let a = try await open(true)
+            let b = try await open(false)
+            let id = try await pair(a, b)
+            let packet = try await a.requestContactCheck()
+            let sent = try await a.perform(.select(id))
+            let request = try #require(sent.selected)
+            _ = try await b.review(capsule: packet)
+            let received = try await b.perform(.select(id))
+            let incoming = try #require(received.selected)
+            let operation = try #require(incoming.review?.operationID)
+            let reply = try await b.decide(operation, decision: .approve)
+            let saved = try await b.perform(.select(id))
+            let answer = try #require(saved.selected)
+            #expect(incoming.checked(against: saved.recoveryTasks).review == nil)
+            #expect(answer.reply == reply)
+            _ = try await a.accept(reply: reply)
+            let completed = try await a.perform(.list)
+            let closed = request.checked(against: completed.recoveryTasks)
+            #expect(request.outgoing == packet)
+            #expect(closed.outgoing == nil)
+            #expect(!closed.pending)
+            #expect(closed.contact == request.contact)
+            let revoked = try await b.perform(.revoke(id))
+            #expect(answer.checked(against: revoked.recoveryTasks).reply == nil)
+        }
+
         @Test func pendingReviewAndResponseSurviveReopen() async throws {
             var a = try await open(true)
             var b = try await open(false)
@@ -194,20 +239,24 @@
             a = try await open(true)
             let resumed = try await a.perform(.select(id))
             #expect(resumed.selected?.outgoing == packet)
+            #expect(resumed.recoveryTasks == [RecoveryTask(relationship: id, kind: .resendRequest)])
             _ = try await b.review(capsule: packet)
             b.lock()
             b = try await open(false)
             let review = try await b.perform(.select(id))
+            #expect(review.recoveryTasks == [RecoveryTask(relationship: id, kind: .review)])
             let operation = try #require(review.selected?.review?.operationID)
             let reply = try await b.decide(operation, decision: .approve)
             b.lock()
             b = try await open(false)
             let committed = try await b.perform(.select(id))
             #expect(committed.selected?.reply == reply)
+            #expect(committed.recoveryTasks == [RecoveryTask(relationship: id, kind: .resendReply)])
             let outcome = try await a.accept(reply: reply)
             #expect(outcome.decision == .approve)
             let log = try await a.perform(.list)
             #expect(log.records.first?.status == .approved)
+            #expect(log.recoveryTasks.isEmpty)
             let cleared = try await a.perform(.clearHistory)
             #expect(cleared.records.isEmpty)
         }

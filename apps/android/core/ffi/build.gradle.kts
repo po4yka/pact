@@ -9,6 +9,8 @@ plugins {
 android {
     namespace = "dev.po4yka.pact.core.ffi"
     defaultConfig { testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
+    sourceSets.getByName("androidTest").assets.directories +=
+        "../../../../crates/pact-test-vectors/vectors"
 }
 
 dependencies {

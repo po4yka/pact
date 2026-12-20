@@ -2,7 +2,6 @@
 
 package dev.po4yka.pact.feature.vault
 
-import android.view.View
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -22,7 +21,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -34,7 +32,6 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -44,8 +41,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import androidx.compose.ui.window.DialogWindowProvider
 import androidx.compose.ui.window.SecureFlagPolicy
+import dev.po4yka.pact.core.designsystem.ProtectDialogWindow
 import dev.po4yka.pact.core.designsystem.rememberEmphasis
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.VaultStatus
@@ -94,6 +91,7 @@ internal fun VaultSettings(
             VaultSection.NAME -> NameSettings(details, current, actions.save) { draft = it }
             VaultSection.DATA -> DataSettings(details, actions.rotate)
             VaultSection.INCOMING -> IncomingSettings(details, actions)
+            VaultSection.JOURNAL -> JournalSettings(status, operation, completed, actions)
         }
     }
 }
@@ -305,13 +303,7 @@ private fun ConfirmRecipientRotation(
                 usePlatformDefaultWidth = false,
             ),
     ) {
-        val view = LocalView.current
-        SideEffect {
-            val window = (view.parent as DialogWindowProvider).window
-            window.setHideOverlayWindows(true)
-            window.decorView.filterTouchesWhenObscured = true
-            window.decorView.setAccessibilityDataSensitive(View.ACCESSIBILITY_DATA_SENSITIVE_YES)
-        }
+        ProtectDialogWindow()
         Surface(
             modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(12.dp),
             shape = MaterialTheme.shapes.extraLarge,
