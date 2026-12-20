@@ -321,7 +321,7 @@ fn a_replacement_validates_only_the_separately_kept_event_and_requires_new_pairi
     assert!(!new.open().check_lost_device(altered).unwrap());
     assert!(new.open().check_lost_device(event.clone()).unwrap());
     assert!(peer.open().select(id.clone()).is_ok());
-    peer.open().apply_revocation(event).unwrap();
+    peer.apply_revocation(event).unwrap();
     assert!(peer.open().select(id).is_err());
     let fresh = new.link(&peer).unwrap();
     assert_eq!(

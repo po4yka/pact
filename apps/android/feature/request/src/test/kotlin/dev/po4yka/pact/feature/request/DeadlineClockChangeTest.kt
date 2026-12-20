@@ -7,9 +7,12 @@ import android.content.Intent
 import android.os.Looper
 import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dev.po4yka.pact.core.ffi.Freshness
@@ -18,6 +21,7 @@ import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
 import java.util.TimeZone
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Rule
 import org.junit.Test
@@ -43,6 +47,41 @@ private class SetClock(var now: Instant, private val zone: ZoneId = ZoneId.of("U
 @RunWith(AndroidJUnit4::class)
 class DeadlineClockChangeTest {
     @get:Rule val compose = createComposeRule()
+    @get:Rule val overlays = GrantHideOverlayWindowsRule()
+
+    @Test fun expiryRemovesBothDecisions() = expire(DecisionState.Reviewing)
+
+    @Test fun expiryClosesAnOpenConfirmationWithoutSigning() = expire(DecisionState.Confirming)
+
+    private fun expire(state: DecisionState) {
+        val clock = SetClock(NOW)
+        val review = model()
+        val current = mutableStateOf(state)
+        var closed = 0
+        val actions =
+            NO_ACTIONS.copy(
+                select = { error("Unexpected selection") },
+                confirm = { error("Unexpected signature") },
+                close = { closed++ },
+                expire = { current.value = DecisionState.Expired },
+            )
+        compose.setContent {
+            CompositionLocalProvider(LocalReviewClock provides clock) {
+                RequestScreen(review, current.value, actions)
+            }
+        }
+        if (state == DecisionState.Confirming) compose.onNode(isDialog()).assertExists()
+        clock.now = review.request.expiresAt
+        sendSystemBroadcast(Intent.ACTION_TIME_CHANGED)
+        compose.onNode(isDialog()).assertDoesNotExist()
+        compose.onNodeWithText("The request expired").assertExists()
+        compose.onNodeWithText("Answer the contact check").assertDoesNotExist()
+        compose.onNodeWithText("Decline request").assertDoesNotExist()
+        clock.now = NOW
+        sendSystemBroadcast(Intent.ACTION_TIME_CHANGED)
+        compose.onNodeWithText("Close the request").performClick()
+        assertEquals(1, closed)
+    }
 
     private fun sendSystemBroadcast(action: String) {
         ApplicationProvider.getApplicationContext<Context>().sendBroadcast(Intent(action))

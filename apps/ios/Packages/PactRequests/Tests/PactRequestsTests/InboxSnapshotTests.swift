@@ -57,7 +57,10 @@ import Testing
 
     @Test(arguments: SnapshotVariant.all)
     func aNewRequestReplacesTheSavedAnswer(variant: SnapshotVariant) async {
-        let model = await inbox { model, _ in
+        let model = await inbox { model, session in
+            session.state.withLock {
+                $0.reviewResult = .success(sampleReview(terms: .contactCheck, reference: .now))
+            }
             await model.paste("pact1:AQID")
             await model.flow?.decline()
         }
@@ -106,7 +109,7 @@ import Testing
     @Test(arguments: [SnapshotVariant.light, .russianDark, .largeText])
     func theSignedAnswerOffersToSendItBeforeDone(variant: SnapshotVariant) async {
         let flow = DecisionFlowModel(
-            review: sampleReview(terms: .contactCheck),
+            review: sampleReview(terms: .contactCheck, reference: .now),
             service: FakeApprovalService()
         )
         await flow.decline()
@@ -127,7 +130,7 @@ import Testing
 
     @Test func aFailureOfAnEndedSessionOffersOnlyDone() async {
         let flow = DecisionFlowModel(
-            review: sampleReview(terms: .contactCheck, expiresIn: 600),
+            review: sampleReview(terms: .contactCheck, reference: .now, expiresIn: 600),
             service: FakeApprovalService { _ throws(ApprovalError) in throw .cancelled }
         )
         await flow.decline()

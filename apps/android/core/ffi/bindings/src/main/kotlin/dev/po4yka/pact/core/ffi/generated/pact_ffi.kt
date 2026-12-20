@@ -725,6 +725,9 @@ internal interface UniffiCallbackInterfaceSecureStorageProviderMethod3 : com.sun
 internal interface UniffiCallbackInterfaceVaultClockProviderMethod0 : com.sun.jna.Callback {
     fun callback(`uniffiHandle`: Long,`uniffiOutReturn`: RustBuffer,uniffiCallStatus: UniffiRustCallStatus,)
 }
+internal interface UniffiCallbackInterfaceVaultClockProviderMethod1 : com.sun.jna.Callback {
+    fun callback(`uniffiHandle`: Long,`uniffiOutReturn`: LongByReference,uniffiCallStatus: UniffiRustCallStatus,)
+}
 internal interface UniffiCallbackInterfaceVaultFilesProviderMethod0 : com.sun.jna.Callback {
     fun callback(`uniffiHandle`: Long,`uniffiOutReturn`: Pointer,uniffiCallStatus: UniffiRustCallStatus,)
 }
@@ -756,22 +759,25 @@ internal open class UniffiVTableCallbackInterfaceSecureStorageProvider(
     }
 
 }
-@Structure.FieldOrder("uniffiFree", "uniffiClone", "readBootTime")
+@Structure.FieldOrder("uniffiFree", "uniffiClone", "readBootTime", "readUnixSeconds")
 internal open class UniffiVTableCallbackInterfaceVaultClockProvider(
     @JvmField internal var `uniffiFree`: UniffiCallbackInterfaceFree? = null,
     @JvmField internal var `uniffiClone`: UniffiCallbackInterfaceClone? = null,
     @JvmField internal var `readBootTime`: UniffiCallbackInterfaceVaultClockProviderMethod0? = null,
+    @JvmField internal var `readUnixSeconds`: UniffiCallbackInterfaceVaultClockProviderMethod1? = null,
 ) : Structure() {
     class UniffiByValue(
         `uniffiFree`: UniffiCallbackInterfaceFree? = null,
         `uniffiClone`: UniffiCallbackInterfaceClone? = null,
         `readBootTime`: UniffiCallbackInterfaceVaultClockProviderMethod0? = null,
-    ): UniffiVTableCallbackInterfaceVaultClockProvider(`uniffiFree`,`uniffiClone`,`readBootTime`,), Structure.ByValue
+        `readUnixSeconds`: UniffiCallbackInterfaceVaultClockProviderMethod1? = null,
+    ): UniffiVTableCallbackInterfaceVaultClockProvider(`uniffiFree`,`uniffiClone`,`readBootTime`,`readUnixSeconds`,), Structure.ByValue
 
    internal fun uniffiSetValue(other: UniffiVTableCallbackInterfaceVaultClockProvider) {
         `uniffiFree` = other.`uniffiFree`
         `uniffiClone` = other.`uniffiClone`
         `readBootTime` = other.`readBootTime`
+        `readUnixSeconds` = other.`readUnixSeconds`
     }
 
 }
@@ -819,6 +825,8 @@ internal object IntegrityCheckingUniffiLib {
     }
 
     internal fun ensureInitialized() = Unit
+    external fun uniffi_pact_ffi_checksum_func_invalid_payment_field(
+    ): Int
     external fun uniffi_pact_ffi_checksum_func_payment_preview(
     ): Int
     external fun uniffi_pact_ffi_checksum_func_release_approval_policy(
@@ -832,6 +840,8 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_pact_ffi_checksum_method_vaultcontroller_create_vault(
     ): Int
     external fun uniffi_pact_ffi_checksum_method_vaultcontroller_lock_vault(
+    ): Int
+    external fun uniffi_pact_ffi_checksum_method_vaultcontroller_prepare_journal(
     ): Int
     external fun uniffi_pact_ffi_checksum_method_vaultcontroller_rotate_dek(
     ): Int
@@ -856,6 +866,8 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_pact_ffi_checksum_method_securestorageprovider_delete_item(
     ): Int
     external fun uniffi_pact_ffi_checksum_method_vaultclockprovider_read_boot_time(
+    ): Int
+    external fun uniffi_pact_ffi_checksum_method_vaultclockprovider_read_unix_seconds(
     ): Int
     external fun uniffi_pact_ffi_checksum_method_vaultfilesprovider_protect_files(
     ): Int
@@ -893,6 +905,8 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_pact_ffi_fn_method_vaultcontroller_lock_vault(`ptr`: Long,uniffi_out_err: Pointer,
     ): Unit
+    external fun uniffi_pact_ffi_fn_method_vaultcontroller_prepare_journal(`ptr`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
     external fun uniffi_pact_ffi_fn_method_vaultcontroller_rotate_dek(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_ffi_fn_method_vaultcontroller_rotate_recipient_seed(`ptr`: Long,uniffi_out_err: Pointer,
@@ -911,6 +925,8 @@ internal object UniffiLib {
     ): Unit
     external fun uniffi_pact_ffi_fn_init_callback_vtable_vaultfilesprovider(`vtable`: UniffiVTableCallbackInterfaceVaultFilesProvider,
     ): Unit
+    external fun uniffi_pact_ffi_fn_func_invalid_payment_field(`draft`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
     external fun uniffi_pact_ffi_fn_func_payment_preview(`draft`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_ffi_fn_func_release_approval_policy(uniffi_out_err: Pointer,
@@ -1040,6 +1056,9 @@ private fun uniffiCheckContractApiVersion(lib: IntegrityCheckingUniffiLib) {
 }
 @Suppress("UNUSED_PARAMETER")
 private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
+    if ((lib.uniffi_pact_ffi_checksum_func_invalid_payment_field() and 0xFFFF) != 18673) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_pact_ffi_checksum_func_payment_preview() and 0xFFFF) != 5984) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -1061,6 +1080,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_lock_vault() and 0xFFFF) != 36255) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_prepare_journal() and 0xFFFF) != 3022) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_rotate_dek() and 0xFFFF) != 34095) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -1070,7 +1092,7 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_set_vault_label() and 0xFFFF) != 25421) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_unlock_vault() and 0xFFFF) != 57717) {
+    if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_unlock_vault() and 0xFFFF) != 8439) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_ffi_checksum_method_vaultcontroller_vault_entry() and 0xFFFF) != 40764) {
@@ -1095,6 +1117,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_ffi_checksum_method_vaultclockprovider_read_boot_time() and 0xFFFF) != 53888) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_ffi_checksum_method_vaultclockprovider_read_unix_seconds() and 0xFFFF) != 13508) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_ffi_checksum_method_vaultfilesprovider_protect_files() and 0xFFFF) != 31911) {
@@ -1623,6 +1648,15 @@ public interface VaultControllerInterface {
     fun `lockVault`()
 
     /**
+     * Upgrades the local manifest. No trial data enters the vault.
+     *
+     * # Errors
+     *
+     * Rejects an inactive session, invalid snapshot or failed write.
+     */
+    fun `prepareJournal`(): VaultStatus
+
+    /**
      * Rotates the DEK of an unlocked vault.
      *
      * # Errors
@@ -1650,7 +1684,7 @@ public interface VaultControllerInterface {
     fun `setVaultLabel`(`label`: kotlin.String): VaultStatus
 
     /**
-     * Opens and authenticates the complete current snapshot.
+     * Opens the snapshot and closes requests due after authorization.
      *
      * # Errors
      *
@@ -1850,6 +1884,27 @@ open class VaultController: Disposable, AutoCloseable, VaultControllerInterface
 
 
     /**
+     * Upgrades the local manifest. No trial data enters the vault.
+     *
+     * # Errors
+     *
+     * Rejects an inactive session, invalid snapshot or failed write.
+     */
+    @Throws(PactException::class)override fun `prepareJournal`(): VaultStatus {
+            return FfiConverterTypeVaultStatus.lift(
+    callWithHandle {
+    uniffiRustCallWithError(PactException) { _status ->
+    UniffiLib.uniffi_pact_ffi_fn_method_vaultcontroller_prepare_journal(
+        it,
+        _status)
+}
+    }
+    )
+    }
+
+
+
+    /**
      * Rotates the DEK of an unlocked vault.
      *
      * # Errors
@@ -1914,7 +1969,7 @@ open class VaultController: Disposable, AutoCloseable, VaultControllerInterface
 
 
     /**
-     * Opens and authenticates the complete current snapshot.
+     * Opens the snapshot and closes requests due after authorization.
      *
      * # Errors
      *
@@ -2170,6 +2225,116 @@ public object FfiConverterTypeCoreInfo: FfiConverterRustBuffer<CoreInfo> {
     override fun write(value: CoreInfo, buf: ByteBuffer) {
             FfiConverterString.write(value.`coreVersion`, buf)
             FfiConverterSequenceTypeProfileDescriptor.write(value.`profiles`, buf)
+    }
+}
+
+
+
+/**
+ * One contact with operations in commit order.
+ */
+data class JournalContact (
+    /**
+     * Local label. Never an identifier.
+     */
+    val `label`: kotlin.String
+    ,
+    /**
+     * Current restriction.
+     */
+    val `access`: JournalAccess
+    ,
+    /**
+     * Private operation states.
+     */
+    val `operations`: List<JournalOperation>
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeJournalContact: FfiConverterRustBuffer<JournalContact> {
+    override fun read(buf: ByteBuffer): JournalContact {
+        return JournalContact(
+            FfiConverterString.read(buf),
+            FfiConverterTypeJournalAccess.read(buf),
+            FfiConverterSequenceTypeJournalOperation.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: JournalContact) = (
+            FfiConverterString.allocationSize(value.`label`) +
+            FfiConverterTypeJournalAccess.allocationSize(value.`access`) +
+            FfiConverterSequenceTypeJournalOperation.allocationSize(value.`operations`)
+    )
+
+    override fun write(value: JournalContact, buf: ByteBuffer) {
+            FfiConverterString.write(value.`label`, buf)
+            FfiConverterTypeJournalAccess.write(value.`access`, buf)
+            FfiConverterSequenceTypeJournalOperation.write(value.`operations`, buf)
+    }
+}
+
+
+
+/**
+ * The fields that the application can display after authorization.
+ */
+data class JournalOperation (
+    /**
+     * True when this device received the request.
+     */
+    val `incoming`: kotlin.Boolean
+    ,
+    /**
+     * Request deadline in Unix seconds.
+     */
+    val `deadline`: kotlin.ULong
+    ,
+    /**
+     * Last committed transition.
+     */
+    val `phase`: JournalPhase
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeJournalOperation: FfiConverterRustBuffer<JournalOperation> {
+    override fun read(buf: ByteBuffer): JournalOperation {
+        return JournalOperation(
+            FfiConverterBoolean.read(buf),
+            FfiConverterULong.read(buf),
+            FfiConverterTypeJournalPhase.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: JournalOperation) = (
+            FfiConverterBoolean.allocationSize(value.`incoming`) +
+            FfiConverterULong.allocationSize(value.`deadline`) +
+            FfiConverterTypeJournalPhase.allocationSize(value.`phase`)
+    )
+
+    override fun write(value: JournalOperation, buf: ByteBuffer) {
+            FfiConverterBoolean.write(value.`incoming`, buf)
+            FfiConverterULong.write(value.`deadline`, buf)
+            FfiConverterTypeJournalPhase.write(value.`phase`, buf)
     }
 }
 
@@ -2747,6 +2912,11 @@ public object FfiConverterTypeVaultBootTime: FfiConverterRustBuffer<VaultBootTim
  */
 data class VaultStatus (
     /**
+     * Private contact states. Absent until the manifest upgrade.
+     */
+    val `journal`: List<JournalContact>?
+    ,
+    /**
      * The data encryption key generation.
      */
     val `keyGeneration`: kotlin.ULong
@@ -2781,6 +2951,7 @@ data class VaultStatus (
 public object FfiConverterTypeVaultStatus: FfiConverterRustBuffer<VaultStatus> {
     override fun read(buf: ByteBuffer): VaultStatus {
         return VaultStatus(
+            FfiConverterOptionalSequenceTypeJournalContact.read(buf),
             FfiConverterULong.read(buf),
             FfiConverterString.read(buf),
             FfiConverterULong.read(buf),
@@ -2789,6 +2960,7 @@ public object FfiConverterTypeVaultStatus: FfiConverterRustBuffer<VaultStatus> {
     }
 
     override fun allocationSize(value: VaultStatus) = (
+            FfiConverterOptionalSequenceTypeJournalContact.allocationSize(value.`journal`) +
             FfiConverterULong.allocationSize(value.`keyGeneration`) +
             FfiConverterString.allocationSize(value.`label`) +
             FfiConverterULong.allocationSize(value.`recipientGeneration`) +
@@ -2796,6 +2968,7 @@ public object FfiConverterTypeVaultStatus: FfiConverterRustBuffer<VaultStatus> {
     )
 
     override fun write(value: VaultStatus, buf: ByteBuffer) {
+            FfiConverterOptionalSequenceTypeJournalContact.write(value.`journal`, buf)
             FfiConverterULong.write(value.`keyGeneration`, buf)
             FfiConverterString.write(value.`label`, buf)
             FfiConverterULong.write(value.`recipientGeneration`, buf)
@@ -3292,6 +3465,116 @@ public object FfiConverterTypeIntentKind: FfiConverterRustBuffer<IntentKind> {
 
 
 /**
+ * Current local access restriction, independent of a verification claim.
+ */
+
+enum class JournalAccess {
+
+    /**
+     * No local restriction.
+     */
+    ACTIVE,
+    /**
+     * Operations are on hold.
+     */
+    SUSPENDED,
+    /**
+     * Permanent revocation.
+     */
+    REVOKED;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeJournalAccess: FfiConverterRustBuffer<JournalAccess> {
+    override fun read(buf: ByteBuffer) = try {
+        JournalAccess.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: JournalAccess) = 4UL
+
+    override fun write(value: JournalAccess, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
+ * Last committed state of an operation. No state permits signing by itself.
+ */
+
+enum class JournalPhase {
+
+    /**
+     * Incoming request with no saved decision.
+     */
+    AWAITING_REVIEW,
+    /**
+     * Outgoing request with no saved answer.
+     */
+    AWAITING_REPLY,
+    /**
+     * Approval committed.
+     */
+    APPROVED,
+    /**
+     * Refusal committed.
+     */
+    DECLINED,
+    /**
+     * Cancelled before a decision.
+     */
+    CANCELLED,
+    /**
+     * Expiration committed.
+     */
+    EXPIRED,
+    /**
+     * A trust change ended this operation.
+     */
+    INVALIDATED;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeJournalPhase: FfiConverterRustBuffer<JournalPhase> {
+    override fun read(buf: ByteBuffer) = try {
+        JournalPhase.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: JournalPhase) = 4UL
+
+    override fun write(value: JournalPhase, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
+    }
+}
+
+
+
+
+
+/**
  * How current the key data of the requester is.
  */
 
@@ -3607,6 +3890,61 @@ public object FfiConverterTypePaymentDetails : FfiConverterRustBuffer<PaymentDet
                 Unit
             }
         }.let { /* this makes the `when` an expression, which ensures it is exhaustive */ }
+    }
+}
+
+
+
+
+
+/**
+ * The invalid field of a local payment draft. Contains no input values.
+ */
+
+enum class PaymentField {
+
+    /**
+     * Decimal amount.
+     */
+    AMOUNT,
+    /**
+     * ISO 4217 code.
+     */
+    CURRENCY,
+    /**
+     * Payee name.
+     */
+    BENEFICIARY,
+    /**
+     * Bank account.
+     */
+    ACCOUNT,
+    /**
+     * Payment purpose.
+     */
+    PURPOSE;
+
+
+
+
+    companion object
+}
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypePaymentField: FfiConverterRustBuffer<PaymentField> {
+    override fun read(buf: ByteBuffer) = try {
+        PaymentField.values()[buf.getInt() - 1]
+    } catch (e: IndexOutOfBoundsException) {
+        throw RuntimeException("invalid enum value, something is very wrong!!", e)
+    }
+
+    override fun allocationSize(value: PaymentField) = 4UL
+
+    override fun write(value: PaymentField, buf: ByteBuffer) {
+        buf.putInt(value.ordinal + 1)
     }
 }
 
@@ -4192,7 +4530,7 @@ public object FfiConverterTypeSecureStorageProvider: FfiConverterCallbackInterfa
 
 
 /**
- * Supplies time evidence for previous recipient key use.
+ * Supplies deadline and previous recipient key time readings.
  */
 public interface VaultClockProvider {
 
@@ -4204,6 +4542,15 @@ public interface VaultClockProvider {
      * A provider error aborts the operation.
      */
     fun `readBootTime`(): VaultBootTime?
+
+    /**
+     * Reads the current Unix second after authorization.
+     *
+     * # Errors
+     *
+     * Refuses a missing or invalid clock reading.
+     */
+    fun `readUnixSeconds`(): kotlin.ULong
 
     companion object
 }
@@ -4220,6 +4567,22 @@ internal object uniffiCallbackInterfaceVaultClockProvider {
                 )
             }
             val writeReturn = { value: VaultBootTime? -> uniffiOutReturn.setValue(FfiConverterOptionalTypeVaultBootTime.lower(value)) }
+            uniffiTraitInterfaceCallWithError(
+                uniffiCallStatus,
+                makeCall,
+                writeReturn,
+                { e: PactException -> FfiConverterTypePactError.lower(e) }
+            )
+        }
+    }
+    internal object `readUnixSeconds`: UniffiCallbackInterfaceVaultClockProviderMethod1 {
+        override fun callback(`uniffiHandle`: Long,`uniffiOutReturn`: LongByReference,uniffiCallStatus: UniffiRustCallStatus,) {
+            val uniffiObj = FfiConverterTypeVaultClockProvider.handleMap.get(uniffiHandle)
+            val makeCall = { ->
+                uniffiObj.`readUnixSeconds`(
+                )
+            }
+            val writeReturn = { value: kotlin.ULong -> uniffiOutReturn.setValue(FfiConverterULong.lower(value)) }
             uniffiTraitInterfaceCallWithError(
                 uniffiCallStatus,
                 makeCall,
@@ -4245,6 +4608,7 @@ internal object uniffiCallbackInterfaceVaultClockProvider {
         uniffiFree,
         uniffiClone,
         `readBootTime`,
+        `readUnixSeconds`,
     )
 
     // Registers the foreign callback with the Rust side.
@@ -4469,6 +4833,70 @@ public object FfiConverterOptionalTypeDecision: FfiConverterRustBuffer<Decision?
 /**
  * @suppress
  */
+public object FfiConverterOptionalTypePaymentField: FfiConverterRustBuffer<PaymentField?> {
+    override fun read(buf: ByteBuffer): PaymentField? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterTypePaymentField.read(buf)
+    }
+
+    override fun allocationSize(value: PaymentField?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterTypePaymentField.allocationSize(value)
+        }
+    }
+
+    override fun write(value: PaymentField?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterTypePaymentField.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterOptionalSequenceTypeJournalContact: FfiConverterRustBuffer<List<JournalContact>?> {
+    override fun read(buf: ByteBuffer): List<JournalContact>? {
+        if (buf.get().toInt() == 0) {
+            return null
+        }
+        return FfiConverterSequenceTypeJournalContact.read(buf)
+    }
+
+    override fun allocationSize(value: List<JournalContact>?): ULong {
+        if (value == null) {
+            return 1UL
+        } else {
+            return 1UL + FfiConverterSequenceTypeJournalContact.allocationSize(value)
+        }
+    }
+
+    override fun write(value: List<JournalContact>?, buf: ByteBuffer) {
+        if (value == null) {
+            buf.put(0)
+        } else {
+            buf.put(1)
+            FfiConverterSequenceTypeJournalContact.write(value, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
 public object FfiConverterSequenceString: FfiConverterRustBuffer<List<kotlin.String>> {
     override fun read(buf: ByteBuffer): List<kotlin.String> {
         val len = buf.getInt()
@@ -4487,6 +4915,62 @@ public object FfiConverterSequenceString: FfiConverterRustBuffer<List<kotlin.Str
         buf.putInt(value.size)
         value.iterator().forEach {
             FfiConverterString.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeJournalContact: FfiConverterRustBuffer<List<JournalContact>> {
+    override fun read(buf: ByteBuffer): List<JournalContact> {
+        val len = buf.getInt()
+        return List<JournalContact>(len) {
+            FfiConverterTypeJournalContact.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<JournalContact>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeJournalContact.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<JournalContact>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeJournalContact.write(it, buf)
+        }
+    }
+}
+
+
+
+
+/**
+ * @suppress
+ */
+public object FfiConverterSequenceTypeJournalOperation: FfiConverterRustBuffer<List<JournalOperation>> {
+    override fun read(buf: ByteBuffer): List<JournalOperation> {
+        val len = buf.getInt()
+        return List<JournalOperation>(len) {
+            FfiConverterTypeJournalOperation.read(buf)
+        }
+    }
+
+    override fun allocationSize(value: List<JournalOperation>): ULong {
+        val sizeForLength = 4UL
+        val sizeForItems = value.map { FfiConverterTypeJournalOperation.allocationSize(it) }.sum()
+        return sizeForLength + sizeForItems
+    }
+
+    override fun write(value: List<JournalOperation>, buf: ByteBuffer) {
+        buf.putInt(value.size)
+        value.iterator().forEach {
+            FfiConverterTypeJournalOperation.write(it, buf)
         }
     }
 }
@@ -4602,6 +5086,25 @@ public object FfiConverterSequenceTypeDecision: FfiConverterRustBuffer<List<Deci
         }
     }
 }
+        /**
+         * Checks the same draft as the payment preview. Returns no field on success.
+         *
+         * # Errors
+         *
+         * A core failure is separate from an invalid field.
+         */
+    @Throws(PactException::class) fun `invalidPaymentField`(`draft`: PaymentDraft): PaymentField? {
+            return FfiConverterOptionalTypePaymentField.lift(
+    uniffiRustCallWithError(PactException) { _status ->
+    UniffiLib.uniffi_pact_ffi_fn_func_invalid_payment_field(
+
+
+        FfiConverterTypePaymentDraft.lower(`draft`),_status)
+}
+    )
+    }
+
+
         /**
          * Checks the draft and formats the exact terms for display. This call
          * needs no contact or key. It stores nothing and signs nothing.

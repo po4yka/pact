@@ -102,8 +102,10 @@ public enum ApprovalIntent: Sendable, Equatable, Hashable {
 public struct ApprovalReview: Sendable, Equatable {
     /// The identifier of the prepared operation.
     public let operationID: OperationID
-    /// The local name of the contact who asks.
+    /// The contact label, or the device fingerprint for a trial request.
     public let requester: String
+    /// The full verified device fingerprint when the core supplies it separately.
+    public let requesterFingerprint: String?
     /// The name of the device of the contact.
     public let requesterDevice: String
     /// The trust state of the contact.
@@ -138,10 +140,12 @@ public struct ApprovalReview: Sendable, Equatable {
         permittedDecisions: [ApprovalDecision],
         authorizationPrompts: Int,
         firstApprovalCommitted: Bool,
-        trustedConfirmationRequired: Bool
+        trustedConfirmationRequired: Bool,
+        requesterFingerprint: String? = nil
     ) {
         self.operationID = operationID
         self.requester = requester
+        self.requesterFingerprint = requesterFingerprint
         self.requesterDevice = requesterDevice
         self.requesterTrust = requesterTrust
         self.terms = terms

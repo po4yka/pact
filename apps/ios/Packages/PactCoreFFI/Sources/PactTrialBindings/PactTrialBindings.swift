@@ -1308,13 +1308,22 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
     func remoteStage() throws  -> String
 
     /**
-     * Applies a portable revocation to the matching verified device.
+     * Verifies the signed event again and revokes only the reviewed device.
+     *
+     * # Errors
+     *
+     * Rejects invalid events and a mismatch with the reviewed target.
+     */
+    func applyRevocation(event: Data, target: TrialRevocationTarget) throws
+
+    /**
+     * Checks both signatures and identifies the device without revoking it.
      *
      * # Errors
      *
      * Rejects unknown authorities, evidence, malformed inputs or either invalid signature.
      */
-    func applyRevocation(event: Data) throws
+    func previewRevocation(event: Data) throws  -> TrialRevocationTarget
 
     /**
      * Stops local trust in the selected device. It cannot be paired again with the same keys.
@@ -2372,19 +2381,37 @@ open func remoteStage()throws  -> String  {
 }
 
     /**
-     * Applies a portable revocation to the matching verified device.
+     * Verifies the signed event again and revokes only the reviewed device.
+     *
+     * # Errors
+     *
+     * Rejects invalid events and a mismatch with the reviewed target.
+     */
+open func applyRevocation(event: Data, target: TrialRevocationTarget)throws   {try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_apply_revocation(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(event),
+        FfiConverterTypeTrialRevocationTarget_lower(target),uniffiCallStatus
+    )
+}
+}
+
+    /**
+     * Checks both signatures and identifies the device without revoking it.
      *
      * # Errors
      *
      * Rejects unknown authorities, evidence, malformed inputs or either invalid signature.
      */
-open func applyRevocation(event: Data)throws   {try rustCallWithError(FfiConverterTypeTrialError_lift) {
+open func previewRevocation(event: Data)throws  -> TrialRevocationTarget  {
+    return try  FfiConverterTypeTrialRevocationTarget_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
         uniffiCallStatus in
-    uniffi_pact_trial_fn_method_trialexchange_apply_revocation(
+    uniffi_pact_trial_fn_method_trialexchange_preview_revocation(
             self.uniffiCloneHandle(),
         FfiConverterData.lower(event),uniffiCallStatus
     )
-}
+})
 }
 
     /**
@@ -5289,9 +5316,9 @@ public struct TrialReview: Equatable, Hashable {
      */
     public let operationId: Data
     /**
-     * The name of the contact who asks: the fingerprint of its device.
+     * Full fingerprint of the verified device that sent the request.
      */
-    public let requester: String
+    public let requesterFingerprint: String
     /**
      * The name of the device of the contact who asks: the device name from
      * its offer, which the pairing confirmed.
@@ -5342,8 +5369,8 @@ public struct TrialReview: Equatable, Hashable {
          * The identifier of the prepared operation (32 bytes).
          */operationId: Data,
         /**
-         * The name of the contact who asks: the fingerprint of its device.
-         */requester: String,
+         * Full fingerprint of the verified device that sent the request.
+         */requesterFingerprint: String,
         /**
          * The name of the device of the contact who asks: the device name from
          * its offer, which the pairing confirmed.
@@ -5377,7 +5404,7 @@ public struct TrialReview: Equatable, Hashable {
          * True if the pinned policy requires a trusted confirmation proof.
          */trustedConfirmationRequired: Bool) {
         self.operationId = operationId
-        self.requester = requester
+        self.requesterFingerprint = requesterFingerprint
         self.requesterDevice = requesterDevice
         self.requesterTrust = requesterTrust
         self.terms = terms
@@ -5407,7 +5434,7 @@ public struct FfiConverterTypeTrialReview: FfiConverterRustBuffer {
         return
             try TrialReview(
                 operationId: FfiConverterData.read(from: &buf),
-                requester: FfiConverterString.read(from: &buf),
+                requesterFingerprint: FfiConverterString.read(from: &buf),
                 requesterDevice: FfiConverterString.read(from: &buf),
                 requesterTrust: FfiConverterTypeTrialTrustState.read(from: &buf),
                 terms: FfiConverterTypeTrialReviewTerms.read(from: &buf),
@@ -5423,7 +5450,7 @@ public struct FfiConverterTypeTrialReview: FfiConverterRustBuffer {
 
     public static func write(_ value: TrialReview, into buf: inout [UInt8]) {
         FfiConverterData.write(value.operationId, into: &buf)
-        FfiConverterString.write(value.requester, into: &buf)
+        FfiConverterString.write(value.requesterFingerprint, into: &buf)
         FfiConverterString.write(value.requesterDevice, into: &buf)
         FfiConverterTypeTrialTrustState.write(value.requesterTrust, into: &buf)
         FfiConverterTypeTrialReviewTerms.write(value.terms, into: &buf)
@@ -5450,6 +5477,85 @@ public func FfiConverterTypeTrialReview_lift(_ buf: RustBuffer) throws -> TrialR
 #endif
 @Sendable public func FfiConverterTypeTrialReview_lower(_ value: TrialReview) -> RustBuffer {
     return FfiConverterTypeTrialReview.lower(value)
+}
+
+
+/**
+ * The saved device whose authority signed the portable revocation.
+ */
+public struct TrialRevocationTarget: Equatable, Hashable {
+    /**
+     * The local pairing identified by the signed message.
+     */
+    public let relationshipId: Data
+    /**
+     * The name from the saved card.
+     */
+    public let deviceName: String
+    /**
+     * The full fingerprint from the saved card.
+     */
+    public let deviceId: String
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * The local pairing identified by the signed message.
+         */relationshipId: Data,
+        /**
+         * The name from the saved card.
+         */deviceName: String,
+        /**
+         * The full fingerprint from the saved card.
+         */deviceId: String) {
+        self.relationshipId = relationshipId
+        self.deviceName = deviceName
+        self.deviceId = deviceId
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialRevocationTarget: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialRevocationTarget: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialRevocationTarget {
+        return
+            try TrialRevocationTarget(
+                relationshipId: FfiConverterData.read(from: &buf),
+                deviceName: FfiConverterString.read(from: &buf),
+                deviceId: FfiConverterString.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialRevocationTarget, into buf: inout [UInt8]) {
+        FfiConverterData.write(value.relationshipId, into: &buf)
+        FfiConverterString.write(value.deviceName, into: &buf)
+        FfiConverterString.write(value.deviceId, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialRevocationTarget_lift(_ buf: RustBuffer) throws -> TrialRevocationTarget {
+    return try FfiConverterTypeTrialRevocationTarget.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialRevocationTarget_lower(_ value: TrialRevocationTarget) -> RustBuffer {
+    return FfiConverterTypeTrialRevocationTarget.lower(value)
 }
 
 
@@ -9402,7 +9508,10 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_method_trialexchange_remote_stage() != 29271) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_pact_trial_checksum_method_trialexchange_apply_revocation() != 59401) {
+    if (uniffi_pact_trial_checksum_method_trialexchange_apply_revocation() != 37273) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_preview_revocation() != 286) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_revoke() != 58466) {

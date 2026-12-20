@@ -28,6 +28,8 @@ mod approval;
 mod boundary;
 mod error;
 mod info;
+mod journal;
+pub use journal::{JournalAccess, JournalContact, JournalOperation, JournalPhase};
 mod pairing;
 mod result;
 mod review;
@@ -37,7 +39,10 @@ pub use vault::{
     VaultBootTime, VaultClockProvider, VaultController, VaultEntry, VaultFilesProvider, VaultStatus,
 };
 
-pub use approval::{PaymentDraft, ReleaseApprovalPolicy, payment_preview, release_approval_policy};
+pub use approval::{
+    PaymentDraft, PaymentField, ReleaseApprovalPolicy, invalid_payment_field, payment_preview,
+    release_approval_policy,
+};
 pub use error::PactError;
 pub use info::{CoreInfo, ProfileDescriptor, ProfilePurpose, ProfileStatus, core_info};
 pub use pairing::ComparisonCode;

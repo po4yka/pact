@@ -36,6 +36,14 @@ public struct ReviewScreen: View {
             onApprove: { model.requestApproval() },
             onDecline: { Task { await model.decline() } }
         )
+        .task(id: model.review.expiresAt) {
+            let deadline = model.review.expiresAt
+            await ClockSchedule.run(
+                updates: { RequestFlowView.failureUpdates(until: deadline, from: $0) },
+                clockChanges: ClockSchedule.clockChanges(),
+                publish: { model.expireIfNeeded(at: $0) }
+            )
+        }
         .sheet(isPresented: confirming) {
             ApprovalConfirmationSheet(
                 review: model.review,
@@ -70,16 +78,16 @@ struct ReviewContent: View {
     private var question: LocalizedStringResource {
         switch review.terms {
         case .contactCheck:
-            requestsText("\(review.requester) asks this device to answer a contact check.")
+            requestsText("This device asks for a contact check. Do you want to answer?")
         case .claimConfirmation:
-            requestsText("\(review.requester) asks whether you asked for this payment.")
+            requestsText("Did you ask for this payment?")
         #if DEBUG
             case .family:
-                requestsText("\(review.requester) asks for your approval to perform this action.")
+                requestsText("Do you approve this action?")
             case .device(.admission, _):
-                requestsText("\(review.requester) asks to add this device.")
+                requestsText("Do you approve adding this device?")
             case .device(.revocation, _):
-                requestsText("\(review.requester) asks to revoke this device.")
+                requestsText("Do you approve revoking this device?")
         #endif
         }
     }
@@ -95,7 +103,7 @@ struct ReviewContent: View {
                     .statusRow()
                     .accessibilityIdentifier("review.trust")
             } header: {
-                ContactNames(localName: review.requester, deviceName: review.requesterDevice)
+                RequesterIdentity(review: review)
                     .accessibilityFocused($headerFocused)
                     .accessibilityIdentifier("review.header")
             }

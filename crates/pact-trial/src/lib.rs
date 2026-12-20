@@ -40,7 +40,7 @@ pub use remote::{TrialRemoteAction, TrialRemoteVerification, TrialRemoteView};
 mod revocation;
 mod rotation;
 pub use journal::{TrialHistory, TrialResume, TrialStatus, TrialStore};
-pub use revocation::TrialManagement;
+pub use revocation::{TrialManagement, TrialRevocationTarget};
 pub use rotation::{TrialDeviceRotation, TrialRotation, TrialRotationPhase};
 mod model;
 mod name;

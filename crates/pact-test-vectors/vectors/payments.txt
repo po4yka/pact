@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MPL-2.0
+# amount|currency|payee|account|purpose|outcome|display amount|display account
+25000,3|GEL|Nino Beridze|GE29Nb0000000101904917|December rent|ok|25 000.30 GEL|GE29 Nb00 0000 0101 9049 17
+1500|JPY|Anna|ABCD1234|Books|ok|1500 JPY|ABCD 1234
+12.5|KWD|Anna|XE12|Books|ok|12.500 KWD|XE12
+123456789.0123|CLF|Anna|ABCD12345|Books|ok|123 456 789.0123 CLF|ABCD 1234 5
+0,01|RUB|Анна|RU1234|Книги|ok|0.01 RUB|RU12 34
+184467440737095516.15|USD|Ana|ABCD|Books|ok|184 467 440 737 095 516.15 USD|ABCD
+184467440737095516.16|USD|Ana|ABCD|Books|malformed||
+0|GEL|Ana|ABCD|Books|malformed||
+1.0|JPY|Ana|ABCD|Books|malformed||
+1.001|USD|Ana|ABCD|Books|malformed||
+1|XAU|Ana|ABCD|Books|unsupported||
+1|GEL||ABCD|Books|malformed||
+1|GEL|Ana|ABCD 1234|Books|malformed||
+1|GEL|Ana|ABCD||malformed||

@@ -44,7 +44,9 @@ class VaultMotionTest {
             }
         }
         compose.onNodeWithText("Recipient key generation 2").assertDoesNotExist()
-        compose.onNodeWithText("Incoming requests").performSemanticsAction(SemanticsActions.OnClick)
+        compose
+            .onNodeWithText("Key for incoming requests")
+            .performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("Recipient key generation 2").assertExists()
         compose.onNodeWithText("Stored data").assertDoesNotExist()
         return systemBack
@@ -104,9 +106,9 @@ class VaultMotionTest {
             }
         }
         compose.mainClock.advanceTimeByFrame()
-        compose.onNodeWithText("Incoming requests").assertExists()
+        compose.onNodeWithText("Key for incoming requests").assertExists()
         compose.runOnIdle { state.value = VaultUiState(status = null) }
         compose.mainClock.advanceTimeByFrame()
-        compose.onNodeWithText("Incoming requests").assertDoesNotExist()
+        compose.onNodeWithText("Key for incoming requests").assertDoesNotExist()
     }
 }

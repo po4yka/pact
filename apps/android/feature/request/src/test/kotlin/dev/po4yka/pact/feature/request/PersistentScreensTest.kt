@@ -4,9 +4,14 @@ package dev.po4yka.pact.feature.request
 
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -16,9 +21,18 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
+import dev.po4yka.pact.core.ffi.ContactAccess
+import dev.po4yka.pact.core.ffi.PaymentField
+import dev.po4yka.pact.core.ffi.PersistentRequests
+import dev.po4yka.pact.core.ffi.RequestException
+import dev.po4yka.pact.core.ffi.RequestFailure
+import dev.po4yka.pact.core.ffi.SavedContact
+import kotlinx.collections.immutable.toImmutableList
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -52,11 +66,12 @@ class PersistentScreensTest {
                 }
             Themed { RequestsHost(model, directory = true) }
         }
-        compose.onNodeWithText("Request history").assertDoesNotExist()
+        compose.onNodeWithText("Request history", substring = true).assertDoesNotExist()
         assertEquals(0, prompts)
         compose.onNodeWithText("Open saved contacts").performClick()
-        compose.onNodeWithText("Request history").assertIsDisplayed()
+        compose.onNodeWithText("Request history", substring = true).assertIsDisplayed()
         assertEquals(1, prompts)
+        compose.onNodeWithText("Request history (0)").assertIsDisplayed()
         val sensitive = SemanticsMatcher.expectValue(SemanticsProperties.IsSensitiveData, true)
         compose.onNode(hasText("Phone") and hasText("A") and sensitive).assertExists()
         compose.onNode(hasText("A") and sensitive, useUnmergedTree = true).assertExists()
@@ -68,8 +83,34 @@ class PersistentScreensTest {
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/saved_contacts.png")
         compose.runOnIdle { model.lock() }
-        compose.onNodeWithText("Request history").assertDoesNotExist()
+        compose.onNodeWithText("Request history", substring = true).assertDoesNotExist()
         compose.onNodeWithText("Open saved contacts").assertIsDisplayed()
+    }
+
+    @Test
+    fun rejectedPaymentMovesFocusToTheReportedFieldWithoutClearingOtherFields() {
+        compose.setContent {
+            Themed {
+                PaymentScreen(
+                    preview = { throw RequestException(RequestFailure.Rejected) },
+                    diagnose = { PaymentField.Account },
+                    close = {},
+                )
+            }
+        }
+        compose.onNodeWithText("Payee").performTextInput("Dana")
+        compose.onNodeWithText("Account").performTextInput("GE 29")
+        compose
+            .onNodeWithText("Review details")
+            .performScrollTo()
+            .performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText("Review details").assertIsEnabled()
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+        compose.onNodeWithText("Account").assertIsFocused()
+        compose.onNodeWithText("Enter 1 to 34", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Dana").assertExists()
+        compose.onRoot().captureRoboImage("src/test/screenshots/payment_account_error.png")
     }
 
     @Test
@@ -85,6 +126,7 @@ class PersistentScreensTest {
                         assertEquals(CLAIM.purpose, it.purpose)
                         CLAIM
                     },
+                    diagnose = { error("Unexpected diagnosis for a valid draft") },
                     close = {},
                 )
             }
@@ -109,6 +151,58 @@ class PersistentScreensTest {
 class RevocationDialogTest {
     @get:Rule val compose = createComposeRule()
     @get:Rule val overlays = GrantHideOverlayWindowsRule()
+
+    @Test
+    fun theVerifiedTargetIsShownBeforeBlockingEitherPhone() {
+        val directory = Directory()
+        lateinit var model: InboxModel
+        compose.setContent {
+            val scope = rememberCoroutineScope()
+            model = remember(scope) { InboxModel(directory, scope, authorizeDirectory = { true }) }
+            Themed { RequestsHost(model, directory = true) }
+        }
+        compose.runOnIdle { model.unlock() }
+        compose.runOnIdle { model.previewRevocation(byteArrayOf(1)) }
+        val dialog = hasAnyAncestor(isDialog())
+        compose.onNode(dialog and hasText("Phone")).assertIsDisplayed()
+        compose.onNode(dialog and hasText("B")).assertIsDisplayed()
+        compose.onNode(dialog and hasText("A")).assertDoesNotExist()
+        compose.onNode(dialog and hasText("Cancel")).performClick()
+        compose.runOnIdle { assertEquals(2, model.book.value?.devices?.size) }
+        compose.runOnIdle { model.previewRevocation(byteArrayOf(1)) }
+        compose.onNode(dialog and hasText("Stop trusting this device")).performClick()
+        compose.runOnIdle { assertEquals(listOf(directory.first), model.book.value?.devices) }
+    }
+
+    @Test
+    fun aLargeDirectoryKeepsTheLockVisibleAndPausedContactsUnavailable() {
+        val directory =
+            object : PersistentRequests by Directory() {
+                override suspend fun contacts() =
+                    List(100) {
+                            SavedContact(
+                                byteArrayOf(it.toByte()),
+                                "Phone",
+                                it.toString(),
+                                access =
+                                    if (it == 0) ContactAccess.Paused else ContactAccess.Ordinary,
+                            )
+                        }
+                        .toImmutableList()
+            }
+        lateinit var model: InboxModel
+        compose.setContent {
+            val scope = rememberCoroutineScope()
+            model = remember(scope) { InboxModel(directory, scope, authorizeDirectory = { true }) }
+            Themed { RequestsHost(model, directory = true, onEndSession = model::lock) }
+        }
+        compose.runOnIdle { model.unlock() }
+        compose.onNode(hasText("Phone") and hasText("0")).assertIsNotEnabled()
+        compose.onNode(hasText("Phone") and hasText("1")).assertIsNotSelected()
+        compose.onNodeWithText("Lock contacts").assertIsDisplayed().performClick()
+        compose.onNode(hasAnyAncestor(isDialog()) and hasText("Lock contacts")).performClick()
+        compose.onNodeWithText("Open saved contacts").assertIsDisplayed()
+    }
 
     @Test
     fun theDeferredPromptNamesTheSelectedDeviceAndClosesOnSelectionChange() {

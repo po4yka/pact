@@ -7,11 +7,12 @@ import dev.po4yka.pact.core.ffi.DecisionFailure
 import dev.po4yka.pact.core.ffi.PaymentInput
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.PreparedRequest
-import dev.po4yka.pact.core.ffi.RecordStatus
 import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RequestSession
+import dev.po4yka.pact.core.ffi.RevocationPreview
 import dev.po4yka.pact.core.ffi.SavedContact
+import java.time.Instant
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -54,26 +55,11 @@ class InboxModel(
     private var reviewScope: CoroutineScope? = null
     private var pairingScope: CoroutineScope? = null
     private var pairing: PairingModel? = null
-    internal var pendingBadge: ((Int, Boolean) -> Unit)? = null
-        private set
 
-    internal fun badgeForSession(post: ((Int, Boolean) -> Unit)?) {
-        if (post == null) pendingBadge?.invoke(0, false)
-        pendingBadge = post
-    }
+    internal val pendingBadge
+        get() = contents.pendingBadge
 
-    private suspend fun notifyReview() {
-        if (persistent == null) return
-        if (pendingBadge == null) onNewRequest() else refreshBadge(true)
-    }
-
-    private suspend fun refreshBadge(newRequest: Boolean) {
-        val post = pendingBadge ?: return
-        val engine = persistent
-        if (engine == null || book.value == null) return
-        val pending = engine.history().count { it.incoming && it.status == RecordStatus.Reviewing }
-        if (post === pendingBadge) post(pending, newRequest)
-    }
+    internal fun badgeForSession(post: ((Int, Boolean) -> Unit)?) = contents.badgeForSession(post)
 
     /** The state of the inbox. */
     val state: StateFlow<InboxState> = mutableState.asStateFlow()
@@ -93,6 +79,14 @@ class InboxModel(
     /** Retire an unfinished unlock on background entry. */
     fun cancelUnlock() {
         if (persistent != null && book.value == null && busy) lock()
+    }
+
+    /** A device task can close while its last journal write is still running. */
+    internal fun refreshAfterTask(displayed: ContactBook) {
+        scope.launch {
+            task?.join()
+            withSelection(displayed, ::refresh)
+        }
     }
 
     /** A tab switch cannot unlock the directory or start a prompt. */
@@ -144,7 +138,9 @@ class InboxModel(
                 mutableRoute.value = RequestRoute.Send(SendKind.Request, book.value?.selected)
             } catch (error: RequestException) {
                 fail(error, InboxMessage.RequestFailed)
+                return@launchExclusive
             }
+            contents.refreshHistory(persistent)
         }
     }
 
@@ -169,7 +165,7 @@ class InboxModel(
                     mutableRoute.value = RequestRoute.Result(contents.accept(session, capsule))
                 } else {
                     startReview(session.review(capsule), capsule)
-                    notifyReview()
+                    contents.refreshHistory(persistent, onNewRequest)
                 }
             } catch (error: RequestException) {
                 fail(error, InboxMessage.CouldNotOpen)
@@ -304,8 +300,7 @@ class InboxModel(
     fun back() {
         when (val current = mutableRoute.value) {
             RequestRoute.Inbox -> Unit
-            is RequestRoute.Review ->
-                if (current.flow.state.value !is DecisionState.Authorizing) closeReview()
+            is RequestRoute.Review -> closeReview(current.flow.state.value)
             is RequestRoute.Pairing -> current.model.back()
             is RequestRoute.Proposal,
             is RequestRoute.Payment,
@@ -375,7 +370,7 @@ class InboxModel(
         when (state) {
             is DecisionState.Signed -> {
                 contents.signed(state.answer.bytes)
-                if (pendingBadge != null) launchExclusive { refreshBadge(false) }
+                if (persistent != null) launchExclusive { contents.refreshHistory(persistent) }
             }
             is DecisionState.Failed -> {
                 contents.incomingOpen = false
@@ -390,9 +385,21 @@ class InboxModel(
         }
     }
 
-    private fun closeReview() {
+    private fun closeReview(state: DecisionState) {
+        if (state is DecisionState.Authorizing) return
         stopReview()
         mutableRoute.value = RequestRoute.Inbox
+        if (state == DecisionState.Expired) clearExpiredRequest()
+    }
+
+    internal fun expireIncoming(request: PreparedRequest, now: Instant) {
+        if (route.value != RequestRoute.Inbox || state.value.incoming !== request) return
+        if (now >= request.expiresAt) clearExpiredRequest()
+    }
+
+    private fun clearExpiredRequest() {
+        contents.clear(mutableState.value.historyCount)
+        if (persistent == null) refresh() else book.value?.let(::refreshAfterTask)
     }
 
     private fun finishPairing() {
@@ -417,27 +424,12 @@ class InboxModel(
 
     internal fun select(contact: SavedContact) = withBook { contents.reload(it, contact) }
 
-    /** A cancelled signature can leave the old route suspended in the journal. */
-    internal suspend fun resumeDirectory(selected: SavedContact?) {
-        val engine = checkNotNull(persistent)
-        if (selected == null) engine.hasIdentity()
-        else if (engine.select(selected) == null) {
-            contents.reload(engine)
-            mutableState.update { it.copy(message = InboxMessage.RotationPending) }
-        }
-    }
+    internal suspend fun resumeDirectory(selected: SavedContact?) =
+        contents.resumeDirectory(checkNotNull(persistent), selected)
 
-    internal fun revoke(contact: SavedContact) = withBook {
-        it.revoke(contact)
-        contents.reload(it)
-        mutableState.update { state -> state.copy(message = InboxMessage.Revoked) }
-    }
+    internal fun revoke(contact: SavedContact) = withBook { contents.revoke(it, contact) }
 
-    internal fun cancel() = withBook {
-        it.cancelPending()
-        contents.reload(it)
-        mutableState.update { state -> state.copy(message = InboxMessage.Cancelled) }
-    }
+    internal fun cancel() = withBook { contents.cancel(it) }
 
     internal fun journal() = withBook { mutableRoute.value = RequestRoute.History(it.history()) }
 
@@ -469,8 +461,19 @@ class InboxModel(
         }
     }
 
-    internal fun applyRevocation(text: String?) = withBook {
-        contents.applyRevocation(it, text)
+    internal val revocation = contents.revocation.asStateFlow()
+
+    internal fun previewRevocation(event: ByteArray?) = withBook {
+        dismissMessage()
+        contents.previewRevocation(it, event)
+    }
+
+    internal fun dismissRevocation(preview: RevocationPreview) {
+        contents.revocation.compareAndSet(preview, null)
+    }
+
+    internal fun applyRevocation(preview: RevocationPreview) = withBook {
+        contents.applyRevocation(it, preview)
     }
 
     private fun withBook(block: suspend (PersistentRequests) -> Unit) {
@@ -493,7 +496,7 @@ class InboxModel(
         task = scope.launch {
             try {
                 block()
-                if (route.value == RequestRoute.Inbox) refreshBadge(false)
+                if (route.value == RequestRoute.Inbox) contents.refreshHistory(persistent)
             } catch (_: RequestException) {
                 if (isActive) storageFailed()
             } finally {

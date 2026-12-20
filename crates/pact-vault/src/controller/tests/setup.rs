@@ -19,6 +19,7 @@ fn with_file_hook(
     protect_files: impl Fn() -> Result<(), ErrorCategory> + Send + Sync + 'static,
 ) -> Result<Vault, ErrorCategory> {
     Vault::new(
+        Box::new(|| Ok(0)),
         Box::new(|| Ok(None)),
         dir.to_owned(),
         CheckedStorage::new(Arc::new(TestSlots {

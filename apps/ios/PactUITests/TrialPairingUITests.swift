@@ -13,7 +13,7 @@ import XCTest
 /// class (see `isMeasuredClippedReport`) and, for the inbox before and
 /// after the pairing, the measured exclusion of `TrialInboxUITests`.
 nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
-    override func setUp() async throws {
+    override func setUp() {
         continueAfterFailure = false
     }
 
@@ -208,6 +208,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
                 let row = element(app, "pairing.row.1")
                 XCTAssertTrue(row.waitForExistence(timeout: Self.timeout))
                 XCTAssertFalse(row.isSelected)
+                scrollTo(row, in: app)
                 row.tap()
                 XCTAssertTrue(row.wait(for: \.isSelected, toEqual: true, timeout: Self.timeout))
                 try audit(app, "compare-\(exchange)", configuration, still: "pairing.title")

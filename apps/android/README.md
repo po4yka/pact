@@ -24,7 +24,7 @@ In **Contacts**, select **Add a contact remotely** or **Review received file**. 
 
 Use **Request history** to check or clear completed records. To block a lost peer device on this phone, select **Stop trusting this device**. To prepare for loss of this phone, select **Prepare a revocation code**. Sign and save the `.pact` file away from the phone. Anyone with that code can revoke this device. Each contact must apply the code on their own phone. **End session** closes the directory and clears the screens. The debug session also ends on screen lock, capture, or five minutes in the background.
 
-Select **About** to see how Pact uses each profile.
+Select **Settings** → **About Pact** to see how Pact uses each profile.
 
 ### Consent in debug builds
 
@@ -63,6 +63,14 @@ In **Requests**, select a saved contact. Use the [24-hour option](../../docs/USE
 For an [introduction](../../docs/USER-GUIDE.md#introduce-one-contact-to-the-linked-phone), select the phone in **Contacts** before opening **Link my devices**. For a [receive key change](../../docs/USER-GUIDE.md#change-a-receive-key), select the contact inside **Change receive key**. Before a planned change, complete all pending challenges for offers from other phones. Pact refuses the planned change until you finish these exchanges. To change the key on all routes, select **Change the key for all contacts**. Complete the offer, challenge and proof for each waiting device. **Emergency key change** also closes the old routes immediately and cancels pending exchanges. In **Trust circle**, include only people who know one another. A member can ask for a signed revocation or forward one. Delivery is manual.
 
 After a restore, open **Contacts** → **Recovered data**. If the archive includes the old device card, follow [Replace a lost phone](../../docs/USER-GUIDE.md#replace-a-lost-phone) to check the separate revocation file before you share it. Pair again in person.
+
+### QR scanner in debug builds
+
+The pairing scanner of debug builds reads QR codes with ML Kit barcode scanning (bundled model) on a device with Google Play Services, and with ZXing on all other devices. If ML Kit fails, the scanner continues with ZXing ([ADR-047](../../docs/adr/0047-android-qr-decoders.md)). The debug manifest removes the network permissions and the upload components of the ML Kit analytics transport, so the scan does not use the network. A release build has no scanner.
+
+To check the telemetry block on an emulator with Google APIs, run `TrialQrDecoderDeviceTest` and read the log: the application process must show `unable to connect to service: com.google.android.gms.common.telemetry.service.START`, and no `BoundBrokerSvc` line of the Google Play Services process may name `telemetry.service`.
+
+`TrialQrDecoderDeviceTest` reads the core vectors with both decoders on a device. To test the ZXing path on an emulator with Google APIs, disable Google Play Services before the test with `adb shell pm disable-user --user 0 com.google.android.gms`, and enable it again after the test with `adb shell pm enable com.google.android.gms`.
 
 ### Local request storage
 
@@ -200,6 +208,7 @@ The build needs JDK 21, the Android SDK package `platforms;android-37.1` and NDK
 
 - The Kotlin compiler treats warnings as errors (`docs/STATIC-ANALYSIS.md` §4.2). `lint.xml` lists the disabled Lint checks with their reasons.
 - The ktfmt plugin is applied only with `-Ppact.ktfmt=true`, because it calls a deprecated Gradle API (`docs/STATIC-ANALYSIS.md` §4.4). `./gradlew -Ppact.ktfmt=true ktfmtFormat` formats the Kotlin sources, the Gradle scripts of each project, and `build-logic/convention`. `./gradlew recordRoborazziDebug` records the screenshots again after an intended change of the UI.
+- After `./gradlew --warning-mode=fail assembleRelease bundleRelease`, run `python3 ../../tools/check_release_artifacts.py --android app/build/outputs`. CI checks the DEX files, both ABIs and the other archive entries in the APK and AAB for [known trial and test markers](../../tools/packaging/README.md#release-products).
 - `:core:ffi:bindings:cargoNdkBuildDebug` and `:core:ffi:bindings:cargoNdkBuildRelease` call `cargo ndk` for `arm64-v8a` and `x86_64`, and they reject a cargo-ndk version that is not the pinned one. The debug build adds the Cargo feature `trial` of [ADR-038](../../docs/adr/0038-candidate-decisions-and-trial-path.md), and it fails when `libpact_ffi.so` does not export the trial constructors of `TRIAL_REQUIRED_EXPORTS`. The release build fails when `libpact_ffi.so` exports a symbol with the prefix `uniffi_pact_trial_`. `:app:verifyDebugPageAlignment` and `:app:verifyReleasePageAlignment` run after each task that packages an APK. They check each `.so` file in the APK, including the files of JNA, and they require `libpact_ffi.so` for each ABI. `:app:verifyDebugBundlePageAlignment` and `:app:verifyReleaseBundlePageAlignment` run after each `bundle<Variant>` task. bundletool 1.18.3 makes the APKs of the App Bundle with the `aapt2` of AGP, and the task checks each `.so` file in them. The task fails if the plugin classpath has a bundletool version that is not the version of the catalog. Together, these APKs must have `libpact_ffi.so` for each ABI. The reports are in `app/build/reports/page-alignment/`.
 - `:app:verifyDebugMemtagMode`, `:app:verifyReleaseMemtagMode`, `:app:verifyDebugExportedActivities`, and `:app:verifyReleaseExportedActivities` run before `package<Variant>`, `bundle<Variant>`, and `assemble<Variant>`. They require `android:memtagMode="sync"` and exactly one exported activity in the merged manifest (`docs/STATIC-ANALYSIS.md` §4.7). The reports are `app/build/reports/memtag-mode/` and `app/build/reports/exported-activities/`.
 - detekt is advisory and runs only with `-Ppact.detekt=true` (`docs/STATIC-ANALYSIS.md` §4.5). Without the property, `build-logic` does not compile the plugin `pact.detekt` and the detekt plugin is not on the classpath. `config/detekt/detekt.yml` has the limits of `docs/STATIC-ANALYSIS.md` §8.1. The findings do not fail the build. Read the report, and fix a new finding of a size or complexity limit, or add a suppression with a reason (`docs/STATIC-ANALYSIS.md` §8.3). `build/reports/detekt/detekt.sarif` is the merged SARIF report.

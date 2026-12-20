@@ -7,6 +7,10 @@
     import SwiftUI
 
     struct RemotePanel: View {
+        nonisolated static func codeTooLong(_ value: String) -> Bool {
+            value.utf8.count > 256
+        }
+
         let model: SavedInbox
         @Environment(\.dismiss) private var dismiss
         @State private var view: RemoteProgress?

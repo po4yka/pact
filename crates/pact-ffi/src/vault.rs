@@ -32,7 +32,7 @@ pub struct VaultBootTime {
     pub elapsed_millis: u64,
 }
 
-/// Supplies time evidence for previous recipient key use.
+/// Supplies deadline and previous recipient key time readings.
 #[uniffi::export(callback_interface)]
 pub trait VaultClockProvider: Send + Sync {
     /// Returns no evidence when the boot identity cannot be established.
@@ -41,6 +41,13 @@ pub trait VaultClockProvider: Send + Sync {
     ///
     /// A provider error aborts the operation.
     fn read_boot_time(&self) -> Result<Option<VaultBootTime>, PactError>;
+
+    /// Reads the current Unix second after authorization.
+    ///
+    /// # Errors
+    ///
+    /// Refuses a missing or invalid clock reading.
+    fn read_unix_seconds(&self) -> Result<u64, PactError>;
 }
 
 fn clock(
@@ -67,6 +74,8 @@ fn clock(
 /// The authenticated projection of the open vault.
 #[derive(uniffi::Record)]
 pub struct VaultStatus {
+    /// Private contact states. Absent until the manifest upgrade.
+    pub journal: Option<Vec<crate::JournalContact>>,
     /// The data encryption key generation.
     pub key_generation: u64,
     /// The local vault name.
@@ -79,6 +88,9 @@ pub struct VaultStatus {
 impl From<pact_vault::VaultStatus> for VaultStatus {
     fn from(status: pact_vault::VaultStatus) -> Self {
         Self {
+            journal: status
+                .journal
+                .map(|rows| rows.into_iter().map(Into::into).collect()),
             key_generation: status.key_generation,
             label: status.label,
             recipient_generation: status.recipient_generation,
@@ -117,12 +129,19 @@ impl VaultController {
         clock: Box<dyn VaultClockProvider>,
     ) -> Result<Arc<Self>, PactError> {
         guard(AssertUnwindSafe(move || {
-            Ok(Arc::new(Self(Arc::new(pact_vault::Vault::new(
-                Box::new(move || self::clock(clock.as_ref())),
+            let wall: Arc<dyn VaultClockProvider> = Arc::from(clock);
+            let boot = wall.clone();
+            let vault = pact_vault::Vault::new(
+                Box::new(move || {
+                    wall.read_unix_seconds()
+                        .map_err(PactError::provider_category)
+                }),
+                Box::new(move || self::clock(boot.as_ref())),
                 PathBuf::from(directory),
                 CheckedStorage::new(Arc::new(ForeignSecureStorage::new(storage))),
                 Box::new(move || files.protect_files().map_err(PactError::provider_category)),
-            )?))))
+            )?;
+            Ok(Arc::new(Self(Arc::new(vault))))
         }))
     }
     /// Checks local metadata without requesting user presence.
@@ -148,7 +167,7 @@ impl VaultController {
     pub fn create_vault(&self) -> Result<VaultStatus, PactError> {
         self.call(pact_vault::Vault::create)
     }
-    /// Opens and authenticates the complete current snapshot.
+    /// Opens the snapshot and closes requests due after authorization.
     ///
     /// # Errors
     ///
@@ -187,6 +206,14 @@ impl VaultController {
     /// Rejects an oversize name, an inactive session or a failed commit.
     pub fn set_vault_label(&self, label: &str) -> Result<VaultStatus, PactError> {
         self.call(|v| v.set_label(label))
+    }
+    /// Upgrades the local manifest. No trial data enters the vault.
+    ///
+    /// # Errors
+    ///
+    /// Rejects an inactive session, invalid snapshot or failed write.
+    pub fn prepare_journal(&self) -> Result<VaultStatus, PactError> {
+        self.call(pact_vault::Vault::migrate_journal)
     }
     /// Permanently invalidates this foreground handle.
     ///

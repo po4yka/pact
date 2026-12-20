@@ -39,7 +39,15 @@ internal object ConnectedTests {
 
     val suites =
         mapOf(
-            ":app" to mapOf("$APP.AccessibilityRestrictionDeviceTest" to 3),
+            ":app" to
+                mapOf(
+                    "$APP.AccessibilityRestrictionDeviceTest" to 3,
+                    "$APP.PaymentCompatibilityTest" to 1,
+                    "$APP.TrialQrDecoderDeviceTest" to 5,
+                    "$APP.VaultMigrationTest" to 1,
+                ),
+            ":core:ffi" to mapOf("$APP.core.ffi.TrialDeviceNameDeviceTest" to 2),
+            ":feature:about" to mapOf("$APP.feature.about.PracticeAccessibilityDeviceTest" to 2),
             ":exchange" to
                 mapOf(
                     "$APP.exchange.AdmissionDeviceTest" to 2,

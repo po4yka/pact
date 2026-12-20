@@ -3,8 +3,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="review_title">Review request</string>
     <string name="review_close">Close the request</string>
-    <string name="review_question_contact_check">%1$s asks this device to answer a contact check.</string>
-    <string name="review_question_claim">%1$s asks whether you asked for this payment.</string>
+    <string name="review_question_contact_check">This device asks for a contact check. Do you want to answer?</string>
+    <string name="review_question_claim">Did you ask for this payment?</string>
     <string name="review_terms_title">Terms</string>
     <string name="terms_amount">Amount</string>
     <string name="terms_payee">Payee</string>
@@ -31,8 +31,8 @@
     <string name="decision_decline">Decline request</string>
 
     <string name="confirm_title">Confirm your approval</string>
-    <string name="confirm_contact_check">You answer the contact check of %1$s.</string>
-    <string name="confirm_claim">You confirm that you asked %1$s for this payment. This is not a payment.</string>
+    <string name="confirm_contact_check">You are about to answer the contact check.</string>
+    <string name="confirm_claim">You confirm that you asked for this payment. Pact does not transfer money.</string>
     <string name="confirm_cancel">Cancel</string>
 
     <string name="prompt_approve">Approve the request</string>
@@ -63,7 +63,7 @@
     <string name="signed_title">Answer signed</string>
     <string name="signed_approved">You approved this request</string>
     <string name="signed_declined">You declined this request</string>
-    <string name="signed_send">Send the answer to %1$s to complete the check.</string>
+    <string name="signed_send">Your answer is signed. Share it with the requester to complete the check.</string>
     <string name="signed_send_answer" tools:ignore="DuplicateStrings">Send the answer</string>
     <string name="signed_done">Done</string>
 
@@ -112,7 +112,7 @@
     <string name="inbox_end_session">End session</string>
     <string name="inbox_end_session_title">End the session?</string>
     <string name="inbox_end_session_text">Pact forgets the paired device and the open requests. To continue, pair again.</string>
-    <string name="book_close_session">Pact closes this session. Saved contacts and requests remain on this device.</string>
+    <string name="book_close_session">Pact closes the contacts and requests session. Saved data stays on this device. The vault has its own lock.</string>
     <string name="inbox_paste_nothing">The clipboard has no Pact request or answer.</string>
     <string name="inbox_paste_rejected">Pact could not open this message. The session with %1$s ended.</string>
     <string name="inbox_request_failed">Pact could not make the request. The session with %1$s ended.</string>
@@ -121,7 +121,7 @@
     <string name="send_title_answer" tools:ignore="DuplicateStrings">Send the answer</string>
     <string name="send_short_line">The app that you send with can see that you send Pact data, and to whom.</string>
     <string name="send_candidate_line">The message format is a candidate.</string>
-    <string name="send_action">Send</string>
+    <string name="send_action">Share text</string>
     <string name="send_explain_title">Before you send</string>
     <string name="send_explain_text">The app that you send with can see that you send Pact data, and to whom. It cannot read the message. The company that runs the app can keep this information and give it to others.</string>
     <string name="send_explain_continue">Continue</string>
@@ -130,7 +130,7 @@
     <string name="requests_set_lock">Set a PIN, pattern or password in Android settings. Pact checks again when you return.</string>
     <string name="pairing_close">Close pairing</string>
     <string name="pairing_start_title">Pair with a contact</string>
-    <string name="pairing_start_text">Meet the person. Both phones show a code and scan the code on the other phone, then you compare two codes.</string>
+    <string name="pairing_start_text">Meet in person. Each phone shows and scans a QR code. Then compare two codes. Each code has 16 rows of 8 characters.</string>
     <string name="pairing_start_first">Start pairing</string>
     <string name="pairing_show_title">Show this code</string>
     <string name="pairing_show_text">Let the other phone scan this code from your screen. Do not send a photo of it.</string>
@@ -162,7 +162,7 @@
     <string name="payment_title">Check a payment request</string>
     <string name="payment_local">Local preview only. Use example details. This device cannot send or sign a request in this build.</string>
     <string name="payment_question">Ask %1$s to confirm that they requested this transfer. Pact does not move money. Use test data only.</string>
-    <string name="payment_error">Check the amount, uppercase currency code, payee, account and purpose. Enter the account without spaces.</string>
+    <string name="payment_error">Pact could not check the details. Review the draft and try again.</string>
     <string name="payment_currency">Currency code (for example, GEL)</string>
     <string name="payment_sign">Sign payment question</string>
     <string name="payment_check">Review details</string>
@@ -183,8 +183,8 @@
     <string name="book_history">Request history</string>
     <string name="book_export">Prepare a revocation code</string>
     <string name="book_export_body">Save the signed code away from this phone. If you lose the phone, give the code to your contacts. Anyone with this code can revoke this device.</string>
-    <string name="book_import">Apply a revocation code</string>
-    <string name="book_import_body">Read the code from the clipboard? If the signatures match a saved device, Pact will block it on this phone.</string>
+    <string name="book_import">Check a revocation code</string>
+    <string name="book_import_body">Read the code from the clipboard and check its signatures? You can review the device before blocking it.</string>
     <string name="book_save">Share code for safekeeping</string>
     <string name="book_paste_rejected">Pact could not open this message. Check the selected device and the message.</string>
     <string name="book_request_failed">Pact could not create the request. Check the selected device and its current requests.</string>
@@ -212,7 +212,7 @@
     <string name="history_invalid">No verified decision</string>
     <string name="inbox_payment_from">Payment question from %1$s</string>
     <string name="inbox_request_to">Request for %1$s</string>
-    <string name="book_rotation_pending">Requests to this contact are paused. In Contacts, open Link my devices and select Change receive key to continue.</string>
+    <string name="book_rotation_pending">Requests to this contact are paused. In Contacts, select Change receive key to continue.</string>
     <string name="book_not_sendable">This message expired or changed. Check the contact before you send again.</string>
     <string name="prompt_device_proof">Prove control of the approval keys</string>
     <string name="prompt_management_proof">Prove control of the management keys</string>
@@ -237,10 +237,10 @@
     <string name="consent_no_change">Check both identifiers with the device owner. Consent does not add or revoke a device.</string>
     <string name="consent_choose">Choose another action</string>
     <string name="consent_error">Check the name, place and date in UTC. Remove spaces at the start and end.</string>
-    <string name="consent_collect_question">%1$s asks for your approval to pick up this child at the specified place and time.</string>
-    <string name="consent_keys_question">%1$s asks for your approval to hand the keys to this person at the specified place and time.</string>
-    <string name="consent_admit_question">%1$s asks for your consent to add this device and its keys.</string>
-    <string name="consent_revoke_question">%1$s asks for your consent to revoke this device and its keys.</string>
+    <string name="consent_collect_question">Do you agree to this child being picked up at the specified place and time?</string>
+    <string name="consent_keys_question">Do you agree to hand over the keys to this person at the specified place and time?</string>
+    <string name="consent_admit_question">Do you agree to add this device and its keys?</string>
+    <string name="consent_revoke_question">Do you agree to revoke this device and its keys?</string>
     <string name="consent_collect_approve">Approve the pickup</string>
     <string name="consent_keys_approve">Approve the key handover</string>
     <string name="consent_admit_approve">Agree to add this device</string>
@@ -262,6 +262,27 @@
     <string name="prompt_policy">Sign a change to device permissions</string>
     <string name="contact_person">Verified in person</string>
     <string name="contact_introduced">Introduced by a linked phone</string>
-    <string name="contact_paused">Requests paused. Open Trust history and permissions under Link my devices.</string>
+    <string name="contact_paused">Requests paused. Open Trust history and permissions in Contacts.</string>
     <string name="contact_checks">Device policy allows contact checks only</string>
+    <string name="send_handoff">Choose the correct chat in the other app. Opening the share sheet does not confirm delivery.</string>
+    <string name="device_reported">Device name (self-reported)</string>
+    <string name="device_fingerprint">Device fingerprint</string>
+    <string name="request_origin">Request from</string>
+    <string name="send_recipient">Recipient device</string>
+    <string name="result_approve">Answer — approval</string>
+    <string name="result_decline">Answer — refusal</string>
+    <string name="review_time_up">The time to answer has passed. No decision was made.</string>
+    <string name="book_verified_revocation">Signed revocation verified</string>
+    <string name="book_revoke_effect">Block this device and its pending requests on this phone? Other phones will not receive this change.</string>
+    <string name="book_lock">Lock contacts</string>
+    <string name="book_lock_title">Lock contacts and requests?</string>
+    <string name="book_choose">Select device</string>
+    <string name="book_count">Request history (%1$d)</string>
+    <string name="payment_hint_amount">For example, 1200.50. Do not group thousands.</string>
+    <string name="payment_hint_account">Up to 34 Latin letters and digits, without spaces.</string>
+    <string name="payment_bad_amount">Check the amount and decimal places for this currency. Do not group thousands.</string>
+    <string name="payment_bad_currency">Enter a supported currency code in uppercase Latin letters.</string>
+    <string name="payment_bad_beneficiary">Enter a valid payee name. Check for hidden characters.</string>
+    <string name="payment_bad_account">Enter 1 to 34 Latin letters and digits without spaces.</string>
+    <string name="payment_bad_purpose">Enter the purpose. Check for hidden characters.</string>
 </resources>

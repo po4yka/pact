@@ -99,12 +99,21 @@ internal fun TrustActions(
         operation.run(R.string.policy_failed) { history = devices.trustHistory().toImmutableList() }
     }
     val links = history ?: return
-    HistoryDialog(links, open, close) { link ->
+    HistoryDialog(
+        links,
+        open,
+        {
+            history = null
+            close()
+        },
+    ) { link ->
         TrustEntry(devices, operation, link, output) { history = it.toImmutableList() }
     }
     preview?.let { change ->
         TrustConfirmation(
             previewText(change.link, change.saved),
+            R.string.policy_update,
+            change.link.secondaryId,
             { preview = null },
         ) {
             preview = null
@@ -124,25 +133,11 @@ private fun HistoryDialog(
     close: () -> Unit,
     content: @Composable (TrustHistory) -> Unit,
 ) {
-    AlertDialog(
-        onDismissRequest = close,
-        title = { Text(stringResource(R.string.policy_history)) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState())) {
-                Text(stringResource(R.string.policy_help))
-                TransferButton(R.string.policy_import, open)
-                links.forEach { link ->
-                    key(link) {
-                        content(link)
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            ProtectWindow()
-            TransferButton(R.string.transfer_close, close)
-        },
-    )
+    DeviceTask(R.string.policy_history, close) {
+        Text(stringResource(R.string.policy_help))
+        TransferButton(R.string.policy_import, open)
+        links.forEach { link -> key(link) { content(link) } }
+    }
 }
 
 @Composable
@@ -188,13 +183,22 @@ private fun previewText(link: TrustHistory, saved: TrustHistory): String {
 }
 
 @Composable
-internal fun TrustConfirmation(body: String, cancel: () -> Unit, accept: () -> Unit) {
+internal fun TrustConfirmation(
+    body: String,
+    action: Int,
+    target: String?,
+    cancel: () -> Unit,
+    accept: () -> Unit,
+) {
     AlertDialog(
         onDismissRequest = cancel,
         text = { Text(body, Modifier.verticalScroll(rememberScrollState()).sensitiveData()) },
         confirmButton = {
             ProtectWindow()
-            TransferButton(R.string.send_explain_continue, accept)
+            Column {
+                if (target != null) Text(target.substringAfterLast(' '), Modifier.sensitiveData())
+                TransferButton(action, accept)
+            }
         },
         dismissButton = { TransferButton(R.string.confirm_cancel, cancel) },
     )
@@ -229,6 +233,13 @@ private fun ManageTrust(
                 stringResource(permission.label) +
                 "\n" +
                 stringResource(warning),
+            when (permission) {
+                TrustPermission.Checks -> R.string.policy_limit
+                TrustPermission.Full -> R.string.policy_permit
+                TrustPermission.Revoked -> R.string.policy_revoke_phone
+                TrustPermission.Linked -> error("A link has no permission action")
+            },
+            link.secondaryId,
             { choice = null },
         ) {
             choice = null

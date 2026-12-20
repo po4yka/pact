@@ -121,7 +121,7 @@ struct PairingFlowView: View {
                 heading(requestsText("Pair with a contact"))
                 paragraph(
                     requestsText(
-                        "Meet the person. Both phones show a code and scan the code on the other phone, then you compare two codes."
+                        "Meet in person for two rounds. In each round, scan each other’s phones and compare 16 rows of eight characters."
                     )
                 )
             } actions: {

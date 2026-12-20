@@ -975,6 +975,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_apply_revocation(
     ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_preview_revocation(
+    ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_revoke(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_self_revocation(
@@ -1177,8 +1179,10 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_remote_stage(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
-    external fun uniffi_pact_trial_fn_method_trialexchange_apply_revocation(`ptr`: Long,`event`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    external fun uniffi_pact_trial_fn_method_trialexchange_apply_revocation(`ptr`: Long,`event`: RustBuffer.ByValue,`target`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): Unit
+    external fun uniffi_pact_trial_fn_method_trialexchange_preview_revocation(`ptr`: Long,`event`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_revoke(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): Unit
     external fun uniffi_pact_trial_fn_method_trialexchange_self_revocation(`ptr`: Long,`signer`: Long,uniffi_out_err: Pointer,
@@ -1571,7 +1575,10 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_remote_stage() and 0xFFFF) != 29271) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_apply_revocation() and 0xFFFF) != 59401) {
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_apply_revocation() and 0xFFFF) != 37273) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_preview_revocation() and 0xFFFF) != 286) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_revoke() and 0xFFFF) != 58466) {
@@ -2950,13 +2957,22 @@ public interface TrialExchangeInterface {
     fun `remoteStage`(): kotlin.String
 
     /**
-     * Applies a portable revocation to the matching verified device.
+     * Verifies the signed event again and revokes only the reviewed device.
+     *
+     * # Errors
+     *
+     * Rejects invalid events and a mismatch with the reviewed target.
+     */
+    fun `applyRevocation`(`event`: kotlin.ByteArray, `target`: TrialRevocationTarget)
+
+    /**
+     * Checks both signatures and identifies the device without revoking it.
      *
      * # Errors
      *
      * Rejects unknown authorities, evidence, malformed inputs or either invalid signature.
      */
-    fun `applyRevocation`(`event`: kotlin.ByteArray)
+    fun `previewRevocation`(`event`: kotlin.ByteArray): TrialRevocationTarget
 
     /**
      * Stops local trust in the selected device. It cannot be paired again with the same keys.
@@ -4301,23 +4317,46 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
 
 
     /**
-     * Applies a portable revocation to the matching verified device.
+     * Verifies the signed event again and revokes only the reviewed device.
      *
      * # Errors
      *
-     * Rejects unknown authorities, evidence, malformed inputs or either invalid signature.
+     * Rejects invalid events and a mismatch with the reviewed target.
      */
-    @Throws(TrialException::class)override fun `applyRevocation`(`event`: kotlin.ByteArray)
+    @Throws(TrialException::class)override fun `applyRevocation`(`event`: kotlin.ByteArray, `target`: TrialRevocationTarget)
         =
     callWithHandle {
     uniffiRustCallWithError(TrialException) { _status ->
     UniffiLib.uniffi_pact_trial_fn_method_trialexchange_apply_revocation(
         it,
 
-        FfiConverterByteArray.lower(`event`),_status)
+        FfiConverterByteArray.lower(`event`),
+        FfiConverterTypeTrialRevocationTarget.lower(`target`),_status)
 }
     }
 
+
+
+
+    /**
+     * Checks both signatures and identifies the device without revoking it.
+     *
+     * # Errors
+     *
+     * Rejects unknown authorities, evidence, malformed inputs or either invalid signature.
+     */
+    @Throws(TrialException::class)override fun `previewRevocation`(`event`: kotlin.ByteArray): TrialRevocationTarget {
+            return FfiConverterTypeTrialRevocationTarget.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_preview_revocation(
+        it,
+
+        FfiConverterByteArray.lower(`event`),_status)
+}
+    }
+    )
+    }
 
 
 
@@ -6948,9 +6987,9 @@ data class TrialReview (
     val `operationId`: kotlin.ByteArray
     ,
     /**
-     * The name of the contact who asks: the fingerprint of its device.
+     * Full fingerprint of the verified device that sent the request.
      */
-    val `requester`: kotlin.String
+    val `requesterFingerprint`: kotlin.String
     ,
     /**
      * The name of the device of the contact who asks: the device name from
@@ -7036,7 +7075,7 @@ public object FfiConverterTypeTrialReview: FfiConverterRustBuffer<TrialReview> {
 
     override fun allocationSize(value: TrialReview) = (
             FfiConverterByteArray.allocationSize(value.`operationId`) +
-            FfiConverterString.allocationSize(value.`requester`) +
+            FfiConverterString.allocationSize(value.`requesterFingerprint`) +
             FfiConverterString.allocationSize(value.`requesterDevice`) +
             FfiConverterTypeTrialTrustState.allocationSize(value.`requesterTrust`) +
             FfiConverterTypeTrialReviewTerms.allocationSize(value.`terms`) +
@@ -7051,7 +7090,7 @@ public object FfiConverterTypeTrialReview: FfiConverterRustBuffer<TrialReview> {
 
     override fun write(value: TrialReview, buf: ByteBuffer) {
             FfiConverterByteArray.write(value.`operationId`, buf)
-            FfiConverterString.write(value.`requester`, buf)
+            FfiConverterString.write(value.`requesterFingerprint`, buf)
             FfiConverterString.write(value.`requesterDevice`, buf)
             FfiConverterTypeTrialTrustState.write(value.`requesterTrust`, buf)
             FfiConverterTypeTrialReviewTerms.write(value.`terms`, buf)
@@ -7062,6 +7101,61 @@ public object FfiConverterTypeTrialReview: FfiConverterRustBuffer<TrialReview> {
             FfiConverterUByte.write(value.`authorizationPrompts`, buf)
             FfiConverterBoolean.write(value.`firstApprovalCommitted`, buf)
             FfiConverterBoolean.write(value.`trustedConfirmationRequired`, buf)
+    }
+}
+
+
+
+/**
+ * The saved device whose authority signed the portable revocation.
+ */
+data class TrialRevocationTarget (
+    /**
+     * The local pairing identified by the signed message.
+     */
+    val `relationshipId`: kotlin.ByteArray
+    ,
+    /**
+     * The name from the saved card.
+     */
+    val `deviceName`: kotlin.String
+    ,
+    /**
+     * The full fingerprint from the saved card.
+     */
+    val `deviceId`: kotlin.String
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialRevocationTarget: FfiConverterRustBuffer<TrialRevocationTarget> {
+    override fun read(buf: ByteBuffer): TrialRevocationTarget {
+        return TrialRevocationTarget(
+            FfiConverterByteArray.read(buf),
+            FfiConverterString.read(buf),
+            FfiConverterString.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialRevocationTarget) = (
+            FfiConverterByteArray.allocationSize(value.`relationshipId`) +
+            FfiConverterString.allocationSize(value.`deviceName`) +
+            FfiConverterString.allocationSize(value.`deviceId`)
+    )
+
+    override fun write(value: TrialRevocationTarget, buf: ByteBuffer) {
+            FfiConverterByteArray.write(value.`relationshipId`, buf)
+            FfiConverterString.write(value.`deviceName`, buf)
+            FfiConverterString.write(value.`deviceId`, buf)
     }
 }
 

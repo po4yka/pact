@@ -16,6 +16,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -29,6 +30,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.sensitiveData
 
@@ -107,21 +109,41 @@ internal fun RemoteGuides(
     files: Boolean = false,
 ) {
     var expanded by remember(chat) { mutableStateOf(initiallyExpanded) }
-    TransferButton(if (files) R.string.remote_file_help else R.string.remote_guides) {
-        expanded = !expanded
+    val description =
+        stringResource(if (expanded) R.string.remote_expanded else R.string.remote_collapsed)
+    val label =
+        when {
+            expanded -> R.string.remote_hide
+            files -> R.string.remote_file_help
+            else -> R.string.remote_guides
+        }
+    TextButton({ expanded = !expanded }, Modifier.semantics { stateDescription = description }) {
+        Text(stringResource(label))
     }
     if (expanded) {
         Text(stringResource(if (files) R.string.remote_fallback else R.string.remote_safety))
         if (!files) {
-            for (item in Chat.entries.filter { chat == null || chat == it }) {
-                item.guide?.let { Text(stringResource(it), Modifier.padding(vertical = 8.dp)) }
+            var guide by remember(chat) { mutableStateOf(chat ?: Chat.Signal) }
+            if (chat == null) {
+                Text(stringResource(R.string.remote_reference))
+                Column(Modifier.selectableGroup()) {
+                    for (item in Chat.entries.filter { it.guide != null }) {
+                        ChatChoice(item, guide, { guide = it }, reference = true)
+                    }
+                }
             }
+            guide.guide?.let { Text(stringResource(it), Modifier.padding(vertical = 8.dp)) }
         }
     }
 }
 
 @Composable
-private fun ChatChoice(chat: Chat, chosen: Chat?, select: (Chat) -> Unit) {
+private fun ChatChoice(
+    chat: Chat,
+    chosen: Chat?,
+    select: (Chat) -> Unit,
+    reference: Boolean = false,
+) {
     Row(
         Modifier.fillMaxWidth()
             .selectable(chosen == chat, role = Role.RadioButton, onClick = { select(chat) })
@@ -130,7 +152,7 @@ private fun ChatChoice(chat: Chat, chosen: Chat?, select: (Chat) -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         RadioButton(chosen == chat, onClick = null)
-        Text(chat.label())
+        Text(if (reference) chat.channel else chat.label())
     }
 }
 
@@ -176,7 +198,8 @@ internal class RemoteInput(val text: String = "", val error: Int? = null) {
     companion object {
         fun read(value: String, own: String, first: Boolean): RemoteInput {
             val prefix = if (first) "pact-check1:" else "pact-check2:"
-            val text = value.takeIf { it.length <= CODE_LIMIT }.orEmpty()
+            if (value.length > CODE_LIMIT) return RemoteInput("", R.string.remote_length)
+            val text = value
             val error =
                 when {
                     text == own -> R.string.remote_own

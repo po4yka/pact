@@ -160,9 +160,10 @@ struct ScheduledClock<ID: Equatable, Content: View>: View {
 /// sleep are not correct, so each element of `clockChanges` reads the clock at
 /// once and starts the sleep again from the new time.
 enum ClockSchedule {
-    /// The changes of the device clock and of the time zone, from `center`.
+    /// Read the clock on foreground entry and after a clock or time zone change.
     static func clockChanges(center: NotificationCenter = .default) -> AsyncStream<Void> {
         let names: [Notification.Name] = [
+            UIApplication.didBecomeActiveNotification,
             UIApplication.significantTimeChangeNotification,
             .NSSystemClockDidChange,
             .NSSystemTimeZoneDidChange,

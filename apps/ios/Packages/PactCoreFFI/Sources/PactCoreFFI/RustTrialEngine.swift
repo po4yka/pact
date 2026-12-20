@@ -232,7 +232,7 @@
                 }
             self.init(
                 operationID: OperationID(bytes: review.operationId),
-                requester: review.requester,
+                requester: review.requesterFingerprint,
                 requesterDevice: review.requesterDevice,
                 requesterTrust: RequesterTrust(review.requesterTrust),
                 terms: ApprovalTerms(review.terms),
@@ -242,7 +242,8 @@
                 permittedDecisions: review.permittedDecisions.map(ApprovalDecision.init),
                 authorizationPrompts: Int(review.authorizationPrompts),
                 firstApprovalCommitted: review.firstApprovalCommitted,
-                trustedConfirmationRequired: review.trustedConfirmationRequired
+                trustedConfirmationRequired: review.trustedConfirmationRequired,
+                requesterFingerprint: review.requesterFingerprint
             )
         }
     }

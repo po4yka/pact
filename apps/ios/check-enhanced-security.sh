@@ -36,3 +36,5 @@ if grep -q -E 'uniffi_pact_trial_|PactTrialBindings|TrialExchange|TrialSession|T
     exit 1
 fi
 echo "Release build for a device: no symbol of the trial path."
+
+python3 "$repo/tools/check_release_artifacts.py" --ios "$(dirname "$executable")"

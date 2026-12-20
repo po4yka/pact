@@ -55,38 +55,32 @@ struct PaymentForm: View {
     @State private var checkingPreview = false
     @Environment(\.scenePhase) private var scenePhase
     @State private var invalid = false
+    @State private var invalidField: PaymentField?
+    @FocusState private var focusedField: PaymentField?
+    @AccessibilityFocusState private var errorFocused: PaymentField?
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
-            Form {
-                recipient
-                if let preview, preview.input == draft {
-                    TermsSection(terms: .claimConfirmation(preview.terms))
-                    Section {
-                        if let model, let session {
-                            #if DEBUG
-                                if model.selectedContact != nil {
-                                    Toggle(requestsText("Allow 24 hours to reply"), isOn: $deferred)
-                                        .accessibilityIdentifier("payment.deferred")
-                                    if deferred { Text(replyWindowWarning) }
-                                }
-                            #endif
-                            PromptCountLine(prompts: 2)
-                            Button(requestsText("Sign the request")) {
-                                guard let reviewed = preview.reviewedInput(for: draft) else {
-                                    return
-                                }
-                                sign(reviewed, model: model, session: session)
-                            }
-                        }
-                        Button(requestsText("Edit terms")) { self.preview = nil }
+            ScrollViewReader { scroll in
+                Form {
+                    recipient
+                    if let preview, preview.input == draft {
+                        reviewedTerms(preview)
+                    } else {
+                        fields
                     }
-                } else {
-                    fields
+                }
+                .disabled(checking)
+                .task(id: invalidField) {
+                    guard let field = invalidField else { return }
+                    scroll.scrollTo(field, anchor: .center)
+                    await Task.yield()
+                    guard !Task.isCancelled, scenePhase == .active else { return }
+                    focusedField = field
+                    errorFocused = field
                 }
             }
-            .disabled(checking)
             .navigationTitle(Text(requestsText("Payment request")))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -97,7 +91,11 @@ struct PaymentForm: View {
         }
         .interactiveDismissDisabled(checking)
         .privacyCover()
-        .onChange(of: draft) { _, _ in preview = nil }
+        .onChange(of: draft) { _, _ in
+            preview = nil
+            invalidField = nil
+            invalid = false
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background {
                 draft = PaymentDraft()
@@ -109,8 +107,12 @@ struct PaymentForm: View {
         .task(id: checkingPreview) {
             guard checkingPreview else { return }
             let input = draft
+            let field = try? await input.invalidField()
+            guard !Task.isCancelled, checkingPreview else { return }
             let result: PaymentClaimText?
-            if let session {
+            if field != nil {
+                result = nil
+            } else if let session {
                 result = try? await session.preview(input)
             } else {
                 result = try? await input.localPreview()
@@ -118,10 +120,37 @@ struct PaymentForm: View {
             guard !Task.isCancelled, checkingPreview else { return }
             if draft == input {
                 preview = result.map { ReviewedPayment(input: input, terms: $0) }
-                invalid = result == nil
+                invalidField = field
+                invalid = result == nil && field == nil
             }
             checkingPreview = false
             checking = false
+        }
+    }
+
+    @ViewBuilder private func reviewedTerms(_ preview: ReviewedPayment) -> some View {
+        TermsSection(terms: .claimConfirmation(preview.terms))
+        Section {
+            if let model, let session {
+                #if DEBUG
+                    if model.selectedContact != nil {
+                        Toggle(
+                            requestsText("Allow 24 hours to reply"),
+                            isOn: $deferred
+                        )
+                        .accessibilityIdentifier("payment.deferred")
+                        if deferred { Text(replyWindowWarning) }
+                    }
+                #endif
+                PromptCountLine(prompts: 2)
+                Button(requestsText("Sign the request")) {
+                    guard let reviewed = preview.reviewedInput(for: draft) else {
+                        return
+                    }
+                    sign(reviewed, model: model, session: session)
+                }
+            }
+            Button(requestsText("Edit terms")) { self.preview = nil }
         }
     }
 
@@ -161,30 +190,32 @@ struct PaymentForm: View {
 
     private var fields: some View {
         Section {
-            field(requestsText("Amount"), text: $draft.amount)
+            field(.amount, requestsText("Amount"), text: $draft.amount)
                 .keyboardType(.decimalPad)
-            field(requestsText("Currency code"), text: $draft.currency)
+            field(.currency, requestsText("Currency code"), text: $draft.currency)
                 .textInputAutocapitalization(.characters)
-            field(requestsText("Payee"), text: $draft.beneficiary)
-            field(requestsText("Account"), text: $draft.account)
+            field(.beneficiary, requestsText("Payee"), text: $draft.beneficiary)
+            field(.account, requestsText("Account"), text: $draft.account)
                 .textInputAutocapitalization(.never)
-            field(requestsText("Purpose"), text: $draft.purpose, axis: .vertical)
+            field(.purpose, requestsText("Purpose"), text: $draft.purpose, axis: .vertical)
             if invalid {
                 Text(
                     requestsText(
-                        "Check all fields. Use a currency code such as GEL and an account without spaces."
+                        "Pact could not check the payment details. Try again."
                     )
                 )
             }
             Button(requestsText("Review request")) {
                 checking = true
                 invalid = false
+                invalidField = nil
                 checkingPreview = true
             }
         }
     }
 
-    private func field(
+    @ViewBuilder private func field(
+        _ field: PaymentField,
         _ title: LocalizedStringResource,
         text: Binding<String>,
         axis: Axis = .horizontal
@@ -194,8 +225,44 @@ struct PaymentForm: View {
                 .accessibilityLabel(Text(title))
                 .multilineTextAlignment(.trailing)
                 .sensitiveTextEntry()
+                .focused($focusedField, equals: field)
         } label: {
             Text(title)
+        }
+        .id(field)
+        if invalidField == field {
+            Text(field.correction)
+                .accessibilityFocused($errorFocused, equals: field)
+                .accessibilityIdentifier("payment.error.\(field)")
+        } else if let hint = field.hint {
+            Text(hint).font(.subheadline)
+        }
+    }
+}
+
+extension PaymentField {
+    var hint: LocalizedStringResource? {
+        switch self {
+        case .amount: requestsText("For example, 1200.50. Do not group thousands.")
+        case .account: requestsText("Up to 34 Latin letters and digits, without spaces.")
+        case .currency, .beneficiary, .purpose: nil
+        }
+    }
+
+    var correction: LocalizedStringResource {
+        switch self {
+        case .amount:
+            requestsText(
+                "Enter a positive amount without spaces. Check the decimal places for this currency."
+            )
+        case .currency:
+            requestsText("Enter a supported three-letter currency code in uppercase, such as GEL.")
+        case .beneficiary:
+            requestsText("Enter the payee’s name on one line. Remove any hidden formatting.")
+        case .account:
+            requestsText("Use 1 to 34 Latin letters and digits for the account, without spaces.")
+        case .purpose:
+            requestsText("Enter the payment purpose on one line. Remove any hidden formatting.")
         }
     }
 }

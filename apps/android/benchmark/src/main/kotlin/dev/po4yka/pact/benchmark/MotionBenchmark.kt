@@ -100,7 +100,9 @@ class MotionBenchmark {
             settle()
         }
 
-    /** F12: a predictive back gesture on About goes back to Vault with the shared-axis motion. */
+    /**
+     * F12: a predictive back gesture on About goes back to Settings with the shared-axis motion.
+     */
     @Test
     fun predictiveBackFromAbout() =
         measure(setup = { openAbout() }) {
@@ -116,7 +118,7 @@ class MotionBenchmark {
     @Test
     fun tabSwitches() =
         measure(setup = { settle() }) {
-            for (tab in listOf(Tab.Requests, Tab.Contacts, Tab.About, Tab.Vault)) {
+            for (tab in listOf(Tab.Requests, Tab.Contacts, Tab.Settings, Tab.Vault)) {
                 openTab(tab)
                 settle()
             }
@@ -161,7 +163,8 @@ class MotionBenchmark {
      * Opens About and waits until its disc is at rest, so that no frame of the tab change counts.
      */
     private fun MacrobenchmarkScope.openAbout() {
-        openTab(Tab.About)
+        openTab(Tab.Settings)
+        scrollToClickable("About Pact").click()
         find(By.desc(PactText.ABOUT_DISC), PactText.ABOUT_DISC)
         settle()
     }

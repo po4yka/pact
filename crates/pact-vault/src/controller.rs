@@ -22,6 +22,8 @@ const ANCHOR: AccessPolicy = AccessPolicy::UnlockedDevice;
 
 /// The authenticated values that the unlocked application can display.
 pub struct VaultStatus {
+    /// Absent for the original manifest. Contains no transfer bytes.
+    pub journal: Option<Vec<crate::journal::ContactView>>,
     /// The DEK generation of the committed snapshot.
     pub key_generation: u64,
     /// The local name of the vault.
@@ -45,6 +47,7 @@ struct Session {
 
 /// Coordinates protected storage, SQLite and foreground session invalidation.
 pub struct Vault {
+    unix_time: Box<dyn Fn() -> Result<u64> + Send + Sync>,
     directory: PathBuf,
     storage: CheckedStorage,
     clock: Box<dyn Fn() -> Result<Option<crate::BootTime>> + Send + Sync>,
@@ -57,6 +60,7 @@ mod action;
 mod anchor;
 #[cfg(feature = "test-exchange")]
 mod command;
+mod journal;
 mod recipient;
 use action::Action;
 
@@ -67,11 +71,14 @@ impl Vault {
     ///
     /// Rejects a directory that is not absolute or that has a `..` component. The check is lexical and does not read the file system.
     pub fn new(
+        unix_time: Box<dyn Fn() -> Result<u64> + Send + Sync>,
         clock: Box<dyn Fn() -> Result<Option<crate::BootTime>> + Send + Sync>,
         directory: PathBuf,
         storage: CheckedStorage,
         protect_files: Box<dyn Fn() -> Result<()> + Send + Sync>,
     ) -> Result<Self> {
+        #[cfg(any(feature = "test-exchange", feature = "test-index"))]
+        std::hint::black_box(b"Pact/test-only-vault/1");
         let clean = directory
             .components()
             .all(|c| matches!(c, Component::RootDir | Component::Normal(_)));
@@ -79,6 +86,7 @@ impl Vault {
             return Err(ErrorCategory::MalformedInput);
         }
         Ok(Self {
+            unix_time,
             clock,
             directory,
             storage,
@@ -124,7 +132,7 @@ impl Vault {
     ///
     /// Refuses a denied prompt, stale handle or inconsistent snapshot.
     pub fn unlock(&self) -> Result<VaultStatus> {
-        self.run(Action::Unlock)
+        self.unlock_at(0)
     }
     /// Changes the DEK and authenticates the committed successor before cleanup.
     ///
@@ -157,7 +165,7 @@ impl Vault {
     fn run(&self, action: Action<'_>) -> Result<VaultStatus> {
         self.perform(
             action.payload_hash()?,
-            matches!(action, Action::Create | Action::Unlock),
+            matches!(action, Action::Create),
             matches!(action, Action::Create | Action::Rotate | Action::Label(_)),
             |op, lease| {
                 let snapshot = if matches!(action, Action::Create) {
@@ -358,13 +366,8 @@ impl Operation<'_> {
     }
 
     fn use_vault(&self, lease: &VaultLease, action: Action<'_>) -> Result<Snapshot> {
-        let (db, snapshot, key) = self.authenticated(lease, matches!(action, Action::Unlock))?;
-        let current = slot(snapshot.boot.generation);
+        let (db, snapshot, key) = self.authenticated(lease, false)?;
         match action {
-            Action::Unlock => {
-                self.delete(other(current))?;
-                Ok(snapshot)
-            }
             Action::VerifySeed => {
                 let active = snapshot.index()?.current;
                 active.verify(&self.required(active.slot())?)?;

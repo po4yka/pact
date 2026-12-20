@@ -297,38 +297,54 @@
             }
         }
 
+        private static func select(_ id: Data, exchange: TrialExchange) throws
+            -> (selected: ResumedContact?, pausedRelationship: Data?)
+        {
+            let rotation = try DeviceRotation(exchange.currentRotation(relationshipId: id))
+            let waiting = try exchange.deviceRotation().pending.contains(id)
+            if rotation.requestsPaused || waiting {
+                try exchange.beginPairing()
+                return (nil, id)
+            }
+            let resumed = try exchange.select(relationshipId: id)
+            let selected = ResumedContact(
+                contact: SavedContact(resumed.contact),
+                pending: resumed.pending,
+                outgoing: resumed.outgoing,
+                review: resumed.review.map(ApprovalReview.init),
+                reply: resumed.reply
+            )
+            return (selected, nil)
+        }
+
         func perform(_ action: JournalAction) async throws(TrialFailure) -> JournalSnapshot {
             let signer = management
             return try await run { exchange in
                 var selected: ResumedContact?
                 var pausedRelationship: Data?
                 var event: Data?
+                var preview: RevocationPreview?
                 switch action {
                 case .list: break
                 case .pair: try exchange.beginPairing()
                 case .select(let id):
-                    let rotation = try DeviceRotation(exchange.currentRotation(relationshipId: id))
-                    let waiting = try exchange.deviceRotation().pending.contains(id)
-                    if rotation.requestsPaused || waiting {
-                        try exchange.beginPairing()
-                        pausedRelationship = id
-                        break
-                    }
-                    let resumed = try exchange.select(relationshipId: id)
-                    selected = ResumedContact(
-                        contact: SavedContact(resumed.contact),
-                        pending: resumed.pending,
-                        outgoing: resumed.outgoing,
-                        review: resumed.review.map(ApprovalReview.init),
-                        reply: resumed.reply
-                    )
+                    (selected, pausedRelationship) = try Self.select(id, exchange: exchange)
                 case .cancel: try exchange.cancelPending()
                 case .revoke(let id): try exchange.revoke(relationshipId: id)
                 case .clearHistory: try exchange.clearHistory()
                 case .createRevocation:
                     guard let signer else { throw TrialError.Unavailable }
                     event = try exchange.selfRevocation(signer: ManagementBridge(signer))
-                case .applyRevocation(let data): try exchange.applyRevocation(event: data)
+                case .previewRevocation(let data):
+                    let target = try exchange.previewRevocation(event: data)
+                    preview = RevocationPreview(
+                        event: data,
+                        relationship: target.relationshipId,
+                        name: target.deviceName,
+                        fingerprint: target.deviceId
+                    )
+                case .applyRevocation(let reviewed):
+                    try exchange.applyRevocation(event: reviewed.event, target: reviewed.target)
                 }
                 return JournalSnapshot(
                     contacts: try exchange.contacts().map(SavedContact.init),
@@ -337,9 +353,20 @@
                     selected: selected,
                     pausedRelationship: pausedRelationship,
                     remoteStage: try exchange.remoteStage(),
-                    revocation: event
+                    revocation: event,
+                    revocationPreview: preview
                 )
             }
+        }
+    }
+
+    private extension RevocationPreview {
+        var target: TrialRevocationTarget {
+            TrialRevocationTarget(
+                relationshipId: relationship,
+                deviceName: name,
+                deviceId: fingerprint
+            )
         }
     }
 

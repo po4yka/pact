@@ -19,6 +19,7 @@ import dev.po4yka.pact.core.ffi.FactStatus
 import dev.po4yka.pact.core.ffi.FactSubject
 import dev.po4yka.pact.core.ffi.Freshness
 import dev.po4yka.pact.core.ffi.KeyData
+import dev.po4yka.pact.core.ffi.RequestKind
 import dev.po4yka.pact.core.ffi.ResponseResult
 import dev.po4yka.pact.core.ffi.ResultFact
 import dev.po4yka.pact.core.ffi.SignedAnswer
@@ -163,7 +164,11 @@ class OutcomeScreenTest {
     fun aSignedDeclineIsNeutralAndAsksToSendTheAnswer() {
         show(DecisionState.Signed(SignedAnswer(byteArrayOf(1), Decision.Decline)))
         compose.onNodeWithText("You declined this request").assertIsDisplayed()
-        compose.onNodeWithText("Send the answer to Anna to complete the check.").assertIsDisplayed()
+        compose
+            .onNodeWithText(
+                "Your answer is signed. Share it with the requester to complete the check.",
+            )
+            .assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/signed_decline.png")
     }
@@ -274,8 +279,9 @@ class ResultScreenTest {
     }
 
     @Test
-    fun aConfirmedResultHasNoHeadlineAndKeepsTheFactOrder() {
+    fun aConfirmedResultNamesTheAnswerAndKeepsTheFactOrder() {
         showResult(confirmedResult())
+        compose.onNodeWithText("Answer — approval").assertIsDisplayed()
         compose.onNodeWithText("The keys were verified in person").assertIsDisplayed()
         compose.onNodeWithText("The device answered the contact check").assertIsDisplayed()
         compose.onNodeWithText("The key data is current").assertIsDisplayed()
@@ -286,6 +292,8 @@ class ResultScreenTest {
     @Test
     fun aRejectedResultRepeatsTheFailedCheckFirst() {
         showResult(REJECTED_RESULT)
+        compose.onNodeWithText("Answer — approval").assertDoesNotExist()
+        compose.onNodeWithText("Answer — refusal").assertDoesNotExist()
         val headline =
             compose.onAllNodes(hasTextExactly("The response is not from the permitted device"))
         assertEquals(2, headline.fetchSemanticsNodes().size)
@@ -301,7 +309,14 @@ class ResultScreenTest {
         val fresh = FactSubject.Fresh(Freshness.Deferred, 10_800L)
         showResult(
             ResponseResult(
-                facts = persistentListOf(ResultFact(fresh, FactStatus.NeedsAttention)),
+                facts =
+                    persistentListOf(
+                        ResultFact(fresh, FactStatus.NeedsAttention),
+                        ResultFact(
+                            FactSubject.Meaning(RequestKind.ContactCheck, Decision.Approve),
+                            FactStatus.Confirmed,
+                        ),
+                    ),
                 headline = 0,
                 decision = Decision.Approve,
             ),
@@ -310,6 +325,7 @@ class ResultScreenTest {
             "The response came 3 hours after the request. Freshness depends on the clock of this device."
         assertEquals(2, compose.onAllNodes(hasText(warning)).fetchSemanticsNodes().size)
         compose.onNodeWithText("A fresh check is necessary").assertDoesNotExist()
+        compose.onNodeWithText("Answer — approval").assertDoesNotExist()
     }
 
     @Test
@@ -360,6 +376,7 @@ class ResultScreenTest {
     @Config(qualifiers = "ru-rRU-w390dp-h1200dp-xxhdpi")
     fun theRussianDeferredDeclinedResult() {
         showResult(DEFERRED_DECLINED_RESULT, dark = true)
+        compose.onNodeWithText("Ответ — отказ").assertDoesNotExist()
         compose.onNodeWithText("Устройство отклонило запрос").assertIsDisplayed()
         compose
             .onNodeWithText(
@@ -392,6 +409,8 @@ class ResultScreenTest {
     @Config(qualifiers = "ru-rRU-w390dp-h1200dp-xxhdpi")
     fun theRussianRejectedResult() {
         showResult(REJECTED_RESULT)
+        compose.onNodeWithText("Ответ — согласие").assertDoesNotExist()
+        compose.onNodeWithText("Ответ — отказ").assertDoesNotExist()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/result_rejected_ru.png")
     }

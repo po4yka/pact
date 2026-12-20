@@ -278,6 +278,13 @@ typedef void (*UniffiCallbackInterfaceVaultClockProviderMethod0)(uint64_t, RustB
     );
 
 #endif
+#ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_VAULT_CLOCK_PROVIDER_METHOD1
+#define UNIFFI_FFIDEF_CALLBACK_INTERFACE_VAULT_CLOCK_PROVIDER_METHOD1
+typedef void (*UniffiCallbackInterfaceVaultClockProviderMethod1)(uint64_t, uint64_t* _Nonnull,
+        RustCallStatus *_Nonnull uniffiCallStatus
+    );
+
+#endif
 #ifndef UNIFFI_FFIDEF_CALLBACK_INTERFACE_VAULT_FILES_PROVIDER_METHOD0
 #define UNIFFI_FFIDEF_CALLBACK_INTERFACE_VAULT_FILES_PROVIDER_METHOD0
 typedef void (*UniffiCallbackInterfaceVaultFilesProviderMethod0)(uint64_t, void* _Nonnull,
@@ -303,6 +310,7 @@ typedef struct UniffiVTableCallbackInterfaceVaultClockProvider {
     UniffiCallbackInterfaceFree _Nonnull uniffiFree;
     UniffiCallbackInterfaceClone _Nonnull uniffiClone;
     UniffiCallbackInterfaceVaultClockProviderMethod0 _Nonnull readBootTime;
+    UniffiCallbackInterfaceVaultClockProviderMethod1 _Nonnull readUnixSeconds;
 } UniffiVTableCallbackInterfaceVaultClockProvider;
 
 #endif
@@ -338,6 +346,11 @@ RustBuffer uniffi_pact_ffi_fn_method_vaultcontroller_create_vault(uint64_t ptr, 
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_LOCK_VAULT
 #define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_LOCK_VAULT
 void uniffi_pact_ffi_fn_method_vaultcontroller_lock_vault(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_PREPARE_JOURNAL
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_PREPARE_JOURNAL
+RustBuffer uniffi_pact_ffi_fn_method_vaultcontroller_prepare_journal(uint64_t ptr, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_METHOD_VAULTCONTROLLER_ROTATE_DEK
@@ -383,6 +396,11 @@ void uniffi_pact_ffi_fn_init_callback_vtable_vaultclockprovider(const UniffiVTab
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_INIT_CALLBACK_VTABLE_VAULTFILESPROVIDER
 #define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_INIT_CALLBACK_VTABLE_VAULTFILESPROVIDER
 void uniffi_pact_ffi_fn_init_callback_vtable_vaultfilesprovider(const UniffiVTableCallbackInterfaceVaultFilesProvider* _Nonnull vtable
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_FUNC_INVALID_PAYMENT_FIELD
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_FUNC_INVALID_PAYMENT_FIELD
+RustBuffer uniffi_pact_ffi_fn_func_invalid_payment_field(RustBuffer draft, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_FN_FUNC_PAYMENT_PREVIEW
@@ -673,6 +691,12 @@ void ffi_pact_ffi_rust_future_free_void(uint64_t handle
 void ffi_pact_ffi_rust_future_complete_void(uint64_t handle, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_FUNC_INVALID_PAYMENT_FIELD
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_FUNC_INVALID_PAYMENT_FIELD
+uint16_t uniffi_pact_ffi_checksum_func_invalid_payment_field(void
+
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_FUNC_PAYMENT_PREVIEW
 #define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_FUNC_PAYMENT_PREVIEW
 uint16_t uniffi_pact_ffi_checksum_func_payment_preview(void
@@ -712,6 +736,12 @@ uint16_t uniffi_pact_ffi_checksum_method_vaultcontroller_create_vault(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCONTROLLER_LOCK_VAULT
 #define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCONTROLLER_LOCK_VAULT
 uint16_t uniffi_pact_ffi_checksum_method_vaultcontroller_lock_vault(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCONTROLLER_PREPARE_JOURNAL
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCONTROLLER_PREPARE_JOURNAL
+uint16_t uniffi_pact_ffi_checksum_method_vaultcontroller_prepare_journal(void
 
 );
 #endif
@@ -784,6 +814,12 @@ uint16_t uniffi_pact_ffi_checksum_method_securestorageprovider_delete_item(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCLOCKPROVIDER_READ_BOOT_TIME
 #define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCLOCKPROVIDER_READ_BOOT_TIME
 uint16_t uniffi_pact_ffi_checksum_method_vaultclockprovider_read_boot_time(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCLOCKPROVIDER_READ_UNIX_SECONDS
+#define UNIFFI_FFIDEF_UNIFFI_PACT_FFI_CHECKSUM_METHOD_VAULTCLOCKPROVIDER_READ_UNIX_SECONDS
+uint16_t uniffi_pact_ffi_checksum_method_vaultclockprovider_read_unix_seconds(void
 
 );
 #endif

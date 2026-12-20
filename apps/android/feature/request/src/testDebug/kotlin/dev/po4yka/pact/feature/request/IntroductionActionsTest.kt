@@ -43,7 +43,7 @@ class IntroductionActionsTest {
         val sensitive = SemanticsMatcher.expectValue(SemanticsProperties.IsSensitiveData, true)
         compose.onNode(hasText("Phone · A") and sensitive).assertIsDisplayed()
         compose.onNode(hasText("Phone · B") and sensitive).assertIsDisplayed()
-        compose.onNodeWithText("Confirm step").assertIsDisplayed()
+        compose.onNodeWithText("Allow card sharing").assertIsDisplayed()
         compose.onNodeWithText("Cancel").performClick()
         assertTrue(cancelled)
         assertFalse(confirmed)
@@ -72,6 +72,9 @@ class IntroductionActionsTest {
             assertArrayEquals(packet, document.bytes)
             assertNull(ContactIntroduction("Phone", "ID-$step", step, byteArrayOf()).document())
         }
+        val actions = steps.map { introductionAction(requireNotNull(introductionQuestion(it))) }
+        assertEquals(R.string.intro_action_consent, actions.first())
+        assertEquals(R.string.intro_action_finish, actions.last())
         assertEquals(R.string.intro_consent, introductionQuestion(steps.first))
         assertEquals(R.string.intro_finish, introductionQuestion(steps.last))
         for (step in listOf(0, steps.last + 1, Int.MAX_VALUE)) {

@@ -85,6 +85,7 @@ The welcome guide uses short vector sequences in the primary text color. The sma
 
 - Use the platform transitions for navigation and dialogs ([§2.5.1](#251-motion-tokens)). When a tab changes, replace the text in one frame. Keep the disc in a fixed drawing area. The small disc in a practice heading stays still.
 - When the vault first offers access, the two halves settle into position. The engraving aligns last. During access the disc scales down slightly. The overview keeps the same symbol. Locking the vault removes private content immediately.
+- Open **Settings** to check the build mode, change haptic feedback, repeat an exercise or open **About Pact**. The start screen is **Vault**. The local vault and the directory have separate locks.
 - In About, tap the disc or drag it horizontally to separate the halves. Release it to let them return. With motion off, a tap switches between the two positions immediately. The vertical gesture still scrolls the page.
 - Keep the heading and the action area in place during vault access. Show an indicator and the current operation. A disclosure can reverse direction. Replace codes and amounts immediately. Hide private content immediately on lock.
 - A result appears without an animation that suggests success, for example a check mark that draws itself or confetti.
@@ -217,7 +218,7 @@ On the last screen, a press keeps the symbol for the selected exercise at full c
 
 Keep device details in a disclosure below the entry action. Show a required change to device settings above the action. Keep the draft name in the open session only. Show a conflict if the saved name changes. Show the name and the two key generations on the overview. Use a separate detail screen for the name, the data key, and the recipient key. After an uncertain change, check the committed values before another write. Do not repeat the change. A cancelled sign-in leaves the vault locked. Keep the lock action in the top bar. Start a recipient key change in a separate protected dialog at the first line of its warning.
 
-The guide opens practice screens in **Requests** and **Contacts**. Each screen identifies the exercise before the first choice. The exercises do not use vault data, accept real codes, sign a reply, or create trust. The reply exercise separates the decision from signature validity and the deadline. The code exercise generates fresh examples and explains when to stop. Leaving **Vault** for any other tab locks the session.
+The guide opens practice screens in **Requests** and **Contacts**. Each screen identifies the exercise before the first choice. The exercises do not use vault data, accept real codes, sign a reply, or create trust. The reply exercise separates the decision from signature validity and the deadline. The code exercise generates fresh examples and explains when to stop. Select **Finish practice** to leave a guided exercise. Leaving **Vault** for any other tab locks the local vault. The saved directory has its own lock.
 
 Keep the question and the four code rows in place. After a choice, remove the actions from the rows. Show the explanation below them. Apply a neutral background to the row that differs, even if the user chose another row. If all rows match, leave all backgrounds unchanged. In the reply exercise, keep the example and the question in place. Replace the choices with the explanation. A short line marks the explanation.
 
@@ -231,12 +232,12 @@ In the main trial, opening **Contacts** or **Requests** gives access to the save
 
 The review screen shows a `PreparedApproval` ([ARCHITECTURE.md §15.5](ARCHITECTURE.md#155-ui-model)). Its order is:
 
-1. The contact header: who asks.
+1. The contact header identifies the requester. Show the reported device name and the full device fingerprint separately. Keep both out of the question.
 2. One sentence that states the question in plain words.
 3. The terms block.
 4. The facts that the user needs before the decision: the freshness profile, the deadline, and a warning if the key data is not current.
 5. The explanation that a signed approval is transferable ([ARCHITECTURE.md §16.4](ARCHITECTURE.md#164-history-and-transferability-of-proofs)): the full text before the first approval of the user, then one short line ([§5.2.1](#521-transferability-explanation)).
-6. The decision bar: one button for each permitted decision of `PreparedApproval`.
+6. The decision bar has one button for each permitted decision of `PreparedApproval`. When the deadline passes, close any open confirmation and replace the controls with the expiry message. The core checks the deadline again before it commits the decision.
 
 Rules of the decision bar:
 
@@ -300,7 +301,7 @@ A decision can need two system prompts in a row, for example one for each key of
 
 ### 5.3. Result
 
-Before the list, repeat the first rejected check. If no check failed, repeat the first fact that needs attention, if any. Use the specific reason and the symbol of that fact. Keep all facts in their original order.
+Before the list, repeat the first rejected check. If no check failed, repeat the first fact that needs attention, if any. Use the specific reason and the symbol of that fact. When no check failed or needs attention, repeat a confirmed decision above the list. Keep all facts in their original order.
 
 The result screen shows the fact list in the order of [ARCHITECTURE.md §16.5](ARCHITECTURE.md#165-clear-results). For the deferred profile, it also shows the delay between the request and the response, and that freshness depends on the clock of the device ([ARCHITECTURE.md §9.3](ARCHITECTURE.md#93-time-and-freshness)).
 

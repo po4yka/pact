@@ -1,9 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
+import PactCoreFFI
 import SwiftUI
-#if DEBUG
-    import PactCoreFFI
-#endif
 import UIKit
 
 /// The send screen (docs/DESIGN.md §5.5): the carrier line, the candidate
@@ -30,6 +28,14 @@ struct SendScreen: View {
 
     var body: some View {
         List {
+            if let recipient = model.selectedContact {
+                Section {
+                    DeviceIdentity(name: recipient.name, fingerprint: recipient.fingerprint)
+                        .accessibilityIdentifier("send.recipient")
+                } header: {
+                    Text(requestsText("Recipient"))
+                }
+            }
             Section {
                 Text(
                     requestsText(
@@ -41,20 +47,7 @@ struct SendScreen: View {
                     .foregroundStyle(Color(uiColor: .label))
                     .accessibilityIdentifier("send.format")
             }
-            Section {
-                Button {
-                    send(.text)
-                } label: {
-                    Text(requestsText("Send"))
-                        .font(.title3.bold())
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .listRowBackground(Color.clear)
-                .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
-                .accessibilityIdentifier("send.action")
-            }
+            sendText
             #if DEBUG
                 if model.selectedContact != nil {
                     Section {
@@ -101,6 +94,28 @@ struct SendScreen: View {
             ) {
                 shareAfterExplanation = true
             }
+        }
+    }
+
+    private var sendText: some View {
+        Section {
+            Text(
+                requestsText(
+                    "Choose the correct chat in the other app. Opening the share sheet does not confirm delivery."
+                )
+            )
+            Button {
+                send(.text)
+            } label: {
+                Text(requestsText("Send as text"))
+                    .font(.title3.bold())
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .listRowBackground(Color.clear)
+            .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
+            .accessibilityIdentifier("send.action")
         }
     }
 

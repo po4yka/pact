@@ -4,6 +4,9 @@ package dev.po4yka.pact.feature.request
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -36,7 +39,7 @@ class RotationActionsTest {
         compose.onNodeWithText("Phone · A").assertIsDisplayed()
         compose.onNodeWithText("Create a key offer").performClick()
         assertFalse(started)
-        compose.onNodeWithText("Continue").performClick()
+        compose.onNode(hasText("Create a key offer") and hasAnyAncestor(isDialog())).performClick()
         assertTrue(started)
     }
 
@@ -48,7 +51,7 @@ class RotationActionsTest {
         }
         compose.onNodeWithText("Emergency key change").performClick()
         assertEquals(null, emergency)
-        compose.onNodeWithText("Continue").performClick()
+        compose.onNodeWithText("Replace key now").performClick()
         assertEquals(true, emergency)
     }
 

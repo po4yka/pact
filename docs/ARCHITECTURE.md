@@ -2066,6 +2066,8 @@ A decision does not freeze the protocol. Stage A freezes it ([§18.1](#181-stage
 | [ADR-044](adr/0044-request-alerts.md) | Private request alerts | Local alerts and optional iPhone alerts without request details. |
 | [ADR-045](adr/0045-device-continuity.md) | Deferred requests and device changes | Per-contact consent, manual evidence exchange, receive keys and replacement under a fresh identity. |
 | [ADR-046](adr/0046-remote-contacts.md) | Remote contact checks | Exchange invitation files and verify both devices through a separate channel or a mutual witness. |
+| [ADR-047](adr/0047-trust-and-offline-recovery.md) | Trust changes and offline recovery | Trial trust events, device rotation, emergency copy and direct QR. |
+| [ADR-048](adr/0048-release-journal.md) | Local release journal | Explicit upgrade, recovery and projection of committed states. |
 
 ## 21. Glossary
 

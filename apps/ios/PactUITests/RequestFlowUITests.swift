@@ -8,14 +8,12 @@ import XCTest
 /// `-PactUITestResult <fixture>`. Each test attaches a screenshot of each
 /// screen state, so that a person can review the screens.
 nonisolated final class RequestFlowUITests: XCTestCase, RequestFlowTesting {
-    @MainActor
-    override func setUp() async throws {
+    override func setUp() {
         continueAfterFailure = false
     }
 
-    @MainActor
-    override func tearDown() async throws {
-        XCUIDevice.shared.appearance = .light
+    override func tearDown() {
+        MainActor.assumeIsolated { XCUIDevice.shared.appearance = .light }
     }
 
     @MainActor
@@ -236,6 +234,16 @@ nonisolated final class RequestFlowUITests: XCTestCase, RequestFlowTesting {
     }
 
     @MainActor
+    func testExpiryDismissesAnOpenConfirmationWithoutASignature() throws {
+        let app = launch(review: "claim", extra: ["-PactUITestDeadline", "25"])
+        try approveOpeningTheSheet(app)
+        XCTAssertTrue(app.buttons["flow.failure.done"].waitForExistence(timeout: 35))
+        XCTAssertFalse(app.buttons["confirm.approve"].exists)
+        XCTAssertFalse(app.buttons["review.decision.decline"].exists)
+        XCTAssertTrue(app.staticTexts["The request expired"].exists)
+    }
+
+    @MainActor
     func testOnlyAnAttentionOrRejectedResultHasAHeadline() throws {
         let expected = [
             ("resultVerified", false), ("resultAttention", true), ("resultRejected", true),
@@ -245,6 +253,7 @@ nonisolated final class RequestFlowUITests: XCTestCase, RequestFlowTesting {
             let app = launch(result: fixture)
             XCTAssertTrue(element(app, "result.fact.0").waitForExistence(timeout: Self.timeout))
             XCTAssertEqual(element(app, "result.headline").exists, hasHeadline, fixture)
+            XCTAssertEqual(element(app, "result.decision").exists, !hasHeadline, fixture)
             capture(app, name: "result-\(fixture)")
             app.terminate()
         }

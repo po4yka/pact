@@ -112,7 +112,7 @@ nonisolated final class MotionPerformanceUITests: XCTestCase {
     @MainActor
     func testTabSwitches() {
         let app = launchToTab("Vault")
-        let tabs = ["Requests", "Contacts", "About", "Vault"].map { app.tabBars.buttons[$0] }
+        let tabs = ["Requests", "Contacts", "Settings", "Vault"].map { app.tabBars.buttons[$0] }
         measure(metrics: [XCTHitchMetric(application: app)], options: Self.options()) {
             for tab in tabs {
                 tab.tap()
@@ -162,9 +162,10 @@ nonisolated final class MotionPerformanceUITests: XCTestCase {
         let app = XCUIApplication()
         app.launch()
         openVaultIfNeeded(app)
-        let tab = app.tabBars.buttons[title]
+        let tab = app.tabBars.buttons[title == "About" ? "Settings" : title]
         XCTAssertTrue(tab.waitForExistence(timeout: Self.timeout))
         tab.tap()
+        if title == "About" { app.buttons["About Pact"].tap() }
         Self.waitForRest()
         return app
     }

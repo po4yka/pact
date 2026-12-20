@@ -241,12 +241,26 @@ public final class SavedInbox {
         }
     }
 
-    func apply(_ text: String?) async {
-        guard let text, let bytes = RevocationText.decode(text) else {
-            invalidEvent = true
-            return
+    /// Keep the selected inbox in place until the user confirms the verified target.
+    func previewRevocation(_ bytes: Data?) async -> RevocationPreview? {
+        guard snapshot != nil, canSwitch else { return nil }
+        invalidEvent = bytes == nil
+        guard let bytes else { return nil }
+        let start = generation
+        busy = true
+        defer { if generation == start { busy = false } }
+        do {
+            let next = try await session.perform(.previewRevocation(bytes), reason: "")
+            guard start == generation else { return nil }
+            return next.revocationPreview
+        } catch {
+            guard start == generation else { return nil }
+            lock()
+            failure = requestsText(
+                "Pact could not verify the signed revocation for a saved device."
+            )
+            return nil
         }
-        await update(.applyRevocation(bytes))
     }
 }
 

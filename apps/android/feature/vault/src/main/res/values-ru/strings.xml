@@ -75,7 +75,7 @@
     <string name="vault_unsaved">При выходе из хранилища несохранённое имя будет потеряно.</string>
     <string name="vault_data">Хранилище данных</string>
     <string name="vault_data_help">Этот ключ защищает данные на устройстве. Поколение — это версия ключа. При смене ключа создаётся новая версия. Сохранённые данные остаются на месте.</string>
-    <string name="vault_incoming">Входящие запросы</string>
+    <string name="vault_incoming">Ключ для входящих запросов</string>
     <string name="vault_incoming_help">Ключ получателя открывает зашифрованные запросы. Для данных на устройстве используется другой ключ. При каждой смене ключа меняется номер его поколения.</string>
     <string name="vault_unlock">Разблокировать</string>
     <string name="vault_create">Создать хранилище</string>

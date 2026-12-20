@@ -11,8 +11,7 @@ import dev.po4yka.pact.core.ffi.ProtectionLevel
 import dev.po4yka.pact.core.ffi.SecretItem
 import dev.po4yka.pact.core.ffi.SecureStorage
 import dev.po4yka.pact.core.ffi.SecureStorageBridge
-import dev.po4yka.pact.core.ffi.generated.VaultBootTime
-import dev.po4yka.pact.core.ffi.generated.VaultClockProvider
+import dev.po4yka.pact.core.ffi.VaultClockBridge
 import dev.po4yka.pact.core.ffi.generated.VaultController
 import dev.po4yka.pact.core.ffi.generated.VaultFilesProvider
 import dev.po4yka.pact.core.platform.readVaultBootTime
@@ -217,10 +216,5 @@ internal fun testVault(path: String, storage: TestSlots = TestSlots()): VaultCon
         object : VaultFilesProvider {
             override fun protectFiles() = Unit
         },
-        object : VaultClockProvider {
-            override fun readBootTime(): VaultBootTime? =
-                readVaultBootTime(ApplicationProvider.getApplicationContext())?.let {
-                    VaultBootTime(it.bootId, it.elapsedMillis)
-                }
-        },
+        VaultClockBridge { readVaultBootTime(ApplicationProvider.getApplicationContext()) },
     )

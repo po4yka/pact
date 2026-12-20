@@ -21,7 +21,6 @@ impl super::Session {
 #[derive(Clone, Copy)]
 pub(super) enum Action<'a> {
     Create,
-    Unlock,
     Rotate,
     VerifySeed,
     Label(&'a str),
@@ -32,7 +31,6 @@ impl Action<'_> {
         let mut encoded = pact_codec::Writer::default();
         let (name, argument) = match self {
             Self::Create => ("create", ""),
-            Self::Unlock => ("unlock", ""),
             Self::Rotate => ("rotate", ""),
             Self::VerifySeed => ("verify-seed", ""),
             Self::Label(label) => ("set-label", label),
@@ -61,6 +59,7 @@ pub(super) fn token(epoch: u64, hash: PayloadHash) -> Result<OperationToken> {
 pub(super) fn status(snapshot: &Snapshot) -> Result<VaultStatus> {
     let index = snapshot.index()?;
     Ok(VaultStatus {
+        journal: snapshot.journal()?.map(|journal| journal.view()),
         recipient_generation: index.current.generation,
         retiring_generation: index.retiring(),
         key_generation: snapshot.boot.generation,

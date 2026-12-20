@@ -5,6 +5,7 @@
 #![forbid(unsafe_code)]
 
 mod controller;
+pub mod journal;
 mod recipient;
 pub use recipient::{BootTime, Side};
 mod database;

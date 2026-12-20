@@ -40,6 +40,7 @@ val copyCoreSources =
                         "SecureStorage",
                         "SecureStorageBridge",
                         "SlotTransfer",
+                        "VaultJournal",
                         "VaultSession",
                     )
                     .map { "$it.kt" },
@@ -86,6 +87,7 @@ dependencies {
     implementation(project(":core:designsystem"))
     implementation(project(":exchange:bindings"))
     implementation(libs.androidx.activity.compose)
+    implementation(libs.kotlinx.collections.immutable)
     implementation(libs.kotlinx.coroutines.android)
     implementation("${libs.jna.get()}@aar")
     androidTestImplementation(libs.androidx.test.runner)

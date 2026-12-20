@@ -2,6 +2,7 @@
 
 #if DEBUG
     import Foundation
+    import PactDesign
     import SwiftUI
 
     enum RemoteStep: String {
@@ -276,7 +277,14 @@
         mutating func replace(_ input: String, own: String, first: Bool) {
             let prefix = first ? "pact-check1:" : "pact-check2:"
             let bytes = input.utf8
-            text = bytes.count <= 256 ? input : ""
+            guard !RemotePanel.codeTooLong(input) else {
+                text = ""
+                error = requestsText(
+                    "This code is too long. Enter only the code from the other person."
+                )
+                return
+            }
+            text = input
             if input == own {
                 error = requestsText(
                     "This is your code. Ask for the other code. Never send a received code back."
@@ -323,13 +331,7 @@
                     SharePresenter.present(own)
                 }.buttonStyle(.borderedProminent)
                 RemoteGuides(chat: chat)
-                TextField(text: Binding(get: { input.text }, set: replace), axis: .vertical) {
-                    Text(requestsText("Code from the other person"))
-                }.autocorrectionDisabled().textInputAutocapitalization(.never)
-                PasteButton(payloadType: String.self) { values in
-                    replace(values.count == 1 ? values[0] : "")
-                }
-                if let error = input.error { Text(error).foregroundStyle(.red) }
+                codeInput
                 Toggle(isOn: $verified) {
                     Text(
                         requestsText(
@@ -348,6 +350,23 @@
                         : requestsText("Check and sign for contact checks only")
                 ) { compare(Data(input.text.utf8)) }
                 .disabled(input.text.isEmpty || input.error != nil || !verified)
+            }
+        }
+
+        @ViewBuilder private var codeInput: some View {
+            TextField(text: Binding(get: { input.text }, set: replace), axis: .vertical) {
+                Text(requestsText("Code from the other person"))
+            }
+            .autocorrectionDisabled()
+            .textInputAutocapitalization(.never)
+            .lineLimit(1...4)
+            .sensitiveTextEntry()
+            .accessibilityIdentifier("remote.code")
+            PasteButton(payloadType: String.self) { values in
+                replace(values.count == 1 ? values[0] : "")
+            }
+            if let error = input.error {
+                Text(error).foregroundStyle(.red).accessibilityIdentifier("remote.code.error")
             }
         }
 

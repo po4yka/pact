@@ -855,6 +855,10 @@ dependencies = [
 [[package]]
 name = "pact-test-vectors"
 version = "0.1.0"
+dependencies = [
+ "pact-ffi",
+ "pact-trust",
+]
 
 [[package]]
 name = "pact-transport"
