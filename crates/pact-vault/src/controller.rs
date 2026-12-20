@@ -73,6 +73,8 @@ impl Vault {
         storage: CheckedStorage,
         protect_files: Box<dyn Fn() -> Result<()> + Send + Sync>,
     ) -> Result<Self> {
+        #[cfg(any(feature = "test-exchange", feature = "test-index"))]
+        std::hint::black_box(b"Pact/test-only-vault/1");
         let clean = directory
             .components()
             .all(|c| matches!(c, Component::RootDir | Component::Normal(_)));
