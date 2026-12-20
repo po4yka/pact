@@ -51,7 +51,9 @@ class TaskScreenNavigationTest {
                     onLeaveVault = {},
                     requests = { Text("Live inbox") },
                     contacts = { Text("Locked contacts") },
-                ) { Text("Locked vault") }
+                ) {
+                    Text("Locked vault")
+                }
             }
         }
         fun tap(text: String) {

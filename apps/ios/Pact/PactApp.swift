@@ -31,6 +31,14 @@ struct PactApp: App {
 /// UIKit delivers these transitions on the main thread. Invalidate before returning from the
 /// notification, including while a worker waits for the Keychain prompt.
 extension PactApp {
+    #if DEBUG
+        private var testAppearance: ColorScheme? {
+            let arguments = ProcessInfo.processInfo.arguments
+            guard arguments.contains(UITestFakeCore.launchArgument) else { return nil }
+            return arguments.contains("-PactUITestDark") ? .dark : .light
+        }
+    #endif
+
     @ViewBuilder private var root: some View {
         #if DEBUG
             RootView(
@@ -38,6 +46,7 @@ extension PactApp {
                 approvals: delegate.composition.approvals,
                 trial: delegate.composition.trial
             )
+            .preferredColorScheme(testAppearance)
         #else
             RootView(vault: delegate.composition.vault, approvals: delegate.composition.approvals)
         #endif

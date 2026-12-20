@@ -64,9 +64,10 @@
             let isRussian = Locale.current.language.languageCode == .russian
             let spoofedDevice = isRussian ? "Неизвестное устройство" : "Unknown device"
             let isSpoofed = self == .spoofed
+            let fingerprint = String(repeating: "0123456789ABCDEF", count: 4)
             return ApprovalReview(
                 operationID: operationID,
-                requester: "Anna",
+                requester: self == .contactCheck ? fingerprint : "Anna",
                 requesterDevice: isSpoofed ? spoofedDevice : "Anna's iPhone",
                 requesterTrust: isSpoofed ? .unverified : .verified,
                 terms: self == .contactCheck ? .contactCheck : .claimConfirmation(Self.claimText),
@@ -76,7 +77,8 @@
                 permittedDecisions: [.approve, .decline],
                 authorizationPrompts: prompts,
                 firstApprovalCommitted: self == .claimRepeat,
-                trustedConfirmationRequired: false
+                trustedConfirmationRequired: false,
+                requesterFingerprint: self == .contactCheck ? fingerprint : nil
             )
         }
 

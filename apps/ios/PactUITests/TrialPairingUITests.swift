@@ -208,6 +208,7 @@ nonisolated final class TrialPairingUITests: XCTestCase, RequestFlowTesting {
                 let row = element(app, "pairing.row.1")
                 XCTAssertTrue(row.waitForExistence(timeout: Self.timeout))
                 XCTAssertFalse(row.isSelected)
+                scrollTo(row, in: app)
                 row.tap()
                 XCTAssertTrue(row.wait(for: \.isSelected, toEqual: true, timeout: Self.timeout))
                 try audit(app, "compare-\(exchange)", configuration, still: "pairing.title")
