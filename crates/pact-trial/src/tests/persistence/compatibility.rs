@@ -15,7 +15,7 @@ use zeroize::{Zeroize, Zeroizing};
 const NOW: u64 = 1_800_000_000_000;
 
 /// The outer layouts before trust logs. Use live identity and route material,
-/// with the field order from the old codecs independent of Journal::encode.
+/// with the field order from the old codecs independent of `Journal::encode`.
 fn historical(journal: &Journal, fields: u64, version: u64) -> super::Result<Secret> {
     let profile = journal.profile.as_ref().unwrap();
     let pin = &journal.pins[0];
