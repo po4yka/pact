@@ -59,10 +59,20 @@ public struct ResumedContact: Sendable {
     public let reply: Data?
 }
 
+/// The signed event and the exact saved device shown before confirmation.
+public struct RevocationPreview: Sendable, Equatable {
+    let event: Data
+    let relationship: Data
+    /// Name from the verified pairing.
+    public let name: String
+    /// Full device fingerprint from the same pairing.
+    public let fingerprint: String
+}
+
 /// Local journal operations that have no arbitrary signing API.
 public enum JournalAction: Sendable {
     case list, pair, select(Data), cancel, revoke(Data), clearHistory
-    case createRevocation, applyRevocation(Data)
+    case createRevocation, previewRevocation(Data), applyRevocation(RevocationPreview)
 }
 
 /// The state the core returns after the operation has committed.
@@ -81,6 +91,8 @@ public struct JournalSnapshot: Sendable {
     #endif
     /// The signed event for the user to save separately.
     public let revocation: Data?
+    /// The verified target of an incoming event. This step does not revoke it.
+    public let revocationPreview: RevocationPreview?
 }
 
 #if DEBUG

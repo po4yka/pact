@@ -303,6 +303,7 @@
                 var selected: ResumedContact?
                 var pausedRelationship: Data?
                 var event: Data?
+                var preview: RevocationPreview?
                 switch action {
                 case .list: break
                 case .pair: try exchange.beginPairing()
@@ -328,7 +329,21 @@
                 case .createRevocation:
                     guard let signer else { throw TrialError.Unavailable }
                     event = try exchange.selfRevocation(signer: ManagementBridge(signer))
-                case .applyRevocation(let data): try exchange.applyRevocation(event: data)
+                case .previewRevocation(let data):
+                    let target = try exchange.previewRevocation(event: data)
+                    preview = RevocationPreview(
+                        event: data,
+                        relationship: target.relationshipId,
+                        name: target.deviceName,
+                        fingerprint: target.deviceId
+                    )
+                case .applyRevocation(let reviewed):
+                    let target = TrialRevocationTarget(
+                        relationshipId: reviewed.relationship,
+                        deviceName: reviewed.name,
+                        deviceId: reviewed.fingerprint
+                    )
+                    try exchange.applyRevocation(event: reviewed.event, target: target)
                 }
                 return JournalSnapshot(
                     contacts: try exchange.contacts().map(SavedContact.init),
@@ -336,7 +351,8 @@
                     records: try exchange.history().map(JournalRecord.init),
                     selected: selected,
                     pausedRelationship: pausedRelationship,
-                    revocation: event
+                    revocation: event,
+                    revocationPreview: preview
                 )
             }
         }

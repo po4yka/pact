@@ -27,6 +27,17 @@ public class SavedContact(
     internal fun id(): ByteArray = relationship.copyOf()
 }
 
+/** The signed event and the exact saved device shown before confirmation. */
+public class RevocationPreview(event: ByteArray, private val contact: SavedContact) {
+    private val signed = event.copyOf()
+    public val name: String = contact.name
+    public val deviceId: String = contact.deviceId
+
+    internal fun event(): ByteArray = signed.copyOf()
+
+    internal fun id(): ByteArray = contact.id()
+}
+
 /** Input before verification. Only the core converts the amount and constructs the signed terms. */
 public data class PaymentInput(
     public val amount: String,
@@ -92,7 +103,9 @@ public interface SavedDevices {
 
     public suspend fun selfRevocation(): ByteArray
 
-    public suspend fun applyRevocation(event: ByteArray)
+    public suspend fun previewRevocation(event: ByteArray): RevocationPreview
+
+    public suspend fun applyRevocation(preview: RevocationPreview)
 }
 
 /** Capability of a request engine with durable storage. The UI cannot change trust itself. */

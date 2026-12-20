@@ -69,6 +69,21 @@ class TrialMappingTest {
     }
 
     @Test
+    fun revocationKeepsTheReviewedEventAndPairing() {
+        val packet = byteArrayOf(1)
+        val relationship = byteArrayOf(2)
+        val preview = RevocationPreview(packet, SavedContact(relationship, "Phone", "ABCD"))
+        packet.fill(0)
+        relationship.fill(0)
+        preview.event().fill(0)
+        preview.id().fill(0)
+        assertEquals(1.toByte(), preview.event().single())
+        assertEquals(2.toByte(), preview.id().single())
+        assertEquals("Phone", preview.name)
+        assertEquals("ABCD", preview.deviceId)
+    }
+
+    @Test
     fun reviewCopiesEachValue() {
         val review =
             TrialReview(

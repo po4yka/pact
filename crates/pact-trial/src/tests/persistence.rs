@@ -117,6 +117,12 @@ impl Phone {
         TrialExchange::persistent(self.native(), 2, Box::new(self.store.clone())).unwrap()
     }
 
+    fn apply_revocation(&self, event: Vec<u8>) -> Result<()> {
+        let exchange = self.open();
+        let target = exchange.preview_revocation(event.clone())?;
+        exchange.apply_revocation(event, target)
+    }
+
     fn link(&self, peer: &Self) -> Result<Vec<u8>> {
         let a = self.open();
         let b = peer.open();
@@ -291,18 +297,18 @@ fn offline_revocation_requires_both_management_signatures_and_follows_the_device
     let ac = a.link(&c).unwrap();
     let event = a.open().self_revocation(a.native()).unwrap();
     assert!(a.open().self_revocation(b.native()).is_err());
-    assert!(a.open().apply_revocation(event.clone()).is_err());
+    assert!(a.apply_revocation(event.clone()).is_err());
     let mut changed = event.clone();
     *changed.last_mut().unwrap() ^= 1;
-    assert!(b.open().apply_revocation(changed).is_err());
+    assert!(b.apply_revocation(changed).is_err());
     let mut changed = event.clone();
     let pos = changed.len().checked_sub(4632).unwrap();
     *changed.get_mut(pos).unwrap() ^= 1;
-    assert!(b.open().apply_revocation(changed).is_err());
+    assert!(b.apply_revocation(changed).is_err());
     for (phone, id) in [(b, ab), (c, ac)] {
         phone.selected(&id).request_payment(draft()).unwrap();
-        phone.open().apply_revocation(event.clone()).unwrap();
-        phone.open().apply_revocation(event.clone()).unwrap();
+        phone.apply_revocation(event.clone()).unwrap();
+        phone.apply_revocation(event.clone()).unwrap();
         assert_eq!(phone.open().contacts().unwrap().len(), 0);
         assert!(phone.open().select(id).is_err());
         assert!(
@@ -429,7 +435,7 @@ fn a_full_journal_keeps_capacity_for_revocation() {
     .unwrap();
     assert!(e.request(TrialIntent::ContactCheck).is_err());
     let event = b.open().self_revocation(b.native()).unwrap();
-    a.open().apply_revocation(event).unwrap();
+    a.apply_revocation(event).unwrap();
     assert!(a.open().select(id).is_err());
     assert_eq!(a.open().history().unwrap().len(), 4096);
 }
@@ -482,7 +488,7 @@ fn fill_to_revocation_reserve(e: &TrialExchange) {
 fn revoke_then_apply_event(a: &Phone, b: &Phone, id: Vec<u8>) {
     a.open().revoke(id.clone()).unwrap();
     let event = b.open().self_revocation(b.native()).unwrap();
-    a.open().apply_revocation(event).unwrap();
+    a.apply_revocation(event).unwrap();
     assert!(a.open().select(id).is_err());
 }
 
