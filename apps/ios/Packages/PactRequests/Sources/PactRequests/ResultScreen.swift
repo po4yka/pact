@@ -15,6 +15,17 @@ enum ResultFeedback: Sendable, Equatable {
 /// docs/DESIGN.md §5.3 and docs/ARCHITECTURE.md §16.5. The application takes
 /// no trust decision: each status comes from the Rust core.
 enum ResultPresentation {
+    /// Repeat only a confirmed decision. A problem always keeps the first position.
+    static func decisionSummary(for outcome: ApprovalOutcome) -> ResultFact? {
+        guard let decision = outcome.decision, outcome.headline == nil,
+            !outcome.facts.contains(where: { $0.status == .failed || $0.status == .needsAttention })
+        else { return nil }
+        return outcome.facts.first { fact in
+            guard case .meaning(_, .some(decision)) = fact.subject else { return false }
+            return fact.status == .confirmed
+        }
+    }
+
     /// The haptic of `outcome`. A success needs an approval and no fact that
     /// needs attention or failed. A decline never gives a success.
     static func feedback(for outcome: ApprovalOutcome) -> ResultFeedback {
@@ -233,6 +244,12 @@ public struct ResultScreen: View {
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("result.headline")
                 }
+            }
+            if let summary = ResultPresentation.decisionSummary(for: outcome) {
+                Text(ResultPresentation.content(of: summary, locale: locale).label)
+                    .font(.title2.bold())
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("result.decision")
             }
             Section {
                 ForEach(Array(outcome.facts.enumerated()), id: \.offset) { index, fact in

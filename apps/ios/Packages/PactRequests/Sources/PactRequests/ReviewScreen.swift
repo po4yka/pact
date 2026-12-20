@@ -36,6 +36,14 @@ public struct ReviewScreen: View {
             onApprove: { model.requestApproval() },
             onDecline: { Task { await model.decline() } }
         )
+        .task(id: model.review.expiresAt) {
+            let deadline = model.review.expiresAt
+            await ClockSchedule.run(
+                updates: { RequestFlowView.failureUpdates(until: deadline, from: $0) },
+                clockChanges: ClockSchedule.clockChanges(),
+                publish: { model.expireIfNeeded(at: $0) }
+            )
+        }
         .sheet(isPresented: confirming) {
             ApprovalConfirmationSheet(
                 review: model.review,

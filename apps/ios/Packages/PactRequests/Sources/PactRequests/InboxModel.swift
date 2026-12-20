@@ -267,6 +267,13 @@ public final class InboxModel {
         case .review:
             if case .authorizing = flow?.state { return }
             if flow?.state == .committing { return }
+            if flow?.state == .failed(.expired) {
+                Self.erase(&incomingCapsule)
+                incomingOpen = false
+                incoming = nil
+                journalChanged = true
+                message = .expired
+            }
             closeReview()
         case .result:
             outcome = nil

@@ -142,6 +142,27 @@ import Testing
         )
     }
 
+    @Test func aDecisionSummaryNeedsAConfirmedMatchingFactAndNoWarning() {
+        let answer = ResultFact(
+            subject: .meaning(intent: .contactCheck, decision: .decline),
+            status: .confirmed
+        )
+        let stale = ResultFact(subject: .keyData(current: false), status: .needsAttention)
+        #expect(
+            ResultPresentation.decisionSummary(for: outcome([answer], decision: .decline)) == answer
+        )
+        #expect(
+            ResultPresentation.decisionSummary(for: outcome([answer], decision: .approve)) == nil
+        )
+        #expect(
+            ResultPresentation.decisionSummary(for: outcome([answer, stale], decision: .decline))
+                == nil
+        )
+        #expect(
+            ResultPresentation.decisionSummary(for: outcome([confirmed], decision: .decline)) == nil
+        )
+    }
+
     @Test func aProblemOutranksAnApproval() {
         let attention = ResultFact(subject: .keyData(current: false), status: .needsAttention)
         let failed = ResultFact(subject: .responseOwner, status: .failed)

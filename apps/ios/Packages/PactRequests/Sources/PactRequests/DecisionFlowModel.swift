@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
+import Foundation
 public import Observation
 public import PactCoreFFI
 
@@ -42,9 +43,16 @@ public final class DecisionFlowModel {
         self.service = service
     }
 
+    /// Expiration ends an idle review, never an authorization or a commit.
+    func expireIfNeeded(at now: Date) {
+        guard now >= review.expiresAt, state == .reviewing || state == .confirming else { return }
+        state = .failed(.expired)
+    }
+
     /// Opens the confirmation of an approval. It does nothing when the
     /// review does not permit an approval.
     public func requestApproval() {
+        expireIfNeeded(at: .now)
         guard state == .reviewing, review.permittedDecisions.contains(.approve) else {
             return
         }
@@ -59,6 +67,7 @@ public final class DecisionFlowModel {
 
     /// Commits the approval after the confirmation.
     public func confirmApproval() async {
+        expireIfNeeded(at: .now)
         guard state == .confirming else { return }
         state = .authorizing(nil)
         await run(.approve)
@@ -66,6 +75,7 @@ public final class DecisionFlowModel {
 
     /// Commits a decline. It has no confirmation.
     public func decline() async {
+        expireIfNeeded(at: .now)
         guard state == .reviewing, review.permittedDecisions.contains(.decline) else {
             return
         }

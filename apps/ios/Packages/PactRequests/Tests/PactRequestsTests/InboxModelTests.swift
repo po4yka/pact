@@ -239,6 +239,17 @@ nonisolated final class FakeRequestSession: RequestSession {
         #expect(model.textToSend(.request) == nil)
     }
 
+    @Test func aClosedExpiredReviewCannotBeReopened() async {
+        let model = await ready()
+        await model.paste("pact1:AQID")
+        model.flow?.expireIfNeeded(at: .distantFuture)
+        model.back()
+        #expect(model.route == .inbox)
+        #expect(model.message == .expired)
+        #expect(model.incoming == nil)
+        #expect(!model.answer)
+    }
+
     @Test func aSignedAnswerStaysForTheSendUntilTheNextReview() async {
         let model = await ready()
         await model.paste("pact1:AQID")
