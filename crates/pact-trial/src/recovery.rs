@@ -40,7 +40,7 @@ impl TrialExchange {
     pub fn recovery_tasks(&self) -> Result<Vec<TrialRecoveryTask>> {
         use TrialRecoveryKind as Kind;
         self.run(|s| {
-            let journal = &s.journal;
+            let journal = &mut s.journal;
             let mut tasks = Vec::new();
             let mut add = |kind, id: &[u8]| {
                 tasks.push(TrialRecoveryTask {

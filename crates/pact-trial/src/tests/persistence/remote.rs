@@ -263,3 +263,20 @@ fn in_person_upgrade_rotates_only_a_matching_active_remote_route() {
     let request = a.selected(&new).request_payment(draft()).unwrap();
     b.selected(&new).review(request).unwrap();
 }
+
+#[test]
+fn recovery_does_not_revive_an_expired_or_rolled_back_invitation() {
+    for observed in [86_400_000, 45_000] {
+        let a = Phone::new(1);
+        a.step(Act::Create, &[]);
+        a.clock.store(observed, Ordering::SeqCst);
+        assert_eq!(
+            a.open().recovery_tasks().unwrap().len(),
+            usize::from(observed < 86_400_000)
+        );
+        a.clock.store(10_000, Ordering::SeqCst);
+        assert!(a.open().recovery_tasks().unwrap().is_empty());
+        assert_eq!(a.step(Act::Resume, &[]).stage, "");
+        assert_eq!(a.step(Act::Create, &[]).stage, "offer");
+    }
+}
