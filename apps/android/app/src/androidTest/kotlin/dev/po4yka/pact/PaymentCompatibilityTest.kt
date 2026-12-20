@@ -9,8 +9,6 @@ import dev.po4yka.pact.core.ffi.RequestException
 import dev.po4yka.pact.core.ffi.RequestFailure
 import dev.po4yka.pact.core.ffi.RequestTerms
 import dev.po4yka.pact.core.ffi.localPaymentPreview
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
@@ -20,7 +18,7 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class PaymentCompatibilityTest {
     @Test
-    fun paymentPreviewsMatchTheCoreCases() = runBlocking {
+    fun paymentPreviewsMatchTheCoreCases() = runFfiTest { dispatcher ->
         val assets = InstrumentationRegistry.getInstrumentation().context.assets
         val rows =
             assets.open("payments.txt").bufferedReader().use { input ->
@@ -42,12 +40,12 @@ class PaymentCompatibilityTest {
                             fields[7],
                             purpose,
                         ),
-                        localPaymentPreview(Dispatchers.Default, input),
+                        localPaymentPreview(dispatcher, input),
                     )
                 "malformed",
                 "unsupported" ->
                     try {
-                        localPaymentPreview(Dispatchers.Default, input)
+                        localPaymentPreview(dispatcher, input)
                         fail("The core accepted an invalid payment")
                     } catch (error: RequestException) {
                         assertEquals(RequestFailure.Rejected, error.failure)

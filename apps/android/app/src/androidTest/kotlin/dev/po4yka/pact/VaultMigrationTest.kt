@@ -20,8 +20,6 @@ import dev.po4yka.pact.core.platform.VaultDirectory
 import dev.po4yka.pact.core.platform.readVaultBootTime
 import java.io.File
 import java.nio.file.Files
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -31,7 +29,7 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class VaultMigrationTest {
     @Test
-    fun migrationSurvivesKeyRotationAndReopen() = runBlocking {
+    fun migrationSurvivesKeyRotationAndReopen() = runFfiTest { dispatcher ->
         val host = InstrumentationRegistry.getInstrumentation().targetContext
         val root = Files.createTempDirectory(host.noBackupFilesDir.toPath(), "migration-").toFile()
         val isolated =
@@ -43,7 +41,7 @@ class VaultMigrationTest {
         val slots = MigrationSlots()
         suspend fun session(block: suspend VaultSession.() -> Unit) {
             val vault =
-                rustVaultSession(Dispatchers.IO, files, slots, { readVaultBootTime(host) }, {})
+                rustVaultSession(dispatcher, files, slots, { readVaultBootTime(host) }, {})
             try {
                 vault.block()
             } finally {
