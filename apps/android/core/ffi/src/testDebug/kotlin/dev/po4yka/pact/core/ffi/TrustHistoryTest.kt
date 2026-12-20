@@ -1,0 +1,48 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.core.ffi
+
+import dev.po4yka.pact.core.ffi.generated.trial.TrialTrustEvent
+import dev.po4yka.pact.core.ffi.generated.trial.TrialTrustHistory
+import org.junit.Assert.assertArrayEquals
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class TrustHistoryTest {
+    private val link =
+        TrialTrustHistory(
+            "A",
+            "Phone",
+            "B",
+            "Tablet",
+            false,
+            true,
+            "missing",
+            2u,
+            listOf(
+                TrialTrustEvent(2u, "linked", byteArrayOf(1)),
+                TrialTrustEvent(4u, "checks", byteArrayOf(4)),
+            ),
+        )
+
+    @Test
+    fun laterEvidenceDoesNotHideTheGap() {
+        val view = link.display()
+        assertFalse(view.canManage)
+        assertTrue(view.localSecondary)
+        assertEquals("missing", view.status)
+        assertEquals(2uL, view.version)
+        assertEquals(4uL, view.events.last().version)
+        assertEquals(TrustPermission.Checks, view.events.last().permission)
+        assertArrayEquals(byteArrayOf(4), view.events.last().packet)
+    }
+
+    @Test
+    fun unknownPermissionCannotBeDisplayedAsFullAccess() {
+        val event = TrialTrustEvent(3u, "unknown", byteArrayOf(3))
+        assertThrows(RequestException::class.java) { link.copy(events = listOf(event)).display() }
+    }
+}

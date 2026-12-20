@@ -200,4 +200,25 @@ Second %3$s · %4$s</string>
     <string name="paper_scan">Scan emergency copy</string>
     <string name="paper_invalid">Could not verify the emergency copy. Use all pages of one printout.</string>
     <string name="paper_confirm">Signatures verified for %1$s. Compare this ID with a trusted record of the old phone. For a test, cancel here. Continue to share its signed revocation with contacts only after loss.</string>
+    <string name="policy_history">Trust history and permissions</string>
+    <string name="policy_linked">Linked devices. Each phone keeps its own permissions.</string>
+    <string name="policy_checks">Contact checks only</string>
+    <string name="policy_full">Allow all actions permitted by existing pairings</string>
+    <string name="policy_revoked">Revoke the second phone permanently</string>
+    <string name="policy_devices">Primary phone\n%1$s · %2$s\nSecond phone\n%3$s · %4$s</string>
+    <string name="policy_current">Latest local version: %1$s. Other phones may have newer changes.</string>
+    <string name="policy_older">Already received. This version is older than the current policy.</string>
+    <string name="policy_missing">Missing evidence. Ask for version %1$s. Requests are paused until all gaps close.</string>
+    <string name="policy_conflict">Conflicting versions. Stop and verify both devices in person.</string>
+    <string name="policy_rollback">Possible rollback. Stop and verify the history with the owner.</string>
+    <string name="policy_blocked">Link blocked or revoked</string>
+    <string name="policy_event">Version %1$s · %2$s</string>
+    <string name="policy_help">First use Open a signed link for version 2. Import later changes here. Ask the owner for any missing versions.</string>
+    <string name="policy_import">Check a trust update</string>
+    <string name="policy_this">This is the second phone. Restrictions apply to all its contacts.</string>
+    <string name="policy_send">Save or share this version</string>
+    <string name="policy_share">Share only with people who already know both phones. They must check each file.</string>
+    <string name="policy_failed">Could not verify the change. Check both devices, the signed link and the selected file.</string>
+    <string name="policy_queued">Filling a gap can also activate these saved changes:</string>
+    <string name="policy_confirm">Save this signed update? A new change ends affected requests and can restrict or permanently block the second phone.</string>
 </resources>

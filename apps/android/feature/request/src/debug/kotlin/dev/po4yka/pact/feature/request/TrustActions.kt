@@ -1,0 +1,160 @@
+// SPDX-License-Identifier: MPL-2.0
+
+package dev.po4yka.pact.feature.request
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import dev.po4yka.pact.core.designsystem.sensitiveData
+import dev.po4yka.pact.core.ffi.DeviceEnrollment
+import dev.po4yka.pact.core.ffi.TrustEvent
+import dev.po4yka.pact.core.ffi.TrustHistory
+import dev.po4yka.pact.core.ffi.TrustPermission
+import kotlinx.coroutines.launch
+
+internal val TrustPermission.label: Int
+    get() =
+        when (this) {
+            TrustPermission.Linked -> R.string.policy_linked
+            TrustPermission.Checks -> R.string.policy_checks
+            TrustPermission.Full -> R.string.policy_full
+            TrustPermission.Revoked -> R.string.policy_revoked
+        }
+
+@Composable
+private fun identity(link: TrustHistory): String =
+    stringResource(
+        R.string.policy_devices,
+        link.primaryName,
+        link.primaryId,
+        link.secondaryName,
+        link.secondaryId,
+    )
+
+@Composable
+private fun status(link: TrustHistory): String =
+    when (link.status) {
+        "current" -> stringResource(R.string.policy_current, link.version.toString())
+        "older" -> stringResource(R.string.policy_older)
+        "missing" -> stringResource(R.string.policy_missing, (link.version + 1u).toString())
+        "conflict" -> stringResource(R.string.policy_conflict)
+        "rollback" -> stringResource(R.string.policy_rollback)
+        else -> stringResource(R.string.policy_blocked)
+    }
+
+@Composable
+private fun summary(event: TrustEvent) =
+    stringResource(
+        R.string.policy_event,
+        event.version.toString(),
+        stringResource(event.permission.label),
+    )
+
+private class ProposedChange(val link: TrustHistory, val packet: ByteArray)
+
+@Composable
+internal fun TrustActions(
+    devices: DeviceEnrollment,
+    operation: DirectoryOperation,
+    close: () -> Unit,
+    output: (DeviceDocument) -> Unit,
+) {
+    var history by remember { mutableStateOf<List<TrustHistory>?>(null) }
+    var preview by remember { mutableStateOf<ProposedChange?>(null) }
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val open = documentPicker { uri ->
+        scope.launch {
+            attemptTransfer({ operation.notice = R.string.policy_failed }) {
+                val bytes = context.readDocument(uri, Document.Device)
+                operation.run(R.string.policy_failed) {
+                    preview = ProposedChange(devices.inspectTrust(bytes), bytes)
+                }
+            }
+        }
+    }
+    TransferButton(R.string.policy_history) {
+        operation.run(R.string.policy_failed) { history = devices.trustHistory() }
+    }
+    val links = history ?: return
+    AlertDialog(
+        onDismissRequest = close,
+        title = { Text(stringResource(R.string.policy_history)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text(stringResource(R.string.policy_help))
+                TransferButton(R.string.policy_import, open)
+                links.forEach { link ->
+                    key(link) {
+                        HorizontalDivider()
+                        Text(identity(link), Modifier.sensitiveData())
+                        if (link.localSecondary)
+                            Text(stringResource(R.string.policy_this), Modifier.sensitiveData())
+                        Text(status(link), Modifier.sensitiveData())
+                        link.events.forEach { event ->
+                            Text(summary(event), Modifier.sensitiveData())
+                            TransferButton(R.string.policy_send) {
+                                output(DeviceDocument(R.string.policy_share, event.packet))
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            ProtectWindow()
+            TransferButton(R.string.transfer_close, close)
+        },
+    )
+    preview?.let { change ->
+        val link = change.link
+        val incoming = link.events.last()
+        val waiting = link.events.dropLast(1).filter { it.version > link.version }
+        var body = identity(link) + "\n" + summary(incoming) + "\n" + status(link)
+        if (link.localSecondary) body += "\n" + stringResource(R.string.policy_this)
+        if (waiting.isNotEmpty()) {
+            body += "\n" + stringResource(R.string.policy_queued)
+            waiting.forEach { body += "\n" + summary(it) }
+        }
+        TrustConfirmation(
+            body + "\n" + stringResource(R.string.policy_confirm),
+            { preview = null },
+        ) {
+            preview = null
+            operation.run(R.string.policy_failed) {
+                val updated = devices.applyTrust(change.packet)
+                history = links.map {
+                    if (it.primaryId == updated.primaryId && it.secondaryId == updated.secondaryId)
+                        updated
+                    else it
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TrustConfirmation(body: String, cancel: () -> Unit, accept: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = cancel,
+        text = { Text(body, Modifier.verticalScroll(rememberScrollState()).sensitiveData()) },
+        confirmButton = {
+            ProtectWindow()
+            TransferButton(R.string.send_explain_continue, accept)
+        },
+        dismissButton = { TransferButton(R.string.confirm_cancel, cancel) },
+    )
+}

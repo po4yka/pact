@@ -43,6 +43,16 @@ internal fun DeviceActions(model: InboxModel, book: ContactBook) {
             },
             { output = DeviceDocument(R.string.device_event_ready, it) },
         ) {
+            TrustActions(
+                devices,
+                operation,
+                {
+                    links = null
+                    model.refresh()
+                },
+            ) {
+                output = it
+            }
             RotationActions(book, devices, operation) { output = it }
             IntroductionActions(book, devices, operation) { output = it }
             EnrollmentActions(book, devices, operation, { output = it }) {

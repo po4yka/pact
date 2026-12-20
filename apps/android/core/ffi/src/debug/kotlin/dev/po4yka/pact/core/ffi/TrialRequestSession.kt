@@ -204,6 +204,18 @@ internal class TrialRequestSession(
 
     override suspend fun acceptDevice(event: ByteArray) = call { it.acceptDevice(event) }
 
+    override suspend fun trustHistory(): List<TrustHistory> = call {
+        it.trustHistory().map { link -> link.display() }
+    }
+
+    override suspend fun inspectTrust(packet: ByteArray): TrustHistory = call {
+        it.inspectTrust(packet).display()
+    }
+
+    override suspend fun applyTrust(packet: ByteArray): TrustHistory = call {
+        it.applyTrust(packet).display()
+    }
+
     override suspend fun deviceLinks(): List<DeviceAssociation> = call {
         it.deviceLinks().map { link ->
             DeviceAssociation(

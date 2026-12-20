@@ -44,7 +44,8 @@ public interface TrustCircle {
 }
 
 /** Both devices must already have verified their pairing on this installation. */
-public interface DeviceEnrollment : DeviceRotations, ContactIntroductions, TrustCircle {
+public interface DeviceEnrollment :
+    DeviceRotations, ContactIntroductions, TrustCircle, TrustHistoryReader {
     public suspend fun deviceProof(primary: SavedContact): ByteArray
 
     public suspend fun admitDevice(secondary: SavedContact, proof: ByteArray): ByteArray
