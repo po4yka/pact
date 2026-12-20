@@ -83,6 +83,7 @@ The first version does not include messaging with forward secrecy, remote pairin
 | [docs/DESIGN.md](docs/DESIGN.md) | Interface design of the two applications: principles, color, typography, status presentation, components, screen patterns, writing rules, accessibility, and the excluded patterns |
 | [docs/research/2026-11-30-technology-review.md](docs/research/2026-11-30-technology-review.md) | Review of the standards, platform interfaces, libraries, carriers, and prior art against primary sources, with proposed changes to the specification |
 | [docs/research/2026-12-02-minimalist-app-design-review.md](docs/research/2026-12-02-minimalist-app-design-review.md) | Review of the interface patterns of minimalist and focus applications, and their relevance to Pact |
+| [docs/PRIVACY-POLICY.md](docs/PRIVACY-POLICY.md) | Draft of the privacy policy that the App Store and Google Play require, and the store privacy answers of the current release build |
 | [docs/INVARIANTS.md](docs/INVARIANTS.md) | The invariants, the rules for claims, the conventions, and the rules that the checks cannot decide |
 | [AGENTS.md](AGENTS.md) | The root instructions for coding agents: what Pact is and the command that runs the checks |
 | [.claude/settings.json](.claude/settings.json) | Shared Claude Code settings: the hooks that protect the test vectors and profiles and log each subagent |
