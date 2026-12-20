@@ -76,6 +76,8 @@ fn clock(
 pub struct VaultStatus {
     /// Private contact states. Absent until the manifest upgrade.
     pub journal: Option<Vec<crate::JournalContact>>,
+    /// Absent until the journal has been prepared.
+    pub journal_capacity: Option<crate::JournalCapacity>,
     /// The data encryption key generation.
     pub key_generation: u64,
     /// The local vault name.
@@ -91,6 +93,7 @@ impl From<pact_vault::VaultStatus> for VaultStatus {
             journal: status
                 .journal
                 .map(|rows| rows.into_iter().map(Into::into).collect()),
+            journal_capacity: status.journal_capacity.map(Into::into),
             key_generation: status.key_generation,
             label: status.label,
             recipient_generation: status.recipient_generation,
@@ -214,6 +217,13 @@ impl VaultController {
     /// Rejects an inactive session, invalid snapshot or failed write.
     pub fn prepare_journal(&self) -> Result<VaultStatus, PactError> {
         self.call(pact_vault::Vault::migrate_journal)
+    }
+    /// Remove closed packet bodies. Keep decisions and replay protection.
+    ///
+    /// # Errors
+    /// Rejects a locked vault, absent journal or failed commit.
+    pub fn clean_journal(&self) -> Result<VaultStatus, PactError> {
+        self.call(pact_vault::Vault::clean_journal)
     }
     /// Permanently invalidates this foreground handle.
     ///

@@ -9,6 +9,7 @@ use pact_types::{
 use rusqlite::Connection;
 use zeroize::Zeroizing;
 
+mod cleanup;
 mod delivery;
 
 const LABEL: &str = "private contact label";

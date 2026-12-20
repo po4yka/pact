@@ -116,3 +116,51 @@ impl From<ContactView> for JournalContact {
         }
     }
 }
+
+/// Storage counts include local event data only. They disclose no identifiers.
+#[derive(uniffi::Record)]
+pub struct JournalCapacity {
+    /// Stored events, including replay evidence.
+    pub events: u32,
+    /// Maximum number of committed events.
+    pub event_limit: u32,
+    /// Additional slots held for answers and revocations.
+    pub reserved_events: u32,
+    /// Encoded bytes before encryption.
+    pub bytes: u32,
+    /// Maximum encoded bytes.
+    pub byte_limit: u32,
+    /// Additional bytes held for completion and revocation.
+    pub reserved_bytes: u32,
+    /// Packet bytes available for manual removal.
+    pub removable_bytes: u32,
+    /// Retention in days after a packet deadline.
+    pub retention_days: u32,
+    /// Either count, with reservations, reached 90 percent.
+    pub near_limit: bool,
+}
+
+impl From<pact_vault::journal::Capacity> for JournalCapacity {
+    fn from(value: pact_vault::journal::Capacity) -> Self {
+        Self {
+            events: value.events,
+            event_limit: value.event_limit,
+            reserved_events: value.reserved_events,
+            bytes: value.bytes,
+            byte_limit: value.byte_limit,
+            reserved_bytes: value.reserved_bytes,
+            removable_bytes: value.removable_bytes,
+            retention_days: pact_vault::journal::RETENTION_DAYS,
+            near_limit: value.near_limit,
+        }
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn local_retention_matches_the_release_policy() {
+    assert_eq!(
+        u64::from(pact_vault::journal::RETENTION_DAYS).saturating_mul(86_400_000),
+        pact_trust::TERMS_MILLIS,
+    );
+}

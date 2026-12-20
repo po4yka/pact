@@ -29,7 +29,7 @@ mod boundary;
 mod error;
 mod info;
 mod journal;
-pub use journal::{JournalAccess, JournalContact, JournalOperation, JournalPhase};
+pub use journal::{JournalAccess, JournalCapacity, JournalContact, JournalOperation, JournalPhase};
 mod lifecycle;
 pub use lifecycle::{JournalNextAction, OperationStage, operation_guidance};
 mod pairing;

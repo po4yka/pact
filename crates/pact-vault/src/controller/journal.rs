@@ -12,6 +12,7 @@ enum Command {
     Unlock,
     Prepare,
     Recover,
+    Clean,
     Append(Box<Entry>),
 }
 
@@ -30,6 +31,7 @@ impl Command {
             Self::Unlock => payload.text("unlock")?,
             Self::Prepare => payload.null()?,
             Self::Recover => payload.text("recover")?,
+            Self::Clean => payload.text("clean")?,
             Self::Append(event) => {
                 event.check_size()?;
                 payload.bytes(&event.encoded()?)?;
@@ -76,6 +78,15 @@ impl Vault {
     /// Rejects a locked session, a conflicting snapshot or an incomplete commit.
     pub fn migrate_journal(&self) -> Result<VaultStatus> {
         self.write_journal(Command::Prepare, 0)
+            .map(|(status, _)| status)
+    }
+
+    /// Remove closed packet bodies in the same transaction as deadline recovery.
+    ///
+    /// # Errors
+    /// Rejects a locked or unmigrated vault, failed clock or incomplete commit.
+    pub fn clean_journal(&self) -> Result<VaultStatus> {
+        self.write_journal(Command::Clean, 0)
             .map(|(status, _)| status)
     }
 
@@ -132,7 +143,12 @@ impl Vault {
             }
             let original = snapshot.journal()?;
             let legacy = original.is_none();
-            if legacy && matches!(entry, Command::Recover | Command::Output(_)) {
+            if legacy
+                && matches!(
+                    entry,
+                    Command::Recover | Command::Clean | Command::Output(_)
+                )
+            {
                 return Err(ErrorCategory::StaleState);
             }
             let mut journal = original.unwrap_or_default();
@@ -143,12 +159,13 @@ impl Vault {
                 _ => clock()?,
             };
             let expired = journal.expire(time)?;
+            let pruned = journal.prune(time, matches!(entry, Command::Clean));
             let change = match entry {
                 Command::Append(event) => journal.apply(*event, time),
                 Command::Prepare => Ok(legacy),
                 _ => Ok(false),
             };
-            let mut changed = expired || matches!(change, Ok(true));
+            let mut changed = expired || pruned || matches!(change, Ok(true));
             while changed {
                 op.commit_journal(lease, &mut snapshot, &key, &journal)?;
                 snapshot = op
@@ -183,7 +200,7 @@ impl super::Operation<'_> {
             return Err(ErrorCategory::StaleState);
         }
         *snapshot = Snapshot::read(&transaction, current, key)?;
-        snapshot.set_journal(journal)?;
+        snapshot.set_journal(journal, &transaction)?;
         snapshot.write(&transaction, key)?;
         Snapshot::read(&transaction, Bootstrap::read(&transaction)?, key)?;
         self.commit(transaction)?;

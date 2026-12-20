@@ -126,9 +126,15 @@ impl Entry {
 impl Journal {
     pub(crate) fn encode(&self) -> Result<Zeroizing<Vec<u8>>> {
         let mut w = writer();
-        let closed = self.closed_through != 0;
+        let closed = self.extended();
         w.array(if closed { 3 } else { 2 })?;
-        w.uint(if closed { 2 } else { 1 })?;
+        w.uint(if self.compacted() {
+            3
+        } else if closed {
+            2
+        } else {
+            1
+        })?;
         if closed {
             w.bytes(&self.closed_through.to_be_bytes())?;
         }
@@ -141,15 +147,18 @@ impl Journal {
 
     pub(crate) fn decode(bytes: &[u8]) -> Result<Self> {
         let mut r = Reader::new(bytes);
-        let cutoff = match (r.array_in(2..=3)?, r.uint()?) {
+        let width = r.array_in(2..=3)?;
+        let version = r.uint()?;
+        let cutoff = match (width, version) {
             (2, 1) => None,
             (3, 2) => Some(u64::from_be_bytes(r.fixed()?)),
+            (3, 3) => Some(u64::from_be_bytes(r.fixed()?)).filter(|time| *time != 0),
             _ => return Err(INVALID),
         };
         let count = r.array_in(0..=MAX_EVENTS)?;
         let mut state = Self::default();
         for _ in 0..count {
-            state.append(Entry::read(&mut r)?)?;
+            state.insert(Entry::read(&mut r)?, version == 3)?;
         }
         r.finish()?;
         if let Some(deadline) = cutoff {
@@ -165,7 +174,11 @@ impl Journal {
             }
             state.closed_through = deadline;
         }
-        state.check_capacity()?;
+        if state.compacted() != (version == 3) {
+            return Err(INVALID);
+        }
+        state.validate_bodies()?;
+        state.capacity()?;
         Ok(state)
     }
 }

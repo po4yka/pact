@@ -58,8 +58,13 @@ pub(super) fn token(epoch: u64, hash: PayloadHash) -> Result<OperationToken> {
 
 pub(super) fn status(snapshot: &Snapshot) -> Result<VaultStatus> {
     let index = snapshot.index()?;
+    let journal = snapshot.journal()?;
     Ok(VaultStatus {
-        journal: snapshot.journal()?.map(|journal| journal.view(&index)),
+        journal_capacity: journal
+            .as_ref()
+            .map(crate::journal::Journal::capacity)
+            .transpose()?,
+        journal: journal.map(|journal| journal.view(&index)),
         recipient_generation: index.current.generation,
         retiring_generation: index.retiring(),
         key_generation: snapshot.boot.generation,
