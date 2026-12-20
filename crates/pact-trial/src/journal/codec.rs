@@ -54,14 +54,7 @@ impl Journal {
             return Err(Rejected);
         }
         let mut r = Reader::new(&original);
-        let version = match r.array_in(7..=12)? {
-            7 => 1,
-            9 => 2,
-            11 => 3,
-            12 => 4,
-            _ => return Err(Rejected),
-        };
-        r.require(version)?;
+        let version = read_layout(&mut r)?;
         let profile = Profile {
             card: r.bytes(8192)?.to_vec(),
             seed: Zeroizing::new(r.fixed()?),
@@ -92,9 +85,11 @@ impl Journal {
         }
         journal.read_extra(&mut r, version)?;
         r.finish()?;
-        if journal.encode()? != original {
+        let (canonical, excess) = journal.encode_bounded()?;
+        if canonical != original {
             return Err(Rejected);
         }
+        journal.legacy_excess = excess;
         journal.original = original;
         Ok(journal)
     }
@@ -114,8 +109,14 @@ impl Journal {
                 }
             }
         }
-        if version == 4 {
+        if version >= 4 {
             self.remote = Zeroizing::new(r.bytes(65_536)?.to_vec());
+        }
+        if version >= 5 {
+            self.device_keys = crate::rotation::DeviceKeys::decode(r.bytes(256)?)?;
+        }
+        if version >= 6 {
+            self.read_events(r)?;
         }
         Ok(())
     }
@@ -136,7 +137,11 @@ impl Journal {
         let continuity = !self.introductions.is_empty()
             || !self.circle.is_empty()
             || self.pins.iter().any(|p| !p.rotation.is_empty());
-        if !self.remote.is_empty()
+        if self.has_events() {
+            (14, 6)
+        } else if !self.device_keys.is_empty() {
+            (13, 5)
+        } else if !self.remote.is_empty()
             || self
                 .pins
                 .iter()
@@ -153,8 +158,16 @@ impl Journal {
     }
 
     pub(crate) fn encode(&self) -> Result<Secret> {
+        let (bytes, excess) = self.encode_bounded()?;
+        if excess > self.legacy_excess {
+            return Err(Unavailable);
+        }
+        Ok(bytes)
+    }
+
+    fn encode_bounded(&self) -> Result<(Secret, usize)> {
         let Some(profile) = &self.profile else {
-            return Ok(Zeroizing::default());
+            return Ok((Zeroizing::default(), 0));
         };
         let active = self.pins.iter().filter(|p| !p.revoked).count();
         if size(self.pins.len())? > MAX_PINS
@@ -171,7 +184,11 @@ impl Journal {
         w.bytes(profile.seed.as_slice())?;
         w.uint(u64::from(self.approved))?;
         w.array(size(self.pins.len())?)?;
-        let mut reserve = 0usize;
+        let mut reserve = if self.device_keys.is_empty() {
+            0usize
+        } else {
+            8
+        };
         for pin in &self.pins {
             reserve = reserve.saturating_add(pin.write(&mut w, version)?);
         }
@@ -189,7 +206,12 @@ impl Journal {
         if w.byte_count().saturating_add(reserve) > LIMIT {
             return Err(Unavailable);
         }
-        Ok(Zeroizing::new(w.finish()))
+        let excess = w
+            .byte_count()
+            .saturating_add(reserve)
+            .saturating_add(self.trust_reserve())
+            .saturating_sub(LIMIT);
+        Ok((Zeroizing::new(w.finish()), excess))
     }
     fn write_extra(&self, w: &mut Writer, version: u64) -> Result<usize> {
         let mut growth = 0;
@@ -207,8 +229,15 @@ impl Journal {
                 w.bytes(id)?;
             }
         }
-        if version == 4 {
+        if version >= 4 {
             w.bytes(&self.remote)?;
+        }
+        if version >= 5 {
+            w.bytes(&self.device_keys.encode()?)?;
+            growth = growth.saturating_add(self.device_keys.clock_growth()?);
+        }
+        if version >= 6 {
+            self.write_events(w)?;
         }
         Ok(growth)
     }
@@ -363,4 +392,18 @@ impl TrialHistory {
         }
         Ok(())
     }
+}
+
+fn read_layout(r: &mut Reader<'_>) -> Result<u64> {
+    let version = match r.array_in(7..=14)? {
+        7 => 1,
+        9 => 2,
+        11 => 3,
+        12 => 4,
+        13 => 5,
+        14 => 6,
+        _ => return Err(Rejected),
+    };
+    r.require(version)?;
+    Ok(version)
 }

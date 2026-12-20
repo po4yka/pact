@@ -4,12 +4,14 @@ mod actions;
 mod circle;
 mod deferred;
 mod devices;
+mod emergency;
 mod introduction;
 mod notifications;
 mod recovery;
 mod remote;
 mod rotation;
 mod transfer;
+mod trust;
 
 use super::{
     Arc, AtomicBool, AtomicU64, Clock, FakeNative, Hooks, MlDsa87, Mutex, Ordering, Result,
@@ -441,8 +443,20 @@ fn fill_to_revocation_reserve(e: &TrialExchange) {
         payment.beneficiary = "a".repeat(4096);
         payment.purpose = "b".repeat(256);
         journal.rows.resize(900, row);
-        let target =
-            crate::journal::LIMIT.saturating_sub(journal.pins.len().saturating_mul(8192 + 256));
+        let device_clock = if journal.device_keys.is_empty() {
+            0usize
+        } else {
+            8
+        };
+        let reserve = journal.pins.iter().fold(
+            device_clock.saturating_add(journal.trust_reserve()),
+            |total, pin| {
+                total
+                    .saturating_add(8192 + 256)
+                    .saturating_add(pin.rotation.closure_reserve())
+            },
+        );
+        let target = crate::journal::LIMIT.saturating_sub(reserve);
         let mut remaining = target.checked_sub(journal.encode()?.len()).unwrap();
         for row in &mut journal.rows {
             let extra = remaining.min(4096 - 256);

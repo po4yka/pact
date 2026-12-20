@@ -25,6 +25,7 @@ internal enum class Document(val mime: String, val extension: String, val limit:
     Invite("application/vnd.pact.invite", "pactinvite", MAX_INVITE_BYTES),
     Device("application/vnd.pact.device", "pactdevice", MAX_TRANSFER_BYTES),
     Archive("application/vnd.pact.archive", "pactarchive", MAX_ARCHIVE_BYTES),
+    Paper("application/pdf", "pdf", MAX_ARCHIVE_BYTES),
 }
 
 class TransferProvider : FileProvider() {
@@ -101,7 +102,7 @@ internal suspend fun Context.shareDocument(
     bytes: ByteArray,
     beforeShare: suspend () -> Unit = {},
 ) {
-    require(type != Document.Archive && bytes.size in 1..type.limit)
+    require(type != Document.Archive && type != Document.Paper && bytes.size in 1..type.limit)
     val uri =
         withContext(Dispatchers.IO) {
             val directory = File(cacheDir, "trial-transfer")

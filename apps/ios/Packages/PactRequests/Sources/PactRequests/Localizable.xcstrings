@@ -1,6 +1,1111 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Open Link devices → Trust history to review signed changes." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Link devices → Trust history to review signed changes."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Откройте «Связать устройства» → «История доверия», чтобы проверить подписанные изменения."
+          }
+        }
+      }
+    },
+    "Before loss, save an encrypted archive and a signed revocation separately. Keep the archive key in a third place." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Before loss, save an encrypted archive and a signed revocation separately. Keep the archive key in a third place."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заранее сохраните зашифрованный архив и подписанный отзыв отдельно. Ключ архива храните в третьем месте."
+          }
+        }
+      }
+    },
+    "After loss, restore the archive before pairing. Scan the paper copy or use the saved revocation file. Ask each contact to block the lost phone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After loss, restore the archive before pairing. Scan the paper copy or use the saved revocation file. Ask each contact to block the lost phone."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "После потери восстановите архив до создания пар. Отсканируйте бумажную копию или используйте файл отзыва. Попросите все контакты заблокировать потерянный телефон."
+          }
+        }
+      }
+    },
+    "If you still have the primary phone, open Link devices → Trust history to revoke a linked phone. Share the update only with contacts who know both phones." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you still have the primary phone, open Link devices → Trust history to revoke a linked phone. Share the update only with contacts who know both phones."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На основном телефоне откройте «Связать устройства» → «История доверия», чтобы отозвать связанный телефон. Передайте обновление только контактам, которые знают оба телефона."
+          }
+        }
+      }
+    },
+    "A restored phone has a new identity. Pair again in person." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A restored phone has a new identity. Pair again in person."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "После восстановления у телефона новый идентификатор. Создайте пары повторно при личной встрече."
+          }
+        }
+      }
+    },
+    "Prepare for or recover from phone loss" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prepare for or recover from phone loss"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подготовка к потере телефона и восстановление"
+          }
+        }
+      }
+    },
+    "Keep both phones unlocked and Pact in front. Check Bluetooth access, then start again with a new code." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep both phones unlocked and Pact in front. Check Bluetooth access, then start again with a new code."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оставьте Pact открытым на обоих разблокированных телефонах. Проверьте доступ к Bluetooth и повторите передачу с новым кодом."
+          }
+        }
+      }
+    },
+    "Show requests awaiting review on the app icon" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show requests awaiting review on the app icon"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показывать число ожидающих ответа запросов на значке"
+          }
+        }
+      }
+    },
+    "Allow badges in notification settings." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow badges in notification settings."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешите наклейки в настройках уведомлений."
+          }
+        }
+      }
+    },
+    "The count is visible outside Pact until the journal locks. It includes only requests you need to answer." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The count is visible outside Pact until the journal locks. It includes only requests you need to answer."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "До блокировки журнала число видно за пределами Pact. Учитываются только запросы, на которые вам нужно ответить."
+          }
+        }
+      }
+    },
+    "Link only your own phones. The primary phone can sign restrictions or revoke the linked phone. Check the ID first." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link only your own phones. The primary phone can sign restrictions or revoke the linked phone. Check the ID first."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Связывайте только свои телефоны. Основной телефон может ограничить права или отозвать связанный телефон. Сначала проверьте идентификатор."
+          }
+        }
+      }
+    },
+    "Check the primary phone first, then the linked phone. The primary phone can restrict or revoke the linked phone. You review each update separately." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check the primary phone first, then the linked phone. The primary phone can restrict or revoke the linked phone. You review each update separately."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверьте сначала основной телефон, затем связанный. Основной телефон может ограничить права или отозвать связанный телефон. Каждое обновление проверяется отдельно."
+          }
+        }
+      }
+    },
+    "This affects the second phone and can close open requests. Revocation is permanent. Send the signed update only to contacts who know both phones." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This affects the second phone and can close open requests. Revocation is permanent. Send the signed update only to contacts who know both phones."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменение касается второго телефона и может закрыть текущие запросы. Отзыв необратим. Отправьте подписанное обновление только контактам, которые знают оба телефона."
+          }
+        }
+      }
+    },
+    "Device link" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device link"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Связь устройств"
+          }
+        }
+      }
+    },
+    "Contact checks only" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contact checks only"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Только проверки контакта"
+          }
+        }
+      }
+    },
+    "Allow requests on existing pairings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow requests on existing pairings"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешить запросы в существующих парах"
+          }
+        }
+      }
+    },
+    "Revoke linked phone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revoke linked phone"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отозвать связанный телефон"
+          }
+        }
+      }
+    },
+    "Consistent with the updates on this phone" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consistent with the updates on this phone"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Согласуется с обновлениями на этом телефоне"
+          }
+        }
+      }
+    },
+    "Older update. The saved version takes precedence." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Older update. The saved version takes precedence."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Старое обновление. Действует сохранённая версия."
+          }
+        }
+      }
+    },
+    "Updates missing. Ask for version %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updates missing. Ask for version %@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пропущены обновления. Запросите версию %@."
+          }
+        }
+      }
+    },
+    "Conflicting updates. Stop and check with the owner." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conflicting updates. Stop and check with the owner."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Конфликт обновлений. Остановитесь и свяжитесь с владельцем."
+          }
+        }
+      }
+    },
+    "Possible rollback. Stop and check with the owner." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Possible rollback. Stop and check with the owner."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Возможен откат. Остановитесь и свяжитесь с владельцем."
+          }
+        }
+      }
+    },
+    "Device link blocked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device link blocked"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Связь устройств заблокирована"
+          }
+        }
+      }
+    },
+    "Open a trust update" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open a trust update"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть обновление доверия"
+          }
+        }
+      }
+    },
+    "Check the file and accept the signed link first." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check the file and accept the signed link first."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверьте файл и сначала примите подписанную связь устройств."
+          }
+        }
+      }
+    },
+    "Updates travel by file. Send them only to contacts who know both phones. Open version 2 as a signed link. An offline phone can miss later changes." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updates travel by file. Send them only to contacts who know both phones. Open version 2 as a signed link. An offline phone can miss later changes."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Передавайте файлы обновлений только контактам, которые знают оба телефона. Откройте версию 2 как подписанную связь. Без обмена телефон может пропустить изменения."
+          }
+        }
+      }
+    },
+    "Trust history" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trust history"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "История доверия"
+          }
+        }
+      }
+    },
+    "This policy applies to this phone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This policy applies to this phone."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эти правила действуют на этом телефоне."
+          }
+        }
+      }
+    },
+    "Last consecutive version %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last consecutive version %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Последняя версия без пропусков — %@"
+          }
+        }
+      }
+    },
+    "Save trust update" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save trust update"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить обновление доверия"
+          }
+        }
+      }
+    },
+    "Share trust update" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share trust update"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Передать обновление доверия"
+          }
+        }
+      }
+    },
+    "Version %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Версия %@"
+          }
+        }
+      }
+    },
+    "Incoming version %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incoming version %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Получена версия %@"
+          }
+        }
+      }
+    },
+    "Check both IDs and the change to the linked phone. Filling a gap can activate later saved updates listed below. Open requests may close." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check both IDs and the change to the linked phone. Filling a gap can activate later saved updates listed below. Open requests may close."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверьте оба идентификатора и изменение прав связанного телефона. Восстановление пропуска может активировать перечисленные ниже последующие обновления. Открытые запросы могут закрыться."
+          }
+        }
+      }
+    },
+    "Apply signed update" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply signed update"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Применить подписанное обновление"
+          }
+        }
+      }
+    },
+    "Receive keys" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Receive keys"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ключи получения"
+          }
+        }
+      }
+    },
+    "Change key for all contacts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change key for all contacts"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сменить ключ для всех контактов"
+          }
+        }
+      }
+    },
+    "Close previous routes now" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close previous routes now"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Немедленно закрыть старые маршруты"
+          }
+        }
+      }
+    },
+    "Device key generation %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device key generation %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поколение ключа устройства %@"
+          }
+        }
+      }
+    },
+    "Pact kept the previous key for up to 24 hours. A restart, a clock error or another change can end this period early. Original deadlines still apply." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact kept the previous key for up to 24 hours. A restart, a clock error or another change can end this period early. Original deadlines still apply."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact сохранил предыдущий ключ на срок до 24 часов. Перезагрузка, сбой часов или смена ключа могут сократить этот срок. Сроки запросов сохраняются."
+          }
+        }
+      }
+    },
+    "Finish each exchange separately. Send the final proof even if a phone leaves the waiting list." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finish each exchange separately. Send the final proof even if a phone leaves the waiting list."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершите обмен с каждым контактом. Передайте последнее доказательство, даже если телефон исчез из списка ожидающих."
+          }
+        }
+      }
+    },
+    "All contacts will need new key exchanges. Existing requests and saved replies will stop immediately." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All contacts will need new key exchanges. Existing requests and saved replies will stop immediately."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Потребуется новый обмен ключами со всеми контактами. Текущие запросы и сохранённые ответы сразу станут недоступны."
+          }
+        }
+      }
+    },
+    "Finish incoming key changes first. Requests pause until you exchange keys with each contact. Another change or a previous per-contact key can end the overlap immediately." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finish incoming key changes first. Requests pause until you exchange keys with each contact. Another change or a previous per-contact key can end the overlap immediately."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сначала завершите смену ключей, которую начали другие устройства. Запросы приостановятся до обмена ключами с каждым контактом. Повторная смена ключа или прежний отдельный ключ контакта могут сразу прекратить переходный период."
+          }
+        }
+      }
+    },
+    "Key exchange required" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Key exchange required"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Требуется обмен ключами"
+          }
+        }
+      }
+    },
+    "Send this phone the current device key offer. Deliver the final proof to finish." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send this phone the current device key offer. Deliver the final proof to finish."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправьте на этот телефон предложение текущего ключа устройства. Для завершения передайте последнее доказательство."
+          }
+        }
+      }
+    },
+    "Pact · Emergency revocation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact · Emergency revocation"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pact · Аварийный отзыв"
+          }
+        }
+      }
+    },
+    "Anyone with this set can revoke the phone. Keep all pages together. Store them separately from the archive and key." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anyone with this set can revoke the phone. Keep all pages together. Store them separately from the archive and key."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "С этим комплектом любой может отозвать телефон. Храните все листы вместе, отдельно от архива и ключа."
+          }
+        }
+      }
+    },
+    "Save printable emergency copy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save printable emergency copy"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить аварийную копию для печати"
+          }
+        }
+      }
+    },
+    "Save PDF" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save PDF"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить PDF"
+          }
+        }
+      }
+    },
+    "After printing, scan all codes and check the device ID. Use a private printer." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After printing, scan all codes and check the device ID. Use a private printer."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Используйте личный принтер. После печати отсканируйте все коды и проверьте идентификатор устройства."
+          }
+        }
+      }
+    },
+    "Signature verified. Compare this phone ID with a separate trusted record." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signature verified. Compare this phone ID with a separate trusted record."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подпись проверена. Сверьте идентификатор телефона с отдельной записью, которой вы доверяете."
+          }
+        }
+      }
+    },
+    "Share recovered revocation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share recovered revocation"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Передать восстановленный отзыв"
+          }
+        }
+      }
+    },
+    "Only distribute this file to revoke the lost phone. Each contact must verify and apply it separately." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only distribute this file to revoke the lost phone. Each contact must verify and apply it separately."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Передавайте файл только для отзыва потерянного телефона. Каждый контакт должен проверить и применить отзыв самостоятельно."
+          }
+        }
+      }
+    },
+    "Scan emergency copy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan emergency copy"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сканировать аварийную копию"
+          }
+        }
+      }
+    },
+    "Scan each printed code once. Scanning does not revoke a device." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan each printed code once. Scanning does not revoke a device."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отсканируйте каждый напечатанный код один раз. Сканирование не отзывает устройство."
+          }
+        }
+      }
+    },
+    "Show QR codes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show QR codes"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать QR-коды"
+          }
+        }
+      }
+    },
+    "Scan reply QR" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan reply QR"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сканировать QR-код ответа"
+          }
+        }
+      }
+    },
+    "Scan request QR" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan request QR"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сканировать QR-код запроса"
+          }
+        }
+      }
+    },
+    "Scan QR codes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan QR codes"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сканирование QR-кодов"
+          }
+        }
+      }
+    },
+    "Restart scan" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restart scan"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начать сканирование заново"
+          }
+        }
+      }
+    },
+    "Check the code type. Use all parts from the same set." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check the code type. Use all parts from the same set."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверьте тип кода. Сканируйте части одного комплекта."
+          }
+        }
+      }
+    },
+    "Request QR" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Request QR"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR-код запроса"
+          }
+        }
+      }
+    },
+    "Reply QR" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reply QR"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR-код ответа"
+          }
+        }
+      }
+    },
+    "Keep the other camera on this code until the scan finishes." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the other camera on this code until the scan finishes."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Держите камеру другого телефона наведённой на код до конца сканирования."
+          }
+        }
+      }
+    },
+    "Transfer stopped. Close this screen and try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transfer stopped. Close this screen and try again."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Передача остановлена. Закройте экран и повторите попытку."
+          }
+        }
+      }
+    },
     "Include only people who know one another. Each phone must set up its own circle. A missing event cannot prove that a phone is still trusted." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -409,19 +1514,19 @@
         }
       }
     },
-    "Requests are paused. Open Link devices, select this phone and choose Change receive key to finish the exchange." : {
+    "Requests are paused. Open Link devices → Receive keys and select this phone to finish the exchange." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Requests are paused. Open Link devices, select this phone and choose Change receive key to finish the exchange."
+            "value" : "Requests are paused. Open Link devices → Receive keys and select this phone to finish the exchange."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запросы приостановлены. Откройте «Связать устройства», выберите этот телефон и нажмите «Сменить ключ получения», чтобы завершить обмен."
+            "value" : "Запросы приостановлены. Откройте «Связать устройства» → «Ключи получения» и выберите этот телефон, чтобы завершить обмен."
           }
         }
       }

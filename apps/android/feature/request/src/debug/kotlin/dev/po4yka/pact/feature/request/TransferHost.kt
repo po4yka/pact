@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.feature.request
 
+import android.app.Activity
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.CreateDocument
@@ -39,6 +40,7 @@ fun transferSlots(
     scanner: PairingScanner,
     haptics: Boolean,
     applyHaptics: (Boolean) -> Unit,
+    activity: Class<out Activity>,
 ): TransferSlots {
     val radio = RadioUi(matrix, scanner)
     return TransferSlots(
@@ -50,6 +52,7 @@ fun transferSlots(
                         DeviceActions(model, book)
                         CircleActions(model, book)
                         ArchiveActions(model, book, haptics, applyHaptics)
+                        ScanEmergency(model, radio)
                     } else {
                         ReceiveFiles(
                             model,
@@ -58,20 +61,21 @@ fun transferSlots(
                             consumed,
                             radio,
                         )
-                        NotificationPreference()
+                        NotificationPreference(model, activity)
                     }
                 }
             }
         },
         send = { screen ->
             key(screen) {
-                SendFiles(model, radio) {
+                SendFiles(model, radio, screen) {
                     val packet = withContext(Dispatchers.Main) { model.awaitPacket(screen) }
                     encodeFile(checkNotNull(packet), false)
                 }
             }
         },
         revoke = { text ->
+            PrintEmergency(model, radio, text)
             SendFiles(model, radio) {
                 encodeFile(checkNotNull(RevocationText.decode(text)), true)
             }
@@ -163,6 +167,7 @@ private fun ReceiveFiles(
     }
     TransferButton(R.string.transfer_open, documentPicker() { receive(IncomingTransfer(it, null)) })
     TransferNotice(notice) { notice = null }
+    if (book.selected != null) ReceiveQr(model, radio) { received = TransferPacket(it, false) }
     RadioActions(radio, null) { received = decodeFile(it) }
     received?.let { packet ->
         val selected = book.selected
@@ -193,7 +198,12 @@ private fun ReceiveFiles(
 }
 
 @Composable
-private fun SendFiles(model: InboxModel, radio: RadioUi, deliver: suspend () -> ByteArray) {
+private fun SendFiles(
+    model: InboxModel,
+    radio: RadioUi,
+    screen: RequestRoute.Send? = null,
+    deliver: suspend () -> ByteArray,
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var notice by remember { mutableStateOf<Int?>(null) }
@@ -225,6 +235,7 @@ private fun SendFiles(model: InboxModel, radio: RadioUi, deliver: suspend () -> 
                 }
             }
         }
+        if (screen != null) ShowPacket(model, screen, radio, ::explain)
         RadioActions(radio, deliver, ::explain) {}
     }
     pending?.let { action ->

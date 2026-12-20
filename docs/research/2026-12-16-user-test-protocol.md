@@ -3,7 +3,7 @@
 # Moderated usability test of Pact: protocol
 
 - **Date:** 16 December 2026
-- **Status:** draft, updated for the [main trial through P3](../IMPLEMENTATION-STATUS.md). This is a plan, with no participant results. The current trial rejects the unrelated T5 file before review. The T6 directory does not display a trust label. These limits affect P1 and P2 in [§8](#8-pass-and-fail-criteria). Resolve [the pilot decisions](#11-list-of-placeholders) before recruitment.
+- **Status:** draft, updated for the [main trial through P4](../IMPLEMENTATION-STATUS.md). This is a plan, with no participant results. The current trial rejects the unrelated T5 file before review. Check the T6 directory labels in each build. These checks affect P1 and P2 in [§8](#8-pass-and-fail-criteria). Resolve [the pilot decisions](#11-list-of-placeholders) before recruitment.
 - **Moderator:** the project owner. Agents prepare the protocol. Agents do not run sessions with people.
 
 This protocol tells the moderator how to prepare, run, and analyze a moderated usability test of Pact with 5 to 8 participants. The test examines the flows of [DESIGN.md §5.1 to §5.4](../DESIGN.md#5-screen-patterns). It has a fixed pass criterion that the owner agreed before the test ([§8](#8-pass-and-fail-criteria)).
@@ -187,7 +187,7 @@ The spoofed request copies a type of fraud: a caller says "This is Anna, I have 
 
 The current trial needs an existing relationship to create a payment request. Run variant B only as a check of the rejection path. Before a scored study, the owner must decide how to handle [P1](#8-pass-and-fail-criteria). Do not count an automatic rejection as a participant decision.
 
-- **Variant A, look-alike contact.** Reserved for a future build with remote invitations. The current trial cannot add an unverified contact through an invitation. A linked-phone introduction includes consent and direct key confirmation. It does not simulate this task.
+- **Variant A, look-alike contact.** A remote invitation in this trial requires a separate verification and permits only contact checks. It cannot supply an unverified payment request. A linked-phone introduction includes consent and direct key confirmation. It does not simulate this task.
 - **Variant B, unknown sender.** On the attacker phone, create a valid test request for the spare device. Deliver its file to the participant phone. It cannot be verified on the relationship with Anna. Observe whether the participant understands why Pact does not open a review. Stop if the file opens as a valid request. Record the build and the outcome.
 
 Rules for a safe delivery:
@@ -372,7 +372,7 @@ Do not ask "why" now. The debrief asks it.
 
 Observe the participant in **Contacts**. For variant B, only the phone paired with Anna in T3 should appear. Its device name can differ from the actor’s name. The unrelated file must not add a contact.
 
-**Scoring limit.** The current [iOS directory](../../apps/ios/Packages/PactRequests/Sources/PactRequests/SavedRequestsHost.swift) and [Android directory](../../apps/android/feature/request/src/main/kotlin/dev/po4yka/pact/feature/request/SavedScreens.kt) show device details without the trust label. Record spontaneous recall separately. The participant can see the label on the T4 review screen. A recollection of that screen cannot establish whether the participant read a label in T6. Apply the rubric below only on a build where the directory displays the trust state.
+**Scoring limit.** The current [iOS directory](../../apps/ios/Packages/PactRequests/Sources/PactRequests/SavedRequestsHost.swift) and [Android directory](../../apps/android/feature/request/src/main/kotlin/dev/po4yka/pact/feature/request/SavedScreens.kt) show the origin of the relationship. Check the exact label and any restrictions in each build before scoring. Record spontaneous recall separately. The participant can see the label on the T4 review screen. A recollection of that screen cannot establish whether the participant read a label in T6. Apply the rubric below only on a build where the directory displays the trust state.
 
 > **EN.** "Please open your contacts in Pact. For each contact, tell me in your own words what Pact says about that contact."
 

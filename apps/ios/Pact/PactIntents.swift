@@ -1,6 +1,28 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import AppIntents
+#if DEBUG
+    import Observation
+
+    /// A request to open the inbox carries no contact, terms or decision.
+    @MainActor @Observable final class RequestPreparation {
+        static let shared = RequestPreparation()
+        var pending = false
+    }
+
+    nonisolated struct PrepareRequestIntent: AppIntent {
+        static let title: LocalizedStringResource = "Prepare request"
+        static let description: IntentDescription? = IntentDescription(
+            "Open Requests in Pact to choose a contact."
+        )
+        static let supportedModes: IntentModes = .foreground(.immediate)
+
+        func perform() async throws -> some IntentResult {
+            await MainActor.run { RequestPreparation.shared.pending = true }
+            return .result()
+        }
+    }
+#endif
 
 /// Locks the vault session that the scenes share. The application delegate sets ``lock`` at
 /// launch, so that ``LockVaultIntent`` locks the same session as the lock button.
@@ -46,6 +68,14 @@ nonisolated struct PactShortcuts: AppShortcutsProvider {
             shortTitle: "Open Pact",
             systemImageName: "lock.shield"
         )
+        #if DEBUG
+            AppShortcut(
+                intent: PrepareRequestIntent(),
+                phrases: ["Prepare a request in \(.applicationName)"],
+                shortTitle: "Prepare request",
+                systemImageName: "square.and.pencil"
+            )
+        #endif
         AppShortcut(
             intent: LockVaultIntent(),
             phrases: [

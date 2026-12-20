@@ -35,6 +35,7 @@ public enum class SigningAction(public val management: Boolean = false) {
     Introduction(true),
     Rotation(true),
     TrustUpdate(true),
+    TrustPolicy(true),
     RemoteProof,
     RemoteManagement(true),
     Witness(true),
@@ -133,6 +134,9 @@ public enum class QrKind {
 
     /** A reply capsule: the signed answer to a request. */
     Reply,
+
+    /** A set of printed codes for one signed self-revocation. */
+    Emergency,
 }
 
 /**

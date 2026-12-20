@@ -3,6 +3,23 @@
 import PactCoreFFI
 public import SwiftUI
 
+/// What the send screen sends.
+public nonisolated enum SendKind: Sendable, Hashable {
+    /// The request of this device.
+    case request
+    /// The answer of this device to the request of the contact.
+    case answer
+}
+
+/// The screen of the requests area. The model keeps the data of each
+/// screen, so no capsule goes into a navigation path or saved state.
+public nonisolated enum InboxRoute: Sendable, Hashable {
+    case inbox
+    case review
+    case result
+    case send(SendKind)
+}
+
 /// The requests area of the trial path (ADR-038): the inbox, the flow of a
 /// review, the result and the send screen. The route is state of the model,
 /// so no capsule goes into the navigation path.

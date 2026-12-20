@@ -29,6 +29,8 @@ import kotlin.time.Duration.Companion.minutes
 
 private const val CHANNEL = "requests"
 private const val REQUEST_NOTICE = 1
+private const val COUNT_CHANNEL = "pending-requests"
+private const val COUNT_NOTICE = 2
 
 private enum class Permission {
     NotRequested,
@@ -60,7 +62,7 @@ internal fun Context.createRequestChannel() {
 }
 
 @Composable
-internal fun NotificationPreference() {
+internal fun NotificationPreference(model: InboxModel, activity: Class<out Activity>) {
     val context = LocalContext.current
     var state by remember { mutableStateOf(context.permission()) }
     LifecycleResumeEffect(context) {
@@ -79,6 +81,7 @@ internal fun NotificationPreference() {
         }
     } else {
         if (state == Permission.Blocked) Text(stringResource(R.string.notice_blocked))
+        if (state == Permission.Enabled) CountPreference(model, activity)
         TransferButton(R.string.notice_manage) {
             val settings =
                 Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
@@ -115,4 +118,67 @@ fun notifyNewRequest(context: Context, activity: Class<out Activity>) {
     } catch (_: SecurityException) {
         return
     }
+}
+
+@Composable
+private fun CountPreference(model: InboxModel, activity: Class<out Activity>) {
+    val context = LocalContext.current.applicationContext
+    var enabled by remember(model) { mutableStateOf(model.pendingBadge != null) }
+    Text(stringResource(R.string.badge_help))
+    TransferButton(if (enabled) R.string.badge_off else R.string.badge_on) {
+        enabled = !enabled
+        if (enabled)
+            model.badgeForSession { count, fresh -> context.updateBadge(activity, count, fresh) }
+        else model.badgeForSession(null)
+    }
+}
+
+/** Only a newly committed request can create a notice. Later updates never resurrect it. */
+internal fun Context.updateBadge(activity: Class<out Activity>, count: Int, fresh: Boolean) {
+    val manager = getSystemService(NotificationManager::class.java)
+    try {
+        if (
+            count == 0 ||
+                permission() != Permission.Enabled ||
+                checkSelfPermission(POST_NOTIFICATIONS) != PERMISSION_GRANTED
+        ) {
+            manager.cancel(COUNT_NOTICE)
+            return
+        }
+        if (fresh || manager.activeNotifications.any { it.id == COUNT_NOTICE }) {
+            val notice = badgeNotice(manager, activity, count)
+            manager.cancel(REQUEST_NOTICE)
+            manager.notify(COUNT_NOTICE, notice)
+        }
+    } catch (_: SecurityException) {
+        return
+    }
+}
+
+private fun Context.badgeNotice(
+    manager: NotificationManager,
+    activity: Class<out Activity>,
+    count: Int,
+): Notification {
+    val channel =
+        NotificationChannel(
+            COUNT_CHANNEL,
+            getString(R.string.badge_channel),
+            NotificationManager.IMPORTANCE_LOW,
+        )
+    channel.setShowBadge(true)
+    manager.createNotificationChannel(channel)
+    val open = Intent.makeMainActivity(ComponentName(this, activity))
+    val target = PendingIntent.getActivity(this, 0, open, PendingIntent.FLAG_IMMUTABLE)
+    return Notification.Builder(this, COUNT_CHANNEL)
+        .setSmallIcon(R.drawable.request_notification)
+        .setContentTitle(getString(R.string.badge_channel))
+        .setLocalOnly(true)
+        .setAutoCancel(true)
+        .setOnlyAlertOnce(true)
+        .setNumber(count)
+        .setTimeoutAfter(5.minutes.inWholeMilliseconds)
+        .setVisibility(Notification.VISIBILITY_SECRET)
+        .setContentIntent(target)
+        .build()
 }

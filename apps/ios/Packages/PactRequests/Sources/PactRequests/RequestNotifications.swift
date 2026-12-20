@@ -15,11 +15,19 @@
             )
         }
 
+        static func alertStatus(_ status: UNAuthorizationStatus, _ alert: UNNotificationSetting)
+            -> UNAuthorizationStatus
+        {
+            status == .authorized && alert != .enabled ? .denied : status
+        }
+
         static func deliver() {
             Task {
                 let center = UNUserNotificationCenter.current()
                 let settings = await center.notificationSettings()
-                guard settings.authorizationStatus == .authorized else { return }
+                guard
+                    alertStatus(settings.authorizationStatus, settings.alertSetting) == .authorized
+                else { return }
                 try? await center.add(request())
             }
         }
@@ -73,7 +81,10 @@
         private func refresh() async {
             let settings = await UNUserNotificationCenter.current().notificationSettings()
             guard !Task.isCancelled else { return }
-            status = settings.authorizationStatus
+            status = RequestNotifications.alertStatus(
+                settings.authorizationStatus,
+                settings.alertSetting
+            )
         }
 
         private func ask() async {

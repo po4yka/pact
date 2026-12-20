@@ -77,6 +77,8 @@ pub enum TrialQrKind {
     Capsule,
     /// A reply capsule.
     Reply,
+    /// A public device card and its signed self-revocation for offline custody.
+    Emergency,
 }
 
 impl TrialQrKind {
@@ -87,6 +89,7 @@ impl TrialQrKind {
             Self::Introduction => "pact-introduction",
             Self::Capsule => "pact-capsule",
             Self::Reply => "pact-reply",
+            Self::Emergency => "pact-emergency",
         }
     }
 }

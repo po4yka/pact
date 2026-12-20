@@ -58,6 +58,7 @@ pub(crate) struct NativeSigner<'a> {
     exchange: &'a TrialExchange,
     epoch: DeviceEpoch,
     original: &'a [u8],
+    previous: Option<&'a crate::rotation::State>,
 }
 
 impl<'a> NativeSigner<'a> {
@@ -65,11 +66,13 @@ impl<'a> NativeSigner<'a> {
         exchange: &'a TrialExchange,
         epoch: DeviceEpoch,
         original: &'a [u8],
+        previous: Option<&'a crate::rotation::State>,
     ) -> Self {
         Self {
             exchange,
             epoch,
             original,
+            previous,
         }
     }
 }
@@ -77,7 +80,13 @@ impl<'a> NativeSigner<'a> {
 impl ResponseSigner for NativeSigner<'_> {
     fn now(&mut self) -> std::result::Result<LocalTime, ErrorCategory> {
         self.exchange.check_snapshot(self.original)?;
-        Ok(local_time(self.exchange)?)
+        let now = local_time(self.exchange)?;
+        if let Some(route) = self.previous
+            && !route.permits_previous(crate::journal::reading(now)?)
+        {
+            return Err(ErrorCategory::StaleState);
+        }
+        Ok(now)
     }
 
     fn session(&mut self) -> std::result::Result<SessionState, ErrorCategory> {

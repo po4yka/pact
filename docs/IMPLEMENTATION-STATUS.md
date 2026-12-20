@@ -2,7 +2,7 @@
 
 # What works in Pact
 
-This inventory covers the main apps through [PR #185](https://github.com/po4yka/pact/pull/185). Use the [user guide](USER-GUIDE.md) for instructions. See the [roadmap](ROADMAP.md) for proposed work.
+This inventory covers the main apps through [P4](adr/0047-trust-and-offline-recovery.md). Use the [user guide](USER-GUIDE.md) for instructions. See the [roadmap](ROADMAP.md) for proposed work.
 
 ## Choose the build
 
@@ -35,12 +35,16 @@ In the tables, **Both** means the feature is in each main app in both build mode
 | Capability | Rust | iOS | Android | Availability |
 | --- | --- | --- | --- | --- |
 | Request and reply | [Capsule checks](../crates/pact-trial/src/capsule.rs) | Text, file, system share, foreground Bluetooth LE | Text, file, system share, foreground Bluetooth LE | Trial. For a mixed pair, Android shows the Bluetooth invitation and iOS scans it. |
-| QR for a request or reply | [Multipart codec](../crates/pact-trial/src/qr/mod.rs) | No send option | No send option | Codec only. Pairing codes and Bluetooth invitations serve other purposes. |
+| QR for a request or reply | [Multipart codec](../crates/pact-trial/src/qr/mod.rs) | Show and scan | Show and scan | Trial. A scan still needs normal verification. |
+| Emergency copy | [Verify a public card and its self-revocation](../crates/pact-trial/src/emergency.rs) | Save PDF and scan | Save PDF and scan | Trial. A recipient checks the event against the original pin. |
+| Trust history and linked phone permissions | [Verify and apply changes](../crates/pact-trial/src/trust.rs) | Trust history | Trust history and permissions | Trial. The primary can restrict or revoke its linked phone. Share each change manually. |
+| Device receive generation | [Stage a common key](../crates/pact-trial/src/rotation/device.rs) | Receive keys | Change receive key | Trial. One confirmation per contact. Emergency closure has no overlap. |
+| Pending count and request shortcut | Saved incoming reviews | Optional app icon count | Optional notification count | Trial. The shortcut opens Requests. The launcher controls badge display. |
 | Block or revoke | [Device authority](../crates/pact-trial/src/revocation.rs) | Local block or signed self-revocation | Local block or signed self-revocation | Trial. A peer must receive and verify the event. |
 | Link two phones | [Proof and signed link](../crates/pact-trial/src/devices.rs) | Exchange device files | Exchange device files | Trial. Each phone keeps its own keys and permissions. |
 | Introduce a contact | [Consent and direct confirmation](../crates/pact-trial/src/introduction.rs) | Three-phone exchange | Three-phone exchange | Trial. The primary phone must know the contact in person. The new pair sees the origin of the link. |
 | Local trust circle | [Check and apply evidence](../crates/pact-trial/src/circle.rs) | Select members and exchange files | Select members and exchange files | Trial. One local circle. Manual delivery of self-revocation evidence. |
-| Change the receive key for one contact | [Offer, challenge and proof](../crates/pact-trial/src/rotation.rs) | Select one relationship | Select one relationship | Trial. Other relationships keep their routes. |
+| Change the receive key for one contact | [Offer, challenge and proof](../crates/pact-trial/src/rotation.rs) | Select one relationship | Select one relationship | Trial. After a device-wide change, each contact confirms the same generation. |
 | Export, restore and replace a phone | [Archive and replacement](../crates/pact-trial/src/archive/replacement.rs) | Export or import an encrypted file | Export or import an encrypted file | Trial. Restore history under a fresh identity. Check the separate self-revocation and pair again. |
 
 ## How to check a change

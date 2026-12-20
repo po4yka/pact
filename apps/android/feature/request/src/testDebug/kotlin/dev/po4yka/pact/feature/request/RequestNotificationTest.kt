@@ -10,6 +10,8 @@ import android.app.NotificationManager
 import android.content.Intent
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import dev.po4yka.pact.core.ffi.Decision
+import dev.po4yka.pact.core.ffi.DecisionFailure
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -62,6 +64,64 @@ class RequestNotificationTest {
     }
 
     @Test
+    fun pendingBadgeNeedsANewAlertAndStopsOnLock() = runTest {
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        val manager = context.getSystemService(NotificationManager::class.java)
+        context.createRequestChannel()
+        shadowOf(context).grantPermissions(POST_NOTIFICATIONS)
+        val model = InboxModel(Directory(), backgroundScope)
+        assertNull(model.pendingBadge)
+        model.badgeForSession { n, fresh -> context.updateBadge(Activity::class.java, n, fresh) }
+        model.pendingBadge?.invoke(PENDING_REQUESTS, false)
+        assertTrue(manager.activeNotifications.isEmpty())
+        model.pendingBadge?.invoke(PENDING_REQUESTS, true)
+        val notice = manager.activeNotifications.single().notification
+        assertEquals(PENDING_REQUESTS, notice.number)
+        assertEquals(Notification.VISIBILITY_SECRET, notice.visibility)
+        model.pendingBadge?.invoke(1, false)
+        assertEquals(1, manager.activeNotifications.single().notification.number)
+        model.lock()
+        assertTrue(manager.activeNotifications.isEmpty())
+        assertNull(model.pendingBadge)
+    }
+
+    @Test
+    fun anUncertainDecisionClearsTheCountAndItsOptIn() = runTest {
+        val session = FakeSession().apply { decisionFailure = DecisionFailure.OutcomeUnknown }
+        val engine = Directory(session)
+        val model = InboxModel(engine, backgroundScope, authorizeDirectory = { true })
+        model.unlock()
+        runCurrent()
+        model.select(engine.second)
+        runCurrent()
+        val counts = mutableListOf<Int>()
+        model.badgeForSession { count, _ -> counts.add(count) }
+        model.openIncoming()
+        (model.route.value as RequestRoute.Review).flow.select(Decision.Decline)
+        runCurrent()
+        assertEquals(listOf(0), counts)
+        assertNull(model.pendingBadge)
+        assertNull(model.book.value)
+    }
+
+    @Test
+    fun anAbandonedPairingClearsTheCountBeforeTheNextUnlock() = runTest {
+        val model = InboxModel(Directory(), backgroundScope, authorizeDirectory = { true })
+        model.unlock()
+        runCurrent()
+        val counts = mutableListOf<Int>()
+        model.badgeForSession { count, _ -> counts.add(count) }
+        model.startPairing()
+        runCurrent()
+        model.back()
+        assertEquals(listOf(0), counts)
+        assertNull(model.pendingBadge)
+        model.unlock()
+        runCurrent()
+        assertNull(model.pendingBadge)
+    }
+
+    @Test
     fun notificationNeedsExplicitOptInAndPermissionAndHasNoRequestData() {
         val context = ApplicationProvider.getApplicationContext<Application>()
         val manager = context.getSystemService(NotificationManager::class.java)
@@ -87,3 +147,5 @@ class RequestNotificationTest {
         assertEquals(Intent.ACTION_MAIN, open.action)
     }
 }
+
+private const val PENDING_REQUESTS = 3

@@ -3,6 +3,16 @@
 #if DEBUG
     public import Foundation
 
+    /// Device-wide receive key information. Each relationship still needs direct confirmation.
+    public struct ReceiveGeneration: Sendable {
+        /// Generation one is the original pairing.
+        public let generation: UInt64
+        /// Relationships that need the current key.
+        public let pending: [Data]
+        /// Whether a transition period remains for a previous generation.
+        public let overlap: Bool
+    }
+
     /// A saved step of a recipient key change for one relationship.
     public struct DeviceRotation: Sendable {
         /// The local state, independent of whether the carrier delivered a file.
@@ -64,6 +74,12 @@
 
 #if DEBUG && canImport(PactTrialRustFFI)
     import PactTrialBindings
+
+    extension ReceiveGeneration {
+        init(_ raw: TrialDeviceRotation) {
+            self.init(generation: raw.generation, pending: raw.pending, overlap: raw.overlap)
+        }
+    }
 
     extension DeviceRotation {
         init(_ raw: TrialRotation) {

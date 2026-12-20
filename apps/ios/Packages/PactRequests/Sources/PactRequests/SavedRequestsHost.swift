@@ -60,6 +60,7 @@ private struct DirectoryScreen: View {
     @State private var confirmClear = false
     @State private var event: String?
     #if DEBUG
+        @Environment(\.nearbyScanner) private var scanner
         @State private var circle = false
         @State private var devices = false
         @State private var remote = false
@@ -76,21 +77,13 @@ private struct DirectoryScreen: View {
                 #endif
                 contacts(snapshot)
                 #if DEBUG
-                    if snapshot.hasIdentity {
-                        Button(requestsText("Trust circle")) { circle = true }
-                    }
-                    Button(
-                        model.invitation == nil
-                            ? requestsText("Add a contact remotely")
-                            : requestsText("Open shared invitation")
-                    ) { remote = true }
-                    Button(requestsText("Link devices")) { devices = true }
-                    Button(requestsText("Encrypted archive")) { archive = true }
+                    directoryActions(snapshot)
                 #endif
                 history(snapshot)
                 lostDevice(snapshot)
                 #if DEBUG
                     RequestNotificationSettings()
+                    PendingBadgeSetting(model: model)
                     CloudAlertsButton(model: model)
                 #endif
                 Button(requestsText("Lock")) { model.lock() }
@@ -190,6 +183,21 @@ private struct DirectoryScreen: View {
         }
     }
 
+    #if DEBUG
+        @ViewBuilder private func directoryActions(_ snapshot: JournalSnapshot) -> some View {
+            if snapshot.hasIdentity {
+                Button(requestsText("Trust circle")) { circle = true }
+            }
+            Button(
+                model.invitation == nil
+                    ? requestsText("Add a contact remotely")
+                    : requestsText("Open shared invitation")
+            ) { remote = true }
+            Button(requestsText("Link devices")) { devices = true }
+            Button(requestsText("Encrypted archive")) { archive = true }
+        }
+    #endif
+
     private func contactLabel(_ contact: SavedContact, in snapshot: JournalSnapshot) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(verbatim: contact.name).font(.headline)
@@ -200,10 +208,11 @@ private struct DirectoryScreen: View {
             Text(verbatim: contact.fingerprint).font(.caption.monospaced())
                 .foregroundStyle(Color(uiColor: .label))
             #if DEBUG
+                ContactTrustLabel(contact: contact, trust: model.trust)
                 if snapshot.pausedRelationship == contact.id {
                     Text(
                         requestsText(
-                            "Requests are paused. Open Link devices, select this phone and choose Change receive key to finish the exchange."
+                            "Requests are paused. Open Link devices → Receive keys and select this phone to finish the exchange."
                         )
                     )
                 }
@@ -217,23 +226,43 @@ private struct DirectoryScreen: View {
         }
     }
 
+    @ViewBuilder private func contactRow(_ contact: SavedContact, in snapshot: JournalSnapshot)
+        -> some View
+    {
+        #if DEBUG
+            if model.trust.paused(contact) {
+                contactLabel(contact, in: snapshot)
+            } else {
+                openContact(contact, in: snapshot)
+            }
+        #else
+            openContact(contact, in: snapshot)
+        #endif
+    }
+
+    private func openContact(_ contact: SavedContact, in snapshot: JournalSnapshot) -> some View {
+        Button {
+            Task {
+                await model.update(.select(contact.id))
+                if model.inbox != nil { showRequests?() }
+            }
+        } label: {
+            contactLabel(contact, in: snapshot)
+        }
+    }
+
     private func contacts(_ snapshot: JournalSnapshot) -> some View {
         Section {
             ForEach(snapshot.contacts) { contact in
-                Button {
-                    Task {
-                        await model.update(.select(contact.id))
-                        if model.inbox != nil { showRequests?() }
+                contactRow(contact, in: snapshot)
+                    .swipeActions {
+                        Button(requestsText("Revoke device"), role: .destructive) {
+                            revoking = contact
+                        }
                     }
-                } label: {
-                    contactLabel(contact, in: snapshot)
-                }
-                .swipeActions {
-                    Button(requestsText("Revoke device"), role: .destructive) { revoking = contact }
-                }
-                .accessibilityAction(named: Text(requestsText("Revoke device"))) {
-                    revoking = contact
-                }
+                    .accessibilityAction(named: Text(requestsText("Revoke device"))) {
+                        revoking = contact
+                    }
             }
             Button(requestsText("Pair with a contact")) {
                 showRequests?()
@@ -292,6 +321,7 @@ private struct DirectoryScreen: View {
             if let data = snapshot.revocation {
                 #if DEBUG
                     RevocationFile(data: data)
+                    EmergencyExport(model: model, event: data)
                 #endif
                 Button(requestsText("Save revocation elsewhere")) {
                     SharePresenter.present(RevocationText.encode(data))
@@ -299,6 +329,10 @@ private struct DirectoryScreen: View {
             } else if snapshot.hasIdentity {
                 Button(requestsText("Create a revocation for this device")) { confirmCreate = true }
             }
+            #if DEBUG
+                RecoveryGuide()
+                if let scanner { EmergencyRecovery(scanner: scanner) }
+            #endif
             if model.invalidEvent {
                 Text(requestsText("This is not a Pact revocation code."))
             }

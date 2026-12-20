@@ -11,18 +11,20 @@
         case device = "pactdevice"
         case invite = "pactinvite"
         case archive = "pactarchive"
+        case paper = "pdf"
 
         var limit: Int {
             switch self {
             case .capsule: 65_536
             case .device: 65_536
             case .invite: 32_768
-            case .archive: 16 * 1024 * 1024
+            case .paper, .archive: 16 * 1024 * 1024
             }
         }
 
         var content: UTType {
             switch self {
+            case .paper: .pdf
             case .capsule: UTType(exportedAs: "dev.po4yka.pact.capsule", conformingTo: .data)
             case .invite: UTType(exportedAs: "dev.po4yka.pact.invite", conformingTo: .data)
             case .device: UTType(exportedAs: "dev.po4yka.pact.device", conformingTo: .data)
@@ -66,6 +68,7 @@
             [
                 TransferType.capsule.content, TransferType.archive.content,
                 TransferType.device.content, TransferType.invite.content,
+                TransferType.paper.content,
             ]
         }
 

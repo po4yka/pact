@@ -102,6 +102,7 @@ class PairingModel(
     private val exit: () -> Unit,
     private val partIntervalMillis: Long = PART_INTERVAL_MILLIS,
     private val uncertain: () -> Unit = exit,
+    private val lockSession: () -> Unit = session::lock,
 ) {
     private val mutableState = MutableStateFlow(PairingState())
     private var busy = false
@@ -281,7 +282,7 @@ class PairingModel(
             return
         }
         release()
-        if (mutableState.value.step !is PairingStep.Stopped) session.lock()
+        if (mutableState.value.step !is PairingStep.Stopped) lockSession()
         exit()
     }
 
@@ -391,7 +392,7 @@ class PairingModel(
     private fun stop(reason: StopReason) {
         if (!scope.isActive) return
         release()
-        session.lock()
+        lockSession()
         mutableState.value = PairingState(PairingStep.Stopped(reason))
     }
 

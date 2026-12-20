@@ -299,6 +299,7 @@ class TrialMappingTest {
         assertEquals(TrialQrKind.INTRODUCTION, QrKind.Introduction.toTrial())
         assertEquals(TrialQrKind.CAPSULE, QrKind.Capsule.toTrial())
         assertEquals(TrialQrKind.REPLY, QrKind.Reply.toTrial())
+        assertEquals(TrialQrKind.EMERGENCY, QrKind.Emergency.toTrial())
         assertEquals(QrKind.entries.size, TrialQrKind.entries.size)
     }
 

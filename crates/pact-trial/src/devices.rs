@@ -33,11 +33,12 @@ pub struct TrialDeviceLink {
     pub secondary_name: String,
     /// The fingerprint of the new device.
     pub secondary_id: String,
-    /// The exact public admission event, for redelivery to a paired device.
+    /// Original bytes during inspection or for a linked endpoint. Empty for other readers.
     pub event: Vec<u8>,
 }
 
 pub(crate) struct Link {
+    pub(crate) log: crate::trust::Log,
     pub(crate) primary: DeviceId,
     pub(crate) secondary: DeviceId,
     pub(crate) event: Vec<u8>,
@@ -48,20 +49,24 @@ impl Link {
         self.primary == id || self.secondary == id
     }
 
-    fn active(&self, journal: &Journal) -> bool {
+    pub(crate) fn active(&self, journal: &Journal) -> bool {
         !journal
             .pins
             .iter()
             .any(|pin| pin.revoked && self.has(pin.device))
     }
 
-    fn display(&self, journal: &Journal) -> Result<TrialDeviceLink> {
+    pub(crate) fn display(&self, journal: &Journal) -> Result<TrialDeviceLink> {
         Ok(TrialDeviceLink {
             primary_name: journal.device(&self.primary)?.name.as_str().to_owned(),
             primary_id: fingerprint(self.primary.as_bytes()),
             secondary_name: journal.device(&self.secondary)?.name.as_str().to_owned(),
             secondary_id: fingerprint(self.secondary.as_bytes()),
-            event: self.event.clone(),
+            event: if self.has(journal.local_card()?.device) {
+                self.event.clone()
+            } else {
+                Vec::new()
+            },
         })
     }
 }
@@ -115,7 +120,7 @@ impl Journal {
         Card::read(&self.profile.as_ref().ok_or(Stale)?.card)
     }
 
-    fn device(&self, id: &DeviceId) -> Result<Card> {
+    pub(crate) fn device(&self, id: &DeviceId) -> Result<Card> {
         if let Some(pin) = self.pins.iter().find(|p| p.device == *id) {
             return Pairing::admission_peer(self.local_card()?, pin);
         }
@@ -142,6 +147,7 @@ impl Journal {
     pub(crate) fn save_link(&mut self, event: Vec<u8>, reopening: bool) -> Result<()> {
         let setup = Setup::verify(self, &event)?;
         let link = Link {
+            log: crate::trust::Log::default(),
             primary: setup.primary.device,
             secondary: setup.secondary.device,
             event,
@@ -201,6 +207,33 @@ impl TrialExchange {
         })
     }
 
+    /// Verify both pins and the proof before the user accepts the association.
+    /// The same checks run again at commit. No route comes from the file.
+    ///
+    /// # Errors
+    /// Rejects an invalid association, an inactive pin or a conflicting link.
+    pub fn inspect_device(&self, event: Vec<u8>) -> Result<TrialDeviceLink> {
+        self.run(move |s| {
+            let journal = &s.journal;
+            let setup = Setup::verify(journal, &event)?;
+            let link = Link {
+                log: crate::trust::Log::default(),
+                primary: setup.primary.device,
+                secondary: setup.secondary.device,
+                event,
+            };
+            if !link.active(journal) {
+                return Err(Stale);
+            }
+            if !journal.links.iter().any(|l| l.event == link.event) {
+                journal.check_unlinked(link.primary, link.secondary)?;
+            }
+            let mut preview = link.display(journal)?;
+            preview.event = link.event;
+            Ok(preview)
+        })
+    }
+
     /// Record a public admission between two locally verified devices.
     /// A repeat of the same event does not create a second record.
     ///
@@ -224,7 +257,7 @@ impl TrialExchange {
             s.journal
                 .links
                 .iter()
-                .filter(|l| l.active(&s.journal))
+                .filter(|l| l.active(&s.journal) && !l.log.terminal())
                 .map(|l| l.display(&s.journal))
                 .collect()
         })

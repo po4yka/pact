@@ -16,7 +16,7 @@ import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.xmlpull.v1.XmlPullParser
 
-/** The shortcuts of docs/ARCHITECTURE.md §16.3: two shortcuts, no request or contact data. */
+/** The shortcuts of docs/ARCHITECTURE.md §16.3: no request or contact data. */
 @RunWith(AndroidJUnit4::class)
 class ShortcutsTest {
     @get:Rule val hideOverlayWindows = GrantHideOverlayWindowsRule()
@@ -26,7 +26,7 @@ class ShortcutsTest {
     @Before fun secureDevice() = application.setDeviceSecure(true)
 
     @Test
-    fun theResourceHasOnlyOpenAndLockEachWithOneIntentWithoutExtrasOrData() {
+    fun eachShortcutHasOneIntentWithoutExtrasOrData() {
         val parser = application.resources.getXml(R.xml.shortcuts)
         val ids = mutableListOf<String>()
         val actions = mutableListOf<String?>()
@@ -44,9 +44,15 @@ class ShortcutsTest {
                 else -> error("Unexpected element ${parser.name}")
             }
         }
-        assertEquals(listOf("open_pact", "lock_vault"), ids)
-        assertEquals(2, intents)
-        assertEquals(listOf(Intent.ACTION_MAIN, ACTION_LOCK_VAULT), actions)
+        val expected = mutableListOf("open_pact", "lock_vault")
+        val commands = mutableListOf(Intent.ACTION_MAIN, ACTION_LOCK_VAULT)
+        if (TRIAL_AVAILABLE) {
+            expected.add("prepare_request")
+            commands.add("dev.po4yka.pact.action.PREPARE_REQUEST")
+        }
+        assertEquals(expected, ids)
+        assertEquals(expected.size, intents)
+        assertEquals(commands, actions)
     }
 
     @Test

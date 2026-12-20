@@ -48,7 +48,9 @@ fn an_observer_needs_two_independent_active_pins() {
     assert_eq!(c.open().contacts().unwrap().len(), 1);
     let bc = b.link(&c).unwrap();
     c.open().accept_device(event.clone()).unwrap();
-    assert_eq!(c.open().device_links().unwrap().pop().unwrap().event, event);
+    assert_eq!(c.open().inspect_device(event.clone()).unwrap().event, event);
+    let saved = c.open().device_links().unwrap().pop().unwrap();
+    assert_eq!(saved.event, Vec::<u8>::new());
     c.open().revoke(bc).unwrap();
     assert!(c.open().device_links().unwrap().is_empty());
     assert!(c.open().accept_device(event).is_err());

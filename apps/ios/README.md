@@ -142,6 +142,8 @@ After pairing, create a signed revocation for your own device. Save it separatel
 
 On the send screen, share a `.pact` attachment or save it in Files. The same options are available for a signed revocation. A revocation is public. Keep it safe. Open a file in Pact from the system menu or the saved directory. Select the paired device to verify a request or reply. A signed revocation needs separate confirmation. Pact finds the affected device from the signed event. Opening a file alone cannot unlock the journal, approve a request or apply a revocation.
 
+For a request or answer, select **Show QR codes** on the send screen. On the other phone, select the sending device in **Requests**. Use **Scan reply QR** for an outstanding request or **Scan request QR** for a new request. Keep the camera on the animation until the scan finishes. Use **Restart scan** to clear partial data. Verify the displayed terms or result. A scan cannot approve a request.
+
 For Bluetooth, keep both apps in the foreground. Select **Send via Bluetooth** on one phone and **Receive via Bluetooth** on the other. On Android, show the code and scan it on the iPhone. Between iPhones, either phone can show the code. Only let the other phone scan it. The code identifies a temporary service and protects the transfer. It does not pair devices. After the transfer, verify the file as usual. A timeout or background entry stops the transfer. Start again with a new code.
 
 ### Deferred requests and device changes in trial builds
@@ -152,16 +154,28 @@ In **Contacts**, open **Link devices** to [introduce a linked phone](../../docs/
 
 After a restore, open **Contacts** → **Encrypted archive**. If the archive includes the old device card, follow [Replace a lost phone](../../docs/USER-GUIDE.md#replace-a-lost-phone) to check the separate revocation file before you share it. Pair again in person.
 
+Open **Link devices** → **Receive keys** to change the receive key for all contacts. Finish outstanding requests first. A planned change cannot start until each incoming key challenge has its proof. Select **Change key for all contacts**, then select each waiting phone. Exchange an offer, challenge and proof. Send the proof even if the contact leaves the waiting list. New contacts also need the current key. The previous generation can remain available for less than 24 hours on the same boot. **Close previous routes now** stops old traffic immediately and requires a new exchange with each contact.
+
 ### Second device and archive in trial builds
 
 1. Pair your two phones in person. Open **Link devices** and select your other phone by fingerprint.
 2. On the new phone, create a proof and send the `.pactdevice` file to your primary phone.
 3. On the primary phone, open the proof. Check the selected device and sign the link. Send the signed link back.
-4. Open the signed link on the new phone. Another contact can also verify it after separate pairings with both phones. Each phone keeps its own keys and permissions.
+4. On the new phone, select **Open a signed link**. Verify both device names and IDs before you accept. Another contact can also verify it after separate pairings with both phones. The primary phone can sign changes to the permissions of the linked phone. Each phone keeps its own keys.
+
+Open **Link devices** → **Trust history**. On the primary phone, select **Contact checks only**, **Allow requests on existing pairings** or **Revoke linked phone**. Verify the affected phone before you sign. Revocation is permanent. On the primary phone, open a version to share its signed file. Send it only to contacts who know both devices. Both linked phones can share version 2. Other contacts can inspect the history but cannot export it.
+
+On each receiving phone, accept the signed link (version 2) first. Use **Open a trust update** for subsequent files. Check the IDs, version and proposed change before you apply it. Ask for any missing version. Filling a gap can activate later updates already on the phone. Stop if Pact reports a conflict or possible rollback. Local history cannot establish that all changes have arrived.
 
 After pairing, open **Encrypted archive** and confirm export. Write down the key before you close the screen. Save the `.pactarchive` file separately. Anyone with both items can read the archived history. The file does not contain the key.
 
 On a new installation, open **Encrypted archive** before pairing. Select the file, enter its key and confirm restore. Pact creates a new identity. Reopen the directory and select **Encrypted archive** to see the restored records and any replacement steps. The restored contact descriptions and history are read-only and unverified. You can delete them or apply the old haptics setting until restart. Pair each contact again to exchange requests.
+
+### Paper emergency copy in the trial
+
+After pairing, create a signed revocation in **Contacts**. Select **Save printable emergency copy**. Anyone with the PDF or printed pages can distribute the revocation. Use a private printer and keep the pages separate from the archive and its key.
+
+To check the printout, unlock **Contacts** and select **Scan emergency copy** under **Lost device**. This also works before pairing on a new phone. Scan all codes from one set and compare the verified ID with the printed ID. Close the result after the check. Only after loss, select **Share recovered revocation** to distribute the signed file. Each recipient must verify and apply it.
 
 ### Release builds
 
@@ -170,6 +184,8 @@ In **Requests**, select **Preview a payment request** to check a local draft. Th
 ### Request notifications in the trial
 
 Open the saved directory and select **Allow request notifications**. The system permission controls local alerts. Change it in **Open notification settings**. A new request that passes verification and commits to the journal can show one fixed alert. A reply, failed import, restored session or repeat review does not send an alert. The alert contains no contact, terms, identifier of the request, badge or decision action. Opening it follows the usual app access checks. The exchange works without notification permission.
+
+**Show requests awaiting review on the app icon** is off by default. When enabled, the badge shows the number of incoming requests that still need review. The journal lock clears it and ends the opt-in. The **Prepare request** shortcut opens the Requests tab in the trial. It passes no contact or terms and cannot bypass the journal lock.
 
 ### Action proposals in the trial
 
