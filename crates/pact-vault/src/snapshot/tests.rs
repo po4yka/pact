@@ -2,6 +2,17 @@
 
 use super::*;
 
+impl Snapshot {
+    pub(crate) fn record_id(&self, kind: u64) -> Result<Id> {
+        self.records
+            .iter()
+            .chain(&self.pages)
+            .find(|record| record.kind == kind)
+            .map(|record| record.id)
+            .ok_or(INVALID)
+    }
+}
+
 const RECORD: [u8; 17] = [
     185, 119, 36, 237, 188, 108, 163, 56, 150, 5, 79, 80, 88, 47, 224, 77, 170,
 ];

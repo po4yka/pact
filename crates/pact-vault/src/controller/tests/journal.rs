@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 use super::{Directory, TestResult, vault};
+use crate::controller::Action;
 use crate::journal::{Access, Contact, Entry, Outcome, Pending, Phase, TrustChange};
 use pact_types::{
     DeviceId, ErrorCategory, KeyBundleHash, RelationshipId, RequestId, TrustStateHash,
@@ -112,18 +113,35 @@ fn migration_is_explicit_or_on_first_write_and_survives_key_rotation() -> TestRe
     Ok(())
 }
 
-#[test]
-fn missing_authenticated_page_fails_closed() -> TestResult {
+fn reject_missing_page(kind: u64) -> TestResult {
     let dir = Directory::new()?;
     let core = vault(&dir.0, "")?;
     core.create()?;
     core.record(pair(), 1)?;
     core.record(begin(true), 2)?;
+    let (_, page_id) = core.perform(Action::Unlock.payload_hash()?, true, false, |op, lease| {
+        let (_, snapshot, _) = op.authenticated(lease, true)?;
+        let id = snapshot.record_id(kind)?;
+        Ok((snapshot, id))
+    })?;
     core.lock()?;
     let db = Connection::open(dir.0.join("vault.sqlite3"))?;
-    assert_eq!(db.execute("DELETE FROM records WHERE id=(SELECT id FROM records ORDER BY length(sealed) DESC LIMIT 1)",[])?,1);
-    assert!(vault(&dir.0, "")?.unlock().is_err());
+    assert_eq!(db.execute("DELETE FROM records WHERE id=?1", [page_id])?, 1);
+    assert!(matches!(
+        vault(&dir.0, "")?.unlock(),
+        Err(ErrorCategory::InvalidEvidence)
+    ));
     Ok(())
+}
+
+#[test]
+fn missing_journal_data_page_fails_closed() -> TestResult {
+    reject_missing_page(6)
+}
+
+#[test]
+fn missing_journal_index_page_fails_closed() -> TestResult {
+    reject_missing_page(306)
 }
 
 #[test]
