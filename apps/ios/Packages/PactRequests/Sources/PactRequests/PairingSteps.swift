@@ -130,6 +130,9 @@ struct PairingCompareStep: View {
                 )
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("pairing.compare.text")
+                Text(requestsText("Tap a row to mark your place. A mark does not verify the row."))
+                    .font(.subheadline)
+                    .fixedSize(horizontal: false, vertical: true)
                 SplitDisc(stage: code.position)
                     .frame(width: 96, height: 96)
                     .frame(maxWidth: .infinity)
@@ -140,6 +143,8 @@ struct PairingCompareStep: View {
                     row(index + 1, group: group)
                 }
             }
+            Text(requestsText("Rows marked: \(marks.count) of \(code.groups.count)"))
+                .accessibilityIdentifier("pairing.marked")
             Group {
                 PairingButton(
                     title: requestsText("The codes match"),
@@ -154,6 +159,7 @@ struct PairingCompareStep: View {
             }
             .disabled(model.busy)
         }
+        .navigationTitle(Text(requestsText("Code \(code.position) of \(code.total)")))
         .id(code.position)
     }
 

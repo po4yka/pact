@@ -42,6 +42,12 @@ import Testing
             )
         }
 
+        @Test func remoteInputLimitCountsBytesWithoutChangingTheCode() {
+            #expect(!RemotePanel.codeTooLong(String(repeating: "a", count: 256)))
+            #expect(RemotePanel.codeTooLong(String(repeating: "a", count: 257)))
+            #expect(RemotePanel.codeTooLong(String(repeating: "я", count: 129)))
+        }
+
         @Test func familyApprovalLabelsNameTheAction() {
             var action = FamilyAction()
             action.kind = .collectChild

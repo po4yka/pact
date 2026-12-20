@@ -166,7 +166,7 @@
                 )
             )
             if denied {
-                Text(requestsText("Allow camera access in Settings to scan the code."))
+                CameraSettings()
             }
             scanner.make(
                 PairingScanRequest(
@@ -174,7 +174,7 @@
                     onText: scan,
                     onCameraDenied: { denied = $0 }
                 )
-            ).frame(height: 330)
+            ).frame(height: denied ? 0 : 330)
         }
 
         @ViewBuilder private var status: some View {

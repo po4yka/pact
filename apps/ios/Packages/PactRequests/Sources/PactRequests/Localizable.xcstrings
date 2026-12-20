@@ -4331,23 +4331,6 @@
         }
       }
     },
-    "Meet the person. Both phones show a code and scan the code on the other phone, then you compare two codes." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Meet the person. Both phones show a code and scan the code on the other phone, then you compare two codes."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Встретьтесь с человеком. Каждый телефон покажет код и отсканирует код на другом телефоне, затем вы сверите два кода."
-          }
-        }
-      }
-    },
     "Start pairing" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8628,6 +8611,91 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Уведомления"
+          }
+        }
+      }
+    },
+    "Tap a row to mark your place. A mark does not verify the row." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a row to mark your place. A mark does not verify the row."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коснитесь строки, чтобы отметить, где вы остановились. Отметка не проверяет строку."
+          }
+        }
+      }
+    },
+    "Rows marked: %lld of %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rows marked: %lld of %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отмечено строк: %lld из %lld"
+          }
+        }
+      }
+    },
+    "Code %lld of %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code %lld of %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Код %lld из %lld"
+          }
+        }
+      }
+    },
+    "This code is too long. Enter only the code from the other person." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This code is too long. Enter only the code from the other person."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слишком длинный код. Введите только код, который прислал собеседник."
+          }
+        }
+      }
+    },
+    "Meet in person for two rounds. In each round, scan each other’s phones and compare 16 rows of eight characters." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meet in person for two rounds. In each round, scan each other’s phones and compare 16 rows of eight characters."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Встретьтесь лично. Пройдите два этапа. На каждом отсканируйте коды с телефонов друг друга и сверьте 16 строк по 8 знаков."
           }
         }
       }

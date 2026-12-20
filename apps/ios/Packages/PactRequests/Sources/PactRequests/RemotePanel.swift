@@ -243,6 +243,10 @@
             }
         }
 
+        static func codeTooLong(_ value: String) -> Bool {
+            value.utf8.count > 256
+        }
+
         private func comparison(_ state: RemoteProgress) -> some View {
             Section {
                 Button(requestsText("Send my code separately")) {
@@ -268,16 +272,28 @@
                 }
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)
-                .onChange(of: code) { _, value in if value.utf8.count > 256 { code = "" } }
+                .lineLimit(1...4)
+                .sensitiveTextEntry()
+                .accessibilityIdentifier("remote.code")
+                if Self.codeTooLong(code) {
+                    Text(
+                        requestsText(
+                            "This code is too long. Enter only the code from the other person."
+                        )
+                    )
+                    .accessibilityIdentifier("remote.code.error")
+                }
                 let first = state.stage == "first"
                 Button(
                     first
                         ? requestsText("Compare the full code")
                         : requestsText("Check and sign for contact checks only")
                 ) {
-                    Task { await run(first ? .compare : .sign, Data(code.utf8)) }
+                    guard !Self.codeTooLong(code) else { return }
+                    let input = Data(code.utf8)
+                    Task { await run(first ? .compare : .sign, input) }
                 }
-                .disabled(code.isEmpty || (first && channel.isEmpty))
+                .disabled(code.isEmpty || Self.codeTooLong(code) || (first && channel.isEmpty))
             }
         }
 
