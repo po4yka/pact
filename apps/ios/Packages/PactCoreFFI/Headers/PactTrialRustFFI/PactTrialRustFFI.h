@@ -482,6 +482,11 @@ RustBuffer uniffi_pact_trial_fn_method_trialexchange_device_links(uint64_t ptr, 
 RustBuffer uniffi_pact_trial_fn_method_trialexchange_device_proof(uint64_t ptr, RustBuffer relationship_id, uint64_t signer, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_EMERGENCY_COPY
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_EMERGENCY_COPY
+RustBuffer uniffi_pact_trial_fn_method_trialexchange_emergency_copy(uint64_t ptr, RustBuffer event, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_ACCEPT
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_METHOD_TRIALEXCHANGE_ACCEPT
 RustBuffer uniffi_pact_trial_fn_method_trialexchange_accept(uint64_t ptr, RustBuffer reply, RustCallStatus *_Nonnull out_status
@@ -735,6 +740,11 @@ RustBuffer uniffi_pact_trial_fn_func_trial_action_preview(RustBuffer action, Rus
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_FUNC_TRIAL_CHECK_ARCHIVE
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_FUNC_TRIAL_CHECK_ARCHIVE
 void uniffi_pact_trial_fn_func_trial_check_archive(RustBuffer file, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_FUNC_TRIAL_READ_EMERGENCY
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_FUNC_TRIAL_READ_EMERGENCY
+RustBuffer uniffi_pact_trial_fn_func_trial_read_emergency(RustBuffer bytes, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_FN_FUNC_TRIAL_DEVICE_NAME
@@ -1060,6 +1070,12 @@ uint16_t uniffi_pact_trial_checksum_func_trial_check_archive(void
 
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_FUNC_TRIAL_READ_EMERGENCY
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_FUNC_TRIAL_READ_EMERGENCY
+uint16_t uniffi_pact_trial_checksum_func_trial_read_emergency(void
+
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_FUNC_TRIAL_DEVICE_NAME
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_FUNC_TRIAL_DEVICE_NAME
 uint16_t uniffi_pact_trial_checksum_func_trial_device_name(void
@@ -1243,6 +1259,12 @@ uint16_t uniffi_pact_trial_checksum_method_trialexchange_device_links(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_DEVICE_PROOF
 #define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_DEVICE_PROOF
 uint16_t uniffi_pact_trial_checksum_method_trialexchange_device_proof(void
+
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_EMERGENCY_COPY
+#define UNIFFI_FFIDEF_UNIFFI_PACT_TRIAL_CHECKSUM_METHOD_TRIALEXCHANGE_EMERGENCY_COPY
+uint16_t uniffi_pact_trial_checksum_method_trialexchange_emergency_copy(void
 
 );
 #endif

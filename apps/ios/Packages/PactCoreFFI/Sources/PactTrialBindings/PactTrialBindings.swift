@@ -1013,6 +1013,15 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
     func deviceProof(relationshipId: Data, signer: TrialManagement) throws  -> Data
 
     /**
+     * Package an existing self-revocation of this phone. Print the first
+     * complete sequence from an Emergency encoder. Keep no local copy.
+     *
+     * # Errors
+     * Requires a local identity and a matching signature pair.
+     */
+    func emergencyCopy(event: Data) throws  -> Data
+
+    /**
      * Opens the reply of the peer and returns the result.
      *
      * # Errors
@@ -1753,6 +1762,23 @@ open func deviceProof(relationshipId: Data, signer: TrialManagement)throws  -> D
             self.uniffiCloneHandle(),
         FfiConverterData.lower(relationshipId),
         FfiConverterCallbackInterfaceTrialManagement_lower(signer),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Package an existing self-revocation of this phone. Print the first
+     * complete sequence from an Emergency encoder. Keep no local copy.
+     *
+     * # Errors
+     * Requires a local identity and a matching signature pair.
+     */
+open func emergencyCopy(event: Data)throws  -> Data  {
+    return try  FfiConverterData.lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_emergency_copy(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(event),uniffiCallStatus
     )
 })
 }
@@ -3399,6 +3425,86 @@ public func FfiConverterTypeTrialDeviceLink_lift(_ buf: RustBuffer) throws -> Tr
 
 
 /**
+ * Device-wide receive key progress. Each relationship has its own
+ * references and signed confirmation, including after a restart.
+ */
+public struct TrialDeviceRotation: Equatable, Hashable {
+    /**
+     * Device generation. One is the original pairing profile.
+     */
+    public let generation: UInt64
+    /**
+     * Relationships that still need an offer or a local proof.
+     */
+    public let pending: [Data]
+    /**
+     * True while the previous receive generation has a live grace period.
+     */
+    public let overlap: Bool
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * Device generation. One is the original pairing profile.
+         */generation: UInt64,
+        /**
+         * Relationships that still need an offer or a local proof.
+         */pending: [Data],
+        /**
+         * True while the previous receive generation has a live grace period.
+         */overlap: Bool) {
+        self.generation = generation
+        self.pending = pending
+        self.overlap = overlap
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialDeviceRotation: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialDeviceRotation: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialDeviceRotation {
+        return
+            try TrialDeviceRotation(
+                generation: FfiConverterUInt64.read(from: &buf),
+                pending: FfiConverterSequenceData.read(from: &buf),
+                overlap: FfiConverterBool.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialDeviceRotation, into buf: inout [UInt8]) {
+        FfiConverterUInt64.write(value.generation, into: &buf)
+        FfiConverterSequenceData.write(value.pending, into: &buf)
+        FfiConverterBool.write(value.overlap, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialDeviceRotation_lift(_ buf: RustBuffer) throws -> TrialDeviceRotation {
+    return try FfiConverterTypeTrialDeviceRotation.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialDeviceRotation_lower(_ value: TrialDeviceRotation) -> RustBuffer {
+    return FfiConverterTypeTrialDeviceRotation.lower(value)
+}
+
+
+/**
  * Public fingerprints of the device in a proposal.
  */
 public struct TrialDeviceTarget: Equatable, Hashable {
@@ -3464,6 +3570,76 @@ public func FfiConverterTypeTrialDeviceTarget_lift(_ buf: RustBuffer) throws -> 
 #endif
 @Sendable public func FfiConverterTypeTrialDeviceTarget_lower(_ value: TrialDeviceTarget) -> RustBuffer {
     return FfiConverterTypeTrialDeviceTarget.lower(value)
+}
+
+
+/**
+ * The verified contents of one paper set. The holder still needs to
+ * compare the device identifier with a known value.
+ */
+public struct TrialEmergency: Equatable, Hashable {
+    /**
+     * The identifier of the enclosed device card.
+     */
+    public let deviceId: String
+    /**
+     * The original signed self-revocation, for export as a public file.
+     */
+    public let event: Data
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * The identifier of the enclosed device card.
+         */deviceId: String,
+        /**
+         * The original signed self-revocation, for export as a public file.
+         */event: Data) {
+        self.deviceId = deviceId
+        self.event = event
+    }
+
+
+
+
+}
+
+#if compiler(>=6)
+extension TrialEmergency: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTrialEmergency: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TrialEmergency {
+        return
+            try TrialEmergency(
+                deviceId: FfiConverterString.read(from: &buf),
+                event: FfiConverterData.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: TrialEmergency, into buf: inout [UInt8]) {
+        FfiConverterString.write(value.deviceId, into: &buf)
+        FfiConverterData.write(value.event, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTrialEmergency_lift(_ buf: RustBuffer) throws -> TrialEmergency {
+    return try FfiConverterTypeTrialEmergency.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+@Sendable public func FfiConverterTypeTrialEmergency_lower(_ value: TrialEmergency) -> RustBuffer {
+    return FfiConverterTypeTrialEmergency.lower(value)
 }
 
 
@@ -6302,6 +6478,10 @@ public enum TrialQrKind: Equatable, Hashable {
      * A reply capsule.
      */
     case reply
+    /**
+     * A public device card and its signed self-revocation for offline custody.
+     */
+    case emergency
 
 
 
@@ -6331,6 +6511,8 @@ public struct FfiConverterTypeTrialQrKind: FfiConverterRustBuffer {
 
         case 4: return .reply
 
+        case 5: return .emergency
+
         default: throw UniffiInternalError.unexpectedEnumCase
         }
     }
@@ -6353,6 +6535,10 @@ public struct FfiConverterTypeTrialQrKind: FfiConverterRustBuffer {
 
         case .reply:
             writeInt(&buf, Int32(4))
+
+
+        case .emergency:
+            writeInt(&buf, Int32(5))
 
         }
     }
@@ -8302,6 +8488,21 @@ public func trialCheckArchive(file: Data)throws   {try rustCallWithError(FfiConv
 }
 }
 /**
+ * Verify an emergency copy without a journal, even after loss of the device.
+ * This verifies consistency only. Each contact must check its own pin.
+ *
+ * # Errors
+ * Rejects incomplete, oversized, mixed, modified or unrelated records.
+ */
+public func trialReadEmergency(bytes: Data)throws  -> TrialEmergency  {
+    return try  FfiConverterTypeTrialEmergency_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_func_trial_read_emergency(
+        FfiConverterData.lower(bytes),uniffiCallStatus
+    )
+})
+}
+/**
  * Candidate of ADR-038, for debug and trial builds only. Returns the normal
  * form of a device name that `TrialExchange::offer` accepts, or nothing when
  * no valid name remains. The platform calls it to select a name from the
@@ -8470,6 +8671,9 @@ private let initializationResult: InitializationResult = {
     if (uniffi_pact_trial_checksum_func_trial_check_archive() != 28365) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_pact_trial_checksum_func_trial_read_emergency() != 33177) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_pact_trial_checksum_func_trial_device_name() != 43859) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -8561,6 +8765,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_device_proof() != 53271) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_emergency_copy() != 40247) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_accept() != 13086) {

@@ -847,6 +847,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_trial_checksum_func_trial_check_archive(
     ): Int
+    external fun uniffi_pact_trial_checksum_func_trial_read_emergency(
+    ): Int
     external fun uniffi_pact_trial_checksum_func_trial_device_name(
     ): Int
     external fun uniffi_pact_trial_checksum_func_trial_payment_preview(
@@ -908,6 +910,8 @@ internal object IntegrityCheckingUniffiLib {
     external fun uniffi_pact_trial_checksum_method_trialexchange_device_links(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_device_proof(
+    ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_emergency_copy(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_accept(
     ): Int
@@ -1095,6 +1099,8 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_device_proof(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,`signer`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_emergency_copy(`ptr`: Long,`event`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_accept(`ptr`: Long,`reply`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_compare(`ptr`: Long,`peer`: RustBuffer.ByValue,uniffi_out_err: Pointer,
@@ -1197,6 +1203,8 @@ internal object UniffiLib {
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_func_trial_check_archive(`file`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): Unit
+    external fun uniffi_pact_trial_fn_func_trial_read_emergency(`bytes`: RustBuffer.ByValue,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_func_trial_device_name(`raw`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_func_trial_payment_preview(`payment`: RustBuffer.ByValue,uniffi_out_err: Pointer,
@@ -1342,6 +1350,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_pact_trial_checksum_func_trial_check_archive() and 0xFFFF) != 28365) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
+    if ((lib.uniffi_pact_trial_checksum_func_trial_read_emergency() and 0xFFFF) != 33177) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
     if ((lib.uniffi_pact_trial_checksum_func_trial_device_name() and 0xFFFF) != 43859) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
@@ -1433,6 +1444,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_device_proof() and 0xFFFF) != 53271) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_emergency_copy() and 0xFFFF) != 40247) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_accept() and 0xFFFF) != 13086) {
@@ -2585,6 +2599,15 @@ public interface TrialExchangeInterface {
     fun `deviceProof`(`relationshipId`: kotlin.ByteArray, `signer`: TrialManagement): kotlin.ByteArray
 
     /**
+     * Package an existing self-revocation of this phone. Print the first
+     * complete sequence from an Emergency encoder. Keep no local copy.
+     *
+     * # Errors
+     * Requires a local identity and a matching signature pair.
+     */
+    fun `emergencyCopy`(`event`: kotlin.ByteArray): kotlin.ByteArray
+
+    /**
      * Opens the reply of the peer and returns the result.
      *
      * # Errors
@@ -3455,6 +3478,28 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
 
         FfiConverterByteArray.lower(`relationshipId`),
         FfiConverterTypeTrialManagement.lower(`signer`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Package an existing self-revocation of this phone. Print the first
+     * complete sequence from an Emergency encoder. Keep no local copy.
+     *
+     * # Errors
+     * Requires a local identity and a matching signature pair.
+     */
+    @Throws(TrialException::class)override fun `emergencyCopy`(`event`: kotlin.ByteArray): kotlin.ByteArray {
+            return FfiConverterByteArray.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_emergency_copy(
+        it,
+
+        FfiConverterByteArray.lower(`event`),_status)
 }
     }
     )
@@ -5427,6 +5472,62 @@ public object FfiConverterTypeTrialDeviceLink: FfiConverterRustBuffer<TrialDevic
 
 
 /**
+ * Device-wide receive key progress. Each relationship has its own
+ * references and signed confirmation, including after a restart.
+ */
+data class TrialDeviceRotation (
+    /**
+     * Device generation. One is the original pairing profile.
+     */
+    val `generation`: kotlin.ULong
+    ,
+    /**
+     * Relationships that still need an offer or a local proof.
+     */
+    val `pending`: List<kotlin.ByteArray>
+    ,
+    /**
+     * True while the previous receive generation has a live grace period.
+     */
+    val `overlap`: kotlin.Boolean
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialDeviceRotation: FfiConverterRustBuffer<TrialDeviceRotation> {
+    override fun read(buf: ByteBuffer): TrialDeviceRotation {
+        return TrialDeviceRotation(
+            FfiConverterULong.read(buf),
+            FfiConverterSequenceByteArray.read(buf),
+            FfiConverterBoolean.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialDeviceRotation) = (
+            FfiConverterULong.allocationSize(value.`generation`) +
+            FfiConverterSequenceByteArray.allocationSize(value.`pending`) +
+            FfiConverterBoolean.allocationSize(value.`overlap`)
+    )
+
+    override fun write(value: TrialDeviceRotation, buf: ByteBuffer) {
+            FfiConverterULong.write(value.`generation`, buf)
+            FfiConverterSequenceByteArray.write(value.`pending`, buf)
+            FfiConverterBoolean.write(value.`overlap`, buf)
+    }
+}
+
+
+
+/**
  * Public fingerprints of the device in a proposal.
  */
 data class TrialDeviceTarget (
@@ -5468,6 +5569,54 @@ public object FfiConverterTypeTrialDeviceTarget: FfiConverterRustBuffer<TrialDev
     override fun write(value: TrialDeviceTarget, buf: ByteBuffer) {
             FfiConverterString.write(value.`deviceId`, buf)
             FfiConverterString.write(value.`bundleHash`, buf)
+    }
+}
+
+
+
+/**
+ * The verified contents of one paper set. The holder still needs to
+ * compare the device identifier with a known value.
+ */
+data class TrialEmergency (
+    /**
+     * The identifier of the enclosed device card.
+     */
+    val `deviceId`: kotlin.String
+    ,
+    /**
+     * The original signed self-revocation, for export as a public file.
+     */
+    val `event`: kotlin.ByteArray
+
+){
+
+
+
+
+
+    companion object
+}
+
+/**
+ * @suppress
+ */
+public object FfiConverterTypeTrialEmergency: FfiConverterRustBuffer<TrialEmergency> {
+    override fun read(buf: ByteBuffer): TrialEmergency {
+        return TrialEmergency(
+            FfiConverterString.read(buf),
+            FfiConverterByteArray.read(buf),
+        )
+    }
+
+    override fun allocationSize(value: TrialEmergency) = (
+            FfiConverterString.allocationSize(value.`deviceId`) +
+            FfiConverterByteArray.allocationSize(value.`event`)
+    )
+
+    override fun write(value: TrialEmergency, buf: ByteBuffer) {
+            FfiConverterString.write(value.`deviceId`, buf)
+            FfiConverterByteArray.write(value.`event`, buf)
     }
 }
 
@@ -7545,7 +7694,11 @@ enum class TrialQrKind {
     /**
      * A reply capsule.
      */
-    REPLY;
+    REPLY,
+    /**
+     * A public device card and its signed self-revocation for offline custody.
+     */
+    EMERGENCY;
 
 
 
@@ -9135,6 +9288,25 @@ public object FfiConverterSequenceTypeTrialDecision: FfiConverterRustBuffer<List
         FfiConverterByteArray.lower(`file`),_status)
 }
 
+
+
+        /**
+         * Verify an emergency copy without a journal, even after loss of the device.
+         * This verifies consistency only. Each contact must check its own pin.
+         *
+         * # Errors
+         * Rejects incomplete, oversized, mixed, modified or unrelated records.
+         */
+    @Throws(TrialException::class) fun `trialReadEmergency`(`bytes`: kotlin.ByteArray): TrialEmergency {
+            return FfiConverterTypeTrialEmergency.lift(
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_func_trial_read_emergency(
+
+
+        FfiConverterByteArray.lower(`bytes`),_status)
+}
+    )
+    }
 
 
         /**
