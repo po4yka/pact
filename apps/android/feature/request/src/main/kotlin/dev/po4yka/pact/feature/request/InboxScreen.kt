@@ -74,6 +74,11 @@ fun InboxScreen(
         contentWindowInsets = WindowInsets.safeDrawing,
         topBar = {
             TopAppBar(
+                actions = {
+                    if (durable && unlocked && actions.endSession != null) {
+                        EndSessionAction(actions.endSession, durable)
+                    }
+                },
                 title = {
                     Text(
                         stringResource(
@@ -103,7 +108,7 @@ fun InboxScreen(
                 }
             }
             saved()
-            endSessionAction(actions.endSession, unlocked || state.holdsSession, durable)
+            if (!durable) endSessionAction(actions.endSession, state.holdsSession, false)
         }
     }
 }

@@ -38,41 +38,43 @@ internal fun RotationActions(
         else operation.run(R.string.rotation_failure) { generation = devices.deviceRotation() }
     }
     val keys = generation ?: return
-    GenerationControls(keys.generation, keys.count, keys.overlap) { emergency ->
-        operation.run(R.string.rotation_failure) {
-            step = null
-            generation = devices.startDeviceRotation(emergency)
+    DeviceTask(R.string.rotation_title, { generation = null }) {
+        GenerationControls(keys.generation, keys.count, keys.overlap) { emergency ->
+            operation.run(R.string.rotation_failure) {
+                step = null
+                generation = devices.startDeviceRotation(emergency)
+            }
         }
-    }
-    RotationTargets(book, keys) { contact ->
-        step = null
-        operation.run(R.string.rotation_failure) {
-            step = devices.currentRotation(contact)
-            selected = contact
-        }
-    }
-    val contact = selected
-    val display = step
-    if (contact == null || display == null) return
-    key(contact, display) {
-        RotationStep(
-            contact,
-            display,
-            output,
-            keys.generation == 1uL || keys.needsOffer(contact),
-        ) {
+        RotationTargets(book, keys) { contact ->
             step = null
-            operation.run(R.string.rotation_failure) { step = devices.startRotation(contact) }
+            operation.run(R.string.rotation_failure) {
+                step = devices.currentRotation(contact)
+                selected = contact
+            }
         }
-        OpenDeviceDocument(
-            R.string.rotation_open,
-            contact.label + "\n" + stringResource(R.string.rotation_open_note),
-            operation,
-            failure = R.string.rotation_failure,
-        ) { packet ->
-            step = null
-            step = devices.advanceRotation(contact, packet)
-            generation = devices.deviceRotation()
+        val contact = selected
+        val display = step
+        if (contact == null || display == null) return@DeviceTask
+        key(contact, display) {
+            RotationStep(
+                contact,
+                display,
+                output,
+                keys.generation == 1uL || keys.needsOffer(contact),
+            ) {
+                step = null
+                operation.run(R.string.rotation_failure) { step = devices.startRotation(contact) }
+            }
+            OpenDeviceDocument(
+                R.string.rotation_open,
+                contact.label + "\n" + stringResource(R.string.rotation_open_note),
+                operation,
+                failure = R.string.rotation_failure,
+            ) { packet ->
+                step = null
+                step = devices.advanceRotation(contact, packet)
+                generation = devices.deviceRotation()
+            }
         }
     }
 }
@@ -130,14 +132,15 @@ internal fun RotationStep(
             TransferButton(R.string.rotation_start) { confirm = true }
         }
         if (confirm) {
-            TransferConfirm(
+            TrustConfirmation(
                 contact.label + "\n" + stringResource(R.string.rotation_start_note),
-                {
-                    confirm = false
-                    start()
-                },
+                R.string.rotation_start,
+                contact.deviceId,
                 { confirm = false },
-            )
+            ) {
+                confirm = false
+                start()
+            }
         }
     }
 }
@@ -160,7 +163,12 @@ internal fun GenerationControls(
     TransferButton(R.string.generation_emergency) { choice = true }
     choice?.let { emergency ->
         val body = if (emergency) R.string.generation_stop else R.string.generation_plan
-        TrustConfirmation(stringResource(body), { choice = null }) {
+        TrustConfirmation(
+            stringResource(body),
+            if (emergency) R.string.generation_confirm else R.string.generation_start,
+            null,
+            { choice = null },
+        ) {
             choice = null
             start(emergency)
         }

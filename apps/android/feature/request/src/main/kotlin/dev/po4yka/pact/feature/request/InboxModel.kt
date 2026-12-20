@@ -69,10 +69,14 @@ class InboxModel(
     }
 
     private suspend fun refreshBadge(newRequest: Boolean) {
-        val post = pendingBadge ?: return
+        val post = pendingBadge
         val engine = persistent
         if (engine == null || book.value == null) return
-        val pending = engine.history().count { it.incoming && it.status == RecordStatus.Reviewing }
+        val history = engine.history()
+        if (!kotlinx.coroutines.currentCoroutineContext().isActive) return
+        mutableState.update { it.copy(historyCount = history.size) }
+        if (post == null) return
+        val pending = history.count { it.incoming && it.status == RecordStatus.Reviewing }
         if (post === pendingBadge) post(pending, newRequest)
     }
 
@@ -418,27 +422,12 @@ class InboxModel(
 
     internal fun select(contact: SavedContact) = withBook { contents.reload(it, contact) }
 
-    /** A cancelled signature can leave the old route suspended in the journal. */
-    internal suspend fun resumeDirectory(selected: SavedContact?) {
-        val engine = checkNotNull(persistent)
-        if (selected == null) engine.hasIdentity()
-        else if (engine.select(selected) == null) {
-            contents.reload(engine)
-            mutableState.update { it.copy(message = InboxMessage.RotationPending) }
-        }
-    }
+    internal suspend fun resumeDirectory(selected: SavedContact?) =
+        contents.resumeDirectory(checkNotNull(persistent), selected)
 
-    internal fun revoke(contact: SavedContact) = withBook {
-        it.revoke(contact)
-        contents.reload(it)
-        mutableState.update { state -> state.copy(message = InboxMessage.Revoked) }
-    }
+    internal fun revoke(contact: SavedContact) = withBook { contents.revoke(it, contact) }
 
-    internal fun cancel() = withBook {
-        it.cancelPending()
-        contents.reload(it)
-        mutableState.update { state -> state.copy(message = InboxMessage.Cancelled) }
-    }
+    internal fun cancel() = withBook { contents.cancel(it) }
 
     internal fun journal() = withBook { mutableRoute.value = RequestRoute.History(it.history()) }
 

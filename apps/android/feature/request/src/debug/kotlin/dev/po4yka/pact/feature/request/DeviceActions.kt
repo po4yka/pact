@@ -2,10 +2,15 @@
 
 package dev.po4yka.pact.feature.request
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -16,6 +21,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.SecureFlagPolicy
 import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.DeviceAssociation
 import dev.po4yka.pact.core.ffi.DeviceEnrollment
@@ -43,23 +54,14 @@ internal fun DeviceActions(model: InboxModel, book: ContactBook) {
             },
             { output = DeviceDocument(R.string.device_event_ready, it) },
         ) {
-            TrustActions(
-                devices,
-                operation,
-                {
-                    links = null
-                    model.refresh()
-                },
-            ) {
-                output = it
-            }
-            if (book.devices.isNotEmpty()) RotationActions(book, devices, operation) { output = it }
-            IntroductionActions(book, devices, operation) { output = it }
             EnrollmentActions(book, devices, operation, { output = it }) {
                 links = it
             }
         }
     }
+    TrustActions(devices, operation, model::refresh) { output = it }
+    if (book.devices.isNotEmpty()) RotationActions(book, devices, operation) { output = it }
+    IntroductionActions(book, devices, operation) { output = it }
     operation.Status()
     output?.let { document ->
         DeliverDeviceDocument(document, operation) { output = null }
@@ -73,34 +75,54 @@ private fun DeviceDialog(
     resend: (ByteArray) -> Unit,
     content: @Composable () -> Unit,
 ) {
-    AlertDialog(
+    DeviceTask(R.string.device_links, close) {
+        Text(stringResource(R.string.device_steps))
+        content()
+        links.forEach { link ->
+            Text(
+                stringResource(
+                    R.string.device_link,
+                    link.primaryName,
+                    link.primaryId,
+                    link.secondaryName,
+                    link.secondaryId,
+                ),
+                Modifier.sensitiveData(),
+            )
+            if (link.event.isNotEmpty())
+                TransferButton(R.string.device_resend) { resend(link.event) }
+        }
+    }
+}
+
+@Composable
+internal fun DeviceTask(title: Int, close: () -> Unit, content: @Composable () -> Unit) {
+    Dialog(
         onDismissRequest = close,
-        title = { Text(stringResource(R.string.device_links)) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState())) {
-                Text(stringResource(R.string.device_steps))
-                content()
-                links.forEach { link ->
+        properties =
+            DialogProperties(
+                usePlatformDefaultWidth = false,
+                securePolicy = SecureFlagPolicy.SecureOn,
+            ),
+    ) {
+        ProtectWindow()
+        Surface(Modifier.fillMaxSize()) {
+            Column(Modifier.padding(horizontal = 16.dp)) {
+                TransferButton(R.string.transfer_close, close)
+                Column(
+                    Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     Text(
-                        stringResource(
-                            R.string.device_link,
-                            link.primaryName,
-                            link.primaryId,
-                            link.secondaryName,
-                            link.secondaryId,
-                        ),
-                        Modifier.sensitiveData(),
+                        stringResource(title),
+                        Modifier.semantics { heading() },
+                        style = MaterialTheme.typography.headlineSmall,
                     )
-                    if (link.event.isNotEmpty())
-                        TransferButton(R.string.device_resend) { resend(link.event) }
+                    content()
                 }
             }
-        },
-        confirmButton = {
-            ProtectWindow()
-            TransferButton(R.string.transfer_close, close)
-        },
-    )
+        }
+    }
 }
 
 @Composable
@@ -176,6 +198,8 @@ private fun AcceptDeviceLink(
             )
         TrustConfirmation(
             phones + "\n" + stringResource(R.string.device_accept_confirm),
+            R.string.device_save_link,
+            link.secondaryId,
             { candidate = null },
         ) {
             candidate = null

@@ -237,4 +237,12 @@ Second %3$s · %4$s</string>
     <string name="radio_background">The app paused. Start a new Bluetooth invitation and keep both apps open.</string>
     <string name="radio_timeout">Bluetooth timed out. Keep the phones nearby and try again with a new code.</string>
     <string name="radio_mismatch">This code does not match the transfer. One phone must send and the other must receive. Use a new Bluetooth code.</string>
+    <string name="device_manage">Manage devices and recovery</string>
+    <string name="device_hide">Hide device and recovery tools</string>
+    <string name="policy_update">Apply signed update</string>
+    <string name="policy_limit">Allow contact checks only</string>
+    <string name="policy_permit">Allow paired actions</string>
+    <string name="policy_revoke_phone">Revoke phone permanently</string>
+    <string name="device_save_link">Save signed link</string>
+    <string name="generation_confirm">Replace key now</string>
 </resources>

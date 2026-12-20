@@ -2,7 +2,6 @@
 
 package dev.po4yka.pact.feature.request
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,11 +10,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -27,6 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -58,11 +61,11 @@ internal fun LazyListScope.savedActions(
         }
         return
     }
-    if (tools != null) item { tools.receive(book, directory) }
+    if (!directory && tools != null) item { tools.receive(book, false) }
+    if (directory) item { HistoryAction(model, state.historyCount) }
     if (state.hasContact && !directory) {
         item { key(book) { SelectedContactActions(model, book, state) } }
     }
-    savedDevices(model, book)
     if (canPair && (state.hasContact || directory)) {
         item {
             OutlinedButton(
@@ -73,6 +76,9 @@ internal fun LazyListScope.savedActions(
             }
         }
     }
+    if (directory && tools != null) item { tools.receive(book, true) }
+    savedDevices(model, book)
+    if (!directory) item { HistoryAction(model, state.historyCount) }
     item { JournalActions(model, book) }
 }
 
@@ -118,20 +124,32 @@ private fun LazyListScope.savedDevices(model: InboxModel, book: ContactBook) {
         item { SectionTitle(stringResource(R.string.book_devices)) }
         items(book.devices.size) { index ->
             val device = book.devices[index]
-            Column {
+            val selected = book.selected?.deviceId == device.deviceId
+            val available = device.access != ContactAccess.Paused
+            OutlinedCard(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
                 ListItem(
                     modifier =
-                        Modifier.sensitiveData().clickable(
-                            enabled = device.access != ContactAccess.Paused,
+                        Modifier.sensitiveData().selectable(
+                            selected = selected,
+                            enabled = available,
+                            role = Role.RadioButton,
                         ) {
                             model.withSelection(book) { model.select(device) }
                         },
                     supportingContent = {
-                        Text(device.deviceId, Modifier.sensitiveData(), style = tabular())
-                    },
-                    trailingContent = {
-                        if (book.selected?.deviceId == device.deviceId)
-                            Text(stringResource(R.string.book_selected), Modifier.sensitiveData())
+                        Column {
+                            Text(device.deviceId, Modifier.sensitiveData(), style = tabular())
+                            if (available) {
+                                Text(
+                                    stringResource(
+                                        if (selected) R.string.book_selected
+                                        else R.string.book_choose,
+                                    ),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = MaterialTheme.colorScheme.primary,
+                                )
+                            }
+                        }
                     },
                 ) {
                     DeviceTrust(device)
@@ -141,7 +159,7 @@ private fun LazyListScope.savedDevices(model: InboxModel, book: ContactBook) {
                     stringResource(R.string.book_revoke_body, device.name, device.deviceId),
                     target = device.label,
                 ) {
-                    model.revoke(device)
+                    model.withSelection(book) { model.revoke(device) }
                 }
             }
         }
@@ -177,10 +195,19 @@ private fun DeviceTrust(device: SavedContact) {
 }
 
 @Composable
+private fun HistoryAction(model: InboxModel, count: Int?) {
+    TextButton(model::journal, Modifier.padding(horizontal = 16.dp)) {
+        Text(
+            if (count == null) stringResource(R.string.book_history)
+            else stringResource(R.string.book_count, count),
+        )
+    }
+}
+
+@Composable
 private fun JournalActions(model: InboxModel, book: ContactBook) {
     val context = LocalContext.current
     Column(Modifier.padding(horizontal = 16.dp)) {
-        TextButton(model::journal) { Text(stringResource(R.string.book_history)) }
         if (book.hasIdentity) {
             ConfirmAction(
                 R.string.book_export,

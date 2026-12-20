@@ -112,7 +112,7 @@
     <string name="inbox_end_session">End session</string>
     <string name="inbox_end_session_title">End the session?</string>
     <string name="inbox_end_session_text">Pact forgets the paired device and the open requests. To continue, pair again.</string>
-    <string name="book_close_session">Pact closes this session. Saved contacts and requests remain on this device.</string>
+    <string name="book_close_session">Pact closes the contacts and requests session. Saved data stays on this device. The vault has its own lock.</string>
     <string name="inbox_paste_nothing">The clipboard has no Pact request or answer.</string>
     <string name="inbox_paste_rejected">Pact could not open this message. The session with %1$s ended.</string>
     <string name="inbox_request_failed">Pact could not make the request. The session with %1$s ended.</string>
@@ -212,7 +212,7 @@
     <string name="history_invalid">No verified decision</string>
     <string name="inbox_payment_from">Payment question from %1$s</string>
     <string name="inbox_request_to">Request for %1$s</string>
-    <string name="book_rotation_pending">Requests to this contact are paused. In Contacts, open Link my devices and select Change receive key to continue.</string>
+    <string name="book_rotation_pending">Requests to this contact are paused. In Contacts, select Change receive key to continue.</string>
     <string name="book_not_sendable">This message expired or changed. Check the contact before you send again.</string>
     <string name="prompt_device_proof">Prove control of the approval keys</string>
     <string name="prompt_management_proof">Prove control of the management keys</string>
@@ -262,7 +262,7 @@
     <string name="prompt_policy">Sign a change to device permissions</string>
     <string name="contact_person">Verified in person</string>
     <string name="contact_introduced">Introduced by a linked phone</string>
-    <string name="contact_paused">Requests paused. Open Trust history and permissions under Link my devices.</string>
+    <string name="contact_paused">Requests paused. Open Trust history and permissions in Contacts.</string>
     <string name="contact_checks">Device policy allows contact checks only</string>
     <string name="send_handoff">Choose the correct chat in the other app. Opening the share sheet does not confirm delivery.</string>
     <string name="device_reported">Device name (self-reported)</string>
@@ -274,4 +274,8 @@
     <string name="review_time_up">The time to answer has passed. No decision was made.</string>
     <string name="book_verified_revocation">Signed revocation verified</string>
     <string name="book_revoke_effect">Block this device and its pending requests on this phone? Other phones will not receive this change.</string>
+    <string name="book_lock">Lock contacts</string>
+    <string name="book_lock_title">Lock contacts and requests?</string>
+    <string name="book_choose">Select device</string>
+    <string name="book_count">Request history (%1$d)</string>
 </resources>

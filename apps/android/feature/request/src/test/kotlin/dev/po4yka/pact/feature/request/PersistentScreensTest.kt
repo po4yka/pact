@@ -52,11 +52,12 @@ class PersistentScreensTest {
                 }
             Themed { RequestsHost(model, directory = true) }
         }
-        compose.onNodeWithText("Request history").assertDoesNotExist()
+        compose.onNodeWithText("Request history", substring = true).assertDoesNotExist()
         assertEquals(0, prompts)
         compose.onNodeWithText("Open saved contacts").performClick()
-        compose.onNodeWithText("Request history").assertIsDisplayed()
+        compose.onNodeWithText("Request history", substring = true).assertIsDisplayed()
         assertEquals(1, prompts)
+        compose.onNodeWithText("Request history (0)").assertIsDisplayed()
         val sensitive = SemanticsMatcher.expectValue(SemanticsProperties.IsSensitiveData, true)
         compose.onNode(hasText("Phone") and hasText("A") and sensitive).assertExists()
         compose.onNode(hasText("A") and sensitive, useUnmergedTree = true).assertExists()
@@ -68,7 +69,7 @@ class PersistentScreensTest {
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("src/test/screenshots/saved_contacts.png")
         compose.runOnIdle { model.lock() }
-        compose.onNodeWithText("Request history").assertDoesNotExist()
+        compose.onNodeWithText("Request history", substring = true).assertDoesNotExist()
         compose.onNodeWithText("Open saved contacts").assertIsDisplayed()
     }
 

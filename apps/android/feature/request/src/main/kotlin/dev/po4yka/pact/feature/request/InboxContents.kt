@@ -145,6 +145,27 @@ internal class InboxContents(
         mutableState.update { it.copy(message = message) }
     }
 
+    /** A cancelled signature can leave the old route suspended in the journal. */
+    suspend fun resumeDirectory(engine: PersistentRequests, selected: SavedContact?) {
+        if (selected == null) engine.hasIdentity()
+        else if (engine.select(selected) == null) {
+            reload(engine)
+            mutableState.update { it.copy(message = InboxMessage.RotationPending) }
+        }
+    }
+
+    suspend fun revoke(engine: PersistentRequests, contact: SavedContact) {
+        engine.revoke(contact)
+        reload(engine)
+        mutableState.update { state -> state.copy(message = InboxMessage.Revoked) }
+    }
+
+    suspend fun cancel(engine: PersistentRequests) {
+        engine.cancelPending()
+        reload(engine)
+        mutableState.update { state -> state.copy(message = InboxMessage.Cancelled) }
+    }
+
     suspend fun reload(engine: PersistentRequests, requested: SavedContact? = null) {
         val devices = engine.contacts()
         val hasIdentity = devices.isNotEmpty() || engine.hasIdentity()

@@ -237,4 +237,12 @@
     <string name="radio_background">Приложение приостановлено. Создайте новое приглашение Bluetooth и оставьте оба приложения открытыми.</string>
     <string name="radio_timeout">Время передачи по Bluetooth истекло. Поместите телефоны рядом и повторите с новым кодом.</string>
     <string name="radio_mismatch">Код не соответствует передаче. Один телефон должен отправлять, другой — принимать. Используйте новый код Bluetooth.</string>
+    <string name="device_manage">Устройства и восстановление</string>
+    <string name="device_hide">Скрыть управление устройствами и восстановление</string>
+    <string name="policy_update">Применить подписанное изменение</string>
+    <string name="policy_limit">Разрешить только проверки связи</string>
+    <string name="policy_permit">Разрешить действия по условиям пары</string>
+    <string name="policy_revoke_phone">Отозвать телефон навсегда</string>
+    <string name="device_save_link">Сохранить подписанную связь</string>
+    <string name="generation_confirm">Сменить ключ сейчас</string>
 </resources>

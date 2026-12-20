@@ -49,10 +49,18 @@ fun transferSlots(
                 Column(Modifier.padding(horizontal = 16.dp)) {
                     RemoteActions(model, book, input?.takeIf { it.invitation }, consumed, directory)
                     if (directory) {
-                        DeviceActions(model, book)
-                        CircleActions(model, book)
-                        ArchiveActions(model, book, haptics, applyHaptics)
-                        ScanEmergency(model, radio)
+                        var managing by remember { mutableStateOf(false) }
+                        TransferButton(
+                            if (managing) R.string.device_hide else R.string.device_manage,
+                        ) {
+                            managing = !managing
+                        }
+                        if (managing) {
+                            DeviceActions(model, book)
+                            CircleActions(model, book)
+                            ArchiveActions(model, book, haptics, applyHaptics)
+                            ScanEmergency(model, radio)
+                        }
                     } else {
                         ReceiveFiles(
                             model,

@@ -114,7 +114,7 @@
     <string name="inbox_end_session">Завершить сеанс</string>
     <string name="inbox_end_session_title">Завершить сеанс?</string>
     <string name="inbox_end_session_text">Pact забудет устройство из пары и открытые запросы. Чтобы продолжить, снова создайте пару.</string>
-    <string name="book_close_session">Pact закроет сеанс. Сохранённые контакты и запросы останутся на устройстве.</string>
+    <string name="book_close_session">Pact закроет сеанс контактов и запросов. Сохранённые данные останутся на устройстве. Хранилище блокируется отдельно.</string>
     <string name="inbox_paste_nothing">В буфере обмена нет запроса или ответа Pact.</string>
     <string name="inbox_paste_rejected">Pact не удалось открыть это сообщение. Сеанс с контактом %1$s завершён.</string>
     <string name="inbox_request_failed">Pact не удалось создать запрос. Сеанс с контактом %1$s завершён.</string>
@@ -214,7 +214,7 @@
     <string name="history_invalid">Нет проверенного решения</string>
     <string name="inbox_payment_from">Вопрос о переводе от %1$s</string>
     <string name="inbox_request_to">Запрос для %1$s</string>
-    <string name="book_rotation_pending">Запросы этому контакту приостановлены. В разделе «Контакты» откройте «Связать мои устройства» и выберите «Сменить ключ получения», чтобы продолжить.</string>
+    <string name="book_rotation_pending">Запросы этому контакту приостановлены. Чтобы продолжить, в разделе «Контакты» выберите «Сменить ключ получения».</string>
     <string name="book_not_sendable">Срок сообщения истёк или оно изменилось. Перед повторной отправкой проверьте контакт.</string>
     <string name="prompt_device_proof">Подтвердите владение ключами одобрения</string>
     <string name="prompt_management_proof">Подтвердите владение ключами управления</string>
@@ -264,7 +264,7 @@
     <string name="prompt_policy">Подпишите изменение прав устройства</string>
     <string name="contact_person">Проверено лично</string>
     <string name="contact_introduced">Знакомство через связанный телефон</string>
-    <string name="contact_paused">Запросы приостановлены. Откройте «История доверия и права» в разделе привязки устройств.</string>
+    <string name="contact_paused">Запросы приостановлены. Откройте «История доверия и права» в разделе «Контакты».</string>
     <string name="contact_checks">Правила устройства разрешают только проверку контакта</string>
     <string name="send_handoff">Выберите нужный чат в другом приложении. Открытие меню отправки не подтверждает доставку.</string>
     <string name="device_reported">Имя, указанное устройством</string>
@@ -276,4 +276,8 @@
     <string name="review_time_up">Время для ответа истекло. Решение не принято.</string>
     <string name="book_verified_revocation">Подпись отзыва проверена</string>
     <string name="book_revoke_effect">Заблокировать это устройство и его незавершённые запросы на этом телефоне? На других телефонах ничего не изменится.</string>
+    <string name="book_lock">Заблокировать контакты</string>
+    <string name="book_lock_title">Заблокировать контакты и запросы?</string>
+    <string name="book_choose">Выбрать устройство</string>
+    <string name="book_count">История запросов (%1$d)</string>
 </resources>

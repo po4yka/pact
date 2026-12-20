@@ -73,7 +73,20 @@ internal fun IntroductionActions(
 ) {
     var expanded by remember { mutableStateOf(false) }
     TransferButton(R.string.intro_title) { expanded = !expanded }
-    if (!expanded) return
+    if (expanded)
+        DeviceTask(R.string.intro_title, { expanded = false }) {
+            IntroductionContent(book, devices, operation, output) { expanded = false }
+        }
+}
+
+@Composable
+private fun IntroductionContent(
+    book: ContactBook,
+    devices: DeviceEnrollment,
+    operation: DirectoryOperation,
+    output: (DeviceDocument) -> Unit,
+    close: () -> Unit,
+) {
     Text(stringResource(R.string.intro_guide))
     val selected = book.selected
     val deliver: (ContactIntroduction?) -> Unit = { value ->
@@ -103,7 +116,7 @@ internal fun IntroductionActions(
                 ending = false
                 operation.run(R.string.intro_error) {
                     devices.cancelIntroduction()
-                    expanded = false
+                    close()
                 }
             },
             { ending = false },
