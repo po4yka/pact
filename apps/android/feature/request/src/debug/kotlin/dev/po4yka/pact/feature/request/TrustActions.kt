@@ -174,7 +174,11 @@ private fun ManageTrust(
     var choice by remember(link) { mutableStateOf<TrustPermission?>(null) }
     val active = link.events.last().permission
     TrustPermission.entries
-        .filter { it != TrustPermission.Linked && it != active }
+        .filter {
+            it != TrustPermission.Linked &&
+                it != active &&
+                (link.status != "blocked" || it == TrustPermission.Revoked)
+        }
         .forEach { permission ->
             TransferButton(permission.label) { choice = permission }
         }

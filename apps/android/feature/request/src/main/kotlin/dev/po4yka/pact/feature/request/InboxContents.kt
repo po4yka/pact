@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.feature.request
 
+import dev.po4yka.pact.core.ffi.ContactAccess
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestException
@@ -129,7 +130,9 @@ internal class InboxContents(
         val devices = engine.contacts()
         val hasIdentity = devices.isNotEmpty() || engine.hasIdentity()
         val current = if (requested == null) engine.contact() else null
-        val selected = requested ?: devices.singleOrNull { it.deviceId == current }
+        val selected = devices.singleOrNull {
+            it.deviceId == (requested?.deviceId ?: current) && it.access != ContactAccess.Paused
+        }
         val active = selected?.let { engine.select(it) }
         clear()
         mutableBook.value = ContactBook(devices, active?.contact, hasIdentity)

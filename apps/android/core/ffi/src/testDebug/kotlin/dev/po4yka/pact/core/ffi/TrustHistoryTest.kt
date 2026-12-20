@@ -41,6 +41,29 @@ class TrustHistoryTest {
     }
 
     @Test
+    fun aLocalRestrictionAppliesToAllContactsAndAContactRestrictionOnlyToItsDevice() {
+        assertEquals(ContactAccess.Paused, listOf(link.display()).accessFor("C"))
+        val contact = link.copy(localSecondary = false, status = "current", version = 4u).display()
+        assertEquals(ContactAccess.Checks, listOf(contact).accessFor("B"))
+        assertEquals(ContactAccess.Ordinary, listOf(contact).accessFor("C"))
+        assertEquals(ContactAccess.Paused, listOf(contact, link.display()).accessFor("B"))
+    }
+
+    @Test
+    fun localBlockOfPrimaryDoesNotRevokeSecondary() {
+        val blocked = link.copy(status = "blocked", localSecondary = false)
+        assertEquals(ContactAccess.Ordinary, listOf(blocked.display()).accessFor("B"))
+        val checks = blocked.copy(version = 4u)
+        assertEquals(ContactAccess.Checks, listOf(checks.display()).accessFor("B"))
+        val revoked =
+            blocked.copy(
+                version = 5u,
+                events = blocked.events + TrialTrustEvent(5u, "revoked", byteArrayOf(5)),
+            )
+        assertEquals(ContactAccess.Paused, listOf(revoked.display()).accessFor("B"))
+    }
+
+    @Test
     fun unknownPermissionCannotBeDisplayedAsFullAccess() {
         val event = TrialTrustEvent(3u, "unknown", byteArrayOf(3))
         assertThrows(RequestException::class.java) { link.copy(events = listOf(event)).display() }

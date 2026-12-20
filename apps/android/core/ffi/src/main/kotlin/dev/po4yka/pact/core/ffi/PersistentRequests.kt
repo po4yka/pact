@@ -5,6 +5,13 @@ package dev.po4yka.pact.core.ffi
 import java.time.Instant
 import kotlinx.collections.immutable.ImmutableList
 
+/** The effective limits from the local history. Rust checks each operation again. */
+public enum class ContactAccess {
+    Ordinary,
+    Checks,
+    Paused,
+}
+
 /** An authenticated device and the opaque identifier that selects its trust link. */
 public class SavedContact(
     id: ByteArray,
@@ -12,6 +19,8 @@ public class SavedContact(
     public val deviceId: String,
     public val remote: String? = null,
     public val verifiedAt: Instant? = null,
+    public val introduced: Boolean? = null,
+    public val access: ContactAccess = ContactAccess.Ordinary,
 ) {
     private val relationship = id.copyOf()
 

@@ -30,6 +30,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.po4yka.pact.core.designsystem.SectionTitle
 import dev.po4yka.pact.core.designsystem.sensitiveData
+import dev.po4yka.pact.core.ffi.ContactAccess
 import dev.po4yka.pact.core.ffi.RecordStatus
 import dev.po4yka.pact.core.ffi.RequestKind
 import dev.po4yka.pact.core.ffi.RequestRecord
@@ -88,8 +89,8 @@ private fun SelectedContactActions(model: InboxModel, book: ContactBook, state: 
             ) {
                 model.withSelection(book, model::cancel)
             }
-        else if (book.selected?.remote == null) {
-            book.selected?.let { contact ->
+        else if (book.selected?.remote == null && book.selected?.access == ContactAccess.Ordinary) {
+            book.selected.let { contact ->
                 ConfirmAction(
                     R.string.deferred_check,
                     contact.label + "\n\n" + stringResource(R.string.deferred_limit),
@@ -116,7 +117,9 @@ private fun LazyListScope.savedDevices(model: InboxModel, book: ContactBook) {
             Column {
                 ListItem(
                     modifier =
-                        Modifier.sensitiveData().clickable {
+                        Modifier.sensitiveData().clickable(
+                            enabled = device.access != ContactAccess.Paused,
+                        ) {
                             model.withSelection(book) { model.select(device) }
                         },
                     supportingContent = {
@@ -129,6 +132,18 @@ private fun LazyListScope.savedDevices(model: InboxModel, book: ContactBook) {
                 ) {
                     Column {
                         Text(device.name, Modifier.sensitiveData())
+                        device.introduced?.let { introduced ->
+                            val origin =
+                                if (introduced) R.string.contact_introduced
+                                else R.string.contact_person
+                            Text(stringResource(origin), Modifier.sensitiveData())
+                        }
+                        if (device.access != ContactAccess.Ordinary) {
+                            val status =
+                                if (device.access == ContactAccess.Paused) R.string.contact_paused
+                                else R.string.contact_checks
+                            Text(stringResource(status), Modifier.sensitiveData())
+                        }
                         device.remote?.let {
                             Text(
                                 stringResource(R.string.remote_status, it) +

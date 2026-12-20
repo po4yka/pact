@@ -100,7 +100,16 @@ internal class TrialRequestSession(
     override suspend fun hasIdentity(): Boolean = call { it.hasIdentity() }
 
     override suspend fun contacts(): ImmutableList<SavedContact> = call {
-        it.contacts().map { device -> device.toModel() }.toImmutableList()
+        val members = it.circleMembers()
+        val links = it.trustHistory().map { link -> link.display() }
+        it.contacts()
+            .map { device ->
+                val origin = members.firstOrNull { member ->
+                    member.id.contentEquals(device.relationshipId)
+                }
+                device.toModel(origin?.introduced, links.accessFor(device.deviceId))
+            }
+            .toImmutableList()
     }
 
     override suspend fun select(contact: SavedContact): ResumedContact? = call {
@@ -114,7 +123,7 @@ internal class TrialRequestSession(
         }
         val restored = it.select(id)
         ResumedContact(
-            restored.contact.toModel(),
+            restored.contact.toModel(contact.introduced, contact.access),
             restored.outgoing,
             restored.review?.toModel(),
             restored.reply,

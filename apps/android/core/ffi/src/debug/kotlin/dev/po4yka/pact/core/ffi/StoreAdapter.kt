@@ -33,13 +33,18 @@ internal class StoreAdapter(private val store: RequestStore) : TrialStore {
         }
 }
 
-internal fun TrialContact.toModel(): SavedContact =
+internal fun TrialContact.toModel(
+    introduced: Boolean? = null,
+    access: ContactAccess = ContactAccess.Ordinary,
+): SavedContact =
     SavedContact(
         relationshipId,
         deviceName,
         deviceId,
         remote?.method,
         remote?.let { Instant.ofEpochMilli(it.verifiedMillis.toLong()) },
+        introduced,
+        access,
     )
 
 internal fun TrialHistory.toModel(): RequestRecord =

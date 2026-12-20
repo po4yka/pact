@@ -62,3 +62,19 @@ internal fun TrialTrustHistory.display(): TrustHistory =
             }
             .toImmutableList(),
     )
+
+internal fun List<TrustHistory>.accessFor(id: String): ContactAccess {
+    var access = ContactAccess.Ordinary
+    for (link in this) {
+        if (!link.localSecondary && link.secondaryId != id) continue
+        if (link.status != "current" && link.status != "blocked") return ContactAccess.Paused
+        when (link.events.firstOrNull { it.version == link.version }?.permission) {
+            TrustPermission.Checks -> access = ContactAccess.Checks
+            TrustPermission.Revoked,
+            null -> return ContactAccess.Paused
+            TrustPermission.Linked,
+            TrustPermission.Full -> Unit
+        }
+    }
+    return access
+}
