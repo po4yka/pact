@@ -53,6 +53,13 @@
             #expect(cut.map { $0.utf8.count <= 64 } == true)
         }
 
+        /// U+2800 BRAILLE PATTERN BLANK and the Hangul filler show as empty
+        /// space, so the core gives no name, as for white space.
+        @Test(arguments: ["\u{2800}", " \u{2800}\u{2800} ", "\u{3164}", "\u{200C}\u{200D}"])
+        func aNameThatShowsAsEmptySpaceIsBlank(_ blank: String) {
+            #expect(TrialDeviceName.normalized(blank) == nil)
+        }
+
         @Test func noBytesAreRejected() {
             #expect(throws: TrialFailure.rejected) {
                 _ = try TrialQr.parts(.capsule, bytes: Data())
