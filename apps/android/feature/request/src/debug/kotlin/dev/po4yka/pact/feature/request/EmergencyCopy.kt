@@ -29,6 +29,8 @@ internal fun PrintEmergency(model: InboxModel, radio: RadioUi, text: String) {
     val scope = rememberCoroutineScope()
     var preparing by remember { mutableStateOf(false) }
     var notice by remember { mutableStateOf<Int?>(null) }
+    val title = stringResource(R.string.paper_title)
+    val steps = stringResource(R.string.paper_steps)
     val save =
         savePicker(Document.Paper) { uri ->
             scope.launch {
@@ -39,13 +41,7 @@ internal fun PrintEmergency(model: InboxModel, radio: RadioUi, text: String) {
                         val copy = readEmergencyCopy(bytes)
                         check(copy.event.contentEquals(event))
                         session.qrParts(QrKind.Emergency, bytes).use { parts ->
-                            paperDocument(
-                                context.getString(R.string.paper_title),
-                                context.getString(R.string.paper_steps),
-                                copy.deviceId,
-                                parts,
-                                radio.matrix,
-                            )
+                            paperDocument(title, steps, copy.deviceId, parts, radio.matrix)
                         }
                     }
                     notice = R.string.paper_saved

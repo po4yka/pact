@@ -56,7 +56,6 @@ Second %3$s · %4$s</string>
     <string name="circle_title">Trust circle</string>
     <string name="circle_guide">Include only people who know one another. Set up the same circle on each phone. A missing revocation does not prove that a phone is still trusted.</string>
     <string name="circle_empty">Pair with your contacts first.</string>
-    <string name="circle_introduced">Introduced by a linked phone</string>
     <string name="circle_blocked">Blocked here. No signed revocation.</string>
     <string name="circle_revoked">Signed revocation available</string>
     <string name="circle_add">Add to circle</string>
@@ -163,7 +162,6 @@ Second %3$s · %4$s</string>
     <string name="remote_preview">Both devices match your in-person contacts. Sign only if you know both people and they asked you to introduce them.</string>
     <string name="remote_endorsed">Send this signed introduction to both people. Each must select you as the witness.</string>
     <string name="remote_expired">This invitation expired. Start again.</string>
-    <string name="remote_limit">Remote · Contact checks only</string>
     <string name="remote_expires">Valid until</string>
     <string name="remote_share">Share current file</string>
     <string name="remote_save">Save current file</string>
@@ -185,7 +183,7 @@ Second %3$s · %4$s</string>
     <string name="qr_scan_reply">Scan the reply QR code</string>
     <string name="qr_scan_request">Scan the request QR code</string>
     <string name="qr_show">Show QR code</string>
-    <string name="qr_progress">Read %1$d of %2$d parts</string>
+    <string name="qr_progress">Parts read: %1$d of %2$d</string>
     <string name="qr_ignored">Pact skipped a code. Check the device and message type. To change messages, close the scanner and start again.</string>
     <string name="qr_failed">Could not transfer the message. Check the selected contact and the deadline. Try again with a file.</string>
     <string name="qr_keep">Keep scanning the same set until all parts arrive. Closing the scanner clears all parts.</string>
@@ -223,7 +221,7 @@ Second %3$s · %4$s</string>
     <string name="policy_confirm">Save this signed update? A new change ends affected requests and can restrict or permanently block the second phone.</string>
     <string name="policy_sign">Sign this change? It ends affected requests. Send the signed file to the second phone and each contact that knows both phones.</string>
     <string name="policy_remove">This cannot be undone. It ends affected requests. Sign only if this is the phone to revoke. Send the file to each contact that knows both phones.</string>
-    <string name="generation_status">Device receive key generation %1$s · %2$d contacts waiting</string>
+    <string name="generation_status">Device receive key generation %1$s · Pending contacts: %2$d</string>
     <string name="generation_overlap">An earlier generation can receive unexpired messages for up to 24 hours on the same boot.</string>
     <string name="generation_steps">For each waiting contact, select the device, send the offer, open the challenge and return the proof. Keep the proof until the contact confirms receipt.</string>
     <string name="generation_start">Change the key for all contacts</string>

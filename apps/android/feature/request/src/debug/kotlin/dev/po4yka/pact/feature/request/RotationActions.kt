@@ -2,6 +2,7 @@
 
 package dev.po4yka.pact.feature.request
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -108,25 +109,27 @@ internal fun RotationStep(
             RotationPhase.Proof -> R.string.rotation_proof
             RotationPhase.Complete -> R.string.rotation_complete
         }
-    Text(stringResource(instructions))
-    Text(contact.label, Modifier.sensitiveData())
-    if (step.packet.isNotEmpty()) {
-        TransferButton(R.string.rotation_deliver) {
-            output(DeviceDocument(instructions, step.packet, contact.label))
+    Column {
+        Text(stringResource(instructions))
+        Text(contact.label, Modifier.sensitiveData())
+        if (step.packet.isNotEmpty()) {
+            TransferButton(R.string.rotation_deliver) {
+                output(DeviceDocument(instructions, step.packet, contact.label))
+            }
         }
-    }
-    if (allowOffer && !step.pausesRequests) {
-        TransferButton(R.string.rotation_start) { confirm = true }
-    }
-    if (confirm) {
-        TransferConfirm(
-            contact.label + "\n" + stringResource(R.string.rotation_start_note),
-            {
-                confirm = false
-                start()
-            },
-            { confirm = false },
-        )
+        if (allowOffer && !step.pausesRequests) {
+            TransferButton(R.string.rotation_start) { confirm = true }
+        }
+        if (confirm) {
+            TransferConfirm(
+                contact.label + "\n" + stringResource(R.string.rotation_start_note),
+                {
+                    confirm = false
+                    start()
+                },
+                { confirm = false },
+            )
+        }
     }
 }
 

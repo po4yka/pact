@@ -5,6 +5,7 @@ package dev.po4yka.pact.feature.request
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.pdf.PdfDocument
+import androidx.core.graphics.withSave
 import dev.po4yka.pact.core.ffi.QrParts
 import java.io.ByteArrayOutputStream
 
@@ -69,20 +70,20 @@ internal fun Canvas.drawPaperCodes(number: Int, parts: QrParts, matrix: (String)
 private fun Canvas.drawGrid(qr: QrMatrix, x: Float, y: Float) {
     val scale = SIDE / (qr.size + 2 * QUIET)
     val ink = Paint()
-    save()
-    translate(x + QUIET * scale, y + QUIET * scale)
-    scale(scale, scale)
-    for (row in 0 until qr.size) {
-        var column = 0
-        while (column < qr.size) {
-            if (!qr[column, row]) {
-                column++
-                continue
+    withSave {
+        translate(x + QUIET * scale, y + QUIET * scale)
+        scale(scale, scale)
+        for (row in 0 until qr.size) {
+            var column = 0
+            while (column < qr.size) {
+                if (!qr[column, row]) {
+                    column++
+                    continue
+                }
+                val start = column
+                while (column < qr.size && qr[column, row]) column++
+                drawRect(start.toFloat(), row.toFloat(), column.toFloat(), row + 1f, ink)
             }
-            val start = column
-            while (column < qr.size && qr[column, row]) column++
-            drawRect(start.toFloat(), row.toFloat(), column.toFloat(), row + 1f, ink)
         }
     }
-    restore()
 }

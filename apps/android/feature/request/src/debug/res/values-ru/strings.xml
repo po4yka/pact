@@ -56,7 +56,6 @@
     <string name="circle_title">Круг доверия</string>
     <string name="circle_guide">Включайте в круг только тех, кто знаком друг с другом. Настройте один и тот же круг на каждом телефоне. Отсутствие отзыва не означает, что телефону по-прежнему можно доверять.</string>
     <string name="circle_empty">Сначала установите связь с контактами.</string>
-    <string name="circle_introduced">Контакт представил связанный телефон</string>
     <string name="circle_blocked">Заблокирован здесь. Подписанного отзыва нет.</string>
     <string name="circle_revoked">Есть подписанный отзыв</string>
     <string name="circle_add">Добавить в круг</string>
@@ -68,7 +67,7 @@
     <string name="circle_relay">Переслать подписанный отзыв</string>
     <string name="circle_ask">Запросить отзыв</string>
     <string name="circle_outgoing">Перед подписью сверьте оба отпечатка. Из зашифрованного файла получатель узнает, какой телефон вы выбрали.</string>
-    <string name="circle_recipient">Получатель</string>
+    <string name="circle_recipient">Получатель обновления</string>
     <string name="circle_sender">Отправитель</string>
     <string name="circle_subject">Телефон, о котором идёт речь</string>
     <string name="circle_open">Открыть сведения из .pactdevice</string>
@@ -163,7 +162,6 @@
     <string name="remote_preview">Оба устройства совпадают с проверенными при встрече. Подпишите только по просьбе обоих знакомых, если вы знаете их лично.</string>
     <string name="remote_endorsed">Отправьте подписанное поручительство обоим знакомым. Каждый должен выбрать вас поручителем.</string>
     <string name="remote_expired">Срок приглашения истёк. Начните заново.</string>
-    <string name="remote_limit">Удалённо · Только проверка связи</string>
     <string name="remote_expires">Действует до</string>
     <string name="remote_share">Поделиться текущим файлом</string>
     <string name="remote_save">Сохранить текущий файл</string>
@@ -223,7 +221,7 @@
     <string name="policy_confirm">Сохранить подписанное изменение? Оно завершит затронутые запросы и может ограничить или навсегда заблокировать второй телефон.</string>
     <string name="policy_sign">Подписать изменение? Оно завершит затронутые запросы. Отправьте подписанный файл второму телефону и каждому контакту, который знает оба телефона.</string>
     <string name="policy_remove">Действие необратимо и завершит затронутые запросы. Убедитесь, что отзываете нужное устройство. Отправьте файл каждому контакту, который знает оба телефона.</string>
-    <string name="generation_status">Поколение ключа получения устройства: %1$s. Ожидают контактов: %2$d</string>
+    <string name="generation_status">Поколение ключа получения устройства: %1$s. Ожидают подтверждения: %2$d</string>
     <string name="generation_overlap">Предыдущее поколение может принимать действующие сообщения до 24 часов без перезагрузки телефона.</string>
     <string name="generation_steps">Для каждого ожидающего контакта выберите устройство, отправьте предложение, откройте проверочный файл и верните доказательство. Сохраните доказательство до подтверждения получения.</string>
     <string name="generation_start">Сменить ключ для всех контактов</string>
