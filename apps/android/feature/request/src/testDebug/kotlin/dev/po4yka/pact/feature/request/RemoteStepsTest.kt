@@ -2,10 +2,15 @@
 
 package dev.po4yka.pact.feature.request
 
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.view.View
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -62,7 +67,10 @@ class RemoteStepsTest {
 
     @Test
     fun selectedChannelsInRussian() {
+        lateinit var content: View
         compose.setContent {
+            val view = LocalView.current
+            SideEffect { content = view }
             Themed {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
                     RemotePlan(Chat.Telegram, Chat.Signal) { _, _ -> }
@@ -72,9 +80,13 @@ class RemoteStepsTest {
         compose.onNodeWithText("Telegram · секретный чат").assertIsSelected()
         compose.onAllNodesWithText("Signal")[1].assertIsSelected()
         compose.onNodeWithText("Продолжить с этим выбором").assertIsDisplayed().assertIsEnabled()
-        compose.mainClock.advanceTimeByFrame()
-        compose.waitForIdle()
-        compose.onRoot().captureRoboImage("src/test/screenshots/remote_plan_ru.png")
+        // Draw the composed view directly. The Robolectric window can still show a blank frame.
+        val image = compose.runOnIdle {
+            Bitmap.createBitmap(content.width, content.height, Bitmap.Config.ARGB_8888).also {
+                content.draw(Canvas(it))
+            }
+        }
+        image.captureRoboImage("src/test/screenshots/remote_plan_ru.png")
     }
 
     @Test
