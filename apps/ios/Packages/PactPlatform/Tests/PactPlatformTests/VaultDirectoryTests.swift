@@ -192,7 +192,7 @@ private final class TestSlots: SecureStorage {
                 throw .storageFailure
             }
         }
-        func controller() throws -> RustPactVault {
+        func controller() throws -> any PactVault {
             try RustPactVault(
                 directory: directory.path,
                 storage: slots,
@@ -201,7 +201,10 @@ private final class TestSlots: SecureStorage {
             )
         }
         let vault = try controller()
-        #expect(try await vault.perform(.create).keyGeneration == 1)
+        let created = try await vault.perform(.create)
+        #expect(created.keyGeneration == 1)
+        #expect(created.journal == nil)
+        #expect(try await vault.prepareJournal().journal == [])
         #expect(try await vault.perform(.setLabel("Example label")).label == "Example label")
         #expect(try await vault.perform(.verifyRecipientSeed).keyGeneration == 1)
         #expect(try await vault.perform(.rotateDataKey).keyGeneration == 2)
@@ -214,7 +217,8 @@ private final class TestSlots: SecureStorage {
                     keyGeneration: 2,
                     label: "Example label",
                     recipientGeneration: 1,
-                    retiringGeneration: nil
+                    retiringGeneration: nil,
+                    journal: []
                 )
         )
         #expect(try await reopened.perform(.verifyRecipientSeed) == status)

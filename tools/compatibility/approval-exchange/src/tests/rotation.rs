@@ -89,6 +89,7 @@ pub(super) fn trial_vault(
 ) -> Vault {
     let clock = slots.clone();
     Vault::new(
+        Box::new(|| Ok(0)),
         Box::new(move || {
             Ok(Some(BootTime {
                 boot: [if clock.rebooted.load(Ordering::Acquire) {

@@ -26,6 +26,10 @@ The P numbers group engineering work. The [architecture stages A to D](ARCHITECT
 | P4.5 · Everyday use | Trust states from P4.1 and the [interface rules](DESIGN.md#101-open-items) | Test recovery guidance and the reasons for interrupted transfers. Evaluate an optional count of pending requests and shortcuts to prepare a request. Check the limits of each platform. Keep decisions inside the protected app. |
 | P4.6 · Direct QR | [Multipart codec](../crates/pact-trial/src/qr/mod.rs) and native cameras | Send an encrypted request and reply by animated QR. Test frame loss, limits, interrupted scans and replay through another carrier. |
 
+## P5-A · Work without phones
+
+[ADR-048](adr/0048-release-journal.md) covers the release vault journal and the remaining limits. R1–R5 add local storage, migration, restart recovery, repeat delivery and a read-only view for both clients. R6 and R9 share payment and deadline cases. R7 and R8 test failures and old formats. R10 checks packaged release products. The [physical checks](DEVICE-TEST-PLAN.md) and protocol decisions below remain open.
+
 ## P5 · Proposed release work
 
 Use the [release checklist](RELEASE-READINESS.md) to track evidence. The order below describes dependencies. It does not authorize a change to the profile registry.

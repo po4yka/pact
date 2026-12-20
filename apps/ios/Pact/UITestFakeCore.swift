@@ -72,6 +72,10 @@
             throw .unsupportedCapability
         }
 
+        func prepareJournal() async throws(PactCoreError) -> VaultStatus {
+            throw .unsupportedCapability
+        }
+
         func lock() {}
     }
 

@@ -2,6 +2,7 @@
 
 mod actions;
 mod circle;
+mod compatibility;
 mod deferred;
 mod devices;
 mod emergency;

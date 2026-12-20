@@ -357,12 +357,15 @@ public final class RustPactVault: PactVault {
             case .verifyRecipientSeed: result = try controller.verifyRecipientSeed()
             case .setLabel(let label): result = try controller.setVaultLabel(label: label)
             }
-            return VaultStatus(
-                keyGeneration: result.keyGeneration,
-                label: result.label,
-                recipientGeneration: result.recipientGeneration,
-                retiringGeneration: result.retiringGeneration
-            )
+            return VaultStatus(result)
+        }
+    }
+
+    /// Explicit local upgrade. Never opens a trial journal.
+    public func prepareJournal() async throws(PactCoreError) -> VaultStatus {
+        try await actions.run(retire: lock) {
+            () throws(PactCoreError) in
+            try callCore { VaultStatus(try self.controller.prepareJournal()) }
         }
     }
 
@@ -385,6 +388,13 @@ private final class VaultClockBridge: PactCoreBindings.VaultClockProvider {
         sample().map {
             PactCoreBindings.VaultBootTime(bootId: $0.bootID, elapsedMillis: $0.elapsedMillis)
         }
+    }
+
+    func readUnixSeconds() throws -> UInt64 {
+        guard let seconds = UInt64(exactly: Date().timeIntervalSince1970.rounded(.down)) else {
+            throw PactCoreBindings.PactError.StaleState
+        }
+        return seconds
     }
 }
 

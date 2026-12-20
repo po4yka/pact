@@ -8,8 +8,11 @@ import dev.po4yka.pact.core.ffi.generated.VaultController
 import dev.po4yka.pact.core.ffi.generated.VaultEntry as GeneratedVaultEntry
 import dev.po4yka.pact.core.ffi.generated.VaultFilesProvider
 import dev.po4yka.pact.core.ffi.generated.VaultStatus as GeneratedVaultStatus
+import java.time.Instant
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CancellableContinuation
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
@@ -21,10 +24,23 @@ public class VaultStatus(
     public val label: String,
     public val recipientGeneration: ULong,
     public val retiringGeneration: ULong?,
+    public val journal: ImmutableList<VaultContact>? = null,
 )
 
 /** Device boot identity and milliseconds since that boot, including sleep. */
 public class VaultBootTime(public val bootId: String, public val elapsedMillis: ULong)
+
+internal class VaultClockBridge(private val sample: () -> VaultBootTime?) : VaultClockProvider {
+    override fun readBootTime(): GeneratedVaultBootTime? = bridged {
+        sample()?.let { GeneratedVaultBootTime(it.bootId, it.elapsedMillis) }
+    }
+
+    override fun readUnixSeconds(): ULong = bridged {
+        val seconds = Instant.now().epochSecond
+        if (seconds < 0) throw PactCoreException(PactErrorCategory.STALE_STATE)
+        seconds.toULong()
+    }
+}
 
 public enum class VaultEntry {
     CREATE,
@@ -39,6 +55,8 @@ public interface VaultSession {
     public suspend fun createVault(): VaultStatus
 
     public suspend fun unlockVault(): VaultStatus
+
+    public suspend fun prepareJournal(): VaultStatus
 
     public suspend fun setVaultLabel(label: String): VaultStatus
 
@@ -94,12 +112,7 @@ private class VaultHandle(
             object : VaultFilesProvider {
                 override fun protectFiles(): Unit = bridged { access.protectFiles() }
             }
-        val clock =
-            object : VaultClockProvider {
-                override fun readBootTime(): GeneratedVaultBootTime? = bridged {
-                    bootTime()?.let { GeneratedVaultBootTime(it.bootId, it.elapsedMillis) }
-                }
-            }
+        val clock = VaultClockBridge(bootTime)
         val path = access.directory()
         val fresh = callCore { VaultController(path, SecureStorageBridge(storage), files, clock) }
         return synchronized(monitor) {
@@ -193,8 +206,11 @@ private class RustVaultSession(private val handle: VaultHandle) : VaultSession {
                 status.label,
                 status.recipientGeneration,
                 status.retiringGeneration,
+                status.journal?.map { it.toVaultContact() }?.toImmutableList(),
             )
         }
+
+    override suspend fun prepareJournal(): VaultStatus = execute { it.prepareJournal() }
 
     override suspend fun createVault(): VaultStatus = execute { it.createVault() }
 

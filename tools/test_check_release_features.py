@@ -62,6 +62,7 @@ class FindTestFeaturesTest(unittest.TestCase):
             [
                 ("pact-ffi v0.1.0 (/repo/crates/pact-ffi)", ["default", "trial"]),
                 ("pact-trial v0.1.0 (/repo/crates/pact-trial)", []),
+                ("pact-test-vectors v0.1.0", []),
                 ("hpke v0.15.3", ["alloc"]),
                 ("hpke-like v1", ["trials"]),
             ]
@@ -69,9 +70,10 @@ class FindTestFeaturesTest(unittest.TestCase):
         self.assertEqual(
             [str(item) for item in findings],
             [
-                "hpke v0.15.3: trial package is in the release graph",
+                "hpke v0.15.3: test or trial package is in the release graph",
                 "pact-ffi v0.1.0 (/repo/crates/pact-ffi): trial feature `trial` is enabled",
-                "pact-trial v0.1.0 (/repo/crates/pact-trial): trial package is in the release graph",
+                "pact-test-vectors v0.1.0: test or trial package is in the release graph",
+                "pact-trial v0.1.0 (/repo/crates/pact-trial): test or trial package is in the release graph",
             ],
         )
 

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MPL-2.0
+# elapsed milliseconds since issue|permitted|English interactive label at a 300000 ms deadline
+0|true|The request ends in 5 minutes
+1|true|The request ends in 4 minutes
+180000|true|The request ends in 2 minutes
+180001|true|The request ends in 1 minute
+240000|true|The request ends in 1 minute
+240001|true|The request ends in less than 1 minute
+299999|true|The request ends in less than 1 minute
+300000|false|The request expired
+300001|false|The request expired
