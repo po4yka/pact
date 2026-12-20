@@ -26,6 +26,8 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
+private const val RECOVERY_KEY_LENGTH = 64
+
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w390dp-h880dp-xxhdpi")
@@ -91,13 +93,13 @@ class RecoveryDialogTest {
         compose.setContent { Themed { RecoveryKeyDialog({}) { error("Unexpected restore") } } }
         val entry = compose.onNode(hasSetTextAction())
         val confirm = compose.onNode(hasClickAction() and hasText("Restore archive"))
-        entry.performTextReplacement("a".repeat(64))
+        entry.performTextReplacement("a".repeat(RECOVERY_KEY_LENGTH))
         confirm.assertIsEnabled()
-        entry.performTextReplacement("b".repeat(65))
+        entry.performTextReplacement("b".repeat(RECOVERY_KEY_LENGTH + 1))
         compose.onNodeWithText("The key is too long.", substring = true).assertIsDisplayed()
         confirm.assertIsNotEnabled()
         listOf("A", " ", "ы").forEach {
-            entry.performTextReplacement("0".repeat(63) + it)
+            entry.performTextReplacement("0".repeat(RECOVERY_KEY_LENGTH - 1) + it)
             compose.onNodeWithText("Use only digits", substring = true).assertIsDisplayed()
             confirm.assertIsNotEnabled()
         }

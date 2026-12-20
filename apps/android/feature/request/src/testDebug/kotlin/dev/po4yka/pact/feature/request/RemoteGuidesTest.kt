@@ -25,6 +25,8 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
+private const val COMPARISON_CODE_LIMIT = 256
+
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "ru-rRU-w390dp-h1200dp-xxhdpi")
@@ -40,10 +42,10 @@ class RemoteGuidesTest {
         val check = compose.onNodeWithText("Сверить код целиком")
         field.performTextReplacement("abcd")
         check.assertIsEnabled()
-        field.performTextReplacement("1".repeat(257))
+        field.performTextReplacement("1".repeat(COMPARISON_CODE_LIMIT + 1))
         check.assertIsNotEnabled()
         compose.onNodeWithText("Код слишком длинный", substring = true).assertIsDisplayed()
-        field.performTextReplacement("2".repeat(256))
+        field.performTextReplacement("2".repeat(COMPARISON_CODE_LIMIT))
         check.assertIsEnabled()
     }
 
