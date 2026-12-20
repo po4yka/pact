@@ -4,6 +4,7 @@ mod actions;
 mod circle;
 mod deferred;
 mod devices;
+mod emergency;
 mod introduction;
 mod notifications;
 mod recovery;

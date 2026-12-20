@@ -26,6 +26,8 @@ mod circle;
 pub use circle::{TrialCircleMember, TrialCircleStatus, TrialTrustUpdate};
 mod deferred;
 mod devices;
+mod emergency;
+pub use emergency::{TrialEmergency, trial_read_emergency};
 mod error;
 mod exchange;
 mod identity;
