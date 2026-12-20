@@ -8,15 +8,7 @@ extension WelcomeInk {
             let shape = frame.device(right)
             guard shape.scale > 0 else { continue }
             let glyph = at(shape.x, shape.y, scale: shape.scale, turn: shape.turn)
-            let outline = right ? max(0, 1 - 2 * frame.mark) : 1
-            if outline > 0 {
-                glyph.tint(outline).box(
-                    shape.width,
-                    shape.height,
-                    radius: shape.radius,
-                    pen: shape.pen
-                )
-            }
+            glyph.box(shape.width, shape.height, radius: shape.radius, pen: shape.pen)
             let bars: CGFloat
             if frame.start.hasPhone(right) && frame.end.hasPhone(right) {
                 bars = 1
@@ -41,7 +33,7 @@ extension WelcomeInk {
     private func details(_ pose: WelcomePose, _ right: Bool) {
         switch pose.step {
         case .meet: at(0, 30).arc(17, from: 180, to: 360)
-        case .compare, .request, .reply: break
+        case .request, .reply: break
         case .decide, .ready:
             if right {
                 if pose.beat(2) > 0 { at(0, 0, scale: pose.beat(2)).check() }
@@ -50,7 +42,7 @@ extension WelcomeInk {
             }
         case .call:
             if right { question() } else { voice(pose) }
-        case .pair:
+        case .compare, .pair:
             code()
             let half = 3 * pose.beat(2) + 10 * pose.beat(5)
             let x = 10 * (pose.beat(3) + pose.beat(4) - 1) * (1 - pose.beat(5))
@@ -63,7 +55,12 @@ extension WelcomeInk {
                 if pose.beat(1) > 0 { at(-5, 10, scale: pose.beat(1)).check() }
             }
         case .practice:
-            if !right && pose.beat(1) > 0 { at(0, 0, scale: pose.beat(1)).code() }
+            if right {
+                line(-6, 15, -15, 22, -15, 10)
+                if pose.beat(2) > 0 { at(0, 0, scale: pose.beat(2)).check() }
+            } else if pose.beat(1) > 0 {
+                at(0, 0, scale: pose.beat(1)).code()
+            }
         }
     }
 
@@ -130,11 +127,6 @@ extension WelcomeInk {
                 arrow.line(-8, 0, 9, 0)
                 arrow.line(2, -7, 9, 0, 2, 7)
             }
-        case .practice where pose.beat(2) > 0:
-            let answer = at(131 + 17 * pose.beat(2), 42, scale: pose.beat(2))
-            answer.line(-6, 15, -15, 22, -15, 10)
-            answer.box(44, 34, radius: 9)
-            answer.check()
         default: break
         }
     }

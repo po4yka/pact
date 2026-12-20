@@ -69,7 +69,7 @@ internal data class WelcomePose(
             WelcomeStep.Request,
             WelcomeStep.Reply -> phone(STAGE_X + side * PHONE_OFFSET)
             WelcomeStep.Expiry -> if (right) clock else expirySheet
-            WelcomeStep.Practice -> if (right) mark else practiceCode
+            WelcomeStep.Practice -> if (right) practiceReply else practiceCode
         }
     }
 
@@ -139,7 +139,7 @@ private val decisionSheet = WelcomeOutline(30f, STAGE_Y, 46f, 60f, 7f)
 private val questionBubble = WelcomeOutline(95f, 23f, 37f, 32f, 10f)
 private val clock = WelcomeOutline(70f, 52f, 44f, 44f, 22f)
 private val expirySheet = decisionSheet.copy(x = 26f, y = 40f)
-private val mark = WelcomeOutline(STAGE_X, STAGE_Y, 43f, 43f, 21.5f)
+private val practiceReply = WelcomeOutline(96f, STAGE_Y, 44f, 34f, 9f)
 private val practiceCode = WelcomeOutline(32f, STAGE_Y, 45f, 34f, 7f)
 private val matchSeal = decisionSeal.copy(x = STAGE_X, y = STAGE_Y)
 

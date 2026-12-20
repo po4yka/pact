@@ -28,10 +28,16 @@ class ReleaseRequestsAreaTest {
 
     private val application: Application = ApplicationProvider.getApplicationContext()
 
+    private fun openRequests() {
+        val requests = compose.onAllNodesWithText("Requests")
+        compose.waitUntil(timeoutMillis = 5000) { requests.fetchSemanticsNodes().isNotEmpty() }
+        requests.onFirst().performClick()
+    }
+
     private fun assertPracticeOnly(secure: Boolean) {
         application.setDeviceSecure(secure)
         ActivityScenario.launch(MainActivity::class.java).use {
-            compose.onAllNodesWithText("Requests").onFirst().performClick()
+            openRequests()
             compose
                 .onNodeWithText("Practice only. This exercise sends no requests.")
                 .assertIsDisplayed()
@@ -59,7 +65,7 @@ class ReleaseRequestsAreaTest {
     fun previewOffersNoSigningOrPairingAndClosesInTheBackground() {
         application.setDeviceSecure(true)
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
-            compose.onAllNodesWithText("Requests").onFirst().performClick()
+            openRequests()
             compose.onNodeWithText("Preview a payment question").performClick()
             compose.onNodeWithText("Local preview only.", substring = true).assertIsDisplayed()
             assertEquals(

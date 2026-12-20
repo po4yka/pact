@@ -57,11 +57,13 @@ struct Welcome: View {
                         controls(frame).frame(minHeight: 52)
                         Spacer(minLength: 28)
                         WelcomeStory(frame: frame, step: page, pressed: manual ? nil : pressed)
-                        if page == .ready, let mode {
+                        if page.opening || page == .ready, let mode {
                             Text(verbatim: mode)
                                 .font(.callout)
                                 .fixedSize(horizontal: false, vertical: true)
                                 .padding(.top, 12)
+                                .opacity(page == .ready ? 1 : 0)
+                                .accessibilityHidden(page != .ready)
                         }
                         Spacer(minLength: 32)
                         footer(frame).frame(minHeight: 122, alignment: .bottom)
@@ -134,9 +136,15 @@ struct Welcome: View {
                 Button {
                     go(nil)
                 } label: {
-                    Text(vaultText("Go to vault")).font(.headline)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(minHeight: 44)
+                    HStack(spacing: 6) {
+                        if frame.mark > 0 {
+                            PactMark().frame(width: 28, height: 28)
+                                .opacity(Double(frame.mark))
+                        }
+                        Text(vaultText("Go to vault")).font(.headline)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(minHeight: 44)
                 }
                 .buttonStyle(.plain)
                 .simultaneousGesture(press(.vault), isEnabled: page == .practice && !manual)
@@ -152,7 +160,7 @@ struct Welcome: View {
             {
                 navigation(index, frame: frame)
             }
-            if frame.start.step == .ready || frame.end.step == .ready {
+            if page.opening || frame.start.step == .ready || frame.end.step == .ready {
                 actions(.ready, frame: frame)
             } else if frame.start.step == .practice || frame.end.step == .practice {
                 actions(.practice, frame: frame)

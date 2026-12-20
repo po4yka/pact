@@ -18,19 +18,19 @@
         }
       }
     },
-    "Anna and Boris linked their phones when they met. They compared both codes, character by character. If one differs, stop." : {
+    "Anna and Boris met to link their phones. The edges of a split agreement fit together. Both codes must match on both phones. If one character differs, stop." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anna and Boris linked their phones when they met. They compared both codes, character by character. If one differs, stop."
+            "value" : "Anna and Boris met to link their phones. The edges of a split agreement fit together. Both codes must match on both phones. If one character differs, stop."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Анна и Борис заранее связали телефоны при встрече. Для этого они сверили коды на обоих экранах. Если хоть один знак отличается, остановитесь."
+            "value" : "Анна и Борис встретились, чтобы связать телефоны. У двух частей договора совпадают края. В Pact должны совпасть оба кода на двух экранах. Если хоть один знак отличается, остановитесь."
           }
         }
       }

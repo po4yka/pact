@@ -7,7 +7,8 @@ extension WelcomeStep {
     /// Time to read each pose in milliseconds. Only the shared springs move the paths.
     var cues: [Int] {
         switch self {
-        case .meet, .compare: [60, 330]
+        case .meet: [60, 290]
+        case .compare: [50, 370, 180, 170, 140]
         case .decide, .ready: [50, 260]
         case .call: [120, 260, 270, 260, 350, 320]
         case .pair: [200, 430, 330, 330, 480]
@@ -161,7 +162,6 @@ struct WelcomeStory: View {
                     if step == .practice {
                         HStack(spacing: 0) {
                             slot(.codes).frame(width: 60)
-                            slot(.vault).frame(width: 60)
                             slot(.replies)
                         }
                     } else {
@@ -209,13 +209,6 @@ private struct WelcomeDrawing: View {
             SplitDisc(stage: 0, separation: frame.paperTravel)
                 .frame(width: 84, height: 84)
                 .opacity(Double(frame.paperOpacity))
-        }
-        .overlay(alignment: .leading) {
-            let circle = frame.device(true)
-            PactMark().frame(width: 52, height: 52)
-                .padding(.leading, 64)
-                .offset(x: circle.x - 90, y: circle.y - 42)
-                .opacity(Double(frame.mark))
         }
     }
 }

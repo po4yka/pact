@@ -70,7 +70,7 @@ internal class WelcomeGuide {
     internal val current = lesson.asStateFlow()
 
     internal fun openHelp() {
-        lesson.value = WelcomeLesson(WelcomeStep.Meet, fromHelp = true)
+        lesson.value = WelcomeLesson(WelcomeStep.Ready, fromHelp = true)
     }
 
     internal fun select(next: WelcomeStep?) {

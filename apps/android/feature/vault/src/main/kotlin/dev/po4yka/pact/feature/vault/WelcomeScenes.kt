@@ -41,7 +41,7 @@ private val trail = -25..-3 step 11
 
 internal fun WelcomeInk.draw(frame: WelcomeFrame, emphasis: WelcomeEmphasis) {
     device(frame, right = false, emphasis.code)
-    device(frame, right = true, 1f)
+    device(frame, right = true, emphasis.reply)
     if (frame.outgoing > 0f) tint(frame.outgoing * emphasis.reply).accents(frame.start)
     if (frame.incoming > 0f) tint(frame.incoming * emphasis.reply).accents(frame.end)
     packet(frame)
@@ -58,9 +58,7 @@ private fun WelcomeInk.device(frame: WelcomeFrame, right: Boolean, opacity: Floa
             else -> 0f
         }
     at(shape.x, shape.y, shape.scale, shape.turn) {
-        val outline = if (right) (1f - 2f * frame.mark).coerceAtLeast(0f) else 1f
-        if (outline > 0f)
-            tint(outline * opacity).box(shape.width, shape.height, shape.radius, shape.pen)
+        tint(opacity).box(shape.width, shape.height, shape.radius, shape.pen)
         if (bars > 0f) {
             val y = shape.height / 2 - 7
             val speaker = strokePath(-5f, -y, 5f, -y)
@@ -77,7 +75,6 @@ private fun WelcomeInk.device(frame: WelcomeFrame, right: Boolean, opacity: Floa
 private fun WelcomeInk.details(pose: WelcomePose, right: Boolean) {
     when (pose.page) {
         WelcomeStep.Meet -> at(x = 0f, y = 30f) { arc(radius = 17f, from = 180f, to = 360f) }
-        WelcomeStep.Compare,
         WelcomeStep.Request,
         WelcomeStep.Reply -> Unit
         WelcomeStep.Decide,
@@ -86,6 +83,7 @@ private fun WelcomeInk.details(pose: WelcomePose, right: Boolean) {
                 at(0f, 0f, pose.beat(2)) { line(checkMark) }
             } else lines(paper)
         WelcomeStep.Call -> if (right) question() else voice(pose)
+        WelcomeStep.Compare,
         WelcomeStep.Pair -> {
             lines(codeStrokes, width = 2f)
             val half = 3 * pose.beat(2) + 10 * pose.beat(5)
@@ -108,7 +106,10 @@ private fun WelcomeInk.details(pose: WelcomePose, right: Boolean) {
                 at(x = -5f, y = 10f, scale = pose.beat(1)) { line(checkMark) }
             }
         WelcomeStep.Practice ->
-            if (!right) at(0f, 0f, pose.beat(1)) { lines(codeStrokes, width = 2f) }
+            if (right) {
+                line(replyTail)
+                at(0f, 0f, pose.beat(2)) { line(checkMark) }
+            } else at(0f, 0f, pose.beat(1)) { lines(codeStrokes, width = 2f) }
     }
 }
 
@@ -142,12 +143,6 @@ private fun WelcomeInk.accents(pose: WelcomePose) {
         WelcomeStep.Call -> ring(pose.ring)
         WelcomeStep.Request,
         WelcomeStep.Reply -> transferTrail(pose)
-        WelcomeStep.Practice ->
-            at(x = 131 + 17 * pose.beat(2), y = STAGE_Y, scale = pose.beat(2)) {
-                line(replyTail)
-                box(width = 44f, height = 34f, radius = 9f)
-                line(checkMark)
-            }
         else -> Unit
     }
 }

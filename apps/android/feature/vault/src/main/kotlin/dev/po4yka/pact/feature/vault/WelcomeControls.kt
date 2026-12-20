@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
+import dev.po4yka.pact.core.designsystem.PactMark
 import kotlin.math.abs
 import kotlinx.coroutines.delay
 
@@ -79,8 +80,7 @@ internal class WelcomePress {
         val spec = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
         val code by animateFloatAsState(if (!active || left) 1f else DIM, spec, label = "Codes")
         val reply by animateFloatAsState(if (!active || right) 1f else DIM, spec, label = "Replies")
-        val mark by animateFloatAsState(if (!active || center) 1f else DIM, spec, label = "Vault")
-        return WelcomeEmphasis(code, reply, mark)
+        return WelcomeEmphasis(code, reply)
     }
 
     private companion object {
@@ -91,7 +91,6 @@ internal class WelcomePress {
 internal data class WelcomeEmphasis(
     val code: Float = 1f,
     val reply: Float = 1f,
-    val mark: Float = 1f,
 )
 
 @Composable
@@ -134,6 +133,10 @@ internal fun WelcomeControls(
             val current = page.previous != null
             ControlLayer(skip, offset = -8f, current, { select(null) }) { click ->
                 TextButton(onClick = click, interactionSource = press.vault) {
+                    if (frame.mark > 0f) {
+                        PactMark(Modifier.size(28.dp).graphicsLayer { alpha = frame.mark })
+                        Spacer(Modifier.size(6.dp))
+                    }
                     Text(stringResource(R.string.welcome_skip))
                 }
             }
@@ -166,7 +169,7 @@ internal fun WelcomeFooter(
     if (scene != null) SceneNavigation(navigation, frame, scene) { go(it, null) }
     val last = frame.start.page == WelcomeStep.Practice || frame.end.page == WelcomeStep.Practice
     val target = if (last) WelcomeStep.Practice else WelcomeStep.Ready
-    if (frame.start.page != target && frame.end.page != target) return
+    if (page > WelcomeStep.Ready && frame.start.page != target && frame.end.page != target) return
     val current = navigation.active && page == target
     WelcomeChoices(last, frame, current, navigation.press) { first ->
         navigation.choose(last, first, go)
@@ -288,7 +291,6 @@ private fun WelcomeChoices(
 ) {
     val primary = WelcomeControl.Primary.visibility(frame)
     val secondary = WelcomeControl.Secondary.visibility(frame)
-    if (!current && primary <= 0f && secondary <= 0f) return
     val action = Modifier.fillMaxWidth().heightIn(min = 56.dp)
     val colors = MaterialTheme.colorScheme
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -296,6 +298,7 @@ private fun WelcomeChoices(
             Button(
                 onClick = click,
                 modifier = action,
+                enabled = current && primary > CONTROL_THRESHOLD,
                 interactionSource = press.codes,
                 colors =
                     ButtonDefaults.buttonColors(
@@ -314,6 +317,7 @@ private fun WelcomeChoices(
             FilledTonalButton(
                 onClick = click,
                 modifier = action,
+                enabled = current && secondary > CONTROL_THRESHOLD,
                 interactionSource = press.replies,
             ) {
                 Text(

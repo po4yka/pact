@@ -88,17 +88,19 @@ internal fun checkLayout(
     vault.enterForeground { throw PactCoreException(PactErrorCategory.STORAGE_FAILURE) }
     compose.setContent {
         PactTheme(darkTheme = false) {
-            PactNavDisplay(onLeaveVault = vault::lock) { welcome ->
+            PactNavDisplay(onLeaveVault = vault::lock, awaitVaultEntry = true) { welcome ->
                 VaultScreen(vault, welcomeActions = welcome)
             }
         }
     }
-    compose.onNode(hasText("Vault") and hasClickAction()).assertIsSelected()
-    compose.onNodeWithText("Requests").assertIsDisplayed()
+    compose.onNode(hasText("Vault") and hasClickAction()).assertDoesNotExist()
+    compose.onNodeWithText("Requests").assertDoesNotExist()
     compose.waitUntil(timeoutMillis = 5000) {
         dispatcher.scheduler.runCurrent()
         compose.onAllNodesWithText("Check again").fetchSemanticsNodes().size == 1
     }
+    compose.onNode(hasText("Vault") and hasClickAction()).assertIsSelected()
+    compose.onNodeWithText("Requests").assertIsDisplayed()
     compose.onNodeWithText("Check again").assertIsDisplayed()
     compose.assertNavigationSuite(suite)
     compose.onRoot().assertAccessible()

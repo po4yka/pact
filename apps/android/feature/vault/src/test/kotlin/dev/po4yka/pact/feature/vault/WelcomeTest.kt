@@ -63,7 +63,7 @@ class WelcomeTest {
         assertNull(empty.copy(needsReconciliation = true).welcome(page))
     }
 
-    private fun show(dark: Boolean = false) {
+    private fun show(dark: Boolean = false, mode: String? = null) {
         compose.setContent {
             val view = LocalView.current
             SideEffect {
@@ -81,6 +81,7 @@ class WelcomeTest {
                             step.value = value
                         },
                         { exercise = it },
+                        mode = mode,
                     )
                 }
             }
@@ -97,49 +98,17 @@ class WelcomeTest {
     }
 
     @Test
-    fun comparisonAndTransferKeepThePhonesInPlace() {
-        compose.setContent {
-            PactTheme(darkTheme = false) {
-                Column(Modifier.background(MaterialTheme.colorScheme.background)) {
-                    WelcomeDrawing(WelcomeStep.Pair) {
-                        WelcomeFrame(WelcomePose(WelcomeStep.Pair, 3f))
-                    }
-                    WelcomeDrawing(WelcomeStep.Pair) {
-                        WelcomeFrame(WelcomePose(WelcomeStep.Pair, 5f))
-                    }
-                    for (page in listOf(WelcomeStep.Request, WelcomeStep.Reply)) {
-                        WelcomeDrawing(page) { WelcomeFrame(WelcomePose(page, 2f)) }
-                        WelcomeDrawing(page) { WelcomeFrame(WelcomePose(page, 3f)) }
-                        WelcomeDrawing(page) { WelcomeFrame(WelcomePose(page, 5f)) }
-                    }
-                }
-            }
-        }
-        compose.onRoot().captureRoboImage("src/test/screenshots/welcome_transfers.png")
-    }
-
-    @Test
-    fun everyHandoffHasAnIntermediateVectorFrame() {
-        compose.setContent {
-            PactTheme(darkTheme = false) {
-                Column(Modifier.background(MaterialTheme.colorScheme.background)) {
-                    for (page in
-                        WelcomeStep.entries.filter {
-                            it != WelcomeStep.Decide && it.next != null
-                        }) {
-                        val next = checkNotNull(page.next)
-                        WelcomeDrawing(next) {
-                            WelcomeFrame.between(
-                                WelcomePose(page, page.cues.size.toFloat()),
-                                WelcomePose(next),
-                                0.5f,
-                            )
-                        }
-                    }
-                }
-            }
-        }
-        compose.onRoot().captureRoboImage("src/test/screenshots/welcome_transitions.png")
+    fun showingTheModeDoesNotMoveTheHeadline() {
+        val mode = "Local mode. You can practise and preview a draft. Exchange is off."
+        compose.mainClock.autoAdvance = false
+        show(mode = mode)
+        val heading = compose.onNodeWithContentDescription("Meet. Compare. Decide.")
+        compose.mainClock.advanceTimeBy(2200)
+        compose.onNodeWithText(mode).assertDoesNotExist()
+        val position = heading.fetchSemanticsNode().boundsInRoot.top
+        compose.mainClock.advanceTimeBy(800)
+        compose.onNodeWithText(mode).assertIsDisplayed()
+        assertEquals(position, heading.fetchSemanticsNode().boundsInRoot.top, 1f)
     }
 
     @Test
@@ -345,5 +314,58 @@ class WelcomeTest {
         compose.onNodeWithText("Разобрать ответ").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("К хранилищу").performScrollTo().assertIsDisplayed()
         compose.onRoot().assertAccessible()
+    }
+}
+
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w390dp-h780dp")
+class WelcomeDrawingTest {
+    @get:Rule val compose = createComposeRule()
+
+    @Test
+    fun comparisonAndTransferKeepThePhonesInPlace() {
+        compose.setContent {
+            PactTheme(darkTheme = false) {
+                Column(Modifier.background(MaterialTheme.colorScheme.background)) {
+                    WelcomeDrawing(WelcomeStep.Pair) {
+                        WelcomeFrame(WelcomePose(WelcomeStep.Pair, 3f))
+                    }
+                    WelcomeDrawing(WelcomeStep.Pair) {
+                        WelcomeFrame(WelcomePose(WelcomeStep.Pair, 5f))
+                    }
+                    for (page in listOf(WelcomeStep.Request, WelcomeStep.Reply)) {
+                        WelcomeDrawing(page) { WelcomeFrame(WelcomePose(page, 2f)) }
+                        WelcomeDrawing(page) { WelcomeFrame(WelcomePose(page, 3f)) }
+                        WelcomeDrawing(page) { WelcomeFrame(WelcomePose(page, 5f)) }
+                    }
+                }
+            }
+        }
+        compose.onRoot().captureRoboImage("src/test/screenshots/welcome_transfers.png")
+    }
+
+    @Test
+    fun everyHandoffHasAnIntermediateVectorFrame() {
+        compose.setContent {
+            PactTheme(darkTheme = false) {
+                Column(Modifier.background(MaterialTheme.colorScheme.background)) {
+                    for (page in
+                        WelcomeStep.entries.filter {
+                            it != WelcomeStep.Decide && it.next != null
+                        }) {
+                        val next = checkNotNull(page.next)
+                        WelcomeDrawing(next) {
+                            WelcomeFrame.between(
+                                WelcomePose(page, page.cues.size.toFloat()),
+                                WelcomePose(next),
+                                0.5f,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        compose.onRoot().captureRoboImage("src/test/screenshots/welcome_transitions.png")
     }
 }
