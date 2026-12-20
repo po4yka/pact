@@ -91,6 +91,19 @@ internal class RadioSession(
     }
 }
 
+private fun radioPermissions(central: Boolean): Array<String> =
+    if (central) arrayOf(BLUETOOTH_CONNECT, BLUETOOTH_SCAN, CAMERA)
+    else arrayOf(BLUETOOTH_CONNECT, BLUETOOTH_ADVERTISE)
+
+internal fun radioPermissionError(central: Boolean?, grants: Map<String, Boolean>): Int? {
+    if (central == null) return R.string.radio_denied
+    return when (radioPermissions(central).firstOrNull { grants[it] != true }) {
+        null -> null
+        CAMERA -> R.string.pairing_camera_denied
+        else -> R.string.radio_denied
+    }
+}
+
 @Composable
 internal fun RadioActions(
     ui: RadioUi,
@@ -105,16 +118,12 @@ internal fun RadioActions(
         rememberLauncherForActivityResult(RequestMultiplePermissions()) { grants ->
             val central = role
             role = null
-            if (central == null || grants.isEmpty() || grants.values.any { !it })
-                notice = R.string.radio_denied
-            else active = RadioSession(central, prepare)
+            notice = radioPermissionError(central, grants)
+            if (central != null && notice == null) active = RadioSession(central, prepare)
         }
     fun start(central: Boolean) {
         role = central
-        launcher.launch(
-            if (central) arrayOf(BLUETOOTH_CONNECT, BLUETOOTH_SCAN, CAMERA)
-            else arrayOf(BLUETOOTH_CONNECT, BLUETOOTH_ADVERTISE),
-        )
+        launcher.launch(radioPermissions(central))
     }
     TransferButton(if (prepare == null) R.string.radio_receive else R.string.radio_send) {
         beforeStart { start(false) }
@@ -122,7 +131,9 @@ internal fun RadioActions(
     TransferButton(if (prepare == null) R.string.radio_scan_receive else R.string.radio_scan_send) {
         beforeStart { start(true) }
     }
-    TransferNotice(notice) { notice = null }
+    if (notice == R.string.pairing_camera_denied) {
+        CameraSettingsDialog({ notice = null }) { notice = R.string.radio_failed }
+    } else TransferNotice(notice) { notice = null }
     active?.let { session ->
         RadioDialog(
             ui,
