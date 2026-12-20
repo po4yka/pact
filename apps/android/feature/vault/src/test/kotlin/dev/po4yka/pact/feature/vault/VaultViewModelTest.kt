@@ -388,6 +388,8 @@ private class RecordingVault : VaultSession {
 
     override suspend fun prepareJournal() = answer.await()
 
+    override suspend fun cleanJournal() = answer.await()
+
     override suspend fun verifyRecipientSeed() = unlockVault()
 
     override suspend fun rotateRecipientSeed(): VaultStatus {
