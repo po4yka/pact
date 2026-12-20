@@ -87,6 +87,7 @@ private fun rememberSettlement(
 
 /** Direct manipulation in About. The caller supplies a fraction of the available travel. */
 @Composable
+@NonRestartableComposable
 public fun TokenDisc(separation: () -> Float, modifier: Modifier = Modifier) {
     DiscFace(
         stage = 0,
