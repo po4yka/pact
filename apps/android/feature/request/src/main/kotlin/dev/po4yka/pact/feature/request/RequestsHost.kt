@@ -234,7 +234,7 @@ private fun PaymentRoute(
         close = model::back,
         modifier = modifier,
         contact = screen.contact.label,
-        send = { draft, deferred -> model.sendPayment(screen, draft, deferred) },
+        send = { draft, deferred -> model.drafts.sendPayment(screen, draft, deferred) },
     )
 }
 

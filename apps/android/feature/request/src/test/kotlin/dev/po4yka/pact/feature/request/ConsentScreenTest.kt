@@ -70,7 +70,7 @@ class ConsentScreenTest {
         compose.runOnIdle { model.unlock() }
         compose.runOnIdle { model.select(directory.first) }
         compose.runOnIdle { model.cancel() }
-        compose.runOnIdle { model.propose() }
+        compose.runOnIdle { model.drafts.propose() }
         return model
     }
 
@@ -228,7 +228,7 @@ class ConsentEditorTest {
         runCurrent()
         model.cancel()
         runCurrent()
-        model.propose()
+        model.drafts.propose()
         val original = model.route.value as RequestRoute.Proposal
         val terms = Consent.Device(DeviceChange.Admission, "A", "ABCD")
         model.back()
@@ -236,16 +236,16 @@ class ConsentEditorTest {
         runCurrent()
         model.cancel()
         runCurrent()
-        model.propose()
+        model.drafts.propose()
         val selected = model.route.value as RequestRoute.Proposal
-        model.sendConsent(original, terms)
+        model.drafts.sendConsent(original, terms)
         runCurrent()
         assertTrue(sent.isEmpty())
-        model.sendConsent(selected, terms)
+        model.drafts.sendConsent(selected, terms)
         runCurrent()
         assertEquals(listOf("B"), sent)
         model.lock()
-        model.sendConsent(selected, terms)
+        model.drafts.sendConsent(selected, terms)
         runCurrent()
         assertEquals(listOf("B"), sent)
     }

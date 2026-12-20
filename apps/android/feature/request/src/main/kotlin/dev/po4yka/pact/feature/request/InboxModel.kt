@@ -2,9 +2,7 @@
 
 package dev.po4yka.pact.feature.request
 
-import dev.po4yka.pact.core.ffi.Consent
 import dev.po4yka.pact.core.ffi.DecisionFailure
-import dev.po4yka.pact.core.ffi.PaymentInput
 import dev.po4yka.pact.core.ffi.PersistentRequests
 import dev.po4yka.pact.core.ffi.PreparedRequest
 import dev.po4yka.pact.core.ffi.RequestException
@@ -54,6 +52,9 @@ class InboxModel(
     private val directory =
         InboxDirectory(persistent, contents, mutableState, mutableRoute, book, ::launchExclusive)
 
+    internal val drafts =
+        InboxDrafts(book, mutableRoute, persistent, { !busy && contents.canSend }, ::sendRequest)
+
     internal val pendingBadge
         get() = directory.pendingBadge
 
@@ -95,30 +96,6 @@ class InboxModel(
      * Rust core allows one operation, and it ends the session when a second one starts.
      */
     fun sendContactCheck() = sendRequest { session.request() }
-
-    internal fun sendDeferredCheck(displayed: ContactBook) {
-        withSelection(displayed) {
-            if (displayed.selected != null)
-                sendRequest { checkNotNull(persistent).requestDeferred(null) }
-        }
-    }
-
-    internal fun sendPayment(
-        screen: RequestRoute.Payment,
-        draft: PaymentInput,
-        deferred: Boolean = false,
-    ) {
-        if (screen === route.value && screen.contact === book.value?.selected)
-            sendRequest {
-                val api = checkNotNull(persistent)
-                if (deferred) api.requestDeferred(draft) else api.requestPayment(draft)
-            }
-    }
-
-    internal fun sendConsent(screen: RequestRoute.Proposal, terms: Consent) {
-        if (screen === route.value && screen.contact === book.value?.selected)
-            sendRequest { checkNotNull(persistent).requestConsent(terms) }
-    }
 
     private fun sendRequest(sign: suspend () -> ByteArray) {
         dismissMessage()
@@ -388,19 +365,6 @@ class InboxModel(
     internal fun journal() = directory.journal()
 
     internal fun clearHistory() = directory.clearHistory()
-
-    internal fun propose() {
-        val current = book.value ?: return
-        val selected = current.selected ?: return
-        if (!busy && contents.canSend && route.value == RequestRoute.Inbox)
-            mutableRoute.value = RequestRoute.Proposal(selected, current.devices)
-    }
-
-    internal fun payment() {
-        val selected = book.value?.selected ?: return
-        if (!busy && contents.canSend && route.value == RequestRoute.Inbox)
-            mutableRoute.value = RequestRoute.Payment(selected)
-    }
 
     internal fun exportRevocation() = directory.withBook {
         try {
