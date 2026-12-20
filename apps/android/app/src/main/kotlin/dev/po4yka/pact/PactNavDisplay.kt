@@ -113,6 +113,11 @@ private val NavKey.destination: NavKey
             else -> this
         }
 
+/**
+ * Shows the destinations of the app in a navigation suite. [adaptiveInfo] selects the type of the
+ * suite ([navigationSuiteType]). A test sets it to give a posture, for example the tabletop
+ * posture.
+ */
 @Suppress("LongMethod")
 @Composable
 fun PactNavDisplay(
@@ -120,6 +125,7 @@ fun PactNavDisplay(
     modifier: Modifier = Modifier,
     vaultRequests: Int = 0,
     transferRequests: Int = 0,
+    adaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfoV2(),
     contacts: (@Composable (onTask: (Boolean) -> Unit) -> Unit)? = null,
     requests: (@Composable (onTask: (Boolean) -> Unit) -> Unit)? = null,
     content: @Composable (welcome: WelcomeActions) -> Unit,
@@ -141,6 +147,7 @@ fun PactNavDisplay(
     PactDestinations(
         current,
         select,
+        adaptiveInfo,
         modifier,
         showNavigation = !taskScreen && !(current == VaultKey && welcomeVisible),
     ) { split ->
@@ -219,11 +226,12 @@ internal fun navigationSuiteType(adaptiveInfo: WindowAdaptiveInfo): NavigationSu
 private fun PactDestinations(
     current: NavKey,
     select: (NavKey) -> Unit,
+    adaptiveInfo: WindowAdaptiveInfo,
     modifier: Modifier = Modifier,
     showNavigation: Boolean = true,
     content: @Composable (Boolean) -> Unit,
 ) {
-    val suiteType = navigationSuiteType(currentWindowAdaptiveInfoV2())
+    val suiteType = navigationSuiteType(adaptiveInfo)
     NavigationSuiteScaffold(
         navigationSuiteItems = {
             destinations.forEach { item ->

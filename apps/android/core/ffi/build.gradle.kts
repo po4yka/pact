@@ -8,6 +8,7 @@ plugins {
 
 android {
     namespace = "dev.po4yka.pact.core.ffi"
+    defaultConfig { testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
 }
 
 dependencies {
@@ -15,4 +16,6 @@ dependencies {
     implementation(project(":core:ffi:bindings"))
     implementation("${libs.jna.get()}@aar")
     implementation(libs.kotlinx.coroutines.android)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.ext.junit)
 }

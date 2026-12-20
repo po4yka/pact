@@ -240,6 +240,7 @@ private fun CodeChoices(
     accent: State<Float>,
     onChoose: (Int) -> Unit,
 ) {
+    val surface = practiceGroupColor()
     val highlight = MaterialTheme.colorScheme.secondaryContainer
     PracticeGroup {
         exercise.rows.forEachIndexed { index, row ->
@@ -249,7 +250,11 @@ private fun CodeChoices(
                 onClick = if (answer == null) ({ onChoose(number) }) else null,
                 modifier =
                     if (answer != null && number == exercise.difference)
-                        Modifier.drawBehind { drawRect(highlight, alpha = accent.value) }
+                        Modifier.drawBehind {
+                            drawRect(
+                                practiceHighlight(surface, highlight, accent.value),
+                            )
+                        }
                     else Modifier,
             ) {
                 CodeRow(number, row)
