@@ -45,8 +45,10 @@ class NoPlayServicesBindingTest {
     fun otherServicesAreBound() {
         val other = Intent("action").setPackage("dev.po4yka.pact")
 
-        assertEquals(listOf(true, true, true, true), bindAllWays(other))
-        assertEquals(4, base.bindings)
+        val bound = bindAllWays(other)
+
+        assertEquals(listOf(true, true, true, true), bound)
+        assertEquals(bound.size, base.bindings)
     }
 
     private fun bindAllWays(intent: Intent): List<Boolean> {

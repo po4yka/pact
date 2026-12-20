@@ -23,7 +23,6 @@ import com.google.zxing.qrcode.QRCodeReader
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.Executor
 import java.util.concurrent.TimeUnit
-import java.util.concurrent.TimeoutException
 
 /**
  * The luminance plane of one camera frame: [width] x [height] pixels, [rowStride] bytes for each
@@ -219,17 +218,15 @@ internal class MlKitQrDecoder(context: Context) : QrDecoder {
                 InputImage.fromByteArray(image, width, height, 0, InputImage.IMAGE_FORMAT_NV21)
             Tasks.await(scanner.process(input), SCAN_TIMEOUT_SECONDS, TimeUnit.SECONDS)
                 .firstNotNullOfOrNull { it.rawValue }
-        } catch (failure: ExecutionException) {
-            throw QrDecoderUnavailable(failure.cause ?: failure)
-        } catch (failure: TimeoutException) {
-            image = ByteArray(0)
-            throw QrDecoderUnavailable(failure)
-        } catch (failure: RuntimeException) {
-            throw QrDecoderUnavailable(failure)
         } catch (_: InterruptedException) {
             image = ByteArray(0)
             Thread.currentThread().interrupt()
             null
+        } catch (failure: ExecutionException) {
+            throw QrDecoderUnavailable(failure.cause ?: failure)
+        } catch (failure: Exception) {
+            image = ByteArray(0)
+            throw QrDecoderUnavailable(failure)
         }
     }
 
