@@ -207,8 +207,9 @@ private class RustVaultSession(private val handle: VaultHandle) : VaultSession {
 
     override suspend fun createVault(): VaultStatus = execute { it.createVault() }
 
-    override suspend fun unlockVault(): VaultStatus =
-        execute { it.unlockVault(Instant.now().epochSecond.coerceAtLeast(0).toULong()) }
+    override suspend fun unlockVault(): VaultStatus = execute {
+        it.unlockVault(Instant.now().epochSecond.coerceAtLeast(0).toULong())
+    }
 
     override suspend fun rotateDek(): VaultStatus = execute { it.rotateDek() }
 
