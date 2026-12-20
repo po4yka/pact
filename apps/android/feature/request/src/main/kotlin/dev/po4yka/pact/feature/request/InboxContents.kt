@@ -196,7 +196,6 @@ internal class InboxContents(
             it.deviceId == (requested?.deviceId ?: current) && it.access != ContactAccess.Paused
         }
         val active = selected?.let { engine.select(it) }
-        // A delivery rechecks the selected device without adding a journal entry.
         clear(mutableState.value.historyCount)
         mutableBook.value = ContactBook(devices, active?.contact, hasIdentity)
         if (active != null) resume(active)
