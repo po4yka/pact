@@ -27,6 +27,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 
+private const val MAX_HORIZONTAL_TRAVEL_FRACTION = 0.038f
+private const val MAX_VERTICAL_TRAVEL_FRACTION = 0.075f
+private const val MAX_ROTATION_DEGREES = 1.15f
+private const val INACTIVE_HALF_ALPHA = 0.52f
+private const val COLOR_OFFSET_COLUMN = 4
+private const val HIGH_CONTRAST_SCALE = 1.2f
+private const val HIGH_CONTRAST_OFFSET = -25.5f
+
 /** The split agreement at rest. */
 @Composable
 @NonRestartableComposable
@@ -103,28 +111,11 @@ internal fun DiscFace(
             else -> 0f
         }
     val tone by animateFloatAsState(emphasis, motion.fastEffectsSpec(), label = "Comparison half")
-    val contrast =
-        remember(environment.highContrast) {
-            if (environment.highContrast) {
-                val matrix = ColorMatrix()
-                for (channel in 0..2) {
-                    matrix[channel, channel] = 1.2f
-                    matrix[channel, 4] = -25.5f
-                }
-                ColorFilter.colorMatrix(matrix)
-            } else null
-        }
+    val contrast = remember(environment.highContrast) { sealContrast(environment.highContrast) }
     Box(modifier.aspectRatio(1f)) {
         for (upper in listOf(true, false)) {
-            val resource =
-                when {
-                    upper && dark -> R.drawable.pact_north_dark
-                    upper -> R.drawable.pact_north
-                    dark -> R.drawable.pact_south_dark
-                    else -> R.drawable.pact_south
-                }
             Image(
-                painter = painterResource(resource),
+                painter = painterResource(sealResource(upper, dark)),
                 contentDescription = null,
                 colorFilter = contrast,
                 modifier =
@@ -132,16 +123,36 @@ internal fun DiscFace(
                         val direction = if (upper) -1f else 1f
                         val amount = spread().coerceIn(0f, 1f)
                         val shift = amount * amount * (2f - amount)
-                        translationX = size.width * direction * shift * 0.038f
-                        translationY = size.height * direction * amount * 0.075f
-                        rotationZ = direction * shift * 1.15f
+                        translationX =
+                            size.width * direction * shift * MAX_HORIZONTAL_TRAVEL_FRACTION
+                        translationY =
+                            size.height * direction * amount * MAX_VERTICAL_TRAVEL_FRACTION
+                        rotationZ = direction * shift * MAX_ROTATION_DEGREES
                         val active = if (environment.motion) tone else emphasis
                         val muted = (-direction * active).coerceIn(0f, 1f)
-                        alpha = 1f - muted * (1f - 0.52f)
+                        alpha = 1f - muted * (1f - INACTIVE_HALF_ALPHA)
                     },
             )
         }
     }
+}
+
+private fun sealResource(upper: Boolean, dark: Boolean): Int =
+    when {
+        upper && dark -> R.drawable.pact_north_dark
+        upper -> R.drawable.pact_north
+        dark -> R.drawable.pact_south_dark
+        else -> R.drawable.pact_south
+    }
+
+private fun sealContrast(highContrast: Boolean): ColorFilter? {
+    if (!highContrast) return null
+    val matrix = ColorMatrix()
+    for (channel in 0..2) {
+        matrix[channel, channel] = HIGH_CONTRAST_SCALE
+        matrix[channel, COLOR_OFFSET_COLUMN] = HIGH_CONTRAST_OFFSET
+    }
+    return ColorFilter.colorMatrix(matrix)
 }
 
 /** Only the current code's accepted, zero-based part indices can advance the indicator. */
