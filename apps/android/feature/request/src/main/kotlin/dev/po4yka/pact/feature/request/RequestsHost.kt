@@ -58,14 +58,7 @@ fun RequestsHost(
             InboxRoute(model, onEndSession, pairing != null, modifier, directory, transfers)
         is RequestRoute.Proposal ->
             ConsentScreen(current, model, modifier.backPreview(backProgress))
-        is RequestRoute.Payment ->
-            PaymentScreen(
-                preview = checkNotNull(model.persistent)::preview,
-                close = model::back,
-                modifier = modifier.backPreview(backProgress),
-                contact = current.contact.label,
-                send = { draft, deferred -> model.sendPayment(current, draft, deferred) },
-            )
+        is RequestRoute.Payment -> PaymentRoute(model, current, modifier.backPreview(backProgress))
         is RequestRoute.History ->
             HistoryScreen(current.records, model, modifier.backPreview(backProgress))
         is RequestRoute.Export ->
@@ -77,13 +70,7 @@ fun RequestsHost(
             )
         is RequestRoute.Review -> ReviewRoute(model, current, modifier.backPreview(backProgress))
         is RequestRoute.Result ->
-            ResultScreen(
-                current.result,
-                model::back,
-                modifier.backPreview(backProgress),
-                haptics = haptics,
-                remote = model.book.collectAsState().value?.selected?.remote,
-            )
+            ResultRoute(model, current, modifier.backPreview(backProgress), haptics)
         is RequestRoute.Send ->
             SendRoute(model, current, transfers, modifier.backPreview(backProgress))
         is RequestRoute.Pairing ->
@@ -136,7 +123,8 @@ private fun InboxRoute(
         unlocked = book != null,
         hasDevices = book?.devices?.isNotEmpty() == true,
     ) {
-        if (model.hasDirectory) savedActions(model, book, state, canPair, directory, tools)
+        if (model.hasDirectory)
+            savedActions(model, book, state, SavedActions(canPair, directory, tools))
     }
 }
 
@@ -177,6 +165,33 @@ private fun PairingRoute(
         slots.qrMatrix,
         slots.scanner,
         modifier,
+    )
+}
+
+@Composable
+private fun PaymentRoute(model: InboxModel, current: RequestRoute.Payment, modifier: Modifier) {
+    PaymentScreen(
+        preview = checkNotNull(model.persistent)::preview,
+        close = model::back,
+        modifier = modifier,
+        contact = current.contact.label,
+        send = { draft, deferred -> model.sendPayment(current, draft, deferred) },
+    )
+}
+
+@Composable
+private fun ResultRoute(
+    model: InboxModel,
+    current: RequestRoute.Result,
+    modifier: Modifier,
+    haptics: Boolean,
+) {
+    ResultScreen(
+        current.result,
+        model::back,
+        modifier,
+        haptics = haptics,
+        remote = model.book.collectAsState().value?.selected?.remote,
     )
 }
 

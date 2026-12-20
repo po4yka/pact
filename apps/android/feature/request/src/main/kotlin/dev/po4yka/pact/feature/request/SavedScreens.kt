@@ -43,9 +43,7 @@ internal fun LazyListScope.savedActions(
     model: InboxModel,
     book: ContactBook?,
     state: InboxState,
-    canPair: Boolean,
-    directory: Boolean,
-    tools: TransferSlots?,
+    actions: SavedActions,
 ) {
     if (book == null) {
         item {
@@ -55,12 +53,12 @@ internal fun LazyListScope.savedActions(
         }
         return
     }
-    if (tools != null) item { tools.receive(book, directory) }
-    if (state.hasContact && !directory) {
+    actions.tools?.let { tools -> item { tools.receive(book, actions.directory) } }
+    if (state.hasContact && !actions.directory) {
         item { key(book) { SelectedContactActions(model, book, state) } }
     }
     savedDevices(model, book)
-    if (canPair && (state.hasContact || directory)) {
+    if (actions.canPair && (state.hasContact || actions.directory)) {
         item {
             OutlinedButton(
                 model::startPairing,

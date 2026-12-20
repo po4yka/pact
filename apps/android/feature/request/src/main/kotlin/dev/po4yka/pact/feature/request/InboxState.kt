@@ -104,3 +104,9 @@ data class InboxActions(
     val endSession: (() -> Unit)? = null,
     val pair: (() -> Unit)? = null,
 )
+
+internal class SavedActions(
+    val canPair: Boolean,
+    val directory: Boolean,
+    val tools: TransferSlots?,
+)
