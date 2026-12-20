@@ -21,6 +21,34 @@ import dev.po4yka.pact.core.ffi.DeviceRotation
 import dev.po4yka.pact.core.ffi.RotationPhase
 import dev.po4yka.pact.core.ffi.SavedContact
 
+private class RotationSelection(private val devices: DeviceEnrollment) {
+    var contact by mutableStateOf<SavedContact?>(null)
+        private set
+
+    var step by mutableStateOf<DeviceRotation?>(null)
+        private set
+
+    fun clear() {
+        contact = null
+        step = null
+    }
+
+    suspend fun select(peer: SavedContact) {
+        step = devices.currentRotation(peer)
+        contact = peer
+    }
+
+    suspend fun start(peer: SavedContact) {
+        step = null
+        step = devices.startRotation(peer)
+    }
+
+    suspend fun advance(peer: SavedContact, packet: ByteArray) {
+        step = null
+        step = devices.advanceRotation(peer, packet)
+    }
+}
+
 @Composable
 internal fun RotationActions(
     book: ContactBook,
@@ -30,19 +58,14 @@ internal fun RotationActions(
     output: (DeviceDocument) -> Unit,
 ) {
     var generation by remember(book) { mutableStateOf<DeviceGeneration?>(null) }
-    var selected by remember(book) { mutableStateOf<SavedContact?>(null) }
-    var step by remember(book) { mutableStateOf<DeviceRotation?>(null) }
+    val selection = remember(book, devices) { RotationSelection(devices) }
     TransferButton(R.string.rotation_title) {
-        step = null
-        selected = null
+        selection.clear()
         if (generation != null) generation = null
         else
             operation.run(R.string.rotation_failure) {
                 val keys = devices.deviceRotation()
-                if (resume != null) {
-                    step = devices.currentRotation(resume)
-                    selected = resume
-                }
+                if (resume != null) selection.select(resume)
                 generation = keys
             }
     }
@@ -55,21 +78,17 @@ internal fun RotationActions(
         if (resume == null) {
             GenerationControls(keys.generation, keys.count, keys.overlap) { emergency ->
                 operation.run(R.string.rotation_failure) {
-                    step = null
+                    selection.clear()
                     generation = devices.startDeviceRotation(emergency)
                 }
             }
             RotationTargets(book, keys) { contact ->
-                step = null
-                operation.run(R.string.rotation_failure) {
-                    step = devices.currentRotation(contact)
-                    selected = contact
-                }
+                selection.clear()
+                operation.run(R.string.rotation_failure) { selection.select(contact) }
             }
         }
-        val contact = selected
-        val display = step
-        if (contact == null || display == null) return@DeviceTask
+        val contact = selection.contact ?: return@DeviceTask
+        val display = selection.step ?: return@DeviceTask
         key(contact, display) {
             RotationStep(
                 contact,
@@ -77,12 +96,10 @@ internal fun RotationActions(
                 output,
                 keys.generation == 1uL || keys.needsOffer(contact),
             ) {
-                step = null
-                operation.run(R.string.rotation_failure) { step = devices.startRotation(contact) }
+                operation.run(R.string.rotation_failure) { selection.start(contact) }
             }
             OpenRotationDocument(contact, operation) { packet ->
-                step = null
-                step = devices.advanceRotation(contact, packet)
+                selection.advance(contact, packet)
                 generation = devices.deviceRotation()
             }
         }

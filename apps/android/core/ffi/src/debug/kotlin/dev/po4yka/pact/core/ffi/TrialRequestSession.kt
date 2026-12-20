@@ -192,13 +192,7 @@ internal class TrialRequestSession(
     }
 
     override suspend fun exportArchive(haptics: Boolean): PortableArchive = call {
-        val archive = it.exportArchive(haptics)
-        try {
-            PortableArchive(archive.file(), archive)
-        } catch (error: TrialException) {
-            archive.close()
-            throw error
-        }
+        it.exportArchive(haptics).portable()
     }
 
     override suspend fun checkArchive(file: ByteArray): Unit =
@@ -351,17 +345,7 @@ internal class TrialRequestSession(
             if (command == RemoteCommand.CREATE || command == RemoteCommand.OPEN)
                 offerDeviceName(deviceNames())
             else text
-        val run = {
-            RemoteProgress(
-                exchange.remotePair(
-                    command.trial(),
-                    bytes,
-                    name,
-                    witness?.id() ?: byteArrayOf(),
-                    native,
-                ),
-            )
-        }
+        val run = { exchange.remoteProgress(command, bytes, name, witness, native) }
         when (command) {
             RemoteCommand.SIGN -> signing(SigningAction.RemoteProof, run)
             RemoteCommand.ENDORSE -> signing(SigningAction.Witness, run)

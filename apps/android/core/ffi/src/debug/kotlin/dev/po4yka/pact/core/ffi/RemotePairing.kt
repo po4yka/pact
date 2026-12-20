@@ -2,6 +2,8 @@
 
 package dev.po4yka.pact.core.ffi
 
+import dev.po4yka.pact.core.ffi.generated.trial.TrialExchange
+import dev.po4yka.pact.core.ffi.generated.trial.TrialManagement
 import dev.po4yka.pact.core.ffi.generated.trial.TrialRemoteAction
 import dev.po4yka.pact.core.ffi.generated.trial.TrialRemoteView
 import java.util.Date
@@ -38,3 +40,12 @@ public interface RemotePairing {
         witness: SavedContact? = null,
     ): RemoteProgress
 }
+
+internal fun TrialExchange.remoteProgress(
+    command: RemoteCommand,
+    bytes: ByteArray,
+    text: String,
+    witness: SavedContact?,
+    signer: TrialManagement,
+): RemoteProgress =
+    RemoteProgress(remotePair(command.trial(), bytes, text, witness?.id() ?: byteArrayOf(), signer))
