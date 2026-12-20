@@ -10,7 +10,7 @@ public enum VaultAction: Sendable {
     case rotateRecipientSeed
     case verifyRecipientSeed
     case setLabel(String)
-    case prepareJournal
+    case prepareJournal, cleanJournal
 }
 
 /// The immutable values that Rust returns after it verifies the committed vault.
@@ -27,6 +27,9 @@ public struct VaultStatus: Equatable, Sendable {
 
     /// Nil for a legacy manifest. Only an unlocked session has a view.
     public let journal: [VaultContact]?
+
+    /// The limits and reservations checked by the journal writer.
+    public internal(set) var capacity: VaultCapacity?
 
     /// Creates a verified view model or a sample for a test.
     public init(
@@ -87,6 +90,8 @@ public struct VaultContact: Sendable, Equatable {
     public let label: String
     /// Last committed access for this relationship.
     public let access: Access
+    /// The sequence of local access changes.
+    public let trustHistory: [Access]
     /// Operations in commit order.
     public let operations: [VaultRecord]
 }
@@ -102,6 +107,14 @@ public struct VaultRecord: Sendable, Equatable {
     public let incoming: Bool
     /// The exclusive deadline in Unix seconds.
     public let deadline: UInt64
+    /// Guidance from the Rust state machine. No action here can sign a decision.
+    public enum Next: Sendable, Equatable {
+        case review, waitForReply, retryDelivery, inspect, none, reopenVault, resolveTrust
+    }
+    /// The safe next step when exchange is available.
+    public let next: Next
+    /// The entry remains after its sensitive content was removed.
+    public let bodiesRemoved: Bool
     /// Saved state on the device.
     public let phase: Phase
 }
@@ -115,20 +128,23 @@ extension VaultStatus {
             retiringGeneration: result.retiringGeneration,
             journal: result.journal?.map(VaultContact.init)
         )
+        capacity = result.journalCapacity.map(VaultCapacity.init)
     }
 }
 
 extension VaultContact {
     init(_ contact: PactCoreBindings.JournalContact) {
-        let restriction: Access =
-            switch contact.access {
+        func access(_ value: PactCoreBindings.JournalAccess) -> Access {
+            switch value {
             case .active: .active
             case .suspended: .suspended
             case .revoked: .revoked
             }
+        }
         self.init(
             label: contact.label,
-            access: restriction,
+            access: access(contact.access),
+            trustHistory: contact.trustHistory.map(access),
             operations: contact.operations.map(VaultRecord.init)
         )
     }
@@ -146,6 +162,56 @@ extension VaultRecord {
             case .expired: .expired
             case .invalidated: .invalidated
             }
-        self.init(incoming: operation.incoming, deadline: operation.deadline, phase: state)
+        let next: Next =
+            switch operation.nextAction {
+            case .review: .review
+            case .waitForReply: .waitForReply
+            case .retryDelivery: .retryDelivery
+            case .inspect: .inspect
+            case .none: .none
+            case .reopenVault: .reopenVault
+            case .resolveTrust: .resolveTrust
+            }
+        self.init(
+            incoming: operation.incoming,
+            deadline: operation.deadline,
+            next: next,
+            bodiesRemoved: operation.bodiesRemoved,
+            phase: state
+        )
+    }
+}
+
+/// Counters from the unlocked, verified journal.
+public struct VaultCapacity: Equatable, Sendable {
+    /// Committed event count.
+    public let events: UInt32
+    /// Maximum event count.
+    public let eventLimit: UInt32
+    /// Events reserved for decisions and revocations.
+    public let reservedEvents: UInt32
+    /// Encoded byte count.
+    public let bytes: UInt32
+    /// Maximum encoded byte count.
+    public let byteLimit: UInt32
+    /// Bytes reserved for pending operations.
+    public let reservedBytes: UInt32
+    /// Bytes eligible for removal.
+    public let removableBytes: UInt32
+    /// Retention in days.
+    public let retentionDays: UInt32
+    /// Whether the writer reports capacity pressure.
+    public let nearLimit: Bool
+
+    init(_ value: PactCoreBindings.JournalCapacity) {
+        events = value.events
+        eventLimit = value.eventLimit
+        reservedEvents = value.reservedEvents
+        bytes = value.bytes
+        byteLimit = value.byteLimit
+        reservedBytes = value.reservedBytes
+        removableBytes = value.removableBytes
+        retentionDays = value.retentionDays
+        nearLimit = value.nearLimit
     }
 }

@@ -16,6 +16,9 @@ struct VaultJournalView: View {
                 Text(vaultText("This journal shows local records only. Public exchange is off."))
                 if contacts.isEmpty { Text(vaultText("No local contacts.")) }
             }
+            if let capacity = status.capacity {
+                JournalUsage(model: model, status: status, capacity: capacity)
+            }
             ForEach(contacts.indices, id: \.self) { index in
                 contact(contacts[index])
             }
@@ -61,6 +64,15 @@ struct VaultJournalView: View {
         Section {
             Text(verbatim: contact.label).font(.headline)
             Text(contact.access.title)
+            if !contact.trustHistory.isEmpty {
+                DisclosureGroup {
+                    ForEach(contact.trustHistory.indices, id: \.self) { index in
+                        Text(contact.trustHistory[index].title)
+                    }
+                } label: {
+                    Text(vaultText("Access history"))
+                }
+            }
             ForEach(contact.operations.indices.reversed(), id: \.self) { index in
                 operation(contact.operations[index])
             }
@@ -70,6 +82,8 @@ struct VaultJournalView: View {
 
     private func operation(_ record: VaultRecord) -> some View {
         DisclosureGroup {
+            if let guidance = record.next.guidance { Text(guidance) }
+            if record.bodiesRemoved { Text(vaultText("Expired content removed.")) }
             Text(record.incoming ? vaultText("Received request") : vaultText("Sent request"))
             LabeledContent {
                 Text(
@@ -105,6 +119,73 @@ extension VaultRecord.Phase {
         case .cancelled: vaultText("Cancelled")
         case .expired: vaultText("Expired")
         case .invalidated: vaultText("Invalidated by a trust change")
+        }
+    }
+}
+
+extension VaultRecord.Next {
+    var guidance: LocalizedStringResource? {
+        switch self {
+        case .review: vaultText("A new review is required. No answer has been saved.")
+        case .waitForReply: vaultText("Wait for an answer. Do not repeat the request.")
+        case .retryDelivery:
+            vaultText("An answer was saved. Do not sign again. Delivery is unavailable here.")
+        case .inspect: vaultText("Check the saved result.")
+        case .none: nil
+        case .reopenVault: vaultText("Lock and reopen the vault to check the saved state.")
+        case .resolveTrust: vaultText("Resolve the access restriction before a new request.")
+        }
+    }
+}
+
+private struct JournalUsage: View {
+    let model: VaultModel
+    let status: VaultStatus
+    let capacity: VaultCapacity
+    @State private var cleaning = false
+    @Environment(\.scenePhase) private var phase
+
+    var body: some View {
+        Section {
+            if capacity.nearLimit {
+                Text(vaultText("The journal is almost full. A new entry may not fit."))
+                    .font(.headline)
+            }
+            count(vaultText("Events"), capacity.events, capacity.eventLimit)
+            count(vaultText("Bytes"), capacity.bytes, capacity.byteLimit)
+            count(vaultText("Reserved events"), capacity.reservedEvents)
+            count(vaultText("Reserved bytes"), capacity.reservedBytes)
+            count(vaultText("Retention in days"), capacity.retentionDays)
+            count(vaultText("Bytes eligible for removal"), capacity.removableBytes)
+            if capacity.removableBytes > 0 {
+                Button(vaultText("Remove expired content")) { cleaning = true }
+            }
+            if model.completed == .cleanJournal { Text(vaultText("Expired content removed.")) }
+        } header: {
+            Text(vaultText("Journal capacity"))
+        } footer: {
+            Text(vaultText("Cleanup keeps the history of decisions and does not free event slots."))
+        }
+        .alert(Text(vaultText("Remove expired content?")), isPresented: $cleaning) {
+            Button(vaultText("Cancel"), role: .cancel) {}
+            Button(vaultText("Remove expired content"), role: .destructive) {
+                guard phase == .active, model.status == status else { return }
+                model.start(.cleanJournal)
+            }
+        } message: {
+            Text(vaultText("You cannot restore the removed request and reply data."))
+        }
+        .onChange(of: phase) { cleaning = false }
+    }
+
+    private func count(_ label: LocalizedStringResource, _ used: UInt32, _ limit: UInt32? = nil)
+        -> some View
+    {
+        let maximum = limit.map { " / " + $0.formatted() } ?? ""
+        return LabeledContent {
+            Text(verbatim: used.formatted() + maximum).monospacedDigit()
+        } label: {
+            Text(label)
         }
     }
 }

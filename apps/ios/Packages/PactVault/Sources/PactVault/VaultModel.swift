@@ -6,7 +6,7 @@ public import PactCoreFFI
 /// Progress contains no private label and lasts only for the current call.
 enum VaultOperation: Equatable {
     case access(VaultEntry)
-    case saveName, rotateData, rotateRecipient, verifyRecipient, prepareJournal
+    case saveName, rotateData, rotateRecipient, verifyRecipient, prepareJournal, cleanJournal
 
     init(_ action: VaultAction, entry: VaultEntry?) {
         switch action {
@@ -17,6 +17,7 @@ enum VaultOperation: Equatable {
         case .rotateRecipientSeed: self = .rotateRecipient
         case .verifyRecipientSeed: self = .verifyRecipient
         case .prepareJournal: self = .prepareJournal
+        case .cleanJournal: self = .cleanJournal
         }
     }
 }
@@ -184,6 +185,7 @@ public final class VaultModel {
             guard case .unlock = action else { return false }
         }
         if case .prepareJournal = action { return status != nil && status?.journal == nil }
+        if case .cleanJournal = action { return (status?.capacity?.removableBytes ?? 0) > 0 }
         if case .setLabel = action, nameConflict { return false }
         return true
     }
