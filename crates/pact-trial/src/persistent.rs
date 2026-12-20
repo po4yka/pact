@@ -161,7 +161,9 @@ impl Session {
                 request.check_deadline(now)?;
                 if outbound {
                     self.operation = Operation::Pending(Box::new(request));
-                    resume.outgoing = Some(live.packet.clone());
+                    if !pin.rotation.retired_operation(&live.content) {
+                        resume.outgoing = Some(live.packet.clone());
+                    }
                 } else {
                     resume.review = Some(self.prepare(e, request, now)?);
                 }

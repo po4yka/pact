@@ -87,9 +87,9 @@ fn invitation_selects_a_distinct_service_before_connecting() {
     assert!(trial_radio_service("a".repeat(65)).is_err());
 }
 
-fn scan(kind: crate::TrialQrKind, bytes: Vec<u8>) -> Vec<u8> {
+fn scan(kind: crate::TrialQrKind, bytes: &[u8]) -> Vec<u8> {
     use crate::{TrialQrDecoder, TrialQrEncoder, TrialQrKind};
-    let frames = TrialQrEncoder::new(kind, bytes.clone()).unwrap();
+    let frames = TrialQrEncoder::new(kind, bytes.to_vec()).unwrap();
     let wrong = TrialQrDecoder::new(if kind == TrialQrKind::Reply {
         TrialQrKind::Capsule
     } else {
@@ -116,15 +116,13 @@ fn direct_qr_round_trip_uses_the_same_replay_boundary_as_a_file() {
     let id = a.link(&b).unwrap();
     let sent = a.selected(&id).request_payment(draft()).unwrap();
     let recipient = b.selected(&id);
-    let review = recipient
-        .review(scan(TrialQrKind::Capsule, sent.clone()))
-        .unwrap();
+    let review = recipient.review(scan(TrialQrKind::Capsule, &sent)).unwrap();
     let reply = recipient
         .decide(review.operation_id, TrialDecision::Decline)
         .unwrap();
     let result = a
         .selected(&id)
-        .accept(scan(TrialQrKind::Reply, reply.clone()))
+        .accept(scan(TrialQrKind::Reply, &reply))
         .unwrap();
     assert_eq!(result.decision, Some(TrialDecision::Decline));
     assert!(
