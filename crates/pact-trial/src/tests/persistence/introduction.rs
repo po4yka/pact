@@ -42,6 +42,10 @@ impl Circle {
     fn final_packet(&self) -> TrialIntroduction {
         self.admit();
         let request = self.start().unwrap();
+        let tasks = self.broker.open().recovery_tasks().unwrap();
+        assert_eq!(tasks.len(), 1);
+        assert_eq!(tasks[0].kind, crate::TrialRecoveryKind::Introduction);
+        assert_eq!(tasks[0].relationship_id, Vec::<u8>::new());
         assert_eq!(self.start().unwrap().packet, request.packet);
         let consent = accept(&self.contact, &self.original, request, 1);
         let disclosure = accept(&self.broker, &self.link, consent, 2);

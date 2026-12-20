@@ -201,26 +201,11 @@ private final class TestSlots: SecureStorage {
             )
         }
         let vault = try controller()
-        let created = try await vault.perform(.create)
-        #expect(created.keyGeneration == 1)
-        #expect(created.journal == nil)
-        #expect(try await vault.prepareJournal().journal == [])
-        #expect(try await vault.perform(.setLabel("Example label")).label == "Example label")
-        #expect(try await vault.perform(.verifyRecipientSeed).keyGeneration == 1)
-        #expect(try await vault.perform(.rotateDataKey).keyGeneration == 2)
+        let rotated = try await prepareAndRotate(vault)
         try vault.lock()
         let reopened = try controller()
         let status = try await reopened.perform(.unlock)
-        #expect(
-            status
-                == VaultStatus(
-                    keyGeneration: 2,
-                    label: "Example label",
-                    recipientGeneration: 1,
-                    retiringGeneration: nil,
-                    journal: []
-                )
-        )
+        #expect(status == rotated)
         #expect(try await reopened.perform(.verifyRecipientSeed) == status)
         try reopened.lock()
         let names = seen.withLock { $0 }
@@ -229,5 +214,29 @@ private final class TestSlots: SecureStorage {
                 "vault.sqlite3", "vault.sqlite3-wal", "vault.sqlite3-shm", "vault.lock",
             ])
         )
+    }
+
+    private func prepareAndRotate(_ vault: any PactVault) async throws -> VaultStatus {
+        let created = try await vault.perform(.create)
+        #expect(created.keyGeneration == 1)
+        #expect(created.journal == nil)
+        #expect(created.capacity == nil)
+        let prepared = try await vault.perform(.prepareJournal)
+        #expect(prepared.journal == [])
+        let usage = try #require(prepared.capacity)
+        #expect(usage.events == 0)
+        #expect(usage.retentionDays == 90)
+        #expect(usage.removableBytes == 0)
+        #expect(try await vault.perform(.cleanJournal) == prepared)
+        #expect(try await vault.perform(.setLabel("Example label")).label == "Example label")
+        #expect(try await vault.perform(.verifyRecipientSeed).keyGeneration == 1)
+        let rotated = try await vault.perform(.rotateDataKey)
+        #expect(rotated.keyGeneration == 2)
+        #expect(rotated.label == "Example label")
+        #expect(rotated.recipientGeneration == 1)
+        #expect(rotated.retiringGeneration == nil)
+        #expect(rotated.journal == [])
+        #expect(rotated.capacity == usage)
+        return rotated
     }
 }

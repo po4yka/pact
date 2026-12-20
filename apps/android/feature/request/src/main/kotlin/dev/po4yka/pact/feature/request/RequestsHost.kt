@@ -60,7 +60,12 @@ fun RequestsHost(
             ConsentScreen(current, model, modifier.backPreview(backProgress))
         is RequestRoute.Payment -> PaymentRoute(model, current, modifier.backPreview(backProgress))
         is RequestRoute.History ->
-            HistoryScreen(current.records, model, modifier.backPreview(backProgress))
+            HistoryScreen(
+                current.records,
+                model,
+                modifier.backPreview(backProgress),
+                current.contact,
+            )
         is RequestRoute.Export ->
             ExportRevocation(
                 current.text,
@@ -125,6 +130,7 @@ private fun InboxRoute(
             LaunchedEffect(request) { model.expireIncoming(request, now) }
         }
     }
+    val filter = remember(book) { DirectoryFilter() }
     val target by model.revocation.collectAsState()
     target?.let { RevocationDialog(it, model) }
     InboxScreen(
@@ -137,7 +143,7 @@ private fun InboxRoute(
         unlocked = book != null,
         hasDevices = book?.devices?.isNotEmpty() == true,
     ) {
-        if (model.hasDirectory) savedActions(model, book, state, canPair, directory, tools)
+        if (model.hasDirectory) savedActions(model, book, state, canPair, directory, tools, filter)
     }
 }
 

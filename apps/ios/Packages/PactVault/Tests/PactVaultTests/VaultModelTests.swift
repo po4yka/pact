@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import Foundation
-import PactCoreFFI
+@testable import PactCoreFFI
 import Testing
 
 @testable import PactVault
@@ -35,17 +35,21 @@ actor DelayedVault: PactVault {
         }
     }
 
-    func finish(generation: UInt64 = 1, label: String = "Private label") {
-        response?.resume(
-            returning: .success(
-                VaultStatus(
-                    keyGeneration: 7,
-                    label: label,
-                    recipientGeneration: generation,
-                    retiringGeneration: nil
-                )
-            )
+    func finish(
+        generation: UInt64 = 1,
+        label: String = "Private label",
+        journal: [VaultContact]? = nil,
+        capacity: VaultCapacity? = nil
+    ) {
+        var status = VaultStatus(
+            keyGeneration: 7,
+            label: label,
+            recipientGeneration: generation,
+            retiringGeneration: nil,
+            journal: journal
         )
+        status.capacity = capacity
+        response?.resume(returning: .success(status))
         response = nil
     }
 

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 
 import LocalAuthentication
-import PactCoreFFI
+@testable import PactCoreFFI
 import SnapshotTesting
 import SwiftUI
 import Testing
@@ -94,6 +94,67 @@ import UIKit
         }
         .environment(\.scenePhase, .active)
         verify(detail, name: "incoming", dark: true, russian: true)
+    }
+
+    @Test func journalPreparationRequiresAnExplicitUpgrade() async throws {
+        let handle = DelayedVault()
+        let model = VaultModel(cancelProbes: {}) { handle }
+        model.setScreenVisible(true)
+        #expect(model.start(.prepareJournal) == nil)
+        let open = try #require(model.start(.unlock))
+        await handle.waitForRequest()
+        await handle.finish()
+        await open.value
+        let status = try #require(model.status)
+        let screen = NavigationStack {
+            VaultDetail(model: model, status: status, panel: .journal)
+        }.environment(\.scenePhase, .active)
+        verify(screen, name: "prepare")
+        verify(screen, name: "prepare-ru", dark: true, russian: true)
+        let action = try #require(model.start(.prepareJournal))
+        await handle.waitForRequest()
+        #expect(model.start(.prepareJournal) == nil)
+        await handle.finish(journal: [])
+        await action.value
+        #expect(model.status?.journal == [])
+        #expect(model.start(.prepareJournal) == nil)
+        model.lock()
+        #expect(model.status == nil)
+    }
+
+    @Test func cleanupNeedsAnOpenJournalAndDropsLateResults() async throws {
+        let handle = DelayedVault()
+        let model = VaultModel(cancelProbes: {}) { handle }
+        model.setScreenVisible(true)
+        #expect(model.start(.cleanJournal) == nil)
+        let open = try #require(model.start(.unlock))
+        await handle.waitForRequest()
+        let capacity = VaultCapacity(
+            events: 940,
+            eventLimit: 1024,
+            reservedEvents: 10,
+            bytes: 120000,
+            byteLimit: 200000,
+            reservedBytes: 1024,
+            removableBytes: 500,
+            retentionDays: 90,
+            nearLimit: true
+        )
+        await handle.finish(journal: [], capacity: capacity)
+        await open.value
+        let status = try #require(model.status)
+        let screen = NavigationStack {
+            VaultDetail(model: model, status: status, panel: .journal)
+        }.environment(\.scenePhase, .active)
+        verify(screen, name: "capacity", russian: true)
+        let action = try #require(model.start(.cleanJournal))
+        await handle.waitForRequest()
+        #expect(model.start(.cleanJournal) == nil)
+        model.lock()
+        await handle.finish(journal: [])
+        await action.value
+        #expect(model.status == nil)
+        #expect(model.completed == nil)
     }
 
     private func verify<Screen: View>(

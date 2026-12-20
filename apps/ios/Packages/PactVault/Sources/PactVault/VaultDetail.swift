@@ -22,6 +22,7 @@ struct VaultDetail: View {
             case .name: nameControls
             case .data: dataControls
             case .incoming: recipientControls
+            case .journal: VaultJournalView(model: model, status: status)
             }
         }
         .navigationTitle(Text(panel.title))

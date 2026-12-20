@@ -79,7 +79,11 @@ private struct DirectoryScreen: View {
                     }
                 #endif
                 contactActions(snapshot)
-                contacts(snapshot)
+                #if DEBUG
+                    savedContacts(snapshot)
+                #else
+                    ForEach(snapshot.contacts) { contact in contactSection(contact, in: snapshot) }
+                #endif
                 #if DEBUG
                     if model.pending == nil && !model.readingFile && !model.invalidFile {
                         FileActions(directory: model)
@@ -210,6 +214,19 @@ private struct DirectoryScreen: View {
     }
 
     #if DEBUG
+        @ViewBuilder private func savedContacts(_ snapshot: JournalSnapshot) -> some View {
+            RecoveryCenter(
+                model: model,
+                snapshot: snapshot,
+                showRequests: showRequests,
+                openRemote: { remote = true },
+                openDevices: { devices = true }
+            )
+            FilteredContacts(model: model, snapshot: snapshot) { contact in
+                contactSection(contact, in: snapshot)
+            }
+        }
+
         @ViewBuilder private func directoryActions(_ snapshot: JournalSnapshot) -> some View {
             Section {
                 if snapshot.hasIdentity {
@@ -226,6 +243,10 @@ private struct DirectoryScreen: View {
 
     private func contactLabel(_ contact: SavedContact, in snapshot: JournalSnapshot) -> some View {
         VStack(alignment: .leading, spacing: 6) {
+            if let alias = contact.localAlias {
+                Text(requestsText("Local name")).font(.subheadline)
+                Text(verbatim: alias).font(.headline)
+            }
             DeviceIdentity(name: contact.name, fingerprint: contact.fingerprint)
             RemoteVerificationLabel(
                 method: contact.remote,
@@ -233,7 +254,7 @@ private struct DirectoryScreen: View {
             )
             #if DEBUG
                 ContactTrustLabel(contact: contact, trust: model.trust)
-                if snapshot.pausedRelationship == contact.id {
+                if snapshot.rotating(contact) {
                     Text(
                         requestsText(
                             "Requests are paused. Open Link devices → Receive keys and select this phone to finish the exchange."
@@ -254,7 +275,7 @@ private struct DirectoryScreen: View {
         -> some View
     {
         #if DEBUG
-            if model.trust.paused(contact) {
+            if model.trust.paused(contact) || snapshot.rotating(contact) {
                 contactLabel(contact, in: snapshot)
             } else {
                 openContact(contact, in: snapshot)
@@ -285,27 +306,26 @@ private struct DirectoryScreen: View {
         .accessibilityIdentifier("directory.openContact")
     }
 
-    @ViewBuilder private func contacts(_ snapshot: JournalSnapshot) -> some View {
-        if snapshot.contacts.isEmpty {
-            Text(requestsText("Pair with a contact before you send your first request."))
-        }
-        ForEach(snapshot.contacts) { contact in
-            Section {
-                contactRow(contact, in: snapshot)
-                    .swipeActions {
-                        Button(requestsText("Revoke device"), role: .destructive) {
-                            revoking = contact
-                        }
-                    }
-                    .accessibilityAction(named: Text(requestsText("Revoke device"))) {
+    private func contactSection(_ contact: SavedContact, in snapshot: JournalSnapshot) -> some View
+    {
+        Section {
+            contactRow(contact, in: snapshot)
+                .swipeActions {
+                    Button(requestsText("Revoke device"), role: .destructive) {
                         revoking = contact
                     }
-                    .contextMenu {
-                        Button(requestsText("Revoke device"), role: .destructive) {
-                            revoking = contact
-                        }
+                }
+                .accessibilityAction(named: Text(requestsText("Revoke device"))) {
+                    revoking = contact
+                }
+                .contextMenu {
+                    Button(requestsText("Revoke device"), role: .destructive) {
+                        revoking = contact
                     }
-            }
+                }
+            #if DEBUG
+                ContactDetails(contact: contact, model: model, snapshot: snapshot)
+            #endif
         }
     }
 

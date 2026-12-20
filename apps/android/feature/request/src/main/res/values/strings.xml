@@ -285,4 +285,20 @@
     <string name="payment_bad_beneficiary">Enter a valid payee name. Check for hidden characters.</string>
     <string name="payment_bad_account">Enter 1 to 34 Latin letters and digits without spaces.</string>
     <string name="payment_bad_purpose">Enter the purpose. Check for hidden characters.</string>
+    <string name="directory_ordinary">Standard requests</string>
+    <string name="directory_checks">Contact checks only</string>
+    <string name="directory_paused">Requests paused</string>
+    <string name="directory_query">Name, alias or device ID</string>
+    <string name="directory_search">Search and filter</string>
+    <string name="directory_applied">Selected — %1$s</string>
+    <string name="directory_empty">No matching contacts.</string>
+    <string name="directory_reset">Clear search and filters</string>
+    <string name="directory_details">Details</string>
+    <string name="directory_history">History for this device</string>
+    <string name="alias_name">Private alias</string>
+    <string name="alias_label">Private alias — %1$s</string>
+    <string name="alias_hint">Only on this phone. Clear this field to remove the alias.</string>
+    <string name="alias_invalid">Use a shorter name without control characters. Maximum 64 UTF-8 bytes.</string>
+    <string name="alias_clear">Remove alias</string>
+    <string name="alias_save">Save alias</string>
 </resources>

@@ -78,6 +78,28 @@ nonisolated final class AboutFlowUITests: XCTestCase {
     }
 
     @MainActor
+    func testDiagnosticsPreviewNeedsNoOpenVault() {
+        let app = XCUIApplication()
+        app.launch()
+        openVaultIfNeeded(app)
+        app.tabBars.buttons["Settings"].tap()
+        let diagnostics = app.buttons["Diagnostics"]
+        XCTAssertTrue(diagnostics.waitForExistence(timeout: Self.timeout))
+        diagnostics.tap()
+        XCTAssertTrue(app.navigationBars["Diagnostics"].waitForExistence(timeout: Self.timeout))
+        let preview = app.staticTexts.matching(
+            NSPredicate(format: "label CONTAINS %@", "Public exchange: off")
+        ).firstMatch
+        XCTAssertTrue(preview.waitForExistence(timeout: Self.timeout))
+        XCTAssertTrue(preview.label.contains("Pact iOS"))
+        XCTAssertTrue(preview.label.contains("Pact-Vault-1"))
+        let share = app.buttons["settings.report"]
+        for _ in 0..<3 where !share.isHittable { app.swipeUp() }
+        XCTAssertTrue(share.isHittable)
+        XCTAssertFalse(app.buttons["Unlock vault"].exists)
+    }
+
+    @MainActor
     func testTheDiscKeepsItsPlaceDuringInteraction() {
         let app = launchWithFakeCore()
         let disc = app.buttons["Split Pact seal"]

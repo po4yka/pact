@@ -260,4 +260,17 @@ Second %3$s · %4$s</string>
     <string name="remote_length">Code too long. Enter up to 256 characters.</string>
     <string name="archive_invalid_digit">Use only digits 0–9 and lowercase letters a–f. Remove spaces.</string>
     <string name="archive_extra">The key is too long. Enter exactly 64 characters.</string>
+    <string name="pending_title">Resume saved operations</string>
+    <string name="pending_failure">Pact could not read the saved operations. Reopen your contacts and check again.</string>
+    <string name="pending_empty">No operations to resume.</string>
+    <string name="pending_note">Open a saved operation to check its current state. Pact will not send anything automatically.</string>
+    <string name="pending_review">Review the saved request before you decide.</string>
+    <string name="pending_await">Wait for a reply. You can no longer send this request again.</string>
+    <string name="pending_request">Waiting for a reply. If necessary, send the original request again.</string>
+    <string name="pending_reply">A signed reply is available. Check whether the recipient needs another copy.</string>
+    <string name="pending_remote">Continue the remote verification. Check the code with your contact.</string>
+    <string name="pending_rotation">Continue the key change for this device.</string>
+    <string name="pending_intro">Check the saved introduction before the next step.</string>
+    <string name="pending_trust">Requests are paused. Check trust history in Contacts.</string>
+    <string name="pending_open">Open in Requests</string>
 </resources>

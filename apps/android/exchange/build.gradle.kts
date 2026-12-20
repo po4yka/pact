@@ -40,6 +40,7 @@ val copyCoreSources =
                         "SecureStorage",
                         "SecureStorageBridge",
                         "SlotTransfer",
+                        "VaultCapacity",
                         "VaultJournal",
                         "VaultSession",
                     )

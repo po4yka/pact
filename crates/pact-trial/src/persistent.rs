@@ -167,6 +167,7 @@ impl Pin {
         let head = journal.link_head(self.device)?;
         let peer = Card::read(&self.peer)?;
         Ok(TrialContact {
+            local_alias: journal.aliases.get(&self.id).cloned(),
             remote: self.remote.clone(),
             device_id: fingerprint(peer.device.as_bytes()),
             device_name: peer.name.as_str().to_owned(),
@@ -243,6 +244,24 @@ impl TrialExchange {
                 .filter(|p| !p.revoked)
                 .map(|p| p.contact(&s.journal))
                 .collect()
+        })
+    }
+
+    /// Changes a private display label. Pass no label to remove it.
+    ///
+    /// # Errors
+    ///
+    /// Rejects unknown and revoked contacts, invalid names and failed commits.
+    pub fn set_contact_alias(&self, relationship_id: Vec<u8>, alias: Option<String>) -> Result<()> {
+        self.run(move |s| {
+            let id = s.journal.active(&relationship_id)?.id;
+            if let Some(text) = alias {
+                crate::name::check(&text)?;
+                s.journal.aliases.insert(id, text);
+            } else {
+                s.journal.aliases.remove(&id);
+            }
+            Ok(())
         })
     }
 

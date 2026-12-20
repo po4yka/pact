@@ -287,4 +287,20 @@
     <string name="payment_bad_beneficiary">Введите имя получателя. Проверьте, нет ли скрытых символов.</string>
     <string name="payment_bad_account">Введите от 1 до 34 латинских букв и цифр без пробелов.</string>
     <string name="payment_bad_purpose">Введите назначение. Проверьте, нет ли скрытых символов.</string>
+    <string name="directory_ordinary">Обычные запросы</string>
+    <string name="directory_checks">Только проверка связи</string>
+    <string name="directory_paused">Запросы приостановлены</string>
+    <string name="directory_query">Имя, псевдоним или ID устройства</string>
+    <string name="directory_search">Поиск и фильтры</string>
+    <string name="directory_applied">Выбрано — %1$s</string>
+    <string name="directory_empty">Нет подходящих контактов.</string>
+    <string name="directory_reset">Сбросить поиск и фильтры</string>
+    <string name="directory_details">Подробнее</string>
+    <string name="directory_history">История этого устройства</string>
+    <string name="alias_name">Личный псевдоним</string>
+    <string name="alias_label">Личный псевдоним — %1$s</string>
+    <string name="alias_hint">Только на этом телефоне. Очистите поле, чтобы удалить псевдоним.</string>
+    <string name="alias_invalid">Укажите более короткое имя без управляющих символов. Максимум 64 байта в UTF-8.</string>
+    <string name="alias_clear">Удалить псевдоним</string>
+    <string name="alias_save">Сохранить псевдоним</string>
 </resources>

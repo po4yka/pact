@@ -30,6 +30,25 @@ The P numbers group engineering work. The [architecture stages A to D](ARCHITECT
 
 [ADR-048](adr/0048-release-journal.md) covers the release vault journal and the remaining limits. R1–R5 add local storage, migration, restart recovery, repeat delivery and a read-only view for both clients. R6 and R9 share payment and deadline cases. R7 and R8 test failures and old formats. R10 checks packaged release products. The [physical checks](DEVICE-TEST-PLAN.md) and protocol decisions below remain open.
 
+## P6 and P7
+
+P6 improved navigation, review screens and accessibility in both clients. Use the [user guide](USER-GUIDE.md) to check the current flows.
+
+### P7 local journal and recovery
+
+| Work | Implementation and evidence | Limit |
+| --- | --- | --- |
+| P7.1 | [Shared operation guidance](../crates/pact-ffi/src/lifecycle.rs) covers 14 stages. | A suggested action grants no permission. |
+| P7.2 | [Explicit journal preparation](adr/0048-release-journal.md#atomic-upgrade) and local views on both platforms. | A format 3 vault can exclude older apps. |
+| P7.3 | [Capacity and cleanup](adr/0048-release-journal.md#local-formats-and-limits) include reserved space and manual confirmation. | Cleanup preserves event slots and replay evidence. |
+| P7.4 | [Time checkpoints](adr/0048-release-journal.md#clock-continuity) use UTC, boot identity and elapsed time. | Older records keep their original rules. |
+| P7.5 | [Common lifecycle cases](../crates/pact-test-vectors/vectors/lifecycle.txt) run through Rust and both bindings. | Test data must stay out of release packages. |
+| P7.6 | [Contact search and private aliases](USER-GUIDE.md#find-a-contact-and-resume-work) keep the device name visible. | Trial only. An alias gives no trust. |
+| P7.7 | [Recovery tasks](../crates/pact-trial/src/recovery.rs) come from the unlocked journal. | Trial only. No automatic delivery. |
+| P7.8 | [Diagnostics](USER-GUIDE.md#local-journal-and-diagnostics) show a report before sharing. | Build information only. |
+| P7.9 | [Two and three participants and a virtual file relay](../tools/compatibility/README.md#trial-file-relay-without-phones). | The host uses test signers. |
+| P7.10 | [Readiness checks](../tools/test_mobile_readiness.py) link the documented scope to the code. | Device and release conditions stay open. |
+
 ## P5 · Proposed release work
 
 Use the [release checklist](RELEASE-READINESS.md) to track evidence. The order below describes dependencies. It does not authorize a change to the profile registry.

@@ -45,7 +45,7 @@ impl Snapshot {
         u64::try_from(self.records.len()).map_err(|_| INVALID)
     }
 
-    pub(crate) fn set_journal(&mut self, journal: &Journal) -> Result<()> {
+    pub(crate) fn set_journal(&mut self, journal: &Journal, db: &super::Connection) -> Result<()> {
         self.check_isolation()?;
         let bytes = journal.encode()?;
         if bytes.len() > CAPACITY {
@@ -70,6 +70,10 @@ impl Snapshot {
             }
             pages = kind;
         }
+        for old in self.records.iter().filter(|r| r.kind > pages) {
+            old.remove(db)?;
+        }
+        self.records.retain(|r| r.kind <= pages);
         if self.record_count()? != pages {
             return Err(INVALID);
         }

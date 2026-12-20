@@ -69,6 +69,8 @@ pub struct TrialContact {
     pub trust_version: u64,
     /// The hash of the trust head of the peer (64 bytes).
     pub trust_hash: Vec<u8>,
+    /// A local label. Never part of a signed card or a peer identity.
+    pub local_alias: Option<String>,
 }
 
 impl fmt::Debug for TrialComparison {

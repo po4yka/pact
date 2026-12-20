@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MPL-2.0
 
 public import Foundation
+#if DEBUG && canImport(PactTrialRustFFI)
+    internal import PactTrialBindings
+#endif
 
 /// A contact whose pairing the device has verified.
 public struct SavedContact: Sendable, Identifiable, Equatable {
@@ -14,6 +17,8 @@ public struct SavedContact: Sendable, Identifiable, Equatable {
     public internal(set) var remote: String?
     /// When this device accepted the remote confirmation.
     public internal(set) var verifiedAt: Date?
+    /// Local annotation. Display it separately from the signed name.
+    public internal(set) var localAlias: String?
 }
 
 /// Local facts about a request or a device revocation.
@@ -72,6 +77,7 @@ public struct RevocationPreview: Sendable, Equatable {
 /// Local journal operations that have no arbitrary signing API.
 public enum JournalAction: Sendable {
     case list, pair, select(Data), cancel, revoke(Data), clearHistory
+    case setAlias(Data, String?)
     case createRevocation, previewRevocation(Data), applyRevocation(RevocationPreview)
 }
 
@@ -88,6 +94,8 @@ public struct JournalSnapshot: Sendable {
     #if DEBUG
         /// The selected relationship needs a key exchange before it can open.
         public let pausedRelationship: Data?
+        /// Only hints to open a fresh review, never permission to send.
+        public let recoveryTasks: [RecoveryTask]
     #endif
     /// The signed event for the user to save separately.
     public let revocation: Data?
@@ -96,6 +104,35 @@ public struct JournalSnapshot: Sendable {
 }
 
 #if DEBUG
+    /// An unfinished exchange that the core can resume while the journal is open.
+    public struct RecoveryTask: Sendable, Equatable {
+        /// The next step available for inspection.
+        public enum Kind: Sendable {
+            case review, awaitReply, resendRequest, resendReply, remotePairing, rotation,
+                introduction
+        }
+
+        /// Empty for directory-wide operations.
+        public let relationship: Data
+        /// The task must be rechecked when the user opens it.
+        public let kind: Kind
+    }
+
+    extension ResumedContact {
+        /// Each Rust read can close the time window after selection. A later hint
+        /// can discard a saved packet or review, but cannot supply one.
+        func checked(against tasks: [RecoveryTask]) -> Self {
+            let kind = tasks.first { $0.relationship == contact.id }?.kind
+            return Self(
+                contact: contact,
+                pending: pending && (kind == .resendRequest || kind == .awaitReply),
+                outgoing: kind == .resendRequest ? outgoing : nil,
+                review: kind == .review ? review : nil,
+                reply: kind == .resendReply ? reply : nil
+            )
+        }
+    }
+
     /// The native side of the authenticated candidate journal.
     public protocol TrialJournal: Sendable {
         /// Reads the current state, or empty bytes on first use.
@@ -158,6 +195,24 @@ public struct JournalSnapshot: Sendable {
             #else
                 throw .unavailable
             #endif
+        }
+    }
+#endif
+
+#if DEBUG && canImport(PactTrialRustFFI)
+    extension RecoveryTask {
+        init(_ value: TrialRecoveryTask) {
+            relationship = value.relationshipId
+            kind =
+                switch value.kind {
+                case .review: .review
+                case .awaitReply: .awaitReply
+                case .resendRequest: .resendRequest
+                case .resendReply: .resendReply
+                case .remotePairing: .remotePairing
+                case .rotation: .rotation
+                case .introduction: .introduction
+                }
         }
     }
 #endif

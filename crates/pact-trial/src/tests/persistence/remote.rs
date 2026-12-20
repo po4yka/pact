@@ -72,6 +72,10 @@ fn finish(a: &Phone, b: &Phone, left: &View, right: &View) -> Vec<u8> {
 fn restart_each_step_and_restrict_pins_before_signing() {
     let (a, b) = (Phone::new(1), Phone::new(2));
     let (first, answer) = begin(&a, &b);
+    let tasks = a.open().recovery_tasks().unwrap();
+    assert_eq!(tasks.len(), 1);
+    assert_eq!(tasks[0].kind, crate::TrialRecoveryKind::RemotePairing);
+    assert_eq!(tasks[0].relationship_id, Vec::<u8>::new());
     assert!(
         a.remote(Act::Compare, first.code.as_bytes(), "Signal", &[])
             .is_err()
@@ -82,6 +86,7 @@ fn restart_each_step_and_restrict_pins_before_signing() {
     assert_eq!(first.code, left.code);
     assert!(a.remote(Act::Open, &left.packet, "", &[]).is_err());
     let id = finish(&a, &b, &left, &right);
+    assert!(a.open().recovery_tasks().unwrap().is_empty());
     assert_eq!(
         a.open().contacts().unwrap()[0]
             .remote
@@ -236,12 +241,19 @@ fn in_person_upgrade_rotates_only_a_matching_active_remote_route() {
     let left = a.code(Act::Compare, &answer);
     let right = b.code(Act::Compare, &first);
     let old = finish(&a, &b, &left, &right);
+    a.open()
+        .set_contact_alias(old.clone(), Some("Work".into()))
+        .unwrap();
     let outgoing = a.selected(&old);
     outgoing.request(TrialIntent::ContactCheck).unwrap();
     assert!(a.link(&b).is_err());
     outgoing.cancel_pending().unwrap();
     let new = a.link(&b).unwrap();
     assert_ne!(old, new);
+    assert_eq!(
+        a.open().contacts().unwrap()[0].local_alias.as_deref(),
+        Some("Work")
+    );
     assert!(a.open().select(old).is_err());
     assert!(a.open().contacts().unwrap()[0].remote.is_none());
     let history = a.open().history().unwrap();
@@ -250,4 +262,21 @@ fn in_person_upgrade_rotates_only_a_matching_active_remote_route() {
     a.open().export_archive(true).unwrap();
     let request = a.selected(&new).request_payment(draft()).unwrap();
     b.selected(&new).review(request).unwrap();
+}
+
+#[test]
+fn recovery_does_not_revive_an_expired_or_rolled_back_invitation() {
+    for observed in [86_400_000, 45_000] {
+        let a = Phone::new(1);
+        a.step(Act::Create, &[]);
+        a.clock.store(observed, Ordering::SeqCst);
+        assert_eq!(
+            a.open().recovery_tasks().unwrap().len(),
+            usize::from(observed < 86_400_000)
+        );
+        a.clock.store(10_000, Ordering::SeqCst);
+        assert!(a.open().recovery_tasks().unwrap().is_empty());
+        assert_eq!(a.step(Act::Resume, &[]).stage, "");
+        assert_eq!(a.step(Act::Create, &[]).stage, "offer");
+    }
 }
