@@ -132,10 +132,10 @@
     <string name="journal_unavailable">Сведения о журнале недоступны. Заблокируйте и снова откройте хранилище.</string>
     <string name="journal_count">Событий записано %1$s из %2$s. Резерв для ответов и отзывов — %3$s.</string>
     <string name="journal_size">Занято байт %1$s из %2$s. Зарезервировано %3$s.</string>
-    <string name="journal_retention">Срок хранения в днях — %1$s. Доступно для очистки байт — %2$s.</string>
+    <string name="journal_retention">Автоочистка через %1$s дн. после окончания срока действия. Доступно для очистки байт — %2$s.</string>
     <string name="journal_near_limit">Журнал почти заполнен. Для нового запроса может не хватить места.</string>
     <string name="journal_clean">Проверить перед очисткой</string>
-    <string name="journal_remove_warning">Навсегда удалить содержимое пакетов с истёкшим сроком хранения? Записи и решения останутся. Очистка не освобождает места для новых событий.</string>
+    <string name="journal_remove_warning">Навсегда удалить содержимое пакетов всех завершённых операций, включая недавние? Активные отправки останутся доступны. Записи и решения останутся. Очистка не освобождает места для новых событий.</string>
     <string name="journal_cleaned">Очистка завершена. Проверьте свободное место.</string>
     <string name="journal_removed">Содержимое пакетов удалено.</string>
     <string name="journal_remove">Удалить содержимое старых пакетов</string>
