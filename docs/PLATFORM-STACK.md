@@ -326,6 +326,7 @@ Swift Testing comes with the Swift 6.4.2 toolchain. XCTest and XCUITest come wit
 - The iOS vault measures the receive interval with the system boot clock (reason 35F9.1). The boot marker and readings stay on the device.
 - The application has a privacy manifest `PrivacyInfo.xcprivacy`. It declares the required-reason APIs of the application and of the Rust library.
 - The SQLite library that rusqlite bundles into the Rust core calls `statfs` and `fstatfs` on Apple platforms when it opens a database file. The privacy manifest declares the disk space category with reason E174.1. `tools/test_ios_store_compliance.py` checks the declaration in the manifests of the application and of the Stage B exchange application.
+- The Debug build settings supply the camera and Bluetooth purpose strings. `Trial-Info.plist` declares the exported types and registers the capsule and invitation files. Both configurations supply the Face ID purpose string. `tools/test_ios_info_plist.py` checks the Swift patterns in its rule list against the project settings, the plist and the English and Russian catalog entries. This source check cannot verify the final binary. See the [draft privacy policy and store answers](PRIVACY-POLICY.md).
 
 ## 5. Excluded technologies
 
