@@ -17,9 +17,15 @@
                 #expect(throws: TrialError.Rejected) {
                     try TrialTransfer(file: input.dropLast())
                 }
-                let encoded = try TrialTransfer.file(transfer.packet, revocation: transfer.revocation)
+                let encoded = try TrialTransfer.file(
+                    transfer.packet,
+                    revocation: transfer.revocation
+                )
                 #expect(input == encoded)
-                try encoded.write(to: file.appendingPathExtension("ios"), options: .withoutOverwriting)
+                try encoded.write(
+                    to: file.appendingPathExtension("ios"),
+                    options: .withoutOverwriting
+                )
             }
         }
     }
