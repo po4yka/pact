@@ -13,6 +13,7 @@ mod delivery;
 mod retention;
 pub use retention::{Capacity, RETENTION_DAYS};
 mod timing;
+pub(crate) use timing::Observation;
 pub use timing::Timing;
 mod view;
 pub use view::{ContactView, OperationView};

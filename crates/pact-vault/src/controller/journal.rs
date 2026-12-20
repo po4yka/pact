@@ -3,7 +3,7 @@
 use super::{
     Bootstrap, ErrorCategory, PayloadHash, Result, Snapshot, Vault, VaultStatus, digest, tx,
 };
-use crate::journal::{Entry, Journal, Pending, Timing};
+use crate::journal::{Entry, Journal, Observation, Pending, Timing};
 use pact_types::RequestId;
 use zeroize::Zeroizing;
 
@@ -17,19 +17,15 @@ enum Command {
 }
 
 impl Command {
-    fn apply(
-        self,
-        journal: &mut Journal,
-        time: u64,
-        boot: Option<crate::BootTime>,
-        legacy: bool,
-    ) -> Result<bool> {
+    fn requires_journal(&self) -> bool {
+        matches!(self, Self::Recover | Self::Clean | Self::Output(_))
+    }
+
+    fn apply(self, journal: &mut Journal, time: Observation, legacy: bool) -> Result<bool> {
         match self {
             Command::Append(event, timing) => match (*event, timing) {
-                (Entry::Begin(pending), Some(policy)) => {
-                    journal.begin_timed(pending, policy, time, boot)
-                }
-                (event, None) => journal.apply(event, time),
+                (Entry::Begin(pending), Some(policy)) => journal.begin_timed(pending, policy, time),
+                (event, None) => journal.apply(event, time.now()),
                 _ => Err(ErrorCategory::InvalidEvidence),
             },
             Command::Prepare => Ok(legacy),
@@ -195,49 +191,55 @@ impl Vault {
             }
             let original = snapshot.journal()?;
             let legacy = original.is_none();
-            if legacy
-                && matches!(
-                    entry,
-                    Command::Recover | Command::Clean | Command::Output(_)
-                )
-            {
+            if legacy && entry.requires_journal() {
                 return Err(ErrorCategory::StaleState);
             }
             let mut journal = original.unwrap_or_default();
-            let clock = || op.callback(|| (self.unix_time)()).map(|read| read.max(now));
-            let mut time = match entry {
-                Command::Prepare | Command::Unlock if legacy => now,
-                _ => clock()?,
+            let skip_clock = legacy && matches!(entry, Command::Prepare | Command::Unlock);
+            let timed = journal.timed() || matches!(entry, Command::Append(_, Some(_)));
+            let clock = || -> Result<Observation> {
+                Ok(Observation {
+                    wall: if skip_clock {
+                        now
+                    } else {
+                        op.callback(|| (self.unix_time)())?
+                    },
+                    lower_bound: now,
+                    boot: if timed { op.clock()? } else { None },
+                })
             };
-            let boot = if journal.timed() || matches!(entry, Command::Append(_, Some(_))) {
-                op.clock()?
-            } else {
-                None
-            };
-            let expired = journal.observe(time, boot, true)?;
-            let pruned = journal.prune(time, matches!(entry, Command::Clean));
-            let change = entry.apply(&mut journal, time, boot, legacy);
+            let mut time = clock().map_err(|error| op.journal_error(error))?;
+            let expired = journal.observe(time, true)?;
+            let pruned = journal.prune(time.now(), matches!(entry, Command::Clean));
+            let change = entry.apply(&mut journal, time, legacy);
             let mut changed = expired || pruned || matches!(change, Ok(true));
             while changed {
-                op.commit_journal(lease, &mut snapshot, &key, &journal)?;
-                snapshot = op
-                    .release(lease, &snapshot.boot, &key, None)
-                    .map_err(|_| ErrorCategory::OutcomeUnknown)?;
+                op.commit_journal(lease, &mut snapshot, &key, &journal)
+                    .map_err(|error| op.journal_error(error))?;
                 if !output {
                     break;
                 }
-                time = clock()?;
-                let boot = if journal.timed() { op.clock()? } else { None };
-                changed = journal.observe(time, boot, false)?;
+                time = clock().map_err(|_| ErrorCategory::OutcomeUnknown)?;
+                changed = journal
+                    .observe(time, false)
+                    .map_err(|_| ErrorCategory::OutcomeUnknown)?;
             }
             change?;
-            let result = finish(&snapshot, journal, time)?;
+            let result = finish(&snapshot, journal, time.now())?;
             Ok((snapshot, result))
         })
     }
 }
 
 impl super::Operation<'_> {
+    fn journal_error(&self, error: ErrorCategory) -> ErrorCategory {
+        if self.index_committed.get() {
+            ErrorCategory::OutcomeUnknown
+        } else {
+            error
+        }
+    }
+
     fn commit_journal(
         &self,
         lease: &super::VaultLease,
@@ -258,6 +260,8 @@ impl super::Operation<'_> {
         Snapshot::read(&transaction, Bootstrap::read(&transaction)?, key)?;
         self.commit(transaction)?;
         self.index_committed.set(true);
+        drop(db);
+        *snapshot = self.release(lease, &snapshot.boot, key, None)?;
         Ok(())
     }
 }

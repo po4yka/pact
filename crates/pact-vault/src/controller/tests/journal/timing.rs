@@ -135,3 +135,46 @@ fn a_new_request_needs_valid_boot_evidence_and_a_bounded_lifetime() -> TestResul
     );
     Ok(())
 }
+
+#[test]
+fn a_compacted_request_cannot_match_an_empty_retry() -> TestResult {
+    let dir = Directory::new()?;
+    let core = start(&dir, Timing::Interactive)?;
+    core.record(Entry::Finish(id(), crate::journal::Outcome::Cancelled), 2)?;
+    core.clean_journal()?;
+    let version = super::version(&dir)?;
+    let mut empty = request()?;
+    empty.request.clear();
+    assert_eq!(
+        core.record(Entry::Begin(empty), 2).err(),
+        Some(ErrorCategory::InvalidEvidence)
+    );
+    core.unlock()?;
+    assert_eq!(
+        core.record(begin(true), 2).err(),
+        Some(ErrorCategory::StaleState)
+    );
+    assert_eq!(super::version(&dir)?, version);
+    Ok(())
+}
+
+#[test]
+fn a_caller_time_cannot_hide_a_wall_clock_rollback_during_authorization() -> TestResult {
+    let dir = Directory::new()?;
+    let mut core = start(&dir, Timing::Deferred)?;
+    set_time(&mut core, 1, 1, 1001);
+    assert_eq!(
+        core.record(answer(true), 2).err(),
+        Some(ErrorCategory::StaleState)
+    );
+    core.lock()?;
+    let mut reopened = vault(&dir.0, "")?;
+    set_time(&mut reopened, 3, 1, 1002);
+    let rows = reopened.unlock()?.journal.ok_or("missing journal")?;
+    let op = rows
+        .first()
+        .and_then(|c| c.operations.first())
+        .ok_or("missing decision")?;
+    assert_eq!(op.phase, Phase::Expired);
+    Ok(())
+}

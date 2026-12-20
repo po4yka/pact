@@ -253,18 +253,16 @@ fn another_deadline_can_pass_while_confirming_the_first_expiry() -> TestResult {
     Ok(())
 }
 
-#[test]
-fn elapsed_deadline_during_commit_blocks_an_otherwise_valid_route() -> TestResult {
-    use std::sync::atomic::{AtomicU64, Ordering};
-    let dir = Directory::new()?;
+fn sample(millis: u64) -> crate::BootTime {
+    crate::BootTime {
+        boot: [1; 32],
+        millis,
+    }
+}
+
+fn start_timed_request(dir: &Directory) -> Result<Vault, ErrorCategory> {
     let mut core = vault(&dir.0, "")?;
-    let sample = |millis| {
-        Ok(Some(crate::BootTime {
-            boot: [1; 32],
-            millis,
-        }))
-    };
-    core.clock = Box::new(move || sample(1_000));
+    core.clock = Box::new(|| Ok(Some(sample(1_000))));
     core.create()?;
     core.record(pair(), 1)?;
     let outbound = route(Direction::Request);
@@ -272,8 +270,16 @@ fn elapsed_deadline_during_commit_blocks_an_otherwise_valid_route() -> TestResul
     let packet = capsule(outbound.capsule)?;
     core.record(begin_with_request(false, packet.clone()), 2)?;
     assert_eq!(core.saved_output(id(), 2)?.as_slice(), packet);
+    Ok(core)
+}
+
+#[test]
+fn elapsed_deadline_during_commit_blocks_an_otherwise_valid_route() -> TestResult {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    let dir = Directory::new()?;
+    let mut core = start_timed_request(&dir)?;
     let millis = AtomicU64::new(198_999);
-    core.clock = Box::new(move || sample(millis.fetch_add(1, Ordering::SeqCst)));
+    core.clock = Box::new(move || Ok(Some(sample(millis.fetch_add(1, Ordering::SeqCst)))));
     assert_eq!(core.saved_output(id(), 2), Err(ErrorCategory::StaleState));
     let reopened = vault(&dir.0, "")?;
     let rows = reopened.unlock_at(2)?.journal.ok_or("missing journal")?;
@@ -282,5 +288,33 @@ fn elapsed_deadline_during_commit_blocks_an_otherwise_valid_route() -> TestResul
         .and_then(|c| c.operations.first())
         .ok_or("missing request")?;
     assert_eq!(op.phase, Phase::Expired);
+    Ok(())
+}
+
+#[test]
+fn a_clock_error_after_saving_progress_requires_recovery() -> TestResult {
+    use std::sync::atomic::{AtomicBool, Ordering};
+    let dir = Directory::new()?;
+    let mut core = start_timed_request(&dir)?;
+    let before = super::version(&dir)?;
+    let first = AtomicBool::new(true);
+    core.clock = Box::new(move || {
+        if first.swap(false, Ordering::SeqCst) {
+            Ok(Some(sample(2_000)))
+        } else {
+            Err(ErrorCategory::UnsupportedCapability)
+        }
+    });
+    assert_eq!(
+        core.saved_output(id(), 2),
+        Err(ErrorCategory::OutcomeUnknown)
+    );
+    assert_ne!(super::version(&dir)?, before);
+    assert_eq!(core.read_journal().err(), Some(ErrorCategory::Locked));
+    let mut reopened = vault(&dir.0, "")?;
+    reopened.clock = Box::new(|| Ok(Some(sample(2_000))));
+    reopened.unlock_at(2)?;
+    let packet = capsule(route(Direction::Request).capsule)?;
+    assert_eq!(reopened.saved_output(id(), 2)?.as_slice(), packet);
     Ok(())
 }

@@ -23,6 +23,20 @@ impl Timing {
     }
 }
 
+/// Compare platform readings for rollback. The caller can only shorten the deadline.
+#[derive(Clone, Copy)]
+pub(crate) struct Observation {
+    pub wall: u64,
+    pub lower_bound: u64,
+    pub boot: Option<BootTime>,
+}
+
+impl Observation {
+    pub(crate) fn now(self) -> u64 {
+        self.wall.max(self.lower_bound)
+    }
+}
+
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(super) struct Checkpoint {
     id: RequestId,
@@ -96,11 +110,16 @@ impl Journal {
         &mut self,
         pending: Pending,
         timing: Timing,
-        wall: u64,
-        boot: Option<BootTime>,
+        time: Observation,
     ) -> Result<bool> {
+        if pending.request.is_empty() {
+            return Err(INVALID);
+        }
         let id = pending.id;
-        let remaining = pending.deadline.saturating_sub(wall).saturating_mul(1000);
+        let remaining = pending
+            .deadline
+            .saturating_sub(time.now())
+            .saturating_mul(1000);
         let event = Entry::Begin(pending);
         if self.events.contains(&event) {
             return if self.clocks.iter().any(|c| c.id == id && c.timing == timing) {
@@ -112,15 +131,15 @@ impl Journal {
         if remaining == 0 || remaining > timing.limit() {
             return Err(STALE);
         }
-        let boot = boot.filter(|t| t.boot != [0; 32]).ok_or(STALE)?;
+        let boot = time.boot.filter(|t| t.boot != [0; 32]).ok_or(STALE)?;
         self.clocks.push(Checkpoint {
             id,
             timing,
-            wall,
+            wall: time.wall,
             boot,
             remaining,
         });
-        let change = self.apply(event, wall);
+        let change = self.apply(event, time.now());
         if change.is_err() {
             self.clocks.pop();
         }
@@ -131,14 +150,10 @@ impl Journal {
         self.clocks.iter().any(|c| c.id == id && c.remaining == 0)
     }
 
-    pub(crate) fn observe(
-        &mut self,
-        wall: u64,
-        boot: Option<BootTime>,
-        save_progress: bool,
-    ) -> Result<bool> {
+    pub(crate) fn observe(&mut self, time: Observation, save_progress: bool) -> Result<bool> {
+        let now = time.now();
         if !self.timed() {
-            return self.expire(wall);
+            return self.expire(now);
         }
         let mut changed = false;
         let live: Vec<_> = self
@@ -154,19 +169,19 @@ impl Journal {
                 continue;
             };
             let mut next = *checkpoint;
-            match boot {
-                Some(current) if current.boot != [0; 32] => next.update(wall, current),
+            match time.boot {
+                Some(current) if current.boot != [0; 32] => next.update(time.wall, current),
                 _ => next.remaining = 0,
             }
             next.remaining = next
                 .remaining
-                .min(deadline.saturating_sub(wall).saturating_mul(1000));
+                .min(deadline.saturating_sub(now).saturating_mul(1000));
             if (save_progress || next.remaining == 0) && next != *checkpoint {
                 *checkpoint = next;
                 changed = true;
             }
         }
-        let expired = self.expire(wall)?;
+        let expired = self.expire(now)?;
         Ok(changed || expired)
     }
 
