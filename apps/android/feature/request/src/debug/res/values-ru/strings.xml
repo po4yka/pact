@@ -260,4 +260,17 @@
     <string name="remote_length">Код слишком длинный. Введите не более 256 символов.</string>
     <string name="archive_invalid_digit">Допустимы только цифры 0–9 и строчные латинские буквы a–f. Уберите пробелы.</string>
     <string name="archive_extra">Ключ слишком длинный. Введите ровно 64 символа.</string>
+    <string name="pending_title">Продолжить сохранённые операции</string>
+    <string name="pending_failure">Не удалось прочитать сохранённые операции. Снова откройте контакты и повторите проверку.</string>
+    <string name="pending_empty">Нет операций для продолжения.</string>
+    <string name="pending_note">Откройте сохранённую операцию, чтобы проверить её состояние. Pact ничего не отправляет автоматически.</string>
+    <string name="pending_review">Проверьте сохранённый запрос перед решением.</string>
+    <string name="pending_await">Дождитесь ответа. Этот запрос уже нельзя отправить повторно.</string>
+    <string name="pending_request">Ожидается ответ. При необходимости повторно отправьте исходный запрос.</string>
+    <string name="pending_reply">Есть подписанный ответ. Уточните, нужна ли получателю ещё одна копия.</string>
+    <string name="pending_remote">Продолжите удалённую проверку. Сверьте код с контактом.</string>
+    <string name="pending_rotation">Продолжите смену ключей для этого устройства.</string>
+    <string name="pending_intro">Проверьте сохранённое знакомство перед следующим шагом.</string>
+    <string name="pending_trust">Запросы приостановлены. Проверьте историю доверия в разделе «Контакты».</string>
+    <string name="pending_open">Открыть в запросах</string>
 </resources>
