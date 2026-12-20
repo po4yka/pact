@@ -70,13 +70,6 @@ import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.VaultStatus
 import kotlinx.coroutines.launch
 
-internal enum class VaultSection(val title: Int) {
-    NAME(R.string.vault_label),
-    DATA(R.string.vault_data),
-    INCOMING(R.string.vault_incoming),
-    JOURNAL(R.string.journal_title),
-}
-
 private const val OVERVIEW_WIDTH_FRACTION = 0.46f
 private const val SLIDE_DISTANCE_DIVISOR = 12
 
@@ -389,7 +382,8 @@ private fun OverviewLink(
         onClick = { open(section) },
         shape =
             when (section) {
-                VaultSection.NAME, VaultSection.JOURNAL -> shape
+                VaultSection.NAME,
+                VaultSection.JOURNAL -> shape
                 VaultSection.DATA ->
                     shape.copy(bottomStart = CornerSize(6.dp), bottomEnd = CornerSize(6.dp))
                 VaultSection.INCOMING ->
