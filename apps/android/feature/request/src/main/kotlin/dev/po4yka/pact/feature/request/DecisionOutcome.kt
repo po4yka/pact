@@ -29,7 +29,6 @@ import dev.po4yka.pact.core.designsystem.StatusContent
 import dev.po4yka.pact.core.designsystem.StatusRole
 import dev.po4yka.pact.core.designsystem.StatusSymbol
 import dev.po4yka.pact.core.designsystem.StatusView
-import dev.po4yka.pact.core.designsystem.sensitiveData
 import dev.po4yka.pact.core.ffi.Decision
 import dev.po4yka.pact.core.ffi.DecisionFailure
 
@@ -143,10 +142,10 @@ internal fun SignedContent(
             Modifier.fillMaxWidth(),
         )
         Text(
-            stringResource(R.string.signed_send, model.request.requester),
-            Modifier.sensitiveData(),
+            stringResource(R.string.signed_send),
             style = MaterialTheme.typography.bodyLarge,
         )
+        RequestIdentity(model)
         Button(send, Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.signed_send_answer))
         }

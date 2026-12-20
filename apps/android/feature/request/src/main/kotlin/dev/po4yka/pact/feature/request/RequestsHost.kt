@@ -219,7 +219,7 @@ private fun SendRoute(
     val context = LocalContext.current
     SendScreen(
         kind = screen.kind,
-        contact = screen.contact?.label,
+        contact = screen.contact,
         content = { tools?.send?.invoke(screen) },
         firstSend = { model.carrierExplanationPending },
         send = {

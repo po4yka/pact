@@ -163,7 +163,11 @@ class OutcomeScreenTest {
     fun aSignedDeclineIsNeutralAndAsksToSendTheAnswer() {
         show(DecisionState.Signed(SignedAnswer(byteArrayOf(1), Decision.Decline)))
         compose.onNodeWithText("You declined this request").assertIsDisplayed()
-        compose.onNodeWithText("Send the answer to Anna to complete the check.").assertIsDisplayed()
+        compose
+            .onNodeWithText(
+                "Your answer is signed. Share it with the requester to complete the check.",
+            )
+            .assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/signed_decline.png")
     }

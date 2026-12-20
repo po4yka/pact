@@ -3,8 +3,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="review_title">Review request</string>
     <string name="review_close">Close the request</string>
-    <string name="review_question_contact_check">%1$s asks this device to answer a contact check.</string>
-    <string name="review_question_claim">%1$s asks whether you asked for this payment.</string>
+    <string name="review_question_contact_check">This device asks for a contact check. Do you want to answer?</string>
+    <string name="review_question_claim">Did you ask for this payment?</string>
     <string name="review_terms_title">Terms</string>
     <string name="terms_amount">Amount</string>
     <string name="terms_payee">Payee</string>
@@ -31,8 +31,8 @@
     <string name="decision_decline">Decline request</string>
 
     <string name="confirm_title">Confirm your approval</string>
-    <string name="confirm_contact_check">You answer the contact check of %1$s.</string>
-    <string name="confirm_claim">You confirm that you asked %1$s for this payment. This is not a payment.</string>
+    <string name="confirm_contact_check">You are about to answer the contact check.</string>
+    <string name="confirm_claim">You confirm that you asked for this payment. Pact does not transfer money.</string>
     <string name="confirm_cancel">Cancel</string>
 
     <string name="prompt_approve">Approve the request</string>
@@ -63,7 +63,7 @@
     <string name="signed_title">Answer signed</string>
     <string name="signed_approved">You approved this request</string>
     <string name="signed_declined">You declined this request</string>
-    <string name="signed_send">Send the answer to %1$s to complete the check.</string>
+    <string name="signed_send">Your answer is signed. Share it with the requester to complete the check.</string>
     <string name="signed_send_answer" tools:ignore="DuplicateStrings">Send the answer</string>
     <string name="signed_done">Done</string>
 
@@ -121,7 +121,7 @@
     <string name="send_title_answer" tools:ignore="DuplicateStrings">Send the answer</string>
     <string name="send_short_line">The app that you send with can see that you send Pact data, and to whom.</string>
     <string name="send_candidate_line">The message format is a candidate.</string>
-    <string name="send_action">Send</string>
+    <string name="send_action">Share text</string>
     <string name="send_explain_title">Before you send</string>
     <string name="send_explain_text">The app that you send with can see that you send Pact data, and to whom. It cannot read the message. The company that runs the app can keep this information and give it to others.</string>
     <string name="send_explain_continue">Continue</string>
@@ -237,10 +237,10 @@
     <string name="consent_no_change">Check both identifiers with the device owner. Consent does not add or revoke a device.</string>
     <string name="consent_choose">Choose another action</string>
     <string name="consent_error">Check the name, place and date in UTC. Remove spaces at the start and end.</string>
-    <string name="consent_collect_question">%1$s asks for your approval to pick up this child at the specified place and time.</string>
-    <string name="consent_keys_question">%1$s asks for your approval to hand the keys to this person at the specified place and time.</string>
-    <string name="consent_admit_question">%1$s asks for your consent to add this device and its keys.</string>
-    <string name="consent_revoke_question">%1$s asks for your consent to revoke this device and its keys.</string>
+    <string name="consent_collect_question">Do you agree to this child being picked up at the specified place and time?</string>
+    <string name="consent_keys_question">Do you agree to hand over the keys to this person at the specified place and time?</string>
+    <string name="consent_admit_question">Do you agree to add this device and its keys?</string>
+    <string name="consent_revoke_question">Do you agree to revoke this device and its keys?</string>
     <string name="consent_collect_approve">Approve the pickup</string>
     <string name="consent_keys_approve">Approve the key handover</string>
     <string name="consent_admit_approve">Agree to add this device</string>
@@ -264,4 +264,9 @@
     <string name="contact_introduced">Introduced by a linked phone</string>
     <string name="contact_paused">Requests paused. Open Trust history and permissions under Link my devices.</string>
     <string name="contact_checks">Device policy allows contact checks only</string>
+    <string name="send_handoff">Choose the correct chat in the other app. Opening the share sheet does not confirm delivery.</string>
+    <string name="device_reported">Device name (self-reported)</string>
+    <string name="device_fingerprint">Device fingerprint</string>
+    <string name="request_origin">Request from</string>
+    <string name="send_recipient">Recipient device</string>
 </resources>

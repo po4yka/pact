@@ -11,6 +11,7 @@ import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureRoboImage
+import dev.po4yka.pact.core.ffi.SavedContact
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -46,6 +47,27 @@ class SendScreenTest {
     }
 
     @Test
+    fun recipientIsShownBeforeTheShareAction() {
+        val id = "01234567 89abcdef 01234567 89abcdef 01234567 89abcdef 01234567 89abcdef"
+        compose.setContent {
+            Themed {
+                SendScreen(
+                    SendKind.Answer,
+                    { false },
+                    { sent++ },
+                    {},
+                    contact = SavedContact(byteArrayOf(1), "Phone", id),
+                )
+            }
+        }
+        compose.onNodeWithText("Phone").assertIsDisplayed()
+        compose.onNodeWithText(id).assertIsDisplayed()
+        compose.onNodeWithText("Share text").assertIsDisplayed()
+        compose.onRoot().captureRoboImage("$SHOTS/send_recipient.png")
+        assertEquals(0, sent)
+    }
+
+    @Test
     fun aLaterSendShowsTheShortLineAndSendsAtOnce() {
         show(SendKind.Request, first = false)
         compose.onNodeWithText("Send the request").assertIsDisplayed()
@@ -57,7 +79,7 @@ class SendScreenTest {
         compose.onNodeWithText("The message format is a candidate.").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/send_request.png")
-        compose.onNodeWithText("Send").performClick()
+        compose.onNodeWithText("Share text").performClick()
         assertEquals(1, sent)
     }
 
@@ -67,7 +89,7 @@ class SendScreenTest {
         show(SendKind.Answer, first = false, dark = true)
         compose.onNodeWithText("Отправка ответа").assertIsDisplayed()
         compose.onNodeWithText("Формат сообщения — кандидат.").assertIsDisplayed()
-        compose.onNodeWithText("Отправить").assertIsDisplayed()
+        compose.onNodeWithText("Поделиться текстом").assertIsDisplayed()
         compose.onRoot().assertAccessible()
         compose.onRoot().captureRoboImage("$SHOTS/send_answer_ru_dark.png")
     }
@@ -84,12 +106,12 @@ class SendScreenTest {
     @Test
     fun theFirstSendAsksBeforeTheShareSheetAndCancelSendsNothing() {
         show(SendKind.Request, first = true)
-        compose.onNodeWithText("Send").performClick()
+        compose.onNodeWithText("Share text").performClick()
         assertEquals(0, sent)
         compose.onNodeWithText("Before you send").assertIsDisplayed()
         compose.onNodeWithText("Cancel").performClick()
         assertEquals(0, sent)
-        compose.onNodeWithText("Send").performClick()
+        compose.onNodeWithText("Share text").performClick()
         compose.onNodeWithText("Continue").performClick()
         assertEquals(1, sent)
     }
