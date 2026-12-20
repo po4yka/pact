@@ -42,26 +42,6 @@ import Testing
             )
         }
 
-        @Test func archiveEntryKeepsDisplaySeparatorsOutOfTheSubmittedKey() {
-            let key = String(repeating: "0a23b45f", count: 8)
-            #expect(ArchiveKeyEntry.canSubmit(key))
-            let grouped = ArchiveKeyEntry.grouped(key)
-            #expect(grouped.split(separator: " ").count == 8)
-            #expect(grouped.replacingOccurrences(of: " ", with: "") == key)
-            for invalid in [
-                grouped, String(key.dropLast()), key + "f", key.uppercased(),
-                String(key.dropLast()) + "g", String(key.dropLast(2)) + "а",
-            ] {
-                #expect(!ArchiveKeyEntry.canSubmit(invalid))
-            }
-        }
-
-        @Test func remoteInputLimitCountsBytesWithoutChangingTheCode() {
-            #expect(!RemotePanel.codeTooLong(String(repeating: "a", count: 256)))
-            #expect(RemotePanel.codeTooLong(String(repeating: "a", count: 257)))
-            #expect(RemotePanel.codeTooLong(String(repeating: "я", count: 129)))
-        }
-
         @Test func familyApprovalLabelsNameTheAction() {
             var action = FamilyAction()
             action.kind = .collectChild
@@ -100,19 +80,6 @@ import Testing
             )
         }
     #endif
-
-    @Test func eachInvalidPaymentFieldHasDistinctAdviceInBothLanguages() {
-        let fields: [PaymentField] = [.amount, .currency, .beneficiary, .account, .purpose]
-        for language in ["en", "ru"] {
-            let messages = fields.map { field in
-                var text = field.correction
-                text.locale = Locale(identifier: language)
-                return String(localized: text)
-            }
-            #expect(Set(messages).count == fields.count)
-            #expect(messages.allSatisfy { !$0.isEmpty })
-        }
-    }
 
     @Test func laterEditsCannotChangeTheInputOfAPaymentSignature() {
         var draft = PaymentDraft()
@@ -351,4 +318,41 @@ import Testing
         #expect(RequestFlowView.failureUpdates(until: deadline, from: now) == [deadline])
         #expect(RequestFlowView.failureUpdates(until: now, from: deadline).isEmpty)
     }
+}
+
+@Suite struct RequestInputTests {
+    @Test func eachInvalidPaymentFieldHasDistinctAdviceInBothLanguages() {
+        let fields: [PaymentField] = [.amount, .currency, .beneficiary, .account, .purpose]
+        for language in ["en", "ru"] {
+            let messages = fields.map { field in
+                var text = field.correction
+                text.locale = Locale(identifier: language)
+                return String(localized: text)
+            }
+            #expect(Set(messages).count == fields.count)
+            #expect(messages.allSatisfy { !$0.isEmpty })
+        }
+    }
+
+    #if DEBUG
+        @Test func archiveEntryKeepsDisplaySeparatorsOutOfTheSubmittedKey() {
+            let key = String(repeating: "0a23b45f", count: 8)
+            #expect(ArchiveKeyEntry.canSubmit(key))
+            let grouped = ArchiveKeyEntry.grouped(key)
+            #expect(grouped.split(separator: " ").count == 8)
+            #expect(grouped.replacingOccurrences(of: " ", with: "") == key)
+            for invalid in [
+                grouped, String(key.dropLast()), key + "f", key.uppercased(),
+                String(key.dropLast()) + "g", String(key.dropLast(2)) + "а",
+            ] {
+                #expect(!ArchiveKeyEntry.canSubmit(invalid))
+            }
+        }
+
+        @Test func remoteInputLimitCountsBytesWithoutChangingTheCode() {
+            #expect(!RemotePanel.codeTooLong(String(repeating: "a", count: 256)))
+            #expect(RemotePanel.codeTooLong(String(repeating: "a", count: 257)))
+            #expect(RemotePanel.codeTooLong(String(repeating: "я", count: 129)))
+        }
+    #endif
 }

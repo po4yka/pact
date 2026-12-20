@@ -78,30 +78,7 @@ private struct DirectoryScreen: View {
                         FileActions(directory: model)
                     }
                 #endif
-                Section {
-                    Button {
-                        history = true
-                    } label: {
-                        Label {
-                            Text(requestsText("History"))
-                        } icon: {
-                            Image(systemName: "clock.arrow.circlepath")
-                        }
-                        .badge(snapshot.records.count)
-                    }
-                    .accessibilityIdentifier("directory.history")
-                    Button(requestsText("Pair with a contact")) {
-                        showRequests?()
-                        Task { await model.update(.pair) }
-                    }
-                    #if DEBUG
-                        Button(
-                            model.invitation == nil
-                                ? requestsText("Add a contact remotely")
-                                : requestsText("Open shared invitation")
-                        ) { remote = true }
-                    #endif
-                }
+                contactActions(snapshot)
                 contacts(snapshot)
                 #if DEBUG
                     if model.pending == nil && !model.readingFile && !model.invalidFile {
@@ -202,6 +179,33 @@ private struct DirectoryScreen: View {
             if locked {
                 revoking = nil; confirmCreate = false; history = false; notifications = false
             }
+        }
+    }
+
+    private func contactActions(_ snapshot: JournalSnapshot) -> some View {
+        Section {
+            Button {
+                history = true
+            } label: {
+                Label {
+                    Text(requestsText("History"))
+                } icon: {
+                    Image(systemName: "clock.arrow.circlepath")
+                }
+                .badge(snapshot.records.count)
+            }
+            .accessibilityIdentifier("directory.history")
+            Button(requestsText("Pair with a contact")) {
+                showRequests?()
+                Task { await model.update(.pair) }
+            }
+            #if DEBUG
+                Button(
+                    model.invitation == nil
+                        ? requestsText("Add a contact remotely")
+                        : requestsText("Open shared invitation")
+                ) { remote = true }
+            #endif
         }
     }
 

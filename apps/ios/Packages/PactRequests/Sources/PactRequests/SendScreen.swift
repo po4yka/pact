@@ -49,20 +49,7 @@ struct SendScreen: View {
                     .foregroundStyle(Color(uiColor: .label))
                     .accessibilityIdentifier("send.format")
             }
-            Section {
-                Button {
-                    send(.text)
-                } label: {
-                    Text(requestsText("Send as text"))
-                        .font(.title3.bold())
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .listRowBackground(Color.clear)
-                .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
-                .accessibilityIdentifier("send.action")
-            }
+            sendText
             #if DEBUG
                 if model.selectedContact != nil {
                     Section {
@@ -109,6 +96,23 @@ struct SendScreen: View {
             ) {
                 shareAfterExplanation = true
             }
+        }
+    }
+
+    private var sendText: some View {
+        Section {
+            Button {
+                send(.text)
+            } label: {
+                Text(requestsText("Send as text"))
+                    .font(.title3.bold())
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .listRowBackground(Color.clear)
+            .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
+            .accessibilityIdentifier("send.action")
         }
     }
 

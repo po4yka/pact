@@ -65,29 +65,7 @@ struct PaymentForm: View {
                 Form {
                     recipient
                     if let preview, preview.input == draft {
-                        TermsSection(terms: .claimConfirmation(preview.terms))
-                        Section {
-                            if let model, let session {
-                                #if DEBUG
-                                    if model.selectedContact != nil {
-                                        Toggle(
-                                            requestsText("Allow 24 hours to reply"),
-                                            isOn: $deferred
-                                        )
-                                        .accessibilityIdentifier("payment.deferred")
-                                        if deferred { Text(replyWindowWarning) }
-                                    }
-                                #endif
-                                PromptCountLine(prompts: 2)
-                                Button(requestsText("Sign the request")) {
-                                    guard let reviewed = preview.reviewedInput(for: draft) else {
-                                        return
-                                    }
-                                    sign(reviewed, model: model, session: session)
-                                }
-                            }
-                            Button(requestsText("Edit terms")) { self.preview = nil }
-                        }
+                        reviewedTerms(preview)
                     } else {
                         fields
                     }
@@ -143,6 +121,32 @@ struct PaymentForm: View {
             }
             checkingPreview = false
             checking = false
+        }
+    }
+
+    @ViewBuilder private func reviewedTerms(_ preview: ReviewedPayment) -> some View {
+        TermsSection(terms: .claimConfirmation(preview.terms))
+        Section {
+            if let model, let session {
+                #if DEBUG
+                    if model.selectedContact != nil {
+                        Toggle(
+                            requestsText("Allow 24 hours to reply"),
+                            isOn: $deferred
+                        )
+                        .accessibilityIdentifier("payment.deferred")
+                        if deferred { Text(replyWindowWarning) }
+                    }
+                #endif
+                PromptCountLine(prompts: 2)
+                Button(requestsText("Sign the request")) {
+                    guard let reviewed = preview.reviewedInput(for: draft) else {
+                        return
+                    }
+                    sign(reviewed, model: model, session: session)
+                }
+            }
+            Button(requestsText("Edit terms")) { self.preview = nil }
         }
     }
 

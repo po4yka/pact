@@ -258,27 +258,7 @@
                     importing = true
                 }
                 if let file {
-                    Text(
-                        requestsText(
-                            "Enter 64 characters without spaces. Use 0–9 and lowercase a–f."
-                        )
-                    )
-                    SecureField(text: $key) { Text(requestsText("Recovery key")) }
-                        .textInputAutocapitalization(.never)
-                        .sensitiveTextEntry()
-                        .keyboardType(.asciiCapable)
-                        .privacySensitive()
-                    Text(requestsText("\(key.count) of 64 characters"))
-                        .monospacedDigit()
-                        .accessibilityIdentifier("archive.key.count")
-                    if !ArchiveKeyEntry.hasValidCharacters(key) {
-                        Text(
-                            requestsText(
-                                "The key contains an invalid character. Check the case and remove spaces."
-                            )
-                        )
-                        .accessibilityIdentifier("archive.key.error")
-                    }
+                    recoveryKeyInput
                     Button(requestsText("Restore data and create new identity")) {
                         guard ArchiveKeyEntry.canSubmit(key) else { return }
                         let submitted = key
@@ -347,6 +327,28 @@
             forget()
             recovered = nil
             dismiss()
+        }
+    }
+
+    private extension ArchivePanel {
+        @ViewBuilder var recoveryKeyInput: some View {
+            Text(requestsText("Enter 64 characters without spaces. Use 0–9 and lowercase a–f."))
+            SecureField(text: $key) { Text(requestsText("Recovery key")) }
+                .textInputAutocapitalization(.never)
+                .sensitiveTextEntry()
+                .keyboardType(.asciiCapable)
+                .privacySensitive()
+            Text(requestsText("\(key.count) of 64 characters"))
+                .monospacedDigit()
+                .accessibilityIdentifier("archive.key.count")
+            if !ArchiveKeyEntry.hasValidCharacters(key) {
+                Text(
+                    requestsText(
+                        "The key contains an invalid character. Check the case and remove spaces."
+                    )
+                )
+                .accessibilityIdentifier("archive.key.error")
+            }
         }
     }
 

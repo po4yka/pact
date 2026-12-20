@@ -267,22 +267,7 @@
                         }.accessibilityAddTraits(channel == name ? .isSelected : [])
                     }
                 }
-                TextField(text: $code, axis: .vertical) {
-                    Text(requestsText("Code from the other person"))
-                }
-                .autocorrectionDisabled()
-                .textInputAutocapitalization(.never)
-                .lineLimit(1...4)
-                .sensitiveTextEntry()
-                .accessibilityIdentifier("remote.code")
-                if Self.codeTooLong(code) {
-                    Text(
-                        requestsText(
-                            "This code is too long. Enter only the code from the other person."
-                        )
-                    )
-                    .accessibilityIdentifier("remote.code.error")
-                }
+                codeInput
                 let first = state.stage == "first"
                 Button(
                     first
@@ -322,6 +307,28 @@
             if next.stage == "saved" || command == .close { await model.update(.list) }
         }
     }
+
+    private extension RemotePanel {
+        @ViewBuilder var codeInput: some View {
+            TextField(text: $code, axis: .vertical) {
+                Text(requestsText("Code from the other person"))
+            }
+            .autocorrectionDisabled()
+            .textInputAutocapitalization(.never)
+            .lineLimit(1...4)
+            .sensitiveTextEntry()
+            .accessibilityIdentifier("remote.code")
+            if Self.codeTooLong(code) {
+                Text(
+                    requestsText(
+                        "This code is too long. Enter only the code from the other person."
+                    )
+                )
+                .accessibilityIdentifier("remote.code.error")
+            }
+        }
+    }
+
     struct RemoteGuides: View {
         @State private var expanded: Bool
 
