@@ -15,7 +15,7 @@
             <key>LSHandlerRank</key>
             <string>Owner</string>
             <key>LSItemContentTypes</key>
-            <array><string>dev.po4yka.pact.capsule</string></array>
+            <array><string>dev.po4yka.pact.capsule</string><string>dev.po4yka.pact.invite</string></array>
         </dict>
     </array>
     <key>LSSupportsOpeningDocumentsInPlace</key>
@@ -50,6 +50,21 @@
                 <array><string>pactdevice</string></array>
                 <key>public.mime-type</key>
                 <string>application/vnd.pact.device</string>
+            </dict>
+        </dict>
+        <dict>
+            <key>UTTypeIdentifier</key>
+            <string>dev.po4yka.pact.invite</string>
+            <key>UTTypeConformsTo</key>
+            <array><string>public.data</string></array>
+            <key>UTTypeDescription</key>
+            <string>Pact</string>
+            <key>UTTypeTagSpecification</key>
+            <dict>
+                <key>public.filename-extension</key>
+                <array><string>pactinvite</string></array>
+                <key>public.mime-type</key>
+                <string>application/vnd.pact.invite</string>
             </dict>
         </dict>
         <dict>

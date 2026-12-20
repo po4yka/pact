@@ -1,0 +1,253 @@
+// SPDX-License-Identifier: MPL-2.0
+
+use super::{Ordering, Phone, TrialDecision, TrialIntent, draft};
+use crate::{
+    TrialContactLink, TrialFactSubject, TrialRemoteAction as Act, TrialRemoteView as View,
+    error::Result,
+};
+
+impl Phone {
+    fn remote(&self, action: Act, input: &[u8], text: &str, witness: &[u8]) -> Result<View> {
+        self.open().remote_pair(
+            action,
+            input.to_vec(),
+            text.to_string(),
+            witness.to_vec(),
+            self.native(),
+        )
+    }
+    fn step(&self, action: Act, bytes: &[u8]) -> View {
+        self.remote(action, bytes, &format!("Phone {}", self.key), &[])
+            .unwrap()
+    }
+    fn code(&self, action: Act, other: &View) -> View {
+        self.remote(action, other.code.as_bytes(), "Signal", &[])
+            .unwrap()
+    }
+}
+
+fn begin(a: &Phone, b: &Phone) -> (View, View) {
+    let offer = a.step(Act::Create, &[]);
+    assert_eq!(a.step(Act::Resume, &[]).packet, offer.packet);
+    let answer = b.step(Act::Open, &offer.packet);
+    let first = a.step(Act::Open, &answer.packet);
+    assert_eq!(first.stage, "first");
+    assert_ne!(first.code, answer.code);
+    assert_eq!(first.reference, answer.reference);
+    assert!(
+        a.open()
+            .contacts()
+            .unwrap()
+            .iter()
+            .all(|c| c.remote.is_none())
+    );
+    (first, answer)
+}
+
+fn finish(a: &Phone, b: &Phone, left: &View, right: &View) -> Vec<u8> {
+    let ac = a.step(Act::Open, &right.packet);
+    let bc = b.step(Act::Open, &left.packet);
+    assert_eq!(ac.stage, bc.stage);
+    let ar = a.code(Act::Sign, &bc);
+    let br = b.code(Act::Sign, &ac);
+    assert_eq!(ar.stage, "receipt");
+    assert_eq!(ar.code, ac.code);
+    assert_eq!(a.step(Act::Resume, &[]).packet, ar.packet);
+    assert!(a.remote(Act::Open, &ar.packet, "", &[]).is_err());
+    let mut bad = br.packet.clone();
+    *bad.last_mut().unwrap() ^= 1;
+    assert!(a.remote(Act::Open, &bad, "", &[]).is_err());
+    assert_eq!(a.step(Act::Open, &br.packet).stage, "saved");
+    assert_eq!(a.step(Act::Open, &br.packet).stage, "saved");
+    assert_eq!(b.step(Act::Open, &ar.packet).stage, "saved");
+    a.step(Act::Close, &[]);
+    let contacts = a.open().contacts().unwrap();
+    let mut remote = contacts.iter().filter(|c| c.remote.is_some());
+    let saved = remote.next().unwrap();
+    assert!(remote.next().is_none());
+    saved.relationship_id.clone()
+}
+
+#[test]
+fn restart_each_step_and_restrict_pins_before_signing() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let (first, answer) = begin(&a, &b);
+    assert!(
+        a.remote(Act::Compare, first.code.as_bytes(), "Signal", &[])
+            .is_err()
+    );
+    assert!(a.remote(Act::Sign, &[], "Signal", &[]).is_err());
+    let left = a.code(Act::Compare, &answer);
+    let right = b.code(Act::Compare, &first);
+    assert_eq!(first.code, left.code);
+    assert!(a.remote(Act::Open, &left.packet, "", &[]).is_err());
+    let id = finish(&a, &b, &left, &right);
+    assert_eq!(
+        a.open().contacts().unwrap()[0]
+            .remote
+            .as_ref()
+            .map(|r| r.method.as_str()),
+        Some("Signal")
+    );
+    assert!(a.selected(&id).request_payment(draft()).is_err());
+    assert!(a.open().device_proof(id.clone(), a.native()).is_err());
+    let packet = a.selected(&id).request(TrialIntent::ContactCheck).unwrap();
+    let peer = b.selected(&id);
+    let review = peer.review(packet).unwrap();
+    assert_eq!(review.requester_trust, crate::TrialTrustState::Remote);
+    let reply = peer
+        .decide(review.operation_id, TrialDecision::Approve)
+        .unwrap();
+    let result = a.selected(&id).accept(reply).unwrap();
+    assert!(result.facts.iter().any(|fact| fact.subject
+        == TrialFactSubject::ContactLink {
+            link: TrialContactLink::NotVerified
+        }));
+    assert_eq!(result.decision, Some(TrialDecision::Approve));
+}
+
+#[test]
+fn a_remote_exchange_preserves_the_circle_but_cannot_join_it() {
+    let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    let member = a.link(&c).unwrap();
+    a.open().set_circle_member(member.clone(), true).unwrap();
+    let (first, answer) = begin(&a, &b);
+    let left = a.code(Act::Compare, &answer);
+    let right = b.code(Act::Compare, &first);
+    let id = finish(&a, &b, &left, &right);
+    assert!(a.open().set_circle_member(id, true).is_err());
+    let members = a.open().circle_members().unwrap();
+    assert_eq!(members.len(), 1);
+    assert_eq!(members[0].id, member);
+    assert!(members[0].member);
+    let upgraded = a.link(&b).unwrap();
+    a.open().set_circle_member(upgraded, true).unwrap();
+    assert_eq!(a.open().circle_members().unwrap().len(), 2);
+}
+
+#[test]
+fn both_checks_need_the_same_declared_channel_and_a_fresh_code() {
+    for method in ["Telegram", "iMessage"] {
+        let (a, b) = (Phone::new(1), Phone::new(2));
+        let (first, answer) = begin(&a, &b);
+        let compare = |p: &Phone, view: &View| {
+            p.remote(Act::Compare, view.code.as_bytes(), method, &[])
+                .unwrap()
+        };
+        let left = compare(&a, &answer);
+        let right = compare(&b, &first);
+        let ac = a.step(Act::Open, &right.packet);
+        let bc = b.step(Act::Open, &left.packet);
+        assert!(
+            a.remote(Act::Sign, answer.code.as_bytes(), method, &[])
+                .is_err()
+        );
+        assert!(
+            a.remote(Act::Sign, bc.code.as_bytes(), "Signal", &[])
+                .is_err()
+        );
+        let sign = |p: &Phone, view: &View| {
+            p.remote(Act::Sign, view.code.as_bytes(), method, &[])
+                .unwrap()
+        };
+        let ar = sign(&a, &bc);
+        let br = sign(&b, &ac);
+        assert_eq!(a.open().contacts().unwrap().len(), 0);
+        assert_eq!(a.step(Act::Open, &br.packet).stage, "saved");
+        assert_eq!(b.step(Act::Open, &ar.packet).stage, "saved");
+        assert_eq!(
+            a.open().contacts().unwrap()[0]
+                .remote
+                .as_ref()
+                .unwrap()
+                .method,
+            method
+        );
+    }
+}
+
+#[test]
+fn one_mutual_witness_must_know_both_and_sign_this_exact_invitation() {
+    let (a, b, c, d) = (Phone::new(1), Phone::new(2), Phone::new(3), Phone::new(4));
+    let ac = a.link(&c).unwrap();
+    let bc = b.link(&c).unwrap();
+    let ad = a.link(&d).unwrap();
+    let (first, answer) = begin(&a, &b);
+    assert!(d.remote(Act::Preview, &first.reference, "", &[]).is_err());
+    assert_eq!(c.step(Act::Preview, &first.reference).stage, "preview");
+    let proof = c.step(Act::Endorse, &answer.reference);
+    assert!(a.remote(Act::Delegate, &proof.packet, "", &ad).is_err());
+    let left = a.remote(Act::Delegate, &proof.packet, "", &ac).unwrap();
+    let right = b.remote(Act::Delegate, &proof.packet, "", &bc).unwrap();
+    let id = finish(&a, &b, &left, &right);
+    assert!(a.selected(&id).request_payment(draft()).is_err());
+}
+
+#[test]
+fn revoked_witness_cannot_complete_a_pending_introduction() {
+    let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    let ac = a.link(&c).unwrap();
+    let bc = b.link(&c).unwrap();
+    let (first, _) = begin(&a, &b);
+    let proof = c.step(Act::Endorse, &first.reference);
+    a.remote(Act::Delegate, &proof.packet, "", &ac).unwrap();
+    let right = b.remote(Act::Delegate, &proof.packet, "", &bc).unwrap();
+    a.open().revoke(ac).unwrap();
+    assert_eq!(a.step(Act::Resume, &[]).stage, "");
+    assert!(a.remote(Act::Open, &right.packet, "Phone 1", &[]).is_err());
+    assert_eq!(a.step(Act::Create, &[]).stage, "offer");
+    assert_eq!(a.open().contacts().unwrap().len(), 0);
+}
+
+#[test]
+fn reject_wrong_reply_expiry_cancellation_and_duplicate_offers() {
+    let (a, b, c, d) = (Phone::new(1), Phone::new(2), Phone::new(3), Phone::new(4));
+    let offer = a.step(Act::Create, &[]);
+    let other = c.step(Act::Create, &[]);
+    let wrong = d.step(Act::Open, &other.packet);
+    assert!(a.remote(Act::Open, &wrong.packet, "", &[]).is_err());
+    assert_eq!(a.step(Act::Resume, &[]).packet, offer.packet);
+    let answer = b.step(Act::Open, &offer.packet);
+    b.step(Act::Close, &[]);
+    assert!(b.remote(Act::Open, &offer.packet, "Pact", &[]).is_err());
+    a.clock.store(86_400_000, Ordering::SeqCst);
+    assert_eq!(a.step(Act::Open, &answer.packet).stage, "expired");
+    assert_eq!(a.open().contacts().unwrap().len(), 0);
+    assert!(a.remote(Act::Open, &vec![1; 32769], "Pact", &[]).is_err());
+}
+
+#[test]
+fn meeting_in_person_retires_an_incomplete_exchange_only_for_that_peer() {
+    let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    let (first, _) = begin(&a, &b);
+    a.link(&c).unwrap();
+    assert_eq!(a.step(Act::Resume, &[]).code, first.code);
+    a.link(&b).unwrap();
+    for phone in [&a, &b] {
+        assert_eq!(phone.step(Act::Resume, &[]).stage, "");
+        assert_eq!(phone.step(Act::Create, &[]).stage, "offer");
+    }
+}
+
+#[test]
+fn in_person_upgrade_rotates_only_a_matching_active_remote_route() {
+    let (a, b) = (Phone::new(1), Phone::new(2));
+    let (first, answer) = begin(&a, &b);
+    let left = a.code(Act::Compare, &answer);
+    let right = b.code(Act::Compare, &first);
+    let old = finish(&a, &b, &left, &right);
+    let outgoing = a.selected(&old);
+    outgoing.request(TrialIntent::ContactCheck).unwrap();
+    assert!(a.link(&b).is_err());
+    outgoing.cancel_pending().unwrap();
+    let new = a.link(&b).unwrap();
+    assert_ne!(old, new);
+    assert!(a.open().select(old).is_err());
+    assert!(a.open().contacts().unwrap()[0].remote.is_none());
+    let history = a.open().history().unwrap();
+    assert_eq!(history.len(), 1);
+    assert_eq!(history[0].remote.as_ref().unwrap().method, "Signal");
+    a.open().export_archive(true).unwrap();
+    let request = a.selected(&new).request_payment(draft()).unwrap();
+    b.selected(&new).review(request).unwrap();
+}

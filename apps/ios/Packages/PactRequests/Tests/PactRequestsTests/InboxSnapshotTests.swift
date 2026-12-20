@@ -12,6 +12,16 @@ import Testing
 /// answer", in light, dark, large text and Russian.
 @MainActor
 @Suite struct InboxSnapshotTests {
+    #if DEBUG
+        @Test func remoteInstructionsInRussian() {
+            assertScreen(
+                List { RemoteGuides(expanded: true) },
+                .russianLight,
+                named: "remote-guides"
+            )
+        }
+    #endif
+
     private func inbox(_ prepare: (InboxModel, FakeRequestSession) async -> Void) async
         -> InboxModel
     {

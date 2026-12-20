@@ -10,6 +10,8 @@ public class SavedContact(
     id: ByteArray,
     public val name: String,
     public val deviceId: String,
+    public val remote: String? = null,
+    public val verifiedAt: Instant? = null,
 ) {
     private val relationship = id.copyOf()
 
@@ -50,6 +52,7 @@ internal constructor(
     public val status: RecordStatus,
     intent: RecordedIntent,
     public val deviceId: String,
+    public val remote: String? = null,
 ) {
     public val kind: RequestKind = intent.kind
     public val terms: RequestTerms? = intent.terms

@@ -56,6 +56,8 @@ pub struct TrialComparison {
 /// the device name.
 #[derive(Clone, PartialEq, Eq, uniffi::Record)]
 pub struct TrialContact {
+    /// The remote verification channel or witness. Absent for an in-person pair.
+    pub remote: Option<crate::TrialRemoteVerification>,
     /// The device identifier of the peer as groups of four bytes.
     pub device_id: String,
     /// The device name of the peer, which the pairing confirmed: at most 64

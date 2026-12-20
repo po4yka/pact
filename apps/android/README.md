@@ -20,6 +20,8 @@ In a release build, **Requests** and **Contacts** offer practice exercises in En
 
 In a debug build, open **Contacts** or **Requests**. Select **Open saved contacts** and use a strong biometric or the device credential. Opening a tab does not start a prompt. Pair in person and compare both codes. Select a device to restore its current request, review, or signed reply. In **Requests**, send a contact check or a payment question. Use test data only. Check all terms before signing. Pact does not transfer money. Send the text through a messenger and paste the reply in Pact. Cancellation blocks the reply on this phone. It cannot remove a message from the other device.
 
+In **Contacts**, select **Add a contact remotely** to exchange a `.pactinvite` file. Select **How to choose a chat** for Signal, Telegram secret chats and iMessage. Use a separate verified chat for the codes or select a mutual witness. Only contact checks are available until you pair in person. See [Remote contacts](../../docs/adr/0046-remote-contacts.md) for both roles, file transfer, cancellation and the witness procedure.
+
 Use **Request history** to check or clear completed records. To block a lost peer device on this phone, select **Stop trusting this device**. To prepare for loss of this phone, select **Prepare a revocation code**. Sign and save the `.pact` file away from the phone. Anyone with that code can revoke this device. Each contact must apply the code on their own phone. **End session** closes the directory and clears the screens. The debug session also ends on screen lock, capture, or five minutes in the background.
 
 Select **About** to see how Pact uses each profile.

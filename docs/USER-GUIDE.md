@@ -26,6 +26,14 @@ For the build steps, see [iOS](../apps/ios/README.md) or [Android](../apps/andro
 
 The saved contact identifies a particular device. Check its identifier when two phones have the same name. [Prepare for loss](#prepare-for-loss) while you still have access to the phone.
 
+## Add a contact remotely
+
+If you cannot meet, open **Contacts** and select **Add a contact remotely**. Exchange the invitation and reply files in a private chat. The files contain public device details. Use **How to choose a chat** for Signal, Telegram secret chats and iMessage.
+
+Use a separate conversation that you verified earlier for both code checks, or ask a mutual contact who paired with both devices in person. Stop if a code differs. Exchange the signed confirmation files and open the other person's file on each phone. The invitation expires after 24 hours. See the [steps for both phones and the witness](adr/0046-remote-contacts.md).
+
+A remote contact can exchange contact checks only. To enable other requests, finish open checks and [pair the same devices in person](#pair-two-phones-in-person).
+
 ## Send a question and check the answer
 
 1. Open **Requests**, unlock the saved contacts and select the other phone. Each contact can have one open request. Select the contact again after a lock to resume.

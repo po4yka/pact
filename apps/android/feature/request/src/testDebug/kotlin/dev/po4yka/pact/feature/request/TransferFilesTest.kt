@@ -15,6 +15,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 private const val TRANSFER_LIMIT_BYTES = 65_536
+private const val INVITE_LIMIT_BYTES = 32_768
 private const val ARCHIVE_LIMIT_BYTES = 16_777_216
 
 @RunWith(AndroidJUnit4::class)
@@ -47,6 +48,29 @@ class TransferFilesTest {
             "pact1:AQ",
             readSharedTransfer(text.putExtra(Intent.EXTRA_TEXT, "pact1:AQ"))?.text,
         )
+    }
+
+    @Test
+    fun separateInvitationsFromCapsulesAndNeverReadFilePaths() {
+        val file = Uri.parse("content://example/invitation")
+        val send =
+            Intent(Intent.ACTION_SEND)
+                .setType(Document.Invite.mime)
+                .putExtra(Intent.EXTRA_STREAM, file)
+        assertTrue(readSharedTransfer(send)?.invitation == true)
+        assertFalse(readSharedTransfer(send.setType(Document.Packet.mime))?.invitation == true)
+        val view = Intent(Intent.ACTION_VIEW).setDataAndType(file, Document.Invite.mime)
+        assertTrue(readSharedTransfer(view)?.invitation == true)
+        assertNull(
+            readSharedTransfer(
+                view.setDataAndType(Uri.parse("file:///private"), Document.Invite.mime),
+            ),
+        )
+        assertEquals(INVITE_LIMIT_BYTES, Document.Invite.limit)
+        assertEquals("pactinvite", Document.Invite.extension)
+        assertEquals(R.string.remote_failed, remoteInstruction("unsupported"))
+        assertEquals(R.string.remote_receipt, remoteInstruction("receipt"))
+        assertEquals(R.string.remote_preview, remoteInstruction("preview"))
     }
 
     @Test

@@ -6744,6 +6744,669 @@
           }
         }
       }
+    },
+    "Add a contact remotely" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a contact remotely"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить контакт на расстоянии"
+          }
+        }
+      }
+    },
+    "Send a 24-hour invitation in a private chat. The file includes your device name and public keys. Only send it to the intended person." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send a 24-hour invitation in a private chat. The file includes your device name and public keys. Only send it to the intended person."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправьте приглашение в личном чате. Оно действует 24 часа. В файле есть имя устройства и открытые ключи. Отправьте его только нужному человеку."
+          }
+        }
+      }
+    },
+    "Create invitation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create invitation"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создать приглашение"
+          }
+        }
+      }
+    },
+    "Open a .pactinvite file" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open a .pactinvite file"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть файл .pactinvite"
+          }
+        }
+      }
+    },
+    "Open shared invitation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open shared invitation"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть полученное приглашение"
+          }
+        }
+      }
+    },
+    "How to choose a chat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How to choose a chat"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Как выбрать чат"
+          }
+        }
+      }
+    },
+    "Use a different chat that you verified before this exchange for both code checks. Pact cannot check which chat you use. If you only have one chat, return later or ask a mutual contact." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use a different chat that you verified before this exchange for both code checks. Pact cannot check which chat you use. If you only have one chat, return later or ask a mutual contact."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для обеих сверок используйте другой чат, который вы проверили заранее. Pact не видит, какой чат вы выбрали. Если чат один, вернитесь позже или попросите общего знакомого помочь."
+          }
+        }
+      }
+    },
+    "Signal · Open the private chat. Tap the name and view the safety number. Stop if it changed. For delivery, tap + and attach the file." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signal · Open the private chat. Tap the name and view the safety number. Stop if it changed. For delivery, tap + and attach the file."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signal · Откройте личный чат. Нажмите на имя и откройте номер безопасности. Если он изменился, остановитесь. Чтобы отправить файл, нажмите «+»."
+          }
+        }
+      }
+    },
+    "Telegram · Open the profile → … → Start Secret Chat. Attach the file inside that chat. For code checks, use the original secret chat on the same device only if you already checked its encryption key. Do not use a cloud chat." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telegram · Open the profile → … → Start Secret Chat. Attach the file inside that chat. For code checks, use the original secret chat on the same device only if you already checked its encryption key. Do not use a cloud chat."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telegram · Профиль → «…» → «Начать секретный чат». Прикрепите файл внутри чата. Для сверки подходит только прежний секретный чат на том же устройстве, если вы уже проверили его ключ шифрования. Обычный чат не подходит."
+          }
+        }
+      }
+    },
+    "iMessage · On Apple devices, tap the name in Messages → Verify Contact. Use a previously verified conversation with Contact Key Verification. Stop if you see a warning." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iMessage · On Apple devices, tap the name in Messages → Verify Contact. Use a previously verified conversation with Contact Key Verification. Stop if you see a warning."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iMessage · На устройстве Apple нажмите имя в «Сообщениях» → «Проверить контакт». Для сверки используйте ранее проверенный диалог с проверкой ключа контакта. При предупреждении остановитесь."
+          }
+        }
+      }
+    },
+    "Send the invitation. Open the reply here. This device is not verified yet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send the invitation. Open the reply here. This device is not verified yet."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправьте приглашение. Откройте ответ здесь. Устройство пока не проверено."
+          }
+        }
+      }
+    },
+    "Check 1 of 2 · Exchange the invitation and reply first. Then send your code in a separate verified chat and paste the other code here." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check 1 of 2 · Exchange the invitation and reply first. Then send your code in a separate verified chat and paste the other code here."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сверка 1 из 2 · Сначала обменяйтесь приглашением и ответом. Затем отправьте свой код в другом проверенном чате и вставьте сюда встречный код."
+          }
+        }
+      }
+    },
+    "Exchange the next files in the original chat. Open the other file here." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exchange the next files in the original chat. Open the other file here."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обменяйтесь следующими файлами в исходном чате. Откройте здесь файл собеседника."
+          }
+        }
+      }
+    },
+    "Check 2 of 2 · Send your new code through the same independent channel. Paste the new code from the other person." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check 2 of 2 · Send your new code through the same independent channel. Paste the new code from the other person."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сверка 2 из 2 · Отправьте новый код по тому же независимому каналу. Вставьте новый код собеседника."
+          }
+        }
+      }
+    },
+    "Review the device and the witness. Both devices must sign to finish." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review the device and the witness. Both devices must sign to finish."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверьте устройство и поручителя. Для завершения нужны подписи обоих устройств."
+          }
+        }
+      }
+    },
+    "Send your signed confirmation and open the signed confirmation from the other device. The contact is still pending." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send your signed confirmation and open the signed confirmation from the other device. The contact is still pending."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправьте своё подписанное подтверждение и откройте подписанное подтверждение собеседника. Контакт ещё не добавлен."
+          }
+        }
+      }
+    },
+    "Contact saved. Make sure the other person receives your confirmation too." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contact saved. Make sure the other person receives your confirmation too."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Контакт сохранён. Убедитесь, что собеседник тоже получил ваше подтверждение."
+          }
+        }
+      }
+    },
+    "Both devices match your in-person contacts. Sign only if you know both people and they asked you to introduce them." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Both devices match your in-person contacts. Sign only if you know both people and they asked you to introduce them."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оба устройства совпадают с проверенными при встрече. Подпишите только по просьбе обоих знакомых, если вы знаете их лично."
+          }
+        }
+      }
+    },
+    "Send this signed introduction to both people. Each must select you as the witness." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send this signed introduction to both people. Each must select you as the witness."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправьте подписанное поручительство обоим знакомым. Каждый должен выбрать вас поручителем."
+          }
+        }
+      }
+    },
+    "This invitation expired. Start again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This invitation expired. Start again."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Срок приглашения истёк. Начните заново."
+          }
+        }
+      }
+    },
+    "Remote · Contact checks only" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remote · Contact checks only"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалённо · Только проверка связи"
+          }
+        }
+      }
+    },
+    "Valid until" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valid until"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Действует до"
+          }
+        }
+      }
+    },
+    "Share current file" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share current file"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поделиться текущим файлом"
+          }
+        }
+      }
+    },
+    "Save current file" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save current file"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить текущий файл"
+          }
+        }
+      }
+    },
+    "Send my code separately" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send my code separately"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправить мой код отдельно"
+          }
+        }
+      }
+    },
+    "Code from the other person" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code from the other person"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Код собеседника"
+          }
+        }
+      }
+    },
+    "I received this code in a separate chat that I verified earlier" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I received this code in a separate chat that I verified earlier"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Я получил этот код в другом чате, который проверил ранее"
+          }
+        }
+      }
+    },
+    "Compare the full code" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compare the full code"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сверить код целиком"
+          }
+        }
+      }
+    },
+    "Check and sign for contact checks only" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check and sign for contact checks only"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверить и подписать только для проверки связи"
+          }
+        }
+      }
+    },
+    "Ask a mutual contact" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask a mutual contact"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попросить общего знакомого"
+          }
+        }
+      }
+    },
+    "Send this request to someone who checked both devices in person. Ask them to open it with “Introduce two people” and send the signed file to both of you." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send this request to someone who checked both devices in person. Ask them to open it with “Introduce two people” and send the signed file to both of you."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправьте запрос человеку, который лично проверил оба устройства. Попросите открыть его через «Познакомить двух человек» и отправить подписанный файл вам обоим."
+          }
+        }
+      }
+    },
+    "Select your witness and open their signed file" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select your witness and open their signed file"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите поручителя и откройте подписанный им файл"
+          }
+        }
+      }
+    },
+    "Introduce two people" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduce two people"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Познакомить двух человек"
+          }
+        }
+      }
+    },
+    "Sign this introduction" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign this introduction"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подписать поручительство"
+          }
+        }
+      }
+    },
+    "Cancel invitation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel invitation"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отменить приглашение"
+          }
+        }
+      }
+    },
+    "Stop this exchange on this device? The old invitation cannot be used again here." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop this exchange on this device? The old invitation cannot be used again here."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Остановить обмен на этом устройстве? Использовать здесь старое приглашение повторно не получится."
+          }
+        }
+      }
+    },
+    "Finish sharing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finish sharing"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершить отправку"
+          }
+        }
+      }
+    },
+    "Continue later" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue later"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить позже"
+          }
+        }
+      }
+    },
+    "Cannot verify this step. Check the file, code, and selected contact. If the codes differ, stop and contact the person independently." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cannot verify this step. Check the file, code, and selected contact. If the codes differ, stop and contact the person independently."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось проверить этот шаг. Проверьте файл, код и контакт. Если коды различаются, остановитесь и свяжитесь с человеком независимо."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

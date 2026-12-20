@@ -71,7 +71,9 @@ struct RootView: View {
                 guard url.isFileURL, let trial, !trial.captured else { return }
                 if trial.session == nil { trial.prepare() }
                 replyExercise = false
-                selection.wrappedValue = .requests
+                codeExercise = false
+                selection.wrappedValue =
+                    url.pathExtension.lowercased() == "pactinvite" ? .contacts : .requests
                 trial.session?.saved?.receive(url)
             }
         #endif

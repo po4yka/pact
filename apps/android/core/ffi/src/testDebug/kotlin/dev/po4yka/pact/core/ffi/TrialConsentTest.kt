@@ -31,6 +31,7 @@ class TrialConsentTest {
     private fun checkHistory(terms: Consent, type: TrialIntentKind, expected: RequestKind) {
         val entry =
             TrialHistory(
+                null,
                 ByteArray(32),
                 "Phone",
                 true,

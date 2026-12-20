@@ -8,7 +8,7 @@
     extension SavedInbox {
         /// Handles a file opened by the system. No file can unlock the journal.
         public func receive(_ url: URL) {
-            guard !readingFile, pending == nil else {
+            guard !readingFile, pending == nil, invitation == nil else {
                 invalidFile = true
                 return
             }
@@ -16,10 +16,17 @@
             readingFile = true
             invalidFile = false
             Task {
-                let data = await Task.detached { try? TransferType.capsule.read(url) }.value
+                let type: TransferType =
+                    url.pathExtension.lowercased() == TransferType.invite.rawValue
+                    ? .invite : .capsule
+                let data = await Task.detached { try? type.read(url) }.value
                 guard generation == transferGeneration else { return }
                 readingFile = false
-                receive(bytes: data)
+                if type == .invite {
+                    invitation = data; invalidFile = data == nil
+                } else {
+                    receive(bytes: data)
+                }
             }
         }
 

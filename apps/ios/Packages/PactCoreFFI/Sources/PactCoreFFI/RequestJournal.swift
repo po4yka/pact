@@ -10,6 +10,10 @@ public struct SavedContact: Sendable, Identifiable, Equatable {
     public let name: String
     /// The device fingerprint.
     public let fingerprint: String
+    /// User-selected channel or witness. Nil for an in-person pairing.
+    public internal(set) var remote: String?
+    /// When this device accepted the remote confirmation.
+    public internal(set) var verifiedAt: Date?
 }
 
 /// Local facts about a request or a device revocation.
@@ -37,6 +41,8 @@ public struct JournalRecord: Sendable {
     public let extra: ApprovalTerms?
     /// The terms that retention rules still allow.
     public let payment: PaymentClaimText?
+    /// The original channel or witness retained in the local journal.
+    public internal(set) var remote: String?
 }
 
 /// A selected contact and its pending or committed data.

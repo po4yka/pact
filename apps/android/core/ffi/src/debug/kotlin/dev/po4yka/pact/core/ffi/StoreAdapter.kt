@@ -34,7 +34,13 @@ internal class StoreAdapter(private val store: RequestStore) : TrialStore {
 }
 
 internal fun TrialContact.toModel(): SavedContact =
-    SavedContact(relationshipId, deviceName, deviceId)
+    SavedContact(
+        relationshipId,
+        deviceName,
+        deviceId,
+        remote?.method,
+        remote?.let { Instant.ofEpochMilli(it.verifiedMillis.toLong()) },
+    )
 
 internal fun TrialHistory.toModel(): RequestRecord =
     RequestRecord(
@@ -53,6 +59,7 @@ internal fun TrialHistory.toModel(): RequestRecord =
         },
         RecordedIntent(kind.toModel(), extra?.toModel() ?: payment?.toModel()),
         deviceId,
+        remote?.method,
     )
 
 internal fun PaymentInput.toTrial(): TrialPayment =

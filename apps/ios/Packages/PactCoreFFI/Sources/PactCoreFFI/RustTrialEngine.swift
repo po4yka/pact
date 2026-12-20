@@ -252,6 +252,7 @@
             switch state {
             case .verified: self = .verified
             case .introduced: self = .introduced
+            case .remote: self = .remote
             case .unverified: self = .unverified
             case .changePending: self = .changePending
             case .stale: self = .stale

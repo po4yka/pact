@@ -174,6 +174,7 @@ impl Pin {
     fn contact(&self) -> Result<TrialContact> {
         let peer = Card::read(&self.peer)?;
         Ok(TrialContact {
+            remote: self.remote.clone(),
             device_id: fingerprint(peer.device.as_bytes()),
             device_name: peer.name.as_str().to_owned(),
             relationship_id: self.id.to_vec(),

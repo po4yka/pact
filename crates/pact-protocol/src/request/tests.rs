@@ -204,7 +204,8 @@ fn decodes_the_positive_vectors() {
 }
 
 #[test]
-fn the_mutation_helper_builds_the_positive_vector() {
+fn the_mutation_helper_builds_the_positive_vectors() {
+    assert_eq!(map(&request_fields(1, map(&[]))), hex(CONTACT_CHECK));
     assert_eq!(claim_request(|_| {}), hex(CLAIM_CONFIRMATION));
 }
 

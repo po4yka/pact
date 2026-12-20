@@ -82,7 +82,7 @@ internal class TrialRequestSession(
     private val deviceNames: () -> List<String>,
     private val store: RequestStore,
     private val exchangeFactory: (TrialNative) -> TrialExchange,
-) : PersistentRequests, DeviceEnrollment, ArchiveOperations {
+) : PersistentRequests, DeviceEnrollment, ArchiveOperations, RemotePairing {
     private val signer = lazy(signerFactory)
     private val mutex = Mutex()
     private val current =
@@ -295,6 +295,34 @@ internal class TrialRequestSession(
         call {
             it.applyTrustUpdate(peer, subject, packet)
         }
+
+    override suspend fun remote(
+        command: RemoteCommand,
+        bytes: ByteArray,
+        text: String,
+        witness: SavedContact?,
+    ): RemoteProgress = call { exchange ->
+        val name =
+            if (command == RemoteCommand.CREATE || command == RemoteCommand.OPEN)
+                offerDeviceName(deviceNames())
+            else text
+        val run = {
+            RemoteProgress(
+                exchange.remotePair(
+                    command.trial(),
+                    bytes,
+                    name,
+                    witness?.id() ?: byteArrayOf(),
+                    native,
+                ),
+            )
+        }
+        when (command) {
+            RemoteCommand.SIGN -> signing(SigningAction.RemoteProof, run)
+            RemoteCommand.ENDORSE -> signing(SigningAction.Witness, run)
+            else -> run()
+        }
+    }
 
     private fun <T> signing(action: SigningAction, block: () -> T): T {
         activeAction.set(action)

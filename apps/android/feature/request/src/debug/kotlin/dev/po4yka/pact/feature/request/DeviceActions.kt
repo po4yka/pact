@@ -102,7 +102,7 @@ private fun EnrollmentActions(
 ) {
     val selected = book.selected
     var confirmProof by remember { mutableStateOf(false) }
-    if (selected != null) {
+    if (selected != null && selected.remote == null) {
         Text(selected.label, Modifier.sensitiveData())
         TransferButton(R.string.device_proof) { confirmProof = true }
         if (confirmProof)
