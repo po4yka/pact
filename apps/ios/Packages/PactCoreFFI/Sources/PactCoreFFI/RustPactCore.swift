@@ -357,12 +357,15 @@ public final class RustPactVault: PactVault {
             case .verifyRecipientSeed: result = try controller.verifyRecipientSeed()
             case .setLabel(let label): result = try controller.setVaultLabel(label: label)
             }
-            return VaultStatus(
-                keyGeneration: result.keyGeneration,
-                label: result.label,
-                recipientGeneration: result.recipientGeneration,
-                retiringGeneration: result.retiringGeneration
-            )
+            return VaultStatus(result)
+        }
+    }
+
+    /// Explicit local upgrade. Never opens a trial journal.
+    public func prepareJournal() async throws(PactCoreError) -> VaultStatus {
+        try await actions.run(retire: lock) {
+            () throws(PactCoreError) in
+            try callCore { VaultStatus(try self.controller.prepareJournal()) }
         }
     }
 

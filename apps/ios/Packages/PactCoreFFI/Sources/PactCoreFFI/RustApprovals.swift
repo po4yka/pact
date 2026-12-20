@@ -198,3 +198,47 @@ extension PaymentDraft {
         }
     }
 }
+
+extension VaultStatus {
+    init(_ result: PactCoreBindings.VaultStatus) {
+        self.init(
+            keyGeneration: result.keyGeneration,
+            label: result.label,
+            recipientGeneration: result.recipientGeneration,
+            retiringGeneration: result.retiringGeneration,
+            journal: result.journal?.map(VaultContact.init)
+        )
+    }
+}
+
+extension VaultContact {
+    init(_ contact: PactCoreBindings.JournalContact) {
+        let restriction: Access =
+            switch contact.access {
+            case .active: .active
+            case .suspended: .suspended
+            case .revoked: .revoked
+            }
+        self.init(
+            label: contact.label,
+            access: restriction,
+            operations: contact.operations.map(VaultRecord.init)
+        )
+    }
+}
+
+extension VaultRecord {
+    init(_ operation: PactCoreBindings.JournalOperation) {
+        let state: Phase =
+            switch operation.phase {
+            case .awaitingReview: .awaitingReview
+            case .awaitingReply: .awaitingReply
+            case .approved: .approved
+            case .declined: .declined
+            case .cancelled: .cancelled
+            case .expired: .expired
+            case .invalidated: .invalidated
+            }
+        self.init(incoming: operation.incoming, deadline: operation.deadline, phase: state)
+    }
+}

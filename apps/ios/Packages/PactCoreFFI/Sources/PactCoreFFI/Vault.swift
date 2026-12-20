@@ -22,15 +22,20 @@ public struct VaultStatus: Equatable, Sendable {
     /// The former generation retained at the last check. This value grants no use of the key.
     public let retiringGeneration: UInt64?
 
+    /// Nil for a legacy manifest. Only an unlocked session has a view.
+    public let journal: [VaultContact]?
+
     /// Creates a verified view model or a sample for a test.
     public init(
         keyGeneration: UInt64,
         label: String,
         recipientGeneration: UInt64,
-        retiringGeneration: UInt64?
+        retiringGeneration: UInt64?,
+        journal: [VaultContact]? = nil
     ) {
         self.recipientGeneration = recipientGeneration
         self.retiringGeneration = retiringGeneration
+        self.journal = journal
         self.keyGeneration = keyGeneration
         self.label = label
     }
@@ -65,4 +70,24 @@ public protocol PactVault: AnyObject, Sendable {
 
     /// Invalidates this handle synchronously, including any operation waiting for a prompt.
     func lock() throws(PactCoreError)
+}
+
+/// A local restriction is not evidence of the identity of a contact.
+public struct VaultContact: Sendable, Equatable {
+    public enum Access: Sendable, Equatable { case active, suspended, revoked }
+
+    public let label: String
+    public let access: Access
+    public let operations: [VaultRecord]
+}
+
+/// A committed state for display. It cannot authorize a transfer.
+public struct VaultRecord: Sendable, Equatable {
+    public enum Phase: Sendable, Equatable {
+        case awaitingReview, awaitingReply, approved, declined, cancelled, expired, invalidated
+    }
+
+    public let incoming: Bool
+    public let deadline: UInt64
+    public let phase: Phase
 }
