@@ -190,23 +190,6 @@ private struct DirectoryScreen: View {
     }
 
     #if DEBUG
-        private func remoteEntry(_ snapshot: JournalSnapshot) -> some View {
-            Button {
-                remote = true
-            } label: {
-                if model.invitation != nil {
-                    Text(requestsText("Review received file"))
-                } else if !snapshot.remoteStage.isEmpty {
-                    VStack(alignment: .leading) {
-                        Text(requestsText("Continue exchange"))
-                        Text(RemoteStep(snapshot.remoteStage).title).font(.caption)
-                    }
-                } else {
-                    Text(requestsText("Add a contact remotely"))
-                }
-            }
-        }
-
         @ViewBuilder private func directoryActions(_ snapshot: JournalSnapshot) -> some View {
             if snapshot.hasIdentity {
                 Button(requestsText("Trust circle")) { circle = true }
@@ -370,6 +353,27 @@ private struct DirectoryScreen: View {
         }
     }
 }
+
+#if DEBUG
+    extension DirectoryScreen {
+        private func remoteEntry(_ snapshot: JournalSnapshot) -> some View {
+            Button {
+                remote = true
+            } label: {
+                if model.invitation != nil {
+                    Text(requestsText("Review received file"))
+                } else if !snapshot.remoteStage.isEmpty {
+                    VStack(alignment: .leading) {
+                        Text(requestsText("Continue exchange"))
+                        Text(RemoteStep(snapshot.remoteStage).title).font(.caption)
+                    }
+                } else {
+                    Text(requestsText("Add a contact remotely"))
+                }
+            }
+        }
+    }
+#endif
 
 extension JournalRecord.Status {
     func title(for intent: ApprovalIntent) -> LocalizedStringResource? {

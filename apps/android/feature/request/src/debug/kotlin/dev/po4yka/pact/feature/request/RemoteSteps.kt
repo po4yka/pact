@@ -237,7 +237,7 @@ internal fun RemoteCheck(
     if (!first) {
         Text(stringResource(R.string.remote_peer), style = MaterialTheme.typography.titleMedium)
         Text(peer)
-        Text(stringResource(R.string.remote_limit))
+        Text(stringResource(R.string.remote_contact_check))
     }
     RemotePrimary(
         if (first) R.string.remote_check else R.string.remote_sign,

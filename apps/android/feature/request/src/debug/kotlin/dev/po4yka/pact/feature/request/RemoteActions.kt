@@ -180,7 +180,7 @@ private fun RemoteConfirmation(exchange: RemoteExchange, state: RemoteProgress) 
         "confirm" -> {
             Text(state.peer)
             Text(stringResource(R.string.remote_method) + " · " + state.method)
-            Text(stringResource(R.string.remote_limit))
+            Text(stringResource(R.string.remote_contact_check))
             RemotePrimary(R.string.remote_sign) { exchange.run(RemoteCommand.SIGN) }
         }
         "preview" -> {
