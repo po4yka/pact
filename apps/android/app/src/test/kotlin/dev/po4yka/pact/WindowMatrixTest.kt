@@ -17,6 +17,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -39,20 +40,28 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * Asserts that the navigation suite is [expected]: a bar in one row along the bottom edge, or a
- * rail in one column along the left edge of the root. The check is for a left-to-right layout only.
+ * rail in one column along the start edge of the root. In a [LayoutDirection.Rtl] layout the start
+ * edge is the right edge, and the items of a bar go from right to left.
  */
-internal fun ComposeContentTestRule.assertNavigationSuite(expected: NavigationSuiteType) {
+internal fun ComposeContentTestRule.assertNavigationSuite(
+    expected: NavigationSuiteType,
+    direction: LayoutDirection = LayoutDirection.Ltr,
+) {
     val root = onRoot().getBoundsInRoot()
     val first = onNode(hasText("Vault") and hasClickAction()).getBoundsInRoot()
     val last = onNode(hasText("Settings") and hasClickAction()).getBoundsInRoot()
+    val rtl = direction == LayoutDirection.Rtl
     when (expected) {
         NavigationSuiteType.NavigationBar -> {
             assertTrue("$first is not in a bottom bar", first.top >= root.bottom - BarHeight)
             assertEquals("The items are not in one row", first.top.value, last.top.value, 1f)
-            assertTrue("$last is not after $first", last.left >= first.right - Tolerance)
+            if (rtl) assertTrue("$last is not before $first", last.right <= first.left + Tolerance)
+            else assertTrue("$last is not after $first", last.left >= first.right - Tolerance)
         }
         NavigationSuiteType.NavigationRail -> {
-            assertTrue("$first is not in a left rail", first.right <= root.left + RailWidth)
+            if (rtl)
+                assertTrue("$first is not in a right rail", first.left >= root.right - RailWidth)
+            else assertTrue("$first is not in a left rail", first.right <= root.left + RailWidth)
             assertEquals("The items are not in one column", first.left.value, last.left.value, 1f)
             assertTrue("$last is not below $first", last.top >= first.bottom - Tolerance)
         }
