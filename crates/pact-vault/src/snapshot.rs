@@ -26,11 +26,10 @@ pub(super) fn create_schema(db: &Connection) -> Result<()> {
 }
 
 pub(super) fn check_schema(db: &Connection) -> Result<()> {
-    if db
+    let schema = db
         .pragma_query_value(None, "user_version", |row| row.get::<_, u32>(0))
-        .map_err(|_| INVALID)?
-        != 2
-    {
+        .map_err(|_| INVALID)?;
+    if !matches!(schema, 2 | 3) {
         return Err(INVALID);
     }
     let mut stmt = db
@@ -168,12 +167,14 @@ impl Bootstrap {
 }
 
 pub(crate) mod journal;
+mod pages;
 mod record;
 use record::Record;
 
 pub(super) struct Snapshot {
     pub(super) boot: Bootstrap,
     records: Vec<Record>,
+    pages: Vec<Record>,
 }
 
 impl Snapshot {
@@ -210,6 +211,7 @@ impl Snapshot {
                 manifest: Vec::new(),
             },
             records,
+            pages: Vec::new(),
         })
     }
 
@@ -230,35 +232,13 @@ impl Snapshot {
         r.array(3)?;
         let roots: [Id; 3] = [r.fixed()?, r.fixed()?, r.fixed()?];
         r.require(2)?;
-        let count = match format {
-            2 => {
-                r.array(5)?;
-                5
-            }
-            3 => r.array_in(6..=journal::LAST_KIND)?,
-            _ => return Err(INVALID),
+        let mut snapshot = Self {
+            boot,
+            records: Vec::new(),
+            pages: Vec::new(),
         };
-        let mut stmt = db
-            .prepare("SELECT id,sealed FROM records ORDER BY id LIMIT 21")
-            .map_err(|_| STORAGE)?;
-        let mut rows = stmt.query([]).map_err(|_| STORAGE)?;
-        let mut records = Vec::with_capacity(5);
-        for _ in 0..count {
-            let row = rows.next().map_err(|_| STORAGE)?.ok_or(INVALID)?;
-            let rec = Record::open(&mut r, &boot, dek, row)?;
-            if records
-                .iter()
-                .any(|previous: &Record| previous.kind == rec.kind)
-            {
-                return Err(INVALID);
-            }
-            records.push(rec);
-        }
-        if rows.next().map_err(|_| STORAGE)?.is_some() {
-            return Err(INVALID);
-        }
+        snapshot.load_records(db, dek, &mut r, format)?;
         r.finish()?;
-        let snapshot = Self { boot, records };
         snapshot.check_roots(roots)?;
         snapshot.label()?;
         snapshot.index()?;
@@ -381,29 +361,10 @@ impl Snapshot {
             m.bytes(&self.record(kind)?.id)?;
         }
         m.uint(2)?;
-        m.array(self.record_count()?)?;
-        for rec in &self.records {
-            let (nonce, sealed) = seal(
-                dek,
-                &self.boot.salt,
-                &rec.context(&self.boot.vault)?,
-                |nonce| {
-                    let mut h = Writer::default();
-                    rec.header(&self.boot, nonce, &mut h)?;
-                    Ok(h.finish())
-                },
-                &rec.value,
-            )?;
-            db.execute(
-                "INSERT OR REPLACE INTO records(id,sealed) VALUES(?1,?2)",
-                params![rec.id, sealed],
-            )
-            .map_err(|_| STORAGE)?;
-            #[cfg(test)]
-            tests::interrupt_after_row_write();
-            m.array(2)?;
-            rec.header(&self.boot, &nonce, &mut m)?;
-            m.bytes(&digest(&sealed))?;
+        self.store_records(db, dek, &mut m)?;
+        if !self.pages.is_empty() {
+            db.pragma_update(None, "user_version", 3)
+                .map_err(|_| STORAGE)?;
         }
         let manifest = Zeroizing::new(m.finish());
         (self.boot.nonce, self.boot.manifest) = seal(

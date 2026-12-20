@@ -18,11 +18,16 @@ impl Record {
         r: &mut Reader<'_>,
         boot: &Bootstrap,
         dek: &SecretBytes,
-        row: &rusqlite::Row<'_>,
+        db: &rusqlite::Connection,
     ) -> Result<Self> {
         r.array(2)?;
         let (mut rec, nonce) = Self::read_header(r, boot)?;
         let expected = r.fixed::<64>()?;
+        let mut statement = db
+            .prepare("SELECT id,sealed FROM records WHERE id=?1")
+            .map_err(|_| super::STORAGE)?;
+        let mut rows = statement.query([rec.id]).map_err(|_| super::STORAGE)?;
+        let row = rows.next().map_err(|_| super::STORAGE)?.ok_or(INVALID)?;
         let id = row
             .get_ref(0)
             .map_err(|_| INVALID)?
@@ -96,7 +101,7 @@ impl Record {
         let kind = r.uint()?;
         r.require(4)?;
         let version = r.uint()?;
-        if !(1..=super::journal::LAST_KIND).contains(&kind) || version == 0 {
+        if !(1..=super::pages::LAST_KIND).contains(&kind) || version == 0 {
             return Err(INVALID);
         }
         r.require(5)?;

@@ -5,9 +5,9 @@ use crate::journal::Journal;
 use pact_codec::{Reader, Writer};
 use zeroize::{Zeroize, Zeroizing};
 
-pub(super) const LAST_KIND: u64 = 20;
+const LAST_KIND: u64 = 305;
 const PAGE: usize = 4000;
-pub(crate) const CAPACITY: usize = PAGE * 15;
+pub(crate) const CAPACITY: usize = PAGE * 300;
 
 impl Snapshot {
     pub(crate) fn journal(&self) -> Result<Option<Journal>> {
@@ -15,7 +15,9 @@ impl Snapshot {
             return Ok(None);
         }
         self.check_isolation()?;
-        let mut bytes = Zeroizing::new(Vec::with_capacity(CAPACITY));
+        let mut bytes = Zeroizing::new(Vec::with_capacity(
+            self.records.len().saturating_sub(5).saturating_mul(PAGE),
+        ));
         let last = self.record_count()?;
         for kind in 6..=last {
             let rec = self.record(kind)?;

@@ -261,3 +261,54 @@ fn death_during_reply_releases_only_a_committed_result_after_anchor_recovery() -
     }
     Ok(())
 }
+
+#[test]
+fn multiple_index_pages_survive_rotation_and_detect_schema_downgrade() -> TestResult {
+    let dir = Directory::new()?;
+    let core = vault(&dir.0, "")?;
+    core.create()?;
+    core.record(pair(), 1)?;
+    for n in 1..=4 {
+        let Entry::Begin(mut op) = begin(false) else {
+            return Err("missing request".into());
+        };
+        op.id = RequestId::from_bytes([n; 32]);
+        let key = op.id;
+        core.record(Entry::Begin(op), 10)?;
+        let Entry::Finish(_, result) = answer(true) else {
+            return Err("missing reply".into());
+        };
+        core.record(Entry::Finish(key, result), 11)?;
+    }
+    let status = core.rotate()?;
+    let contacts = status.journal.ok_or("missing projection")?;
+    let contact = contacts.first().ok_or("missing contact")?;
+    assert_eq!(contact.operations.len(), 4);
+    assert!(
+        contact
+            .operations
+            .iter()
+            .all(|op| op.phase == Phase::Approved && !op.incoming)
+    );
+    core.lock()?;
+    let db = Connection::open(dir.0.join("vault.sqlite3"))?;
+    let rows: i64 = db.query_row("SELECT count(*) FROM records", [], |r| r.get(0))?;
+    assert!(rows > 26);
+    db.pragma_update(None, "user_version", 2)?;
+    assert!(matches!(
+        vault(&dir.0, "")?.unlock(),
+        Err(ErrorCategory::InvalidEvidence)
+    ));
+    db.pragma_update(None, "user_version", 3)?;
+    let restored = vault(&dir.0, "")?;
+    restored.unlock()?;
+    assert_eq!(
+        restored
+            .read_journal()?
+            .ok_or("missing restored history")?
+            .operations()
+            .count(),
+        4
+    );
+    Ok(())
+}

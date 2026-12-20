@@ -302,9 +302,21 @@ impl Journal {
         }
         self.append(entry)?;
         let pending = self.operations().filter(OperationState::is_pending).count();
-        let reserve = pending.checked_mul(MAX_BODY + 64).ok_or(INVALID)?;
+        let revocable = self
+            .contacts()
+            .filter(|s| s.access != Access::Revoked)
+            .count();
+        let reserve = pending
+            .saturating_mul(MAX_BODY + 64)
+            .saturating_add(revocable.saturating_mul(176));
         if self.encode()?.len().saturating_add(reserve) > crate::snapshot::journal::CAPACITY
-            || u64::try_from(self.events.len().saturating_add(pending)).map_err(|_| INVALID)?
+            || u64::try_from(
+                self.events
+                    .len()
+                    .saturating_add(pending)
+                    .saturating_add(revocable),
+            )
+            .map_err(|_| INVALID)?
                 > MAX_EVENTS
         {
             return Err(ErrorCategory::StorageFailure);
