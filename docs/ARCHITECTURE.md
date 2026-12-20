@@ -859,7 +859,7 @@ The [candidate record and manifest format](VAULT-AND-ARCHIVE.md#vault-records) d
 
 The vault is a transactional store that encrypts sensitive values before the write to SQLite. The engine is SQLite, which is bundled in the application through the `rusqlite` crate with the bundled-SQLite feature. The owner selected version 0.44.0 with the bundled SQLite feature. The journal mode is WAL with full synchronous writes. SQLite stores opaque IDs and AEAD records (XChaCha20-Poly1305). Private search indexes MUST NOT accidentally store plaintext. The record format `Pact-Vault-1` and its key derivation are in [CRYPTOGRAPHY.md §9](CRYPTOGRAPHY.md#9-pact-vault-1-local-storage-encryption).
 
-The [Stage B trial](RECIPIENT-KEY-LIFECYCLE.md#stage-b-remote-update) exchanges signed updates with a contact from the current session. The release app has no authority to accept these updates. The [main trial](adr/0045-device-continuity.md#change-a-receive-key) can change one relationship at a time. It does not enforce a single time of cutover across contacts.
+The [Stage B trial](RECIPIENT-KEY-LIFECYCLE.md#stage-b-remote-update) exchanges signed updates with a contact from the current session. The release app has no authority to accept these updates. The main trial supports [a change for one relationship](adr/0045-device-continuity.md#change-a-receive-key) and [a change for all contacts](adr/0047-trust-and-offline-recovery.md#change-the-receive-key-on-the-device). A planned device change uses one cutoff from staging. Each contact must confirm its route separately.
 
 The vault can rotate its X-Wing key independently of the DEK. The [recipient index](VAULT-AND-ARCHIVE.md#recipient-index) persists the local generations, cutoff and confirmed routes. The native clock supplies boot evidence and elapsed time only. Rust decides whether the previous key is usable. A missing reading closes the overlap. The apps expose the generation numbers and require explicit confirmation before rotation. No private key or route crosses this interface.
 
@@ -1010,7 +1010,7 @@ No server distributes revocations. These mechanisms move a revocation to the con
 
 The trust head works through honest devices. After a revocation, each message from a different device of the same person shows the contact that a newer state exists. A revoked or stolen device continues to send its old head. Thus the head alone does not reveal the revocation of the device that sends it.
 
-The [trust circle](adr/0045-device-continuity.md#exchange-evidence-in-a-trust-circle) can forward a signed self-revocation. The [linked device history](adr/0047-trust-and-offline-recovery.md) adds signed restrictions and revocation. The two linked phones use the updated head after a change. A third party needs the signed files. The trial does not automatically synchronize missing events.
+The [trust circle](adr/0045-device-continuity.md#exchange-evidence-in-a-trust-circle) can forward a signed self-revocation. The [linked device history](adr/0047-trust-and-offline-recovery.md) adds signed restrictions and revocation. The two linked phones use the updated head after a change. A third party needs the signed files from the owner. The trial has no recipient check for forwarding a linked device policy. It withholds the original bytes from the history of third parties. The trial does not automatically synchronize missing events.
 
 Candidate reaction of the recipient:
 

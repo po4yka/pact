@@ -112,7 +112,7 @@ Pair the two phones you own in person. In **Contacts**, open **Link devices** on
 ### Manage the linked phone
 
 1. Open **Link devices** → **Trust history** on iPhone or **Link my devices** → **Trust history and permissions** on Android. Check both device identifiers. The primary phone can restrict the secondary to contact checks, allow requests on existing pairings again or permanently revoke the secondary. A change can end open requests. Sign only the intended change.
-2. Send the signed file to each contact that knows both phones. For a change of permissions, also send it to the secondary. You can export an earlier version again from the history. The file reveals an association between devices.
+2. Send the signed file to each contact that knows both phones. For a change of permissions, also send it to the secondary. Ask the primary phone to send a missing change again from history. Either linked phone can send the original link again. Other contacts can read the history but cannot export it. The file reveals an association between devices.
 3. Each recipient must first accept the signed link, version 2. For later versions, select **Open a trust update** on iPhone or **Check a trust update** on Android. Check both phones and the change before you confirm. If a version is missing, ask for the indicated version. Check later saved changes too. They can take effect when the gap closes.
 4. For a conflict or possible rollback, stop and verify the history with the owner through an independent channel. A consistent local history cannot prove that the owner has sent every change. A local block affects only this installation. If you blocked a lost secondary on the primary, you can still sign the permanent revocation from history.
 
@@ -140,9 +140,9 @@ When the other phone accepts the offer, it cancels open requests for that contac
 
 ### Change the receive key for all contacts
 
-Finish outstanding requests first. On iPhone, select **Link devices** → **Receive keys**. On Android, select **Link my devices** → **Change receive key**. Choose the change for all contacts. For an emergency, select **Close previous routes now** on iPhone or **Emergency key change** on Android. Emergency closure ends open exchanges without a grace period.
+Finish outstanding requests and incoming key changes before a planned change. On iPhone, select **Link devices** → **Receive keys**. On Android, select **Link my devices** → **Change receive key**. Choose the change for all contacts. For an emergency, select **Close previous routes now** on iPhone or **Emergency key change** on Android. Emergency closure ends open exchanges without a grace period.
 
-Complete the offer, challenge and proof separately with each waiting contact. Deliver the proof even after a phone leaves the waiting list. Use the same steps for new contacts after a device-wide change. Complete the change on one phone before changing the other. If both phones discard the old route before the exchange, they can lose the channel.
+Complete the offer, challenge and proof separately with each waiting contact. If you are waiting for a reply after a planned change, you can still scan or open it before the cutoff and the original deadline. You can also cancel the request. You cannot send its old file again. Deliver the proof even after a phone leaves the waiting list. Use the same steps for new contacts after a device-wide change. Complete the change on one phone before changing the other. If both phones discard the old route before the exchange, they can lose the channel.
 
 ## If something goes wrong
 
