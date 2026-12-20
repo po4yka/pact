@@ -144,7 +144,13 @@ private fun LazyListScope.inboxRows(
             ListItem(
                 modifier = Modifier.sensitiveData(),
                 supportingContent = {
-                    SendAgain(R.string.inbox_outgoing_waiting, outgoing, actions.sendRequestAgain)
+                    if (state.receiveOnly) Text(stringResource(R.string.inbox_outgoing_waiting))
+                    else
+                        SendAgain(
+                            R.string.inbox_outgoing_waiting,
+                            outgoing,
+                            actions.sendRequestAgain,
+                        )
                 },
             ) {
                 Text(outgoing, Modifier.sensitiveData())

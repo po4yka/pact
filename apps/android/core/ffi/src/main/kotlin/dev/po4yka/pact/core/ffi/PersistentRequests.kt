@@ -73,6 +73,8 @@ public class ResumedContact(
     public val outgoing: ByteArray?,
     public val review: PreparedRequest?,
     public val reply: ByteArray?,
+    /** A retiring route can still receive the answer after it stops exporting the request. */
+    public val pending: Boolean = outgoing != null,
 )
 
 /** The local identity, verified contacts and revocations of one journal. */

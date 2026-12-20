@@ -160,7 +160,7 @@ class InboxModel(
         }
         launchExclusive {
             try {
-                if (contents.capsule(SendKind.Request) != null) {
+                if (state.value.outgoing) {
                     mutableRoute.value = RequestRoute.Result(contents.accept(session, capsule))
                 } else {
                     startReview(session.review(capsule), capsule)

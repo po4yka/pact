@@ -33,7 +33,7 @@ internal class InboxContents(
         }
 
     val canSend: Boolean
-        get() = mutableState.value.run { hasContact && outgoingCapsule == null && incoming == null }
+        get() = mutableState.value.run { hasContact && !outgoing && incoming == null }
 
     fun request(session: RequestSession, capsule: ByteArray) {
         if (session is PersistentRequests) {
@@ -76,7 +76,7 @@ internal class InboxContents(
         if (result.decision != null || session !is PersistentRequests) {
             outgoingCapsule?.fill(0)
             outgoingCapsule = null
-            mutableState.update { it.copy(outgoing = false, message = null) }
+            mutableState.update { it.copy(outgoing = false, receiveOnly = false, message = null) }
         } else reload(session)
         return result
     }
@@ -149,7 +149,8 @@ internal class InboxContents(
             InboxState(
                 hasContact = true,
                 incoming = active.review,
-                outgoing = active.outgoing != null,
+                outgoing = active.pending,
+                receiveOnly = active.pending && active.outgoing == null,
                 answer = active.reply != null,
             )
     }

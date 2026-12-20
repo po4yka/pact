@@ -127,6 +127,7 @@ internal class TrialRequestSession(
             restored.outgoing,
             restored.review?.toModel(),
             restored.reply,
+            restored.pending,
         )
     }
 
