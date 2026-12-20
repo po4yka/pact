@@ -115,7 +115,14 @@ Second %3$s · %4$s</string>
     <string name="intro_empty">No current introduction. Start again if five minutes have passed.</string>
     <string name="intro_stop">End introduction</string>
     <string name="intro_discard">Discard the current exchange and its saved file? Contacts already added will remain.</string>
-    <string name="intro_accept">Confirm step</string>
+    <string name="intro_action_start">Ask for consent</string>
+    <string name="intro_action_consent">Allow card sharing</string>
+    <string name="intro_action_disclose">Share device card</string>
+    <string name="intro_action_offer">Start key check</string>
+    <string name="intro_action_forward">Forward signed offer</string>
+    <string name="intro_action_challenge">Check linked phone</string>
+    <string name="intro_action_answer">Answer key check</string>
+    <string name="intro_action_finish">Add this device</string>
     <string name="intro_error">Could not verify this introduction. Check the selected phone, file and time limit.</string>
     <string name="intro_consent">Allow the primary phone to share your device card with this linked phone? The card includes your name, device ID and public keys.</string>
     <string name="intro_disclose">The contact agreed. Share only this contact’s card with your linked phone?</string>

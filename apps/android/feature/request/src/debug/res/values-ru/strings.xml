@@ -115,7 +115,14 @@
     <string name="intro_empty">Нет текущего знакомства. Если прошло пять минут, начните заново.</string>
     <string name="intro_stop">Завершить знакомство</string>
     <string name="intro_discard">Сбросить текущий обмен и его сохранённый файл? Уже добавленные контакты останутся.</string>
-    <string name="intro_accept">Подтвердить шаг</string>
+    <string name="intro_action_start">Запросить согласие</string>
+    <string name="intro_action_consent">Разрешить передачу карточки</string>
+    <string name="intro_action_disclose">Передать карточку устройства</string>
+    <string name="intro_action_offer">Начать проверку ключа</string>
+    <string name="intro_action_forward">Переслать подписанное предложение</string>
+    <string name="intro_action_challenge">Проверить связанный телефон</string>
+    <string name="intro_action_answer">Ответить на проверку ключа</string>
+    <string name="intro_action_finish">Добавить это устройство</string>
     <string name="intro_error">Не удалось проверить знакомство. Проверьте выбранный телефон, файл и срок действия.</string>
     <string name="intro_consent">Разрешить основному телефону передать связанному телефону вашу карточку? Она содержит имя, идентификатор устройства и открытые ключи.</string>
     <string name="intro_disclose">Контакт дал согласие. Передать связанному телефону карточку только этого контакта?</string>

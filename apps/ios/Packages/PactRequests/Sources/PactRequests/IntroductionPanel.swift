@@ -17,6 +17,19 @@
         case acknowledgement = 8
         case complete = 9
 
+        var confirmation: LocalizedStringResource? {
+            switch self {
+            case .consentRequest: requestsText("Allow card sharing")
+            case .consent: requestsText("Share device card")
+            case .disclosure: requestsText("Start key check")
+            case .offer: requestsText("Forward signed offer")
+            case .forwardedOffer: requestsText("Check linked phone")
+            case .challenge: requestsText("Answer key check")
+            case .proof, .acknowledgement: requestsText("Add this device")
+            case .complete: nil
+            }
+        }
+
         var question: LocalizedStringResource? {
             switch self {
             case .consentRequest:
@@ -65,6 +78,7 @@
         let action: PortableAction
         let question: LocalizedStringResource
         let peer: String?
+        let confirmation: LocalizedStringResource
     }
 
     struct IntroductionPanel: View {
@@ -98,7 +112,8 @@
                                 question: requestsText(
                                     "Discard the current exchange and its saved file? Contacts already added will remain."
                                 ),
-                                peer: nil
+                                peer: nil,
+                                confirmation: requestsText("End introduction")
                             )
                         }
                     }
@@ -143,7 +158,8 @@
                             question: requestsText(
                                 "Ask this contact to share their device card with the linked phone? The contact will see the link between your phones."
                             ),
-                            peer: label(peer)
+                            peer: label(peer),
+                            confirmation: requestsText("Ask for consent")
                         )
                     } label: {
                         Text(verbatim: label(peer)).font(.body.monospaced())
@@ -159,8 +175,7 @@
                 title: requestsText("Introduce a linked phone"),
                 message: review.question,
                 detail: review.peer.map { label(contact) + "\n\n" + $0 },
-                action: review.peer == nil
-                    ? requestsText("End introduction") : requestsText("Confirm step"),
+                action: review.confirmation,
                 destructive: review.peer == nil,
                 identifier: "introduction.confirm"
             ) {
@@ -208,12 +223,14 @@
                     case .introduction(let preview?) = await model.portable(
                         .previewIntroduction(contact.id, bytes)
                     ),
-                    let question = IntroductionStep(rawValue: preview.step)?.question
+                    let step = IntroductionStep(rawValue: preview.step),
+                    let question = step.question, let confirmation = step.confirmation
                 else { failed = true; return }
                 pending = IntroductionReview(
                     action: .advanceIntroduction(contact.id, bytes),
                     question: question,
-                    peer: preview.peerName + "\n" + preview.peerID
+                    peer: preview.peerName + "\n" + preview.peerID,
+                    confirmation: confirmation
                 )
             }
         }
