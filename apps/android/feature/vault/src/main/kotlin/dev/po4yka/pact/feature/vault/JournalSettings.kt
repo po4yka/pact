@@ -82,36 +82,38 @@ internal fun JournalSettings(
 
 @Composable
 private fun Capacity(capacity: VaultCapacity) {
-    Text(stringResource(R.string.journal_current))
-    if (capacity.nearLimit) {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(stringResource(R.string.journal_current))
+        if (capacity.nearLimit) {
+            Text(
+                stringResource(R.string.journal_near_limit),
+                style = MaterialTheme.typography.titleMedium,
+            )
+        }
         Text(
-            stringResource(R.string.journal_near_limit),
-            style = MaterialTheme.typography.titleMedium,
+            stringResource(
+                R.string.journal_count,
+                capacity.events.toString(),
+                capacity.eventLimit.toString(),
+                capacity.reservedEvents.toString(),
+            ),
+        )
+        Text(
+            stringResource(
+                R.string.journal_size,
+                capacity.bytes.toString(),
+                capacity.byteLimit.toString(),
+                capacity.reservedBytes.toString(),
+            ),
+        )
+        Text(
+            stringResource(
+                R.string.journal_retention,
+                capacity.retentionDays.toString(),
+                capacity.removableBytes.toString(),
+            ),
         )
     }
-    Text(
-        stringResource(
-            R.string.journal_count,
-            capacity.events.toString(),
-            capacity.eventLimit.toString(),
-            capacity.reservedEvents.toString(),
-        ),
-    )
-    Text(
-        stringResource(
-            R.string.journal_size,
-            capacity.bytes.toString(),
-            capacity.byteLimit.toString(),
-            capacity.reservedBytes.toString(),
-        ),
-    )
-    Text(
-        stringResource(
-            R.string.journal_retention,
-            capacity.retentionDays.toString(),
-            capacity.removableBytes.toString(),
-        ),
-    )
 }
 
 @Composable
@@ -152,50 +154,54 @@ private fun ConfirmChange(
 
 @Composable
 private fun ContactDetail(contact: VaultContact) {
-    Text(
-        contact.label,
-        Modifier.semantics { heading() }.sensitiveData(),
-        style = MaterialTheme.typography.titleMedium,
-    )
-    Text(stringResource(R.string.journal_access, stringResource(contact.access.label())))
-    Text(stringResource(R.string.journal_history), Modifier.semantics { heading() })
-    contact.trustHistory.forEachIndexed { index, access ->
-        Text(stringResource(R.string.journal_item, index + 1, stringResource(access.label())))
-    }
-    Text(stringResource(R.string.journal_operations), Modifier.semantics { heading() })
-    if (contact.operations.isEmpty()) Text(stringResource(R.string.journal_no_operations))
-    contact.operations.forEachIndexed { index, record ->
-        var expanded by remember(record) { mutableStateOf(false) }
-        TextButton(onClick = { expanded = !expanded }) {
-            Text(
-                stringResource(
-                    R.string.journal_item,
-                    index + 1,
-                    stringResource(record.phase.label()),
-                ),
-            )
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(
+            contact.label,
+            Modifier.semantics { heading() }.sensitiveData(),
+            style = MaterialTheme.typography.titleMedium,
+        )
+        Text(stringResource(R.string.journal_access, stringResource(contact.access.label())))
+        Text(stringResource(R.string.journal_history), Modifier.semantics { heading() })
+        contact.trustHistory.forEachIndexed { index, access ->
+            Text(stringResource(R.string.journal_item, index + 1, stringResource(access.label())))
         }
-        if (expanded) RecordDetail(record)
+        Text(stringResource(R.string.journal_operations), Modifier.semantics { heading() })
+        if (contact.operations.isEmpty()) Text(stringResource(R.string.journal_no_operations))
+        contact.operations.forEachIndexed { index, record ->
+            var expanded by remember(record) { mutableStateOf(false) }
+            TextButton(onClick = { expanded = !expanded }) {
+                Text(
+                    stringResource(
+                        R.string.journal_item,
+                        index + 1,
+                        stringResource(record.phase.label()),
+                    ),
+                )
+            }
+            if (expanded) RecordDetail(record)
+        }
     }
 }
 
 @Composable
 private fun RecordDetail(record: VaultRecord) {
-    Text(stringResource(if (record.incoming) R.string.journal_in else R.string.journal_out))
-    val deadline = runCatching {
-        DateFormat.getDateTimeInstance()
-            .format(Date.from(Instant.ofEpochSecond(record.deadline.toLong())))
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(stringResource(if (record.incoming) R.string.journal_in else R.string.journal_out))
+        val deadline = runCatching {
+            DateFormat.getDateTimeInstance()
+                .format(Date.from(Instant.ofEpochSecond(record.deadline.toLong())))
+        }
+            .getOrNull()
+            ?.takeIf { record.deadline <= Long.MAX_VALUE.toULong() }
+        Text(
+            stringResource(
+                R.string.journal_deadline,
+                deadline ?: stringResource(R.string.journal_date_unknown),
+            ),
+        )
+        Text(stringResource(record.nextAction.label()))
+        if (record.bodiesRemoved) Text(stringResource(R.string.journal_removed))
     }
-        .getOrNull()
-        ?.takeIf { record.deadline <= Long.MAX_VALUE.toULong() }
-    Text(
-        stringResource(
-            R.string.journal_deadline,
-            deadline ?: stringResource(R.string.journal_date_unknown),
-        ),
-    )
-    Text(stringResource(record.nextAction.label()))
-    if (record.bodiesRemoved) Text(stringResource(R.string.journal_removed))
 }
 
 private fun VaultContact.Access.label(): Int =

@@ -71,11 +71,25 @@ private fun share(context: Context, report: String): Boolean =
     }
 
 @Composable
-fun BuildDiagnostics(trial: Boolean, deviceChecks: @Composable () -> Unit) {
+fun BuildDiagnostics(
+    trial: Boolean,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
     var open by remember { mutableStateOf(false) }
-    TextButton(onClick = { open = true }) { Text(stringResource(R.string.diagnostics)) }
-    if (!open) return
-    val model = hiltViewModel<AboutViewModel>()
+    TextButton(onClick = { open = true }, modifier = modifier) {
+        Text(stringResource(R.string.diagnostics))
+    }
+    if (open) DiagnosticsDialog(trial, { open = false }, content = content)
+}
+
+@Composable
+private fun DiagnosticsDialog(
+    trial: Boolean,
+    close: () -> Unit,
+    model: AboutViewModel = hiltViewModel(),
+    content: @Composable () -> Unit,
+) {
     val state by model.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val info = (state as? AboutUiState.Loaded)?.info
@@ -92,7 +106,7 @@ fun BuildDiagnostics(trial: Boolean, deviceChecks: @Composable () -> Unit) {
         }
     var failed by remember(report) { mutableStateOf(false) }
     AlertDialog(
-        onDismissRequest = { open = false },
+        onDismissRequest = close,
         title = { Text(stringResource(R.string.diagnostics)) },
         text = {
             Column(
@@ -101,7 +115,7 @@ fun BuildDiagnostics(trial: Boolean, deviceChecks: @Composable () -> Unit) {
             ) {
                 Text(stringResource(R.string.diagnostics_policy))
                 Text(stringResource(R.string.diagnostics_format))
-                deviceChecks()
+                content()
                 ReportPreview(report, state is AboutUiState.Failed, model::retry)
                 if (failed) Text(stringResource(R.string.diagnostics_share_failed))
             }
@@ -113,7 +127,7 @@ fun BuildDiagnostics(trial: Boolean, deviceChecks: @Composable () -> Unit) {
                 }
         },
         dismissButton = {
-            TextButton(onClick = { open = false }) {
+            TextButton(onClick = close) {
                 Text(stringResource(R.string.diagnostics_close))
             }
         },
