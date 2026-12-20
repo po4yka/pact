@@ -1013,6 +1013,15 @@ public protocol TrialExchangeProtocol: AnyObject, Sendable {
     func deviceProof(relationshipId: Data, signer: TrialManagement) throws  -> Data
 
     /**
+     * Verify both pins and the proof before the user accepts the association.
+     * The same checks run again at commit. No route comes from the file.
+     *
+     * # Errors
+     * Rejects an invalid association, an inactive pin or a conflicting link.
+     */
+    func inspectDevice(event: Data) throws  -> TrialDeviceLink
+
+    /**
      * Package an existing self-revocation of this phone. Print the first
      * complete sequence from an Emergency encoder. Keep no local copy.
      *
@@ -1813,6 +1822,23 @@ open func deviceProof(relationshipId: Data, signer: TrialManagement)throws  -> D
             self.uniffiCloneHandle(),
         FfiConverterData.lower(relationshipId),
         FfiConverterCallbackInterfaceTrialManagement_lower(signer),uniffiCallStatus
+    )
+})
+}
+
+    /**
+     * Verify both pins and the proof before the user accepts the association.
+     * The same checks run again at commit. No route comes from the file.
+     *
+     * # Errors
+     * Rejects an invalid association, an inactive pin or a conflicting link.
+     */
+open func inspectDevice(event: Data)throws  -> TrialDeviceLink  {
+    return try  FfiConverterTypeTrialDeviceLink_lift(try rustCallWithError(FfiConverterTypeTrialError_lift) {
+        uniffiCallStatus in
+    uniffi_pact_trial_fn_method_trialexchange_inspect_device(
+            self.uniffiCloneHandle(),
+        FfiConverterData.lower(event),uniffiCallStatus
     )
 })
 }
@@ -9184,6 +9210,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_device_proof() != 53271) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_pact_trial_checksum_method_trialexchange_inspect_device() != 61097) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_pact_trial_checksum_method_trialexchange_emergency_copy() != 40247) {

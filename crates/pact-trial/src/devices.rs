@@ -203,6 +203,31 @@ impl TrialExchange {
         })
     }
 
+    /// Verify both pins and the proof before the user accepts the association.
+    /// The same checks run again at commit. No route comes from the file.
+    ///
+    /// # Errors
+    /// Rejects an invalid association, an inactive pin or a conflicting link.
+    pub fn inspect_device(&self, event: Vec<u8>) -> Result<TrialDeviceLink> {
+        self.run(move |s| {
+            let journal = &s.journal;
+            let setup = Setup::verify(journal, &event)?;
+            let link = Link {
+                log: crate::trust::Log::default(),
+                primary: setup.primary.device,
+                secondary: setup.secondary.device,
+                event,
+            };
+            if !link.active(journal) {
+                return Err(Stale);
+            }
+            if !journal.links.iter().any(|l| l.event == link.event) {
+                journal.check_unlinked(link.primary, link.secondary)?;
+            }
+            link.display(journal)
+        })
+    }
+
     /// Record a public admission between two locally verified devices.
     /// A repeat of the same event does not create a second record.
     ///

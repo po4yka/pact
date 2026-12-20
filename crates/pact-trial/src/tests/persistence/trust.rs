@@ -28,6 +28,9 @@ impl Family {
             .admit_device(id, proof, primary.native())
             .unwrap();
         secondary.open().accept_device(event.clone()).unwrap();
+        let preview = observer.open().inspect_device(event.clone()).unwrap();
+        assert_eq!(preview.primary_id, history(&primary).primary_id);
+        assert_eq!(observer.open().device_links().unwrap().len(), 0);
         observer.open().accept_device(event).unwrap();
         Self {
             primary,

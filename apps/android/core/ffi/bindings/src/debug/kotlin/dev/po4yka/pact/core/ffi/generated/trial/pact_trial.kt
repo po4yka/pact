@@ -911,6 +911,8 @@ internal object IntegrityCheckingUniffiLib {
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_device_proof(
     ): Int
+    external fun uniffi_pact_trial_checksum_method_trialexchange_inspect_device(
+    ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_emergency_copy(
     ): Int
     external fun uniffi_pact_trial_checksum_method_trialexchange_accept(
@@ -1110,6 +1112,8 @@ internal object UniffiLib {
     external fun uniffi_pact_trial_fn_method_trialexchange_device_links(`ptr`: Long,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_device_proof(`ptr`: Long,`relationshipId`: RustBuffer.ByValue,`signer`: Long,uniffi_out_err: Pointer,
+    ): RustBuffer.ByValue
+    external fun uniffi_pact_trial_fn_method_trialexchange_inspect_device(`ptr`: Long,`event`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
     external fun uniffi_pact_trial_fn_method_trialexchange_emergency_copy(`ptr`: Long,`event`: RustBuffer.ByValue,uniffi_out_err: Pointer,
     ): RustBuffer.ByValue
@@ -1468,6 +1472,9 @@ private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_device_proof() and 0xFFFF) != 53271) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_pact_trial_checksum_method_trialexchange_inspect_device() and 0xFFFF) != 61097) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_pact_trial_checksum_method_trialexchange_emergency_copy() and 0xFFFF) != 40247) {
@@ -2641,6 +2648,15 @@ public interface TrialExchangeInterface {
     fun `deviceProof`(`relationshipId`: kotlin.ByteArray, `signer`: TrialManagement): kotlin.ByteArray
 
     /**
+     * Verify both pins and the proof before the user accepts the association.
+     * The same checks run again at commit. No route comes from the file.
+     *
+     * # Errors
+     * Rejects an invalid association, an inactive pin or a conflicting link.
+     */
+    fun `inspectDevice`(`event`: kotlin.ByteArray): TrialDeviceLink
+
+    /**
      * Package an existing self-revocation of this phone. Print the first
      * complete sequence from an Emergency encoder. Keep no local copy.
      *
@@ -3571,6 +3587,28 @@ open class TrialExchange: Disposable, AutoCloseable, TrialExchangeInterface
 
         FfiConverterByteArray.lower(`relationshipId`),
         FfiConverterTypeTrialManagement.lower(`signer`),_status)
+}
+    }
+    )
+    }
+
+
+
+    /**
+     * Verify both pins and the proof before the user accepts the association.
+     * The same checks run again at commit. No route comes from the file.
+     *
+     * # Errors
+     * Rejects an invalid association, an inactive pin or a conflicting link.
+     */
+    @Throws(TrialException::class)override fun `inspectDevice`(`event`: kotlin.ByteArray): TrialDeviceLink {
+            return FfiConverterTypeTrialDeviceLink.lift(
+    callWithHandle {
+    uniffiRustCallWithError(TrialException) { _status ->
+    UniffiLib.uniffi_pact_trial_fn_method_trialexchange_inspect_device(
+        it,
+
+        FfiConverterByteArray.lower(`event`),_status)
 }
     }
     )
