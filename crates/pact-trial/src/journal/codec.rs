@@ -85,9 +85,11 @@ impl Journal {
         }
         journal.read_extra(&mut r, version)?;
         r.finish()?;
-        if journal.encode()? != original {
+        let (canonical, excess) = journal.encode_bounded()?;
+        if canonical != original {
             return Err(Rejected);
         }
+        journal.legacy_excess = excess;
         journal.original = original;
         Ok(journal)
     }
@@ -156,8 +158,16 @@ impl Journal {
     }
 
     pub(crate) fn encode(&self) -> Result<Secret> {
+        let (bytes, excess) = self.encode_bounded()?;
+        if excess > self.legacy_excess {
+            return Err(Unavailable);
+        }
+        Ok(bytes)
+    }
+
+    fn encode_bounded(&self) -> Result<(Secret, usize)> {
         let Some(profile) = &self.profile else {
-            return Ok(Zeroizing::default());
+            return Ok((Zeroizing::default(), 0));
         };
         let active = self.pins.iter().filter(|p| !p.revoked).count();
         if size(self.pins.len())? > MAX_PINS
@@ -196,7 +206,12 @@ impl Journal {
         if w.byte_count().saturating_add(reserve) > LIMIT {
             return Err(Unavailable);
         }
-        Ok(Zeroizing::new(w.finish()))
+        let excess = w
+            .byte_count()
+            .saturating_add(reserve)
+            .saturating_add(self.trust_reserve())
+            .saturating_sub(LIMIT);
+        Ok((Zeroizing::new(w.finish()), excess))
     }
     fn write_extra(&self, w: &mut Writer, version: u64) -> Result<usize> {
         let mut growth = 0;

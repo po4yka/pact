@@ -208,6 +208,8 @@ pub(crate) struct Live {
 
 #[derive(Default)]
 pub(crate) struct Journal {
+    // A pre-policy snapshot can already occupy the new event reserve.
+    pub(crate) legacy_excess: usize,
     pub(crate) device_keys: crate::rotation::DeviceKeys,
     pub(crate) profile: Option<Profile>,
     pub(crate) remote: Secret,

@@ -12,6 +12,10 @@ pub(super) struct State {
 }
 
 impl Log {
+    pub(crate) fn terminal(&self) -> bool {
+        self.0.iter().any(|e| e.permission == Permission::Revoked)
+    }
+
     pub(super) fn contains(&self, change: &Event) -> bool {
         self.0.iter().any(|e| {
             e.version == change.version && e.state == change.state && e.previous == change.previous
@@ -30,24 +34,25 @@ impl Log {
 
 impl Link {
     pub(super) fn state(&self, j: &Journal) -> Result<State> {
+        self.evaluate(j, None)
+    }
+
+    fn evaluate(&self, j: &Journal, incoming: Option<&Event>) -> Result<State> {
         let mut state = State {
             version: 2,
             hash: Policy::new(j, self)?.initial()?,
             permission: Permission::Linked,
             status: "current",
         };
-        for change in &self.log.0 {
-            if change.version <= state.version {
-                state.status = if self
-                    .log
-                    .0
-                    .last()
-                    .is_some_and(|e| e.version > change.version)
-                {
-                    "rollback"
-                } else {
-                    "conflict"
-                };
+        let mut changes: Vec<_> = self.log.0.iter().chain(incoming).collect();
+        changes.sort_by_key(|e| e.version);
+        let last = changes.last().map_or(2, |e| e.version);
+        let fork = changes.windows(2).find_map(|items| match items {
+            [a, b] if a.version == b.version => Some(a.version),
+            _ => None,
+        });
+        for change in changes {
+            if fork == Some(change.version) {
                 break;
             }
             if change.version != state.version.saturating_add(1) {
@@ -61,6 +66,9 @@ impl Link {
             state.version = change.version;
             state.hash = change.state;
             state.permission = change.permission;
+        }
+        if let Some(v) = fork {
+            state.status = if v < last { "rollback" } else { "conflict" };
         }
         Ok(state)
     }
@@ -81,21 +89,7 @@ impl Link {
         {
             return Err(Stale);
         }
-        if incoming.version < current.version {
-            return Ok("rollback");
-        }
-        if incoming.version == current.version
-            || self.log.0.iter().any(|e| e.version == incoming.version)
-        {
-            return Ok("conflict");
-        }
-        if incoming.version > current.version.saturating_add(1) {
-            return Ok("missing");
-        }
-        if incoming.previous != current.hash {
-            return Ok("conflict");
-        }
-        Ok("current")
+        Ok(self.evaluate(j, Some(incoming))?.status)
     }
 }
 

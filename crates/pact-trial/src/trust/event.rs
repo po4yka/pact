@@ -124,7 +124,11 @@ impl Body {
             permission,
             id,
         };
-        if !(3..=MAX_VERSION).contains(&version) || id == [0; 32] || body.encode(p)? != bytes {
+        if !(3..=MAX_VERSION).contains(&version)
+            || (version == MAX_VERSION && permission != Permission::Revoked)
+            || id == [0; 32]
+            || body.encode(p)? != bytes
+        {
             return Err(Rejected);
         }
         Ok(body)

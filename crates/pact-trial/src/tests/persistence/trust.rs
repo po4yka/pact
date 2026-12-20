@@ -248,3 +248,70 @@ fn a_link_change_binds_later_requests_and_replies_to_the_new_head() {
         Some(super::TrialDecision::Decline)
     );
 }
+
+#[test]
+fn a_full_primary_can_still_revoke_after_local_block() {
+    let f = Family::setup();
+    let secondary = history(&f.primary).secondary_id;
+    let id = f
+        .primary
+        .open()
+        .contacts()
+        .unwrap()
+        .into_iter()
+        .find(|c| c.device_id == secondary)
+        .unwrap()
+        .relationship_id;
+    super::fill_to_revocation_reserve(&f.primary.selected(&id));
+    f.primary.open().revoke(id.clone()).unwrap();
+    let local = history(&f.primary);
+    assert!(local.can_manage);
+    assert_eq!(local.status, "blocked");
+    assert!(
+        f.primary
+            .open()
+            .change_trust(
+                local.primary_id,
+                local.secondary_id,
+                "full".into(),
+                f.primary.native()
+            )
+            .is_err()
+    );
+    let packet = f.change("revoked");
+    assert!(!history(&f.primary).can_manage);
+    assert!(f.primary.open().select(id).is_err());
+    f.secondary.open().apply_trust(packet.clone()).unwrap();
+    assert_eq!(f.secondary.open().device_links().unwrap().len(), 0);
+    f.observer.open().apply_trust(packet).unwrap();
+    assert!(f.observer.open().select(f.peer.clone()).is_err());
+}
+
+#[test]
+fn signed_forks_are_visible_even_when_an_earlier_version_is_missing() {
+    let f = Family::setup();
+    let _first = f.change("checks");
+    let prior = f.primary.store.load().unwrap();
+    f.observer.open().apply_trust(f.change("full")).unwrap();
+    *f.primary.store.bytes.lock().unwrap() = prior;
+    let fork = f.change("full");
+    let incoming = f.observer.open().inspect_trust(fork.clone()).unwrap();
+    assert_eq!(incoming.status, "conflict");
+    f.observer.open().apply_trust(fork).unwrap();
+    assert_eq!(history(&f.observer).status, "conflict");
+}
+
+#[test]
+fn filling_a_gap_previews_a_mismatched_successor_before_commit() {
+    let f = Family::setup();
+    let prior = f.primary.store.load().unwrap();
+    let _first = f.change("checks");
+    f.observer.open().apply_trust(f.change("full")).unwrap();
+    *f.primary.store.bytes.lock().unwrap() = prior;
+    let fork = f.change("checks");
+    let preview = f.observer.open().inspect_trust(fork.clone()).unwrap();
+    assert_eq!(preview.status, "conflict");
+    assert_eq!(history(&f.observer).status, "missing");
+    f.observer.open().apply_trust(fork).unwrap();
+    assert_eq!(history(&f.observer).status, "conflict");
+}

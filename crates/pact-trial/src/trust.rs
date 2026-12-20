@@ -95,6 +95,16 @@ impl Event {
 pub(crate) struct Log(Vec<Event>);
 
 impl Journal {
+    // A terminal packet and its CBOR length, the version-six envelope and
+    // at most 64 extra pin wrappers. Leave the self-revocation budget intact.
+    pub(crate) fn trust_reserve(&self) -> usize {
+        self.links
+            .iter()
+            .filter(|l| !l.log.terminal())
+            .count()
+            .saturating_mul(event::MAX_PACKET + 256)
+    }
+
     pub(crate) fn has_events(&self) -> bool {
         self.links.iter().any(|l| !l.log.0.is_empty())
     }
@@ -149,7 +159,7 @@ impl Journal {
             secondary_name: info.secondary_name,
             version: state.version,
             status: if blocked { "blocked" } else { state.status }.into(),
-            can_manage: !blocked
+            can_manage: state.permission != Permission::Revoked
                 && state.status == "current"
                 && self.local_card()?.device == link.primary,
             local_secondary: self.local_card()?.device == link.secondary,
@@ -253,7 +263,9 @@ impl TrialExchange {
                 "revoked" => Permission::Revoked,
                 _ => return Err(Rejected),
             };
-            if state.permission == permission {
+            if state.permission == permission
+                || (!link.active(journal) && permission != Permission::Revoked)
+            {
                 return Err(Stale);
             }
             let mut auth = Authorization::new(self, signer.as_ref(), &journal.original)?;

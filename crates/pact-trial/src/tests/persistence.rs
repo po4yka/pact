@@ -448,11 +448,14 @@ fn fill_to_revocation_reserve(e: &TrialExchange) {
         } else {
             8
         };
-        let reserve = journal.pins.iter().fold(device_clock, |total, pin| {
-            total
-                .saturating_add(8192 + 256)
-                .saturating_add(pin.rotation.closure_reserve())
-        });
+        let reserve = journal.pins.iter().fold(
+            device_clock.saturating_add(journal.trust_reserve()),
+            |total, pin| {
+                total
+                    .saturating_add(8192 + 256)
+                    .saturating_add(pin.rotation.closure_reserve())
+            },
+        );
         let target = crate::journal::LIMIT.saturating_sub(reserve);
         let mut remaining = target.checked_sub(journal.encode()?.len()).unwrap();
         for row in &mut journal.rows {

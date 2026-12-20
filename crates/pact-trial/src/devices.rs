@@ -251,7 +251,7 @@ impl TrialExchange {
             s.journal
                 .links
                 .iter()
-                .filter(|l| l.active(&s.journal))
+                .filter(|l| l.active(&s.journal) && !l.log.terminal())
                 .map(|l| l.display(&s.journal))
                 .collect()
         })
