@@ -13,7 +13,11 @@ struct VaultJournalView: View {
     var body: some View {
         if let contacts = status.journal {
             Section {
-                Text(vaultText("This journal shows local records only. Public exchange is off."))
+                Text(
+                    vaultText(
+                        "This vault uses format 3. The journal shows only local records. Public exchange is off."
+                    )
+                )
                 if contacts.isEmpty { Text(vaultText("No local contacts.")) }
             }
             if let capacity = status.capacity {
@@ -36,7 +40,7 @@ struct VaultJournalView: View {
             )
             Text(
                 vaultText(
-                    "This upgrades the vault to format 3. Older versions of Pact cannot open it. The upgrade cannot be undone."
+                    "This vault uses format 2. After the upgrade to format 3, older versions of Pact cannot open it. You cannot undo the upgrade."
                 )
             )
             if model.operation == .prepareJournal {

@@ -2007,19 +2007,19 @@
         }
       }
     },
-    "This journal shows local records only. Public exchange is off." : {
+    "This vault uses format 3. The journal shows only local records. Public exchange is off." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This journal shows local records only. Public exchange is off."
+            "value" : "This vault uses format 3. The journal shows only local records. Public exchange is off."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В журнале видны только локальные записи. Обмен в релизной версии отключён."
+            "value" : "Хранилище использует формат 3. В журнале видны только локальные записи. Обмен в релизной версии отключён."
           }
         }
       }
@@ -2058,19 +2058,19 @@
         }
       }
     },
-    "This upgrades the vault to format 3. Older versions of Pact cannot open it. The upgrade cannot be undone." : {
+    "This vault uses format 2. After the upgrade to format 3, older versions of Pact cannot open it. You cannot undo the upgrade." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This upgrades the vault to format 3. Older versions of Pact cannot open it. The upgrade cannot be undone."
+            "value" : "This vault uses format 2. After the upgrade to format 3, older versions of Pact cannot open it. You cannot undo the upgrade."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Формат хранилища изменится на версию 3. Старые версии Pact не смогут его открыть. Это изменение необратимо."
+            "value" : "Хранилище использует формат 2. После перехода на формат 3 старые версии Pact не смогут его открыть. Отменить переход нельзя."
           }
         }
       }
