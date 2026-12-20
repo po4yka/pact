@@ -10,6 +10,7 @@
         let model: SavedInbox
         let contact: SavedContact
         @State private var step: DeviceRotation?
+        @State private var keys: ReceiveGeneration?
         @State private var importing = false
         @State private var reading = false
         @State private var failed = false
@@ -29,7 +30,9 @@
                     }
                     Section {
                         Button(requestsText("Open a key change file")) { importing = true }
-                        if !step.requestsPaused {
+                        if let keys, !step.requestsPaused,
+                            keys.generation == 1 || keys.pending.contains(contact.id)
+                        {
                             Button(requestsText("Create a key offer")) {
                                 pending = .startRotation(contact.id)
                             }
@@ -81,6 +84,11 @@
 
         private func warning(_ action: PortableAction) -> LocalizedStringResource {
             if case .startRotation = action {
+                if let keys, keys.generation > 1 {
+                    return requestsText(
+                        "Send this phone the current device key offer. Deliver the final proof to finish."
+                    )
+                }
                 return requestsText(
                     "This changes the receive key only for this contact. Requests pause until the exchange finishes. Before you start again, check that the contact received your last proof."
                 )
@@ -138,6 +146,10 @@
                 failed = true
                 return
             }
+            guard case .deviceKeys(let latest) = await model.readOperation(.deviceKeys) else {
+                return
+            }
+            keys = latest
             step = value
         }
     }

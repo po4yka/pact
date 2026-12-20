@@ -1,6 +1,176 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Receive keys" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Receive keys"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ключи получения"
+          }
+        }
+      }
+    },
+    "Change key for all contacts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change key for all contacts"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сменить ключ для всех контактов"
+          }
+        }
+      }
+    },
+    "Close previous routes now" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close previous routes now"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Немедленно закрыть старые маршруты"
+          }
+        }
+      }
+    },
+    "Device key generation %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device key generation %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поколение ключа устройства %@"
+          }
+        }
+      }
+    },
+    "The previous generation is available for less than 24 hours on this boot. Original deadlines still apply." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The previous generation is available for less than 24 hours on this boot. Original deadlines still apply."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Предыдущее поколение доступно менее 24 часов до перезагрузки. Сроки запросов сохраняются."
+          }
+        }
+      }
+    },
+    "Finish each exchange separately. Send the final proof even if a phone leaves the waiting list." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finish each exchange separately. Send the final proof even if a phone leaves the waiting list."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершите обмен с каждым контактом. Передайте последнее доказательство, даже если телефон исчез из списка ожидающих."
+          }
+        }
+      }
+    },
+    "All contacts will need new key exchanges. Existing requests and saved replies will stop immediately." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All contacts will need new key exchanges. Existing requests and saved replies will stop immediately."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Потребуется новый обмен ключами со всеми контактами. Текущие запросы и сохранённые ответы сразу станут недоступны."
+          }
+        }
+      }
+    },
+    "Requests pause until you exchange keys with each contact. A further change or a previous per-contact key can end the overlap immediately." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requests pause until you exchange keys with each contact. A further change or a previous per-contact key can end the overlap immediately."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запросы приостановлены до обмена ключами с каждым контактом. Повторная смена ключа или прежний отдельный ключ контакта могут сразу прекратить переходный период."
+          }
+        }
+      }
+    },
+    "Key exchange required" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Key exchange required"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Требуется обмен ключами"
+          }
+        }
+      }
+    },
+    "Send this phone the current device key offer. Deliver the final proof to finish." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send this phone the current device key offer. Deliver the final proof to finish."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправьте на этот телефон предложение текущего ключа устройства. Для завершения передайте последнее доказательство."
+          }
+        }
+      }
+    },
     "Pact · Emergency revocation" : {
       "extractionState" : "manual",
       "localizations" : {

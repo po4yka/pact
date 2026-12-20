@@ -112,7 +112,7 @@
                 guard let signer else { throw TrialError.Unavailable }
                 let name = command == .create || command == .open ? deviceName : channel
                 return try command.apply(exchange, input, name, witness, signer)
-            case .rotation, .startRotation, .advanceRotation:
+            case .deviceKeys, .rotateDevice, .rotation, .startRotation, .advanceRotation:
                 return try rotation(action, signer: signer, exchange: exchange)
             case .introduceContact, .previewIntroduction, .advanceIntroduction,
                 .currentIntroduction, .cancelIntroduction:
@@ -154,6 +154,12 @@
             exchange: TrialExchange
         ) throws -> PortableResult {
             switch action {
+            case .deviceKeys:
+                return try .deviceKeys(ReceiveGeneration(exchange.deviceRotation()))
+            case .rotateDevice(let emergency):
+                return try .deviceKeys(
+                    ReceiveGeneration(exchange.startDeviceRotation(emergency: emergency))
+                )
             case .rotation(let id):
                 return try .rotation(DeviceRotation(exchange.currentRotation(relationshipId: id)))
             case .startRotation(let id):
@@ -298,7 +304,8 @@
                 case .pair: try exchange.beginPairing()
                 case .select(let id):
                     let rotation = try DeviceRotation(exchange.currentRotation(relationshipId: id))
-                    if rotation.requestsPaused {
+                    let waiting = try exchange.deviceRotation().pending.contains(id)
+                    if rotation.requestsPaused || waiting {
                         try exchange.beginPairing()
                         pausedRelationship = id
                         break

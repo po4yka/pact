@@ -25,6 +25,13 @@
                     if let snapshot = model.snapshot {
                         selection(snapshot.contacts)
                         operations
+                        if !snapshot.contacts.isEmpty {
+                            NavigationLink {
+                                DeviceKeysPanel(model: model)
+                            } label: {
+                                Text(requestsText("Receive keys"))
+                            }
+                        }
                         if let selected {
                             NavigationLink {
                                 RotationPanel(model: model, contact: selected)

@@ -287,6 +287,27 @@
             #expect(outcome.decision == .approve)
         }
 
+        @Test func emergencyKeyChangePausesAllContactsAcrossRestart() async throws {
+            let a = try await open(true)
+            let b = try await open(false)
+            let id = try await pair(a, b)
+            let start = try await a.portable(.rotateDevice(emergency: true), deviceName: "A")
+            guard case .deviceKeys(let keys) = start else {
+                Issue.record("Missing key state"); return
+            }
+            #expect(keys.generation == 2)
+            #expect(keys.pending == [id])
+            #expect(!keys.overlap)
+            a.lock()
+            let restarted = try await open(true)
+            #expect(try await restarted.perform(.select(id)).pausedRelationship == id)
+            let saved = try await restarted.portable(.deviceKeys, deviceName: "A")
+            guard case .deviceKeys(let state) = saved else {
+                Issue.record("Missing saved keys"); return
+            }
+            #expect(state.pending == keys.pending)
+        }
+
         @Test func linksNeedBothSignaturesAndSurviveReopen() async throws {
             let a = try await open(true)
             let b = try await open(false)
