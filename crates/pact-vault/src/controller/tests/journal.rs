@@ -512,3 +512,25 @@ fn failure_to_read_the_clock_refuses_recovery_without_a_write() -> TestResult {
     assert_eq!(core.read_journal().err(), Some(ErrorCategory::Locked));
     Ok(())
 }
+
+#[test]
+fn projection_preserves_restrictions_and_checks_the_outbound_route() -> TestResult {
+    let dir = Directory::new()?;
+    let core = vault(&dir.0, "")?;
+    core.create()?;
+    core.record(pair(), 1)?;
+    core.record(begin(true), 2)?;
+    core.record(answer(true), 3)?;
+    core.record(change(1, 2, Access::Suspended), 4)?;
+    core.record(change(2, 3, Access::Active), 5)?;
+    let rows = core.unlock()?.journal.ok_or("no journal")?;
+    let row = rows.first().ok_or("no contact")?;
+    assert_eq!(
+        row.trust_history,
+        [Access::Active, Access::Suspended, Access::Active]
+    );
+    let op = row.operations.first().ok_or("no operation")?;
+    assert_eq!(op.phase, Phase::Approved);
+    assert!(!op.saved_reply);
+    Ok(())
+}
