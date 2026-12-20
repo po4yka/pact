@@ -93,6 +93,11 @@ pub(crate) struct State {
 }
 
 impl State {
+    /// Each key change records the public key and both route references.
+    fn has_route_capacity(&self, changes: usize) -> bool {
+        self.used.len().saturating_add(changes.saturating_mul(3)) <= MAX_HASHES
+    }
+
     /// The first outgoing offer has not changed either route. A retry must preserve that offer.
     pub(crate) fn original_routes(&self) -> bool {
         !self.pending
@@ -173,9 +178,6 @@ impl TrialExchange {
         if state.input == digest(packet) {
             return Ok(());
         }
-        if state.used.len() >= MAX_HASHES && !matches!(state.phase, Phase::Challenge(..)) {
-            return Err(Stale);
-        }
         if matches!(state.phase, Phase::Offer(..)) {
             let pair = pairing.ready()?;
             let header = pact_codec::Capsule::read(packet)?;
@@ -196,7 +198,9 @@ impl TrialExchange {
             Phase::Suspended(generation) => *generation,
             _ => 0,
         };
-        if offered.generation <= waiting {
+        if offered.generation <= waiting
+            || !state.has_route_capacity(if state.pending { 2 } else { 1 })
+        {
             return Err(Stale);
         }
         clear_outbox(journal, id)?;
@@ -278,7 +282,7 @@ impl TrialExchange {
             let pairing = Pairing::for_update(self, journal, id, false)?;
             if journal.active(id)?.rotation.busy()
                 || !journal.device_keys.is_empty() && !journal.active(id)?.rotation.pending
-                || journal.active(id)?.rotation.used.len() >= MAX_HASHES
+                || !journal.active(id)?.rotation.has_route_capacity(1)
             {
                 return Err(Stale);
             }

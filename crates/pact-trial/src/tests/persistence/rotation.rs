@@ -3,13 +3,15 @@
 use super::{Ordering, Phone, TrialDecision, TrialIntent};
 use crate::TrialRotationPhase;
 
+fn advance(phone: &Phone, id: &[u8], packet: Vec<u8>) -> crate::TrialRotation {
+    phone
+        .open()
+        .advance_rotation(id.to_vec(), packet, phone.native())
+        .unwrap()
+}
+
 fn rotate(a: &Phone, b: &Phone, id: &[u8]) {
-    let exchange = |phone: &Phone, packet: Vec<u8>| {
-        phone
-            .open()
-            .advance_rotation(id.to_vec(), packet, phone.native())
-            .unwrap()
-    };
+    let exchange = |phone: &Phone, packet| advance(phone, id, packet);
     let offer = a.open().start_rotation(id.to_vec(), a.native()).unwrap();
     assert_eq!(offer.phase, TrialRotationPhase::Offer);
     assert_eq!(
@@ -383,6 +385,93 @@ fn failed_device_stage_never_publishes_a_partial_change() {
     a.store.fail.store(false, Ordering::SeqCst);
     assert_eq!(a.open().device_rotation().unwrap().generation, 1);
     check(&a, &b, &ab);
+}
+
+#[test]
+fn planned_device_change_waits_for_an_incoming_offer_and_its_proof() {
+    let (a, b, c) = (Phone::new(1), Phone::new(2), Phone::new(3));
+    let ac = a.link(&c).unwrap();
+    let ab = a.link(&b).unwrap();
+    a.open().start_device_rotation(false).unwrap();
+    rotate(&a, &c, &ac);
+    rotate(&a, &b, &ab);
+    let offer = b.open().start_rotation(ab.clone(), b.native()).unwrap();
+    let respond = |signer: &Phone| {
+        a.open()
+            .advance_rotation(ab.clone(), offer.packet.clone(), signer.native())
+    };
+    assert!(respond(&c).is_err());
+    assert!(a.open().start_device_rotation(false).is_err());
+    let challenge = respond(&a).unwrap();
+    assert!(a.open().start_device_rotation(false).is_err());
+    assert_eq!(a.open().device_rotation().unwrap().generation, 2);
+    check(&a, &c, &ac);
+    let saved = a.open().current_rotation(ab.clone()).unwrap();
+    assert_eq!(saved.packet, challenge.packet);
+    let proof = advance(&b, &ab, challenge.packet);
+    advance(&a, &ab, proof.packet);
+    check(&a, &b, &ab);
+    assert_eq!(a.open().start_device_rotation(false).unwrap().generation, 3);
+}
+
+#[test]
+fn closing_a_predecessor_discards_its_undelivered_challenge() {
+    for emergency in [true, false] {
+        let (a, b) = (Phone::new(1), Phone::new(2));
+        let id = a.link(&b).unwrap();
+        a.open().start_device_rotation(false).unwrap();
+        rotate(&a, &b, &id);
+        if !emergency {
+            a.open().start_device_rotation(false).unwrap();
+        }
+        let offer = b.open().start_rotation(id.clone(), b.native()).unwrap();
+        let challenge = advance(&a, &id, offer.packet);
+        assert_eq!(challenge.phase, TrialRotationPhase::Challenge);
+        if emergency {
+            a.open().start_device_rotation(true).unwrap();
+        } else {
+            a.clock.store(86_400_000, Ordering::SeqCst);
+            b.clock.store(86_400_000, Ordering::SeqCst);
+        }
+        assert!(!a.open().device_rotation().unwrap().overlap);
+        let saved = a.open().current_rotation(id.clone()).unwrap();
+        assert_eq!(saved.phase, TrialRotationPhase::Idle);
+        assert_eq!(saved.packet, Vec::<u8>::new());
+        assert!(a.open().select(id.clone()).is_err());
+        b.open().start_device_rotation(false).unwrap();
+        rotate(&a, &b, &id);
+        rotate(&b, &a, &id);
+        check(&a, &b, &id);
+    }
+}
+
+#[test]
+fn full_route_history_blocks_only_planned_changes() {
+    for competing in [false, true] {
+        let (a, b) = (Phone::new(1), Phone::new(2));
+        let id = a.link(&b).unwrap();
+        a.open().start_device_rotation(false).unwrap();
+        rotate(&a, &b, &id);
+        a.open()
+            .run(|s| s.journal.leave_one_route_slot(&id))
+            .unwrap();
+        a.open().start_device_rotation(false).unwrap();
+        if competing {
+            let offer = b.open().start_rotation(id.clone(), b.native()).unwrap();
+            let attempt = a
+                .open()
+                .advance_rotation(id.clone(), offer.packet, a.native());
+            assert!(attempt.is_err());
+            a.open().start_rotation(id, a.native()).unwrap();
+            continue;
+        }
+        rotate(&a, &b, &id);
+        assert!(a.open().start_device_rotation(false).is_err());
+        check(&a, &b, &id);
+        check(&b, &a, &id);
+        assert!(!a.open().start_device_rotation(true).unwrap().overlap);
+        assert!(a.open().select(id).is_err());
+    }
 }
 
 #[test]

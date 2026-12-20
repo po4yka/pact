@@ -106,6 +106,15 @@ impl DeviceKeys {
 }
 
 impl Journal {
+    #[cfg(test)]
+    pub(crate) fn leave_one_route_slot(&mut self, id: &[u8]) -> Result<()> {
+        let used = &mut pin_mut(self, id)?.rotation.used;
+        for i in used.len()..super::MAX_HASHES - 3 {
+            used.insert(digest(&i.to_be_bytes()));
+        }
+        Ok(())
+    }
+
     pub(crate) fn prepare_new_route(&self, pin: &mut Pin) -> Result<()> {
         if !self.device_keys.is_empty() {
             if pin.rotation.local.is_some() {
@@ -250,6 +259,7 @@ impl Journal {
     }
 
     /// Closes all legacy per-contact keys at conversion to keep at most one retiring key.
+    /// Before a planned change each peer must finish sending its proof to the current key.
     fn stage_device(&mut self, emergency: bool, now: Reading) -> Result<TrialDeviceRotation> {
         let ids: Vec<_> = self
             .pins
@@ -257,7 +267,13 @@ impl Journal {
             .filter(|p| !p.revoked)
             .map(|p| p.id)
             .collect();
-        if ids.is_empty() {
+        if ids.is_empty()
+            || !emergency
+                && self
+                    .pins
+                    .iter()
+                    .any(|p| !p.revoked && !p.rotation.can_stage_device())
+        {
             return Err(Stale);
         }
         let planned = !emergency
@@ -285,15 +301,30 @@ impl Journal {
 }
 
 impl super::State {
+    fn can_stage_device(&self) -> bool {
+        !self.awaiting_peer_proof() && self.has_route_capacity(1)
+    }
+
+    fn awaiting_peer_proof(&self) -> bool {
+        matches!(self.phase, Phase::Suspended(_) | Phase::Challenge(..))
+    }
+
     #[cfg(test)]
     pub(crate) fn local_hashes(&self) -> Result<[[u8; 64]; 3]> {
         self.local.as_ref().ok_or(Stale)?.hashes()
     }
 
+    /// Discard a challenge if the peer can no longer send a readable proof.
+    /// An offer can arrive after staging and before the end of the overlap.
     fn drop_predecessor(&mut self) -> Result<()> {
         use hpke::Serializable;
         if let Some(key) = &mut self.local {
             key.material = Zeroizing::new(key.public()?.to_bytes().to_vec());
+            if self.awaiting_peer_proof() {
+                self.phase = Phase::Idle;
+                self.input.clear();
+                self.packet.clear();
+            }
         }
         self.retain = false;
         Ok(())
@@ -315,6 +346,8 @@ impl TrialExchange {
     ///
     /// # Errors
     /// Fails without a paired contact or if the store cannot commit.
+    /// A planned change also requires completed incoming key exchanges and
+    /// space in each contact's route history.
     pub fn start_device_rotation(&self, emergency: bool) -> Result<TrialDeviceRotation> {
         self.run(|s| {
             let progress = s
