@@ -126,7 +126,7 @@ impl Vault {
         let unlock = matches!(entry, Command::Unlock);
         let output = matches!(entry, Command::Output(_));
         self.perform(hash, unlock, false, |op, lease| {
-            let (db, mut snapshot, key) = op.authenticated(lease, unlock)?;
+            let (_, mut snapshot, key) = op.authenticated(lease, unlock)?;
             if unlock {
                 op.delete(super::other(super::slot(snapshot.boot.generation)))?;
             }
@@ -137,7 +137,7 @@ impl Vault {
             }
             let mut journal = original.unwrap_or_default();
             let clock = || op.callback(|| (self.unix_time)()).map(|read| read.max(now));
-            let time = match entry {
+            let mut time = match entry {
                 Command::Prepare => now,
                 Command::Unlock if legacy => now,
                 _ => clock()?,
@@ -149,19 +149,21 @@ impl Vault {
                 _ => Ok(false),
             };
             // Preserve expiry even if the requested decision or delivery is now stale.
-            if expired || matches!(change, Ok(true)) {
-                op.commit_journal(&db, &mut snapshot, &key, &journal)?;
-                drop(db);
+            let mut changed = expired || matches!(change, Ok(true));
+            while changed {
+                op.commit_journal(lease, &mut snapshot, &key, &journal)?;
                 snapshot = op
                     .release(lease, &snapshot.boot, &key, None)
                     .map_err(|_| ErrorCategory::OutcomeUnknown)?;
+                if !output {
+                    break;
+                }
+                // Confirmation can cross the next deadline. Each repeat closes
+                // at least one more operation or reply in this bounded journal.
+                time = clock()?.max(time);
+                changed = journal.expire(time)?;
             }
             change?;
-            let time = if output && expired {
-                clock()?.max(time)
-            } else {
-                time
-            };
             let result = finish(&snapshot, journal, time)?;
             Ok((snapshot, result))
         })
@@ -171,12 +173,13 @@ impl Vault {
 impl super::Operation<'_> {
     fn commit_journal(
         &self,
-        db: &super::Connection,
+        lease: &super::VaultLease,
         snapshot: &mut Snapshot,
         key: &super::SecretBytes,
         journal: &Journal,
     ) -> Result<()> {
-        let transaction = tx(db)?;
+        let db = lease.connect(false)?;
+        let transaction = tx(&db)?;
         self.files()?;
         let current = Bootstrap::read(&transaction)?;
         if !snapshot.boot.matches(&current) {

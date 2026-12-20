@@ -214,3 +214,41 @@ fn a_clock_rollback_cannot_reopen_request_or_reply_delivery() -> TestResult {
     }
     Ok(())
 }
+
+#[test]
+fn another_deadline_can_pass_while_confirming_the_first_expiry() -> TestResult {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    let dir = Directory::new()?;
+    let mut core = vault(&dir.0, "")?;
+    core.create()?;
+    core.record(pair(), 1)?;
+    let response = route(Direction::Response);
+    confirm(&core, response)?;
+    for (n, deadline) in [(1, 199), (2, 200)] {
+        let Entry::Begin(mut request) = begin(true) else {
+            return Err("missing request".into());
+        };
+        request.id = pact_types::RequestId::from_bytes([n; 32]);
+        request.deadline = deadline;
+        let reply = Entry::Finish(
+            request.id,
+            Outcome::Answer {
+                approved: true,
+                reply: Zeroizing::new(capsule(response.capsule)?),
+            },
+        );
+        core.record(Entry::Begin(request), 2)?;
+        core.record(reply, 3)?;
+    }
+    core.saved_output(id(), 198)?;
+    let time = AtomicU64::new(199);
+    core.unix_time = Box::new(move || Ok(time.fetch_add(1, Ordering::SeqCst)));
+    assert_eq!(core.saved_output(id(), 199), Err(ErrorCategory::StaleState));
+    let reopened = vault(&dir.0, "")?;
+    reopened.unlock_at(199)?;
+    assert_eq!(
+        reopened.saved_output(id(), 199),
+        Err(ErrorCategory::StaleState)
+    );
+    Ok(())
+}
